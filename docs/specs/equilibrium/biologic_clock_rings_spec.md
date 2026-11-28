@@ -351,3 +351,9 @@ Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v28-yearday
 - One short label per ring near the now dot, Philosopher: «year» (regular) + current season (bold); «day» (regular) + current part of day (bold). Same contrast rule (≥4.5:1, ≥12 px). The labels may be hidden on the 200 px village dial if they collide; keep them on the profile and on `/equilibrium`.
 - Shown in the same view as today (view 3 «+ Year and day» on the village and profile; always on `/equilibrium`).
 - No clock time, no digits.
+
+### Built (issue #608, Claude Code, 2026-11-28)
+- Day r 108, Year r 119, core 2.4 units, viewBox pad 28 (was 38). The clay disc now stops at the dial rim in view 3; a soft dark «night» ring (plain radial gradient) sits behind the rings so the light reads on the pale stage and the map.
+- Glow = two wider, fainter strokes under the ahead part (vector, no filter). Lived = same width, 28% opacity.
+- Day parts are equal quarters from midnight (night 0–6, morning 6–12, day 12–18, evening 18–24), so on a weekday afternoon the label reads «day day»; say if you want «afternoon» as the third name.
+- Labels sit on a dark plate beside the now dot (lived side first), run along the ring and flip direction in the lower half so they stay upright. Hidden under a 240 px dial (the 200 px village dial keeps rings and dots). A guest has no birthday: the Year ring is four dim dotted sections, no dot, no label.

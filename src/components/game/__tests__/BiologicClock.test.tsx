@@ -6,9 +6,9 @@ import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-c
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import {
   BiologicClockFace, CENTRE_LINES, DEFAULT_FINISH, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
-  MOON_SEGMENT_COLOURS, SEASON_COLOURS, VIEW_KEY, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
+  DAY_PART_COLOURS, DAY_PARTS, MOON_SEGMENT_COLOURS, PLASMA_LIVED_OPACITY, PLASMA_WIDTH, SEASON_COLOURS, VIEW_KEY, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
-  nextView, phaseWord, ringStroke, saveFinish, saveView,
+  dayPartIndex, nextView, phaseWord, placeRingLabel, ringStroke, saveFinish, saveView,
   type ClockView, type Finish,
 } from "../BiologicClock";
 
@@ -240,11 +240,12 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(v1).not.toContain("clay-wheel.webp");
     expect(v1).not.toContain("clay-dry.webp");
     expect(v1).toContain("/assets/equilibrium/clay/clay-glints.webp");
-    // the stage is the disc's square; --bc-k keeps the tile, the word ring and the emblem at the 200-unit dial in view 3
+    // the stage is the square of the dial plus the plasma rings' room; --bc-k (200 / viewBox width) sizes the clay disc, the word ring
+    // and the emblem to the 200-unit dial in view 3, so the clay stops at the dial rim and the rings glow outside it
     expect(v1).toContain("--bc-k:1");
-    expect(render(BIRTHDAY, { view: 3 })).toMatch(/--bc-k:0\.72/);
+    expect(render(BIRTHDAY, { view: 3 })).toMatch(/--bc-k:0\.78125/);
     const css = read("BiologicClock.css");
-    expect(css).toMatch(/\.bio-clock__tile \{[^}]*width: calc\(var\(--bc-k\) \* 100%\)/s);
+    expect(css).toMatch(/\.bio-clock__tile \{[^}]*inset: 0/s);
     expect(css).toMatch(/\.bio-clock__layer, [^{]*\{[^}]*pointer-events: none/s);
   });
 
@@ -378,7 +379,7 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(html).not.toContain("wordmark-wheel.webp");
     // drawn under the SVG, so the orbs and the rings are above the letters
     expect(html.indexOf("bio-clock__word-ring")).toBeLessThan(html.indexOf("<svg"));
-    expect(read("BiologicClock.css")).toMatch(/\.bio-clock__word-ring \{[^}]*width: calc\(var\(--bc-k\) \* 100%\)/s);
+    expect(read("BiologicClock.css")).toMatch(/\.bio-clock__word-ring \{[^}]*width: 100%/s);
   });
 
   it("card: one grid per ring — label with address and time left, symbol + word + was/next, meaning", () => {
@@ -497,22 +498,14 @@ describe("three views, one tap cycles them (#385)", () => {
     expect(v3.match(/data-readout="(moon|week|year|day)"/g)).toEqual(['data-readout="moon"', 'data-readout="week"', 'data-readout="year"', 'data-readout="day"']);
     expect(v3.match(/data-ring="(year|moon|week|day)"/g)).toHaveLength(4);
     // the viewBox grows outward by the same pad on every side: the 0..200 inner geometry is untouched
-    expect(v3).toContain('viewBox="-38 -38 276 276"');
+    expect(v3).toContain('viewBox="-28 -28 256 256"');
     const ring = (html: string, name: string) => new RegExp(`data-ring="${name}".*?(?=data-ring=)`, "s").exec(html)![0];
     expect(ring(v3, "moon").replace(/<title>.*?<\/title>/, "")).toBe(ring(v2, "moon").replace(/<title>.*?<\/title>/, ""));
     expect(/data-ring="week".*?(?=data-ring="symbols")/s.exec(v3)![0]).toBe(/data-ring="week".*?(?=data-ring="symbols")/s.exec(v2)![0]);
     expect(/data-ring="symbols".*?(?=data-ring="centre")/s.exec(v3)![0]).toBe(/data-ring="symbols".*?(?=data-ring="centre")/s.exec(v2)![0]);
-    // Day (gold) at r 103, Year (silver) at r 126, strokes 15·r/84: each clears the ring inside it, and the Year edge fits the dark disc (r 138)
-    expect(ring(v3, "day")).toMatch(/A103 103/);
-    expect(/data-ring="year".*?(?=data-ring="day")/s.exec(v3)![0]).toMatch(/A126 126/);
-    expect(103 - ringStroke(103) / 2).toBeGreaterThan(84 + 15 / 2); // Day inner edge > Moon outer edge
-    expect(126 - ringStroke(126) / 2).toBeGreaterThan(103 + ringStroke(103) / 2); // Year inner edge > Day outer edge
-    expect(126 + ringStroke(126) / 2).toBeLessThanOrEqual(138);
-    // day arc: lived = thin line, what is left = full band (same rule as the Moon and Week)
-    const dayRing = ring(v3, "day");
-    expect(dayRing).toContain("bio-clock__arc-lived");
-    expect(dayRing).toContain("bio-clock__arc-ahead");
-    expect(dayRing).toMatch(new RegExp(`class="bio-clock__arc-ahead"[^>]*stroke-width="${(ringStroke(103) * 0.8).toFixed(2)}"`));
+    // Day and Year are thin plasma rings outside the dial rim (r 100): see «Year and Day v9» below
+    expect(ring(v3, "day")).toMatch(/A108 108/);
+    expect(/data-ring="year".*?(?=data-ring="day")/s.exec(v3)![0]).toMatch(/A119 119/);
     // the Day block (v6.3 item 3): its own «Day» label, the day left in gold under it (Saturday 16:38 → 31% left)
     const year = /data-readout="day".*?<\/section>/s.exec(v3)![0];
     expect(year).toMatch(/bio-clock__label">Day</);
@@ -676,17 +669,6 @@ describe("view 3: Year and day", () => {
 });
 
 describe("Fixes v6.2 (#434)", () => {
-  it("item 6: «YEAR» and «DAY» labels on the two outer rings, in view 3 only", () => {
-    const v3 = render(BIRTHDAY, { view: 3, onCycleView: () => {} });
-    expect(v3).toMatch(/data-ring-label="year"[^>]*>.*?<textPath[^>]*>YEAR<\/textPath>/s);
-    expect(v3).toMatch(/data-ring-label="day"[^>]*>.*?<textPath[^>]*>DAY<\/textPath>/s);
-    expect(v3).toContain("bio-clock__ring-label--day");
-    expect(v3).toContain("bio-clock__ring-label--year");
-    for (const view of [1, 2] as ClockView[]) expect(render(BIRTHDAY, { view })).not.toContain("data-ring-label");
-    // the labels do not change the ring count or order
-    expect(v3.match(/data-ring="(year|moon|week|day)"/g)).toHaveLength(4);
-  });
-
   it("item 8: every weekday's card colour reaches WCAG AA (4.5:1) on the dark card; the track keeps the pure chakra colour", () => {
     expect(WEEK_TEXT_COLOURS).toHaveLength(7);
     for (const c of WEEK_TEXT_COLOURS) expect(contrastRatio(c, "#070b16")).toBeGreaterThanOrEqual(4.5);
@@ -767,45 +749,6 @@ describe("Fixes v6.3 (#448)", () => {
     const loading = render(null, { view: 3, birthdayLoading: true, onAskBirthday: () => {} });
     expect(loading).not.toContain('data-readout="year"');
     expect(loading).toContain('data-readout="day"');
-  });
-
-  it("item 4: YEAR and DAY sit on their own rings at different angles, ≥ 11 px, with the ring stroke cut under the letters", () => {
-    const html = render(BIRTHDAY, { view: 3, onCycleView: () => {} });
-    const turn = (name: string) => Number(new RegExp(`data-ring-label="${name}" data-label-turn="([\\d.]+)"`).exec(html)![1]);
-    const [day, year] = [turn("day"), turn("year")];
-    const apart = Math.abs(day - year);
-    expect(Math.min(apart, 1 - apart)).toBeGreaterThan(0.1); // not stacked at 12 o'clock
-    for (const t of [day, year]) expect(t >= 0.5 ? t : 1 - t).toBeGreaterThanOrEqual(0.5); // upper half: the text is upright
-    expect(/data-ring="day".*?(?=data-ring="moon")/s.exec(html)![0]).toContain('id="bc-label-day-');
-    expect(/data-ring="year".*?(?=data-ring="day")/s.exec(html)![0]).toContain('id="bc-label-year-');
-    // each label runs on its own ring's radius
-    expect(/id="bc-label-year-[^"]*" d="M[\d. -]+ A126 126/.exec(html)).not.toBeNull();
-    expect(/id="bc-label-day-[^"]*" d="M[\d. -]+ A103 103/.exec(html)).not.toBeNull();
-    // 11 viewBox units = 11 px at 1 unit = 1 px (the 276-unit dial is drawn 1.38× so Moon and Week keep their size)
-    expect(html.match(/bio-clock__ring-label [^"]*" style="font-size:(\d+(?:\.\d+)?)px"/g)!.every((m) => Number(/font-size:([\d.]+)px/.exec(m)![1]) >= 11)).toBe(true);
-    // the ring stroke leaves a gap under the label: no day band (wire or inlay) runs across the label's turn
-    const dayRing = /data-ring="day".*?(?=data-ring="moon")/s.exec(html)![0];
-    const turnOf = (x: number, y: number) => (((Math.atan2(y - 100, x - 100) + Math.PI / 2) / (2 * Math.PI)) + 1) % 1;
-    for (const m of dayRing.matchAll(/class="bio-clock__arc-(?:lived|ahead)" d="M([\d.-]+) ([\d.-]+) A103 103 0 [01] 1 ([\d.-]+) ([\d.-]+)/g)) {
-      const [t0, t1] = [turnOf(Number(m[1]), Number(m[2])), turnOf(Number(m[3]), Number(m[4]))];
-      const across = t0 <= t1 ? day > t0 && day < t1 : day > t0 || day < t1;
-      expect(across, `band ${t0.toFixed(3)}–${t1.toFixed(3)} over the label at ${day}`).toBe(false);
-    }
-  });
-
-  it("item 4: the labels keep clear of their ring's own dot", () => {
-    for (const hour of [3, 9, 12, 15, 21]) {
-      const t = new Date(2026, 10, 21, hour, 0).getTime();
-      const html = renderToStaticMarkup(
-        <MemoryRouter>
-          <BiologicClockFace cycles={getAllCyclesV2(t, BIRTHDAY)} nowMs={t} birthday={BIRTHDAY} view={3} />
-        </MemoryRouter>,
-      );
-      const label = Number(/data-ring-label="day" data-label-turn="([\d.]+)"/.exec(html)![1]);
-      const dot = hour / 24;
-      const d = Math.abs(label - dot);
-      expect(Math.min(d, 1 - d)).toBeGreaterThan(0.045);
-    }
   });
 
   it("item 5: the centre words are hidden from the tree (the dial's name carries them); card rows separate their pieces", () => {
@@ -938,56 +881,246 @@ describe("Craft layer: finishes, side button, moonlight (#574)", () => {
   });
 });
 
-describe("Rings v7 item 9: Year and Day carry the same inlay and Light flow (#574)", () => {
-  it("Year: four seasons in their own colours, flowing into the neighbouring season, current one split at now", () => {
-    expect(SEASON_COLOURS).toHaveLength(4);
-    expect(new Set(SEASON_COLOURS).size).toBe(4);
-    // birthday 1 Sep: on 21 Nov the year is ~21% lived, so season 0 (Seeding) is the current one and seasons 1–3 are ahead
-    const html = render("1985-09-01", { view: 3 });
-    const year = /data-ring="year".*?(?=data-ring="day")/s.exec(html)![0];
-    const season = (q: number) => new RegExp(`data-season="${q}".*?(?=data-season="${q + 1}"|data-ring-label)`, "s").exec(year)![0];
-    for (let q = 0; q < 4; q++) {
-      const seg = season(q);
-      expect(seg).toContain(`stop-color="${SEASON_COLOURS[q]}"`); // its own colour in the middle
-      expect(seg).toContain(`stop-color="${mixHex(SEASON_COLOURS[q], SEASON_COLOURS[(q + 3) % 4], 0.35)}"`); // from the previous season
-      expect(seg).toContain(`stop-color="${mixHex(SEASON_COLOURS[q], SEASON_COLOURS[(q + 1) % 4], 0.35)}"`); // towards the next
+describe("Year and Day v9: plasma rings (#608)", () => {
+  const css = read("BiologicClock.css");
+  const SEG_GAP = 0.004; // half a gap in turns at each end of a section: the same as the Moon and Week rings
+  const turnOf = (x: number, y: number) => (((Math.atan2(y - 100, x - 100) + Math.PI / 2) / (2 * Math.PI)) + 1) % 1;
+  /** [from, to] in turns of every arc path of radius `r` in a piece of markup. */
+  const arcs = (markup: string, r: number): Array<[number, number]> =>
+    [...markup.matchAll(new RegExp(`d="M([\\d.-]+) ([\\d.-]+) A${r} ${r} 0 [01] 1 ([\\d.-]+) ([\\d.-]+)"`, "g"))].map((m) => {
+      const t0 = turnOf(Number(m[1]), Number(m[2]));
+      let t1 = turnOf(Number(m[3]), Number(m[4]));
+      if (t1 <= t0) t1 += 1;
+      return [t0, t1];
+    });
+  const ringOf = (html: string, name: "year" | "day") =>
+    (name === "year" ? /data-ring="year".*?(?=data-ring="day")/s : /data-ring="day".*?(?=data-ring="moon")/s).exec(html)![0];
+  const section = (ring: string, attr: string, q: number) =>
+    new RegExp(`${attr}="${q}".*?(?=${attr}="${q + 1}"|data-now-dot|data-ring-label|$)`, "s").exec(ring)![0];
+  const at = (hour: number, minute = 0) => new Date(2026, 10, 21, hour, minute).getTime();
+  const v3 = (extra: Record<string, unknown> = {}) => render(BIRTHDAY, { view: 3, size: 300, ...extra });
+
+  it("both rings sit outside the dial rim, Day inside and Year outside, clear of the dial and of each other", () => {
+    const html = v3();
+    expect(ringOf(html, "day")).toMatch(/A108 108/);
+    expect(ringOf(html, "year")).toMatch(/A119 119/);
+    const halo = (r: number) => r - PLASMA_WIDTH * 4.6 / 2;
+    expect(halo(108)).toBeGreaterThan(100); // even the outer glow stays off the clay disc
+    expect(108 + PLASMA_WIDTH * 4.6 / 2).toBeLessThan(119 - PLASMA_WIDTH / 2);
+    expect(119 + PLASMA_WIDTH * 4.6 / 2).toBeLessThanOrEqual(128); // inside the viewBox pad
+    expect(html).toContain('viewBox="-28 -28 256 256"');
+    expect(html).not.toContain("bio-clock__groove"); // no carved groove: the rings are light, not inlay
+  });
+
+  it("each ring has 4 sections with the same small gaps as the dial rings", () => {
+    const html = v3();
+    const year = ringOf(html, "year");
+    const day = ringOf(html, "day");
+    expect(year.match(/data-season="/g)).toHaveLength(4);
+    expect(day.match(/data-day-part="/g)).toHaveLength(4);
+    for (const [ring, attr, r] of [[year, "data-season", 119], [day, "data-day-part", 108]] as const) {
+      for (let q = 0; q < 4; q++) {
+        const pieces = arcs(section(ring, attr, q), r);
+        expect(pieces.length).toBeGreaterThan(0);
+        expect(Math.min(...pieces.map((p) => p[0]))).toBeCloseTo(q / 4 + SEG_GAP, 2);
+        expect(Math.max(...pieces.map((p) => p[1]))).toBeCloseTo((q + 1) / 4 - SEG_GAP, 2);
+      }
     }
-    expect(season(0)).toContain("bio-clock__arc-lived");
-    expect(season(0)).toContain("bio-clock__arc-ahead");
-    for (const q of [1, 2, 3]) expect(season(q)).not.toContain("bio-clock__arc-lived");
-    // a lived season keeps a trace of its colour on the silver wire
-    const late = render(BIRTHDAY, { view: 3 });
-    expect(/data-season="0".*?(?=data-season="1")/s.exec(late)![0]).toContain(`stroke="${SEASON_COLOURS[0]}" stroke-width`);
-    expect(/data-season="0".*?(?=data-season="1")/s.exec(late)![0]).not.toContain("bio-clock__arc-ahead");
-    // stroke = 15 × r / 84, inlay 80% of it, butt caps
-    expect(year).toMatch(new RegExp(`class="bio-clock__arc-ahead"[^>]*stroke-width="${(ringStroke(126) * 0.8).toFixed(2)}"`));
-    expect(year).toMatch(/class="bio-clock__arc-lived"[^>]*stroke="#c9ced8"/);
   });
 
-  it("Day: one continuous arc, gold → deeper amber towards the end of the day, lived = wire, ahead = inlay with Light flow", () => {
-    const html = render(BIRTHDAY, { view: 3 });
-    const day = /data-ring="day".*?(?=data-ring="moon")/s.exec(html)![0];
-    expect(day.match(/data-day-band=/g)).toHaveLength(8); // sub-bands of one arc, no gaps between them
-    // the Light flow of the ahead bands runs gold → amber: band 6 from 75% to 87.5% of the way, band 7 to the full amber
-    expect(day).toContain(`stop-color="${mixHex("#f2c46b", "#c4812a", 6 / 8)}"`);
-    expect(day).toContain(`stop-color="${mixHex("#f2c46b", "#c4812a", 7 / 8)}"`);
-    expect(day).toContain('stop-color="#c4812a"'); // deeper amber at the very end of the day
-    expect(day).toMatch(/class="bio-clock__arc-lived"[^>]*stroke="#c9ced8"/);
-    expect(day).toMatch(/class="bio-clock__arc-ahead"[^>]*stroke="url\(#bc-flow-day-/);
-    // Saturday 16:38 → 69.9% of the day is lived: bands 0–4 are wire, band 5 splits at now, bands 6–7 are inlay
-    const band = (i: number) => new RegExp(`data-day-band="${i}".*?(?=data-day-band="${i + 1}"|<g data-ring-label|data-ring-label)`, "s").exec(day)![0];
-    for (const i of [0, 1, 2, 3, 4]) expect(band(i)).not.toContain("bio-clock__arc-ahead");
-    expect(band(5)).toContain("bio-clock__arc-lived");
-    expect(band(5)).toContain("bio-clock__arc-ahead");
-    for (const i of [6, 7]) expect(band(i)).not.toContain("bio-clock__arc-lived");
+  it("Year: 4 seasons from the birthday in SEASON_COLOURS, current = Harvest (birthday 4 Jan, 21 Nov)", () => {
+    const year = ringOf(v3(), "year");
+    expect(year).toMatch(/class="bio-clock__year is-now" data-season="3"/);
+    expect(year.match(/bio-clock__year is-lived/g)).toHaveLength(3);
+    SEASON_COLOURS.forEach((c, q) => expect(section(year, "data-season", q)).toContain(`stroke="${c}"`));
+    // Seeding is the current one on 21 Nov for a 1 Sep birthday: seasons 1–3 are all ahead
+    const seeding = ringOf(render("1985-09-01", { view: 3, size: 300 }), "year");
+    expect(seeding).toMatch(/class="bio-clock__year is-now" data-season="0"/);
+    expect(seeding.match(/bio-clock__year is-ahead/g)).toHaveLength(3);
   });
 
-  it("Year and Day sit in carved grooves (the Moon and Week grooves are in the clay tile)", () => {
-    const html = render(BIRTHDAY, { view: 3 });
-    expect(/data-ring="year".*?(?=data-ring="day")/s.exec(html)![0]).toContain("bio-clock__groove");
-    expect(/data-ring="day".*?(?=data-ring="moon")/s.exec(html)![0]).toContain("bio-clock__groove");
-    expect(/data-ring="moon".*?(?=data-ring="week")/s.exec(html)![0]).not.toContain("bio-clock__groove");
-    expect(render(BIRTHDAY)).not.toContain("bio-clock__groove");
+  it("Day: night, morning, day, evening, gold → amber; the part follows the local hour", () => {
+    expect(DAY_PARTS).toEqual(["night", "morning", "day", "evening"]);
+    expect(DAY_PART_COLOURS).toHaveLength(4);
+    expect(DAY_PART_COLOURS[0]).not.toBe(DAY_PART_COLOURS[3]);
+    expect(contrastRatio(DAY_PART_COLOURS[0], "#070b16")).toBeGreaterThan(contrastRatio(DAY_PART_COLOURS[3], "#070b16")); // gold is lighter than amber
+    expect([0, 5.9, 6, 11.9, 12, 17.9, 18, 23.9].map((h) => dayPartIndex(h / 24))).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+    const day = ringOf(v3(), "day"); // Saturday 16:38: «day» is current
+    expect(day).toMatch(/class="bio-clock__day is-lived" data-day-part="0"/);
+    expect(day).toMatch(/class="bio-clock__day is-lived" data-day-part="1"/);
+    expect(day).toMatch(/class="bio-clock__day is-now" data-day-part="2"/);
+    expect(day).toMatch(/class="bio-clock__day is-ahead" data-day-part="3"/);
+    DAY_PART_COLOURS.forEach((c, q) => expect(section(day, "data-day-part", q)).toContain(`stroke="${c}"`));
+  });
+
+  it("lived and ahead are the same width; lived is dim with no glow, ahead glows", () => {
+    expect(PLASMA_LIVED_OPACITY).toBeGreaterThanOrEqual(0.25);
+    expect(PLASMA_LIVED_OPACITY).toBeLessThanOrEqual(0.3);
+    for (const name of ["year", "day"] as const) {
+      const ring = ringOf(v3(), name);
+      const width = (cls: string) => [...ring.matchAll(new RegExp(`class="${cls}"[^>]*stroke-width="([\\d.]+)"`, "g"))].map((m) => Number(m[1]));
+      const lived = width("bio-clock__plasma-lived");
+      const ahead = width("bio-clock__plasma-ahead");
+      expect(lived.length).toBeGreaterThan(0);
+      expect(ahead.length).toBeGreaterThan(0);
+      for (const w of [...lived, ...ahead]) expect(w).toBe(PLASMA_WIDTH);
+      expect(ring).toMatch(new RegExp(`class="bio-clock__plasma-lived"[^>]*stroke-opacity="${PLASMA_LIVED_OPACITY}"`));
+      // glow = wider, fainter strokes under the ahead part only (vector, no filter)
+      expect(ring).toContain("bio-clock__plasma-halo");
+      for (const piece of ring.split("<g fill=\"none\" stroke-linecap=\"butt\">").slice(0, 1)) expect(piece).not.toContain("plasma-halo"); // before the first ahead group: lived only
+      for (const m of ring.matchAll(/class="bio-clock__plasma-halo"[^>]*stroke-width="([\d.]+)"/g)) expect(Number(m[1])).toBeGreaterThan(PLASMA_WIDTH);
+    }
+    // a fully lived section has no halo at all
+    expect(section(ringOf(v3(), "year"), "data-season", 0)).not.toContain("plasma-halo");
+    expect(section(ringOf(v3(), "year"), "data-season", 0)).toContain("plasma-lived");
+  });
+
+  it("a bright now dot on each ring, on the ring's radius at its own turn", () => {
+    const html = v3();
+    const dot = (name: string) => {
+      const m = new RegExp(`data-now-dot="${name}"[^>]*>\\s*<circle cx="([\\d.-]+)" cy="([\\d.-]+)"`).exec(html);
+      expect(m, `dot ${name}`).not.toBeNull();
+      return [Number(m![1]), Number(m![2])];
+    };
+    const [dx, dy] = dot("day");
+    expect(Math.hypot(dx - 100, dy - 100)).toBeCloseTo(108, 1);
+    expect(turnOf(dx, dy)).toBeCloseTo((16 * 3600 + 38 * 60) / 86400, 2);
+    const [yx, yy] = dot("year");
+    expect(Math.hypot(yx - 100, yy - 100)).toBeCloseTo(119, 1);
+    expect(turnOf(yx, yy)).toBeGreaterThan(0.8); // the year is ≈ 88% lived
+    expect(turnOf(yx, yy)).toBeLessThan(0.95);
+  });
+
+  it("labels: «year» + season and «day» + part of the day, Philosopher, lowercase, ≥ 12 px and ≥ 4.5:1 at a 300 px dial", () => {
+    const html = v3();
+    expect(html).toMatch(/data-ring-label="year"/);
+    expect(html).toMatch(/data-ring-label="day"/);
+    const year = /data-ring-label="year".*?<\/g>/s.exec(html)![0];
+    const day = /data-ring-label="day".*?<\/g>/s.exec(html)![0];
+    expect(year).toMatch(/>year <\/tspan>.*>harvest<\/tspan>/s);
+    expect(day).toMatch(/>day <\/tspan>.*>day<\/tspan>/s); // Saturday 16:38: part «day»
+    for (const label of [year, day]) {
+      const px = Number(/font-size:([\d.]+)px/.exec(label)![1]) * (300 / 200); // 1 viewBox unit = 1.5 px on a 300 px dial
+      expect(px).toBeGreaterThanOrEqual(12);
+      for (const m of label.matchAll(/<tspan[^>]*fill="(#[0-9a-f]{6})"/g)) expect(contrastRatio(m[1], "#1a1f2b")).toBeGreaterThanOrEqual(4.5);
+      expect(label.match(/<tspan/g)).toHaveLength(2);
+    }
+    expect(css).toMatch(/\.bio-clock__plasma-label[^{]*\{[^}]*font-family: "Philosopher"/s);
+    expect(css).toMatch(/\.bio-clock__plasma-label-word[^{]*\{[^}]*font-weight: 700/s);
+    expect(css).toMatch(/\.bio-clock__plasma-label-name[^{]*\{[^}]*font-weight: 400/s);
+  });
+
+  it("every part of the day and every season lifts to ≥ 4.5:1 for the label's bold word", () => {
+    for (const [hour, birthday] of [[3, BIRTHDAY], [9, "1985-09-01"], [15, "1985-06-01"], [21, "1985-03-01"]] as const) {
+      const t = at(hour);
+      const html = renderToStaticMarkup(
+        <MemoryRouter>
+          <BiologicClockFace cycles={getAllCyclesV2(t, birthday)} nowMs={t} birthday={birthday} view={3} size={300} />
+        </MemoryRouter>,
+      );
+      const fills = [...html.matchAll(/<tspan[^>]*fill="(#[0-9a-f]{6})"/g)].map((m) => m[1]);
+      expect(fills).toHaveLength(4);
+      for (const c of fills) expect(contrastRatio(c, "#1a1f2b")).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("labels never overlap the dial, their ring's dot, or each other, at any hour and birthday", () => {
+    const labelSpan = (html: string, name: string) => {
+      const m = new RegExp(`data-ring-label="${name}" data-label-turn="([\\d.]+)" data-label-half="([\\d.]+)"`).exec(html)!;
+      return { turn: Number(m[1]), half: Number(m[2]) };
+    };
+    const dist = (a: number, b: number) => { const d = Math.abs(a - b) % 1; return Math.min(d, 1 - d); };
+    for (let hour = 0; hour < 24; hour += 1) {
+      for (const birthday of [BIRTHDAY, "1985-09-01", "1985-06-15", "1985-11-21", "1985-11-22"]) {
+        const t = at(hour, 20);
+        const html = renderToStaticMarkup(
+          <MemoryRouter>
+            <BiologicClockFace cycles={getAllCyclesV2(t, birthday)} nowMs={t} birthday={birthday} view={3} size={300} />
+          </MemoryRouter>,
+        );
+        const [d, y] = [labelSpan(html, "day"), labelSpan(html, "year")];
+        const dayDot = (hour * 3600 + 20 * 60) / 86400;
+        const yearDot = getAllCyclesV2(t, birthday).solar.personalProgress;
+        expect(dist(d.turn, y.turn), `${hour}h ${birthday}: day vs year`).toBeGreaterThan(d.half + y.half);
+        expect(dist(d.turn, dayDot), `${hour}h ${birthday}: day label on its dot`).toBeGreaterThan(d.half);
+        expect(dist(y.turn, yearDot), `${hour}h ${birthday}: year label on its dot`).toBeGreaterThan(y.half);
+        expect(dist(d.turn, dayDot), "near the dot").toBeLessThan(0.3);
+        expect(dist(y.turn, yearDot), "near the dot").toBeLessThan(0.3);
+      }
+    }
+    // the plate under each label stays off the dial rim (r 100)
+    const font = /data-ring-label="day"[^>]*>.*?font-size:([\d.]+)px/s.exec(v3())![1];
+    expect(108 - Number(font) * 1.45 / 2).toBeGreaterThan(100);
+    expect(119 + Number(font) * 1.45 / 2).toBeLessThanOrEqual(128);
+  });
+
+  it("label placement: beside the dot, on the first free side, never over a label already placed", () => {
+    expect(placeRingLabel(0.5, 0.05, 0.02, [])).toBeCloseTo(0.5 - (0.05 + 0.02), 5); // the lived side first
+    expect(placeRingLabel(0.5, 0.05, 0.02, [{ turn: 0.43, half: 0.05 }])).toBeCloseTo(0.5 + 0.07, 5); // that side is taken
+    expect(placeRingLabel(0.02, 0.05, 0.02, [])).toBeCloseTo(0.95, 5); // wraps over 12 o'clock
+  });
+
+  it("text upright in the lower half: the label path runs the other way there", () => {
+    const upper = renderAt(at(3), { view: 3, size: 300 }); // dot at 12.5%: label near the top
+    const lower = renderAt(at(12, 30), { view: 3, size: 300 }); // dot at 52%: label near the bottom
+    const sweep = (html: string) => /id="bc-label-day-[^"]*" class="[^"]*" d="M[\d. -]+ A108 108 0 0 ([01])/.exec(html)![1];
+    expect(sweep(upper)).toBe("1");
+    expect(sweep(lower)).toBe("0");
+  });
+
+  it("no overlap on the 200 px village dial: the labels are hidden there, the rings and dots stay", () => {
+    for (const html of [render(BIRTHDAY, { view: 3, size: 200 }), render(BIRTHDAY, { view: 3 })]) {
+      expect(html).not.toContain("data-ring-label");
+      expect(html).toContain('data-now-dot="day"');
+      expect(html).toContain('data-now-dot="year"');
+    }
+    expect(render(BIRTHDAY, { view: 3, size: 340 })).toContain("data-ring-label");
+    expect(render(BIRTHDAY, { view: 3, size: "min(92vw, 92dvh)" })).not.toContain("NaN");
+    for (const view of [1, 2] as ClockView[]) expect(render(BIRTHDAY, { view, size: 300 })).not.toMatch(/data-ring-label|data-now-dot/);
+  });
+
+  it("a guest (no birthday): the year ring is four dim empty sections with no dot and no label; the day ring is whole", () => {
+    const html = render(null, { view: 3, size: 300 });
+    const year = ringOf(html, "year");
+    expect(year.match(/bio-clock__year--empty/g)).toHaveLength(4);
+    expect(year).not.toContain("data-now-dot");
+    expect(year).not.toContain("data-ring-label");
+    expect(ringOf(html, "day")).toContain('data-now-dot="day"');
+    expect(html).toContain('data-ring-label="day"');
+    expect(html).not.toContain("data-season=");
+  });
+
+  it("no digits or clock time on the rings or labels", () => {
+    const html = v3();
+    expect(`${ringOf(html, "year").replace(/<[^>]+>/g, "")}${ringOf(html, "day").replace(/<[^>]+>/g, "")}`).not.toMatch(/\d/);
+  });
+
+  it("a dark night ring sits behind the rings (so the light reads on any ground) and leaves the dial itself alone", () => {
+    const html = v3();
+    const night = /<path class="bio-clock__plasma-night"[^>]*>/.exec(html)![0];
+    expect(night).toContain('fill-rule="evenodd"');
+    expect(night).toMatch(/A128 128 .* A100 100 /); // from the pad's edge in to the dial rim: a hole where the clay is
+    expect(html.indexOf("bio-clock__plasma-night")).toBeLessThan(html.indexOf('data-ring="year"'));
+    expect(html).toMatch(/<radialGradient id="bc-night-[^"]*">/);
+    expect(render(BIRTHDAY, { view: 2, size: 300 })).not.toContain("plasma-night");
+  });
+
+  it("the clay disc stays the dial's size in view 3 (the rings are outside it); no filters, canvas or WebGL", () => {
+    expect(css).toMatch(/\.bio-clock__layer[^{]*\{[^}]*inset: calc\(\(1 - var\(--bc-k\)\) \* 50%\)/s);
+    expect(css).toMatch(/--bc-grow: 1\.28/);
+    const ringCss = css.slice(css.indexOf(".bio-clock__plasma"));
+    expect(ringCss).not.toMatch(/filter|blur|backdrop/);
+    const code = read("BiologicClock.tsx").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(code).not.toMatch(/<filter|feGaussianBlur|drop-shadow|getContext|<canvas|WebGL/);
+  });
+
+  it("the Moon and Week rings, the symbols and the centre are byte for byte what view 2 draws", () => {
+    const v2 = render(BIRTHDAY, { view: 2, size: 300 });
+    const v3html = v3();
+    const strip = (h: string) => h.replace(/<title>.*?<\/title>/g, "");
+    for (const re of [/data-ring="moon".*?(?=data-ring="week")/s, /data-ring="week".*?(?=data-ring="symbols")/s, /data-ring="symbols".*?(?=data-ring="centre")/s]) {
+      expect(strip(re.exec(v3html)![0])).toBe(strip(re.exec(v2)![0]));
+    }
   });
 });
 
