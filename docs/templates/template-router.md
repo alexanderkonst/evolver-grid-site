@@ -31,6 +31,7 @@
 | See anything at depth and say it in one sentence; any product / module / prompt | [holonic-prism.md](./holonic-prism.md) | The whole thing in one sentence | 115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate) |
 | Game module, place, room, any screen; landing / intro copy; final / reveal headline | [module-form.md](./module-form.md) (§12 Landing and Final copy law) | A module a player gets in one screen | 81 The Specificity Loop |
 | Offer for a module / product / template | [shift-offer.md](./shift-offer.md) | An offer that names the shift and its price | 173 Sell the Shift, Not the Content |
+| One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor | [infographic.md](./infographic.md) v2.0 (modules M1–M7; code in `docs/assets/infographics/kit/`) | One insight, one card, in the Book | Craft (nearest 115) |
 | Whole business map of shifts × paths | [product-map.md](./product-map.md) | Your whole business on one map | 174 The Product Map: Shifts × Paths |
 | Proposal to an existing ecosystem | [ecosystem-offer.md](./ecosystem-offer.md) | A proposal that fits their mission | 122 Two Wholes, One Shared Core (candidate) |
 | Founder's business on half a page | [unique-business-canvas.md](./unique-business-canvas.md) | Your business on half a page | 158 It Descends into the Body |

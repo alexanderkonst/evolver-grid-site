@@ -30,7 +30,7 @@ from collections import namedtuple
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kit import asis, book_sync, ideas, lint, render, sheet, skins, spec as specmod  # noqa: E402
+from kit import asis, book_sync, ideas, lint, modules, render, sheet, skins, spec as specmod  # noqa: E402
 
 REPO = os.path.normpath(os.path.join(skins.INFOGRAPHICS, "..", "..", ".."))
 Paths = namedtuple("Paths", "book public ts md")  # book = dir holding book.yaml, cards and sheet.png
@@ -150,6 +150,22 @@ def idea_problems(chapters, paths):
 
 def cards_of(chapters):
     return [c for ch in chapters for c in ch["cards"] if not c["placeholder"]]
+
+
+def module_problems(chapters, paths=DEFAULT):
+    """The constructor's rules (kit/modules.py, issue #580 W0) over the Book: every listed card and every language variant
+    against the module rules, BOOK.md's prism lines, and (for the real Book) the registry itself."""
+    reg = modules.load_registry()
+    bad = []
+    for c in cards_of(chapters):
+        bad += [f"{c['id']}: {m} {r}: {d}" for m, r, d in modules.card_problems(c["spec"], reg)]
+    for s in modules.variants(paths.book):
+        bad += [f"{s.get('id')}: {m} {r}: {d}" for m, r, d in modules.card_problems(s, reg, base=modules.base_of(s))]
+    if os.path.exists(paths.md):
+        bad += [f"{cid}: M5 prism: {d}" for cid, d in modules.prism_problems(modules.parse_prisms(_read(paths.md)), reg)]
+    if paths == DEFAULT:  # the registry is the repo's, not a temp Book's
+        bad += [f"M7 registry: {p}" for p in modules.registry_problems(reg)]
+    return bad
 
 
 # ------------------------------------------------------------------ generated text
@@ -381,6 +397,11 @@ def build(paths=DEFAULT, force=False, say=print):
         for e in problems:
             say(f"ERROR ideas: {e}")
         return 1
+    problems = module_problems(chapters, paths)
+    if problems:
+        for e in problems:
+            say(f"ERROR modules: {e}")
+        return 1
     cards = cards_of(chapters)
     lock = read_lock(paths)
     renderer = fingerprint_renderer()
@@ -460,6 +481,7 @@ def check(paths=DEFAULT, skip_lint=False, say=print):
     if errors:
         return _report(bad, say)
     bad += [f"ideas: {e}" for e in idea_problems(chapters, paths)]
+    bad += [f"modules: {e}" for e in module_problems(chapters, paths)]
     cards = cards_of(chapters)
     lock = read_lock(paths)
     if lock.get("renderer") != fingerprint_renderer():
