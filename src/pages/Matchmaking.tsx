@@ -1196,7 +1196,7 @@ const Matchmaking = () => {
                   className="mb-1"
                 >
                   <Users className="w-3.5 h-3.5 inline-block mr-1.5 align-[-2px]" />
-                  Village Directory
+                  {t('matchmaking.directoryEyebrow')}
                 </div>
                 <h2
                   style={{
@@ -1206,7 +1206,7 @@ const Matchmaking = () => {
                     textShadow: legibleHeadlineHalo,
                   }}
                 >
-                  Founders in the Village
+                  {t('matchmaking.directoryTitle')}
                 </h2>
                 <p
                   className="italic"
@@ -1215,7 +1215,7 @@ const Matchmaking = () => {
                     fontSize: "15px",
                   }}
                 >
-                  Real members with saved top talents and public profiles
+                  {t('matchmaking.directorySub')}
                 </p>
               </div>
 
@@ -1310,7 +1310,7 @@ const Matchmaking = () => {
                       color: "var(--skin-text-muted, rgba(11,42,90,0.65))",
                     }}
                   >
-                    No public founder profiles found at this time.
+                    {t('matchmaking.directoryEmpty')}
                   </p>
                 </div>
               )}

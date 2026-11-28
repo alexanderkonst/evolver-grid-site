@@ -375,6 +375,10 @@ const Village = () => {
   const shown: PlaceStateName[] = states.map((s) => (!ready ? "open" : s));
   // §25.14 earned light: a quarter's solid is lit once its first place is open. Nothing is lit until the save loads.
   const quarterLit = litQuarters(VILLAGE_PLACES, ready ? shown : []);
+  // Same gate as the shell (#458): the glyph is carried only after the intro and once the player has the instrument.
+  const instrumentCarried =
+    !introOn &&
+    instrumentGate({ ever: readAiOsVisited(), topTalent: !!sheet.topTalent, mission: !!sheet.missionTitle, assets: sheet.assets.count > 0 });
   const changes = useVillageChanges(sheet.userId, VILLAGE_PLACES, save, ready);
   const changesLine = whatChangedLine(changes.fresh, t);
   const isNew = (p: VillagePlace) => changes.fresh.includes(p);
@@ -382,7 +386,7 @@ const Village = () => {
   // says so, in step with the next-move card, instead of «Not open yet».
   const gatedText = (p: VillagePlace) =>
     ready && gatedByUnsavedTalent(p, save)
-      ? tr(t, "village.state.gated", "Opens when your top talent is saved")
+      ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
       : undefined;
   // The first sale (J12, WP-11) lights the player's house on the map; its own state is unchanged.
   const isLit = (p: VillagePlace) => p.key === HOUSE_PLACE && ready && houseLit(save);
@@ -530,7 +534,10 @@ const Village = () => {
   const lastSoul = placeSoul(lastObjects);
 
   return (
-    <div className={`vl-root${leaving ? " is-leaving" : ""}`} data-view={place ? "place" : "map"} data-progress={ready ? "ready" : "loading"} style={skyVars(sky)}>
+    <div className={`vl-root${leaving ? " is-leaving" : ""}`} data-view={place ? "place" : "map"} data-progress={ready ? "ready" : "loading"} data-instrument={instrumentCarried ? "on" : "off"} style={skyVars(sky)}>
+      {/* #562 item 8: on a phone the top controls are fixed over a scrolling page; this solid band sits
+          under them (and over the text) so nothing slides beneath the header. Hidden from 768px. */}
+      <div className="vl-topband" aria-hidden="true" data-testid="village-topband" />
       <div className="vl-grain" aria-hidden="true" />
       {/* Lunar only: the player's soul colors and the sky, from the same save as placeState (§14.11). */}
       <LunarWorldSync sheet={sheet} save={save} />
@@ -598,7 +605,7 @@ const Village = () => {
                             className="vl-pin__link vl-pin__link--instrument"
                             data-testid="pin-instrument"
                             aria-haspopup="dialog"
-                            aria-label={`${placeName(p, t)}: ${t("instrument.open", { defaultValue: "Open your instrument" })}`}
+                            aria-label={placeName(p, t)}
                             onClick={openAirInstrument}
                             onMouseEnter={() => select(i)}
                             onFocus={() => select(i)}
@@ -747,7 +754,7 @@ const Village = () => {
           >
             <Link className="vl-mono vl-back" to="/village">{tr(t, "village.backVillage", "← Village")}</Link>
             {/* §25.3: the scene and the second pane stand together; keyed by place, so every entry opens it afresh. */}
-            <PlaceRoomsPane key={lastPlace.key} place={lastPlace} save={save} signedIn={signedIn === true} mobile={mobile} move={move} />
+            <PlaceRoomsPane key={lastPlace.key} place={lastPlace} save={save} signedIn={signedIn === true} mobile={mobile} move={move} ready={ready} />
             <PlaceState
               state={lastState}
               className="vl-place__state"
@@ -843,10 +850,7 @@ const Village = () => {
       {introOn ? <IntroSequence anchorSelector='[data-intro-anchor="start"]' onDone={endIntro} /> : null}
       {/* The navigation instrument, carried onto the map (the map has no shell). Same gate as in the shell. */}
       <YourAiInstrument
-        enabled={
-          !introOn &&
-          instrumentGate({ ever: readAiOsVisited(), topTalent: !!sheet.topTalent, mission: !!sheet.missionTitle, assets: sheet.assets.count > 0 })
-        }
+        enabled={instrumentCarried}
         ownerId={sheet.userId}
         lit={quarterLit}
         avoid=".vl-move__card"

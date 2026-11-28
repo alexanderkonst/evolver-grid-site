@@ -57,7 +57,7 @@ import SiteLogo from "@/components/SiteLogo";
 import MoonMedallion from "@/components/game/MoonMedallion";
 import YourAiInstrument from "@/components/game/YourAiInstrument";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
-import { placeTagline } from "@/lib/villageCopy";
+import { placeName as villagePlaceName, placeTagline } from "@/lib/villageCopy";
 import { displayName } from "@/lib/displayName";
 // hls.js is dynamically imported inside MuxVideoBackground to avoid module-level crashes
 import { useToast } from "@/hooks/use-toast";
@@ -1804,7 +1804,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                 >
                     <SectionsPanel
                         activeSpaceId={activeSpaceId}
-                        placeName={activePlaceData?.name}
+                        placeName={activePlaceData ? villagePlaceName(activePlaceData, t) : undefined}
                         placeElement={activePlaceData?.element}
                         placeQuarterLit={activeQuarterLit}
                         placeLine={activePlaceLine}
@@ -2079,7 +2079,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                     >
                         <SectionsPanel
                             activeSpaceId={activeSpaceId}
-                            placeName={activePlaceData?.name}
+                            placeName={activePlaceData ? villagePlaceName(activePlaceData, t) : undefined}
                         placeElement={activePlaceData?.element}
                         placeQuarterLit={activeQuarterLit}
                             placeLine={activePlaceLine}

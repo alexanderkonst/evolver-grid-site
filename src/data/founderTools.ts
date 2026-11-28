@@ -31,7 +31,7 @@ export type FounderToolStage = (typeof FOUNDER_TOOL_STAGES)[number];
  * open at the same moments (src/data/villagePlaces.ts).
  */
 export const FOUNDER_TOOL_OPENS_WHEN: Record<FounderToolStage, string> = {
-  "find-top-talent": "Opens when your top talent is saved.",
+  "find-top-talent": "Opens when your top talent is saved to your account.",
   "discover-mission": "Opens when your mission is saved.",
   triad: "Opens when your top talent, mission and assets are saved.",
   "offer-saved": "Opens when your offer is saved.",

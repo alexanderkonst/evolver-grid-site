@@ -144,7 +144,7 @@ export const JOURNEY_SEQUENCE: JourneyItem[] = [
         result: "you'll know what is yours to do in the world.",
         doneWhen: "one sentence of your mission is saved at Home.",
         requires: ["find-top-talent"],
-        lockedHint: "Opens when your top talent is saved. Inside: what is yours to do in the world.",
+        lockedHint: "Opens when your top talent is saved to your account. Inside: what is yours to do in the world.",
         // No predicate: a committed mission (mission_participants) is the artifact
         // that satisfies it, and `useCharacterSheet` reads that row.
     },

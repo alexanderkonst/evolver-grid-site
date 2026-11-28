@@ -415,6 +415,7 @@ export const STATIC_LABEL_KEYS: Record<string, { label: string; lockedHint?: str
     "ai-os-benchmark": { label: "rail.aiOs.benchmark.label" },
     "ai-os-pricing": { label: "rail.aiOs.pricing.label" },
     // ME space
+    "public-profile": { label: "rail.publicProfile.label" },
     "me-profile": { label: "rail.me.profile.label" },
     "top-talent": { label: "rail.me.topTalent.label" },
     "tt-start-here": { label: "rail.me.ttStartHere.label" },
@@ -1353,7 +1354,7 @@ const SectionsPanel = ({
                 section rows can render the same dark-glass + gold-hairline
                 tooltip as the locked space chips on pane 1. */}
             <TooltipProvider delayDuration={150} skipDelayDuration={0}>
-            <nav className="py-2 pt-1" aria-label={`${spaceData.title} path`}>
+            <nav className="py-2 pt-1" aria-label={t("rail.pathAria", { title: placeName ?? spaceData.title, defaultValue: "{{title}} path" })}>
                 {/* Day 52 (Sasha 2026-04-26): Fog-of-war effect.
                     Locked items in pane 2 are dimmed progressively: the
                     first locked item is clearly readable (still soft), and
