@@ -151,3 +151,7 @@ Q-coverage: Q6, Q7 and Q12: not addressed. Q8: service. Q9: notes, stages, the r
 - **Purpose comes in stages**, through fascination and service; most people forget their mission under the pressure of life. This is Gilbert's explanation for why the glow fades.
 - **Immediate anchoring** (write it up at once) is his only concrete integration tool; he has no device for the devaluation dip.
 - **Gaps in the course material**: call and consent, ordeal, death and rebirth, return ceremony. Look for them in his dedicated recordings (Rosicrucian Science of Initiation; Essential Teachings 1; True Rosicrucian Course 4).
+
+
+## Addendum 2026-11-28: the recording Sasha meant
+YouTube _BAafIBNI-g «How a Spiritual Initiation Works» (2007 talk). Summary and implications: synthesis.md §9. Grade C (single teacher's claims; energy-body statements not testable); the know→see→do order and the consent warnings are usable as design principles.

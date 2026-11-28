@@ -64,5 +64,23 @@ A first-timer goes through the seven movements and, 30 days later: can still evo
 ## 7. Next step (Sasha's order)
 The template «облачение цифровых продуктов в ритуал светской инициации», then a lens: which of the seven movements the game already performs, product by product. No screens before that.
 
+## 9. The starting signal: Gilbert, «How a Spiritual Initiation Works» (talk from 2007, via YouTube _BAafIBNI-g; added 2026-11-28 on Sasha's link)
+The opening and closing lines are the channel's narrator, not Gilbert. Gilbert's own points (timestamps from the transcript):
+- **Three meanings** (0:45–2:44): (a) becoming conscious of how the spiritual world creates the physical; (b) a guru's transmission that links you to a lineage; (c) the Rosicrucian triad: the **knower**, the **seer**, the **doer** («magician»), each incomplete alone.
+- **Two layers in one room** (3:10–3:49): «everyone present will today get that initiation, and only two people present will receive the initiation». Everyone works with the energy; two get the deep connection.
+- **Consent and circumspection** (3:55–5:18): a lineage initiation creates «a semi-permanent link» and «will change your karma and your destiny»; multiple ones make «a pig's breakfast» of the field. Learning from many is fine; being linked to many is another game.
+- **Classical form** (5:34–6:17, 16:15–16:27): lifelong membership, about ten years before connections; a set ritual: **purification, preparation, the ritual with the group, brought into the lineage**.
+- **His order: know → see → do** (10:38–13:03). Explain first, because «without that, there is no responsibility, there is no possibility of discernment». Today most people are independent seekers who «become our own guru», «a blessing and a curse».
+- **Every practice structures you** (14:05–15:45): close each practice with the silent question «how has this practice structured my body of energy?» Structures crystallize like muscle memory; choose the ones that move you «toward my destination».
+- **Exit** (16:57–17:30): a harmful initiation is revoked, usually in a ritual, and its cords cut.
+
+**What this changes in the ritual** (*Judgment*, Evolver):
+1. **Our products are initiations in his first and third sense, never the second.** Knowing and recognizing oneself, no link to a lineage, no guru. This is the honest form of «светская снаружи, мистическая внутри».
+2. **Know → see → do maps onto the uniqueness path:** understand the frame → recognize the gift (the felt moment, Apple Seed v2) → act from it (Excalibur, the doer). Movement 1 of the ritual (the Call) must carry the frame of reference, not only the invitation.
+3. **Two layers in one room = I11 confirmed by the source himself:** everyone gets the experience; the deep turn happens to those who are ready, and the product must not pretend otherwise.
+4. **Consent gets sharper (I1, I12):** say up front what the person is agreeing to and what will change in them; «no» is a complete answer; exit is clean.
+5. **Add his closing question to movement 7 (Proving):** after each turn, «how has this structured me?», so the person chooses what crystallizes.
+6. **Tension to resolve:** our reveal prompt says «TRANSMIT, DON'T REPORT». In Gilbert's terms «transmission» is the lineage-binding kind. The mirror should reveal what is the person's own, not attach them to us. Wording question for Sasha.
+
 ## 8. Evidence and gaps
 A: Outward Bound meta-analysis, ritual effects on grief and value (Norton & Gino; Vohs). B: psychedelic peak-quality and integration predictors, synchrony, fusion, hazing field data, Masonic texts, court records. Mostly C: myths, mystery schools, modern rite programs, Gilbert. Retracted: Brooks et al. 2016 (rituals and performance). Gap: almost no source measures how initiates hold the change after the glow; our own data would be first.
