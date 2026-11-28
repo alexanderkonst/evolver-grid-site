@@ -5,7 +5,7 @@
 - Essence: find the work a word does that survived every change of its form, and choose the forms that still carry that work (living code).
 - Invariant of adaptation: **form changes in order to keep the function** ([evolutionary-holonic-linguistics.md](../core/evolutionary-holonic-linguistics.md) §4).
 - Shift carried: before: a name or term is chosen by how it sounds in one language · after: it is chosen by the function its whole chain still carries, in RU, EN and ES · check: Sasha's three-second test on the card (resonates or not), threshold 4 of 5.
-- Naming rule (Sasha, 2026-11-28 15:37 MST): the system's own word is **ETALON**, untranslated, on the site and in the corpus.
+- Naming rule (Sasha, 2026-11-28 15:37 MST): the system's own word is **ETALON**, untranslated, on the site and in the corpus. Gloss (Sasha, 2026-11-28 15:43 MST): ETALON = RU **мерило** · EN **reference** · ES **referente**.
 - Applies to: every template, wizard, product, module and canon term (Meta-Template v3.2, cycle step 2a).
 
 ## 0. Wizard
