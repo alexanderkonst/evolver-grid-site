@@ -1,6 +1,8 @@
-# Digital initiation: the primitive in the language of screens
+# Initiation Design Wizard for digital products
 
-`Version: v0 · last changed: 2026-11-28 · change log: v0 2026-11-28 (Sasha 10:55 CST: «Примитив должен остаться, только мы его затачиваем на язык иконографики, юзабилити, ux ui, экранов, кнопок, пользовательского пути… визард для цифрового продукта (в нашей парадигме холонического апстора)»). Draft, not yet roasted.`
+*Name: Sasha 2026-11-28 11:25 CST («Визард дизайна Инициации для цифровых продуктов»). Was «Digital initiation». File name kept.*
+
+`Version: v0 · last changed: 2026-11-28 · change log: v0.1 2026-11-28 11:30 renamed «Initiation Design Wizard», §7 wizard ↔ interface; v0 2026-11-28 (Sasha 10:55 CST: «Примитив должен остаться, только мы его затачиваем на язык иконографики, юзабилити, ux ui, экранов, кнопок, пользовательского пути… визард для цифрового продукта (в нашей парадигме холонического апстора)»). Draft, not yet roasted.`
 Template: meta-template v3.1 · Parent: [initiation.md](./initiation.md) (the primitive stays as is). Siblings it hands to: [module-form.md](./module-form.md) (one screen), [subtraction-loop.md](./subtraction-loop.md) (cut until it gets out of the way), [spec-handoff.md](./spec-handoff.md) (build), [calibration.md](./calibration.md) (check), [course-as-app.md](./course-as-app.md) (the Holonic App Store). Evidence: [exemplars/digital.md](../02-strategy/research/initiation/exemplars/digital.md).
 
 **Shift carried:** using the product changes who the user is, and the product shows it. **Check:** the user can say what they became, the product shows that new status, and they come back to it without being pushed.
@@ -64,6 +66,14 @@ One observable signal per component, logged by the product where it can (event n
 
 ## 6. Worked example (sketch, from the dossier)
 Breath of the Wild: threshold = waking in the Shrine of Resurrection; gap = the Great Plateau, a miniature of the whole game; cost = the four shrines; revelation = the King's story and the scale of the world; mark = the paraglider, a real capability; return = jumping off the plateau into the open world; ladder = the Master Sword, which needs 13 permanent hearts (temporary ones don't count).
+
+## 7. The wizard and the interface: one line seen from two sides (Sasha's question 2026-11-28 11:25 CST; answer: Evolver, draft)
+- **Same line, two sides.** The user journey (every touch from the first sight of the tile to the last return) is the initiation seen from the product. The initiation is the journey seen from the person: what changes in who they are. The wizard designs the second; the interface carries it.
+- **Score and performance.** The wizard writes the score: which of the seven components happens where, at what dose. The interface performs it with screens, buttons, icons, copy, motion and timing. A good score badly performed fails; a beautiful interface with no score is decoration.
+- **Every touch carries a component, or it is noise.** Label each touchpoint of the journey map with the component it carries. A touch that carries none is a candidate for subtraction ([subtraction-loop.md](./subtraction-loop.md)); a component no touch carries is the gap to design.
+- **The interface ends at the return, not at the last screen.** Notifications, the changed home, the next-day re-meeting and the next degree are part of the interface. Most products stop at the reveal; that is where initiations break.
+- **The interface is the secular surface; the initiation is the depth.** The user needs to see no ritual. A clear button is a threshold; a focused screen is the gap; a field for their own words is the offering. Usability and initiation are not in tension: each usability law serves one component (one primary action = threshold; reduce load = gap; clear feedback = recognition).
+- **Output of the wizard = the annotated journey map:** each touchpoint × the component it carries × its signal. That map is what spec-handoff builds and calibration checks.
 
 ## Genealogy
 Parent: initiation.md v1. Digital dossier: Malory (sword drawn five times before witnesses), Journey (Chen), Breath of the Wild, Vohs et al. 2013, the five-week iPhone study (pleasure early, meaning and daily ritual for lasting use), online rituals that keep their form, dark-pattern studies. Our corpus: Holonic App Store (PST 188), course-as-app (icon before → after), GoBY §23.2 artifacts, §25 navigation, Apple Seed v2 (the felt etalon).
