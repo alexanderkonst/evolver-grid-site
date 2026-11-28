@@ -1,5 +1,5 @@
-// Pre-renders the Biologic clock's carved word ring (one transparent PNG per finish) and the centre emblem (2x and 3x) with headless
-// Chromium; `to-webp.py` turns the PNGs into the WebP files in public/assets/equilibrium/clay/.
+// STAND-IN: pre-renders the Biologic clock's word ring (one transparent PNG per finish) in Philosopher with headless Chromium; `to-webp.py` turns
+// the PNGs into WebP. To be replaced by the hand-carved v5 lettering (src/carve7.py, which needs carve4.py). The emblem is built by `emblem.py`.
 // Usage: node scripts/bioclock-assets/render.mjs <font-dir> <out-dir>   (font-dir holds Philosopher-Bold.ttf)
 // Build-time only: the runtime has no SVG filters, no canvas, no font for the word ring.
 import { chromium } from "playwright";
@@ -45,21 +45,6 @@ const wordSvg = ({ floor, edge, wall }) => `
   </g>
 </svg>`;
 
-// The centre emblem: a muted gold sun-compass (eight rays, a ring, a small shadow). A drawn stand-in until the original is supplied.
-const emblemSvg = (px) => `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${px}" height="${px}">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c97c"/><stop offset="0.55" stop-color="#b8993f"/><stop offset="1" stop-color="#7d6428"/></linearGradient>
-    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#000" flood-opacity="0.55"/></filter>
-  </defs>
-  <g filter="url(#s)" fill="url(#g)" stroke="url(#g)" stroke-linejoin="round">
-    ${[0, 90, 180, 270].map((a) => `<path d="M50 4 L55 38 L45 38 Z" transform="rotate(${a} 50 50)"/>`).join("")}
-    ${[45, 135, 225, 315].map((a) => `<path d="M50 17 L53.6 38 L46.4 38 Z" transform="rotate(${a} 50 50)"/>`).join("")}
-    <circle cx="50" cy="50" r="15.5" fill="none" stroke-width="3.4"/>
-    <circle cx="50" cy="50" r="6" fill="none" stroke-width="1.6"/>
-  </g>
-</svg>`;
-
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const shoot = async (svg, file, px, extraCss = "") => {
   const page = await browser.newPage({ viewport: { width: px, height: px }, deviceScaleFactor: 1 });
@@ -73,7 +58,5 @@ const shoot = async (svg, file, px, extraCss = "") => {
   await page.close();
 };
 for (const [name, look] of Object.entries(FINISHES)) await shoot(wordSvg(look), `wordmark-${name}`, 1000);
-await shoot(emblemSvg(256), "emblem-2x", 256);
-await shoot(emblemSvg(384), "emblem-3x", 384);
 await browser.close();
 console.log("rendered to", outDir);
