@@ -32,6 +32,7 @@
 | Game module, place, room, any screen; landing / intro copy; final / reveal headline | [module-form.md](./module-form.md) (§12 Landing and Final copy law) | A module a player gets in one screen | 81 The Specificity Loop |
 | Offer for a module / product / template | [shift-offer.md](./shift-offer.md) | An offer that names the shift and its price | 173 Sell the Shift, Not the Content |
 | One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor | [infographic.md](./infographic.md) v2.0 (modules M1–M7; code in `docs/assets/infographics/kit/`) | One insight, one card, in the Book | Craft (nearest 115) |
+| A change to the Book that reaches several cards, languages or surfaces: a wording, a term, a claim, a card moved to another section (plan, apply, versions, history in `book/changes/`) | [book-change.md](./book-change.md) v1.0 (engine `docs/assets/infographics/kit/book_change.py`) | One change, the whole Book recomputed, in a version | Craft (nearest 115) |
 | Whole business map of shifts × paths | [product-map.md](./product-map.md) | Your whole business on one map | 174 The Product Map: Shifts × Paths |
 | Proposal to an existing ecosystem | [ecosystem-offer.md](./ecosystem-offer.md) | A proposal that fits their mission | 122 Two Wholes, One Shared Core (candidate) |
 | Founder's business on half a page | [unique-business-canvas.md](./unique-business-canvas.md) | Your business on half a page | 158 It Descends into the Body |

@@ -1,4 +1,4 @@
-# Template · Infographic card · v2.1 (2026-11-28)
+# Template · Infographic card · v2.2 (2026-11-28)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -10,7 +10,7 @@ Source of v2.0: Sasha, 2026-11-28 11:12 CST, first signal, verbatim: «Мы мо
 - **Shift carried:** Craft: the form that lets one insight reach a reader as one picture. Inside it lives the first principle of the Book, Title = the shift (below). **check:** a reader of the title alone says the insight back; a card's lint line reads PASS.
 - **What emerges:** a Book whose cards look like one hand made them, and whose rules can change in one place and reach every card.
 - **As a part of the whole:** the module layer of the Book; cards are its instances, the kit is its code, [BOOK.md](../assets/infographics/BOOK.md) is its contents.
-- **Siblings:** [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md) (the series and teaser), [holonic-prism.md](./holonic-prism.md) (the prism behind M5), [spec-handoff.md](./spec-handoff.md) (the issue that asks for a card)
+- **Siblings:** [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md) (the series and teaser), [holonic-prism.md](./holonic-prism.md) (the prism behind M5), [spec-handoff.md](./spec-handoff.md) (the issue that asks for a card), [book-change.md](./book-change.md) (a change to existing cards, claims, terms or places: plan, apply, versions, history; a change to a *module* stays here)
 - **Status · last reviewed:** v2.0 · 2026-11-28
 
 ## 0 · Wizard (make a card)
@@ -95,7 +95,7 @@ The checks and the Definition of Done of a card. Every rule of the kit belongs t
 2. Bump its version in [kit/modules.yaml](../assets/infographics/kit/modules.yaml) and add a `log` line (newest last). Major when existing cards re-render, minor when nothing existing moves.
 3. `python3 kit/modules.py --affected M#` lists the cards that use it; put the list in the PR.
 4. `python3 kit/modules.py --lock` records the new code hash (it refuses while the code changed under the old version); `python3 kit/modules.py --write` refreshes the table above.
-5. `python3 kit/book_build.py`, then `--check`. Today the render fingerprint is global (a change to the kit's vocabulary, skins or engine-v4 marks every card stale), so the build re-renders all of them; the change engine of issue #580 (W2) will re-render only the listed ones. A change that moves no existing card must leave every PNG byte-identical: say so with the build's `same …` lines.
+5. `python3 kit/book_build.py`, then `--check`. Today the render fingerprint is global (a change to the kit's vocabulary, skins or engine-v4 marks every card stale), so the build re-renders all of them. The change engine ([book-change.md](./book-change.md), `kit/book_change.py`) does not take module changes: it re-renders only the cards whose own spec changed. A change that moves no existing card must leave every PNG byte-identical: say so with the build's `same …` lines.
 6. Write «Template change: infographic v2.0 → v2.x: M# …» and bump this page's version if the rules changed.
 
 ## Style etalon v1.0
@@ -174,6 +174,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.2 (2026-11-28): link to [book-change.md](./book-change.md) v1.0 (the change engine, issue #580 W2) in the meta-description and in "Changing a module" step 5. No rule, module or card changed.
 - v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 EN/ES/RU, B02, B03 frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
 - v2.0 (2026-11-28): one constructor from seven modules (M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD), each with its own version, its code and its lint rules, in [kit/modules.yaml](../assets/infographics/kit/modules.yaml); the module table is generated from it; Wizard (W1–W6) and meta-description added (Meta-Template v3.1 §9); "Changing a module" runbook; the rules, the taxonomy and the contents → content format of v1.1 kept word for word. Source: Sasha, 2026-11-28 11:12 CST; issue #580, L0 (W0). No card changed.
 - v1.1 (2026-11-27): first principle added under Rule, "Title = the shift" (title is the whole insight as a claim with a verb, largest type; topic to the eyebrow; one insight per card; caption never repeats the title; self-check; icons carry a `shift:` phrase), plus rule 8 (format is fixed: the kit's standard card, no deviation) and rule 9 (figures are full-colour photoreal images kept in `photos/`, not geometric shapes). Source: Sasha, 2026-11-27 16:25 and 16:37 MST; issues #568, #569; worked example ADP Body B01–B03.
@@ -181,6 +182,7 @@ Holonic: BOOK.md has its own version; a card's version lives in its Status line;
 
 
 ---
-Template: infographic v2.1 · Version: docs v2.1 · Shift check: the title names the shift
-Template change: infographic v2.0 → v2.1: style etalon v1.0 + etalon check in W5 (Sasha, 2026-11-28 14:05 MST)
+Template: infographic v2.2 · Version: docs v2.2 · Shift check: the title names the shift
+Template change: infographic v2.1 → v2.2: link to book-change v1.0 (change engine, issue #580 W2); "Changing a module" step 5 says the engine re-renders by card spec, not by module
+Earlier: infographic v2.0 → v2.1: style etalon v1.0 + etalon check in W5 (Sasha, 2026-11-28 14:05 MST)
 Earlier: infographic v1.1 → v2.0: modular constructor (M1–M7 with versions, code and lint rules in kit/modules.yaml), Wizard W1–W6, "Changing a module" runbook, router and README rows (issue #580, L0)
