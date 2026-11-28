@@ -338,3 +338,16 @@ Mockup: [v27](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v27.j
 4. Colours: moon lines pearl rgb(239,233,220); day lines in the day's planet tint (Thursday rgb(201,182,255); other days: the existing planet colour lifted to ≥4.5:1 on the dial).
 5. Energy words (English; engine lead words, also Equilibrium): moon New Moon clearing · Growing Crescent resourcing · Growing Half clarifying · Almost Full prepping · Full Moon harvesting · Past Full celebrating · Fading Half intending · Fading Crescent planning. Week Monday envisioning · Tuesday action · Wednesday clarity & comms · Thursday expansion · Friday fun & beauty · Saturday structure · Sunday renewal. Change only the lead word of each energy string in `src/lib/equilibrium-cycles/index.ts` and the `en` locale values; keep keys and stored values; ru/es values unchanged until Sasha sets them.
 6. All screens: phone 390 px (dial 200 px), tablet 768/1024, desktop 1280+, iPad stage.
+
+## Year and Day v9: plasma rings (approved by Sasha 2026-11-28 15:46 MST, «Делай»)
+
+Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v28-yearday.jpg` (sketch; the change below to lived parts wins over the sketch).
+
+- The dial stays exactly as it is live now (Moon and Week rings, clay, words, emblem). Moon and Week are not changed (Sasha 15:33).
+- Year and Day become two thin glowing rings outside the dial rim, like plasma light around the dial. Day is the inner one, Year the outer one. Both start at 12 o'clock and run clockwise.
+- **Lived and ahead have the same thickness.** Ahead glows (soft outer glow, CSS `box-shadow`/SVG blur pre-rendered or `filter: drop-shadow` on a static element, no WebGL/canvas/runtime filters on every frame). Lived is the same width, dim (about 25–30% opacity, no glow).
+- **Both rings are cut into 4 sections** with small gaps: Year = 4 seasons from the birthday (Seeding, Sprouting, Fruiting, Harvest, colours from `SEASON_COLOURS`); Day = 4 parts of day (night, morning, day, evening; gold → amber). The section gap is the same as the dial ring gaps.
+- A small bright dot marks now on each ring.
+- One short label per ring near the now dot, Philosopher: «year» (regular) + current season (bold); «day» (regular) + current part of day (bold). Same contrast rule (≥4.5:1, ≥12 px). The labels may be hidden on the 200 px village dial if they collide; keep them on the profile and on `/equilibrium`.
+- Shown in the same view as today (view 3 «+ Year and day» on the village and profile; always on `/equilibrium`).
+- No clock time, no digits.
