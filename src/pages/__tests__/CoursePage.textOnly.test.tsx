@@ -65,7 +65,7 @@ const open = (code: string) =>
         </MemoryRouter>,
     );
 
-it("renders points, practice card and every infographic in place of the iframe", () => {
+it("renders points, practice card and a card per infographic in place of the iframe", () => {
     const { container } = open("T1");
     expect(container.querySelector("iframe")).toBeNull();
     expect(screen.queryByTestId("video-coming-soon")).toBeNull();
@@ -74,8 +74,9 @@ it("renders points, practice card and every infographic in place of the iframe",
     expect(screen.getByText("Second point.")).toBeTruthy();
     expect(screen.getByTestId("episode-practice").textContent).toContain("Do the small thing.");
     expect(screen.getByTestId("episode-practice").textContent).toContain("60 s");
-    const imgs = Array.from(container.querySelectorAll("img")).map((i) => i.getAttribute("src"));
-    expect(imgs).toEqual(["/img/one.png", "/img/two.png"]);
+    // Infographics are cards that open the image, never inline images.
+    expect(container.querySelectorAll("img")).toHaveLength(0);
+    expect(screen.getAllByTestId("infographic-card")).toHaveLength(2);
 });
 
 it("keeps the video player for an episode with a video", () => {
