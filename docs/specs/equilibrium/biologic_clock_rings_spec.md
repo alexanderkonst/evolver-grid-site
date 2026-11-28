@@ -351,3 +351,15 @@ Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v28-yearday
 - One short label per ring near the now dot, Philosopher: «year» (regular) + current season (bold); «day» (regular) + current part of day (bold). Same contrast rule (≥4.5:1, ≥12 px). The labels may be hidden on the 200 px village dial if they collide; keep them on the profile and on `/equilibrium`.
 - Shown in the same view as today (view 3 «+ Year and day» on the village and profile; always on `/equilibrium`).
 - No clock time, no digits.
+
+## Bezel index v1: ring with a mark (approved by Sasha 2026-11-28 15:49 MST, «да! только культово»)
+
+Replaces the side button (finish switch). Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v29-ring.jpg`.
+
+Primitive: the control is the object itself, a ring with a mark. The clock is made of rings and points, so the finish switch is too.
+- **Remove the side button** entirely. The outer contour of the dial stays a perfect circle; nothing sticks out or overlaps.
+- **The rim becomes a bezel:** fine knurl ticks carved into the outer clay rim (about 240 ticks, carved like the ring grooves, quiet).
+- **Three inlaid points at 3 o'clock** (at −9°, 0°, +9°): the three finishes (wheel, dry, moonlit). The current one is a lit warm-pearl gem; the other two are dark inlaid points.
+- **Iconic moment (the signature):** tap anywhere on the bezel, or drag along it, and the light travels along the bezel groove from the lit point to the next one (≈350 ms, ease-out), the clay finish cross-fades underneath, with one soft click: `navigator.vibrate(8)` where supported and an optional quiet stone-click sound only after a user gesture. The lit gem breathes very slowly (8 s cycle, opacity 0.85–1) so the clock feels alive. `prefers-reduced-motion`: no travel and no breathing, instant switch.
+- Hit area: the bezel band, at least 44 px thick on phone. `aria-label="Clock finish: Moonlit clay. Tap for next"` moves to the bezel; keyboard: Enter/Space cycles.
+- localStorage `bioclock-finish` unchanged.
