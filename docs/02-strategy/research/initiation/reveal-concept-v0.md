@@ -1,6 +1,6 @@
 # Top Talent Reveal as an initiation: concept v0 (2026-11-28)
 
-Template: digital-initiation v0.3 (Initiation Design Wizard) · Version: v0.1 · Shift check: unknown (concept, not built)
+Template: digital-initiation v0.3 (Initiation Design Wizard) · Version: v0.2 (roast 2026-11-28) · Shift check: unknown (concept, not built)
 Status: **concept for Sasha's look. Nothing goes to the site** (Sasha 2026-11-28 12:12 CST: «покажи мне прежде чем ставить на сайт»). Every change below touches a core flow and needs his yes to that exact change.
 Inputs: [reveal-map-now.md](./reveal-map-now.md) (today's reveal, 20 touches, from code) · the session etalon (W0) from Sasha's recorded sessions (private notes in the project workspace; names not kept here) · [digital-initiation.md](../../../templates/digital-initiation.md).
 
@@ -78,3 +78,18 @@ Consent line at the threshold ✓ · stop anytime ✓ · cost is truth, not mone
 
 ## W7. Signals
 `threshold_crossed` (Find my top talent) · `offering_submitted` (+ own line yes/no) · `revelation_caught` (body place, 1–10, own word) · `mark_claimed` (outro) · `first_act` (Give it to your AI) · `return_d1` (feeling: same / deeper / gone) · existing day-3 follow-up. One table for the rating.
+
+## Roast 2026-11-28 (Sasha 13:44: «начнем с прожарки… то, что уже хорошо, не рушь»)
+**Keep as is (works, do not touch):** the honest wait · the shadow in the card · the Outro with the badge in Your House and «who will you tell by Sunday» · the day-3 «How did it go?» · the instrument's first reveal · Mission as the next gate · the paste error states.
+
+**Fixes (v0.2):**
+1. **Too long for a 5-minute rite.** Live, the build-up is 45–66 minutes; online it is about 5. **Fold «prepare the ground» (touch 3) into the wait (touch 4):** the 30 seconds of darkness carry the breath and the scale with body cues. One screen less, same function.
+2. **Own words at the peak feel like homework.** Live, the person speaks their own words after the shadow and the normalizing line, in dialogue. **Move «say it in your own words» from touch 6 to touch 8** («Refine in your words»), optional. Touch 6 keeps only: where in the body (optional, «nowhere» allowed) and 1–10.
+3. **The miss path was missing.** Live, Sasha never argues with a miss and goes to the next step. Today a low score sends people to other tests. **Add 6b:** for 1–5: «Thank you for the honesty. Let's find the words that are yours» → straight to Refine, with the shadow still shown. No outside tests on the reveal screen.
+4. **The normalizing line must be real.** Use Sasha's own principle from the sessions (draft, needs his words): «What we bring to others is what's hardest for us. That's how it works.»
+5. **Body tap = hypothesis, not law.** It risks feeling like an external anchor (I8). Keep it optional and test it; drop if people skip it.
+6. **Guests' next day.** Guests have no account; the two existing follow-up emails carry the «is the feeling here?» question (needs a yes on the email copy).
+
+**Net:** 12 touches instead of 13; the four approved items (3, 5, 6, 9) stay the core, with 3 folded into the wait.
+
+Template change: digital-initiation §2 gets three patterns from this case: use an existing wait as the gap; the miss path («never argue with a miss»); own words after the normalizing line, not at the peak.
