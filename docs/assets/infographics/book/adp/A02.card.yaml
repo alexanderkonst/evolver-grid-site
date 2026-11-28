@@ -1,14 +1,14 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495.
 id: A02
 chapter: "1"
 number: 2
 of: 10
-title: "Dormant Potential"
-caption: "Growth is not building from scratch. It is a seed waiting for a clear signal. See what is possible and it wakes."
+title: "Growth is not building from scratch"
+caption: "It is a seed waiting for a clear signal. See what is possible and it wakes."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 text:
-  eyebrow: Growth
+  eyebrow: "Dormant potential"
   center: dormant potential
   signal: clear signal
   ring: what is possible

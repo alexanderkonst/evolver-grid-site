@@ -3,12 +3,14 @@ id: ideal-client-02
 chapter: "3.2"
 number: 2
 of: 9
-title: Similar, and Different
-caption: Two corners make them like you. One corner makes them want to buy.
+title: "Two corners make them like you, one corner makes them want to buy"
+caption: "Identity and myth are similar. Threshold is the difference."
 skin: v4
 # Legacy density: engine-v4 cards run 36-86 words. New cards stay at the skin default (25).
 max_words: 35
-parity: {module: ideal_client, fn: k2, index: 2}   # compare.py renders this engine-v4 call and diffs
+parity: {module: ideal_client, fn: k2, index: 2}   # compare.py renders this engine-v4 call and diffs; its committed PNG is the engine's own (old title), so the text here follows the Book (book_sync) and the PNG is the pixel fixture
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 41 words, over the 35 this card was drawn with."
 text:
   eyebrow: "Ideal client · The triangle"
   nodes:

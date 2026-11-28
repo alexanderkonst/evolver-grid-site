@@ -1,14 +1,14 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495.
 id: A07
 chapter: "1"
-number: 7
+number: 6
 of: 10
-title: "Mind"
-caption: "Disagreement is often about lenses, not facts. As we grow, our way of making sense upgrades."
+title: "Disagreement is often about lenses, not facts"
+caption: "As we grow, our way of making sense upgrades."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 text:
-  eyebrow: Growth
+  eyebrow: "Mind"
   first: one lens
   last: upgraded sense-making
   arrow: as we grow

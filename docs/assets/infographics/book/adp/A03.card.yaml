@@ -1,14 +1,14 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495.
 id: A03
 chapter: "1"
 number: 3
 of: 10
-title: "Growth Acceleration Cycle"
-caption: "Learn. Experience. Implement. Repeat. Each turn makes the next one easier and faster, so growth compounds."
+title: "Each turn makes the next one easier and faster"
+caption: "Learn. Experience. Implement. Repeat. Growth compounds."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 text:
-  eyebrow: Growth
+  eyebrow: "Growth Acceleration Cycle"
   nodes: [Learn, Experience, Implement]
   center: {title: Repeat, sub: faster each turn}
 sources:
