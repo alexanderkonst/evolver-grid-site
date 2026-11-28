@@ -15,7 +15,9 @@ from kit import asis, book_sync, lint, render, sheet, skins, spec as specmod  # 
 REPO = os.path.normpath(os.path.join(skins.INFOGRAPHICS, "..", "..", ".."))
 GLOBAL = ("docs/assets/infographics/kit/", "docs/assets/infographics/engine-v4/", "docs/assets/infographics/fyt_style.py")
 NOT_GLOBAL = ("docs/assets/infographics/kit/proof/", "docs/assets/infographics/kit/fixtures/", "docs/assets/infographics/kit/out/",
-              "docs/assets/infographics/kit/README.md")
+              "docs/assets/infographics/kit/README.md", "docs/assets/infographics/kit/modules.py",
+              "docs/assets/infographics/kit/modules.yaml", "docs/assets/infographics/kit/modules.lock.json",
+              "docs/assets/infographics/kit/test_modules.py")  # the module registry names the renderer, it does not draw
 
 
 def changed_files(base):

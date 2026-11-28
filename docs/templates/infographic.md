@@ -1,6 +1,126 @@
-# Template · Infographic card · v1.1 (2026-11-27)
+# Template · Infographic card · v2.1 (2026-11-28)
 
-How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md).
+How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
+
+Source of v2.0: Sasha, 2026-11-28 11:12 CST, first signal, verbatim: «Мы можем ОДИН шаблон инфографики собрать как модульный конструктор? 1. Стиль - цвета, элементы, лэйаут, реализация их всех кодом 2. Инструкции по созданию заголовка 3. Инструкции по гармоничному визуалу 4. Элементы которые не меняются в инфографике (сайт, лого, и так далее) 6. Тип Числовой призмы для инфографики (если релевантно) 7. И так далее…» (issue #580, L0). His list is open: a new signal becomes a new module or a change to one.
+
+## Meta-description
+- **Level / parent:** L2 · Content & Transmission · parent: [meta-template.md](./meta-template.md)
+- **Lens:** Ideal Forms (one canonical card) with Unity (form, colour, light and word say one thing)
+- **Shift carried:** Craft: the form that lets one insight reach a reader as one picture. Inside it lives the first principle of the Book, Title = the shift (below). **check:** a reader of the title alone says the insight back; a card's lint line reads PASS.
+- **What emerges:** a Book whose cards look like one hand made them, and whose rules can change in one place and reach every card.
+- **As a part of the whole:** the module layer of the Book; cards are its instances, the kit is its code, [BOOK.md](../assets/infographics/BOOK.md) is its contents.
+- **Siblings:** [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md) (the series and teaser), [holonic-prism.md](./holonic-prism.md) (the prism behind M5), [spec-handoff.md](./spec-handoff.md) (the issue that asks for a card)
+- **Status · last reviewed:** v2.0 · 2026-11-28
+
+## 0 · Wizard (make a card)
+| Step | Ask / do | Input | Output | Gate |
+|---|---|---|---|---|
+| W1 | Place it: which chapter and section of the Book does the insight belong to, and what is its place in the idea flow? | the insight in Sasha's words; BOOK.md contents and idea flow | an entry in [book.yaml](../assets/infographics/book/book.yaml) (`status: draft`), a `### <ID>` entry in BOOK.md where the card is a law | `python3 kit/book_build.py --list` shows it in place |
+| W2 | Choose the modules: skin (M1), figure (M3), prism if relevant (M5), language (M6). Default: v4, photo, no prism, en | the insight; the module table below | the spec skeleton (`skin`, `text.photo`, `lang`, the BOOK.md `Prism:` line) | `python3 kit/modules.py --affected M3 --choice photo` lists it, if it is a photo card |
+| W3 | Write the title as the shift (M2): one complete thought, the state after the shift; topic to the eyebrow; caption says how or why | the insight | `title`, `caption`, `text.eyebrow` in the spec, equal to the Book entry | the self-check of point 6 passes; lint rule `title-caption` PASS |
+| W4 | Draw it on the standard card (M1, M4 come with `K.card(spec)`); the figure per M3 | the spec | `<card>.py`, the photo in `photos/` | `python3 kit/render.py <card>.card.yaml` writes the PNG |
+| W5 | Run the checks (M7), then compare with the style etalon side by side | the card files; the [style etalon](#style-etalon-v10) | the card in the Book: PNG, reader data, BOOK.md blocks, sheet | `python3 kit/book_build.py` and then `--check`: lint PASS, cards in sync; quote the output; the etalon check below passes on every line |
+| W6 | Ask Sasha's yes before `approved` or `published`; then write the trace line and «Template change: …» | the contact sheet | the status word, the trace line | his yes is in the issue or the chat; never implied |
+
+Two questions at most, each with a default: "which section?" (default: the section whose claim the title extends) and "photo or geometry?" (default: photo, rule 9). Short form: **one insight, one card, in the Book = W1 → W2 → W3 → W4 → W5 → W6.**
+
+## The modules
+A card spec = the modules it chooses + its content. The registry is [kit/modules.yaml](../assets/infographics/kit/modules.yaml): per module its version, the code that implements it, the lint rules that check it. This table is generated from it (`python3 kit/modules.py --write`); `book_build.py --check` fails when it is stale, when a module's code changed under an unchanged version, when a lint rule belongs to no module, or when a module has no section below.
+
+<!-- modules:begin (generated by kit/modules.py --write from kit/modules.yaml; edit the registry, not this block) -->
+| Module | Version | Implemented by | Lint rules |
+|---|---|---|---|
+| **M1** Style | 1.0 | `kit/skins.py`, `kit/vocab.py`, `engine-v4/moon.py::S,W,H,MOON,BRIGHT,DEEP,GLOW,BG_TOP,BG_BOT,font,Card._background`, `engine-v4/primitives2.py::NEON,NEON_HI,NEON_LO,IRI`, `engine-v4/fonts/` | `palette`, `accent`, `margins`, `min-font`, `fit` |
+| **M2** Title | 1.0 | `engine-v4/primitives2.py::NCard._header`, `kit/vocab.py::card` | `words`, `title-caption` |
+| **M3** Visual harmony | 1.0 | `book/adp/photo_figure.py` | `figure-photo` |
+| **M4** Invariants | 1.0 | `engine-v4/moon.py::MOON_PHOTO,MOON_CENTER,MOON_R,MOON_BBOX,_moon_sprite,Card._moon_photo`, `engine-v4/v4lib.py::V4.footer,V4.star`, `engine-v4/moon-full.jpg`, `engine-v4/fyt-mark-gold.png` | `footer`, `numbering`, `attribution`, `assets` |
+| **M5** Numeric prism | 1.0 | `engine-v4/v4lib.py::hexpts,V4.prism,V4.tri_split` | `prism` |
+| **M6** Languages | 1.0 | `book/adp/localize.py`, `book/adp/fonts/` | `language` |
+| **M7** Lint and DoD | 1.0 | `kit/lint.py`, `kit/asis.py`, `kit/book_sync.py` | `spec-fields`, `source-file`, `registry` |
+<!-- modules:end -->
+
+**How a card chooses.** The choice is read from the spec's own fields, nothing else to fill in: `skin` (M1), `text.photo` (M3), the card number `number` / `of` (M4), the `- Prism: <number> · <form>` line of its BOOK.md entry (M5), `lang` (M6). A spec may also pin the module versions it was drawn with, `modules: {M1: "1.0", M3: "1.0"}` (optional; draws nothing; not part of the render fingerprint). `python3 kit/modules.py --affected M3` lists the cards that use a module and marks a pin that is behind.
+
+**Versions.** Each module has `major.minor`. Major: existing cards re-render (their pixels or the rule they must pass changed). Minor: something added that moves no existing card. Every change adds one line to the module's `log` in the registry (newest last). The registry's lock (`kit/modules.lock.json`) holds a hash of each module's code at its version, so code changed with the same version is a lint FAIL.
+
+### M1 · Style
+Colours, type, sizes, margins, the layout grid, and the code that draws them. One skin renders: **v4** (engine-v4, lunar: night ground, moonlit ink, one neon accent in the title, Cormorant Garamond + Space Grotesk, 1080×1350, 80 px margin, 16 px minimum type, at most 25 words). `grayscale` and `moonworld` are token sets only. The vocabulary (`K.card`, `K.tag`, `K.name`, `K.note`, orbs, lines, arcs) is the only way to draw: lint reads what was drawn through it.
+- **Law:** rule 8 below, format is fixed. A card that seems to need another format is not drawn that way; the format changes for all cards first, on Sasha's yes.
+- **Where it lives:** [kit/README.md → Skins](../assets/infographics/kit/README.md#skins). Tokens in `kit/skins.py`.
+- **Lint:** `palette`, `accent`, `margins`, `min-font`, `fit`.
+- **Done when:** a card renders on `v4` and passes those five rules without a waiver, or the waiver names why (ported legacy cards only).
+
+### M2 · Title
+The title is the shift (points 1–6 below): the whole insight as one complete thought in the largest type; the topic, source or series in the eyebrow; one insight per card; the caption says how or why and never the title again; the prose stays within 25 words.
+- **Law:** [Title = the shift](#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), points 1–6. Not restated here.
+- **Where it lives:** the spec's `title`, `caption`, `text.eyebrow`; the same words in BOOK.md and the reader data (`book_sync`).
+- **Lint:** `words`, `title-caption` (the caption does not repeat the title; the title is not the eyebrow's topic). The verb test of the proposed `title-claim` stays the author's self-check (point 6).
+- **Done when:** someone who reads only the title gets the shift.
+
+### M3 · Visual harmony
+The figure: what is drawn and how the idea's structure maps onto it. Figure types: **photo** (a full-colour photoreal natural form, the current law for new and edited cards) and **geometry** (the drawn vocabulary, for cards not yet edited). The structure of the idea is placed on the form: five steps at the five ribs of a five-ribbed flower, a cycle as a circle, a flow as a path, "You" at the centre, a polarity as two sides. The photo is never recoloured; a soft fade of its edges into the card is fine.
+- **Law:** rules 8 and 9 below; [kit/README.md → Figures](../assets/infographics/kit/README.md#figures-full-colour-photos-from-2026-11-27).
+- **Where it lives:** `text.photo` in the spec, the file in `photos/` beside the card; `book/adp/photo_figure.py` puts it on the card.
+- **Lint:** `figure-photo` (the named photo exists in `photos/`). What the photo shows, and whether the structure sits on the right form, stays the author's eye and Sasha's yes: lint does not see raw image calls (open item: a `K.photo` call that logs the image).
+- **Done when:** the figure is the one picture of the idea and nothing else on the card moved.
+
+### M4 · Invariants
+What never changes from card to card, in the same place: the site `findyourtoptalent.com` and the star logo in the footer, the full Moon top right (NASA/GSFC/Arizona State University, issue #582), the `NN / TT` numbering, and the attribution line where a card quotes someone ("After Michio Kushi").
+- **Law:** never restyled per card. Positions and credit: [kit/README.md → Invariants](../assets/infographics/kit/README.md#invariants).
+- **Where it lives:** drawn by the skin's footer and moon (`engine-v4`), not by the card script. The card supplies only `number`, `of` and `text.attribution`.
+- **Lint:** `footer`, `numbering` (integers, 1 ≤ number ≤ of), `attribution` (not empty when present), `assets` (logo and Moon files exist; the Moon credit is written in the kit README).
+- **Done when:** the footer line reads PASS and the numbering matches the card's place in its series.
+
+### M5 · Numeric prism
+Used when the idea has a number-shaped structure: 1 point, 2 poles, 3 triad, 4 quadrants, 5, 6, 7, 12 … The prism is named in the card's BOOK.md entry (`- Prism: 3 · three parallel scales, multiplied`) and decides how the idea maps to the layout: the number of nodes, rays or ribs. [holonic-prism.md](./holonic-prism.md) is the prism of seeing; this one is the prism of a picture.
+- **Law:** the contents → content format below (Prism line). A card with no number-shaped structure has no prism line.
+- **Where it lives:** BOOK.md entry; drawn through `V4.prism`, `V4.tri_split`, `hexpts`.
+- **Lint:** `prism` (the line reads `<number> · <form>`, the number is one the module offers: 1–12; a number beyond 12 is added on Sasha's yes).
+- **Done when:** the number of figure elements equals the prism number, and BOOK.md says it.
+
+### M6 · Languages
+A card can have language variants: `B01.es`, `B01.ru`. A variant is the same card: same chapter, number, of, skin, layout and photo; only its strings differ; its script runs the English card's script on the variant's spec (`lang` field). Fonts per script: Latin (Spanish accents included) uses the skin's fonts; Cyrillic swaps the whole sans face for Manrope (the skin's Space Grotesk has no Cyrillic).
+- **Where it lives:** `lang` in the variant spec; `book/adp/localize.py` and `book/adp/fonts/`. Variants are not listed in book.yaml; the course serves them.
+- **Lint:** `language` (a registered `lang`; the variant's id is `<base>.<lang>` of an existing card with the same chapter, number, of and skin; Cyrillic needs `lang: ru`).
+- **Done when:** the variant renders with the same lint PASS as its English card. A change to the English card marks its variants stale and translation is a named step, never silent (change engine, issue #580 L4).
+
+### M7 · Lint and DoD
+The checks and the Definition of Done of a card. Every rule of the kit belongs to one module; the registry itself is linted (`registry`: versions, code, locks, this page's sections and table). `spec-fields` (the spec's required fields) and, for an as-is card, `source-file`.
+- **Where it lives:** `kit/lint.py`, `kit/asis.py`, `kit/book_sync.py`, `kit/modules.py`; commands in [kit/README.md](../assets/infographics/kit/README.md#lint).
+- **Done when (every card, every module change):** `python3 kit/book_build.py --check` prints «in sync, lint PASS»; `python3 -m unittest discover -s docs/assets/infographics/kit -p "test_*.py"` is green; the PNGs differ only for the cards a module change requires, and the PR says which.
+
+### Changing a module
+1. Say which module and why, close to Sasha's words. Edit the module's code or its section here.
+2. Bump its version in [kit/modules.yaml](../assets/infographics/kit/modules.yaml) and add a `log` line (newest last). Major when existing cards re-render, minor when nothing existing moves.
+3. `python3 kit/modules.py --affected M#` lists the cards that use it; put the list in the PR.
+4. `python3 kit/modules.py --lock` records the new code hash (it refuses while the code changed under the old version); `python3 kit/modules.py --write` refreshes the table above.
+5. `python3 kit/book_build.py`, then `--check`. Today the render fingerprint is global (a change to the kit's vocabulary, skins or engine-v4 marks every card stale), so the build re-renders all of them; the change engine of issue #580 (W2) will re-render only the listed ones. A change that moves no existing card must leave every PNG byte-identical: say so with the build's `same …` lines.
+6. Write «Template change: infographic v2.0 → v2.x: M# …» and bump this page's version if the rules changed.
+
+## Style etalon v1.0
+The newest reference cards (Sasha, 2026-11-28 14:05 MST: «Используй новейший эталон инфографики… Сохрани их как примеры стиля, дай этому эталону версию, и место в корпусе»). Every new or edited card is compared with them before it goes to Sasha. Place in the chain of etalons ([docs/core/etalon.md](../core/etalon.md)): E2, the etalon of a piece of work (an infographic card).
+
+**Frozen copies** (the cards in the Book may change; the etalon does not, except by a new version on Sasha's yes): [docs/assets/infographics/etalon/infographic-v1.0/](../assets/infographics/etalon/infographic-v1.0/)
+| File | Card | What it shows |
+|---|---|---|
+| `B01.png`, `B01.es.png`, `B01.ru.png` | «Excitement is the compass of your professional path» (one card, three languages, M6) | five steps at the five ribs of a moonlit flower, cycle 5 → 1, attribution in the footer |
+| `B02.png` | «Life energy is received, not only generated» | a person under a column of light; three one-word tags on the photo |
+| `B03.png` | «You are a river, not a battery» | three rocks in a stream named as the blocks; the counter-image small at the edge |
+Frozen from the B-cards as rendered on 2026-11-28 with the green footer logo and B01's «enjoy the ride» caption (issue #591, branch head 74c8253).
+
+**Etalon check** (each line yes, or the card is not ready):
+1. The title alone gives the shift: a claim with a verb, in Sasha's words (M2).
+2. The eyebrow names the topic and the source («UNIQUENESS · BASHAR FORMULA»), not a generic series word.
+3. The figure is one full-colour natural form, and the idea's structure is countable on it (five ribs = five steps; rocks = blocks) (M3).
+4. Labels on the figure are few, short and placed on the form; a label is an action or a name, never a sentence of explanation.
+5. The caption says how or why and ends the thought; it never repeats the title.
+6. The reader is in the picture (a centre, a person, a path they walk), so the card is felt, not only read.
+7. The source is credited on the card when the idea is someone's (After …).
+8. Invariants unchanged: night ground, Moon photo, green footer logo, site, NN / TT (M4).
+9. Side by side with the etalon sheet, it looks made by the same hand.
+
+**Changing the etalon:** a new version (v1.1 for a small change, v2.0 for a new look) only on Sasha's yes; freeze the new copies in a new folder, keep the old one, add a changelog line here.
 
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
@@ -51,12 +171,16 @@ BOOK.md opens with the contents (every ID and title, in order), then one entry p
 Client books (e.g. a client's own crossing) never enter the public BOOK.md; they keep the same entry format in evolver-private-ledger, and BOOK.md only names that they exist.
 
 ## Versioning
-Holonic: BOOK.md has its own version; a card's version lives in its Status line; this template has its own version. Change log at the end of each file.
+Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 EN/ES/RU, B02, B03 frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
+- v2.0 (2026-11-28): one constructor from seven modules (M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD), each with its own version, its code and its lint rules, in [kit/modules.yaml](../assets/infographics/kit/modules.yaml); the module table is generated from it; Wizard (W1–W6) and meta-description added (Meta-Template v3.1 §9); "Changing a module" runbook; the rules, the taxonomy and the contents → content format of v1.1 kept word for word. Source: Sasha, 2026-11-28 11:12 CST; issue #580, L0 (W0). No card changed.
 - v1.1 (2026-11-27): first principle added under Rule, "Title = the shift" (title is the whole insight as a claim with a verb, largest type; topic to the eyebrow; one insight per card; caption never repeats the title; self-check; icons carry a `shift:` phrase), plus rule 8 (format is fixed: the kit's standard card, no deviation) and rule 9 (figures are full-colour photoreal images kept in `photos/`, not geometric shapes). Source: Sasha, 2026-11-27 16:25 and 16:37 MST; issues #568, #569; worked example ADP Body B01–B03.
 - v1.0 (2026-11-17): first version, from Sasha's request (fund → scheme → subscheme; contents → content: title, subtitle, numeric prism, scheme with keys, notes).
 
+
 ---
-Template: infographic v1.1 · Version: docs patch · Shift check: the title names the shift
-Template change: infographic v1.0 → v1.1: rule "Title = the shift" added under Rule, with rule 8 (format is fixed) and rule 9 (figures are full-colour images) (issues #568, #569)
+Template: infographic v2.1 · Version: docs v2.1 · Shift check: the title names the shift
+Template change: infographic v2.0 → v2.1: style etalon v1.0 + etalon check in W5 (Sasha, 2026-11-28 14:05 MST)
+Earlier: infographic v1.1 → v2.0: modular constructor (M1–M7 with versions, code and lint rules in kit/modules.yaml), Wizard W1–W6, "Changing a module" runbook, router and README rows (issue #580, L0)

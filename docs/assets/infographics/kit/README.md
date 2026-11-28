@@ -12,6 +12,7 @@ Needs `pip install pillow numpy pyyaml` (matplotlib + scipy only for the old `fy
 | `lint.py` | 8 rules on a rendered card, read from `card.log` (not image recognition) |
 | `book_build.py` | the Book from one manifest: `book/book.yaml` → render, lint, PNGs, reader data, BOOK.md blocks, `book/sheet.png`; `--check` for CI (see Book below) |
 | `asis.py` | as-is cards (`kind: as_is`): the author's picture converted to PNG, never drawn or restyled; its two lint rules (see Recipe: add a card the author drew) |
+| `modules.py`, `modules.yaml`, `modules.lock.json` | the infographic constructor: the seven modules of [infographic.md](../../../templates/infographic.md) v2.0 (version, code, lint rules each), their lint and the card rules that belong to them (see Modules below) |
 | `book_sync.py` | `--check`: spec title/caption equal `BOOK.md` and `src/data/infographicBook.ts` |
 | `sheet.py` | one contact sheet PNG per batch: grid, each card with id + title |
 | `compare.py` | mean abs pixel diff of a ported card against the engine-v4 render it came from |
@@ -42,6 +43,35 @@ Fixed elements of the `v4` skin: the same on every card, in the same place, neve
 | site | footer, left: `findyourtoptalent.com` | drawn by the footer (`engine-v4/v4lib.py`; lint rule `footer`) |
 | logo | footer, left of the site: the star mark, always the green iridescent one (Sasha, 2026-11-28, issue #591): a thin-film star (circle + 15 chords) drawn into the iridescent mask by `star()` in the footer | `engine-v4/v4lib.py` (`V4.footer`, `star`). `_center()` must re-point `self._md` at the shifted mask, or the star is lost on every card whose body is centred and only its grey core shows (test `FooterLogo`) |
 | moon | top right, the full Moon (not a crescent), same centre (990, 74) and outer size (52 px across, x 964-1016, y 48-100 at 1080 wide) as the drawn disc it replaced: circular soft mask, screen-blended (the black sky adds nothing, so no square halo), over the soft glow | `engine-v4/moon-full.jpg`, public domain. Credit: NASA/GSFC/Arizona State University (LRO, LROC WAC), Wikimedia Commons `File:Moon_nearside_LRO.jpg`. Placed by `engine-v4/moon.py` (`MOON_CENTER`, `MOON_R`, `_moon_sprite`). It replaced the drawn crescent (issue #582); the photo is part of the renderer fingerprint, so changing it marks every card stale |
+
+## Modules (the constructor, issue #580 W0)
+
+[infographic.md](../../../templates/infographic.md) v2.0 is one template built from seven modules: M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD. `kit/modules.yaml` is their registry: per module its `version` (`major.minor`), the `code` that implements it, the lint `rules` that check it, `params` (what it offers), and a `log` (one line per version, newest last). `kit/modules.py` reads it:
+
+| Command (from `docs/assets/infographics/`) | |
+|---|---|
+| `python3 kit/modules.py` | check the registry and the card rules over the Book's cards and language variants (also run by `book_build.py` and `--check`) |
+| `python3 kit/modules.py --list` | the modules, versions and rules |
+| `python3 kit/modules.py --affected M3 [--choice photo]` | the cards that use a module (a module change lists these for re-render); a spec's `modules:` pin that is behind is marked |
+| `python3 kit/modules.py --write` | regenerate the module table in `docs/templates/infographic.md` |
+| `python3 kit/modules.py --lock` | record each module's code hash in `modules.lock.json`; refuses while code changed under an unchanged version |
+
+**A card spec = the modules it chooses + its content.** The choice is read from the spec's own fields: `skin` (M1), `text.photo` (M3: photo or geometry), `number` / `of` (M4), the `- Prism: <number> · <form>` line of its BOOK.md entry (M5), `lang` (M6). An optional `modules: {M1: "1.0"}` pins the module versions the card was drawn with. It draws nothing, so, like `ideas:`, its lines are left out of the lock fingerprint (`ideas.strip_ideas`): adding a pin never marks a PNG stale.
+
+Code is named in the registry as `file.py` (whole file), `file.py::A,B.c` (only those top-level names or `Class.method`, hashed from the source text) or `dir/`. Because the lock holds those hashes, a change to a module's code under an unchanged version fails the lint ("bump the version and add a log line"); the bump is then recorded with `--lock`. Module rules, in addition to the kit's `lint.py` rules (each rule belongs to exactly one module, checked by the registry lint):
+
+| Rule | Module | Fails when |
+|---|---|---|
+| `title-caption` | M2 | the caption repeats the title (equal, or starts with it), or the title is the eyebrow's topic |
+| `figure-photo` | M3 | `text.photo` names a file that is not in `photos/` beside the card |
+| `numbering` | M4 | `number` / `of` are not integers with 1 ≤ number ≤ of |
+| `attribution` | M4 | `text.attribution` is present and empty |
+| `assets` | M4 | the logo or Moon file is missing, or the Moon credit is not written in Invariants above |
+| `prism` | M5 | a BOOK.md `- Prism:` line does not read `<number> · <form>`, or the number is outside the module's list |
+| `language` | M6 | `lang` is not registered; a variant is not `<base id>.<lang>` of an existing card with the same chapter, number, of and skin; Cyrillic text without `lang: ru`; a registered font file is missing |
+| `registry` | M7 | a version is not `major.minor` or does not match its last log line; code, a rule or a template section is missing; the template's module table is stale; the lock disagrees; a `modules:` pin names no real module or version |
+
+The module rules apply to every card listed in `book/book.yaml` and to the language variants in `book/*/` (not to the unpublished `adp/` cards A01–A10 or `nature/` until they are listed). They are spec-level: they read fields and files, never pixels, and they draw nothing, so no PNG depends on them. Change a module: see "Changing a module" in the template.
 
 ## Card spec
 
@@ -272,5 +302,5 @@ TODO (not implemented): the vocabulary has no photo call yet, so a photo is past
 Only when it is edited. Copy the engine-v4 function into `<card>.py`, swap `V4(...)` for `K.card(spec)`, move every string into the spec, add `parity`, run `compare.py` (expect 0.0000), then lint. Legacy cards will need `max_words`.
 
 ---
-Template: infographic v1.1 · Version: docs patch · Shift check: the title names the shift
-Template change: infographic v1.0 → v1.1: Card spec `title` row, Lint TODO `title-claim`, App icons `shift:` line, Figures section (rules 8–9: fixed format, full-colour photo figures) added (issues #568, #569)
+Template: infographic v2.0 · Version: docs patch · Shift check: the title names the shift
+Template change: infographic v1.1 → v2.0: Modules section added to the kit README (registry, `modules.py` commands, card spec = chosen modules + content, module rules); `modules.py` row in the file table (issue #580, L0)

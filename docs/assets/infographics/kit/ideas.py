@@ -11,8 +11,8 @@ A node is addressed by its number ("3.2"); the number is already unique and stab
 `claim_status: draft` = not yet signed by Sasha. Only `signed` claims are his.
 
 Pure functions, no I/O except `unpublished()` (reads the specs of folders that are not in book.yaml yet).
-`strip_ideas()` lets a spec's `ideas:` lines stay out of the lock fingerprint (they draw nothing), so adding
-or rewording an idea never marks a PNG stale.
+`strip_ideas()` lets a spec's `ideas:` lines (and the `modules:` version pins of kit/modules.py, issue #580 W0) stay out of
+the lock fingerprint (they draw nothing), so adding or rewording an idea or a pin never marks a PNG stale.
 """
 import glob
 import os
@@ -22,7 +22,7 @@ import yaml
 
 KINDS = ("supports", "contrasts", "precedes", "example-of")
 CLAIM_STATUSES = ("draft", "signed")
-_IDEAS_KEY = re.compile(r"^ideas:")
+_IDEAS_KEY = re.compile(r"^(ideas|modules):")  # declarations that draw nothing (modules: kit/modules.py pins)
 
 
 def norm(claim):
@@ -31,7 +31,7 @@ def norm(claim):
 
 
 def strip_ideas(text):
-    """Spec text without its top-level `ideas:` key (and the list under it). Identical text if there is none."""
+    """Spec text without its top-level `ideas:` and `modules:` keys (and what is indented under them). Identical text if there are none."""
     lines, out, skipping, hit = text.split("\n"), [], False, False
     for line in lines:
         if _IDEAS_KEY.match(line):
