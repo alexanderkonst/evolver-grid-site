@@ -41,7 +41,7 @@ Fixed elements of the `v4` skin: the same on every card, in the same place, neve
 | Element | Where | Source |
 |---|---|---|
 | site | footer, left: `findyourtoptalent.com` | drawn by the footer (`engine-v4/v4lib.py`; lint rule `footer`) |
-| logo | footer, left of the site: the star mark | `engine-v4/fyt-mark-gold.png`, tinted to moonlight by the footer in `engine-v4/moon.py` |
+| logo | footer, left of the site: the star mark, always the green iridescent one (Sasha, 2026-11-28, issue #591): a thin-film star (circle + 15 chords) drawn into the iridescent mask by `star()` in the footer | `engine-v4/v4lib.py` (`V4.footer`, `star`). `_center()` must re-point `self._md` at the shifted mask, or the star is lost on every card whose body is centred and only its grey core shows (test `FooterLogo`) |
 | moon | top right, the full Moon (not a crescent), same centre (990, 74) and outer size (52 px across, x 964-1016, y 48-100 at 1080 wide) as the drawn disc it replaced: circular soft mask, screen-blended (the black sky adds nothing, so no square halo), over the soft glow | `engine-v4/moon-full.jpg`, public domain. Credit: NASA/GSFC/Arizona State University (LRO, LROC WAC), Wikimedia Commons `File:Moon_nearside_LRO.jpg`. Placed by `engine-v4/moon.py` (`MOON_CENTER`, `MOON_R`, `_moon_sprite`). It replaced the drawn crescent (issue #582); the photo is part of the renderer fingerprint, so changing it marks every card stale |
 
 ## Modules (the constructor, issue #580 W0)

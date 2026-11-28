@@ -564,6 +564,31 @@ class CaptionSize(unittest.TestCase):
         self.assertNotEqual(parts["not a label"], "label")
 
 
+class FooterLogo(unittest.TestCase):
+    """The footer logo is the green iridescent star on every card (Sasha, 2026-11-28, issue #591).
+    Bug it pins: the engine's body centring swapped the iridescent mask for a copy but kept drawing on the old one,
+    so on any card whose body was moved (dy != 0) the footer star never reached the card and only its grey core showed."""
+    def _logo(self):
+        from PIL import Image
+        from kit import vocab as K
+        sp = specmod.Spec(GOOD_SPEC, skin="v4"); sp.path = os.path.join(HERE, "x.card.yaml")
+        c = K.card(sp)
+        c.orb(540, 500, 40)
+        c.iri_ring(540, 500, 120, 3, 200)   # a small body high on the card: the engine centres it (dy != 0)
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, "x.png")
+            c.save(png)
+            im = Image.open(png).convert("RGB")
+        self.assertEqual(im.size, (1080, 1350))
+        box = im.crop((80, 1258, 126, 1304))
+        return c.body_dy, max(g - max(r, b) for r, g, b in box.getdata())
+
+    def test_footer_logo_is_green_even_when_the_body_is_centred(self):
+        dy, green = self._logo()
+        self.assertNotEqual(dy, 0)
+        self.assertGreater(green, 20, "footer logo is grey: the footer star was drawn on a stale iridescent mask")
+
+
 class Waivers(unittest.TestCase):
     def test_waive_turns_a_named_fail_into_a_labelled_pass(self):
         card = Fake("v4", [text("tiny", size=12)] + FOOT)
