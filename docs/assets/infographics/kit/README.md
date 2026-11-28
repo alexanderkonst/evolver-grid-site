@@ -41,7 +41,7 @@ Fixed elements of the `v4` skin: the same on every card, in the same place, neve
 |---|---|---|
 | site | footer, left: `findyourtoptalent.com` | drawn by the footer (`engine-v4/v4lib.py`; lint rule `footer`) |
 | logo | footer, left of the site: the star mark | `engine-v4/fyt-mark-gold.png`, tinted to moonlight by the footer in `engine-v4/moon.py` |
-| moon | top right, inside x 964-1007, y 48.5-100.5 at 1080 wide: the real crescent, mirrored so the lit side faces left, screen-blended (the black sky adds nothing, so no square edge) over the soft glow | `engine-v4/moon-crescent.jpg`, public domain, Wikimedia Commons `File:Crescent_Moon.JPG` (P. Bramwell); placed by `engine-v4/moon.py` (`MOON_BBOX`, `_moon_sprite`). It replaced the drawn crescent (issue #582); the photo is part of the renderer fingerprint, so changing it marks every card stale |
+| moon | top right, the full Moon (not a crescent), same centre (990, 74) and outer size (52 px across, x 964-1016, y 48-100 at 1080 wide) as the drawn disc it replaced: circular soft mask, screen-blended (the black sky adds nothing, so no square halo), over the soft glow | `engine-v4/moon-full.jpg`, public domain. Credit: NASA/GSFC/Arizona State University (LRO, LROC WAC), Wikimedia Commons `File:Moon_nearside_LRO.jpg`. Placed by `engine-v4/moon.py` (`MOON_CENTER`, `MOON_R`, `_moon_sprite`). It replaced the drawn crescent (issue #582); the photo is part of the renderer fingerprint, so changing it marks every card stale |
 
 ## Card spec
 

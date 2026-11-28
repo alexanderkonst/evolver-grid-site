@@ -13,34 +13,30 @@ GLOW = (236, 230, 208)
 BG_TOP = (9, 11, 20)
 BG_BOT = (17, 21, 36)
 
-# The drawn crescent this photo replaced: disc r26 at (990, 74) minus a disc shifted (+13, -6); its bbox at 1x.
-# Same position and size: the photo crescent is fitted into the box, mirrored so the lit side faces left as before.
-MOON_PHOTO = os.path.join(B, "moon-crescent.jpg")   # public domain, Wikimedia Commons File:Crescent_Moon.JPG (P. Bramwell)
-MOON_BBOX = (964, 48.5, 1007, 100.5)               # x0, y0, x1, y1 at 1x (the drawn crescent, measured at 2x)
+# The drawn crescent this photo replaced: disc r26 at (990, 74). The full Moon takes the same centre and the same outer size.
+MOON_PHOTO = os.path.join(B, "moon-full.jpg")      # public domain, NASA/GSFC/Arizona State University (LRO), Wikimedia Commons File:Moon_nearside_LRO.jpg
+MOON_CENTER, MOON_R = (990, 74), 26                # x, y, radius at 1x: the drawn disc
+MOON_BBOX = (MOON_CENTER[0]-MOON_R, MOON_CENTER[1]-MOON_R, MOON_CENTER[0]+MOON_R, MOON_CENTER[1]+MOON_R)
 _moon_cache = {}
 def _moon_sprite():
-    """RGB sprite at 2x: the crescent cropped, mirrored, scaled to fit MOON_BBOX, sky black level removed."""
+    """RGB sprite at 2x: the fully lit disc, circular soft mask (no square halo, no shadow), scaled to MOON_BBOX."""
     if "s" in _moon_cache: return _moon_cache["s"]
     import numpy as np
     im = Image.open(MOON_PHOTO).convert("RGB")
     a = np.asarray(im).astype(float)
-    a = np.clip((a - 14) / (255 - 14), 0, 1) * 255            # drop sensor / JPEG haze in the sky
-    lum = a.max(axis=2)
-    ys, xs = np.where(lum > 30)
-    xs0 = xs[xs > im.width * 0.4]; ys0 = ys[xs > im.width * 0.4]    # ignore stray specks far from the crescent
-    box = (int(xs0.min()) - 6, int(ys0.min()) - 6, int(xs0.max()) + 7, int(ys0.max()) + 7)
-    crop = Image.fromarray(a.astype("uint8")).crop(box).transpose(Image.FLIP_LEFT_RIGHT)
-    bw, bh = (MOON_BBOX[2]-MOON_BBOX[0])*S, (MOON_BBOX[3]-MOON_BBOX[1])*S
-    k = min(bw / crop.width, bh / crop.height)                  # uniform scale: the Moon is never stretched
-    size = (max(1, round(crop.width*k)), max(1, round(crop.height*k)))
-    while crop.width > size[0]*2:                               # step down in halves for a clean downsample
-        crop = crop.resize((max(size[0], crop.width//2), max(size[1], crop.height//2)), Image.LANCZOS)
-    crop = crop.resize(size, Image.LANCZOS)
-    # centre in the box
-    spr = Image.new("RGB", (round(bw), round(bh)), (0, 0, 0))
-    spr.paste(crop, ((spr.width - crop.width)//2, (spr.height - crop.height)//2))
-    _moon_cache["s"] = spr
-    return spr
+    a = np.clip(a / 150.0, 0, 1) ** 0.85 * 255                  # the LRO mosaic is dim (mean ~85/255): lift it to read as a lit Moon
+    n = im.width
+    yy, xx = np.mgrid[0:n, 0:n]
+    r = np.hypot(xx - (n-1)/2, yy - (n-1)/2)
+    r0, feather = n*0.5 - 8, 18.0                               # a hair inside the limb; the caption in the corner is outside the disc
+    mask = np.clip((r0 - r) / feather + 0.5, 0, 1)[..., None]   # 1 inside, soft ramp at the rim, 0 outside
+    full = Image.fromarray((a * mask).astype("uint8"))
+    size = round((MOON_BBOX[2]-MOON_BBOX[0])*S)
+    while full.width > size*2:                                  # step down in halves for a clean downsample
+        full = full.resize((max(size, full.width//2),)*2, Image.LANCZOS)
+    full = full.resize((size, size), Image.LANCZOS)
+    _moon_cache["s"] = full
+    return full
 
 _fc = {}
 def font(kind, size):
@@ -113,7 +109,7 @@ class Card:
 
     # ---------- the moon: a photo, screen-blended ----------
     def _moon_photo(self):
-        """The real crescent (moon-crescent.jpg) in the box the drawn crescent used (MOON_BBOX)."""
+        """The real full Moon (moon-full.jpg) in the box the drawn crescent used (MOON_BBOX)."""
         x0, y0 = int(MOON_BBOX[0]*S), int(MOON_BBOX[1]*S)
         sprite = _moon_sprite()
         # screen blend: the black sky adds nothing, so no square edge can show on any background
