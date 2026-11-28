@@ -383,3 +383,4 @@ Observed on `/equilibrium` full screen on a laptop (dial ~1100 px): the clay dia
 - **One lighting model:** the same light direction (top-left) and the same shadow softness for clay grooves, orbs, crown and words.
 - On `/equilibrium` hide the «+ tap» pill and the bottom handle after 3 s like the full-screen button.
 - Done when: screenshots at 390×844, 1024×1366 and 1920×1200 full screen show no visible pixels or blur on clay, grooves or wordmark at 100% zoom; Lighthouse performance not lower.
+- **Crown v2 amendment (Sasha 2026-11-28 17:11 CST):** the three points sit **along the crown**, on the rim beside it, inside the crown's vertical span (top, middle, bottom of the crown), not above it. The lit point glows **dim but clearly distinguishable**: soft warm light, small halo, about half the brightness of v31; never a bright spark. Unlit points: dark inlaid sockets.
