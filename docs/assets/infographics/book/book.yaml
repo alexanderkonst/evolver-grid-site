@@ -27,8 +27,11 @@ chapters:
     title: Activate Your Dormant Potential
     claim: "Your potential is dormant until you activate it."   # draft from the title and the ADP cards B01-B03; no BOOK.md prose
     claim_status: draft
-    note: "the course's main infographic"
-    status: to-make
+    cards:
+      - {id: B01, spec: adp/B01.card.yaml, status: approved v3.3}   # Uniqueness · Bashar Formula; ES and RU variants (B01.es, B01.ru) are served by the course, not listed here
+      - {id: B02, spec: adp/B02.card.yaml, status: approved v3}     # Body · Michio Kushi Formula
+      - {id: B03, spec: adp/B03.card.yaml, status: approved v1}     # Body · Michio Kushi Formula
+      - {id: adp-main, status: to-make, title: Activate Your Dormant Potential, caption: "the course's main infographic"}
   - number: "2"
     title: See yourself
     claim: "See yourself first: inner work and business are one path."   # BOOK.md, 3.2 prose: "see yourself first; inner work and business are one path"

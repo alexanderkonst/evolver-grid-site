@@ -2,7 +2,7 @@
 
 *Name: Sasha 2026-11-28 11:25 CST («Визард дизайна Инициации для цифровых продуктов»). Was «Digital initiation». File name kept.*
 
-`Version: v0 · last changed: 2026-11-28 · change log: v0.3 2026-11-28 12:05 §1a the touch: interface primitive integrated (one atom, two polarities; touch card = columns of the journey map); v0.2 2026-11-28 11:45 merged with IPB (W0 session first, annotated journey map, before/after screens, Dan Tians, §8); v0.1 2026-11-28 11:30 renamed «Initiation Design Wizard», §7 wizard ↔ interface; v0 2026-11-28 (Sasha 10:55 CST: «Примитив должен остаться, только мы его затачиваем на язык иконографики, юзабилити, ux ui, экранов, кнопок, пользовательского пути… визард для цифрового продукта (в нашей парадигме холонического апстора)»). Draft, not yet roasted.`
+`Version: v0 · last changed: 2026-11-28 · change log: v0.4 2026-11-28 14:00 three patterns from case 1 (reveal roast): wait as gap, miss path, own words after the normalizing line; §9 application log; v0.3 2026-11-28 12:05 §1a the touch: interface primitive integrated (one atom, two polarities; touch card = columns of the journey map); v0.2 2026-11-28 11:45 merged with IPB (W0 session first, annotated journey map, before/after screens, Dan Tians, §8); v0.1 2026-11-28 11:30 renamed «Initiation Design Wizard», §7 wizard ↔ interface; v0 2026-11-28 (Sasha 10:55 CST: «Примитив должен остаться, только мы его затачиваем на язык иконографики, юзабилити, ux ui, экранов, кнопок, пользовательского пути… визард для цифрового продукта (в нашей парадигме холонического апстора)»). Draft, not yet roasted.`
 Template: meta-template v3.1 · Parent: [initiation.md](./initiation.md) (the primitive stays as is). Siblings it hands to: [module-form.md](./module-form.md) (one screen), [subtraction-loop.md](./subtraction-loop.md) (cut until it gets out of the way), [spec-handoff.md](./spec-handoff.md) (build), [calibration.md](./calibration.md) (check), [course-as-app.md](./course-as-app.md) (the Holonic App Store). Evidence: [exemplars/digital.md](../02-strategy/research/initiation/exemplars/digital.md).
 
 **Shift carried:** using the product changes who the user is, and the product shows it. **Check:** the user can say what they became, the product shows that new status, and they come back to it without being pushed.
@@ -121,6 +121,13 @@ Breath of the Wild: threshold = waking in the Shrine of Resurrection; gap = the 
 | Phase 3 micro-interactions («success: pulse/confetti») | Recognition | **conflict, resolved here:** no confetti on a revelation; celebration belongs to the mark, after the pause; reduced motion always |
 
 **What IPB lacks that initiation supplies:** the **gap** (focus, the familiar removed), the **cost** (the user's own offering), **witnesses**, the **return** beyond the after-screen (next day, a lunar phase, a moon), and the **ethics** layer.
+
+## 9. Application log (the wizard improves by being run; Sasha 2026-11-28 13:44)
+| Case | Holon | What it taught the wizard |
+|---|---|---|
+| 1 · 2026-11-28 | Top Talent Reveal (game, full rite) | **Use an existing wait as the gap** (prepare the ground inside the loader, no extra screen) · **the miss path**: a low score gets thanks and a way to their own words, never an argument or an exit to other tests · **own words after the normalizing line**, never at the peak · W0 works: the live etalon (5 people) overturned 4 assumptions of the built screen |
+
+Rule: every run adds one row; the Template (the worked example) is extracted only after at least two cases of different holons, so one case is not mistaken for the form.
 
 ## Genealogy
 Parent: initiation.md v1. Digital dossier: Malory (sword drawn five times before witnesses), Journey (Chen), Breath of the Wild, Vohs et al. 2013, the five-week iPhone study (pleasure early, meaning and daily ritual for lasting use), online rituals that keep their form, dark-pattern studies. Our corpus: Holonic App Store (PST 188), course-as-app (icon before → after), GoBY §23.2 artifacts, §25 navigation, Apple Seed v2 (the felt etalon).

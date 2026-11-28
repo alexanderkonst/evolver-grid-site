@@ -649,6 +649,17 @@ class IdeaLayer(unittest.TestCase):
         self.assertIn("card B9: chapter '7' is not in book.yaml", self.lint([_node("1")], extra))
         self.assertEqual(self.lint([_node("1")], [dict(id="B9", chapter="1", ideas=["Found."])]), "")
 
+    def test_a_published_card_is_not_also_unpublished(self):
+        """Wiring an adp/ card into book.yaml must not count its `ideas:` twice (issue #580 wiring)."""
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "adp"))
+            for cid in ("B1", "B2"):
+                with open(os.path.join(d, "adp", f"{cid}.card.yaml"), "w", encoding="utf-8") as f:
+                    f.write(f'id: {cid}\nchapter: "1"\nideas:\n  - "Idea of {cid}."\n')
+            both = [u["id"] for u in ideas.unpublished(d, ["adp/"])]
+            self.assertEqual(both, ["B1", "B2"])
+            self.assertEqual([u["id"] for u in ideas.unpublished(d, ["adp/"], listed={"B1"})], ["B2"])
+
     def test_generated_block_is_the_holon_tree(self):
         chapters = [_node("1", claim="Top.", relates=[{"to": "2", "kind": "precedes"}], cards=[_card("c1", ["Own."])]),
                     _node("2", claim="Next.", status="signed", depth=2)]

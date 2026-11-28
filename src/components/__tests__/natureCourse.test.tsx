@@ -57,16 +57,21 @@ const anchors = (html: string) =>
 const lookup = (tree: unknown, key: string): unknown =>
   key.split(".").reduce<unknown>((node, k) => (node as Record<string, unknown> | undefined)?.[k], tree);
 
-/** Ids Hark posted for the unlisted playlist (2026-11-27). The rest stay "" until their videos land. */
+/** Final set of 12 ids for the unlisted Nature v1.0 playlist (Sasha, 2026-11-28). M01 M03 M04 W01 are the shorter versions. */
 const VIDEO_IDS: Record<string, string> = {
   N01: "RicCzZRxxdY",
   Y01: "8IlTh1PDwCg",
+  Y02: "d3sPfT2ZzYA",
+  M01: "SeHdxBilEAw",
   M02: "i1CptJI9kFU",
+  M03: "Ogboj-Wv2oE",
+  M04: "I2z6hYYOa3Y",
+  W01: "FcPJXzTuIZ0",
   W02: "zjdS0UFPSm8",
   D01: "OJpPZ3VD38M",
   D02: "mMLGPNZhlPE",
+  O01: "rwAXisJNvQ4",
 };
-const PENDING = ["Y02", "M01", "M03", "M04", "W01", "O01"];
 
 const EXPECTED: [string, string, string][] = [
   ["intro", "N01", "Nothing Is Wrong With You"],
@@ -115,15 +120,15 @@ describe("Nature course data", () => {
     }
   });
 
-  it("has the six posted video ids, the other six empty, and one published infographic per episode", () => {
+  it("has all 12 final video ids (unique), and one published infographic per episode", () => {
     for (const e of episodes) {
-      expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code] ?? "");
-      expect(isEpisodeReady(e), e.code).toBe(e.code in VIDEO_IDS);
+      expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code]);
+      expect(isEpisodeReady(e), e.code).toBe(true);
       expect(e.infographic, e.code).toBe(`/infographics/courses/nature/${e.code}.png`);
       expect(existsSync(resolve(process.cwd(), "public", (e.infographic as string).slice(1))), `${e.code} png is under public/`).toBe(true);
     }
-    expect(Object.keys(VIDEO_IDS)).toHaveLength(6);
-    expect(PENDING.every((c) => episodes.find((e) => e.code === c)?.youtubeId === "")).toBe(true);
+    expect(Object.keys(VIDEO_IDS)).toHaveLength(12);
+    expect(new Set(episodes.map((e) => e.youtubeId)).size).toBe(12);
     // An empty id is listed, unlike a TBD id.
     expect(flattenEpisodes(getPublishedModules(NATURE_COURSE_MODULES))).toHaveLength(12);
   });
@@ -146,20 +151,25 @@ describe("Nature course page", () => {
     expect(html).toContain(escapeHtml(lookup(en, `courseNature.promise.${code}`) as string));
     expect(html).toContain(`data-testid="ask-ai-${code}"`);
     const id = VIDEO_IDS[code];
-    if (id) {
-      // A posted id embeds the video, and there is no empty state.
-      expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}`);
-      expect(html).not.toContain("video-coming-soon");
-      // Video first, then the Ask AI button.
-      expect(html.indexOf("youtube-nocookie.com")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
-    } else {
-      // Calm empty state: a message, no embed.
-      expect(html).toContain('data-testid="video-coming-soon"');
-      expect(html).toContain("Video coming soon");
-      expect(html).not.toContain("<iframe");
-      expect(html).not.toContain("youtube-nocookie.com/embed");
-      expect(html.indexOf("video-coming-soon")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
-    }
+    // Every episode embeds its video, and there is no empty state.
+    expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}`);
+    expect(html).not.toContain("video-coming-soon");
+    // Video first, then the Ask AI button.
+    expect(html.indexOf("youtube-nocookie.com")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
+  });
+
+  it("shows a calm «Video coming soon» state, no embed, when an id is blank", () => {
+    const [first, ...rest] = NATURE_COURSE_MODULES;
+    const blank = {
+      ...NATURE,
+      modules: [{ ...first, episodes: [{ ...first.episodes[0], youtubeId: "" }] }, ...rest],
+    };
+    const html = render(<CoursePage course={blank} />, `${NATURE_COURSE_PATH}?ep=N01`);
+    expect(html).toContain('data-testid="video-coming-soon"');
+    expect(html).toContain("Video coming soon");
+    expect(html).not.toContain("<iframe");
+    expect(html).not.toContain("youtube-nocookie.com/embed");
+    expect(html.indexOf("video-coming-soon")).toBeLessThan(html.indexOf("ask-ai-N01"));
   });
 
   it("names the month module Moon", () => {
