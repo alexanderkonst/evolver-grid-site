@@ -23,6 +23,7 @@ import { COURSE_SALES, courseLandingPath, courseSalesPath, getCourseSales } from
 import { NATURE, NATURE_COURSE_MODULES, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { getRegistryModule } from "@/data/modules";
 import { flattenEpisodes, getPublishedModules, isEpisodeReady } from "@/lib/coursePlayer";
+import { fillAskPrompt } from "@/lib/courseAskAi";
 import { getPageTitle } from "@/lib/pageTitles";
 import { pathUsesLayoutShell } from "@/lib/shellRoutes";
 import en from "@/locales/en/common.json";
@@ -205,16 +206,45 @@ describe("Nature course page", () => {
     expect(html).not.toContain("video-coming-soon");
   });
 
-  it("the last episode links to Equilibrium, not to Zone of Genius", () => {
+  it("the last episode links a guest to the public Equilibrium page, never to Zone of Genius", () => {
+    // Static markup is the guest view (the session has not resolved). /build/equilibrium is behind sign-in
+    // and MeGate sends a guest from there to the Zone of Genius funnel (issue #597).
     const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=O01`);
     const hrefs = anchors(html).map((a) => a.href);
-    expect(hrefs).toContain("/build/equilibrium");
-    expect(anchors(html)).toContainEqual({ href: "/build/equilibrium", text: "Open Equilibrium" });
+    expect(NATURE.outro?.guestTo).toBe("/equilibrium");
+    expect(anchors(html)).toContainEqual({ href: "/equilibrium", text: "Open Equilibrium" });
+    expect(hrefs).not.toContain("/build/equilibrium");
     expect(hrefs).not.toContain("/zone-of-genius/entry");
-    // A middle episode shows no door yet.
+    // The door shows once (the outro card), not again in the right rail.
+    expect(anchors(html).filter((a) => a.text === "Open Equilibrium")).toHaveLength(1);
+    // A middle episode shows no door yet, and no unlabelled copy of it in the rail.
     const early = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=M01`);
     expect(early).not.toContain("Let the watch read it for you");
+    expect(anchors(early).filter((a) => a.text === "Open Equilibrium")).toHaveLength(0);
     expect(html).toContain("Let the watch read it for you");
+  });
+
+  it("has no run-together text in the markup a screen reader or copy-paste reads", () => {
+    // textContent-style: tags removed with nothing put in their place, as the DOM concatenates text nodes.
+    const text = (html: string) => html.replace(/<[^>]+>/g, "");
+    const page = text(render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=Y01`));
+    expect(page).not.toContain("FundamentalGeneral");
+    expect(page).toContain("Course contents 0 of 12 watched");
+    expect(page).toContain("Y01 · Episode 2 of 12");
+    expect(page).not.toMatch(/N01Nothing/);
+    expect(page).toMatch(/N01 Nothing Is Wrong With You/);
+  });
+
+  it("builds the Ask AI date from the visitor's clock, nothing is baked into the data", () => {
+    const prompts = NATURE_COURSE_MODULES.flatMap((m) => m.episodes.map((e) => e.askPrompt ?? ""));
+    for (const prompt of prompts) {
+      expect(prompt).not.toMatch(/\b20\d\d\b/);
+      expect(prompt).not.toMatch(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/);
+      expect(prompt).not.toMatch(/it's (morning|afternoon|evening|night)/i);
+    }
+    const o01 = NATURE_COURSE_MODULES.flatMap((m) => m.episodes).find((e) => e.code === "O01")!.askPrompt!;
+    expect(fillAskPrompt(o01, {}, new Date(2027, 2, 4, 8, 0))).toContain("today is 4 March 2027, and it's morning");
+    expect(fillAskPrompt(o01, {}, new Date(2026, 11, 31, 20, 0))).toContain("today is 31 December 2026, and it's evening");
   });
 });
 

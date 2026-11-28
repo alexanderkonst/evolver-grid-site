@@ -95,7 +95,13 @@ export interface CourseConfig {
 }
 
 export interface CourseOutro {
+    /** Where a signed-in visitor goes. */
     to: string;
+    /**
+     * Where a guest goes, when `to` is behind sign-in (MeGate sends a guest from /build/equilibrium to
+     * the Zone of Genius funnel). Must be a public page of the same product. Omitted = `to` for everyone.
+     */
+    guestTo?: string;
     titleKey: string;
     bodyKey: string;
     buttonKey: string;
