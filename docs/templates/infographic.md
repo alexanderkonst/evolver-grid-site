@@ -106,7 +106,7 @@ The newest reference cards (Sasha, 2026-11-28 14:05 MST: «Используй н
 | File | Card | What it shows |
 |---|---|---|
 | `B01.png`, `B01.es.png`, `B01.ru.png` | «Excitement is the compass of your professional path» (one example in three languages, M6) | five steps at the five ribs of a moonlit flower, cycle 5 → 1, attribution in the footer, green footer logo |
-EN and ES are Sasha's own final files (`final3_B01.png`, `final3_B01.es.png`, sent 2026-11-28 15:11 MST; caption «…and enjoy the ride.» without a smiley). RU is the repo render until Sasha's final RU arrives. B02 and B03 follow the same style but are not part of the etalon.
+All three are Sasha's own final files (`final3_B01.png`, `final3_B01.es.png`, sent 2026-11-28 15:11 MST; `final3_B01.ru.png`, 15:17 MST; caption «…and enjoy the ride.» without a smiley). B02 and B03 follow the same style but are not part of the etalon.
 
 **Etalon check** (each line yes, or the card is not ready):
 1. The title alone gives the shift: a claim with a verb, in Sasha's words (M2).
