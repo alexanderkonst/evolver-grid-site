@@ -13,6 +13,35 @@ GLOW = (236, 230, 208)
 BG_TOP = (9, 11, 20)
 BG_BOT = (17, 21, 36)
 
+# The drawn crescent this photo replaced: disc r26 at (990, 74) minus a disc shifted (+13, -6); its bbox at 1x.
+# Same position and size: the photo crescent is fitted into the box, mirrored so the lit side faces left as before.
+MOON_PHOTO = os.path.join(B, "moon-crescent.jpg")   # public domain, Wikimedia Commons File:Crescent_Moon.JPG (P. Bramwell)
+MOON_BBOX = (964, 48.5, 1007, 100.5)               # x0, y0, x1, y1 at 1x (the drawn crescent, measured at 2x)
+_moon_cache = {}
+def _moon_sprite():
+    """RGB sprite at 2x: the crescent cropped, mirrored, scaled to fit MOON_BBOX, sky black level removed."""
+    if "s" in _moon_cache: return _moon_cache["s"]
+    import numpy as np
+    im = Image.open(MOON_PHOTO).convert("RGB")
+    a = np.asarray(im).astype(float)
+    a = np.clip((a - 14) / (255 - 14), 0, 1) * 255            # drop sensor / JPEG haze in the sky
+    lum = a.max(axis=2)
+    ys, xs = np.where(lum > 30)
+    xs0 = xs[xs > im.width * 0.4]; ys0 = ys[xs > im.width * 0.4]    # ignore stray specks far from the crescent
+    box = (int(xs0.min()) - 6, int(ys0.min()) - 6, int(xs0.max()) + 7, int(ys0.max()) + 7)
+    crop = Image.fromarray(a.astype("uint8")).crop(box).transpose(Image.FLIP_LEFT_RIGHT)
+    bw, bh = (MOON_BBOX[2]-MOON_BBOX[0])*S, (MOON_BBOX[3]-MOON_BBOX[1])*S
+    k = min(bw / crop.width, bh / crop.height)                  # uniform scale: the Moon is never stretched
+    size = (max(1, round(crop.width*k)), max(1, round(crop.height*k)))
+    while crop.width > size[0]*2:                               # step down in halves for a clean downsample
+        crop = crop.resize((max(size[0], crop.width//2), max(size[1], crop.height//2)), Image.LANCZOS)
+    crop = crop.resize(size, Image.LANCZOS)
+    # centre in the box
+    spr = Image.new("RGB", (round(bw), round(bh)), (0, 0, 0))
+    spr.paste(crop, ((spr.width - crop.width)//2, (spr.height - crop.height)//2))
+    _moon_cache["s"] = spr
+    return spr
+
 _fc = {}
 def font(kind, size):
     key = (kind, size)
@@ -61,10 +90,9 @@ class Card:
         md = Image.new("RGBA", (w, h), (0,0,0,0)); mdd = ImageDraw.Draw(md)
         mx, my, mr = 990*S, 74*S, 26*S
         mdd.ellipse([mx-mr*2.2, my-mr*2.2, mx+mr*2.2, my+mr*2.2], fill=rgba(GLOW, 40))
-        md = md.filter(ImageFilter.GaussianBlur(30*S)); mdd = ImageDraw.Draw(md)
-        mdd.ellipse([mx-mr, my-mr, mx+mr, my+mr], fill=rgba(BRIGHT, 235))
-        mdd.ellipse([mx-mr+13*S, my-mr-6*S, mx+mr+13*S, my+mr-6*S], fill=(0,0,0,0))
+        md = md.filter(ImageFilter.GaussianBlur(30*S))
         self.im = Image.alpha_composite(self.im, md)
+        self._moon_photo()
         # opal sheen: faint diagonal iridescent band
         op = Image.new("RGBA", (w, h), (0,0,0,0))
         od = ImageDraw.Draw(op)
@@ -82,6 +110,16 @@ class Card:
             r = rnd.choice([1, 1, 1, 2]) * S // 2
             a = rnd.randrange(12, 48)
             sd.ellipse([x-r, y-r, x+r, y+r], fill=rgba(BRIGHT, a))
+
+    # ---------- the moon: a photo, screen-blended ----------
+    def _moon_photo(self):
+        """The real crescent (moon-crescent.jpg) in the box the drawn crescent used (MOON_BBOX)."""
+        x0, y0 = int(MOON_BBOX[0]*S), int(MOON_BBOX[1]*S)
+        sprite = _moon_sprite()
+        # screen blend: the black sky adds nothing, so no square edge can show on any background
+        base = self.im.crop((x0, y0, x0 + sprite.width, y0 + sprite.height)).convert("RGB")
+        out = ImageChops.screen(base, sprite)
+        self.im.paste(out.convert("RGBA"), (x0, y0))
 
     # ---------- text helpers ----------
     def wrap(self, text, f, maxw):

@@ -295,7 +295,7 @@ def fingerprint_renderer():
     kit = os.path.join(skins.INFOGRAPHICS, "kit")
     files = [os.path.join(kit, n) for n in ("vocab.py", "skins.py", "render.py", "spec.py", "__init__.py")]
     eng = skins.ENGINE
-    files += [os.path.join(eng, n) for n in sorted(os.listdir(eng)) if n.endswith((".py", ".png"))]
+    files += [os.path.join(eng, n) for n in sorted(os.listdir(eng)) if n.endswith((".py", ".png", ".jpg"))]
     for d in {os.path.join(eng, "fonts"), skins.FONTS}:
         if os.path.isdir(d):
             files += [os.path.join(d, n) for n in sorted(os.listdir(d))]
