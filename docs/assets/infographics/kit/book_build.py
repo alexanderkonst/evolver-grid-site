@@ -14,6 +14,7 @@ Writes   book/<folder>/<id>.png                      the card (only when its pix
                                                      (KEY: toc, cards-<folder>); the prose around the markers is hand-written
          book/sheet.png                              contact sheet, manifest order
          book/book.lock.json                         what each PNG was built from (spec + script + renderer)
+--check also lints book/ideascape.yaml against book.yaml and the specs' `ideas:` (kit/ideascape.py; `ideas:` is not part of a card's fingerprint).
 "Changed" = the card's spec or script, or the renderer (kit vocab/skins/render/spec + engine-v4), differs from the lock.
 --check compares those fingerprints, not pixels, so it does not depend on the machine's Pillow version.
 """
@@ -30,7 +31,7 @@ from collections import namedtuple
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kit import asis, book_sync, lint, render, sheet, skins, spec as specmod  # noqa: E402
+from kit import asis, book_sync, ideascape, lint, render, sheet, skins, spec as specmod  # noqa: E402
 
 REPO = os.path.normpath(os.path.join(skins.INFOGRAPHICS, "..", "..", ".."))
 Paths = namedtuple("Paths", "book public ts md")  # book = dir holding book.yaml, cards and sheet.png
@@ -55,7 +56,8 @@ def _word(status):
 
 def load(paths=DEFAULT):
     """-> (title, chapters, errors). chapters: flat list in reading order of dicts
-    {number, depth, title, note, toc, coming, cards}; a part's sections follow the part."""
+    {number, depth, title, note, toc, idea, coming, cards}; a part's sections follow the part.
+    `idea` is the chapter's node in book/ideascape.yaml (checked by kit/ideascape.py, not here)."""
     errors = []
     with open(os.path.join(paths.book, "book.yaml"), encoding="utf-8") as f:
         data = yaml.safe_load(f)
@@ -79,7 +81,7 @@ def load(paths=DEFAULT):
         if coming and cards:
             errors.append(f"{where}: status to-make but it lists cards")
         chapters.append(dict(number=num, depth=depth, title=node.get("title", ""), note=node.get("note"),
-                             toc=node.get("toc"), coming=coming, cards=cards))
+                             toc=node.get("toc"), idea=node.get("idea"), coming=coming, cards=cards))
         for s in node.get("sections") or []:
             if depth == 2:
                 errors.append(f"{where}: sections nest one level only")
@@ -271,7 +273,8 @@ def fingerprint_card(spec):
     h = hashlib.sha256()
     for p in (spec.path, spec.script):
         with open(p, "rb") as f:
-            h.update(f.read())
+            raw = f.read()
+        h.update(ideascape.strip_ideas(raw) if p == spec.path else raw)  # `ideas:` draws nothing: linking an idea never rebuilds a PNG
         h.update(b"\0")
     return h.hexdigest()
 
@@ -487,6 +490,7 @@ def check(paths=DEFAULT, skip_lint=False, say=print):
                     bad += render_card(c, paths, os.path.join(tmp, "x.png"))
                 except Exception as e:  # a script that no longer renders
                     bad.append(f"FAIL  {c['id']}  render {type(e).__name__}: {e}")
+    bad += [f"ideascape: {p}" for p in ideascape.run(paths)]
     return _report(bad, say, len(cards))
 
 

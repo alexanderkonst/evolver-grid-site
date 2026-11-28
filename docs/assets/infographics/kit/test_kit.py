@@ -8,7 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 INF = os.path.dirname(HERE)
 sys.path.insert(0, INF)
-from kit import asis, book_build, book_sync, compare, lint, render, skins, spec as specmod  # noqa: E402
+from kit import asis, book_build, book_sync, compare, ideascape, lint, render, skins, spec as specmod  # noqa: E402
 
 
 class Fake:
@@ -302,23 +302,41 @@ class BookSync(unittest.TestCase):
 
 
 MANIFEST = """title: T
+idea: t
 chapters:
   - number: "1"
     title: Opening
+    idea: opening
     status: to-make
     note: the main one
   - number: "2"
     title: Part
+    idea: part
     sections:
       - number: "2.1"
         title: First
+        idea: first
         cards:
 %s
       - number: "2.2"
         title: Later
+        idea: later
         status: to-make
         toc: "(and so on)"
 """
+def node(i, claim, level, parent, children=(), status="draft"):
+    return (f"  - id: {i}\n    claim: {claim!r}\n    level: {level}\n    parent: {parent if parent else 'null'}\n"
+            f"    children: [{', '.join(children)}]\n    relates: []\n    sources: []\n    status: {status}\n    version: 1\n")
+
+
+IDEASCAPE = "title: T\nnodes:\n" + "".join([
+    node("t", "The whole", "book", None, ["opening", "part"]),
+    node("opening", "It opens", "chapter", "t"),
+    node("part", "It has parts", "chapter", "t", ["first", "later"]),
+    node("first", "First comes first", "section", "part", ["i-a", "i-b"]),
+    node("later", "Later comes later", "section", "part"),
+    node("i-a", "Similar, and different", "idea", "first", status="approved"),
+    node("i-b", "Seen value restores the exchange", "idea", "first")])
 BOOKMD = """# Book
 <!-- book:begin toc (generated) -->
 old
@@ -344,8 +362,9 @@ class BookBuild(unittest.TestCase):
                 src = os.path.join(INF, "kit", "proof", n + ext)
                 with open(src, encoding="utf-8") as f:
                     t = f.read()
-                if ext == ".card.yaml":  # make them Book cards of chapter 2.1
+                if ext == ".card.yaml":  # make them Book cards of chapter 2.1, each linked to its idea
                     t = t.replace('chapter: "3.2"', 'chapter: "2.1"').replace('chapter: "3.3"', 'chapter: "2.1"')
+                    t = t.replace('chapter: "2.1"\n', 'chapter: "2.1"\nideas: [%s]\n' % ("i-a" if n.startswith("ideal") else "i-b"), 1)
                 with open(os.path.join(r, "book", "proof", n + ext), "w", encoding="utf-8") as f:
                     f.write(t)
         cls.paths = book_build.Paths(book=os.path.join(r, "book"), public=os.path.join(r, "public"),
@@ -361,6 +380,8 @@ class BookBuild(unittest.TestCase):
             f.write(MANIFEST % cards)
         with open(self.paths.md, "w", encoding="utf-8") as f:
             f.write(BOOKMD)
+        with open(os.path.join(self.paths.book, "ideascape.yaml"), "w", encoding="utf-8") as f:
+            f.write(IDEASCAPE)
 
     def test_text_generation_follows_manifest_order(self):
         self.write(["laws-v4-l3", "ideal-client-02"])
@@ -436,6 +457,7 @@ class BookBuild(unittest.TestCase):
 
 AS_IS_SPEC = """id: asis-01
 chapter: "2.1"
+ideas: [i-a]
 kind: as_is
 source: asis-01.source.jpeg
 title: "Drawn By Hand"
@@ -464,8 +486,10 @@ class AsIs(unittest.TestCase):
         self.paths = book_build.Paths(book=os.path.join(r, "book"), public=os.path.join(r, "public"),
                                       ts=os.path.join(r, "infographicBook.ts"), md=os.path.join(r, "BOOK.md"))
         with open(os.path.join(self.paths.book, "book.yaml"), "w", encoding="utf-8") as f:
-            f.write('title: T\nchapters:\n  - number: "2"\n    title: Part\n    sections:\n      - number: "2.1"\n'
-                    '        title: First\n        cards:\n          - {id: asis-01, spec: hand/asis-01.card.yaml, status: approved v1}\n')
+            f.write('title: T\nidea: t\nchapters:\n  - number: "2"\n    title: Part\n    idea: part\n    sections:\n      - number: "2.1"\n'
+                    '        title: First\n        idea: first\n        cards:\n          - {id: asis-01, spec: hand/asis-01.card.yaml, status: approved v1}\n')
+        with open(os.path.join(self.paths.book, "ideascape.yaml"), "w", encoding="utf-8") as f:
+            f.write(IDEASCAPE)
         with open(self.paths.md, "w", encoding="utf-8") as f:  # BOOK.md lists the card, as the real one does
             f.write(BOOKMD + "<!-- book:begin cards-hand -->\nold\n<!-- book:end cards-hand -->\n")
 
@@ -525,6 +549,162 @@ class AsIs(unittest.TestCase):
         out = []
         self.assertNotEqual(book_build.build(self.paths, say=out.append), 0)
         self.assertTrue(any("source-file" in l for l in out), out)
+
+
+class IdeaScape(unittest.TestCase):
+    """book/ideascape.yaml: the four lint rules of #580 L1, each failing on its own violation, and `ideas:` never marks a PNG stale."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        r = cls.tmp.name
+        os.makedirs(os.path.join(r, "book", "proof")); os.makedirs(os.path.join(r, "public"))
+        cls.paths = book_build.Paths(book=os.path.join(r, "book"), public=os.path.join(r, "public"),
+                                     ts=os.path.join(r, "infographicBook.ts"), md=os.path.join(r, "BOOK.md"))
+        cls.specs = {}
+        for n, idea in (("ideal-client-02", "i-a"), ("laws-v4-l3", "i-b")):
+            for ext in (".card.yaml", ".py"):
+                with open(os.path.join(INF, "kit", "proof", n + ext), encoding="utf-8") as f:
+                    s = f.read()
+                if ext == ".card.yaml":
+                    s = s.replace('chapter: "3.2"', 'chapter: "2.1"').replace('chapter: "3.3"', 'chapter: "2.1"')
+                    s = s.replace('chapter: "2.1"\n', 'chapter: "2.1"\nideas: [%s]\n' % idea, 1)
+                    cls.specs[n] = os.path.join(r, "book", "proof", n + ext)
+                with open(os.path.join(r, "book", "proof", n + ext), "w", encoding="utf-8") as f:
+                    f.write(s)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        self.write()
+
+    def write(self, ideascape_text=IDEASCAPE, manifest=None):
+        cards = "\n".join(f"          - {{id: {i}, spec: proof/{i}.card.yaml, status: draft v1}}" for i in ("ideal-client-02", "laws-v4-l3"))
+        with open(os.path.join(self.paths.book, "book.yaml"), "w", encoding="utf-8") as f:
+            f.write((manifest or MANIFEST) % cards)
+        with open(os.path.join(self.paths.book, "ideascape.yaml"), "w", encoding="utf-8") as f:
+            f.write(ideascape_text)
+        with open(self.paths.md, "w", encoding="utf-8") as f:
+            f.write(BOOKMD)
+
+    def problems(self):
+        return ideascape.run(self.paths)
+
+    def assertProblem(self, needle):
+        got = self.problems()
+        self.assertTrue(any(needle in p for p in got), (needle, got))
+
+    def test_a_clean_tree_passes(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_rule1_a_listed_card_without_ideas_fails(self):
+        path = self.specs["laws-v4-l3"]
+        with open(path, encoding="utf-8") as f:
+            good = f.read()
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(good.replace("ideas: [i-b]\n", ""))
+            self.assertProblem("card laws-v4-l3: has no `ideas:`")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(good.replace("ideas: [i-b]", "ideas: [i-ghost]"))
+            self.assertProblem("idea 'i-ghost' does not exist")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(good.replace("ideas: [i-b]", "ideas:\n  - i-b"))
+            self.assertProblem("must be one line")
+        finally:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(good)
+
+    def scape(self, **kids):
+        """IDEASCAPE with the children of some nodes changed: parent fields follow, so only the placement differs."""
+        kids = {"first": ["i-a", "i-b"], "later": [], **kids}
+        parent = {c: p for p, cs in kids.items() for c in cs}
+        return "title: T\nnodes:\n" + "".join([
+            node("t", "The whole", "book", None, ["opening", "part"]),
+            node("opening", "It opens", "chapter", "t", kids.get("opening", [])),
+            node("part", "It has parts", "chapter", "t", [k for k in ("first", "later") if k not in kids.get("opening", [])]),
+            node("first", "First comes first", "section", "opening" if "first" in kids.get("opening", []) else "part", kids["first"]),
+            node("later", "Later comes later", "section", "part", kids["later"]),
+            node("i-a", "Similar, and different", "idea", parent["i-a"], status="approved"),
+            node("i-b", "Seen value restores the exchange", "idea", parent["i-b"])])
+
+    def test_rule2_a_card_outside_its_sections_subtree_fails(self):
+        self.write(self.scape())
+        self.assertEqual(self.problems(), [])
+        self.write(self.scape(first=["i-a"], later=["i-b"]))
+        self.assertFalse([p for p in self.problems() if "orphan" in p or "child" in p])  # the tree itself is sound, only the placement is wrong
+        self.assertProblem("card laws-v4-l3: main idea i-b is not inside the idea of section 2.1 (first)")
+
+    def test_rule3_orphans_and_broken_links_fail(self):
+        self.write(IDEASCAPE.replace("parent: first\n    children: []", "parent: nowhere\n    children: []", 1))
+        self.assertProblem("orphan, parent 'nowhere' does not exist")
+        self.write(IDEASCAPE.replace("children: [i-a, i-b]", "children: [i-a]"))
+        self.assertProblem("parent first does not list it as a child")
+        self.write(IDEASCAPE.replace("children: [opening, part]", "children: [opening]"))
+        self.assertProblem("parent t does not list it as a child")
+        self.write(IDEASCAPE + node("lost", "Nobody holds me", "idea", None))
+        self.assertProblem("exactly one root")
+
+    def test_rule4_duplicate_claims_fail_even_with_other_case_and_a_full_stop(self):
+        self.write(IDEASCAPE.replace("'It opens'", "'First comes first.'"))
+        self.assertProblem("duplicate claim in opening, first")
+        self.write(IDEASCAPE.replace("'It opens'", "'FIRST  comes first'"))
+        self.assertProblem("duplicate claim in opening, first")
+
+    def test_shape_levels_relations_and_the_manifest_mirror(self):
+        self.write(IDEASCAPE.replace("level: section\n    parent: part", "level: chapter\n    parent: part", 1))
+        self.assertProblem("a chapter cannot sit under a chapter")
+        self.write(IDEASCAPE.replace("relates: []\n    sources: []\n    status: approved", "relates: [{to: i-b, kind: loves}]\n    sources: []\n    status: approved"))
+        self.assertProblem("relation kind 'loves'")
+        self.write(IDEASCAPE.replace("relates: []\n    sources: []\n    status: approved", "relates: [{to: i-b, kind: supports}]\n    sources: []\n    status: approved"))
+        self.assertEqual(self.problems(), [])  # a good relation is fine
+        self.write(IDEASCAPE, manifest=MANIFEST.replace("        idea: first\n", ""))
+        self.assertProblem("chapter 2.1: no `idea:` in book.yaml")
+        self.write(self.scape(opening=["first"]))
+        self.assertProblem("idea first sits under 'opening', book.yaml nests it under 'part'")
+
+    def test_check_runs_the_lint_and_linking_an_idea_keeps_the_png(self):
+        out = []
+        self.assertEqual(book_build.build(self.paths, say=out.append), 0, out)
+        self.assertEqual(book_build.check(self.paths, say=out.append), 0, out)
+        path = self.specs["laws-v4-l3"]
+        with open(path, encoding="utf-8") as f:
+            good = f.read()
+        lock = book_build.read_lock(self.paths)
+        try:  # change only the ideas line: nothing becomes stale
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(good.replace("ideas: [i-b]", "ideas: [i-b, i-a]"))
+            self.assertEqual(book_build.check(self.paths, skip_lint=True, say=lambda *_: None), 0)
+            out = []
+            self.assertEqual(book_build.build(self.paths, say=out.append), 0, out)
+            self.assertIn("rendered 0 of 2 card(s)", "\n".join(out))
+            self.assertEqual(book_build.read_lock(self.paths), lock)
+            with open(path, "w", encoding="utf-8") as f:  # a real edit still is stale
+                f.write(good + "# touched\n")
+            self.assertNotEqual(book_build.check(self.paths, skip_lint=True, say=lambda *_: None), 0)
+            with open(path, "w", encoding="utf-8") as f:  # a broken link fails --check with the idea-scape named
+                f.write(good.replace("ideas: [i-b]", "ideas: [i-ghost]"))
+            out = []
+            self.assertNotEqual(book_build.check(self.paths, skip_lint=True, say=out.append), 0)
+            self.assertTrue(any("ideascape: card laws-v4-l3" in l for l in out), out)
+        finally:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(good)
+            book_build.build(self.paths, say=lambda *_: None)
+
+    def test_the_real_book_passes_and_every_listed_card_has_a_main_idea(self):
+        self.assertEqual(ideascape.run(book_build.DEFAULT), [])
+        _, chapters, errors = book_build.load(book_build.DEFAULT)
+        self.assertEqual(errors, [])
+        cards = [c for ch in chapters for c in ch["cards"] if not c["placeholder"]]
+        self.assertGreater(len(cards), 50)
+        self.assertTrue(all(c["spec"]["ideas"][0] for c in cards))
+        nodes, _ = ideascape.load(book_build.DEFAULT.book)
+        for b in ("B01", "B02", "B03"):  # the unpublished ADP Body cards are seeded too
+            s = specmod.load(os.path.join(INF, "book", "adp", b + ".card.yaml"))
+            self.assertIn(s["ideas"][0], nodes)
 
 
 class CaptionSize(unittest.TestCase):

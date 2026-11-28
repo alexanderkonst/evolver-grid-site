@@ -10,6 +10,8 @@ and touching them would mark all the drawn cards stale.
 import hashlib
 import os
 
+from kit import ideascape
+
 KIND = "as_is"
 RULES = ("spec-fields", "source-file")
 NEEDED = ("id", "chapter", "title", "caption", "source")
@@ -61,6 +63,7 @@ def fingerprint(spec):
     h = hashlib.sha256()
     for p in (spec.path, source_path(spec)):
         with open(p, "rb") as f:
-            h.update(f.read())
+            raw = f.read()
+        h.update(ideascape.strip_ideas(raw) if p == spec.path else raw)  # `ideas:` draws nothing
         h.update(b"\0")
     return h.hexdigest()

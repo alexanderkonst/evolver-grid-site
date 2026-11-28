@@ -1,0 +1,913 @@
+# The idea-scape of the Book: one tree of ideas (book > chapter > section > idea). Spec: issue #580 (Holonic Book Wizard), layer L1.
+# Source of truth for WHAT the Book says and how the ideas nest; book.yaml says in what ORDER the cards are shown.
+# Lint: `python3 kit/ideascape.py` (also run by `python3 kit/book_build.py --check`). See kit/README.md, section "Idea-scape".
+#
+# Node: id (stable slug, never reused) | claim (the shift, one complete thought) | level (book|chapter|section|idea)
+#       parent (id; the root has none) | children (ids, in reading order) | relates ([{to, kind}], kind: supports|contrasts|precedes|example-of)
+#       sources (knowledgegraph paths) | status (draft|approved) | version
+# Seeded 2026-11-28 (W1). A claim of an idea node is the title of its card as it stands (card status = node status).
+# Every claim of a chapter or section node, and of adp-body, is NEW wording: status draft, waits for Sasha's signature.
+# `relates` is empty on purpose: relations are added with Sasha, not guessed.
+# A card links back from its spec: `ideas: [<id>, ...]`, main idea first. A chapter or section of book.yaml links with `idea: <id>`.
+title: The Book of Psychoactive Infographics
+nodes:
+
+  - id: book
+    claim: "Pictures that change the person who looks: from dormant potential to a unique business."
+    level: book
+    parent: null
+    children: [adp, see-yourself, unique-business, grow, system-behind-it]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Activate Your Dormant Potential (chapter/section of book.yaml)
+  - id: adp
+    claim: "Growth is waking the potential that is already inside you."
+    level: chapter
+    parent: book
+    children: [adp-body]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # See yourself (chapter/section of book.yaml)
+  - id: see-yourself
+    claim: "Growth starts with seeing yourself clearly."
+    level: chapter
+    parent: book
+    children: [uniqueness, mission, resources, quality-of-life]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Uniqueness (top talent) (chapter/section of book.yaml)
+  - id: uniqueness
+    claim: "Your uniqueness is your gift to the world, and it can be found."
+    level: section
+    parent: see-yourself
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Mission (chapter/section of book.yaml)
+  - id: mission
+    claim: "Your mission is the direction your uniqueness points."
+    level: section
+    parent: see-yourself
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Resources (chapter/section of book.yaml)
+  - id: resources
+    claim: "Your resources are what you already have to walk your mission."
+    level: section
+    parent: see-yourself
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Quality of life (chapter/section of book.yaml)
+  - id: quality-of-life
+    claim: "Quality of life shows whether the growth is real."
+    level: section
+    parent: see-yourself
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Branch A, default: Unique Business (chapter/section of book.yaml)
+  - id: unique-business
+    claim: "A unique business is the crystallization of who you are."
+    level: chapter
+    parent: book
+    children:
+      - business-first-principles
+      - choosing-your-client
+      - results-fair-exchange
+      - fmf-discovery
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Business from first principles (chapter/section of book.yaml)
+  - id: business-first-principles
+    claim: "A business is built from a few primitives, and the first is two humans."
+    level: section
+    parent: unique-business
+    children:
+      - i-integrated-marketing-01
+      - i-primitives-01
+      - i-primitives-02
+      - i-primitives-03
+      - i-primitives-04
+      - i-primitives-05
+      - i-primitives-06
+      - i-primitives-07
+      - i-primitives-08
+      - i-primitives-09
+      - i-primitives-10
+      - i-primitives-11
+      - i-primitives-12
+      - i-primitives-13
+      - i-primitives-14
+      - i-primitives-15
+      - i-primitives-16
+      - i-primitives-17
+      - i-primitives-18
+      - i-primitives-19
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card integrated-marketing-01  (integrated-marketing/integrated-marketing-01.card.yaml)
+  - id: i-integrated-marketing-01
+    claim: "Integrated Marketing"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: approved
+    version: 1
+
+  # card primitives-01  (first-principles/primitives-01.card.yaml)
+  - id: i-primitives-01
+    claim: "Two Humans"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-02  (first-principles/primitives-02.card.yaml)
+  - id: i-primitives-02
+    claim: "Process, Change, Exchange"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-03  (first-principles/primitives-03.card.yaml)
+  - id: i-primitives-03
+    claim: "The DNA of a Business"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-04  (first-principles/primitives-04.card.yaml)
+  - id: i-primitives-04
+    claim: "Uniqueness and Myth"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-05  (first-principles/primitives-05.card.yaml)
+  - id: i-primitives-05
+    claim: "Tribe and Transition"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-06  (first-principles/primitives-06.card.yaml)
+  - id: i-primitives-06
+    claim: "Promise Becomes Tagline"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-07  (first-principles/primitives-07.card.yaml)
+  - id: i-primitives-07
+    claim: "One Signal, Many Formats"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-08  (first-principles/primitives-08.card.yaml)
+  - id: i-primitives-08
+    claim: "Human Signal First"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-09  (first-principles/primitives-09.card.yaml)
+  - id: i-primitives-09
+    claim: "Primitive or Noise"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-10  (first-principles/primitives-10.card.yaml)
+  - id: i-primitives-10
+    claim: "Two Signals"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-11  (first-principles/primitives-11.card.yaml)
+  - id: i-primitives-11
+    claim: "Business and Product"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-12  (first-principles/primitives-12.card.yaml)
+  - id: i-primitives-12
+    claim: "One Product, One Button"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-13  (first-principles/primitives-13.card.yaml)
+  - id: i-primitives-13
+    claim: "Start With Who"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-14  (first-principles/primitives-14.card.yaml)
+  - id: i-primitives-14
+    claim: "Two Dead Ends"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-15  (first-principles/primitives-15.card.yaml)
+  - id: i-primitives-15
+    claim: "Equity VC Is a Casino"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-16  (first-principles/primitives-16.card.yaml)
+  - id: i-primitives-16
+    claim: "The Interchangeable Founder"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-17  (first-principles/primitives-17.card.yaml)
+  - id: i-primitives-17
+    claim: "Sell What They Want"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-18  (first-principles/primitives-18.card.yaml)
+  - id: i-primitives-18
+    claim: "Ready to Receive"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card primitives-19  (first-principles/primitives-19.card.yaml)
+  - id: i-primitives-19
+    claim: "Find the Primitive"
+    level: idea
+    parent: business-first-principles
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Choosing your client (chapter/section of book.yaml)
+  - id: choosing-your-client
+    claim: "Your ideal client stands where you once stood."
+    level: section
+    parent: unique-business
+    children:
+      - i-ideal-client-01
+      - i-ideal-client-02
+      - i-ideal-client-03
+      - i-ideal-client-04
+      - i-ideal-client-05
+      - i-ideal-client-06
+      - i-ideal-client-07
+      - i-ideal-client-08
+      - i-ideal-client-09
+      - i-iii-01
+      - i-iii-02
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-01  (ideal-client/ideal-client-01.card.yaml)
+  - id: i-ideal-client-01
+    claim: "Your Ideal Client Is You"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-02  (ideal-client/ideal-client-02.card.yaml)
+  - id: i-ideal-client-02
+    claim: "Similar, and Different"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-03  (ideal-client/ideal-client-03.card.yaml)
+  - id: i-ideal-client-03
+    claim: "Three Kinds of Marketing"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-04  (ideal-client/ideal-client-04.card.yaml)
+  - id: i-ideal-client-04
+    claim: "Take Them to the Next Village"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-05  (ideal-client/ideal-client-05.card.yaml)
+  - id: i-ideal-client-05
+    claim: "The Delta Is the Product"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-06  (ideal-client/ideal-client-06.card.yaml)
+  - id: i-ideal-client-06
+    claim: "The Product Ladder"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-07  (ideal-client/ideal-client-07.card.yaml)
+  - id: i-ideal-client-07
+    claim: "Your Method Already Exists"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-08  (ideal-client/ideal-client-08.card.yaml)
+  - id: i-ideal-client-08
+    claim: "The Key Is Inside"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card ideal-client-09  (ideal-client/ideal-client-09.card.yaml)
+  - id: i-ideal-client-09
+    claim: "One Path"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card III.01  (laws/III.01.card.yaml)
+  - id: i-iii-01
+    claim: "Three Readinesses Multiply"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card III.02  (laws/III.02.card.yaml)
+  - id: i-iii-02
+    claim: "Which Program to Offer"
+    level: idea
+    parent: choosing-your-client
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Results and fair exchange (chapter/section of book.yaml)
+  - id: results-fair-exchange
+    claim: "A result the client has seen is a result they pay for fairly."
+    level: section
+    parent: unique-business
+    children: [i-vi-01, i-vi-02, i-vi-03]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card VI.01  (laws/VI.01.card.yaml)
+  - id: i-vi-01
+    claim: "Their Own 0–10 Scale"
+    level: idea
+    parent: results-fair-exchange
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card VI.02  (laws/VI.02.card.yaml)
+  - id: i-vi-02
+    claim: "Compared to What You Expected"
+    level: idea
+    parent: results-fair-exchange
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card VI.03  (laws/VI.03.card.yaml)
+  - id: i-vi-03
+    claim: "Seen Change Gets Paid Fairly"
+    level: idea
+    parent: results-fair-exchange
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Founder-Market Fit Discovery (chapter/section of book.yaml)
+  - id: fmf-discovery
+    claim: "Founder-market fit is found by articulating your uniqueness, not by testing segments."
+    level: section
+    parent: unique-business
+    children:
+      - i-fmf-01
+      - i-fmf-02
+      - i-fmf-03
+      - i-fmf-04
+      - i-fmf-05
+      - i-fmf-06
+      - i-fmf-07
+      - i-fmf-08
+      - i-fmf-09
+      - i-fmf-10
+      - i-fmf-11
+      - i-fmf-12
+      - i-fmf-13
+      - i-fmf-14
+      - i-fmf-15
+      - i-fmf-16
+      - i-fmf-17
+      - i-fmf-18
+      - i-fmf-19
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-01  (fmf/fmf-01.card.yaml)
+  - id: i-fmf-01
+    claim: "Gamified Professional Success"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-02  (fmf/fmf-02.card.yaml)
+  - id: i-fmf-02
+    claim: "The Session Arc"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-03  (fmf/fmf-03.card.yaml)
+  - id: i-fmf-03
+    claim: "Six Traps (1/2)"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-04  (fmf/fmf-04.card.yaml)
+  - id: i-fmf-04
+    claim: "Six Traps (2/2)"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-05  (fmf/fmf-05.card.yaml)
+  - id: i-fmf-05
+    claim: "Three Mirrors"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-06  (fmf/fmf-06.card.yaml)
+  - id: i-fmf-06
+    claim: "The Mirror Principle"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-07  (fmf/fmf-07.card.yaml)
+  - id: i-fmf-07
+    claim: "Inner Growth Is the Highest Leverage"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-08  (fmf/fmf-08.card.yaml)
+  - id: i-fmf-08
+    claim: "The Seven Artifacts"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-09  (fmf/fmf-09.card.yaml)
+  - id: i-fmf-09
+    claim: "Founder Academy Dials"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-10  (fmf/fmf-10.card.yaml)
+  - id: i-fmf-10
+    claim: "Radical Simplification of Business"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-11  (fmf/fmf-11.card.yaml)
+  - id: i-fmf-11
+    claim: "The Door Is Your Uniqueness"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-12  (fmf/fmf-12.card.yaml)
+  - id: i-fmf-12
+    claim: "The Key Is Its Articulation"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-13  (fmf/fmf-13.card.yaml)
+  - id: i-fmf-13
+    claim: "The Waterfall"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-14  (fmf/fmf-14.card.yaml)
+  - id: i-fmf-14
+    claim: "Conscious Entrepreneurship"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-15  (fmf/fmf-15.card.yaml)
+  - id: i-fmf-15
+    claim: "Clarity, Strategy, Action"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-16  (fmf/fmf-16.card.yaml)
+  - id: i-fmf-16
+    claim: "The Living Venture Flywheel"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-17  (fmf/fmf-17.card.yaml)
+  - id: i-fmf-17
+    claim: "Metaphysical Basis: Elements and Centres"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-18  (fmf/fmf-18.card.yaml)
+  - id: i-fmf-18
+    claim: "The Eight Phases"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card fmf-19  (fmf/fmf-19.card.yaml)
+  - id: i-fmf-19
+    claim: "Invitation Architecture"
+    level: idea
+    parent: fmf-discovery
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Branch B: Grow (chapter/section of book.yaml)
+  - id: grow
+    claim: "Growth goes on after the business: more learning, more of your potential awake."
+    level: chapter
+    parent: book
+    children: [consciousness-meets-science, next-grow-courses]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Consciousness Meets Science (chapter/section of book.yaml)
+  - id: consciousness-meets-science
+    claim: "Consciousness and science describe the same growth from two sides."
+    level: section
+    parent: grow
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Next Grow courses (chapter/section of book.yaml)
+  - id: next-grow-courses
+    claim: "Each next course is another turn of the growth cycle."
+    level: section
+    parent: grow
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Closing: the system behind it (chapter/section of book.yaml)
+  - id: system-behind-it
+    claim: "One transformation lives in three forms, and the world already knows each piece."
+    level: chapter
+    parent: book
+    children: [i-vii-01, i-noosphere-1, i-noosphere-2, i-noosphere-3]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card VII.01  (laws/VII.01.card.yaml)
+  - id: i-vii-01
+    claim: "One Transformation, Three Forms"
+    level: idea
+    parent: system-behind-it
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card noosphere-1  (noosphere/noosphere-1.card.yaml)
+  - id: i-noosphere-1
+    claim: "Every Cell Has a Neighbor"
+    level: idea
+    parent: system-behind-it
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card noosphere-2  (noosphere/noosphere-2.card.yaml)
+  - id: i-noosphere-2
+    claim: "The Founder, Replaced"
+    level: idea
+    parent: system-behind-it
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card noosphere-3  (noosphere/noosphere-3.card.yaml)
+  - id: i-noosphere-3
+    claim: "Most Venture Funds Lose to an Index Fund"
+    level: idea
+    parent: system-behind-it
+    children: []
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # Body (ADP path, unpublished)
+  - id: adp-body
+    claim: "Vitality is already inside you: build the physical foundation and learn to listen to your body."
+    level: section
+    parent: adp
+    children: [i-b01, i-b02, i-b03]
+    relates: []
+    sources: []
+    status: draft
+    version: 1
+
+  # card B01  (adp/B01.card.yaml)
+  - id: i-b01
+    claim: "Excitement is your body's compass"
+    level: idea
+    parent: adp-body
+    children: []
+    relates: []
+    sources: ["10 Sources/youtube/bashar/undated-five-step-formula.md"]
+    status: draft
+    version: 1
+
+  # card B02  (adp/B02.card.yaml)
+  - id: i-b02
+    claim: "Life energy is received, not only generated"
+    level: idea
+    parent: adp-body
+    children: []
+    relates: []
+    sources: ["10 Sources/youtube/michio-kushi/undated-why-most-people-never-access-full-energy.md"]
+    status: draft
+    version: 1
+
+  # card B03  (adp/B03.card.yaml)
+  - id: i-b03
+    claim: "You are a river, not a battery"
+    level: idea
+    parent: adp-body
+    children: []
+    relates: []
+    sources: ["10 Sources/youtube/michio-kushi/undated-why-most-people-never-access-full-energy.md"]
+    status: draft
+    version: 1

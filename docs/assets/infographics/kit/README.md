@@ -11,6 +11,7 @@ Needs `pip install pillow numpy pyyaml` (matplotlib + scipy only for the old `fy
 | `spec.py`, `render.py` | load `<card>.card.yaml`; import `<card>.py`, call `build(spec)`, save `<card>.png` |
 | `lint.py` | 8 rules on a rendered card, read from `card.log` (not image recognition) |
 | `book_build.py` | the Book from one manifest: `book/book.yaml` → render, lint, PNGs, reader data, BOOK.md blocks, `book/sheet.png`; `--check` for CI (see Book below) |
+| `ideascape.py` | the idea-scape lint: `book/ideascape.yaml` vs `book.yaml` and the specs' `ideas:`; also run by `book_build.py --check` (see Idea-scape below) |
 | `asis.py` | as-is cards (`kind: as_is`): the author's picture converted to PNG, never drawn or restyled; its two lint rules (see Recipe: add a card the author drew) |
 | `book_sync.py` | `--check`: spec title/caption equal `BOOK.md` and `src/data/infographicBook.ts` |
 | `sheet.py` | one contact sheet PNG per batch: grid, each card with id + title |
@@ -46,6 +47,7 @@ One file per card, beside its script and PNG: `<card>.card.yaml`, `<card>.py`, `
 | `skin` | yes | `v4` \| `grayscale` \| `moonworld` |
 | `text` | yes | every other on-card string, any shape your script wants. `eyebrow` is read by `vocab.card()` |
 | `sources` | yes | list of where it came from: files, calls, sessions |
+| `ideas` | Book cards | one line, `ideas: [<id>, …]`, the card's ideas in `book/ideascape.yaml`, the main idea first (see Idea-scape). Draws nothing: not part of the card's fingerprint |
 | `number`, `of` | no | footer `NN / TT` (default 1 / 1) |
 | `caption_size` | no | px size of the line under the title (default: the engine's 26). ADP cards use 30, the body size of the ideal-client cards |
 | `max_words` | no | waiver above the skin's 25. Only for ported legacy cards; shows up in the lint line |
@@ -154,6 +156,32 @@ A hand drawing, a photo or any finished picture goes into the Book untouched. It
 2. Write `book/<folder>/<id>.card.yaml` with `kind: as_is`, `source: <that file name>`, `id`, `chapter`, `title`, `caption` (`text`, `author`, `sources` are for the record). No `skin`, no `<id>.py`.
 3. List it in `book/book.yaml` like any card, then `python3 kit/book_build.py`: it converts the source to `book/<folder>/<id>.png` and `public/infographics/book/<folder>/<id>.png`, records spec + source in `book.lock.json` and regenerates the rest. Changing the source file marks the card stale (`--check` fails until you rebuild).
 Lint checks two things only: `spec-fields` (id, chapter, title, caption, source present) and `source-file` (the file exists). No footer, margin, palette or word rules apply. Example: `book/integrated-marketing/`.
+
+## Idea-scape
+
+`book/ideascape.yaml` is the tree of ideas behind the Book (issue #580, layer L1): **what** the Book says and how it nests. `book.yaml` stays the **order** in which cards are shown. One tree, four levels: `book > chapter > section > idea`; an idea may hold ideas.
+
+| Node field | |
+|---|---|
+| `id` | stable slug (`a-z`, `0-9`, dashes), never reused or renamed by hand |
+| `claim` | the shift, one complete thought. For an idea seeded from a card it is that card's title |
+| `level` | `book` · `chapter` · `section` · `idea` |
+| `parent`, `children` | the tree, both written down and kept in agreement; the root has `parent: null` |
+| `relates` | `[{to: <id>, kind: supports \| contrasts \| precedes \| example-of}]`; empty at the seed |
+| `sources` | knowledgegraph paths |
+| `status`, `version` | `draft \| approved`, an integer. Claims of chapters and sections are new wording: `draft` until Sasha signs |
+
+Links to it: the top of `book.yaml` and every chapter and section carry `idea: <id>` (the tree nests the way the manifest nests); every card spec carries `ideas: [<id>, …]`, main idea first, on **one line**. The unpublished ADP cards B01–B03 are seeded too (`adp-body`). `A01–A10` and `nature/` are not seeded yet.
+
+| Command | |
+|---|---|
+| `python3 kit/ideascape.py` | lint; exit 1 on any problem |
+| `python3 kit/ideascape.py --tree` | the tree, with the cards that point at each idea |
+| `python3 kit/book_build.py --check` | runs the same lint (problems print as `ideascape: …`) next to the PNG, lock and lint checks |
+
+Lint rules: (1) every card listed in `book.yaml` has `ideas:` and every id exists; (2) a card sits in a chapter or section whose idea subtree contains its main idea; (3) no orphan: one root, every other node has a parent that lists it, nothing detached or cyclic; (4) no duplicate claims (case, spacing and end punctuation ignored). Also: levels fit their parents, relations point at real ideas with a known kind, every chapter and section has an `idea`. A spec outside `book.yaml` that has `ideas:` (B01–B03) must name real ideas.
+
+`ideas:` draws nothing, so `book_build.py` takes that line out of the spec bytes before fingerprinting (`kit/ideascape.py: strip_ideas`). Linking a card to an idea never marks its PNG stale and never touches `book.lock.json`. A placeholder (`to-make`, no spec) has no spec to carry `ideas:`; its chapter or section does.
 
 ## App icons
 

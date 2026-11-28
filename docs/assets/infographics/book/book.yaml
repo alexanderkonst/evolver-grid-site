@@ -14,31 +14,40 @@
 # Chapter:       number, title, optional note (shown in the reader), optional toc (replaces the
 #                automatic suffix in BOOK.md contents), sections: [...] or cards: [...].
 title: The Book of Psychoactive Infographics
+idea: book
 chapters:
   - number: "1"
     title: Activate Your Dormant Potential
+    idea: adp
     note: "the course's main infographic"
     status: to-make
   - number: "2"
     title: See yourself
+    idea: see-yourself
     sections:
       - number: "2.1"
         title: "Uniqueness (top talent)"
+        idea: uniqueness
         status: to-make
       - number: "2.2"
         title: Mission
+        idea: mission
         status: to-make
       - number: "2.3"
         title: Resources
+        idea: resources
         status: to-make
       - number: "2.4"
         title: Quality of life
+        idea: quality-of-life
         status: to-make
   - number: "3"
     title: "Branch A, default: Unique Business"
+    idea: unique-business
     sections:
       - number: "3.1"
         title: Business from first principles
+        idea: business-first-principles
         cards:
           - {id: integrated-marketing-01, spec: integrated-marketing/integrated-marketing-01.card.yaml, status: approved v1}
           - {id: primitives-01, spec: first-principles/primitives-01.card.yaml, status: draft v4}
@@ -62,6 +71,7 @@ chapters:
           - {id: primitives-19, spec: first-principles/primitives-19.card.yaml, status: draft v4}
       - number: "3.2"
         title: Choosing your client
+        idea: choosing-your-client
         cards:
           - {id: ideal-client-01, spec: ideal-client/ideal-client-01.card.yaml, status: draft v1}
           - {id: ideal-client-02, spec: ideal-client/ideal-client-02.card.yaml, status: draft v1}
@@ -76,12 +86,14 @@ chapters:
           - {id: III.02, spec: laws/III.02.card.yaml, status: draft v6}
       - number: "3.3"
         title: Results and fair exchange
+        idea: results-fair-exchange
         cards:
           - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
           - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
           - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}
       - number: "3.4"
         title: Founder-Market Fit Discovery
+        idea: fmf-discovery
         cards:
           - {id: fmf-01, spec: fmf/fmf-01.card.yaml, status: draft v1}
           - {id: fmf-02, spec: fmf/fmf-02.card.yaml, status: draft v1}
@@ -104,18 +116,22 @@ chapters:
           - {id: fmf-19, spec: fmf/fmf-19.card.yaml, status: draft v1}
   - number: "4"
     title: "Branch B: Grow"
+    idea: grow
     note: "further learning and activation of potential"
     sections:
       - number: "4.1"
         title: Consciousness Meets Science
+        idea: consciousness-meets-science
         note: "the course's main infographic"
         status: to-make
       - number: "4.2"
         title: Next Grow courses
+        idea: next-grow-courses
         status: to-make
         toc: "(and so on)"
   - number: "5"
     title: "Closing: the system behind it"
+    idea: system-behind-it
     cards:
       - {id: VII.01, spec: laws/VII.01.card.yaml, status: draft v6}
       - {id: noosphere-1, spec: noosphere/noosphere-1.card.yaml, status: draft v4}
