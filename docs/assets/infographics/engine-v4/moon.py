@@ -13,6 +13,31 @@ GLOW = (236, 230, 208)
 BG_TOP = (9, 11, 20)
 BG_BOT = (17, 21, 36)
 
+# The drawn crescent this photo replaced: disc r26 at (990, 74). The full Moon takes the same centre and the same outer size.
+MOON_PHOTO = os.path.join(B, "moon-full.jpg")      # public domain, NASA/GSFC/Arizona State University (LRO), Wikimedia Commons File:Moon_nearside_LRO.jpg
+MOON_CENTER, MOON_R = (990, 74), 26                # x, y, radius at 1x: the drawn disc
+MOON_BBOX = (MOON_CENTER[0]-MOON_R, MOON_CENTER[1]-MOON_R, MOON_CENTER[0]+MOON_R, MOON_CENTER[1]+MOON_R)
+_moon_cache = {}
+def _moon_sprite():
+    """RGB sprite at 2x: the fully lit disc, circular soft mask (no square halo, no shadow), scaled to MOON_BBOX."""
+    if "s" in _moon_cache: return _moon_cache["s"]
+    import numpy as np
+    im = Image.open(MOON_PHOTO).convert("RGB")
+    a = np.asarray(im).astype(float)
+    a = np.clip(a / 150.0, 0, 1) ** 0.85 * 255                  # the LRO mosaic is dim (mean ~85/255): lift it to read as a lit Moon
+    n = im.width
+    yy, xx = np.mgrid[0:n, 0:n]
+    r = np.hypot(xx - (n-1)/2, yy - (n-1)/2)
+    r0, feather = n*(0.5 - 0.006), n*0.013                      # a hair inside the limb, proportional to the photo size (256px); the caption in the corner is outside the disc
+    mask = np.clip((r0 - r) / feather + 0.5, 0, 1)[..., None]   # 1 inside, soft ramp at the rim, 0 outside
+    full = Image.fromarray((a * mask).astype("uint8"))
+    size = round((MOON_BBOX[2]-MOON_BBOX[0])*S)
+    while full.width > size*2:                                  # step down in halves for a clean downsample
+        full = full.resize((max(size, full.width//2),)*2, Image.LANCZOS)
+    full = full.resize((size, size), Image.LANCZOS)
+    _moon_cache["s"] = full
+    return full
+
 _fc = {}
 def font(kind, size):
     key = (kind, size)
@@ -61,10 +86,9 @@ class Card:
         md = Image.new("RGBA", (w, h), (0,0,0,0)); mdd = ImageDraw.Draw(md)
         mx, my, mr = 990*S, 74*S, 26*S
         mdd.ellipse([mx-mr*2.2, my-mr*2.2, mx+mr*2.2, my+mr*2.2], fill=rgba(GLOW, 40))
-        md = md.filter(ImageFilter.GaussianBlur(30*S)); mdd = ImageDraw.Draw(md)
-        mdd.ellipse([mx-mr, my-mr, mx+mr, my+mr], fill=rgba(BRIGHT, 235))
-        mdd.ellipse([mx-mr+13*S, my-mr-6*S, mx+mr+13*S, my+mr-6*S], fill=(0,0,0,0))
+        md = md.filter(ImageFilter.GaussianBlur(30*S))
         self.im = Image.alpha_composite(self.im, md)
+        self._moon_photo()
         # opal sheen: faint diagonal iridescent band
         op = Image.new("RGBA", (w, h), (0,0,0,0))
         od = ImageDraw.Draw(op)
@@ -82,6 +106,16 @@ class Card:
             r = rnd.choice([1, 1, 1, 2]) * S // 2
             a = rnd.randrange(12, 48)
             sd.ellipse([x-r, y-r, x+r, y+r], fill=rgba(BRIGHT, a))
+
+    # ---------- the moon: a photo, screen-blended ----------
+    def _moon_photo(self):
+        """The real full Moon (moon-full.jpg) in the box the drawn crescent used (MOON_BBOX)."""
+        x0, y0 = int(MOON_BBOX[0]*S), int(MOON_BBOX[1]*S)
+        sprite = _moon_sprite()
+        # screen blend: the black sky adds nothing, so no square edge can show on any background
+        base = self.im.crop((x0, y0, x0 + sprite.width, y0 + sprite.height)).convert("RGB")
+        out = ImageChops.screen(base, sprite)
+        self.im.paste(out.convert("RGBA"), (x0, y0))
 
     # ---------- text helpers ----------
     def wrap(self, text, f, maxw):
