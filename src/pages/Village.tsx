@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,13 +41,15 @@ import { journeyOptionalWord } from "@/lib/journeyLabels";
 import { placeAlt, placeName, placeTagline, tr } from "@/lib/villageCopy";
 import { litQuarters } from "@/lib/quarters";
 import QuarterSign from "@/components/game/QuarterSign";
+import ElementCrystal from "@/components/game/ElementCrystal";
+import { crystalOfQuarter, type CrystalElement } from "@/lib/elementCrystals";
 import { displayName } from "@/lib/displayName";
 import { hasGuestTopTalentResult, readGuestTalentName, readGuestTopTalentPayload } from "@/lib/firstVisit";
 import SaveCharacterCta from "@/components/game/SaveCharacterCta";
 import { useVillageChanges } from "@/hooks/useVillageChanges";
 import { PlaceState, PlaceStateTag } from "@/components/game/PlaceState";
 import { LunarPaths, LunarWorldSync } from "@/components/skin/LunarWorld";
-import { unseenKeys, useLeave } from "@/lib/motion";
+import { prefersReducedMotion, unseenKeys, useLeave } from "@/lib/motion";
 import { useSceneSrc } from "@/lib/sceneSrc";
 import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor";
 import IntroSequence from "@/components/game/IntroSequence";
@@ -138,6 +140,30 @@ const useIsMobile = () => {
     return () => mq.removeEventListener("change", onChange);
   }, []);
   return mobile;
+};
+
+/** How long the active pin's crystal takes to fade out; it keeps turning until it is gone. */
+const CRYSTAL_FADE_MS = 300;
+/** Its size on the map (CSS px). */
+const CRYSTAL_PX = 40;
+
+/**
+ * The one crystal over the active building (desktop map). `target` is the crystal for the active, lit pin
+ * (or null); the returned value keeps the last crystal mounted for `CRYSTAL_FADE_MS` after the target goes,
+ * so it can fade out instead of vanishing. One element, never one per pin: at most one loop on the screen.
+ */
+type PinCrystal = { key: string; element: CrystalElement; x: number; y: number };
+const useLingeringCrystal = (target: PinCrystal | null) => {
+  const [held, setHeld] = useState<PinCrystal | null>(target);
+  useEffect(() => {
+    if (target) {
+      setHeld(target);
+      return;
+    }
+    const id = window.setTimeout(() => setHeld(null), CRYSTAL_FADE_MS);
+    return () => window.clearTimeout(id);
+  }, [target]);
+  return held;
 };
 
 /** null while the session is still being read. */
@@ -427,6 +453,20 @@ const Village = () => {
     firstName: presencePrefs.showName ? firstNameOf(sheet.firstName) : null,
   });
 
+  // A crystal floats over the active building when its quarter is lit: desktop map only, one at a time.
+  const activePlace = active !== null ? VILLAGE_PLACES[active] : null;
+  const activeCrystal = activePlace && !mobile && !place && ready ? crystalOfQuarter(activePlace.element) : null;
+  const crystalTarget = useMemo<PinCrystal | null>(
+    () =>
+      activePlace && activeCrystal && quarterLit[activePlace.element]
+        ? { key: activePlace.key, element: activeCrystal, x: activePlace.x, y: activePlace.y }
+        : null,
+    // quarterLit is a fresh object each render; its one relevant bit is read here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activePlace, activeCrystal, activePlace ? quarterLit[activePlace.element] : false],
+  );
+  const pinCrystal = useLingeringCrystal(crystalTarget);
+
   // Fonts, scoped to this page.
   useEffect(() => {
     const link = document.createElement("link");
@@ -620,6 +660,19 @@ const Village = () => {
                     );
                   })}
                 </ul>
+                {pinCrystal ? (
+                  // One crystal, above the active building. It fades in on mount and out when the pin is no longer active.
+                  <span
+                    key={pinCrystal.key}
+                    className="vl-crystal"
+                    aria-hidden="true"
+                    data-testid="village-crystal"
+                    data-element={pinCrystal.element}
+                    style={{ left: `${pinCrystal.x}%`, top: `${pinCrystal.y}%`, opacity: crystalTarget ? 1 : 0 }}
+                  >
+                    <ElementCrystal element={pinCrystal.element} size={CRYSTAL_PX} spin reduced={prefersReducedMotion()} />
+                  </span>
+                ) : null}
               </div>
              </div>
             </div>

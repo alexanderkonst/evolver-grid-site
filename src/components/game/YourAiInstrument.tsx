@@ -26,6 +26,8 @@ import InstrumentGlyph from "@/components/game/InstrumentGlyph";
 import InkGuide, { nextInkNonce, type InkRequest } from "@/components/game/InkLine";
 import InstrumentRitual from "@/components/game/InstrumentRitual";
 import { QuarterSign } from "@/components/game/QuarterSign";
+import ElementCrystal from "@/components/game/ElementCrystal";
+import { crystalOfQuarter } from "@/lib/elementCrystals";
 import { type YourAiButton } from "@/data/yourAiCatalog";
 import { VILLAGE_ELEMENTS, type ElementKey } from "@/data/villagePlaces";
 import { getCachedZogSnapshot } from "@/lib/zogSnapshotCache";
@@ -503,6 +505,8 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
   const [announce, setAnnounce] = useState("");
   const [arcRadius, setArcRadius] = useState(ARC_RADIUS_MAX);
   const [inkRequest, setInkRequest] = useState<InkRequest | null>(null);
+  // The one body that turns: the hovered or focused one. Every other crystal is a still frame, so at most one loop runs.
+  const [turning, setTurning] = useState<ElementKey | null>(null);
 
   const glyphRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -752,10 +756,15 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
               {bodies.map((b, i) => {
                 const isLit = !!lit[b.key];
                 const openable = isLit && hasFace(b.key);
+                const crystal = isLit ? crystalOfQuarter(b.key) : null;
                 const content = (
                   <>
                     <span aria-hidden="true" className="relative block">
-                      <QuarterSign element={b.key} lit={isLit} size={40} />
+                      {crystal ? (
+                        <ElementCrystal element={crystal} size={48} spin={openable && turning === b.key} reduced={reduced} />
+                      ) : (
+                        <QuarterSign element={b.key} lit={isLit} size={40} />
+                      )}
                       {glints[b.key] && (
                         // A static marker; it only breathes when motion is allowed. No text, never a feed.
                         <span
@@ -783,6 +792,10 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
                       <button
                         type="button"
                         onClick={() => dispatch({ type: "face", element: b.key })}
+                        onPointerEnter={() => setTurning(b.key)}
+                        onPointerLeave={() => setTurning((k) => (k === b.key ? null : k))}
+                        onFocus={() => setTurning(b.key)}
+                        onBlur={() => setTurning((k) => (k === b.key ? null : k))}
                         className="pointer-events-auto flex w-full flex-col items-center gap-1 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]"
                       >
                         {content}

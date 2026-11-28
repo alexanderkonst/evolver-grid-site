@@ -2065,6 +2065,7 @@
     "videoTitle": "Video: {{title}}",
     "videoSoon": "Video coming soon",
     "videoSoonHint": "It's on its way.",
+    "practiceLabel": "Practice",
     "askAi": {
       "title": "Ask AI",
       "sendSoon": "Sending from here isn't ready yet. Press Copy and paste it into any AI."
@@ -10141,5 +10142,12 @@
       "ask": "Already a founder on the path? Ask Aleksandr for an invitation.",
       "footer": "Sovereign Founder Collective · by invitation"
     }
+  },
+  "clockStage": {
+    "aria": "Biologic clock",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "equilibrium": "Equilibrium →",
+    "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
   }
 }

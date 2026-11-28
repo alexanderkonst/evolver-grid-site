@@ -6,6 +6,8 @@ number: 3
 of: 3
 title: "You are a river, not a battery"
 caption: "A battery runs out. A river stays full while it flows. Tired means blocked: remove before you add."
+ideas:
+  - "You are a river, not a battery"   # the card's own idea (its chapter 1 has no cards yet); the title is the shift (#568)
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 waive:

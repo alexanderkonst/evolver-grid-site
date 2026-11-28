@@ -997,8 +997,22 @@ describe("size prop (#574)", () => {
     expect(render(BIRTHDAY, { size: 320 })).toContain("--bc-size:320px");
     expect(render(BIRTHDAY, { size: 942, view: 3 })).toContain("--bc-size:942px");
     const src = read("BiologicClock.tsx");
-    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, place, children, size,/);
+    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, place, size, tickMs, children,/);
     expect(read("ProfileClock.tsx")).toContain("size?: number");
     expect(read("MoonDial.tsx")).toContain("size?: number");
+  });
+});
+
+describe("size prop (spec «iPad clock stage», architecture item 1)", () => {
+  it("a number is pixels, set as --bc-size on the clock", () => {
+    expect(render(BIRTHDAY, { size: 640 })).toContain('style="--bc-size:640px"');
+  });
+
+  it("a string is any CSS length", () => {
+    expect(render(BIRTHDAY, { size: "min(92vw, 92dvh)" })).toContain("--bc-size:min(92vw, 92dvh)");
+  });
+
+  it("without size the stylesheet decides (no inline style)", () => {
+    expect(render(BIRTHDAY)).not.toContain("--bc-size");
   });
 });

@@ -6,6 +6,8 @@ number: 2
 of: 3
 title: "Life energy is received, not only generated"
 caption: "Energy from the sky and from the earth meets in your belly. Breathe into the hara and let it in."
+ideas:
+  - "Life energy is received, not only generated"   # the card's own idea (its chapter 1 has no cards yet); the title is the shift (#568)
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 waive:

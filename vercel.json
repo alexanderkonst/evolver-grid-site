@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api|assets|commercial-os|equilibrium|karime|.*\\..*$).*)",
+      "source": "/((?!api|assets|commercial-os|karime|.*\\..*$).*)",
       "destination": "/index.html"
     }
   ],
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/((?!api|assets|commercial-os|equilibrium|.*\\..*$).*)",
+      "source": "/((?!api|assets|commercial-os|.*\\..*$).*)",
       "headers": [
         {
           "key": "Cache-Control",

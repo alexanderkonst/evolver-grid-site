@@ -1,29 +1,59 @@
-# Digital initiation: the primitive in the language of screens
+# Initiation Design Wizard for digital products
 
-`Version: v0 · last changed: 2026-11-28 · change log: v0 2026-11-28 (Sasha 10:55 CST: «Примитив должен остаться, только мы его затачиваем на язык иконографики, юзабилити, ux ui, экранов, кнопок, пользовательского пути… визард для цифрового продукта (в нашей парадигме холонического апстора)»). Draft, not yet roasted.`
+*Name: Sasha 2026-11-28 11:25 CST («Визард дизайна Инициации для цифровых продуктов»). Was «Digital initiation». File name kept.*
+
+`Version: v0 · last changed: 2026-11-28 · change log: v0.3 2026-11-28 12:05 §1a the touch: interface primitive integrated (one atom, two polarities; touch card = columns of the journey map); v0.2 2026-11-28 11:45 merged with IPB (W0 session first, annotated journey map, before/after screens, Dan Tians, §8); v0.1 2026-11-28 11:30 renamed «Initiation Design Wizard», §7 wizard ↔ interface; v0 2026-11-28 (Sasha 10:55 CST: «Примитив должен остаться, только мы его затачиваем на язык иконографики, юзабилити, ux ui, экранов, кнопок, пользовательского пути… визард для цифрового продукта (в нашей парадигме холонического апстора)»). Draft, not yet roasted.`
 Template: meta-template v3.1 · Parent: [initiation.md](./initiation.md) (the primitive stays as is). Siblings it hands to: [module-form.md](./module-form.md) (one screen), [subtraction-loop.md](./subtraction-loop.md) (cut until it gets out of the way), [spec-handoff.md](./spec-handoff.md) (build), [calibration.md](./calibration.md) (check), [course-as-app.md](./course-as-app.md) (the Holonic App Store). Evidence: [exemplars/digital.md](../02-strategy/research/initiation/exemplars/digital.md).
 
 **Shift carried:** using the product changes who the user is, and the product shows it. **Check:** the user can say what they became, the product shows that new status, and they come back to it without being pushed.
 
+**Phase Shift Technology:** 189 Products as Initiations.
+
 **Scope.** Any holon of the Holonic App Store (PST 188: a Power sits inside a training, a training inside an app, an app inside the game). The seven components are the same at every level; only the size of each changes (§3).
 
 ## 0. Wizard
+*v0.2: merged with the Integrated Product Building workflow (IPB, `docs/03-playbooks/integrated_product_building_workflow.md`) on Sasha's ask 2026-11-28 11:33 CST. IPB stays the build manual (phases 2–4); this wizard is its Phase 1 seen as an initiation. Mapping: §8.*
+
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|
-| W1 | Name the holon and its level (Power, training, app, game) and the transition in one line «from … to …», as the store tile would show it (icon before → after, one name, one tagline) | the product, its data file or spec, its live URL | the transition line + level | the line names a new status of the user, not a feature or a content |
-| W2 | Map the seven components onto the existing flow: for each, which screen, state, button, icon or message carries it now (from code, spec or the live page) | W1, the repo / page | the map table (§2 columns «Now») | every row has a screen reference or «missing» |
-| W3 | Choose the dose: full rite (all seven, visible) or mini-arc (threshold → act → one question → mark); full rites only at real transitions | W1, §3 | the dose per holon | at most one full rite per holon; the parent holon has fewer full rites than it has children |
-| W4 | Design each missing or weak row from the pattern library (§2): screen, icon, button, copy, state; each with a secular surface word and its depth | W2, W3 | the filled rows | each row passes its own «without it…» test in §2 |
-| W5 | Ethics and dark-pattern check (§4) | W4 | seven yes/no | seven «yes» |
-| W6 | Approval: anything touching the reveal, title or intro, themes, or game entry needs Sasha's yes to that exact change; then hand off by spec-handoff | W4 | approved list + issue | yes recorded per core-flow change |
-| W7 | Shift check plan (§5 signals) + trace line + «Template change: …» | all | the plan and the line | each of the seven has one observable signal |
+| W0 | **Session first.** Name the live rite this product carries (a session, a practice, a conversation that already changed people). A digital initiation records a proven one; it does not invent one (IPB «the SESSION comes first. Always.») | testimonials, session notes, Sasha's method | the source rite + its proof | at least one person really crossed this way; else build the session first |
+| W1 | **Transition.** IPB's five inputs (who it is for, A → B, the pain of A, what B feels like, what the person does) become one line «from … to …»: the new status, in universal words a stranger gets, as the store tile shows it (icon before → after, name, tagline). Name the holon level (Power, training, app, game). Roast it by IPB 1.1 (9 checks) | W0, the product, its data file / spec / live URL | transition line + level | names a new status, not a feature; passes IPB 1.1 |
+| W2 | **Annotated journey map of today.** Every touch from the tile to the next-day return, filled in the touch card (§1a): component, Heart / Mind / Gut, Where / Next / Home, state, signal, the two tests. Touches carrying nothing are marked noise; components carried by nothing are marked gap | W1, repo / page | the annotated map, «Now» | every touch labelled; every gap listed |
+| W3 | **Dose and degrees.** Full rite or mini-arc per holon; sub-results as a trinity of felt wins (IPB 1.2, 3 × 3 × 3 at most), each a mini-arc; the first session's sweet spot = guaranteed results + a silhouette of the whole path (the ladder seen, not walked) | W1, W2, §3 | dose + degree plan | ≤1 full rite per holon; each sub-result is a felt win, not homework |
+| W4 | **Design the «To be» map.** Fill every gap and cut every noise touch from the pattern library (§2); before-screen = Threshold (CTA is the result: «Find my top talent», not «Continue»); after-screen = Revelation landed → Mark → Return (IPB pattern: a stable screen, never a toast), with the pause before any celebration; skip paths = clean exit; artifacts = marks; bridges = return and next degree | W2, W3 | the annotated map, «To be» + one wireframe per new touch (mobile first) | every component carried; every touch card complete and passes the 3-second and fidelity tests; no touch without a component |
+| W5 | **Ethics and dark patterns** (§4) | W4 | seven yes/no | seven «yes» |
+| W6 | **Roast and approval.** Product roast (IPB Roast Gate 1: walk the flow first, then roast, then fix); anything touching the reveal, title or intro, themes or game entry needs Sasha's yes to that exact change (IPB «human at start and end»); then spec-handoff → IPB phases 2–4 | W4, W5 | roasted map, approved list, issue | yes recorded per core-flow change |
+| W7 | **Shift check and trace.** One signal per component (§5) in the spec; tracker per IPB; trace line + «Template change: …». Holonic iteration: if the transition line changes later, rerun W2–W4 | all | signal plan + tracker + line | each of the seven has an observable signal |
 
-Short form: `A product that changes who you are, and shows it = W1 → W7`.
+Short form: `A product that changes who you are, and shows it = W0 → W7`.
 
 ## 1. Essence
 **A digital initiation is the primitive carried by screens: one deliberate entry, a focused gap, the user's own offering, a shown truth, a mark they shape, and a changed home they keep coming back to.**
 
 The primitive is not changed. Only its carriers are: words → copy; places → screens; acts → buttons and inputs; marks → icons, artifacts, names; witnesses → people, the curator, the AI; rhythm → returns and notifications.
+
+## 1a. The touch: one atom, two polarities (v0.3, integration of the interface primitive, Sasha 2026-11-28 11:57 CST «Делай интеграцию»)
+**A touch is one screen that carries one component of the passage, answers Heart / Mind / Gut and Where / Next / Home, and passes the 3-second and fidelity tests.** The initiation is its depth (what changes in who the person is); the interface is its surface (what the screen makes clear). Source: [interface-primitive.md](../02-strategy/research/initiation/interface-primitive.md).
+
+**Touch card (one row of the annotated journey map):**
+| Field | Polarity | Question |
+|---|---|---|
+| Component | initiation | which of the seven does this touch carry (transition, threshold, gap, cost, revelation, recognition, return)? |
+| Heart | both | what does the person feel here? |
+| Mind | both | what do they understand (one thing)? |
+| Gut | both | what do they do; the button names the result |
+| Where | interface | the place and the step on the path |
+| Next | interface | the one next move |
+| Home | interface | one tap home, place kept |
+| State | interface | loading / empty / error / done designed |
+| Signal | both | the observable event (§5) |
+| Tests | both | 3-second test (a first-timer gets purpose and move) · fidelity test (true about their life, nothing artificial) |
+
+**Same grammar at three scales:** touch (atom) → module (Intro → passage → result → Outro → next promise) → world (map with «you are here», soft gates, preview before commit, home tells what changed, the world fills in, few modes).
+
+**What each polarity gives the other:**
+- Interface → initiation: the **return** gets its proven form (home tells what changed since you were last here; one home node; the world fills in); **consent** becomes an element (cost and gain shown before commit); the **next degree** is a soft gate (closed, visible, with its reason); the **mark** lives in a world others see; **revelation** is guarded by the fidelity test.
+- Initiation → interface: the **gap** (chrome off during the step), the **cost** (the person's own offering, not a form), the **pause** after a revelation (celebrate the mark, after silence), the **return over days** (dip named in advance), **witnesses**, **dose** (few full rites), **status** not task.
 
 ## 2. The seven components on screens (pattern library)
 | # | Component | Carrier on screen (secular surface) | Patterns that work | Anti-patterns | Signal |
@@ -64,6 +94,33 @@ One observable signal per component, logged by the product where it can (event n
 
 ## 6. Worked example (sketch, from the dossier)
 Breath of the Wild: threshold = waking in the Shrine of Resurrection; gap = the Great Plateau, a miniature of the whole game; cost = the four shrines; revelation = the King's story and the scale of the world; mark = the paraglider, a real capability; return = jumping off the plateau into the open world; ladder = the Master Sword, which needs 13 permanent hearts (temporary ones don't count).
+
+## 7. The wizard and the interface: one line seen from two sides (Sasha's question 2026-11-28 11:25 CST; answer: Evolver, draft)
+- **Same line, two sides.** The user journey (every touch from the first sight of the tile to the last return) is the initiation seen from the product. The initiation is the journey seen from the person: what changes in who they are. The wizard designs the second; the interface carries it.
+- **Score and performance.** The wizard writes the score: which of the seven components happens where, at what dose. The interface performs it with screens, buttons, icons, copy, motion and timing. A good score badly performed fails; a beautiful interface with no score is decoration.
+- **Every touch carries a component, or it is noise.** Label each touchpoint of the journey map with the component it carries. A touch that carries none is a candidate for subtraction ([subtraction-loop.md](./subtraction-loop.md)); a component no touch carries is the gap to design.
+- **The interface ends at the return, not at the last screen.** Notifications, the changed home, the next-day re-meeting and the next degree are part of the interface. Most products stop at the reveal; that is where initiations break.
+- **The interface is the secular surface; the initiation is the depth.** The user needs to see no ritual. A clear button is a threshold; a focused screen is the gap; a field for their own words is the offering. Usability and initiation are not in tension: each usability law serves one component (one primary action = threshold; reduce load = gap; clear feedback = recognition).
+- **Output of the wizard = the annotated journey map:** each touchpoint × the component it carries × its signal. That map is what spec-handoff builds and calibration checks.
+
+## 8. Integrated with the Integrated Product Building workflow (v0.2)
+| IPB element | Where it lives in this wizard | What initiation adds |
+|---|---|---|
+| Five inputs (ICP, A → B, pain, dream, action) | W1 | the line must name a new **status**, not only a state |
+| «The session comes first» | W0 | the digital rite records a live rite that already worked |
+| Transformative-Result Pattern: before-screen (promise) + after-screen (confirmation, never a toast) | Threshold (before) · Revelation → Mark → Return (after) | **pause before celebration**: after a revelation, silence first, the artifact second, confetti never on the reveal itself; the after-screen leads into the return, not only «Continue» |
+| Master Result + roast 1.1 | Transition (component 1) | — |
+| Trinity of sub-results (3 × 3 × 3) | Fractal mini-arcs, dose (W3) | full rites stay rare (Whitehouse) |
+| First-session sweet spot: guaranteed results + silhouette | the ladder seen at the threshold | the silhouette is the Call to the next degree |
+| Universal language | the secular surface (two layers) | depth stays available to the ready |
+| Three Dan Tians per screen | columns of the annotated map (W2, W4) | plus the component each screen carries |
+| Extensions: artifacts, skip paths, completion, bridges | marks · clean exit · signals · return and next degree | — |
+| Holonic iteration | W7 | — |
+| Human outside the loop, Roast Gates | W6 | core-flow yes per change |
+| Progress tracker | W7 | — |
+| Phase 3 micro-interactions («success: pulse/confetti») | Recognition | **conflict, resolved here:** no confetti on a revelation; celebration belongs to the mark, after the pause; reduced motion always |
+
+**What IPB lacks that initiation supplies:** the **gap** (focus, the familiar removed), the **cost** (the user's own offering), **witnesses**, the **return** beyond the after-screen (next day, a lunar phase, a moon), and the **ethics** layer.
 
 ## Genealogy
 Parent: initiation.md v1. Digital dossier: Malory (sword drawn five times before witnesses), Journey (Chen), Breath of the Wild, Vohs et al. 2013, the five-week iPhone study (pleasure early, meaning and daily ritual for lasting use), online rituals that keep their form, dark-pattern studies. Our corpus: Holonic App Store (PST 188), course-as-app (icon before → after), GoBY §23.2 artifacts, §25 navigation, Apple Seed v2 (the felt etalon).

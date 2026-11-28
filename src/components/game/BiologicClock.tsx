@@ -611,14 +611,20 @@ export interface BiologicClockFaceProps {
   children?: ReactNode;
   /** Rendered in place of the empty year track's invitation (the connected clock passes the prompt opener). */
   onAskBirthday?: () => void;
+  /**
+   * The dial's size (the Moon + Week dial, the clay disc in views 1–2): a number is pixels, a string is any CSS
+   * length (`min(92vw, 92dvh)`). Sets `--bc-size` on the clock; without it the stylesheet size applies (300 px, 340 px on a phone).
+   */
+  size?: number | string;
   className?: string;
-  /** The dial's size in px (the Moon + Week dial, the clay disc in views 1–2). Without it the size comes from the CSS (`--bc-size`). */
-  size?: number;
   /** The clay finish; Moonlit by default. */
   finish?: Finish;
   /** Tap on the side button → the next finish. Without it there is no button. */
   onCycleFinish?: () => void;
 }
+
+/** `size` as a CSS length: a bare number is pixels. */
+export const clockSizeValue = (size: number | string): string => (typeof size === "number" ? `${size}px` : size);
 
 /** A visually hidden separator between two pieces of a flex row (see `.bio-clock__sr`): read as a pause, never seen. */
 const Sep = () => <span className="bio-clock__sr">{", "}</span>;
@@ -771,8 +777,8 @@ const Block = ({
 );
 
 export const BiologicClockFace = ({
-  cycles, nowMs, birthday, birthdayLoading = false, view = 1, onCycleView, placement = "inline", onAskBirthday, className, children,
-  size, finish = DEFAULT_FINISH, onCycleFinish,
+  cycles, nowMs, birthday, birthdayLoading = false, view = 1, onCycleView, placement = "inline", onAskBirthday, size, className, children,
+  finish = DEFAULT_FINISH, onCycleFinish,
 }: BiologicClockFaceProps) => {
   const { t } = useTranslation();
   const fmt = makeFmt(t);
@@ -807,7 +813,7 @@ export const BiologicClockFace = ({
   const hasBirthday = !!birthday;
   const pad = expanded ? PAD_EXPANDED : 0;
   // The centre words are 5% of the dial and never under 12 px: viewBox units per px follow the dial's real width
-  const stagePx = useElementWidth(stageRef, ((size ?? 200) * (200 + pad * 2)) / 200);
+  const stagePx = useElementWidth(stageRef, ((typeof size === "number" ? size : 200) * (200 + pad * 2)) / 200);
   const dialPx = (stagePx * 200) / (200 + pad * 2);
   const centreFont = Math.max(CENTRE_FONT_RATIO * 200, (CENTRE_FONT_MIN_PX * 200) / dialPx);
   const centreMax = (line: number) => centreWidth(line, centreFont);
@@ -905,13 +911,14 @@ export const BiologicClockFace = ({
       className={`bio-clock bio-clock--${placement}${className ? ` ${className}` : ""}`}
       data-view={view}
       data-expanded={expanded ? "true" : "false"}
+      style={size === undefined ? undefined : ({ "--bc-size": clockSizeValue(size) } as CSSProperties)}
     >
       <div className="bio-clock__watch">
       <div
         className="bio-clock__stage"
         ref={stageRef}
         data-finish={finish}
-        style={{ ...(size ? ({ "--bc-size": `${size}px` } as CSSProperties) : null), "--bc-k": 200 / (200 + pad * 2) } as CSSProperties}
+        style={{ "--bc-k": 200 / (200 + pad * 2) } as CSSProperties}
       >
         {/* The clay: one tile per finish clipped to the disc, moonlit by CSS brightness; the carved word ring on it. Decoration only. */}
         <ClayLayers finish={finish} brightness={light.brightness} />
@@ -1190,21 +1197,24 @@ export const BiologicClockFace = ({
   );
 };
 
-/** One tick for the day arc and the time left: every 5 minutes, paused on a hidden tab, refreshed on return. */
-const useNowTick = (): number => {
+/** The default tick: 5 minutes. The stage asks for one minute. */
+export const DEFAULT_TICK_MS = 5 * 60_000;
+
+/** One tick for the day arc and the time left: every `tickMs`, paused on a hidden tab, refreshed on return. */
+const useNowTick = (tickMs: number = DEFAULT_TICK_MS): number => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const refresh = () => {
       if (typeof document !== "undefined" && document.hidden) return;
       setNow(Date.now());
     };
-    const id = window.setInterval(refresh, 5 * 60_000);
+    const id = window.setInterval(refresh, tickMs);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, []);
+  }, [tickMs]);
   return now;
 };
 
@@ -1242,13 +1252,22 @@ const useClockFinish = (): [Finish, () => void] => {
  * remembered view: the village and the profile each keep their own.
  */
 export const BiologicClock = ({
-  className, placement, place, children, size,
-}: { className?: string; placement?: "inline" | "card"; place?: ClockPlace; children?: ReactNode; size?: number }) => {
+  className, placement, place, size, tickMs, children,
+}: {
+  className?: string;
+  placement?: "inline" | "card";
+  place?: ClockPlace;
+  /** The dial's width in view 1 (number = px, string = CSS length). See `BiologicClockFaceProps.size`. */
+  size?: number | string;
+  /** How often the day arc and the time left refresh. Default 5 minutes; the iPad stage passes one minute. */
+  tickMs?: number;
+  children?: ReactNode;
+}) => {
   const { birthday, loading, user, refresh } = useEquilibriumV2();
   const { cycles, nowMs: cyclesNowMs } = useCycles(birthday ?? undefined);
   // `useCycles` re-stamps its nowMs only when a cycle changes (hours apart); the day arc and the
   // time left need the 5-minute tick. Never older than the cycles themselves.
-  const tick = useNowTick();
+  const tick = useNowTick(tickMs);
   const [view, cycleView] = useClockView(place);
   const [finish, cycleFinish] = useClockFinish();
   const [promptDismissed, setPromptDismissed] = useState(false);
@@ -1268,8 +1287,8 @@ export const BiologicClock = ({
         }}
         placement={placement}
         onAskBirthday={user ? () => setPromptDismissed(false) : undefined}
-        className={className}
         size={size}
+        className={className}
         finish={finish}
         onCycleFinish={cycleFinish}
       >
