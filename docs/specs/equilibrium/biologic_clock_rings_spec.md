@@ -364,3 +364,13 @@ Primitive: the control is the object itself, a ring with a mark. The clock is ma
 - **Iconic moment (the signature):** tap anywhere on the bezel, or drag along it, and the light travels along the bezel groove from the lit point to the next one (≈350 ms, ease-out), the clay finish cross-fades underneath, with one soft click: `navigator.vibrate(8)` where supported and an optional quiet stone-click sound only after a user gesture. The lit gem breathes very slowly (8 s cycle, opacity 0.85–1) so the clock feels alive. `prefers-reduced-motion`: no travel and no breathing, instant switch.
 - Hit area: the bezel band, at least 44 px thick on phone. `aria-label="Clock finish: Moonlit clay. Tap for next"` moves to the bezel; keyboard: Enter/Space cycles.
 - localStorage `bioclock-finish` unchanged.
+
+## Crown v2 (Sasha 2026-11-28 17:08 CST: «Берем айвотч за основу, прилагаем инварианты и элементы культовости»). Supersedes «Bezel index v1» where they differ.
+
+Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v31-crown.jpg`. v30 was rejected: too faint, too thin, barely visible.
+- **Base: a Digital-Crown-class crown**, clearly visible like Apple Watch's: a solid knurled cylinder at 3 o'clock, about 9% of dial diameter tall and 3% wide (at a 200 px dial: ~18×6 px, hit area ≥44×64 px), short stem, sits fully outside the rim and never overlaps the dial.
+- **Material in harmony with the clock:** warm pewter/clay tone of the bezel, photoreal 3D: cylinder shading, specular highlight, fine knurl grooves, a thin gold seam where it meets the stem, soft drop shadow. Pre-rendered WebP per finish (2×/3×), no runtime filters.
+- **Own signature, not Apple's:** no red ring. Instead the crown tip carries a thin **glowing gem band** in warm pearl-gold light.
+- **Ring with a mark (invariant):** three inlaid points in gold-rimmed sockets on the rim just above the crown (at about −21°, −15°, −9°): wheel, dry, moonlit. The current one is a lit gem with halo; it breathes slowly (8 s).
+- **Cult moment:** press the crown (or drag it vertically, like turning it) → it depresses 1 px, the light flows along the rim groove from the lit point to the next one (≈350 ms ease-out), the clay finish cross-fades, soft click (`navigator.vibrate(8)` where supported). `prefers-reduced-motion`: instant switch, no breathing.
+- Bezel knurl ticks from v1 are dropped (the crown is the turn affordance). aria-label and keyboard as in v1; localStorage `bioclock-finish` unchanged.
