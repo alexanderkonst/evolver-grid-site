@@ -101,7 +101,7 @@ export const COURSE_MODULES: CourseModule[] = [
                 code: "B02E01",
                 title: "Excitement as a body signal",
                 youtubeId: "",
-                infographic: "/infographics/courses/activate-your-dormant-potential/B01.png", // card B01 (#521), EN
+                infographic: "/infographics/courses/activate-your-dormant-potential/B01.png", // card B01 v3.3 (#569), EN; ES and RU copies sit beside it as B01.es.png, B01.ru.png (not wired: one field, no locale switch yet)
                 points: [
                     "Excitement is a body signal: the felt sense of passion points to your next step.",
                     "Follow it until it fades on its own, not until fear dampens it.",
@@ -116,8 +116,8 @@ export const COURSE_MODULES: CourseModule[] = [
                 title: "Energy is received",
                 youtubeId: "",
                 infographic: [
-                    "/infographics/courses/activate-your-dormant-potential/B02.png", // card B02 (#521), EN
-                    "/infographics/courses/activate-your-dormant-potential/B03.png", // card B03 (#521), EN
+                    "/infographics/courses/activate-your-dormant-potential/B02.png", // card B02 v3 (#569), EN
+                    "/infographics/courses/activate-your-dormant-potential/B03.png", // card B03 v1 (#569), EN
                 ],
                 points: [
                     "Your body is a river, not a battery: it receives energy and releases it.",

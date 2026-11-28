@@ -1,4 +1,4 @@
-# ADP series card, Body module, Spanish version of B01 (not published: not in book/book.yaml). Issue #569 (Sasha 2026-11-28 10:59 CST).
+# ADP series card, Body module, Spanish version of B01 (a language variant of B01: not listed in book.yaml, served by the ADP course). Issue #569 (Sasha 2026-11-28 10:59 CST).
 # Same layout, photo, kit format, sizes and positions as B01.card.yaml; script B01.es.py runs B01.py on this spec.
 id: B01.es
 lang: es

@@ -58,14 +58,15 @@ def book_claim(book_dir):
     return data.get("claim"), data.get("claim_status")
 
 
-def unpublished(book_dir, folders):
-    """Specs in book/<folder>/ that are not in book.yaml yet but declare `ideas:` -> [{id, chapter, ideas}]."""
+def unpublished(book_dir, folders, listed=()):
+    """Specs in book/<folder>/ that are not in book.yaml yet but declare `ideas:` -> [{id, chapter, ideas}].
+    `listed` = ids already in book.yaml: those are read from the tree, not here (a card is never counted twice)."""
     out = []
     for folder in folders:
         for path in sorted(glob.glob(os.path.join(book_dir, folder.rstrip("/"), "*.card.yaml"))):
             with open(path, encoding="utf-8") as f:
                 data = yaml.safe_load(f) or {}
-            if data.get("ideas"):
+            if data.get("ideas") and str(data.get("id", "")) not in listed:
                 out.append(dict(id=str(data.get("id", os.path.basename(path))), chapter=str(data.get("chapter", "")),
                                 ideas=data["ideas"]))
     return out
