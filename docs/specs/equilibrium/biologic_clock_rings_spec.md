@@ -354,7 +354,8 @@ Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v28-yearday
 
 ## Bezel index v1: ring with a mark (approved by Sasha 2026-11-28 15:49 MST, «да! только культово»)
 
-Replaces the side button (finish switch). Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v29-ring.jpg`.
+Replaces the side button (finish switch). Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v30-ring.jpg` (v29 was rejected as too faint: ticks ran into the dial, points barely visible).
+- **Visibility rule (Sasha 15:49):** the ticks sit only on the outer rim band and never cross into the rings; the three points are clearly visible at every size: gold-rimmed sockets (≈12% of the bezel band larger than a tick), the lit one a glowing warm gem with a visible halo.
 
 Primitive: the control is the object itself, a ring with a mark. The clock is made of rings and points, so the finish switch is too.
 - **Remove the side button** entirely. The outer contour of the dial stays a perfect circle; nothing sticks out or overlaps.
