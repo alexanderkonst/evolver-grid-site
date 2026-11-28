@@ -374,3 +374,12 @@ Mockup: `docs/02-strategy/research/iconic-mechanics/mockups/bioclock-v31-crown.j
 - **Ring with a mark (invariant):** three inlaid points in gold-rimmed sockets on the rim just above the crown (at about −21°, −15°, −9°): wheel, dry, moonlit. The current one is a lit gem with halo; it breathes slowly (8 s).
 - **Cult moment:** press the crown (or drag it vertically, like turning it) → it depresses 1 px, the light flows along the rim groove from the lit point to the next one (≈350 ms ease-out), the clay finish cross-fades, soft click (`navigator.vibrate(8)` where supported). `prefers-reduced-motion`: instant switch, no breathing.
 - Bezel knurl ticks from v1 are dropped (the crown is the turn affordance). aria-label and keyboard as in v1; localStorage `bioclock-finish` unchanged.
+
+## Crisp v1: one rendering system (Sasha 2026-11-28 17:09 CST, «Бери все в работу»)
+
+Observed on `/equilibrium` full screen on a laptop (dial ~1100 px): the clay dial is pixelated (texture upscaled), the ЭКВИЛИБРИУМ word ring is blurry, and raster parts (clay, baked grooves, wordmark) clash with sharp vector parts (ring arcs, orbs, words). Goal: every part equally crisp at any size from 200 px to 1400 px, one visual language.
+- **Geometry is vector, material is texture.** All grooves, ring channels and segment gaps are drawn in SVG at the dial's real size (no grooves baked into bitmaps). The clay material is a seamless high-res tile (≥1024 px, WebP) repeated at 1:1 device pixels via `background-size` in px, never stretched to the dial size. Grooves get their depth from vector inner shadow (two offset strokes, light and dark), not raster.
+- **Bitmaps only where they must be** (planet and moon photos, emblem, wordmark): served via `srcset` at 1×/2×/3× of their real displayed size, with a 4× (≥1600 px) source for the full-screen stage; never upscaled. Wordmark ЭКВИЛИБРИУМ: render from `carve7.py` geometry as SVG paths (preferred) or at 4×; edges must be as sharp as the Philosopher words.
+- **One lighting model:** the same light direction (top-left) and the same shadow softness for clay grooves, orbs, crown and words.
+- On `/equilibrium` hide the «+ tap» pill and the bottom handle after 3 s like the full-screen button.
+- Done when: screenshots at 390×844, 1024×1366 and 1920×1200 full screen show no visible pixels or blur on clay, grooves or wordmark at 100% zoom; Lighthouse performance not lower.
