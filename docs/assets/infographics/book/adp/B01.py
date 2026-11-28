@@ -1,4 +1,4 @@
-"""B01 · Excitement is your body's compass. All text comes from B01.card.yaml (labels are in spec.text; lint counts them apart)."""
+"""B01 · Excitement is the compass of your professional path. All text comes from B01.card.yaml (labels are in spec.text; lint counts them apart)."""
 import math
 import os
 import sys

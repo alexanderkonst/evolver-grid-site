@@ -5,14 +5,14 @@ lang: es
 chapter: "1"
 number: 1
 of: 3
-title: "El entusiasmo es la brújula de tu cuerpo"
+title: "El entusiasmo es la brújula de tu camino profesional"
 caption: "Síguelo hasta el final, suelta el resultado, y cada resultado te enseña."
 skin: v4
 caption_size: 30
 waive:
   words: "Step labels are full actions on purpose (as in B01), so some run past the skin's 3-word label limit."
 text:
-  eyebrow: "Unicidad · Fórmula de Bashar"
+  eyebrow: "Singularidad · Fórmula de Bashar"
   photo: B01-flower-moon.jpg
   steps:
     - Sigue tu entusiasmo
