@@ -10131,5 +10131,12 @@
       "ask": "Already a founder on the path? Ask Aleksandr for an invitation.",
       "footer": "Sovereign Founder Collective · by invitation"
     }
+  },
+  "clockStage": {
+    "aria": "Biologic clock",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "equilibrium": "Equilibrium →",
+    "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
   }
 }

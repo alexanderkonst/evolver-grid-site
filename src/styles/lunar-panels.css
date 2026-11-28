@@ -165,3 +165,5 @@ html[data-skin="lunar"] [data-sections-panel] > span[aria-hidden="true"][style] 
 @media (min-width: 1920px) {
   [data-skin="lunar"] main[data-pane-fit="true"] > .page-transition-enter { zoom: 1.36; }
 }
+/* The iPad clock stage (/equilibrium, issue #575) sizes its dial to 92% of the screen itself: no extra zoom. */
+[data-skin="lunar"] main[data-pane-fit="true"] > .page-transition-enter:has(.clock-stage) { zoom: 1 !important; }

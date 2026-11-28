@@ -28,3 +28,15 @@ describe("holomap shell (issue #443)", () => {
     expect(pathHidesLogo("/holomap")).toBe(true);
   });
 });
+
+// Issue #575: /equilibrium is the iPad clock stage; the page mounts its own shell so the nav starts folded.
+describe("clock stage shell (issue #575)", () => {
+  it("is a holdout: the page owns its shell, the layout adds none", () => {
+    expect(pathUsesLayoutShell("/equilibrium")).toBe(false);
+  });
+
+  it("leaves the product page in the layout shell", () => {
+    expect(pathUsesLayoutShell("/build/equilibrium")).toBe(true);
+    expect(pathHidesLogo("/build/equilibrium")).toBe(true);
+  });
+});

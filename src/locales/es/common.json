@@ -10105,5 +10105,12 @@
       "ask": "¿Ya eres fundador en el camino? Pídele una invitación a Aleksandr.",
       "footer": "Sovereign Founder Collective · por invitación"
     }
+  },
+  "clockStage": {
+    "aria": "Reloj biológico",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "equilibrium": "Equilibrium →",
+    "addToHome": "Para verlo sin barras del navegador: Compartir, luego Añadir a pantalla de inicio."
   }
 }
