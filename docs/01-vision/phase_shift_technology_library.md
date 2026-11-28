@@ -9798,3 +9798,39 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - `docs/templates/meta-template.md` (§Console buttons: Power, Combo, Superpower); `docs/templates/course-as-app.md` (the stores); *Technology 187: The Packaged Shift*; *Technology 183: Signal Authorship*.
+
+---
+
+## Technology 189: Products as Initiations (продукт как инициация) (oral, Nov 28, 2026)
+
+> *Oral · November 27–28, 2026 · chat with Evolver (project «Навигация культовых игр»). Templates: `docs/templates/initiation.md` (the primitive), `docs/templates/digital-initiation.md` (Initiation Design Wizard for digital products). Research: `docs/02-strategy/research/initiation/`. English lines are translated; the Russian quotes are Sasha's.*
+
+**What it is.** Every product that truly changes a person is an initiation: a marked passage after which the person is someone new and is recognized as such. Seeing products this way, and designing them by the seven components of any initiation (transition, threshold, gap, cost, revelation, recognition, return), is one of the aspects that makes a product cult-level. The interface is the secular surface; the initiation is the depth. The user needs to see no ritual for it to work.
+
+### 🫀 Essence — in Sasha's words
+
+> «Нам нужно по сути разработать ритуал инициации человека через цифру… Это инициация через цифровые продукты.»
+> — *translated:* "We essentially need to design a ritual of initiating a person through digital… It is initiation through digital products." *(2026-11-27 15:51 MST)*
+
+> «Наши все продукты это инициации… Снаружи можно назвать светской инициацией, а по факту интегрально мистической, но звучащей как светский обряд.»
+> — *translated:* "All our products are initiations… From outside it can be called a secular initiation, but in fact an integrally mystical one, sounding like a secular rite." *(2026-11-27 15:51 MST)*
+
+> «Это технология фазового сдвига! Видеть продукты как инициации (как один из аспектов успешного культового продукта) - это про культовость и про Золотой Век, 100%. Запиши в технологии!!!»
+> — *translated:* "This is a phase shift technology! Seeing products as initiations (as one of the aspects of a successful cult product) is about cult status and about the Golden Age, 100%. Write it into the technologies!!!" *(2026-11-28 11:33 CST)*
+
+### The steps
+1. **Session first:** name the live rite the product carries.
+2. **Name the transition:** from who → to who, a new status in universal words.
+3. **Map the journey:** every touch from the first sight to the return, each labelled with the component it carries.
+4. **Fill the gaps, cut the noise:** every component carried, no touch without one.
+5. **Keep it honest:** consent, clean exit, no recognition bought, nothing sold in the afterglow.
+6. **Design the return:** the dip named in advance, the feeling met again, the next degree opened.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** A product is not a tool used and left; it is a passage that changes who you are.
+- **Significance.** It explains why cult products feel sacred without saying so, and why most products fade: they stop at the reveal and skip the return.
+- **Consequences.** (1) Every product in the Holonic App Store gets an annotated journey map. (2) Return becomes part of the interface. (3) Usability laws are read as servants of the rite, not as its opposite.
+
+### Cross-references — Connects to
+- *Technology 188: Holonic App Store of the Golden Age* (the levels a product initiation lives at); *Technology 187: The Packaged Shift*; *Technology 185: The Visible Shift*; Apple Seed v2 in `docs/07-technology/unique_gift_technology.md` (the felt etalon and the devaluation dip); `docs/03-playbooks/integrated_product_building_workflow.md`.
