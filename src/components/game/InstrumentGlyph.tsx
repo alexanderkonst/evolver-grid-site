@@ -1,17 +1,17 @@
 /**
  * InstrumentGlyph — the closed instrument (docs/specs/navigation-instrument/architecture.md §4):
- * the air octahedron inside a thin water ring that shows today's moon, with the quarters the
- * player has lit glowing faintly inside it as their QuarterSign solids.
+ * the air octahedron inside a thin water ring that shows today's moon. The crystal stays clean:
+ * no element bodies inside it (the open instrument shows those). A glint on any element is one
+ * quiet dot at the octahedron's right vertex.
  *
- * The SVG holds the glass, moon, and lit bodies. CSS animates the haze and ring.
+ * The SVG holds the glass, moon, and glint dot. CSS animates the haze and ring.
  * The button also opens on Enter or a swipe up.
  */
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
-import { QUARTER_DRAWINGS } from "@/components/game/QuarterSign";
 import { getVillageElement, type ElementKey } from "@/data/villagePlaces";
 import { getVillageSky } from "@/lib/villageSky";
 import { SWIPE_OPEN_PX } from "@/lib/yourAiInstrument";
-import { GLYPH_PX, MOON_RADIUS, RING_RADIUS, innerBodies, liftAbove, moonLitPolygon } from "@/lib/instrument/glyph";
+import { GLYPH_PX, MOON_RADIUS, RING_RADIUS, liftAbove, moonLitPolygon } from "@/lib/instrument/glyph";
 import type { Glints } from "@/lib/instrument/glint";
 import "./InstrumentGlyph.css";
 
@@ -223,19 +223,10 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ lit, glints = NO
             </g>
             <path d="M53 10 93 53 51 94 11 54Z M53 10 58 63 51 94 M11 54 58 63 93 53"
               fill="none" stroke="white" strokeWidth="1" strokeOpacity=".8" strokeLinejoin="round" />
-            {innerBodies(lit).map(({ element, solid, size, x, y, color }) => {
-              const { outline, faces } = QUARTER_DRAWINGS[solid];
-              return (
-                <g key={element} transform={`translate(${CENTER + x - size / 2} ${CENTER + y - size / 2}) scale(${size / 24})`}
-                  stroke={color} strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
-                  <polygon points={outline} fill={color} fillOpacity=".16" strokeOpacity=".6" />
-                  {faces.map((face) => <polyline key={face} points={face} fill="none" strokeOpacity=".45" />)}
-                  {glints[element] && (
-                    <circle className="motion-safe:animate-pulse" cx="21" cy="3" r="3" fill="#f2f6f8" stroke="#0b0e13" />
-                  )}
-                </g>
-              );
-            })}
+            {Object.keys(glints).length > 0 && (
+              <circle data-testid="instrument-glyph-glint" className="motion-safe:animate-pulse" cx="93" cy="53" r="3"
+                fill="#f2f6f8" stroke="#0b0e13" />
+            )}
           </>
         )}
       </svg>
