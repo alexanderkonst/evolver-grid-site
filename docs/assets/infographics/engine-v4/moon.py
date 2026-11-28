@@ -1,5 +1,5 @@
 """Moonlight infographic kit (FYTT). 1080x1350, rendered at 2x then downsampled."""
-import os, math, random
+import os, math, random, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 B = os.path.dirname(os.path.abspath(__file__))
@@ -119,7 +119,8 @@ class Card:
 
     # ---------- text helpers ----------
     def wrap(self, text, f, maxw):
-        words, lines, cur = text.split(), [], ""
+        # a no-break space (U+00A0) joins words into one token ("ride\u00a0:)" never splits across lines); other whitespace splits as before
+        words, lines, cur = re.split(r"[^\S\u00a0]+", text.strip()), [], ""
         for wd in words:
             t = (cur + " " + wd).strip()
             if self.d.textlength(t, font=f) <= maxw*S or not cur:
