@@ -16,15 +16,8 @@ S = K.S
 
 
 def attribution(c, s):
-    """The 'After ...' line in the footer row (footer text is outside the prose word count)."""
-    draw_footer = c.footer
-
-    def footer():
-        draw_footer()
-        c._role = "footer"
-        c.rtext(920, 1258 + 13, s, "sans", 20, K.MOON, 200, maxw=520)
-        c._role = "body"
-    c.footer = footer
+    """The 'After ...' line in the footer row: the footer draws it on the footer's centre line (engine-v4 V4.footer, M4)."""
+    c.credit = s
 
 
 def place(c, spec, name, cx, cy, width, fade=(0.86, 1.0), power=2):
