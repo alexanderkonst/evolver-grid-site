@@ -2,13 +2,13 @@ id: primitives-07
 chapter: "3.1"
 number: 7
 of: 19
-title: One Signal, Many Formats
-caption: "Deck, demo, pitch: the same signal in different clothes."
+title: "Deck, demo and pitch are the same signal in different clothes"
+caption: "Everything starts from one tagline."
 skin: v4
 max_words: 37
 parity: {module: primitives_v4, fn: p07, index: 7}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "One signal, many formats · Business from first principles"
   tagline: Tagline
   formats: [Deck, Demo, Elevator pitch, 1-min video, Networking line, Product Hunt one-liner]
   quote: Work on one sentence before a whole deck.

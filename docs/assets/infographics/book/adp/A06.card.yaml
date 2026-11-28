@@ -1,14 +1,14 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495.
 id: A06
 chapter: "1"
-number: 6
+number: 5
 of: 10
-title: "Spirit"
-caption: "Spirit = awareness + sensitivity + character: mind, heart, gut. The core engine of all your development."
+title: "Spirit is the core engine of all your development"
+caption: "Awareness of the mind, sensitivity of the heart, character of the gut."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 text:
-  eyebrow: Growth
+  eyebrow: "Spirit · mind, heart, gut"
   nodes: [Awareness, Sensitivity, Character]
   centres: [mind, heart, gut]   # one per node, in order (course: awareness = what you notice inside your head; sensitivity = capacity to feel; character = that gut feeling)
   center: Spirit

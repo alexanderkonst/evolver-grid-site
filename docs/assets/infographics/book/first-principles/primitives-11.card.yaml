@@ -2,13 +2,13 @@ id: primitives-11
 chapter: "3.1"
 number: 11
 of: 19
-title: Business and Product
-caption: Each founder has a unique business. Together they build one product.
+title: "Each founder has a unique business; together they build one product"
+caption: "Two founders, two unique businesses, one product."
 skin: v4
 max_words: 41
 parity: {module: primitives_v4, fn: p11, index: 11}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Business and product · Business from first principles"
   founders: [founder A, founder B]
   business: a unique business
   product: the product

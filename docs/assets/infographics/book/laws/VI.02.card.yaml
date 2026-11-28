@@ -5,11 +5,12 @@ id: VI.02
 chapter: "3.3"
 number: 2
 of: 6
-title: Compared to What You Expected
+title: "Each goal is compared to what you expected"
 caption: 'At the end, one question for each goal: "How far did it come true?"'
 skin: v4
 max_words: 38
 text:
+  attribution: "Adapted from goal attainment scaling"
   eyebrow: "Coaching results · Measuring the shift"
   lead: "At the end, one question for each goal:"
   question: "“How far did it come true?”"

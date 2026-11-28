@@ -2,13 +2,13 @@ id: primitives-13
 chapter: "3.1"
 number: 13
 of: 19
-title: Start With Who
-caption: A result can't be invented in a vacuum.
+title: "A result can't be invented in a vacuum"
+caption: "Who first, then what change, then how: the process, last."
 skin: v4
 max_words: 43
 parity: {module: primitives_v4, fn: p13, index: 13}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Start with who · Business from first principles"
   centre: Who
   items:
     - {num: "1", title: Who, sub: the relationship comes first}

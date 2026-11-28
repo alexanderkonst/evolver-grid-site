@@ -8,7 +8,7 @@ skin: v4
 max_words: 52
 parity: {module: primitives_v4, fn: p15, index: 15}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Investors · Business from first principles"
   steps:
     - {title: "1  Bet", sub: we read the market better than others}
     - {title: "2  Fuel", sub: pump the founder with money to go all in}

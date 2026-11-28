@@ -6,6 +6,7 @@ def build(spec):
     t = spec.text
     # BOOK.md lists no caption for this card; the committed card carries the engine line under the title.
     c = K.KitCard(spec.number, spec.total, spec["title"], t["caption"], eyebrow=t.get("eyebrow", K.EYEBROW), skin=spec["skin"])
+    c.credit = t["attribution"]   # the footer draws the credit line (M4)
     y = c.body_top + 10
     cols, r, gap, rg = 10, 19, 64, 50
     x0 = 540 - (cols-1)*gap/2

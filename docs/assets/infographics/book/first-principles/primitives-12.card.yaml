@@ -2,13 +2,13 @@ id: primitives-12
 chapter: "3.1"
 number: 12
 of: 19
-title: One Product, One Button
-caption: A business starts with one product. A product is one change.
+title: "A business starts with one product, and a product is one change"
+caption: "One feature, aimed at one transformational result."
 skin: v4
 max_words: 55
 parity: {module: primitives_v4, fn: p12, index: 12}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "One product, one button · Business from first principles"
   maybe: "“maybe they’ll like this”"
   more: "“one more feature”"
   pile:

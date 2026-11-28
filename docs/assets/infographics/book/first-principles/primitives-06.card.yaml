@@ -2,13 +2,13 @@ id: primitives-06
 chapter: "3.1"
 number: 6
 of: 19
-title: Promise Becomes Tagline
-caption: The founder walked further. The promise takes others there.
+title: "The promise takes others where the founder walked further"
+caption: "For whom, what change, how: in one tagline."
 skin: v4
 max_words: 39
 parity: {module: primitives_v4, fn: p06, index: 6}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Promise and tagline · Business from first principles"
   founder: the founder
   promise: {title: Transformational promise, sub: "the next steps of the path, offered"}
   rays: [for whom, what change, how]

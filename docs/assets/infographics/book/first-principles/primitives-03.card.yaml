@@ -2,8 +2,8 @@ id: primitives-03
 chapter: "3.1"
 number: 3
 of: 19
-title: The DNA of a Business
-caption: Six cells. Every business that holds has all six.
+title: "Every business that holds has all six cells"
+caption: "The founder’s uniqueness is the single source."
 skin: v4
 max_words: 46
 parity: {module: primitives_v4, fn: p03, index: 3}
@@ -12,7 +12,7 @@ waive:   # legacy layout, ported pixel-for-pixel; fix by redesign, not by editin
   margins: "engine layout: cell tag past the margin"
   min-font: "engine layout: cell numbers are 15px"
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "The DNA of a business · Business from first principles"
   source1: "the founder\u2019s uniqueness"
   source2: the single source
   cells: [Uniqueness, Myth, Tribe, Transition, Transformational Promise, Tagline]

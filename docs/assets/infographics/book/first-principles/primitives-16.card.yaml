@@ -2,13 +2,13 @@ id: primitives-16
 chapter: "3.1"
 number: 16
 of: 19
-title: The Interchangeable Founder
-caption: How the equity game sees the person running the company.
+title: "The equity game sees the founder as replaceable"
+caption: "Anyone who ticks the same boxes will do."
 skin: v4
 max_words: 60
 parity: {module: primitives_v4, fn: p16, index: 16}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "The interchangeable founder · Business from first principles"
   founder: founder
   quadrants:
     - {title: Burning, sub: read as a sign the founder will reach the result}

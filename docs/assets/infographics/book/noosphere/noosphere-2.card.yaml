@@ -3,11 +3,12 @@ chapter: "5"
 number: 2
 of: 3
 title: "The Founder, Replaced"
-caption: "Wasserman, Harvard: 212 US startups from the late 1990s and early 2000s."
+caption: "Year 3: 50% still CEO. Year 4: 40%. At IPO: 25% led it, at most."
 skin: v4
 max_words: 50
 parity: {module: primitives_v4, fn: n2, index: 2}
 text:
+  attribution: "After Wasserman, Harvard"
   eyebrow: "Business from first principles  ·  the noosphere"
   ticks:
     - "25%"

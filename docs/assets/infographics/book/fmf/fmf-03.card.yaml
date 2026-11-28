@@ -2,12 +2,12 @@ id: fmf-03
 chapter: '3.4'
 number: 3
 of: 19
-title: Six Traps (1/2)
-caption: Traps and their exits.
+title: "Each trap has its exit"
+caption: "Build around your genius, with one essence and one focus per cycle."
 skin: v4
 max_words: 45
 text:
-  eyebrow: Founder-market fit
+  eyebrow: "Six traps (1/2) · Founder-market fit"
   rows:
   - trap: Blurry self-presentation
     exit: One precise phrase about your uniqueness and who it creates value for

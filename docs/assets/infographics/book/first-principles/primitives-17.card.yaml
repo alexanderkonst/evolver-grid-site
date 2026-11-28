@@ -8,7 +8,7 @@ skin: v4
 max_words: 60
 parity: {module: primitives_v4, fn: p17, index: 17}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Want and need · Business from first principles"
   need: the need
   door: "the door: the want"
   sell_need:

@@ -2,12 +2,12 @@ id: fmf-01
 chapter: '3.4'
 number: 1
 of: 19
-title: Gamified Professional Success
-caption: Success by doing what you love, and multiplayer co-creation with others of the Golden Age.
+title: "Success comes from doing what you love"
+caption: "Multiplayer co-creation with others of the Golden Age."
 skin: v4
 max_words: 40
 text:
-  eyebrow: Founder-market fit
+  eyebrow: "Gamified professional success · Founder-market fit"
   button: New Game
   steps:
   - Describe your talents, resources, craft

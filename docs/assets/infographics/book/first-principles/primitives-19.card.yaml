@@ -8,7 +8,7 @@ skin: v4
 max_words: 61
 parity: {module: primitives_v4, fn: p19, index: 19}
 text:
-  eyebrow: Pitch session
+  eyebrow: "Pitch session · Business from first principles"
   steps:
     - {title: Ask, sub: "what is business to you? why this story?"}
     - {title: Primitives, sub: "two humans, process, change, exchange"}

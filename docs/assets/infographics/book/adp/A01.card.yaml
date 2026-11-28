@@ -1,14 +1,14 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; Wizard + etalon text layer: issue #604.
 id: A01
 chapter: "1"
 number: 1
 of: 10
-title: "Activate Your Dormant Potential"
-caption: "Five paths, one cycle. Growth is waking what is already inside you."
+title: "Growth is waking what is already inside you"
+caption: "Five paths, one cycle. Growth in one path fuels all the others."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 text:
-  eyebrow: Growth
+  eyebrow: "Activate Your Dormant Potential · five paths"
   nodes: [Body, Mind, Emotions, Spirit, Uniqueness]
   center: You
   arc: one cycle

@@ -2,8 +2,8 @@ id: ideal-client-02
 chapter: "3.2"
 number: 2
 of: 9
-title: "Similar, and Different"
-caption: "Two corners make them like you. One corner makes them want to buy."
+title: "Two corners make them like you, one corner makes them want to buy"
+caption: "Identity and myth are similar. Threshold is the difference."
 skin: v4
 max_words: 35
 parity: {module: ideal_client, fn: k2, index: 2}
