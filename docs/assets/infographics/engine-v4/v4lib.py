@@ -215,6 +215,7 @@ class V4(P.NCard):
             m = self._iri_mask; part = m.crop((0, top, m.size[0], bot))
             new = m.copy(); new.paste(0, (0, top, m.size[0], bot)); new.paste(part, (0, top+dy), part)
             self._iri_mask = new
+            self._md = ImageDraw.Draw(self._iri_mask)   # the draw handle must follow the new mask, or later iri_* calls (the footer star) vanish
 
     def footer(self):
         fy = H - 92

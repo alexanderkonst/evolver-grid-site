@@ -101,7 +101,7 @@ export const COURSE_MODULES: CourseModule[] = [
                 code: "B02E01",
                 title: "Excitement as a body signal",
                 youtubeId: "",
-                infographic: "/infographics/courses/activate-your-dormant-potential/B01.png", // card B01 v3.3 (#569), EN; ES and RU copies sit beside it as B01.es.png, B01.ru.png (not wired: one field, no locale switch yet)
+                infographic: "/infographics/courses/activate-your-dormant-potential/B01.png", // card B01 v3.4 (#569, #591), EN; ES and RU copies sit beside it as B01.es.png, B01.ru.png (not wired: one field, no locale switch yet)
                 points: [
                     "Excitement is a body signal: the felt sense of passion points to your next step.",
                     "Follow it until it fades on its own, not until fear dampens it.",
