@@ -9,6 +9,9 @@ title: "Each goal is compared to what you expected"
 caption: 'At the end, one question for each goal: "How far did it come true?"'
 skin: v4
 max_words: 38
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 41 words, over the 38 this card was drawn with."
+  margins: "The title's second line starts with a y, whose left overhang puts the glyph box about 2.5 px outside the 80 px margin (lint tolerance 2 px); the ink starts at the margin (same as B01)."
 text:
   attribution: "Adapted from goal attainment scaling"
   eyebrow: "Coaching results · Measuring the shift"

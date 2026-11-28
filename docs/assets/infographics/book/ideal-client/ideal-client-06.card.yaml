@@ -7,6 +7,8 @@ caption: "Long-term container, higher ticket, entry product, free lead magnet."
 skin: v4
 max_words: 85
 parity: {module: ideal_client, fn: k6, index: 6}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 89 words, over the 85 this card was drawn with."
 text:
   eyebrow: "Product ladder · Your path in pieces"
   rungs:

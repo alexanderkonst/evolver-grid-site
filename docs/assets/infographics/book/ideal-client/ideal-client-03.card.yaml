@@ -9,6 +9,7 @@ max_words: 61
 parity: {module: ideal_client, fn: k3, index: 3}
 waive:   # legacy layout, ported pixel-for-pixel; fix by redesign, not by editing lint
   margins: "engine layout: side columns sit outside the 80px margin"
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 64 words, over the 61 this card was drawn with."
 text:
   eyebrow: "Ideal client · Marketing"
   columns:

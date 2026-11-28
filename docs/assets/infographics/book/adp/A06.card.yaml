@@ -7,6 +7,8 @@ title: "Spirit is the core engine of all your development"
 caption: "Awareness of the mind, sensitivity of the heart, character of the gut."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+waive:   # issue #604: reasons, not silent limits
+  margins: "The title's second line starts with a y, whose left overhang puts the glyph box about 2.5 px outside the 80 px margin (lint tolerance 2 px); the ink starts at the margin (same as B01)."
 text:
   eyebrow: "Spirit · mind, heart, gut"
   nodes: [Awareness, Sensitivity, Character]

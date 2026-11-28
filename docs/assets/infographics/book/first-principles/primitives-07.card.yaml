@@ -7,6 +7,8 @@ caption: "Everything starts from one tagline."
 skin: v4
 max_words: 37
 parity: {module: primitives_v4, fn: p07, index: 7}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 44 words, over the 37 this card was drawn with."
 text:
   eyebrow: "One signal, many formats · Business from first principles"
   tagline: Tagline

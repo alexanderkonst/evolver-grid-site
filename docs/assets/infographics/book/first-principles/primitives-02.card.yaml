@@ -7,6 +7,8 @@ caption: "Process is how the change is made. Change is the result the receiver g
 skin: v4
 max_words: 43
 parity: {module: primitives_v4, fn: p02, index: 2}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 62 words, over the 43 this card was drawn with."
 text:
   eyebrow: "Process, change, exchange · Business from first principles"
   process: {title: Process, sub: how the change is made}

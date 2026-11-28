@@ -7,6 +7,8 @@ title: "Each shift exists as a product, a game step and a software module"
 caption: "You buy it, you live it, the code runs it."
 skin: v4
 max_words: 41
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 45 words, over the 41 this card was drawn with."
 text:
   eyebrow: "Our system · How it is built"
   centre: "one shift"

@@ -7,6 +7,8 @@ caption: "For whom, what change, how: in one tagline."
 skin: v4
 max_words: 39
 parity: {module: primitives_v4, fn: p06, index: 6}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 47 words, over the 39 this card was drawn with."
 text:
   eyebrow: "Promise and tagline · Business from first principles"
   founder: the founder

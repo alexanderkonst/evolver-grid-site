@@ -6,6 +6,8 @@ title: "Identity is self-discovery. Myth is the unique shadow. Threshold is ripe
 caption: "Articulate, direct energy, feel alive."
 skin: v4
 max_words: 34
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 39 words, over the 34 this card was drawn with."
 text:
   eyebrow: "Conscious entrepreneurship · Founder-market fit"
   centre: Do

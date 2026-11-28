@@ -7,6 +7,8 @@ caption: "The usual way to find demand: guess segments, test, wait for a hit."
 skin: v4
 max_words: 48
 parity: {module: primitives_v4, fn: p14, index: 14}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 55 words, over the 48 this card was drawn with."
 text:
   eyebrow: "Two dead ends · Business from first principles"
   primitive: the primitive

@@ -7,6 +7,8 @@ caption: "Start with a real story, progress you can feel, one clear sentence."
 skin: v4
 max_words: 53
 parity: {module: primitives_v4, fn: p09, index: 9}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 65 words, over the 53 this card was drawn with."
 text:
   eyebrow: "Primitive or noise · Business from first principles"
   bullet: "—  "

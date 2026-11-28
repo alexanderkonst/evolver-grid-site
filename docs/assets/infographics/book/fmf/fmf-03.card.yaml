@@ -6,6 +6,8 @@ title: "Each trap has its exit"
 caption: "Build around your genius, with one essence and one focus per cycle."
 skin: v4
 max_words: 45
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 58 words, over the 45 this card was drawn with."
 text:
   eyebrow: "Six traps (1/2) · Founder-market fit"
   rows:

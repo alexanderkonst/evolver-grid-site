@@ -7,6 +7,8 @@ caption: "Human writes raw. AI amplifies. Human polishes."
 skin: v4
 max_words: 50
 parity: {module: primitives_v4, fn: p08, index: 8}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 54 words, over the 50 this card was drawn with."
 text:
   eyebrow: "Human signal first · Business from first principles"
   rows:

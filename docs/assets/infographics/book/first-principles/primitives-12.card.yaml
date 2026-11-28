@@ -7,6 +7,8 @@ caption: "One feature, aimed at one transformational result."
 skin: v4
 max_words: 55
 parity: {module: primitives_v4, fn: p12, index: 12}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 63 words, over the 55 this card was drawn with."
 text:
   eyebrow: "One product, one button · Business from first principles"
   maybe: "“maybe they’ll like this”"

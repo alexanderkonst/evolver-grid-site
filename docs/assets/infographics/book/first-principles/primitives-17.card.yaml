@@ -7,6 +7,8 @@ caption: Give what they need inside it.
 skin: v4
 max_words: 60
 parity: {module: primitives_v4, fn: p17, index: 17}
+waive:   # issue #604: reasons, not silent limits
+  words: "The eyebrow now names the topic as well as the series; the title and caption are unchanged (issue #604, Wizard W3): prose is 63 words, over the 60 this card was drawn with."
 text:
   eyebrow: "Want and need · Business from first principles"
   need: the need

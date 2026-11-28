@@ -7,6 +7,8 @@ title: "The client rates each of their goals on their own 0–10 scale"
 caption: "Rated at the start, the middle and the end."
 skin: v4
 max_words: 57
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 59 words, over the 57 this card was drawn with."
 text:
   eyebrow: "Coaching results · Measuring the shift"
   goals:

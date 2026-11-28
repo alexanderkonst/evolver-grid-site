@@ -7,6 +7,8 @@ caption: "In tune they amplify. In conflict there is friction."
 skin: v4
 max_words: 28
 parity: {module: primitives_v4, fn: p10, index: 10}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 36 words, over the 28 this card was drawn with."
 text:
   eyebrow: "Two signals · Business from first principles"
   tune: in tune

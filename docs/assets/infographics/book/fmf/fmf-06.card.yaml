@@ -5,6 +5,8 @@ of: 19
 title: "Income grows exactly as much as you grow"
 caption: "I grow inside, my business grows outside."
 skin: v4
+waive:   # issue #604: reasons, not silent limits
+  margins: "The title's second line starts with a y, whose left overhang puts the glyph box about 2.5 px outside the 80 px margin (lint tolerance 2 px); the ink starts at the margin (same as B01)."
 text:
   eyebrow: "The mirror principle · Founder-market fit"
   left: Inner

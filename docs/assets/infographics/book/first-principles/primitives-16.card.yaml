@@ -7,6 +7,8 @@ caption: "Anyone who ticks the same boxes will do."
 skin: v4
 max_words: 60
 parity: {module: primitives_v4, fn: p16, index: 16}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 66 words, over the 60 this card was drawn with."
 text:
   eyebrow: "The interchangeable founder · Business from first principles"
   founder: founder

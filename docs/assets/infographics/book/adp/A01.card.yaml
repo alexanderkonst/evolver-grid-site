@@ -7,6 +7,8 @@ title: "Growth is waking what is already inside you"
 caption: "Five paths, one cycle. Growth in one path fuels all the others."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 26 words, over the skin's 25."
 text:
   eyebrow: "Activate Your Dormant Potential · five paths"
   nodes: [Body, Mind, Emotions, Spirit, Uniqueness]
