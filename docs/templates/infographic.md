@@ -105,10 +105,8 @@ The newest reference cards (Sasha, 2026-11-28 14:05 MST: «Используй н
 **Frozen copies** (the cards in the Book may change; the etalon does not, except by a new version on Sasha's yes): [docs/assets/infographics/etalon/infographic-v1.0/](../assets/infographics/etalon/infographic-v1.0/)
 | File | Card | What it shows |
 |---|---|---|
-| `B01.png`, `B01.es.png`, `B01.ru.png` | «Excitement is the compass of your professional path» (one card, three languages, M6) | five steps at the five ribs of a moonlit flower, cycle 5 → 1, attribution in the footer |
-| `B02.png` | «Life energy is received, not only generated» | a person under a column of light; three one-word tags on the photo |
-| `B03.png` | «You are a river, not a battery» | three rocks in a stream named as the blocks; the counter-image small at the edge |
-Frozen from the B-cards as rendered on 2026-11-28 with the green footer logo and B01's «enjoy the ride» caption (issue #591, branch head 74c8253).
+| `B01.png`, `B01.es.png`, `B01.ru.png` | «Excitement is the compass of your professional path» (one example in three languages, M6) | five steps at the five ribs of a moonlit flower, cycle 5 → 1, attribution in the footer, green footer logo |
+EN and ES are Sasha's own final files (`final3_B01.png`, `final3_B01.es.png`, sent 2026-11-28 15:11 MST; caption «…and enjoy the ride.» without a smiley). RU is the repo render until Sasha's final RU arrives. B02 and B03 follow the same style but are not part of the etalon.
 
 **Etalon check** (each line yes, or the card is not ready):
 1. The title alone gives the shift: a claim with a verb, in Sasha's words (M2).
@@ -176,7 +174,7 @@ Holonic: BOOK.md has its own version; a card's version lives in its Status line;
 
 ## Changelog
 - v2.2 (2026-11-28): M4 Invariants 2.0: the header and footer vertical-centre invariants (Moon on the eyebrow's capital-height centre; logo, site, credit and `NN / TT` on one footer centre line). Source: Sasha, 2026-11-28 14:35 MST; issue #595. Every v4 card re-rendered; ADP B01 caption lost its ":)" (EN, ES, RU).
-- v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 EN/ES/RU, B02, B03 frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
+- v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 in EN/ES/RU, Sasha's final files, frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
 - v2.0 (2026-11-28): one constructor from seven modules (M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD), each with its own version, its code and its lint rules, in [kit/modules.yaml](../assets/infographics/kit/modules.yaml); the module table is generated from it; Wizard (W1–W6) and meta-description added (Meta-Template v3.1 §9); "Changing a module" runbook; the rules, the taxonomy and the contents → content format of v1.1 kept word for word. Source: Sasha, 2026-11-28 11:12 CST; issue #580, L0 (W0). No card changed.
 - v1.1 (2026-11-27): first principle added under Rule, "Title = the shift" (title is the whole insight as a claim with a verb, largest type; topic to the eyebrow; one insight per card; caption never repeats the title; self-check; icons carry a `shift:` phrase), plus rule 8 (format is fixed: the kit's standard card, no deviation) and rule 9 (figures are full-colour photoreal images kept in `photos/`, not geometric shapes). Source: Sasha, 2026-11-27 16:25 and 16:37 MST; issues #568, #569; worked example ADP Body B01–B03.
 - v1.0 (2026-11-17): first version, from Sasha's request (fund → scheme → subscheme; contents → content: title, subtitle, numeric prism, scheme with keys, notes).
