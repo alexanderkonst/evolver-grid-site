@@ -3493,12 +3493,12 @@
       "signIn": "Sign in to see your year and Moon Focus",
       "setUp": "Moon Focus: name it in Equilibrium →",
       "phase": {
-        "Planning": "Planning",
-        "Planting": "Planting",
+        "Planning": "Intending",
+        "Planting": "Planning",
         "Clearing": "Clearing",
-        "Gathering": "Gathering",
-        "Seeing": "Seeing",
-        "Leading": "Prep for Harvest",
+        "Gathering": "Resourcing",
+        "Seeing": "Clarifying",
+        "Leading": "Prepping",
         "Harvesting": "Harvesting",
         "Celebrating": "Celebrating"
       }
