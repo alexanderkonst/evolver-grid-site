@@ -948,7 +948,9 @@
     "similarMissionCopy": "People aligned with your current mission.",
     "similarMissionEmpty": "No mission matches yet.",
     "matchingTitle": "Finding your matches",
-    "matchingBody": "We're reading your work against everyone else's to find the strongest fits. Give it a few moments."
+    "matchingBody": "We're reading your work against everyone else's to find the strongest fits. Give it a few moments.",
+    "matchingStill": "Still reading. This can take up to 15 seconds.",
+    "emptyNextStep": "See your next move"
   },
   "intros": {
     "hero": {
@@ -9866,6 +9868,7 @@
   "instrument": {
     "label": "Your instrument",
     "open": "Open your instrument",
+    "notYet": "Your instrument isn't with you yet. It arrives when your top talent, mission and assets are saved. Your next move is below.",
     "close": "Close your instrument",
     "announceOpen": "Your instrument is open.",
     "announceClose": "Your instrument is closed.",

@@ -464,11 +464,12 @@ const ProfileOverviewContent = () => {
             {sheet.isLoading ? (
                 // Issue #370: the shared Skeleton in the shape of the sheet (crystal, name, rooms),
                 // not a bare line. The text stays for screen readers.
-                <div className="cs-inner" aria-busy="true">
-                    <p className="sr-only" aria-live="polite">{t("profileOverview.loading")}</p>
+                // The label sits on the region, not in a visible or clipped text node: a page read as text
+                // (the roast, 2026-11-27) no longer finds a «Loading profile...» line while the skeleton shows.
+                <div className="cs-inner" role="status" aria-busy="true" aria-label={t("profileOverview.loading")} data-testid="overview-skeleton">
                     <div className="flex flex-col items-center gap-4" aria-hidden="true">
-                        <Skeleton className="h-28 w-28 rounded-full" />
-                        <Skeleton className="h-6 w-48" />
+                        <Skeleton className="h-28 w-28 rounded-full bg-white/15" />
+                        <Skeleton className="h-6 w-48 bg-white/15" />
                     </div>
                     {/* A9: the clock does not wait for the save, so it is on the page from the start. */}
                     <div className="cs-hero">
@@ -477,7 +478,7 @@ const ProfileOverviewContent = () => {
                     <ol className="cs-rooms" aria-hidden="true">
                         {[0, 1, 2, 3].map((i) => (
                             <li key={i} className="cs-room">
-                                <Skeleton className="h-5 w-2/3" />
+                                <Skeleton className="h-5 w-2/3 bg-white/15" />
                             </li>
                         ))}
                     </ol>

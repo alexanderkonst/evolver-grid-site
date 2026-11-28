@@ -18,6 +18,8 @@ import { TimeoutError, withTimeout } from "@/lib/withTimeout";
 
 // Ceiling for the matching engine call (LLM pass per candidate).
 const ASSET_MATCHES_TIMEOUT_MS = 14_000;
+// When the wait line starts to say how long it can take.
+const MATCHES_STILL_MS = 5_000;
 
 // ─────────────────────────────────────────────────────────────────────
 // Day 63 night (Sasha 2026-05-07) — Aurora register reskin + Strong
@@ -388,7 +390,11 @@ const Matchmaking = () => {
   const [sameLocationOnly, setSameLocationOnly] = useState(false);
   const [sameLanguageOnly, setSameLanguageOnly] = useState(false);
   const [assetMatches, setAssetMatches] = useState<AssetMatchResult[]>([]);
-  const [assetMatchesLoading, setAssetMatchesLoading] = useState(false);
+  // True from the first render: the engine call starts on mount, so the empty state never shows
+  // for a frame before «Finding your matches» (#562 item 7). The effect ends it on every path.
+  const [assetMatchesLoading, setAssetMatchesLoading] = useState(true);
+  // After a few seconds the wait says how long it can take, so a slow engine never looks frozen.
+  const [matchesWaitedLong, setMatchesWaitedLong] = useState(false);
   // Day 80 (Sasha 2026-05-23): surface the edge function's contextual
   // message in the empty-state card. Previously the empty state was
   // hardcoded "Complete your Top Talent reveal", which read wrong for
@@ -478,7 +484,10 @@ const Matchmaking = () => {
   useEffect(() => {
     const loadAssetMatches = async () => {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
+      if (!user) {
+        setAssetMatchesLoading(false);
+        return;
+      }
 
       setAssetMatchesLoading(true);
       try {
@@ -537,6 +546,15 @@ const Matchmaking = () => {
 
     loadAssetMatches();
   }, []);
+
+  useEffect(() => {
+    if (!assetMatchesLoading) {
+      setMatchesWaitedLong(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setMatchesWaitedLong(true), MATCHES_STILL_MS);
+    return () => window.clearTimeout(timer);
+  }, [assetMatchesLoading]);
 
   // Fetch "Founders in the village" when asset matches return empty / timed out / finished without matches
   useEffect(() => {
@@ -1041,6 +1059,19 @@ const Matchmaking = () => {
               >
                 {t('matchmaking.matchingBody')}
               </p>
+              {matchesWaitedLong && (
+                <p
+                  className="max-w-md"
+                  data-testid="matches-still"
+                  style={{
+                    fontSize: "14px",
+                    lineHeight: 1.6,
+                    color: "var(--skin-text-muted, rgba(10, 22, 40, 0.65))",
+                  }}
+                >
+                  {t('matchmaking.matchingStill')}
+                </p>
+              )}
             </div>
             <Skeleton className="h-48 w-full" />
             <Skeleton className="h-32 w-full" />
@@ -1132,7 +1163,24 @@ const Matchmaking = () => {
                 {matchesMessage ||
                   t('matchmaking.noMatchesYetBody')}
               </p>
+              {/* One next step (#562 item 7): the village holds the player's next move. */}
+              <Link
+                to="/village"
+                data-testid="matches-next-step"
+                className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full px-6 text-sm font-semibold"
+                style={{
+                  color: "var(--skin-goldDeep, #5d4307)",
+                  border: "1px solid var(--skin-goldDeep, #5d4307)",
+                }}
+              >
+                {t('matchmaking.emptyNextStep')}
+              </Link>
             </div>
+
+            {/* «How introductions work» stays with an empty page too: collapsed once it has been read. */}
+            {typeof seenAt === "string" && (
+              <MatchExplainer seenAt={seenAt} onDismiss={dismissExplainer} dismissing={explainerDismissing} />
+            )}
 
             {/* Founders in the Village section */}
             <div>

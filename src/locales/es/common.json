@@ -4339,7 +4339,9 @@
     "similarMissionCopy": "Personas alineadas con tu misión actual.",
     "similarMissionEmpty": "Aún no hay matches de misión.",
     "matchingTitle": "Buscando tus coincidencias",
-    "matchingBody": "Estamos comparando tu trabajo con el de los demás para encontrar las mejores conexiones. Tardará unos momentos."
+    "matchingBody": "Estamos comparando tu trabajo con el de los demás para encontrar las mejores conexiones. Tardará unos momentos.",
+    "matchingStill": "Sigo leyendo. Puede tardar hasta 15 segundos.",
+    "emptyNextStep": "Ver tu próximo paso"
   },
   "zogOverview": {
     "emptyImageAlt": "Talento Principal",
@@ -9840,6 +9842,7 @@
   "instrument": {
     "label": "Tu instrumento",
     "open": "Abrir tu instrumento",
+    "notYet": "Tu instrumento aún no está contigo. Llega cuando se guarden tu talento principal, tu misión y tus activos. Tu próximo paso está abajo.",
     "close": "Cerrar tu instrumento",
     "announceOpen": "Tu instrumento está abierto.",
     "announceClose": "Tu instrumento está cerrado.",

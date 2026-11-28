@@ -52,6 +52,7 @@ import { useSceneSrc } from "@/lib/sceneSrc";
 import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor";
 import IntroSequence from "@/components/game/IntroSequence";
 import YourAiInstrument from "@/components/game/YourAiInstrument";
+import { requestInstrumentOpen } from "@/lib/instrument/openRequest";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import MoonDial from "@/components/game/MoonDial";
@@ -410,7 +411,7 @@ const Village = () => {
   if (place && place !== lastPlace) setLastPlace(place);
   const mapSrc = useSceneSrc(VILLAGE_MAP.image);
   const placeSrc = useSceneSrc(lastPlace?.image ?? "");
-  const pinRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const pinRefs = useRef<(HTMLElement | null)[]>([]);
   const enterRef = useRef<HTMLAnchorElement>(null);
   // Particles left here by earlier players (WP-17). Follows the last scene so they fade with it.
   const particles = useVillageParticles(lastPlace?.key ?? null);
@@ -450,6 +451,20 @@ const Village = () => {
     if (!place) return;
     setActive(VILLAGE_PLACES.findIndex((p) => p.key === place.key));
   }, [place]);
+
+  // The My AI pin opens the carried instrument; if it is not carried for this player yet, say so on the tap.
+  const [airNote, setAirNote] = useState<string | null>(null);
+  const openAirInstrument = useCallback(() => {
+    if (requestInstrumentOpen()) {
+      setAirNote(null);
+      return;
+    }
+    setAirNote(
+      t("instrument.notYet", {
+        defaultValue: "Your instrument is carried once your top talent, mission and assets are saved. Until then, your next move is below.",
+      }),
+    );
+  }, [t]);
 
   const select = useCallback((i: number, focus = false) => {
     setActive(i);
@@ -573,11 +588,25 @@ const Village = () => {
                             <span className="vl-dot ps-fade" />
                           </span>
                         ) : p.key === "oracle" ? (
-                          <span className="vl-pin__link">
+                          // Issue #562 item 6: the air quarter's pin is the instrument's door. A tap opens it; where
+                          // it is not carried yet, the hint line below says why (never a dead container).
+                          <button
+                            type="button"
+                            ref={(el) => {
+                              pinRefs.current[i] = el;
+                            }}
+                            className="vl-pin__link vl-pin__link--instrument"
+                            data-testid="pin-instrument"
+                            aria-haspopup="dialog"
+                            aria-label={`${placeName(p, t)}: ${t("instrument.open", { defaultValue: "Open your instrument" })}`}
+                            onClick={openAirInstrument}
+                            onMouseEnter={() => select(i)}
+                            onFocus={() => select(i)}
+                          >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
                             <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
-                          </span>
+                          </button>
                         ) : shown[i] === "closed" ? (
                           <a
                             ref={(el) => {
@@ -636,9 +665,11 @@ const Village = () => {
               className={`vl-hint${current ? "" : " is-idle"}`}
               aria-live="polite"
             >
-              {current && active !== null
-                ? placeLine(current, shown[active], t, signedIn === true, playerName)
-                : tr(t, "village.choosePlace", "Choose a place")}
+              {airNote && current?.key === "oracle"
+                ? airNote
+                : current && active !== null
+                  ? placeLine(current, shown[active], t, signedIn === true, playerName)
+                  : tr(t, "village.choosePlace", "Choose a place")}
             </p>
           </div>
           {/* Home on every width (GoBY §25.12): «← Title» in the corner from 768px; on a phone the same link
