@@ -2065,6 +2065,7 @@
     "videoTitle": "Video: {{title}}",
     "videoSoon": "Video coming soon",
     "videoSoonHint": "It's on its way.",
+    "practiceLabel": "Practice",
     "askAi": {
       "title": "Ask AI",
       "sendSoon": "Sending from here isn't ready yet. Press Copy and paste it into any AI."

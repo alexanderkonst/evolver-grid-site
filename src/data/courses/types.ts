@@ -9,7 +9,18 @@ export interface CourseEpisode {
     code: string;
     title: string;
     youtubeId: string;
-    infographic?: string;
+    /** One image URL / /public path, or several (shown in order under the player). */
+    infographic?: string | string[];
+    /**
+     * The episode's text, one short line per point, verbatim as signed. An episode with no video
+     * (empty or "TBD…" `youtubeId`) and at least one point is a TEXT-ONLY episode: the page shows
+     * the points, the practice card and the infographic(s) in place of the player, and it is not hidden.
+     */
+    points?: string[];
+    /** The episode's practice, shown as a card after the points (text-only episodes). */
+    practice?: string;
+    /** Duration label for the practice card, e.g. "60 s". */
+    practiceDuration?: string;
     /** i18n key for one plain promise line shown under the episode title. Optional. */
     promiseKey?: string;
     /**

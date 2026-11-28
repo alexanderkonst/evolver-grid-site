@@ -9586,6 +9586,7 @@
     "videoTitle": "Video: {{title}}",
     "videoSoon": "Video próximamente",
     "videoSoonHint": "Ya viene en camino.",
+    "practiceLabel": "Práctica",
     "askAi": {
       "title": "Pregunta a la IA",
       "sendSoon": "El envío desde aquí aún no está listo. Pulsa Copy y pégalo en cualquier IA."

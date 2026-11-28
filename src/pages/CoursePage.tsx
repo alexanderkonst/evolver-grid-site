@@ -17,9 +17,11 @@ import CourseAskAiCard from "@/components/course/CourseAskAiCard";
 import { useCourseAskContext } from "@/hooks/useCourseAskContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
+    episodeInfographics,
     flattenEpisodes,
     getPublishedModules,
     isEpisodeReady,
+    isTextOnlyEpisode,
     loadGuestWatched,
     loadLastEpisode,
     mergeGuestWatched,
@@ -125,6 +127,9 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     if (!current) return null;
 
     const isLast = currentIndex === episodes.length - 1;
+    // No video yet but text to read: points + practice card take the player's place (CourseEpisode.points).
+    const textOnly = isTextOnlyEpisode(current);
+    const infographics = episodeInfographics(current);
     const isWatched = watched.includes(current.code);
     const watchedCount = episodes.filter((e) => watched.includes(e.code)).length;
     const progressPct = Math.round((watchedCount / episodes.length) * 100);
@@ -177,33 +182,35 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 lg:gap-8">
                 {/* Main column: player, controls, infographic, CTA, practices */}
                 <main className="min-w-0 space-y-6">
-                    <div
-                        className="relative w-full overflow-hidden rounded-2xl bg-black"
-                        style={{ aspectRatio: "16 / 9", ...CARD_STYLE }}
-                    >
-                        {isEpisodeReady(current) ? (
-                            <iframe
-                                key={current.code}
-                                className="absolute inset-0 h-full w-full"
-                                src={youtubeEmbedUrl(current.youtubeId)}
-                                title={t("course.videoTitle", { title: current.title })}
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                                allowFullScreen
-                                referrerPolicy="strict-origin-when-cross-origin"
-                            />
-                        ) : (
-                            <div
-                                className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center"
-                                role="status"
-                                data-testid="video-coming-soon"
-                                style={{ background: "linear-gradient(160deg, #0a1628 0%, #14243d 100%)", color: "rgba(255,255,255,0.85)" }}
-                            >
-                                <Video className="w-8 h-8 opacity-70" aria-hidden="true" />
-                                <p className="text-base sm:text-lg font-medium">{t("course.videoSoon")}</p>
-                                <p className="text-xs sm:text-sm opacity-70">{t("course.videoSoonHint")}</p>
-                            </div>
-                        )}
-                    </div>
+                    {!textOnly && (
+                        <div
+                            className="relative w-full overflow-hidden rounded-2xl bg-black"
+                            style={{ aspectRatio: "16 / 9", ...CARD_STYLE }}
+                        >
+                            {isEpisodeReady(current) ? (
+                                <iframe
+                                    key={current.code}
+                                    className="absolute inset-0 h-full w-full"
+                                    src={youtubeEmbedUrl(current.youtubeId)}
+                                    title={t("course.videoTitle", { title: current.title })}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                                    allowFullScreen
+                                    referrerPolicy="strict-origin-when-cross-origin"
+                                />
+                            ) : (
+                                <div
+                                    className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center"
+                                    role="status"
+                                    data-testid="video-coming-soon"
+                                    style={{ background: "linear-gradient(160deg, #0a1628 0%, #14243d 100%)", color: "rgba(255,255,255,0.85)" }}
+                                >
+                                    <Video className="w-8 h-8 opacity-70" aria-hidden="true" />
+                                    <p className="text-base sm:text-lg font-medium">{t("course.videoSoon")}</p>
+                                    <p className="text-xs sm:text-sm opacity-70">{t("course.videoSoonHint")}</p>
+                                </div>
+                            )}
+                        </div>
+                    )}
 
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
@@ -237,6 +244,34 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
 
+                    {textOnly && (
+                        <section
+                            className="rounded-2xl p-5 sm:p-7 liquid-glass-strong"
+                            style={CARD_STYLE}
+                            data-testid="episode-text"
+                        >
+                            <ul className="space-y-3 list-disc pl-5 text-base sm:text-lg leading-snug" style={BODY_STYLE}>
+                                {current.points?.map((point) => (
+                                    <li key={point}>{point}</li>
+                                ))}
+                            </ul>
+                            {current.practice && (
+                                <div
+                                    className="mt-5 rounded-xl p-4 ring-1 ring-[rgba(212,175,55,0.35)] bg-[rgba(212,175,55,0.08)]"
+                                    data-testid="episode-practice"
+                                >
+                                    <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
+                                        {t("course.practiceLabel")}
+                                        {current.practiceDuration ? ` · ${current.practiceDuration}` : ""}
+                                    </div>
+                                    <p className="text-base leading-snug" style={BODY_STYLE}>
+                                        {current.practice}
+                                    </p>
+                                </div>
+                            )}
+                        </section>
+                    )}
+
                     {current.askPrompt && (
                         <CourseAskAiCard
                             key={current.code}
@@ -268,15 +303,18 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
 
-                    {current.infographic && (
-                        <section aria-label={t("course.infographic")}>
-                            <img
-                                src={current.infographic}
-                                alt={t("course.infographicAlt", { title: current.title })}
-                                loading="lazy"
-                                className="w-full h-auto rounded-2xl"
-                                style={CARD_STYLE}
-                            />
+                    {infographics.length > 0 && (
+                        <section aria-label={t("course.infographic")} className="space-y-4">
+                            {infographics.map((src) => (
+                                <img
+                                    key={src}
+                                    src={src}
+                                    alt={t("course.infographicAlt", { title: current.title })}
+                                    loading="lazy"
+                                    className="w-full h-auto rounded-2xl"
+                                    style={CARD_STYLE}
+                                />
+                            ))}
                         </section>
                     )}
 

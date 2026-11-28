@@ -36,10 +36,10 @@ describe("educational app store data (#524)", () => {
     }
   });
 
-  it("ADP: Fundamental, v1.0, an app icon, Start opens the course page", () => {
+  it("ADP: Fundamental, v1.1, an app icon, Start opens the course page", () => {
     const adp = tiles.find((t) => t.slug === ACTIVATE_YOUR_DORMANT_POTENTIAL.slug)!;
     expect(adp.level).toBe("Fundamental");
-    expect(adp.version).toBe("1.0");
+    expect(adp.version).toBe("1.1");
     expect(adp.app).toBe("potential");
     expect(adp.startPath).toBe(COURSE_PATH);
   });

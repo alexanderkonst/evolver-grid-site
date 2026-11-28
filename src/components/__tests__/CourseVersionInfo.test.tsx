@@ -30,12 +30,16 @@ describe("course versioning data", () => {
         expect(c.updatedAt).toBe(last.date);
     });
 
-    it("ADP is a Fundamental / General v1.0 first public version", () => {
+    it("ADP is a Fundamental / General course at v1.1: the first public version, then two Body episodes", () => {
         const c = ACTIVATE_YOUR_DORMANT_POTENTIAL;
-        expect(c.version).toBe("1.0");
+        expect(c.version).toBe("1.1");
         expect(c.level).toBe("Fundamental");
         expect(c.category).toBe("General");
-        expect(c.changelog).toEqual([{ version: "1.0", date: c.updatedAt, summary: "First public version" }]);
+        expect(c.changelog).toEqual([
+            { version: "1.0", date: "2026-11-25", summary: "First public version" },
+            { version: "1.1", date: "2026-11-28", summary: "Body: two new episodes, after Bashar and Michio Kushi" },
+        ]);
+        expect(c.updatedAt).toBe("2026-11-28");
     });
 });
 
@@ -57,9 +61,10 @@ describe("CourseVersionInfo", () => {
     it("renders the line, chips and What's new from ADP data", () => {
         const c = ACTIVATE_YOUR_DORMANT_POTENTIAL;
         const html = renderToStaticMarkup(<CourseVersionInfo course={c} />);
-        expect(html).toContain(`Living mini-training, updated continuously. Current version v1.0 (${c.updatedAt}).`);
+        expect(html).toContain(`Living mini-training, updated continuously. Current version v1.1 (${c.updatedAt}).`);
         expect(html).toContain("What&#x27;s new");
         expect(html).toContain("First public version");
+        expect(html).toContain("Body: two new episodes, after Bashar and Michio Kushi");
         expect(html).toContain(">Fundamental<");
         expect(html).toContain(">General<");
     });
@@ -81,6 +86,6 @@ describe("CourseVersionInfo", () => {
         const sales = COURSE_SALES.find((s) => s.slug === ACTIVATE_YOUR_DORMANT_POTENTIAL.slug);
         expect(sales?.versioning?.version).toBe(ACTIVATE_YOUR_DORMANT_POTENTIAL.version);
         const html = renderToStaticMarkup(<CourseVersionInfo course={sales!.versioning!} centered />);
-        expect(html).toContain(`Current version v1.0 (${ACTIVATE_YOUR_DORMANT_POTENTIAL.updatedAt})`);
+        expect(html).toContain(`Current version v1.1 (${ACTIVATE_YOUR_DORMANT_POTENTIAL.updatedAt})`);
     });
 });

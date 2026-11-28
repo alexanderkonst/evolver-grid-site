@@ -6,9 +6,12 @@ import {
     COURSE_SLUG,
 } from "@/data/courses/activateYourDormantPotential";
 import {
+    episodeInfographics,
     flattenEpisodes,
     getPublishedModules,
     isEpisodePublished,
+    isEpisodeReady,
+    isTextOnlyEpisode,
     loadGuestWatched,
     loadLastEpisode,
     loadWatched,
@@ -35,13 +38,26 @@ describe("course data", () => {
 
 describe("getPublishedModules", () => {
     it("skips TBD episodes and drops modules left empty", () => {
-        const published = getPublishedModules(COURSE_MODULES);
-        const all = flattenEpisodes(published);
-        expect(all.length).toBeGreaterThan(0);
-        expect(all.every((e) => !e.youtubeId.startsWith("TBD"))).toBe(true);
-        expect(published.map((m) => m.id)).not.toContain("welcome");
-        expect(published.map((m) => m.id)).not.toContain("closing");
-        expect(all[0].code).toBe("F01E01");
+        // Synthetic modules: the ADP data no longer carries TBD placeholders (every episode has a video or text).
+        const modules = [
+            { id: "welcome", title: "W", episodes: [{ code: "W", title: "W", youtubeId: "TBD-W" }] },
+            {
+                id: "main",
+                title: "M",
+                episodes: [
+                    { code: "A", title: "A", youtubeId: "abc" },
+                    { code: "B", title: "B", youtubeId: "TBD-B" },
+                ],
+            },
+        ];
+        const published = getPublishedModules(modules);
+        expect(published.map((m) => m.id)).toEqual(["main"]);
+        expect(flattenEpisodes(published).map((e) => e.code)).toEqual(["A"]);
+    });
+
+    it("publishes every episode of the ADP course data", () => {
+        const all = flattenEpisodes(COURSE_MODULES);
+        expect(flattenEpisodes(getPublishedModules(COURSE_MODULES)).map((e) => e.code)).toEqual(all.map((e) => e.code));
     });
 
     it("shows an episode as soon as its TBD id is replaced", () => {
@@ -52,6 +68,63 @@ describe("getPublishedModules", () => {
         modules[0].episodes[0].youtubeId = "abc123";
         expect(flattenEpisodes(getPublishedModules(modules)).map((e) => e.code)).toEqual(["A"]);
         expect(isEpisodePublished(modules[0].episodes[0])).toBe(true);
+    });
+});
+
+describe("text-only episodes (points, no video)", () => {
+    const base = { code: "T", title: "T" };
+
+    it("hides an episode only when it has no video AND no points", () => {
+        expect(isEpisodePublished({ ...base, youtubeId: "TBD-T" })).toBe(false);
+        expect(isEpisodePublished({ ...base, youtubeId: "TBD-T", points: [] })).toBe(false);
+        expect(isEpisodePublished({ ...base, youtubeId: "TBD-T", points: ["One idea."] })).toBe(true);
+        expect(isEpisodePublished({ ...base, youtubeId: "", points: ["One idea."] })).toBe(true);
+    });
+
+    it("keeps the empty-video 'coming soon' state for episodes without points", () => {
+        const soon = { ...base, youtubeId: "" };
+        expect(isEpisodePublished(soon)).toBe(true);
+        expect(isTextOnlyEpisode(soon)).toBe(false);
+    });
+
+    it("is text-only when the video is missing (empty or TBD) and points exist", () => {
+        expect(isTextOnlyEpisode({ ...base, youtubeId: "", points: ["a"] })).toBe(true);
+        expect(isTextOnlyEpisode({ ...base, youtubeId: "TBD-T", points: ["a"] })).toBe(true);
+        expect(isEpisodeReady({ ...base, youtubeId: "TBD-T", points: ["a"] })).toBe(false);
+    });
+
+    it("plays the video when there is one, even with points", () => {
+        expect(isTextOnlyEpisode({ ...base, youtubeId: "abc", points: ["a"] })).toBe(false);
+        expect(isEpisodeReady({ ...base, youtubeId: "abc", points: ["a"] })).toBe(true);
+    });
+
+    it("lists one or several infographics as an array", () => {
+        expect(episodeInfographics({ ...base, youtubeId: "x" })).toEqual([]);
+        expect(episodeInfographics({ ...base, youtubeId: "x", infographic: "/a.png" })).toEqual(["/a.png"]);
+        expect(episodeInfographics({ ...base, youtubeId: "x", infographic: ["/a.png", "/b.png"] })).toEqual([
+            "/a.png",
+            "/b.png",
+        ]);
+    });
+});
+
+describe("ADP Body module", () => {
+    const body = COURSE_MODULES.find((m) => m.id === "body")!;
+
+    it("ends with the two text-only episodes, after the existing Body episodes", () => {
+        expect(body.episodes.map((e) => e.code)).toEqual(["B00", "B01E01", "B01E02", "B01E03", "B02E01", "B02E02"]);
+        const [excitement, energy] = body.episodes.slice(-2);
+        expect(excitement.title).toBe("Excitement as a body signal");
+        expect(energy.title).toBe("Energy is received");
+        expect(excitement.points).toHaveLength(3);
+        expect(energy.points).toHaveLength(4);
+        expect(isTextOnlyEpisode(excitement) && isTextOnlyEpisode(energy)).toBe(true);
+    });
+
+    it("shows both new episodes in the published list, in order", () => {
+        const codes = flattenEpisodes(getPublishedModules(COURSE_MODULES)).map((e) => e.code);
+        expect(codes.indexOf("B02E01")).toBe(codes.indexOf("B01E03") + 1);
+        expect(codes.indexOf("B02E02")).toBe(codes.indexOf("B02E01") + 1);
     });
 });
 
