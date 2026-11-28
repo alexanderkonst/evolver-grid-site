@@ -9542,6 +9542,7 @@
   },
   "courseNature": {
     "tagline": "Te alinea con los ritmos naturales",
+    "lead": "Para quien siente que su energía sube y baja y quiere planear con ella, no en su contra. 12 episodios de unos dos minutos. Empieza por N01.",
     "promise": {
       "N01": "Hay días en que no puedes empujar, y no es un defecto.",
       "Y01": "Tu verdadero año nuevo es el día en que naciste.",
@@ -9596,7 +9597,7 @@
     "practiceLabel": "Práctica",
     "askAi": {
       "title": "Pregunta a la IA",
-      "sendSoon": "El envío desde aquí aún no está listo. Pulsa Copy y pégalo en cualquier IA."
+      "copyHint": "Copia y pega en cualquier IA."
     }
   },
   "chatLauncher": {

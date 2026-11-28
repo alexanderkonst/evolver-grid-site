@@ -11,6 +11,9 @@ import { toast } from "sonner";
  * (Edit, or the microphone to say it their own way) and can be copied into any outside AI.
  * The card knows nothing about profiles or the AI: the page hands it the filled prompt,
  * what Copy should write, and what Send does.
+ *
+ * Copy-only mode (issue #598, the course Ask AI card): with no `onSend` there is no Send button at
+ * all, Copy becomes the primary (filled) button, and `copyHint` sits under the card. No AI call.
  */
 
 type RecognitionResult = { 0: { transcript: string }; isFinal: boolean; length: number };
@@ -37,8 +40,10 @@ export type PromptButtonCardProps = {
   prompt: string;
   /** What Copy writes for the current text (masks private fields). */
   copyText: (text: string) => string;
-  /** Called with the text on the card when Send is pressed. */
-  onSend: (text: string) => void | Promise<void>;
+  /** Called with the text on the card when Send is pressed. Omit it for a copy-only card (no Send button). */
+  onSend?: (text: string) => void | Promise<void>;
+  /** A short line under the card, for a copy-only card ("Copy, then paste into any AI."). */
+  copyHint?: string | null;
   /** The AI's latest answer to this button, shown under the card. */
   answer?: string | null;
   /** True while the AI is answering. */
@@ -64,6 +69,7 @@ const PromptButtonCard = ({
   prompt,
   copyText,
   onSend,
+  copyHint = null,
   answer,
   sending = false,
   sendDisabledReason = null,
@@ -165,12 +171,13 @@ const PromptButtonCard = ({
 
   const send = () => {
     if (listening) stopListening();
-    void onSend(text.trim());
+    void onSend?.(text.trim());
   };
 
   const gapOpen = !!fillToken && text.includes(fillToken);
   const reason = sendDisabledReason ?? (gapOpen ? fillReason ?? "Fill the gap first." : null);
   const blocked = sending || !!reason || text.trim().length === 0;
+  const canSend = !!onSend;
 
   return (
     <section
@@ -195,10 +202,12 @@ const PromptButtonCard = ({
       {micHint ? <p className="mt-2 text-xs text-muted-foreground">{micHint}</p> : null}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" onClick={send} disabled={blocked}>
-          {sending ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Send className="mr-1.5 h-4 w-4" />}
-          {sending ? "Sending" : "Send"}
-        </Button>
+        {canSend ? (
+          <Button type="button" size="sm" onClick={send} disabled={blocked}>
+            {sending ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Send className="mr-1.5 h-4 w-4" />}
+            {sending ? "Sending" : "Send"}
+          </Button>
+        ) : null}
         <Button type="button" size="sm" variant="outline" onClick={() => setEditing((v) => !v)} aria-pressed={editing}>
           <Pencil className="mr-1.5 h-4 w-4" />
           {editing ? "Done editing" : "Edit"}
@@ -215,7 +224,7 @@ const PromptButtonCard = ({
           {listening ? <MicOff className="mr-1.5 h-4 w-4" /> : <Mic className="mr-1.5 h-4 w-4" />}
           {listening ? "Stop" : "Microphone"}
         </Button>
-        <Button type="button" size="sm" variant="outline" onClick={copy}>
+        <Button type="button" size="sm" variant={canSend ? "outline" : "default"} onClick={copy}>
           {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
           {copied ? "Copied" : "Copy"}
         </Button>
@@ -227,6 +236,7 @@ const PromptButtonCard = ({
       </div>
 
       {reason ? <p className="mt-2 text-xs text-muted-foreground">{reason}</p> : null}
+      {!canSend && copyHint ? <p className="mt-2 text-xs text-muted-foreground">{copyHint}</p> : null}
 
       {answer ? (
         <div className="mt-4 rounded-md border border-border bg-background p-3" aria-live="polite">
