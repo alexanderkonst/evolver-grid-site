@@ -44,6 +44,11 @@ Found in practice, not designed: Sasha's client programs already measure return 
 
 **Two metrology technologies (Sasha, 2026-11-27 18:12).** (1) *Shift measurement*: every shift product (a program, a course, a session) is measured before, middle and after on the person's own goals and scale. (2) *The unfolding asymptotic scale*: an analog approach to the etalon that unfolds digitally, decade by decade (9 → 90/100 → 990/1000 → ...). The first says how far a person moved; the second keeps the ruler honest however close they get. Sasha's programs ("Transition", then "Vector") are where (1) is applied.
 
+## Registered etalons (E2)
+| Etalon | Version | Where | Since |
+|---|---|---|---|
+| Infographic card style | v1.0 | [docs/templates/infographic.md → Style etalon](../templates/infographic.md#style-etalon-v10); frozen cards in `docs/assets/infographics/etalon/infographic-v1.0/` | 2026-11-28 (Sasha) |
+
 ## Open
 - E0 for the game (no coach present): the program method above is the reference; the game version (felt now + choices within 30 days) is still a draft. One phrase cannot prove progress (Sasha).
 - Outside check beside self-report (behavior, money, others' view): not chosen yet.

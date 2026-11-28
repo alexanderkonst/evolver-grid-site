@@ -1,4 +1,4 @@
-# Template · Infographic card · v2.0 (2026-11-28)
+# Template · Infographic card · v2.1 (2026-11-28)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -20,7 +20,7 @@ Source of v2.0: Sasha, 2026-11-28 11:12 CST, first signal, verbatim: «Мы мо
 | W2 | Choose the modules: skin (M1), figure (M3), prism if relevant (M5), language (M6). Default: v4, photo, no prism, en | the insight; the module table below | the spec skeleton (`skin`, `text.photo`, `lang`, the BOOK.md `Prism:` line) | `python3 kit/modules.py --affected M3 --choice photo` lists it, if it is a photo card |
 | W3 | Write the title as the shift (M2): one complete thought, the state after the shift; topic to the eyebrow; caption says how or why | the insight | `title`, `caption`, `text.eyebrow` in the spec, equal to the Book entry | the self-check of point 6 passes; lint rule `title-caption` PASS |
 | W4 | Draw it on the standard card (M1, M4 come with `K.card(spec)`); the figure per M3 | the spec | `<card>.py`, the photo in `photos/` | `python3 kit/render.py <card>.card.yaml` writes the PNG |
-| W5 | Run the checks (M7) | the card files | the card in the Book: PNG, reader data, BOOK.md blocks, sheet | `python3 kit/book_build.py` and then `--check`: lint PASS, cards in sync; quote the output |
+| W5 | Run the checks (M7), then compare with the style etalon side by side | the card files; the [style etalon](#style-etalon-v10) | the card in the Book: PNG, reader data, BOOK.md blocks, sheet | `python3 kit/book_build.py` and then `--check`: lint PASS, cards in sync; quote the output; the etalon check below passes on every line |
 | W6 | Ask Sasha's yes before `approved` or `published`; then write the trace line and «Template change: …» | the contact sheet | the status word, the trace line | his yes is in the issue or the chat; never implied |
 
 Two questions at most, each with a default: "which section?" (default: the section whose claim the title extends) and "photo or geometry?" (default: photo, rule 9). Short form: **one insight, one card, in the Book = W1 → W2 → W3 → W4 → W5 → W6.**
@@ -98,6 +98,30 @@ The checks and the Definition of Done of a card. Every rule of the kit belongs t
 5. `python3 kit/book_build.py`, then `--check`. Today the render fingerprint is global (a change to the kit's vocabulary, skins or engine-v4 marks every card stale), so the build re-renders all of them; the change engine of issue #580 (W2) will re-render only the listed ones. A change that moves no existing card must leave every PNG byte-identical: say so with the build's `same …` lines.
 6. Write «Template change: infographic v2.0 → v2.x: M# …» and bump this page's version if the rules changed.
 
+## Style etalon v1.0
+The newest reference cards (Sasha, 2026-11-28 14:05 MST: «Используй новейший эталон инфографики… Сохрани их как примеры стиля, дай этому эталону версию, и место в корпусе»). Every new or edited card is compared with them before it goes to Sasha. Place in the chain of etalons ([docs/core/etalon.md](../core/etalon.md)): E2, the etalon of a piece of work (an infographic card).
+
+**Frozen copies** (the cards in the Book may change; the etalon does not, except by a new version on Sasha's yes): [docs/assets/infographics/etalon/infographic-v1.0/](../assets/infographics/etalon/infographic-v1.0/)
+| File | Card | What it shows |
+|---|---|---|
+| `B01.png`, `B01.es.png`, `B01.ru.png` | «Excitement is the compass of your professional path» (one card, three languages, M6) | five steps at the five ribs of a moonlit flower, cycle 5 → 1, attribution in the footer |
+| `B02.png` | «Life energy is received, not only generated» | a person under a column of light; three one-word tags on the photo |
+| `B03.png` | «You are a river, not a battery» | three rocks in a stream named as the blocks; the counter-image small at the edge |
+Frozen from the B-cards as rendered on 2026-11-28 with the green footer logo and B01's «enjoy the ride» caption (issue #591, branch head 74c8253).
+
+**Etalon check** (each line yes, or the card is not ready):
+1. The title alone gives the shift: a claim with a verb, in Sasha's words (M2).
+2. The eyebrow names the topic and the source («UNIQUENESS · BASHAR FORMULA»), not a generic series word.
+3. The figure is one full-colour natural form, and the idea's structure is countable on it (five ribs = five steps; rocks = blocks) (M3).
+4. Labels on the figure are few, short and placed on the form; a label is an action or a name, never a sentence of explanation.
+5. The caption says how or why and ends the thought; it never repeats the title.
+6. The reader is in the picture (a centre, a person, a path they walk), so the card is felt, not only read.
+7. The source is credited on the card when the idea is someone's (After …).
+8. Invariants unchanged: night ground, Moon photo, green footer logo, site, NN / TT (M4).
+9. Side by side with the etalon sheet, it looks made by the same hand.
+
+**Changing the etalon:** a new version (v1.1 for a small change, v2.0 for a new look) only on Sasha's yes; freeze the new copies in a new folder, keep the old one, add a changelog line here.
+
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
 
@@ -150,11 +174,13 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 EN/ES/RU, B02, B03 frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
 - v2.0 (2026-11-28): one constructor from seven modules (M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD), each with its own version, its code and its lint rules, in [kit/modules.yaml](../assets/infographics/kit/modules.yaml); the module table is generated from it; Wizard (W1–W6) and meta-description added (Meta-Template v3.1 §9); "Changing a module" runbook; the rules, the taxonomy and the contents → content format of v1.1 kept word for word. Source: Sasha, 2026-11-28 11:12 CST; issue #580, L0 (W0). No card changed.
 - v1.1 (2026-11-27): first principle added under Rule, "Title = the shift" (title is the whole insight as a claim with a verb, largest type; topic to the eyebrow; one insight per card; caption never repeats the title; self-check; icons carry a `shift:` phrase), plus rule 8 (format is fixed: the kit's standard card, no deviation) and rule 9 (figures are full-colour photoreal images kept in `photos/`, not geometric shapes). Source: Sasha, 2026-11-27 16:25 and 16:37 MST; issues #568, #569; worked example ADP Body B01–B03.
 - v1.0 (2026-11-17): first version, from Sasha's request (fund → scheme → subscheme; contents → content: title, subtitle, numeric prism, scheme with keys, notes).
 
 
 ---
-Template: infographic v2.0 · Version: docs v2.0 · Shift check: the title names the shift
-Template change: infographic v1.1 → v2.0: modular constructor (M1–M7 with versions, code and lint rules in kit/modules.yaml), Wizard W1–W6, "Changing a module" runbook, router and README rows (issue #580, L0)
+Template: infographic v2.1 · Version: docs v2.1 · Shift check: the title names the shift
+Template change: infographic v2.0 → v2.1: style etalon v1.0 + etalon check in W5 (Sasha, 2026-11-28 14:05 MST)
+Earlier: infographic v1.1 → v2.0: modular constructor (M1–M7 with versions, code and lint rules in kit/modules.yaml), Wizard W1–W6, "Changing a module" runbook, router and README rows (issue #580, L0)
