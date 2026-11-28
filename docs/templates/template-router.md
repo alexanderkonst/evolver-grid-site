@@ -28,6 +28,7 @@
 ## Table
 | Task | Template | Result (= Controller button) | Phase Shift Technology |
 |---|---|---|---|
+| Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES | [linguistic-etalon.md](./linguistic-etalon.md) | The word whose function still lives | Craft (nearest 115) |
 | See anything at depth and say it in one sentence; any product / module / prompt | [holonic-prism.md](./holonic-prism.md) | The whole thing in one sentence | 115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate) |
 | Game module, place, room, any screen; landing / intro copy; final / reveal headline | [module-form.md](./module-form.md) (§12 Landing and Final copy law) | A module a player gets in one screen | 81 The Specificity Loop |
 | Offer for a module / product / template | [shift-offer.md](./shift-offer.md) | An offer that names the shift and its price | 173 Sell the Shift, Not the Content |

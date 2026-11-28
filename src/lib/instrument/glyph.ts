@@ -1,16 +1,43 @@
 /**
- * The closed glyph, as data: where each lit body sits inside the crystal and how the moon sits on
- * the ring (architecture §4). Pure, so the drawing rules are testable without a canvas;
+ * The closed glyph, as data: where each lit body sits inside the crystal (the ritual draws them; the closed glyph no longer does) and how the moon sits on
+ * the sphere (architecture §4). Pure, so the drawing rules are testable without a canvas;
  * `src/components/game/InstrumentGlyph.tsx` only paints what this returns.
  */
 import { VILLAGE_ELEMENTS, type ElementKey, type SolidKey } from "@/data/villagePlaces";
 
-/** Canvas box, CSS px. The octahedron span is about 84 px (#458 drew 90 in a 96 box); the ring sits just outside it. */
+/** Canvas box, CSS px. */
 export const GLYPH_PX = 104;
-export const RING_RADIUS = 50;
 export const OCTAHEDRON_SCALE = 41;
-/** Radius of the small moon on the ring. */
+
+type Point = readonly [number, number];
+
+/**
+ * The octahedron's drawn vertices in the box. The four outer ones lie on one circle (the glass
+ * sphere): a best-fit circle through the first drawing (53,10 · 11,54 · 93,53 · 51,94) has centre
+ * (52, 52) and radius 41.5, and each vertex was moved onto it by under 0.5 px. `front` is the near
+ * vertex, inside the sphere.
+ */
+export const OCTAHEDRON = {
+  top: [53, 10.5],
+  left: [10.5, 54],
+  right: [93.5, 53],
+  bottom: [51, 93.5],
+  front: [58, 63],
+} as const satisfies Record<string, Point>;
+
+/** The transparent sphere the octahedron is inscribed in. */
+export const SPHERE_CENTER = { x: 52, y: 52 } as const;
+export const SPHERE_RADIUS = 41.5;
+/** Radius of the small moon on the sphere's rim. */
 export const MOON_RADIUS = 5;
+/** The moon sits on the rim at the upper right (45°); the top vertex is at the top. */
+export const MOON_ANGLE_DEG = 45;
+export const moonCenter = (): { x: number; y: number } => {
+  const a = (MOON_ANGLE_DEG * Math.PI) / 180;
+  return { x: SPHERE_CENTER.x + SPHERE_RADIUS * Math.cos(a), y: SPHERE_CENTER.y - SPHERE_RADIUS * Math.sin(a) };
+};
+/** The glint dot on the closed glyph, at the octahedron's right vertex. */
+export const GLINT_DOT = { cx: 93, cy: 53, r: 3 } as const;
 
 /** Where each earthly body nests inside the air (offsets from the centre, px). Air is the crystal itself. */
 const SLOTS: Record<Exclude<ElementKey, "air">, { x: number; y: number }> = {
