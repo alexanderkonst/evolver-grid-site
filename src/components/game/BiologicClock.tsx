@@ -506,10 +506,11 @@ export const BiologicClockFace = ({
   // browser's own; the two words are `village.clock.moonWord.<i>` / `dayWord.<i>`, English where missing).
   const moonName = String(t(`waterFace.phase.${lunar.segmentIndex}`, { defaultValue: lunar.phase.name }));
   const dayName = (() => {
-    if (!i18n.language || i18n.language.startsWith("en")) return dayOfWeek.day.name;
+    const lang = i18n?.language;
+    if (!lang || lang.startsWith("en")) return dayOfWeek.day.name;
     try {
       // 2024-01-01 is a Monday: Monday = 1 … Sunday = 7, the engine's `dayOfWeek`.
-      return new Intl.DateTimeFormat(i18n.language, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, dayOfWeek.day.dayOfWeek)));
+      return new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, dayOfWeek.day.dayOfWeek)));
     } catch {
       return dayOfWeek.day.name;
     }
