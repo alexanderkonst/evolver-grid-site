@@ -7,6 +7,8 @@ number: 1
 of: 3
 title: "Excitement is your body's compass"
 caption: "Follow it all the way, let go of the outcome, and every result teaches."
+ideas:
+  - "Excitement is your body's compass"   # the card's own idea (its chapter 1 has no cards yet); the title is the shift (#568)
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 waive:

@@ -131,7 +131,28 @@ What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*
 | `python3 kit/book_build.py --check` | write nothing; exit 1 if anything is out of sync: stale PNG, stale public copy, hand-edited generated file, card not in the manifest, lint FAIL, spec vs BOOK.md prose. Compares fingerprints (`book/book.lock.json`), not pixels, so it is machine-independent |
 | `python3 kit/book_build.py --list` | the Book in manifest order |
 
-Generated: `infographicBook.ts`, the `<!-- book:begin … -->` blocks of `BOOK.md`, `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
+Generated: `infographicBook.ts`, the `<!-- book:begin … -->` blocks of `BOOK.md` (contents, idea flow, card lists), `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
+
+### Idea layer (holon tree of claims, issue #580 W1)
+
+BOOK.md is the Book's taxonomy and `book/book.yaml` its manifest, so the ideas live there, not in a second file. The Book, every chapter and every section carries:
+
+| Field | |
+|---|---|
+| `claim:` | the shift, one complete thought, one line (top of the file for the Book itself) |
+| `claim_status:` | `draft` (not yet signed by Sasha) or `signed`. New and seeded claims are `draft`; only Sasha's signature makes one `signed` |
+| `relates:` | optional `[{to: "<chapter or section number>", kind: supports \| contrasts \| precedes \| example-of}]`; a node is addressed by its number |
+
+A card's idea is its section's claim: a card spec gets `ideas: ["<claim>", ...]` (main idea first) only when it says something its section does not (today: the unpublished ADP cards `book/adp/B01` to `B03`, whose chapter 1 has no cards yet). `ideas:` lines are left out of the lock fingerprint (`ideas.strip_ideas`), so adding or rewording one never marks a PNG stale.
+
+`kit/ideas.py` holds the rules and the generator; `book_build.py` runs them. `python3 kit/book_build.py --check` (and the build) fails when:
+1. the Book, a chapter or a section has no `claim` or a `claim_status` outside `draft | signed` (every listed card takes its section's claim as its idea, so this is "every card has an idea");
+2. a card's `ideas:` is not a list of strings, or repeats its section's claim (then the section is its idea; drop the line);
+3. an unpublished card's `ideas:` names a `chapter` that is not in `book.yaml` (nowhere to sit in the tree);
+4. a `relates.to` is not a number in `book.yaml`, points at itself, or has an unknown `kind` (no orphan links);
+5. two nodes (Book, chapter, section, card idea) carry the same claim, ignoring case, spacing and closing punctuation.
+
+The build writes the idea flow (the holon tree: Book > chapter > section > card idea, with relations and draft markers) into the `<!-- book:begin ideas … -->` block of `BOOK.md`; the prose around it is hand-written. A new chapter or section needs its `claim` and `claim_status` in the same edit as its title; quote BOOK.md prose or a card's own words, and mark the rest `draft`.
 
 ### Recipe: reorder
 1. Move the card's line (or a whole section) in `book/book.yaml`. Chapter numbers stay as written; a card moved into another section needs its spec's `chapter` changed to that number.
