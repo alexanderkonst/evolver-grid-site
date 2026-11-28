@@ -650,7 +650,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
         // list compresses the watch's reading width on desktop. Same
         // shape as /ignite: pane 2 closes by default; user can still
         // toggle it open if they want quick navigation. Also covers
-        // /equilibrium (legacy redirect) and /preview/equilibrium-v2.
+        // /equilibrium (the iPad clock stage, issue #575) and /preview/equilibrium-v2.
         if (typeof window === 'undefined') return true;
         const p = window.location.pathname;
         // Issue #443 wave 3 (item 2): /game/journey is the Quest Board now, a place like the others, and

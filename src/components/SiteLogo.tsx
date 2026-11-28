@@ -97,7 +97,7 @@ const SiteLogo = () => {
         // called this out repeatedly ("don't make me repeat this
         // instruction yet again"). Suppress here so only the SpacesRail
         // wordmark in pane 1 carries the brand on Equilibrium. Also
-        // covers /equilibrium (legacy redirect) and /preview/equilibrium-v2.
+        // covers /equilibrium (the iPad clock stage, issue #575) and /preview/equilibrium-v2.
         "/build/equilibrium",
         "/equilibrium",
         // Partner intake form: the fixed wordmark floated over the form fields while scrolling.
