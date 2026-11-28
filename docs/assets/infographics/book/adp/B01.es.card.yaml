@@ -1,0 +1,26 @@
+# ADP series card, Body module, Spanish version of B01 (not published: not in book/book.yaml). Issue #569 (Sasha 2026-11-28 10:59 CST).
+# Same layout, photo, kit format, sizes and positions as B01.card.yaml; script B01.es.py runs B01.py on this spec.
+id: B01.es
+lang: es
+chapter: "1"
+number: 1
+of: 3
+title: "El entusiasmo es la brújula de tu cuerpo"
+caption: "Síguelo hasta el final, suelta el resultado, y cada resultado te enseña."
+skin: v4
+caption_size: 30
+waive:
+  words: "Step labels are full actions on purpose (as in B01), so some run past the skin's 3-word label limit."
+text:
+  eyebrow: "Unicidad · Fórmula de Bashar"
+  photo: B01-flower-moon.jpg
+  steps:
+    - Sigue tu entusiasmo
+    - Hasta que se apague solo
+    - Suelta el resultado
+    - Mantente positivo, venga lo que venga
+    - Suelta creencias que no son tuyas
+  attribution: "Según Bashar (canalizado por Darryl Anka)"
+sources:
+  - "B01.card.yaml (the English card this translates)"
+  - "issue #569 comment 2026-11-28 (Sasha 10:59 CST): eyebrow, title, caption, five steps, footer credit in Spanish"

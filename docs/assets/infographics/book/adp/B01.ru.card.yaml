@@ -1,0 +1,27 @@
+# ADP series card, Body module, Russian version of B01 (not published: not in book/book.yaml). Issue #569 (Sasha 2026-11-28 10:59 CST).
+# Same layout, photo, kit format, sizes and positions as B01.card.yaml; script B01.ru.py runs B01.py on this spec.
+# Fonts: Cormorant Garamond (Cyrillic) for the serif; the sans is Manrope, because Space Grotesk has no Cyrillic (book/adp/localize.py).
+id: B01.ru
+lang: ru
+chapter: "1"
+number: 1
+of: 3
+title: "Воодушевление: компас твоего тела"
+caption: "Иди за ним до конца, отпусти результат, и любой исход учит."
+skin: v4
+caption_size: 30
+waive:
+  words: "Step labels are full actions on purpose (as in B01), so some run past the skin's 3-word label limit."
+text:
+  eyebrow: "Уникальность · Формула Башара"
+  photo: B01-flower-moon.jpg
+  steps:
+    - Следуй за воодушевлением
+    - Пока оно не угаснет само
+    - Отпусти результат
+    - Сохраняй позитив, что бы ни пришло
+    - Отпусти чужие убеждения
+  attribution: "По Башару (ченнелинг Даррила Анки)"
+sources:
+  - "B01.card.yaml (the English card this translates)"
+  - "issue #569 comment 2026-11-28 (Sasha 10:59 CST): eyebrow, title, caption, five steps, footer credit in Russian"
