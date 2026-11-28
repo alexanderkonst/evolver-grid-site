@@ -174,6 +174,14 @@
    against the night scene. Static: no glow animation, so reduced motion needs no override. */
 .vl-sign { box-sizing: content-box; padding: 4px; border-radius: 50%; background: rgba(var(--scene-bg-rgb),0.62); }
 .vl-list__name .vl-sign { display: inline-block; vertical-align: -3px; margin-left: 12px; padding: 0; background: none; }
+/* The one crystal over the active building (desktop map): above the dot, fades in on mount and out when the pin lets go. */
+.vl-crystal {
+  position: absolute; z-index: 3; width: 40px; height: 40px; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 20px));
+  transition: opacity 0.3s ease; animation: vl-crystal-in 0.3s ease both;
+}
+@keyframes vl-crystal-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vl-crystal { transition: none; animation: none; } }
 .vl-pin.is-active .vl-dot::before {
   opacity: 1; transform: scale(1.35); background: var(--scene-dot-active);
   box-shadow: 0 0 10px 2px rgba(var(--scene-glow-hot-rgb),0.9), 0 0 34px 8px rgba(var(--scene-glow-warm-rgb),0.4);
