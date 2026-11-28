@@ -28,7 +28,7 @@ def _moon_sprite():
     n = im.width
     yy, xx = np.mgrid[0:n, 0:n]
     r = np.hypot(xx - (n-1)/2, yy - (n-1)/2)
-    r0, feather = n*0.5 - 8, 18.0                               # a hair inside the limb; the caption in the corner is outside the disc
+    r0, feather = n*(0.5 - 0.006), n*0.013                      # a hair inside the limb, proportional to the photo size (256px); the caption in the corner is outside the disc
     mask = np.clip((r0 - r) / feather + 0.5, 0, 1)[..., None]   # 1 inside, soft ramp at the rim, 0 outside
     full = Image.fromarray((a * mask).astype("uint8"))
     size = round((MOON_BBOX[2]-MOON_BBOX[0])*S)
