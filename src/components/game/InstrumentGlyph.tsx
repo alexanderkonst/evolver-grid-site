@@ -1,39 +1,47 @@
 /**
  * InstrumentGlyph — the closed instrument (docs/specs/navigation-instrument/architecture.md §4):
- * the air octahedron inside a thin water ring that shows today's moon, with the quarters the
- * player has lit glowing faintly inside it as their QuarterSign solids.
+ * the air octahedron inscribed in a transparent glass sphere, with today's moon on the sphere's rim.
+ * No element icons inside: a glint on any element shows as one small dot at the right vertex.
  *
- * The SVG holds the glass, moon, and lit bodies. CSS animates the haze and ring.
- * The button also opens on Enter or a swipe up.
+ * The SVG holds the glass, the octahedron and the moon. CSS animates the haze. The button also
+ * opens on Enter or a swipe up.
  */
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
-import { QUARTER_DRAWINGS } from "@/components/game/QuarterSign";
-import { getVillageElement, type ElementKey } from "@/data/villagePlaces";
+import type { ElementKey } from "@/data/villagePlaces";
 import { getVillageSky } from "@/lib/villageSky";
 import { SWIPE_OPEN_PX } from "@/lib/yourAiInstrument";
-import { GLYPH_PX, MOON_RADIUS, RING_RADIUS, innerBodies, liftAbove, moonLitPolygon } from "@/lib/instrument/glyph";
+import { GLINT_DOT, GLYPH_PX, MOON_RADIUS, OCTAHEDRON as O, SPHERE_CENTER, SPHERE_RADIUS, liftAbove, moonCenter, moonLitPolygon } from "@/lib/instrument/glyph";
 import type { Glints } from "@/lib/instrument/glint";
 import "./InstrumentGlyph.css";
 
-const WATER = getVillageElement("water").color;
 const MOON_REFRESH_MS = 15 * 60 * 1000;
-const CENTER = GLYPH_PX / 2;
+const pt = ([x, y]: readonly [number, number]) => `${x},${y}`;
 const FACES = [
-  { points: "53,10 11,54 58,63", from: "#9cc3e3", to: "#eaf4fb" },
-  { points: "53,10 58,63 93,53", from: "#eaf4fb", to: "#9cc3e3" },
-  { points: "11,54 58,63 51,94", from: "#b5d2e9", to: "#5f9fd6" },
-  { points: "58,63 93,53 51,94", from: "#9cc3e3", to: "#5f9fd6" },
+  { points: [O.top, O.left, O.front].map(pt).join(" "), from: "#9cc3e3", to: "#eaf4fb" },
+  { points: [O.top, O.front, O.right].map(pt).join(" "), from: "#eaf4fb", to: "#9cc3e3" },
+  { points: [O.left, O.front, O.bottom].map(pt).join(" "), from: "#b5d2e9", to: "#5f9fd6" },
+  { points: [O.front, O.right, O.bottom].map(pt).join(" "), from: "#9cc3e3", to: "#5f9fd6" },
 ];
+const OUTLINE = `M${O.top.join(" ")} ${O.right.join(" ")} ${O.bottom.join(" ")} ${O.left.join(" ")}Z`;
+const SPOKES = `M${O.top.join(" ")} ${O.front.join(" ")} ${O.bottom.join(" ")} M${O.left.join(" ")} ${O.front.join(" ")} ${O.right.join(" ")}`;
+/** The specular highlight: upper left, tangent to the rim, inside the sphere (0.35R × 0.14R). */
+const HIGHLIGHT = {
+  cx: SPHERE_CENTER.x - SPHERE_RADIUS * 0.55 * Math.SQRT1_2,
+  cy: SPHERE_CENTER.y - SPHERE_RADIUS * 0.55 * Math.SQRT1_2,
+  rx: SPHERE_RADIUS * 0.35,
+  ry: SPHERE_RADIUS * 0.14,
+};
+const MOON = moonCenter();
 
 type Props = {
-  /** `litQuarters` for this player. */
-  lit: Record<ElementKey, boolean>;
-  /** Bodies whose face changed since the player was here (WP6): a glint on each, nothing else. */
+  /** `litQuarters` for this player. The closed glyph no longer draws the lit bodies; callers still pass it. */
+  lit?: Record<ElementKey, boolean>;
+  /** Bodies whose face changed since the player was here (WP6): one quiet dot on the glyph when any has a glint, no per-element marker. */
   glints?: Glints;
   /** The crystal is in the glyph (false while it is raised in the open instrument). */
   carried: boolean;
   open: boolean;
-  reduced: boolean;
+  reduced?: boolean;
   label: string;
   /** CSS selector of elements the glyph must never cover (the next-move card): it lifts above them. */
   avoid?: string;
@@ -48,7 +56,7 @@ const CHAT_SELECTOR = "[data-chat-launcher]";
 /** Everything the glyph keeps clear of: the screen's own `avoid` plus the chat pill. */
 const avoidSelector = (avoid?: string): string => (avoid ? `${avoid}, ${CHAT_SELECTOR}` : CHAT_SELECTOR);
 
-const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ lit, glints = NO_GLINTS, carried, open, reduced, label, avoid, onToggle, onSwipeUp }, ref) => {
+const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLINTS, carried, open, label, avoid, onToggle, onSwipeUp }, ref) => {
   const svgId = useId();
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const setButton = useCallback(
@@ -200,18 +208,16 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ lit, glints = NO
               <stop offset="1" stopColor={to} />
             </linearGradient>
           ))}
+          <radialGradient id={`${svgId}-glass`} cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="white" stopOpacity=".04" />
+            <stop offset="1" stopColor="white" stopOpacity=".14" />
+          </radialGradient>
           <clipPath id={`${svgId}-cloud-clip`}><polygon points={FACES[0].points} /></clipPath>
           <filter id={`${svgId}-cloud-blur`} x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="3" /></filter>
+          <filter id={`${svgId}-spec-blur`} x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="2" /></filter>
         </defs>
-        <circle cx={CENTER} cy={CENTER} r={RING_RADIUS} fill="none" stroke={WATER} strokeOpacity=".6" strokeWidth="1.25" />
-        {!reduced && (
-          <circle className="instrument-glyph-sweep" cx={CENTER} cy={CENTER} r={RING_RADIUS} fill="none"
-            stroke={WATER} strokeWidth="2" strokeOpacity=".95" pathLength="100" strokeDasharray="8.75 91.25" />
-        )}
-        <g transform={`translate(${CENTER} ${CENTER - RING_RADIUS})`}>
-          <circle r={MOON_RADIUS} fill="#0b0e13" stroke={WATER} />
-          <polygon points={moonLitPolygon(moon, MOON_RADIUS - 0.5).map((point) => point.join(",")).join(" ")} fill="#f2f6f8" />
-        </g>
+        <circle data-testid="instrument-glyph-sphere" cx={SPHERE_CENTER.x} cy={SPHERE_CENTER.y} r={SPHERE_RADIUS}
+          fill={`url(#${svgId}-glass)`} stroke="white" strokeOpacity=".35" strokeWidth=".75" />
         {carried && (
           <>
             {FACES.map(({ points }, i) => (
@@ -221,23 +227,20 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ lit, glints = NO
               <ellipse cx="43" cy="41" rx="13" ry="4" transform="rotate(18 43 41)" fill="white" opacity=".52"
                 filter={`url(#${svgId}-cloud-blur)`} />
             </g>
-            <path d="M53 10 93 53 51 94 11 54Z M53 10 58 63 51 94 M11 54 58 63 93 53"
+            <path d={`${OUTLINE} ${SPOKES}`}
               fill="none" stroke="white" strokeWidth="1" strokeOpacity=".8" strokeLinejoin="round" />
-            {innerBodies(lit).map(({ element, solid, size, x, y, color }) => {
-              const { outline, faces } = QUARTER_DRAWINGS[solid];
-              return (
-                <g key={element} transform={`translate(${CENTER + x - size / 2} ${CENTER + y - size / 2}) scale(${size / 24})`}
-                  stroke={color} strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
-                  <polygon points={outline} fill={color} fillOpacity=".16" strokeOpacity=".6" />
-                  {faces.map((face) => <polyline key={face} points={face} fill="none" strokeOpacity=".45" />)}
-                  {glints[element] && (
-                    <circle className="motion-safe:animate-pulse" cx="21" cy="3" r="3" fill="#f2f6f8" stroke="#0b0e13" />
-                  )}
-                </g>
-              );
-            })}
+            {Object.keys(glints).length > 0 && (
+              <circle data-testid="instrument-glyph-glint" className="motion-safe:animate-pulse"
+                cx={GLINT_DOT.cx} cy={GLINT_DOT.cy} r={GLINT_DOT.r} fill="#f2f6f8" stroke="#0b0e13" />
+            )}
           </>
         )}
+        <ellipse data-testid="instrument-glyph-highlight" cx={HIGHLIGHT.cx} cy={HIGHLIGHT.cy} rx={HIGHLIGHT.rx} ry={HIGHLIGHT.ry}
+          transform={`rotate(-45 ${HIGHLIGHT.cx} ${HIGHLIGHT.cy})`} fill="white" fillOpacity=".35" filter={`url(#${svgId}-spec-blur)`} />
+        <g data-testid="instrument-glyph-moon" transform={`translate(${MOON.x} ${MOON.y})`}>
+          <circle r={MOON_RADIUS} fill="#0b0e13" stroke="white" strokeOpacity=".5" />
+          <polygon points={moonLitPolygon(moon, MOON_RADIUS - 0.5).map((point) => point.join(",")).join(" ")} fill="#f2f6f8" />
+        </g>
       </svg>
     </button>
   );
