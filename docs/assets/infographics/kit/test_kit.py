@@ -8,7 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 INF = os.path.dirname(HERE)
 sys.path.insert(0, INF)
-from kit import asis, book_build, book_sync, compare, lint, render, skins, spec as specmod  # noqa: E402
+from kit import asis, book_build, book_sync, compare, ideas, lint, render, skins, spec as specmod  # noqa: E402
 
 
 class Fake:
@@ -302,20 +302,32 @@ class BookSync(unittest.TestCase):
 
 
 MANIFEST = """title: T
+claim: The whole is one story.
+claim_status: draft
 chapters:
   - number: "1"
     title: Opening
+    claim: It opens.
+    claim_status: draft
     status: to-make
     note: the main one
   - number: "2"
     title: Part
+    claim: A part holds sections.
+    claim_status: draft
     sections:
       - number: "2.1"
         title: First
+        claim: The first section says one thing.
+        claim_status: signed
+        relates:
+          - {to: "2.2", kind: precedes}
         cards:
 %s
       - number: "2.2"
         title: Later
+        claim: The later section says another.
+        claim_status: draft
         status: to-make
         toc: "(and so on)"
 """
@@ -464,8 +476,9 @@ class AsIs(unittest.TestCase):
         self.paths = book_build.Paths(book=os.path.join(r, "book"), public=os.path.join(r, "public"),
                                       ts=os.path.join(r, "infographicBook.ts"), md=os.path.join(r, "BOOK.md"))
         with open(os.path.join(self.paths.book, "book.yaml"), "w", encoding="utf-8") as f:
-            f.write('title: T\nchapters:\n  - number: "2"\n    title: Part\n    sections:\n      - number: "2.1"\n'
-                    '        title: First\n        cards:\n          - {id: asis-01, spec: hand/asis-01.card.yaml, status: approved v1}\n')
+            f.write('title: T\nclaim: One story.\nclaim_status: draft\nchapters:\n  - number: "2"\n    title: Part\n'
+                    '    claim: A part.\n    claim_status: draft\n    sections:\n      - number: "2.1"\n'
+                    '        title: First\n        claim: A first.\n        claim_status: draft\n        cards:\n          - {id: asis-01, spec: hand/asis-01.card.yaml, status: approved v1}\n')
         with open(self.paths.md, "w", encoding="utf-8") as f:  # BOOK.md lists the card, as the real one does
             f.write(BOOKMD + "<!-- book:begin cards-hand -->\nold\n<!-- book:end cards-hand -->\n")
 
@@ -580,3 +593,83 @@ class OldScripts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _node(number, claim="One claim.", status="draft", relates=None, cards=(), depth=1):
+    return dict(number=number, depth=depth, title="T" + number, note=None, toc=None, coming=False, claim=claim,
+                claim_status=status, relates=relates or [], cards=list(cards))
+
+
+def _card(cid, ideas_=None):
+    return dict(id=cid, placeholder=False, ideas=ideas_)
+
+
+class IdeaLayer(unittest.TestCase):
+    """kit/ideas.py: claims in book.yaml, the lint rules, the generated block, and the lock staying put (issue #580, W1)."""
+    BOOK = ("The Book says one thing.", "draft")
+
+    def lint(self, chapters, extra=()):
+        return "\n".join(ideas.lint(self.BOOK, chapters, extra))
+
+    def test_the_real_book_passes(self):
+        _, chapters, errors = book_build.load(book_build.DEFAULT)
+        self.assertEqual(errors, [])
+        self.assertEqual(book_build.idea_problems(chapters, book_build.DEFAULT), [])
+        for ch in chapters:  # every chapter and section has a claim; every card has an idea (its section's or its own)
+            self.assertTrue(ch["claim"], ch["number"])
+
+    def test_every_card_needs_an_idea(self):
+        out = self.lint([_node("1", claim=None, cards=[_card("c1")])])
+        self.assertIn("chapter 1: claim is required", out)
+        self.assertIn("1 cards in it take it as their idea", out)
+        self.assertIn("claim_status 'bogus'", self.lint([_node("1", status="bogus")]))
+        self.assertIn("claim must be one line", self.lint([_node("1", claim="a\nb")]))
+        self.assertEqual(self.lint([_node("1", cards=[_card("c1")])]), "")
+
+    def test_card_ideas_must_add_something(self):
+        out = self.lint([_node("1", claim="Same thought.", cards=[_card("c1", ["same thought"])])])
+        self.assertIn("card c1: ideas repeats the claim of section 1", out)
+        self.assertEqual(self.lint([_node("1", cards=[_card("c1", ["Its own thought."])])]), "")
+        self.assertIn("ideas must be a list of claims", self.lint([_node("1", cards=[_card("c1", "text")])]))
+
+    def test_no_duplicate_claims(self):
+        out = self.lint([_node("1", claim="Dup claim."), _node("2", claim="  dup CLAIM ")])
+        self.assertIn("duplicate claim in chapter 1 and chapter 2", out)
+        self.assertIn("duplicate claim in the Book and chapter 1", self.lint([_node("1", claim=self.BOOK[0])]))
+        out = self.lint([_node("1", cards=[_card("a", ["Own."]), _card("b", ["own"])])])
+        self.assertIn("duplicate claim in card a and card b", out)
+
+    def test_no_orphans_relates_and_chapters_resolve(self):
+        rel = lambda to, kind="supports": [{"to": to, "kind": kind}]  # noqa: E731
+        self.assertIn("relates to '9'", self.lint([_node("1", claim="A.", relates=rel("9"))]))
+        self.assertIn("relates to itself", self.lint([_node("1", claim="A.", relates=rel("1"))]))
+        self.assertIn("kind 'likes'", self.lint([_node("1", claim="A.", relates=rel("2", "likes")), _node("2", claim="B.")]))
+        self.assertEqual(self.lint([_node("1", claim="A.", relates=rel("2", "example-of")), _node("2", claim="B.")]), "")
+        extra = [dict(id="B9", chapter="7", ideas=["Lost."])]
+        self.assertIn("card B9: chapter '7' is not in book.yaml", self.lint([_node("1")], extra))
+        self.assertEqual(self.lint([_node("1")], [dict(id="B9", chapter="1", ideas=["Found."])]), "")
+
+    def test_generated_block_is_the_holon_tree(self):
+        chapters = [_node("1", claim="Top.", relates=[{"to": "2", "kind": "precedes"}], cards=[_card("c1", ["Own."])]),
+                    _node("2", claim="Next.", status="signed", depth=2)]
+        out = ideas.gen_ideas(self.BOOK, chapters, [dict(id="B9", chapter="2", ideas=["Soon."])]).splitlines()
+        self.assertEqual(out[0], "- **The Book**: The Book says one thing. *(draft)*")
+        self.assertEqual(out[1], "  - **1** T1: Top. *(draft)*")
+        self.assertIn("    - precedes → 2 T2", out)
+        self.assertIn("    - idea of card c1: Own.", out)
+        self.assertEqual(out[-2], "    - **2** T2: Next.")  # signed: no marker, nested one level down
+        self.assertEqual(out[-1], "      - idea of card B9 (not in the book yet): Soon.")
+
+    def test_ideas_lines_stay_out_of_the_lock(self):
+        plain = 'id: x\ntitle: "T"\ncaption: "C"\nskin: v4\n'
+        block = plain + 'ideas:\n  - "One"   # c\n  - "Two"\n'
+        mid = 'id: x\nideas:\n- "One"\ntitle: "T"\ncaption: "C"\nskin: v4\n'
+        self.assertEqual(ideas.strip_ideas(plain), plain)  # no `ideas:` -> identical text -> identical fingerprint
+        self.assertEqual(ideas.strip_ideas(block), plain)
+        self.assertEqual(ideas.strip_ideas(mid), plain.replace("id: x\n", "id: x\n", 1))
+
+    def test_lock_matches_the_real_cards(self):
+        _, chapters, _ = book_build.load(book_build.DEFAULT)
+        lock = book_build.read_lock(book_build.DEFAULT)
+        for c in book_build.cards_of(chapters):
+            self.assertEqual(lock["cards"][c["id"]], book_build.fingerprint_card(c["spec"]), c["id"])

@@ -10,6 +10,8 @@ and touching them would mark all the drawn cards stale.
 import hashlib
 import os
 
+from kit import ideas
+
 KIND = "as_is"
 RULES = ("spec-fields", "source-file")
 NEEDED = ("id", "chapter", "title", "caption", "source")
@@ -59,8 +61,9 @@ def build_png(spec, out_png):
 def fingerprint(spec):
     """What the PNG is made of: the spec and the source file."""
     h = hashlib.sha256()
-    for p in (spec.path, source_path(spec)):
-        with open(p, "rb") as f:
-            h.update(f.read())
-        h.update(b"\0")
+    h.update(ideas.spec_bytes(spec.path))  # without `ideas:` (draws nothing)
+    h.update(b"\0")
+    with open(source_path(spec), "rb") as f:
+        h.update(f.read())
+    h.update(b"\0")
     return h.hexdigest()
