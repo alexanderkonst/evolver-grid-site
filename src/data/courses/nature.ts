@@ -57,7 +57,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "Y02",
                 title: "Two Years Turn at Once",
-                youtubeId: "",
+                youtubeId: "d3sPfT2ZzYA",
                 promiseKey: "courseNature.promise.Y02",
                 infographic: "/infographics/courses/nature/Y02.png",
                 askPrompt:
@@ -162,7 +162,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "O01",
                 title: "Read Your Now",
-                youtubeId: "",
+                youtubeId: "rwAXisJNvQ4",
                 promiseKey: "courseNature.promise.O01",
                 infographic: "/infographics/courses/nature/O01.png",
                 askPrompt:

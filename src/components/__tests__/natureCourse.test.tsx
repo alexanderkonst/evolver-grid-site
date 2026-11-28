@@ -57,7 +57,7 @@ const anchors = (html: string) =>
 const lookup = (tree: unknown, key: string): unknown =>
   key.split(".").reduce<unknown>((node, k) => (node as Record<string, unknown> | undefined)?.[k], tree);
 
-/** Ids Hark posted for the unlisted playlist (2026-11-27). The rest stay "" until their videos land. */
+/** Ids posted for the unlisted playlist (2026-11-27, Y02 and O01 on 2026-11-28). The rest stay "" until their videos land. */
 const VIDEO_IDS: Record<string, string> = {
   N01: "RicCzZRxxdY",
   Y01: "8IlTh1PDwCg",
@@ -65,8 +65,10 @@ const VIDEO_IDS: Record<string, string> = {
   W02: "zjdS0UFPSm8",
   D01: "OJpPZ3VD38M",
   D02: "mMLGPNZhlPE",
+  Y02: "d3sPfT2ZzYA",
+  O01: "rwAXisJNvQ4",
 };
-const PENDING = ["Y02", "M01", "M03", "M04", "W01", "O01"];
+const PENDING = ["M01", "M03", "M04", "W01"];
 
 const EXPECTED: [string, string, string][] = [
   ["intro", "N01", "Nothing Is Wrong With You"],
@@ -115,14 +117,14 @@ describe("Nature course data", () => {
     }
   });
 
-  it("has the six posted video ids, the other six empty, and one published infographic per episode", () => {
+  it("has the eight posted video ids, the other four empty, and one published infographic per episode", () => {
     for (const e of episodes) {
       expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code] ?? "");
       expect(isEpisodeReady(e), e.code).toBe(e.code in VIDEO_IDS);
       expect(e.infographic, e.code).toBe(`/infographics/courses/nature/${e.code}.png`);
       expect(existsSync(resolve(process.cwd(), "public", (e.infographic as string).slice(1))), `${e.code} png is under public/`).toBe(true);
     }
-    expect(Object.keys(VIDEO_IDS)).toHaveLength(6);
+    expect(Object.keys(VIDEO_IDS)).toHaveLength(8);
     expect(PENDING.every((c) => episodes.find((e) => e.code === c)?.youtubeId === "")).toBe(true);
     // An empty id is listed, unlike a TBD id.
     expect(flattenEpisodes(getPublishedModules(NATURE_COURSE_MODULES))).toHaveLength(12);
