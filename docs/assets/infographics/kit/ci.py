@@ -46,6 +46,8 @@ def touched_specs(base, everything=False):
         stem = os.path.relpath(p, REPO)[: -len(".card.yaml")]
         own = [stem + ".card.yaml", stem + ".py", stem + ".png"]
         spec = specmod.load(p)
+        if spec.get("lang"):  # a localized card (B01.es) runs its English card's script (B01.py)
+            own.append(os.path.relpath(os.path.join(os.path.dirname(p), os.path.basename(stem).split(".")[0] + ".py"), REPO))
         for entry in (spec.get("themes") or {}).values():  # icons v6: the per-theme PNGs the spec names
             own += [os.path.relpath(os.path.join(os.path.dirname(p), v), REPO) for v in (entry or {}).values()]
         if any(f in own for f in files):
