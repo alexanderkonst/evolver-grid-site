@@ -283,7 +283,7 @@ class BookSync(unittest.TestCase):
 
     def test_parsers_see_every_card_in_both_places(self):
         self.assertEqual(set(self.book), set(self.ts))
-        self.assertEqual(self.book["VI.01"]["title"], "Their Own 0–10 Scale")
+        self.assertEqual(self.book["VI.01"]["title"], "The client rates each of their goals on their own 0–10 scale")
         self.assertEqual(self.ts["VI.02"]["caption"], 'At the end, one question for each goal: "How far did it come true?"')
         self.assertEqual(self.book["VI.02"]["caption"], self.ts["VI.02"]["caption"])
         self.assertEqual(self.book["noosphere-3"]["caption"], "")
