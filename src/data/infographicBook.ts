@@ -44,9 +44,12 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     number: "1",
     title: "Activate Your Dormant Potential",
     depth: 1,
-    note: "the course's main infographic",
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "B01", title: "Excitement is the compass of your professional path", caption: "Follow it all the way, let go of the outcome, and every result teaches.", image: "/infographics/book/adp/B01.png", status: "approved v3.3" },
+      { id: "B02", title: "Life energy is received, not only generated", caption: "Energy from the sky and from the earth meets in your belly. Breathe into the hara and let it in.", image: "/infographics/book/adp/B02.png", status: "approved v3" },
+      { id: "B03", title: "You are a river, not a battery", caption: "A battery runs out. A river stays full while it flows. Tired means blocked: remove before you add.", image: "/infographics/book/adp/B03.png", status: "approved v1" },
+    ],
   },
   {
     number: "2",

@@ -137,13 +137,14 @@ def _card(entry, chapter_no, errors, seen_ids, paths):
 
 
 
-def idea_inputs(paths):
-    """-> (book claim, unpublished cards' ideas) for kit/ideas.py."""
-    return ideas.book_claim(paths.book), ideas.unpublished(paths.book, UNPUBLISHED)
+def idea_inputs(paths, chapters=()):
+    """-> (book claim, unpublished cards' ideas) for kit/ideas.py. Cards listed in `chapters` are not unpublished."""
+    listed = {c["id"] for ch in chapters for c in ch["cards"]}
+    return ideas.book_claim(paths.book), ideas.unpublished(paths.book, UNPUBLISHED, listed)
 
 
 def idea_problems(chapters, paths):
-    book, extra = idea_inputs(paths)
+    book, extra = idea_inputs(paths, chapters)
     return ideas.lint(book, chapters, extra)
 
 
@@ -259,7 +260,7 @@ MARK = re.compile(r"(?P<open><!-- book:begin (?P<key>[\w-]+)[^>]*-->\n)(?P<body>
 
 def blocks_for(chapters, paths=DEFAULT):
     folders = sorted({c["folder"] for c in cards_of(chapters)})
-    book, extra = idea_inputs(paths)
+    book, extra = idea_inputs(paths, chapters)
     blocks = {TOC_NEEDED: gen_toc(chapters), IDEAS_BLOCK: ideas.gen_ideas(book, chapters, extra)}
     blocks.update({f"cards-{f}": gen_cards_list(chapters, f) for f in folders})
     return blocks

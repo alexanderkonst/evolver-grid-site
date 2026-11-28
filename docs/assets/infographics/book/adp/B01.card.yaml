@@ -1,4 +1,4 @@
-# ADP series card, Body module (not published: not in book/book.yaml). Spec: issue #569, v3 (Sasha 2026-11-27 16:37 and 16:39 MST).
+# ADP series card, Body module (published: chapter 1 of book/book.yaml, issue #580 wiring). Spec: issue #569, v3 (Sasha 2026-11-27 16:37 and 16:39 MST).
 # v3.1: no centre "You" orb, the flower centre is the photo only (issue #569, Sasha 2026-11-28 09:40 CST).
 # v3.2: eyebrow is Uniqueness, not Body (issue #569, Sasha 2026-11-28 10:59 CST). ES / RU: B01.es.card.yaml, B01.ru.card.yaml.
 # v3.3: title is the compass of your professional path (not your body's), all three languages; ES eyebrow Singularidad (issue #569, Sasha 2026-11-28 12:09 and 12:10 CST).
@@ -10,7 +10,7 @@ of: 3
 title: "Excitement is the compass of your professional path"
 caption: "Follow it all the way, let go of the outcome, and every result teaches."
 ideas:
-  - "Excitement is your body's compass"   # the card's own idea (its chapter 1 has no cards yet); the title is the shift (#568)
+  - "Excitement is the compass of your professional path"   # the card's own idea, not its chapter's; the title is the shift (#568)
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 waive:
