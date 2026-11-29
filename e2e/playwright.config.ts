@@ -41,7 +41,18 @@ export default defineConfig({
     // The cookie, not a header on every request: a header would also reach Supabase and other third parties.
     storageState: bypass ? BYPASS_STATE : undefined,
   },
-  projects: [
+  // crawl.spec.ts is ~600 page loads: it runs only as its own project (CRAWL=1), never in the four viewports.
+  testIgnore: process.env.CRAWL === "1" ? undefined : /crawl\.spec\.ts/,
+  projects: process.env.CRAWL === "1"
+    ? [
+        {
+          name: "crawl",
+          testMatch: /crawl\.spec\.ts/,
+          timeout: 45_000,
+          use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+        },
+      ]
+    : [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     {
       name: "tablet",

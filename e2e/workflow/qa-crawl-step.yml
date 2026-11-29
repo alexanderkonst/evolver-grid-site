@@ -1,0 +1,12 @@
+# Issue #606 Part B1: the links crawler in CI.
+# Add this step to .github/workflows/qa-preview.yml right after "Run the QA pass" (the GitHub App may not
+# write under .github/workflows/, so the snippet lives here and in the PR body).
+# The job is continue-on-error already, so the crawl reports and does not block merge.
+# Without CRAWL=1 the four viewport projects skip crawl.spec.ts, so the existing step is unchanged.
+      - name: Crawl every route and link (guest + signed in)
+        env:
+          CRAWL: "1"
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          CI: "true"
+        run: npx playwright test --project=crawl
