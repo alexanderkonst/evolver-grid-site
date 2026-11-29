@@ -55,11 +55,18 @@ export const driftOffset = (random: () => number = Math.random): { x: number; y:
   return { x: axis(), y: axis() };
 };
 
+/** Air between the dial and the edge of the stage's box, each side (px). The crown sticks out 3.8% of the dial on the right: `STAGE_CROWN_ROOM` covers it. */
+export const STAGE_MARGIN_PX = 16;
+export const STAGE_CROWN_ROOM = 1.08;
+
 /**
- * The dial: 92% of the shorter screen side, inside the safe-area insets. Pure CSS, so a rotation
- * re-centres it with no script. Passed to `BiologicClock` as its `size`. `--stage-reserve` (ClockStagePage.css) is 0 in view 1 and the
- * height of the open words panel in views 2–3: the dial then leaves that room under itself, so the panel never covers it (issue #623).
+ * The dial fits the box it lives in (issue #626): the smaller of the box's width and of its height (less what sits under the dial), each less
+ * the margins, divided by `--bc-grow` (the dial's outer square is 1× the size in views 1–2 and 1.38× in view 3, so «the dial» never outgrows
+ * the box). The box is `.clock-stage` itself (`container-type: size`, ClockStagePage.css), so `cqw` / `cqh` are the width and height the shell
+ * leaves it, with the menu open or folded: not the window (`100vw` ignored the menu, `100dvh` ignored the shell's top bar).
+ * `--stage-reserve` is what the page keeps under the dial: the «tap» chip in view 1, the words panel in views 2–3 (ClockStagePage.css).
+ * Passed to `BiologicClock` as its `size`; it is resolved on the clock, where `--bc-grow` lives.
  */
 export const STAGE_SIZE_CSS =
-  "calc(min(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), " +
-  "100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--stage-reserve, 0px)) * 0.92)";
+  `calc(min((100cqw - 2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)) / ${STAGE_CROWN_ROOM}, ` +
+  `100cqh - 2 * var(--stage-margin, ${STAGE_MARGIN_PX}px) - var(--stage-reserve, 0px)) / var(--bc-grow, 1))`;

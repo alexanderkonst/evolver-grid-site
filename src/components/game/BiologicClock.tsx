@@ -343,7 +343,7 @@ const dayFraction = (nowMs: number): number => {
 };
 
 // ── Words, straight from the engine ──
-/** «Prepping · Prep for harvest · …» → «Prepping»; «Threshold & Celebration» → «Threshold». One word per moment: the engine's (the village caption takes it from there too). */
+/** «Prepping · Prep for harvest · …» → «Prepping»; «Renewal» stays whole. One word per moment: the engine's (the village caption takes it from there too). */
 export { phaseWord };
 /** The rest of a moon energy string: «Prep for harvest · Set up infrastructure · Get the help». */
 export const moonMeaning = (energy: string): string => energy.split(" · ").slice(1).join(" · ");
@@ -684,6 +684,11 @@ export const labelBox = (corner: LabelCorner, w: number, h: number, dot: readonl
 /** How far a box is from the dial's centre (its nearest point). */
 export const boxClearance = ([x0, y0, x1, y1]: readonly number[]): number => Math.hypot(Math.max(x0 - C, 0, C - x1), Math.max(y0 - C, 0, C - y1));
 
+/** A label whose ring name and word are the same string («day / day») is drawn as one line. */
+export const labelIsSingle = (name: string, word: string): boolean => name.trim().toLowerCase() === word.trim().toLowerCase();
+/** The label box height in font units: two lines, or one when the name and the word are the same. */
+export const labelHeightEm = (name: string, word: string): number => (labelIsSingle(name, word) ? 1.5 : 2.6);
+
 /** «year / harvest»: a regular line and a bold line, in the corner nearest the ring's dot. Hidden when it would touch the rings. */
 const PlasmaLabel = ({
   ring, corner, name, word, colour, font, box,
@@ -694,9 +699,11 @@ const PlasmaLabel = ({
   const base2 = y1 - font * 0.22;
   const base1 = base2 - lead;
   const common = { x: f(left ? x0 : x1), textAnchor: (left ? "start" : "end") as "start" | "end" };
+  // «day / day»: at midday the part of the day is called «day» too. One line then, not the same word twice (issue #626).
+  const single = labelIsSingle(name, word);
   return (
     <g data-plasma-label={ring} data-corner={corner} data-label-box={box.map(f).join(" ")} aria-hidden="true">
-      <text className="bio-clock__plasma-label bio-clock__plasma-label--name" style={{ fontSize: `${f(font)}px`, fill: LABEL_PEARL }} y={f(base1)} {...common}>{name}</text>
+      {!single && <text className="bio-clock__plasma-label bio-clock__plasma-label--name" style={{ fontSize: `${f(font)}px`, fill: LABEL_PEARL }} y={f(base1)} {...common}>{name}</text>}
       <text className="bio-clock__plasma-label bio-clock__plasma-label--word" style={{ fontSize: `${f(font)}px`, fill: colour }} y={f(base2)} {...common}>{word}</text>
     </g>
   );
@@ -1148,7 +1155,10 @@ export const BiologicClockFace = ({
     }
   })();
   const moonWord = String(t(`village.clock.moonWord.${lunar.segmentIndex}`, { defaultValue: phaseWord(lunar.phase.energy) }));
-  const dayWord = String(t(`village.clock.dayWord.${dayOfWeek.segmentIndex}`, { defaultValue: phaseWord(dayOfWeek.day.energy) }));
+  // The decided week words (Monday Envisioning … Sunday Renewal) for any weekday index: the centre, the card and its «before … / next …»
+  // line all read the same table, so one day never has two names (issue #626).
+  const dayWordAt = (i: number) => String(t(`village.clock.dayWord.${mod(i, 7)}`, { defaultValue: phaseWord(weekDay(i).energy) }));
+  const dayWord = dayWordAt(dayOfWeek.segmentIndex);
   const timeLeftDays = Math.max(0, (lunar.phaseEndMs - nowMs) / 86_400_000);
   const moonTime = formatTimeLeft(timeLeftDays);
   const moonName = moonPhaseName(lunar.phase.name, t);
@@ -1216,8 +1226,8 @@ export const BiologicClockFace = ({
   const showLabels = expanded && dialPx >= LABEL_MIN_DIAL_PX;
   const labels = showLabels
     ? labelDefs.map((d) => {
-        const w = labelFont * LABEL_EM * Math.max(d.name.length, d.word.length);
-        const h = labelFont * 2.6;
+        const w = labelFont * LABEL_EM * (labelIsSingle(d.name, d.word) ? d.word.length : Math.max(d.name.length, d.word.length));
+        const h = labelFont * labelHeightEm(d.name, d.word);
         return { ...d, box: labelBox(d.corner, w, h, d.dot) };
       })
         // a label that would touch the rings (or the Year glow) stays hidden
@@ -1504,7 +1514,7 @@ export const BiologicClockFace = ({
           label={`${fmt("village.clock.week", "Week")} · ${dayName}, ${dayOfWeek.day.planet}`}
           symbol={<PlanetSymbol planet={dayOfWeek.day.planet} size={26} />}
           word={dayWord}
-          around={aroundText(phaseWord(weekDay(weekNow - 1).energy), phaseWord(weekDay(weekNow + 1).energy), weekWhen)}
+          around={aroundText(dayWordAt(weekNow - 1), dayWordAt(weekNow + 1), weekWhen)}
           meaning={dayOfWeek.day.description}
         />
 

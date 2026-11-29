@@ -184,7 +184,7 @@ export const ClockStage = () => {
     });
   };
 
-  const style = { "--stage-size": STAGE_SIZE_CSS, "--stage-top": `${box.top}px`, "--stage-pull": `${box.pull}px`, "--drift-x": `${drift.x}px`, "--drift-y": `${drift.y}px` } as CSSProperties;
+  const style = { "--stage-top": `${box.top}px`, "--stage-pull": `${box.pull}px`, "--drift-x": `${drift.x}px`, "--drift-y": `${drift.y}px` } as CSSProperties;
 
   return (
     <div ref={rootRef} className="clock-stage" data-bg={bg} style={style} onClick={onStageClick} role="presentation">
@@ -217,9 +217,12 @@ export const ClockStage = () => {
   );
 };
 
-/** The page: the stage inside the shell with nav folded (rail minimised, pane 2 closed), logo hidden, restore toggles kept. */
+/**
+ * The page: the stage inside the shell with the rail folded, logo hidden, and no pane 2 at all (issue #626: the stage has no
+ * rows for it, so an opened pane was an empty dark column). The rail's own seam folds and unfolds the menu.
+ */
 const ClockStagePage = () => (
-  <GameShellV2 hideLogo defaultRailMinimized defaultSectionsPanelClosed>
+  <GameShellV2 hideLogo defaultRailMinimized defaultSectionsPanelClosed hideSectionsPane>
     <ClockStage />
   </GameShellV2>
 );

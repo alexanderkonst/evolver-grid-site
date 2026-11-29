@@ -16,8 +16,8 @@ vi.mock("@/components/game/BiologicClock", () => ({
   ),
 }));
 vi.mock("@/components/game/GameShellV2", () => ({
-  default: (p: { children: unknown; hideLogo?: boolean; defaultRailMinimized?: boolean; defaultSectionsPanelClosed?: boolean }) => (
-    <div data-shell data-hide-logo={String(!!p.hideLogo)} data-rail-min={String(!!p.defaultRailMinimized)} data-pane2-closed={String(!!p.defaultSectionsPanelClosed)}>
+  default: (p: { children: unknown; hideLogo?: boolean; defaultRailMinimized?: boolean; defaultSectionsPanelClosed?: boolean; hideSectionsPane?: boolean }) => (
+    <div data-shell data-hide-logo={String(!!p.hideLogo)} data-rail-min={String(!!p.defaultRailMinimized)} data-pane2-closed={String(!!p.defaultSectionsPanelClosed)} data-no-pane2={String(!!p.hideSectionsPane)}>
       {p.children as never}
     </div>
   ),
@@ -34,6 +34,11 @@ describe("ClockStagePage (spec «iPad clock stage», architecture)", () => {
     expect(html).toContain('data-hide-logo="true"');
     expect(html).toContain('data-rail-min="true"');
     expect(html).toContain('data-pane2-closed="true"');
+  });
+
+  it("asks the shell for no pane 2 at all: no empty column, no expand strip (issue #626)", () => {
+    const html = renderToStaticMarkup(<MemoryRouter><ClockStagePage /></MemoryRouter>);
+    expect(html).toContain('data-no-pane2="true"');
   });
 
   it("renders one BiologicClock at the stage size, ticking once a minute", () => {
