@@ -44,15 +44,16 @@ describe("course versioning data", () => {
 });
 
 describe("Nature versioning", () => {
-    it("is a Fundamental / General v1.0 first public version, shown on the page and the landing", () => {
-        expect(NATURE.version).toBe("1.0");
+    it("is a Fundamental / General v1.1 (points and practice on top of the first public version), shown on the page and the landing", () => {
+        expect(NATURE.version).toBe("1.1");
         expect(NATURE.level).toBe("Fundamental");
         expect(NATURE.category).toBe("General");
-        expect(NATURE.changelog).toEqual([{ version: "1.0", date: NATURE.updatedAt, summary: "First public version" }]);
+        expect(NATURE.changelog.map((c) => c.version)).toEqual(["1.0", "1.1"]);
+        expect(NATURE.changelog[1].date).toBe(NATURE.updatedAt);
         const sales = COURSE_SALES.find((s) => s.slug === NATURE.slug);
         expect(sales?.versioning?.version).toBe(NATURE.version);
         const html = renderToStaticMarkup(<CourseVersionInfo course={NATURE} />);
-        expect(html).toContain(`Current version v1.0 (${NATURE.updatedAt})`);
+        expect(html).toContain(`Current version v1.1 (${NATURE.updatedAt})`);
         expect(html).toContain("First public version");
     });
 });

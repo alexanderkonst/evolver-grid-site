@@ -8,8 +8,7 @@ import { fillAskPrompt, type CourseAskContext } from "@/lib/courseAskAi";
  * the button). It reuses the mini-training PromptButtonCard: the prompt is filled from the platform's
  * own knowledge of the person (src/lib/courseAskAi.ts), editable, and Copy takes it to any AI.
  *
- * Send is held back on purpose: this release makes no AI-gateway call (issue #551, not in scope),
- * so the card says so and offers Copy.
+ * No Send, no AI call (issues #551, #598): Copy is the primary button, a hint says what to do next.
  */
 const CourseAskAiCard = ({ code, prompt, context }: { code: string; prompt: string; context: CourseAskContext }) => {
     const { t } = useTranslation();
@@ -22,8 +21,7 @@ const CourseAskAiCard = ({ code, prompt, context }: { code: string; prompt: stri
             title={t("course.askAi.title")}
             prompt={filled}
             copyText={(text) => text}
-            onSend={() => undefined}
-            sendDisabledReason={t("course.askAi.sendSoon")}
+            copyHint={t("course.askAi.copyHint")}
         />
     );
 };
