@@ -965,6 +965,16 @@ const ZoneOfGeniusEntry = () => {
         </>
     );
 
+    // The same <SEO> on every step: Helmet drops the <html lang> it set when it unmounts, so a step
+    // without it left the page with no language (axe html-has-lang) from the wait to the Outro.
+    const seo = (
+        <SEO
+            title={t('zogEntry.seoTitle')}
+            description={t('zogEntry.seoDescription')}
+            path="/zone-of-genius/entry"
+        />
+    );
+
     // Issue #354: a cold /result visit paints nothing (not the Intro) until the saved-state
     // check has decided between the card and the entry.
     if (resultChecking && isResultRoute) {
@@ -974,6 +984,8 @@ const ZoneOfGeniusEntry = () => {
     // Step: Generating Appleseed (Ritual Loading)
     if (step === "generating-appleseed") {
         return (
+            <>
+            {seo}
             <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 <AppleseedRitualLoading
                     minDuration={4000}
@@ -991,6 +1003,7 @@ const ZoneOfGeniusEntry = () => {
                     ]}
                 />
             </GameShellV2>
+            </>
         );
     }
 
@@ -1055,6 +1068,8 @@ const ZoneOfGeniusEntry = () => {
     // #605 A6/A9: a reveal made in this visit is the initiation: one sentence, the landing, the Outro.
     if (step === "appleseed-result" && appleseed && freshReveal) {
         return (
+            <>
+            {seo}
             <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {outroOpen ? (
                     <RevealOutro appleseed={appleseed} justSaved={justSaved} onAccepted={setAppleseed} />
@@ -1074,6 +1089,7 @@ const ZoneOfGeniusEntry = () => {
                     </>
                 )}
             </GameShellV2>
+            </>
         );
     }
 

@@ -59,9 +59,11 @@ async function mockBackend(page: Page, opts: { delayMs?: number } = {}): Promise
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(wantsObject ? row : [row]) });
     }
     if (/game_profiles|zog_snapshots/.test(url)) {
-      // A first-time player: the profile exists, no result is saved yet.
-      const body = /zog_snapshots/.test(url) ? (wantsObject ? "null" : "[]") : JSON.stringify(wantsObject ? row : [row]);
-      return route.fulfill({ status: 200, contentType: "application/json", headers: { "content-range": "*/0" }, body: wantsObject && /zog_snapshots/.test(url) ? "{}" : body });
+      // A first-time player: the profile exists; the result row exists only once the page has saved it.
+      const saved = writes.some((w) => /zog_snapshots/.test(w.url));
+      const none = /zog_snapshots/.test(url) && !saved;
+      const body = none ? (wantsObject ? "null" : "[]") : JSON.stringify(wantsObject ? row : [row]);
+      return route.fulfill({ status: 200, contentType: "application/json", headers: { "content-range": none ? "*/0" : "0-0/1" }, body });
     }
     return route.fulfill({ status: 200, contentType: "application/json", headers: { "content-range": "*/0" }, body: wantsObject ? "null" : "[]" });
   });

@@ -82,7 +82,9 @@ const RevealSequence = ({ appleseed, gate, onLand, onSaveOwnWords, onDone }: Pro
     useEffect(() => {
         if (rating === null) return;
         stageRef.current?.scrollIntoView({ block: "start" });
-        stageRef.current?.focus({ preventScroll: true });
+        // The miss path goes straight to the own-words field (A6b); the landing takes focus on its stage.
+        const field = rating <= MISS_MAX ? document.getElementById("reveal-own-words-field") : null;
+        (field ?? stageRef.current)?.focus({ preventScroll: true });
     }, [rating]);
 
     const sentence = appleseed.bullseyeSentence
@@ -223,7 +225,6 @@ const RevealSequence = ({ appleseed, gate, onLand, onSaveOwnWords, onDone }: Pro
                 rows={3}
                 maxLength={500}
                 value={draft}
-                autoFocus={miss}
                 onChange={(e) => {
                     setDraft(e.target.value);
                     if (saveState !== "saving") setSaveState("idle");
