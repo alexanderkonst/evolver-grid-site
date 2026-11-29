@@ -594,6 +594,24 @@ The arc:
 
 Outro moment: the light fills into the place on screen (the «what opened» beat, WP-15 motion). Other skins: the same 5 states via lock/live tokens; in Lunar the carrier is light (brightness, glow), while color comes only from the global bloom (#277). Implementation: `placeState` gains `done`; Lunar CSS maps `closed/open/next/done/live` to filter + tokens (`--place-glow`, brightness); soul/gift colors (from `useCharacterSheet`) feed the global bloom vars, not places. Lands in WP-2 + WP-3 (state) and WP-6/WP-15 (reveal).
 
+#### 14.11a Light of the day: the second layer (Sasha, look approved 2026-11-26 14:14 MST «оно!»; recorded 2026-11-29 «Именно! да»)
+
+The village map has two independent layers:
+
+1. **Colour = your journey** (§14.11 above). The map starts in moonlight, essentially grayscale except the lanterns; colour grows with the global bloom as you play.
+2. **Light = the real time of day**, for everyone at once, in the player's own timezone. The same village is lit as the coast of San Pancho: the sun rises on the right from behind the hills, sets over the ocean.
+
+| Part of day | Look |
+|---|---|
+| morning | low sun from the right (45°) out of the hills, haze on the slope, right sides of the domes gold, shadows long to the left |
+| day | high soft sun, ocean bright |
+| evening | golden hour over the ocean: honey light on the facades (not dusk) |
+| night | moonlight; the real moon phase sets the sky in 8 levels (CSS on the night render), lanterns stay lit |
+
+How (plan of 2026-11-26): four real renders of one geometry (morning, day, golden hour, night), only the current one loads; 8 lunar levels by CSS on the night render; sunrise and sunset computed from the player's timezone, offline. The two layers multiply: light sets the hour, the bloom sets how much colour the world holds. Night + no bloom = today's Lunar map.
+
+Sketches: [v4 three lights](research/iconic-mechanics/mockups/village-light-v4.jpg) · [morning](research/iconic-mechanics/mockups/village-light-sunrise-v4.jpg) · [day](research/iconic-mechanics/mockups/village-light-midday-v4.jpg) · [golden hour](research/iconic-mechanics/mockups/village-light-golden-v2.jpg). Status: look approved; **not approved for build** (needs the final map geometry and an exact yes). Do not break the live Lunar map.
+
 ### 14.12 Your stall assembles itself as you play (Sasha, 2026-10-27: «человек открывает свой магазин по ходу дела»)
 
 From the first visit the Market holds **your spot**: an empty stall frame with your name, dark like any closed place. Every Journey result is a physical part of the stall; nothing is typed twice, the stall reads the same data the House shows.
