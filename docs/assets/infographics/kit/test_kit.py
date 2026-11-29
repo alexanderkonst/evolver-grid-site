@@ -634,6 +634,37 @@ class CentreLines(unittest.TestCase):
         self.assertAlmostEqual(site_base, FOOTER_CY + cap / 2, delta=1.0, msg="site")   # its capital centre is FOOTER_CY
 
 
+class WrapNoOrphan(unittest.TestCase):
+    """M4 invariant (issue #612, Sasha 2026-11-28 22:39 CST): `Card.wrap` never leaves a single word alone on the last line.
+    Text width is faked as one unit per character, so the test does not depend on a font."""
+    class _D:
+        def textlength(self, t, font=None):
+            return len(t) * 2                               # S = 2: one unit at 1x per character
+
+    def _wrap(self, text, maxw):
+        skins.get("v4")                                     # puts engine-v4 on sys.path
+        from moon import Card
+        c = Card.__new__(Card)
+        c.d = self._D()
+        return c.wrap(text, None, maxw)
+
+    def test_a_lone_last_word_is_pulled_down_with_the_word_before_it(self):
+        # greedy wrap at 11 gives ["aaa bbb ccc", "ddd"]: the orphan "ddd" takes "ccc" along
+        self.assertEqual(self._wrap("aaa bbb ccc ddd", 11), ["aaa bbb", "ccc ddd"])
+
+    def test_no_wrapped_text_ends_on_a_single_word(self):
+        text = "Find your top talent and give it the one thing it asks for every single day of the year"
+        for maxw in range(8, 60):
+            lines = self._wrap(text, maxw)
+            if len(lines) > 1 and len(lines[-2].split()) > 2:
+                self.assertGreater(len(lines[-1].split()), 1, (maxw, lines))
+            self.assertEqual(" ".join(lines).split(), text.split(), (maxw, lines))   # no word lost or reordered
+
+    def test_short_previous_line_and_one_line_text_are_left_alone(self):
+        self.assertEqual(self._wrap("aaa bbb", 30), ["aaa bbb"])                    # one line
+        self.assertEqual(self._wrap("aaaaaaaa bbbbbbbb c", 8), ["aaaaaaaa", "bbbbbbbb", "c"])   # previous line has one word
+
+
 class Waivers(unittest.TestCase):
     def test_waive_turns_a_named_fail_into_a_labelled_pass(self):
         card = Fake("v4", [text("tiny", size=12)] + FOOT)
