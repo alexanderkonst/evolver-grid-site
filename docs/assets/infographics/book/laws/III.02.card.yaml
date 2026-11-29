@@ -3,12 +3,13 @@ id: III.02
 chapter: "3.2"
 number: 5
 of: 6
-title: Which Program to Offer
-caption: "Where is the person on their hero's journey?"
+title: "Where the person is on their hero's journey picks the program"
+caption: "A micro-quiz: three questions, three programs."
 skin: v4
 max_words: 40
 waive:   # the committed v6 PNG draws these two lines outside the 80px margin; rebuilt pixel-identical
   margins: "v6 PNG layout: the quiz questions reach x=63 and x=1034"
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 45 words, over the 40 this card was drawn with."
 text:
   eyebrow: "Choosing a program · The hero’s journey"
   stages:

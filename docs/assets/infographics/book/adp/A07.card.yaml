@@ -1,19 +1,21 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; photo figure (dew drops): issue #607.
 id: A07
 chapter: "1"
-number: 7
+number: 6
 of: 10
-title: "Mind"
-caption: "Disagreement is often about lenses, not facts. As we grow, our way of making sense upgrades."
+title: "Disagreement is often about lenses, not facts"
+caption: "As we grow, our way of making sense upgrades."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 text:
-  eyebrow: Growth
-  first: one lens
-  last: upgraded sense-making
-  arrow: as we grow
+  eyebrow: "Mind"
+  photo: A07-dew-lenses.jpg
+  moon: Same moon                # above the five drops
+  first: one lens                # under the smallest drop
+  last: upgraded sense-making    # under the largest drop
 sources:
   - docs/08-content/activate_your_dormant_potential_transcripts.md (M01E02)
   - src/data/courses/activateYourDormantPotential.ts
   - issue #487 (title and line verbatim)
   - issue #495 (labels: words from the card's own line only)
+  - issue #607 (photo figure: photos/A07-dew-lenses.jpg; five drops on a thread at x 150, 295, 462, 640, 847 of 1024 px, y about 500 to 520; labels Same moon, one lens, upgraded sense-making per the issue table)

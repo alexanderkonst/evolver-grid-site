@@ -9,7 +9,7 @@ import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from moon import S, W, H, MOON, BRIGHT, DEEP, GLOW, rgba, font
+from moon import S, W, H, MOON, BRIGHT, DEEP, GLOW, FOOTER_CY, rgba, font, y_for_cap_center
 import primitives2 as P
 
 # brand palette (docs/05-reference/brandbook.md, core pastels + Lunar skin ink)
@@ -217,10 +217,15 @@ class V4(P.NCard):
             self._iri_mask = new
             self._md = ImageDraw.Draw(self._iri_mask)   # the draw handle must follow the new mask, or later iri_* calls (the footer star) vanish
 
+    credit = None   # the "After ..." line (spec text.attribution), set by the card script; drawn by the footer
+
     def footer(self):
-        fy = H - 92
-        self.star(80+23, fy+23, 22, w=1.8, glow=50)
-        self.text(80 + 46 + 16, fy + 11, "findyourtoptalent.com", "sansm", 22, MOON, 235)
-        self.text(1000, fy + 13, f"{self.num:02d} / {self.total:02d}", "sans", 18, DEEP, 170, align="right")
-        self.line(80, fy - 26, 1000, fy - 26, MOON, 45, 1)
+        """Logo, site, credit and NN / TT: one vertical centre line, FOOTER_CY (the logo's centre; text by capital height)."""
+        cy = FOOTER_CY
+        self.star(80+23, cy, 22, w=1.8, glow=50)
+        self.text(80 + 46 + 16, y_for_cap_center(cy, "sansm", 22), "findyourtoptalent.com", "sansm", 22, MOON, 235)
+        self.text(1000, y_for_cap_center(cy, "sans", 18), f"{self.num:02d} / {self.total:02d}", "sans", 18, DEEP, 170, align="right")
+        if self.credit:   # one line (maxw 520): the line's centre is the footer line
+            self.rtext(920, y_for_cap_center(cy, "sans", 20), self.credit, "sans", 20, MOON, 200, maxw=520)
+        self.line(80, H - 92 - 26, 1000, H - 92 - 26, MOON, 45, 1)
         self.iri_line(80, H - 118, 1000, H - 118, 1, 90)
