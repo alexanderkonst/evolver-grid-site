@@ -12,6 +12,8 @@
  *  - The month module is named "Moon" (Sasha, 2026-11-27, changelog 0.4 of the source doc).
  *  - `infographic` = "/infographics/courses/nature/<code>.png", copied from
  *    docs/assets/infographics/book/nature/<code>.png (kit v4, PR #557; course-update.md step 6 default).
+ *  - `CourseConfig.infographic` = the whole-course sheet N00 (issue #613), copied from
+ *    docs/assets/infographics/book/nature/N00.png to /infographics/courses/nature/N00.png.
  *  - `askPrompt` is the Ask AI prompt of section 6, with tokens the platform fills
  *    (src/lib/courseAskAi.ts). Text signed by Sasha 2026-11-27.
  * Source: docs/08-content/nature_mini_training.md (sections 4, 6, 7).
@@ -182,6 +184,7 @@ export const NATURE: CourseConfig = {
     category: "General",
     eyebrowKey: "course.eyebrowMiniTraining",
     taglineKey: "courseNature.tagline",
+    infographic: "/infographics/courses/nature/N00.png",
     modules: NATURE_COURSE_MODULES,
     practices: [],
     outro: {

@@ -120,6 +120,11 @@ describe("Nature course data", () => {
     }
   });
 
+  it("has a published whole-course infographic (N00, issue #613)", () => {
+    expect(NATURE.infographic).toBe("/infographics/courses/nature/N00.png");
+    expect(existsSync(resolve(process.cwd(), "public", (NATURE.infographic as string).slice(1))), "N00 png is under public/").toBe(true);
+  });
+
   it("has all 12 final video ids (unique), and one published infographic per episode", () => {
     for (const e of episodes) {
       expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code]);

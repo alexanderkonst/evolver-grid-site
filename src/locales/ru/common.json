@@ -2423,6 +2423,7 @@
     "infographic": "Инфографика",
     "infographicAlt": "Инфографика: {{title}}",
     "infographicOpen": "Открыть инфографику: {{title}}",
+    "wholeInfographic": "Весь мини-тренинг на одном листе",
     "stepNumbered": "{{n}} · {{label}}",
     "step": {
       "see": "Увидеть",

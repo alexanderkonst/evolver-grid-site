@@ -2058,6 +2058,7 @@
     "infographic": "Infographic",
     "infographicAlt": "Infographic for {{title}}",
     "infographicOpen": "Open infographic: {{title}}",
+    "wholeInfographic": "The whole mini-training at a glance",
     "stepNumbered": "{{n}} · {{label}}",
     "step": {
       "see": "See",

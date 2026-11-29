@@ -85,6 +85,11 @@ export interface CourseConfig {
     taglineKey: string;
     /** i18n key for an optional lead paragraph under the tagline. */
     leadKey?: string;
+    /**
+     * The whole mini-training on one sheet: a /public image path. Shown in the course header as one card
+     * (course title + tagline) that opens the image full screen. Omitted = no card.
+     */
+    infographic?: string;
     modules: CourseModule[];
     practices: CoursePractice[];
     /**

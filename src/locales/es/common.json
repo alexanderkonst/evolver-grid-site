@@ -9579,6 +9579,7 @@
     "infographic": "Infografía",
     "infographicAlt": "Infografía de {{title}}",
     "infographicOpen": "Abrir infografía: {{title}}",
+    "wholeInfographic": "Todo el mini-entrenamiento de un vistazo",
     "stepNumbered": "{{n}} · {{label}}",
     "step": {
       "see": "Ver",
