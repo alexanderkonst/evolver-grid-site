@@ -19,41 +19,150 @@
 
 ## Cycle: 2026-11 (from 2026-11-16)
 
-### Fruits of the harvest, 2026-11-23..29 (Sasha 2026-11-29, Celebrating day 3: «назвать урожай»)
-Plain list first; next step is the nested taxonomy, after Sasha's notes. Status: **live** = on the site · **merged** = in main · **in work** = open PR/issue · **waits Sasha** = needs his yes or input · **draft** = doc only.
+### Full harvest, moon 2026-11 (Sasha 2026-11-29, Celebrating day 3: «сделай обновленную ПОЛНУЮ версию урожая»)
+Sources: Sasha's notebook (spread «Великий синтез» and pages on learning, AI console, game mechanics, 2026-11), this log (2026-11-16..24), [game_launch_spec.md](../02-strategy/game_launch_spec.md), canon §5, main 2026-11-23..29. Spine = Sasha's «Великий синтез». Full picture first; synthesis into a nested taxonomy comes next. Status: **live** · **merged** (in main) · **in work** · **waits Sasha** · **doc** · **insight** (new understanding) · **decision** · **idea** · **goal** · **not started**.
 
+#### 1. Book of psychoactive infographics v1.0
 | Fruit | Status |
 |---|---|
-| Navigation instrument: My AI crystal with water, fire, earth and ether faces, ritual, first reveal (WP1–WP8) | live; WP8 polish merged; phase 10 «five quarters» (#463) open |
-| Biologic clock v9: moonlit clay, Year + Day plasma rings, bezel index, iPad stage on /equilibrium | live; panel and crown clearance in work (#625) |
-| My AI console v1: Phoenix chain, five buttons, octahedron in a glass sphere | live; polish done |
-| Element crystals in My AI and over active buildings | live |
-| Top talent reveal as initiation: focus, prepare in the wait, one sentence + land, miss path | merged 2026-11-29 (#619) |
-| Roast fixes of core flows: title, intro skip, reveal gate, instrument tour, dead ends | merged (items 1–11) |
-| App icons v6: five apps × four themes | live |
-| Educational app store: Courses row, tiles, filters | live |
-| Platform sweep: links crawler, 3 broken links fixed | live; usability calibration in work (#606) |
-| Forgiving streak (A13) | PR #373 ready; waits Sasha's yes to the migration |
-| Glyphs (A10), badges (A12), promo video (A2) | waits Sasha |
-| One player path (merge Journey, Gift Path, Player One) | not started |
-| Mini-training «AI as a Mirror»: fixes, video-first, 8 videos with subtitles | live |
-| Mini-training Nature: 12 videos + 12 infographics, v1.1 + course infographic | live v1.0; v1.1 merged |
-| ADP course: Body episodes, photo figures A01–A08, B01–B03 | merged; B-cards in book and course |
-| Course player v2 (See / Understand / Do), course landing, course versions | live |
-| Book of Infographics: constructor v2.0, idea layer, style etalon v1.0 on every card, FMF series (19 cards) | live; Book W2 change engine in work (#600) |
-| Templates: Meta-Template v3.2, Initiation Design Wizard v0.3, course-update v2.0, QA testing v0, Linguistic ETALON v1.0 | docs |
-| Public /collective: copy v2 (en/es/ru), terms 10% with auto-renew at each 10x | live; invite link WP2 (#479) open |
-| Collective in the village (Workshop → Collective) and membership WP1 | live |
-| FMF / PMF rename; FMF dates from Last Quarter (first 2026-12-07/09) | live; FMF guarantee A/B waits Sasha |
-| Money: first success-based mentorship payment; a new two-session container sold | received; total $6,814 |
-| LinkedIn invites back on ConnectSafely, daily with guards | running |
-| Ideal client study v2 (private) | draft hypothesis |
-| Etalon invariant «return to the etalon», calibration E0 | v0.2.1 doc; waits Sasha's yes |
-| Evolutionary holonic linguistics v0.2 | doc, on Sasha's yes |
-| Felt recognition: synthesis, Apple Seed v2 «Caught Recognition» | doc; screen spec parked |
-| Initiation primitive, PST 189 «Products as Initiations» | doc v0 |
-| Theory formalization (private): Steps 123+ | in work |
+| Book: constructor v2.0, idea layer, style etalon v1.0 on every card | live; change engine in work (#600) |
+| Series: FMF (19 cards), ADP (10), a client's set in the Book | merged |
+| v1.0 in eight chapters: potential, uniqueness, unique business, mystery, schooling, soul university, AI, integral theory | goal |
+| Iconic iconography: card = image + result + what it gives; elements = iconic images | principle |
+| Logo = button (before and after); name = transformation | principle |
+| Infographic as course teaser; download or forward after the course | idea |
+| Infographic sets picked per person; before & after images | partial; none |
 
+#### 2. Formalization of the Theory of Everything
+| Fruit | Status |
+|---|---|
+| Formalization: Stage 2 closed, known physics derived from the invariant, first risky test registered; Steps 123+ | confirmed; in work |
+| Formula = the law of the Theory of Everything | insight |
+| Etalon = supernova: a Copernican principle applied to everything; invariant «return to the etalon», calibration E0 | insight; doc v0.2.1 waits Sasha |
+| Functional evolutionary linguistics: holonic linguistics v0.2, linguistic ETALON v1.0 | docs |
+| Felt recognition, Apple Seed v2 «Caught Recognition» | doc; screen parked |
+| Initiation through the product: initiation aspect in every product (primitive, PST 189) | principle; doc v0 |
+| Vision → theory → application; one picture: four faces + My AI ring | confirmed |
+| Golden Age Revelations; technologies give each product its full template; PST 187 Packaged Shift (course as app); PST 188 button grammar | docs |
+| Avant-garde sources: nothing new in ideas, two gaps in execution | confirmed |
+| Template of how industries polarize → onto technologies | not started |
+
+#### 3. Collective of sovereign founders
+| Fruit | Status |
+|---|---|
+| Public /collective (copy v2, en/es/ru); 10% capped at each 10x, auto-renew; Collective in the village; membership WP1 | live |
+| Collective spec v0.2 (13 WPs); invite link WP2 | in work (#479) |
+| Venture carry = Collective 10%, no equity; Collective terms as a roadmap | decision |
+| Presentation of the Collective | not started |
+| Fund: keep, but later | decision |
+
+#### 4. The Path = Navigation (game ≡ hero's journey v1.0)
+| Fruit | Status |
+|---|---|
+| Hero's journey: «I am the first one-person trillion-dollar AI-amplified company» | formula |
+| Navigation instrument: crystal, four faces, ritual, first reveal (WP1–WP8) | live; five quarters (#463) open |
+| Holonavigation; navigation as in iconic games | insight |
+| Recipe → wizard (step by step to the goal); example → template (what success looks like); → etalon | insight |
+| Holonic funnel = scaffolding for success; quiz as a ladder of growth (colour + number) | idea |
+| One player path (merge Journey, Gift Path, Player One) | not started |
+| Reveal leads straight into the game; Home stays Home; a stranger reaches Home in ~8 min | confirmed |
+| The modules are good alone; the game is not yet one world (synthesis pass 44/100) | insight |
+
+#### 5. Mass-applicable offer of collaboration (modular collaboration)
+| Fruit | Status |
+|---|---|
+| Partner terms: the partner's 10% is a gift, money flows one way; /bring-your-module | live |
+| Modular collaboration launches without waiting for a partner | confirmed |
+| One mass-applicable offer | not formulated |
+
+#### 6. Modules of my platform
+| Fruit | Status |
+|---|---|
+| Onboarding landing | not started |
+| Terms: business model, licences, open source, pricing | not started |
+| No free tier, premium price? | open question |
+
+#### 7. The game: playable, aimed at iconic
+| Fruit | Status |
+|---|---|
+| Everything is already a game; players gradually change the game | confirmed |
+| Ten invariants of iconic social games; 25 mechanics accepted, core = circle × weekly rhythm × Save Point × confirmation by one who walked the step | confirmed |
+| Real acts, confirmed by someone who walked the path; a social game needs a signal | confirmed; insight |
+| Time as cycles in four units; Equilibrium clock finally ready (v9: moonlit clay, Year + Day rings, bezel, iPad stage) | live; #625 in work |
+| My AI console, element crystals, app icons v6, roast fixes of core flows, platform sweep | live |
+| Messages + People Directory; stats cards QoL / U / $; artifacts and clients | live |
+| Circles v1 with Care of a place; feed of real deeds; hook after reveal; quiz → game; 3D elements; place icons with soul; Ask-AI buttons know the player | live |
+| Top talent reveal as initiation | merged 2026-11-29 |
+| Apple Seed = top talent phrase; Excalibur = first tagline of the unique business | insight |
+| Pull out Excalibur = package the business and take the first real action: first sale, $10K, $100K, $1M | insight |
+| Excalibur = your (personal) business 000; name the building so; the symbol: who got it, got it | decision |
+| First quest: assess before and after; name the phrase and see your Apple Seed (dodecahedron), the crystal takes their colours | idea |
+| Ritual = pull out Excalibur; deep reveal = the next stage of Excalibur | idea |
+| Tour: navigation and places, not at once but soon | idea |
+| Artifacts and objects of power: NFT / digital object; digital, physical, phygital rights | idea |
+| Digital art gallery + gratitude to the architects whose buildings inspired | idea |
+| Change the village (Ubud? Bali?) vs San Pancho = Village #1 in the spec | idea; tension with spec A11 |
+| Inspiration: games people make with AI; Equilibrium font | idea |
+| Mechanics: products in nested categories down to one module; few enough options to choose easily; next-step recommendation; module map as its base; browse / shop; invite players | idea; app store live |
+| Onboarding into the village; first levels free; rhythm day / week / moon / year | partial |
+| Radio per place; constructor of buildings and villages; world-building buttons | not started |
+| Forgiving streak (A13) | waits Sasha (migration yes) |
+| Glyphs, badges, promo video | waits Sasha |
+
+#### 8. BUILT container → a full moon cycle to PMF
+| Fruit | Status |
+|---|---|
+| FMF / PMF renamed; dates by the moon (first FMF 2026-12-07/09) | live |
+| PMF as a full moon cycle | decision |
+| FMF guarantee A or B | waits Sasha |
+
+#### 9. Uniqueness
+| Fruit | Status |
+|---|---|
+| Ask Fathom about uniqueness across all calls | not started |
+| The felt sense of one's own uniqueness | goal |
+
+#### 10. One master style, Apple-grade
+| Fruit | Status |
+|---|---|
+| Infographic style etalon v1.0; clock in clay | live |
+| One master style across the whole game world | not yet one |
+
+#### 11. Learning: courses = power-ups (buttons + apps)
+| Fruit | Status |
+|---|---|
+| Five courses: See Your Unfolding Potential, Consciousness Meets Science, Activation / Inner Vision, Aligning with Natural Rhythms, Setup Your AI | Nature and AI as a Mirror live; ADP merged; rest not started |
+| Mini-training 2 «AI That Knows You»; Your AI wizards spec | drafts |
+| Course app store, player v2 (See / Understand / Do), landing, versions | live |
+| Learning constructor, incl. personalised learning with AI | partial |
+| Result Wizards, not courses; the template grows from the wizards it makes; the Academy is the only home of courses | decision |
+| Holonic app store of the Golden Age: a pull-down entry into the button store | idea |
+| Method = mastery = template, sold as a console button; templates = selling mastery; holonic master of mastery | insight |
+| Templates: template of templates, course update, deep synthesis, QA testing, wizard + template, Meta-Template v3.2, Initiation Design Wizard v0.3 | docs |
+| Entry into the game: any click leads to the game's home; teasers → Academy → full course | idea |
+| Holonic-intuitive learning sequence; courses on the Platonic solids rotation | not started |
+
+#### 12. AI console
+| Fruit | Status |
+|---|---|
+| My AI console v1: buttons, apps, results; combo → superpowers | live |
+| AI makes your AI powerful: AI OS prompt, panels, call recording, files, memory like Hark, Founder Cockpit as the result | idea |
+| Buttons work without AI OS; best together | principle |
+| Hand-over of my setup; setup handed out level by level; terminal prompt makes the AI portable | idea; confirmed |
+| Part of the console for vibe coding | idea |
+| In the console: phase shift technology library, universal ontology, equilibrium mind, infographics | idea |
+
+#### 13. Money, people, the funnel
+| Fruit | Status |
+|---|---|
+| First success-based mentorship payment; a new two-session container | received; total $6,814 |
+| The Vector: the client moves the split; offered to a client | confirmed; no answer yet |
+| The ideal client is you, a few steps back; ideal client study v2 | insight; hypothesis |
+| LinkedIn invites via ConnectSafely | running |
+| Hark Brief v2; knowledge intake on stream | confirmed |
+| Thought leadership on LinkedIn; explainer video and game teaser | not started |
+| Funnel of Sasha's unique business; lead magnet | parked by Sasha |
+| Notebook frameworks → Unique Business Playbook; landing per founder; spirographics for clients; Founder Cockpit MVP | not started |
 
 ### 2026-11-24 · Success-based mentorship paid for the first time (Hark proposes)
 - **Essence:** a mentee's first sale in her own unique business paid Sasha's success fee, on a handshake, with no contract.
