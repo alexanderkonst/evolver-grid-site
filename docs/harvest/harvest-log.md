@@ -19,6 +19,40 @@
 
 ## Cycle: 2026-11 (from 2026-11-16)
 
+### Synthesis v0, moon 2026-11 («marmalade»; Sasha 2026-11-29: beginner's mind, the most meta position, run through AI OS 27 Perspectives)
+Draft for Sasha's pass. The label comes after.
+
+**◉ Center: Initiation.** This moon built one machine: an initiation into one's own etalon. Theory says what a person returns to (the etalon). The game is the world where the return happens through real acts. The product is the initiation itself. My AI is the guide. The «button» is the boon a person brings back for others. Sasha's two loudest notebook marks say the same: «ЭТАЛОН — супернова» and «инициации через продукт».
+
+**Three depths.** Essence: everything is a return to the etalon. Significance: the return is an initiation, so every product, quest and course is a rite, not content. Consequence: the boon of each initiation is packaged as a button others can press, so mastery multiplies.
+
+**One path in three movements (the hero's journey, the game, the funnel and the offer are the same loop):**
+1. **Recognize: Apple Seed** (call). Who you are, felt from inside.
+2. **Pull out: Excalibur** (ordeal). The first real act in the world: package the business, first sale, $10K, $100K, $1M.
+3. **Multiply: the Button** (return with the boon). Your mastery becomes a button in the app store of the Golden Age.
+Same loop at four scales: the player · Sasha («the first one-person trillion-dollar AI-amplified company») · the Collective · the cosmos (theory: return to the etalon).
+
+#### Nested taxonomy
+**0. Root: the theory (why it works)** · formalization, Stage 2, Steps 123+ · formula = law · etalon = supernova, Copernican principle for everything, calibration E0 · functional evolutionary linguistics, linguistic etalon · initiation primitive, PST 189 · PST 187 packaged shift, PST 188 button grammar · Golden Age Revelations · vision → theory → application · avant-garde: no new ideas, two gaps · industries polarize (not started).
+
+**1. Recognize: Apple Seed (I)** · top talent reveal as initiation · first quest: name the phrase, see your Apple Seed, crystal in your colours · felt recognition, Caught Recognition · felt sense of uniqueness; ask Fathom about uniqueness · hero's journey quiz as a ladder of growth · stats QoL / U / $ as a mirror · the ideal client is you a few steps back · Book chapters potential and uniqueness.
+
+**2. Pull out: Excalibur (It)** · Excalibur = your personal business 000, the building · ritual = pull out Excalibur; deep reveal = next stage · first sale → $10K → $100K → $1M · FMF → PMF as a full moon cycle; FMF guarantee · real acts confirmed by one who walked the step · forgiving streak, circles, feed of real deeds, quests · rhythm day / week / moon / year; Equilibrium clock · Sasha's own: first success-based payment, a new container, the Vector, LinkedIn · Book chapter unique business.
+
+**3. Multiply: the Button (Its)** · method = mastery = template = button · recipe → wizard, example → template, → etalon · template of templates, Meta-Template, wizard + template, course update, QA, deep synthesis · courses = power-ups (five courses, mini-trainings) · Result Wizards, not courses; Academy the only home · holonic app store of the Golden Age, pull-down into the button store · card = image + result + what it gives; logo = button; name = transformation; Book v1.0 · console: buttons, apps, results, combo → superpowers · hand-over of the setup · modular collaboration: partner's 10% gift, money one way · Collective: 10% capped at each 10x, venture carry, no equity, fund later · platform modules, terms, pricing (open) · the mass offer (not formulated; this loop is its content).
+
+**Stage: the World (We)** · San Pancho = Village #1 · Village Creator, change / create a village · tour, places, place icons, artifacts and objects of power, digital art gallery · everything is already a game; players change the game · ten invariants, 25 mechanics, core = circle × rhythm × Save Point × confirmation · messages, People Directory, invite players · nested categories, next-step recommendation, browse / shop · onboarding, first levels free · radio, building constructor, world-building buttons · one master style, Apple-grade, Equilibrium font · navigation instrument, holonavigation · one player path (= the three movements).
+
+**Ring: My AI (through all)** · AI makes your AI powerful: AI OS prompt, memory, calls, files, Founder Cockpit as result · buttons work without AI OS, best together · portable prompt, setup level by level · vibe-coding console · PST library, ontology, equilibrium mind in the console · Book chapter AI.
+
+#### Blind spots (pass 2 and 26)
+- **We is thin.** The moon built a lot of It and Its (code, docs, specs) and few real players walking the loop. The game is not yet one world (44/100).
+- **Sasha's own Excalibur is not pulled yet.** The mass offer and the Collective presentation are unwritten; money ($6,814) is small next to the build.
+- **Shadow of this seeing.** It favours structure and the beauty of a triad. Test: can a stranger say in one sentence what they get? If not, the marmalade is still fruit.
+
+#### ✦ 27th (proposed)
+Replace the three player paths with one: **Apple Seed → Excalibur → Button**, written as One Path v1 and walked by one living person end to end.
+
 ### Full harvest, moon 2026-11 (Sasha 2026-11-29, Celebrating day 3: «сделай обновленную ПОЛНУЮ версию урожая»)
 Sources: Sasha's notebook (spread «Великий синтез» and pages on learning, AI console, game mechanics, 2026-11), this log (2026-11-16..24), [game_launch_spec.md](../02-strategy/game_launch_spec.md), canon §5, main 2026-11-23..29. Spine = Sasha's «Великий синтез». Full picture first (Sasha: ~111 fruits); synthesis next («marmalade»), then the label. Status: **live** · **merged** (in main) · **in work** · **waits Sasha** · **doc** · **insight** (new understanding) · **decision** · **idea** · **goal** · **not started**.
 
