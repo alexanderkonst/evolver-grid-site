@@ -138,6 +138,10 @@ class Card:
             else:
                 lines.append(cur); cur = wd
         if cur: lines.append(cur)
+        # no orphan: never leave a single word alone on the last line
+        if len(lines) > 1 and len(lines[-1].split()) == 1 and len(lines[-2].split()) > 2:
+            prev = lines[-2].split()
+            lines[-2] = " ".join(prev[:-1]); lines[-1] = prev[-1] + " " + lines[-1]
         return lines
 
     def text(self, x, y, s, kind="sans", size=24, color=MOON, a=255, anchor="la", maxw=None, lh=1.3, align="left", spacing=0):
