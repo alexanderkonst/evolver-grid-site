@@ -7,7 +7,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { STAGE_CROWN_ROOM, STAGE_SIZE_CSS } from "@/lib/clockStage";
 import {
   BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
-  MOON_SEGMENT_COLOURS, SEASON_COLOURS, VIEW_KEY, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
+  MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_GOLD, YEAR_GOLD_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
   type ClockView, type Finish,
@@ -950,12 +950,16 @@ describe("Year and Day v9: plasma rings (#608)", () => {
     expect(dayPartIndex(0.9999)).toBe(3);
   });
 
-  it("section colours: Year = the four SEASON_COLOURS; Day = gold → amber across night, morning, day, evening", () => {
+  it("section colours: Year = gold neon on all four sections (glow in a warmer gold); Day = amber, deeper towards the evening", () => {
     const year = yearRing(v3(), );
     for (let q = 0; q < 4; q++) {
       const sec = new RegExp(`data-season="${q}".*?(?=data-season="${q + 1}"|data-now-dot|data-ring=|$)`, "s").exec(year)![0];
-      expect(sec).toContain(`stroke="${SEASON_COLOURS[q]}"`);
+      expect(sec).toContain(`stroke="${YEAR_GOLD}"`);
     }
+    expect(year).toMatch(new RegExp(`class="bio-clock__plasma-glow"[^>]*stroke="${YEAR_GOLD_GLOW}"`)); // the part ahead glows warmer
+    expect(YEAR_GOLD).toBe("#ffd678"); // rgb 255, 214, 120
+    expect(YEAR_GOLD_GLOW).toBe("#ffbe50"); // rgb 255, 190, 80
+    for (const old of ["#6f8fd8", "#6cbf7a", "#eb8a3d", "#b5503f"]) expect(year).not.toContain(old);
     const day = dayRing(v3());
     const colours = DAY_PARTS.map((p, i) => {
       const sec = new RegExp(`data-day-part="${p}".*?(?=data-day-part="${DAY_PARTS[i + 1]}"|data-now-dot|data-ring=|$)`, "s").exec(day)![0];
@@ -964,10 +968,10 @@ describe("Year and Day v9: plasma rings (#608)", () => {
     expect(new Set(colours).size).toBe(4);
     const [r0, g0] = [parseInt(colours[0].slice(1, 3), 16), parseInt(colours[0].slice(3, 5), 16)];
     const [r3, g3] = [parseInt(colours[3].slice(1, 3), 16), parseInt(colours[3].slice(3, 5), 16)];
-    expect(g3).toBeLessThan(g0); // gold (g 196) towards amber (g 129): the evening is the deepest
+    expect(g3).toBeLessThan(g0); // amber (g 160) towards deeper amber (g 120): the evening is the deepest
     expect(r3).toBeLessThanOrEqual(r0);
-    expect(colours[0]).toBe(mixHex("#f2c46b", "#c4812a", 0.125));
-    expect(colours[3]).toBe(mixHex("#f2c46b", "#c4812a", 0.875));
+    expect(colours[0]).toBe(mixHex("#f5a046", "#d6783c", 0.125));
+    expect(colours[3]).toBe(mixHex("#f5a046", "#d6783c", 0.875));
   });
 
   it("a small bright dot marks now on each ring, at the clock's own angle", () => {

@@ -118,10 +118,12 @@ const PLANET_URL = (planet: string) => `/assets/equilibrium/planets/${planet.toL
 const WEEK_COLOURS = ["#5b4fc4", "#c9483c", "#3f84d0", "#9a62d6", "#e48a3c", "#e8c447", "#4fb06e"] as const;
 const MOON_GLOW = "#fff4dc"; // warm white
 const SILVER = "#d9d1b4"; // the Year ring on the card (rgb 217, 209, 180)
-const GOLD = "#f2c46b"; // the Day ring (rgb 242, 196, 107)
-const AMBER = "#c4812a"; // the end of the day: deeper amber
-/** The four seasons of the personal year (Seeding, Sprouting, Fruiting, Harvest): their own colours (Rings v7 item 9). */
-export const SEASON_COLOURS = ["#6f8fd8", "#6cbf7a", "#eb8a3d", "#b5503f"] as const;
+/** The Day ring: warm amber, from the night end (rgb 245, 160, 70) to the evening end (rgb 214, 120, 60), so it reads apart from the gold Year. */
+const AMBER = "#f5a046";
+const AMBER_DEEP = "#d6783c";
+/** The Year ring is the solar year: gold neon, one colour on all four sections (Sasha, 2026-11-29). Core rgb 255, 214, 120; glow rgb 255, 190, 80. */
+export const YEAR_GOLD = "#ffd678";
+export const YEAR_GOLD_GLOW = "#ffbe50";
 const MOON_DARK = "#343640"; // a new moon: dark
 const MOON_LIT = "#fff1d6"; // a full moon: cream
 /** How lit each phase is, in `MOON_PHASES` order (New Moon … Waning Crescent): the segment colour is a mix by this. */
@@ -559,8 +561,8 @@ export type Disc = { x: number; y: number; r: number };
 export const DAY_PARTS = ["night", "morning", "day", "evening"] as const;
 /** Which part of the day a day fraction (0..1) is in. */
 export const dayPartIndex = (dayFraction: number): number => Math.min(3, Math.max(0, Math.floor(dayFraction * 4)));
-/** A part of the day's colour: gold at the night end of the ring, deeper amber towards the evening (the middle of each quarter). */
-const dayPartColour = (i: number): string => mixHex(GOLD, AMBER, (i + 0.5) / 4);
+/** A part of the day's colour: amber at the night end of the ring, deeper amber towards the evening (the middle of each quarter). */
+const dayPartColour = (i: number): string => mixHex(AMBER, AMBER_DEEP, (i + 0.5) / 4);
 
 /** Where a section is relative to now: lived (all before), now (split by it), ahead (all after). */
 const sectionState = (a0: number, a1: number, now: number): "lived" | "now" | "ahead" => (now >= a1 ? "lived" : now < a0 ? "ahead" : "now");
@@ -570,8 +572,8 @@ const sectionState = (a0: number, a1: number, now: number): "lived" | "now" | "a
  * under a core of the section's colour and a hot centre line; the part LIVED is the same core width, dim, with no glow. No SVG filter.
  */
 const PlasmaSection = ({
-  r, a0, a1, now, colour, className, data,
-}: { r: number; a0: number; a1: number; now: number; colour: string; className: string; data: Record<string, string | number> }) => {
+  r, a0, a1, now, colour, glow = colour, className, data,
+}: { r: number; a0: number; a1: number; now: number; colour: string; glow?: string; className: string; data: Record<string, string | number> }) => {
   const split = Math.min(a1, Math.max(a0, now));
   const lived = arcPath(r, a0, split);
   const ahead = arcPath(r, split, a1);
@@ -586,7 +588,7 @@ const PlasmaSection = ({
       {ahead && (
         <g className="bio-clock__plasma-ahead" fill="none" strokeLinecap="butt">
           {GLOW_WIDTHS.map((k, i) => (
-            <path key={k} className="bio-clock__plasma-glow" d={ahead} stroke={colour} strokeWidth={f(PLASMA.width * k)} strokeOpacity={GLOW_OPACITY[i]} />
+            <path key={k} className="bio-clock__plasma-glow" d={ahead} stroke={glow} strokeWidth={f(PLASMA.width * k)} strokeOpacity={GLOW_OPACITY[i]} />
           ))}
           <path className="bio-clock__plasma-core" d={ahead} stroke={colour} strokeWidth={PLASMA.width} />
           <path className="bio-clock__plasma-hot" d={ahead} stroke="#fff" strokeWidth={f(PLASMA.width * 0.34)} strokeOpacity={0.55} />
@@ -1199,7 +1201,7 @@ export const BiologicClockFace = ({
       : Math.max(1, Math.round(((seasonNow + 1) / 4 - yearP) * 365.25))
     : 0;
   const yearWhen = seasonDays <= 1 ? fmt("village.clock.tomorrow", "tomorrow") : fmt("village.clock.inDays", "in {{days}} days", { days: seasonDays });
-  /** «Today: 60% of the day left», led by a dot in the Day ring's colour (gold), so the line points at its ring. */
+  /** «Today: 60% of the day left», led by a dot in the Day ring's colour (amber), so the line points at its ring. */
   const dayLeftLine = (
     <p className="bio-clock__today">
       <span className="bio-clock__today-dot" aria-hidden="true" />{" "}
@@ -1214,7 +1216,7 @@ export const BiologicClockFace = ({
   if (hasBirthday && corners.year) {
     labelDefs.push({
       ring: "year", corner: corners.year, name: fmt("village.clock.yearRing", "Year").toLowerCase(),
-      word: yearName.toLowerCase(), colour: labelColour(SEASON_COLOURS[seasonNow]), dot: polar(PLASMA.year, yearP),
+      word: yearName.toLowerCase(), colour: labelColour(YEAR_GOLD), dot: polar(PLASMA.year, yearP),
     });
   }
   const dayPart = dayPartIndex(dayP);
@@ -1329,7 +1331,7 @@ export const BiologicClockFace = ({
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
         <ClayGrooves ink={style.groove} uid={uid} />
 
-        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday in their own colours, a gap between sections ── */}
+        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, all in solar gold, a gap between sections ── */}
         {expanded && (
           <g className="bio-clock__ring" data-ring="year">
             {!birthdayLoading && <title>{hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress}</title>}
@@ -1342,12 +1344,13 @@ export const BiologicClockFace = ({
                     a0={q / 4 + SEG_GAP}
                     a1={(q + 1) / 4 - SEG_GAP}
                     now={yearP}
-                    colour={SEASON_COLOURS[q]}
+                    colour={YEAR_GOLD}
+                    glow={YEAR_GOLD_GLOW}
                     className="bio-clock__year"
                     data={{ "data-season": q }}
                   />
                 ))}
-                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={SEASON_COLOURS[seasonNow]} uid={uid} />
+                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={YEAR_GOLD} uid={uid} />
               </>
             ) : (
               // no birthday: the four sections still read, at the ring's own thickness, in neutral silver; no glow, no dot, no season colours
@@ -1366,7 +1369,7 @@ export const BiologicClockFace = ({
           </g>
         )}
 
-        {/* ── Day (view 3, inner plasma ring): night, morning, day, evening, gold → amber; no clock time, no digits ── */}
+        {/* ── Day (view 3, inner plasma ring): night, morning, day, evening, amber, a little deeper towards the evening; no clock time, no digits ── */}
         {expanded && (
           <g className="bio-clock__ring" data-ring="day">
             <title>{fmt("village.clock.dayPart", "Part of the day")}</title>
@@ -1550,7 +1553,7 @@ export const BiologicClockFace = ({
         {expanded && (
           <Block
             ring="day"
-            colour="rgb(242, 196, 107)"
+            colour="rgb(245, 160, 70)"
             label={fmt("village.clock.dayRing", "Day")}
             symbol={null}
             word=""
