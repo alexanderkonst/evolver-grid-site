@@ -1,6 +1,6 @@
 # The Meta-Template: the template of templates
 
-## Core v3 (one screen) · Version: v3.1 · 2026-11-27 (v3.1: Wizard + Template, §9)
+## Core v3 (one screen) · Version: v3.2 · 2026-11-28 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
 **Essence.** A template is how a shift Sasha sees becomes repeatable without him. The Meta-Template is not a document to read; it is **one cycle and one line**.
@@ -8,6 +8,7 @@
 ### The cycle (5 steps, every piece of work)
 1. **Transmission.** Sasha names a vision, a formula or a workflow in chat. That is the input; the agent records it close to his words.
 2. **Router.** Check [template-router.md](./template-router.md): does a template already cover it? If yes, use it. If a near one exists, extend it. A new template only when none fits (check the router and [README.md](./README.md) for duplicates first).
+2a. **Linguistic ETALON** (v3.2, Sasha 2026-11-28 15:38 MST: «это наши шаблоны в лингвистический функционально-эволюционный эталон (Визард визардов + шаблон шаблонов)»). The name of every template, wizard, product and canon term passes [linguistic-etalon.md](./linguistic-etalon.md): its function, traced through its forms, still lives in the chosen word in RU, EN and ES. The system's own word is ETALON, untranslated.
 3. **Apply.** Do the work by the template.
 4. **Roast the result.** After real use: what worked, what broke, what was missing ([roasting.md](./roasting.md)).
 5. **Edit the template, new version.** Every finished piece of work ends with one line «Template change: …» (or «none»). If there is a change, the template gets it and its version goes up.

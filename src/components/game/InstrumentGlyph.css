@@ -7,17 +7,9 @@
   opacity: 0.65;
 }
 
-.instrument-glyph-sweep {
-  transform-origin: center;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .instrument-glyph-haze {
     animation: instrument-glyph-breathe 10s ease-in-out infinite;
-  }
-
-  .instrument-glyph-sweep {
-    animation: instrument-glyph-ring-sweep 60s linear infinite;
   }
 }
 
@@ -26,9 +18,4 @@
     opacity: 0.95;
     transform: scale(1.16);
   }
-}
-
-@keyframes instrument-glyph-ring-sweep {
-  from { transform: rotate(-90deg); }
-  to { transform: rotate(270deg); }
 }

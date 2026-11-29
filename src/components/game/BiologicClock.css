@@ -1,4 +1,22 @@
-/* BiologicClock v6.2 (spec: docs/specs/equilibrium/biologic_clock_rings_spec.md, «Improvements v6» and
+/* BiologicClock v9 (issue #608): Year and Day are thin plasma rings outside the clay rim (stacked strokes in the SVG, no filter), the clay
+   disc stays dial-sized, and the side button is replaced by a crown (Crown v2: a knurled crown outside the rim at 3 o'clock with three gold sockets
+   above it; a tap or swipe on the crown moves the light to the next socket and switches the finish).
+   BiologicClock v8 (issue #574): the craft layer. The dial is a disc of clay (a pre-rendered tile per finish, moonlit by CSS brightness),
+   the rings are carved in it and inlaid with light in the SVG, the word ring and the emblem are pre-rendered images, the centre words are
+   Philosopher. Everything is decoration except the dial and the crown (the controls). No WebGL, no canvas, no runtime SVG filters. */
+@font-face {
+  font-family: "Philosopher"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/Philosopher-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Philosopher"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/Philosopher-Bold.woff2") format("woff2");
+}
+/* BiologicClock v7 (Rings v7, issue #532): segmented rings with butt caps, stroke growing with the radius, Moon segments as bright as
+   the phase is lit, «Light flow» gradient on the full-width (ahead) bands, lived = thin flat line, one dark disc behind the dial.
+   Geometry and colours live in the component; this file only holds the quiet rules (no stroke colours here, so forced-colors can win).
+   The v6.2 notes below still describe the views, the centre and the card.
+   BiologicClock v6.2 (spec: docs/specs/equilibrium/biologic_clock_rings_spec.md, «Improvements v6» and
    «Fixes v6.2»; issues #381, #385, #405, #434). Two rings, Moon outside and Week inside; they keep size and place in
    every view. View 3 adds two thin rings OUTSIDE (Day gold, then Year silver) and the dial grows
    outward. The dial itself is the control (role button); the card (views 2–3) sits beside / below
@@ -11,8 +29,7 @@
 .bio-clock {
   --bc-silver: 217, 209, 180;
   --bc-gold: 242, 196, 107;
-  --bc-lived: 0.35;
-  --bc-ahead: 0.85;
+  --bc-glyph-lived: 0.45; /* a small moon / planet on a lived segment */
   --bc-size: 300px;
   --bc-grow: 1; /* view 3: the viewBox is 228 wide, so the dial is 1.14× and Moon / Week stay the same size */
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -20,14 +37,49 @@
   font-family: var(--vl-serif, "Cormorant Garamond", Georgia, serif);
   color: var(--vl-ink, rgba(235, 238, 242, 0.92));
 }
-.bio-clock[data-view="3"] { --bc-grow: 1.14; }
+.bio-clock[data-view="3"] { --bc-grow: 1.38; } /* viewBox 276 wide: 1.38× keeps Moon and Week the same size as in views 1–2 */
 @media (max-width: 720px) { .bio-clock { --bc-size: min(340px, 100%); } }
 
-/* The watch: the dial, which is itself the control */
-.bio-clock__watch { display: flex; flex: none; flex-direction: column; align-items: center; max-width: 100%; }
+/* The watch: the dial, which is itself the control. The stage is the square of the dial (it grows in view 3 to hold the plasma rings
+   and their labels); the clay disc inside it stays dial-sized. Nothing sticks out of the dial's circle. */
+.bio-clock__watch { display: flex; flex: none; flex-direction: column; align-items: center; max-width: 100%; box-sizing: border-box; }
+.bio-clock__stage {
+  --bc-k: 1; /* 200 / viewBox width: 1 in views 1–2, 0.72 in view 3 (the clay layer, the emblem and the crown keep the dial's size) */
+  position: relative; flex: none; container-type: inline-size;
+  width: calc(var(--bc-size) * var(--bc-grow)); max-width: 100%; aspect-ratio: 1 / 1;
+}
 .bio-clock__dial {
-  display: block; flex: none; overflow: visible;
-  width: calc(var(--bc-size) * var(--bc-grow)); max-width: 100%; height: auto; aspect-ratio: 1 / 1;
+  position: absolute; inset: 0; display: block; overflow: visible; z-index: 3;
+  width: 100%; height: 100%;
+}
+/* Clay: tile clipped to the disc, glints, sheen and the plate under the centre words. Never take taps. In view 3 they are inset to the
+   200-unit dial (the stage is wider: it holds the plasma rings), so the disc is dial-sized in every view. */
+.bio-clock__layer, .bio-clock__glints, .bio-clock__sheen, .bio-clock__plate {
+  position: absolute; inset: calc((1 - var(--bc-k)) * 50%); border-radius: 50%; pointer-events: none;
+}
+.bio-clock__layer { z-index: 0; }
+.bio-clock__disc { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(190, 170, 140, 0.35); }
+.bio-clock__tile {
+  position: absolute; inset: 0;
+  border-radius: 50%; background-size: 100% 100%; background-repeat: no-repeat;
+}
+.bio-clock__word-ring {
+  position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none;
+}
+.bio-clock__layer.is-entering { animation: bc-fade-in 200ms ease both; }
+.bio-clock__layer.is-leaving { z-index: -1; }
+@keyframes bc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.bio-clock__glints { z-index: 1; background-size: 100% 100%; background-repeat: no-repeat; mix-blend-mode: screen; }
+.bio-clock__sheen { z-index: 1; }
+/* A soft dark plate under the centre words on the dark clay: lifts the words to AA without changing the look of the tile */
+.bio-clock__plate {
+  z-index: 2;
+  background: radial-gradient(circle closest-side at 50% 50%, rgba(5, 8, 16, 0.34) 0, rgba(5, 8, 16, 0.34) 34%, rgba(5, 8, 16, 0) 52%);
+}
+/* The emblem: Sasha's muted gold sun, 26/200 of the dial, a small shadow baked into the image */
+.bio-clock__emblem {
+  position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: calc(var(--bc-k) * 13%); height: auto; aspect-ratio: 1 / 1; pointer-events: none; user-select: none; -webkit-user-drag: none;
 }
 /* The ring <title>s are hover tooltips, never drawn. display:none says so to axe's label-in-name check, which
    otherwise counts their text as visible text of the dial on some layouts (#460). The tooltip itself comes from
@@ -52,56 +104,58 @@
 /* The ring is for keyboard focus only: a mouse click must leave no frame behind (it did, after a click) */
 .bio-clock__dial:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .bio-clock__dial:focus-visible { outline: 2px solid rgb(var(--bc-silver)); outline-offset: 4px; border-radius: 50%; }
-.bio-clock__night { fill: #070b16; fill-opacity: 0.55; }
-
-/* Rings: thin tracks, the same grammar for every ring */
-.bio-clock__track-lived, .bio-clock__track-ahead, .bio-clock__seg, .bio-clock__year, .bio-clock__day-lived, .bio-clock__day-ahead {
-  fill: none; stroke-linecap: round;
+/* Crown v2: a knurled crown outside the rim at 3 o'clock, three gold sockets above it. The control is a button the size of the dial whose own
+   box takes no taps (the dial keeps them); only the crown's hit box does (`.bio-clock__crown-hit`, >= 44 x 64 px). The crown, the sockets and
+   the travelling light are drawn in the same dial-sized SVG, which may overflow the dial: the crown sits outside the rim. */
+.bio-clock__crown {
+  position: absolute; z-index: 5; inset: calc((1 - var(--bc-k)) * 50%); display: block; padding: 0; margin: 0; border: 0; border-radius: 50%;
+  background: transparent; pointer-events: none; -webkit-tap-highlight-color: transparent;
 }
+.bio-clock__crown-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bio-clock__crown-hit { pointer-events: all; cursor: pointer; touch-action: none; }
+.bio-clock__crown-focus { opacity: 0; }
+.bio-clock__crown:focus-visible { outline: none; }
+.bio-clock__crown:focus-visible .bio-clock__crown-focus { opacity: 1; }
+/* the press: the crown goes in by 1 unit */
+.bio-clock__crown-body { transition: transform 90ms ease-out; }
+.bio-clock__crown-body.is-pressed { transform: translateX(-1px); }
+/* the light flows along the rim groove (a rotation about the dial's centre) in 350 ms, ease-out; the lit gem breathes (8 s, 0.85 – 1) */
+.bio-clock__crown-light { transition: transform 350ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+.bio-clock__crown-gem { fill: #ffe9b0; stroke: rgba(120, 90, 40, 0.55); stroke-width: 0.5; animation: bc-breathe 8s ease-in-out infinite; }
+@keyframes bc-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) {
+  .bio-clock__crown-light { transition: none; }
+  .bio-clock__crown-gem { animation: none; }
+  .bio-clock__crown-body { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bio-clock__layer.is-entering { animation: none; } }
 
-/* Moon: lived part of the track dim, the part still ahead bright; orbs the same */
-.bio-clock__track-lived { stroke: rgb(var(--bc-silver)); stroke-opacity: var(--bc-lived); }
-.bio-clock__track-ahead { stroke: rgb(var(--bc-silver)); stroke-opacity: var(--bc-ahead); }
-.bio-clock__moon.is-lived, .bio-clock__planet.is-lived { opacity: var(--bc-lived); }
-.bio-clock__moon.is-ahead, .bio-clock__planet.is-ahead { opacity: var(--bc-ahead); }
-.bio-clock__moon.is-now, .bio-clock__planet.is-today { opacity: 1; }
+/* Rings: segments, butt caps. Lived = silver wire, ahead = inlay set in the carved groove (all widths and colours in the component). */
+.bio-clock__arc-lived, .bio-clock__arc-ahead, .bio-clock__year--empty { fill: none; stroke-linecap: butt; }
 
-/* Week: seven chakra segments; lived days dim, days ahead bright, today full and thicker */
-.bio-clock__seg { stroke: var(--bc-seg); }
-.bio-clock__seg.is-lived { stroke-opacity: var(--bc-lived); }
-.bio-clock__seg.is-ahead { stroke-opacity: var(--bc-ahead); }
-.bio-clock__seg.is-today { stroke-opacity: 1; }
+/* Small moons and planets: lived ones at 45%, the rest full, the current one full */
+.bio-clock__moon.is-lived, .bio-clock__planet.is-lived { opacity: var(--bc-glyph-lived); }
+.bio-clock__moon.is-ahead, .bio-clock__planet.is-ahead, .bio-clock__moon.is-now, .bio-clock__planet.is-today { opacity: 1; }
 
-/* Year (view 3, outermost, silver): four seasons from the birthday */
-.bio-clock__year { stroke: rgb(var(--bc-silver)); stroke-width: 2.4; }
-.bio-clock__year.is-lived { stroke-opacity: var(--bc-lived); }
-.bio-clock__year.is-ahead { stroke-opacity: var(--bc-ahead); }
-.bio-clock__year.is-now { stroke-opacity: 1; stroke-width: 3.2; }
-.bio-clock__year--empty { stroke-opacity: 0.4; stroke-dasharray: 1 4; }
-.bio-clock__year-dot { fill: #fff; stroke: rgba(7, 11, 22, 0.8); stroke-width: 0.8; filter: drop-shadow(0 0 3px rgba(var(--bc-silver), 0.9)); }
+/* Year (view 3, outermost plasma ring): an empty year (no birthday) is a dotted track */
+.bio-clock__year--empty { stroke: #c9ced8; stroke-opacity: 0.55; stroke-dasharray: 1 4; fill: none; }
+/* Plasma labels (v9): «year / harvest», «day / evening». Philosopher, the name regular and the word bold, in the corners of the view-3 square.
+   Size and colour are inline (>= 12 px, >= 4.5:1 on the night colour); the dark halo carries the contrast on any page behind the clock. */
+.bio-clock__plasma-label {
+  font-family: "Philosopher", var(--vl-serif, "Cormorant Garamond", Georgia, serif); text-transform: lowercase; user-select: none;
+  paint-order: stroke; stroke: rgba(7, 11, 22, 0.8); stroke-width: 2.4px; stroke-linejoin: round;
+}
+.bio-clock__plasma-label--name { font-weight: 400; }
+.bio-clock__plasma-label--word { font-weight: 700; }
 
-/* Day (view 3, gold, between the Moon and the Year): lived part dim, what is left bright; midnight at the top */
-.bio-clock__day-lived, .bio-clock__day-ahead { stroke: rgb(var(--bc-gold)); stroke-width: 1.6; }
-.bio-clock__day-lived { stroke-opacity: var(--bc-lived); }
-.bio-clock__day-ahead { stroke-opacity: var(--bc-ahead); }
-.bio-clock__day-dot { fill: rgb(var(--bc-gold)); filter: drop-shadow(0 0 3px rgba(var(--bc-gold), 0.95)); }
-
-/* Centre: two addressed words, same size and weight; the colour comes from the ring (inline) */
+/* Centre v8: Philosopher, lowercase, one size; the name regular, the energy bold; the colour comes from the finish (inline) */
 .bio-clock__word {
-  font-family: inherit; font-weight: 700; user-select: none;
-  paint-order: stroke; stroke: rgba(7, 11, 22, 0.6); stroke-width: 2px; stroke-linejoin: round;
+  font-family: "Philosopher", var(--vl-serif, "Cormorant Garamond", Georgia, serif); text-transform: lowercase; user-select: none;
+  paint-order: stroke; stroke: rgba(7, 11, 22, 0.5); stroke-width: 1.6px; stroke-linejoin: round;
 }
-
-/* Centre address: the cycle's own name in small caps over its word («FULL MOON», «TUESDAY»); colour inline */
-.bio-clock__address, .bio-clock__ring-label {
-  font-family: var(--vl-sans, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); font-weight: 700; user-select: none;
-  paint-order: stroke; stroke: rgba(7, 11, 22, 0.75); stroke-width: 2px; stroke-linejoin: round;
-}
-.bio-clock__address { letter-spacing: 0.01em; }
-/* «DAY» and «YEAR» on the two outer rings (view 3): the dark halo cuts the ring line under the letters */
-.bio-clock__ring-label { letter-spacing: 0.14em; stroke-width: 2.6px; }
-.bio-clock__ring-label--day { fill: rgb(var(--bc-gold)); }
-.bio-clock__ring-label--year { fill: rgb(var(--bc-silver)); }
+.bio-clock__word--name { font-weight: 400; }
+.bio-clock__word--energy { font-weight: 700; }
+[data-finish="wheel"] .bio-clock__word, [data-finish="dry"] .bio-clock__word { stroke: rgba(255, 244, 226, 0.35); stroke-width: 1px; }
 
 /* Visually hidden, still read: the separator between two pieces of a flex row (v6.3 item 5) */
 .bio-clock__sr {
@@ -182,8 +236,18 @@
 }
 
 @media (forced-colors: active) {
-  .bio-clock__night { fill: Canvas; }
-  .bio-clock__track-lived, .bio-clock__track-ahead, .bio-clock__year, .bio-clock__day-lived, .bio-clock__day-ahead { stroke: CanvasText; }
-  .bio-clock__word, .bio-clock__address, .bio-clock__ring-label { fill: CanvasText !important; stroke: none; }
+  .bio-clock__layer, .bio-clock__glints, .bio-clock__sheen, .bio-clock__plate, .bio-clock__emblem { display: none; }
+  .bio-clock__stage { background: Canvas; border-radius: 50%; }
+  .bio-clock__arc-lived, .bio-clock__arc-ahead, .bio-clock__year--empty { stroke: CanvasText; }
+  .bio-clock__plasma-glow { display: none; }
+  .bio-clock__plasma-core { stroke: CanvasText; }
+  .bio-clock__crown-head, .bio-clock__crown-stem { fill: ButtonFace; stroke: CanvasText; stroke-width: 0.6; }
+  .bio-clock__crown-knurl-cut, .bio-clock__crown-knurl-lip { stroke: CanvasText; }
+  .bio-clock__crown-shadow, .bio-clock__crown-strip-glow, .bio-clock__crown-halo { display: none; }
+  .bio-clock__crown-strip { fill: Highlight; }
+  .bio-clock__crown-socket { fill: Canvas; stroke: CanvasText; }
+  .bio-clock__crown-gem { fill: Highlight; stroke: CanvasText; }
+  .bio-clock__crown:focus-visible .bio-clock__crown-focus { stroke: Highlight; }
+  .bio-clock__word, .bio-clock__plasma-label { fill: CanvasText !important; stroke: none; }
   .bio-clock__cue { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
 }

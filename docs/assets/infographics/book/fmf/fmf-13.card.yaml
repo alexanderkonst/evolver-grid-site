@@ -2,12 +2,14 @@ id: fmf-13
 chapter: '3.4'
 number: 13
 of: 19
-title: The Waterfall
-caption: The rest trickles down from these understandings.
+title: "The rest trickles down from these understandings"
+caption: "Uniqueness, shadow, myth, faculty, change."
 skin: v4
 max_words: 28
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 33 words, over the 28 this card was drawn with."
 text:
-  eyebrow: Founder-market fit
+  eyebrow: "The waterfall · Founder-market fit"
   steps:
   - Uniqueness
   - Shadow

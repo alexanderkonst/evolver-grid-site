@@ -283,7 +283,7 @@ class BookSync(unittest.TestCase):
 
     def test_parsers_see_every_card_in_both_places(self):
         self.assertEqual(set(self.book), set(self.ts))
-        self.assertEqual(self.book["VI.01"]["title"], "Their Own 0–10 Scale")
+        self.assertEqual(self.book["VI.01"]["title"], "The client rates each of their goals on their own 0–10 scale")
         self.assertEqual(self.ts["VI.02"]["caption"], 'At the end, one question for each goal: "How far did it come true?"')
         self.assertEqual(self.book["VI.02"]["caption"], self.ts["VI.02"]["caption"])
         self.assertEqual(self.book["noosphere-3"]["caption"], "")
@@ -587,6 +587,51 @@ class FooterLogo(unittest.TestCase):
         dy, green = self._logo()
         self.assertNotEqual(dy, 0)
         self.assertGreater(green, 20, "footer logo is grey: the footer star was drawn on a stale iridescent mask")
+
+
+class CentreLines(unittest.TestCase):
+    """Two vertical-centre invariants of the v4 skin (issue #595, Sasha 2026-11-28 14:35 MST), measured on the rendered pixels.
+    Header: the Moon's centre y is the eyebrow's capital-height centre. Footer: the logo, the site, the credit and NN / TT
+    share one centre line. Tolerance 1 px at 1080 wide (anti-aliasing and the ink threshold)."""
+    def _ink(self, lum, box, thr):
+        x0, y0, x1, y1 = box
+        ys = [y0 + i for i, row in enumerate(lum[y0:y1]) if any(v > thr for v in row[x0:x1])]
+        return ys[0], ys[-1] + 1
+
+    def _card(self):
+        from PIL import Image
+        from kit import vocab as K
+        sp = specmod.Spec(GOOD_SPEC, skin="v4", text={"eyebrow": "Hello"}); sp.path = os.path.join(HERE, "x.card.yaml")
+        c = K.card(sp)
+        c.credit = "HI"                       # the footer draws the "After ..." line; capitals only, so the ink is the cap height
+        c.orb(540, 500, 40)
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, "x.png")
+            c.save(png)
+            im = Image.open(png).convert("L")
+        w, h = im.size
+        px = list(im.getdata())
+        return [px[y * w:(y + 1) * w] for y in range(h)]
+
+    def test_moon_and_eyebrow_share_the_header_centre_line(self):
+        lum = self._card()
+        m0, m1 = self._ink(lum, (950, 40, 1030, 118), 170)      # the Moon disc (52 px)
+        e0, e1 = self._ink(lum, (80, 70, 104, 110), 110)         # "01", capital-height digits
+        self.assertAlmostEqual(m1 - m0, 52, delta=3)             # size kept
+        self.assertAlmostEqual((m0 + m1) / 2, (e0 + e1) / 2, delta=1.0)
+
+    def test_footer_items_share_one_centre_line(self):
+        lum = self._card()
+        star = self._ink(lum, (80, 1250, 128, 1310), 100)
+        digits = self._ink(lum, (940, 1262, 962, 1300), 80)      # "01" of "01 / 01"
+        credit = self._ink(lum, (900, 1262, 921, 1300), 100)     # "I" of "HI"
+        site_base = self._ink(lum, (142, 1262, 170, 1300), 120)[1]   # "fin": the baseline is the bottom (no descenders)
+        centre = lambda b: (b[0] + b[1]) / 2
+        for name, box in (("logo", star), ("NN / TT", digits), ("credit", credit)):
+            self.assertAlmostEqual(centre(box), 1281.0, delta=1.0, msg=name)
+        from moon import FOOTER_CY, y_for_cap_center, font, S
+        cap = -font("sansm", 22).getbbox("H", anchor="ls")[1] / S
+        self.assertAlmostEqual(site_base, FOOTER_CY + cap / 2, delta=1.0, msg="site")   # its capital centre is FOOTER_CY
 
 
 class Waivers(unittest.TestCase):

@@ -1,20 +1,22 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; Wizard + etalon text layer: issue #604; photo figure (sand dollar, five petals = five paths): issue #607.
 id: A01
 chapter: "1"
 number: 1
 of: 10
-title: "Activate Your Dormant Potential"
-caption: "Five paths, one cycle. Growth is waking what is already inside you."
+title: "Growth is waking what is already inside you"
+caption: "Five paths, one cycle. Growth in one path fuels all the others."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 26 words, over the skin's 25."
 text:
-  eyebrow: Growth
-  nodes: [Body, Mind, Emotions, Spirit, Uniqueness]
-  center: You
-  arc: one cycle
+  eyebrow: "Activate Your Dormant Potential · five paths"
+  photo: A01-sand-dollar.jpg
+  nodes: [Body, Mind, Emotions, Spirit, Uniqueness]   # the five petal tips of the sand dollar, clockwise from the top; no centre label (as B01 v3.1)
 sources:
   - docs/08-content/activate_your_dormant_potential_transcripts.md (course; F01E02, F01E03, F01E04)
   - src/data/courses/activateYourDormantPotential.ts
   - issue #487 (title and line verbatim)
   - issue #495 (labels: words from the card's own line only)
   - issue #501 (fifth path renamed Uniqueness)
+  - issue #607 (photo figure: photos/A01-sand-dollar.jpg, five petal tips = Body, Mind, Emotions, Spirit, Uniqueness; sand dollar centre about (512,527) of 1024 px, petal tips about 297 px from it at -90, -18, 54, 126, 198 degrees)

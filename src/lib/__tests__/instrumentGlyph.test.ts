@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { VILLAGE_ELEMENTS, VILLAGE_PLACES } from "@/data/villagePlaces";
 import { litQuarters } from "../quarters";
 import type { PlaceStateName } from "../placeState";
-import { GLYPH_PX, INNER_BODY_PX, MOON_RADIUS, RING_RADIUS, innerBodies, liftAbove, moonLitPolygon } from "../instrument/glyph";
+import { GLINT_DOT, GLYPH_PX, INNER_BODY_PX, MOON_RADIUS, OCTAHEDRON, SPHERE_CENTER, SPHERE_RADIUS, innerBodies, liftAbove, moonCenter, moonLitPolygon } from "../instrument/glyph";
 import { FACES, getFace, hasFace, registerFace, type FaceProps } from "../instrument/faces";
 
 // The registry now imports the fire and earth faces (WP4), which read the save through the supabase client.
@@ -11,7 +11,8 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 /** Place states in `VILLAGE_PLACES` order, with the given places open and the rest closed. */
 const states = (open: string[]): PlaceStateName[] => VILLAGE_PLACES.map((p) => (open.includes(p.key) ? "open" : "closed"));
 
-describe("glyph inner bodies", () => {
+// The ritual still draws each body settling into its slot; the closed glyph itself no longer does.
+describe("inner body slots", () => {
   it("DoD 2 · glyph shows lit quarters from litQuarters", () => {
     const lit = litQuarters(VILLAGE_PLACES, states(["oracle", "academy"]));
     expect(lit).toMatchObject({ air: true, fire: true, ether: false, water: false, earth: false });
@@ -39,18 +40,46 @@ describe("glyph inner bodies", () => {
     // No two bodies share a slot, and every body stays inside the ring and the box.
     expect(new Set(bodies.map((b) => `${b.x},${b.y}`)).size).toBe(bodies.length);
     for (const b of bodies) {
-      expect(Math.hypot(b.x, b.y) + INNER_BODY_PX / 2).toBeLessThan(RING_RADIUS);
+      expect(Math.hypot(b.x, b.y) + INNER_BODY_PX / 2).toBeLessThan(SPHERE_RADIUS);
       expect(b.size).toBe(INNER_BODY_PX);
     }
   });
+});
 
-  it("DoD 2 · the ring and moon fit in the canvas box", () => {
-    expect(RING_RADIUS + 1.5).toBeLessThanOrEqual(GLYPH_PX / 2);
-    expect(MOON_RADIUS * 2).toBeLessThan(RING_RADIUS);
+describe("glass sphere", () => {
+  const vertices = [OCTAHEDRON.top, OCTAHEDRON.left, OCTAHEDRON.right, OCTAHEDRON.bottom];
+
+  it("every outer octahedron vertex lies on the sphere", () => {
+    for (const [x, y] of vertices) {
+      expect(Math.abs(Math.hypot(x - SPHERE_CENTER.x, y - SPHERE_CENTER.y) - SPHERE_RADIUS)).toBeLessThan(0.1);
+    }
+  });
+
+  it("the near vertex is inside it, and the sphere fits the canvas box", () => {
+    const [fx, fy] = OCTAHEDRON.front;
+    expect(Math.hypot(fx - SPHERE_CENTER.x, fy - SPHERE_CENTER.y)).toBeLessThan(SPHERE_RADIUS);
+    expect(SPHERE_CENTER.x - SPHERE_RADIUS).toBeGreaterThanOrEqual(0);
+    expect(SPHERE_CENTER.y + SPHERE_RADIUS).toBeLessThanOrEqual(GLYPH_PX);
+  });
+
+  it("the moon sits on the rim at the upper right (45°) and inside the box", () => {
+    const { x, y } = moonCenter();
+    expect(Math.hypot(x - SPHERE_CENTER.x, y - SPHERE_CENTER.y)).toBeCloseTo(SPHERE_RADIUS, 6);
+    expect(x - SPHERE_CENTER.x).toBeCloseTo(SPHERE_CENTER.y - y, 6);
+    expect(x).toBeGreaterThan(SPHERE_CENTER.x);
+    expect(y).toBeLessThan(SPHERE_CENTER.y);
+    expect(x + MOON_RADIUS).toBeLessThanOrEqual(GLYPH_PX);
+    expect(y - MOON_RADIUS).toBeGreaterThanOrEqual(0);
+    expect(MOON_RADIUS * 2).toBeLessThan(SPHERE_RADIUS);
+  });
+
+  it("the glint dot sits at the right vertex", () => {
+    expect(Math.hypot(GLINT_DOT.cx - OCTAHEDRON.right[0], GLINT_DOT.cy - OCTAHEDRON.right[1])).toBeLessThan(1);
+    expect(GLINT_DOT.cx + GLINT_DOT.r).toBeLessThanOrEqual(GLYPH_PX);
   });
 });
 
-describe("moon on the ring", () => {
+describe("moon phase", () => {
   const maxX = (pts: [number, number][]) => Math.max(...pts.map((p) => p[0]));
   const minX = (pts: [number, number][]) => Math.min(...pts.map((p) => p[0]));
 

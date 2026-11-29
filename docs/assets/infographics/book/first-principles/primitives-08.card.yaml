@@ -2,13 +2,15 @@ id: primitives-08
 chapter: "3.1"
 number: 8
 of: 19
-title: Human Signal First
-caption: AI needs a human signal. Without one, it gives low-signal output.
+title: "Without a human signal, AI gives low-signal output"
+caption: "Human writes raw. AI amplifies. Human polishes."
 skin: v4
 max_words: 50
 parity: {module: primitives_v4, fn: p08, index: 8}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 54 words, over the 50 this card was drawn with."
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Human signal first · Business from first principles"
   rows:
     - {title: Human writes raw, sub: "the first signal, in their own words"}
     - {title: AI amplifies, sub: "structure, range, polish"}

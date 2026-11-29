@@ -2,13 +2,13 @@ id: primitives-01
 chapter: "3.1"
 number: 1
 of: 19
-title: Two Humans
-caption: Every business, even deep tech, is a relationship between people.
+title: "Every business, even deep tech, is a relationship between people"
+caption: "One gives. The other receives, and restores the balance."
 skin: v4
 max_words: 60
 parity: {module: primitives_v4, fn: p01, index: 1}
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Two humans · Business from first principles"
   gives: gives
   receives: receives, and restores the balance
   human: human

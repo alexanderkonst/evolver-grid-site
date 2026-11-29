@@ -1,27 +1,38 @@
-"""A08 · Emotions. All text comes from A08.card.yaml (the labels are in spec.text; lint counts them apart)."""
-import math
+"""A08 · Numb the pain and you numb the joy. A photo figure (issue #607): moonlight on a swell, one lit crest and one dark trough.
+All text comes from A08.card.yaml (labels are in spec.text; lint counts them apart)."""
+import os
+import sys
 
-from kit import vocab as K
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import vocab as K  # noqa: E402
+import photo_figure as P  # noqa: E402
+
+CREST = (705, 352)       # the top of the lit crest, in photo px
+TROUGH = (215, 612)      # the dark trough on the left, in photo px
+SLIDER_X = 905           # one slider runs down the right of the swell, from crest height to trough depth, in photo px
 
 
 def build(spec):
     t = spec.text
     c = K.card(spec)
-    cx, cy = 540, c.body_top + 320
-    # one slider moves the whole wave: feeling, pain and joy together
-    x0, w, amp, freq, wy = 140, 800, 80, 2.5, cy - 110
-    c.wave(x0, wy, w, amp, freq, 0, iri=True, wd=2.6)
-    for k in range(3):    # peaks of sin(2*pi*freq*t): t = (0.25 + k) / freq
-        px = x0 + w * (0.25 + k) / freq
-        K.name(c, px, wy - amp - 62, t["peak"], size=41, maxw=140)
-    for k in range(2):    # troughs: t = (0.75 + k) / freq
-        px = x0 + w * (0.75 + k) / freq
-        K.name(c, px, wy + amp + 14, t["trough"], size=41, maxw=140)
-    sy, val = cy + 150, 0.62
-    c.slider(x0, sy, w, val)
-    K.note(c, x0, sy - 46, t["ends"]["left"], "left", size=34)
-    K.note(c, x0 + w, sy - 46, t["ends"]["right"], "right", size=34)
-    K.note(c, x0 + w * val, sy + 28, t["knob"], size=31)
+    cx, cy, width = 540, 800, 720
+    x0, y0, sc = P.place(c, spec, t["photo"], cx, cy, width, fade=(0.80, 1.0), power=4)
+    at = lambda p: (x0 + p[0] * sc, y0 + p[1] * sc)
     with c.labels():
-        c.quote(80, sy + 110, 920, t["note"], 34)
+        # «Joy» above the lit crest, on a short leader
+        x, y = at(CREST)
+        c.ln([(x, y - 10), (x, y - 56)], K.SILVER, 190, 1.6)
+        c.orb(x, y, 8, glow=0)
+        K.tag(c, x, y - 112, t["peak"], align="center", tsize=46, maxw=200)
+        # «Pain» below the trough
+        x, y = at(TROUGH)
+        c.ln([(x, y + 10), (x, y + 56)], K.SILVER, 190, 1.6)
+        c.orb(x, y, 8, glow=0)
+        K.tag(c, x, y + 62, t["trough"], align="center", tsize=46, maxw=200)
+        # one slider through both: a thin line at the right edge, a knob on it, the small tag above it, on the dark sky
+        sx, top = at((SLIDER_X, CREST[1] - 30))
+        bot = at((SLIDER_X, TROUGH[1] + 30))[1]
+        c.ln([(sx, top), (sx, bot)], K.SILVER, 190, 1.6)
+        c.orb(sx, (top + bot) / 2, 11, glow=40, seed=2)
+        K.note(c, sx, top - 42, t["knob"], size=28, maxw=200)
     return c

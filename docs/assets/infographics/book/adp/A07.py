@@ -1,24 +1,36 @@
-"""A07 · Mind. All text comes from A07.card.yaml (the labels are in spec.text; lint counts them apart)."""
-import math
+"""A07 · Disagreement is often about lenses, not facts. A photo figure (issue #607): five dew drops on a thread, one moon in each.
+All text comes from A07.card.yaml (labels are in spec.text; lint counts them apart)."""
+import os
+import sys
 
-from kit import vocab as K
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import vocab as K  # noqa: E402
+import photo_figure as P  # noqa: E402
+
+DROPS = ((150, 500), (295, 513), (462, 513), (640, 518), (847, 522))   # the drops' centres, smallest to largest, in photo px
+TOPS = (452, 452, 449, 444, 430)                                       # the top edge of each drop, in photo px
+BOTTOMS = (546, 566, 580, 596, 616)                                    # the bottom edge of each drop, in photo px
 
 
 def build(spec):
     t = spec.text
     c = K.card(spec)
-    cx, cy = 540, c.body_top + 320
-    # lenses: the same view through wider and wider circles
-    xs = [170, 310, 480, 670, 856]
-    c.ln([(xs[0] - 70, cy), (xs[-1] + 134, cy)], K.QUIET, 110, 1.4)
-    for k, x in enumerate(xs):
-        r = 46 + k * 22
-        c.iri_ring(x, cy, r, 3, 150 + k * 20)
-        c.dot(x, cy, 5, K.INK, 240, glow=60)
-    K.name(c, xs[0], cy + 46 + 22, t["first"], size=36, maxw=220)
-    K.name(c, xs[-1] - 40, cy + 134 + 22, t["last"], size=36, maxw=360)
-    # the arrow: as we grow
-    ay = cy - 134 - 56
-    c.arrow(xs[0] - 20, ay, xs[-1] + 100, ay, K.SILVER, 200, 2.4, head=12)
-    K.note(c, (xs[0] + xs[-1]) / 2, ay - 44, t["arrow"], size=34)
+    cx, cy, width = 540, 800, 790
+    x0, y0, sc = P.place(c, spec, t["photo"], cx, cy, width, fade=(0.80, 1.0), power=4)
+    at = lambda p: (x0 + p[0] * sc, y0 + p[1] * sc)
+    with c.labels():
+        # «Same moon» over all five drops: a thin bar with a tick down to each drop
+        by = at((0, 385))[1]
+        lx, rx = at((DROPS[0][0], 0))[0], at((DROPS[-1][0], 0))[0]
+        c.ln([(lx, by), (rx, by)], K.SILVER, 170, 1.6)
+        for (dx, _), top in zip(DROPS, TOPS):
+            x, ty = at((dx, top))
+            c.ln([(x, by), (x, ty - 22)], K.SILVER, 170, 1.6)
+        mx = at((DROPS[2][0], 0))[0]
+        K.tag(c, mx, by - 62, t["moon"], align="center", tsize=44, maxw=300)
+        # «one lens» under the smallest drop, «upgraded sense-making» under the largest
+        sx, sy = at((DROPS[0][0], BOTTOMS[0]))
+        K.note(c, sx, sy + 20, t["first"], size=30, maxw=200)
+        ex, ey = at((DROPS[-1][0], BOTTOMS[-1]))
+        K.note(c, ex - 40, ey + 20, t["last"], size=30, maxw=320)
     return c

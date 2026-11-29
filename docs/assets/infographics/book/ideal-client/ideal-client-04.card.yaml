@@ -2,8 +2,8 @@ id: ideal-client-04
 chapter: "3.2"
 number: 4
 of: 9
-title: "Take Them to the Next Village"
-caption: "You are the ferryman. The client comes to the pier at their threshold."
+title: "You are the ferryman to the next village"
+caption: "The client comes to the pier at their threshold."
 skin: v4
 max_words: 48
 parity: {module: ideal_client, fn: k4, index: 4}

@@ -5,6 +5,7 @@ from kit import vocab as K
 def build(spec):
     t = spec.text
     c = K.card(spec)
+    c.credit = t["attribution"]   # the footer draws the credit line (M4)
     y = c.body_top + 30
     gx, gy, gw, gh = 150, y + 30, 820, 400
     for v, tick in zip((25, 50, 75, 100), t["ticks"]):

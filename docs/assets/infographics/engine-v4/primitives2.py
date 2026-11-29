@@ -78,7 +78,7 @@ class NCard(Card):
 
     def _header(self, eyebrow, title, essence):
         x = 80
-        self.text(x, 78, f"{self.num:02d}  ·  {eyebrow.upper()}", "sansm", 17, DEEP, 230, spacing=3)
+        self.text(x, y_for_cap_center(HEADER_CY, "sansm", 17), f"{self.num:02d}  ·  {eyebrow.upper()}", "sansm", 17, DEEP, 230, spacing=3)
         self.iri_line(x, 112, x+90, 112, 3, 240)
         f = font("serif", 70)
         lines = self.wrap(title, f, 920)
