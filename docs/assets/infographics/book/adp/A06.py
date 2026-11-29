@@ -1,23 +1,32 @@
-"""A06 · Spirit. All text comes from A06.card.yaml (the labels are in spec.text; lint counts them apart)."""
-import math
+"""A06 · Spirit is the core engine of all your development. A photo figure (issue #607): the trillium's three petals are mind, heart and gut.
+All text comes from A06.card.yaml (labels are in spec.text; lint counts them apart)."""
+import os
+import sys
 
-from kit import vocab as K
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import vocab as K  # noqa: E402
+import photo_figure as P  # noqa: E402
+
+# where each tag points on its petal, and where the tag stands, in photo px (top, lower left, lower right petal)
+PETALS = ((600, 150), (250, 790), (780, 790))
 
 
 def build(spec):
     t = spec.text
     c = K.card(spec)
-    cx, cy = 540, c.body_top + 320
-    # three meta-abilities meet in one engine
-    V = c.tri_split(cx, cy, 220, fill=(0.25, 0.25, 0.25))
-    c.rings(cx, cy, [95, 150], a=(80, 50))
-    for k, (v, label) in enumerate(zip(V, t["nodes"])):
-        c.orb(v[0], v[1], 30, glow=50, seed=k + 1)
-        y = v[1] - 128 if k == 0 else v[1] + 42
-        K.name(c, v[0], y, label, size=43)
-        # second, smaller line: the centre this pillar lives in
-        K.note(c, v[0], y + 50, t["centres"][k], size=32, color=K.BRIGHT)
-    c.orb(cx, cy, 66, glow=90)
+    cx, cy, width = 540, 800, 680
+    x0, y0, sc = P.place(c, spec, t["photo"], cx, cy, width, fade=(0.90, 1.0), power=4)
+    at = lambda p: (x0 + p[0] * sc, y0 + p[1] * sc)
     with c.labels():
-        c.ctext(cx, cy - 22, t["center"], "serif", 38, K.DARK, 255, maxw=120, lh=1.05)
+        for k, (p, name, sub) in enumerate(zip(PETALS, t["centres"], t["nodes"])):
+            x, y = at(p)
+            c.orb(x, y, 9, glow=0)
+            if k == 0:
+                # the top petal: the tag stands on the dark ground to its right, on a short leader
+                c.ln([(x + 16, y), (x + 92, y)], K.SILVER, 190, 1.6)
+                K.tag(c, x + 106, y - 36, name, sub, align="left", tsize=40, ssize=28, maxw=240)
+            else:
+                # the lower petals: a leader down off the petal, the tag below it on the ground
+                c.ln([(x, y + 16), (x, y + 62)], K.SILVER, 190, 1.6)
+                K.tag(c, x, y + 70, name, sub, align="center", tsize=40, ssize=28, maxw=240)
     return c
