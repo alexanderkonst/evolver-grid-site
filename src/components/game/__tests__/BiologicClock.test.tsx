@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
+import { STAGE_SIZE_CSS } from "@/lib/clockStage";
 import {
   BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, SEASON_COLOURS, VIEW_KEY, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
@@ -1410,6 +1411,38 @@ describe("walk-through point fixes (#614)", () => {
     expect([...dial.matchAll(/\.moon-dial\.vl-watch \{[^}]*right: (\d+)px/g)].length).toBeGreaterThanOrEqual(2); // desktop and phone
     // /equilibrium: the square leaves room for the crown (3.8% of the dial) and air
     expect(readFileSync(new URL("../../../pages/ClockStagePage.css", import.meta.url), "utf8")).toMatch(/max-width: calc\(100% \/ 1\.15\)/);
+  });
+
+  it("4b · issue #623: everything the crown draws (its soft shadow included) keeps 8 px from the viewport edge on the village", () => {
+    const dial = readFileSync(new URL("../MoonDial.css", import.meta.url), "utf8");
+    // the outermost drawn edge of the crown in the 200 px village dial (1 unit = 1 px): head, stem and both shadows
+    const rights = [...v1().matchAll(/<rect class="bio-clock__crown-(?:head|stem|shadow)"[^>]*>/g)].map((m) => {
+      const num = (n: string) => Number(new RegExp(`\\s${n}="([\\d.-]+)"`).exec(m[0])![1]);
+      return num("x") + num("width");
+    });
+    const outer = Math.max(...rights) - 200;
+    expect(outer).toBeGreaterThan(CROWN.headX1 - 200); // the shadow does reach past the head
+    const sides = [...dial.matchAll(/\.moon-dial\.vl-watch \{[^}]*right: (\d+)px/g)].map((m) => Number(m[1]));
+    expect(sides.length).toBeGreaterThanOrEqual(2); // desktop and phone
+    for (const right of sides) expect(right - outer).toBeGreaterThanOrEqual(8);
+    // the crown is not shrunk to get there: the village dial stays 200 px
+    expect(dial).toMatch(/\.moon-dial \.moon-dial__clock \{ --bc-size: 200px; \}/);
+  });
+
+  it("4c · issue #623: on /equilibrium the open panel sits in the flow under the dial, and the dial leaves room for it", () => {
+    const stageCss = readFileSync(new URL("../../../pages/ClockStagePage.css", import.meta.url), "utf8");
+    const panel = /\.clock-stage__square \.bio-clock--card \.bio-clock__readout \{[^}]*\}/s.exec(stageCss)?.[0] ?? "";
+    expect(panel).not.toBe("");
+    expect(panel).not.toMatch(/position:\s*absolute/); // no longer laid over the dial's lower half
+    expect(panel).toMatch(/position:\s*relative/);
+    expect(panel).toMatch(/z-index:\s*6/);
+    // views 2 and 3 take a reserve off the height the dial may use
+    expect(stageCss).toMatch(/\.clock-stage:has\([^)]*data-view="2"[^)]*data-view="3"[^)]*\)\s*\{[^}]*--stage-reserve:/s);
+    expect(STAGE_SIZE_CSS).toContain("var(--stage-reserve");
+    // the reserve is at least the panel's own height cap, so the two can never overlap
+    expect(stageCss).toMatch(/--stage-panel-max:/);
+    expect(stageCss).toMatch(/--stage-reserve:\s*calc\(var\(--stage-panel-max\)/);
+    expect(panel).toMatch(/max-height:\s*var\(--stage-panel-max\)/);
   });
 
   it("5 · the lit light is soft: a small halo that stays inside its neighbours' clay, a gem smaller than its socket", () => {
