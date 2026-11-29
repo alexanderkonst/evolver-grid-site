@@ -69,29 +69,37 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     number: "2.1",
     title: "Uniqueness (top talent)",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S01", title: "You're not lost. You're unnamed.", caption: "The problem isn't a lack of genius. Most people have never had it named.", image: "/infographics/book/see-yourself/S01.png", status: "draft v1" },
+    ],
   },
   {
     number: "2.2",
     title: "Mission",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S02", title: "Your genius points toward a mission", caption: "Find one sentence about what is yours to do in the world.", image: "/infographics/book/see-yourself/S02.png", status: "draft v1" },
+    ],
   },
   {
     number: "2.3",
     title: "Resources",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S03", title: "Map everything you can build with", caption: "One inventory of your skills, experience and network: the shelves of your stall.", image: "/infographics/book/see-yourself/S03.png", status: "draft v1" },
+    ],
   },
   {
     number: "2.4",
     title: "Quality of life",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S04", title: "Life doesn't fail all at once. It fails one area at a time, quietly.", caption: "You can't improve what you can't see. Clarity precedes change.", image: "/infographics/book/see-yourself/S04.png", status: "draft v1" },
+    ],
   },
   {
     number: "3",

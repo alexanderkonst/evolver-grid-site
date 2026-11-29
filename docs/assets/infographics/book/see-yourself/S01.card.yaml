@@ -1,0 +1,17 @@
+# Book chapter 2.1 (See yourself · Uniqueness). Words: docs/06-modules/zone-of-genius/landing_page_content.md (L1 hook, Core Belief, Master Result FROM line). Sasha 2026-11-29 «да, делай до конца».
+id: S01
+chapter: "2.1"
+number: 1
+of: 4
+title: "You're not lost. You're unnamed."
+caption: "The problem isn't a lack of genius. Most people have never had it named."
+skin: v4
+caption_size: 30
+text:
+  eyebrow: "Uniqueness · Unique Gift"
+  photo: S01-geode.jpg
+  gift: Your gift, named      # at the crystal cavity
+  blend: Blend in             # at the plain stones around it
+sources:
+  - "docs/06-modules/zone-of-genius/landing_page_content.md: L1 «You're not lost. You're unnamed.»; Core Belief «The problem isn't a lack of genius… most people have never had it named»; FROM «…so I blend in»"
+  - "photos/S01-geode.jpg (Hark, generate_image 2026-11-29)"

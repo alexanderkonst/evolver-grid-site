@@ -46,24 +46,28 @@ chapters:
     sections:
       - number: "2.1"
         title: "Uniqueness (top talent)"
-        claim: "The key is inside."   # ideal-client-08 title (BOOK.md: cards 08-09 "echo chapter 2.1")
+        claim: "You're not lost. You're unnamed."   # S01 title; zone-of-genius landing L1
         claim_status: draft
-        status: to-make
+        cards:
+          - {id: S01, spec: see-yourself/S01.card.yaml, status: draft v1}
       - number: "2.2"
         title: Mission
-        claim: "You are here to do something that is yours."   # draft from the title; no source text yet
+        claim: "Your genius points toward a mission."   # S02 title; zone-of-genius landing §1.4
         claim_status: draft
-        status: to-make
+        cards:
+          - {id: S02, spec: see-yourself/S02.card.yaml, status: draft v1}
       - number: "2.3"
         title: Resources
-        claim: "You already hold what the work needs."   # draft from the title; no source text yet
+        claim: "Map everything you can build with."   # S03 title; journeyModules map-assets headline
         claim_status: draft
-        status: to-make
+        cards:
+          - {id: S03, spec: see-yourself/S03.card.yaml, status: draft v1}
       - number: "2.4"
         title: Quality of life
-        claim: "Your life is measured by how it feels from inside."   # draft from the title; no source text yet
+        claim: "You can't improve what you can't see."   # S04 caption; quality-of-life landing Core Belief
         claim_status: draft
-        status: to-make
+        cards:
+          - {id: S04, spec: see-yourself/S04.card.yaml, status: draft v1}
   - number: "3"
     title: "Branch A, default: Unique Business"
     claim: "Every business, even deep tech, is a relationship between people."   # primitives-01 caption
