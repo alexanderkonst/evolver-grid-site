@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MessageCircle, Send } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useIsFocusMode } from "@/lib/focusMode";
 import {
   Popover,
   PopoverContent,
@@ -46,6 +47,8 @@ const ChatLauncher = () => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  // #605 A3: the Top Talent offering and reveal hide the launcher (focus mode).
+  const focusMode = useIsFocusMode();
 
   useEffect(() => {
     const openChat = () => setOpen(true);
@@ -80,7 +83,7 @@ const ChatLauncher = () => {
     setOpen(false);
   };
 
-  if (isQuizRoute || isPersonalLetterRoute) return null;
+  if (isQuizRoute || isPersonalLetterRoute || focusMode) return null;
 
   // WP-15: on the Journey screens a phone's primary button sits at the bottom of the column,
   // where the 48px pill would cover it. There the pill tucks into the corner (12px, not 16px)

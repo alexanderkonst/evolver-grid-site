@@ -45,6 +45,8 @@ import AppleseedRitualLoading from "./AppleseedRitualLoading";
 import ExcaliburDisplay from "./ExcaliburDisplay";
 import KeepItLit from "@/components/game/KeepItLit";
 import EnterVillageButton from "./EnterVillageButton";
+import FocusBack from "./FocusBack";
+import { useFocusMode } from "@/lib/focusMode";
 import { clearGuestBuffers, freshRetakeState } from "./retake";
 import { formatSupabaseError, isSchemaDriftError } from "./formatSupabaseError";
 import { SaveErrorToastBody } from "@/components/ui/save-error-toast";
@@ -163,6 +165,14 @@ const ZoneOfGeniusEntry = () => {
     // snapshot) overrides in the loadExisting effect still jump straight
     // to the appleseed-result step — unaffected.
     const [step, setStep] = useState<Step>("choice-route");
+    // #605 A3 focus mode: from the copy-prompt screen through the reveal to the outro, the shell nav,
+    // counters, chat launcher and sales blocks step aside. One quiet «← Back» is the way out.
+    const focus =
+        step === "ai-prompt" ||
+        step === "paste-response" ||
+        step === "generating-appleseed" ||
+        step === "appleseed-result";
+    useFocusMode(focus);
     // `aiResponse` is the last SUBMITTED paste (used by the save paths). The
     // paste box itself is uncontrolled and read on submit, so typing or
     // pasting a long response never round-trips through React state.
@@ -919,13 +929,13 @@ const ZoneOfGeniusEntry = () => {
     // Issue #354: a cold /result visit paints nothing (not the Intro) until the saved-state
     // check has decided between the card and the entry.
     if (resultChecking && isResultRoute) {
-        return <GameShellV2 hideNavigation={hideNav} hideLogo><div className="min-h-dvh" /></GameShellV2>;
+        return <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo><div className="min-h-dvh" /></GameShellV2>;
     }
 
     // Step: Generating Appleseed (Ritual Loading)
     if (step === "generating-appleseed") {
         return (
-            <GameShellV2 hideNavigation={hideNav} hideLogo>
+            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
                 <AppleseedRitualLoading
                     minDuration={4000}
                     waitHint={t('zogEntry.revealWaitHint')}
@@ -942,7 +952,7 @@ const ZoneOfGeniusEntry = () => {
     // Step: Appleseed Result
     if (step === "appleseed-result" && appleseed) {
         return (
-            <GameShellV2 hideNavigation={hideNav} hideLogo>
+            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {isGuest && !guestRevealUnlocked ? (
                     // WP-7b: result first. A guest sees the head of the reading
                     // (title + hero card) at once; «Save your character» sits
@@ -1040,7 +1050,7 @@ const ZoneOfGeniusEntry = () => {
     // Step: Generating Excalibur
     if (step === "generating-excalibur") {
         return (
-            <GameShellV2 hideNavigation={hideNav} hideLogo>
+            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {/* Day 48 iter 7 (Sasha): spinner + progress bar migrated
                     from the violet/periwinkle family (#8460ea / #a4a3d0 /
                     #6894d0) to the signature antique gold. Reads as the
@@ -1089,7 +1099,7 @@ const ZoneOfGeniusEntry = () => {
     // Step: Excalibur Result
     if (step === "excalibur-result" && excalibur) {
         return (
-            <GameShellV2 hideNavigation={hideNav} hideLogo>
+            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
                 <ExcaliburDisplay
                     excalibur={excalibur}
                     profileId={profileId ?? undefined}
@@ -1109,7 +1119,7 @@ const ZoneOfGeniusEntry = () => {
     // WP-5 module form, Before: the Intro (result + one button) leads into the route choice.
     if (step === "choice-route" && introPending) {
         return (
-            <GameShellV2 hideNavigation={hideNav} hideLogo>
+            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {loaded ? (
                     <div className="px-4 py-8 sm:py-10">
                         <ModuleIntro module={ZOG_MODULE} onStart={() => setIntroPending(false)} />
@@ -1126,7 +1136,7 @@ const ZoneOfGeniusEntry = () => {
             description={t('zogEntry.seoDescription')}
             path="/zone-of-genius/entry"
         />
-        <GameShellV2 hideNavigation={hideNav} hideLogo>
+        <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
             {/*
               HLS video background only renders when we're NOT inside the
               platform shell (Sasha, Day 47). The GameShellV2 already owns a
@@ -1144,6 +1154,13 @@ const ZoneOfGeniusEntry = () => {
             {/* Issue #354: on a desktop viewport the step uses the width (max-w-4xl from lg up) instead of a
                     narrow column in an empty canvas; phones and tablets keep max-w-2xl. */}
             <div className="relative z-10 px-5 lg:px-10 py-4 sm:py-6 max-w-2xl lg:max-w-4xl mx-auto min-h-dvh flex flex-col justify-center">
+                {/* #605 A3: the one quiet way out of the offering. */}
+                {(step === "ai-prompt" || step === "paste-response") && (
+                    <FocusBack
+                        className="self-start mb-2"
+                        onBack={() => setStep(step === "ai-prompt" ? "choice-route" : "ai-prompt")}
+                    />
+                )}
                 {/* Day 53 second pass (Sasha 2026-04-27): the page-level
                     cream wash that lived here was retired. It was bounded
                     to max-w-2xl so it created a visible cream column with
