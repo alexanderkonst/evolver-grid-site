@@ -2057,6 +2057,13 @@
     "contents": "Course contents",
     "infographic": "Infographic",
     "infographicAlt": "Infographic for {{title}}",
+    "infographicOpen": "Open infographic: {{title}}",
+    "stepNumbered": "{{n}} · {{label}}",
+    "step": {
+      "see": "See",
+      "understand": "Understand",
+      "do": "Do"
+    },
     "practices": "Practices",
     "practicesHint": "Short audio practices you can do at any point in the course.",
     "ctaTitle": "You've completed the course",

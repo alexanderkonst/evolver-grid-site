@@ -9578,6 +9578,13 @@
     "contents": "Contenido del curso",
     "infographic": "Infografía",
     "infographicAlt": "Infografía de {{title}}",
+    "infographicOpen": "Abrir infografía: {{title}}",
+    "stepNumbered": "{{n}} · {{label}}",
+    "step": {
+      "see": "Ver",
+      "understand": "Entender",
+      "do": "Hacer"
+    },
     "practices": "Prácticas",
     "practicesHint": "Prácticas breves en audio que puedes hacer en cualquier momento del curso.",
     "ctaTitle": "Has completado el curso",

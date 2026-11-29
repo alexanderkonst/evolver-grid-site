@@ -2422,6 +2422,13 @@
     "contents": "Содержание курса",
     "infographic": "Инфографика",
     "infographicAlt": "Инфографика: {{title}}",
+    "infographicOpen": "Открыть инфографику: {{title}}",
+    "stepNumbered": "{{n}} · {{label}}",
+    "step": {
+      "see": "Увидеть",
+      "understand": "Понять",
+      "do": "Сделать"
+    },
     "practices": "Практики",
     "practicesHint": "Короткие аудиопрактики. Их можно делать в любой момент курса.",
     "ctaTitle": "Вы прошли курс",
