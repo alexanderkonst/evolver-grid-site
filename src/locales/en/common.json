@@ -10196,5 +10196,25 @@
     "exitFullscreen": "Exit full screen",
     "equilibrium": "Equilibrium →",
     "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
+  },
+  "topTalentReveal": {
+    "prep1": "Take one breath.",
+    "prep2": "You'll see one sentence.",
+    "prep3": "10 pierces your heart: a punch in the gut, or a relaxation in the belly. 1 is a complete miss.",
+    "prep4": "We're not looking for beautiful words. We're looking for the ones that are yours.",
+    "landQuestion": "How does this land?",
+    "landScaleLabel": "Rate from 1 to 10",
+    "bodyQuestion": "Where do you feel it?",
+    "bodyChest": "chest",
+    "bodyBelly": "belly",
+    "bodyThroat": "throat",
+    "bodyNowhere": "nowhere",
+    "normalizing": "What we bring to others is often what's hardest for us. That's how it works.",
+    "missLine": "Thank you for the honesty. You don't have to take these words. You can make your own.",
+    "ownWordsLabel": "Say it in your own words",
+    "ownWordsSave": "Save",
+    "ownWordsSaved": "Saved",
+    "ownWordsError": "Couldn't save. Please try again.",
+    "continue": "Continue"
   }
 }

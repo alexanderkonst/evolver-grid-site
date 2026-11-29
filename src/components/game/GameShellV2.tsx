@@ -384,6 +384,11 @@ interface GameShellV2Props {
     hideNavigation?: boolean;
     /** Force show navigation even during onboarding (for tour spotlight) */
     showNavigation?: boolean;
+    /**
+     * #605 A3 focus mode: no nav, no counters, no logo link. The page itself carries the one
+     * quiet way out. (The global chat launcher reads the same flag from lib/focusMode.)
+     */
+    focusMode?: boolean;
     /** Hide the top-right home/logo tile (for full-bleed pages like /path) */
     hideLogo?: boolean;
     /**
@@ -456,7 +461,7 @@ export const GameShellV2 = (props: GameShellV2Props) => {
  * Panel 2: SectionsPanel (sections list)
  * Panel 3: Content area
  */
-const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, spaceOverride }: GameShellV2Props) => {
+const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, spaceOverride }: GameShellV2Props) => {
     const { t } = useTranslation();
     const { toast } = useToast();
     const location = useLocation();
@@ -1287,7 +1292,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
         earlyOnboardingStages.includes(profile.onboarding_stage) &&
         !isPublicSurface;
     const hideNavigation =
-        !forceShowNavigation && (forceHideNavigation || earlyOnboardingHide);
+        !forceShowNavigation && (forceHideNavigation || focusMode || earlyOnboardingHide);
 
     if (hideNavigation) {
         // Day 52 (Sasha): even in the no-nav path, AI OS pages own a dark
@@ -1318,7 +1323,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(164,163,208,0.08)_0%,transparent_50%)]" />
                     </div>
                 )}
-                <SiteLogo />
+                {!focusMode && <SiteLogo />}
                 <div className="relative z-10">
                     {children ?? <Outlet />}
                 </div>
