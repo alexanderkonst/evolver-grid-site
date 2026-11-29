@@ -2,7 +2,7 @@
 
 Template: [infographic v2.2](../../../templates/infographic.md) (Wizard W1–W6, Style etalon v1.0) · Issue #604 · Request: Sasha, 2026-11-28 15:14 MST («Да, делай. И примени шаблон (визард) инфографики ко всей инфографике. Затем поставь последнюю версию на Книгу на платформе.») · Objects: all 67 cards of [book/book.yaml](../../../assets/infographics/book/book.yaml), chapter 1 first.
 
-**Scope of this pass: the text layer.** Etalon-check lines 1, 2, 4, 5, 7, 8 were run on every card and fixed using only words already on the card, in its BOOK.md entry, its spec comments or its section claim. Lines 3 (figure is one full-colour natural form) and 6 (the reader is in the picture) are the **photo wave**: figures are untouched in this PR. Line 9 (side by side with the etalon sheet) is judged after the photo wave.
+**Scope of this pass: the text layer.** Etalon-check lines 1, 2, 4, 5, 7, 8 were run on every card and fixed using only words already on the card, in its BOOK.md entry, its spec comments or its section claim. Lines 3 (figure is one full-colour natural form) and 6 (the reader is in the picture) are the **photo wave**: figures are untouched in this PR. **Photo wave 2 (issue #607, 2026-11-29): ADP A01, A02, A03, A05, A06, A07, A08 now carry full-colour photo figures (as B01 to B03), so L3 and L6 read ✓ for these seven; every other card is still waiting.** Line 9 (side by side with the etalon sheet) is judged after the photo wave.
 
 How each line was read:
 - **L1** title alone gives the shift (a claim with a verb). Where the title was a topic, the card's own strongest claim became the title and the topic moved to the eyebrow. Titles that already were claims are unchanged.
@@ -16,13 +16,13 @@ How each line was read:
 ## Cards
 | id | title before → after | L1 | L2 | L4 | L5 | L7 | L8 | L3 · L6 · L9 | changed | left |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A01 | «Activate Your Dormant Potential» → «Growth is waking what is already inside you» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption | waivers: words |
-| A02 | «Dormant Potential» → «Growth is not building from scratch» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption | - |
-| A03 | «Growth Acceleration Cycle» → «Each turn makes the next one easier and faster» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption | - |
-| A05 | «Balanced Growth» → «Develop every area together, not one by one» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption, number 5→4/10 | - |
-| A06 | «Spirit» → «Spirit is the core engine of all your development» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption, number 6→5/10 | waivers: margins |
-| A07 | «Mind» → «Disagreement is often about lenses, not facts» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption, number 7→6/10 | - |
-| A08 | «Emotions» → «Numb the pain and you numb the joy» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✗ · 6 · 9 later | title, eyebrow, caption, number 8→7/10 | - |
+| A01 | «Activate Your Dormant Potential» → «Growth is waking what is already inside you» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, figure → photo (#607) | waivers: words |
+| A02 | «Dormant Potential» → «Growth is not building from scratch» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, figure → photo (#607) | - |
+| A03 | «Growth Acceleration Cycle» → «Each turn makes the next one easier and faster» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, figure → photo (#607) | - |
+| A05 | «Balanced Growth» → «Develop every area together, not one by one» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, number 5→4/10, figure → photo (#607) | - |
+| A06 | «Spirit» → «Spirit is the core engine of all your development» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, number 6→5/10, figure → photo (#607) | waivers: margins |
+| A07 | «Mind» → «Disagreement is often about lenses, not facts» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, number 7→6/10, figure → photo (#607) | - |
+| A08 | «Emotions» → «Numb the pain and you numb the joy» | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | 3 ✓ · 6 ✓ · 9 later | title, eyebrow, caption, number 8→7/10, figure → photo (#607) | - |
 | B02 | «Life energy is received, not only generated» | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 ✓ · 6 · 9 later | number 2→8/10 | waivers: words |
 | B03 | «You are a river, not a battery» | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 ✓ · 6 · 9 later | number 3→9/10 | waivers: words |
 | B01 | «Excitement is the compass of your professional path» | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 ✓ · 6 ✓ · 9 ✓ (etalon family) | number 1→10/10 | number 10 / 10: the PNG differs from the frozen etalon in the footer only; waivers: words, margins |
@@ -140,7 +140,7 @@ How each line was read:
 - The `adp-main` placeholder stays last in chapter 1.
 
 ## Left for the photo wave
-- **L3 and L6 on every card except B01 to B03:** figures are drawn geometry (rule 9 asks for a full-colour natural form with the idea's structure countable on it) and most do not seat the reader in the picture. The roast of the A-series ([roast-adp-a-series-v1.md](./roast-adp-a-series-v1.md)) lists the same gaps for A01 to A08.
+- **L3 and L6 on every card except A01 to A03, A05 to A08 (photo wave 2, #607) and B01 to B03:** figures are drawn geometry (rule 9 asks for a full-colour natural form with the idea's structure countable on it) and most do not seat the reader in the picture. The roast of the A-series ([roast-adp-a-series-v1.md](./roast-adp-a-series-v1.md)) lists the same gaps for A01 to A08.
 - **L1 on five cards** (primitives-17, primitives-19, fmf-17, fmf-18, integrated-marketing-01): the card's own words hold no claim to promote. Sasha's decision whether to keep the title, or to give a claim.
 - **L4 sentence sub-labels** and the **L5** cases named in the table.
 - **Word and margin waivers:** each carries a reason line in its spec (`waive:`), as in B01. Titles that became claims add words to the card's prose; the old per-card `max_words` allowance stays.
