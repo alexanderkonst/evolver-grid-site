@@ -2,15 +2,16 @@ id: primitives-18
 chapter: "3.1"
 number: 18
 of: 19
-title: Ready to Receive
-caption: Every tradition that asked this found the same four things.
+title: "Every tradition that asked this found the same four things"
+caption: "Hunger, emptiness, trust, capacity."
 skin: v4
 max_words: 159
 parity: {module: primitives_v4, fn: p18, index: 18}
 waive:   # legacy layout, ported pixel-for-pixel; fix by redesign, not by editing lint
   min-font: "engine layout: source note is 15px"
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 163 words, over the 159 this card was drawn with."
 text:
-  eyebrow: "Business from first principles"
+  eyebrow: "Ready to receive · Business from first principles"
   cells:
     - title: Hunger
       sub: the pull

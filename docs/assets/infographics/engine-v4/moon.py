@@ -15,7 +15,11 @@ BG_BOT = (17, 21, 36)
 
 # The drawn crescent this photo replaced: disc r26 at (990, 74). The full Moon takes the same centre and the same outer size.
 MOON_PHOTO = os.path.join(B, "moon-full.jpg")      # public domain, NASA/GSFC/Arizona State University (LRO), Wikimedia Commons File:Moon_nearside_LRO.jpg
-MOON_CENTER, MOON_R = (990, 74), 26                # x, y, radius at 1x: the drawn disc
+MOON_R = 26                                        # radius at 1x: the drawn disc
+# Vertical centre lines (invariants, issue #595). The Moon is centred on the header line, the footer items on the footer line.
+HEADER_CY = 89.0     # the eyebrow's capital-height centre (eyebrow: 17 px sansm, drawn by y_for_cap_center) and the Moon's centre
+FOOTER_CY = 1281.0   # the star logo's centre; the site, the credit and NN / TT sit with their capital-height centre on it
+MOON_CENTER = (990, HEADER_CY)                     # x, y at 1x; x and the 64 px right margin are as before, y is the header line
 MOON_BBOX = (MOON_CENTER[0]-MOON_R, MOON_CENTER[1]-MOON_R, MOON_CENTER[0]+MOON_R, MOON_CENTER[1]+MOON_R)
 _moon_cache = {}
 def _moon_sprite():
@@ -56,6 +60,13 @@ def font(kind, size):
 
 def rgba(c, a=255): return (c[0], c[1], c[2], int(a))
 
+def y_for_cap_center(cy, kind, size):
+    """The y of a text's "la" anchor (ascender line) that puts the centre of its capitals on cy (1x). Same for "ra" and "ma"."""
+    f = font(kind, size)
+    ascent = f.getmetrics()[0] / S
+    cap = -f.getbbox("H", anchor="ls")[1] / S
+    return cy + cap / 2 - ascent
+
 class Card:
     def __init__(self, num, total, eyebrow, title, essence):
         self.num, self.total = num, total
@@ -84,7 +95,7 @@ class Card:
         halo = halo.filter(ImageFilter.GaussianBlur(120*S))
         self.im = Image.alpha_composite(self.im, halo)
         md = Image.new("RGBA", (w, h), (0,0,0,0)); mdd = ImageDraw.Draw(md)
-        mx, my, mr = 990*S, 74*S, 26*S
+        mx, my, mr = MOON_CENTER[0]*S, MOON_CENTER[1]*S, MOON_R*S
         mdd.ellipse([mx-mr*2.2, my-mr*2.2, mx+mr*2.2, my+mr*2.2], fill=rgba(GLOW, 40))
         md = md.filter(ImageFilter.GaussianBlur(30*S))
         self.im = Image.alpha_composite(self.im, md)

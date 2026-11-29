@@ -17,7 +17,7 @@ test.describe("#524 · courses in panel 2, store in panel 3", () => {
     const adp = page.locator('[data-testid="store-tile"][data-slug="activate-your-dormant-potential"]');
     await expect(adp.getByTestId("chip-level")).toHaveText("Fundamental");
     await expect(adp.getByTestId("chip-category")).toHaveText("General");
-    await expect(adp.getByTestId("tile-version")).toHaveText("v1.0");
+    await expect(adp.getByTestId("tile-version")).toHaveText(/^v\d+\.\d+$/);
     await shot(page, info, "course-store");
   });
 

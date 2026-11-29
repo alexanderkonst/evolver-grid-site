@@ -2,12 +2,12 @@ id: fmf-19
 chapter: '3.4'
 number: 19
 of: 19
-title: Invitation Architecture
-caption: AI needs your whole business in context. You must have that map.
+title: "AI needs your whole business in context"
+caption: "You must have that map."
 skin: v4
 max_words: 34
 text:
-  eyebrow: Founder-market fit
+  eyebrow: "Invitation architecture · Founder-market fit"
   stages:
   - - Invitation
     - + reminder

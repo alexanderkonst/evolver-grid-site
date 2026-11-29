@@ -28,14 +28,14 @@ const BE_DO_BY_QUADRANT: Record<HolonicPhase, BeDo> = {
   enrichment: "do", // Air
 };
 
-/** Display names. «Leading» became «Prep for Harvest» (Sasha, 2026-10-21). */
+/** Display names (keys are the stored phase names). «Leading» became «Prep for Harvest» (Sasha, 2026-10-21), then «Prepping»; the cycle words follow Sasha 2026-11-28 (centre words v8). */
 const PHASE_LABEL: Record<EqPhaseName, string> = {
-  Planning: "Planning",
-  Planting: "Planting",
+  Planning: "Intending",
+  Planting: "Planning",
   Clearing: "Clearing",
-  Gathering: "Gathering",
-  Seeing: "Seeing",
-  Leading: "Prep for Harvest",
+  Gathering: "Resourcing",
+  Seeing: "Clarifying",
+  Leading: "Prepping",
   Harvesting: "Harvesting",
   Celebrating: "Celebrating",
 };

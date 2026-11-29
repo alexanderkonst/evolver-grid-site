@@ -60,12 +60,12 @@ const useClockPush = (onPush?: (px: number) => void) => {
   return ref;
 };
 
-export const MoonDial = ({ className, onPush }: { className?: string; onPush?: (px: number) => void }) => {
+export const MoonDial = ({ className, onPush, size }: { className?: string; onPush?: (px: number) => void; size?: number }) => {
   const { t } = useTranslation();
   const ref = useClockPush(onPush);
   return (
     <aside ref={ref} className={`moon-dial${className ? ` ${className}` : ""}`} aria-label={tr(t, "village.dial.aria", "Moon dial: tonight in Equilibrium")}>
-      <BiologicClock className="moon-dial__clock" placement="card" place="village">
+      <BiologicClock className="moon-dial__clock" placement="card" place="village" size={size}>
         <MoonFocusLine redirect="/village" />
       </BiologicClock>
     </aside>

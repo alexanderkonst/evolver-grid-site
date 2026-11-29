@@ -1,20 +1,23 @@
-# ADP series card (not published: not in book/book.yaml). Spec: issue #487; v2 labels: issue #495.
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; photo figure (trillium): issue #607.
 id: A06
 chapter: "1"
-number: 6
+number: 5
 of: 10
-title: "Spirit"
-caption: "Spirit = awareness + sensitivity + character: mind, heart, gut. The core engine of all your development."
+title: "Spirit is the core engine of all your development"
+caption: "Awareness of the mind, sensitivity of the heart, character of the gut."
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+waive:   # issue #604: reasons, not silent limits
+  margins: "The title's second line starts with a y, whose left overhang puts the glyph box about 2.5 px outside the 80 px margin (lint tolerance 2 px); the ink starts at the margin (same as B01)."
 text:
-  eyebrow: Growth
-  nodes: [Awareness, Sensitivity, Character]
-  centres: [mind, heart, gut]   # one per node, in order (course: awareness = what you notice inside your head; sensitivity = capacity to feel; character = that gut feeling)
-  center: Spirit
+  eyebrow: "Spirit · mind, heart, gut"
+  photo: A06-trillium.jpg
+  centres: [Mind, Heart, Gut]                      # the tag's name, one per petal: top, lower left, lower right (course: awareness = what you notice inside your head; sensitivity = capacity to feel; character = that gut feeling)
+  nodes: [awareness, sensitivity, character]       # the tag's second line, in the same order
 sources:
   - docs/08-content/activate_your_dormant_potential_transcripts.md (S01E01, F01E09)
   - src/data/courses/activateYourDormantPotential.ts
   - issue #487 (title and line verbatim)
   - issue #495 (labels: words from the card's own line only)
   - issue #501 (centres mind / heart / gut)
+  - issue #607 (photo figure: photos/A06-trillium.jpg; top petal Mind · awareness, lower left Heart · sensitivity, lower right Gut · character; no centre label)

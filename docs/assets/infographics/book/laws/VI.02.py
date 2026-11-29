@@ -8,6 +8,7 @@ def build(spec):
     t = spec.text
     # the header's one-line meaning is text.lead (the first half of the Book subtitle); see the spec note
     c = K.KitCard(spec.number, spec.total, spec["title"], t["lead"], eyebrow=t["eyebrow"], skin=spec["skin"])
+    c.credit = t["attribution"]   # the footer draws the credit line (M4)
     y = c.body_top + 20
     xs = [140, 340, 540, 740, 940]
     cy = y + 250

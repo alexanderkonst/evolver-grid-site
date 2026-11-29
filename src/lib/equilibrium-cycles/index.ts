@@ -535,11 +535,11 @@ export interface MoonPhaseInfo {
 // astronomically-sorted (New Moon = index 0) for runtime simplicity. The
 // "phase number" annotation in each entry maps back to Sasha's 1-8.
 /**
- * The one word of a phase: the first word of the energy string («Harvesting · Reap what's ripe. …»
- * → «Harvesting»; «Threshold & Celebration» → «Threshold»). The clock card, the clock centre and the
+ * The energy word of a phase: the term before the first « · » («Harvesting · Reap what's ripe. …»
+ * → «Harvesting»; «Clarity & comms» stays whole). The clock card, the clock centre and the
  * village sky caption all take their word from here: one word per moment, never a second spelling.
  */
-export const phaseWord = (energy: string): string => energy.split(" · ")[0].trim().split(/\s+/)[0];
+export const phaseWord = (energy: string): string => energy.split(" · ")[0].trim();
 
 export const MOON_PHASES: MoonPhaseInfo[] = [
   // Phase 3 in Sasha's map. The mind freaks out about HOW the new
@@ -563,7 +563,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     // Elongation 45°–90°. Mean-cycle days 3.691–7.383.
     start: 3.691,
     end: 7.383,
-    energy: "Gathering · Say yes · Take meetings · Receive resources",
+    energy: "Resourcing · Say yes · Take meetings · Receive resources",
     holonicQuadrant: "digestion",
     guidance:
       "Say yes to whatever arrives — meetings, resources, opportunities. The how is still not yours.",
@@ -575,7 +575,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     // Mean-cycle days 7.383–11.074.
     start: 7.383,
     end: 11.074,
-    energy: "Seeing · The how reveals · Write it down · Capture before it drifts",
+    energy: "Clarifying · The how reveals · Write it down · Capture before it drifts",
     holonicQuadrant: "digestion",
     guidance:
       "The how you couldn't see now becomes obvious. Write it down before the clarity drifts.",
@@ -621,7 +621,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     // Mean-cycle days 22.148–25.840.
     start: 22.148,
     end: 25.840,
-    energy: "Planning · The next intention surfaces · Receive it · Name it",
+    energy: "Intending · The next intention surfaces · Receive it · Name it",
     holonicQuadrant: "will",
     guidance:
       "The next intention surfaces from the just-finished harvest. Notice it. Name it. Don't engineer it.",
@@ -633,7 +633,7 @@ export const MOON_PHASES: MoonPhaseInfo[] = [
     // Mean-cycle days 25.840–29.531.
     start: 25.840,
     end: 29.531,
-    energy: "Planting · The 1–3 strategies reveal · Write them down",
+    energy: "Planning · The 1–3 strategies reveal · Write them down",
     holonicQuadrant: "emanation",
     guidance:
       "The 1–3 strategies that translate the intention into directions reveal themselves. Capture them as they arrive.",
@@ -1127,7 +1127,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Moon",
     symbol: "☽",
     emoji: "🌙",
-    energy: "Intuition & Emotional Depth",
+    energy: "Envisioning",
     intelligence: "Emotional (EQ)",
     description: "See + prep. Survey what's actionable, load the artifacts, choose the week's aims.",
   },
@@ -1137,7 +1137,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Mars",
     symbol: "♂",
     emoji: "🔥",
-    energy: "Action & Courage",
+    energy: "Action",
     intelligence: "Kinesthetic (Body)",
     description: "Massive action. Sends, invites, asks. The week's day to move.",
   },
@@ -1147,7 +1147,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Mercury",
     symbol: "☿",
     emoji: "🗣️",
-    energy: "Clarity & Communication",
+    energy: "Clarity & comms",
     intelligence: "Verbal-Linguistic",
     description: "Exchange + harvest. Calls and conversations open the next layer of clarity; update strategy from live data.",
   },
@@ -1157,7 +1157,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Jupiter",
     symbol: "♃",
     emoji: "🦉",
-    energy: "Expansion & Wisdom",
+    energy: "Expansion",
     intelligence: "Vision-Logic",
     description: "Build + deliver. Teach, produce, run the rooms. Expansion through giving.",
   },
@@ -1167,7 +1167,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Venus",
     symbol: "♀",
     emoji: "🌹",
-    energy: "Beauty & Harmony",
+    energy: "Fun & beauty",
     intelligence: "Aesthetic & Interpersonal",
     description: "Harvest + relations. Review the numbers, re-score, gratitude, pulses. Tend the relationships the week opened.",
   },
@@ -1177,7 +1177,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Saturn",
     symbol: "♄",
     emoji: "⛰️",
-    energy: "Structure & Grounding",
+    energy: "Structure",
     intelligence: "Moral & Logical",
     description: "Structure + integration. Ledger and corpus hygiene, body, boundaries; no outreach. Restoration through order.",
   },
@@ -1187,7 +1187,7 @@ export const PLANETARY_DAYS: PlanetaryDayInfo[] = [
     planet: "Sun",
     symbol: "☉",
     emoji: "☀️",
-    energy: "Threshold & Celebration",
+    energy: "Renewal",
     intelligence: "Spiritual (SQ)",
     description: "Between weeks: vision, ceremony, sharing with community. Write, don't send; seed Monday.",
   },

@@ -26,6 +26,11 @@ def rules(problems):
     return sorted({(m, r) for m, r, _ in problems})
 
 
+def _next_major(v):
+    """The version after v, for tests that bump a module of the real registry (the versions move; the tests must not pin them)."""
+    return f"{int(v.split('.')[0]) + 1}.0"
+
+
 class Registry(unittest.TestCase):
     def setUp(self):
         self.reg = modules.load_registry()
@@ -70,8 +75,8 @@ class Registry(unittest.TestCase):
 
     def test_version_must_match_the_last_log_line(self):
         reg = copy.deepcopy(self.reg)
-        reg["modules"][0]["version"] = "1.1"
-        self.assertIn("M1: version 1.1 but the last log line starts", "\n".join(modules.registry_problems(reg, check_lock=False, check_doc=False)))
+        reg["modules"][0]["version"] = _next_major(reg["modules"][0]["version"])
+        self.assertIn(f"M1: version {reg['modules'][0]['version']} but the last log line starts", "\n".join(modules.registry_problems(reg, check_lock=False, check_doc=False)))
         reg = copy.deepcopy(self.reg)
         reg["modules"][0]["version"] = "one"
         self.assertIn("M1: version 'one'", "\n".join(modules.registry_problems(reg, check_lock=False, check_doc=False)))
@@ -155,13 +160,14 @@ class LockedVersions(unittest.TestCase):
         lock = copy.deepcopy(modules.load_lock())
         lock["M1"]["code"] = "0" * 64
         out = "\n".join(modules.lock_problems(reg, lock))
-        self.assertIn("M1: its code changed but the version is still 1.0: bump the version and add a log line", out)
+        self.assertIn(f"M1: its code changed but the version is still {modules.by_id(reg)['M1']['version']}: bump the version and add a log line", out)
 
     def test_bumped_version_asks_for_the_lock_and_missing_entries_fail(self):
         reg = copy.deepcopy(modules.load_registry())
-        reg["modules"][0]["version"] = "2.0"
+        was = reg["modules"][0]["version"]
+        reg["modules"][0]["version"] = _next_major(was)
         out = "\n".join(modules.lock_problems(reg, modules.load_lock()))
-        self.assertIn("M1: lock says 1.0, registry says 2.0: run python3 kit/modules.py --lock", out)
+        self.assertIn(f"M1: lock says {was}, registry says {reg['modules'][0]['version']}: run python3 kit/modules.py --lock", out)
         lock = copy.deepcopy(modules.load_lock())
         del lock["M3"]
         lock["M9"] = {"version": "1.0", "code": "x"}
@@ -180,13 +186,15 @@ class LockedVersions(unittest.TestCase):
             data = json.load(open(path))
             data["M2"]["code"] = "0" * 64  # the code of M2 "changed" since the lock
             json.dump(data, open(path, "w"))
+            was = reg["modules"][1]["version"]
             stuck = modules.write_lock(reg, path=path)
-            self.assertIn("M2: its code changed but the version is still 1.0", "\n".join(stuck))
+            self.assertIn(f"M2: its code changed but the version is still {was}", "\n".join(stuck))
             self.assertEqual(json.load(open(path))["M2"]["code"], "0" * 64)  # untouched
-            reg["modules"][1]["version"] = "1.1"
-            reg["modules"][1]["log"].append("1.1 (2026-12-01): test")
+            new = _next_major(was)
+            reg["modules"][1]["version"] = new
+            reg["modules"][1]["log"].append(f"{new} (2026-12-01): test")
             self.assertEqual(modules.write_lock(reg, path=path), [])
-            self.assertEqual(json.load(open(path))["M2"]["version"], "1.1")
+            self.assertEqual(json.load(open(path))["M2"]["version"], new)
 
 
 class CardRules(unittest.TestCase):
