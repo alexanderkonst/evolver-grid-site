@@ -253,7 +253,7 @@ Sasha's inputs: background makes the dial physical; light through stone; Excalib
 
 
 ### Year ring colour (Sasha, 2026-11-29 15:56 MST)
-«неон, причем золотой, это же солнечный год». The Year ring is gold neon (the solar year), replacing `SEASON_COLOURS` and the teal/green/amber/rust mockup palette. Open: how Year and Day (gold → amber) stay distinct; to be shown in a sketch before build.
+«неон, причем золотой, это же солнечный год». The Year ring is gold neon (the solar year), replacing `SEASON_COLOURS` and the teal/green/amber/rust mockup palette. Decided and built (Sasha 2026-11-29 16:01 / 16:04 MST, issue #629): Year = light sun gold on all four sections, core rgb 255, 214, 120 (`YEAR_GOLD`), glow rgb 255, 190, 80 (`YEAR_GOLD_GLOW`); lived part keeps the same thickness and dimness. Day = warm amber from rgb 245, 160, 70 (night end) to rgb 214, 120, 60 (evening end), so the two rings read apart. The «Day» line under the rings (its dot and the «Today» text) takes the Day ring's amber, so it still points at its ring. `SEASON_COLOURS` is gone; the four seasons are told apart by their names, not by colour.
 
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.

@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { FONTS_HREF } from "@/lib/gameFonts";
 import { getVillageSky, villageSkyMood, type VillageSky } from "@/lib/villageSky";
+import { moonLevel, type LightOfDay } from "@/lib/villageLight";
+import VillageMapArt, { useLightOfDay } from "@/components/game/VillageMapArt";
 import {
   VILLAGE_MAP,
   VILLAGE_PLACES,
@@ -50,7 +52,7 @@ import { useVillageChanges } from "@/hooks/useVillageChanges";
 import { PlaceState, PlaceStateTag } from "@/components/game/PlaceState";
 import { LunarPaths, LunarWorldSync } from "@/components/skin/LunarWorld";
 import { prefersReducedMotion, unseenKeys, useLeave } from "@/lib/motion";
-import { useSceneSrc } from "@/lib/sceneSrc";
+import { isLightSkin, useDocumentSkin, useSceneSrc } from "@/lib/sceneSrc";
 import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor";
 import IntroSequence from "@/components/game/IntroSequence";
 import YourAiInstrument from "@/components/game/YourAiInstrument";
@@ -275,10 +277,12 @@ const skyVars = (sky: VillageSky): CSSProperties =>
     "--sky-moon-phase": sky.cycle.toFixed(3),
     // Width of the terminator ellipse relative to the disc: 1 at new/full, 0 at the quarters.
     "--sky-moon-squeeze": Math.abs(Math.cos(sky.cycle * 2 * Math.PI)).toFixed(3),
+    // The night sky in 8 levels of the real moon (new = darkest … full = brightest), for the veil over the night render.
+    "--sky-veil-illumination": (moonLevel(sky.illumination) / 7).toFixed(3),
   }) as CSSProperties;
 
-/** Night veil over a scene: darkest at new moon, gone at full moon. */
-const SkyVeil = () => <div className="vl-sky-veil" aria-hidden="true" />;
+/** Night veil over the night render: darkest at new moon, gone at full moon, in 8 levels. By day it fades out (CSS, `data-light`). */
+const SkyVeil = ({ light }: { light: LightOfDay }) => <div className="vl-sky-veil" data-light={light} aria-hidden="true" />;
 
 /** The moon disc with its real phase shape; lit on the right while waxing, the left while waning. */
 const SkyMoon = ({ sky }: { sky: VillageSky }) => (
@@ -440,6 +444,9 @@ const Village = () => {
   const [lastPlace, setLastPlace] = useState<VillagePlace | undefined>(place);
   if (place && place !== lastPlace) setLastPlace(place);
   const mapSrc = useSceneSrc(VILLAGE_MAP.image);
+  // Light of the day (§14.11a): the render for the player's local time. Light skins keep their own day render of the village.
+  const skinName = useDocumentSkin();
+  const light = useLightOfDay(!isLightSkin(skinName));
   const placeSrc = useSceneSrc(lastPlace?.image ?? "");
   const pinRefs = useRef<(HTMLElement | null)[]>([]);
   const enterRef = useRef<HTMLAnchorElement>(null);
@@ -604,15 +611,14 @@ const Village = () => {
             <div className="vl-cover">
              <div className="vl-zoom">
               <div className="vl-drift">
-                <img
-                  className="vl-map-img"
-                  src={mapSrc}
+                <VillageMapArt
+                  light={light}
+                  nightSrc={mapSrc}
                   alt={tr(t, "village.map.alt", VILLAGE_MAP.alt)}
                   width={VILLAGE_MAP.width}
                   height={VILLAGE_MAP.height}
-                  decoding="async"
                 />
-                <SkyVeil />
+                <SkyVeil light={light} />
                 <LunarPaths states={shown} />
                 <ul className="vl-pins">
                   {VILLAGE_PLACES.map((p, i) => {
@@ -893,7 +899,7 @@ const Village = () => {
               {lastLine ? null : <p className="vl-place__line">{placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}
-            <SkyVeil />
+            <SkyVeil light="night" />
             <SkyMoon sky={sky} />
             <PlaceParticles particles={particles.particles} />
             <PresenceLights lights={presence[lastPlace.key]} variant="scene" />
