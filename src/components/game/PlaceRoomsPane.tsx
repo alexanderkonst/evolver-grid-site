@@ -34,6 +34,11 @@ type Props = {
   mobile: boolean;
   /** The one next move (`nextMove`); null until the save has loaded. */
   move?: NextMove | null;
+  /**
+   * The save has loaded (`usePlaceStates().ready`). Until then the rows are neutral, with no lock and no state
+   * word: they are read from an empty save, so «closed» would flash and then lift (#562 item 11).
+   */
+  ready?: boolean;
 };
 
 type Row = { id: string; name: string; line: string; state: PlaceStateName; to: string; no?: number; optional?: boolean };
@@ -65,7 +70,7 @@ const RoomRow = ({ row, t }: { row: Row; t: ReturnType<typeof useTranslation>["t
   );
 };
 
-const PlaceRoomsPane = ({ place, save, signedIn, mobile, move = null }: Props) => {
+const PlaceRoomsPane = ({ place, save, signedIn, mobile, move = null, ready = true }: Props) => {
   const { t } = useTranslation();
   const questOrder = place.key === QUEST_BOARD_KEY;
   const [open, setOpen] = useState(!mobile || questOrder);
@@ -90,6 +95,13 @@ const PlaceRoomsPane = ({ place, save, signedIn, mobile, move = null }: Props) =
   }));
 
   if (rooms.length === 0 && journey.length === 0) return null;
+
+  if (!ready) {
+    for (const row of [...rooms, ...journey, ...world]) {
+      row.state = "open";
+      row.line = "";
+    }
+  }
 
   const title = questOrder ? tr(t, "village.rooms.order", "Quest order") : tr(t, "village.rooms.title", "Rooms");
   const hideLabel = tr(t, "village.rooms.hide", "Hide");

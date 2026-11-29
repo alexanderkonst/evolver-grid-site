@@ -36,6 +36,31 @@
     }
   },
   "village": {
+    "clock": {
+      "tap": "toca",
+      "toText": "Mostrar el texto: significado, anterior y siguiente",
+      "toYear": "Mostrar año y día",
+      "toDial": "Volver solo al dial",
+      "moonWord": {
+        "0": "Despejar",
+        "1": "Reunir",
+        "2": "Ver",
+        "3": "Preparar",
+        "4": "Cosechar",
+        "5": "Celebrar",
+        "6": "Planear",
+        "7": "Plantar"
+      },
+      "dayWord": {
+        "0": "Intuición",
+        "1": "Acción",
+        "2": "Claridad",
+        "3": "Expansión",
+        "4": "Belleza",
+        "5": "Estructura",
+        "6": "Umbral"
+      }
+    },
     "quarter": {
       "ether": { "name": "Barrio del éter" },
       "air": { "name": "Barrio del aire" },
@@ -94,7 +119,7 @@
     },
     "state": {
       "closed": "Aún no abre",
-      "gated": "Se abre cuando tu talento principal está guardado",
+      "gated": "Se abre cuando tu talento principal está guardado en tu cuenta",
       "next": "Siguiente",
       "done": "Hecho",
       "live": "En vivo"
@@ -1802,7 +1827,7 @@
     "map-assets": "Mapea tus activos",
     "build-business": "Construye un negocio sobre tu talento principal",
     "locked": {
-      "discover-mission": "Se abre cuando tu talento principal está guardado. Dentro: lo que te toca hacer en el mundo.",
+      "discover-mission": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: lo que te toca hacer en el mundo.",
       "assess-qol": "Se abre cuando tu misión está guardada. Dentro: tu nivel real, privado para ti.",
       "map-assets": "Se abre cuando tu misión está guardada. Dentro: tu inventario de todo con lo que puedes construir.",
       "build-business": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tu singularidad en una frase y luego tu eslogan."
@@ -2061,6 +2086,10 @@
       "title": "Ocultar barra lateral (⌘B)",
       "aria": "Ocultar barra lateral"
     },
+    "pathAria": "Camino: {{title}}",
+    "publicProfile": {
+      "label": "Perfil público"
+    },
     "lockedFallback": "Bloqueado",
     "progress": {
       "lockedCount": "{{locked}} de {{total}} bloqueados"
@@ -2075,11 +2104,11 @@
       },
       "activation": {
         "label": "Descubre cómo monetizar tu talento principal (power-up, $37)",
-        "lockedHint": "Se abre cuando tu talento principal está guardado. Dentro: cómo convertirlo en ingresos."
+        "lockedHint": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: cómo convertirlo en ingresos."
       },
       "missionDiscovery": {
         "label": "2. Descubre tu misión",
-        "lockedHint": "Se abre cuando tu talento principal está guardado. Dentro: lo que te toca hacer en el mundo."
+        "lockedHint": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: lo que te toca hacer en el mundo."
       },
       "qolAssess": {
         "label": "3. Evalúa tu calidad de vida (opcional)",
@@ -2095,7 +2124,7 @@
       },
       "buildBusinessTerminus": {
         "label": "5. Construye un negocio sobre tu talento principal",
-        "lockedHint": "Se abre cuando tu talento principal está guardado. Dentro: tu singularidad en una frase y luego tu eslogan."
+        "lockedHint": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu singularidad en una frase y luego tu eslogan."
       },
       "buildBusinessSix": {
         "label": "6. Construye un negocio sobre tu talento principal",
@@ -2293,7 +2322,7 @@
         "label": "La oferta única de Karime"
       },
       "opensWhen": {
-        "find-top-talent": "Se abre cuando tu talento principal está guardado.",
+        "find-top-talent": "Se abre cuando tu talento principal está guardado en tu cuenta.",
         "discover-mission": "Se abre cuando tu misión está guardada.",
         "triad": "Se abre cuando tu talento principal, tu misión y tus activos están guardados.",
         "offer-saved": "Se abre cuando tu oferta está guardada.",
@@ -4339,7 +4368,13 @@
     "similarMissionCopy": "Personas alineadas con tu misión actual.",
     "similarMissionEmpty": "Aún no hay matches de misión.",
     "matchingTitle": "Buscando tus coincidencias",
-    "matchingBody": "Estamos comparando tu trabajo con el de los demás para encontrar las mejores conexiones. Tardará unos momentos."
+    "matchingBody": "Estamos comparando tu trabajo con el de los demás para encontrar las mejores conexiones. Tardará unos momentos.",
+    "matchingStill": "Sigo leyendo. Puede tardar hasta 15 segundos.",
+    "emptyNextStep": "Ver tu próximo paso",
+    "directoryEyebrow": "Directorio de la aldea",
+    "directoryTitle": "Fundadores en la aldea",
+    "directorySub": "Miembros reales con talentos principales guardados y perfiles públicos",
+    "directoryEmpty": "Por ahora no hay perfiles públicos de fundadores."
   },
   "zogOverview": {
     "emptyImageAlt": "Talento Principal",
@@ -7977,7 +8012,7 @@
       "buildBusiness": "Construye un negocio sobre tu talento principal",
       "discoverMission": "Descubre tu misión",
       "locked": {
-        "discoverMission": "Se abre cuando tu talento principal está guardado. Dentro: lo que te toca hacer en el mundo.",
+        "discoverMission": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: lo que te toca hacer en el mundo.",
         "assessQol": "Se abre cuando tu misión está guardada. Dentro: tu nivel real, privado para ti.",
         "mapAssets": "Se abre cuando tu misión está guardada. Dentro: tu inventario de todo con lo que puedes construir.",
         "buildBusiness": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tu singularidad en una frase y luego tu eslogan."
@@ -9885,9 +9920,19 @@
       "console": "La Consola: cada app es un botón que hace algo poderoso."
     }
   },
+  "musicPlayer": {
+    "pauseAria": "Pausar la lista",
+    "playAria": "Reproducir la lista",
+    "pause": "Pausa",
+    "play": "Reproducir",
+    "nextAria": "Pista siguiente",
+    "next": "Siguiente",
+    "listen": "Escuchar en SoundCloud"
+  },
   "instrument": {
     "label": "Tu instrumento",
     "open": "Abrir tu instrumento",
+    "notYet": "Tu instrumento aún no está contigo. Llega cuando se guarden tu talento principal, tu misión y tus activos. Tu próximo paso está abajo.",
     "close": "Cerrar tu instrumento",
     "announceOpen": "Tu instrumento está abierto.",
     "announceClose": "Tu instrumento está cerrado.",

@@ -522,7 +522,7 @@ const GlobalChrome = () => {
   return (
     <>
       {!isHeroQuiz && <SiteLogo />}
-      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && <GlobalLanguageSwitcher always={isQuiz} inGame={isInGame} />}
+      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
 
       <TitleManager />
       <ScrollRestoration />

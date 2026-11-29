@@ -211,6 +211,7 @@
 .vl-corner__icon { display: none; }
 
 .vl-list { display: none; }
+.vl-topband { display: none; }
 
 /* ---------- Place ---------- */
 .vl-place { position: fixed; inset: 0; z-index: 3; background: var(--vl-bg); }
@@ -483,11 +484,22 @@
   .vl-corner__full { display: none; }
   .vl-corner__icon { display: inline; }
   .vl-move { position: static; padding: 24px 24px 0; }
-  .vl-move__card { width: 100%; max-width: 520px; box-sizing: border-box; backdrop-filter: none; }
+  .vl-move__card { width: 100%; max-width: 520px; box-sizing: border-box; backdrop-filter: none; padding-right: calc(var(--vl-gutter) - 24px + 12px); }
   .vl-list { display: block; padding: 8px 24px 72px; }
+  /* #562 item 8: text keeps clear of what floats over the page's bottom-right on a scroll: the «Chat with us»
+     pill always (48px + 12px edge + 8px air = 68px), the instrument glyph too once it is carried (104px + 8px
+     edge = 112px). Row lines stop at the gutter; the hairlines run through. */
+  .vl-root { --vl-gutter: 68px; }
+  .vl-root[data-instrument="on"] { --vl-gutter: 112px; }
+  /* The fixed top controls (home arrow, medallion, language chip) sit over a solid band, not over text
+     sliding by. Map view only: a place's scene reaches the top edge on purpose. */
+  .vl-root[data-view="map"] .vl-topband {
+    display: block; position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 68px;
+    background: var(--vl-bg); border-bottom: 1px solid var(--vl-hair);
+  }
   .vl-list ul { list-style: none; margin: 0 auto; padding: 0; max-width: 520px; }
   .vl-list li { margin: 0; border-bottom: 1px solid var(--vl-hair); }
-  .vl-list a { display: block; padding: 18px 0 18px; outline: none; }
+  .vl-list a { display: block; padding: 18px calc(var(--vl-gutter) - 24px) 18px 0; outline: none; }
   .vl-list__name {
     display: block; font-family: var(--vl-mono); font-weight: 300; font-size: var(--vl-text-body);
     letter-spacing: 0.24em; text-transform: uppercase; color: var(--vl-ink);

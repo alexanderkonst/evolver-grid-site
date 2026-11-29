@@ -565,6 +565,10 @@
       "title": "Hide sidebar (⌘B)",
       "aria": "Hide sidebar"
     },
+    "pathAria": "{{title}} path",
+    "publicProfile": {
+      "label": "Public Profile"
+    },
     "lockedFallback": "Locked",
     "progress": {
       "lockedCount": "{{locked}} of {{total}} locked"
@@ -579,11 +583,11 @@
       },
       "activation": {
         "label": "Find out how to monetize your top talent (power-up, $37)",
-        "lockedHint": "Opens when your top talent is saved. Inside: how to turn it into income."
+        "lockedHint": "Opens when your top talent is saved to your account. Inside: how to turn it into income."
       },
       "missionDiscovery": {
         "label": "2. Discover your mission",
-        "lockedHint": "Opens when your top talent is saved. Inside: what is yours to do in the world."
+        "lockedHint": "Opens when your top talent is saved to your account. Inside: what is yours to do in the world."
       },
       "qolAssess": {
         "label": "3. Assess your quality of life (optional)",
@@ -599,7 +603,7 @@
       },
       "buildBusinessTerminus": {
         "label": "5. Build a business off your top talent",
-        "lockedHint": "Opens when your top talent is saved. Inside: your uniqueness in one phrase, then your tagline."
+        "lockedHint": "Opens when your top talent is saved to your account. Inside: your uniqueness in one phrase, then your tagline."
       },
       "buildBusinessSix": {
         "label": "6. Build a business off your top talent",
@@ -797,7 +801,7 @@
         "label": "Karime's Unique Offer"
       },
       "opensWhen": {
-        "find-top-talent": "Opens when your top talent is saved.",
+        "find-top-talent": "Opens when your top talent is saved to your account.",
         "discover-mission": "Opens when your mission is saved.",
         "triad": "Opens when your top talent, mission and assets are saved.",
         "offer-saved": "Opens when your offer is saved.",
@@ -948,7 +952,13 @@
     "similarMissionCopy": "People aligned with your current mission.",
     "similarMissionEmpty": "No mission matches yet.",
     "matchingTitle": "Finding your matches",
-    "matchingBody": "We're reading your work against everyone else's to find the strongest fits. Give it a few moments."
+    "matchingBody": "We're reading your work against everyone else's to find the strongest fits. Give it a few moments.",
+    "matchingStill": "Still reading. This can take up to 15 seconds.",
+    "emptyNextStep": "See your next move",
+    "directoryEyebrow": "Village Directory",
+    "directoryTitle": "Founders in the Village",
+    "directorySub": "Real members with saved top talents and public profiles",
+    "directoryEmpty": "No public founder profiles found at this time."
   },
   "intros": {
     "hero": {
@@ -3502,7 +3512,7 @@
     "map-assets": "Map your assets",
     "build-business": "Build a business off your top talent",
     "locked": {
-      "discover-mission": "Opens when your top talent is saved. Inside: what is yours to do in the world.",
+      "discover-mission": "Opens when your top talent is saved to your account. Inside: what is yours to do in the world.",
       "assess-qol": "Opens when your mission is saved. Inside: your real level, private to you.",
       "map-assets": "Opens when your mission is saved. Inside: your inventory of everything you can build with.",
       "build-business": "Opens when your top talent, mission and assets are saved. Inside: your uniqueness in one phrase, then your tagline."
@@ -3511,6 +3521,31 @@
     "chapterLabel": "The path of uniqueness"
   },
   "village": {
+    "clock": {
+      "tap": "tap",
+      "toText": "Show the text: meaning, previous and next",
+      "toYear": "Show Year and day",
+      "toDial": "Back to the dial only",
+      "moonWord": {
+        "0": "Clearing",
+        "1": "Gathering",
+        "2": "Seeing",
+        "3": "Prepping",
+        "4": "Harvesting",
+        "5": "Celebrating",
+        "6": "Planning",
+        "7": "Planting"
+      },
+      "dayWord": {
+        "0": "Intuition",
+        "1": "Action",
+        "2": "Clarity",
+        "3": "Expansion",
+        "4": "Beauty",
+        "5": "Structure",
+        "6": "Threshold"
+      }
+    },
     "quarter": {
       "ether": { "name": "Ether quarter" },
       "air": { "name": "Air quarter" },
@@ -3572,7 +3607,7 @@
     },
     "state": {
       "closed": "Not open yet",
-      "gated": "Opens when your top talent is saved",
+      "gated": "Opens when your top talent is saved to your account",
       "next": "Next",
       "done": "Done",
       "live": "Live"
@@ -8132,7 +8167,7 @@
       "buildBusiness": "Build a business off your top talent",
       "discoverMission": "Discover your mission",
       "locked": {
-        "discoverMission": "Opens when your top talent is saved. Inside: what is yours to do in the world.",
+        "discoverMission": "Opens when your top talent is saved to your account. Inside: what is yours to do in the world.",
         "assessQol": "Opens when your mission is saved. Inside: your real level, private to you.",
         "mapAssets": "Opens when your mission is saved. Inside: your inventory of everything you can build with.",
         "buildBusiness": "Opens when your top talent, mission and assets are saved. Inside: your uniqueness in one phrase, then your tagline."
@@ -9911,9 +9946,19 @@
       "console": "The Console: every app is a button that does something powerful."
     }
   },
+  "musicPlayer": {
+    "pauseAria": "Pause playlist",
+    "playAria": "Play playlist",
+    "pause": "Pause",
+    "play": "Play",
+    "nextAria": "Next track",
+    "next": "Next",
+    "listen": "Listen on SoundCloud"
+  },
   "instrument": {
     "label": "Your instrument",
     "open": "Open your instrument",
+    "notYet": "Your instrument isn't with you yet. It arrives when your top talent, mission and assets are saved. Your next move is below.",
     "close": "Close your instrument",
     "announceOpen": "Your instrument is open.",
     "announceClose": "Your instrument is closed.",

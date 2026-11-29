@@ -54,6 +54,7 @@ import { useSceneSrc } from "@/lib/sceneSrc";
 import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor";
 import IntroSequence from "@/components/game/IntroSequence";
 import YourAiInstrument from "@/components/game/YourAiInstrument";
+import { requestInstrumentOpen } from "@/lib/instrument/openRequest";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import MoonDial from "@/components/game/MoonDial";
@@ -400,6 +401,10 @@ const Village = () => {
   const shown: PlaceStateName[] = states.map((s) => (!ready ? "open" : s));
   // §25.14 earned light: a quarter's solid is lit once its first place is open. Nothing is lit until the save loads.
   const quarterLit = litQuarters(VILLAGE_PLACES, ready ? shown : []);
+  // Same gate as the shell (#458): the glyph is carried only after the intro and once the player has the instrument.
+  const instrumentCarried =
+    !introOn &&
+    instrumentGate({ ever: readAiOsVisited(), topTalent: !!sheet.topTalent, mission: !!sheet.missionTitle, assets: sheet.assets.count > 0 });
   const changes = useVillageChanges(sheet.userId, VILLAGE_PLACES, save, ready);
   const changesLine = whatChangedLine(changes.fresh, t);
   const isNew = (p: VillagePlace) => changes.fresh.includes(p);
@@ -407,7 +412,7 @@ const Village = () => {
   // says so, in step with the next-move card, instead of «Not open yet».
   const gatedText = (p: VillagePlace) =>
     ready && gatedByUnsavedTalent(p, save)
-      ? tr(t, "village.state.gated", "Opens when your top talent is saved")
+      ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
       : undefined;
   // The first sale (J12, WP-11) lights the player's house on the map; its own state is unchanged.
   const isLit = (p: VillagePlace) => p.key === HOUSE_PLACE && ready && houseLit(save);
@@ -436,7 +441,7 @@ const Village = () => {
   if (place && place !== lastPlace) setLastPlace(place);
   const mapSrc = useSceneSrc(VILLAGE_MAP.image);
   const placeSrc = useSceneSrc(lastPlace?.image ?? "");
-  const pinRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const pinRefs = useRef<(HTMLElement | null)[]>([]);
   const enterRef = useRef<HTMLAnchorElement>(null);
   // Particles left here by earlier players (WP-17). Follows the last scene so they fade with it.
   const particles = useVillageParticles(lastPlace?.key ?? null);
@@ -490,6 +495,20 @@ const Village = () => {
     if (!place) return;
     setActive(VILLAGE_PLACES.findIndex((p) => p.key === place.key));
   }, [place]);
+
+  // The My AI pin opens the carried instrument; if it is not carried for this player yet, say so on the tap.
+  const [airNote, setAirNote] = useState<string | null>(null);
+  const openAirInstrument = useCallback(() => {
+    if (requestInstrumentOpen()) {
+      setAirNote(null);
+      return;
+    }
+    setAirNote(
+      t("instrument.notYet", {
+        defaultValue: "Your instrument is carried once your top talent, mission and assets are saved. Until then, your next move is below.",
+      }),
+    );
+  }, [t]);
 
   const select = useCallback((i: number, focus = false) => {
     setActive(i);
@@ -555,7 +574,10 @@ const Village = () => {
   const lastSoul = placeSoul(lastObjects);
 
   return (
-    <div className={`vl-root${leaving ? " is-leaving" : ""}`} data-view={place ? "place" : "map"} data-progress={ready ? "ready" : "loading"} style={skyVars(sky)}>
+    <div className={`vl-root${leaving ? " is-leaving" : ""}`} data-view={place ? "place" : "map"} data-progress={ready ? "ready" : "loading"} data-instrument={instrumentCarried ? "on" : "off"} style={skyVars(sky)}>
+      {/* #562 item 8: on a phone the top controls are fixed over a scrolling page; this solid band sits
+          under them (and over the text) so nothing slides beneath the header. Hidden from 768px. */}
+      <div className="vl-topband" aria-hidden="true" data-testid="village-topband" />
       <div className="vl-grain" aria-hidden="true" />
       {/* Lunar only: the player's soul colors and the sky, from the same save as placeState (§14.11). */}
       <LunarWorldSync sheet={sheet} save={save} />
@@ -613,11 +635,25 @@ const Village = () => {
                             <span className="vl-dot ps-fade" />
                           </span>
                         ) : p.key === "oracle" ? (
-                          <span className="vl-pin__link">
+                          // Issue #562 item 6: the air quarter's pin is the instrument's door. A tap opens it; where
+                          // it is not carried yet, the hint line below says why (never a dead container).
+                          <button
+                            type="button"
+                            ref={(el) => {
+                              pinRefs.current[i] = el;
+                            }}
+                            className="vl-pin__link vl-pin__link--instrument"
+                            data-testid="pin-instrument"
+                            aria-haspopup="dialog"
+                            aria-label={placeName(p, t)}
+                            onClick={openAirInstrument}
+                            onMouseEnter={() => select(i)}
+                            onFocus={() => select(i)}
+                          >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
                             <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
-                          </span>
+                          </button>
                         ) : shown[i] === "closed" ? (
                           <a
                             ref={(el) => {
@@ -689,9 +725,11 @@ const Village = () => {
               className={`vl-hint${current ? "" : " is-idle"}`}
               aria-live="polite"
             >
-              {current && active !== null
-                ? placeLine(current, shown[active], t, signedIn === true, playerName)
-                : tr(t, "village.choosePlace", "Choose a place")}
+              {airNote && current?.key === "oracle"
+                ? airNote
+                : current && active !== null
+                  ? placeLine(current, shown[active], t, signedIn === true, playerName)
+                  : tr(t, "village.choosePlace", "Choose a place")}
             </p>
           </div>
           {/* Home on every width (GoBY §25.12): «← Title» in the corner from 768px; on a phone the same link
@@ -769,7 +807,7 @@ const Village = () => {
           >
             <Link className="vl-mono vl-back" to="/village">{tr(t, "village.backVillage", "← Village")}</Link>
             {/* §25.3: the scene and the second pane stand together; keyed by place, so every entry opens it afresh. */}
-            <PlaceRoomsPane key={lastPlace.key} place={lastPlace} save={save} signedIn={signedIn === true} mobile={mobile} move={move} />
+            <PlaceRoomsPane key={lastPlace.key} place={lastPlace} save={save} signedIn={signedIn === true} mobile={mobile} move={move} ready={ready} />
             <PlaceState
               state={lastState}
               className="vl-place__state"
@@ -865,10 +903,7 @@ const Village = () => {
       {introOn ? <IntroSequence anchorSelector='[data-intro-anchor="start"]' onDone={endIntro} /> : null}
       {/* The navigation instrument, carried onto the map (the map has no shell). Same gate as in the shell. */}
       <YourAiInstrument
-        enabled={
-          !introOn &&
-          instrumentGate({ ever: readAiOsVisited(), topTalent: !!sheet.topTalent, mission: !!sheet.missionTitle, assets: sheet.assets.count > 0 })
-        }
+        enabled={instrumentCarried}
         ownerId={sheet.userId}
         lit={quarterLit}
         avoid=".vl-move__card"

@@ -1081,7 +1081,7 @@ export const BiologicClockFace = ({
   cycles, nowMs, birthday, birthdayLoading = false, view = 1, onCycleView, placement = "inline", onAskBirthday, size, className, children,
   finish = DEFAULT_FINISH, onCycleFinish,
 }: BiologicClockFaceProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const fmt = makeFmt(t);
   const uid = useId().replace(/:/g, "");
 
@@ -1134,8 +1134,21 @@ export const BiologicClockFace = ({
   const moonPhase = (i: number) => MOON_PHASES[mod(i, 8)];
   const weekDay = (i: number) => PLANETARY_DAYS[mod(i, 7)];
   const season = (i: number) => SOLAR_HOLONIC[SOLAR_HOLONIC_ORDER[mod(i, 4)]];
-  const moonWord = phaseWord(lunar.phase.energy);
-  const dayWord = phaseWord(dayOfWeek.day.energy);
+  // #562 item 10: the engine's words are English; the phase and weekday names and the two centre words
+  // read in the player's language (the moon name is main's `moonPhaseName`; the weekday is the
+  // browser's own; the two words are `village.clock.moonWord.<i>` / `dayWord.<i>`, English where missing).
+  const dayName = (() => {
+    const lang = i18n?.language;
+    if (!lang || lang.startsWith("en")) return dayOfWeek.day.name;
+    try {
+      // 2024-01-01 is a Monday: Monday = 1 … Sunday = 7, the engine's `dayOfWeek`.
+      return new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, dayOfWeek.day.dayOfWeek)));
+    } catch {
+      return dayOfWeek.day.name;
+    }
+  })();
+  const moonWord = String(t(`village.clock.moonWord.${lunar.segmentIndex}`, { defaultValue: phaseWord(lunar.phase.energy) }));
+  const dayWord = String(t(`village.clock.dayWord.${dayOfWeek.segmentIndex}`, { defaultValue: phaseWord(dayOfWeek.day.energy) }));
   const timeLeftDays = Math.max(0, (lunar.phaseEndMs - nowMs) / 86_400_000);
   const moonTime = formatTimeLeft(timeLeftDays);
   const moonName = moonPhaseName(lunar.phase.name, t);
@@ -1163,7 +1176,7 @@ export const BiologicClockFace = ({
   const light = moonlight(moonIllumination(moonP), moonIsUp(moonP, hour), style.dim);
 
   // «Almost Full, Prepping, Saturday, Structure»: commas, so a screen reader pauses between the four words
-  const summary = [moonName, moonWord, dayOfWeek.day.name, dayWord].join(", ");
+  const summary = [moonName, moonWord, dayName, dayWord].join(", ");
   const yearName = hasBirthday ? season(seasonNow).name : "";
   const yearInvite = fmt("village.clock.yearEmpty", "Add your birthday to see your year");
   const yearAddress = fmt("village.clock.yearFrom", "Your year, from your birthday");
@@ -1386,7 +1399,7 @@ export const BiologicClockFace = ({
 
         {/* ── Week: 7 days (Monday at the top), chakra colours, same grammar as the Moon ── */}
         <g className="bio-clock__ring" data-ring="week" mask={discMask}>
-          <title>{`${dayOfWeek.day.name}, ${dayOfWeek.day.planet}`}</title>
+          <title>{`${dayName}, ${dayOfWeek.day.planet}`}</title>
           {PLANETARY_DAYS.map((d, i) => (
             <RingSegment
               key={`seg-${d.name}`}
@@ -1433,7 +1446,7 @@ export const BiologicClockFace = ({
         <g data-ring="centre" className="bio-clock__centre" aria-hidden="true">
           <CentreText y={C + CENTRE_LINES[0] * 200} text={moonName} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[0])} line="moon-name" />
           <CentreText y={C + CENTRE_LINES[1] * 200} text={moonWord} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[1])} line="moon-word" bold />
-          <CentreText y={C + CENTRE_LINES[2] * 200} text={dayOfWeek.day.name} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[2])} line="day-name" />
+          <CentreText y={C + CENTRE_LINES[2] * 200} text={dayName} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[2])} line="day-name" />
           <CentreText y={C + CENTRE_LINES[3] * 200} text={dayWord} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[3])} line="day-word" bold />
         </g>
 
@@ -1488,7 +1501,7 @@ export const BiologicClockFace = ({
         <Block
           ring="week"
           colour={weekText}
-          label={`${fmt("village.clock.week", "Week")} · ${dayOfWeek.day.name}, ${dayOfWeek.day.planet}`}
+          label={`${fmt("village.clock.week", "Week")} · ${dayName}, ${dayOfWeek.day.planet}`}
           symbol={<PlanetSymbol planet={dayOfWeek.day.planet} size={26} />}
           word={dayWord}
           around={aroundText(phaseWord(weekDay(weekNow - 1).energy), phaseWord(weekDay(weekNow + 1).energy), weekWhen)}

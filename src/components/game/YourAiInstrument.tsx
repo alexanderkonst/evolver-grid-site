@@ -23,6 +23,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, ChevronLeft, RotateCcw, Send, X } from "lucide-react";
 import AirOctahedron from "@/components/game/AirOctahedron";
 import InstrumentGlyph from "@/components/game/InstrumentGlyph";
+import { OPEN_INSTRUMENT_EVENT } from "@/lib/instrument/openRequest";
 import InkGuide, { nextInkNonce, type InkRequest } from "@/components/game/InkLine";
 import InstrumentRitual from "@/components/game/InstrumentRitual";
 import { QuarterSign } from "@/components/game/QuarterSign";
@@ -560,6 +561,17 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
   }, [openAt, openInstrument]);
 
   const closeInstrument = useCallback(() => dispatch({ type: "close" }), []);
+
+  // A page asks it to open (the village's My AI pin, #562): answered only while the instrument is carried.
+  useEffect(() => {
+    if (!enabled) return;
+    const onRequest = (e: Event) => {
+      e.preventDefault();
+      if (!raised) openInstrument();
+    };
+    window.addEventListener(OPEN_INSTRUMENT_EVENT, onRequest);
+    return () => window.removeEventListener(OPEN_INSTRUMENT_EVENT, onRequest);
+  }, [enabled, raised, openInstrument]);
   const toggle = useCallback(() => (raised ? closeInstrument() : openInstrument()), [raised, openInstrument, closeInstrument]);
 
   // `I` (or the period), from anywhere in the shell, never while typing.
