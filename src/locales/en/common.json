@@ -2066,10 +2066,50 @@
     "videoSoon": "Video coming soon",
     "videoSoonHint": "It's on its way.",
     "practiceLabel": "Practice",
+    "academy": "Academy",
+    "courses": "Courses",
+    "allCourses": "All courses",
+    "levels": {
+      "fundamental": "Fundamental",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "categories": {
+      "general": "General",
+      "mindConsciousness": "Mind & Consciousness"
+    },
+    "versionLine": "Living mini-training, updated continuously. Current version v{{version}} ({{date}}).",
+    "whatsNew": "What's new",
+    "aboutTraining": "About this mini-training",
+    "modules": {
+      "intro": "Intro",
+      "year": "Year",
+      "moon": "Moon",
+      "week": "Week",
+      "day": "Day",
+      "outro": "Outro"
+    },
     "askAi": {
       "title": "Ask AI",
       "sendSoon": "Sending from here isn't ready yet. Press Copy and paste it into any AI."
     }
+  },
+  "promptCard": {
+    "send": "Send",
+    "sending": "Sending",
+    "edit": "Edit",
+    "doneEditing": "Done editing",
+    "microphone": "Microphone",
+    "stop": "Stop",
+    "micTooltip": "Say it your own way",
+    "micUnavailable": "Voice input is not available in this browser",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedToast": "Copied. Paste it into any AI.",
+    "reset": "Reset to the original",
+    "fillGap": "Fill the gap first.",
+    "answer": "Answer",
+    "promptAria": "Prompt, editable"
   },
   "library": {
     "filterAll": "All",

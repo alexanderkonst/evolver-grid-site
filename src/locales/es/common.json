@@ -9587,10 +9587,50 @@
     "videoSoon": "Video próximamente",
     "videoSoonHint": "Ya viene en camino.",
     "practiceLabel": "Práctica",
+    "academy": "Academia",
+    "courses": "Cursos",
+    "allCourses": "Todos los cursos",
+    "levels": {
+      "fundamental": "Fundamental",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    },
+    "categories": {
+      "general": "General",
+      "mindConsciousness": "Mente y conciencia"
+    },
+    "versionLine": "Miniformación viva, en actualización continua. Versión actual v{{version}} ({{date}}).",
+    "whatsNew": "Novedades",
+    "aboutTraining": "Sobre esta miniformación",
+    "modules": {
+      "intro": "Intro",
+      "year": "Año",
+      "moon": "Luna",
+      "week": "Semana",
+      "day": "Día",
+      "outro": "Cierre"
+    },
     "askAi": {
       "title": "Pregunta a la IA",
-      "sendSoon": "El envío desde aquí aún no está listo. Pulsa Copy y pégalo en cualquier IA."
+      "sendSoon": "El envío desde aquí aún no está listo. Pulsa Copiar y pégalo en cualquier IA."
     }
+  },
+  "promptCard": {
+    "send": "Enviar",
+    "sending": "Enviando",
+    "edit": "Editar",
+    "doneEditing": "Listo",
+    "microphone": "Micrófono",
+    "stop": "Parar",
+    "micTooltip": "Dilo a tu manera",
+    "micUnavailable": "La entrada de voz no está disponible en este navegador",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copiedToast": "Copiado. Pégalo en cualquier IA.",
+    "reset": "Volver al original",
+    "fillGap": "Primero rellena el hueco.",
+    "answer": "Respuesta",
+    "promptAria": "Prompt, editable"
   },
   "chatLauncher": {
     "title": "Escríbenos",

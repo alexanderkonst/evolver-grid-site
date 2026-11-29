@@ -24,6 +24,8 @@ export const NATURE_COURSE_PATH = `/grow/${NATURE_COURSE_SLUG}`;
 export const NATURE_COURSE_TITLE = "Nature";
 /** The door at the end of the last episode: Equilibrium, the watch that reads the four rhythms daily. */
 export const NATURE_OUTRO_PATH = "/build/equilibrium";
+/** /build/equilibrium sits behind sign-in and bounces a guest to the Zone of Genius funnel; /equilibrium is the public clock. */
+export const NATURE_OUTRO_GUEST_PATH = "/equilibrium";
 
 export const NATURE_COURSE_MODULES: CourseModule[] = [
     {
@@ -186,6 +188,7 @@ export const NATURE: CourseConfig = {
     practices: [],
     outro: {
         to: NATURE_OUTRO_PATH,
+        guestTo: NATURE_OUTRO_GUEST_PATH,
         titleKey: "courseNature.outro.title",
         bodyKey: "courseNature.outro.body",
         buttonKey: "courseNature.outro.button",

@@ -73,12 +73,15 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     // Until the session resolves we show the guest list: the one a visitor can have made.
     const [watched, setWatched] = useState<string[]>(() => loadGuestWatched(COURSE_SLUG));
     const signedInRef = useRef(false);
+    // Until the session resolves the visitor is a guest: the safe door (a guest never lands behind sign-in).
+    const [signedIn, setSignedIn] = useState(false);
 
     useEffect(() => {
         let mounted = true;
         const apply = (signedIn: boolean) => {
             if (!mounted) return;
             signedInRef.current = signedIn;
+            setSignedIn(signedIn);
             setWatched(signedIn ? mergeGuestWatched(COURSE_SLUG) : loadGuestWatched(COURSE_SLUG));
         };
         const resolve = () =>
@@ -125,6 +128,9 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     }, [COURSE_SLUG]);
 
     if (!current) return null;
+
+    // A guest goes to the outro's public page when its main one is behind sign-in (e.g. Equilibrium).
+    const outroTo = signedIn ? outro.to : outro.guestTo ?? outro.to;
 
     const isLast = currentIndex === episodes.length - 1;
     // No video yet but text to read: points + practice card take the player's place (CourseEpisode.points).
@@ -173,7 +179,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             className="underline underline-offset-4 hover:opacity-80"
                             style={{ ...BODY_STYLE, textDecorationColor: "rgba(26,30,58,0.3)" }}
                         >
-                            {COURSE_LANDING_COPY.about}
+                            {t("course.aboutTraining", COURSE_LANDING_COPY.about)}
                         </Link>
                     </p>
                 )}
@@ -215,8 +221,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
                             <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
-                                {current.code} ·{" "}
-                                {t("course.episodeOf", { current: currentIndex + 1, total: episodes.length })}
+                                {`${current.code} · ${t("course.episodeOf", { current: currentIndex + 1, total: episodes.length })}`}
                             </div>
                             <h2 className="text-2xl sm:text-3xl font-semibold leading-tight" style={TITLE_STYLE}>
                                 {current.title}
@@ -330,7 +335,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                 {t(outro.bodyKey)}
                             </p>
                             <Link
-                                to={outro.to}
+                                to={outroTo}
                                 className="course-cta inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
                             >
                                 {t(outro.buttonKey)}
@@ -369,13 +374,13 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                     )}
                 </main>
 
-                {/* Sidebar: progress, episode list, subtle CTA */}
+                {/* Sidebar: progress and episode list. The outro door shows once, after the last episode. */}
                 <aside className="lg:sticky lg:top-6 lg:self-start space-y-4">
                     <div className="rounded-2xl p-4 liquid-glass-strong" style={CARD_STYLE}>
                         <div className="flex items-center justify-between mb-2">
                             <span className="text-[10.5px]" style={EYEBROW_STYLE}>
                                 {t("course.contents")}
-                            </span>
+                            </span>{" "}
                             <span className="text-xs tabular-nums" style={BODY_STYLE}>
                                 {t("course.progress", { done: watchedCount, total: episodes.length })}
                             </span>
@@ -384,6 +389,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             className="h-1.5 w-full rounded-full overflow-hidden mb-4"
                             style={{ background: "rgba(212, 175, 55, 0.16)" }}
                             role="progressbar"
+                            aria-label={t("course.progress", { done: watchedCount, total: episodes.length })}
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={progressPct}
@@ -398,7 +404,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             {modules.map((module) => (
                                 <div key={module.id}>
                                     <div className="text-[10.5px] mb-1.5" style={EYEBROW_STYLE}>
-                                        {module.title}
+                                        {t(`course.modules.${module.id}`, { defaultValue: module.title })}
                                     </div>
                                     <ul className="space-y-0.5">
                                         {module.episodes.map((episode) => {
@@ -432,7 +438,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                                         <span className="min-w-0 flex-1">
                                                             <span className="block text-[10px] tracking-wide opacity-60 tabular-nums">
                                                                 {episode.code}
-                                                            </span>
+                                                            </span>{" "}
                                                             <span className={cn("block leading-snug", isCurrent && "font-semibold")}>
                                                                 {episode.title}
                                                             </span>
@@ -446,15 +452,6 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             ))}
                         </nav>
                     </div>
-
-                    <Link
-                        to={outro.to}
-                        className="flex items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm ring-1 ring-[rgba(212,175,55,0.3)] hover:bg-[rgba(212,175,55,0.1)] transition-colors"
-                        style={{ color: "var(--skin-text-primary, #0a1628)" }}
-                    >
-                        <span>{t(outro.buttonKey)}</span>
-                        <ArrowRight className="w-4 h-4 flex-shrink-0" />
-                    </Link>
                 </aside>
             </div>
         </div>
