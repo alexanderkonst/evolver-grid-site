@@ -251,6 +251,10 @@ Sasha's inputs: background makes the dial physical; light through stone; Excalib
 - **Side button**: Apple-Watch-style pill on the dial's right edge at 3 o'clock (18×68 px at 260 px dial, scale with dial), bezel-coloured, with three dots showing the active finish. Tap = next finish 1→2→3→1. Invisible hit area ≥60×112 px (WCAG 2.5.8 and Apple 44 pt satisfied), does not trigger the dial. `aria-label="Clock finish: Moonlit clay. Tap for next"`, keyboard: Enter/Space. Choice saved in localStorage (`bioclock-finish`), same on village and profile. Cross-fade 200 ms (none with prefers-reduced-motion).
 - **Tap on the dial** keeps its role: dial → + words card → + Year and Day → back to dial (two steps to fully open). These are the only two controls.
 
+
+### Year ring colour (Sasha, 2026-11-29 15:56 MST)
+«неон, причем золотой, это же солнечный год». The Year ring is gold neon (the solar year), replacing `SEASON_COLOURS` and the teal/green/amber/rust mockup palette. Open: how Year and Day (gold → amber) stay distinct; to be shown in a sketch before build.
+
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
 
