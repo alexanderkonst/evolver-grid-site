@@ -15,19 +15,28 @@
 .clock-stage__bg { position: absolute; inset: 0; opacity: 0; transition: opacity 400ms ease; pointer-events: none; }
 .clock-stage__bg[data-on="true"] { opacity: 1; }
 
-/* The square the dial lives in. The drift moves it by whole pixels, no animation. */
+/* The column the dial lives in: the dial's square, and under it (views 2–3) the words panel, in the flow, so the panel can never lie over the
+   dial (issue #623). The stage centres the pair. The drift moves it by whole pixels, no animation. */
+.clock-stage {
+  /* the tallest the open panel may be, and the height views 2–3 take off what the dial may use (clockStage.ts: STAGE_SIZE_CSS) */
+  --stage-panel-max: min(420px, 46dvh);
+  --stage-reserve: 0px;
+}
+.clock-stage:has(.bio-clock[data-view="2"], .bio-clock[data-view="3"]) {
+  --stage-reserve: calc(var(--stage-panel-max) + 20px); /* panel + the 8 px gap under the dial + air at the edges */
+}
 .clock-stage__square {
-  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   /* the crown sticks out of the dial by 3.8% on the right: the square leaves room for it and for 8 px of air to the screen edge (issue #614) */
-  width: var(--stage-size); max-width: calc(100% / 1.15); aspect-ratio: 1 / 1;
+  width: var(--stage-size); max-width: calc(100% / 1.15);
   transform: translate(var(--drift-x, 0px), var(--drift-y, 0px));
 }
 .clock-stage__square .bio-clock { width: 100%; justify-content: center; }
-/* Views 2–3: the words card sits over the lower part of the same square, never outside it */
+/* Views 2–3: the words card sits under the dial's square, never over it */
 .clock-stage__square .bio-clock--card { align-items: center; }
 .clock-stage__square .bio-clock--card .bio-clock__readout {
-  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 6;
-  width: min(340px, 96%); max-height: 64%; overflow-y: auto;
+  position: relative; z-index: 6;
+  width: min(340px, 96%); max-height: var(--stage-panel-max); overflow-y: auto;
 }
 
 /* Controls: dark pills that read on all three backgrounds */

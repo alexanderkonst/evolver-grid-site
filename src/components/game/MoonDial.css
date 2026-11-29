@@ -10,7 +10,7 @@
    map and its pins stay reachable everywhere else. Dial 200px on desktop and on a phone (v6: the
    centre words must stay >= 12px; at 148px they were ~9px). */
 .moon-dial.vl-watch {
-  position: absolute; z-index: 4; top: 66px; right: 16px; left: 14px; /* 66px: below the fixed language pill in the corner */
+  position: absolute; z-index: 4; top: 66px; right: 20px; left: 14px; /* 66px: below the fixed language pill in the corner. right 20: the crown's shadow reaches 8.7 px past the dial, so 8+ px of air to the screen edge (#623) */
   display: flex; justify-content: flex-end; pointer-events: none;
 }
 .moon-dial.vl-watch .bio-clock { pointer-events: none; }
@@ -20,7 +20,7 @@
 .moon-dial.vl-watch .bio-clock__readout { transform: translate(var(--bc-panel-dx, 0px), var(--bc-panel-dy, 0px)); }
 @media (min-width: 768px) { .moon-dial.vl-watch .bio-clock__readout { width: min(var(--bc-panel-w, 340px), 100%); } }
 @media (max-width: 720px) {
-  .moon-dial.vl-watch { top: 8px; right: 16px; left: 16px; } /* the crown sticks out 7.6 px: 8 px of air to the screen edge */
+  .moon-dial.vl-watch { top: 8px; right: 20px; left: 16px; } /* the crown (shadow incl.) sticks out 8.7 px: 8+ px of air to the screen edge (#623) */
   .moon-dial .moon-dial__clock { --bc-size: 200px; }
 }
 .moon-dial .bio-clock__focus { text-shadow: none; }

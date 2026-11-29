@@ -57,8 +57,9 @@ export const driftOffset = (random: () => number = Math.random): { x: number; y:
 
 /**
  * The dial: 92% of the shorter screen side, inside the safe-area insets. Pure CSS, so a rotation
- * re-centres it with no script. Passed to `BiologicClock` as its `size`.
+ * re-centres it with no script. Passed to `BiologicClock` as its `size`. `--stage-reserve` (ClockStagePage.css) is 0 in view 1 and the
+ * height of the open words panel in views 2–3: the dial then leaves that room under itself, so the panel never covers it (issue #623).
  */
 export const STAGE_SIZE_CSS =
   "calc(min(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), " +
-  "100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 0.92)";
+  "100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--stage-reserve, 0px)) * 0.92)";
