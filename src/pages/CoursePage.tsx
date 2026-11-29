@@ -137,6 +137,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     // No video yet but text to read: points + practice card take the player's place (CourseEpisode.points).
     const textOnly = isTextOnlyEpisode(current);
     const infographics = episodeInfographics(current);
+    const courseTitle = t(`course.titles.${course.slug}`, { defaultValue: course.title });
     const hasPoints = Boolean(current.points?.length);
     const hasDo = Boolean(current.askPrompt || current.practice);
     const isWatched = watched.includes(current.code);
@@ -162,7 +163,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                     style={TITLE_STYLE}
                 >
                     <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-                        {t(`course.titles.${course.slug}`, { defaultValue: course.title })}
+                        {courseTitle}
                     </span>
                 </h1>
                 <CourseVersionInfo course={course} />
@@ -173,6 +174,18 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                     <p className="text-sm sm:text-base max-w-2xl mt-3" style={BODY_STYLE}>
                         {t(course.leadKey)}
                     </p>
+                )}
+                {/* The whole mini-training on one sheet (CourseConfig.infographic, issue #613); no image, no card. */}
+                {course.infographic && (
+                    <section aria-label={t("course.wholeInfographic")} className="mt-4 max-w-2xl">
+                        <InfographicLightbox
+                            src={course.infographic}
+                            title={courseTitle}
+                            subtitle={t(course.taglineKey)}
+                            heading={t("course.wholeInfographic")}
+                            testId="course-infographic-card"
+                        />
+                    </section>
                 )}
                 {/* Back to the course's landing (/academy/<slug>, docs/templates/course-landing.md links checklist). */}
                 {landingPath && (

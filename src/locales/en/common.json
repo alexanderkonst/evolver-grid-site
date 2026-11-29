@@ -2021,6 +2021,7 @@
   },
   "courseNature": {
     "tagline": "Aligns You With Natural Rhythms",
+    "lead": "For anyone whose energy rises and falls and wants to plan with it, not against it. 12 episodes, about two minutes each. Start with N01.",
     "promise": {
       "N01": "Some days you can't push, and it isn't a flaw.",
       "Y01": "Your real new year is the day you were born.",
@@ -2058,6 +2059,7 @@
     "infographic": "Infographic",
     "infographicAlt": "Infographic for {{title}}",
     "infographicOpen": "Open infographic: {{title}}",
+    "wholeInfographic": "The whole mini-training at a glance",
     "stepNumbered": "{{n}} · {{label}}",
     "step": {
       "see": "See",
@@ -2098,7 +2100,7 @@
     },
     "askAi": {
       "title": "Ask AI",
-      "sendSoon": "Sending from here isn't ready yet. Press Copy and paste it into any AI."
+      "copyHint": "Copy, then paste into any AI."
     }
   },
   "promptCard": {

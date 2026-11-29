@@ -192,3 +192,50 @@ it("a keyboard-only user can open with Enter-activated button and close with a k
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(card);
 });
+
+// Course-level infographic (issue #613): one card in the header, same lightbox, nothing when unset.
+const courseWithInfographic: CourseConfig = { ...course, slug: "activate-your-dormant-potential", infographic: "/img/course.png" };
+const openCourse = (c: CourseConfig) =>
+    render(
+        <MemoryRouter initialEntries={[`/grow/${c.slug}?ep=A1`]}>
+            <CoursePage course={c} />
+        </MemoryRouter>,
+    );
+
+it("shows a course card in the header, above the first episode, with title and tagline", () => {
+    const { container } = openCourse(courseWithInfographic);
+    const card = screen.getByTestId("course-infographic-card");
+    expect(card.tagName).toBe("BUTTON");
+    expect(card.textContent).toBe(`Your Unfolding Potential${en.course.tagline}`);
+    expect(card.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(card.querySelector("svg")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "The whole mini-training at a glance" })).toBeTruthy();
+    // the episode card is separate and still there
+    expect(screen.getAllByTestId("infographic-card")).toHaveLength(1);
+    const html = container.innerHTML;
+    expect(html.indexOf("course-infographic-card")).toBeLessThan(html.indexOf("Full episode"));
+    expect(html.indexOf("course-infographic-card")).toBeGreaterThan(html.indexOf(en.course.tagline));
+    // no image until it is opened
+    expect(container.querySelectorAll("img")).toHaveLength(0);
+});
+
+it("the course card opens the course image full screen and any action closes it", () => {
+    openCourse(courseWithInfographic);
+    const card = screen.getByTestId("course-infographic-card");
+    card.focus();
+    fireEvent.click(card);
+    const overlay = screen.getByRole("dialog");
+    expect(overlay.getAttribute("aria-label")).toBe("The whole mini-training at a glance");
+    expect(within(overlay).getByRole("img").getAttribute("src")).toBe("/img/course.png");
+    act(() => {
+        fireEvent.keyDown(document, { key: "Escape" });
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(card);
+});
+
+it("renders no course card when the course has no infographic", () => {
+    openCourse(course);
+    expect(screen.queryByTestId("course-infographic-card")).toBeNull();
+    expect(screen.queryByRole("region", { name: "The whole mini-training at a glance" })).toBeNull();
+});

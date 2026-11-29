@@ -92,13 +92,15 @@ const EXPECTED: [string, string, string][] = [
 describe("Nature course data", () => {
   const episodes = flattenEpisodes(NATURE_COURSE_MODULES);
 
-  it("is Nature, v1.0, Fundamental / General, with the first-version changelog", () => {
+  it("is Nature, v1.1, Fundamental / General, with the changelog", () => {
     expect(NATURE.slug).toBe("nature");
     expect(NATURE.title).toBe("Nature");
-    expect(NATURE.version).toBe("1.0");
+    expect(NATURE.version).toBe("1.1");
     expect(NATURE.level).toBe("Fundamental");
     expect(NATURE.category).toBe("General");
-    expect(NATURE.changelog).toEqual([{ version: "1.0", date: NATURE.updatedAt, summary: "First public version" }]);
+    expect(NATURE.changelog.map((c) => c.version)).toEqual(["1.0", "1.1"]);
+    expect(NATURE.changelog[0].summary).toBe("First public version");
+    expect(NATURE.updatedAt).toBe(NATURE.changelog[1].date);
     expect(en.courseNature.tagline).toBe("Aligns You With Natural Rhythms");
     expect(NATURE.taglineKey).toBe("courseNature.tagline");
   });
@@ -121,6 +123,11 @@ describe("Nature course data", () => {
     }
   });
 
+  it("has a published whole-course infographic (N00, issue #613)", () => {
+    expect(NATURE.infographic).toBe("/infographics/courses/nature/N00.png");
+    expect(existsSync(resolve(process.cwd(), "public", (NATURE.infographic as string).slice(1))), "N00 png is under public/").toBe(true);
+  });
+
   it("has all 12 final video ids (unique), and one published infographic per episode", () => {
     for (const e of episodes) {
       expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code]);
@@ -137,9 +144,43 @@ describe("Nature course data", () => {
   it("ends at Equilibrium", () => {
     expect(NATURE.outro?.to).toBe("/build/equilibrium");
   });
+
+  it("gives every episode 2-3 short points and one practice (issue #598), in the terms of v0.4", () => {
+    const banned = /out-of-sync|asleep|aware|attuned|visible lights|\bmonth\b/i;
+    for (const e of episodes) {
+      expect(e.points?.length, e.code).toBeGreaterThanOrEqual(2);
+      expect(e.points?.length, e.code).toBeLessThanOrEqual(3);
+      for (const point of e.points ?? []) {
+        expect(point.split(/\s+/).length, `${e.code}: ${point}`).toBeLessThanOrEqual(14);
+        expect(point, e.code).not.toMatch(banned);
+      }
+      expect(e.practice, e.code).toBeTruthy();
+      expect((e.practice ?? "").split(/\s+/).length, e.code).toBeLessThanOrEqual(25);
+      expect(e.practice, e.code).not.toMatch(banned);
+      expect(["1 min", "2 min", "5 min"], e.code).toContain(e.practiceDuration);
+    }
+  });
+
+  it("mirrors each episode's points and practice into section 6 of the content doc", () => {
+    const doc = readFileSync(resolve(process.cwd(), "docs/08-content/nature_mini_training.md"), "utf8");
+    for (const e of episodes) {
+      expect(doc, e.code).toContain(`**Points:** ${(e.points ?? []).join(" · ")}\n`);
+      expect(doc, e.code).toContain(`**Practice:** ${e.practice} (${e.practiceDuration})\n`);
+    }
+    expect(doc).toContain("- 1.1 (2026-11-28)");
+  });
+
+  it("has the orientation lead line in en, es and ru", () => {
+    expect(NATURE.leadKey).toBe("courseNature.lead");
+    expect(en.courseNature.lead).toContain("Start with N01.");
+    expect(es.courseNature.lead).toContain("Empieza por N01.");
+    expect(ru.courseNature.lead).toContain("Начни с N01.");
+  });
 });
 
 describe("Nature course page", () => {
+  const episodes = flattenEpisodes(NATURE_COURSE_MODULES);
+
   it("lives at the public GROW route inside the shell", () => {
     expect(NATURE_COURSE_PATH).toBe("/grow/nature");
     expect(pathUsesLayoutShell(NATURE_COURSE_PATH)).toBe(true);
@@ -163,7 +204,8 @@ describe("Nature course page", () => {
     const [first, ...rest] = NATURE_COURSE_MODULES;
     const blank = {
       ...NATURE,
-      modules: [{ ...first, episodes: [{ ...first.episodes[0], youtubeId: "" }] }, ...rest],
+      // An episode with no video AND points is a text-only episode (no placeholder), so blank the points too.
+      modules: [{ ...first, episodes: [{ ...first.episodes[0], youtubeId: "", points: undefined }] }, ...rest],
     };
     const html = render(<CoursePage course={blank} />, `${NATURE_COURSE_PATH}?ep=N01`);
     expect(html).toContain('data-testid="video-coming-soon"');
@@ -171,6 +213,29 @@ describe("Nature course page", () => {
     expect(html).not.toContain("<iframe");
     expect(html).not.toContain("youtube-nocookie.com/embed");
     expect(html.indexOf("video-coming-soon")).toBeLessThan(html.indexOf("ask-ai-N01"));
+  });
+
+  it("shows the lead line under the tagline, and each episode's points and practice", () => {
+    const first = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=N01`);
+    expect(first).toContain(escapeHtml(en.courseNature.lead));
+    for (const e of episodes) {
+      const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=${e.code}`);
+      for (const point of e.points ?? []) expect(html, e.code).toContain(escapeHtml(point));
+      expect(html, e.code).toContain(escapeHtml(e.practice as string));
+      expect(html, e.code).toContain('data-testid="episode-practice"');
+      // Understand: video, then points; Do: Ask AI, then the practice.
+      expect(html.indexOf("youtube-nocookie.com"), e.code).toBeLessThan(html.indexOf(escapeHtml((e.points ?? [])[0])));
+      expect(html.indexOf(`ask-ai-${e.code}`), e.code).toBeLessThan(html.indexOf('data-testid="episode-practice"'));
+    }
+  });
+
+  it("has no Send button on the Ask AI card; Copy is the primary button with its hint", () => {
+    const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=N01`);
+    const card = html.slice(html.indexOf('data-testid="ask-ai-N01"'));
+    expect(card).not.toMatch(/>\s*(<svg[^>]*>.*?<\/svg>)?\s*Send</);
+    expect(html).not.toContain("isn&#x27;t ready yet");
+    expect(html).toContain("Copy, then paste into any AI.");
+    expect(card).toMatch(/<button[^>]*bg-primary[^>]*>(?:(?!<\/button>).)*Copy/s);
   });
 
   it("names the month module Moon", () => {

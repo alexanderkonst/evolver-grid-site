@@ -23,13 +23,17 @@ const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta", "AltGraph", "C
 interface Props {
     src: string;
     title: string;
-    /** Subtitle line (the episode promise). Empty: the card shows the title only. */
+    /** Subtitle line (the episode promise, or the course tagline). Empty: the card shows the title only. */
     subtitle?: string;
     /** Position when the episode has several infographics, shown as "· 1/2". */
     position?: { index: number; total: number };
+    /** Accessible name of the dialog and the image alt. Default: the title. */
+    heading?: string;
+    /** data-testid of the card. Default "infographic-card". */
+    testId?: string;
 }
 
-const InfographicLightbox = ({ src, title, subtitle, position }: Props) => {
+const InfographicLightbox = ({ src, title, subtitle, position, heading, testId = "infographic-card" }: Props) => {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
     const cardRef = useRef<HTMLButtonElement>(null);
@@ -92,7 +96,7 @@ const InfographicLightbox = ({ src, title, subtitle, position }: Props) => {
                 onClick={() => setOpen(true)}
                 aria-haspopup="dialog"
                 aria-label={t("course.infographicOpen", { title })}
-                data-testid="infographic-card"
+                data-testid={testId}
                 className="infographic-card group flex w-full min-h-[44px] items-center justify-between gap-4 rounded-2xl p-4 sm:p-5 text-left cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:bg-[rgba(212,175,55,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(160,109,8,0.9)]"
                 style={CARD_STYLE}
             >
@@ -121,7 +125,7 @@ const InfographicLightbox = ({ src, title, subtitle, position }: Props) => {
                         ref={overlayRef}
                         role="dialog"
                         aria-modal="true"
-                        aria-label={title}
+                        aria-label={heading ?? title}
                         tabIndex={-1}
                         data-testid="infographic-overlay"
                         onClick={close}
@@ -130,7 +134,7 @@ const InfographicLightbox = ({ src, title, subtitle, position }: Props) => {
                     >
                         <img
                             src={src}
-                            alt={t("course.infographicAlt", { title })}
+                            alt={heading ?? t("course.infographicAlt", { title })}
                             className="infographic-overlay-img max-h-full max-w-full object-contain"
                             draggable={false}
                         />
