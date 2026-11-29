@@ -100,6 +100,12 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 9. Persist each slice to a file at once.
 10. Proof hygiene: a button exists ≠ it works; a screenshot ≠ it reads well; green ≠ the new journey is covered; preview ≠ live; the agent's «done» ≠ the screen.
 
+- Core-flow PR (2026-11-29, reveal case): label `core-flow`, automerge off; merge only with the founder's before/after yes linked in the PR, one yes per approved item id. Before merge, diff shipped behaviours against the approved list; anything extra is a new item.
+- Core-flow e2e runs WebKit (iPhone) and Chromium, guest and signed-in, en + es + ru, plus one reload mid-flow; a mocked AI is fine for flow, never for timing claims. Every new player-facing line exists in en/es/ru before merge.
+- Copy attributed to the founder or a session is verbatim with recording + timestamp; paraphrase is labelled and needs his yes. PR screenshots are taken after animations settle.
+- No «done» to the founder before a live walk: the agent plays the flow on the live site under its own account, pastes its own answer in one action, and a calibration runs in parallel. Report only what was seen; mark the rest «not checked».
+- A status driver must see what it drives (query branches by issue number across all pages) or report itself blind.
+
 ## 11. Recurring deviations (append one line per closed debrief; prune per §9)
 - [ ] Floating launcher (Chat) or instrument glyph covers a primary control at 390 / 768 / 1440
 - [ ] Content slides under a fixed transparent header on scroll
@@ -112,6 +118,12 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 - [ ] Hardcoded English after a language switch; words run together across spans
 - [ ] Unknown slugs fall into `/:username`
 - [ ] Wait copy far from real time
+
+- [ ] Promise in copy with no control behind it for one audience (guest vs signed-in) (2026-11-29)
+- [ ] Mixed languages on one screen after fallback to en (2026-11-29)
+- [ ] Reload mid-ritual drops the player into a legacy screen (2026-11-29)
+- [ ] Primary button dead or misrouted while the entry animation runs (2026-11-29)
+- [ ] After-screen state contradicts the rite just completed (2026-11-29)
 
 ## 12. Anti-patterns
 A check with no etalon. Calibrating the agent with the agent. Dismissing a disagreeing check. One layer. The builder measures only their own work. A date beats the evidence. A finding with no owner. Retrying to green. Trusting «done». A limit written as an instruction. Statistics from 5 people. A single root cause. «Etalon» as decoration without a line it points to.
