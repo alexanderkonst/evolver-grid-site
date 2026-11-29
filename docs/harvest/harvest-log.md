@@ -20,7 +20,7 @@
 ## Cycle: 2026-11 (from 2026-11-16)
 
 ### Full harvest, moon 2026-11 (Sasha 2026-11-29, Celebrating day 3: «сделай обновленную ПОЛНУЮ версию урожая»)
-Sources: Sasha's notebook (spread «Великий синтез» and pages on learning, AI console, game mechanics, 2026-11), this log (2026-11-16..24), [game_launch_spec.md](../02-strategy/game_launch_spec.md), canon §5, main 2026-11-23..29. Spine = Sasha's «Великий синтез». Full picture first; synthesis into a nested taxonomy comes next. Status: **live** · **merged** (in main) · **in work** · **waits Sasha** · **doc** · **insight** (new understanding) · **decision** · **idea** · **goal** · **not started**.
+Sources: Sasha's notebook (spread «Великий синтез» and pages on learning, AI console, game mechanics, 2026-11), this log (2026-11-16..24), [game_launch_spec.md](../02-strategy/game_launch_spec.md), canon §5, main 2026-11-23..29. Spine = Sasha's «Великий синтез». Full picture first (Sasha: ~111 fruits); synthesis next («marmalade»), then the label. Status: **live** · **merged** (in main) · **in work** · **waits Sasha** · **doc** · **insight** (new understanding) · **decision** · **idea** · **goal** · **not started**.
 
 #### 1. Book of psychoactive infographics v1.0
 | Fruit | Status |
@@ -101,7 +101,9 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 | Tour: navigation and places, not at once but soon | idea |
 | Artifacts and objects of power: NFT / digital object; digital, physical, phygital rights | idea |
 | Digital art gallery + gratitude to the architects whose buildings inspired | idea |
-| Change the village (Ubud? Bali?) vs San Pancho = Village #1 in the spec | idea; tension with spec A11 |
+| San Pancho = the village where we build everything (Village #1); players can play in other villages | decision (Sasha 2026-11-29) |
+| Village Creator («village of villages»): automate making villages from the make-up of a village (its parts, e.g. iconic buildings from uploaded photos: Villas Paradise for San Pancho; Ubud, Nuanu, Canggu for Bali) | not started; before the January launch |
+| «Change village» button on the game screen, plus «create a new village»; appears once the Village Creator works and a second village exists | idea; depends on Village Creator |
 | Inspiration: games people make with AI; Equilibrium font | idea |
 | Mechanics: products in nested categories down to one module; few enough options to choose easily; next-step recommendation; module map as its base; browse / shop; invite players | idea; app store live |
 | Onboarding into the village; first levels free; rhythm day / week / moon / year | partial |
