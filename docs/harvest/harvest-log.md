@@ -19,6 +19,42 @@
 
 ## Cycle: 2026-11 (from 2026-11-16)
 
+### Fruits of the harvest, 2026-11-23..29 (Sasha 2026-11-29, Celebrating day 3: «назвать урожай»)
+Plain list first; next step is the nested taxonomy, after Sasha's notes. Status: **live** = on the site · **merged** = in main · **in work** = open PR/issue · **waits Sasha** = needs his yes or input · **draft** = doc only.
+
+| Fruit | Status |
+|---|---|
+| Navigation instrument: My AI crystal with water, fire, earth and ether faces, ritual, first reveal (WP1–WP8) | live; WP8 polish merged; phase 10 «five quarters» (#463) open |
+| Biologic clock v9: moonlit clay, Year + Day plasma rings, bezel index, iPad stage on /equilibrium | live; panel and crown clearance in work (#625) |
+| My AI console v1: Phoenix chain, five buttons, octahedron in a glass sphere | live; polish done |
+| Element crystals in My AI and over active buildings | live |
+| Top talent reveal as initiation: focus, prepare in the wait, one sentence + land, miss path | merged 2026-11-29 (#619) |
+| Roast fixes of core flows: title, intro skip, reveal gate, instrument tour, dead ends | merged (items 1–11) |
+| App icons v6: five apps × four themes | live |
+| Educational app store: Courses row, tiles, filters | live |
+| Platform sweep: links crawler, 3 broken links fixed | live; usability calibration in work (#606) |
+| Forgiving streak (A13) | PR #373 ready; waits Sasha's yes to the migration |
+| Glyphs (A10), badges (A12), promo video (A2) | waits Sasha |
+| One player path (merge Journey, Gift Path, Player One) | not started |
+| Mini-training «AI as a Mirror»: fixes, video-first, 8 videos with subtitles | live |
+| Mini-training Nature: 12 videos + 12 infographics, v1.1 + course infographic | live v1.0; v1.1 merged |
+| ADP course: Body episodes, photo figures A01–A08, B01–B03 | merged; B-cards in book and course |
+| Course player v2 (See / Understand / Do), course landing, course versions | live |
+| Book of Infographics: constructor v2.0, idea layer, style etalon v1.0 on every card, FMF series (19 cards) | live; Book W2 change engine in work (#600) |
+| Templates: Meta-Template v3.2, Initiation Design Wizard v0.3, course-update v2.0, QA testing v0, Linguistic ETALON v1.0 | docs |
+| Public /collective: copy v2 (en/es/ru), terms 10% with auto-renew at each 10x | live; invite link WP2 (#479) open |
+| Collective in the village (Workshop → Collective) and membership WP1 | live |
+| FMF / PMF rename; FMF dates from Last Quarter (first 2026-12-07/09) | live; FMF guarantee A/B waits Sasha |
+| Money: first success-based mentorship payment; a new two-session container sold | received; total $6,814 |
+| LinkedIn invites back on ConnectSafely, daily with guards | running |
+| Ideal client study v2 (private) | draft hypothesis |
+| Etalon invariant «return to the etalon», calibration E0 | v0.2.1 doc; waits Sasha's yes |
+| Evolutionary holonic linguistics v0.2 | doc, on Sasha's yes |
+| Felt recognition: synthesis, Apple Seed v2 «Caught Recognition» | doc; screen spec parked |
+| Initiation primitive, PST 189 «Products as Initiations» | doc v0 |
+| Theory formalization (private): Steps 123+ | in work |
+
+
 ### 2026-11-24 · Success-based mentorship paid for the first time (Hark proposes)
 - **Essence:** a mentee's first sale in her own unique business paid Sasha's success fee, on a handshake, with no contract.
 - **Significance:** the "paid by result" model worked end to end once: the client's result came first, then the money.
