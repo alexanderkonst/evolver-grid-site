@@ -670,7 +670,7 @@ const GeniusOfferIntake = () => {
               ) : (
                 <Button
                   size="lg"
-                  onClick={() => navigate("/zone-of-genius/assessment/step-0?return=genius-offer")}
+                  onClick={() => navigate("/zone-of-genius/assessment/step-1?return=genius-offer")}
                   className="w-full"
                 >
                   <BoldText>{t('geniusOfferIntake.zog.cta')}</BoldText>
