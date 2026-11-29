@@ -10,6 +10,11 @@ interface AppleseedRitualLoadingProps {
      * talent). The line shown follows the time elapsed, so the visitor sees the wait progress.
      */
     stageLines?: string[];
+    /**
+     * #605 A5: lines that prepare the ground, shown one at a time inside the wait (breath, what you
+     * will see, the 1–10 with body cues, what we are looking for). The last one stays.
+     */
+    prepareLines?: string[];
 }
 
 /** Seconds into the wait at which each stage line takes over (the real wait is usually about 30 seconds, measured 28 s on 2026-11-27). */
@@ -19,6 +24,18 @@ export const STAGE_STARTS_S = [0, 8, 18];
 export const stageIndexAt = (elapsedS: number, count: number): number => {
     let index = 0;
     STAGE_STARTS_S.forEach((start, i) => {
+        if (elapsedS >= start) index = i;
+    });
+    return Math.min(index, Math.max(count - 1, 0));
+};
+
+/** Seconds into the wait at which each prepare line takes over (the third is the longest to read). */
+export const PREPARE_STARTS_S = [0, 4, 8, 16];
+
+/** The index of the prepare line for this many elapsed seconds, clamped to `count` lines. */
+export const prepareIndexAt = (elapsedS: number, count: number): number => {
+    let index = 0;
+    PREPARE_STARTS_S.forEach((start, i) => {
         if (elapsedS >= start) index = i;
     });
     return Math.min(index, Math.max(count - 1, 0));
@@ -36,6 +53,7 @@ const AppleseedRitualLoading = ({
     minDuration = 4000,
     waitHint,
     stageLines,
+    prepareLines,
 }: AppleseedRitualLoadingProps) => {
     const [phaseIndex, setPhaseIndex] = useState(0);
     const [progress, setProgress] = useState(0);
@@ -44,12 +62,14 @@ const AppleseedRitualLoading = ({
     // Elapsed time drives the stage line; it runs only when there are lines to show.
     const lines = stageLines ?? [];
     const hasStages = lines.length > 0;
+    const prepare = prepareLines ?? [];
+    const hasPrepare = prepare.length > 0;
     useEffect(() => {
-        if (!hasStages) return;
+        if (!hasStages && !hasPrepare) return;
         const startedAt = Date.now();
         const id = setInterval(() => setElapsedS((Date.now() - startedAt) / 1000), 1000);
         return () => clearInterval(id);
-    }, [hasStages]);
+    }, [hasStages, hasPrepare]);
 
     useEffect(() => {
         const phaseInterval = setInterval(() => {
@@ -156,6 +176,27 @@ const AppleseedRitualLoading = ({
                 >
                     {hasStages ? lines[stageIndexAt(elapsedS, lines.length)] : "Your Top Talent is being articulated..."}
                 </p>
+                {/* #605 A5: the ground is prepared inside the wait, one line at a time. The key
+                    restarts the fade for each line; reduced motion swaps the line with no fade. */}
+                {hasPrepare ? (
+                    <div className="mt-8 w-full max-w-md min-h-[6.5rem] flex items-start justify-center">
+                        <p
+                            key={prepareIndexAt(elapsedS, prepare.length)}
+                            data-testid="reveal-prepare-line"
+                            aria-live="polite"
+                            className="text-center text-xl sm:text-2xl leading-snug motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700"
+                            style={{
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontStyle: "italic",
+                                fontWeight: 600,
+                                color: "var(--skin-text-primary, #0a1628)",
+                                textShadow: "var(--skin-text-halo-subtle, 0 0 18px rgba(255,255,255,0.6), 0 1px 2px rgba(255,255,255,0.75))",
+                            }}
+                        >
+                            {prepare[prepareIndexAt(elapsedS, prepare.length)]}
+                        </p>
+                    </div>
+                ) : null}
                 {waitHint ? (
                     <p
                         className="mt-2 text-xs"

@@ -939,6 +939,12 @@ const ZoneOfGeniusEntry = () => {
                 <AppleseedRitualLoading
                     minDuration={4000}
                     waitHint={t('zogEntry.revealWaitHint')}
+                    prepareLines={[
+                        t('topTalentReveal.prep1'),
+                        t('topTalentReveal.prep2'),
+                        t('topTalentReveal.prep3'),
+                        t('topTalentReveal.prep4'),
+                    ]}
                     stageLines={[
                         t('zogEntry.revealStageReading'),
                         t('zogEntry.revealStagePattern'),
