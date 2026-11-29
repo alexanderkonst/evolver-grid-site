@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import {
-  BEZEL, BiologicClockFace, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, KNURL, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
+  BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, SEASON_COLOURS, VIEW_KEY, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
@@ -779,7 +779,7 @@ describe("Craft layer: finishes, moonlight (#574)", () => {
     return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k), m };
   };
 
-  it("three finishes, Moonlit by default, the bezel cycles wheel → dry → moonlit → wheel", () => {
+  it("three finishes, Moonlit by default, the crown cycles wheel → dry → moonlit → wheel", () => {
     expect(FINISHES).toEqual(["wheel", "dry", "moonlit"]);
     expect(DEFAULT_FINISH).toBe("moonlit");
     expect(nextFinish("wheel")).toBe("dry");
@@ -1110,108 +1110,159 @@ describe("Year and Day v9: plasma rings (#608)", () => {
   });
 });
 
-describe("Bezel index v1: ring with a mark (#608)", () => {
+describe("Crown v2: a crown outside the rim, three gold sockets above it (#608)", () => {
   const css = read("BiologicClock.css");
-  const withBezel = (extra: Record<string, unknown> = {}) => render(BIRTHDAY, { size: 340, onCycleFinish: () => {}, onCycleView: () => {}, ...extra });
+  const src = read("BiologicClock.tsx");
+  const withCrown = (extra: Record<string, unknown> = {}) => render(BIRTHDAY, { size: 340, onCycleFinish: () => {}, onCycleView: () => {}, ...extra });
   const polarAt = (r: number, turn: number) => {
     const a = turn * 2 * Math.PI - Math.PI / 2;
     return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
   };
+  const crownMarkup = (html: string) => html.slice(html.indexOf('<g class="bio-clock__crown-body'), html.indexOf('<rect class="bio-clock__crown-hit"'));
+  const attr = (tag: string, name: string) => Number(new RegExp(`\\s${name}="([\\d.-]+)"`).exec(tag)![1]);
 
-  it("the side button is gone: no pill, no crown, no reserved room, nothing sticks out of the circle", () => {
-    const html = withBezel();
-    for (const dead of ["bio-clock__side", "bio-clock__crown", "data-finish-button"]) {
+  it("no knurl ticks round the rim and no side button: the rim is plain clay again", () => {
+    const html = withCrown();
+    for (const dead of ["bio-clock__knurl", "bio-clock__side", "data-finish-button", "bio-clock__bezel"]) {
       expect(html).not.toContain(dead);
       expect(css).not.toContain(dead);
-      expect(read("BiologicClock.tsx")).not.toContain(dead);
+      expect(src).not.toContain(dead);
     }
+    expect(src).not.toMatch(/\bKNURL\b|\bknurlPath\b|<Knurl\b/);
+    expect(css).not.toMatch(/bio-clock__knurl-(cut|lip)/);
     expect(/\.bio-clock__watch \{[^}]*\}/s.exec(css)![0]).not.toMatch(/padding-right/);
-    expect(read("BiologicClock.css")).not.toMatch(/right: calc\(var\(--bc-w\)/);
   });
 
-  it("the rim is a bezel: about 240 knurl ticks carved into the outer clay rim, a clear patch where the points sit", () => {
-    const html = withBezel();
-    const knurl = /<g class="bio-clock__knurl"[^>]*>.*?<\/g>/s.exec(html)![0];
-    const n = Number(/data-ticks="(\d+)"/.exec(knurl)![1]);
-    expect(n).toBeGreaterThanOrEqual(225);
-    expect(n).toBeLessThanOrEqual(250);
-    const cut = /<path class="bio-clock__knurl-cut" d="([^"]+)"/.exec(knurl)![1];
-    expect(cut.match(/M/g)).toHaveLength(n);
-    // carved like the ring grooves: a dark cut and a light lip
-    expect(knurl).toContain("bio-clock__knurl-lip");
-    // every tick lies in the rim band (between the Moon ring's outer edge 91.5 and the clay edge 100), none in the points' patch
-    let seen = 0;
-    for (const m of cut.matchAll(/M([\d.-]+) ([\d.-]+) L([\d.-]+) ([\d.-]+)/g)) {
-      seen++;
-      for (const [x, y] of [[m[1], m[2]], [m[3], m[4]]]) {
-        const r = Math.hypot(Number(x) - 100, Number(y) - 100);
-        expect(r).toBeGreaterThan(91.5);
-        expect(r).toBeLessThan(100);
-      }
-      const turn = ((Math.atan2(Number(m[2]) - 100, Number(m[1]) - 100) + Math.PI / 2) / (2 * Math.PI) + 1) % 1;
-      expect(Math.abs(turn - 0.25), "a tick over the points' patch").toBeGreaterThan(KNURL.skipTurn - 1e-6);
-    }
-    expect(seen).toBe(n);
-    // no clip, no filter: the contour is the clay's perfect circle
+  it("a prominent crown at 3 o'clock: a knurled cylinder ≈ 9% tall and 3% wide, fully outside the rim, never over the dial", () => {
+    const html = withCrown();
+    const body = crownMarkup(html);
+    const head = /<rect class="bio-clock__crown-head"[^>]*>/.exec(body)![0];
+    const stem = /<rect class="bio-clock__crown-stem"[^>]*>/.exec(body)![0];
+    // the head: 18 units tall (9% of the 200-unit dial), 5–7 wide (≈ 3%), entirely right of the clay circle
+    expect(attr(head, "height") / 200).toBeGreaterThanOrEqual(0.085);
+    expect(attr(head, "height") / 200).toBeLessThanOrEqual(0.095);
+    expect(attr(head, "width") / 200).toBeGreaterThanOrEqual(0.025);
+    expect(attr(head, "width") / 200).toBeLessThanOrEqual(0.035);
+    expect(attr(head, "x")).toBeGreaterThanOrEqual(200);
+    // the stem joins the rim without entering the clay: the circle's x at the stem's top edge
+    const rimX = 100 + Math.sqrt(100 * 100 - (CROWN.stemHalfH) ** 2);
+    expect(attr(stem, "x")).toBeGreaterThanOrEqual(rimX - 0.01);
+    expect(attr(stem, "x") + attr(stem, "width")).toBeLessThanOrEqual(attr(head, "x") + 0.01);
+    expect(attr(stem, "height")).toBeLessThan(attr(head, "height"));
+    // centred on 3 o'clock
+    expect(attr(head, "y") + attr(head, "height") / 2).toBeCloseTo(100, 6);
+    // the crown is clearly visible: a solid shaded cylinder, a specular band and a soft shadow (gradients and stacked shapes: no filter)
+    expect(body).toMatch(/fill="url\(#bc-crown-metal-/);
+    expect(body).toContain("bio-clock__crown-shadow");
     expect(html).not.toMatch(/<filter|<canvas/);
   });
 
-  it("three inlaid points at 3 o'clock, at −9°, 0°, +9°: wheel, dry, moonlit; the current finish is the lit one", () => {
-    expect(FINISHES.map(finishPointTurn)).toEqual([0.25 - 9 / 360, 0.25, 0.25 + 9 / 360]);
+  it("the grip is knurled: fine grooves along the head, a dark cut with a light lip, a gold seam where it meets the stem", () => {
+    const body = crownMarkup(withCrown());
+    const knurl = /<g class="bio-clock__crown-knurl"[^>]*>.*?<\/g>/s.exec(body)![0];
+    const n = Number(/data-grooves="(\d+)"/.exec(knurl)![1]);
+    expect(n).toBeGreaterThanOrEqual(16);
+    const cut = /<path class="bio-clock__crown-knurl-cut" d="([^"]+)"/.exec(knurl)![1];
+    expect(cut.match(/M/g)).toHaveLength(n);
+    expect(knurl).toContain("bio-clock__crown-knurl-lip");
+    // every groove lies inside the head box, clear of the end face
+    for (const m of cut.matchAll(/M([\d.-]+) ([\d.-]+) L([\d.-]+) ([\d.-]+)/g)) {
+      const [x0, y0, x1, y1] = [m[1], m[2], m[3], m[4]].map(Number);
+      expect(Math.min(x0, x1)).toBeGreaterThanOrEqual(CROWN.headX0);
+      expect(Math.max(x0, x1)).toBeLessThanOrEqual(CROWN.headX1 - CROWN.stripW);
+      expect(Math.abs(y0 - 100)).toBeLessThanOrEqual(CROWN.headHalfH);
+      expect(y1).toBeCloseTo(y0, 6);
+    }
+    const seam = /<line class="bio-clock__crown-seam"[^>]*>/.exec(body)![0];
+    expect(seam).toMatch(/stroke="#(c|d|e)[0-9a-f]{5}"/); // gold
+    expect(attr(seam, "x1")).toBeCloseTo(CROWN.stemX1, 6);
+  });
+
+  it("the end face carries a glowing light strip in warm pearl-gold; no red ring", () => {
+    const body = crownMarkup(withCrown());
+    const strip = /<rect class="bio-clock__crown-strip"[^>]*>/.exec(body)![0];
+    expect(attr(strip, "x") + attr(strip, "width")).toBeCloseTo(CROWN.headX1, 6); // flush with the end face
+    expect(attr(strip, "width")).toBeCloseTo(CROWN.stripW, 6);
+    expect(attr(strip, "height")).toBeGreaterThan(CROWN.headHalfH); // runs most of the face
+    expect(body).toContain("bio-clock__crown-strip-glow"); // stacked translucent strokes, no filter
+    // no red anywhere in the crown: no red-dominant hex colour, no word «red»
+    expect(body).not.toMatch(/red/i);
+    for (const m of body.matchAll(/#([0-9a-f]{6})\b/gi)) {
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+      expect(r > 170 && g < 90 && b < 90, `#${m[1]} is red`).toBe(false);
+    }
+  });
+
+  it("three sockets above the crown at −21°, −15°, −9°: wheel, dry, moonlit; gold-rimmed; the current one burns with a halo", () => {
+    expect(FINISHES.map(finishPointTurn)).toEqual([0.25 - 21 / 360, 0.25 - 15 / 360, 0.25 - 9 / 360]);
     for (const finish of FINISHES) {
-      const html = withBezel({ finish });
+      const html = withCrown({ finish });
       expect(html.match(/data-finish-point=/g)).toHaveLength(3);
-      expect(html.match(/bio-clock__bezel-point is-lit/g)).toHaveLength(1);
-      expect(html).toMatch(new RegExp(`bio-clock__bezel-point is-lit" data-finish-point="${finish}"`));
+      expect(html.match(/bio-clock__crown-point is-lit/g)).toHaveLength(1);
+      expect(html).toMatch(new RegExp(`bio-clock__crown-point is-lit" data-finish-point="${finish}"`));
       for (const f of FINISHES) {
-        const m = new RegExp(`data-finish-point="${f}".*?<circle[^>]*cx="([\\d.-]+)" cy="([\\d.-]+)"`, "s").exec(html)!;
-        const [ex, ey] = polarAt(BEZEL.pointR, finishPointTurn(f));
+        const m = new RegExp(`data-finish-point="${f}".*?<circle class="bio-clock__crown-socket"[^>]*cx="([\\d.-]+)" cy="([\\d.-]+)"[^>]*stroke="(#[0-9a-f]{6})"`, "s").exec(html)!;
+        const [ex, ey] = polarAt(CROWN.pointR, finishPointTurn(f));
         expect(Number(m[1])).toBeCloseTo(ex, 1);
         expect(Number(m[2])).toBeCloseTo(ey, 1);
+        // above the crown: the socket's lowest edge clears the head's top edge
+        expect(Number(m[2]) + CROWN.socketR).toBeLessThan(100 - CROWN.headHalfH);
+        // gold rim
+        const [r, g, b] = [1, 3, 5].map((i) => parseInt(m[3].slice(i, i + 2), 16));
+        expect(r).toBeGreaterThan(g);
+        expect(g).toBeGreaterThan(b);
+        expect(r).toBeGreaterThan(170);
       }
-      // the light sits on the current point: rotated to its angle round the dial centre
+      // the light (gem + halo) sits on the current socket: rotated to its angle round the dial's centre
       const deg = (finishPointTurn(finish) * 360).toFixed(1);
       expect(html).toMatch(new RegExp(`data-finish-light="${finish}"[^>]*style="[^"]*rotate\\(${deg}deg\\)`));
+      expect(/data-finish-light="[^"]*".*?<\/g>/s.exec(html)![0]).toMatch(/bio-clock__crown-halo[\s\S]*bio-clock__crown-gem/);
     }
-    // the lit gem is warm pearl, the others dark
-    expect(css).toMatch(/\.bio-clock__bezel-gem \{[^}]*fill: #fff4dc/s);
-    // the points sit in the rim band, on the clay (where the knurl leaves a clear patch)
-    expect(BEZEL.pointR).toBeGreaterThan(91.5);
-    expect(BEZEL.pointR + 3.5).toBeLessThan(100);
+    // the sockets sit in the rim band, on the clay, clear of the Moon ring and of the clay's edge
+    expect(CROWN.pointR - CROWN.socketR).toBeGreaterThan(91.5);
+    expect(CROWN.pointR + CROWN.socketR).toBeLessThan(100);
+    // gem: warm light
+    expect(css).toMatch(/\.bio-clock__crown-gem \{[^}]*fill: #ffe[0-9a-f]{3}/s);
   });
 
-  it("the light travels along the bezel groove in ≈ 350 ms ease-out; the gem breathes over 8 s between 0.85 and 1", () => {
-    expect(css).toMatch(/\.bio-clock__bezel-light \{[^}]*transition: transform 350ms cubic-bezier\(0\.[0-9]+, [^)]*\)/s);
+  it("the light flows along the rim groove in ≈ 350 ms ease-out; the lit gem breathes over 8 s", () => {
+    expect(withCrown()).toContain("bio-clock__crown-groove"); // the channel the light runs in
+    expect(css).toMatch(/\.bio-clock__crown-light \{[^}]*transition: transform 350ms cubic-bezier\(0\.[0-9]+, [^)]*\)/s);
     expect(css).toMatch(/@keyframes bc-breathe \{[^@]*opacity: 1;[^@]*opacity: 0\.85;[^@]*\}\s*\}/s);
-    expect(css).toMatch(/\.bio-clock__bezel-gem \{[^}]*animation: bc-breathe 8s/s);
+    expect(css).toMatch(/\.bio-clock__crown-gem \{[^}]*animation: bc-breathe 8s/s);
+    // the press: the crown goes in by 1 unit
+    expect(css).toMatch(/\.bio-clock__crown-body\.is-pressed \{[^}]*translateX\(-1px\)/s);
   });
 
-  it("prefers-reduced-motion: no travel and no breathing, the switch is instant", () => {
-    const block = /@media \(prefers-reduced-motion: reduce\) \{[^@]*bio-clock__bezel[^@]*\}\s*\}?/s.exec(css)![0];
-    expect(block).toMatch(/\.bio-clock__bezel-light \{[^}]*transition: none/s);
-    expect(block).toMatch(/\.bio-clock__bezel-gem \{[^}]*animation: none/s);
+  it("prefers-reduced-motion: no travel, no breathing, no press travel; the switch is instant", () => {
+    const block = /@media \(prefers-reduced-motion: reduce\) \{[^@]*bio-clock__crown[^@]*\}\s*\}?/s.exec(css)![0];
+    expect(block).toMatch(/\.bio-clock__crown-light \{[^}]*transition: none/s);
+    expect(block).toMatch(/\.bio-clock__crown-gem \{[^}]*animation: none/s);
+    expect(block).toMatch(/\.bio-clock__crown-body \{[^}]*transition: none/s);
     expect(css).toMatch(/\.bio-clock__layer\.is-entering \{ animation: none; \}/);
   });
 
-  it("the bezel is the control: a button after the dial, aria-label names the finish, ≥ 44 px thick hit band, not the dial's control", () => {
-    const html = withBezel();
-    expect(html).toMatch(/<button type="button" class="bio-clock__bezel" data-bezel="" aria-label="Clock finish: Moonlit clay\. Tap for next"/);
-    expect(withBezel({ finish: "wheel" })).toContain('aria-label="Clock finish: Wheel clay. Tap for next"');
-    expect(withBezel({ finish: "dry" })).toContain('aria-label="Clock finish: Dry clay. Tap for next"');
-    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf("bio-clock__bezel"));
-    // hit band: a stroke-only circle, ≥ 44 px thick at every dial size (the svg is dial-sized: 1 unit = size / 200 px)
+  it("the crown is the control: a button after the dial, aria-label names the finish, hit area ≥ 44 × 64 px, not the dial's control", () => {
+    const html = withCrown();
+    expect(html).toMatch(/<button type="button" class="bio-clock__crown" data-crown="" aria-label="Clock finish: Moonlit clay\. Tap for next"/);
+    expect(withCrown({ finish: "wheel" })).toContain('aria-label="Clock finish: Wheel clay. Tap for next"');
+    expect(withCrown({ finish: "dry" })).toContain('aria-label="Clock finish: Dry clay. Tap for next"');
+    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf("bio-clock__crown\""));
     for (const size of [200, 260, 340, 640]) {
-      const h = withBezel({ size });
-      const hit = /<circle class="bio-clock__bezel-hit"[^>]*>/.exec(h)![0];
-      expect(Number(/stroke-width="([\d.]+)"/.exec(hit)![1]) * (size / 200), `${size}px`).toBeGreaterThanOrEqual(44 - 0.01);
+      const hit = /<rect class="bio-clock__crown-hit"[^>]*>/.exec(withCrown({ size }))![0];
+      expect(attr(hit, "width") * (size / 200), `${size}px wide`).toBeGreaterThanOrEqual(44 - 0.01);
+      expect(attr(hit, "height") * (size / 200), `${size}px tall`).toBeGreaterThanOrEqual(64 - 0.01);
+      // the hit box is centred on 3 o'clock and reaches the crown
+      expect(attr(hit, "y") + attr(hit, "height") / 2).toBeCloseTo(100, 1);
+      expect(attr(hit, "x")).toBeLessThanOrEqual(CROWN.headX0);
+      expect(attr(hit, "x") + attr(hit, "width")).toBeGreaterThanOrEqual(CROWN.headX1);
     }
-    expect(css).toMatch(/\.bio-clock__bezel \{[^}]*pointer-events: none/s); // the button's own box takes no taps: only the band does
-    expect(css).toMatch(/\.bio-clock__bezel-hit \{[^}]*pointer-events: stroke/s);
-    expect(css).toMatch(/\.bio-clock__bezel-hit \{[^}]*touch-action: none/s);
-    expect(css).toMatch(/\.bio-clock__bezel:focus-visible \.bio-clock__bezel-focus \{[^}]*opacity: 1/s);
-    const src = read("BiologicClock.tsx");
+    expect(css).toMatch(/\.bio-clock__crown \{[^}]*pointer-events: none/s); // the button's own box takes no taps: only the crown does
+    expect(css).toMatch(/\.bio-clock__crown-hit \{[^}]*pointer-events: all/s);
+    expect(css).toMatch(/\.bio-clock__crown-hit \{[^}]*touch-action: none/s);
+    expect(css).toMatch(/\.bio-clock__crown:focus-visible \.bio-clock__crown-focus \{[^}]*opacity: 1/s);
     expect(src).toContain("e.stopPropagation()");
-    // without a handler there is no button (the points still show the finish)
+    // without a handler there is no button (the sockets still show the finish)
     const plain = render(BIRTHDAY, { size: 340 });
     expect(plain).not.toContain("<button");
     expect(plain).toContain('data-finish-point="moonlit"');

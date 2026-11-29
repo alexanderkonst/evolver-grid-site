@@ -19,8 +19,9 @@ import "./BiologicClock.css";
 /**
  * BiologicClock v9 (issue #608): Year and Day are two thin plasma rings OUTSIDE the clay rim (view 3): four sections each with gaps (Year: the
  * four seasons from the birthday; Day: night, morning, day, evening), lived and ahead the same width (lived dim, ahead glowing), a bright
- * dot at now and a short label (Philosopher) near it. The clay disc stays dial-sized. The side button is gone: the rim is a bezel (knurl,
- * three inlaid points at 3 o'clock); a tap or a drag on it moves the light to the next point and switches the finish. The glow is stacked
+ * dot at now and a short label (Philosopher) near it. The clay disc stays dial-sized. The side button is gone: a knurled crown sits
+ * outside the rim at 3 o'clock (Crown v2, replaces the bezel index) with three gold sockets above it; a tap or a swipe on the crown moves the
+ * light to the next socket and switches the finish. The glow is stacked
  * strokes (no SVG filter, no canvas), so it renders the same in Safari.
  *
  * BiologicClock v8 (issue #574): Rings v7 item 9 (Year and Day carry the same inlay and «Light flow» as Moon and Week; the four seasons
@@ -656,58 +657,53 @@ const PlasmaLabel = ({
   );
 };
 
-// ── Bezel index v1: the rim is a bezel; a ring with a mark switches the finish ──
-/** Knurl: fine ticks carved into the outer clay rim (between the Moon ring's outer edge 91.5 and the clay edge 100), with a clear patch round 3 o'clock for the points. */
-export const KNURL = { ticks: 256, inner: 94.8, outer: 97.8, skipTurn: 13 / 360 } as const;
-/** The three points: at 3 o'clock, 9° apart, on the rim's centre line. The light travels between them in 350 ms. */
-export const BEZEL = { pointR: 95.75, stepDeg: 9, travelMs: 350 } as const;
-/** The finish's point, in turns from 12 o'clock: wheel −9°, dry 0°, moonlit +9° about 3 o'clock. */
-export const finishPointTurn = (finish: Finish): number => 0.25 + ((FINISHES.indexOf(finish) - 1) * BEZEL.stepDeg) / 360;
-/** The bezel's hit band is at least this thick, in px (Apple 44 pt; WCAG 2.5.8 asks 24). */
-const BEZEL_HIT_PX = 44;
-/** A drag steps once more for every this many degrees it travels along the bezel. */
-export const BEZEL_DRAG_STEP_DEG = 16;
-/** Signed shortest turn from angle `from` to `to`, degrees, −180..180. */
-export const angleDelta = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
-/** Degrees clockwise from 12 o'clock of the point (x, y) seen from (cx, cy). */
-export const bezelAngle = (cx: number, cy: number, x: number, y: number): number => ((Math.atan2(y - cy, x - cx) * 180) / Math.PI + 450) % 360;
+// ── Crown v2: a knurled crown outside the rim at 3 o'clock; three gold sockets above it hold the finishes ──
+/**
+ * Geometry in the dial's 200-unit viewBox (the rim's edge is x = 200 at 3 o'clock). The head is a cylinder ≈ 9% of the dial tall and ≈ 3% wide,
+ * on a short stem that touches the rim and never enters the clay. The sockets sit on the rim's centre line (`pointR`) at −21°, −15°, −9° about
+ * 3 o'clock: above the crown's top edge (y = 91), clear of the Moon ring (91.5) and of the clay's edge (100). The hit box is ≥ 44 × 64 px.
+ */
+export const CROWN = {
+  pointR: 95.75, firstDeg: -21, stepDeg: 6, socketR: 3.5, travelMs: 350,
+  stemX0: 200, stemX1: 202, stemHalfH: 5.5,
+  headX0: 202, headX1: 207.6, headHalfH: 9, stripW: 1.2,
+  hitPxW: 44, hitPxH: 64, dragStepPx: 18,
+} as const;
+/** The finish's socket, in turns from 12 o'clock: wheel −21°, dry −15°, moonlit −9° about 3 o'clock. */
+export const finishPointTurn = (finish: Finish): number => 0.25 + (CROWN.firstDeg + FINISHES.indexOf(finish) * CROWN.stepDeg) / 360;
 
-const knurlPath = (shift = 0): string => {
+const GROOVE_FROM = 0.25 + (CROWN.firstDeg - 3) / 360;
+const GROOVE_TO = 0.25 + (CROWN.firstDeg + 2 * CROWN.stepDeg + 3) / 360;
+/** Knurl grooves along the head's axis: one line every 0.9 unit, clear of the end face where the light strip sits. */
+const KNURL_STEP = 0.9;
+const KNURL_Y0 = 100 - CROWN.headHalfH + 0.9;
+const KNURL_GROOVES = Math.floor((2 * CROWN.headHalfH - 1.8) / KNURL_STEP) + 1;
+const crownKnurlPath = (): string => {
   const out: string[] = [];
-  for (let i = 0; i < KNURL.ticks; i++) {
-    const turn = i / KNURL.ticks;
-    if (turnDistance(turn, 0.25) < KNURL.skipTurn) continue;
-    const [x0, y0] = polar(KNURL.inner, turn);
-    const [x1, y1] = polar(KNURL.outer, turn);
-    out.push(`M${f(x0 + shift)} ${f(y0 + shift)} L${f(x1 + shift)} ${f(y1 + shift)}`);
+  for (let i = 0; i < KNURL_GROOVES; i++) {
+    const y = KNURL_Y0 + i * KNURL_STEP;
+    out.push(`M${f(CROWN.headX0 + 0.4)} ${f(y)} L${f(CROWN.headX1 - CROWN.stripW - 0.2)} ${f(y)}`);
   }
   return out.join(" ");
 };
-const KNURL_CUT = knurlPath();
-const KNURL_TICKS = KNURL_CUT.split("M").length - 1;
-
-/** The knurl: a dark cut and a light lip (one light, from the upper left, like the ring grooves). A picture; two paths, no filter. */
-const Knurl = () => (
-  <g className="bio-clock__knurl" data-ticks={KNURL_TICKS} aria-hidden="true" fill="none">
-    <path className="bio-clock__knurl-cut" d={KNURL_CUT} stroke="#1d1812" strokeOpacity={0.55} strokeWidth={0.55} />
-    <path className="bio-clock__knurl-lip" d={KNURL_CUT} stroke="#fff" strokeOpacity={0.24} strokeWidth={0.4} transform="translate(0.35 0.45)" />
-  </g>
-);
+const CROWN_KNURL = crownKnurlPath();
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The bezel index: three inlaid points at 3 o'clock (the finishes, 9° apart); the current one is a lit warm-pearl gem. The control is the
- * band round the clay rim (a stroke-only circle, ≥ 44 px thick, mostly outside the rim): a tap, or a drag along it, moves the light to the
- * next point (a CSS rotation about the dial's centre, so it travels along the bezel) and switches the finish. Enter / Space on the button
- * do the same. `prefers-reduced-motion`: the light does not travel, the gem does not breathe, no haptic. Without `onCycle` it is only a picture.
+ * The crown: a photoreal-style knurled cylinder (gradient shading, a specular band, fine grooves, a thin gold seam, a soft shadow; no filter, no
+ * canvas) with a glowing warm-pearl light strip on its end face, and three gold-rimmed sockets above it, one per finish. The lit socket burns
+ * with a halo and breathes slowly. The control is the crown itself: a tap, or a swipe up or down it (like turning it), presses it in by 1 unit,
+ * switches the finish and sends the light along the rim groove to the next socket (a CSS rotation about the dial's centre). Enter / Space on the
+ * button do the same. `prefers-reduced-motion`: no travel, no breathing, no press travel, no haptic. Without `onCycle` it is only a picture.
  */
-const FinishBezel = ({
-  finish, uid, hitUnits, label, onCycle,
-}: { finish: Finish; uid: string; hitUnits: number; label: string; onCycle?: () => void }) => {
-  const gesture = useRef<{ last: number; travel: number; steps: number } | null>(null);
+const FinishCrown = ({
+  finish, uid, hitUnitsW, hitUnitsH, label, onCycle,
+}: { finish: Finish; uid: string; hitUnitsW: number; hitUnitsH: number; label: string; onCycle?: () => void }) => {
+  const gesture = useRef<{ lastY: number; travel: number; steps: number } | null>(null);
   const dragged = useRef(false);
+  const [pressed, setPressed] = useState(false);
   const step = () => {
     if (!onCycle) return;
     if (!prefersReducedMotion()) {
@@ -719,77 +715,121 @@ const FinishBezel = ({
     }
     onCycle();
   };
-  // the band: from just inside the rim (at least the rim's own width) to well outside it
-  const inner = Math.max(100 - 91.5, hitUnits * 0.35);
-  const hitR = 100 - inner + hitUnits / 2;
-  const angleOf = (e: PointerEvent<HTMLElement>) => {
-    const box = e.currentTarget.getBoundingClientRect();
-    return bezelAngle(box.left + box.width / 2, box.top + box.height / 2, e.clientX, e.clientY);
-  };
+  const top = 100 - CROWN.headHalfH;
+  const headW = CROWN.headX1 - CROWN.headX0;
+  const stripX = CROWN.headX1 - CROWN.stripW;
+  const stripH = 2 * CROWN.headHalfH - 2;
   const svg = (
-    <svg className="bio-clock__bezel-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id={`bc-bezel-halo-${uid}`}>
-          <stop offset="20%" stopColor="#fff4dc" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#fff4dc" stopOpacity="0" />
+        {/* warm pewter, the rim's tone, shaded across the cylinder: dark edge, soft light, specular band, core, shade */}
+        <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4b443a" />
+          <stop offset="16%" stopColor="#8d8576" />
+          <stop offset="30%" stopColor="#efe6d0" />
+          <stop offset="46%" stopColor="#b6ab95" />
+          <stop offset="78%" stopColor="#6d6557" />
+          <stop offset="100%" stopColor="#38322a" />
+        </linearGradient>
+        <linearGradient id={`bc-crown-stem-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3a342b" />
+          <stop offset="35%" stopColor="#8a826f" />
+          <stop offset="100%" stopColor="#2f2a23" />
+        </linearGradient>
+        <linearGradient id={`bc-crown-strip-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#e8c06a" />
+          <stop offset="50%" stopColor="#fff4dc" />
+          <stop offset="100%" stopColor="#e8c06a" />
+        </linearGradient>
+        <radialGradient id={`bc-crown-halo-${uid}`}>
+          <stop offset="20%" stopColor="#ffe9b0" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#ffe9b0" stopOpacity="0" />
         </radialGradient>
       </defs>
-      {onCycle && <circle className="bio-clock__bezel-hit" cx={C} cy={C} r={f(hitR)} fill="none" stroke="transparent" strokeWidth={hitUnits} />}
-      <circle className="bio-clock__bezel-focus" cx={C} cy={C} r={102.5} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={2} />
+
+      {/* the rim groove the light runs in: a dark cut and a light lip, one light from the upper left like the ring grooves */}
+      <g className="bio-clock__crown-groove" fill="none">
+        <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#1d1812" strokeOpacity={0.5} strokeWidth={1.4} strokeLinecap="round" />
+        <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#fff" strokeOpacity={0.2} strokeWidth={0.45} strokeLinecap="round" transform="translate(0.3 0.4)" />
+      </g>
+
+      {/* three gold-rimmed sockets above the crown: wheel, dry, moonlit */}
       {FINISHES.map((fin) => {
-        const [x, y] = polar(BEZEL.pointR, finishPointTurn(fin));
+        const [x, y] = polar(CROWN.pointR, finishPointTurn(fin));
         return (
-          <g key={fin} className={`bio-clock__bezel-point${fin === finish ? " is-lit" : ""}`} data-finish-point={fin}>
-            <circle cx={f(x)} cy={f(y)} r={3.5} fill={URUSHI} fillOpacity={0.9} />
-            <circle cx={f(x)} cy={f(y)} r={2.5} fill="#2c2824" />
-            <circle cx={f(x - 0.7)} cy={f(y - 0.8)} r={0.7} fill="#fff" fillOpacity={0.3} />
+          <g key={fin} className={`bio-clock__crown-point${fin === finish ? " is-lit" : ""}`} data-finish-point={fin}>
+            <circle className="bio-clock__crown-socket" cx={f(x)} cy={f(y)} r={f(CROWN.socketR - 0.45)} fill="#1b1712" stroke="#c9a25a" strokeWidth={0.9} />
+            <circle cx={f(x - 0.8)} cy={f(y - 0.9)} r={0.6} fill="#fff" fillOpacity={0.22} />
           </g>
         );
       })}
       <g
-        className="bio-clock__bezel-light"
+        className="bio-clock__crown-light"
         data-finish-light={finish}
         style={{ transform: `rotate(${(finishPointTurn(finish) * 360).toFixed(1)}deg)`, transformOrigin: `${C}px ${C}px` }}
       >
-        <circle cx={C} cy={f(C - BEZEL.pointR)} r={7} fill={`url(#bc-bezel-halo-${uid})`} fillOpacity={0.6} />
-        <circle className="bio-clock__bezel-gem" cx={C} cy={f(C - BEZEL.pointR)} r={2.7} />
+        <circle className="bio-clock__crown-halo" cx={C} cy={f(C - CROWN.pointR)} r={8} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.75} />
+        <circle className="bio-clock__crown-gem" cx={C} cy={f(C - CROWN.pointR)} r={2.4} />
       </g>
+
+      {/* the crown itself: shadow, stem, gold seam, knurled head, light strip on the end face */}
+      <g className={`bio-clock__crown-body${pressed ? " is-pressed" : ""}`}>
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top + 1.4)} width={f(CROWN.headX1 - CROWN.stemX0)} height={2 * CROWN.headHalfH} rx={1.6} fill="#000" fillOpacity={0.14} />
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.3)} y={f(top + 0.9)} width={f(headW)} height={2 * CROWN.headHalfH} rx={1.4} fill="#000" fillOpacity={0.2} />
+        <rect className="bio-clock__crown-stem" x={CROWN.stemX0} y={f(100 - CROWN.stemHalfH)} width={CROWN.stemX1 - CROWN.stemX0} height={2 * CROWN.stemHalfH} fill={`url(#bc-crown-stem-${uid})`} />
+        <rect className="bio-clock__crown-head" x={CROWN.headX0} y={f(top)} width={f(headW)} height={2 * CROWN.headHalfH} rx={1.3} fill={`url(#bc-crown-metal-${uid})`} />
+        <line className="bio-clock__crown-seam" x1={f(CROWN.stemX1)} y1={f(100 - CROWN.stemHalfH)} x2={f(CROWN.stemX1)} y2={f(100 + CROWN.stemHalfH)} stroke="#d9b45f" strokeWidth={0.6} />
+        <g className="bio-clock__crown-knurl" data-grooves={KNURL_GROOVES} fill="none">
+          <path className="bio-clock__crown-knurl-cut" d={CROWN_KNURL} stroke="#1d1812" strokeOpacity={0.5} strokeWidth={0.3} />
+          <path className="bio-clock__crown-knurl-lip" d={CROWN_KNURL} stroke="#fff" strokeOpacity={0.28} strokeWidth={0.22} transform="translate(0 0.38)" />
+        </g>
+        <g className="bio-clock__crown-strip-glow" fill="none" stroke="#ffe9b0">
+          <rect x={f(stripX - 0.9)} y={f(top + 1 - 0.9)} width={f(CROWN.stripW + 1.8)} height={f(stripH + 1.8)} rx={1.5} strokeWidth={1.2} strokeOpacity={0.16} />
+          <rect x={f(stripX - 0.4)} y={f(top + 1 - 0.4)} width={f(CROWN.stripW + 0.8)} height={f(stripH + 0.8)} rx={1} strokeWidth={0.7} strokeOpacity={0.3} />
+        </g>
+        <rect className="bio-clock__crown-strip" x={f(stripX)} y={f(top + 1)} width={f(CROWN.stripW)} height={f(stripH)} rx={0.6} fill={`url(#bc-crown-strip-${uid})`} />
+      </g>
+
+      {onCycle && (
+        <rect className="bio-clock__crown-hit" x={CROWN.stemX0} y={f(100 - hitUnitsH / 2)} width={f(hitUnitsW)} height={f(hitUnitsH)} fill="transparent" />
+      )}
+      <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={2 * CROWN.headHalfH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
     </svg>
   );
-  if (!onCycle) return <div className="bio-clock__bezel" aria-hidden="true">{svg}</div>;
+  if (!onCycle) return <div className="bio-clock__crown" aria-hidden="true">{svg}</div>;
   return (
     <button
       type="button"
-      className="bio-clock__bezel"
-      data-bezel=""
+      className="bio-clock__crown"
+      data-crown=""
       aria-label={label}
-      onPointerDown={(e) => {
+      onPointerDown={(e: PointerEvent<HTMLElement>) => {
         dragged.current = false;
-        gesture.current = { last: angleOf(e), travel: 0, steps: 0 };
+        gesture.current = { lastY: e.clientY, travel: 0, steps: 0 };
+        setPressed(true);
         try {
-          (e.target as Element).setPointerCapture?.(e.pointerId); // keep the drag when the finger leaves the thin band
+          (e.target as Element).setPointerCapture?.(e.pointerId); // keep the swipe when the finger leaves the crown
         } catch {
-          /* no capture: the drag ends at the band's edge */
+          /* no capture: the swipe ends at the crown's edge */
         }
       }}
-      onPointerMove={(e) => {
+      onPointerMove={(e: PointerEvent<HTMLElement>) => {
         const g = gesture.current;
         if (!g) return;
-        const now = angleOf(e);
-        g.travel += angleDelta(g.last, now);
-        g.last = now;
-        const due = Math.floor(Math.abs(g.travel) / BEZEL_DRAG_STEP_DEG);
+        g.travel += Math.abs(e.clientY - g.lastY); // up or down: turning the crown either way is a step
+        g.lastY = e.clientY;
+        const due = Math.floor(g.travel / CROWN.dragStepPx);
         while (g.steps < due) {
           g.steps += 1;
           dragged.current = true;
           step();
         }
       }}
-      onPointerUp={() => { gesture.current = null; }}
-      onPointerCancel={() => { gesture.current = null; }}
+      onPointerUp={() => { gesture.current = null; setPressed(false); }}
+      onPointerCancel={() => { gesture.current = null; setPressed(false); }}
       onClick={(e) => {
         e.stopPropagation(); // never the dial's tap, never the stage's «tap outside»
-        // a click that ends a drag has already stepped; a keyboard click (detail 0) always steps
+        // a click that ends a swipe has already stepped; a keyboard click (detail 0) always steps
         if (dragged.current && e.detail > 0) {
           dragged.current = false;
           return;
@@ -828,7 +868,7 @@ export interface BiologicClockFaceProps {
   className?: string;
   /** The clay finish; Moonlit by default. */
   finish?: Finish;
-  /** Tap or drag on the bezel → the next finish (the light travels to the next point). Without it the bezel is a picture, not a control. */
+  /** Tap or swipe on the crown → the next finish (the light flows to the next socket). Without it the crown is a picture, not a control. */
   onCycleFinish?: () => void;
 }
 
@@ -1189,9 +1229,6 @@ export const BiologicClockFace = ({
           </clipPath>
         </defs>
 
-        {/* ── Bezel: fine knurl ticks carved into the outer clay rim, with a clear patch where the three points sit ── */}
-        <Knurl />
-
         {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday in their own colours, a gap between sections ── */}
         {expanded && (
           <g className="bio-clock__ring" data-ring="year">
@@ -1331,10 +1368,11 @@ export const BiologicClockFace = ({
           draggable={false}
           decoding="async"
         />
-        <FinishBezel
+        <FinishCrown
           finish={finish}
           uid={uid}
-          hitUnits={Math.ceil((BEZEL_HIT_PX / unitPx) * 100) / 100}
+          hitUnitsW={Math.ceil((CROWN.hitPxW / unitPx) * 100) / 100}
+          hitUnitsH={Math.ceil((CROWN.hitPxH / unitPx) * 100) / 100}
           label={fmt("village.clock.finish", "Clock finish: {{name}}. Tap for next", { name: fmt(`village.clock.finishName.${finish}`, style.name) })}
           onCycle={onCycleFinish}
         />

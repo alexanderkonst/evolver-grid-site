@@ -1,9 +1,9 @@
 /* BiologicClock v9 (issue #608): Year and Day are thin plasma rings outside the clay rim (stacked strokes in the SVG, no filter), the clay
-   disc stays dial-sized, and the side button is replaced by a bezel (knurl + three inlaid points at 3 o'clock; a tap or drag on the rim
-   moves the light to the next point and switches the finish).
+   disc stays dial-sized, and the side button is replaced by a crown (Crown v2: a knurled crown outside the rim at 3 o'clock with three gold sockets
+   above it; a tap or swipe on the crown moves the light to the next socket and switches the finish).
    BiologicClock v8 (issue #574): the craft layer. The dial is a disc of clay (a pre-rendered tile per finish, moonlit by CSS brightness),
    the rings are carved in it and inlaid with light in the SVG, the word ring and the emblem are pre-rendered images, the centre words are
-   Philosopher. Everything is decoration except the dial and the bezel (the controls). No WebGL, no canvas, no runtime SVG filters. */
+   Philosopher. Everything is decoration except the dial and the crown (the controls). No WebGL, no canvas, no runtime SVG filters. */
 @font-face {
   font-family: "Philosopher"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("/fonts/Philosopher-Regular.woff2") format("woff2");
@@ -44,7 +44,7 @@
    and their labels); the clay disc inside it stays dial-sized. Nothing sticks out of the dial's circle. */
 .bio-clock__watch { display: flex; flex: none; flex-direction: column; align-items: center; max-width: 100%; box-sizing: border-box; }
 .bio-clock__stage {
-  --bc-k: 1; /* 200 / viewBox width: 1 in views 1–2, 0.72 in view 3 (the clay layer, the emblem and the bezel keep the dial's size) */
+  --bc-k: 1; /* 200 / viewBox width: 1 in views 1–2, 0.72 in view 3 (the clay layer, the emblem and the crown keep the dial's size) */
   position: relative; flex: none; container-type: inline-size;
   width: calc(var(--bc-size) * var(--bc-grow)); max-width: 100%; aspect-ratio: 1 / 1;
 }
@@ -104,25 +104,29 @@
 /* The ring is for keyboard focus only: a mouse click must leave no frame behind (it did, after a click) */
 .bio-clock__dial:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .bio-clock__dial:focus-visible { outline: 2px solid rgb(var(--bc-silver)); outline-offset: 4px; border-radius: 50%; }
-/* Bezel index v1: the rim is a bezel. The knurl is a picture in the dial's SVG. The control is a button the size of the dial whose own box
-   takes no taps (the dial keeps them); only the thin band round the rim does (`.bio-clock__bezel-hit`, >= 44 px thick, mostly outside the
-   rim, a stroke-only circle). The three points and the travelling light are drawn in the same dial-sized SVG. */
-.bio-clock__bezel {
+/* Crown v2: a knurled crown outside the rim at 3 o'clock, three gold sockets above it. The control is a button the size of the dial whose own
+   box takes no taps (the dial keeps them); only the crown's hit box does (`.bio-clock__crown-hit`, >= 44 x 64 px). The crown, the sockets and
+   the travelling light are drawn in the same dial-sized SVG, which may overflow the dial: the crown sits outside the rim. */
+.bio-clock__crown {
   position: absolute; z-index: 5; inset: calc((1 - var(--bc-k)) * 50%); display: block; padding: 0; margin: 0; border: 0; border-radius: 50%;
   background: transparent; pointer-events: none; -webkit-tap-highlight-color: transparent;
 }
-.bio-clock__bezel-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.bio-clock__bezel-hit { pointer-events: stroke; cursor: pointer; touch-action: none; }
-.bio-clock__bezel-focus { opacity: 0; }
-.bio-clock__bezel:focus-visible { outline: none; }
-.bio-clock__bezel:focus-visible .bio-clock__bezel-focus { opacity: 1; }
-/* the light travels along the bezel (a rotation about the dial's centre) in 350 ms, ease-out; the lit gem breathes (8 s, 0.85 – 1) */
-.bio-clock__bezel-light { transition: transform 350ms cubic-bezier(0.22, 0.61, 0.36, 1); }
-.bio-clock__bezel-gem { fill: #fff4dc; stroke: rgba(120, 90, 40, 0.55); stroke-width: 0.5; animation: bc-breathe 8s ease-in-out infinite; }
+.bio-clock__crown-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bio-clock__crown-hit { pointer-events: all; cursor: pointer; touch-action: none; }
+.bio-clock__crown-focus { opacity: 0; }
+.bio-clock__crown:focus-visible { outline: none; }
+.bio-clock__crown:focus-visible .bio-clock__crown-focus { opacity: 1; }
+/* the press: the crown goes in by 1 unit */
+.bio-clock__crown-body { transition: transform 90ms ease-out; }
+.bio-clock__crown-body.is-pressed { transform: translateX(-1px); }
+/* the light flows along the rim groove (a rotation about the dial's centre) in 350 ms, ease-out; the lit gem breathes (8 s, 0.85 – 1) */
+.bio-clock__crown-light { transition: transform 350ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+.bio-clock__crown-gem { fill: #ffe9b0; stroke: rgba(120, 90, 40, 0.55); stroke-width: 0.5; animation: bc-breathe 8s ease-in-out infinite; }
 @keyframes bc-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
 @media (prefers-reduced-motion: reduce) {
-  .bio-clock__bezel-light { transition: none; }
-  .bio-clock__bezel-gem { animation: none; }
+  .bio-clock__crown-light { transition: none; }
+  .bio-clock__crown-gem { animation: none; }
+  .bio-clock__crown-body { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bio-clock__layer.is-entering { animation: none; } }
 
@@ -237,10 +241,13 @@
   .bio-clock__arc-lived, .bio-clock__arc-ahead, .bio-clock__year--empty { stroke: CanvasText; }
   .bio-clock__plasma-glow { display: none; }
   .bio-clock__plasma-core { stroke: CanvasText; }
-  .bio-clock__knurl-cut, .bio-clock__knurl-lip { stroke: CanvasText; }
-  .bio-clock__bezel-point circle { fill: CanvasText; }
-  .bio-clock__bezel-gem { fill: Highlight; stroke: CanvasText; }
-  .bio-clock__bezel:focus-visible .bio-clock__bezel-focus { stroke: Highlight; }
+  .bio-clock__crown-head, .bio-clock__crown-stem { fill: ButtonFace; stroke: CanvasText; stroke-width: 0.6; }
+  .bio-clock__crown-knurl-cut, .bio-clock__crown-knurl-lip { stroke: CanvasText; }
+  .bio-clock__crown-shadow, .bio-clock__crown-strip-glow, .bio-clock__crown-halo { display: none; }
+  .bio-clock__crown-strip { fill: Highlight; }
+  .bio-clock__crown-socket { fill: Canvas; stroke: CanvasText; }
+  .bio-clock__crown-gem { fill: Highlight; stroke: CanvasText; }
+  .bio-clock__crown:focus-visible .bio-clock__crown-focus { stroke: Highlight; }
   .bio-clock__word, .bio-clock__plasma-label { fill: CanvasText !important; stroke: none; }
   .bio-clock__cue { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
 }
