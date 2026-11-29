@@ -408,6 +408,13 @@ interface GameShellV2Props {
     defaultRailMinimized?: boolean;
     /** Open pane 2 collapsed on entry while keeping its restore toggle available. */
     defaultSectionsPanelClosed?: boolean;
+    /**
+     * Issue #626: the page has no pane-2 rows at all (the /equilibrium clock stage). Pane 2 and its expand
+     * strip are never drawn, so no empty dark column can appear, and the rail seam stays as the one chevron
+     * that folds and unfolds the menu (it used to vanish the moment the rail unfolded, leaving only the
+     * strip that opened the empty pane, which had no control to close it).
+     */
+    hideSectionsPane?: boolean;
     /** Force a conceptual space for root-level surfaces such as /:username. */
     spaceOverride?: string;
 }
@@ -461,11 +468,13 @@ export const GameShellV2 = (props: GameShellV2Props) => {
  * Panel 2: SectionsPanel (sections list)
  * Panel 3: Content area
  */
-const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, spaceOverride }: GameShellV2Props) => {
+const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, hideSectionsPane = false, spaceOverride }: GameShellV2Props) => {
     const { t } = useTranslation();
     const { toast } = useToast();
     const location = useLocation();
     const isAuthRoute = location.pathname === "/auth" || location.pathname.startsWith("/auth/");
+    // Auth and the clock stage have no pane 2: no pane, no expand strip, the rail seam is the one control.
+    const hasNoPane = isAuthRoute || hideSectionsPane;
     // Day 82 v4 (Sasha 2026-05-24): pane-1 minimize state. Defaults to
     // ON when the page passes defaultRailMinimized — Karime's pages open
     // with the rail in compact (icon-only) mode so the editorial card
@@ -633,7 +642,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     // Navigation state
     const [activeSpaceId, setActiveSpaceId] = useState<string>("next-move");
     const [sectionsPanelOpen, setSectionsPanelOpen] = useState(() => {
-        if (defaultSectionsPanelClosed || isAuthRoute) return false;
+        if (defaultSectionsPanelClosed || hasNoPane) return false;
         // Day 48 (Sasha): Pane 2 is CLOSED only on the very first page
         // (landing) so the primary "Find your top talent" CTA gets full
         // attention. On every other funnel surface — /playbook, /path,
@@ -689,9 +698,9 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     // sections for it, so it stays closed. The rail is the one shared rail (WP-4);
     // it is no longer forced compact here.
     useEffect(() => {
-        if (!isAuthRoute) return;
+        if (!hasNoPane) return;
         setSectionsPanelOpen(false);
-    }, [isAuthRoute]);
+    }, [hasNoPane]);
     // Issue #443 wave 3 (item 6): a place whose pane has no rows for this player starts with pane 2
     // closed (one expand control), and opens again when the player walks to a place that has rows.
     // Only the pane's own auto-close is undone; a pane the player closed stays closed.
@@ -919,7 +928,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     const [stoodInPlace, setStoodInPlace] = useState(activePlace);
     if (activePlace && activePlace !== stoodInPlace) {
         setStoodInPlace(activePlace);
-        if (stoodInPlace && !isAuthRoute) setSectionsPanelOpen(true);
+        if (stoodInPlace && !hasNoPane) setSectionsPanelOpen(true);
     }
     const activePlaceData = RAIL_PLACES.find((p) => p.key === activePlace);
     // §25.14: the sign in pane 2's header is lit with the rest of its quarter (nothing lit until the save loads).
@@ -1422,7 +1431,9 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     // the seam; a second strip (rail minimize) beside it drew two parallel columns. The rail
     // strip stays while pane 2 is open, on routes without an expand strip (auth), and whenever
     // the rail is minimized (it is the only way back to the full rail).
-    const showRailSeam = sectionsPanelOpen || railMinimized || isAuthRoute;
+    // The pane as drawn: a page with no pane never shows one, whatever an event, a shortcut or a place change set.
+    const paneOpen = sectionsPanelOpen && !hasNoPane;
+    const showRailSeam = paneOpen || railMinimized || hasNoPane;
 
     // Phone drawer: Esc, a route change (rail logo, Settings, Log in) or opening the chat
     // popover closes it. The backdrop button and place/section picks close it directly.
@@ -1794,17 +1805,17 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                     data-pane="2"
                     // Issue #443 wave 3 (item 2): a closed pane is clipped to 0 width, but its controls
                     // were still in the tab order and the accessibility tree next to the expand control.
-                    aria-hidden={sectionsPanelOpen ? undefined : true}
+                    aria-hidden={paneOpen ? undefined : true}
                     ref={(el) => {
                         // React 18 has no `inert` prop; the attribute keeps focus and taps out of a closed pane.
                         if (!el) return;
-                        if (sectionsPanelOpen) el.removeAttribute("inert");
+                        if (paneOpen) el.removeAttribute("inert");
                         else el.setAttribute("inert", "");
                     }}
                     className={cn(
                         "transition-all duration-[var(--motion-fast)] ease-[var(--motion-ease)] h-dvh overflow-hidden z-30 min-w-0 transform-gpu",
                         isAiOsRoute ? "shrink-0" : "sticky top-0",
-                        sectionsPanelOpen ? "w-[260px]" : "w-0 basis-0"
+                        paneOpen ? "w-[260px]" : "w-0 basis-0"
                     )}
                 >
                     <SectionsPanel
@@ -1815,7 +1826,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                         placeLine={activePlaceLine}
                         onSectionSelect={handleSectionSelect}
                         // Open pane → the hide control; closed pane → none (the expand strip is the only control).
-                        onClose={sectionsPanelOpen ? toggleSectionsPanel : undefined}
+                        onClose={paneOpen ? toggleSectionsPanel : undefined}
                         onEmptyChange={handlePaneEmptyChange}
                         className="h-full w-[260px]"
                         pageOwnsBackground={pageOwnsBackground}
@@ -1823,7 +1834,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                     />
                     {__spaceShipSkin === "lapis" && (
                         <PlaneJoint
-                            key={`sections-joint-${sectionsPanelOpen ? "open" : "closed"}`}
+                            key={`sections-joint-${paneOpen ? "open" : "closed"}`}
                             kind="rail"
                             moving
                         />
@@ -1852,7 +1863,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                        why the button showed there but not on /ai-os.
                        z-30 puts the reopen column on the same stacking
                        layer as pane 1 + pane 2, above page overlays. */}
-                {!sectionsPanelOpen && !isAuthRoute && (
+                {!paneOpen && !hasNoPane && (
                     /* Day 85 (Sasha 2026-05-27): Day 84 collapsed-spine
                        treatment reverted. The gold ornate spine read as
                        Victorian against the cinematic hero. Restored

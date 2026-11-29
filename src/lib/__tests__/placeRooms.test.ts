@@ -155,7 +155,7 @@ describe("second pane contracts (source pins)", () => {
   it("the shell opens pane 2 only when the player moves from one place to another", () => {
     const shell = read("src/components/game/GameShellV2.tsx");
     expect(shell).toMatch(/if \(activePlace && activePlace !== stoodInPlace\) \{/);
-    expect(shell).toMatch(/if \(stoodInPlace && !isAuthRoute\) setSectionsPanelOpen\(true\)/);
+    expect(shell).toMatch(/if \(stoodInPlace && !hasNoPane\) setSectionsPanelOpen\(true\)/);
   });
 });
 

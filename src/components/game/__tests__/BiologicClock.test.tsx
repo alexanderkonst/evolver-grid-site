@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
-import { STAGE_SIZE_CSS } from "@/lib/clockStage";
+import { STAGE_CROWN_ROOM, STAGE_SIZE_CSS } from "@/lib/clockStage";
 import {
   BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, SEASON_COLOURS, VIEW_KEY, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
@@ -1010,7 +1010,7 @@ describe("Year and Day v9: plasma rings (#608)", () => {
     const year = label("year");
     const day = label("day");
     expect(texts(year)).toEqual(["year", "harvest"]);
-    expect(texts(day)).toEqual(["day", "day"]); // 16:38 is the «day» part
+    expect(texts(day)).toEqual(["day"]); // 16:38 is the «day» part: «day / day» is one line, not the same word twice (issue #626)
     expect(html).not.toMatch(/\d{1,2}:\d{2}/);
     // regular word + bold word
     expect(year).toMatch(/bio-clock__plasma-label--name[^>]*>year</);
@@ -1026,7 +1026,7 @@ describe("Year and Day v9: plasma rings (#608)", () => {
         expect(Number(m[1]) * (size / 200), `${size}px dial`).toBeGreaterThanOrEqual(12);
         expect(contrastRatio(m[2], "#070b16"), `${m[2]}`).toBeGreaterThanOrEqual(4.5);
       }
-      expect(h.match(/class="bio-clock__plasma-label /g)).toHaveLength(4);
+      expect(h.match(/class="bio-clock__plasma-label /g)).toHaveLength(3); // year (2 lines) + day (1 line: «day / day» is drawn once at this hour)
     }
     expect(css).toMatch(/\.bio-clock__plasma-label \{[^}]*paint-order: stroke/s); // the dark halo that carries the contrast on any page
   });
@@ -1409,8 +1409,9 @@ describe("walk-through point fixes (#614)", () => {
     const crownPx = CROWN.headX1 - 200; // the 200 px village dial: 1 unit = 1 px
     for (const m of dial.matchAll(/\.moon-dial\.vl-watch \{[^}]*right: (\d+)px/g)) expect(Number(m[1]) - crownPx).toBeGreaterThanOrEqual(8);
     expect([...dial.matchAll(/\.moon-dial\.vl-watch \{[^}]*right: (\d+)px/g)].length).toBeGreaterThanOrEqual(2); // desktop and phone
-    // /equilibrium: the square leaves room for the crown (3.8% of the dial) and air
-    expect(readFileSync(new URL("../../../pages/ClockStagePage.css", import.meta.url), "utf8")).toMatch(/max-width: calc\(100% \/ 1\.15\)/);
+    // /equilibrium: the dial's size leaves room for the crown (3.8% of the dial, on one side of a centred dial) and air (issue #626: in STAGE_SIZE_CSS)
+    expect(STAGE_CROWN_ROOM).toBeGreaterThanOrEqual(1 + (2 * (CROWN.headX1 - 200)) / 200);
+    expect(STAGE_SIZE_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
   });
 
   it("4b · issue #623: everything the crown draws (its soft shadow included) keeps 8 px from the viewport edge on the village", () => {
@@ -1429,20 +1430,31 @@ describe("walk-through point fixes (#614)", () => {
     expect(dial).toMatch(/\.moon-dial \.moon-dial__clock \{ --bc-size: 200px; \}/);
   });
 
-  it("4c · issue #623: on /equilibrium the open panel sits in the flow under the dial, and the dial leaves room for it", () => {
+  it("4c · issues #623, #626: on /equilibrium the open panel sits in the flow under the dial, and the dial leaves room for it", () => {
     const stageCss = readFileSync(new URL("../../../pages/ClockStagePage.css", import.meta.url), "utf8");
     const panel = /\.clock-stage__square \.bio-clock--card \.bio-clock__readout \{[^}]*\}/s.exec(stageCss)?.[0] ?? "";
     expect(panel).not.toBe("");
-    expect(panel).not.toMatch(/position:\s*absolute/); // no longer laid over the dial's lower half
+    expect(panel).not.toMatch(/position:\s*absolute/); // never laid over the dial's lower half
     expect(panel).toMatch(/position:\s*relative/);
     expect(panel).toMatch(/z-index:\s*6/);
-    // views 2 and 3 take a reserve off the height the dial may use
+    // every view keeps a reserve under the dial: the «tap» chip in view 1, the whole panel in views 2–3
+    expect(stageCss).toMatch(/\.clock-stage \{[^}]*--stage-reserve:\s*\d+px/s);
     expect(stageCss).toMatch(/\.clock-stage:has\([^)]*data-view="2"[^)]*data-view="3"[^)]*\)\s*\{[^}]*--stage-reserve:/s);
     expect(STAGE_SIZE_CSS).toContain("var(--stage-reserve");
-    // the reserve is at least the panel's own height cap, so the two can never overlap
+    // the reserve is at least the panel's own height cap, so the two can never overlap; the panel scrolls inside the cap
     expect(stageCss).toMatch(/--stage-panel-max:/);
     expect(stageCss).toMatch(/--stage-reserve:\s*calc\(var\(--stage-panel-max\)/);
     expect(panel).toMatch(/max-height:\s*var\(--stage-panel-max\)/);
+    expect(panel).toMatch(/overflow-y:\s*auto/);
+    // the panel's width follows the stage, never the dial: the dial shrinking to fit cannot make the panel taller (no feedback loop)
+    expect(panel).toMatch(/width:\s*min\(340px, calc\(100cqw/);
+  });
+
+  it("4d · issue #626: the stage is the box the dial is sized to (container-type: size), and the square takes the whole box", () => {
+    const stageCss = readFileSync(new URL("../../../pages/ClockStagePage.css", import.meta.url), "utf8");
+    expect(/\.clock-stage \{[^}]*container-type:\s*size/s.test(stageCss)).toBe(true);
+    expect(/\.clock-stage__square \{[^}]*width:\s*100%/s.test(stageCss)).toBe(true);
+    expect(stageCss).not.toMatch(/var\(--stage-size\)/); // the old window-sized square is gone
   });
 
   it("5 · the lit light is soft: a small halo that stays inside its neighbours' clay, a gem smaller than its socket", () => {

@@ -19,9 +19,22 @@ describe("wave 3 shell contracts", () => {
 
   it("items 1 and 2: a closed pane 2 keeps one seam strip and no hide control", () => {
     const shell = read("components/game/GameShellV2.tsx");
-    expect(shell).toMatch(/showRailSeam = sectionsPanelOpen \|\| railMinimized \|\| isAuthRoute/);
-    expect(shell).toMatch(/onClose=\{sectionsPanelOpen \? toggleSectionsPanel : undefined\}/);
+    expect(shell).toMatch(/showRailSeam = paneOpen \|\| railMinimized \|\| hasNoPane/);
+    expect(shell).toMatch(/onClose=\{paneOpen \? toggleSectionsPanel : undefined\}/);
     expect(shell).toMatch(/setAttribute\("inert", ""\)/);
+  });
+
+  it("issue #626: a page with no pane 2 (the /equilibrium stage) never draws it or its expand strip, and keeps the rail seam as the one toggle", () => {
+    const shell = read("components/game/GameShellV2.tsx");
+    expect(shell).toMatch(/hideSectionsPane\?: boolean/);
+    expect(shell).toMatch(/const hasNoPane = isAuthRoute \|\| hideSectionsPane;/);
+    // pane drawn only when it is wanted and the page has one; the expand strip is not drawn on such a page
+    expect(shell).toMatch(/const paneOpen = sectionsPanelOpen && !hasNoPane;/);
+    expect(shell).toMatch(/\{!paneOpen && !hasNoPane && \(/);
+    // the rail seam stays on such a page whether the rail is folded or not: it is the only control left, so a second click folds the menu back
+    expect(shell).toMatch(/showRailSeam = paneOpen \|\| railMinimized \|\| hasNoPane/);
+    const page = readFileSync(resolve(__dirname, "../../../pages/ClockStagePage.tsx"), "utf8");
+    expect(page).toMatch(/<GameShellV2 [^>]*hideSectionsPane/);
   });
 
   it("item 2: the Quest Board opens pane 2 by default", () => {

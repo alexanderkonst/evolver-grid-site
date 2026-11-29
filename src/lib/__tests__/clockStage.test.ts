@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_STAGE_BG, DRIFT_EVERY_MS, DRIFT_MAX_PX, STAGE_BG_KEY, STAGE_SIZE_CSS, STAGE_TICK_MS,
+  DEFAULT_STAGE_BG, DRIFT_EVERY_MS, DRIFT_MAX_PX, STAGE_BG_KEY, STAGE_CROWN_ROOM, STAGE_MARGIN_PX, STAGE_SIZE_CSS, STAGE_TICK_MS,
   driftOffset, loadStageBg, nextStageBg, saveStageBg, type StageBg,
 } from "../clockStage";
 
@@ -59,11 +59,22 @@ describe("clock stage timing and size (spec items 3, 6, 8)", () => {
     expect(driftOffset(() => 1)).toEqual({ x: 2, y: 2 });
   });
 
-  it("the dial is 92% of the shorter screen side, inside the safe area", () => {
+  it("the dial fits the stage's own box, not the window (issue #626)", () => {
+    // container units: the stage's width and height, so an open menu (which narrows the pane) shrinks the dial with it
     expect(STAGE_SIZE_CSS).toContain("min(");
-    expect(STAGE_SIZE_CSS).toContain("100vw");
-    expect(STAGE_SIZE_CSS).toContain("100dvh");
-    expect(STAGE_SIZE_CSS).toContain("env(safe-area-inset-top");
-    expect(STAGE_SIZE_CSS).toContain("0.92");
+    expect(STAGE_SIZE_CSS).toContain("100cqw");
+    expect(STAGE_SIZE_CSS).toContain("100cqh");
+    expect(STAGE_SIZE_CSS).not.toContain("100vw");
+    expect(STAGE_SIZE_CSS).not.toContain("100dvh");
+    // minus margins on both sides, minus what the page keeps under the dial, divided by the view's outward growth (1 in views 1–2, 1.38 in view 3)
+    expect(STAGE_SIZE_CSS).toContain(`2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`);
+    expect(STAGE_SIZE_CSS).toContain("var(--stage-reserve");
+    expect(STAGE_SIZE_CSS).toMatch(/\/ var\(--bc-grow, 1\)\)$/);
+  });
+
+  it("the crown's room: the dial is centred, the crown (3.8% of the dial) sticks out on one side, so the width leaves 2 × that", () => {
+    const CROWN_OUT = 7.6 / 200; // CROWN.headX1 - 200 on the 200-unit dial (BiologicClock.test.tsx pins it)
+    expect(STAGE_CROWN_ROOM).toBeGreaterThanOrEqual(1 + 2 * CROWN_OUT);
+    expect(STAGE_SIZE_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
   });
 });
