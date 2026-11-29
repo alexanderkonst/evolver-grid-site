@@ -67,7 +67,7 @@ const SPACES: SpaceDefinition[] = [
             { id: "daily-loop", version: "0.7", stage: "Alpha", route: "/game/next-move", hasDependencies: true, submoduleCount: 4 },
             { id: "library", version: "0.7", stage: "Alpha", route: "/library", submoduleCount: 6 },
             { id: "growth-paths", version: "0.7", stage: "Alpha", route: "/game/learn/paths", hasDependencies: true, submoduleCount: 48 },
-            { id: "skill-trees", version: "0.3", stage: "Prototype", route: "/game/skill-trees", hasDependencies: true },
+            { id: "skill-trees", version: "0.3", stage: "Prototype", route: "/game/learn/paths", hasDependencies: true },
         ],
     },
     {

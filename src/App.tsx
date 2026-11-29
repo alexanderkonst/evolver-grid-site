@@ -150,6 +150,7 @@ const TestimonialsPreview = lazy(() => import("./pages/TestimonialsPreview"));
 // in-platform per-founder offer surface. Lives in BUILD space, route
 // is public so the direct URL is shareable cold; sidebar row gated.
 import KarimeOffer from "./pages/KarimeOffer";
+import ClockStagePage from "./pages/ClockStagePage";
 import KarimeIntroduction from "./pages/KarimeIntroduction";
 // Day 81 (Sasha 2026-05-23): Karime's preparatory page — Sasha sends
 // this URL manually on WhatsApp after the initial inbound from the
@@ -1109,9 +1110,11 @@ const App = () => (
                   </Route>
                   {/* Tools */}
                   <Route path="/transcriber" element={<RequireAuth><Transcriber /></RequireAuth>} />
-                  {/* Equilibrium v1.x clock retired in favor of v2 — redirect.
-                      Sasha 2026-05-15: cut-over confirmed; bookmarks land on v2. */}
-                  <Route path="/equilibrium" element={<Navigate to="/build/equilibrium" replace />} />
+                  {/* iPad clock stage (issue #575, Sasha 2026-11-26 17:45): /equilibrium is the full-screen
+                      Biologic Clock. It was a redirect to /build/equilibrium (the product page, unchanged).
+                      Public: a guest sees the real moon and week. The page mounts its own shell (holdout in
+                      shellRoutes.ts) so the nav starts folded. */}
+                  <Route path="/equilibrium" element={<ClockStagePage />} />
                   {/* Equilibrium v2 — Biologic Watch (platform-resident, BUILD space) */}
                   <Route path="/build/equilibrium" element={<MeGate><GameShellV2 hideLogo><EquilibriumV2Page /></GameShellV2></MeGate>} />
                   {/* Day 80 (Sasha 2026-05-23): Karime's offering page.

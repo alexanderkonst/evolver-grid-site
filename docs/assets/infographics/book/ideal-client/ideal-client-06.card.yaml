@@ -2,13 +2,15 @@ id: ideal-client-06
 chapter: "3.2"
 number: 6
 of: 9
-title: "The Product Ladder"
-caption: "Describe the path you walked, then cut it into pieces that make sense."
+title: "Cut the path you walked into pieces that make sense"
+caption: "Long-term container, higher ticket, entry product, free lead magnet."
 skin: v4
 max_words: 85
 parity: {module: ideal_client, fn: k6, index: 6}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 89 words, over the 85 this card was drawn with."
 text:
-  eyebrow: "Offers · Your path in pieces"
+  eyebrow: "Product ladder · Your path in pieces"
   rungs:
     - {title: "Long-term container", sub: "the whole way to where you now stand"}
     - {title: "Higher ticket", sub: "the next product, maybe a two-day"}

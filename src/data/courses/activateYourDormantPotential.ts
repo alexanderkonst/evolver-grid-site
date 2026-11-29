@@ -7,7 +7,9 @@
  *
  *  - `youtubeId` starting with "TBD" = video not uploaded yet. The UI skips
  *    those episodes; replace the id with the real one and it appears.
- *  - `infographic` (optional) = image URL or /public path shown under the player.
+ *  - `infographic` (optional) = image URL or /public path (or a list of them) shown under the player.
+ *  - `points` / `practice` (optional) = an episode's text. With no video and at least one point, the
+ *    episode shows its text in place of the player and is not hidden (hidden = no video AND no points).
  *  - Videos are Unlisted on YouTube; embedded via youtube-nocookie.com.
  *  - Episode titles stay English in every locale.
  */
@@ -92,6 +94,41 @@ export const COURSE_MODULES: CourseModule[] = [
             { code: "B01E01", title: "Body Path: Your Foundation", youtubeId: "A3en7avoljE" },
             { code: "B01E02", title: "Physical Mastery Foundations", youtubeId: "-XzXV9TR9z4" },
             { code: "B01E03", title: "Listening to Your Body", youtubeId: "Pr5E3a1oz5U" },
+            // Text-only episodes (no video yet, so they show points + practice + cards: CourseEpisode.points).
+            // Text signed by Sasha 2026-11-26 11:47, verbatim (issue #540). Codes B02E01/B02E02: proposed, for Sasha to confirm.
+            // TODO(#540): add the video (NotebookLM micro-module, unlisted upload pending) as `youtubeId`; the player then replaces the text view.
+            {
+                code: "B02E01",
+                title: "Excitement as a body signal",
+                youtubeId: "",
+                infographic: "/infographics/courses/activate-your-dormant-potential/B01.png", // card B01 v3.4 (#569, #591), EN; ES and RU copies sit beside it as B01.es.png, B01.ru.png (not wired: one field, no locale switch yet)
+                points: [
+                    "Excitement is a body signal: the felt sense of passion points to your next step.",
+                    "Follow it until it fades on its own, not until fear dampens it.",
+                    "Borrowed beliefs feel heavy; your own weigh nothing.",
+                ],
+                practice:
+                    "Notice which option in front of you makes your body light up; take the smallest step on it today.",
+                practiceDuration: "60 s",
+            },
+            {
+                code: "B02E02",
+                title: "Energy is received",
+                youtubeId: "",
+                infographic: [
+                    "/infographics/courses/activate-your-dormant-potential/B02.png", // card B02 v3 (#569), EN
+                    "/infographics/courses/activate-your-dormant-potential/B03.png", // card B03 v1 (#569), EN
+                ],
+                points: [
+                    "Your body is a river, not a battery: it receives energy and releases it.",
+                    "Tiredness is blockage, not lack of fuel: remove before you add.",
+                    "Breathe into the belly: heaven and earth meet in the hara.",
+                    "Eat simple, local, seasonal; notice what leaves you heavy.",
+                ],
+                practice:
+                    "Ten slow breaths into the belly; name one thing to remove this week (food, thought, held emotion).",
+                practiceDuration: "60 s",
+            },
         ],
     },
     {
@@ -137,9 +174,12 @@ export const ACTIVATE_YOUR_DORMANT_POTENTIAL: CourseConfig = {
     title: COURSE_TITLE,
     // «Mini-training» is the word for ADP in UI copy (course-from-source.md §Words; issue #523).
     eyebrowKey: "course.eyebrowMiniTraining",
-    version: "1.0",
-    updatedAt: "2026-11-25",
-    changelog: [{ version: "1.0", date: "2026-11-25", summary: "First public version" }],
+    version: "1.1",
+    updatedAt: "2026-11-28",
+    changelog: [
+        { version: "1.0", date: "2026-11-25", summary: "First public version" },
+        { version: "1.1", date: "2026-11-28", summary: "Body: two new episodes, after Bashar and Michio Kushi" },
+    ],
     level: "Fundamental",
     category: "General",
     taglineKey: "course.tagline",

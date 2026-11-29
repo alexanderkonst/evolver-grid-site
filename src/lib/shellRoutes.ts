@@ -62,6 +62,7 @@ const HOLDOUT_EXACT = new Set<string>([
     "/quiz",                 // TransitionQuizPage — standalone, own layout, no shell
     "/game/settings",        // Settings (showNavigation)
     "/start",                // OnboardingPage → TourStepsScreen (showNavigation)
+    "/equilibrium",          // ClockStagePage (issue #575): own shell, hideLogo + rail folded + pane 2 closed on entry
 ]);
 
 const HOLDOUT_PREFIX: string[] = [

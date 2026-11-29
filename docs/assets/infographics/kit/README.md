@@ -12,6 +12,7 @@ Needs `pip install pillow numpy pyyaml` (matplotlib + scipy only for the old `fy
 | `lint.py` | 8 rules on a rendered card, read from `card.log` (not image recognition) |
 | `book_build.py` | the Book from one manifest: `book/book.yaml` → render, lint, PNGs, reader data, BOOK.md blocks, `book/sheet.png`; `--check` for CI (see Book below) |
 | `asis.py` | as-is cards (`kind: as_is`): the author's picture converted to PNG, never drawn or restyled; its two lint rules (see Recipe: add a card the author drew) |
+| `modules.py`, `modules.yaml`, `modules.lock.json` | the infographic constructor: the seven modules of [infographic.md](../../../templates/infographic.md) v2.0 (version, code, lint rules each), their lint and the card rules that belong to them (see Modules below) |
 | `book_sync.py` | `--check`: spec title/caption equal `BOOK.md` and `src/data/infographicBook.ts` |
 | `sheet.py` | one contact sheet PNG per batch: grid, each card with id + title |
 | `compare.py` | mean abs pixel diff of a ported card against the engine-v4 render it came from |
@@ -33,6 +34,47 @@ Tokens only; the PIL vocabulary (`vocab.py`) draws `v4`. `grayscale` is consumed
 | type | Cormorant Garamond + Space Grotesk | Space Grotesk, lowercase | Cormorant Garamond Light + IBM Plex Mono Light |
 | min font, max words | 16 px, 25 | 16 px, 25 | 16 px, 25 |
 
+## Invariants
+
+Fixed elements of the `v4` skin: the same on every card, in the same place, never restyled per card.
+
+| Element | Where | Source |
+|---|---|---|
+| site | footer, left: `findyourtoptalent.com` | drawn by the footer (`engine-v4/v4lib.py`; lint rule `footer`) |
+| header centre line | the eyebrow line (number, dot, eyebrow text) and the Moon share one vertical centre line: Moon centre y = the eyebrow's capital-height centre (`HEADER_CY` = 89, 1× px; the Moon was at 74 before #595). Moon size and right margin unchanged | `engine-v4/moon.py` (`HEADER_CY`, `MOON_CENTER`, `y_for_cap_center`); the eyebrow is placed by `NCard._header` (`engine-v4/primitives2.py`). Test `CentreLines` |
+| footer centre line | logo, site, credit ("After ...") and `NN / TT` share one exact vertical centre line (`FOOTER_CY` = 1281): the logo's own centre, the capital-height centre of each text. A card script never places any of them: `V4.footer` draws all four, the credit comes from `text.attribution` through `c.credit` | `engine-v4/moon.py` (`FOOTER_CY`, `y_for_cap_center`), `engine-v4/v4lib.py` (`V4.footer`). Test `CentreLines` |
+| logo | footer, left of the site: the star mark, always the green iridescent one (Sasha, 2026-11-28, issue #591): a thin-film star (circle + 15 chords) drawn into the iridescent mask by `star()` in the footer | `engine-v4/v4lib.py` (`V4.footer`, `star`). `_center()` must re-point `self._md` at the shifted mask, or the star is lost on every card whose body is centred and only its grey core shows (test `FooterLogo`) |
+| moon | top right, the full Moon (not a crescent), same centre (990, 74) and outer size (52 px across, x 964-1016, y 48-100 at 1080 wide) as the drawn disc it replaced: circular soft mask, screen-blended (the black sky adds nothing, so no square halo), over the soft glow | `engine-v4/moon-full.jpg`, public domain. Credit: NASA/GSFC/Arizona State University (LRO, LROC WAC), Wikimedia Commons `File:Moon_nearside_LRO.jpg`. Placed by `engine-v4/moon.py` (`MOON_CENTER`, `MOON_R`, `_moon_sprite`). It replaced the drawn crescent (issue #582); the photo is part of the renderer fingerprint, so changing it marks every card stale |
+
+## Modules (the constructor, issue #580 W0)
+
+[infographic.md](../../../templates/infographic.md) v2.0 is one template built from seven modules: M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD. `kit/modules.yaml` is their registry: per module its `version` (`major.minor`), the `code` that implements it, the lint `rules` that check it, `params` (what it offers), and a `log` (one line per version, newest last). `kit/modules.py` reads it:
+
+| Command (from `docs/assets/infographics/`) | |
+|---|---|
+| `python3 kit/modules.py` | check the registry and the card rules over the Book's cards and language variants (also run by `book_build.py` and `--check`) |
+| `python3 kit/modules.py --list` | the modules, versions and rules |
+| `python3 kit/modules.py --affected M3 [--choice photo]` | the cards that use a module (a module change lists these for re-render); a spec's `modules:` pin that is behind is marked |
+| `python3 kit/modules.py --write` | regenerate the module table in `docs/templates/infographic.md` |
+| `python3 kit/modules.py --lock` | record each module's code hash in `modules.lock.json`; refuses while code changed under an unchanged version |
+
+**A card spec = the modules it chooses + its content.** The choice is read from the spec's own fields: `skin` (M1), `text.photo` (M3: photo or geometry), `number` / `of` (M4), the `- Prism: <number> · <form>` line of its BOOK.md entry (M5), `lang` (M6). An optional `modules: {M1: "1.0"}` pins the module versions the card was drawn with. It draws nothing, so, like `ideas:`, its lines are left out of the lock fingerprint (`ideas.strip_ideas`): adding a pin never marks a PNG stale.
+
+Code is named in the registry as `file.py` (whole file), `file.py::A,B.c` (only those top-level names or `Class.method`, hashed from the source text) or `dir/`. Because the lock holds those hashes, a change to a module's code under an unchanged version fails the lint ("bump the version and add a log line"); the bump is then recorded with `--lock`. Module rules, in addition to the kit's `lint.py` rules (each rule belongs to exactly one module, checked by the registry lint):
+
+| Rule | Module | Fails when |
+|---|---|---|
+| `title-caption` | M2 | the caption repeats the title (equal, or starts with it), or the title is the eyebrow's topic |
+| `figure-photo` | M3 | `text.photo` names a file that is not in `photos/` beside the card |
+| `numbering` | M4 | `number` / `of` are not integers with 1 ≤ number ≤ of |
+| `attribution` | M4 | `text.attribution` is present and empty |
+| `assets` | M4 | the logo or Moon file is missing, or the Moon credit is not written in Invariants above |
+| `prism` | M5 | a BOOK.md `- Prism:` line does not read `<number> · <form>`, or the number is outside the module's list |
+| `language` | M6 | `lang` is not registered; a variant is not `<base id>.<lang>` of an existing card with the same chapter, number, of and skin; Cyrillic text without `lang: ru`; a registered font file is missing |
+| `registry` | M7 | a version is not `major.minor` or does not match its last log line; code, a rule or a template section is missing; the template's module table is stale; the lock disagrees; a `modules:` pin names no real module or version |
+
+The module rules apply to every card listed in `book/book.yaml` and to the language variants in `book/*/` (not to the unpublished `adp/` cards A01–A10 or `nature/` until they are listed). They are spec-level: they read fields and files, never pixels, and they draw nothing, so no PNG depends on them. Change a module: see "Changing a module" in the template.
+
 ## Card spec
 
 One file per card, beside its script and PNG: `<card>.card.yaml`, `<card>.py`, `<card>.png`. The spec is the single source of the card's text: the script reads `spec.text`, never literals.
@@ -41,7 +83,7 @@ One file per card, beside its script and PNG: `<card>.card.yaml`, `<card>.py`, `
 |---|---|---|
 | `id` | yes | Book id: `ideal-client-02`, `primitives-07`, `III.01` |
 | `chapter` | yes | Book chapter number as a string, `"3.2"` |
-| `title` | yes | the neon title on the card; equals the Book title |
+| `title` | yes | the shift, one complete thought, largest type (rule: [Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst)); the neon title on the card; equals the Book title. Topic or series name goes to `text.eyebrow`. Format is the standard card, no deviation (rules 8–9 in the same page) |
 | `caption` | yes | the one line under the title; equals the Book caption (`""` only if the Book has none, then the script draws its own line from `text`) |
 | `skin` | yes | `v4` \| `grayscale` \| `moonworld` |
 | `text` | yes | every other on-card string, any shape your script wants. `eyebrow` is read by `vocab.card()` |
@@ -59,11 +101,13 @@ id: ideal-client-02
 chapter: "3.2"
 number: 2
 of: 9
-title: Similar, and Different
-caption: Two corners make them like you. One corner makes them want to buy.
+title: "Two corners make them like you, one corner makes them want to buy"
+caption: "Identity and myth are similar. Threshold is the difference."
 skin: v4
 max_words: 35
 parity: {module: ideal_client, fn: k2, index: 2}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 41 words, over the 35 this card was drawn with."
 text:
   eyebrow: "Ideal client · The triangle"
   nodes:
@@ -111,6 +155,8 @@ Make a card: write the two files, then `python3 kit/render.py <card>.card.yaml` 
 | `footer` | no star mark or no `findyourtoptalent.com` |
 | `spec-fields` | a required spec field missing or empty, or an unknown skin |
 
+TODO (proposed, not implemented): rule `title-claim` ([Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), points 1 and 3). Fails when the title has no verb, or when it equals the eyebrow. Whether a title is the whole insight stays the author's self-check (point 6); lint only catches the two mechanical failures. Needs a verb test that works for EN titles first; open question: RU titles.
+
 What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*` / `c.gd.*` PIL calls inside a card script are invisible to it; use the vocabulary.
 
 ## Book sync
@@ -131,7 +177,28 @@ What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*
 | `python3 kit/book_build.py --check` | write nothing; exit 1 if anything is out of sync: stale PNG, stale public copy, hand-edited generated file, card not in the manifest, lint FAIL, spec vs BOOK.md prose. Compares fingerprints (`book/book.lock.json`), not pixels, so it is machine-independent |
 | `python3 kit/book_build.py --list` | the Book in manifest order |
 
-Generated: `infographicBook.ts`, the `<!-- book:begin … -->` blocks of `BOOK.md`, `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
+Generated: `infographicBook.ts`, the `<!-- book:begin … -->` blocks of `BOOK.md` (contents, idea flow, card lists), `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
+
+### Idea layer (holon tree of claims, issue #580 W1)
+
+BOOK.md is the Book's taxonomy and `book/book.yaml` its manifest, so the ideas live there, not in a second file. The Book, every chapter and every section carries:
+
+| Field | |
+|---|---|
+| `claim:` | the shift, one complete thought, one line (top of the file for the Book itself) |
+| `claim_status:` | `draft` (not yet signed by Sasha) or `signed`. New and seeded claims are `draft`; only Sasha's signature makes one `signed` |
+| `relates:` | optional `[{to: "<chapter or section number>", kind: supports \| contrasts \| precedes \| example-of}]`; a node is addressed by its number |
+
+A card's idea is its section's claim: a card spec gets `ideas: ["<claim>", ...]` (main idea first) only when it says something its section does not (today: the unpublished ADP cards `book/adp/B01` to `B03`, whose chapter 1 has no cards yet). `ideas:` lines are left out of the lock fingerprint (`ideas.strip_ideas`), so adding or rewording one never marks a PNG stale.
+
+`kit/ideas.py` holds the rules and the generator; `book_build.py` runs them. `python3 kit/book_build.py --check` (and the build) fails when:
+1. the Book, a chapter or a section has no `claim` or a `claim_status` outside `draft | signed` (every listed card takes its section's claim as its idea, so this is "every card has an idea");
+2. a card's `ideas:` is not a list of strings, or repeats its section's claim (then the section is its idea; drop the line);
+3. an unpublished card's `ideas:` names a `chapter` that is not in `book.yaml` (nowhere to sit in the tree);
+4. a `relates.to` is not a number in `book.yaml`, points at itself, or has an unknown `kind` (no orphan links);
+5. two nodes (Book, chapter, section, card idea) carry the same claim, ignoring case, spacing and closing punctuation.
+
+The build writes the idea flow (the holon tree: Book > chapter > section > card idea, with relations and draft markers) into the `<!-- book:begin ideas … -->` block of `BOOK.md`; the prose around it is hand-written. A new chapter or section needs its `claim` and `claim_status` in the same edit as its title; quote BOOK.md prose or a card's own words, and mark the rest `draft`.
 
 ### Recipe: reorder
 1. Move the card's line (or a whole section) in `book/book.yaml`. Chapter numbers stay as written; a card moved into another section needs its spec's `chapter` changed to that number.
@@ -162,6 +229,8 @@ Lint checks two things only: `spec-fields` (id, chapter, title, caption, source 
 Square icons for the course-apps (Potential, Crossing, Vision, Nature, My AI) live in [`apps/`](../apps/): `<id>.card.yaml` (`kind: icon`) and `apps/v6/` (see below). v1 drew each as before → after with a script per icon; `sheet.png` (v1), `sheet-v2.png` and `sheet-v3.png` stay as history.
 
 Each icon is one idea as before → after: before on the left in QUIET / silver, after on the right with the one NEON accent, a bold chevron and a dawn bloom between. No text. A script builds `K`-style: `c = icon.card(spec)`, then `with c.side("before"): ...` / `with c.side("after"): ...` using `orb`, `dot`, `ring`, `path`, `fill`, `iri_fill`, `chevron` (call list in `icon.py`). The spec's `title` is the tile's **Name**, `caption` its tagline, `text.before` / `text.after` say the idea in words.
+
+Every icon spec carries `shift:`, one phrase naming the shift the icon shows: the "after" side is the shift, the same rule as for cards ([Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), point 7). Example: `shift: "a seed opens into a bud"`. Lint does not check it yet; new and edited icon specs add it, existing ones when next edited.
 
 `python3 kit/lint.py apps/<id>.card.yaml` runs the icon rules instead of the card rules:
 
@@ -218,6 +287,12 @@ For the removed v2 / v3 icons, `icon_version: 2` and `3` shared one rule set (`I
 
 The 32 px test: `card.silhouette(32)` redraws the sign as a filled black shape. `apps/sheet-v3.png` (per app: 256, 64, 32 px and the tile mock, a shelf at 32 px) stays as history with `sheet.png` (v1) and `sheet-v2.png`; `make_sheet_v3.py` went with the v3 files.
 
+## Figures: full-colour photos (from 2026-11-27)
+
+Rules 8 and 9 of [Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst) (Sasha, 16:37 MST). The card stays the standard `K.card(spec)` in the v4 skin: eyebrow, neon title, caption, footer, fonts, sizes and margins do not change. Only the figure area changes: a full-colour photoreal image of a natural form replaces plain geometric shapes, and the idea's structure is placed on the form (five steps at the five ribs of a five-ribbed flower, a cycle as a circle, "You" at the centre). Lighting may carry mood. The photo is not recoloured or tinted; a soft fade of its edges into the card background is fine. Photos sit next to the cards in `photos/` (ADP: `book/adp/photos/`, e.g. `B01-flower-moon.jpg`). Labels still use `K.tag` / `K.name` / `K.note` and the 3-word label limit. Worked example: ADP Body B01–B03 (#569).
+
+TODO (not implemented): the vocabulary has no photo call yet, so a photo is pasted with raw PIL in the card script and lint does not see it (see "What lint sees"). A `K.photo(path, fade=...)` call that logs the image is the proposed fix; until then, a card that is edited keeps the standard format and uses the photo as its figure. Cards drawn with geometric figures stay as they are until edited.
+
 ## Old scripts
 
 `fyt_style.py` stays at its path and API (`import fyt_style`, `fyt_style.footer(a)`); it forwards to `kit/mpl.py`. `speedrun-matching/make.py` renders byte-identical PNGs.
@@ -229,3 +304,7 @@ The 32 px test: `card.silhouette(32)` redraws the sign as a filled black shape. 
 ## Migrating a card
 
 Only when it is edited. Copy the engine-v4 function into `<card>.py`, swap `V4(...)` for `K.card(spec)`, move every string into the spec, add `parity`, run `compare.py` (expect 0.0000), then lint. Legacy cards will need `max_words`.
+
+---
+Template: infographic v2.0 · Version: docs patch · Shift check: the title names the shift
+Template change: infographic v1.1 → v2.0: Modules section added to the kit README (registry, `modules.py` commands, card spec = chosen modules + content, module rules); `modules.py` row in the file table (issue #580, L0)

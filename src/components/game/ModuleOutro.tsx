@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLeave } from "@/lib/motion";
 import LeaveParticle from "@/components/game/LeaveParticle";
@@ -43,11 +43,18 @@ type Props = {
   module: JourneyModuleDef;
   result?: string | null;
   className?: string;
+  /**
+   * #605: a module whose own screen already asked «how does this land?» (the Top Talent reveal)
+   * hides this second 1–10, so there is one rating, written to one table.
+   */
+  hideRating?: boolean;
+  /** #605 A9: content placed between the choice and the way back (Save image / Share). */
+  extra?: ReactNode;
 };
 
 const RATINGS = Array.from({ length: RATING_MAX - RATING_MIN + 1 }, (_, i) => RATING_MIN + i);
 
-const ModuleOutro = ({ module, result, className }: Props) => {
+const ModuleOutro = ({ module, result, className, hideRating = false, extra }: Props) => {
   const sheet = useCharacterSheet();
   const victory = useJourneyVictory(module.id);
   const particles = useVillageParticles(module.place);
@@ -88,7 +95,7 @@ const ModuleOutro = ({ module, result, className }: Props) => {
     if (res.ok === false) setChoiceNote(res.message);
   };
 
-  const showRating = victory.available && victory.signedIn && !victory.loading;
+  const showRating = !hideRating && victory.available && victory.signedIn && !victory.loading;
   const showChoice = !!prompt && decision.available && decision.signedIn && !decision.loading;
 
   return (
@@ -171,6 +178,8 @@ const ModuleOutro = ({ module, result, className }: Props) => {
             </fieldset>
           )
         ) : null}
+
+        {extra}
 
         <div className="mf__after">
           <Link className="mf__go" to="/village" onClick={(e) => leave(() => navigate("/village"), e)}>

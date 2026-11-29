@@ -8,7 +8,7 @@
  *  - `youtubeId` "" = the video is not uploaded yet: the player shows a calm
  *    "Video coming soon" state, no broken embed (isEpisodeReady in src/lib/coursePlayer.ts).
  *    Hark posts the ids on the PR; fill them here. Videos are Unlisted on YouTube.
- *    Filled 2026-11-27: N01 Y01 M02 W02 D01 D02. Pending: M01 M03 M04 W01 O01 Y02.
+ *    All 12 filled (final set, Sasha 2026-11-28). To swap a video, edit that episode's `youtubeId` line.
  *  - The month module is named "Moon" (Sasha, 2026-11-27, changelog 0.4 of the source doc).
  *  - `infographic` = "/infographics/courses/nature/<code>.png", copied from
  *    docs/assets/infographics/book/nature/<code>.png (kit v4, PR #557; course-update.md step 6 default).
@@ -24,6 +24,8 @@ export const NATURE_COURSE_PATH = `/grow/${NATURE_COURSE_SLUG}`;
 export const NATURE_COURSE_TITLE = "Nature";
 /** The door at the end of the last episode: Equilibrium, the watch that reads the four rhythms daily. */
 export const NATURE_OUTRO_PATH = "/build/equilibrium";
+/** /build/equilibrium sits behind sign-in and bounces a guest to the Zone of Genius funnel; /equilibrium is the public clock. */
+export const NATURE_OUTRO_GUEST_PATH = "/equilibrium";
 
 export const NATURE_COURSE_MODULES: CourseModule[] = [
     {
@@ -57,7 +59,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "Y02",
                 title: "Two Years Turn at Once",
-                youtubeId: "",
+                youtubeId: "d3sPfT2ZzYA",
                 promiseKey: "courseNature.promise.Y02",
                 infographic: "/infographics/courses/nature/Y02.png",
                 askPrompt:
@@ -72,7 +74,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "M01",
                 title: "The Moon Has Four Seasons",
-                youtubeId: "",
+                youtubeId: "SeHdxBilEAw",
                 promiseKey: "courseNature.promise.M01",
                 infographic: "/infographics/courses/nature/M01.png",
                 askPrompt:
@@ -90,7 +92,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "M03",
                 title: "The Harvest Half",
-                youtubeId: "",
+                youtubeId: "Ogboj-Wv2oE",
                 promiseKey: "courseNature.promise.M03",
                 infographic: "/infographics/courses/nature/M03.png",
                 askPrompt:
@@ -99,7 +101,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "M04",
                 title: "The Cycle Starts After You Celebrate",
-                youtubeId: "",
+                youtubeId: "I2z6hYYOa3Y",
                 promiseKey: "courseNature.promise.M04",
                 infographic: "/infographics/courses/nature/M04.png",
                 askPrompt:
@@ -114,7 +116,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "W01",
                 title: "Seven Lights Named Your Week",
-                youtubeId: "",
+                youtubeId: "FcPJXzTuIZ0",
                 promiseKey: "courseNature.promise.W01",
                 infographic: "/infographics/courses/nature/W01.png",
                 askPrompt:
@@ -162,7 +164,7 @@ export const NATURE_COURSE_MODULES: CourseModule[] = [
             {
                 code: "O01",
                 title: "Read Your Now",
-                youtubeId: "",
+                youtubeId: "rwAXisJNvQ4",
                 promiseKey: "courseNature.promise.O01",
                 infographic: "/infographics/courses/nature/O01.png",
                 askPrompt:
@@ -186,6 +188,7 @@ export const NATURE: CourseConfig = {
     practices: [],
     outro: {
         to: NATURE_OUTRO_PATH,
+        guestTo: NATURE_OUTRO_GUEST_PATH,
         titleKey: "courseNature.outro.title",
         bodyKey: "courseNature.outro.body",
         buttonKey: "courseNature.outro.button",

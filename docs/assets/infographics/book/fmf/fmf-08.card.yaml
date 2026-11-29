@@ -2,13 +2,12 @@ id: fmf-08
 chapter: '3.4'
 number: 8
 of: 19
-title: The Seven Artifacts
-caption: Change the uniqueness, and everything downstream changes automatically. The production sequence is the
-  methodology.
+title: "Change the uniqueness, and everything downstream changes automatically"
+caption: "The production sequence is the methodology."
 skin: v4
 max_words: 46
 text:
-  eyebrow: Founder-market fit
+  eyebrow: "The seven artifacts · Founder-market fit"
   items:
   - - Uniqueness
     - the seed

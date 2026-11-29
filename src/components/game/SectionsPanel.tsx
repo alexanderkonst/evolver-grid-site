@@ -602,7 +602,7 @@ interface SectionsPanelProps {
  * "Coming soon," which read as broken rather than aspirational. Re-add
  * once any path actually has content.
  */
-const buildLearnSections = (): Section[] => {
+const buildLearnSections = (t: TFunction): Section[] => {
     // Free entry course (public). Same path in both scopes: the page is not auth-gated.
     const dormantPotentialRow: Section = {
         id: "activate-your-dormant-potential",
@@ -629,15 +629,15 @@ const buildLearnSections = (): Section[] => {
     // Sasha 2026-11-02; start with either).
     // The overview and the six Library rooms stay built and routed, just not listed here.
     return [
-        { id: "academy", label: "Academy", path: "/game/learn" },
+        { id: "academy", label: t("course.academy", "Academy"), path: "/game/learn" },
         // Issue #524: every course, listed here; panel 3 (/game/learn/courses) shows them as the store.
         {
             id: "courses",
-            label: "Courses",
+            label: t("course.courses", "Courses"),
             path: "/game/learn/courses",
             // A row with sub-rows only expands on click, so the store (panel 3) is its first sub-row.
             subSections: [
-                { id: "courses-store", label: "All courses", path: "/game/learn/courses" },
+                { id: "courses-store", label: t("course.allCourses", "All courses"), path: "/game/learn/courses" },
                 ...COURSE_SALES.map((c) => ({ id: `course-${c.slug}`, label: c.title, path: courseSalesPath(c.slug) })),
             ],
         },
@@ -1053,7 +1053,7 @@ const SectionsPanel = ({
         if (activeSpaceId === "learn") {
             return {
                 title: "GROW",
-                sections: buildLearnSections(),
+                sections: buildLearnSections(t),
             };
         }
 

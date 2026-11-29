@@ -15,7 +15,9 @@ from kit import asis, book_sync, lint, render, sheet, skins, spec as specmod  # 
 REPO = os.path.normpath(os.path.join(skins.INFOGRAPHICS, "..", "..", ".."))
 GLOBAL = ("docs/assets/infographics/kit/", "docs/assets/infographics/engine-v4/", "docs/assets/infographics/fyt_style.py")
 NOT_GLOBAL = ("docs/assets/infographics/kit/proof/", "docs/assets/infographics/kit/fixtures/", "docs/assets/infographics/kit/out/",
-              "docs/assets/infographics/kit/README.md")
+              "docs/assets/infographics/kit/README.md", "docs/assets/infographics/kit/modules.py",
+              "docs/assets/infographics/kit/modules.yaml", "docs/assets/infographics/kit/modules.lock.json",
+              "docs/assets/infographics/kit/test_modules.py")  # the module registry names the renderer, it does not draw
 
 
 def changed_files(base):
@@ -46,6 +48,8 @@ def touched_specs(base, everything=False):
         stem = os.path.relpath(p, REPO)[: -len(".card.yaml")]
         own = [stem + ".card.yaml", stem + ".py", stem + ".png"]
         spec = specmod.load(p)
+        if spec.get("lang"):  # a localized card (B01.es) runs its English card's script (B01.py)
+            own.append(os.path.relpath(os.path.join(os.path.dirname(p), os.path.basename(stem).split(".")[0] + ".py"), REPO))
         for entry in (spec.get("themes") or {}).values():  # icons v6: the per-theme PNGs the spec names
             own += [os.path.relpath(os.path.join(os.path.dirname(p), v), REPO) for v in (entry or {}).values()]
         if any(f in own for f in files):

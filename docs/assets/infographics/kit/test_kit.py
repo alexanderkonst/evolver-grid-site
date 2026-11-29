@@ -8,7 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 INF = os.path.dirname(HERE)
 sys.path.insert(0, INF)
-from kit import asis, book_build, book_sync, compare, lint, render, skins, spec as specmod  # noqa: E402
+from kit import asis, book_build, book_sync, compare, ideas, lint, render, skins, spec as specmod  # noqa: E402
 
 
 class Fake:
@@ -283,7 +283,7 @@ class BookSync(unittest.TestCase):
 
     def test_parsers_see_every_card_in_both_places(self):
         self.assertEqual(set(self.book), set(self.ts))
-        self.assertEqual(self.book["VI.01"]["title"], "Their Own 0–10 Scale")
+        self.assertEqual(self.book["VI.01"]["title"], "The client rates each of their goals on their own 0–10 scale")
         self.assertEqual(self.ts["VI.02"]["caption"], 'At the end, one question for each goal: "How far did it come true?"')
         self.assertEqual(self.book["VI.02"]["caption"], self.ts["VI.02"]["caption"])
         self.assertEqual(self.book["noosphere-3"]["caption"], "")
@@ -302,20 +302,32 @@ class BookSync(unittest.TestCase):
 
 
 MANIFEST = """title: T
+claim: The whole is one story.
+claim_status: draft
 chapters:
   - number: "1"
     title: Opening
+    claim: It opens.
+    claim_status: draft
     status: to-make
     note: the main one
   - number: "2"
     title: Part
+    claim: A part holds sections.
+    claim_status: draft
     sections:
       - number: "2.1"
         title: First
+        claim: The first section says one thing.
+        claim_status: signed
+        relates:
+          - {to: "2.2", kind: precedes}
         cards:
 %s
       - number: "2.2"
         title: Later
+        claim: The later section says another.
+        claim_status: draft
         status: to-make
         toc: "(and so on)"
 """
@@ -464,8 +476,9 @@ class AsIs(unittest.TestCase):
         self.paths = book_build.Paths(book=os.path.join(r, "book"), public=os.path.join(r, "public"),
                                       ts=os.path.join(r, "infographicBook.ts"), md=os.path.join(r, "BOOK.md"))
         with open(os.path.join(self.paths.book, "book.yaml"), "w", encoding="utf-8") as f:
-            f.write('title: T\nchapters:\n  - number: "2"\n    title: Part\n    sections:\n      - number: "2.1"\n'
-                    '        title: First\n        cards:\n          - {id: asis-01, spec: hand/asis-01.card.yaml, status: approved v1}\n')
+            f.write('title: T\nclaim: One story.\nclaim_status: draft\nchapters:\n  - number: "2"\n    title: Part\n'
+                    '    claim: A part.\n    claim_status: draft\n    sections:\n      - number: "2.1"\n'
+                    '        title: First\n        claim: A first.\n        claim_status: draft\n        cards:\n          - {id: asis-01, spec: hand/asis-01.card.yaml, status: approved v1}\n')
         with open(self.paths.md, "w", encoding="utf-8") as f:  # BOOK.md lists the card, as the real one does
             f.write(BOOKMD + "<!-- book:begin cards-hand -->\nold\n<!-- book:end cards-hand -->\n")
 
@@ -551,6 +564,107 @@ class CaptionSize(unittest.TestCase):
         self.assertNotEqual(parts["not a label"], "label")
 
 
+class FooterLogo(unittest.TestCase):
+    """The footer logo is the green iridescent star on every card (Sasha, 2026-11-28, issue #591).
+    Bug it pins: the engine's body centring swapped the iridescent mask for a copy but kept drawing on the old one,
+    so on any card whose body was moved (dy != 0) the footer star never reached the card and only its grey core showed."""
+    def _logo(self):
+        from PIL import Image
+        from kit import vocab as K
+        sp = specmod.Spec(GOOD_SPEC, skin="v4"); sp.path = os.path.join(HERE, "x.card.yaml")
+        c = K.card(sp)
+        c.orb(540, 500, 40)
+        c.iri_ring(540, 500, 120, 3, 200)   # a small body high on the card: the engine centres it (dy != 0)
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, "x.png")
+            c.save(png)
+            im = Image.open(png).convert("RGB")
+        self.assertEqual(im.size, (1080, 1350))
+        box = im.crop((80, 1258, 126, 1304))
+        return c.body_dy, max(g - max(r, b) for r, g, b in box.getdata())
+
+    def test_footer_logo_is_green_even_when_the_body_is_centred(self):
+        dy, green = self._logo()
+        self.assertNotEqual(dy, 0)
+        self.assertGreater(green, 20, "footer logo is grey: the footer star was drawn on a stale iridescent mask")
+
+
+class CentreLines(unittest.TestCase):
+    """Two vertical-centre invariants of the v4 skin (issue #595, Sasha 2026-11-28 14:35 MST), measured on the rendered pixels.
+    Header: the Moon's centre y is the eyebrow's capital-height centre. Footer: the logo, the site, the credit and NN / TT
+    share one centre line. Tolerance 1 px at 1080 wide (anti-aliasing and the ink threshold)."""
+    def _ink(self, lum, box, thr):
+        x0, y0, x1, y1 = box
+        ys = [y0 + i for i, row in enumerate(lum[y0:y1]) if any(v > thr for v in row[x0:x1])]
+        return ys[0], ys[-1] + 1
+
+    def _card(self):
+        from PIL import Image
+        from kit import vocab as K
+        sp = specmod.Spec(GOOD_SPEC, skin="v4", text={"eyebrow": "Hello"}); sp.path = os.path.join(HERE, "x.card.yaml")
+        c = K.card(sp)
+        c.credit = "HI"                       # the footer draws the "After ..." line; capitals only, so the ink is the cap height
+        c.orb(540, 500, 40)
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, "x.png")
+            c.save(png)
+            im = Image.open(png).convert("L")
+        w, h = im.size
+        px = list(im.getdata())
+        return [px[y * w:(y + 1) * w] for y in range(h)]
+
+    def test_moon_and_eyebrow_share_the_header_centre_line(self):
+        lum = self._card()
+        m0, m1 = self._ink(lum, (950, 40, 1030, 118), 170)      # the Moon disc (52 px)
+        e0, e1 = self._ink(lum, (80, 70, 104, 110), 110)         # "01", capital-height digits
+        self.assertAlmostEqual(m1 - m0, 52, delta=3)             # size kept
+        self.assertAlmostEqual((m0 + m1) / 2, (e0 + e1) / 2, delta=1.0)
+
+    def test_footer_items_share_one_centre_line(self):
+        lum = self._card()
+        star = self._ink(lum, (80, 1250, 128, 1310), 100)
+        digits = self._ink(lum, (940, 1262, 962, 1300), 80)      # "01" of "01 / 01"
+        credit = self._ink(lum, (900, 1262, 921, 1300), 100)     # "I" of "HI"
+        site_base = self._ink(lum, (142, 1262, 170, 1300), 120)[1]   # "fin": the baseline is the bottom (no descenders)
+        centre = lambda b: (b[0] + b[1]) / 2
+        for name, box in (("logo", star), ("NN / TT", digits), ("credit", credit)):
+            self.assertAlmostEqual(centre(box), 1281.0, delta=1.0, msg=name)
+        from moon import FOOTER_CY, y_for_cap_center, font, S
+        cap = -font("sansm", 22).getbbox("H", anchor="ls")[1] / S
+        self.assertAlmostEqual(site_base, FOOTER_CY + cap / 2, delta=1.0, msg="site")   # its capital centre is FOOTER_CY
+
+
+class WrapNoOrphan(unittest.TestCase):
+    """M4 invariant (issue #612, Sasha 2026-11-28 22:39 CST): `Card.wrap` never leaves a single word alone on the last line.
+    Text width is faked as one unit per character, so the test does not depend on a font."""
+    class _D:
+        def textlength(self, t, font=None):
+            return len(t) * 2                               # S = 2: one unit at 1x per character
+
+    def _wrap(self, text, maxw):
+        skins.get("v4")                                     # puts engine-v4 on sys.path
+        from moon import Card
+        c = Card.__new__(Card)
+        c.d = self._D()
+        return c.wrap(text, None, maxw)
+
+    def test_a_lone_last_word_is_pulled_down_with_the_word_before_it(self):
+        # greedy wrap at 11 gives ["aaa bbb ccc", "ddd"]: the orphan "ddd" takes "ccc" along
+        self.assertEqual(self._wrap("aaa bbb ccc ddd", 11), ["aaa bbb", "ccc ddd"])
+
+    def test_no_wrapped_text_ends_on_a_single_word(self):
+        text = "Find your top talent and give it the one thing it asks for every single day of the year"
+        for maxw in range(8, 60):
+            lines = self._wrap(text, maxw)
+            if len(lines) > 1 and len(lines[-2].split()) > 2:
+                self.assertGreater(len(lines[-1].split()), 1, (maxw, lines))
+            self.assertEqual(" ".join(lines).split(), text.split(), (maxw, lines))   # no word lost or reordered
+
+    def test_short_previous_line_and_one_line_text_are_left_alone(self):
+        self.assertEqual(self._wrap("aaa bbb", 30), ["aaa bbb"])                    # one line
+        self.assertEqual(self._wrap("aaaaaaaa bbbbbbbb c", 8), ["aaaaaaaa", "bbbbbbbb", "c"])   # previous line has one word
+
+
 class Waivers(unittest.TestCase):
     def test_waive_turns_a_named_fail_into_a_labelled_pass(self):
         card = Fake("v4", [text("tiny", size=12)] + FOOT)
@@ -580,3 +694,94 @@ class OldScripts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _node(number, claim="One claim.", status="draft", relates=None, cards=(), depth=1):
+    return dict(number=number, depth=depth, title="T" + number, note=None, toc=None, coming=False, claim=claim,
+                claim_status=status, relates=relates or [], cards=list(cards))
+
+
+def _card(cid, ideas_=None):
+    return dict(id=cid, placeholder=False, ideas=ideas_)
+
+
+class IdeaLayer(unittest.TestCase):
+    """kit/ideas.py: claims in book.yaml, the lint rules, the generated block, and the lock staying put (issue #580, W1)."""
+    BOOK = ("The Book says one thing.", "draft")
+
+    def lint(self, chapters, extra=()):
+        return "\n".join(ideas.lint(self.BOOK, chapters, extra))
+
+    def test_the_real_book_passes(self):
+        _, chapters, errors = book_build.load(book_build.DEFAULT)
+        self.assertEqual(errors, [])
+        self.assertEqual(book_build.idea_problems(chapters, book_build.DEFAULT), [])
+        for ch in chapters:  # every chapter and section has a claim; every card has an idea (its section's or its own)
+            self.assertTrue(ch["claim"], ch["number"])
+
+    def test_every_card_needs_an_idea(self):
+        out = self.lint([_node("1", claim=None, cards=[_card("c1")])])
+        self.assertIn("chapter 1: claim is required", out)
+        self.assertIn("1 cards in it take it as their idea", out)
+        self.assertIn("claim_status 'bogus'", self.lint([_node("1", status="bogus")]))
+        self.assertIn("claim must be one line", self.lint([_node("1", claim="a\nb")]))
+        self.assertEqual(self.lint([_node("1", cards=[_card("c1")])]), "")
+
+    def test_card_ideas_must_add_something(self):
+        out = self.lint([_node("1", claim="Same thought.", cards=[_card("c1", ["same thought"])])])
+        self.assertIn("card c1: ideas repeats the claim of section 1", out)
+        self.assertEqual(self.lint([_node("1", cards=[_card("c1", ["Its own thought."])])]), "")
+        self.assertIn("ideas must be a list of claims", self.lint([_node("1", cards=[_card("c1", "text")])]))
+
+    def test_no_duplicate_claims(self):
+        out = self.lint([_node("1", claim="Dup claim."), _node("2", claim="  dup CLAIM ")])
+        self.assertIn("duplicate claim in chapter 1 and chapter 2", out)
+        self.assertIn("duplicate claim in the Book and chapter 1", self.lint([_node("1", claim=self.BOOK[0])]))
+        out = self.lint([_node("1", cards=[_card("a", ["Own."]), _card("b", ["own"])])])
+        self.assertIn("duplicate claim in card a and card b", out)
+
+    def test_no_orphans_relates_and_chapters_resolve(self):
+        rel = lambda to, kind="supports": [{"to": to, "kind": kind}]  # noqa: E731
+        self.assertIn("relates to '9'", self.lint([_node("1", claim="A.", relates=rel("9"))]))
+        self.assertIn("relates to itself", self.lint([_node("1", claim="A.", relates=rel("1"))]))
+        self.assertIn("kind 'likes'", self.lint([_node("1", claim="A.", relates=rel("2", "likes")), _node("2", claim="B.")]))
+        self.assertEqual(self.lint([_node("1", claim="A.", relates=rel("2", "example-of")), _node("2", claim="B.")]), "")
+        extra = [dict(id="B9", chapter="7", ideas=["Lost."])]
+        self.assertIn("card B9: chapter '7' is not in book.yaml", self.lint([_node("1")], extra))
+        self.assertEqual(self.lint([_node("1")], [dict(id="B9", chapter="1", ideas=["Found."])]), "")
+
+    def test_a_published_card_is_not_also_unpublished(self):
+        """Wiring an adp/ card into book.yaml must not count its `ideas:` twice (issue #580 wiring)."""
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "adp"))
+            for cid in ("B1", "B2"):
+                with open(os.path.join(d, "adp", f"{cid}.card.yaml"), "w", encoding="utf-8") as f:
+                    f.write(f'id: {cid}\nchapter: "1"\nideas:\n  - "Idea of {cid}."\n')
+            both = [u["id"] for u in ideas.unpublished(d, ["adp/"])]
+            self.assertEqual(both, ["B1", "B2"])
+            self.assertEqual([u["id"] for u in ideas.unpublished(d, ["adp/"], listed={"B1"})], ["B2"])
+
+    def test_generated_block_is_the_holon_tree(self):
+        chapters = [_node("1", claim="Top.", relates=[{"to": "2", "kind": "precedes"}], cards=[_card("c1", ["Own."])]),
+                    _node("2", claim="Next.", status="signed", depth=2)]
+        out = ideas.gen_ideas(self.BOOK, chapters, [dict(id="B9", chapter="2", ideas=["Soon."])]).splitlines()
+        self.assertEqual(out[0], "- **The Book**: The Book says one thing. *(draft)*")
+        self.assertEqual(out[1], "  - **1** T1: Top. *(draft)*")
+        self.assertIn("    - precedes → 2 T2", out)
+        self.assertIn("    - idea of card c1: Own.", out)
+        self.assertEqual(out[-2], "    - **2** T2: Next.")  # signed: no marker, nested one level down
+        self.assertEqual(out[-1], "      - idea of card B9 (not in the book yet): Soon.")
+
+    def test_ideas_lines_stay_out_of_the_lock(self):
+        plain = 'id: x\ntitle: "T"\ncaption: "C"\nskin: v4\n'
+        block = plain + 'ideas:\n  - "One"   # c\n  - "Two"\n'
+        mid = 'id: x\nideas:\n- "One"\ntitle: "T"\ncaption: "C"\nskin: v4\n'
+        self.assertEqual(ideas.strip_ideas(plain), plain)  # no `ideas:` -> identical text -> identical fingerprint
+        self.assertEqual(ideas.strip_ideas(block), plain)
+        self.assertEqual(ideas.strip_ideas(mid), plain.replace("id: x\n", "id: x\n", 1))
+
+    def test_lock_matches_the_real_cards(self):
+        _, chapters, _ = book_build.load(book_build.DEFAULT)
+        lock = book_build.read_lock(book_build.DEFAULT)
+        for c in book_build.cards_of(chapters):
+            self.assertEqual(lock["cards"][c["id"]], book_build.fingerprint_card(c["spec"]), c["id"])

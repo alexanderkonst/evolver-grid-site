@@ -1,21 +1,32 @@
-"""A02 · Dormant Potential. All text comes from A02.card.yaml (the labels are in spec.text; lint counts them apart)."""
-import math
+"""A02 · Growth is not building from scratch. A photo figure (issue #607): a moonbeam falls on a cracked seed.
+All text comes from A02.card.yaml (labels are in spec.text; lint counts them apart)."""
+import os
+import sys
 
-from kit import vocab as K
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import vocab as K  # noqa: E402
+import photo_figure as P  # noqa: E402
+
+BEAM = (522, 118)            # the moonbeam's axis, near its top, in photo px: the signal label sits here
+BEAM_END = (522, 410)        # where the arrow along the beam ends, just above the sprout
+SEED = (652, 650)            # the right edge of the seed, in photo px: the other label points here
 
 
 def build(spec):
     t = spec.text
     c = K.card(spec)
-    cx, cy = 540, c.body_top + 330
-    # a signal from above reaches the seed; its rings open
-    c.star(cx, cy - 250, 34, glow=70)
-    K.name(c, cx + 62, cy - 272, t["signal"], "left", size=36)
-    c.iri_line(cx, cy - 205, cx, cy - 30, 3, 200)
-    c.dot(cx, cy - 118, 4, K.INK, 240, glow=70)
-    c.rings(cx, cy + 100, [135, 195, 250], a=(110, 70, 40))
-    c.orb(cx, cy + 100, 96, glow=80)
+    cx, cy, width = 540, 800, 720
+    x0, y0, sc = P.place(c, spec, t["photo"], cx, cy, width, fade=(0.80, 1.0), power=4)
+    at = lambda p: (x0 + p[0] * sc, y0 + p[1] * sc)
+    bx, by = at(BEAM)
+    ex, ey = at(BEAM_END)
+    sx, sy = at(SEED)
     with c.labels():
-        c.ctext(cx, cy + 100 - 34, t["center"], "serif", 33, K.DARK, 255, maxw=150, lh=1.05)
-    K.note(c, cx, cy + 100 + 250 + 14, t["ring"])
+        # «Clear signal» on the moonbeam, an arrow running down the beam to the seed
+        K.tag(c, bx, by - 22, t["signal"], align="center", tsize=38, maxw=300)
+        c.arrow(bx, by + 36, ex, ey, K.SILVER, 200, 2.4, head=12)
+        # «Dormant potential» at the seed
+        c.ln([(sx + 14, sy), (sx + 60, sy)], K.SILVER, 190, 1.6)
+        c.orb(sx + 6, sy, 8, glow=0)
+        K.tag(c, sx + 72, sy - 22, t["center"], align="left", tsize=36, maxw=300)
     return c

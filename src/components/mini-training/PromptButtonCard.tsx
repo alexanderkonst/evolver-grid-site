@@ -3,6 +3,7 @@ import { Check, Copy, Mic, MicOff, Pencil, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 /**
  * PromptButtonCard (issue #392, spec: 01-ai-as-a-mirror.md «The Ask AI button»).
@@ -74,6 +75,7 @@ const PromptButtonCard = ({
   fillReason = null,
   testId,
 }: PromptButtonCardProps) => {
+  const { t } = useTranslation();
   const [text, setText] = useState(prompt);
   const [edited, setEdited] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -159,7 +161,7 @@ const PromptButtonCard = ({
       }
     }
     setCopied(true);
-    toast("Copied. Paste it into any AI.");
+    toast(t("promptCard.copiedToast", "Copied. Paste it into any AI."));
     window.setTimeout(() => setCopied(false), 2000);
   };
 
@@ -169,7 +171,7 @@ const PromptButtonCard = ({
   };
 
   const gapOpen = !!fillToken && text.includes(fillToken);
-  const reason = sendDisabledReason ?? (gapOpen ? fillReason ?? "Fill the gap first." : null);
+  const reason = sendDisabledReason ?? (gapOpen ? fillReason ?? t("promptCard.fillGap", "Fill the gap first.") : null);
   const blocked = sending || !!reason || text.trim().length === 0;
 
   return (
@@ -185,7 +187,7 @@ const PromptButtonCard = ({
           value={text}
           onChange={(e) => changeText(e.target.value)}
           rows={Math.min(10, Math.max(4, Math.ceil(text.length / 60)))}
-          aria-label="Prompt, editable"
+          aria-label={t("promptCard.promptAria", "Prompt, editable")}
           className="text-sm"
         />
       ) : (
@@ -197,11 +199,11 @@ const PromptButtonCard = ({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button type="button" size="sm" onClick={send} disabled={blocked}>
           {sending ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Send className="mr-1.5 h-4 w-4" />}
-          {sending ? "Sending" : "Send"}
+          {sending ? t("promptCard.sending", "Sending") : t("promptCard.send", "Send")}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={() => setEditing((v) => !v)} aria-pressed={editing}>
           <Pencil className="mr-1.5 h-4 w-4" />
-          {editing ? "Done editing" : "Edit"}
+          {editing ? t("promptCard.doneEditing", "Done editing") : t("promptCard.edit", "Edit")}
         </Button>
         <Button
           type="button"
@@ -210,18 +212,18 @@ const PromptButtonCard = ({
           onClick={toggleMic}
           disabled={!micSupported}
           aria-pressed={listening}
-          title={micSupported ? "Say it your own way" : "Voice input is not available in this browser"}
+          title={micSupported ? t("promptCard.micTooltip", "Say it your own way") : t("promptCard.micUnavailable", "Voice input is not available in this browser")}
         >
           {listening ? <MicOff className="mr-1.5 h-4 w-4" /> : <Mic className="mr-1.5 h-4 w-4" />}
-          {listening ? "Stop" : "Microphone"}
+          {listening ? t("promptCard.stop", "Stop") : t("promptCard.microphone", "Microphone")}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={copy}>
           {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("promptCard.copied", "Copied") : t("promptCard.copy", "Copy")}
         </Button>
         {edited ? (
           <button type="button" onClick={resetPrompt} className="text-xs text-muted-foreground underline">
-            Reset to the original
+            {t("promptCard.reset", "Reset to the original")}
           </button>
         ) : null}
       </div>
@@ -230,7 +232,7 @@ const PromptButtonCard = ({
 
       {answer ? (
         <div className="mt-4 rounded-md border border-border bg-background p-3" aria-live="polite">
-          <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">Answer</p>
+          <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">{t("promptCard.answer", "Answer")}</p>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">{answer}</p>
         </div>
       ) : null}

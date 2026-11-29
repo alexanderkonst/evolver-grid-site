@@ -2,8 +2,8 @@ id: ideal-client-09
 chapter: "3.2"
 number: 9
 of: 9
-title: "One Path"
-caption: "Your business grows as you grow. Inner work and business work become one."
+title: "Your business grows as you grow"
+caption: "Inner work and business work become one."
 skin: v4
 max_words: 46
 parity: {module: ideal_client, fn: k9, index: 9}

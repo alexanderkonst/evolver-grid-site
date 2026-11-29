@@ -2067,6 +2067,13 @@
     "contents": "Course contents",
     "infographic": "Infographic",
     "infographicAlt": "Infographic for {{title}}",
+    "infographicOpen": "Open infographic: {{title}}",
+    "stepNumbered": "{{n}} · {{label}}",
+    "step": {
+      "see": "See",
+      "understand": "Understand",
+      "do": "Do"
+    },
     "practices": "Practices",
     "practicesHint": "Short audio practices you can do at any point in the course.",
     "ctaTitle": "You've completed the course",
@@ -2075,10 +2082,51 @@
     "videoTitle": "Video: {{title}}",
     "videoSoon": "Video coming soon",
     "videoSoonHint": "It's on its way.",
+    "practiceLabel": "Practice",
+    "academy": "Academy",
+    "courses": "Courses",
+    "allCourses": "All courses",
+    "levels": {
+      "fundamental": "Fundamental",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "categories": {
+      "general": "General",
+      "mindConsciousness": "Mind & Consciousness"
+    },
+    "versionLine": "Living mini-training, updated continuously. Current version v{{version}} ({{date}}).",
+    "whatsNew": "What's new",
+    "aboutTraining": "About this mini-training",
+    "modules": {
+      "intro": "Intro",
+      "year": "Year",
+      "moon": "Moon",
+      "week": "Week",
+      "day": "Day",
+      "outro": "Outro"
+    },
     "askAi": {
       "title": "Ask AI",
       "sendSoon": "Sending from here isn't ready yet. Press Copy and paste it into any AI."
     }
+  },
+  "promptCard": {
+    "send": "Send",
+    "sending": "Sending",
+    "edit": "Edit",
+    "doneEditing": "Done editing",
+    "microphone": "Microphone",
+    "stop": "Stop",
+    "micTooltip": "Say it your own way",
+    "micUnavailable": "Voice input is not available in this browser",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedToast": "Copied. Paste it into any AI.",
+    "reset": "Reset to the original",
+    "fillGap": "Fill the gap first.",
+    "answer": "Answer",
+    "promptAria": "Prompt, editable"
   },
   "library": {
     "filterAll": "All",
@@ -3528,12 +3576,12 @@
       "signIn": "Sign in to see your year and Moon Focus",
       "setUp": "Moon Focus: name it in Equilibrium →",
       "phase": {
-        "Planning": "Planning",
-        "Planting": "Planting",
+        "Planning": "Intending",
+        "Planting": "Planning",
         "Clearing": "Clearing",
-        "Gathering": "Gathering",
-        "Seeing": "Seeing",
-        "Leading": "Prep for Harvest",
+        "Gathering": "Resourcing",
+        "Seeing": "Clarifying",
+        "Leading": "Prepping",
         "Harvesting": "Harvesting",
         "Celebrating": "Celebrating"
       }
@@ -10008,18 +10056,28 @@
       "nextMove": "Next move"
     }
   },
+  "moonPhase": {
+    "0": "New Moon",
+    "1": "Growing Crescent",
+    "2": "Growing Half",
+    "3": "Almost Full",
+    "4": "Full Moon",
+    "5": "Past Full",
+    "6": "Fading Half",
+    "7": "Fading Crescent"
+  },
   "waterFace": {
     "title": "Time",
     "close": "Close your instrument",
     "phase": {
       "0": "New Moon",
-      "1": "Waxing Crescent",
-      "2": "First Quarter",
-      "3": "Waxing Gibbous",
+      "1": "Growing Crescent",
+      "2": "Growing Half",
+      "3": "Almost Full",
       "4": "Full Moon",
-      "5": "Waning Gibbous",
-      "6": "Last Quarter",
-      "7": "Waning Crescent"
+      "5": "Past Full",
+      "6": "Fading Half",
+      "7": "Fading Crescent"
     },
     "moon": {
       "label": "The moon",
@@ -10176,5 +10234,32 @@
       "ask": "Already a founder on the path? Ask Aleksandr for an invitation.",
       "footer": "Sovereign Founder Collective · by invitation"
     }
+  },
+  "clockStage": {
+    "aria": "Biologic clock",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "equilibrium": "Equilibrium →",
+    "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
+  },
+  "topTalentReveal": {
+    "prep1": "Take one breath.",
+    "prep2": "You'll see one sentence.",
+    "prep3": "10 pierces your heart: a punch in the gut, or a relaxation in the belly. 1 is a complete miss.",
+    "prep4": "We're not looking for beautiful words. We're looking for the ones that are yours.",
+    "landQuestion": "How does this land?",
+    "landScaleLabel": "Rate from 1 to 10",
+    "bodyQuestion": "Where do you feel it?",
+    "bodyChest": "chest",
+    "bodyBelly": "belly",
+    "bodyThroat": "throat",
+    "bodyNowhere": "nowhere",
+    "normalizing": "What we bring to others is often what's hardest for us. That's how it works.",
+    "missLine": "Thank you for the honesty. You don't have to take these words. You can make your own.",
+    "ownWordsLabel": "Say it in your own words",
+    "ownWordsSave": "Save",
+    "ownWordsSaved": "Saved",
+    "ownWordsError": "Couldn't save. Please try again.",
+    "continue": "Continue"
   }
 }

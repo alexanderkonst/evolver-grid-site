@@ -51,3 +51,34 @@
 .course-progress-fill {
   background: var(--skin-accent-gold, #d4af37);
 }
+
+/* Infographic lightbox (src/components/course/InfographicLightbox.tsx): short fade + scale-in.
+   Reduced motion: no animation, the overlay just appears. */
+@keyframes infographic-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes infographic-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.infographic-overlay {
+  animation: infographic-fade-in 0.18s ease-out;
+}
+
+.infographic-overlay-img {
+  animation: infographic-scale-in 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infographic-overlay,
+  .infographic-overlay-img {
+    animation: none;
+  }
+
+  .infographic-card {
+    transition: none;
+  }
+}

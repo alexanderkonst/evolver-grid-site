@@ -78,7 +78,7 @@ class NCard(Card):
 
     def _header(self, eyebrow, title, essence):
         x = 80
-        self.text(x, 78, f"{self.num:02d}  ·  {eyebrow.upper()}", "sansm", 17, DEEP, 230, spacing=3)
+        self.text(x, y_for_cap_center(HEADER_CY, "sansm", 17), f"{self.num:02d}  ·  {eyebrow.upper()}", "sansm", 17, DEEP, 230, spacing=3)
         self.iri_line(x, 112, x+90, 112, 3, 240)
         f = font("serif", 70)
         lines = self.wrap(title, f, 920)
@@ -133,6 +133,7 @@ class NCard(Card):
             m = self._iri_mask; part = m.crop((0, top, m.size[0], bot))
             new = m.copy(); new.paste(0, (0, top, m.size[0], bot)); new.paste(part, (0, top+dy), part)
             self._iri_mask = new
+            self._md = ImageDraw.Draw(self._iri_mask)   # the draw handle must follow the new mask, or later iri_* calls (the footer star) vanish
 
     def save(self, path):
         self._center()

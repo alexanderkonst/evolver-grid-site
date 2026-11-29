@@ -2,11 +2,11 @@ id: fmf-09
 chapter: '3.4'
 number: 9
 of: 19
-title: Founder Academy Dials
-caption: Five dials of the founder, each with its own measure.
+title: "Each of the founder's five dials has its own measure"
+caption: "Consciousness, uniqueness, mind, emotions, body."
 skin: v4
 text:
-  eyebrow: Founder-market fit
+  eyebrow: "Founder Academy dials · Founder-market fit"
   dials:
   - - Consciousness
     - bits/s

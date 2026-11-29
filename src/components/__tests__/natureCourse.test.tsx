@@ -23,6 +23,7 @@ import { COURSE_SALES, courseLandingPath, courseSalesPath, getCourseSales } from
 import { NATURE, NATURE_COURSE_MODULES, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { getRegistryModule } from "@/data/modules";
 import { flattenEpisodes, getPublishedModules, isEpisodeReady } from "@/lib/coursePlayer";
+import { fillAskPrompt } from "@/lib/courseAskAi";
 import { getPageTitle } from "@/lib/pageTitles";
 import { pathUsesLayoutShell } from "@/lib/shellRoutes";
 import en from "@/locales/en/common.json";
@@ -57,16 +58,21 @@ const anchors = (html: string) =>
 const lookup = (tree: unknown, key: string): unknown =>
   key.split(".").reduce<unknown>((node, k) => (node as Record<string, unknown> | undefined)?.[k], tree);
 
-/** Ids Hark posted for the unlisted playlist (2026-11-27). The rest stay "" until their videos land. */
+/** Final set of 12 ids for the unlisted Nature v1.0 playlist (Sasha, 2026-11-28). M01 M03 M04 W01 are the shorter versions. */
 const VIDEO_IDS: Record<string, string> = {
   N01: "RicCzZRxxdY",
   Y01: "8IlTh1PDwCg",
+  Y02: "d3sPfT2ZzYA",
+  M01: "SeHdxBilEAw",
   M02: "i1CptJI9kFU",
+  M03: "Ogboj-Wv2oE",
+  M04: "I2z6hYYOa3Y",
+  W01: "FcPJXzTuIZ0",
   W02: "zjdS0UFPSm8",
   D01: "OJpPZ3VD38M",
   D02: "mMLGPNZhlPE",
+  O01: "rwAXisJNvQ4",
 };
-const PENDING = ["Y02", "M01", "M03", "M04", "W01", "O01"];
 
 const EXPECTED: [string, string, string][] = [
   ["intro", "N01", "Nothing Is Wrong With You"],
@@ -115,15 +121,15 @@ describe("Nature course data", () => {
     }
   });
 
-  it("has the six posted video ids, the other six empty, and one published infographic per episode", () => {
+  it("has all 12 final video ids (unique), and one published infographic per episode", () => {
     for (const e of episodes) {
-      expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code] ?? "");
-      expect(isEpisodeReady(e), e.code).toBe(e.code in VIDEO_IDS);
+      expect(e.youtubeId, e.code).toBe(VIDEO_IDS[e.code]);
+      expect(isEpisodeReady(e), e.code).toBe(true);
       expect(e.infographic, e.code).toBe(`/infographics/courses/nature/${e.code}.png`);
       expect(existsSync(resolve(process.cwd(), "public", (e.infographic as string).slice(1))), `${e.code} png is under public/`).toBe(true);
     }
-    expect(Object.keys(VIDEO_IDS)).toHaveLength(6);
-    expect(PENDING.every((c) => episodes.find((e) => e.code === c)?.youtubeId === "")).toBe(true);
+    expect(Object.keys(VIDEO_IDS)).toHaveLength(12);
+    expect(new Set(episodes.map((e) => e.youtubeId)).size).toBe(12);
     // An empty id is listed, unlike a TBD id.
     expect(flattenEpisodes(getPublishedModules(NATURE_COURSE_MODULES))).toHaveLength(12);
   });
@@ -146,20 +152,25 @@ describe("Nature course page", () => {
     expect(html).toContain(escapeHtml(lookup(en, `courseNature.promise.${code}`) as string));
     expect(html).toContain(`data-testid="ask-ai-${code}"`);
     const id = VIDEO_IDS[code];
-    if (id) {
-      // A posted id embeds the video, and there is no empty state.
-      expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}`);
-      expect(html).not.toContain("video-coming-soon");
-      // Video first, then the Ask AI button.
-      expect(html.indexOf("youtube-nocookie.com")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
-    } else {
-      // Calm empty state: a message, no embed.
-      expect(html).toContain('data-testid="video-coming-soon"');
-      expect(html).toContain("Video coming soon");
-      expect(html).not.toContain("<iframe");
-      expect(html).not.toContain("youtube-nocookie.com/embed");
-      expect(html.indexOf("video-coming-soon")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
-    }
+    // Every episode embeds its video, and there is no empty state.
+    expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}`);
+    expect(html).not.toContain("video-coming-soon");
+    // Video first, then the Ask AI button.
+    expect(html.indexOf("youtube-nocookie.com")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
+  });
+
+  it("shows a calm «Video coming soon» state, no embed, when an id is blank", () => {
+    const [first, ...rest] = NATURE_COURSE_MODULES;
+    const blank = {
+      ...NATURE,
+      modules: [{ ...first, episodes: [{ ...first.episodes[0], youtubeId: "" }] }, ...rest],
+    };
+    const html = render(<CoursePage course={blank} />, `${NATURE_COURSE_PATH}?ep=N01`);
+    expect(html).toContain('data-testid="video-coming-soon"');
+    expect(html).toContain("Video coming soon");
+    expect(html).not.toContain("<iframe");
+    expect(html).not.toContain("youtube-nocookie.com/embed");
+    expect(html.indexOf("video-coming-soon")).toBeLessThan(html.indexOf("ask-ai-N01"));
   });
 
   it("names the month module Moon", () => {
@@ -195,16 +206,45 @@ describe("Nature course page", () => {
     expect(html).not.toContain("video-coming-soon");
   });
 
-  it("the last episode links to Equilibrium, not to Zone of Genius", () => {
+  it("the last episode links a guest to the public Equilibrium page, never to Zone of Genius", () => {
+    // Static markup is the guest view (the session has not resolved). /build/equilibrium is behind sign-in
+    // and MeGate sends a guest from there to the Zone of Genius funnel (issue #597).
     const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=O01`);
     const hrefs = anchors(html).map((a) => a.href);
-    expect(hrefs).toContain("/build/equilibrium");
-    expect(anchors(html)).toContainEqual({ href: "/build/equilibrium", text: "Open Equilibrium" });
+    expect(NATURE.outro?.guestTo).toBe("/equilibrium");
+    expect(anchors(html)).toContainEqual({ href: "/equilibrium", text: "Open Equilibrium" });
+    expect(hrefs).not.toContain("/build/equilibrium");
     expect(hrefs).not.toContain("/zone-of-genius/entry");
-    // A middle episode shows no door yet.
+    // The door shows once (the outro card), not again in the right rail.
+    expect(anchors(html).filter((a) => a.text === "Open Equilibrium")).toHaveLength(1);
+    // A middle episode shows no door yet, and no unlabelled copy of it in the rail.
     const early = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=M01`);
     expect(early).not.toContain("Let the watch read it for you");
+    expect(anchors(early).filter((a) => a.text === "Open Equilibrium")).toHaveLength(0);
     expect(html).toContain("Let the watch read it for you");
+  });
+
+  it("has no run-together text in the markup a screen reader or copy-paste reads", () => {
+    // textContent-style: tags removed with nothing put in their place, as the DOM concatenates text nodes.
+    const text = (html: string) => html.replace(/<[^>]+>/g, "");
+    const page = text(render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=Y01`));
+    expect(page).not.toContain("FundamentalGeneral");
+    expect(page).toContain("Course contents 0 of 12 watched");
+    expect(page).toContain("Y01 · Episode 2 of 12");
+    expect(page).not.toMatch(/N01Nothing/);
+    expect(page).toMatch(/N01 Nothing Is Wrong With You/);
+  });
+
+  it("builds the Ask AI date from the visitor's clock, nothing is baked into the data", () => {
+    const prompts = NATURE_COURSE_MODULES.flatMap((m) => m.episodes.map((e) => e.askPrompt ?? ""));
+    for (const prompt of prompts) {
+      expect(prompt).not.toMatch(/\b20\d\d\b/);
+      expect(prompt).not.toMatch(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/);
+      expect(prompt).not.toMatch(/it's (morning|afternoon|evening|night)/i);
+    }
+    const o01 = NATURE_COURSE_MODULES.flatMap((m) => m.episodes).find((e) => e.code === "O01")!.askPrompt!;
+    expect(fillAskPrompt(o01, {}, new Date(2027, 2, 4, 8, 0))).toContain("today is 4 March 2027, and it's morning");
+    expect(fillAskPrompt(o01, {}, new Date(2026, 11, 31, 20, 0))).toContain("today is 31 December 2026, and it's evening");
   });
 });
 

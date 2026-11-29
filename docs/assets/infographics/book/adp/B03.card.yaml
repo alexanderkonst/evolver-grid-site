@@ -1,11 +1,13 @@
-# ADP series card, Body module (not published: not in book/book.yaml). Spec: issue #569, v1 (Sasha 2026-11-27 16:37 and 16:39 MST).
+# ADP series card, Body module (published: chapter 1 of book/book.yaml, issue #580 wiring). Spec: issue #569, v1 (Sasha 2026-11-27 16:37 and 16:39 MST).
 # Template: infographic v1.1 (#568). Standard kit card; the figure is a full-colour photo (photos/B03-river.jpg).
 id: B03
 chapter: "1"
-number: 3
-of: 3
+number: 9
+of: 10
 title: "You are a river, not a battery"
 caption: "A battery runs out. A river stays full while it flows. Tired means blocked: remove before you add."
+ideas:
+  - "You are a river, not a battery"   # the card's own idea, not its chapter's; the title is the shift (#568)
 skin: v4
 caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
 waive:

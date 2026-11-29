@@ -8,6 +8,7 @@ skin: v4
 max_words: 74
 parity: {module: primitives_v4, fn: n3, index: 3}
 text:
+  attribution: "Kauffman Foundation, 2012"
   eyebrow: "Business from first principles  ·  the noosphere"
   caption: "The Kauffman Foundation checked 100 venture funds it invested in over 20 years (2012)."
   rows:
