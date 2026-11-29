@@ -119,11 +119,11 @@ describe("crown: tap, swipe, keyboard", () => {
     const first = setup({ finish: "wheel" });
     const light = first.container.querySelector<SVGGElement>(".bio-clock__crown-light")!;
     expect(light.getAttribute("data-finish-light")).toBe("wheel");
-    expect(light.style.transform).toBe("rotate(69.0deg)");
+    expect(light.style.transform).toBe(`rotate(${((0.25 + CROWN.firstDeg / 360) * 360).toFixed(1)}deg)`);
     expect(first.crown.getAttribute("aria-label")).toBe("Clock finish: Wheel clay. Tap for next");
     cleanup();
     const next = setup({ finish: nextFinish("wheel") });
-    expect(next.container.querySelector<SVGGElement>(".bio-clock__crown-light")!.style.transform).toBe("rotate(75.0deg)");
+    expect(next.container.querySelector<SVGGElement>(".bio-clock__crown-light")!.style.transform).toBe(`rotate(${((0.25 + (CROWN.firstDeg + CROWN.stepDeg) / 360) * 360).toFixed(1)}deg)`);
     expect(next.container.querySelector(".bio-clock__crown-point.is-lit")!.getAttribute("data-finish-point")).toBe("dry");
   });
 

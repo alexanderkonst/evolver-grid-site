@@ -71,7 +71,12 @@ const RING = { moon: 84, week: 56 } as const;
 export const PLASMA = { day: 108, year: 121, width: 3 } as const;
 const GLOW_WIDTHS = [4.2, 2.8, 1.8] as const;
 const GLOW_OPACITY = [0.07, 0.11, 0.2] as const;
-const LIVED_OPACITY = 0.28;
+/** The part already lived: the same core width as the glowing part, dim but clearly drawn (it must read on a dark map and on the pale stage). */
+const LIVED_OPACITY = 0.62;
+/** Under every section, lived or ahead: a night-coloured hairline wider than the core by this much, so the ring reads on any page behind it. */
+const PLASMA_UNDER_EXTRA = 1.4;
+const PLASMA_UNDER_OPACITY = 0.45;
+const NIGHT = "#070b16";
 /** Half the widest glow stroke, in units: how far the Year glow reaches beyond the ring's centreline. */
 const GLOW_REACH = (PLASMA.width * GLOW_WIDTHS[0]) / 2;
 /** Stroke width grows with the radius (Rings v7 item 2): Moon r 84 → 15, Week r 56 → 10. */
@@ -182,10 +187,11 @@ export const nextFinish = (f: Finish): Finish => FINISHES[(FINISHES.indexOf(f) +
  * `dim`: the moonlight may dim the disc (CSS brightness 0.55 … 1). Only the dark finish can: dark ink on beige clay is at 4.6:1 already.
  * `base`: the plain clay colour that carries the disc beyond the tile in view 3 (the tile is the 200-unit dial with the Moon and Week grooves baked in).
  */
-export const FINISH_STYLE: Record<Finish, { name: string; tile: string; word: string; ink: string; bg: number; tone: "light" | "dark"; dim: boolean; base: string }> = {
-  wheel: { name: "Wheel clay", tile: "clay-wheel.webp", word: "wordmark-wheel.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#948a81" },
-  dry: { name: "Dry clay", tile: "clay-dry.webp", word: "wordmark-dry.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#998f85" },
-  moonlit: { name: "Moonlit clay", tile: "clay-moonlit.webp", word: "wordmark-moonlit.webp", ink: "#efe9dc", bg: 0.075, tone: "light", dim: true, base: "#505767" },
+export type GrooveInk = { floor: string; shade: string; lip: string };
+export const FINISH_STYLE: Record<Finish, { name: string; tile: string; word: string; ink: string; bg: number; tone: "light" | "dark"; dim: boolean; base: string; groove: GrooveInk }> = {
+  wheel: { name: "Wheel clay", tile: "clay-wheel.webp", word: "wordmark-wheel.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#948a81", groove: { floor: "#443c35", shade: "#1f1a15", lip: "#f1e6d4" } },
+  dry: { name: "Dry clay", tile: "clay-dry.webp", word: "wordmark-dry.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#998f85", groove: { floor: "#4a423a", shade: "#231d17", lip: "#f4eadb" } },
+  moonlit: { name: "Moonlit clay", tile: "clay-moonlit.webp", word: "wordmark-moonlit.webp", ink: "#efe9dc", bg: 0.075, tone: "light", dim: true, base: "#505767", groove: { floor: "#1e222d", shade: "#090c14", lip: "#c4d0ee" } },
 };
 /** The day word's colour per finish: light chakra tone on dark clay (Thursday #c9b6ff), deep chakra tone on beige (Thursday #4a2a78). */
 export const dayWordColour = (finish: Finish, day: number): string => {
@@ -510,6 +516,44 @@ const RingSegment = ({
   );
 };
 
+// ── Crisp v1 (issue #614): the grooves are vector arcs carved in a plain clay tile ──
+/** A groove is the ring's stroke plus this much (the inlay and its lacquer hairline sit inside it). */
+const GROOVE_PAD = 1.6;
+/** Half a bridge of clay between two grooves, in turns (a little less than the inlay's own gap). */
+const GROOVE_BRIDGE = SEG_GAP * 0.7;
+const GROOVE_RINGS = [{ r: RING.moon, n: 8 }, { r: RING.week, n: 7 }] as const;
+const grooveWidth = (r: number): number => ringStroke(r) + GROOVE_PAD;
+/** One smooth circular arc per segment of the ring: no straight edges except the radial ends. */
+export const grooveArcs = (r: number, n: number): string[] =>
+  Array.from({ length: n }, (_, i) => arcPath(r, i / n + GROOVE_BRIDGE, (i + 1) / n - GROOVE_BRIDGE));
+
+/**
+ * The carved channels of the Moon and Week rings, drawn in the dial's own SVG at its real size (never a bitmap, so they are as crisp at 1400 px
+ * as at 200 px). One light from the upper left: a dark floor with an inner shadow along the upper-left walls (the floor shape shifted down-right
+ * over a darker one, clipped to the groove by a mask) and a pale lip peeking out of the lower-right edge. No filter.
+ */
+const ClayGrooves = ({ ink, uid }: { ink: GrooveInk; uid: string }) => {
+  const shapes = GROOVE_RINGS.map(({ r, n }) => ({ d: grooveArcs(r, n).join(" "), w: grooveWidth(r) }));
+  const mask = `bc-groove-mask-${uid}`;
+  const paths = (stroke: string, opacity: number, key: string, extra?: { transform?: string }) =>
+    shapes.map((sh) => <path key={`${key}-${sh.w}`} d={sh.d} stroke={stroke} strokeOpacity={opacity} strokeWidth={f(sh.w)} transform={extra?.transform} />);
+  return (
+    <g className="bio-clock__channels" aria-hidden="true" fill="none" strokeLinecap="butt">
+      <mask id={mask} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
+        {shapes.map((sh) => <path key={sh.w} d={sh.d} stroke="#fff" strokeWidth={f(sh.w)} />)}
+      </mask>
+      <g className="bio-clock__channel-lip">{paths(ink.lip, 0.2, "lip", { transform: "translate(0.5 0.6)" })}</g>
+      <g className="bio-clock__channel-floor" mask={`url(#${mask})`}>
+        {paths(ink.shade, 0.95, "shade")}
+        {paths(ink.floor, 0.95, "floor", { transform: "translate(0.9 1.1)" })}
+      </g>
+    </g>
+  );
+};
+
+/** A circle of clay that the ring's thin lines must not cross: the moon or planet disc sitting on that ring. */
+export type Disc = { x: number; y: number; r: number };
+
 // ── Year and Day v9: plasma rings ──
 /** The four parts of the day, from midnight: equal quarters (the Year's four seasons are quarters too). */
 export const DAY_PARTS = ["night", "morning", "day", "evening"] as const;
@@ -533,6 +577,7 @@ const PlasmaSection = ({
   const ahead = arcPath(r, split, a1);
   return (
     <g className={`${className} is-${sectionState(a0, a1, now)}`} {...data} data-from={a0.toFixed(3)} data-to={a1.toFixed(3)}>
+      <path className="bio-clock__plasma-under" d={arcPath(r, a0, a1)} fill="none" stroke={NIGHT} strokeOpacity={PLASMA_UNDER_OPACITY} strokeWidth={PLASMA.width + PLASMA_UNDER_EXTRA} strokeLinecap="butt" />
       {lived && (
         <g className="bio-clock__plasma-lived" fill="none" strokeLinecap="butt">
           <path className="bio-clock__plasma-core" d={lived} stroke={colour} strokeWidth={PLASMA.width} strokeOpacity={LIVED_OPACITY} />
@@ -660,20 +705,26 @@ const PlasmaLabel = ({
 // ── Crown v2: a knurled crown outside the rim at 3 o'clock; three gold sockets above it hold the finishes ──
 /**
  * Geometry in the dial's 200-unit viewBox (the rim's edge is x = 200 at 3 o'clock). The head is a cylinder ≈ 9% of the dial tall and ≈ 3% wide,
- * on a short stem that touches the rim and never enters the clay. The sockets sit on the rim's centre line (`pointR`) at −21°, −15°, −9° about
- * 3 o'clock: above the crown's top edge (y = 91), clear of the Moon ring (91.5) and of the clay's edge (100). The hit box is ≥ 44 × 64 px.
+ * on a short stem that touches the rim and never enters the clay, centred exactly on y = 100 (3 o'clock). The sockets sit on the rim's centre
+ * line (`pointR`) beside the crown (Crown v2 amendment, issue #614): the top, the middle and the bottom one at y = 100 − 6.4, 100, 100 + 6.4,
+ * so each socket (r 2.3) lies inside the head's height (y 91 … 109). Clear of the Moon ring (91.5) and of the clay's edge (100).
+ * The hit box is ≥ 44 × 64 px.
  */
+const POINT_R = 95.75;
+const POINT_DY = 6.4;
+const POINT_STEP_DEG = (Math.asin(POINT_DY / POINT_R) * 180) / Math.PI;
 export const CROWN = {
-  pointR: 95.75, firstDeg: -21, stepDeg: 6, socketR: 3.5, travelMs: 350,
+  pointR: POINT_R, pointDy: POINT_DY, firstDeg: -POINT_STEP_DEG, stepDeg: POINT_STEP_DEG, socketR: 2.3, travelMs: 350,
   stemX0: 200, stemX1: 202, stemHalfH: 5.5,
   headX0: 202, headX1: 207.6, headHalfH: 9, stripW: 1.2,
   hitPxW: 44, hitPxH: 64, dragStepPx: 18,
 } as const;
-/** The finish's socket, in turns from 12 o'clock: wheel −21°, dry −15°, moonlit −9° about 3 o'clock. */
+/** Sockets run top → bottom beside the crown: wheel (top), dry (middle), moonlit (bottom). */
+/** The finish's socket, in turns from 12 o'clock: wheel at the top of the crown, dry in the middle (3 o'clock), moonlit at the bottom. */
 export const finishPointTurn = (finish: Finish): number => 0.25 + (CROWN.firstDeg + FINISHES.indexOf(finish) * CROWN.stepDeg) / 360;
 
-const GROOVE_FROM = 0.25 + (CROWN.firstDeg - 3) / 360;
-const GROOVE_TO = 0.25 + (CROWN.firstDeg + 2 * CROWN.stepDeg + 3) / 360;
+const GROOVE_FROM = 0.25 + (CROWN.firstDeg - 2) / 360;
+const GROOVE_TO = 0.25 + (CROWN.firstDeg + 2 * CROWN.stepDeg + 2) / 360;
 /** Knurl grooves along the head's axis: one line every 0.9 unit, clear of the end face where the light strip sits. */
 const KNURL_STEP = 0.9;
 const KNURL_Y0 = 100 - CROWN.headHalfH + 0.9;
@@ -753,13 +804,13 @@ const FinishCrown = ({
         <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#fff" strokeOpacity={0.2} strokeWidth={0.45} strokeLinecap="round" transform="translate(0.3 0.4)" />
       </g>
 
-      {/* three gold-rimmed sockets above the crown: wheel, dry, moonlit */}
+      {/* three gold-rimmed sockets along the crown, inside its height (top, middle, bottom): wheel, dry, moonlit */}
       {FINISHES.map((fin) => {
         const [x, y] = polar(CROWN.pointR, finishPointTurn(fin));
         return (
           <g key={fin} className={`bio-clock__crown-point${fin === finish ? " is-lit" : ""}`} data-finish-point={fin}>
-            <circle className="bio-clock__crown-socket" cx={f(x)} cy={f(y)} r={f(CROWN.socketR - 0.45)} fill="#1b1712" stroke="#c9a25a" strokeWidth={0.9} />
-            <circle cx={f(x - 0.8)} cy={f(y - 0.9)} r={0.6} fill="#fff" fillOpacity={0.22} />
+            <circle className="bio-clock__crown-socket" cx={f(x)} cy={f(y)} r={f(CROWN.socketR - 0.45)} fill="#1b1712" stroke="#c9a25a" strokeWidth={0.8} />
+            <circle cx={f(x - 0.6)} cy={f(y - 0.7)} r={0.4} fill="#fff" fillOpacity={0.22} />
           </g>
         );
       })}
@@ -768,14 +819,15 @@ const FinishCrown = ({
         data-finish-light={finish}
         style={{ transform: `rotate(${(finishPointTurn(finish) * 360).toFixed(1)}deg)`, transformOrigin: `${C}px ${C}px` }}
       >
-        <circle className="bio-clock__crown-halo" cx={C} cy={f(C - CROWN.pointR)} r={8} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.75} />
-        <circle className="bio-clock__crown-gem" cx={C} cy={f(C - CROWN.pointR)} r={2.4} />
+        <circle className="bio-clock__crown-halo" cx={C} cy={f(C - CROWN.pointR)} r={3.7} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.45} />
+        <circle className="bio-clock__crown-gem" cx={C} cy={f(C - CROWN.pointR)} r={1.5} />
       </g>
 
       {/* the crown itself: shadow, stem, gold seam, knurled head, light strip on the end face */}
       <g className={`bio-clock__crown-body${pressed ? " is-pressed" : ""}`}>
-        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top + 1.4)} width={f(CROWN.headX1 - CROWN.stemX0)} height={2 * CROWN.headHalfH} rx={1.6} fill="#000" fillOpacity={0.14} />
-        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.3)} y={f(top + 0.9)} width={f(headW)} height={2 * CROWN.headHalfH} rx={1.4} fill="#000" fillOpacity={0.2} />
+        {/* the soft shadow falls to the right only, and grows evenly above and below: nothing pulls the crown off the 3 o'clock axis */}
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top - 0.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 0.6)} height={2 * CROWN.headHalfH + 1.2} rx={1.8} fill="#000" fillOpacity={0.12} />
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.5)} y={f(top - 0.3)} width={f(headW + 0.4)} height={2 * CROWN.headHalfH + 0.6} rx={1.5} fill="#000" fillOpacity={0.18} />
         <rect className="bio-clock__crown-stem" x={CROWN.stemX0} y={f(100 - CROWN.stemHalfH)} width={CROWN.stemX1 - CROWN.stemX0} height={2 * CROWN.stemHalfH} fill={`url(#bc-crown-stem-${uid})`} />
         <rect className="bio-clock__crown-head" x={CROWN.headX0} y={f(top)} width={f(headW)} height={2 * CROWN.headHalfH} rx={1.3} fill={`url(#bc-crown-metal-${uid})`} />
         <line className="bio-clock__crown-seam" x1={f(CROWN.stemX1)} y1={f(100 - CROWN.stemHalfH)} x2={f(CROWN.stemX1)} y2={f(100 + CROWN.stemHalfH)} stroke="#d9b45f" strokeWidth={0.6} />
@@ -1047,6 +1099,8 @@ export const BiologicClockFace = ({
     const id = window.requestAnimationFrame(() => {
       const el = readoutRef.current;
       if (!el?.scrollIntoView) return;
+      // the village map slid the panel off its place labels on purpose (MoonDial `placePanel`): it is already inside the screen, leave the page
+      if (el.closest("[data-panel-shifted='true']")) return;
       const rect = el.getBoundingClientRect();
       const screen = window.innerHeight || document.documentElement.clientHeight;
       if (rect.top >= 0 && rect.bottom <= screen) return; // already all in view
@@ -1177,6 +1231,22 @@ export const BiologicClockFace = ({
   const weekSeg = (i: number) => (i === weekNow ? "today" : i < weekNow ? "lived" : "ahead");
   const seasonSeg = (q: number) => (q === seasonNow ? "now" : q < seasonNow ? "lived" : "ahead");
 
+  // Where the moons and planets sit: the rings' thin lines are cut out under these discs (a mask on the ring groups), so a dimmed lived
+  // disc shows clay through it, never a line (issue #614, item 7). Saturn's disc is small inside its rings: the cut is a little wider.
+  const discs: Disc[] = [
+    ...Array.from({ length: 8 }, (_, i) => {
+      const isNow = i === moonNow;
+      const [x, y] = polar(isNow ? RING.moon - MOON_NOW_INWARD : RING.moon, (i + 0.5) / 8);
+      return { x, y, r: isNow ? MOON_R_NOW : MOON_R };
+    }),
+    ...PLANETARY_DAYS.map((d, i) => {
+      const [x, y] = polar(RING.week, (i + 0.5) / 7);
+      const r = i === weekNow ? PLANET_R_NOW : PLANET_R;
+      return { x, y, r: d.planet === "Saturn" ? r * 1.3 : r };
+    }),
+  ];
+  const discMask = `url(#bc-disc-cut-${uid})`;
+
   return (
     <div
       className={`bio-clock bio-clock--${placement}${className ? ` ${className}` : ""}`}
@@ -1227,7 +1297,14 @@ export const BiologicClockFace = ({
           <clipPath id={`bc-sun-clip-${uid}`} clipPathUnits="objectBoundingBox">
             <circle cx="0.5" cy="0.5" r={SUN_DISC / 2} />
           </clipPath>
+          <mask id={`bc-disc-cut-${uid}`} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
+            <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
+            {discs.map((d, i) => <circle key={i} cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill="#000" />)}
+          </mask>
         </defs>
+
+        {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
+        <ClayGrooves ink={style.groove} uid={uid} />
 
         {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday in their own colours, a gap between sections ── */}
         {expanded && (
@@ -1250,12 +1327,18 @@ export const BiologicClockFace = ({
                 <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={SEASON_COLOURS[seasonNow]} uid={uid} />
               </>
             ) : (
-              // no birthday: a thin dotted silver track, no sections, no dot
-              <path
-                className="bio-clock__year bio-clock__year--empty"
-                d={arcPath(PLASMA.year, 0, 1)}
-                strokeWidth={f(Math.max(PLASMA.width * 0.4, 1.1))}
-              />
+              // no birthday: the four sections still read, at the ring's own thickness, in neutral silver; no glow, no dot, no season colours
+              <g className="bio-clock__year bio-clock__year--empty" data-sections="4" fill="none" strokeLinecap="butt">
+                {SOLAR_HOLONIC_ORDER.map((_, q) => {
+                  const d = arcPath(PLASMA.year, q / 4 + SEG_GAP, (q + 1) / 4 - SEG_GAP);
+                  return (
+                    <g key={q} data-empty-season={q}>
+                      <path className="bio-clock__plasma-under" d={d} stroke={NIGHT} strokeOpacity={PLASMA_UNDER_OPACITY} strokeWidth={PLASMA.width + PLASMA_UNDER_EXTRA} />
+                      <path className="bio-clock__plasma-core" d={d} stroke={WIRE} strokeOpacity={LIVED_OPACITY} strokeWidth={PLASMA.width} />
+                    </g>
+                  );
+                })}
+              </g>
             )}
           </g>
         )}
@@ -1281,7 +1364,7 @@ export const BiologicClockFace = ({
         )}
 
         {/* ── Moon: 8 segments (New Moon at the top, clockwise), each as bright as the phase is lit ── */}
-        <g className="bio-clock__ring" data-ring="moon">
+        <g className="bio-clock__ring" data-ring="moon" mask={discMask}>
           <title>{moonName}</title>
           {MOON_SEGMENT_COLOURS.map((colour, i) => (
             <RingSegment
@@ -1302,7 +1385,7 @@ export const BiologicClockFace = ({
         </g>
 
         {/* ── Week: 7 days (Monday at the top), chakra colours, same grammar as the Moon ── */}
-        <g className="bio-clock__ring" data-ring="week">
+        <g className="bio-clock__ring" data-ring="week" mask={discMask}>
           <title>{`${dayOfWeek.day.name}, ${dayOfWeek.day.planet}`}</title>
           {PLANETARY_DAYS.map((d, i) => (
             <RingSegment
