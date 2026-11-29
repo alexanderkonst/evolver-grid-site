@@ -695,6 +695,14 @@ export interface TopTalentProfile {
    * The Quest Board reads it from here.
    */
   micro_quest_accepted_at?: string;
+  /**
+   * #605 A6: the player's own words for their top talent, said after the shadow and the
+   * normalizing line. Never pre-filled. Saved as version 1.1 of the reveal (the AI's first
+   * version stays as it was). Stored inside the saved reveal JSON, so no new table or column.
+   */
+  own_words?: string;
+  /** #605 A6: «1.1» once `own_words` is saved. */
+  own_words_version?: string;
 }
 
 /** The stage of the player's Path of Mastery they are about to enter (A4). */

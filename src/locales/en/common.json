@@ -10167,6 +10167,7 @@
     "ownWordsLabel": "Say it in your own words",
     "ownWordsSave": "Save",
     "ownWordsSaved": "Saved",
+    "ownWordsError": "Couldn't save. Please try again.",
     "continue": "Continue"
   }
 }

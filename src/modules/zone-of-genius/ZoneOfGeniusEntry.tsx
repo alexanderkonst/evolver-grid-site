@@ -38,7 +38,7 @@ import {
     isAppleseedReadable,
 } from "./appleseedGenerator";
 import { generateExcalibur, ExcaliburData } from "./excaliburGenerator";
-import { saveAppleseed, saveExcalibur, loadSavedData, saveAppleseedToLocalStorage } from "./saveToDatabase";
+import { saveAppleseed, saveExcalibur, loadSavedData, saveAppleseedToLocalStorage, saveOwnWords } from "./saveToDatabase";
 import AppleseedDisplay from "./AppleseedDisplay";
 import NextPotentialHook from "./NextPotentialHook";
 import AppleseedRitualLoading from "./AppleseedRitualLoading";
@@ -46,6 +46,8 @@ import ExcaliburDisplay from "./ExcaliburDisplay";
 import KeepItLit from "@/components/game/KeepItLit";
 import EnterVillageButton from "./EnterVillageButton";
 import FocusBack from "./FocusBack";
+import RevealSequence, { type BodyPlace } from "./RevealSequence";
+import RevealOutro from "./RevealOutro";
 import { useFocusMode } from "@/lib/focusMode";
 import { clearGuestBuffers, freshRetakeState } from "./retake";
 import { formatSupabaseError, isSchemaDriftError } from "./formatSupabaseError";
@@ -167,11 +169,15 @@ const ZoneOfGeniusEntry = () => {
     const [step, setStep] = useState<Step>("choice-route");
     // #605 A3 focus mode: from the copy-prompt screen through the reveal to the outro, the shell nav,
     // counters, chat launcher and sales blocks step aside. One quiet «← Back» is the way out.
+    // #605 A6/A9: a reveal made in this visit runs as the initiation (one sentence, the landing, the
+    // outro screen). A reveal loaded from the saved result (a returning visit) is shown as before.
+    const [freshReveal, setFreshReveal] = useState(false);
+    const [outroOpen, setOutroOpen] = useState(false);
     const focus =
         step === "ai-prompt" ||
         step === "paste-response" ||
         step === "generating-appleseed" ||
-        step === "appleseed-result";
+        (step === "appleseed-result" && freshReveal);
     useFocusMode(focus);
     // `aiResponse` is the last SUBMITTED paste (used by the save paths). The
     // paste box itself is uncontrolled and read on submit, so typing or
@@ -560,10 +566,7 @@ const ZoneOfGeniusEntry = () => {
                         setIsSaved(true);
                         setJustSaved(true);
                         console.log("[ZoneOfGeniusEntry] Auto-saved appleseed for auth user");
-                        // Issue #93: same confirmation the Guided path shows.
-                        systemToast.success(t("zogEntry.bannerResultSaved"), {
-                            duration: 5000,
-                        });
+                        // #605: no toast over the sentence. The Outro says it is saved.
                     } else {
                         // Issue #50: friendly line in the toast, raw diagnostic
                         // behind a <details> disclosure; the raw string stays in
@@ -670,6 +673,8 @@ const ZoneOfGeniusEntry = () => {
         setError(fresh.error);
         setIsSaved(fresh.isSaved);
         setGuestRevealUnlocked(fresh.guestRevealUnlocked);
+        setFreshReveal(false);
+        setOutroOpen(false);
         setStep(fresh.step);
         // Issue #354: no card on screen any more, so the URL goes back to the entry.
         if (location.pathname === ZOG_RESULT_PATH) {
@@ -745,6 +750,8 @@ const ZoneOfGeniusEntry = () => {
             // auto-save effect (which requires !isGuest) never persisted the
             // Faster-path result.
             setIsGuest(!session?.user);
+            setOutroOpen(false);
+            setFreshReveal(true);
             setStep("appleseed-result");
         } catch (err) {
             // Always a kind, localized message (never raw gateway/billing text),
@@ -888,6 +895,36 @@ const ZoneOfGeniusEntry = () => {
         }
     };
 
+    // #605 A6: the one rating. It is held until the reveal is saved, then written to the one table
+    // (zog_snapshots.resonance_rating). The body place is a hypothesis: it is logged, and a skip is logged too.
+    const [landedRating, setLandedRating] = useState<number | null>(null);
+    const ratingWritten = useRef(false);
+    const handleLand = (rating: number, body: BodyPlace | null) => {
+        setLandedRating(rating);
+        trackFunnelEvent({
+            step: "revelation_caught",
+            metadata: { rating, body: body ?? "skipped" },
+        });
+    };
+    useEffect(() => {
+        if (landedRating === null || ratingWritten.current || !profileId) return;
+        if (!isGuest && !isSaved) return;
+        ratingWritten.current = true;
+        saveResonanceRating(profileId, "appleseed", landedRating);
+    }, [landedRating, profileId, isGuest, isSaved]);
+
+    // #605 A6: the player's own words, saved as version 1.1 of the reveal.
+    const handleSaveOwnWords = async (text: string): Promise<boolean> => {
+        if (!appleseed) return false;
+        const result = await saveOwnWords(appleseed, text);
+        if (result.success && result.appleseed) {
+            setAppleseed(result.appleseed);
+            trackFunnelEvent({ step: "revelation_caught", source: "own_words", metadata: { own_words: true } });
+            return true;
+        }
+        return false;
+    };
+
     // Issue #48 P0 #1: shared "Retake Zone of Genius" affordance + its
     // overwrite-confirm dialog, rendered on the result screens. Kept as a
     // quiet tertiary link so the result card stays the single primary
@@ -956,6 +993,88 @@ const ZoneOfGeniusEntry = () => {
     }
 
     // Step: Appleseed Result
+    const anonymousBanners = (
+        <>
+        {(anonymousSave.status === "sending" || anonymousSave.status === "error") && (
+            <div className="w-full max-w-3xl mx-auto px-5 pt-4">
+                {anonymousSave.status === "sending" && (
+                    <div
+                        className="rounded-xl px-5 py-4 text-sm"
+                        style={{
+                            color: "var(--text-ink)",
+                            backgroundColor: "rgba(var(--accent-rgb), 0.10)",
+                            border: "1px solid rgba(var(--accent-rgb), 0.22)",
+                        }}
+                    >
+                        {t('zogEntry.bannerSavingTo')} <strong>{anonymousSave.email}</strong>…
+                    </div>
+                )}
+                {anonymousSave.status === "error" && (
+                    <div
+                        className="rounded-xl bg-red-500/10 border border-red-500/20 px-5 py-4 text-sm"
+                        style={{ color: "var(--text-ink)" }}
+                    >
+                        <p>
+                            {t('zogEntry.bannerCouldNotSaveTo')} <strong>{anonymousSave.email}</strong>.{" "}
+                            <button
+                                type="button"
+                                onClick={handleRedoClaimEmail}
+                                className="underline text-[color:var(--accent-text)] hover:text-[color:var(--accent-text-hover)]"
+                            >
+                                {t('zogEntry.bannerTryDifferentEmail')}
+                            </button>
+                        </p>
+                    </div>
+                )}
+            </div>
+        )}
+        </>
+    );
+
+    // A guest who has not saved yet: the gate sits under the card, after the pause and the landing.
+    const guestGate = appleseed ? (
+        <div className="w-full max-w-3xl mx-auto px-5 pb-6">
+            {/* W5: the email field opens only after the reveal card, on tap. */}
+            <KeepItLit
+                saved={isSaved}
+                resultPayload={appleseed as unknown as Record<string, unknown>}
+                assessmentVersion="ai-v1"
+                onSaved={(email) => {
+                    setAnonymousSave({ status: "sent", email });
+                    setGuestRevealUnlocked(true);
+                    systemToast.success(t("zogEntry.bannerResultSaved"), {
+                        duration: 5000,
+                    });
+                }}
+            />
+        </div>
+    ) : null;
+
+    // #605 A6/A9: a reveal made in this visit is the initiation: one sentence, the landing, the Outro.
+    if (step === "appleseed-result" && appleseed && freshReveal) {
+        return (
+            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+                {outroOpen ? (
+                    <RevealOutro appleseed={appleseed} justSaved={justSaved} onAccepted={setAppleseed} />
+                ) : (
+                    <>
+                        {anonymousBanners}
+                        <div className="relative z-10 px-5 pt-3">
+                            <FocusBack onBack={() => navigate("/village")} />
+                        </div>
+                        <RevealSequence
+                            appleseed={appleseed}
+                            gate={isGuest && !guestRevealUnlocked ? guestGate : undefined}
+                            onLand={handleLand}
+                            onSaveOwnWords={handleSaveOwnWords}
+                            onDone={() => setOutroOpen(true)}
+                        />
+                    </>
+                )}
+            </GameShellV2>
+        );
+    }
+
     if (step === "appleseed-result" && appleseed) {
         return (
             <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
@@ -983,39 +1102,7 @@ const ZoneOfGeniusEntry = () => {
                     </>
                 ) : (
                     <>
-                {(anonymousSave.status === "sending" || anonymousSave.status === "error") && (
-                    <div className="w-full max-w-3xl mx-auto px-5 pt-4">
-                        {anonymousSave.status === "sending" && (
-                            <div
-                                className="rounded-xl px-5 py-4 text-sm"
-                                style={{
-                                    color: "var(--text-ink)",
-                                    backgroundColor: "rgba(var(--accent-rgb), 0.10)",
-                                    border: "1px solid rgba(var(--accent-rgb), 0.22)",
-                                }}
-                            >
-                                {t('zogEntry.bannerSavingTo')} <strong>{anonymousSave.email}</strong>…
-                            </div>
-                        )}
-                        {anonymousSave.status === "error" && (
-                            <div
-                                className="rounded-xl bg-red-500/10 border border-red-500/20 px-5 py-4 text-sm"
-                                style={{ color: "var(--text-ink)" }}
-                            >
-                                <p>
-                                    {t('zogEntry.bannerCouldNotSaveTo')} <strong>{anonymousSave.email}</strong>.{" "}
-                                    <button
-                                        type="button"
-                                        onClick={handleRedoClaimEmail}
-                                        className="underline text-[color:var(--accent-text)] hover:text-[color:var(--accent-text-hover)]"
-                                    >
-                                        {t('zogEntry.bannerTryDifferentEmail')}
-                                    </button>
-                                </p>
-                            </div>
-                        )}
-                    </div>
-                )}
+                {anonymousBanners}
                 <AppleseedDisplay
                     appleseed={appleseed}
                     profileId={profileId ?? undefined}

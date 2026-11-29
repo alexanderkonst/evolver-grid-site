@@ -50,6 +50,13 @@ interface RevelatoryHeroProps {
     tagline?: string;
     children?: ReactNode;
     darkMode?: boolean;
+    /**
+     * #605 A9: Save image / Share live in the card by default (every other surface). The Top Talent
+     * reveal turns them off: they move to the outro, after the pause and the landing.
+     */
+    withActions?: boolean;
+    /** #605 A9: the outro shows the card as the badge image; the YOU lockup signs only the live reveal. */
+    withLockup?: boolean;
     // Legacy prop kept for back-compat with any caller that still uses
     // the older subtitle path; new callers should use actionStatement.
     subtitle?: string;
@@ -152,6 +159,8 @@ const RevelatoryHero = ({
     tagline,
     children,
     darkMode = false,
+    withActions = true,
+    withLockup = true,
     subtitle,
 }: RevelatoryHeroProps) => {
     const { t } = useTranslation();
@@ -492,6 +501,7 @@ const RevelatoryHero = ({
                     leaking into the artifact. html2canvas reads this
                     attribute natively and skips the element + subtree
                     during rasterization. */}
+                {withActions && (
                 <div className="mt-5 text-center" data-html2canvas-ignore="true">
                     <CardActions
                         captureRef={cardRef}
@@ -501,6 +511,7 @@ const RevelatoryHero = ({
                         captureWidth={480}
                     />
                 </div>
+                )}
 
                 {/* Day 119 (Sasha 2026-07-09): YOU · be original — the
                     inside-layer brand lands exactly at the seam. The
@@ -512,6 +523,7 @@ const RevelatoryHero = ({
                     layer) and keeps the FYTT URL + QR (Day 61 logic
                     unchanged). Quiet placement: small, breathing room,
                     no link — a signature, not a CTA. */}
+                {withLockup && (
                 <div
                     className="mt-10 mb-2 flex justify-center"
                     data-html2canvas-ignore="true"
@@ -528,6 +540,7 @@ const RevelatoryHero = ({
                         }}
                     />
                 </div>
+                )}
             </div>
 
             <style>{`
