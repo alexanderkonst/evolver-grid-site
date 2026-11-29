@@ -5,6 +5,7 @@ import { useSkin } from "@/contexts/SkinContext";
 import { flipToFirstPersonReflexive } from "@/lib/zogProfileVoice";
 import type { AppleseedData } from "./appleseedGenerator";
 import { formatBullseyeLine } from "./bullseye";
+import { MISS_MAX, SENTENCE_HOLD_MS } from "./revealTiming";
 
 /**
  * RevealSequence (#605 A6, A6b): the Top Talent reveal as an initiation.
@@ -20,11 +21,6 @@ import { formatBullseyeLine } from "./bullseye";
  * Copy: src/locales/en/common.json → topTalentReveal (the approved lines word for word).
  */
 
-/** Seconds of quiet before any button appears (A6). */
-export const SENTENCE_HOLD_MS = 3000;
-
-/** Rating at or below which the miss path opens (A6b: 1–5). */
-export const MISS_MAX = 5;
 
 export type BodyPlace = "chest" | "belly" | "throat" | "nowhere";
 

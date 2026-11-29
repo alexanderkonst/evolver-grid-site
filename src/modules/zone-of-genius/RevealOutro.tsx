@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import RevelatoryHero from "@/components/game/RevelatoryHero";
 import ModuleOutro from "@/components/game/ModuleOutro";
@@ -35,6 +36,12 @@ const RevealOutro = ({ appleseed, justSaved, onAccepted }: Props) => {
     const { skin } = useSkin();
     const dark = skin === "navy-gold" || skin === "aurum" || skin === "lunar";
 
+    // A screen of its own: it opens at its top, not where the landing was scrolled to.
+    const rootRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        rootRef.current?.scrollIntoView({ block: "start" });
+    }, []);
+
     // The shareable image: name, sentence and talents. The shadow is private and stays in the reveal.
     const shareCard = (
         <div className="mx-auto w-full max-w-md px-1 pt-6" data-testid="outro-share-card">
@@ -51,7 +58,7 @@ const RevealOutro = ({ appleseed, justSaved, onAccepted }: Props) => {
     );
 
     return (
-        <div data-testid="reveal-outro" className="relative z-10 pb-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700">
+        <div ref={rootRef} data-testid="reveal-outro" className="relative z-10 pb-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700">
             {justSaved ? (
                 <ModuleOutro
                     module={ZOG_MODULE}
