@@ -52,16 +52,13 @@ import { readConversation, writeConversation } from "@/lib/instrument/conversati
 import { ConversationSuggestion } from "@/components/game/console/ConversationSuggestion";
 import ConsolePanel from "@/components/game/console/ConsolePanel";
 import { crystalPx } from "@/lib/airOctahedron";
+import { ARC_RADIUS_MAX, STAGE_Y, arcRadiusFor, bodyAnchor } from "@/lib/instrument/arc";
 import { getFace, hasFace, registerFace, type FaceProps } from "@/lib/instrument/faces";
 import { hasGlint, parseGlints, type Glints } from "@/lib/instrument/glint";
 import { instrumentModel, instrumentReduce, isRaised } from "@/lib/instrument/state";
 import { useGlints } from "@/hooks/useGlints";
 
-/** Where the raised crystal sits, as a share of the viewport height. */
-const STAGE_Y = 0.46;
-/** The bodies' arc, degrees from the +x axis (canvas y points down, so negative is up), one per body that is not air. */
-const ARC_DEG = [-165, -118, -62, -15];
-const ARC_RADIUS_MAX = 140;
+/** The arc geometry (where the raised crystal sits, the bodies' angles and radius) is `src/lib/instrument/arc.ts`. */
 /** Open: about 600 ms; reduced motion: a 150 ms crossfade. */
 const OPEN_MS = 600;
 const OPEN_REDUCED_MS = 150;
@@ -550,7 +547,7 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
         panelDy: y - window.innerHeight / 2,
       });
     }
-    setArcRadius(Math.max(96, Math.min(ARC_RADIUS_MAX, (window.innerWidth - 84) / 2)));
+    setArcRadius(arcRadiusFor(window.innerWidth));
     // Whatever face was used last is forgotten: the next open starts from air's mounted conversation, never a stale face.
     lastFaceRef.current = face ?? "air";
     dispatch({ type: "open" });
@@ -672,10 +669,8 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
   const FaceComponent = getFace(model.face ?? lastFaceRef.current);
   const inFace = model.state === "face";
   const airFace = (model.face ?? lastFaceRef.current) === "air";
-  const bodyStyle = (i: number): React.CSSProperties => {
-    const a = (ARC_DEG[i] * Math.PI) / 180;
-    const x = Math.cos(a) * arcRadius;
-    const y = Math.sin(a) * arcRadius;
+  const bodyStyle = (i: number, locked: boolean): React.CSSProperties => {
+    const { x, y } = bodyAnchor(i, locked, arcRadius, airPx, window.innerHeight);
     return {
       // Unfold from the crystal like petals; reduced motion fades in place.
       transform: shown && !inFace ? `translate(${x}px, ${y}px)` : reduced ? `translate(${x}px, ${y}px)` : "translate(0px, 0px) scale(0.3)",
@@ -768,12 +763,19 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
               {bodies.map((b, i) => {
                 const isLit = !!lit[b.key];
                 const openable = isLit && hasFace(b.key);
-                const crystal = isLit ? crystalOfQuarter(b.key) : null;
+                // Every body is a crystal; a locked one is the same crystal, dimmed and still, so the five read as one family.
+                const crystal = crystalOfQuarter(b.key);
                 const content = (
                   <>
                     <span aria-hidden="true" className="relative block">
                       {crystal ? (
-                        <ElementCrystal element={crystal} size={48} spin={openable && turning === b.key} reduced={reduced} />
+                        <ElementCrystal
+                          element={crystal}
+                          size={48}
+                          spin={openable && turning === b.key}
+                          reduced={reduced}
+                          className={isLit ? undefined : "opacity-35 grayscale"}
+                        />
                       ) : (
                         <QuarterSign element={b.key} lit={isLit} size={40} />
                       )}
@@ -791,13 +793,13 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
                       {glints[b.key] && <span className="sr-only">{`: ${t("instrument.glint.label")}`}</span>}
                     </span>
                     {!isLit && (
-                      <span className="max-w-[5.5rem] rounded-lg px-1.5 py-0.5 text-center text-[11px] leading-snug" style={{ ...labelStyle, color: MUTED }}>
+                      <span data-testid={`instrument-opens-${b.key}`} className="-mt-0.5 line-clamp-2 max-w-[5.5rem] text-balance text-center text-[10px] leading-tight" style={{ color: MUTED }}>
                         {t("instrument.opensOnPath")}
                       </span>
                     )}
                   </>
                 );
-                const place: React.CSSProperties = { left: -44, top: -24, width: 88, ...bodyStyle(i) };
+                const place: React.CSSProperties = { left: -44, top: -24, width: 88, ...bodyStyle(i, !isLit) };
                 return (
                   <li key={b.key} className="absolute" style={place} data-testid={`instrument-body-${b.key}`} data-lit={isLit ? "true" : "false"}>
                     {openable ? (
