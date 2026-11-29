@@ -18,14 +18,15 @@
 /* The square the dial lives in. The drift moves it by whole pixels, no animation. */
 .clock-stage__square {
   position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
-  width: var(--stage-size); max-width: 100%; aspect-ratio: 1 / 1;
+  /* the crown sticks out of the dial by 3.8% on the right: the square leaves room for it and for 8 px of air to the screen edge (issue #614) */
+  width: var(--stage-size); max-width: calc(100% / 1.15); aspect-ratio: 1 / 1;
   transform: translate(var(--drift-x, 0px), var(--drift-y, 0px));
 }
 .clock-stage__square .bio-clock { width: 100%; justify-content: center; }
 /* Views 2–3: the words card sits over the lower part of the same square, never outside it */
 .clock-stage__square .bio-clock--card { align-items: center; }
 .clock-stage__square .bio-clock--card .bio-clock__readout {
-  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 6;
   width: min(340px, 96%); max-height: 64%; overflow-y: auto;
 }
 

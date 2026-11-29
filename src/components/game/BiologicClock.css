@@ -47,6 +47,7 @@
   --bc-k: 1; /* 200 / viewBox width: 1 in views 1–2, 0.72 in view 3 (the clay layer, the emblem and the crown keep the dial's size) */
   position: relative; flex: none; container-type: inline-size;
   width: calc(var(--bc-size) * var(--bc-grow)); max-width: 100%; aspect-ratio: 1 / 1;
+  isolation: isolate; /* the dial (z 3), emblem (4) and crown (5) stay inside the stage: the text panel below can sit above all of it (issue #614) */
 }
 .bio-clock__dial {
   position: absolute; inset: 0; display: block; overflow: visible; z-index: 3;
@@ -59,9 +60,15 @@
 }
 .bio-clock__layer { z-index: 0; }
 .bio-clock__disc { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(190, 170, 140, 0.35); }
+/* Crisp v1: the tile is plain clay (no grooves: those are SVG arcs), a seamless 1024 px WebP drawn at 512 CSS px (1:1 on 2x screens, never stretched
+   to the dial). A soft bevel at the rim is a vector gradient, not part of the bitmap. */
 .bio-clock__tile {
   position: absolute; inset: 0;
-  border-radius: 50%; background-size: 100% 100%; background-repeat: no-repeat;
+  border-radius: 50%; background-size: 512px 512px; background-repeat: repeat; background-position: center;
+}
+.bio-clock__tile::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(255, 244, 226, 0) 93%, rgba(255, 244, 226, 0.14) 97%, rgba(20, 16, 12, 0.28) 100%);
 }
 .bio-clock__word-ring {
   position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none;
@@ -138,7 +145,7 @@
 .bio-clock__moon.is-ahead, .bio-clock__planet.is-ahead, .bio-clock__moon.is-now, .bio-clock__planet.is-today { opacity: 1; }
 
 /* Year (view 3, outermost plasma ring): an empty year (no birthday) is a dotted track */
-.bio-clock__year--empty { stroke: #c9ced8; stroke-opacity: 0.55; stroke-dasharray: 1 4; fill: none; }
+.bio-clock__year--empty { fill: none; } /* four neutral sections, drawn like the Day ring's lived parts (the colours are set in the component) */
 /* Plasma labels (v9): «year / harvest», «day / evening». Philosopher, the name regular and the word bold, in the corners of the view-3 square.
    Size and colour are inline (>= 12 px, >= 4.5:1 on the night colour); the dark halo carries the contrast on any page behind the clock. */
 .bio-clock__plasma-label {
@@ -170,6 +177,7 @@
   font-size: 13px; line-height: 1.4;
   text-shadow: 0 1px 2px rgba(7, 11, 22, 0.85); /* a quiet dark edge behind the text, for the textured map */
   scroll-margin-block: 16px; /* «scroll the whole card into view» leaves some air at the edge */
+  position: relative; z-index: 6; /* above the clock's arcs, ticks and planet markers wherever the panel overlaps the stage */
 }
 .bio-clock__block { --bc-ring: #fff; position: relative; display: grid; gap: 4px; min-width: 0; }
 .bio-clock__block + .bio-clock__block { padding-top: 12px; border-top: 1px solid rgba(235, 238, 242, 0.12); }
@@ -239,7 +247,7 @@
   .bio-clock__layer, .bio-clock__glints, .bio-clock__sheen, .bio-clock__plate, .bio-clock__emblem { display: none; }
   .bio-clock__stage { background: Canvas; border-radius: 50%; }
   .bio-clock__arc-lived, .bio-clock__arc-ahead, .bio-clock__year--empty { stroke: CanvasText; }
-  .bio-clock__plasma-glow { display: none; }
+  .bio-clock__plasma-glow, .bio-clock__plasma-under, .bio-clock__channels { display: none; }
   .bio-clock__plasma-core { stroke: CanvasText; }
   .bio-clock__crown-head, .bio-clock__crown-stem { fill: ButtonFace; stroke: CanvasText; stroke-width: 0.6; }
   .bio-clock__crown-knurl-cut, .bio-clock__crown-knurl-lip { stroke: CanvasText; }
