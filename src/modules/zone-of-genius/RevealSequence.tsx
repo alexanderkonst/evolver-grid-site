@@ -113,7 +113,7 @@ const RevealSequence = ({ appleseed, gate, onLand, onSaveOwnWords, onDone }: Pro
             >
                 <p
                     data-testid="reveal-sentence"
-                    className="font-display text-3xl italic leading-snug sm:text-4xl motion-safe:animate-in motion-safe:fade-in motion-safe:duration-[2500ms]"
+                    className="font-display text-3xl italic leading-snug sm:text-4xl motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:2500ms]"
                     style={{ fontFamily: serif, fontWeight: 600, color: ink, textShadow: halo }}
                 >
                     {sentence}

@@ -179,6 +179,8 @@ const ZoneOfGeniusEntry = () => {
         step === "generating-appleseed" ||
         (step === "appleseed-result" && freshReveal);
     useFocusMode(focus);
+    // The shell returns early when it has no nav, with fewer hooks than the full shell, so entering
+    // or leaving focus mode must remount it (hence `key={focus ? "focus" : "shell"}` on every shell below).
     // `aiResponse` is the last SUBMITTED paste (used by the save paths). The
     // paste box itself is uncontrolled and read on submit, so typing or
     // pasting a long response never round-trips through React state.
@@ -966,13 +968,13 @@ const ZoneOfGeniusEntry = () => {
     // Issue #354: a cold /result visit paints nothing (not the Intro) until the saved-state
     // check has decided between the card and the entry.
     if (resultChecking && isResultRoute) {
-        return <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo><div className="min-h-dvh" /></GameShellV2>;
+        return <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo><div className="min-h-dvh" /></GameShellV2>;
     }
 
     // Step: Generating Appleseed (Ritual Loading)
     if (step === "generating-appleseed") {
         return (
-            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+            <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 <AppleseedRitualLoading
                     minDuration={4000}
                     waitHint={t('zogEntry.revealWaitHint')}
@@ -1053,7 +1055,7 @@ const ZoneOfGeniusEntry = () => {
     // #605 A6/A9: a reveal made in this visit is the initiation: one sentence, the landing, the Outro.
     if (step === "appleseed-result" && appleseed && freshReveal) {
         return (
-            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+            <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {outroOpen ? (
                     <RevealOutro appleseed={appleseed} justSaved={justSaved} onAccepted={setAppleseed} />
                 ) : (
@@ -1077,7 +1079,7 @@ const ZoneOfGeniusEntry = () => {
 
     if (step === "appleseed-result" && appleseed) {
         return (
-            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+            <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {isGuest && !guestRevealUnlocked ? (
                     // WP-7b: result first. A guest sees the head of the reading
                     // (title + hero card) at once; «Save your character» sits
@@ -1143,7 +1145,7 @@ const ZoneOfGeniusEntry = () => {
     // Step: Generating Excalibur
     if (step === "generating-excalibur") {
         return (
-            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+            <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {/* Day 48 iter 7 (Sasha): spinner + progress bar migrated
                     from the violet/periwinkle family (#8460ea / #a4a3d0 /
                     #6894d0) to the signature antique gold. Reads as the
@@ -1192,7 +1194,7 @@ const ZoneOfGeniusEntry = () => {
     // Step: Excalibur Result
     if (step === "excalibur-result" && excalibur) {
         return (
-            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+            <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 <ExcaliburDisplay
                     excalibur={excalibur}
                     profileId={profileId ?? undefined}
@@ -1212,7 +1214,7 @@ const ZoneOfGeniusEntry = () => {
     // WP-5 module form, Before: the Intro (result + one button) leads into the route choice.
     if (step === "choice-route" && introPending) {
         return (
-            <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+            <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
                 {loaded ? (
                     <div className="px-4 py-8 sm:py-10">
                         <ModuleIntro module={ZOG_MODULE} onStart={() => setIntroPending(false)} />
@@ -1229,7 +1231,7 @@ const ZoneOfGeniusEntry = () => {
             description={t('zogEntry.seoDescription')}
             path="/zone-of-genius/entry"
         />
-        <GameShellV2 hideNavigation={hideNav} focusMode={focus} hideLogo>
+        <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
             {/*
               HLS video background only renders when we're NOT inside the
               platform shell (Sasha, Day 47). The GameShellV2 already owns a
