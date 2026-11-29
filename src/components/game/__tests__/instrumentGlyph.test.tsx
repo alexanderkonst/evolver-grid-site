@@ -62,6 +62,26 @@ describe("closed glyph (#592)", () => {
     expect(Number(spec.getAttribute("cy"))).toBeLessThan(SPHERE_CENTER.y);
   });
 
+  it("draws the octahedron by its faces: sky-tone gradient fills, hairline seams, no bright line", () => {
+    const { container } = draw();
+    const faces = Array.from(svg(container).querySelectorAll('polygon[fill^="url("]'));
+    expect(faces).toHaveLength(4);
+    for (const f of faces) expect(Number(f.getAttribute("fill-opacity"))).toBeGreaterThanOrEqual(0.85);
+    // Four gradients, upper left lightest, lower right deepest, in the etalon's sky tones.
+    const grads = Array.from(container.querySelectorAll("linearGradient"));
+    expect(grads).toHaveLength(4);
+    const colours = grads.map((g) => Array.from(g.querySelectorAll("stop")).map((s) => s.getAttribute("stop-color")));
+    expect(colours[0]).toEqual(["#cfe3f3", "#9ec3e3"]);
+    expect(colours[3]).toEqual(["#7fb0dc", "#3f7fc0"]);
+    // One path draws every seam: hairline, faint, not the old bright 1px / .8 line.
+    const seams = svg(container).querySelector("path")!;
+    expect(seams.getAttribute("stroke-width")).toBe("0.5");
+    const alpha = Number(seams.getAttribute("stroke-opacity"));
+    expect(alpha).toBeGreaterThanOrEqual(0.18);
+    expect(alpha).toBeLessThanOrEqual(0.22);
+    expect(seams.getAttribute("filter")).toBeNull();
+  });
+
   it("puts the moon on the rim at the upper right with a white-alpha stroke", () => {
     const { container } = draw();
     const moon = container.querySelector('[data-testid="instrument-glyph-moon"]')!;

@@ -10,17 +10,19 @@ import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "rea
 import type { ElementKey } from "@/data/villagePlaces";
 import { getVillageSky } from "@/lib/villageSky";
 import { SWIPE_OPEN_PX } from "@/lib/yourAiInstrument";
+import { FACE_ALPHA, GLYPH_SEAM_ALPHA, GLYPH_SEAM_WIDTH, SKY_DEEP, SKY_LIGHT, SKY_MID } from "@/lib/airOctahedron";
 import { GLINT_DOT, GLYPH_PX, MOON_RADIUS, OCTAHEDRON as O, SPHERE_CENTER, SPHERE_RADIUS, liftAbove, moonCenter, moonLitPolygon } from "@/lib/instrument/glyph";
 import type { Glints } from "@/lib/instrument/glint";
 import "./InstrumentGlyph.css";
 
 const MOON_REFRESH_MS = 15 * 60 * 1000;
 const pt = ([x, y]: readonly [number, number]) => `${x},${y}`;
+/** The four visible faces carry the look (Sasha's etalon): sky tones, upper left lightest, lower right deepest. */
 const FACES = [
-  { points: [O.top, O.left, O.front].map(pt).join(" "), from: "#9cc3e3", to: "#eaf4fb" },
-  { points: [O.top, O.front, O.right].map(pt).join(" "), from: "#eaf4fb", to: "#9cc3e3" },
-  { points: [O.left, O.front, O.bottom].map(pt).join(" "), from: "#b5d2e9", to: "#5f9fd6" },
-  { points: [O.front, O.right, O.bottom].map(pt).join(" "), from: "#9cc3e3", to: "#5f9fd6" },
+  { points: [O.top, O.left, O.front].map(pt).join(" "), ...SKY_LIGHT },
+  { points: [O.top, O.front, O.right].map(pt).join(" "), ...SKY_MID },
+  { points: [O.left, O.front, O.bottom].map(pt).join(" "), ...SKY_MID },
+  { points: [O.front, O.right, O.bottom].map(pt).join(" "), ...SKY_DEEP },
 ];
 const OUTLINE = `M${O.top.join(" ")} ${O.right.join(" ")} ${O.bottom.join(" ")} ${O.left.join(" ")}Z`;
 const SPOKES = `M${O.top.join(" ")} ${O.front.join(" ")} ${O.bottom.join(" ")} M${O.left.join(" ")} ${O.front.join(" ")} ${O.right.join(" ")}`;
@@ -221,14 +223,14 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLIN
         {carried && (
           <>
             {FACES.map(({ points }, i) => (
-              <polygon key={i} points={points} fill={`url(#${svgId}-face-${i})`} fillOpacity=".75" />
+              <polygon key={i} points={points} fill={`url(#${svgId}-face-${i})`} fillOpacity={FACE_ALPHA} />
             ))}
             <g clipPath={`url(#${svgId}-cloud-clip)`}>
               <ellipse cx="43" cy="41" rx="13" ry="4" transform="rotate(18 43 41)" fill="white" opacity=".52"
                 filter={`url(#${svgId}-cloud-blur)`} />
             </g>
             <path d={`${OUTLINE} ${SPOKES}`}
-              fill="none" stroke="white" strokeWidth="1" strokeOpacity=".8" strokeLinejoin="round" />
+              fill="none" stroke="white" strokeWidth={GLYPH_SEAM_WIDTH} strokeOpacity={GLYPH_SEAM_ALPHA} strokeLinejoin="round" />
             {Object.keys(glints).length > 0 && (
               <circle data-testid="instrument-glyph-glint" className="motion-safe:animate-pulse"
                 cx={GLINT_DOT.cx} cy={GLINT_DOT.cy} r={GLINT_DOT.r} fill="#f2f6f8" stroke="#0b0e13" />

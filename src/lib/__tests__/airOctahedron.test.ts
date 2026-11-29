@@ -2,9 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   CRYSTAL_MAX_PX,
   CRYSTAL_MIN_PX,
-  EDGE_ALPHA_BACK,
   EDGE_ALPHA_FRONT,
-  FACE_ALPHA_SCALE,
+  EDGE_WIDTH_FRONT,
+  FACE_ALPHA,
+  GLYPH_SEAM_ALPHA,
+  GLYPH_SEAM_WIDTH,
+  SKY_DEEP,
+  SKY_LIGHT,
+  SKY_MID,
   FRAME_MS,
   MAX_FPS,
   OCTAHEDRON_EDGES,
@@ -14,9 +19,11 @@ import {
   frameGate,
   octahedronVertices,
   poseAt,
+  projectEdges,
   projectFaces,
   rotate,
   shouldAnimate,
+  skyToneAt,
 } from "../airOctahedron";
 
 describe("octahedron geometry", () => {
@@ -120,12 +127,94 @@ describe("performance budget", () => {
   });
 });
 
-describe("clear air: faint facets", () => {
-  it("cuts face fills and edge strokes to about a third of #458 (faces 0.9 / 0.34 edges)", () => {
-    expect(FACE_ALPHA_SCALE).toBeLessThanOrEqual(0.34);
-    expect(EDGE_ALPHA_FRONT).toBeLessThanOrEqual(0.9 / 3);
-    expect(EDGE_ALPHA_BACK).toBeLessThanOrEqual(0.34 / 3);
-    expect(EDGE_ALPHA_BACK).toBeLessThan(EDGE_ALPHA_FRONT);
+describe("the etalon look: faces carry it, seams are hairline", () => {
+  it("seams are hairline and faint, on the raised crystal and on the closed glyph", () => {
+    expect(EDGE_ALPHA_FRONT).toBeLessThanOrEqual(0.2);
+    expect(EDGE_WIDTH_FRONT).toBeLessThanOrEqual(0.75);
+    expect(GLYPH_SEAM_ALPHA).toBeGreaterThanOrEqual(0.18);
+    expect(GLYPH_SEAM_ALPHA).toBeLessThanOrEqual(0.22);
+    expect(GLYPH_SEAM_WIDTH).toBe(0.5);
+  });
+
+  it("faces are near-opaque, so the back edges cannot show through", () => {
+    expect(FACE_ALPHA).toBeGreaterThanOrEqual(0.85);
+  });
+
+  it("the sky tones run light, mid, deep, and a face takes the tone of how much it faces the light", () => {
+    expect(skyToneAt(1)).toEqual(SKY_LIGHT);
+    expect(skyToneAt(0.5)).toEqual(SKY_MID);
+    expect(skyToneAt(0)).toEqual(SKY_DEEP);
+    expect(skyToneAt(-3)).toEqual(SKY_DEEP);
+    expect(skyToneAt(7)).toEqual(SKY_LIGHT);
+    const between = skyToneAt(0.75);
+    expect(between.from).not.toBe(SKY_LIGHT.from);
+    expect(between.from).not.toBe(SKY_MID.from);
+  });
+
+  it("marks an edge as front only when it borders a face turned to the viewer: the still pose shows 9 of 12 (4 faces, 3 edges behind)", () => {
+    expect(projectEdges(STATIC_POSE, 40, 48, 48).filter((e) => e.front)).toHaveLength(9);
+    for (const t of [0, 5, 13, 29]) {
+      const edges = projectEdges(poseAt(t), 40, 48, 48);
+      expect(edges).toHaveLength(12);
+      const front = edges.filter((e) => e.front);
+      // 4 faces turn to the viewer: 8 or 9 edges border them, so 3 or 4 are behind and culled.
+      expect(front.length).toBeGreaterThanOrEqual(8);
+      expect(front.length).toBeLessThanOrEqual(9);
+      // Every edge that is wholly behind the centre is hidden.
+      for (const e of edges) if (e.depth < -0.5) expect(e.front).toBe(false);
+    }
+  });
+});
+
+/** A canvas context that records what is painted: fills with their gradient alpha, and strokes with width and colour. */
+const recordingContext = () => {
+  const strokes: { style: string; width: number; path: [number, number][] }[] = [];
+  const fills: { fillStyle: unknown; path: [number, number][] }[] = [];
+  const stops: { color: string }[] = [];
+  let path: [number, number][] = [];
+  const ctx = {
+    fillStyle: "" as unknown,
+    strokeStyle: "",
+    lineWidth: 0,
+    shadowBlur: 0,
+    globalCompositeOperation: "source-over",
+    clearRect() {},
+    save() {},
+    restore() {},
+    clip() {},
+    fillRect() {},
+    beginPath() { path = []; },
+    moveTo(x: number, y: number) { path.push([x, y]); },
+    lineTo(x: number, y: number) { path.push([x, y]); },
+    closePath() {},
+    fill() { fills.push({ fillStyle: ctx.fillStyle, path: [...path] }); },
+    stroke() { strokes.push({ style: ctx.strokeStyle, width: ctx.lineWidth, path: [...path] }); },
+    createLinearGradient() { return { addColorStop(_o: number, color: string) { stops.push({ color }); } }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+  };
+  return { ctx: ctx as unknown as CanvasRenderingContext2D, strokes, fills, stops };
+};
+
+describe("drawOctahedron paints the etalon", () => {
+  it("paints only the 4 front faces, near-opaque sky gradients, and only hairline front edges, no glow", async () => {
+    const { drawOctahedron } = await import("@/components/game/AirOctahedron");
+    const rec = recordingContext();
+    drawOctahedron(rec.ctx, 96, STATIC_POSE);
+    // 4 front faces, 2 gradient stops each, none transparent.
+    expect(rec.fills).toHaveLength(4);
+    expect(rec.stops).toHaveLength(8);
+    for (const { color } of rec.stops) {
+      const [, , , a] = color.match(/[\d.]+/g)!.map(Number);
+      expect(a).toBeGreaterThanOrEqual(0.85);
+    }
+    // 9 front edges, each hairline and faint; the 3 back edges are not drawn.
+    expect(rec.strokes).toHaveLength(9);
+    for (const s of rec.strokes) {
+      expect(s.width).toBeLessThanOrEqual(0.75);
+      expect(Number(s.style.match(/[\d.]+\)$/)![0].replace(")", ""))).toBeLessThanOrEqual(0.2);
+    }
+    expect((rec.ctx as unknown as { shadowBlur: number }).shadowBlur).toBe(0);
+    expect(rec.ctx.globalCompositeOperation).toBe("source-over");
   });
 });
 
