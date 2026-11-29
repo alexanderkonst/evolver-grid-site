@@ -159,10 +159,14 @@ chapters:
     sections:
       - number: "4.1"
         title: Consciousness Meets Science
-        claim: "Consciousness meets science."   # draft from the title; no source text yet
+        claim: "Inner experience and science are not rivals."   # C01 title; CMS course C01E01 essence
         claim_status: draft
-        note: "the course's main infographic"
-        status: to-make
+        cards:
+          - {id: C01, spec: cms/C01.card.yaml, status: draft v1}
+          - {id: C02, spec: cms/C02.card.yaml, status: draft v1}
+          - {id: C03, spec: cms/C03.card.yaml, status: draft v1}
+          - {id: C04, spec: cms/C04.card.yaml, status: draft v1}
+          - {id: C05, spec: cms/C05.card.yaml, status: draft v1}
       - number: "4.2"
         title: Next Grow courses
         claim: "Grow goes on with further courses."   # draft from the title and toc "(and so on)"

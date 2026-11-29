@@ -205,9 +205,14 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     number: "4.1",
     title: "Consciousness Meets Science",
     depth: 2,
-    note: "the course's main infographic",
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "C01", title: "Inner experience and science are not rivals", caption: "Together they reveal what reality is.", image: "/infographics/book/cms/C01.png", status: "draft v1" },
+      { id: "C02", title: "Recognize your boundless moments, and know you're not strange", caption: "Some see the hidden order of reality; some dissolve into it and become it.", image: "/infographics/book/cms/C02.png", status: "draft v1" },
+      { id: "C03", title: "Different doors lead into the same house", caption: "What people bring back, across all four doors, is strikingly similar.", image: "/infographics/book/cms/C03.png", status: "draft v1" },
+      { id: "C04", title: "The part reflects the whole", caption: "Some of that science is established and some is still hypothesis, and we always say which.", image: "/infographics/book/cms/C04.png", status: "draft v1" },
+      { id: "C05", title: "The mystic's role is returning, and it is yours", caption: "Insight comes from within first. Place any claim on one map: outer, inner, collective.", image: "/infographics/book/cms/C05.png", status: "draft v1" },
+    ],
   },
   {
     number: "4.2",
