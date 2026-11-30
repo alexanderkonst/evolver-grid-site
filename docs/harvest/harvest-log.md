@@ -72,6 +72,12 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 | «In the game there are exactly as many people as needed right now»; act in surrender | stance |
 | The project is bigger than each of us; centuries ahead; living, highly functional, highly evolutionary | stance |
 
+#### Added 2026-11-29 night (Sasha)
+| Fruit | Status |
+|---|---|
+| **Reveal pre-frame: «the click».** Before the reveal: «У вас произойдёт щелчок, как даблклик на мышке или трекпаде, и произойдёт узнавание себя. Чем лучше вы поймаете и запомните это ощущение, тем больше пользы вы получите от этой информации. Щелчок происходит только один раз. Сядьте поудобнее, поверните телефон вниз экраном или уберите, убедитесь, что вы в спокойном состоянии и что вас сейчас ничего не отвлекает. Процесс обычно занимает порядка 2 минут.» Matches the «Click» stage of the /quiz line «Vague Description → Precise Articulation» | insight; copy for the reveal (in code only on Sasha's yes, core flow) |
+| Sasha's unique business this moon: a full-rate payment; the first success-based payment; people who showed where he still gives work for free; he can now talk with any leader of the evolutionary avant-garde; LinkedIn contacts to write to on substance; next steps open with current clients | received; insight |
+
 #### 1. Book of psychoactive infographics v1.0
 | Fruit | Status |
 |---|---|
@@ -144,7 +150,8 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 | Circles v1 with Care of a place; feed of real deeds; hook after reveal; quiz → game; 3D elements; place icons with soul; Ask-AI buttons know the player | live |
 | Top talent reveal as initiation | merged 2026-11-29 |
 | Apple Seed = top talent phrase; Excalibur = first tagline of the unique business | insight |
-| Pull out Excalibur = package the business and take the first real action: first sale, $10K, $100K, $1M | insight |
+| Pull out Excalibur = package the business and take the first real action: first sale, $10K, $100K, $1M. **Not an instant: a process, but a process of fast phase shift**, with stages (first the person does not believe, does not even see the sword). Its stages = the initiation levels of the /quiz lines «Pet Project → Making Something People Want» (Private → Protected → Spark → Friction → Exchange → Pattern → Wanted) and «Career Mismatch → Right-Fit Work» (Sasha 2026-11-29) | insight |
+| **The FMF session is in fact the Excalibur session:** the moment a person recognizes their business is its result; Sasha has sold it for seven years | insight (Sasha 2026-11-29) |
 | Excalibur = your (personal) business 000; name the building so; the symbol: who got it, got it | decision |
 | First quest: assess before and after; name the phrase and see your Apple Seed (dodecahedron), the crystal takes their colours | idea |
 | Ritual = pull out Excalibur; deep reveal = the next stage of Excalibur | idea |
