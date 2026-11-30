@@ -1,0 +1,20 @@
+# Book chapter 4.1 (Branch B: Grow · Consciousness Meets Science). Words: Sasha's course text. Sasha 2026-11-29 «гениально! Делай дальше, да».
+id: C05
+chapter: '4.1'
+number: 5
+of: 5
+title: The mystic's role is returning, and it is yours
+caption: 'Insight comes from within first. Place any claim on one map: outer, inner, collective.'
+skin: v4
+caption_size: 30
+text:
+  eyebrow: Consciousness Meets Science · An integral theory of everything
+  photo: C05-dandelion.jpg
+  whole: The whole
+  role: Your role
+sources:
+- 'docs/08-content/consciousness_meets_science_course.md and src/locales/en/common.json (courseCms): C05E03 Essence «Insight comes from within first; the mystic''s role is returning, and it is yours.»;
+  C05E01 Essence «the outer, the inner, and the collective, on one map»; promise «Place any claim on one map, calmly.»'
+- photos/C05-dandelion.jpg (Hark, generate_image 2026-11-29)
+waive:
+  words: Title and caption are Sasha's course lines verbatim (episode essence and promise); the eyebrow names the course and the module.

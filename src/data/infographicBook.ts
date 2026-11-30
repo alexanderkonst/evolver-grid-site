@@ -69,29 +69,37 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     number: "2.1",
     title: "Uniqueness (top talent)",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S01", title: "You're not lost. You're unnamed.", caption: "The problem isn't a lack of genius. Most people have never had it named.", image: "/infographics/book/see-yourself/S01.png", status: "draft v1" },
+    ],
   },
   {
     number: "2.2",
     title: "Mission",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S02", title: "Your genius points toward a mission", caption: "Find one sentence about what is yours to do in the world.", image: "/infographics/book/see-yourself/S02.png", status: "draft v1" },
+    ],
   },
   {
     number: "2.3",
     title: "Resources",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S03", title: "Map everything you can build with", caption: "One inventory of your skills, experience and network: the shelves of your stall.", image: "/infographics/book/see-yourself/S03.png", status: "draft v1" },
+    ],
   },
   {
     number: "2.4",
     title: "Quality of life",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "S04", title: "Life doesn't fail all at once. It fails one area at a time, quietly.", caption: "You can't improve what you can't see. Clarity precedes change.", image: "/infographics/book/see-yourself/S04.png", status: "draft v1" },
+    ],
   },
   {
     number: "3",
@@ -197,9 +205,14 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     number: "4.1",
     title: "Consciousness Meets Science",
     depth: 2,
-    note: "the course's main infographic",
-    coming: true,
-    cards: [],
+    coming: false,
+    cards: [
+      { id: "C01", title: "Inner experience and science are not rivals", caption: "Together they reveal what reality is.", image: "/infographics/book/cms/C01.png", status: "draft v1" },
+      { id: "C02", title: "Recognize your boundless moments, and know you're not strange", caption: "Some see the hidden order of reality; some dissolve into it and become it.", image: "/infographics/book/cms/C02.png", status: "draft v1" },
+      { id: "C03", title: "Different doors lead into the same house", caption: "What people bring back, across all four doors, is strikingly similar.", image: "/infographics/book/cms/C03.png", status: "draft v1" },
+      { id: "C04", title: "The part reflects the whole", caption: "Some of that science is established and some is still hypothesis, and we always say which.", image: "/infographics/book/cms/C04.png", status: "draft v1" },
+      { id: "C05", title: "The mystic's role is returning, and it is yours", caption: "Insight comes from within first. Place any claim on one map: outer, inner, collective.", image: "/infographics/book/cms/C05.png", status: "draft v1" },
+    ],
   },
   {
     number: "4.2",

@@ -1,0 +1,16 @@
+# Book chapter 2.3 (See yourself · Resources). Words: src/data/journeyModules.ts map-assets (headline, silhouette, livesIn). Sasha 2026-11-29 «да, делай до конца».
+id: S03
+chapter: "2.3"
+number: 3
+of: 4
+title: "Map everything you can build with"
+caption: "One inventory of your skills, experience and network: the shelves of your stall."
+skin: v4
+caption_size: 30
+text:
+  eyebrow: "Resources · your assets"
+  photo: S03-honeycomb.jpg
+  stores: [Skills, Network, Experience]   # capped cells, pollen band, honey
+sources:
+  - "src/data/journeyModules.ts map-assets: headline «Map everything you can build with»; silhouette «one inventory of your skills, experience and network»; livesIn «the shelves of your stall»"
+  - "photos/S03-honeycomb.jpg (Hark, generate_image 2026-11-29)"

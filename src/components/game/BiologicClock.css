@@ -29,6 +29,7 @@
 .bio-clock {
   --bc-silver: 217, 209, 180;
   --bc-gold: 242, 196, 107;
+  --bc-amber: 245, 160, 70; /* the Day ring (the Year ring is gold neon, rgb 255, 214, 120) */
   --bc-glyph-lived: 0.45; /* a small moon / planet on a lived segment */
   --bc-size: 300px;
   --bc-grow: 1; /* view 3: the viewBox is 228 wide, so the dial is 1.14× and Moon / Week stay the same size */
@@ -209,11 +210,11 @@
 
 /* Extras sit under their own block: Moon Focus under Moon, the day left (gold) under Year */
 .bio-clock__extra { min-width: 0; font-size: 13px; }
-.bio-clock__today { font-size: 13px; color: rgb(var(--bc-gold)); }
+.bio-clock__today { font-size: 13px; color: rgb(var(--bc-amber)); }
 /* the dot in the Day ring's colour: it points the line at its ring */
 .bio-clock__today-dot {
   display: inline-block; width: 8px; height: 8px; margin-right: 2px; border-radius: 50%; vertical-align: baseline;
-  background: rgb(var(--bc-gold)); box-shadow: 0 0 4px rgba(var(--bc-gold), 0.9);
+  background: rgb(var(--bc-amber)); box-shadow: 0 0 4px rgba(var(--bc-amber), 0.9);
 }
 .bio-clock__focus { margin: 0; font-size: 13px; line-height: 1.35; color: var(--vl-ink-2, rgba(235, 238, 242, 0.85)); }
 .bio-clock__focus-label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(235, 238, 242, 0.7); }

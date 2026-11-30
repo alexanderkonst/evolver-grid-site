@@ -1,0 +1,18 @@
+# Book chapter 2.4 (See yourself · Quality of life). Words: docs/06-modules/quality-of-life/landing_page_content.md (L2, Core Belief, domains). Sasha 2026-11-29 «да, делай до конца».
+id: S04
+chapter: "2.4"
+number: 4
+of: 4
+title: "Life doesn't fail all at once. It fails one area at a time, quietly."
+caption: "You can't improve what you can't see. Clarity precedes change."
+skin: v4
+caption_size: 30
+waive:
+  words: "Title is Sasha's L2 line verbatim (one word, domain → area); prose 24 + 8 one-word area labels."
+text:
+  eyebrow: "Quality of life · your real level"
+  photo: S04-web.jpg
+  areas: [Wealth, Health, Happiness, Love, Impact, Growth, Social ties, Home]   # eight spokes, clockwise from the top
+sources:
+  - "docs/06-modules/quality-of-life/landing_page_content.md: L2 «Life doesn't fail all at once — it fails one domain at a time, quietly»; Core Belief «you can't improve what you can't see… Clarity precedes change»; eight domains"
+  - "photos/S04-web.jpg (Hark, generate_image 2026-11-29)"

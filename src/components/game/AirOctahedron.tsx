@@ -2,27 +2,26 @@
  * AirOctahedron — the carried object, drawn as a clear octahedron of air
  * (docs/specs/your-ai-instrument/sow.md D1; reference docs/assets/your-ai/octahedron_reference.png).
  *
- * One small 2D canvas, no WebGL, no library. Eight translucent faces in sky tones, twelve light edges,
- * both kept faint (2026-11-27: clear air, barely visible facets), painted far to near so the back edges
- * show through the faces. No shadowBlur, no halo: the only light
- * is the object's own, a refraction gradient on each face.
+ * One small 2D canvas, no WebGL, no library. Only the front faces are painted, each a sky-tone gradient
+ * (lighter toward the upper left light, deeper below) with a pale cloud on the brightest one, near-opaque
+ * so nothing behind shows. Back edges are not drawn. Front edges are hairline seams. No shadowBlur,
+ * no halo, no additive glow (Sasha's etalon, 2026-11-29).
  *
  * Performance budget: rAF capped at ~30fps; the loop is not running when the tab is hidden, when the
  * panel is open, or under prefers-reduced-motion (a still view is drawn instead).
  */
 import { useEffect, useRef } from "react";
 import {
-  EDGE_ALPHA_BACK,
   EDGE_ALPHA_FRONT,
-  EDGE_WIDTH_BACK,
   EDGE_WIDTH_FRONT,
-  FACE_ALPHA_SCALE,
+  FACE_ALPHA,
   STATIC_POSE,
   frameGate,
   poseAt,
   projectEdges,
   projectFaces,
   shouldAnimate,
+  skyToneAt,
   type Pose,
 } from "@/lib/airOctahedron";
 
@@ -35,9 +34,6 @@ type Props = {
   reduced: boolean;
 };
 
-/** Sky tones, light to deep. Faces turn from `FACE_NEAR` (facing the light) to `FACE_FAR` (turned away). */
-const FACE_NEAR: [number, number, number] = [236, 247, 255];
-const FACE_FAR: [number, number, number] = [122, 182, 238];
 const EDGE = "232,244,252";
 /** Light from the upper left, a little toward the viewer. */
 const LIGHT: [number, number, number] = (() => {
@@ -46,7 +42,10 @@ const LIGHT: [number, number, number] = (() => {
   return [v[0] / l, v[1] / l, v[2] / l];
 })();
 
-const mix = (a: number[], b: number[], t: number) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const hexA = (hex: string, a: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+};
 
 /**
  * Paint the crystal. `scale` is pixels per unit of r (default: fill the box, 3px margin so edges are
@@ -58,18 +57,20 @@ export const drawOctahedron = (ctx: CanvasRenderingContext2D, size: number, pose
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
 
-  for (const f of projectFaces(pose, scale, c, c)) {
-    const front = f.normal[2] > 0;
+  // Only the faces turned to the viewer, far to near. A convex solid: they cover the whole silhouette,
+  // so the back faces and back edges are never seen and are not painted.
+  const front = projectFaces(pose, scale, c, c).filter((f) => f.normal[2] > 0);
+  let brightest = front[0];
+  let brightestLit = -1;
+  for (const f of front) {
     // 0 = turned from the light, 1 = facing it.
     const lit = Math.max(0, f.normal[0] * LIGHT[0] + f.normal[1] * LIGHT[1] + f.normal[2] * LIGHT[2]);
-    const [r, g, b] = mix(FACE_FAR, FACE_NEAR, lit);
+    const tone = skyToneAt(lit);
     const [p, q, s] = f.points;
-    // Refraction: the face brightens along the line from the light-facing corner to the far one.
+    // The face brightens along the line from the light-facing corner to the far side.
     const grad = ctx.createLinearGradient(p[0], p[1], (q[0] + s[0]) / 2, (q[1] + s[1]) / 2);
-    const a = front ? 0.07 + 0.2 * lit : 0.03 + 0.06 * lit;
-    // Same light, a third of the strength: the facets barely show, the gradient still turns toward the light.
-    grad.addColorStop(0, `rgba(${r},${g},${b},${(a + 0.08) * FACE_ALPHA_SCALE})`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},${Math.max(0.02, a - 0.05) * FACE_ALPHA_SCALE})`);
+    grad.addColorStop(0, hexA(tone.from, FACE_ALPHA));
+    grad.addColorStop(1, hexA(tone.to, FACE_ALPHA));
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(p[0], p[1]);
@@ -77,13 +78,37 @@ export const drawOctahedron = (ctx: CanvasRenderingContext2D, size: number, pose
     ctx.lineTo(s[0], s[1]);
     ctx.closePath();
     ctx.fill();
+    if (lit > brightestLit) {
+      brightestLit = lit;
+      brightest = f;
+    }
   }
 
-  // Edges after all faces so the near ones stay crisp over the translucent fills.
+  // A pale cloud reflection on the face that faces the light most: a soft white spot, clipped to the face.
+  if (brightest) {
+    const [p, q, s] = brightest.points;
+    const gx = (p[0] + q[0] + s[0]) / 3;
+    const gy = (p[1] + q[1] + s[1]) / 3;
+    const cloud = ctx.createRadialGradient(gx - scale * 0.06, gy - scale * 0.08, 0, gx, gy, scale * 0.34);
+    cloud.addColorStop(0, "rgba(255,255,255,0.5)");
+    cloud.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p[0], p[1]);
+    ctx.lineTo(q[0], q[1]);
+    ctx.lineTo(s[0], s[1]);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = cloud;
+    ctx.fillRect(gx - scale, gy - scale, scale * 2, scale * 2);
+    ctx.restore();
+  }
+
+  // Seams: only edges that border a front face, hairline and faint.
+  ctx.strokeStyle = `rgba(${EDGE},${EDGE_ALPHA_FRONT})`;
+  ctx.lineWidth = EDGE_WIDTH_FRONT;
   for (const e of projectEdges(pose, scale, c, c)) {
-    const front = e.depth > 0;
-    ctx.strokeStyle = `rgba(${EDGE},${front ? EDGE_ALPHA_FRONT : EDGE_ALPHA_BACK})`;
-    ctx.lineWidth = front ? EDGE_WIDTH_FRONT : EDGE_WIDTH_BACK;
+    if (!e.front) continue;
     ctx.beginPath();
     ctx.moveTo(e.from[0], e.from[1]);
     ctx.lineTo(e.to[0], e.to[1]);

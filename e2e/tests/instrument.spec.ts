@@ -112,7 +112,15 @@ test.describe("instrument opens and closes", () => {
     // A body that is not lit shows as an outline with its line; a lit one does not.
     const unlit = page.locator("[data-testid^='instrument-body-'][data-lit='false']");
     const unlitCount = await unlit.count();
-    for (let i = 0; i < unlitCount; i++) await expect(unlit.nth(i)).toContainText("Opens on your path");
+    for (let i = 0; i < unlitCount; i++) {
+      await expect(unlit.nth(i)).toContainText("Opens on your path");
+      // #630: a locked body is its own crystal, dimmed and still (not a line sign), and its note is plain text, not a boxed pill.
+      await expect(unlit.nth(i).locator("canvas[data-element-crystal]")).toHaveCount(1);
+      await expect(unlit.nth(i).locator("canvas[data-element-crystal]")).toHaveAttribute("data-spin", "false");
+      await expect(unlit.nth(i).locator("canvas[data-element-crystal]")).toHaveClass(/grayscale/);
+      const note = unlit.nth(i).locator("[data-testid^='instrument-opens-']");
+      expect(await note.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    }
     const lit = page.locator("[data-testid^='instrument-body-'][data-lit='true']");
     for (let i = 0; i < (await lit.count()); i++) await expect(lit.nth(i)).not.toContainText("Opens on your path");
     // The scrim dims the still-live village.

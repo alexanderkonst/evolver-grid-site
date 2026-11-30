@@ -49,7 +49,7 @@ changes:                   # applied in this order; each is one version step of 
 
 Not supported yet: `split-idea`, `merge-ideas`, `add-idea`, `add-language`, `restructure`. The plan names them and stops; do them by hand and record them in a change file with the YAML recipes of the kit README.
 
-**Versions.** A card's status in book.yaml (`draft v4`, `approved v3.4`) carries its version. Wording change = patch: `draft v4` → `draft v4.0.1`, `approved v3.4` → `approved v3.4.1`. A change of the figure or of the card's structure is a minor (`v3.4` → `v3.5`) and is made by hand today, with the card's script. The Book's version is in the first line of BOOK.md (`# … · v0.11.1 (2026-11-29)`): minor per change in the file (`v0.11.1` → `v0.12`), major for a restructure (`v0.11.1` → `v1.0`); each change adds one line under `## Changelog` in BOOK.md and one line in the header comment of each card spec it touched.
+**Versions.** A card's status in book.yaml (`draft v4`, `approved v3.4`) carries its version. Wording change = patch: `draft v4` → `draft v4.0.1`, `approved v3.4` → `approved v3.4.1`. A change of the figure or of the card's structure is a minor (`v3.4` → `v3.5`) and is made by hand today, with the card's script. The Book's version is in the first line of BOOK.md (`# … · v0.13.1 (2026-11-29)`): minor per change in the file (`v0.13.1` → `v0.14`), major for a restructure (`v0.13.1` → `v1.0`); each change adds one line under `## Changelog` in BOOK.md and one line in the header comment of each card spec it touched.
 
 ## What the plan shows (the impact set)
 | Line | Meaning |

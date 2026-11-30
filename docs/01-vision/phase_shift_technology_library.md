@@ -9818,6 +9818,9 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 > «Это технология фазового сдвига! Видеть продукты как инициации (как один из аспектов успешного культового продукта) - это про культовость и про Золотой Век, 100%. Запиши в технологии!!!»
 > — *translated:* "This is a phase shift technology! Seeing products as initiations (as one of the aspects of a successful cult product) is about cult status and about the Golden Age, 100%. Write it into the technologies!!!" *(2026-11-28 11:33 CST)*
 
+> «Посвящение через обряд ИИ через цифровые продукты - ГЕНИАЛЬНО ПОДМЕЧЕНО… Потому что по сути инициаторские продукты выказывались как бесплатные прикольные штучки на «о, интересно». Хотя у глубоких людей были крутые опыты, только без меня, и без ничьих глаз. Надо чтобы они оставляли свои слова которые увидят люди приходящие после них.»
+> — *translated:* "Initiation through an AI rite in digital products: brilliantly noticed… Initiating products were shown as free fun things for 'oh, interesting', though deep people had powerful experiences, only without me and without anyone's eyes. They need to leave their words, which the people coming after them will see." *(2026-11-29 19:03 CST)*
+
 ### The steps
 1. **Session first:** name the live rite the product carries.
 2. **Name the transition:** from who → to who, a new status in universal words.

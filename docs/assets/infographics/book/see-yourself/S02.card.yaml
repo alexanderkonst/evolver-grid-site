@@ -1,0 +1,18 @@
+# Book chapter 2.2 (See yourself · Mission). Words: zone-of-genius landing §1.4 bridge, src/data/journeyModules.ts discover-mission silhouette. Sasha 2026-11-29 «да, делай до конца».
+id: S02
+chapter: "2.2"
+number: 2
+of: 4
+title: "Your genius points toward a mission"
+caption: "Find one sentence about what is yours to do in the world."
+skin: v4
+caption_size: 30
+text:
+  eyebrow: "Mission · Home, step 2"
+  photo: S02-lighthouse.jpg
+  genius: Your genius     # at the lamp
+  mission: Your mission   # along the beam
+sources:
+  - "docs/06-modules/zone-of-genius/landing_page_content.md §1.4: «Your genius points toward a mission — find it»"
+  - "src/data/journeyModules.ts discover-mission: «You get one sentence about what is yours to do in the world.»"
+  - "photos/S02-lighthouse.jpg (Hark, generate_image 2026-11-29)"
