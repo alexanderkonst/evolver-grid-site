@@ -410,10 +410,14 @@ const Village = () => {
   const isNew = (p: VillagePlace) => changes.fresh.includes(p);
   // Issue #354: Home waits on the SAVE, not on the reveal. For a guest who has revealed, its tag
   // says so, in step with the next-move card, instead of «Not open yet».
+  // #631 fix 4: while «Your next move» offers ENTER to keep the light lit, the places that wait on
+  // that save (Home, Quest Board) say the SAME thing in the same words, not «Opens when your top talent
+  // is saved», which read as a promise the next-move card had just contradicted.
+  const waitsOnSave = (p: VillagePlace) => ready && gatedByUnsavedTalent(p, save);
   const gatedText = (p: VillagePlace) =>
-    ready && gatedByUnsavedTalent(p, save)
-      ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
-      : undefined;
+    waitsOnSave(p) ? tr(t, "village.saveCharacter", "Keep your light lit") : undefined;
+  const gatedLine = (p: VillagePlace) =>
+    waitsOnSave(p) ? tr(t, "village.saveResult", "your light stays lit wherever you play, and Home opens.") : undefined;
   // The first sale (J12, WP-11) lights the player's house on the map; its own state is unchanged.
   const isLit = (p: VillagePlace) => p.key === HOUSE_PLACE && ready && houseLit(save);
   // Places that took their colour since the last visit: the colour fills into them once (WP-15).
@@ -559,7 +563,7 @@ const Village = () => {
   const lastState = lastIndex >= 0 ? shown[lastIndex] : "open";
   // Closed and live say their own line; every other state keeps the place's line.
   const lastLine = lastPlace && (lastState === "closed" || lastState === "live")
-    ? placeLine(lastPlace, lastState, t, signedIn === true, playerName)
+    ? (lastState === "closed" ? gatedLine(lastPlace) : undefined) ?? placeLine(lastPlace, lastState, t, signedIn === true, playerName)
     : undefined;
   const lastPending = lastIndex >= 0 && !ready && states[lastIndex] === "closed";
   // The colour the player has brought back to this place (placeColor): each earned object
@@ -782,7 +786,7 @@ const Village = () => {
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
                       <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
-                      <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
+                      <span className="vl-list__line">{gatedLine(p) ?? placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
                     </a>
                   ) : (
                     <Link to={pinTo(p)}>

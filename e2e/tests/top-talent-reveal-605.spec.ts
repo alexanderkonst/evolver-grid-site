@@ -108,13 +108,17 @@ test.describe("#605 · Top Talent reveal as initiation", () => {
     await shot(page, info, "a6-land-question");
     expect(await seriousAxe(page), "axe on the sentence stage").toEqual([]);
 
-    await page.getByRole("button", { name: "belly", exact: true }).click();
     await page.getByRole("button", { name: "8", exact: true }).click();
+    await page.getByRole("button", { name: "belly", exact: true }).click();
+    // #631 fix 3: a number only marks; one button takes the rating and goes on.
+    await expect(page.getByTestId("reveal-card")).toHaveCount(0);
+    await page.getByTestId("reveal-land-confirm").click();
 
     // The rest of the card, then the normalizing line, then own words (never pre-filled).
     await expect(page.getByTestId("reveal-card")).toBeVisible();
     await expect(page.getByTestId("reveal-card")).toContainText("Signal-to-Form Forging");
-    await expect(page.getByTestId("reveal-card")).toContainText("Sensing the unspoken");
+    // #631 fix 9: the three talents are the player's own words, cut (never the AI's rewritten label).
+    await expect(page.getByTestId("reveal-card")).toContainText("Hearing what a founder cannot yet say");
     await expect(page.getByTestId("reveal-card")).toContainText("Giving so much clarity to others");
     await expect(page.getByTestId("reveal-normalizing")).toHaveText("What we bring to others is often what's hardest for us. That's how it works.");
     await expect(page.getByTestId("reveal-miss")).toHaveCount(0);
@@ -160,6 +164,7 @@ test.describe("#605 · Top Talent reveal as initiation", () => {
     await expect(page.getByTestId("reveal-land")).not.toHaveClass(/invisible/, { timeout: 5000 });
 
     await page.getByRole("button", { name: "3", exact: true }).click();
+    await page.getByTestId("reveal-land-confirm").click();
 
     await expect(page.getByTestId("reveal-miss")).toHaveText("Thank you for the honesty. You don't have to take these words. You can make your own.");
     const field = page.getByLabel("Say it in your own words");
@@ -185,6 +190,7 @@ test.describe("#605 · Top Talent reveal as initiation", () => {
     await expect(page.getByTestId("reveal-land")).not.toHaveClass(/invisible/, { timeout: 5000 });
     await expect(page.getByText(/\$555|\$37/)).toHaveCount(0);
     await page.getByRole("button", { name: "9", exact: true }).click();
+    await page.getByTestId("reveal-land-confirm").click();
     await expect(page.getByTestId("reveal-card")).toBeVisible();
     await expect(page.getByText(/\$555|\$37/)).toHaveCount(0);
     await page.getByTestId("reveal-continue").click();

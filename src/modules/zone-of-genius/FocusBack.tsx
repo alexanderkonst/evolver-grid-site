@@ -2,12 +2,16 @@
  * FocusBack (#605 A3): the one quiet way out while the Top Talent offering and reveal are in
  * focus mode. The shell nav, counters and chat launcher are hidden; this is what is left.
  */
+import { useTranslation } from "react-i18next";
+
 type Props = {
     onBack: () => void;
     className?: string;
 };
 
-const FocusBack = ({ onBack, className }: Props) => (
+const FocusBack = ({ onBack, className }: Props) => {
+    const { t } = useTranslation();
+    return (
     <div className={className}>
         <button
             type="button"
@@ -21,9 +25,10 @@ const FocusBack = ({ onBack, className }: Props) => (
             }}
         >
             <span aria-hidden="true">←&nbsp;</span>
-            Back
+            {t("topTalentReveal.back")}
         </button>
     </div>
-);
+    );
+};
 
 export default FocusBack;

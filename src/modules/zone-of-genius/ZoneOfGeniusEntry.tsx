@@ -47,6 +47,13 @@ import KeepItLit from "@/components/game/KeepItLit";
 import EnterVillageButton from "./EnterVillageButton";
 import FocusBack from "./FocusBack";
 import RevealSequence, { type BodyPlace } from "./RevealSequence";
+import {
+    clearRevealProgress,
+    readRevealProgress,
+    tabStore,
+    writeRevealProgress,
+    type RevealProgress,
+} from "./revealProgress";
 import RevealOutro from "./RevealOutro";
 import { useFocusMode } from "@/lib/focusMode";
 import { clearGuestBuffers, freshRetakeState } from "./retake";
@@ -171,8 +178,32 @@ const ZoneOfGeniusEntry = () => {
     // counters, chat launcher and sales blocks step aside. One quiet «← Back» is the way out.
     // #605 A6/A9: a reveal made in this visit runs as the initiation (one sentence, the landing, the
     // outro screen). A reveal loaded from the saved result (a returning visit) is shown as before.
-    const [freshReveal, setFreshReveal] = useState(false);
+    // #631 fix 12: a reload mid-reveal resumes the reveal. The marker is read once, here, before any
+    // effect runs; while it is being applied the page paints the shell and nothing else, so the old
+    // result screen (the second 1–10, $555 / $37) never shows in between.
+    const [resumeProgress] = useState<RevealProgress | null>(() => {
+        const store = tabStore();
+        return store ? readRevealProgress(store) : null;
+    });
+    const resumeApplied = useRef(false);
+    const [resumeReady, setResumeReady] = useState(resumeProgress === null);
+    const [freshReveal, setFreshReveal] = useState(resumeProgress !== null);
     const [outroOpen, setOutroOpen] = useState(false);
+    // Where the player is in the reveal, kept for a reload. Merges into what is stored.
+    const persistProgress = (patch: Partial<Omit<RevealProgress, "at">>) => {
+        const store = tabStore();
+        if (!store) return;
+        const cur = readRevealProgress(store) ?? { stage: "sentence" as const, rating: null, body: null, unlocked: false };
+        writeRevealProgress(store, { stage: cur.stage, rating: cur.rating, body: cur.body, unlocked: cur.unlocked, ...patch });
+    };
+    // Leaving the page by the app's own links ends the reveal; a reload does not run this.
+    useEffect(
+        () => () => {
+            const store = tabStore();
+            if (store) clearRevealProgress(store);
+        },
+        [],
+    );
     const focus =
         step === "ai-prompt" ||
         step === "paste-response" ||
@@ -495,6 +526,59 @@ const ZoneOfGeniusEntry = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isResultRoute]);
 
+    // #631 fix 12: the saved reveal is back after a reload mid-reveal: open the sequence where the
+    // player was (the sentence, the landing or the outro), not the old result screen.
+    useEffect(() => {
+        if (resumeApplied.current || !resumeProgress) return;
+        if (step === "excalibur-result") {
+            // The player has gone past the reveal (an offer exists): the reveal is over.
+            resumeApplied.current = true;
+            setFreshReveal(false);
+            setResumeReady(true);
+            return;
+        }
+        if (step !== "appleseed-result" || !appleseed) return;
+        resumeApplied.current = true;
+        let active = true;
+        (async () => {
+            let signedIn = false;
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                signedIn = !!session?.user;
+            } catch {
+                /* treated as a guest */
+            }
+            if (!active) return;
+            setIsGuest(!signedIn);
+            if (signedIn) {
+                // It was saved to the account during the reveal (the auto-save), so the outro carries the badge.
+                setIsSaved(true);
+                setJustSaved(true);
+            } else {
+                setGuestRevealUnlocked(resumeProgress.unlocked);
+            }
+            setFreshReveal(true);
+            setOutroOpen(resumeProgress.stage === "outro");
+            setResumeReady(true);
+        })();
+        return () => {
+            active = false;
+            // Strict-mode style re-run: allow the effect to apply again.
+            resumeApplied.current = false;
+        };
+    }, [step, appleseed, resumeProgress]);
+
+    // A marker with no saved reveal behind it (the save did not survive): nothing to resume.
+    useEffect(() => {
+        if (resumeProgress === null || resumeReady || !loaded || resultChecking) return;
+        if (step === "appleseed-result" || step === "excalibur-result") return;
+        const id = window.setTimeout(() => {
+            setFreshReveal(false);
+            setResumeReady(true);
+        }, 0);
+        return () => window.clearTimeout(id);
+    }, [resumeProgress, resumeReady, loaded, resultChecking, step]);
+
     // Issue #354: once the Top Talent card is on screen (a fresh reveal, or one loaded from
     // saved state), the URL says so. Replace, not push: Back leaves the page instead of
     // bouncing between the two paths. Same component instance, so nothing remounts.
@@ -677,6 +761,8 @@ const ZoneOfGeniusEntry = () => {
         setGuestRevealUnlocked(fresh.guestRevealUnlocked);
         setFreshReveal(false);
         setOutroOpen(false);
+        const store = tabStore();
+        if (store) clearRevealProgress(store);
         setStep(fresh.step);
         // Issue #354: no card on screen any more, so the URL goes back to the entry.
         if (location.pathname === ZOG_RESULT_PATH) {
@@ -754,6 +840,8 @@ const ZoneOfGeniusEntry = () => {
             setIsGuest(!session?.user);
             setOutroOpen(false);
             setFreshReveal(true);
+            setResumeReady(true);
+            persistProgress({ stage: "sentence", rating: null, body: null, unlocked: false });
             setStep("appleseed-result");
         } catch (err) {
             // Always a kind, localized message (never raw gateway/billing text),
@@ -899,10 +987,11 @@ const ZoneOfGeniusEntry = () => {
 
     // #605 A6: the one rating. It is held until the reveal is saved, then written to the one table
     // (zog_snapshots.resonance_rating). The body place is a hypothesis: it is logged, and a skip is logged too.
-    const [landedRating, setLandedRating] = useState<number | null>(null);
+    const [landedRating, setLandedRating] = useState<number | null>(resumeProgress?.rating ?? null);
     const ratingWritten = useRef(false);
     const handleLand = (rating: number, body: BodyPlace | null) => {
         setLandedRating(rating);
+        persistProgress({ stage: "landed", rating, body });
         trackFunnelEvent({
             step: "revelation_caught",
             metadata: { rating, body: body ?? "skipped" },
@@ -996,11 +1085,6 @@ const ZoneOfGeniusEntry = () => {
                         t('topTalentReveal.prep3'),
                         t('topTalentReveal.prep4'),
                     ]}
-                    stageLines={[
-                        t('zogEntry.revealStageReading'),
-                        t('zogEntry.revealStagePattern'),
-                        t('zogEntry.revealStageWriting'),
-                    ]}
                 />
             </GameShellV2>
             </>
@@ -1057,6 +1141,7 @@ const ZoneOfGeniusEntry = () => {
                 onSaved={(email) => {
                     setAnonymousSave({ status: "sent", email });
                     setGuestRevealUnlocked(true);
+                    persistProgress({ unlocked: true });
                     systemToast.success(t("zogEntry.bannerResultSaved"), {
                         duration: 5000,
                     });
@@ -1066,6 +1151,10 @@ const ZoneOfGeniusEntry = () => {
     ) : null;
 
     // #605 A6/A9: a reveal made in this visit is the initiation: one sentence, the landing, the Outro.
+    if (step === "appleseed-result" && appleseed && freshReveal && !resumeReady) {
+        return <GameShellV2 key="focus" hideNavigation={hideNav} focusMode hideLogo><div className="min-h-dvh" /></GameShellV2>;
+    }
+
     if (step === "appleseed-result" && appleseed && freshReveal) {
         return (
             <>
@@ -1084,7 +1173,15 @@ const ZoneOfGeniusEntry = () => {
                             gate={isGuest && !guestRevealUnlocked ? guestGate : undefined}
                             onLand={handleLand}
                             onSaveOwnWords={handleSaveOwnWords}
-                            onDone={() => setOutroOpen(true)}
+                            onDone={() => {
+                                persistProgress({ stage: "outro" });
+                                setOutroOpen(true);
+                            }}
+                            resume={
+                                resumeProgress && resumeProgress.stage !== "sentence" && resumeProgress.rating !== null
+                                    ? { rating: resumeProgress.rating, body: resumeProgress.body }
+                                    : null
+                            }
                         />
                     </>
                 )}
@@ -1531,12 +1628,34 @@ const ZoneOfGeniusEntry = () => {
                                     )}
                                 </Button>
                             </div>
-                            <pre
-                                className="text-[11px] lg:text-xs whitespace-pre-wrap font-mono leading-snug max-h-36 lg:max-h-72 overflow-y-auto p-4 selection:bg-[color:rgba(var(--accent-rgb),0.25)]"
-                                style={{ color: "var(--skin-darkroom-muted, rgba(245,245,250,0.7))" }}
+                            {/* #631 fix 6: the prompt is never cut off with no sign. It scrolls inside a taller
+                                box with a visible scrollbar, a fade at the foot and one line that says so; the
+                                box takes the keyboard, so it can be read without a mouse. */}
+                            <div className="relative">
+                                <pre
+                                    tabIndex={0}
+                                    role="region"
+                                    aria-label={t('zogEntry.aiPromptHeading')}
+                                    data-testid="prompt-scroll"
+                                    className="text-[11px] lg:text-xs whitespace-pre-wrap font-mono leading-snug max-h-[min(46dvh,20rem)] lg:max-h-[min(55dvh,30rem)] overflow-y-auto p-4 pb-8 selection:bg-[color:rgba(var(--accent-rgb),0.25)] [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.5)_transparent] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                    style={{ color: "var(--skin-darkroom-muted, rgba(245,245,250,0.7))" }}
+                                >
+                                    {ZONE_OF_GENIUS_PROMPT}
+                                </pre>
+                                {/* The fade says «there is more»; the line under it says what to do. */}
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 bottom-0 h-10"
+                                    style={{ background: "linear-gradient(to top, var(--skin-darkroom-bg, rgba(10,10,26,0.92)), transparent)" }}
+                                />
+                            </div>
+                            <p
+                                data-testid="prompt-scroll-hint"
+                                className="px-4 pb-3 pt-1 text-center text-[11px] italic"
+                                style={{ fontFamily: "'Source Serif 4', Georgia, serif", color: "var(--skin-darkroom-muted, rgba(245,245,250,0.75))" }}
                             >
-                                {ZONE_OF_GENIUS_PROMPT}
-                            </pre>
+                                {t('zogEntry.promptScrollHint')}
+                            </p>
                         </div>
 
                         <div className="flex justify-center">

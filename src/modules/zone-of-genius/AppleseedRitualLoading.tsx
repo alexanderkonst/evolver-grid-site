@@ -13,6 +13,9 @@ interface AppleseedRitualLoadingProps {
     /**
      * #605 A5: lines that prepare the ground, shown one at a time inside the wait (breath, what you
      * will see, the 1–10 with body cues, what we are looking for). The last one stays.
+     *
+     * #631 fix 8: when these are given they are the ONE line of the wait. The rotating phase text
+     * and the stage lines (the parallel chatter) are not drawn; the footer hint stays.
      */
     prepareLines?: string[];
 }
@@ -64,6 +67,8 @@ const AppleseedRitualLoading = ({
     const hasStages = lines.length > 0;
     const prepare = prepareLines ?? [];
     const hasPrepare = prepare.length > 0;
+    // One line at a time: with the prepare lines, nothing else talks (#631 fix 8).
+    const chatter = !hasPrepare;
     useEffect(() => {
         if (!hasStages && !hasPrepare) return;
         const startedAt = Date.now();
@@ -119,7 +124,8 @@ const AppleseedRitualLoading = ({
                     <div className="absolute inset-10 bg-gradient-to-br from-[#f4d472]/30 to-[#a06d08]/25 backdrop-blur-sm rounded-full animate-pulse flex items-center justify-center">
                         <img
                             src="/dodecahedron.png"
-                            alt="Soul"
+                            alt=""
+                            aria-hidden="true"
                             className="w-12 h-12 object-contain"
                         />
                     </div>
@@ -139,18 +145,20 @@ const AppleseedRitualLoading = ({
                     ))}
                 </div>
 
-                {/* Phase text — dark navy for light Panel 3 */}
-                <div className="h-8 mb-4">
-                    <p
-                        className="text-lg animate-pulse transition-all duration-500"
-                        style={{
-                            color: "var(--skin-text-primary, #0a1628)",
-                            textShadow: "var(--skin-text-halo-subtle, 0 0 18px rgba(255,255,255,0.6), 0 1px 2px rgba(255,255,255,0.75))",
-                        }}
-                    >
-                        {PHASES[phaseIndex]}
-                    </p>
-                </div>
+                {/* Phase text — dark navy for light Panel 3. Not drawn when the prepare lines speak (#631 fix 8). */}
+                {chatter ? (
+                    <div className="h-8 mb-4">
+                        <p
+                            className="text-lg animate-pulse transition-all duration-500"
+                            style={{
+                                color: "var(--skin-text-primary, #0a1628)",
+                                textShadow: "var(--skin-text-halo-subtle, 0 0 18px rgba(255,255,255,0.6), 0 1px 2px rgba(255,255,255,0.75))",
+                            }}
+                        >
+                            {PHASES[phaseIndex]}
+                        </p>
+                    </div>
+                ) : null}
 
                 {/* Progress bar — glass treatment. Gold gradient in
                     place of the prior violet/blue. */}
@@ -165,17 +173,19 @@ const AppleseedRitualLoading = ({
                     />
                 </div>
 
-                {/* Decorative text */}
-                <p
-                    className="mt-8 text-sm"
-                    aria-live="polite"
-                    style={{
-                        color: "var(--skin-text-muted, rgba(26,30,58,0.7))",
-                        textShadow: "var(--skin-text-halo-soft, 0 1px 2px rgba(255,255,255,0.6))",
-                    }}
-                >
-                    {hasStages ? lines[stageIndexAt(elapsedS, lines.length)] : "Your Top Talent is being articulated..."}
-                </p>
+                {/* Decorative text: the stage line. Not drawn when the prepare lines speak (#631 fix 8). */}
+                {chatter ? (
+                    <p
+                        className="mt-8 text-sm"
+                        aria-live="polite"
+                        style={{
+                            color: "var(--skin-text-muted, rgba(26,30,58,0.7))",
+                            textShadow: "var(--skin-text-halo-soft, 0 1px 2px rgba(255,255,255,0.6))",
+                        }}
+                    >
+                        {hasStages ? lines[stageIndexAt(elapsedS, lines.length)] : "Your Top Talent is being articulated..."}
+                    </p>
+                ) : null}
                 {/* #605 A5: the ground is prepared inside the wait, one line at a time. The key
                     restarts the fade for each line; reduced motion swaps the line with no fade. */}
                 {hasPrepare ? (

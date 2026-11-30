@@ -5430,6 +5430,7 @@
     "revealTryAgain": "Intentar de nuevo",
     "pasteShortHint": "Demasiado corta para leerla. Pega la respuesta completa de tu IA, de al menos {{min}} caracteres, para activar el botón.",
     "revealWaitHint": "Suele tardar unos 30 segundos. Mantén esta página abierta.",
+    "promptScrollHint": "Desplázate para leer todo el prompt. Copiar lo toma entero.",
     "toastCouldNotSaveProfile": "No se pudo guardar tu perfil.",
     "toastErrorTitle": "Error",
     "toastSomethingWentWrongSaving": "Algo salió mal al guardar.",
@@ -10217,5 +10218,29 @@
     "exitFullscreen": "Salir de pantalla completa",
     "equilibrium": "Equilibrium →",
     "addToHome": "Para verlo sin barras del navegador: Compartir, luego Añadir a pantalla de inicio."
+  },
+  "topTalentReveal": {
+    "prep1": "Respira una vez.",
+    "prep2": "Verás una sola frase.",
+    "prep3": "10 te atraviesa el corazón: un golpe en el estómago o una relajación en el vientre. 1 es un fallo total.",
+    "prep4": "No buscamos palabras bonitas. Buscamos las que son tuyas.",
+    "landQuestion": "¿Cómo te llega esto?",
+    "landScaleLabel": "Valora de 1 a 10",
+    "scaleHigh": "10 te atraviesa el corazón: un golpe en el estómago o una relajación en el vientre.",
+    "scaleLow": "1 es un fallo total.",
+    "landConfirm": "Mostrar mi tarjeta completa",
+    "bodyQuestion": "¿Dónde lo sientes?",
+    "bodyChest": "pecho",
+    "bodyBelly": "vientre",
+    "bodyThroat": "garganta",
+    "bodyNowhere": "en ningún sitio",
+    "normalizing": "Lo que ofrecemos a los demás suele ser lo más difícil para nosotros. Así funciona.",
+    "missLine": "Gracias por la honestidad. No tienes que aceptar estas palabras. Puedes hacer las tuyas.",
+    "ownWordsLabel": "Dilo con tus propias palabras",
+    "ownWordsSave": "Guardar",
+    "ownWordsSaved": "Guardado",
+    "ownWordsError": "No se pudo guardar. Inténtalo de nuevo.",
+    "continue": "Llevarme mi tarjeta de talento principal",
+    "back": "Atrás"
   }
 }

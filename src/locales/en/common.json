@@ -121,6 +121,7 @@
     "revealTryAgain": "Try again",
     "pasteShortHint": "Too short to read. Paste your AI's full answer, at least {{min}} characters, to turn the button on.",
     "revealWaitHint": "This usually takes about 30 seconds. Please keep this page open.",
+    "promptScrollHint": "Scroll to read the whole prompt. Copy takes all of it.",
     "revealStageReading": "Reading your answers...",
     "revealStagePattern": "Finding the pattern...",
     "revealStageWriting": "Writing your talent...",
@@ -10251,6 +10252,9 @@
     "prep4": "We're not looking for beautiful words. We're looking for the ones that are yours.",
     "landQuestion": "How does this land?",
     "landScaleLabel": "Rate from 1 to 10",
+    "scaleHigh": "10 pierces your heart: a punch in the gut, or a relaxation in the belly.",
+    "scaleLow": "1 is a complete miss.",
+    "landConfirm": "Show me my whole card",
     "bodyQuestion": "Where do you feel it?",
     "bodyChest": "chest",
     "bodyBelly": "belly",
@@ -10262,6 +10266,7 @@
     "ownWordsSave": "Save",
     "ownWordsSaved": "Saved",
     "ownWordsError": "Couldn't save. Please try again.",
-    "continue": "Continue"
+    "continue": "Take my top talent card",
+    "back": "Back"
   }
 }

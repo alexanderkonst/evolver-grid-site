@@ -6,6 +6,7 @@ import MatchFlowCta from "@/components/landing/MatchFlowCta";
 import { getJourneyModule } from "@/data/journeyModules";
 import { useSkin } from "@/contexts/SkinContext";
 import type { AppleseedData } from "./appleseedGenerator";
+import { cardTalents } from "./cardTalents";
 import EnterVillageButton from "./EnterVillageButton";
 import NextPotentialHook from "./NextPotentialHook";
 
@@ -50,7 +51,7 @@ const RevealOutro = ({ appleseed, justSaved, onAccepted }: Props) => {
                 title={appleseed.vibrationalKey.name}
                 tagline={t("appleseed.heroTagline")}
                 actionStatement={appleseed.bullseyeSentence}
-                topThreeTalents={appleseed.topTalentProfile?.top_three_talents_compact}
+                topThreeTalents={cardTalents(appleseed.topTalentProfile)}
                 darkMode={dark}
                 withLockup={false}
             />
