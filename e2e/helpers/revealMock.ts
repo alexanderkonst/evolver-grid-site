@@ -21,7 +21,9 @@ export const APPLESEED = {
   topTalentProfile: {
     archetype_title: "Signal-to-Form Forging",
     core_pattern: "p",
-    top_three_talents: ["Sensing the unspoken thought", "Softening the wound", "Blessing the threshold"],
+    // The first compact form is a rewrite («Sensing the unspoken» are not words of the long form, in that order):
+    // the card must show the player's own words, cut (#631 fix 9). The other two are plain cuts.
+    top_three_talents: ["Hearing what a founder cannot yet say, and giving it a shape they can use", "Softening the wound a person carries", "Blessing the threshold"],
     top_three_talents_compact: ["Sensing the unspoken", "Softening the wound", "Blessing the threshold"],
     how_genius_shows_up: "h",
     edge_and_traps: "e",
@@ -44,9 +46,17 @@ export async function mockBackend(page: Page, opts: { delayMs?: number } = {}): 
     const wantsObject = (req.headers()["accept"] ?? "").includes("vnd.pgrst.object");
     const url = req.url();
     if (/funnel_events/.test(url)) return route.abort("blockedbyclient");
+    // What the page last wrote to zog_snapshots.appleseed_data (insert, then the own-words update): a reload reads it back.
+    const lastWritten = [...writes].reverse().find((w) => /zog_snapshots/.test(w.url) && w.body.includes("appleseed_data"));
+    let savedAppleseed: unknown = APPLESEED;
+    try {
+      const parsed = lastWritten ? JSON.parse(lastWritten.body) : null;
+      const rowBody = Array.isArray(parsed) ? parsed[0] : parsed;
+      if (rowBody?.appleseed_data) savedAppleseed = rowBody.appleseed_data;
+    } catch { /* keep the fixture */ }
     const row = /game_profiles/.test(url)
       ? { id: PROFILE_ID, user_id: "00000000-0000-0000-0000-000000000497", first_name: "Smoke", last_zog_snapshot_id: SNAPSHOT_ID, first_time_actions: {}, zone_of_genius_completed: false }
-      : { id: SNAPSHOT_ID, profile_id: PROFILE_ID };
+      : { id: SNAPSHOT_ID, profile_id: PROFILE_ID, archetype_title: APPLESEED.vibrationalKey.name, appleseed_data: savedAppleseed, excalibur_data: null };
     if (req.method() !== "GET" && req.method() !== "HEAD") {
       writes.push({ method: req.method(), url, body: req.postData() ?? "" });
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(wantsObject ? row : [row]) });
@@ -67,3 +77,27 @@ export async function mockBackend(page: Page, opts: { delayMs?: number } = {}): 
   return writes;
 }
 
+
+
+/**
+ * A guest: no session, every backend read empty, every write refused and recorded (a guest saves nothing
+ * to the database), the AI call answered with the fixed reveal. The reveal lives in this browser's storage.
+ */
+export async function mockGuestBackend(page: Page, opts: { delayMs?: number } = {}): Promise<Writes> {
+  const writes: Writes = [];
+  await page.route(/\.supabase\.co\/rest\/v1\//, (route: Route) => {
+    const req = route.request();
+    if (req.method() !== "GET" && req.method() !== "HEAD") {
+      if (!/funnel_events/.test(req.url())) writes.push({ method: req.method(), url: req.url(), body: req.postData() ?? "" });
+      return route.abort("blockedbyclient");
+    }
+    const wantsObject = (req.headers()["accept"] ?? "").includes("vnd.pgrst.object");
+    return route.fulfill({ status: 200, contentType: "application/json", headers: { "content-range": "*/0" }, body: wantsObject ? "null" : "[]" });
+  });
+  await page.route(/\.supabase\.co\/auth\/v1\//, (route: Route) => route.fulfill({ status: 200, contentType: "application/json", json: {} }));
+  await page.route(/\/functions\/v1\/generate-appleseed/, async (route) => {
+    if (opts.delayMs) await new Promise((r) => setTimeout(r, opts.delayMs));
+    await route.fulfill({ status: 200, contentType: "application/json", json: { appleseed: APPLESEED } });
+  });
+  return writes;
+}

@@ -445,7 +445,11 @@ const RevelatoryHero = ({
                             textShadow: `0 0 24px ${palette.glowColor}`,
                         }}
                     >
-                        {t("revelatoryHero.brandFooterPrefix")} <span style={{ fontWeight: 600 }}>{footerHost}</span>
+                        {/* #631 fix 10: the space lives INSIDE the host's own text node (white-space: pre), not
+                            as a loose « » between two nodes. A text node that is only whitespace is the one the card
+                            capture (html2canvas) can drop, which reads «get yours ·findyourtoptalent.com». */}
+                        {t("revelatoryHero.brandFooterPrefix")}
+                        <span style={{ fontWeight: 600, whiteSpace: "pre" }}>{` ${footerHost}`}</span>
                     </p>
 
                     {/* QR code — Day 61 (Sasha 2026-05-04 19:45).

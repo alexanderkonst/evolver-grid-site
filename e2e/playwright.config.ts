@@ -16,6 +16,10 @@ import { BYPASS_STATE } from "./global-setup";
  */
 const baseURL = (process.env.PREVIEW_URL ?? process.env.E2E_BASE_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
 const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+/** The core-flow specs: they run in the reveal-* projects only. */
+const CORE_FLOW = /top-talent-reveal-631\.spec\.ts/;
+/** A project-level testIgnore replaces the top-level one, so the crawl stays out of the viewport projects here too. */
+const VIEWPORT_IGNORE = [CORE_FLOW, /crawl\.spec\.ts/];
 
 export default defineConfig({
   testDir: "./tests",
@@ -53,18 +57,35 @@ export default defineConfig({
         },
       ]
     : [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "desktop", testIgnore: VIEWPORT_IGNORE, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     {
       name: "tablet",
+      testIgnore: VIEWPORT_IGNORE,
       use: { ...devices["Desktop Chrome"], viewport: { width: 768, height: 1024 }, hasTouch: true },
     },
     {
       name: "phone",
+      testIgnore: VIEWPORT_IGNORE,
       use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 }, hasTouch: true },
     },
     {
       name: "reduced-motion",
+      testIgnore: VIEWPORT_IGNORE,
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" },
+    },
+    // Core-flow specs (calibration §10): the Top Talent reveal runs on Chromium AND WebKit at iPhone 15
+    // size, guest and signed in, en + es + ru. Only these two projects run it (the walk is long).
+    {
+      name: "reveal-chromium",
+      testMatch: CORE_FLOW,
+      timeout: 120_000,
+      use: { ...devices["Desktop Chrome"], viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true },
+    },
+    {
+      name: "reveal-webkit",
+      testMatch: CORE_FLOW,
+      timeout: 120_000,
+      use: { ...devices["iPhone 15"] },
     },
   ],
 });
