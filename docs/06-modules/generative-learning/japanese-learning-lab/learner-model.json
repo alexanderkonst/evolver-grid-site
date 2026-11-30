@@ -1,5 +1,5 @@
 {
-  "status": "Session 028 complete; construction-first phase",
+  "status": "Session 030 complete; construction-first phase",
   "learner": "Sasha",
   "target_language": "Japanese",
   "explanation_language": {
@@ -404,7 +404,7 @@
   "pronunciation": "unassessed",
   "listening": "unassessed",
   "literacy": "Learner explicitly reports no Japanese-script reading/writing; glyphs are dictation",
-  "sessions_observed": 28,
+  "sessions_observed": 30,
   "canonical_learner_state": "LEARNER-STATE.md",
   "retention": "Prior material used across September and October; intervening exposure unknown",
   "introduced_not_demonstrated": [
@@ -414,7 +414,7 @@
   "proposed_not_taught": [
     "-te kuremasu ka as a possible next key; verify register and prerequisites first"
   ],
-  "next_lesson": "Three tasks extending action-before-noun descriptions to another familiar verb. Teach required plain form, use closely aligned Russian order, brief key explanation.",
+  "next_lesson": "Three short aligned tasks extending action-before-noun descriptions in a fresh familiar context; reuse described-person roles naturally.",
   "session_count_note": "Archival records, not verified distinct learning days; 006 includes catch-up material",
   "latest_reflection": "Learner expects rapid compounding from grammar, high-value words, foundational principles and real response patterns; near-error-free common construction within a month is learner forecast, unverified",
   "evolution_map": "JAPANESE-EVOLUTION-MAP.md",
@@ -547,5 +547,12 @@
     "ashita",
     "ageru"
   ],
-  "prompt_order_preference": "Closely mirror target order even with unusual base-language phrasing while a structure is forming. Fade alignment per structure after repeated easy accurate independent use across meanings and sessions. Current noun-description pattern still needs alignment."
+  "prompt_order_preference": "Closely mirror target order even with unusual base-language phrasing while a structure is forming. Fade alignment per structure after repeated easy accurate independent use across meanings and sessions. Current noun-description pattern still needs alignment.",
+  "explicitly_requested_reminders_2026_11_29": [
+    "ageru"
+  ],
+  "explicitly_requested_reminders_2026_11_30": [
+    "sumu",
+    "hanasu"
+  ]
 }
