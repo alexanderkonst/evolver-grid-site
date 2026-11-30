@@ -76,6 +76,10 @@ Every big insight lands here in the same turn it is said: one row, who said it a
 
 | Insight | Ledger | Where it already lives |
 |---|---|---|
+| **The etalon is the center of selfhood that any system returns to.** It links everything: from the universal ontology follow epistemology, phenomenology, ethics, aesthetics and the methodology of technologies. Sasha's key myth and bet. | Sasha, chat 2026-11-29 | [etalon.md](../core/etalon.md), [harvest-log.md](../harvest/harvest-log.md) |
+| **Initiation through an AI rite in digital products.** Initiates leave their words for those who come after. | Sasha, chat 2026-11-29 | [PST 189](../01-vision/phase_shift_technology_library.md) |
+| **Every breakthrough path is one solution, working at once, integrated** (game, ToE, decentralization, collaboration, regeneration, eco-villages, education, consciousness, love, AI, uniqueness, founders, network states, metacrisis). | Sasha, chat 2026-11-29 | [harvest-log.md](../harvest/harvest-log.md) |
+| **The Grail law = self-relation**, an easter egg hidden in plain sight; exact form not found in prior art (not proven new). | Sasha, chat 2026-11-29 | [harvest-log.md](../harvest/harvest-log.md) |
 | **Product = result + system prompt.** A product follows from a result (a language or a skill gained) plus the system prompt built for it. | B1-37 | [ai_os_v6_plan.md](./ai_os_v6_plan.md) |
 | **My AI is an AI company**, not just an AI prompt or even an "OS". Sasha's own harnesses become the company's harnesses. | B1-36, B1-40 | [ai-familiar_tracker.md](../specs/ai-familiar/ai-familiar_tracker.md) §20 |
 | **Every button = a prism.** A button on the Controller = look at a situation / skillset / ecosystem / business / story / event through one chosen lens. | B1-38 | [template-router.md](../templates/template-router.md), [holonic-prism.md](../templates/holonic-prism.md) |

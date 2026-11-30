@@ -20,7 +20,7 @@
 ## Cycle: 2026-11 (from 2026-11-16)
 
 ### Synthesis v0, moon 2026-11 («marmalade»; Sasha 2026-11-29: beginner's mind, the most meta position, run through AI OS 27 Perspectives)
-Draft for Sasha's pass. The label comes after.
+Draft for Sasha's pass. «Initiation» is the center, not the label; the label comes after (Sasha 2026-11-29: «с названием мармелада ты кажется немного поторопился»).
 
 **◉ Center: Initiation.** This moon built one machine: an initiation into one's own etalon. Theory says what a person returns to (the etalon). The game is the world where the return happens through real acts. The product is the initiation itself. My AI is the guide. The «button» is the boon a person brings back for others. Sasha's two loudest notebook marks say the same: «ЭТАЛОН — супернова» and «инициации через продукт».
 
@@ -46,15 +46,31 @@ Same loop at four scales: the player · Sasha («the first one-person trillion-d
 **Ring: My AI (through all)** · AI makes your AI powerful: AI OS prompt, memory, calls, files, Founder Cockpit as result · buttons work without AI OS, best together · portable prompt, setup level by level · vibe-coding console · PST library, ontology, equilibrium mind in the console · Book chapter AI.
 
 #### Blind spots (pass 2 and 26)
-- **We is thin.** The moon built a lot of It and Its (code, docs, specs) and few real players walking the loop. The game is not yet one world (44/100).
+- **We is thin** by count: few real players walked the loop; the game is not yet one world (44/100). Sasha's stance (2026-11-29): «В игре ровно столько людей и вовлеченных, сколько нужно в этот момент… Давай действовать в сдаче».
 - **Sasha's own Excalibur is not pulled yet.** The mass offer and the Collective presentation are unwritten; money ($6,814) is small next to the build.
 - **Shadow of this seeing.** It favours structure and the beauty of a triad. Test: can a stranger say in one sentence what they get? If not, the marmalade is still fruit.
 
 #### ✦ 27th (proposed)
-Replace the three player paths with one: **Apple Seed → Excalibur → Button**, written as One Path v1 and walked by one living person end to end.
+Merge the three player-path documents (Journey J0–J13, Gift Path 22 steps, Player One 13 steps) into one: **Apple Seed → Excalibur → Button** were never three paths; they are one inseparable process together with the social and game dynamics (Sasha 2026-11-29). Written as One Path v1 and walked by one living person end to end.
 
 ### Full harvest, moon 2026-11 (Sasha 2026-11-29, Celebrating day 3: «сделай обновленную ПОЛНУЮ версию урожая»)
 Sources: Sasha's notebook (spread «Великий синтез» and pages on learning, AI console, game mechanics, 2026-11), this log (2026-11-16..24), [game_launch_spec.md](../02-strategy/game_launch_spec.md), canon §5, main 2026-11-23..29. Spine = Sasha's «Великий синтез». Full picture first (Sasha: ~111 fruits); synthesis next («marmalade»), then the label. Status: **live** · **merged** (in main) · **in work** · **waits Sasha** · **doc** · **insight** (new understanding) · **decision** · **idea** · **goal** · **not started**.
+
+#### Added 2026-11-29 evening (Sasha)
+| Fruit | Status |
+|---|---|
+| **Etalon as the center of selfhood that any system returns to**; it links everything: universal ontology → epistemology, phenomenology, axiology, aesthetics, methodology (the technology library). Sasha: «мой ключевой миф и моя ставка» | insight; key myth |
+| **The Grail law (self-relation):** light under conformal inversion equals its own dual (ℐ*F = ⋆F); holds for spins 1, 2 and ½ (Step 148); the exact law was not found written in the prior-art check of 2026-11-25 (closest: Dalhuisen 2014; Sabharwal–Dalhuisen 2019) | insight; novelty not proven, only not found |
+| The Grail law is an easter egg of great depth hidden in plain sight: self-relation = return to the etalon (Step 153) | insight |
+| Iconic status turned from an unreachable guide into a real, partly reached goal | insight |
+| Initiation through an AI rite in digital products; initiating products were seen as free toys, while deep people had real experiences alone and unseen | insight; added to PST 189 |
+| Initiates leave their words for those who come after | idea |
+| My AI became what it was: a new supernova AI company; the console is the cosmos | insight |
+| Holonic app store of buttons = products with guaranteed shifts | idea |
+| Mini-trainings made of micro-modules: Sasha's own format | insight (format live: Nature, AI as a Mirror) |
+| Every breakthrough path (game, Theory of Everything, decentralization, collaboration, regeneration, eco-villages, education, consciousness, love, AI, uniqueness and unique business, founders, network states, integration, metacrisis…) is one solution, working at once, integrated | insight; the depth of the synthesis |
+| «In the game there are exactly as many people as needed right now»; act in surrender | stance |
+| The project is bigger than each of us; centuries ahead; living, highly functional, highly evolutionary | stance |
 
 #### 1. Book of psychoactive infographics v1.0
 | Fruit | Status |
