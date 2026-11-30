@@ -48,6 +48,16 @@
 [data-skin="lunar"] .vl-map-img {
   filter: grayscale(calc(1 - 0.9 * var(--lunar-dawn, 0))) saturate(calc(1 + 0.2 * var(--lunar-dawn, 0))) contrast(1.06) brightness(0.96);
 }
+/* The light of the day must show in Lunar at bloom 0 too. Full grayscale on the morning / day / golden renders threw their
+   colour away (dusk read as cool blue-grey). Only the night render is moonlit grayscale; the three day renders keep a share
+   of their own colour (`--vl-day-gray`, the moonlit mute at bloom 0: golden the least, so its warm cast reads) and the bloom
+   takes that share to 0.1 as before. Brightness stays at 1: the light is the render's own, not the moon's. */
+[data-skin="lunar"] .vl-light-layer[data-light="morning"] { --vl-day-gray: 0.4; }
+[data-skin="lunar"] .vl-light-layer[data-light="day"] { --vl-day-gray: 0.45; }
+[data-skin="lunar"] .vl-light-layer[data-light="golden"] { --vl-day-gray: 0.12; }
+[data-skin="lunar"] .vl-light-layer:not([data-light="night"]) .vl-map-img {
+  filter: grayscale(calc(var(--vl-day-gray) * (1 - var(--lunar-dawn, 0)) + 0.1 * var(--lunar-dawn, 0))) saturate(calc(1.05 + 0.2 * var(--lunar-dawn, 0))) contrast(1.04) brightness(1);
+}
 [data-skin="lunar"] .vl-map-crystal {
   filter: grayscale(calc(1 - 0.9 * var(--lunar-dawn, 0))) saturate(calc(1 + 0.2 * var(--lunar-dawn, 0))) contrast(1.06) brightness(0.96) drop-shadow(0 0 6px rgba(215, 225, 240, 0.5));
 }
