@@ -1083,9 +1083,8 @@ const App = () => (
                       retired — single paste-and-extract flow is the only
                       Mission Discovery surface now. The /wizard route
                       redirects to the landing so any legacy bookmarks or
-                      deep links don't 404; the MissionDiscoveryWizard +
-                      CommitFlow components stay in the tree as genealogy
-                      but are no longer reachable from active code. */}
+                      deep links don't 404. The Wizard and CommitFlow
+                      components were deleted (#639). */}
                   <Route path="/mission-discovery" element={<RequireAuth><GameShellV2 hideLogo><MissionDiscoveryLanding /></GameShellV2></RequireAuth>} />
                   <Route path="/mission-discovery/wizard" element={<Navigate to="/mission-discovery" replace />} />
                   {/* Asset Mapping */}

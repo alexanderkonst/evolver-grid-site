@@ -145,3 +145,27 @@ describe("resolveMissionSentence — sentence as the last paragraph", () => {
     expect(resolveMissionSentence(raw)).toBeNull();
   });
 });
+
+describe("resolveMissionSentence — Russian JSON with curly quotes (#639)", () => {
+  const sentence = "Помогать людям вспоминать свою природу и строить из неё общее дело";
+
+  it("reads a whole curly-quoted Russian reply with «guillemets» and escaped breaks inside", () => {
+    const raw = [
+      "Вот мой глубокий разбор:",
+      "{",
+      "  “mission_analysis”: “Ваша миссия — это «возвращение к себе».\\n\\nВторой абзац.”,",
+      `  “mission_one_sentence”: “${sentence}”`,
+      "}",
+    ].join("\n");
+    expect(resolveMissionSentence(raw)).toBe(sentence);
+  });
+
+  it("reads the same reply wrapped in a code fence", () => {
+    const raw = `\`\`\`json\n{“mission_analysis”: “текст”, “mission_one_sentence”: “${sentence}”}\n\`\`\``;
+    expect(resolveMissionSentence(raw)).toBe(sentence);
+  });
+
+  it("returns null (so the screen can say so) for text with no sentence in it", () => {
+    expect(resolveMissionSentence("Первый абзац. Ещё мысль.\n\nВторой абзац. И ещё одна.\n\nТретий абзац. Конец.")).toBeNull();
+  });
+});

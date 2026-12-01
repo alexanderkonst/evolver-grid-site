@@ -10,7 +10,7 @@ import {
   moduleText,
   type JourneyModuleDef,
 } from "@/data/journeyModules";
-import { moduleOpensText } from "@/data/moduleOpens";
+import { moduleOpensDoor, moduleOpensText } from "@/data/moduleOpens";
 import { getVillagePlace, sceneObjectPosition } from "@/data/villagePlaces";
 import { placeSaveFromSheet, type PlaceStateName } from "@/lib/placeState";
 import { placeAlt, tr } from "@/lib/villageCopy";
@@ -76,6 +76,8 @@ const ModuleIntro = ({ module, onStart, state: forced, ready = false, neverClose
   const read: PlaceStateName = forced ?? moduleIntroRead(module.id, sheet, placeSaveFromSheet(sheet));
   const state: PlaceStateName = neverClosed && read === "closed" ? "open" : read;
   const closed = state === "closed";
+  // #639: «Next on your path: Discover your mission» names a door; the name opens it.
+  const door = moduleOpensDoor(module, t);
 
   return (
     <section className={`mf mf--intro${leaving ? " is-leaving" : ""}${className ? ` ${className}` : ""}`} aria-labelledby={headingId}>
@@ -112,7 +114,19 @@ const ModuleIntro = ({ module, onStart, state: forced, ready = false, neverClose
           {moduleText(module, "headline", t)}
         </h1>
         <p className="mf__silhouette">{moduleText(module, "silhouette", t)}</p>
-        <p className="mf__opens">{moduleOpensText(module, t)}</p>
+        <p className="mf__opens">
+          {door ? (
+            <>
+              {door.before}
+              <Link className="mf__opens-link" to={door.to}>
+                {door.label}
+              </Link>
+              {door.after}
+            </>
+          ) : (
+            moduleOpensText(module, t)
+          )}
+        </p>
       </PlaceState>
     </section>
   );
