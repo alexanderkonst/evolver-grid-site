@@ -137,7 +137,7 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
 
         <figure
           className={`mf__badge${long ? " mf__badge--long" : ""}`}
-          aria-label={tr(t, "village.outro.badgeLabel", "Badge: {{name}}").replace("{{name}}", badgeName)}
+          aria-label={String(t("village.outro.badgeLabel", { name: badgeName, defaultValue: "Badge: {{name}}" }))}
         >
           <figcaption className="mf__badge-name">{badgeName}</figcaption>
           <h2 className={`mf__result${long ? " mf__result--long" : ""}`}>{shown}</h2>
@@ -161,14 +161,14 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
         {showChoice && prompt && !decision.choice ? (
           <form className="mf__choice" onSubmit={decide} aria-describedby={choiceNote ? `${labelId}-choice-note` : undefined}>
             <label className="mf__choice-q" htmlFor={`${labelId}-choice`}>
-              {prompt.question}
+              {tr(t, `village.module.${module.id}.outro.choiceQuestion`, prompt.question)}
             </label>
             <textarea
               id={`${labelId}-choice`}
               className="mf__choice-input"
               rows={2}
               maxLength={CHOICE_MAX}
-              placeholder={prompt.placeholder}
+              placeholder={tr(t, `village.module.${module.id}.outro.choicePlaceholder`, prompt.placeholder)}
               value={draft}
               disabled={saving}
               onChange={(e) => setDraft(e.target.value)}
@@ -195,9 +195,7 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
         {showRating ? (
           <fieldset className="mf__rate" aria-describedby={note ? `${labelId}-note` : undefined}>
             <legend className="mf__rate-q" id={labelId}>
-              {tr(t, "village.outro.rateQ", "How much did this resonate, {{min}}–{{max}}?")
-                .replace("{{min}}", String(RATING_MIN))
-                .replace("{{max}}", String(RATING_MAX))}
+              {String(t("village.outro.rateQ", { min: RATING_MIN, max: RATING_MAX, defaultValue: "How much did this resonate, {{min}}–{{max}}?" }))}
             </legend>
             <div className="mf__rate-row" role="group" aria-labelledby={labelId}>
               {RATINGS.map((n) => {
@@ -207,9 +205,7 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
                     key={n}
                     type="button"
                     className="mf__rate-btn"
-                    aria-label={tr(t, "village.outro.rateOf", "{{n}} of {{max}}")
-                      .replace("{{n}}", String(n))
-                      .replace("{{max}}", String(RATING_MAX))}
+                    aria-label={String(t("village.outro.rateOf", { n, max: RATING_MAX, defaultValue: "{{n}} of {{max}}" }))}
                     aria-pressed={marked}
                     disabled={pending !== null || victory.rating !== null}
                     onClick={() => rate(n)}
@@ -221,9 +217,7 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
             </div>
             <p className="mf__rate-note" id={`${labelId}-note`} role="status">
               {victory.rating !== null
-                ? tr(t, "village.outro.thanks", "Thank you. You gave it {{n}} of {{max}}.")
-                    .replace("{{n}}", String(victory.rating))
-                    .replace("{{max}}", String(RATING_MAX))
+                ? String(t("village.outro.thanks", { n: victory.rating, max: RATING_MAX, defaultValue: "Thank you. You gave it {{n}} of {{max}}." }))
                 : note}
             </p>
           </fieldset>

@@ -269,7 +269,9 @@
           "badge": "Misión",
           "livesIn": "Vive en Casa y es el estandarte sobre tu puesto.",
           "opened": "El Café, el Colectivo, el mapa de calidad de vida y tus activos están abiertos.",
-          "fallbackResult": "Tu misión"
+          "fallbackResult": "Tu misión",
+          "choiceQuestion": "¿A quién le contarás tu misión antes del domingo?",
+          "choicePlaceholder": "Mi mejor amigo, durante la cena"
         }
       },
       "assess-qol": {

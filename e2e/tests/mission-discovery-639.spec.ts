@@ -131,7 +131,7 @@ const paste = (page: Page) => page.locator("textarea").first();
 
 test.describe("#639 · Mission Discovery fixes", () => {
   test("5 · a loading state shows while the panel waits, then the Intro", async ({ page }, info) => {
-    await mock(page, { delayProfileMs: 2500 });
+    await mock(page, { delayProfileMs: 6000 });
     await page.goto("/mission-discovery", { waitUntil: "load" });
     await expect(page.getByTestId("mission-loading")).toBeVisible({ timeout: 10_000 });
     await expect(page.getByTestId("mission-loading")).toContainText(/Loading your mission/);
