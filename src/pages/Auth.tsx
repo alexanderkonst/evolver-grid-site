@@ -560,8 +560,12 @@ const Auth = () => {
   // Issue #375: a player who arrives with a finished reading kept on this device (after the
   // reveal) is told what the account gives, in terms of the result. Plain auth keeps its line.
   const arrivesWithSavedResult = !!queryNext && mode !== "login" && hasGuestTopTalentResult();
+  // #640 (MD3): a guest is told at the door, before the walk, that Mission needs an account.
+  const isMissionRedirect = nextPath.startsWith("/mission-discovery");
   const subtitleText = isQolRedirect
     ? t('auth.subtitleQol')
+    : isMissionRedirect && !arrivesWithSavedResult && mode !== "login"
+      ? t('missionFlow.signInLine')
     : isCockpitRedirect
       ? t('auth.subtitleCockpit')
       : arrivesWithSavedResult

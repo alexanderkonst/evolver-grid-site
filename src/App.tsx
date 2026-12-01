@@ -1086,7 +1086,8 @@ const App = () => (
                       deep links don't 404; the MissionDiscoveryWizard +
                       CommitFlow components stay in the tree as genealogy
                       but are no longer reachable from active code. */}
-                  <Route path="/mission-discovery" element={<RequireAuth><GameShellV2 hideLogo><MissionDiscoveryLanding /></GameShellV2></RequireAuth>} />
+                  {/* #640 MD4: the page renders its own shell, so it can step into focus mode (nav, panel and chat launcher aside) from the Intro to the Outro. */}
+                  <Route path="/mission-discovery" element={<RequireAuth><MissionDiscoveryLanding /></RequireAuth>} />
                   <Route path="/mission-discovery/wizard" element={<Navigate to="/mission-discovery" replace />} />
                   {/* Asset Mapping */}
                   {/* Day 63 (Sasha 2026-05-07): wrapped in GameShellV2 so the

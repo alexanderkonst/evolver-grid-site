@@ -63,6 +63,7 @@ const HOLDOUT_EXACT = new Set<string>([
     "/game/settings",        // Settings (showNavigation)
     "/start",                // OnboardingPage → TourStepsScreen (showNavigation)
     "/equilibrium",          // ClockStagePage (issue #575): own shell, hideLogo + rail folded + pane 2 closed on entry
+    "/mission-discovery",    // MissionDiscoveryLanding (#640 MD4): own shell, in focus mode from the Intro to the Outro
 ]);
 
 const HOLDOUT_PREFIX: string[] = [
@@ -94,7 +95,6 @@ const SHELL_EXACT = new Set<string>([
     ...PRODUCT_LANDING_ROUTES,
     "/path",
     "/dashboard",
-    "/mission-discovery",
     "/my-artifacts",
     "/feedback",
     "/game/journey",

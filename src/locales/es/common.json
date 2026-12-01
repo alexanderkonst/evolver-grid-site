@@ -1584,10 +1584,51 @@
     "editDialogKeep": "Dejarla como está",
     "editDialogConfirm": "Sí, déjame editar",
     "startOverDialogTitle": "¿Descubrir una nueva misión?",
-    "startOverDialogDescDated": "Guardaste tu misión actual el {{date}}. Empezar de nuevo te lleva de vuelta al prompt de la IA — tu misión actual sigue en tu perfil hasta que guardes una nueva.",
-    "startOverDialogDesc": "Empezar de nuevo te lleva de vuelta al prompt de la IA. Tu misión actual sigue en tu perfil hasta que guardes una nueva.",
+    "startOverDialogDescDated": "Guardaste tu misión actual el {{date}}. Empezar de nuevo te lleva de vuelta a las tres preguntas — tu misión actual sigue en tu perfil hasta que guardes una nueva.",
+    "startOverDialogDesc": "Empezar de nuevo te lleva de vuelta a las tres preguntas. Tu misión actual sigue en tu perfil hasta que guardes una nueva.",
     "startOverDialogKeep": "Conservar mi misión actual",
     "startOverDialogConfirm": "Sí, empezar de cero"
+  },
+  "missionFlow": {
+    "time": "unos 10 minutos, con tu IA",
+    "consent": "Responderás tres preguntas cortas con tus palabras y luego tu IA te leerá. Unos 10 minutos. Puedes parar cuando quieras; no se pierde nada.",
+    "progress": "{{n}} de 3",
+    "q1": "¿Qué defiendes?",
+    "q2": "¿Por qué es importante para ti?",
+    "q3": "¿Qué cree el mundo que tú sabes que no es cierto?",
+    "skip": "Omitir",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "copyTitle": "Copia esto en tu IA (ChatGPT, Claude, Gemini: la que mejor te conoce)",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "seePrompt": "Ver el prompt",
+    "pasteTitle": "Pega la respuesta de tu IA",
+    "pastePlaceholder": "Pega aquí la respuesta de tu IA",
+    "pasteHint": "Primero pega arriba la respuesta de tu IA.",
+    "prep1": "Respira una vez.",
+    "prep2": "Verás una sola frase.",
+    "prep3": "10 te atraviesa el corazón: un golpe en el estómago o una relajación en el vientre. 1 es no acertar en absoluto.",
+    "landQuestion": "¿Cómo te llega esto?",
+    "landScaleLabel": "Valora de 1 a 10",
+    "bodyQuestion": "¿Dónde lo sientes?",
+    "bodyChest": "pecho",
+    "bodyBelly": "vientre",
+    "bodyThroat": "garganta",
+    "bodyNowhere": "en ninguna parte",
+    "missLine": "Gracias por tu sinceridad. No tienes que quedarte con estas palabras. Puedes decir las tuyas.",
+    "noSentenceLine": "No encontramos una sola frase en esa respuesta. Dilo con tus propias palabras.",
+    "aiWords": "Las palabras de tu IA",
+    "yourAnswers": "Tus respuestas",
+    "keepWords": "Quedarme con estas palabras",
+    "ownWordsLabel": "Dilo con tus propias palabras",
+    "ownWordsSave": "Guardar mis palabras",
+    "normalizing": "Este no es el final. Es solo el comienzo. Irás encontrando palabras cada vez más precisas.",
+    "saving": "Guardando…",
+    "firstVersion": "v1 · tu primera versión",
+    "dip": "En unos días estas palabras pueden sentirse ordinarias. Es normal: es la siguiente puerta.",
+    "nextDegree": "Siguiente: mapea lo que ya tienes para hacerlo",
+    "signInLine": "Inicia sesión para guardar tu misión. Toma unos 10 minutos."
   },
   "theOriginals": {
     "hero": {
@@ -5874,14 +5915,14 @@
   },
   "matchCta": {
     "topTalent": {
-      "primaryLabel": "Descubre tu dirección profesional clave en 1 minuto",
+      "primaryLabel": "Descubre tu misión",
       "freeLabel": "gratis"
     },
     "mission": {
       "primaryLabel": "Mapea tus activos",
       "banner": {
         "eyebrow": "Mapeo de activos desbloqueado",
-        "line1": "Tu misión revela matches que van en la misma dirección.",
+        "line1": "Siguiente: mapea lo que ya tienes para hacerlo.",
         "line2": "Mapear los activos revela las \"piezas de LEGO\" que cada persona aporta y que encajan."
       }
     },
@@ -7902,7 +7943,7 @@
   "profileMission": {
     "savedOn": "Guardado el {{date}}.",
     "editMission": "Editar misión",
-    "discoverMission": "Descubrir mi misión",
+    "discoverMission": "Descubre tu misión",
     "heading": "Tu misión",
     "oneSentence": "Una frase"
   },

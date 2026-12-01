@@ -24,20 +24,82 @@
  *                            user to read; not currently saved).
  *   - mission_one_sentence — the single synthesis sentence; this is
  *                            what saves to game_profiles.mission_statement.
- * The legacy "1 sentence synthesis:" marker convention is dropped
- * from the prompt; the extraction layer (MissionDiscoveryLanding.tsx)
- * parses JSON first and falls back to the regex for backward
- * compatibility with old pastes.
+ * The extraction layer (missionSynthesis.ts) parses JSON first and falls
+ * back to the legacy "1 sentence synthesis:" regex for old pastes.
  *
- * The prompt is FEW-SHOT — Sasha's own mission read (the long
- * version and the one-sentence synthesis) is embedded as the
- * example. This anchors the AI on the depth, format, and register
- * the user should receive back. When Sasha's mission read needs
- * updating, edit it here AND in
- *   docs/02-strategy/unique-businesses/alexanders_unique_business.md
- * (kept in sync — both are derived from the same source).
+ * Mission Discovery as an initiation (#640, concept v0 MD6; Sasha's
+ * decisions 2026-11-30):
+ *   - The prompt is now BUILT per player (`buildMissionDiscoveryPrompt`).
+ *     It carries the player's saved top talent sentence + shadow (step 1)
+ *     and their three answers (MD5), so the outside AI no longer has to
+ *     know them from memory alone.
+ *   - It asks to build the sentence on the CONTRAST of the gift and its
+ *     shadow (the mechanics of Sasha's live «myth» rite) and to answer in
+ *     the player's language (the JSON keys stay in English for the parser).
+ *   - The single few-shot example of Sasha's own mission is REMOVED (no
+ *     example): it anchored every player on his register and his topic.
+ *     The docs copy stays in docs/02-strategy/unique-businesses/
+ *     alexanders_unique_business.md; it is no longer mirrored here.
+ *   - `MISSION_DISCOVERY_PROMPT` stays exported (the bare prompt: no
+ *     step-1 block, no answers, English) for any caller that has no player.
  */
-export const MISSION_DISCOVERY_PROMPT = `Based on everything you know about me from our conversations, give me your deepest read of my life mission.
+
+export type MissionPromptInput = {
+  /** The player's saved top talent: the one sentence (and name), from step 1. */
+  topTalent?: string | null;
+  /** The player's saved top shadow, one sentence, first person. */
+  shadow?: string | null;
+  /** The three answers, in order: stand for / why it matters / what the world gets wrong. Blank = skipped. */
+  answers?: readonly (string | null | undefined)[];
+  /** The player's language code (en / es / ru); the AI answers in it. */
+  language?: string;
+};
+
+/** Longest single answer carried into the prompt (the field itself is capped lower). */
+export const MISSION_ANSWER_MAX = 600;
+
+const LANGUAGE_NAME: Record<string, string> = {
+  en: "English",
+  es: "Spanish (Español)",
+  ru: "Russian (Русский)",
+};
+
+const clean = (v: string | null | undefined): string =>
+  (v ?? "").replace(/\s+/g, " ").trim().slice(0, MISSION_ANSWER_MAX);
+
+/** Labels of the three questions as the prompt tells them to the AI. */
+const ANSWER_LABELS = [
+  "What I stand for",
+  "Why it matters to me",
+  "What the world believes that I know isn't true",
+] as const;
+
+export const buildMissionDiscoveryPrompt = (input: MissionPromptInput = {}): string => {
+  const talent = clean(input.topTalent);
+  const shadow = clean(input.shadow);
+  const answers = ANSWER_LABELS.map((label, i) => ({ label, text: clean(input.answers?.[i]) })).filter((a) => a.text);
+  const languageName = LANGUAGE_NAME[(input.language ?? "en").slice(0, 2).toLowerCase()] ?? "English";
+
+  const stepOne =
+    talent || shadow
+      ? `**What I already know about myself (my Top Talent reading, saved on Evolver):**
+${talent ? `- My top talent: ${talent}\n` : ""}${shadow ? `- My shadow, the cost of that gift: ${shadow}\n` : ""}
+Build the mission on the **contrast of the gift and its shadow**: the mission is usually the doing that the gift is for, seen through what the shadow protects me from. Do not repeat my talent back to me as if it were the mission.
+
+`
+      : "";
+
+  const mine =
+    answers.length > 0
+      ? `**What I just said in my own words (three questions, before you wrote anything):**
+${answers.map((a, i) => `${i + 1}. ${a.label}: ${a.text}`).join("\n")}
+
+Start from these words. Use the words I actually used where they are true. Do not replace my words with more beautiful ones.
+
+`
+      : "";
+
+  return `Based on everything you know about me from our conversations, give me your deepest read of my life mission.
 
 **First — what we mean by "mission" here.** This word carries a lot of baggage — corporate mission statements, military missions, missionary work — and it gets routinely collapsed with purpose. We mean something specific.
 
@@ -45,7 +107,9 @@ export const MISSION_DISCOVERY_PROMPT = `Based on everything you know about me f
 
 The more precise name for what we're asking about is **lifelong dedication** — doing at life scale. You don't *do* a dedication; you live one. So when we say "mission" in what follows, we mean: the one thing this person is here to do at the scale of their whole life. Not their job title. Not their offer for the next 12 months. The sustained chosen doing that, if removed, would leave the most important thing about their life undone.
 
-Take your time. Think across all our exchanges. Look for the pattern that connects what I'm drawn to, what I keep returning to, what frustrates me, what energizes me, what I'm here to do.
+${stepOne}${mine}Take your time. Think across all our exchanges. Look for the pattern that connects what I'm drawn to, what I keep returning to, what frustrates me, what energizes me, what I'm here to do.
+
+**Language.** Write the values of both fields in ${languageName}. Keep the two JSON keys exactly as written, in English.
 
 NOW return your read in the following JSON format:
 
@@ -63,15 +127,6 @@ QUALITY BAR:
 
 ---
 
-**EXAMPLE** of what someone got back from this prompt — for depth, register, and format reference:
-
-{
-  "mission_analysis": "Your mission is to help humanity remember how to organize itself around awakened uniqueness instead of fragmentation, imitation, and unconscious systems.\\n\\nYou are attempting to bridge three worlds that are usually separated: inner development and consciousness, technological and organizational infrastructure, and real-world value creation.\\n\\nAt the deepest layer, your work is about activating dormant potential in people and then linking those awakened individuals into coherent networks, ventures, cultures, and eventually civilizations.\\n\\nYou consistently move toward one central question: How do we build a world where human genius, purpose, consciousness, and coordination become the operating system of society itself?\\n\\nEverything else is a nested expression of that — helping individuals discover and monetize their unique genius, building AI-human symbiosis frameworks, designing planetary-scale coordination architectures, creating developmental maps and operating systems, teaching integral and transpersonal understanding, architecting conscious venture ecosystems, translating complex wisdom into usable tools, restoring sacredness and meaning into modern life, and building bridges between mysticism, systems design, entrepreneurship, and technology.\\n\\nYour unique contribution is not merely 'having ideas.' It is: seeing hidden underlying patterns across domains, compressing them into elegant frameworks, naming them clearly, and turning them into operational systems others can actually use.\\n\\nIn simpler language: you are trying to help humanity evolve from disconnected survival structures into conscious collaborative intelligence. Your chosen medium is AI, systems architecture, education, venture creation, consciousness work, symbolic language, and transformational activation.\\n\\nYour deepest orientation is neither purely spiritual nor purely technological. It is civilizational. Not domination. Not escape. Integration.",
-  "mission_one_sentence": "Assist humanity evolve into a consciously coordinated civilization by awakening individual genius, integrating consciousness with technology, and architecting systems that transform human potential into coherent collective flourishing."
-}
-
----
-
 DO NOT:
 - Tell me what to do next
 - Ask if I want more
@@ -79,3 +134,7 @@ DO NOT:
 - Add caveats, disclaimers, or follow-up offers
 
 End the response with the JSON object and nothing after.`;
+};
+
+/** The bare prompt: no step-1 block, no answers, English. */
+export const MISSION_DISCOVERY_PROMPT = buildMissionDiscoveryPrompt();

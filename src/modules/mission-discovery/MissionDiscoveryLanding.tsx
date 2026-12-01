@@ -39,10 +39,10 @@
  * (false → true) and animates the draw-in.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { formatDate } from "@/i18n/format";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, Clipboard, Check, ChevronRight, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -61,12 +61,17 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { MISSION_DISCOVERY_PROMPT } from "@/prompts";
+import { buildMissionDiscoveryPrompt } from "@/prompts";
 // Funnel v2 (Day 77, Sasha 2026-05-20): match-path conditional "Map your
 // assets →" CTA on the saved state. Returns null for build-path users.
 import MatchFlowCta from "@/components/landing/MatchFlowCta";
 import { useEntryPath } from "@/contexts/EntryPathContext";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
+import { fetchTopTalentSnapshot } from "@/lib/topTalentSnapshot";
+import { useFocusMode } from "@/lib/focusMode";
+import { useJourneyVictory } from "@/hooks/useJourneyVictory";
+import GameShellV2 from "@/components/game/GameShellV2";
+import FocusBack from "@/modules/zone-of-genius/FocusBack";
 import { withRetry } from "@/lib/withRetry";
 import { useToast } from "@/hooks/use-toast";
 import { SaveErrorToastBody } from "@/components/ui/save-error-toast";
@@ -74,6 +79,19 @@ import ModuleIntro from "@/components/game/ModuleIntro";
 import ModuleOutro from "@/components/game/ModuleOutro";
 import { getJourneyModule } from "@/data/journeyModules";
 import { resolveMissionSentence } from "./missionSynthesis";
+import {
+    EMPTY_DRAFT,
+    QUESTION_STAGES,
+    clearDraft,
+    loadDraft,
+    saveDraft,
+    stepOneFromReveal,
+    type MissionStage,
+    type StepOne,
+} from "./missionFlow";
+import MissionQuestion from "./MissionQuestion";
+import { MissionPrepare, MissionSentence, MissionWords } from "./MissionReveal";
+import { pill as pillStyle } from "./missionStyle";
 
 // WP-5: this module in the module form (Intro → one button → the flow → Outro).
 const MISSION_MODULE = getJourneyModule("discover-mission")!;
@@ -103,29 +121,39 @@ const HALO_SOFT =
 // so they're unit-testable without rendering this component. See that
 // module for the rationale on each layer.
 
-type State = "prompt" | "confirm" | "saved";
+// MissionStage (missionFlow.ts) + the edit path's own "confirm" state (?edit=1 from /game/me/mission).
+type Stage = MissionStage | "confirm";
 
 const MissionDiscoveryLanding = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const returnPath = searchParams.get("return") || "/";
     const { toast } = useToast();
     const { path: entryPath } = useEntryPath();
 
-    const [state, setState] = useState<State>("prompt");
-    // WP-5: the Intro shows until the player presses its one button, but only for a player
-    // with no saved mission yet (set once the mount check has run, `checked`). A returning
-    // player, an edit (?edit=1) and a start-over never see it.
+    // #640: the rite as stages (missionFlow.ts): intro → three questions → prompt (copy + paste) →
+    // prepare → sentence → words → saved. A returning player (saved mission) starts at "saved".
+    const [stage, setStage] = useState<Stage>("intro");
+    // Set once the mount check has run, `checked`. The Intro shows only for a player with no saved
+    // mission yet; a returning player, an edit (?edit=1) and a start-over never see it.
     const [checked, setChecked] = useState(false);
-    const [introPending, setIntroPending] = useState(false);
+    const [userId, setUserId] = useState<string | null>(null);
     // True right after a save in this visit: the Outro (a stable screen) takes the place of
     // the saved card. A later visit shows the saved card as before.
     const [justSaved, setJustSaved] = useState(false);
+    // MD5: the three answers, never pre-filled. MD7/MD8: the pasted AI answer. Both survive a reload.
+    const [answers, setAnswers] = useState<[string, string, string]>(EMPTY_DRAFT.answers);
     const [aiResponse, setAiResponse] = useState("");
+    // MD6: the player's saved top talent + shadow (step 1), read once for the prompt.
+    const [stepOne, setStepOne] = useState<StepOne>({ topTalent: null, shadow: null });
+    // MD10–MD13: the AI's sentence (null when none could be read), the rating, the final sentence.
+    const [aiSentence, setAiSentence] = useState<string | null>(null);
+    const [rating, setRating] = useState<number | null>(null);
     const [sentence, setSentence] = useState("");
     const [copied, setCopied] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
+    const victory = useJourneyVictory("discover-mission");
     // Day 66 wave M+1 (Sasha 2026-05-16): edit-friction state.
     // savedAt holds the original mission_discovered_at timestamp so
     // the confirmation dialog can name the moment ("you saved this on
@@ -174,16 +202,20 @@ const MissionDiscoveryLanding = () => {
     // On mount, check whether a mission_statement already exists on the
     // user's profile — if so, skip straight to the saved state (so a
     // returning user sees their saved mission, not the empty paste form).
+    // Otherwise read the unfinished draft (MD5: the answers survive a reload) and the saved
+    // top talent + shadow the prompt carries (MD6).
     useEffect(() => {
         let cancelled = false;
         (async () => {
             try {
                 const { data: userRes } = await supabase.auth.getUser();
                 if (!userRes.user?.id || cancelled) return;
+                const uid = userRes.user.id;
+                setUserId(uid);
                 const { data } = await (supabase as any)
                     .from("game_profiles")
-                    .select("mission_statement, mission_discovered_at")
-                    .eq("user_id", userRes.user.id)
+                    .select("id, mission_statement, mission_discovered_at, last_zog_snapshot_id")
+                    .eq("user_id", uid)
                     .maybeSingle();
                 if (cancelled) return;
                 if (data?.mission_statement) {
@@ -196,12 +228,27 @@ const MissionDiscoveryLanding = () => {
                     // caller passes ?edit=1, drop the user directly into the
                     // editable "confirm" state with their saved mission
                     // pre-filled, instead of the "saved" card.
-                    setState(searchParams.get("edit") === "1" ? "confirm" : "saved");
+                    setStage(searchParams.get("edit") === "1" ? "confirm" : "saved");
                 } else if (searchParams.get("edit") !== "1") {
-                    setIntroPending(true);
+                    const draft = loadDraft(uid);
+                    setAnswers(draft.answers);
+                    setAiResponse(draft.pasted);
+                    setStage(draft.stage);
+                }
+                if (data?.id) {
+                    // Step 1, for the prompt. A failed read only means the prompt goes without it.
+                    fetchTopTalentSnapshot<{ id: string; appleseed_data: unknown }>(
+                        data.id,
+                        "id, appleseed_data",
+                        data.last_zog_snapshot_id ?? null,
+                    )
+                        .then((snap) => {
+                            if (!cancelled && snap) setStepOne(stepOneFromReveal(snap.appleseed_data as Parameters<typeof stepOneFromReveal>[0]));
+                        })
+                        .catch(() => {});
                 }
             } catch {
-                // Silent — landing on the prompt state is the safe default.
+                // Silent — landing on the Intro is the safe default.
             } finally {
                 if (!cancelled) setChecked(true);
             }
@@ -211,8 +258,38 @@ const MissionDiscoveryLanding = () => {
         };
     }, []);
 
+    // MD5/MD8: keep the answers and the paste in this browser, so a reload loses nothing.
+    // The reveal is never resumed mid-way: a reload there comes back at the prompt screen, paste kept.
+    useEffect(() => {
+        if (!checked || !userId) return;
+        if (stage === "saved" || stage === "confirm") return;
+        const resumable = stage === "intro" || stage === "q1" || stage === "q2" || stage === "q3" ? stage : "prompt";
+        saveDraft(userId, { answers, pasted: aiResponse, stage: resumable });
+    }, [checked, userId, stage, answers, aiResponse]);
+
+    // MD4: from the Intro to the Outro the shell steps aside (nav, sections panel, chat launcher).
+    // A returning player's saved card and the edit path keep the shell.
+    const editMode = searchParams.get("edit") === "1";
+    const focus = !(editMode && !checked) && stage !== "confirm" && (stage !== "saved" || justSaved);
+    useFocusMode(focus);
+    // The shell returns early when it has no nav, so entering or leaving focus must remount it.
+    const shell = (children: ReactNode) => (
+        <GameShellV2 key={focus ? "focus" : "shell"} focusMode={focus} hideLogo>
+            {children}
+        </GameShellV2>
+    );
+
+    // MD6: the prompt, built for this player (language = the interface language).
+    const buildPrompt = () =>
+        buildMissionDiscoveryPrompt({
+            topTalent: stepOne.topTalent,
+            shadow: stepOne.shadow,
+            answers,
+            language: i18n.language,
+        });
+
     const handleCopyPrompt = async () => {
-        await navigator.clipboard.writeText(MISSION_DISCOVERY_PROMPT);
+        await navigator.clipboard.writeText(buildPrompt());
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
 
@@ -236,26 +313,40 @@ const MissionDiscoveryLanding = () => {
         // the mission directly, so pasting just the sentence no longer
         // dead-ends on the "no summary" toast.
         const resolved = resolveMissionSentence(aiResponse);
+        setRating(null);
         if (resolved) {
-            setSentence(resolved);
+            // MD9 → MD10: the beat, then the sentence alone.
+            setAiSentence(resolved);
+            setStage("prepare");
         } else {
-            // Still nothing usable (e.g. a long multi-paragraph essay with
-            // no marker). Empty sentence; ask the user to type the one
-            // sentence they want to save. We deliberately do NOT pre-fill
-            // with the full paste — that would dump the essay into a
-            // textarea sized for one sentence and force the user to delete
-            // most of it.
-            setSentence("");
+            // Still nothing usable (e.g. a long multi-paragraph essay with no marker). We do NOT
+            // pre-fill the field with the paste. The toast says so and the player goes straight to
+            // their own words (MD13), their three answers beside the field.
+            setAiSentence(null);
             toast({
                 title: t("missionLanding.toastNoSummaryTitle"),
                 description: t("missionLanding.toastNoSummaryDesc"),
             });
+            setStage("words");
         }
-        setState("confirm");
     };
 
-    const handleSave = async () => {
-        const finalSentence = sentence.trim();
+    // MD11: the one rating, written to journey_victories (the Outro no longer asks a second time).
+    // Failures are quiet: the table may not exist yet, and the rating never blocks the rite.
+    const handleLand = (value: number) => {
+        setRating(value);
+        victory.rate(value).catch(() => {});
+        setStage("words");
+    };
+
+    // MD13: the AI's words kept, or the player's own, saved as «your first version».
+    const handleWords = (text: string) => {
+        setSentence(text);
+        handleSave(text);
+    };
+
+    const handleSave = async (finalText: string = sentence) => {
+        const finalSentence = finalText.trim();
         if (!finalSentence) {
             toast({
                 title: t("missionLanding.toastEmptyTitle"),
@@ -336,24 +427,16 @@ const MissionDiscoveryLanding = () => {
                 return;
             }
 
-            setState("saved");
+            setStage("saved");
             setJustSaved(true);
+            if (userId) clearDraft(userId);
 
             // ── Post-save side effects ──
-            // 1. Tell useJourneyProgress instances to refetch so JOURNEY
-            //    item #8 picks up the new `mission_discovered_at`.
-            // 2. Tell GameShellV2 to switch active space to JOURNEY so
-            //    pane 2 shows the JOURNEY rail (where item #8 lives).
-            // 3. Tell GameShellV2 to ensure pane 2 is open so the user
-            //    sees the strikethrough animation + the next step.
-            // The celebration is the Outro (ModuleOutro, WP-5): a stable screen
-            // rendered below, not the `fytt:celebrate` modal, which would stack a
-            // second set of buttons on top of it.
+            // Tell useJourneyProgress instances to refetch so JOURNEY item #8 picks up the new
+            // `mission_discovered_at`. MD4 (#640): the save no longer opens pane 2 or switches
+            // the space over the result. The celebration is the Outro (ModuleOutro, WP-5): a
+            // stable screen rendered below, not the `fytt:celebrate` modal.
             window.dispatchEvent(new CustomEvent("fytt:refresh-journey-progress"));
-            window.dispatchEvent(
-                new CustomEvent("fytt:set-active-space", { detail: { spaceId: "journey" } }),
-            );
-            window.dispatchEvent(new CustomEvent("fytt:open-sections-panel"));
         } catch (err) {
             // Day 77 (Sasha 2026-05-20): surface the actual error.
             // Supabase errors are PostgrestError-shaped plain objects
@@ -410,26 +493,99 @@ const MissionDiscoveryLanding = () => {
         }
     };
 
-    // WP-5 module form. Before: the Intro (result + one button) until the player starts,
-    // unless a mission is already saved. After: the Outro right after a save.
-    if (!checked) return null;
-    if (introPending) {
-        return (
+    // Back, one step at a time (the one quiet way out, MD4).
+    const backTo: Partial<Record<Stage, Stage>> = {
+        q1: "intro",
+        q2: "q1",
+        q3: "q2",
+        prompt: "q3",
+        prepare: "prompt",
+        sentence: "prompt",
+        words: "prompt",
+    };
+    const goBack = () => {
+        const to = backTo[stage];
+        if (to === "intro") navigate("/village");
+        else if (to) setStage(to);
+    };
+    const questionIndex = stage === "q1" ? 1 : stage === "q2" ? 2 : stage === "q3" ? 3 : 0;
+    // The hint under the dead button (MD8): why it does nothing yet.
+    const pasteEmpty = aiResponse.trim().length === 0;
+
+    // WP-5 module form. Before: the Intro (result + one button + the consent line, MD3) until the
+    // player starts, unless a mission is already saved. After: the Outro right after a save.
+    if (!checked) return shell(<div className="min-h-dvh" />);
+    if (stage === "intro") {
+        return shell(
             <div className="px-4 py-8 sm:py-10">
-                <ModuleIntro module={MISSION_MODULE} onStart={() => setIntroPending(false)} />
-            </div>
+                <ModuleIntro
+                    module={MISSION_MODULE}
+                    consent={t("missionFlow.consent")}
+                    onStart={() => setStage("q1")}
+                />
+            </div>,
         );
     }
-    if (state === "saved" && justSaved) {
-        return (
+    if (questionIndex > 0) {
+        const i = questionIndex as 1 | 2 | 3;
+        return shell(
+            <div className="mx-auto max-w-2xl px-5 py-4 sm:py-6">
+                <FocusBack onBack={goBack} />
+                <MissionQuestion
+                    index={i}
+                    value={answers[i - 1]}
+                    onChange={(v) => setAnswers((prev) => prev.map((x, n) => (n === i - 1 ? v : x)) as [string, string, string])}
+                    onNext={() => setStage(i === 3 ? "prompt" : QUESTION_STAGES[i])}
+                />
+            </div>,
+        );
+    }
+    if (stage === "prepare" || stage === "sentence" || stage === "words") {
+        return shell(
+            <div className="mx-auto max-w-3xl px-5 py-4 sm:py-6">
+                <FocusBack onBack={goBack} />
+                {stage === "prepare" && <MissionPrepare onDone={() => setStage("sentence")} />}
+                {stage === "sentence" && aiSentence && <MissionSentence sentence={aiSentence} onLand={handleLand} />}
+                {stage === "words" && (
+                    <MissionWords
+                        sentence={aiSentence}
+                        rating={rating}
+                        answers={answers}
+                        saving={isSaving}
+                        onSave={handleWords}
+                    />
+                )}
+            </div>,
+        );
+    }
+    if (stage === "saved" && justSaved) {
+        return shell(
             <div className="px-4 py-8 sm:py-10">
-                <ModuleOutro module={MISSION_MODULE} result={sentence} />
-            </div>
+                <ModuleOutro
+                    module={MISSION_MODULE}
+                    result={sentence}
+                    hideRating
+                    badgeTag={t("missionFlow.firstVersion")}
+                    facts={
+                        <>
+                            <p className="mf__fact" data-testid="outro-dip">
+                                {t("missionFlow.dip")}
+                            </p>
+                            <p className="mf__fact">
+                                <Link to="/asset-mapping" data-testid="outro-next-degree">
+                                    {t("missionFlow.nextDegree")}
+                                </Link>
+                            </p>
+                        </>
+                    }
+                />
+            </div>,
         );
     }
 
-    return (
+    return shell(
         <div className="max-w-3xl mx-auto px-4 py-10 sm:py-12">
+            {stage === "prompt" && <FocusBack onBack={goBack} className="mb-4" />}
             {/* ── Hero ── */}
             {/* Day 67 (Sasha 2026-05-16): Sparkles glass-pill ornament
                 removed — Sasha flagged it as redundant ornamentation
@@ -448,79 +604,37 @@ const MissionDiscoveryLanding = () => {
                         textShadow: HALO_SOFT,
                     }}
                 >
-                    {state === "saved" ? t("missionLanding.heroTitleSaved") : t("missionLanding.heroTitle")}
+                    {stage === "saved" ? t("missionLanding.heroTitleSaved") : t("missionLanding.heroTitle")}
                 </h1>
-                {state === "prompt" && (
-                    <p
-                        className="italic leading-relaxed mx-auto max-w-[42ch]"
-                        style={{
-                            fontFamily: "'Source Serif 4', Georgia, serif",
-                            fontWeight: 300,
-                            fontSize: "clamp(1rem, 2vw, 1.18rem)",
-                            color: INK_BODY,
-                        }}
-                    >
-                        {t("missionLanding.heroSubhead")}
-                    </p>
-                )}
             </section>
 
-            {/* ── State 1: Prompt + paste ──
-                Day 67 (Sasha 2026-05-16): the two cards are now explicitly
-                numbered (1. Copy prompt · 2. Paste response). Before the
-                numbering, Sasha hit Copy and thought the flow ended — the
-                paste-back was below the fold and the next-step path was
-                invisible. Now Copy → smooth-scroll to the numbered card
-                #2 + the card pulses gold briefly (see pulsePasteCard). */}
-            {state === "prompt" && (
+            {/* ── Prompt screen: copy (MD7), then paste (MD8) ──
+                MD7: one clear move. The prompt itself is collapsed under «See the prompt»; the
+                link to the in-game «My AI» is gone from this step. Copy → smooth-scroll to the
+                paste card and a brief gold pulse, so the next step answers itself (Day 67). */}
+            {stage === "prompt" && (
                 <div className="space-y-6">
-                    {/* ─ Step 1: copy the prompt ─ */}
                     <div
                         className="liquid-glass rounded-2xl p-5 sm:p-6"
                         style={{ background: "rgba(var(--paper-rgb),0.84)" }}
                     >
                         <div className="flex items-start justify-between mb-3 gap-3">
-                            <div>
-                                <p
-                                    className="mb-1"
-                                    style={{
-                                        fontFamily: "'Cormorant Garamond', serif",
-                                        fontWeight: 700,
-                                        fontSize: "11px",
-                                        letterSpacing: "0.22em",
-                                        textTransform: "uppercase",
-                                        color: "var(--accent-text-strong)",
-                                        textShadow: "0 1px 0 rgba(var(--paper-rgb),0.9)",
-                                    }}
-                                >
-                                    {t("missionLanding.step1Eyebrow")}
-                                </p>
-                                <h3
-                                    className="mb-1"
-                                    style={{
-                                        fontFamily: "'Cormorant Garamond', serif",
-                                        fontWeight: 600,
-                                        fontSize: "1.18rem",
-                                        color: INK,
-                                    }}
-                                >
-                                    {t("missionLanding.step1Title")}
-                                </h3>
-                                <p className="text-sm font-medium" style={{ color: INK }}>
-                                    {t("missionLanding.step1Desc")}
-                                </p>
-                                <a href="/game/your-ai" target="_blank" rel="noopener" className="mt-2 inline-block text-sm font-semibold underline" style={{ color: INK }}>
-                                    {t("yourAiInstrument.title")}
-                                </a>
-                            </div>
-                            {/* Editorial Copy pill — gold-accent inline button
-                                in the same family as the rest of the gold UI.
-                                EditorialCta would be too big for an in-card
-                                corner button; custom-styled tight pill instead. */}
+                            <h2
+                                data-testid="mission-copy-title"
+                                style={{
+                                    fontFamily: "'Cormorant Garamond', serif",
+                                    fontWeight: 600,
+                                    fontSize: "1.18rem",
+                                    color: INK,
+                                }}
+                            >
+                                {t("missionFlow.copyTitle")}
+                            </h2>
                             <button
                                 type="button"
                                 onClick={handleCopyPrompt}
-                                className="shrink-0 inline-flex items-center gap-1.5 rounded-full transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
+                                data-testid="mission-copy"
+                                className="shrink-0 inline-flex items-center gap-1.5 rounded-full min-h-11 transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
                                 style={{
                                     fontFamily: "'Cormorant Garamond', serif",
                                     fontWeight: 600,
@@ -535,27 +649,30 @@ const MissionDiscoveryLanding = () => {
                                 }}
                             >
                                 {copied ? <Check className="w-3.5 h-3.5" /> : <Clipboard className="w-3.5 h-3.5" />}
-                                {copied ? t("missionLanding.copyButtonCopied") : t("missionLanding.copyButton")}
+                                {copied ? t("missionFlow.copied") : t("missionFlow.copy")}
                             </button>
                         </div>
-                        <pre
-                            className="text-xs whitespace-pre-wrap p-3 rounded-lg max-h-40 overflow-y-auto"
-                            style={{
-                                fontFamily: "'JetBrains Mono', ui-monospace, monospace",
-                                backgroundColor: "var(--skin-input-fill, rgba(var(--paper-rgb), 0.45))",
-                                color: INK_MUTED,
-                                border: "0.5px solid var(--skin-hairline, rgba(var(--ink-rgb),0.10))",
-                            }}
-                        >
-                            {MISSION_DISCOVERY_PROMPT}
-                        </pre>
+                        <details>
+                            <summary
+                                className="cursor-pointer text-sm underline underline-offset-4 min-h-11 flex items-center"
+                                style={{ color: INK_BODY }}
+                            >
+                                {t("missionFlow.seePrompt")}
+                            </summary>
+                            <pre
+                                className="mt-2 text-xs whitespace-pre-wrap p-3 rounded-lg max-h-40 overflow-y-auto"
+                                style={{
+                                    fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+                                    backgroundColor: "var(--skin-input-fill, rgba(var(--paper-rgb), 0.45))",
+                                    color: INK_MUTED,
+                                    border: "0.5px solid var(--skin-hairline, rgba(var(--ink-rgb),0.10))",
+                                }}
+                            >
+                                {buildPrompt()}
+                            </pre>
+                        </details>
                     </div>
 
-                    {/* ─ Step 2: paste the response ─
-                        Wrapped in liquid-glass so it visually rhymes with
-                        step 1's card. Holds the ref for the Copy-triggered
-                        smooth-scroll + a brief gold pulse outline (see
-                        boxShadow transition when pulsePasteCard is true). */}
                     <div
                         ref={pasteSectionRef}
                         className="liquid-glass rounded-2xl p-5 sm:p-6 transition-shadow duration-700"
@@ -566,21 +683,8 @@ const MissionDiscoveryLanding = () => {
                                 : undefined,
                         }}
                     >
-                        <p
-                            className="mb-1"
-                            style={{
-                                fontFamily: "'Cormorant Garamond', serif",
-                                fontWeight: 700,
-                                fontSize: "11px",
-                                letterSpacing: "0.22em",
-                                textTransform: "uppercase",
-                                color: "var(--accent-text-strong)",
-                                textShadow: "0 1px 0 rgba(var(--paper-rgb),0.9)",
-                            }}
-                        >
-                            {t("missionLanding.step2Eyebrow")}
-                        </p>
                         <label
+                            htmlFor="mission-paste"
                             className="block mb-3"
                             style={{
                                 fontFamily: "'Cormorant Garamond', serif",
@@ -589,12 +693,13 @@ const MissionDiscoveryLanding = () => {
                                 color: INK,
                             }}
                         >
-                            {t("missionLanding.step2Label")}
+                            {t("missionFlow.pasteTitle")}
                         </label>
                         <Textarea
+                            id="mission-paste"
                             value={aiResponse}
                             onChange={(e) => setAiResponse(e.target.value)}
-                            placeholder={t("missionLanding.step2Placeholder")}
+                            placeholder={t("missionFlow.pastePlaceholder")}
                             className="min-h-[220px]"
                             style={{
                                 fontFamily: "'Source Serif 4', Georgia, serif",
@@ -603,24 +708,34 @@ const MissionDiscoveryLanding = () => {
                         />
                     </div>
 
-                    <div className="flex justify-center">
-                        <EditorialCta
-                            variant="primary"
-                            label={t("missionLanding.findMyMission")}
+                    <div className="flex flex-col items-center gap-2">
+                        <button
+                            type="button"
+                            data-testid="mission-find"
+                            disabled={pasteEmpty}
+                            aria-describedby={pasteEmpty ? "mission-find-hint" : undefined}
                             onClick={() => {
-                                // Guard inline (EditorialCta has no disabled
-                                // prop). Empty paste = no-op; we don't even
-                                // visit handleExtract.
-                                if (aiResponse.trim()) handleExtract();
+                                if (!pasteEmpty) handleExtract();
                             }}
-                            rightIcon={<ArrowRight className="w-4 h-4" />}
-                        />
+                            className="min-h-12 inline-flex items-center gap-2 rounded-full px-8 text-base font-semibold disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                            style={pillStyle}
+                        >
+                            {t("missionLanding.findMyMission")} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                        <p
+                            id="mission-find-hint"
+                            role="status"
+                            className="text-sm italic min-h-[1.4em]"
+                            style={{ fontFamily: "'Source Serif 4', Georgia, serif", color: INK_MUTED }}
+                        >
+                            {pasteEmpty ? t("missionFlow.pasteHint") : ""}
+                        </p>
                     </div>
                 </div>
             )}
 
-            {/* ── State 2: Confirm ── */}
-            {state === "confirm" && (
+            {/* ── Confirm (the edit path, ?edit=1 or Edit on the saved card) ── */}
+            {stage === "confirm" && (
                 <div className="space-y-6">
                     <div className="liquid-glass-strong rounded-2xl p-6 sm:p-8 text-center"
                          style={{ border: "1px solid rgba(var(--accent-rgb), 0.32)" }}>
@@ -679,7 +794,7 @@ const MissionDiscoveryLanding = () => {
                             variant="secondary"
                             label={t("missionLanding.back")}
                             onClick={() => {
-                                if (!isSaving) setState("prompt");
+                                if (!isSaving) setStage("prompt");
                             }}
                             icon={<span aria-hidden="true">←</span>}
                             rightIcon={null}
@@ -698,7 +813,7 @@ const MissionDiscoveryLanding = () => {
             )}
 
             {/* ── State 3: Saved ── */}
-            {state === "saved" && (
+            {stage === "saved" && (
                 <div className="space-y-6">
                     <div className="liquid-glass-strong rounded-2xl p-6 sm:p-8 text-center"
                          style={{ border: "1px solid rgba(var(--accent-rgb), 0.32)" }}>
@@ -830,7 +945,7 @@ const MissionDiscoveryLanding = () => {
                         <AlertDialogAction
                             onClick={() => {
                                 setEditDialogOpen(false);
-                                setState("confirm");
+                                setStage("confirm");
                             }}
                         >
                             {t("missionLanding.editDialogConfirm")}
@@ -878,8 +993,12 @@ const MissionDiscoveryLanding = () => {
                             onClick={() => {
                                 setStartOverDialogOpen(false);
                                 setAiResponse("");
+                                setAnswers(EMPTY_DRAFT.answers);
+                                setAiSentence(null);
+                                setRating(null);
                                 setSentence("");
-                                setState("prompt");
+                                if (userId) clearDraft(userId);
+                                setStage("q1");
                             }}
                         >
                             {t("missionLanding.startOverDialogConfirm")}
@@ -887,7 +1006,7 @@ const MissionDiscoveryLanding = () => {
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
-        </div>
+        </div>,
     );
 };
 
