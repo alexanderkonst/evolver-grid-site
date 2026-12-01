@@ -171,6 +171,8 @@
 .gt-levels .gt-mono { display: block; margin-top: 12px; }
 .gt-levels li.is-current .gt-mono { color: var(--gt-accent); }
 .gt-levels li.is-locked .gt-mono { color: var(--gt-ink-2); }
+.gt-levels .gt-step-link { color: var(--gt-accent); text-decoration: underline; text-underline-offset: 4px; }
+.gt-levels .gt-step-link:hover, .gt-levels .gt-step-link:focus-visible { color: var(--gt-ink); }
 .gt-levels li.is-locked .gt-mono::before { content: "\25CB\00a0"; } /* an open circle: a shape, never colour alone */
 .gt-folio { margin-top: 88px; text-align: center; }
 

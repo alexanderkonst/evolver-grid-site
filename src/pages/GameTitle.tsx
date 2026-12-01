@@ -545,6 +545,13 @@ const TitleScreen = () => {
                       {step.optional && <span className="gt-mono">{step.optional}</span>}
                       {i === 0 && <span className="gt-mono">You are here</span>}
                       {locked && <span className="gt-mono">Locked · opens when your top talent is saved</span>}
+                      {/* #639 item 1: the mission step is named as the next one once the top talent is
+                          saved, so it gets its door: a link to the step itself. */}
+                      {step.id === "discover-mission" && !locked && (
+                        <Link className="gt-mono gt-step-link" to="/mission-discovery">
+                          Open this step <span aria-hidden="true">→</span>
+                        </Link>
+                      )}
                     </div>
                   </li>
                 );

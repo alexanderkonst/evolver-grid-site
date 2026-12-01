@@ -37,13 +37,21 @@
  * The strikethrough animation on JOURNEY item #8 is driven from
  * SectionsPanel itself — it watches for completion state transitions
  * (false → true) and animates the draw-in.
+ *
+ * Issue #639 (live walk 2026-11-29): a loading state while the mount check runs; the
+ * in-progress discovery (state, paste, sentence) survives a reload (missionDraft.ts) and
+ * wins over the saved row; «Find my mission» is a real disabled button with a visible
+ * reason, and a paste with no sentence in it keeps the field and says so; the prompt can
+ * be read in full and COPY confirms (or says it could not); no link to the in-game AI
+ * (it has no history of the player: the prompt goes to the player's own AI); every string
+ * is in en/es/ru.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { formatDate } from "@/i18n/format";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowRight, Clipboard, Check, ChevronRight, Pencil } from "lucide-react";
+import { ArrowRight, Clipboard, Check, ChevronDown, ChevronRight, ChevronUp, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 // Day 67 (Sasha 2026-05-16): page-wide editorial CTA migration. Buttons
@@ -74,6 +82,7 @@ import ModuleIntro from "@/components/game/ModuleIntro";
 import ModuleOutro from "@/components/game/ModuleOutro";
 import { getJourneyModule } from "@/data/journeyModules";
 import { resolveMissionSentence } from "./missionSynthesis";
+import { clearMissionDraft, readMissionDraft, writeMissionDraft } from "./missionDraft";
 
 // WP-5: this module in the module form (Intro → one button → the flow → Outro).
 const MISSION_MODULE = getJourneyModule("discover-mission")!;
@@ -125,6 +134,15 @@ const MissionDiscoveryLanding = () => {
     const [aiResponse, setAiResponse] = useState("");
     const [sentence, setSentence] = useState("");
     const [copied, setCopied] = useState(false);
+    // #639 item 3: COPY says so when it could not copy (no clipboard permission, insecure
+    // context) instead of failing silently; the prompt block can be opened to its full length.
+    const [copyFailed, setCopyFailed] = useState(false);
+    const [promptOpen, setPromptOpen] = useState(false);
+    // #639 item 4: a paste with no mission sentence in it: say so, keep the field.
+    const [pasteError, setPasteError] = useState(false);
+    // #639 item 5: the signed-in player, the saved sentence, and whether a draft was restored.
+    const [userId, setUserId] = useState<string | null>(null);
+    const [savedSentence, setSavedSentence] = useState("");
     const [isSaving, setIsSaving] = useState(false);
     // Day 66 wave M+1 (Sasha 2026-05-16): edit-friction state.
     // savedAt holds the original mission_discovered_at timestamp so
@@ -180,15 +198,30 @@ const MissionDiscoveryLanding = () => {
             try {
                 const { data: userRes } = await supabase.auth.getUser();
                 if (!userRes.user?.id || cancelled) return;
+                const uid = userRes.user.id;
+                setUserId(uid);
                 const { data } = await (supabase as any)
                     .from("game_profiles")
                     .select("mission_statement, mission_discovered_at")
-                    .eq("user_id", userRes.user.id)
+                    .eq("user_id", uid)
                     .maybeSingle();
                 if (cancelled) return;
                 if (data?.mission_statement) {
-                    setSentence(data.mission_statement);
+                    setSavedSentence(data.mission_statement);
                     setSavedAt(data?.mission_discovered_at ?? null);
+                }
+                // #639 item 5: a discovery in progress wins over the saved row (which stays
+                // on the profile until a new mission is saved). Without it, a reload after
+                // «Yes, start fresh» fell back to the saved card.
+                const draft = readMissionDraft(uid);
+                if (draft) {
+                    setAiResponse(draft.aiResponse);
+                    setSentence(draft.sentence);
+                    setState(draft.state);
+                    return;
+                }
+                if (data?.mission_statement) {
+                    setSentence(data.mission_statement);
                     // Issue #45 (Sasha 2026-10-14): "EDIT MISSION" from
                     // /game/me/mission used to land here and get bounced
                     // straight to the read-only saved card — the editor was
@@ -211,10 +244,49 @@ const MissionDiscoveryLanding = () => {
         };
     }, []);
 
+    // #639 item 5: keep the discovery in progress. A draft is not written when it is only
+    // the saved sentence opened for edit (nothing new to keep), nor before the mount check
+    // and the Intro are over.
+    useEffect(() => {
+        if (!checked || introPending || !userId) return;
+        if (state !== "prompt" && state !== "confirm") return;
+        const untouchedEdit = state === "confirm" && !aiResponse && !!savedSentence && sentence === savedSentence;
+        if (untouchedEdit) return;
+        writeMissionDraft(userId, { state, aiResponse, sentence });
+    }, [checked, introPending, userId, state, aiResponse, sentence, savedSentence]);
+
+    const copyText = async (text: string): Promise<boolean> => {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch {
+            // Older WebKit, or no clipboard permission: fall back to a selection copy.
+            try {
+                const area = document.createElement("textarea");
+                area.value = text;
+                area.setAttribute("readonly", "");
+                area.style.position = "fixed";
+                area.style.opacity = "0";
+                document.body.appendChild(area);
+                area.select();
+                const ok = document.execCommand("copy");
+                document.body.removeChild(area);
+                return ok;
+            } catch {
+                return false;
+            }
+        }
+    };
+
     const handleCopyPrompt = async () => {
-        await navigator.clipboard.writeText(MISSION_DISCOVERY_PROMPT);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        const ok = await copyText(MISSION_DISCOVERY_PROMPT);
+        setCopyFailed(!ok);
+        setCopied(ok);
+        setTimeout(() => {
+            setCopied(false);
+            setCopyFailed(false);
+        }, 2500);
+        if (!ok) return;
 
         // Day 67 (Sasha 2026-05-16): scroll the paste-back card into view
         // + briefly pulse it so the next-step path is undeniable. Uses
@@ -237,20 +309,21 @@ const MissionDiscoveryLanding = () => {
         // dead-ends on the "no summary" toast.
         const resolved = resolveMissionSentence(aiResponse);
         if (resolved) {
+            setPasteError(false);
             setSentence(resolved);
-        } else {
-            // Still nothing usable (e.g. a long multi-paragraph essay with
-            // no marker). Empty sentence; ask the user to type the one
-            // sentence they want to save. We deliberately do NOT pre-fill
-            // with the full paste — that would dump the essay into a
-            // textarea sized for one sentence and force the user to delete
-            // most of it.
-            setSentence("");
-            toast({
-                title: t("missionLanding.toastNoSummaryTitle"),
-                description: t("missionLanding.toastNoSummaryDesc"),
-            });
+            setState("confirm");
+            return;
         }
+        // #639 item 4: nothing usable (an essay with no marker, a cut-off JSON). Stay here,
+        // keep the pasted text, say what is missing. The player can paste again, or type the
+        // sentence themselves (we deliberately do NOT pre-fill the confirm field with the
+        // whole paste: that would dump the essay into a box sized for one sentence).
+        setPasteError(true);
+    };
+
+    const handleTypeMyself = () => {
+        setPasteError(false);
+        setSentence("");
         setState("confirm");
     };
 
@@ -329,6 +402,8 @@ const MissionDiscoveryLanding = () => {
             // page. Show an explicit "Mission saved" toast and return them
             // to the Mission section they came from. Still refresh the
             // JOURNEY progress so item #8 stays in sync.
+            if (userId) clearMissionDraft(userId);
+            setSavedSentence(finalSentence);
             if (searchParams.get("edit") === "1") {
                 window.dispatchEvent(new CustomEvent("fytt:refresh-journey-progress"));
                 toast({ title: t("missionLanding.toastSavedTitle") });
@@ -412,7 +487,23 @@ const MissionDiscoveryLanding = () => {
 
     // WP-5 module form. Before: the Intro (result + one button) until the player starts,
     // unless a mission is already saved. After: the Outro right after a save.
-    if (!checked) return null;
+    if (!checked) {
+        return (
+            <div
+                className="max-w-3xl mx-auto px-4 py-16 text-center"
+                role="status"
+                aria-live="polite"
+                aria-busy="true"
+            >
+                <p
+                    className="italic animate-pulse motion-reduce:animate-none"
+                    style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: "1.1rem", color: INK_MUTED }}
+                >
+                    {t("missionLanding.loading")}
+                </p>
+            </div>
+        );
+    }
     if (introPending) {
         return (
             <div className="px-4 py-8 sm:py-10">
@@ -509,9 +600,6 @@ const MissionDiscoveryLanding = () => {
                                 <p className="text-sm font-medium" style={{ color: INK }}>
                                     {t("missionLanding.step1Desc")}
                                 </p>
-                                <a href="/game/your-ai" target="_blank" rel="noopener" className="mt-2 inline-block text-sm font-semibold underline" style={{ color: INK }}>
-                                    {t("yourAiInstrument.title")}
-                                </a>
                             </div>
                             {/* Editorial Copy pill — gold-accent inline button
                                 in the same family as the rest of the gold UI.
@@ -538,8 +626,20 @@ const MissionDiscoveryLanding = () => {
                                 {copied ? t("missionLanding.copyButtonCopied") : t("missionLanding.copyButton")}
                             </button>
                         </div>
+                        <p className="sr-only" role="status" aria-live="polite">
+                            {copied ? t("missionLanding.copyButtonCopied") : ""}
+                        </p>
+                        {copyFailed && (
+                            <p className="mb-2 text-sm font-medium" role="alert" style={{ color: INK }}>
+                                {t("missionLanding.copyFailed")}
+                            </p>
+                        )}
+                        <div className="relative">
                         <pre
-                            className="text-xs whitespace-pre-wrap p-3 rounded-lg max-h-40 overflow-y-auto"
+                            id="mission-prompt-text"
+                            tabIndex={0}
+                            aria-label={t("missionLanding.promptAria")}
+                            className={`text-xs whitespace-pre-wrap p-3 rounded-lg overflow-y-auto ${promptOpen ? "max-h-[70vh]" : "max-h-40"}`}
                             style={{
                                 fontFamily: "'JetBrains Mono', ui-monospace, monospace",
                                 backgroundColor: "var(--skin-input-fill, rgba(var(--paper-rgb), 0.45))",
@@ -549,6 +649,25 @@ const MissionDiscoveryLanding = () => {
                         >
                             {MISSION_DISCOVERY_PROMPT}
                         </pre>
+                        {!promptOpen && (
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-12 rounded-b-lg"
+                                style={{ background: "linear-gradient(to bottom, transparent, rgba(var(--paper-rgb),0.95))" }}
+                            />
+                        )}
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setPromptOpen((v) => !v)}
+                            aria-expanded={promptOpen}
+                            aria-controls="mission-prompt-text"
+                            className="mt-2 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4"
+                            style={{ color: INK }}
+                        >
+                            {promptOpen ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
+                            {promptOpen ? t("missionLanding.promptCollapse") : t("missionLanding.promptExpand")}
+                        </button>
                     </div>
 
                     {/* ─ Step 2: paste the response ─
@@ -581,6 +700,7 @@ const MissionDiscoveryLanding = () => {
                             {t("missionLanding.step2Eyebrow")}
                         </p>
                         <label
+                            htmlFor="mission-paste"
                             className="block mb-3"
                             style={{
                                 fontFamily: "'Cormorant Garamond', serif",
@@ -592,29 +712,51 @@ const MissionDiscoveryLanding = () => {
                             {t("missionLanding.step2Label")}
                         </label>
                         <Textarea
+                            id="mission-paste"
                             value={aiResponse}
-                            onChange={(e) => setAiResponse(e.target.value)}
+                            onChange={(e) => {
+                                setAiResponse(e.target.value);
+                                if (pasteError) setPasteError(false);
+                            }}
                             placeholder={t("missionLanding.step2Placeholder")}
+                            aria-invalid={pasteError || undefined}
+                            aria-describedby={pasteError ? "mission-paste-error" : undefined}
                             className="min-h-[220px]"
                             style={{
                                 fontFamily: "'Source Serif 4', Georgia, serif",
                                 color: INK,
                             }}
                         />
+                        {pasteError && (
+                            <div id="mission-paste-error" role="alert" className="mt-3 text-sm" style={{ color: INK }}>
+                                <p className="font-semibold">{t("missionLanding.pasteErrorTitle")}</p>
+                                <p className="mt-1">{t("missionLanding.pasteErrorBody")}</p>
+                                <button
+                                    type="button"
+                                    onClick={handleTypeMyself}
+                                    className="mt-2 font-semibold underline underline-offset-4"
+                                >
+                                    {t("missionLanding.pasteErrorTypeIt")}
+                                </button>
+                            </div>
+                        )}
                     </div>
 
-                    <div className="flex justify-center">
+                    <div className="flex flex-col items-center gap-2">
+                        {/* #639 item 4: disabled until text is pasted, with the reason on screen. */}
                         <EditorialCta
                             variant="primary"
                             label={t("missionLanding.findMyMission")}
-                            onClick={() => {
-                                // Guard inline (EditorialCta has no disabled
-                                // prop). Empty paste = no-op; we don't even
-                                // visit handleExtract.
-                                if (aiResponse.trim()) handleExtract();
-                            }}
+                            onClick={handleExtract}
+                            disabled={!aiResponse.trim()}
+                            ariaDescribedBy={!aiResponse.trim() ? "mission-find-hint" : undefined}
                             rightIcon={<ArrowRight className="w-4 h-4" />}
                         />
+                        {!aiResponse.trim() && (
+                            <p id="mission-find-hint" className="text-sm italic" style={{ color: INK_MUTED }}>
+                                {t("missionLanding.findMyMissionHint")}
+                            </p>
+                        )}
                     </div>
                 </div>
             )}

@@ -118,6 +118,7 @@
   background: rgba(var(--scene-bg-rgb), 0.5);
   box-shadow: 0 0 0 5px rgba(var(--scene-bg-rgb), 0.5), 0 0 0 6px rgba(var(--scene-ink-rgb), 0.16), 0 0 44px -8px var(--open-accent);
 }
+.mf__badge--long { max-width: min(52ch, 100%); }
 .mf__badge-name {
   display: block; margin: 0 0 14px; font-family: var(--vl-mono); font-weight: 400; font-size: var(--vl-text-micro);
   letter-spacing: 0.3em; text-transform: uppercase; color: var(--open-accent);
@@ -127,6 +128,9 @@
 .mf__result {
   margin: 0; text-wrap: balance; font-weight: 400; font-size: clamp(24px, 3.6vw, 40px); line-height: 1.22; color: var(--vl-ink);
 }
+
+/* issue 639, item 10: a result that is a whole sentence (a mission) is read, not displayed */
+.mf__result--long { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
 
 /* the decision on the badge (WP-19): the player's own words, then the date. No label, no score. */
 .mf__badge-choice {
@@ -159,6 +163,8 @@
 }
 .mf__choice-btn:hover:not(:disabled), .mf__choice-btn:focus-visible { border-color: var(--vl-accent); color: var(--vl-ink); outline: none; }
 .mf__choice-btn:disabled { opacity: 0.5; cursor: default; }
+/* why the choice button is off: plain text, full contrast */
+.mf__hint { margin: 8px 0 0; font-style: italic; font-size: var(--vl-text-body); color: var(--vl-ink-2); }
 
 /* 1–10 */
 .mf__rate { margin: 30px 0 0; padding: 0; border: 0; min-width: 0; }
@@ -172,9 +178,20 @@
 .mf__rate-btn:hover:not(:disabled), .mf__rate-btn:focus-visible { border-color: var(--vl-accent); color: var(--vl-ink); outline: none; }
 .mf__rate-btn[aria-pressed="true"] { background: var(--vl-accent); border-color: var(--vl-accent); color: var(--vl-bg); }
 .mf__rate-btn:disabled { cursor: default; }
+/* after an answer the scale stays, the chosen number marked, the others quiet */
+.mf__rate-btn:disabled:not([aria-pressed="true"]) { opacity: 0.55; }
 .mf__rate-note { margin: 10px 0 0; font-style: italic; font-size: var(--vl-text-body); color: var(--vl-ink); min-height: 1.4em; }
 
 .mf__after { display: flex; flex-direction: column; align-items: center; }
+
+/* issue 639, item 10: the cue that the screen goes on below the window's edge */
+.mf__more {
+  position: fixed; z-index: 5; left: 50%; bottom: 16px; transform: translateX(-50%);
+  min-height: 44px; padding: 0 20px; cursor: pointer; border-radius: 999px;
+  border: 1px solid var(--vl-accent); background: rgba(var(--scene-bg-rgb), 0.92); color: var(--vl-ink);
+  font-family: var(--vl-mono); font-weight: 300; font-size: var(--vl-text-label); letter-spacing: 0.2em; text-transform: uppercase;
+}
+.mf__more:hover, .mf__more:focus-visible { background: var(--vl-accent); color: var(--vl-bg); outline: none; }
 
 /* Town Hall v0 (WP-12): the village's one public number, then one quiet line */
 .mf__number-label {
@@ -204,7 +221,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mf, .mf__img, .mf--outro .mf__eyebrow, .mf--outro .mf__badge, .mf--outro .mf__facts { animation: none; }
-  .mf__go, .mf__back, .mf__rate-btn, .mf__choice-btn, .mf.is-leaving, .mf.is-leaving .mf__img { transition: none; }
+  .mf__go, .mf__back, .mf__rate-btn, .mf__choice-btn, .mf__more, .mf.is-leaving, .mf.is-leaving .mf__img { transition: none; }
 }
 @media (max-width: 480px) {
   .mf__rate-btn { min-width: 40px; }

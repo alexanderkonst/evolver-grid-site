@@ -145,3 +145,28 @@ describe("resolveMissionSentence — sentence as the last paragraph", () => {
     expect(resolveMissionSentence(raw)).toBeNull();
   });
 });
+
+describe("issue #639: pastes the live walk cares about", () => {
+  it("reads a Russian JSON reply whose quotes were curled by a chat app", () => {
+    const raw = `{
+  “mission_analysis”: “Твоя миссия — помочь людям вспомнить, кто они.\n\nВторой абзац.”,
+  “mission_one_sentence”: “Помогать людям становиться собой и строить вместе мир, где у каждого есть своё дело.”
+}`;
+    expect(resolveMissionSentence(raw)).toBe("Помогать людям становиться собой и строить вместе мир, где у каждого есть своё дело.");
+  });
+
+  it("finds nothing in an unmarked essay, so the field is kept and the player is told", () => {
+    const essay = [
+      "Your mission is a thread that runs through everything you care about and everything you keep returning to.",
+      "It bridges inner development and the building of real things in the world, and it is yours alone to carry.",
+      "Notice how often the same question returns, in different clothes, over many years of conversations.",
+      "Follow it. It is the doing that flows from the being you already are, and it will not leave you alone.",
+    ].join("\n\n");
+    expect(resolveMissionSentence(essay)).toBeNull();
+  });
+
+  it("finds nothing in an empty paste", () => {
+    expect(resolveMissionSentence("")).toBeNull();
+    expect(resolveMissionSentence("   \n ")).toBeNull();
+  });
+});

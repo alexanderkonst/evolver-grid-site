@@ -2,7 +2,7 @@
  * CelebrationModal — Day 80 Wave 2 (Sasha 2026-05-22), copy revised
  * Day 80 Wave 2.1 in Sasha's voice.
  *
- * Per-save celebration modal fired by Top Talent / Mission / Assets
+ * Per-save celebration modal fired by Top Talent / Assets
  * after the user crystallizes a primitive. Implements the
  * Transformative-Result Pattern from
  * docs/03-playbooks/integrated_product_building_workflow.md:
@@ -19,7 +19,7 @@
  *   - Secondary text link: "Continue your journey →"
  *
  * Variants:
- *   - "regular"    — Top Talent / Mission / Assets first saves that
+ *   - "regular"    — Top Talent / Assets first saves that
  *                    don't yet complete the onboarding stack.
  *   - "graduation" — Assets save that LANDS T+M+A all true. The
  *                    "you've crystallized your collaboration profile"
@@ -46,7 +46,9 @@ import { useEntryPath } from "@/contexts/EntryPathContext";
 import LeaveParticle from "@/components/game/LeaveParticle";
 import { markParticleInvite, useVillageParticles } from "@/hooks/useVillageParticles";
 
-export type CelebrationPrimitive = "talent" | "mission" | "assets";
+// #639: the mission branch is gone. Mission Discovery ends on its own Outro (ModuleOutro), a
+// stable screen, and never fired this modal.
+export type CelebrationPrimitive = "talent" | "assets";
 export type CelebrationVariant = "regular" | "graduation";
 
 export interface CelebrationPayload {
@@ -82,13 +84,6 @@ const REGULAR_COPY: Record<CelebrationPrimitive, CopyBlock> = {
         primaryLabelKey: "celebrationModal.discoverMyMission",
         primaryPath: "/mission-discovery",
     },
-    mission: {
-        headlineKey: "celebrationModal.missionHeadline",
-        statementKey: "celebrationModal.missionStatement",
-        psKey: "celebrationModal.missionPs",
-        primaryLabelKey: "celebrationModal.mapMyAssets",
-        primaryPath: "/asset-mapping",
-    },
     assets: {
         headlineKey: "celebrationModal.assetsHeadline",
         statementKey: "celebrationModal.assetsStatement",
@@ -101,7 +96,6 @@ const REGULAR_COPY: Record<CelebrationPrimitive, CopyBlock> = {
 /** Where each primitive lives in the Digital Village (WP-17: the place to leave a particle). */
 const PRIMITIVE_PLACE: Record<CelebrationPrimitive, string> = {
     talent: "reception",
-    mission: "house",
     assets: "house",
 };
 

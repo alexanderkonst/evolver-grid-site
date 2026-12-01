@@ -244,6 +244,16 @@
       "rateQ": "¿Cuánto resonó esto, de {{min}} a {{max}}? Toca un número para registrarlo.",
       "rateOf": "{{n}} de {{max}}"
     },
+    "outro": {
+      "badgeAria": "Insignia: {{name}}",
+      "choiceButton": "Esta es mi elección",
+      "choiceWhy": "Escribe tu respuesta arriba para activar este botón.",
+      "rateQ": "¿Cuánto resonó esto, de {{min}} a {{max}}?",
+      "rateOf": "{{n}} de {{max}}",
+      "rateThanks": "Gracias. Le diste {{n}} de {{max}}.",
+      "backToVillage": "Volver a la aldea",
+      "moreBelow": "Más abajo"
+    },
     "opens": {
       "places": "Se abre: {{places}}.",
       "next": "Siguiente en tu camino: {{next}}.",
@@ -263,7 +273,16 @@
         "eyebrow": "Casa · Paso 2",
         "headline": "Descubre tu misión",
         "silhouette": "Obtienes una frase sobre lo que te toca hacer en el mundo.",
-        "verb": "Encontrar mi misión"
+        "verb": "Encontrar mi misión",
+        "outro": {
+          "done": "Hecho · Tu misión está guardada",
+          "badge": "Misión",
+          "livesIn": "Vive en Casa y es el estandarte sobre tu puesto.",
+          "opened": "El Café, el Colectivo, el mapa de calidad de vida y tus activos están abiertos.",
+          "fallbackResult": "Tu misión",
+          "choiceQuestion": "¿A quién le contarás tu misión antes del domingo?",
+          "choicePlaceholder": "A mi mejor amigo, durante la cena"
+        }
       },
       "assess-qol": {
         "eyebrow": "Casa · Paso 3",
@@ -1544,19 +1563,36 @@
     "attendeesExtraMore_few": "+{{count}} más",
     "attendeesExtraMore_many": "+{{count}} más"
   },
+  "missionLocked": {
+    "eyebrow": "Cerrado",
+    "title": "Primero encuentra tu talento principal",
+    "line": "Tu misión se abre cuando conoces tu talento principal.",
+    "primary": "Encontrar mi talento principal",
+    "secondary": "Volver a la aldea",
+    "loading": "Abriendo tu misión…"
+  },
   "missionLanding": {
     "heroTitle": "Descubre tu misión",
     "heroTitleSaved": "Mi misión",
     "heroSubhead": "Pega abajo el análisis de tu IA. Capturaremos la única frase que aterriza.",
     "step1Eyebrow": "Paso 1",
     "step1Title": "Copia el prompt",
-    "step1Desc": "Pégalo en Mi IA y vuelve aquí con su respuesta.",
+    "step1Desc": "Cópialo en tu propia IA (ChatGPT, Claude, Gemini o la que más uses) y vuelve aquí con su respuesta.",
     "copyButton": "Copiar",
     "copyButtonCopied": "Copiado",
+    "copyFailed": "No se pudo copiar. Selecciona el texto del prompt y cópialo a mano.",
+    "promptAria": "El prompt para tu IA",
+    "promptExpand": "Mostrar el prompt completo",
+    "promptCollapse": "Mostrar menos",
+    "loading": "Abriendo tu misión…",
     "step2Eyebrow": "Paso 2",
     "step2Label": "Pega la respuesta de tu IA",
-    "step2Placeholder": "Pega la respuesta completa — incluida la línea 'síntesis en 1 frase:' del final.",
+    "step2Placeholder": "Pega aquí la respuesta completa. Trae una línea \"mission_one_sentence\" con tu frase.",
     "findMyMission": "Encontrar mi misión",
+    "findMyMissionHint": "Pega arriba la respuesta de tu IA para activar este botón.",
+    "pasteErrorTitle": "No encontramos tu misión en una frase en este texto.",
+    "pasteErrorBody": "Tu texto sigue aquí. Revisa que hayas pegado la respuesta completa, con su línea \"mission_one_sentence\", o vuelve a pegarla.",
+    "pasteErrorTypeIt": "Escribir mi frase",
     "confirmEyebrow": "Una frase · editable",
     "confirmPlaceholder": "Escribe aquí tu misión en una frase…",
     "confirmHelper": "Haz clic en la frase de arriba para editarla. Esto es lo que se guarda en tu perfil.",
@@ -1567,8 +1603,6 @@
     "edit": "Editar misión",
     "seeOnProfile": "Ver en el perfil",
     "startOverLink": "Descubrir una nueva misión desde cero",
-    "toastNoSummaryTitle": "No se encontró un resumen en una sola frase",
-    "toastNoSummaryDesc": "Escribe abajo tu misión en una frase y luego guárdala.",
     "toastEmptyTitle": "Añade la frase de tu misión",
     "toastEmptyDesc": "El campo de misión no puede estar vacío.",
     "toastNoProfileTitle": "No se encontró tu perfil",
@@ -2075,10 +2109,6 @@
     "buildBusiness": {
       "label": "7. Construye un negocio sobre tu talento principal",
       "lockedHint": "Se desbloquea tras la activación."
-    },
-    "discoverMission": {
-      "label": "8. Descubre tu misión",
-      "lockedHint": "Se desbloquea cuando construyes un negocio sobre tu talento principal."
     }
   },
   "rail": {
@@ -5826,9 +5856,6 @@
     "talentHeadline": "¡Enhorabuena! Tu talento principal ya está articulado.",
     "talentStatement": "Acabas de desbloquear el fundamento de tu perfil de colaboración.",
     "talentPs": "PD: descubrir tu misión a continuación le da dirección a tus matches.",
-    "missionHeadline": "¡Enhorabuena! Tu misión ya tiene nombre.",
-    "missionStatement": "Acabas de desbloquear dirección en tu perfil de colaboración.",
-    "missionPs": "PD: mapear tus activos a continuación añade capacidad a la señal.",
     "assetsHeadline": "¡Enhorabuena! Tus activos ya están mapeados.",
     "assetsStatement": "Acabas de desbloquear capacidad en tu perfil de colaboración.",
     "assetsPs": "PD: descubrir tu misión completa tu perfil de colaboración.",
@@ -5836,7 +5863,6 @@
     "graduationStatement": "¡Acabas de desbloquear el Emparejamiento de Colaboradores!",
     "graduationPs": "PD: hacer la evaluación opcional de calidad de vida mejora la calidad de tus matches de colaboración.",
     "discoverMyMission": "Descubrir mi misión",
-    "mapMyAssets": "Mapear mis activos",
     "findCollaborators": "Encontrar colaboradores",
     "buildABusiness": "Construir un negocio",
     "continueYourJourney": "Continúa tu camino"

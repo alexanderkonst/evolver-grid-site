@@ -281,10 +281,6 @@
     "buildBusiness": {
       "label": "7. Build a business off your top talent",
       "lockedHint": "Unlocks after activation."
-    },
-    "discoverMission": {
-      "label": "8. Discover your mission",
-      "lockedHint": "Unlocks after you build a business off your top talent."
     }
   },
   "onboarding": {
@@ -445,19 +441,36 @@
     "submitLoading": "Updating...",
     "submit": "Update Password"
   },
+  "missionLocked": {
+    "eyebrow": "Locked",
+    "title": "Find your top talent first",
+    "line": "Your mission opens once you know your top talent.",
+    "primary": "Find your top talent",
+    "secondary": "Back to the village",
+    "loading": "Opening your mission…"
+  },
   "missionLanding": {
     "heroTitle": "Discover Your Mission",
     "heroTitleSaved": "My Mission",
     "heroSubhead": "Paste your AI's analysis below. We'll capture the one sentence that lands.",
     "step1Eyebrow": "Step 1",
     "step1Title": "Copy the prompt",
-    "step1Desc": "Paste it into My AI, then bring its response back here.",
+    "step1Desc": "Copy it into your own AI (ChatGPT, Claude, Gemini, or the one you talk to most), then bring its reply back here.",
     "copyButton": "Copy",
     "copyButtonCopied": "Copied",
+    "copyFailed": "Couldn't copy. Select the prompt text and copy it by hand.",
+    "promptAria": "The prompt for your AI",
+    "promptExpand": "Show the full prompt",
+    "promptCollapse": "Show less",
+    "loading": "Opening your mission…",
     "step2Eyebrow": "Step 2",
     "step2Label": "Paste your AI's response",
-    "step2Placeholder": "Paste the full response — including the '1 sentence synthesis:' line at the end.",
+    "step2Placeholder": "Paste the whole reply here. It has a \"mission_one_sentence\" line with your sentence.",
     "findMyMission": "Find my mission",
+    "findMyMissionHint": "Paste your AI's reply above to turn this on.",
+    "pasteErrorTitle": "We couldn't find your one-sentence mission in this text.",
+    "pasteErrorBody": "Your text is still here. Check that you pasted the whole reply, with its \"mission_one_sentence\" line, or paste it again.",
+    "pasteErrorTypeIt": "Type my sentence instead",
     "confirmEyebrow": "One sentence · editable",
     "confirmPlaceholder": "Type your one-sentence mission here…",
     "confirmHelper": "Click the sentence above to edit. This is what gets saved to your profile.",
@@ -468,8 +481,6 @@
     "edit": "Edit mission",
     "seeOnProfile": "See on profile",
     "startOverLink": "Discover a new mission from scratch",
-    "toastNoSummaryTitle": "Couldn't find a single-sentence summary",
-    "toastNoSummaryDesc": "Type your one-sentence mission below, then save.",
     "toastEmptyTitle": "Add your mission sentence",
     "toastEmptyDesc": "The mission field can't be empty.",
     "toastNoProfileTitle": "Couldn't find your profile",
@@ -3734,6 +3745,16 @@
       "rateQ": "How much did this resonate, {{min}}–{{max}}? Tap a number to record it.",
       "rateOf": "{{n}} of {{max}}"
     },
+    "outro": {
+      "badgeAria": "Badge: {{name}}",
+      "choiceButton": "This is my choice",
+      "choiceWhy": "Write your answer above to turn this on.",
+      "rateQ": "How much did this resonate, {{min}}–{{max}}?",
+      "rateOf": "{{n}} of {{max}}",
+      "rateThanks": "Thank you. You gave it {{n}} of {{max}}.",
+      "backToVillage": "Back to the village",
+      "moreBelow": "More below"
+    },
     "opens": {
       "places": "Opens: {{places}}.",
       "next": "Next on your path: {{next}}.",
@@ -3753,7 +3774,16 @@
         "eyebrow": "Home · Step 2",
         "headline": "Discover your mission",
         "silhouette": "You get one sentence about what is yours to do in the world.",
-        "verb": "Find my mission"
+        "verb": "Find my mission",
+        "outro": {
+          "done": "Done · Your mission is saved",
+          "badge": "Mission",
+          "livesIn": "It lives at Home, and it is the banner over your stall.",
+          "opened": "The Café, the Collective, the quality-of-life map and your assets are open.",
+          "fallbackResult": "Your mission",
+          "choiceQuestion": "Who will you tell your mission to by Sunday?",
+          "choicePlaceholder": "My closest friend, over dinner"
+        }
       },
       "assess-qol": {
         "eyebrow": "Home · Step 3",
@@ -6537,9 +6567,6 @@
     "talentHeadline": "Congrats — your Top Talent is articulated!",
     "talentStatement": "You just unlocked the foundation of your collaboration profile.",
     "talentPs": "PS: discovering your mission next gives your matches direction.",
-    "missionHeadline": "Congrats — your Mission is named!",
-    "missionStatement": "You just unlocked direction in your collaboration profile.",
-    "missionPs": "PS: mapping your assets next adds capacity to the signal.",
     "assetsHeadline": "Congrats — your Assets are mapped!",
     "assetsStatement": "You just unlocked capacity in your collaboration profile.",
     "assetsPs": "PS: discovering your mission completes your collaboration profile.",
@@ -6547,7 +6574,6 @@
     "graduationStatement": "You just unlocked Collaborator Matching!",
     "graduationPs": "PS: taking the optional Quality of Life assessment improves collaboration match quality.",
     "discoverMyMission": "Discover My Mission",
-    "mapMyAssets": "Map My Assets",
     "findCollaborators": "Find Collaborators",
     "buildABusiness": "Build A Business",
     "continueYourJourney": "Continue your journey"

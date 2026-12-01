@@ -250,9 +250,9 @@ import PeopleDirectory from "./pages/PeopleDirectory";
 import MissionSelection from "./pages/MissionSelection";
 import PublicProfile from "./pages/PublicProfile";
 // Core Loop
-// Mission Discovery — Day 66 wave M (Sasha 2026-05-16): Wizard
-// retired from active code (component stays in tree as genealogy;
-// /mission-discovery/wizard route now redirects to the landing).
+// Mission Discovery — Day 66 wave M (Sasha 2026-05-16): Wizard retired;
+// /mission-discovery/wizard redirects to the landing. The Wizard and CommitFlow
+// components were deleted in #639 (git history keeps them).
 import MissionDiscoveryLanding from "./modules/mission-discovery/MissionDiscoveryLanding";
 // Asset Mapping
 import AssetMappingLanding from "./modules/asset-mapping/AssetMappingLanding";
@@ -1083,9 +1083,8 @@ const App = () => (
                       retired — single paste-and-extract flow is the only
                       Mission Discovery surface now. The /wizard route
                       redirects to the landing so any legacy bookmarks or
-                      deep links don't 404; the MissionDiscoveryWizard +
-                      CommitFlow components stay in the tree as genealogy
-                      but are no longer reachable from active code. */}
+                      deep links don't 404. The MissionDiscoveryWizard and
+                      CommitFlow components were deleted in #639. */}
                   <Route path="/mission-discovery" element={<RequireAuth><GameShellV2 hideLogo><MissionDiscoveryLanding /></GameShellV2></RequireAuth>} />
                   <Route path="/mission-discovery/wizard" element={<Navigate to="/mission-discovery" replace />} />
                   {/* Asset Mapping */}
