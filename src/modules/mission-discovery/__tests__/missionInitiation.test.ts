@@ -6,6 +6,7 @@ import en from "@/locales/en/common.json";
 import es from "@/locales/es/common.json";
 import ru from "@/locales/ru/common.json";
 import { resolveMissionSentence } from "../missionSynthesis";
+import { pathHidesLogo, pathUsesLayoutShell } from "@/lib/shellRoutes";
 import { buildMissionDiscoveryPrompt, MISSION_DISCOVERY_PROMPT } from "@/prompts";
 import {
   draftKey,
@@ -133,6 +134,13 @@ describe("MD4 focus, MD11/MD12 the rating rule", () => {
   it("1–5 is the miss path, 6–10 offers the AI's words", () => {
     expect([1, 5].every(isMiss)).toBe(true);
     expect([6, 10].some(isMiss)).toBe(false);
+  });
+});
+
+describe("MD4 the page owns its shell", () => {
+  it("/mission-discovery is a shell holdout: the layout does not add a second, always-visible shell", () => {
+    expect(pathUsesLayoutShell("/mission-discovery")).toBe(false);
+    expect(pathHidesLogo("/mission-discovery")).toBe(true);
   });
 });
 
