@@ -233,14 +233,14 @@
   },
   "matchCta": {
     "topTalent": {
-      "primaryLabel": "Discover your key professional direction in 1 minute",
+      "primaryLabel": "Discover your mission",
       "freeLabel": "free"
     },
     "mission": {
       "primaryLabel": "Map your assets",
       "banner": {
         "eyebrow": "Asset Mapping unlocked",
-        "line1": "Your mission reveals matches who are going in the same direction.",
+        "line1": "Next: map what you already have to do it with.",
         "line2": "Mapping assets reveals the matching \"LEGO blocks\" each person is bringing."
       }
     },
@@ -485,10 +485,51 @@
     "editDialogKeep": "Keep it as is",
     "editDialogConfirm": "Yes, let me edit",
     "startOverDialogTitle": "Discover a new mission?",
-    "startOverDialogDescDated": "You saved your current mission on {{date}}. Starting over routes you back to the AI prompt — your current mission stays on your profile until you save a new one.",
-    "startOverDialogDesc": "Starting over routes you back to the AI prompt. Your current mission stays on your profile until you save a new one.",
+    "startOverDialogDescDated": "You saved your current mission on {{date}}. Starting over takes you back to the three questions — your current mission stays on your profile until you save a new one.",
+    "startOverDialogDesc": "Starting over takes you back to the three questions. Your current mission stays on your profile until you save a new one.",
     "startOverDialogKeep": "Keep my current mission",
     "startOverDialogConfirm": "Yes, start fresh"
+  },
+  "missionFlow": {
+    "time": "about 10 minutes, with your AI",
+    "consent": "You'll answer three short questions in your words, then your AI reads you. About 10 minutes. Stop anytime; nothing is lost.",
+    "progress": "{{n}} of 3",
+    "q1": "What do you stand for?",
+    "q2": "Why does it matter to you?",
+    "q3": "What does the world believe that you know isn't true?",
+    "skip": "Skip",
+    "next": "Next",
+    "back": "Back",
+    "copyTitle": "Copy this into your AI (ChatGPT, Claude, Gemini: the one that knows you best)",
+    "copy": "Copy",
+    "copied": "Copied",
+    "seePrompt": "See the prompt",
+    "pasteTitle": "Paste your AI's answer",
+    "pastePlaceholder": "Paste your AI's answer here",
+    "pasteHint": "Paste your AI's answer above first.",
+    "prep1": "Take one breath.",
+    "prep2": "You'll see one sentence.",
+    "prep3": "10 pierces your heart: a punch in the gut, or a relaxation in the belly. 1 is a complete miss.",
+    "landQuestion": "How does this land?",
+    "landScaleLabel": "Rate from 1 to 10",
+    "bodyQuestion": "Where do you feel it?",
+    "bodyChest": "chest",
+    "bodyBelly": "belly",
+    "bodyThroat": "throat",
+    "bodyNowhere": "nowhere",
+    "missLine": "Thank you for the honesty. You don't have to take these words. You can make your own.",
+    "noSentenceLine": "We couldn't find one sentence in that answer. Say it in your own words.",
+    "aiWords": "Your AI's words",
+    "yourAnswers": "Your answers",
+    "keepWords": "Keep these words",
+    "ownWordsLabel": "Say it in your own words",
+    "ownWordsSave": "Save my words",
+    "normalizing": "This isn't the end. It's only the beginning. You'll keep finding more precise words for it.",
+    "saving": "Saving…",
+    "firstVersion": "v1 · your first version",
+    "dip": "In a few days these words may feel ordinary. That's normal; it's the next gate.",
+    "nextDegree": "Next: map what you already have to do it with",
+    "signInLine": "Sign in to save your mission. It takes about 10 minutes."
   },
   "assetLanding": {
     "toastPleaseSignIn": "Please sign in",
@@ -8049,7 +8090,7 @@
   "profileMission": {
     "savedOn": "Saved on {{date}}.",
     "editMission": "Edit mission",
-    "discoverMission": "Discover my mission",
+    "discoverMission": "Discover your mission",
     "heading": "Your Mission",
     "oneSentence": "One sentence"
   },

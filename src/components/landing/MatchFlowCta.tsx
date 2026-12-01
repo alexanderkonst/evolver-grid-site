@@ -328,7 +328,7 @@ export const MatchFlowCta = ({ step }: { step: Step }) => {
               color: "var(--skin-text-muted, rgba(11,42,90,0.62))",
             }}
           >
-            {t("matchCta.topTalent.freeLabel")}
+            {t("missionFlow.time")} · {t("matchCta.topTalent.freeLabel")}
           </p>
         )}
 

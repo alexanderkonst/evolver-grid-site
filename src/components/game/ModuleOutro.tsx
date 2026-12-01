@@ -50,11 +50,15 @@ type Props = {
   hideRating?: boolean;
   /** #605 A9: content placed between the choice and the way back (Save image / Share). */
   extra?: ReactNode;
+  /** #640 MD16: a small tag in the badge under the result (e.g. «v1 · your first version»). */
+  badgeTag?: string;
+  /** #640: content placed inside the facts block, after «what opened» (the dip, the next degree). */
+  facts?: ReactNode;
 };
 
 const RATINGS = Array.from({ length: RATING_MAX - RATING_MIN + 1 }, (_, i) => RATING_MIN + i);
 
-const ModuleOutro = ({ module, result, className, hideRating = false, extra }: Props) => {
+const ModuleOutro = ({ module, result, className, hideRating = false, extra, badgeTag, facts }: Props) => {
   const sheet = useCharacterSheet();
   const victory = useJourneyVictory(module.id);
   const particles = useVillageParticles(module.place);
@@ -106,6 +110,11 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
         <figure className="mf__badge" aria-label={`Badge: ${module.outro.badge}`}>
           <figcaption className="mf__badge-name">{module.outro.badge}</figcaption>
           <h2 className="mf__result">{shown}</h2>
+          {badgeTag ? (
+            <p className="mf__badge-tag" data-testid="badge-tag">
+              {badgeTag}
+            </p>
+          ) : null}
           {decision.choice ? (
             <p className="mf__badge-choice">
               <span className="mf__badge-choice-text">{decision.choice.choice_text}</span>
@@ -121,6 +130,7 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
             <Link to={module.outro.livesIn.to}>{module.outro.livesIn.text}</Link>
           </p>
           <p className="mf__fact">{module.outro.opened}</p>
+          {facts}
         </div>
 
         {showChoice && prompt && !decision.choice ? (

@@ -50,13 +50,15 @@ type Props = {
    * The button then no longer waits on the character sheet.
    */
   ready?: boolean;
+  /** #640 MD3: a consent line under the two lines and above the button (what is asked, how long, how to stop). */
+  consent?: string;
   className?: string;
 };
 
 /** How long the button waits on the character sheet before it gives up and enables itself. */
 const SHEET_WAIT_MS = 4000;
 
-const ModuleIntro = ({ module, onStart, state: forced, ready = false, neverClosed = false, className }: Props) => {
+const ModuleIntro = ({ module, onStart, state: forced, ready = false, neverClosed = false, consent, className }: Props) => {
   const { t } = useTranslation();
   const sheet = useCharacterSheet();
   const headingId = useId();
@@ -113,6 +115,11 @@ const ModuleIntro = ({ module, onStart, state: forced, ready = false, neverClose
         </h1>
         <p className="mf__silhouette">{moduleText(module, "silhouette", t)}</p>
         <p className="mf__opens">{moduleOpensText(module, t)}</p>
+        {consent && !closed ? (
+          <p className="mf__consent" data-testid="module-consent">
+            {consent}
+          </p>
+        ) : null}
       </PlaceState>
     </section>
   );
