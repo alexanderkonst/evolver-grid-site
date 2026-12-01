@@ -19,6 +19,9 @@
 
 ## Cycle: 2026-11 (from 2026-11-16)
 
+### Synthesis v1, moon 2026-11 (Sasha 2026-11-30: «Да, это оно»; 111 fruits)
+**One paragraph.** This moon all of Sasha's paths turned out to be one machine of initiation: a person returns to their etalon and brings the gift back to others. Root: the etalon (his key myth and bet), the Theory of Everything formalized from one invariant, the Grail law (self-relation = return to oneself). Trunk: one path in three movements, the same loop as the hero's journey, the game, the funnel and the offer: **recognize** (Apple Seed, the phrase and the click), **pull out** (Excalibur: everyone has their own sword; the stone is the shadow of the gift itself; package the unique business, first sale, $10K, $100K, $1M, no top), **multiply** (the Button: method = mastery = template = button, an app store of guaranteed shifts). Crown: a playable world (ten invariants, 25 mechanics, circles, rhythm, San Pancho = Village #1, the Book as the map, the Academy). Ring: My AI through everything. People and money: first success-based payment, full rate, the Vector, the Collective with a gift, not equity; total $6,814. Three shifts: many paths → one solution; master → master of mastery; idea → lived. Not yet marmalade: one world and one player path walked end to end; Sasha's own Excalibur (mass offer, Collective presentation) still in the stone. Image: Camelot seen whole: everyone has a sword, the stone is the gift's shadow, the Grail is the return to oneself; the next sword in this world is Sasha's.
+
 ### Synthesis v0, moon 2026-11 («marmalade»; Sasha 2026-11-29: beginner's mind, the most meta position, run through AI OS 27 Perspectives)
 Draft for Sasha's pass. «Initiation» is the center, not the label; the label comes after (Sasha 2026-11-29: «с названием мармелада ты кажется немного поторопился»).
 
