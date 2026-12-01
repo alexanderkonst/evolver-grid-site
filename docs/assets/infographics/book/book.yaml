@@ -169,10 +169,18 @@ chapters:
           - {id: C05, spec: cms/C05.card.yaml, status: draft v1}
       - number: "4.2"
         title: Next Grow courses
-        claim: "Grow goes on with further courses."   # draft from the title and toc "(and so on)"
+        claim: "Hold all twelve at once."   # G01 title; Activation of Inner Vision V01E03 essence
         claim_status: draft
-        status: to-make
-        toc: "(and so on)"
+        toc: "Activation of Inner Vision, Nature (and so on)"
+        cards:
+          - {id: G01, spec: grow/G01.card.yaml, status: draft v1}
+          - {id: G02, spec: grow/G02.card.yaml, status: draft v1}
+          - {id: G03, spec: grow/G03.card.yaml, status: draft v1}
+          - {id: G04, spec: grow/G04.card.yaml, status: draft v1}
+          - {id: G05, spec: grow/G05.card.yaml, status: draft v1}
+          - {id: G06, spec: grow/G06.card.yaml, status: draft v1}
+          - {id: G07, spec: grow/G07.card.yaml, status: draft v1}
+          - {id: G08, spec: grow/G08.card.yaml, status: draft v1}
   - number: "5"
     title: "Closing: the system behind it"
     claim: "Each shift we deliver exists as a product, a game step and a software module."   # VII.01 subtitle in BOOK.md; relates 3.1: noosphere-1 "Nobody holds all six from one source" (the six cells of 3.1)
