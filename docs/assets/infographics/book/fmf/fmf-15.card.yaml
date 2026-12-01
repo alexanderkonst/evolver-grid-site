@@ -1,0 +1,27 @@
+id: fmf-15
+chapter: '3.4'
+number: 15
+of: 19
+title: "Strategy is the riverbanks that focus the lens"
+caption: "Clarity, then strategy, then execution. The hero's journey is the business."
+skin: v4
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 27 words, over the skin's 25."
+text:
+  eyebrow: "Clarity, strategy, action · Founder-market fit"
+  nodes:
+  - - '1'
+    - Clarity
+    - ''
+  - - '2'
+    - Strategy
+    - direction
+  - - '3'
+    - Action
+    - ''
+  centre:
+  - Hero's journey
+  - = business
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p20)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'

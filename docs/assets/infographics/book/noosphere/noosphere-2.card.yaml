@@ -1,0 +1,28 @@
+id: noosphere-2
+chapter: "5"
+number: 2
+of: 3
+title: "The Founder, Replaced"
+caption: "Year 3: 50% still CEO. Year 4: 40%. At IPO: 25% led it, at most."
+skin: v4
+max_words: 50
+parity: {module: primitives_v4, fn: n2, index: 2}
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 53 words, over the 50 this card was drawn with."
+text:
+  attribution: "After Wasserman, Harvard"
+  eyebrow: "Business from first principles  ·  the noosphere"
+  ticks:
+    - "25%"
+    - "50%"
+    - "75%"
+    - "100%"
+  data:
+    - {label: "founding", value: "", note: ""}
+    - {label: "year 3", value: "50%", note: "still CEO"}
+    - {label: "year 4", value: "40%", note: "still CEO"}
+    - {label: "at IPO", value: "25%", note: "led it, at most"}
+  quote: "Rich or king: few founders are both."
+sources:
+  - docs/assets/infographics/engine-v4/primitives_v4.py (n2)
+  - docs/assets/infographics/BOOK.md (The noosphere, card 2)

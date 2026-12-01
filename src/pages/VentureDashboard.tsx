@@ -17,65 +17,7 @@ import {
 } from "recharts";
 import { GOLD_TEXT_STYLE, Ornament } from "@/lib/landingDesign";
 import { markJourneyVisited } from "@/lib/journeyVisits";
-
-// ─── Revenue Timeline Data ──────────────────────────────────────────────────
-
-const REVENUE_TIMELINE = [
-  { day: 0, date: "Mar 4", total: 0, label: "Day 0" },
-  { day: 4, date: "Mar 7", total: 277, label: "S. ($277 rev share)" },
-  { day: 30, date: "Apr 2", total: 327, label: "O. $50 gift" },
-  { day: 34, date: "Apr 6", total: 438, label: "K. $111 gratitude" },
-  { day: 36, date: "Apr 8", total: 954, label: "O. $516 gift" },
-  { day: 40, date: "Apr 12", total: 1154, label: "K. $200 in-kind" },
-  { day: 41, date: "Apr 13", total: 1654, label: "O. $500 in-kind" },
-  { day: 44, date: "Apr 18", total: 1654, label: "Ki. joins — 7th founder" },
-  { day: 46, date: "Apr 20", total: 1973, label: "O. $319 in-kind (5 gifts)" },
-  { day: 51, date: "Apr 25", total: 1973, label: "Codification — commercial-decentralization model + Specificity Loop shipped, repo publicly fork-ready" },
-  { day: 53, date: "Apr 27", total: 1973, label: "Your AI empirical-rating telemetry + UBB founder-doc bulk seed (16/18) + .env hygiene closure" },
-  { day: 54, date: "Apr 28", total: 1973, label: "Your AI elevated to its own Space (process / substrate / being); MIT scoped to Your AI scaffold; admin operator-console + magic-link delivery" },
-  { day: 58, date: "May 2", total: 1973, label: "Top Talent surface deep restructure: free reveal rebuilt with Top Shadow promoted, ME space restructured to 10 canonical subpages, /activate retired in favor of in-shell Start Here, deep profile schema merged into single Lovable call, second-person voice + no-jargon rule baked into prompts, full editorial PDF rewrite, AAC audio shipped, Aleksandr calibration baked with Sasha's actual data — apparatus now coheres as a transmission" },
-  { day: 85, date: "May 27", total: 1973, label: "Collaboration rate named as the North Star metric; the triad and two-tribe strategy locked" },
-  { day: 87, date: "May 29", total: 1973, label: "Planetary OS one-pager shipped at /1-pager: the whole project on one shareable page" },
-  { day: 106, date: "Jun 18", total: 2528, label: "N. $555 cash session" },
-  { day: 114, date: "Jun 26", total: 2548, label: "Ro. $20 gratitude" },
-  { day: 125, date: "Jul 7", total: 2648, label: "O. $100 in-kind (Claude Max subscription)" },
-  { day: 142, date: "Jul 24", total: 2705, label: "$57 cash contribution" },
-  { day: 146, date: "Aug 5", total: 3705, label: "G. $1,000 — first program container (The Crossing), half paid before session 1" },
-  { day: 176, date: "Sep 6", total: 4705, label: "G. final $1,000 — The Crossing fully paid at $2,000" },
-  { day: 180, date: "Sep 10", total: 4721, label: "K. 300 MXN donation (≈$16)" },
-  { day: 186, date: "Sep 16", total: 4721, label: "Current — as of Sep 16, 2026" },
-];
-
-// ─── KPI Data ───────────────────────────────────────────────────────────────
-
-const KPIS = [
-  {
-    labelKey: "ventureDashboard.kpi.totalRevenue",
-    value: "$4,444",
-    subline: "$3,325 cash · $1,119 in-kind",
-    trend: "+$2,016",
-    trendLabel: "Sep 6",
-    detail: "Tracked relationship revenue: $4,721 ($4,444 + $277 rev share, pending)",
-    stamp: "as of 2026-10-12 · reconciled",
-    gold: true,
-  },
-  {
-    labelKey: "ventureDashboard.kpi.geniusFounders",
-    value: "7",
-    trend: "+1",
-    trendLabel: "Apr 18",
-    detail: "Aleksandr · O. · S. · Al. · Sa. · K. · Ki.",
-    gold: false,
-  },
-  {
-    labelKey: "ventureDashboard.kpi.continuationRate",
-    value: "100%",
-    trend: "",
-    trendLabel: "",
-    detail: "",
-    gold: false,
-  },
-];
+import { KPIS, REVENUE_TIMELINE, TIMELINE } from "@/data/ventureTimeline";
 
 const SECONDARY_STATS = [
   { labelKey: "ventureDashboard.secondaryStats.marketingSpend", value: "$0" },
@@ -90,33 +32,14 @@ const REVENUE_BREAKDOWN = [
   { name: "K.", cash: 111, inKind: 0, revShare: 0, type: "Cash ($111) · Apr 6", status: "received", color: "#7a5108" },
   { name: "K.", cash: 0, inKind: 200, revShare: 0, type: "In-kind ($200) · Apr 12", status: "received", color: "#7a5108" },
   { name: "K.", cash: 16, inKind: 0, revShare: 0, type: "Cash ($16) · Sep 10", status: "received", color: "#7a5108" },
-  { name: "S.", cash: 0, inKind: 0, revShare: 277, type: "Rev share", status: "pending", color: "#b8860b" },
+  { name: "K.", cash: 54, inKind: 0, revShare: 0, type: "Cash (≈$54) · Oct 2", status: "received", color: "#7a5108" },
   { name: "N.", cash: 555, inKind: 0, revShare: 0, type: "Cash ($555)", status: "received", color: "#d4af37" },
   { name: "Ro.", cash: 20, inKind: 0, revShare: 0, type: "Cash ($20)", status: "received", color: "#c99322" },
   { name: "R.", cash: 57, inKind: 0, revShare: 0, type: "Cash ($57)", status: "received", color: "#e0ac42" },
-  { name: "G.", cash: 2000, inKind: 0, revShare: 0, type: "Program container ($2,000)", status: "received", color: "#f0c250" },
-];
-
-// ─── Timeline ───────────────────────────────────────────────────────────────
-
-const TIMELINE = [
-  { day: 1, date: "Mar 4", name: "Aleksandr", type: "Client Zero", desc: "Built the methodology by applying it to himself first." },
-  { day: 2, date: "Mar 5", name: "O.", type: "Gratitude ($566)", desc: "Complete business blueprint. Later sent $566 in gratitude gifts — without being asked." },
-  { day: 4, date: "Mar 7", name: "S.", type: "Rev Share ($277)", desc: "Business blueprint created. Revenue share agreement. 3 follow-up sessions delivered." },
-  { day: 9, date: "Mar 12", name: "Al.", type: "Value Exchange", desc: "Complete blueprint in 2.5 hours — fastest session yet." },
-  { day: 12, date: "Mar 15", name: "Sa.", type: "Rev Share (TBD)", desc: "6 sessions. Core identity, story, and audience crystallized." },
-  { day: 34, date: "Apr 6", name: "K.", type: "Gratitude ($111)", desc: "Client + referral partner. Introduced 2 new contacts organically." },
-  { day: 40, date: "Apr 12", name: "K.", type: "In-kind ($200)", desc: "Claude Pro subscription payment. Deepening operational partnership." },
-  { day: 41, date: "Apr 13", name: "O.", type: "In-kind ($500)", desc: "Comprehensive support: food, flights, transport. Sustained gratitude." },
-  { day: 43, date: "Apr 17", name: "O.", type: "Intensive Wrap", desc: "4-day hacker-house / collective venture-building intensive concludes. First in-person intensive at length. O.: \"This may be the best view in town. I am thankful.\"" },
-  { day: 44, date: "Apr 18", name: "Ki.", type: "7th Founder Joins", desc: "Serial entrepreneur, integral practitioner. \"The 7th note in the octave — the tension that longs to resolve into something new.\"" },
-  { day: 46, date: "Apr 20", name: "O.", type: "In-kind ($319)", desc: "Five gifts totaling $319. Sustained gratitude continues — cumulative in-kind from O. now $819." },
-  { day: 106, date: "Jun 18", name: "N.", type: "Cash ($555)", desc: "The funnel's first paying client: an O. referral who booked the 20-min exploratory call, then the session. Walked out with the not-ready loop named, purpose and mission defined, her lifelong pattern in one sentence, a polarizing myth and bio. Productize Yourself Session, $555." },
-  { day: 125, date: "Jul 7", name: "O.", type: "In-kind ($100)", desc: "Claude Max subscription. Sustained support continues." },
-  { day: 142, date: "Jul 24", name: "R.", type: "Cash ($57)", desc: "New paying contribution." },
-  { day: 146, date: "Aug 5", name: "G.", type: "Program container ($2,000)", desc: "The first full program container sold: two months, eight weekly sessions, the productization session included. Half paid before the first session." },
-  { day: 176, date: "Sep 6", name: "G.", type: "Container complete ($1,000 final)", desc: "The Crossing fully paid at $2,000 and delivered. First program container to run end to end." },
-  { day: 177, date: "Sep 7", name: "D.", type: "First cold reply", desc: "The first cold conversation opened by a mirror message: the profile was surfaced by a high-precision query, the stuck point named without a pitch, and the reply came the same day." },
+  { name: "G.", cash: 2650, inKind: 0, revShare: 0, type: "Program container ($2,000) + sessions ($250 · $400)", status: "received", color: "#f0c250" },
+  { name: "B.", cash: 0, inKind: 11, revShare: 0, type: "In-kind barter (≈$11) · Oct 16/23", status: "received", color: "#c99322" },
+  { name: "Mentorship", cash: 1100, inKind: 0, revShare: 0, type: "First success-based mentorship payment ($1,100) · Nov 24", status: "received", color: "#d4af37" },
+  { name: "Unique Business container", cash: 555, inKind: 0, revShare: 0, type: "Cash ($555) · Nov 24", status: "received", color: "#e0ac42" },
 ];
 
 // ─── Radar ──────────────────────────────────────────────────────────────────
@@ -220,6 +143,9 @@ const VentureDashboard = () => {
   const totalInKind = REVENUE_BREAKDOWN.reduce((s, r) => s + r.inKind, 0);
   const totalRevShare = REVENUE_BREAKDOWN.reduce((s, r) => s + r.revShare, 0);
   const totalAll = totalCash + totalInKind + totalRevShare;
+  // Headline total = received revenue (cash + in-kind), matching the KPI
+  // card ($6,814 as of 2026-11-24). Pending rev share is shown separately.
+  const totalReceived = totalCash + totalInKind;
 
   // Day 65 wave 4 (Sasha 2026-05-15): cross-device visit tracking
   // via shared helper. See src/lib/journeyVisits.ts.
@@ -517,14 +443,14 @@ const VentureDashboard = () => {
                 <span className="text-[10px] uppercase tracking-[0.18em]" style={textMuted}>{t('ventureDashboard.revenue.breakdown.total')}</span>
                 <span className="text-2xl font-medium" style={numerals}>
                   <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-                    {formatCurrencyCompact(totalAll)}
+                    {formatCurrencyCompact(totalReceived)}
                   </span>
                 </span>
               </div>
               <div className="flex items-center gap-4 text-[9px]" style={textMutedSoft}>
                 <span>{t('ventureDashboard.revenue.breakdown.cashAmount', { amount: totalCash })}</span>
                 <span>{t('ventureDashboard.revenue.breakdown.inKindAmount', { amount: totalInKind })}</span>
-                <span>{t('ventureDashboard.revenue.breakdown.revShareAmount', { amount: totalRevShare })}</span>
+                {totalRevShare > 0 && <span>{t('ventureDashboard.revenue.breakdown.revShareAmount', { amount: totalRevShare })}</span>}
               </div>
             </div>
           </div>

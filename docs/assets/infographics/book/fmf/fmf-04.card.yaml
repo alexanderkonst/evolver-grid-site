@@ -1,0 +1,23 @@
+id: fmf-04
+chapter: '3.4'
+number: 4
+of: 19
+title: "Laser focus ends spiritual fog, hustle and grind"
+caption: 'Tell-signs: constantly changing profiles, many, many campaigns.'
+skin: v4
+max_words: 29
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 37 words, over the 29 this card was drawn with."
+text:
+  eyebrow: "Six traps (2/2) · Founder-market fit"
+  rows:
+  - trap: Spiritual fog
+    sub: Depth and pretty words, no concrete result
+  - trap: Hustle and grind
+    sub: Much movement, little leverage
+  - trap: Dropping a channel
+    sub: because it didn't sell at once
+  focus: Laser focus
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p5)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'

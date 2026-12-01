@@ -1,0 +1,20 @@
+# Book chapter 4.1 (Branch B: Grow · Consciousness Meets Science). Words: Sasha's course text. Sasha 2026-11-29 «гениально! Делай дальше, да».
+id: C03
+chapter: '4.1'
+number: 3
+of: 5
+title: Different doors lead into the same house
+caption: What people bring back, across all four doors, is strikingly similar.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: Consciousness Meets Science · Paths in
+  photo: C03-clover.jpg
+  d1: Vision quests
+  d2: Guided psychedelics
+  d3: Meditation
+  d4: Near-death
+sources:
+- 'docs/08-content/consciousness_meets_science_course.md and src/locales/en/common.json (courseCms): C03E01 Essence «Different doors lead into the same house.»; C03E01 text: «What they bring back, across
+  all four doors, is strikingly similar.»; doors: vision quests, the psychedelic renaissance (only with proper guidance), meditation, near-death'
+- photos/C03-clover.jpg (Hark, generate_image 2026-11-29)

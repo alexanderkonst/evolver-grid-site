@@ -1,0 +1,20 @@
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; photo figure (moonbeam on a cracked seed): issue #607.
+id: A02
+chapter: "1"
+number: 2
+of: 10
+title: "Growth is not building from scratch"
+caption: "It is a seed waiting for a clear signal. See what is possible and it wakes."
+skin: v4
+caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+text:
+  eyebrow: "Dormant potential"
+  photo: A02-seed-signal.jpg
+  signal: Clear signal         # on the moonbeam, with an arrow down the beam
+  center: Dormant potential    # at the seed
+sources:
+  - docs/08-content/activate_your_dormant_potential_transcripts.md (F01E02)
+  - src/data/courses/activateYourDormantPotential.ts
+  - issue #487 (title and line verbatim)
+  - issue #495 (labels: words from the card's own line only)
+  - issue #607 (photo figure: photos/A02-seed-signal.jpg; moonbeam axis about x 522 of 1024 px, seed right edge about (652,650))

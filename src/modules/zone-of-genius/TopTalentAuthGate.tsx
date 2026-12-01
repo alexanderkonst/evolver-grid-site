@@ -171,8 +171,8 @@ const TopTalentAuthGate = ({
     } catch (err) {
       setStatus("error");
       setError(
-        err instanceof Error &&
-          !err.message.includes("Edge Function returned a non-2xx status code")
+        // Only our own plain line is shown; any other message is raw Supabase / HTTP text.
+        err instanceof Error && err.message === t("zogEntry.gateSaveFailed")
           ? err.message
           : t("zogEntry.gateSaveFailedGeneric"),
       );
@@ -224,7 +224,7 @@ const TopTalentAuthGate = ({
           >
             {title ?? t("zogEntry.gateDefaultTitle")}
           </h1>
-          {/* W5 (cult spec §4.2 S2): the inline save is «keep it lit», one body line. */}
+          {/* W5 (iconic spec §4.2 S2): the inline save is «keep it lit», one body line. */}
           {inline ? (
             <p
               className="text-sm sm:text-base leading-relaxed"

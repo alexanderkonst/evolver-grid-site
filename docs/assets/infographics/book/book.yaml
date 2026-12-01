@@ -1,0 +1,194 @@
+# The Book: single source of truth for order, chapters and status. Edit this file, then run
+#   python3 kit/book_build.py          (from docs/assets/infographics/)
+# It renders the cards, copies the PNGs to public/, and regenerates src/data/infographicBook.ts,
+# the generated blocks of BOOK.md and book/sheet.png. See kit/README.md (Book recipes).
+#
+# Card entry:    - {id, spec, status}   spec = path of <card>.card.yaml relative to this file.
+#                title and caption are read from the spec (one place), never typed here.
+# status:        draft | approved | to-make, optionally followed by a version: "draft v4".
+# As-is card:    a spec with `kind: as_is` and `source: <file beside the spec>` is the author's own picture:
+#                never drawn or restyled, only converted to PNG (see kit/asis.py).
+# Placeholder:   a chapter or section with `status: to-make` and no cards, or a card entry with
+#                status: to-make and no spec (title:/caption: given here). Shown in the contents as
+#                "(to make)"; not rendered, not in the reader's card grid.
+# Idea layer (issue #580): the Book, every chapter and every section carries `claim:` (the shift, one complete
+#                thought) and `claim_status: draft | signed` (draft = not yet signed by Sasha), optionally
+#                `relates: [{to: "<number>", kind: supports|contrasts|precedes|example-of}]`. A card's idea is its
+#                section's claim; a spec adds `ideas: ["<claim>"]` only when the card says something its section does
+#                not. Seeded claims quote BOOK.md prose or a card's own words (comment after each); the rest is draft.
+#                kit/ideas.py lints it inside --check and writes the `ideas` block of BOOK.md (holon tree of claims).
+# Chapter:       number, title, optional note (shown in the reader), optional toc (replaces the
+#                automatic suffix in BOOK.md contents), sections: [...] or cards: [...].
+title: The Book of Psychoactive Infographics
+claim: "The book is the game journey in pictures."   # BOOK.md, Contents: "The book is the game journey in pictures"
+claim_status: draft
+chapters:
+  - number: "1"
+    title: Activate Your Dormant Potential
+    claim: "Your potential is dormant until you activate it."   # draft from the title and the ADP cards; no BOOK.md prose
+    claim_status: draft
+    cards:
+      - {id: A01, spec: adp/A01.card.yaml, status: draft v4}        # Five paths, one cycle (A04 merged into it: same picture)
+      - {id: A02, spec: adp/A02.card.yaml, status: draft v4}        # Dormant potential
+      - {id: A03, spec: adp/A03.card.yaml, status: draft v4}        # Growth Acceleration Cycle
+      - {id: A05, spec: adp/A05.card.yaml, status: draft v4}        # Balanced growth
+      - {id: A06, spec: adp/A06.card.yaml, status: draft v4}        # Spirit · mind, heart, gut
+      - {id: A07, spec: adp/A07.card.yaml, status: draft v4}        # Mind
+      - {id: A08, spec: adp/A08.card.yaml, status: draft v4}        # Emotions
+      - {id: B02, spec: adp/B02.card.yaml, status: approved v3}     # Body · Michio Kushi Formula
+      - {id: B03, spec: adp/B03.card.yaml, status: approved v1}     # Body · Michio Kushi Formula
+      - {id: B01, spec: adp/B01.card.yaml, status: approved v3.5}   # Uniqueness · Bashar Formula; ES and RU variants (B01.es, B01.ru) are served by the course, not listed here
+      - {id: adp-main, status: to-make, title: Activate Your Dormant Potential, caption: "the course's main infographic"}
+  - number: "2"
+    title: See yourself
+    claim: "See yourself first: inner work and business are one path."   # BOOK.md, 3.2 prose: "see yourself first; inner work and business are one path"
+    claim_status: draft
+    sections:
+      - number: "2.1"
+        title: "Uniqueness (top talent)"
+        claim: "You're not lost. You're unnamed."   # S01 title; zone-of-genius landing L1
+        claim_status: draft
+        cards:
+          - {id: S01, spec: see-yourself/S01.card.yaml, status: draft v1}
+      - number: "2.2"
+        title: Mission
+        claim: "Your genius points toward a mission."   # S02 title; zone-of-genius landing §1.4
+        claim_status: draft
+        cards:
+          - {id: S02, spec: see-yourself/S02.card.yaml, status: draft v1}
+      - number: "2.3"
+        title: Resources
+        claim: "Map everything you can build with."   # S03 title; journeyModules map-assets headline
+        claim_status: draft
+        cards:
+          - {id: S03, spec: see-yourself/S03.card.yaml, status: draft v1}
+      - number: "2.4"
+        title: Quality of life
+        claim: "You can't improve what you can't see."   # S04 caption; quality-of-life landing Core Belief
+        claim_status: draft
+        cards:
+          - {id: S04, spec: see-yourself/S04.card.yaml, status: draft v1}
+  - number: "3"
+    title: "Branch A, default: Unique Business"
+    claim: "Every business, even deep tech, is a relationship between people."   # primitives-01 caption
+    claim_status: draft
+    sections:
+      - number: "3.1"
+        title: Business from first principles
+        claim: "Six cells. Every business that holds has all six."   # primitives-03 caption
+        claim_status: draft
+        cards:
+          - {id: integrated-marketing-01, spec: integrated-marketing/integrated-marketing-01.card.yaml, status: approved v1}
+          - {id: primitives-01, spec: first-principles/primitives-01.card.yaml, status: draft v4}
+          - {id: primitives-02, spec: first-principles/primitives-02.card.yaml, status: draft v4}
+          - {id: primitives-03, spec: first-principles/primitives-03.card.yaml, status: draft v4}
+          - {id: primitives-04, spec: first-principles/primitives-04.card.yaml, status: draft v4}
+          - {id: primitives-05, spec: first-principles/primitives-05.card.yaml, status: draft v4}
+          - {id: primitives-06, spec: first-principles/primitives-06.card.yaml, status: draft v4}
+          - {id: primitives-07, spec: first-principles/primitives-07.card.yaml, status: draft v4}
+          - {id: primitives-08, spec: first-principles/primitives-08.card.yaml, status: draft v4}
+          - {id: primitives-09, spec: first-principles/primitives-09.card.yaml, status: draft v4}
+          - {id: primitives-10, spec: first-principles/primitives-10.card.yaml, status: draft v4}
+          - {id: primitives-11, spec: first-principles/primitives-11.card.yaml, status: draft v4}
+          - {id: primitives-12, spec: first-principles/primitives-12.card.yaml, status: draft v4}
+          - {id: primitives-13, spec: first-principles/primitives-13.card.yaml, status: draft v4}
+          - {id: primitives-14, spec: first-principles/primitives-14.card.yaml, status: draft v4}
+          - {id: primitives-15, spec: first-principles/primitives-15.card.yaml, status: draft v4}
+          - {id: primitives-16, spec: first-principles/primitives-16.card.yaml, status: draft v4}
+          - {id: primitives-17, spec: first-principles/primitives-17.card.yaml, status: draft v4}
+          - {id: primitives-18, spec: first-principles/primitives-18.card.yaml, status: draft v4}
+          - {id: primitives-19, spec: first-principles/primitives-19.card.yaml, status: draft v4}
+      - number: "3.2"
+        title: Choosing your client
+        claim: "No one else is you. So measure everyone by how close they are to you."   # ideal-client-01 caption; BOOK.md: cards 08-09 echo 2.1
+        claim_status: draft
+        relates:
+          - {to: "2.1", kind: supports}
+        cards:
+          - {id: ideal-client-01, spec: ideal-client/ideal-client-01.card.yaml, status: draft v1}
+          - {id: ideal-client-02, spec: ideal-client/ideal-client-02.card.yaml, status: draft v1}
+          - {id: ideal-client-03, spec: ideal-client/ideal-client-03.card.yaml, status: draft v1}
+          - {id: ideal-client-04, spec: ideal-client/ideal-client-04.card.yaml, status: draft v1}
+          - {id: ideal-client-05, spec: ideal-client/ideal-client-05.card.yaml, status: draft v1}
+          - {id: ideal-client-06, spec: ideal-client/ideal-client-06.card.yaml, status: draft v1}
+          - {id: ideal-client-07, spec: ideal-client/ideal-client-07.card.yaml, status: draft v1}
+          - {id: ideal-client-08, spec: ideal-client/ideal-client-08.card.yaml, status: draft v1}
+          - {id: ideal-client-09, spec: ideal-client/ideal-client-09.card.yaml, status: draft v1}
+          - {id: III.01, spec: laws/III.01.card.yaml, status: draft v6}
+          - {id: III.02, spec: laws/III.02.card.yaml, status: draft v6}
+      - number: "3.3"
+        title: Results and fair exchange
+        claim: "Seen change gets paid fairly."   # VI.03 title
+        claim_status: draft
+        cards:
+          - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
+          - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
+          - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}
+      - number: "3.4"
+        title: Founder-Market Fit Discovery
+        claim: "Change the uniqueness, and everything downstream changes automatically."   # fmf-08 caption; BOOK.md: builds on 3.1 (DNA, uniqueness and myth) and 3.2 (the client is you)
+        claim_status: draft
+        relates:
+          - {to: "3.1", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: fmf-01, spec: fmf/fmf-01.card.yaml, status: draft v1}
+          - {id: fmf-02, spec: fmf/fmf-02.card.yaml, status: draft v1}
+          - {id: fmf-03, spec: fmf/fmf-03.card.yaml, status: draft v1}
+          - {id: fmf-04, spec: fmf/fmf-04.card.yaml, status: draft v1}
+          - {id: fmf-05, spec: fmf/fmf-05.card.yaml, status: draft v1}
+          - {id: fmf-06, spec: fmf/fmf-06.card.yaml, status: draft v1}
+          - {id: fmf-07, spec: fmf/fmf-07.card.yaml, status: draft v1}
+          - {id: fmf-08, spec: fmf/fmf-08.card.yaml, status: draft v1}
+          - {id: fmf-09, spec: fmf/fmf-09.card.yaml, status: draft v1}
+          - {id: fmf-10, spec: fmf/fmf-10.card.yaml, status: draft v1}
+          - {id: fmf-11, spec: fmf/fmf-11.card.yaml, status: draft v1}
+          - {id: fmf-12, spec: fmf/fmf-12.card.yaml, status: draft v1}
+          - {id: fmf-13, spec: fmf/fmf-13.card.yaml, status: draft v1}
+          - {id: fmf-14, spec: fmf/fmf-14.card.yaml, status: draft v1}
+          - {id: fmf-15, spec: fmf/fmf-15.card.yaml, status: draft v1}
+          - {id: fmf-16, spec: fmf/fmf-16.card.yaml, status: draft v1}
+          - {id: fmf-17, spec: fmf/fmf-17.card.yaml, status: draft v1}
+          - {id: fmf-18, spec: fmf/fmf-18.card.yaml, status: draft v1}
+          - {id: fmf-19, spec: fmf/fmf-19.card.yaml, status: draft v1}
+  - number: "4"
+    title: "Branch B: Grow"
+    claim: "Grow: further learning and activation of potential."   # book.yaml note of the chapter
+    claim_status: draft
+    note: "further learning and activation of potential"
+    sections:
+      - number: "4.1"
+        title: Consciousness Meets Science
+        claim: "Inner experience and science are not rivals."   # C01 title; CMS course C01E01 essence
+        claim_status: draft
+        cards:
+          - {id: C01, spec: cms/C01.card.yaml, status: draft v1}
+          - {id: C02, spec: cms/C02.card.yaml, status: draft v1}
+          - {id: C03, spec: cms/C03.card.yaml, status: draft v1}
+          - {id: C04, spec: cms/C04.card.yaml, status: draft v1}
+          - {id: C05, spec: cms/C05.card.yaml, status: draft v1}
+      - number: "4.2"
+        title: Next Grow courses
+        claim: "Hold all twelve at once."   # G01 title; Activation of Inner Vision V01E03 essence
+        claim_status: draft
+        toc: "Activation of Inner Vision, Nature (and so on)"
+        cards:
+          - {id: G01, spec: grow/G01.card.yaml, status: draft v1}
+          - {id: G02, spec: grow/G02.card.yaml, status: draft v1}
+          - {id: G03, spec: grow/G03.card.yaml, status: draft v1}
+          - {id: G04, spec: grow/G04.card.yaml, status: draft v1}
+          - {id: G05, spec: grow/G05.card.yaml, status: draft v1}
+          - {id: G06, spec: grow/G06.card.yaml, status: draft v1}
+          - {id: G07, spec: grow/G07.card.yaml, status: draft v1}
+          - {id: G08, spec: grow/G08.card.yaml, status: draft v1}
+  - number: "5"
+    title: "Closing: the system behind it"
+    claim: "Each shift we deliver exists as a product, a game step and a software module."   # VII.01 subtitle in BOOK.md; relates 3.1: noosphere-1 "Nobody holds all six from one source" (the six cells of 3.1)
+    claim_status: draft
+    relates:
+      - {to: "3.1", kind: supports}
+    cards:
+      - {id: VII.01, spec: laws/VII.01.card.yaml, status: draft v6}
+      - {id: noosphere-1, spec: noosphere/noosphere-1.card.yaml, status: draft v4}
+      - {id: noosphere-2, spec: noosphere/noosphere-2.card.yaml, status: draft v4}
+      - {id: noosphere-3, spec: noosphere/noosphere-3.card.yaml, status: draft v4}

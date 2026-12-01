@@ -28,21 +28,21 @@ describe("getPageTitle", () => {
     expect(getPageTitle("/game/marketplace")).toBe("Market");
     expect(getPageTitle("/game/collaborate/matches")).toBe("Co-working");
     expect(getPageTitle("/game/meet")).toBe("Café");
-    expect(getPageTitle("/ubb")).toBe("Workshop");
+    expect(getPageTitle("/ubb")).toBe("Collective");
   });
 
   it("names every Journey place in the tab as the village names it (WP-15)", () => {
     expect(getPageTitle("/game/me/overview")).toBe("Home");
-    expect(getPageTitle("/game/your-ai")).toBe("Your AI");
-    expect(getPageTitle("/build/mastermind")).toBe("Mastermind");
+    expect(getPageTitle("/game/your-ai")).toBe("My AI");
+    expect(getPageTitle("/build/fmf")).toBe("FMF");
   });
 
   it("returns Playbook for /playbook", () => {
     expect(getPageTitle("/playbook")).toBe("Playbook");
   });
 
-  it("returns Your AI for /ai-os subpaths", () => {
-    expect(getPageTitle("/ai-os/benchmark")).toBe("Your AI");
+  it("returns My AI for /ai-os subpaths", () => {
+    expect(getPageTitle("/ai-os/benchmark")).toBe("My AI");
   });
 
   it("returns empty string for unknown routes (caller drops the suffix)", () => {

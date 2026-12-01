@@ -1,0 +1,21 @@
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; photo figure (moonlit swell): issue #607.
+id: A08
+chapter: "1"
+number: 7
+of: 10
+title: "Numb the pain and you numb the joy"
+caption: "One slider, not separate dials. Listen first, then turn it back up."
+skin: v4
+caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+text:
+  eyebrow: "Emotions"
+  photo: A08-moon-swell.jpg
+  peak: Joy                # at the lit crest
+  trough: Pain             # at the dark trough
+  knob: One slider         # small tag on the line that runs through both
+sources:
+  - docs/08-content/activate_your_dormant_potential_transcripts.md (E01E01)
+  - src/data/courses/activateYourDormantPotential.ts
+  - issue #487 (title and line verbatim)
+  - issue #495 (labels: words from the card's own line only)
+  - issue #607 (photo figure: photos/A08-moon-swell.jpg; lit crest about (705,352) and dark trough about (215,612) of 1024 px; labels Joy, Pain, One slider per the issue table; the old note «listen first» is gone from the figure, the caption has it)

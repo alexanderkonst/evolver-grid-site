@@ -254,8 +254,8 @@ PR #304, 2026-11-03; v1.2 upload of the same day), Evolver's memory of Sasha's d
 8. New relationship route "Build in the village": anyone can fork any component; players and partners build their own
    buildings (game principles, 2026-11-03); commission-only practitioner shops, 10% per game-sourced client, offered by
    Sasha himself (Sasha, 2026-11-02: «ЭТО НАША СТРАТЕГИЯ»). Overlapping frameworks reread as possible neighbours.
-9. Means: success-based terms exist (first mentorship client, 30% of her revenue to her first $5,555, then 10%,
-   agreed verbally 2026-11-02); brief gives no figures and forbids offering terms. New table row "Success-based mentorship".
+9. Means: success-based terms exist (first mentorship client, 33% of her revenue to her first $5,555, then 10%,
+   agreed verbally 2026-11-02; rate corrected to 33% from 30%); brief gives no figures and forbids offering terms. New table row "Success-based mentorship".
 10. "Free Recognition Round" → "free Direction Call (45 minutes)": the live entry door since 2026-10-27
     (Product Map §7; /ignite copy on main).
 11. New subsection "What exists now": the seven-step ladder and prices exactly as in canvas v1.12 §4; Built to PMF

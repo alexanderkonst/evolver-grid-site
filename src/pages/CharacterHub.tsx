@@ -589,7 +589,7 @@ const CharacterHub = () => {
                                         variant="outline"
                                         style={{ borderColor: `${recommendations.upgrade.pathColor}60`, color: recommendations.upgrade.pathColor }}
                                         className="hover:opacity-80"
-                                        onClick={() => navigate("/game/details")}
+                                        onClick={() => navigate("/game/learn/paths")}
                                     >
                                         {t("characterHub.view")}
                                     </Button>

@@ -37,15 +37,15 @@
   },
   "villagePlaces": {
     "workshop": {
-      "title": "Workshop",
+      "title": "Collective",
       "description": "Shape your unique business, one artifact at a time."
     },
     "market": {
       "title": "Market",
       "description": "Where founders show what they offer.",
-      "empty": "Your stall opens once your offer is ready in the Workshop."
+      "empty": "Your stall opens once your offer is ready in the Collective."
     },
-    "openWorkshop": "Open Workshop"
+    "openWorkshop": "Open the Collective"
   },
   "market": {
     "stall": {
@@ -119,8 +119,8 @@
     "revealGuidedFallback": "Take the guided test instead",
     "errorUnreadableResponse": "We couldn't read a top talent from that answer. Paste your AI's full answer, or take the guided test.",
     "revealTryAgain": "Try again",
-    "pasteShortHint": "This looks short. Paste your AI's full answer so we can read your pattern from it.",
-    "revealWaitHint": "This usually takes 2–4 minutes. Please keep this page open.",
+    "pasteShortHint": "Too short to read. Paste your AI's full answer, at least {{min}} characters, to turn the button on.",
+    "revealWaitHint": "This usually takes about 30 seconds. Please keep this page open.",
     "revealStageReading": "Reading your answers...",
     "revealStagePattern": "Finding the pattern...",
     "revealStageWriting": "Writing your talent...",
@@ -157,6 +157,15 @@
     "ctaFindTopTalent": "Find my top talent",
     "saveCharacterModalTitle": "Keep your light lit",
     "enterVillage": "Enter the village",
+    "hookNextPotentialEyebrow": "Your next potential is",
+    "hookMicroQuestEyebrow": "Your first micro-quest to claim that version of yourself is this:",
+    "hookAccept": "Accept the quest",
+    "hookAccepting": "Adding it to your Quest Board…",
+    "hookAccepted": "Accepted. It is on your Quest Board.",
+    "hookOpenBoard": "Open the Quest Board",
+    "hookAcceptFailed": "Couldn't add the quest. Please try again.",
+    "microQuestBoardGroup": "Your first micro-quest",
+    "microQuestBoardFor": "To claim: {{title}}",
     "keepLitBody": "Right now your light lives on this device. Leave your email and it stays lit wherever you open the game. We send two short emails, and stop if you don't answer.",
     "keepLitButton": "Keep it lit",
     "keepLitHint": "An email, so we can send you the link.",
@@ -194,17 +203,17 @@
     "retakeDialogDesc": "This replaces your current Top Talent with a new reveal. Your saved result stays until you finish and save the new one.",
     "retakeDialogKeep": "Keep my current result",
     "retakeDialogConfirm": "Yes, start fresh",
-    "yourAiHeading": "Your AI",
+    "yourAiHeading": "My AI",
     "yourAiSubtitle": "A few questions, about 5 minutes. Then your top talent.",
-    "yourAiName": "Your AI",
+    "yourAiName": "My AI",
     "yourAiOpening": "Hi, I'm your AI in this game. Let's find your top talent together: a few questions, then the reveal.\n\nTo start: when does time disappear for you? What are you doing in those moments?",
-    "yourAiThinking": "Your AI is thinking…",
-    "yourAiTurnError": "Your AI didn't answer this time.",
+    "yourAiThinking": "My AI is thinking…",
+    "yourAiTurnError": "My AI didn't answer this time.",
     "yourAiPlaceholder": "Write your answer…",
     "yourAiSend": "Send",
     "yourAiNotesOpen": "Already asked ChatGPT or Claude about yourself? Paste what it knows (optional)",
     "yourAiNotesEdit": "Edit what your other AI knows about you",
-    "yourAiNotesHint": "Paste anything your other AI knows about you. Your AI here will use it and ask about the rest.",
+    "yourAiNotesHint": "Paste anything your other AI knows about you. My AI here will use it and ask about the rest.",
     "yourAiNotesPlaceholder": "Paste here…",
     "yourAiNotesCancel": "Cancel",
     "yourAiNotesSave": "Add to our conversation",
@@ -212,11 +221,11 @@
     "yourAiSendHint": "Write your answer to send it.",
     "moreOptions": "More options",
     "revealPasteHint": "Paste your AI’s answer above first.",
-    "yourAiNeedMore": "Your AI needs a bit more to see your pattern. Answer one or two more questions, then reveal again.",
+    "yourAiNeedMore": "My AI needs a bit more to see your pattern. Answer one or two more questions, then reveal again.",
     "ownAiPromptLink": "Use an outside AI instead",
-    "yourAiCreditsTitle": "How Your AI credits work",
-    "yourAiCreditsBody": "Your AI is free to start. We're as generous with AI credits as we can be. When you really start using it and hit the limit, larger credit packages are there, and each one also upgrades the power of the model.",
-    "yourAiLimitNote": "You've reached today's free Your AI limit. It resets tomorrow.",
+    "yourAiCreditsTitle": "How My AI credits work",
+    "yourAiCreditsBody": "My AI is free to start. We're as generous with AI credits as we can be. When you really start using it and hit the limit, larger credit packages are there, and each one also upgrades the power of the model.",
+    "yourAiLimitNote": "You've reached today's free My AI limit. It resets tomorrow.",
     "yourAiLimitPlaceholder": "Today's free limit is reached",
     "yourAiDeepReading": "Deep reading",
     "yourAiDeepReadingLocked": "Locked",
@@ -272,10 +281,6 @@
     "buildBusiness": {
       "label": "7. Build a business off your top talent",
       "lockedHint": "Unlocks after activation."
-    },
-    "discoverMission": {
-      "label": "8. Discover your mission",
-      "lockedHint": "Unlocks after you build a business off your top talent."
     }
   },
   "onboarding": {
@@ -324,8 +329,8 @@
     "leaveWithConvergence": "Get all of it in a single sitting, instead of buying fragments from coaches and consultants over years.",
     "leaveWithDisclaimer": "A 2-hour working session that produces the hero section of the landing page for your business.",
     "priceAttribution": "Private Founder-Market Fit Session · 1:1 · 2 hours",
-    "offerDistinction": "Private = 1:1 with me. Prefer a group? The Founder-Market Fit Discovery Mastermind is a small group, 2 sessions, $222.",
-    "offerDistinctionLink": "See the group Mastermind →",
+    "offerDistinction": "Private = 1:1 with me. Prefer a group? FMF is the group: Discover Founder-Market Fit in Three Days, Guaranteed. Small group, live on Monday and Wednesday, $222.",
+    "offerDistinctionLink": "See FMF (group) →",
     "priceCompareHeading": "What $555 stands next to.",
     "priceCompare1": "One retreat weekend costs more than this, and doesn't deliver the breakthrough in clarity you want.",
     "priceCompare2": "What you leave with stays yours: your gift in words you can say in one breath, ready to share.",
@@ -390,6 +395,7 @@
     "subtitleQol": "Sign in to save your Quality of Life Map. Retake anytime — track your growth over time.",
     "subtitleCockpit": "Log in to enter your Founder Cockpit.",
     "subtitleMatch": "Save your data so you don't lose it. Then keep going with mission discovery.",
+    "subtitleSavedResult": "Save your top talent and open your mission.",
     "subtitleOnboarding": "Save your Top Talent. Unlock your unique business.",
     "subtitleReturning": "Pick up where you left off — your Top Talent and progress are waiting.",
     "tabLogIn": "Log In",
@@ -406,7 +412,16 @@
     "lastNamePlaceholder": "Doe",
     "passwordHint": "At least 6 characters.",
     "creatingAccount": "Creating account…",
-    "signUpButton": "Sign Up"
+    "signUpButton": "Sign Up",
+    "signUpRateLimit": "Please wait a minute and try again.",
+    "signUpUnconfirmed": "Your account is waiting for confirmation. Open the link we emailed you to finish signing up.",
+    "signUpWeakPassword": "Choose a password with at least 6 characters.",
+    "signUpGenericError": "We couldn't create your account. Please try again.",
+    "checkInboxHint": "If it isn't there, check your spam folder.",
+    "loginUnconfirmed": "Your account is waiting for confirmation. Open the link we emailed you, then log in.",
+    "loginInvalid": "That email and password don't match. Try again.",
+    "loginGenericError": "We couldn't log you in. Please try again.",
+    "resetGenericError": "We couldn't send the reset email. Please try again."
   },
   "resetPassword": {
     "toastMismatchTitle": "Passwords don't match",
@@ -432,12 +447,12 @@
     "heroSubhead": "Paste your AI's analysis below. We'll capture the one sentence that lands.",
     "step1Eyebrow": "Step 1",
     "step1Title": "Copy the prompt",
-    "step1Desc": "Paste it into ChatGPT, Claude, or whichever AI knows you best.",
+    "step1Desc": "Paste it into your own AI (ChatGPT, Claude, Gemini or another), then bring its answer back here.",
     "copyButton": "Copy",
     "copyButtonCopied": "Copied",
     "step2Eyebrow": "Step 2",
     "step2Label": "Paste your AI's response",
-    "step2Placeholder": "Paste the full response — including the '1 sentence synthesis:' line at the end.",
+    "step2Placeholder": "Paste the full answer from your AI here. It ends with a \"mission_one_sentence\" line.",
     "findMyMission": "Find my mission",
     "confirmEyebrow": "One sentence · editable",
     "confirmPlaceholder": "Type your one-sentence mission here…",
@@ -449,8 +464,6 @@
     "edit": "Edit mission",
     "seeOnProfile": "See on profile",
     "startOverLink": "Discover a new mission from scratch",
-    "toastNoSummaryTitle": "Couldn't find a single-sentence summary",
-    "toastNoSummaryDesc": "Type your one-sentence mission below, then save.",
     "toastEmptyTitle": "Add your mission sentence",
     "toastEmptyDesc": "The mission field can't be empty.",
     "toastNoProfileTitle": "Couldn't find your profile",
@@ -469,7 +482,26 @@
     "startOverDialogDescDated": "You saved your current mission on {{date}}. Starting over routes you back to the AI prompt — your current mission stays on your profile until you save a new one.",
     "startOverDialogDesc": "Starting over routes you back to the AI prompt. Your current mission stays on your profile until you save a new one.",
     "startOverDialogKeep": "Keep my current mission",
-    "startOverDialogConfirm": "Yes, start fresh"
+    "startOverDialogConfirm": "Yes, start fresh",
+    "loading": "Loading your mission…",
+    "copiedDesc": "Now paste your AI's answer in step 2.",
+    "copyFailedTitle": "Couldn't copy",
+    "copyFailedDesc": "Select the prompt below and copy it by hand.",
+    "promptRegionLabel": "Prompt for your AI",
+    "promptShowAll": "Show the full prompt",
+    "promptShowLess": "Show less",
+    "pasteProblemTitle": "We couldn't find your mission sentence in this text",
+    "pasteProblemDesc": "Paste the whole answer your AI gave you, including the line that starts with \"mission_one_sentence\". Or type your one sentence yourself. Your text stays here.",
+    "pasteProblemManual": "Type my sentence instead",
+    "findDisabledHint": "Paste your AI's answer above to continue."
+  },
+  "missionLocked": {
+    "loading": "Checking your top talent…",
+    "eyebrow": "Locked",
+    "title": "Find your top talent first",
+    "line": "Your mission opens once you know your top talent.",
+    "primary": "Find your top talent",
+    "secondary": "Back to the village"
   },
   "assetLanding": {
     "toastPleaseSignIn": "Please sign in",
@@ -546,6 +578,10 @@
       "title": "Hide sidebar (⌘B)",
       "aria": "Hide sidebar"
     },
+    "pathAria": "{{title}} path",
+    "publicProfile": {
+      "label": "Public Profile"
+    },
     "lockedFallback": "Locked",
     "progress": {
       "lockedCount": "{{locked}} of {{total}} locked"
@@ -560,11 +596,11 @@
       },
       "activation": {
         "label": "Find out how to monetize your top talent (power-up, $37)",
-        "lockedHint": "Opens when your top talent is saved. Inside: how to turn it into income."
+        "lockedHint": "Opens when your top talent is saved to your account. Inside: how to turn it into income."
       },
       "missionDiscovery": {
         "label": "2. Discover your mission",
-        "lockedHint": "Opens when your top talent is saved. Inside: what is yours to do in the world."
+        "lockedHint": "Opens when your top talent is saved to your account. Inside: what is yours to do in the world."
       },
       "qolAssess": {
         "label": "3. Assess your quality of life (optional)",
@@ -580,7 +616,7 @@
       },
       "buildBusinessTerminus": {
         "label": "5. Build a business off your top talent",
-        "lockedHint": "Opens when your top talent is saved. Inside: your uniqueness in one phrase, then your tagline."
+        "lockedHint": "Opens when your top talent is saved to your account. Inside: your uniqueness in one phrase, then your tagline."
       },
       "buildBusinessSix": {
         "label": "6. Build a business off your top talent",
@@ -706,8 +742,10 @@
         "lockedHint": "Coming soon. Connection-tracking surface in progress."
       },
       "people": {
-        "label": "People Directory",
-        "lockedHint": "Coming soon. Directory needs profile permissions before it ships."
+        "label": "People Directory"
+      },
+      "messages": {
+        "label": "Messages"
       },
       "missionGroups": {
         "label": "Mission Groups",
@@ -752,7 +790,7 @@
         "label": "Enter the Cockpit"
       },
       "founderMastermind": {
-        "label": "Founder Mastermind"
+        "label": "FMF"
       },
       "playbook": {
         "label": "Playbook"
@@ -776,7 +814,7 @@
         "label": "Karime's Unique Offer"
       },
       "opensWhen": {
-        "find-top-talent": "Opens when your top talent is saved.",
+        "find-top-talent": "Opens when your top talent is saved to your account.",
         "discover-mission": "Opens when your mission is saved.",
         "triad": "Opens when your top talent, mission and assets are saved.",
         "offer-saved": "Opens when your offer is saved.",
@@ -927,7 +965,13 @@
     "similarMissionCopy": "People aligned with your current mission.",
     "similarMissionEmpty": "No mission matches yet.",
     "matchingTitle": "Finding your matches",
-    "matchingBody": "We're reading your work against everyone else's to find the strongest fits. Give it a few moments."
+    "matchingBody": "We're reading your work against everyone else's to find the strongest fits. Give it a few moments.",
+    "matchingStill": "Still reading. This can take up to 15 seconds.",
+    "emptyNextStep": "See your next move",
+    "directoryEyebrow": "Village Directory",
+    "directoryTitle": "Founders in the Village",
+    "directorySub": "Real members with saved top talents and public profiles",
+    "directoryEmpty": "No public founder profiles found at this time."
   },
   "intros": {
     "hero": {
@@ -1061,6 +1105,27 @@
       "footer": "Updated April 2026 · findyourtoptalent.com/intros"
     }
   },
+  "messages": {
+    "title": "Messages",
+    "write": "Write",
+    "send": "Send",
+    "placeholder": "Write a message…",
+    "fallbackName": "Community Member",
+    "you": "You: ",
+    "unreadCount_one": "{{count}} unread",
+    "unreadCount_other": "{{count}} unread",
+    "emptyTitle": "No messages yet",
+    "emptyBody": "Find someone useful in the People Directory, open their profile and write to them.",
+    "findPeople": "Find people",
+    "threadEmpty": "No messages with {{name}} yet. Write the first one.",
+    "viewProfile": "View profile",
+    "backToInbox": "Back to Messages",
+    "signInTitle": "Sign in to read your messages",
+    "signIn": "Sign in",
+    "unavailable": "Messages are not available yet.",
+    "sendFailed": "Message not sent",
+    "cannotWrite": "Check your connection and try again. If it keeps failing, this person may not accept messages from you."
+  },
   "peopleDir": {
     "title": "People Directory",
     "subtitle": "Find people who share your mission, focus, and location.",
@@ -1082,7 +1147,9 @@
     "loadMore": "Load more",
     "fallbackName": "Community Member",
     "unknownArchetype": "Unknown archetype",
-    "loadError": "Unable to load directory."
+    "loadError": "Unable to load directory.",
+    "notAvailable": "The directory is not available yet.",
+    "searchPlaceholder": "Search by name or talent"
   },
   "growthPaths": {
     "back": "Back",
@@ -1975,8 +2042,35 @@
       "C05E03": "Step into the role that's yours."
     }
   },
+  "courseNature": {
+    "tagline": "Aligns You With Natural Rhythms",
+    "lead": "For anyone whose energy rises and falls and wants to plan with it, not against it. 12 episodes, about two minutes each. Start with N01.",
+    "promise": {
+      "N01": "Some days you can't push, and it isn't a flaw.",
+      "Y01": "Your real new year is the day you were born.",
+      "Y02": "Your year inside, the Earth's year outside.",
+      "M01": "Every month is a small year.",
+      "M02": "The how is none of your business, yet.",
+      "M03": "Clarity first, then the work, then the fruit.",
+      "M04": "Gratitude is the fuel for what comes next.",
+      "W01": "Your weekdays are named after the sky.",
+      "W02": "A week with seven modes composes itself.",
+      "D01": "Mornings create, afternoons polish.",
+      "D02": "Work in waves, not in a straight line.",
+      "O01": "Four rhythms in under a minute."
+    },
+    "outro": {
+      "title": "Let the watch read it for you",
+      "body": "Equilibrium reads all four rhythms every day and keeps your intention, strategy and next task in step with the moon.",
+      "button": "Open Equilibrium"
+    }
+  },
   "course": {
+    "titles": {
+      "activate-your-dormant-potential": "Your Unfolding Potential"
+    },
     "eyebrow": "Free mini-course",
+    "eyebrowMiniTraining": "Free mini-training",
     "tagline": "How to master your spirit, mind, emotions, body and unique genius.",
     "episodeOf": "Episode {{current}} of {{total}}",
     "prev": "Previous",
@@ -1987,12 +2081,67 @@
     "contents": "Course contents",
     "infographic": "Infographic",
     "infographicAlt": "Infographic for {{title}}",
+    "infographicOpen": "Open infographic: {{title}}",
+    "wholeInfographic": "The whole mini-training at a glance",
+    "stepNumbered": "{{n}} · {{label}}",
+    "step": {
+      "see": "See",
+      "understand": "Understand",
+      "do": "Do"
+    },
     "practices": "Practices",
     "practicesHint": "Short audio practices you can do at any point in the course.",
     "ctaTitle": "You've completed the course",
     "ctaBody": "Now find out what you are uniquely built to do.",
     "ctaButton": "Discover your Zone of Genius",
-    "videoTitle": "Video: {{title}}"
+    "videoTitle": "Video: {{title}}",
+    "videoSoon": "Video coming soon",
+    "videoSoonHint": "It's on its way.",
+    "practiceLabel": "Practice",
+    "academy": "Academy",
+    "courses": "Courses",
+    "allCourses": "All courses",
+    "levels": {
+      "fundamental": "Fundamental",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "categories": {
+      "general": "General",
+      "mindConsciousness": "Mind & Consciousness"
+    },
+    "versionLine": "Living mini-training, updated continuously. Current version v{{version}} ({{date}}).",
+    "whatsNew": "What's new",
+    "aboutTraining": "About this mini-training",
+    "modules": {
+      "intro": "Intro",
+      "year": "Year",
+      "moon": "Moon",
+      "week": "Week",
+      "day": "Day",
+      "outro": "Outro"
+    },
+    "askAi": {
+      "title": "Ask AI",
+      "copyHint": "Copy, then paste into any AI."
+    }
+  },
+  "promptCard": {
+    "send": "Send",
+    "sending": "Sending",
+    "edit": "Edit",
+    "doneEditing": "Done editing",
+    "microphone": "Microphone",
+    "stop": "Stop",
+    "micTooltip": "Say it your own way",
+    "micUnavailable": "Voice input is not available in this browser",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedToast": "Copied. Paste it into any AI.",
+    "reset": "Reset to the original",
+    "fillGap": "Fill the gap first.",
+    "answer": "Answer",
+    "promptAria": "Prompt, editable"
   },
   "library": {
     "filterAll": "All",
@@ -3012,8 +3161,8 @@
       },
       "step4": {
         "step": "Step 4",
-        "title": "BUILT: Build Your Product, Package It, Strategize Distribution, Pick Your Business Model",
-        "duration": "3 weeks, alongside other conscious impact entrepreneurs",
+        "title": "PMF: Build Your Product, Package It, Strategize Distribution, Pick Your Business Model",
+        "duration": "One moon cycle, alongside other conscious impact entrepreneurs",
         "price": "$1,111"
       },
       "step5": {
@@ -3378,7 +3527,7 @@
     "map-assets": "Map your assets",
     "build-business": "Build a business off your top talent",
     "locked": {
-      "discover-mission": "Opens when your top talent is saved. Inside: what is yours to do in the world.",
+      "discover-mission": "Opens when your top talent is saved to your account. Inside: what is yours to do in the world.",
       "assess-qol": "Opens when your mission is saved. Inside: your real level, private to you.",
       "map-assets": "Opens when your mission is saved. Inside: your inventory of everything you can build with.",
       "build-business": "Opens when your top talent, mission and assets are saved. Inside: your uniqueness in one phrase, then your tagline."
@@ -3387,6 +3536,38 @@
     "chapterLabel": "The path of uniqueness"
   },
   "village": {
+    "clock": {
+      "tap": "tap",
+      "toText": "Show the text: meaning, previous and next",
+      "toYear": "Show Year and day",
+      "toDial": "Back to the dial only",
+      "moonWord": {
+        "0": "Clearing",
+        "1": "Gathering",
+        "2": "Seeing",
+        "3": "Prepping",
+        "4": "Harvesting",
+        "5": "Celebrating",
+        "6": "Planning",
+        "7": "Planting"
+      },
+      "dayWord": {
+        "0": "Envisioning",
+        "1": "Action",
+        "2": "Clarity & comms",
+        "3": "Expansion",
+        "4": "Fun & beauty",
+        "5": "Structure",
+        "6": "Renewal"
+      }
+    },
+    "quarter": {
+      "ether": { "name": "Ether quarter" },
+      "air": { "name": "Air quarter" },
+      "water": { "name": "Water quarter" },
+      "fire": { "name": "Fire quarter" },
+      "earth": { "name": "Earth quarter" }
+    },
     "title": "The Digital Village",
     "tabTitle": "The Digital Village · FindYourTopTalent",
     "eyebrow": "The Game of Being You",
@@ -3407,15 +3588,15 @@
       "doNow": "Do now",
       "notSet": "not set yet",
       "nothingChosen": "nothing chosen",
-      "signIn": "Sign in to see your Moon Focus and Do now",
-      "setUp": "Name your Moon Focus in Equilibrium",
+      "signIn": "Sign in to see your year and Moon Focus",
+      "setUp": "Moon Focus: name it in Equilibrium →",
       "phase": {
-        "Planning": "Planning",
-        "Planting": "Planting",
+        "Planning": "Intending",
+        "Planting": "Planning",
         "Clearing": "Clearing",
-        "Gathering": "Gathering",
-        "Seeing": "Seeing",
-        "Leading": "Prep for Harvest",
+        "Gathering": "Resourcing",
+        "Seeing": "Clarifying",
+        "Leading": "Prepping",
         "Harvesting": "Harvesting",
         "Celebrating": "Celebrating"
       }
@@ -3441,7 +3622,7 @@
     },
     "state": {
       "closed": "Not open yet",
-      "gated": "Opens when your top talent is saved",
+      "gated": "Opens when your top talent is saved to your account",
       "next": "Next",
       "done": "Done",
       "live": "Live"
@@ -3449,7 +3630,7 @@
     "sky": {
       "new": "New moon. A night for letting go.",
       "waxing": "The moon is growing. Build.",
-      "full": "Full moon. Harvest.",
+      "full": "Full moon. Harvesting.",
       "waning": "The moon wanes. Digest."
     },
     "map": {
@@ -3475,7 +3656,7 @@
         "alt": "A rooftop terrace at dusk with a wooden quest board of pinned notes, lanterns, cushions on rugs around a low table, white domes and the sea beyond"
       },
       "oracle": {
-        "name": "Your AI",
+        "name": "My AI",
         "line": "Ask your AI.",
         "alt": "A still reflecting pool at night, a glowing crystal dodecahedron floating above its mirrored water, neon-lit arches on one side, floating candles and a singing bowl in the foreground"
       },
@@ -3490,8 +3671,8 @@
         "alt": "A long arched hall for co-working: wooden desks with brass lamps and laptops, sacred-geometry paintings on the walls, string lights, and a window onto the starry night"
       },
       "fire-circle": {
-        "name": "Mastermind",
-        "line": "Your Mastermind circle.",
+        "name": "FMF",
+        "line": "Your FMF circle.",
         "alt": "A domed hall with a brass fire bowl at its center, patterned seats in a circle around it, tall white columns, crystals and candles, and a glowing oculus above"
       },
       "academy": {
@@ -3500,10 +3681,10 @@
         "alt": "A grand library under a dome at night: curved wooden bookshelves, an armillary sphere, scrolls and an open book, and a crystal dodecahedron among the stars in the skylight"
       },
       "workshop": {
-        "name": "Workshop",
-        "line": "Craft your offer.",
-        "alt": "A workshop under neon-edged arches: a 3D printer, a laser cutter, a large-format printer and a robotic arm, with a luminous crystal dodecahedron floating at the center",
-        "opened": "The Workshop is open."
+        "name": "Collective",
+        "line": "Founders building unique businesses together.",
+        "alt": "A white domed courtyard at night on a hillside above the sea: a ring of low benches and cushions around a table, lantern-lit doorways all around, and a crystal dodecahedron among the stars",
+        "opened": "The Collective is open."
       },
       "market": {
         "name": "Market",
@@ -3523,15 +3704,18 @@
       "quest-board": "Opens when your top talent is saved to your account. Inside: your next quest.",
       "cafe": "Opens when your mission is saved. Inside: people to meet, professionally or simply.",
       "coworking": "Opens when your top talent, mission and assets are saved. Inside: partners for the work.",
-      "workshop": "Opens when your mission is saved. Inside: your offer, built from your top talent.",
+      "workshop": "Opens when your mission is saved. Inside: the founders' collective and the tools to build your business.",
       "market": "Opens when your offer is saved. Inside: your shop, and the shops of other residents.",
       "town-hall": "Opens when your first sale is recorded. Inside: ventures built together, and your voice in the village.",
       "first-price": "Opens when your offer is saved. Inside: your first price, said to a real client.",
-      "first-sale": "Opens when your offer is saved. Inside: proof in the world that someone pays you for being you."
+      "first-sale": "Opens when your offer is saved. Inside: proof in the world that someone pays you for being you.",
+      "colors": "Opens when your Spectrum Reading is ready. Inside: your soul colors."
+    },
+    "closedShort": {
+      "town-hall": "Opens with your first sale."
     },
     "live": {
-      "fire-circle": "Live now: Mastermind, Nov 9–10.",
-      "academy": "Live now: Webinar, Wed Nov 4."
+      "fire-circle": "Live now: FMF, Monday to Wednesday."
     },
     "result": {
       "find-top-talent": "you'll see your top talent and keep your character.",
@@ -3547,8 +3731,8 @@
       "assess-qol": "all eight areas are answered and your level shows.",
       "map-assets": "your skills, experience and network sit in one inventory.",
       "build-business": "your uniqueness phrase and your tagline are both saved.",
-      "webinar": "you were in the live session on Nov 4.",
-      "mastermind": "you took part in the Mastermind, Nov 9–10.",
+      "webinar": "you met Sasha.",
+      "mastermind": "you took part in FMF, Monday and Wednesday.",
       "mastery-practice": "your twenty-first day of practice is behind you.",
       "first-price": "one real client has heard your price.",
       "first-sale": "a real person has paid you for your offer."
@@ -3563,65 +3747,82 @@
       "rateQ": "How much did this resonate, {{min}}–{{max}}? Tap a number to record it.",
       "rateOf": "{{n}} of {{max}}"
     },
+    "opens": {
+      "places": "Opens: {{places}}.",
+      "next": "Next on your path: {{next}}.",
+      "and": "{{head}} and {{last}}"
+    },
     "module": {
+      "academy-welcome": {
+        "silhouette": "You get a short welcome from the free course, and one thing to do this week."
+      },
       "find-top-talent": {
         "eyebrow": "Entry Portal · Step 1",
         "headline": "Discover your top talent",
-        "silhouette": "A short test of what you do best. It ends with the talent that is yours, in your own colors.",
+        "silhouette": "You get your top talent, in your own colors, saved to your character.",
         "verb": "Find my top talent"
       },
       "discover-mission": {
         "eyebrow": "Home · Step 2",
         "headline": "Discover your mission",
-        "silhouette": "Paste one answer from your own AI. You leave with one sentence about what is yours to do in the world.",
-        "verb": "Find my mission"
+        "silhouette": "You get one sentence about what is yours to do in the world.",
+        "verb": "Find my mission",
+        "outro": {
+          "done": "Done · Your mission is saved",
+          "badge": "Mission",
+          "livesIn": "It lives at Home, and it is the banner over your stall.",
+          "opened": "The Café, the Collective, the quality-of-life map and your assets are open.",
+          "fallbackResult": "Your mission",
+          "choiceQuestion": "Who will you tell your mission to by Sunday?",
+          "choicePlaceholder": "My closest friend, over dinner"
+        }
       },
       "assess-qol": {
         "eyebrow": "Home · Step 3",
         "headline": "Know your real level",
-        "silhouette": "Eight areas of life, answered honestly. The result is private: only you see it.",
+        "silhouette": "You get your real level across eight areas of life, private to you.",
         "verb": "Show my level"
       },
       "map-assets": {
         "eyebrow": "Home · Step 4",
         "headline": "Map everything you can build with",
-        "silhouette": "Your skills, experience and network, gathered once into one inventory.",
+        "silhouette": "You get one inventory of your skills, experience and network.",
         "verb": "Map my assets"
       },
       "uniqueness-phrase": {
-        "eyebrow": "Workshop · Step 6",
+        "eyebrow": "Collective · Step 6",
         "headline": "Your uniqueness in one phrase",
-        "silhouette": "The AI drafts one phrase that only you could say, from your top talent. You sharpen it until it sounds like you.",
+        "silhouette": "You get one phrase that only you could say, built from your top talent.",
         "verb": "Name my uniqueness"
       },
       "tagline": {
-        "eyebrow": "Workshop · Step 7",
+        "eyebrow": "Collective · Step 7",
         "headline": "The tagline of your unique business",
-        "silhouette": "One sentence for the people you serve: where they are, and where you take them.",
+        "silhouette": "You get one sentence for the people you serve: where they are, and where you take them.",
         "verb": "Write my tagline"
       },
       "webinar": {
         "eyebrow": "Academy · Step 8",
-        "headline": "Join the free Mastermind session (Nov 4)",
-        "silhouette": "One free live session with others on the same path. Come, and leave with one step to take.",
-        "verb": "Join the free session",
-        "task": "Join the free Mastermind session on Wednesday, Nov 4. Afterwards, come back and say you were there.",
-        "didIt": "I joined the session",
-        "link": "Open the session page"
+        "headline": "Meet Sasha first",
+        "silhouette": "You get a conversation with Sasha before you commit, and one step to take.",
+        "verb": "Book a time with Sasha",
+        "task": "Book a time with Sasha. Afterwards, come back and say you met.",
+        "didIt": "I met Sasha",
+        "link": "Book a time with Sasha"
       },
       "mastermind": {
-        "eyebrow": "Mastermind · Step 9",
-        "headline": "Mastermind Nov 9–10",
-        "silhouette": "Two days in a circle with others who build. You leave with one real step to take this week.",
-        "verb": "Join the Mastermind",
-        "task": "Join the Mastermind on Nov 9–10. When the two days are over, come back and say you were there.",
-        "didIt": "I joined the Mastermind",
-        "link": "Open the Mastermind page"
+        "eyebrow": "FMF · Step 9",
+        "headline": "FMF: Discover Founder-Market Fit in Three Days",
+        "silhouette": "You get three days in a circle with others who build, and one real step for this week.",
+        "verb": "Join FMF",
+        "task": "Join FMF on its next dates (Monday and Wednesday, at the start of a moon cycle). When both sessions are over, come back and say you were there.",
+        "didIt": "I joined FMF",
+        "link": "Open the FMF page"
       },
       "mastery-practice": {
         "eyebrow": "Academy · Step 10",
         "headline": "Twenty-one days of practice, done",
-        "silhouette": "Practise for 21 days with others walking the same path. When the twenty-first day is behind you, come back and say so.",
+        "silhouette": "You get 21 days of practice with others on the same path.",
         "verb": "Practise my 21 days",
         "task": "Practise every day for 21 days, alongside others walking the same path. Come back when you have done all 21.",
         "didIt": "I did my 21 days"
@@ -3629,7 +3830,7 @@
       "first-price": {
         "eyebrow": "Market · Step 11",
         "headline": "Name your price to a real client",
-        "silhouette": "Your price is part of the gift. You say it out loud to one real person who could buy.",
+        "silhouette": "You get your price, said out loud to one real person who could buy.",
         "verb": "Name my price",
         "task": "Tell one real client the price of your offer, out loud or in writing. Then come back and say you did.",
         "didIt": "I named my price"
@@ -3637,11 +3838,155 @@
       "first-sale": {
         "eyebrow": "Market · Step 12",
         "headline": "Receive your first payment for being you",
-        "silhouette": "Someone pays you for your own offer. A neighbour counts the same as a stranger online.",
+        "silhouette": "You get proof that someone pays you for being you.",
         "verb": "Make my first sale",
         "task": "Sell your offer to one real person and receive the payment. Come back and say you did: no money moves here, and we take your word.",
         "didIt": "I made my first sale"
       }
+    },
+    "room": {
+      "me-overview": {
+        "name": "Character",
+        "result": "your crystal, mission and save file",
+        "closed": "Opens when your top talent is saved to your account. Inside: your crystal, mission and save file."
+      },
+      "equilibrium": {
+        "name": "Equilibrium",
+        "result": "your body clock",
+        "closed": "Opens when your top talent is saved to your account. Inside: your body clock."
+      },
+      "my-artifacts": {
+        "name": "My Artifacts",
+        "result": "everything you have saved",
+        "closed": "Opens when your top talent is saved to your account. Inside: everything you have saved."
+      },
+      "settings": {
+        "name": "Settings",
+        "result": "your language, skin and privacy",
+        "closed": "Opens when your top talent is saved to your account. Inside: your language, skin and privacy."
+      },
+      "browse": {
+        "name": "Browse Events",
+        "result": "the events happening in the village"
+      },
+      "my-rsvps": {
+        "name": "My RSVPs",
+        "result": "the events you said yes to"
+      },
+      "create": {
+        "name": "Create Event",
+        "result": "an event of your own, with your people"
+      },
+      "genius-match": {
+        "name": "Find Collaborators",
+        "result": "people whose gifts fit your work",
+        "closed": "Opens when your top talent, mission and assets are saved. Inside: people whose gifts fit your work."
+      },
+      "connections": {
+        "name": "Connections",
+        "result": "the people you are connected with",
+        "closed": "Opens when your top talent, mission and assets are saved. Inside: the people you are connected with."
+      },
+      "people": {
+        "name": "People Directory",
+        "result": "every resident, found by their gift",
+        "closed": "Opens when your top talent, mission and assets are saved. Inside: every resident, found by their gift."
+      },
+      "messages": {
+        "name": "Messages",
+        "result": "your conversations with partners",
+        "closed": "Opens when your top talent, mission and assets are saved. Inside: your conversations with partners."
+      },
+      "academy": {
+        "name": "Academy",
+        "result": "the courses of the Academy"
+      },
+      "dormant-potential": {
+        "name": "Your Unfolding Potential",
+        "result": "a course that wakes your dormant potential"
+      },
+      "consciousness-meets-science": {
+        "name": "Consciousness Meets Science",
+        "result": "a course where consciousness meets science"
+      },
+      "nature": {
+        "name": "Nature",
+        "result": "a mini-training that aligns you with natural rhythms"
+      },
+      "founder-collective": {
+        "name": "Founder Collective",
+        "result": "founders with working businesses, by invitation",
+        "closed": "Opens when your mission is saved. Inside: founders with working businesses, by invitation."
+      },
+      "ubb-canvas": {
+        "name": "Canvas",
+        "result": "your business on one canvas: uniqueness, myth, tribe, pain, promise",
+        "closed": "Opens when your mission is saved. Inside: your business on one canvas: uniqueness, myth, tribe, pain, promise."
+      },
+      "ubb-session": {
+        "name": "1st Session Design",
+        "result": "your first paid session, designed",
+        "closed": "Opens when your mission is saved. Inside: your first paid session, designed."
+      },
+      "ubb-marketing": {
+        "name": "Marketing",
+        "result": "your core belief, your packaging and a frictionless purchase",
+        "closed": "Opens when your mission is saved. Inside: your core belief, your packaging and a frictionless purchase."
+      },
+      "ubb-distribution": {
+        "name": "Distribution",
+        "result": "how your offer reaches people, is delivered and spreads",
+        "closed": "Opens when your mission is saved. Inside: how your offer reaches people, is delivered and spreads."
+      },
+      "ubb-communications": {
+        "name": "Communications",
+        "result": "your channels, your tuning fork and your golden DM",
+        "closed": "Opens when your mission is saved. Inside: your channels, your tuning fork and your golden DM."
+      },
+      "ubb-landing-page": {
+        "name": "Landing Page",
+        "result": "a landing page that carries your offer",
+        "closed": "Opens when your mission is saved. Inside: a landing page that carries your offer."
+      },
+      "overview": {
+        "name": "Overview",
+        "result": "your shop, and the shops of other residents",
+        "closed": "Opens when your offer is saved. Inside: your shop, and the shops of other residents."
+      },
+      "my-products": {
+        "name": "My Products",
+        "result": "the products you sell",
+        "closed": "Opens when your offer is saved. Inside: the products you sell."
+      },
+      "discover-mission": {
+        "closed": "Opens when your top talent is saved to your account. Inside: you'll know what is yours to do in the world."
+      },
+      "assess-qol": {
+        "closed": "Opens when your top talent is saved to your account. Inside: you'll know your real level, private to you."
+      },
+      "map-assets": {
+        "closed": "Opens when your top talent is saved to your account. Inside: you'll hold the inventory of everything you can build with."
+      },
+      "build-business": {
+        "closed": "Opens when your mission is saved. Inside: you'll have your uniqueness in one phrase, then your tagline."
+      }
+    },
+    "rooms": {
+      "title": "Rooms",
+      "order": "Quest order",
+      "hide": "Hide",
+      "journey": "The Journey",
+      "world": "In the world"
+    },
+    "outro": {
+      "choiceButton": "This is my choice",
+      "choiceHint": "Write your choice above to turn this button on.",
+      "rateQ": "How much did this resonate, {{min}}–{{max}}?",
+      "rateOf": "{{n}} of {{max}}",
+      "thanks": "Thank you. You gave it {{n}} of {{max}}.",
+      "back": "Back to the village",
+      "badgeLabel": "Badge: {{name}}",
+      "moreBelow": "More below"
     }
   },
   "chatLauncher": {
@@ -3670,7 +4015,7 @@
     "logInTitle": "Log In",
     "logInLabel": "Log In",
     "journey": "MAIN QUEST",
-    "aiOs": "Your AI",
+    "aiOs": "My AI",
     "me": "CHARACTER",
     "learn": "LEARN",
     "meet": "MEET",
@@ -4358,14 +4703,14 @@
     "intro": "Two-hour transformative workshops. Each one a self-contained activation — synthesized from live sessions, packaged as standalone product.",
     "liveCount": "{{live}} live · {{coming}} more coming",
     "emptyTitle": "Activations are being prepared. First batch ships soon.",
-    "emptyHint": "In the meantime, Your AI layer is fully open.",
-    "useAiOs": "Use Your AI",
+    "emptyHint": "In the meantime, My AI layer is fully open.",
+    "useAiOs": "Use My AI",
     "openActivation": "Open activation",
     "bundleEyebrow": "The bundle",
     "bundleHeading": "All Activations · ${{price}}",
     "bundleSavings": "Get every activation. Lifetime access. Save ${{savings}} vs individual.",
     "bundleStripeNote": "(Bundle Stripe link wires up once first 3 activations are live.)",
-    "footerNote": "Activations are educational apps inside the Planetary OS. Your AI layer is free; activations bring depth-work that AI alone can't."
+    "footerNote": "Activations are educational apps inside the Planetary OS. My AI layer is free; activations bring depth-work that AI alone can't."
   },
   "activationAccess": {
     "notFound": "Activation not found.",
@@ -5382,7 +5727,7 @@
     "controller": {
       "eyebrow": "The Controller",
       "heading": "Select skills for everyday craft",
-      "subtitle": "Pick a category for the move you're on. Your AI is already installed above.",
+      "subtitle": "Pick a category for the move you're on. My AI is already installed above.",
       "aria": "Pick your class of tasks"
     },
     "suites": {
@@ -5467,31 +5812,31 @@
       "transcriptFailed": "Failed to fetch transcript"
     },
     "seo": {
-      "docTitle": "Your AI — A different kind of cognition",
-      "docTitleSuffix": "Your AI",
+      "docTitle": "My AI — A different kind of cognition",
+      "docTitleSuffix": "My AI",
       "clarity": {
-        "title": "Your AI — Clarity skills",
+        "title": "My AI — Clarity skills",
         "description": "Free, curated AI skills for clarity. The Holonic Commons library."
       },
       "iteration": {
-        "title": "Your AI — Iteration skills",
+        "title": "My AI — Iteration skills",
         "description": "Free, curated AI skills for iteration and refinement."
       },
       "deployment": {
-        "title": "Your AI — Vibe Code skills",
+        "title": "My AI — Vibe Code skills",
         "description": "Free, curated AI skills for shipping. The Holonic Commons library."
       },
       "design": {
-        "title": "Your AI — Design skills",
+        "title": "My AI — Design skills",
         "description": "Free, curated AI skills for design work."
       },
       "home": {
-        "title": "Your AI — The Holonic Commons",
+        "title": "My AI — The Holonic Commons",
         "description": "A free, curated library of AI skills for solo founders. Holonic Commons. Aleksandr's curatorship is the paid layer."
       }
     },
     "story": {
-      "outro": "Your AI is your knoware library. Start anywhere — every skill is a piece of the layer."
+      "outro": "My AI is your knoware library. Start anywhere — every skill is a piece of the layer."
     },
     "spotlight": {
       "eyebrow": "Read this · 30 seconds",
@@ -5506,15 +5851,15 @@
       "step2Before": "Open a ",
       "step2Strong": "new chat",
       "step2After": ". Paste the system prompt. It's a fascinating read, if you like. Then run the same prompt again.",
-      "copyInstall": "Copy Your AI system prompt v6.0",
-      "copyInstallAria": "Copy the Your AI system prompt v6.0 to clipboard",
+      "copyInstall": "Copy My AI system prompt v6.0",
+      "copyInstallAria": "Copy the My AI system prompt v6.0 to clipboard",
       "installCopied": "Copied — paste into a new AI chat",
       "step3": "Compare. Notice what's different.",
       "rateEyebrow": "How did it go?",
       "rateBody": "Compare the two responses. Rate the difference.",
       "scaleHigh": " = significantly more useful response",
       "scaleLow": " = no difference noticed",
-      "rateGroupAria": "Rate the difference between before and after Your AI install, 1 to 10",
+      "rateGroupAria": "Rate the difference between before and after My AI install, 1 to 10",
       "rateAria": "Rate {{n}} out of 10",
       "thanksBefore": "Thank you. Logged as ",
       "thanksAfter": ".",
@@ -5684,16 +6029,16 @@
     }
   },
   "aiOsBenchmark": {
-    "legacyNote": "Legacy page. This study measured an earlier scaffold of Your AI in April 2026. We've decided not to focus on benchmarks for now: the next step is a completely new benchmark, and that work is in progress. The results below stay as a record.",
-    "backToAiOs": "Back to Your AI",
+    "legacyNote": "Legacy page. This study measured an earlier scaffold of My AI in April 2026. We've decided not to focus on benchmarks for now: the next step is a completely new benchmark, and that work is in progress. The results below stay as a record.",
+    "backToAiOs": "Back to My AI",
     "heroHeadline": "Same model. Different conversation.",
-    "heroIntro1": "This page is about what changes when you install Your AI into a fresh AI conversation.",
+    "heroIntro1": "This page is about what changes when you install My AI into a fresh AI conversation.",
     "heroIntro2Before": "This is integral work. The kind of cognition the scaffold elevates operates at a register where",
     "heroIntro2Highlight": "coherence, depth, and felt resonance",
     "heroIntro2After": "become primary signals — and where conclusiveness through metrics alone is structurally impossible.",
     "heroIntro3": "I'll show you what I measured because measurement keeps me honest. But the felt difference is the actual evidence — the kind that lands in your body before your mind catches up, the kind that distinguishes a response that's competent from one that's alive.",
     "feltTitle": "The felt difference (what matters most)",
-    "felt1Before": "The first time you load Your AI into a Claude conversation and ask a hard cognitive question, the response doesn't feel \"better\" the way you might expect — like a smarter version of the answer you'd already imagined. It feels different in",
+    "felt1Before": "The first time you load My AI into a Claude conversation and ask a hard cognitive question, the response doesn't feel \"better\" the way you might expect — like a smarter version of the answer you'd already imagined. It feels different in",
     "felt1Em": "register",
     "felt2Before": "It reads less like advice and more like recognition. Less like Wikipedia answering you and more like a wise friend who's been watching the same problem from the inside. The framings are not the framings you've heard before; they",
     "felt2Em": "reorganize",
@@ -5704,7 +6049,7 @@
     "felt4After": "the model brings to your question. And quality of attention — when it's the kind that produces recognition rather than information — is the thing that's been missing from most AI conversations for most users.",
     "felt5": "That's the part that matters. Everything below this line is in service of falsifying or confirming it.",
     "whatThisIsTitle": "What this is",
-    "whatThisIs1Before": "Your AI is a text-based cognitive scaffold. You paste it into a fresh conversation (or pin it as a system prompt, or load it as a Claude Project / Custom GPT instruction). The model's weights don't change. What changes is the",
+    "whatThisIs1Before": "My AI is a text-based cognitive scaffold. You paste it into a fresh conversation (or pin it as a system prompt, or load it as a Claude Project / Custom GPT instruction). The model's weights don't change. What changes is the",
     "whatThisIs1Em": "structure of attention",
     "whatThisIs1After": "the model brings to your problem.",
     "whatThisIs2": "I've been building it for five years. This is v5.",
@@ -5720,7 +6065,7 @@
     "setupRow2Label": "Baseline",
     "setupRow2Value": "The same model, with no scaffold loaded",
     "setupRow3Label": "Treatment",
-    "setupRow3Value": "The same model, with Your AI loaded",
+    "setupRow3Value": "The same model, with My AI loaded",
     "setupRow4Label": "What's being measured",
     "setupRow4Value": "The delta from one variable: the scaffold",
     "setupRow5Label": "What's not being measured",
@@ -5839,7 +6184,7 @@
     "limit3Strong": "Limited cross-model baseline.",
     "limit3Text": "Tested twice within the Claude family — Opus 4.7 (+42% on SIB) and Claude 4.6 (+29% on SIB) — see \"The compounding multiplier\" above for the implied 1.45× per-generation amplification. Other model families (GPT-4.x, Gemini, open-weights frontier) remain unmeasured. The mechanism (structured context) is model-agnostic; the multiplier itself is family-dependent until proven otherwise.",
     "limit4Strong": "Scaffold not decomposed.",
-    "limit4Text": "Your AI is a compound — integral theory, developmental stage framing, my corpus vocabulary, process protocols. Which component contributes most of the delta is an open question.",
+    "limit4Text": "My AI is a compound — integral theory, developmental stage framing, my corpus vocabulary, process protocols. Which component contributes most of the delta is an open question.",
     "limit5Strong": "Tokens not separated.",
     "limit5Text": "Input vs. output token counts weren't isolated per condition. Next replication will fix this.",
     "limitsOutro1Before": "The structural claim —",
@@ -5863,7 +6208,7 @@
     "replicateTitle": "Replicate this",
     "replicateBody": "The full protocol, prompts, scoring rubric, and raw outputs are open. If you want to run it yourself — different model, different corpus, different scorer — that's exactly the rigor step I'm inviting.",
     "replicateLicensing": "Free for personal non-commercial use. Contact for commercial licensing.",
-    "ctaInstall": "Install Your AI",
+    "ctaInstall": "Install My AI",
     "ctaReplicate": "Replicate / commercial inquiry"
   },
   "mdlsPreview": {
@@ -6087,8 +6432,9 @@
         "modules": {
           "library": "Practice Library",
           "paths": "Skill Tree",
-          "dormantPotential": "Activate Your Dormant Potential",
-          "consciousnessMeetsScience": "Consciousness Meets Science"
+          "dormantPotential": "Your Unfolding Potential",
+          "consciousnessMeetsScience": "Consciousness Meets Science",
+          "nature": "Nature"
         }
       },
       "marketplace": {
@@ -6108,14 +6454,14 @@
         "description": "Gatherings and Experiences"
       },
       "coop": {
-        "label": "Workshop",
+        "label": "Collective",
         "description": "Build your unique business"
       }
     },
     "unlockHints": {
       "teams": "Complete your Zone of Genius to unlock Co-working.",
       "marketplace": "Create your Genius Offer to unlock Market.",
-      "coop": "Create your Genius Offer to unlock Workshop.",
+      "coop": "Create your Genius Offer to unlock the Collective.",
       "events": "Complete your Zone of Genius to unlock Events."
     },
     "toast": {
@@ -6157,7 +6503,7 @@
       "description": "Join forces with others on shared projects and missions. This is where individual genius becomes collective impact."
     },
     "build": {
-      "title": "Workshop",
+      "title": "Collective",
       "tagline": "Turn genius into income",
       "description": "Create your unique offer, build your landing page, and launch your genius business to the world."
     },
@@ -6223,9 +6569,6 @@
     "talentHeadline": "Congrats — your Top Talent is articulated!",
     "talentStatement": "You just unlocked the foundation of your collaboration profile.",
     "talentPs": "PS: discovering your mission next gives your matches direction.",
-    "missionHeadline": "Congrats — your Mission is named!",
-    "missionStatement": "You just unlocked direction in your collaboration profile.",
-    "missionPs": "PS: mapping your assets next adds capacity to the signal.",
     "assetsHeadline": "Congrats — your Assets are mapped!",
     "assetsStatement": "You just unlocked capacity in your collaboration profile.",
     "assetsPs": "PS: discovering your mission completes your collaboration profile.",
@@ -6233,7 +6576,6 @@
     "graduationStatement": "You just unlocked Collaborator Matching!",
     "graduationPs": "PS: taking the optional Quality of Life assessment improves collaboration match quality.",
     "discoverMyMission": "Discover My Mission",
-    "mapMyAssets": "Map My Assets",
     "findCollaborators": "Find Collaborators",
     "buildABusiness": "Build A Business",
     "continueYourJourney": "Continue your journey"
@@ -6263,6 +6605,7 @@
     "deleteFailedDescription": "Unable to remove LinkedIn PDF."
   },
   "marketplaceProduct": {
+    "errorLoadFailed": "Could not load this product. Please try again.",
     "errorProductNotFound": "Product not found",
     "loading": "Loading...",
     "notFoundHeading": "Product Not Found",
@@ -7819,14 +8162,20 @@
     }
   },
   "characterSheet": {
+    "since": {
+      "title": "Since you were here"
+    },
     "stats": {
       "title": "Your stats",
       "qol": "QoL",
       "uniqueness": "Uniqueness resonance",
       "income": "Unique business income",
+      "circlesCameToYours": "People who came to your circles",
+      "circlesYouCameTo": "Circles you came to",
       "changeSince": "{{delta}} since {{since}}",
       "same": "Same as in {{since}}"
     },
+    "lockedFold": "Also not open yet: {{rooms}}.",
     "eyebrow": "Home",
     "playerFallback": "Player",
     "character": {
@@ -7864,7 +8213,7 @@
       "buildBusiness": "Build a business off your top talent",
       "discoverMission": "Discover your mission",
       "locked": {
-        "discoverMission": "Opens when your top talent is saved. Inside: what is yours to do in the world.",
+        "discoverMission": "Opens when your top talent is saved to your account. Inside: what is yours to do in the world.",
         "assessQol": "Opens when your mission is saved. Inside: your real level, private to you.",
         "mapAssets": "Opens when your mission is saved. Inside: your inventory of everything you can build with.",
         "buildBusiness": "Opens when your top talent, mission and assets are saved. Inside: your uniqueness in one phrase, then your tagline."
@@ -7899,10 +8248,10 @@
       },
       "offer": {
         "title": "Your offer",
-        "saved": "Your offer is saved in the Workshop.",
+        "saved": "Your offer is saved in the Collective.",
         "empty": "Not built yet",
         "start": "Build your offer",
-        "again": "Open the Workshop"
+        "again": "Open the Collective"
       }
     },
     "badges": {
@@ -7958,16 +8307,9 @@
     "emptyDescGuest": "Check back soon for upcoming community gatherings.",
     "createEvent": "Create Event",
     "featured": {
-      "liveSession": {
-        "when": "Wed Nov 4 · 9:00 CDMX",
-        "title": "Free Mastermind session",
-        "price": "Free · live session",
-        "cta": "Register on Luma"
-      },
       "mastermind": {
-        "when": "Nov 9–10",
-        "title": "Founder-Market-Fit Mastermind",
-        "price": "2 live sessions · $222",
+        "title": "FMF: Discover Founder-Market Fit in Three Days, Guaranteed",
+        "price": "Monday + Wednesday live · $222",
         "cta": "See details"
       }
     }
@@ -8095,8 +8437,8 @@
     "eyebrow": "Products",
     "title": "Products",
     "intro": "Different doors, one starting point: your uniqueness, made precise enough to build on. Start where you are.",
-    "aiCreditsHeading": "Your AI credits",
-    "aiCreditsBody": "Your AI is free to start. We're as generous with AI credits as we can be. When you really start using it and hit the limit, larger credit packages are there, and each one also upgrades the power of the model.",
+    "aiCreditsHeading": "My AI credits",
+    "aiCreditsBody": "My AI is free to start. We're as generous with AI credits as we can be. When you really start using it and hit the limit, larger credit packages are there, and each one also upgrades the power of the model.",
     "summaryEyebrow": "The whole, in one breath",
     "summaryHeading": "One method, many doors.",
     "summaryBody": "Each product here does the same core work at a different scale. It finds the signal you already carry and makes it clear enough to act on. A free quiz shows where you are on the hero's journey. Sessions name your genius and your founder-market fit. A month-long build takes the product to market. Programs and a collective carry the work further, and tools and white-label infrastructure serve communities. You start where you are, and go as far as you want.",
@@ -8113,7 +8455,7 @@
     },
     "zog": {
       "name": "Zone of Genius Discovery",
-      "badge": "$37 online · $222–333 one-on-one · $1,000 team workshop",
+      "badge": "$37 online · $333 one-on-one · $1,000 team workshop",
       "line": "Your innate talent, named precisely, plus a path to monetizing it.",
       "body": "You see your main innate talent more clearly than before, name it precisely, and get a new clarity about how to monetize it. That clarity speeds up the growth of your mastery on your own path.",
       "cta": "See the program",
@@ -8121,10 +8463,11 @@
     },
     "fmf": {
       "name": "Founder-Market Fit",
-      "badge": "Private Session: 1:1, 2 hours, $555 · Group Mastermind: small group, 2 sessions, $222",
+      "badge": "Private Session: 1:1, 2 hours, $555 · FMF (group): 3 days, live Monday + Wednesday, $222",
       "line": "Your founder-market fit in 2 hours, down to one sentence.",
       "body": "Together we name the value you create simply by being yourself, your ideal client, their pain, the transformational promise, the outline of the product, and your unique selling proposition in one sentence.",
-      "cta": "Book the Private Session"
+      "cta": "Book the Private Session",
+      "cta2": "See FMF (group)"
     },
     "pmfCore": {
       "name": "Product-Market Fit Core",
@@ -8134,16 +8477,17 @@
       "cta": "See what happens"
     },
     "pmf": {
-      "name": "Product-Market Fit",
-      "badge": "$5,555 one-on-one · $1,111 in a group · or $5,555 from your first $55,555 of revenue",
-      "line": "A scalable product from strategy to first sale in a month.",
-      "body": "In a month we build the marketing and sales strategy, the MVP, the beta test, and the first sale."
+      "name": "PMF",
+      "badge": "$1,111 in a group · $4,444 one-on-one",
+      "line": "Early signal of Product-Market Fit in One Moon Cycle, Guaranteed.",
+      "body": "In one moon cycle we build the marketing and sales strategy, the MVP, the beta test, and the first sale.",
+      "cta": "See PMF"
     },
     "evolution": {
       "name": "Entrepreneur's Evolution",
-      "badge": "$2,222 one-on-one",
+      "badge": "$2,222 one-on-one · $444 per person in a group (from 5)",
       "line": "A guided career transition in months, not years.",
-      "body": "Eight weekly online sessions of an hour and a half, plus support in chat. It structures and speeds up the career transition, so building your own brand (a unique business) takes months, not years.",
+      "body": "Eight weekly online sessions of 75 minutes, plus support in chat. It structures and speeds up the career transition, so building your own brand (a unique business) takes months, not years.",
       "cta": "See the program"
     },
     "vector": {
@@ -8157,7 +8501,8 @@
       "name": "Sovereign Founder Collective",
       "badge": "10% revenue share goes into a decentralized treasury",
       "line": "A collective where we build unique businesses together.",
-      "body": "We build unique businesses together, support each other, and self-organize."
+      "body": "We build unique businesses together, support each other, and self-organize.",
+      "cta": "Open the Collective"
     },
     "forClients": {
       "name": "Running this sequence for your clients",
@@ -8251,9 +8596,9 @@
     }
   },
   "thebuild": {
-    "seoTitle": "The BUILT Container: One Month to a Running Business",
+    "seoTitle": "PMF: Early signal of Product-Market Fit in One Moon Cycle, Guaranteed",
     "seoDescription": "In one month, you go from 'what is my unique offer?' to selling your packaged signature offer to real people. Private strategic advisory, from $1,111.",
-    "eyebrow": "The BUILT Container · 1 month",
+    "eyebrow": "PMF · Early signal of Product-Market Fit in One Moon Cycle, Guaranteed",
     "h1": "In one month, you go from “what is my unique offer?” to selling your packaged signature offer to real people.",
     "sauce": "The secret sauce is you :) And how we move swiftly yet with care is this combo: my lived experience + the AI workflows you saw in our session + my guidance.",
     "w1Label": "Week 1",
@@ -8281,7 +8626,7 @@
     "cta": "Message Aleksandr Konstantinov on WhatsApp",
     "routerBefore": "Haven't done the Founder-Market Fit Session yet?",
     "routerLink": "Start there",
-    "routerAfter": ": the BUILT picks up where it leaves off.",
+    "routerAfter": ": PMF picks up where it leaves off.",
     "storiesEyebrow": "What changed for them",
     "storyFounder": "One is a startup founder. He came in with a team already built and too many product directions tried at once, hastily. He said it plainly: “I take random hypotheses and build a random product that isn't fully mine.” We found his one direction and his people: executives adopting AI. He's doing exactly that now. A paid advisory client, a consulting project on top of it, more deals in motion. Two weeks ago he told me: “we set a strategic corridor for building a business which I never had before. I feel very big confidence.”",
     "storyCoach": "The other is a coach working in leadership for women, using several healing modalities. She's been with me a couple of years. Every conversation, she gets clearer on her ideal client, and then more business comes exactly like that. That's the whole point: more opportunity opens as more clarity opens. Her business is growing, not through hustling more.",
@@ -8435,7 +8780,7 @@
     "outNoteBefore": "Для совместной работы над твоим конкретным бизнесом смотри продукт ",
     "outFmfLink": "Founder-Market Fit",
     "outNoteMid": ", а если он уже найден, продукт ",
-    "outBuiltLink": "BUILT",
+    "outBuiltLink": "PMF",
     "outNoteAfter": ".",
     "out1": "УТП, оффер, позиционирование",
     "out2": "рынок, клиенты, цены, продукт",
@@ -8486,7 +8831,7 @@
     "myPartLabel": "My part",
     "myPartBody": "I run everything: the session, the materials, the Zoom, the recording. You get the recording afterwards and it stays with your community as an asset. After the workshop I personally follow up with anyone who wants to go further.",
     "economicsLabel": "The economics",
-    "economicsBody": "You earn one third of the first three purchases any of your members makes with me, from the $37 profile to the $555 session to the $1,111 container. That is up to $568 per person. I track every purchase from your community and send you a simple tally plus payment monthly, any method you like. You can see everything, anytime.",
+    "economicsBody": "You earn one third of the first three purchases any of your members makes with me, from the $37 profile to the $555 session to the $1,111 PMF container. That is up to $568 per person. I track every purchase from your community and send you a simple tally plus payment monthly, any method you like. You can see everything, anytime.",
     "noSellingLabel": "No selling in the room",
     "noSellingBody": "The workshop is pure value. In the last few minutes I say one sentence about how to go deeper, and I declare that upfront at the start. Your trust with your people stays whole. That is the whole point of the design.",
     "highlight1": "All upside.",
@@ -8860,6 +9205,7 @@
       "saved": "Your chapter is saved to your profile.",
       "error": "Couldn't save it — try again in a moment."
     },
+    "continueInGame": "Continue in the game",
     "ext": {
       "chapter": {
         "eyebrow": "YOUR CURRENT CHAPTER",
@@ -9192,10 +9538,10 @@
         "cta": "See the Private Founder-Market Fit Session"
       },
       "built": {
-        "name": "BUILT",
-        "meta": "3 weeks · $1,111",
+        "name": "PMF",
+        "meta": "1 moon cycle · $1,111 group · $4,444 1:1",
         "desc": "Build the product, package it, and pick the business model, alongside other founders doing the same.",
-        "cta": "See BUILT"
+        "cta": "See PMF"
       }
     },
     "close": {
@@ -9219,7 +9565,7 @@
       "heading": "Here is what this actually is.",
       "para1": "I find the pattern underneath everything you've built and give it exact words. One sentence that holds all of it. People who hear their sentence for the first time usually go quiet for a second. Then they ask what it costs.",
       "para2": "The diagnosis is free. All of it. The quiz shows you your chapter. The Direction Call names your transition and the direction that follows, 45 minutes, no charge, and I'll tell you plainly if I'm not the right person for it.",
-      "para3": "The paid work starts where software and a free call honestly stop: turning the sentence into a business. Two hours to integrate your “unrelated” projects into one laser-focused direction, $555. Three weeks to build the offer and have the first ten real conversations, $1,111."
+      "para3": "The paid work starts where software and a free call honestly stop: turning the sentence into a business. Two hours to integrate your “unrelated” projects into one laser-focused direction, $555. One moon cycle (PMF) to build the offer and have the first ten real conversations, $1,111 in a group."
     },
     "whoFor": {
       "eyebrow": "Who this is for",
@@ -9407,67 +9753,31 @@
     "reuseDiscipline": "Say founder-market fit, exactly those words, every time. Not founder/market fit, not founder-market alignment. A category is a phrase people have to remember, and every synonym splits the memory in two."
   },
   "familiar": {
-    "askMyAi": "Ask my AI",
-    "updateMyAi": "Update my AI",
-    "pasteNote": "Copied. Paste it into the new {{app}} chat, then ask it anything.",
-    "copyFailed": "Your browser blocked the copy. Press the button again, or try another browser.",
-    "whereLive": "Where will your AI live?",
-    "back": "← Back",
     "gifts": {
       "aria": "What your AI has",
-      "lit": " (has it)",
-      "dim": " (not yet)"
+      "lit": "(has it)",
+      "dim": "(not yet)"
     },
     "gift": {
       "knowsYou": "Knows you",
       "activated": "Activated",
       "knowsYourWork": "Knows your work"
     },
-    "intro": {
-      "eyebrow": "Your AI",
-      "headline": "Same question. Two answers. See what happens when your AI knows you.",
-      "silhouette": "Ask something real. You'll get a plain chat's answer and your own AI's answer, side by side, in the chat app you already use. Same model underneath.",
-      "cta": "Ask my question"
-    },
-    "ask": {
-      "aria": "Ask your question",
-      "eyebrow": "Your AI",
-      "label": "Ask something real.",
-      "placeholder": "What are you deciding right now?",
-      "examples": "Examples",
-      "example": {
-        "future": "Based on everything you know about me, what are the best actions for me in the short, medium and long term? One sentence each.",
-        "focus": "What should I focus on this week, and what should I stop doing?",
-        "stuck": "Where am I playing smaller than I could, and what is one move to change that?"
-      },
-      "brings": "Your AI will bring:",
-      "cta": "See both answers",
-      "ctaHint": "Write your question above, or tap an example.",
-      "skip": "Skip the test, give me my AI"
-    },
-    "reveal": {
-      "aria": "Compare the two answers",
-      "eyebrow": "Your AI · the test",
-      "yourQuestion": "Your question",
-      "sameModel": "Same model on both sides. The only difference is what your AI carries.",
-      "step1": "Ask your question in a plain AI chat. Read the answer.",
-      "step3": "Notice the difference.",
-      "copyQuestion": "Copy my question",
-      "copied": "Copied",
-      "rateQ": "How different is this, 1 to 10?",
-      "rateOf": "{{n}} of 10",
-      "thanks": "Thank you. You gave it {{rating}} of 10.",
-      "notSaved": "Could not save your rating, but you can go on.",
-      "skipRating": "Skip rating",
-      "cta": "Hear why"
+    "giftText": {
+      "activated": "My AI {{version}}",
+      "talent": "your top talent",
+      "talentMission": "your top talent + your mission",
+      "work": "{{n}} of {{total}} Collective pieces",
+      "opensTalent": "Opens when you save your top talent",
+      "opensWorkshop": "Opens in the Collective"
     },
     "outro": {
-      "aria": "Your AI is ready",
-      "eyebrow": "Done · Your AI is ready",
-      "badge": "Your AI",
+      "aria": "My AI is ready",
+      "eyebrow": "Done · My AI is ready",
+      "badge": "My AI",
       "naming": "Models have become alike. The difference is how well your AI knows you.",
       "why": "Why this works",
-      "lives": "Always here, in the village, at Your AI. It grows as you play.",
+      "lives": "Always here, in the village, at My AI. It grows as you play.",
       "back": "Back to the village",
       "skills": "Skills for your AI"
     },
@@ -9486,9 +9796,9 @@
         "quest-board": "Pick your next quest.",
         "cafe": "Meet people, professionally or simply.",
         "coworking": "Find partners for the work.",
-        "fire-circle": "Join your Mastermind circle.",
+        "fire-circle": "Join your FMF circle.",
         "academy": "Grow in what matters most.",
-        "workshop": "Craft your offer.",
+        "workshop": "Founders building unique businesses together.",
         "market": "Open your shop.",
         "town-hall": "Build ventures together."
       }
@@ -9523,7 +9833,7 @@
     "question": "Do you see me this way too?",
     "shareStall": "Share your stall",
     "pickLinkName": "Pick your link name",
-    "needsGift": "Your uniqueness phrase in the Workshop gives your card its line",
+    "needsGift": "Your uniqueness phrase in the Collective gives your card its line",
     "share": "Share",
     "copyLink": "Copy link",
     "copied": "Copied",
@@ -9612,5 +9922,390 @@
     "promiseBody": "Founders usually spend months of iterations to get here. One session gets you the core of fit; the people you sell to confirm it.",
     "format": "One-on-one, online, about 2 hours.",
     "cta": "Book the session"
+  },
+  "deeds": {
+    "heading": "What happened",
+    "seeYou": "I see you",
+    "seenSent": "Sent: I see you.",
+    "lineAdd": "Add a line",
+    "lineLabel": "A line, if you want one",
+    "linePlaceholder": "What did you see?",
+    "lineSend": "Send",
+    "lineCancel": "Not now",
+    "yourLine": "Your line",
+    "seenBy": "Who saw this",
+    "someone": "Someone",
+    "upToDate": "You're up to date",
+    "event": {
+      "resident": "{{name}} entered the village",
+      "top_talent": "{{name}} found their top talent",
+      "mission": "{{name}} named their mission",
+      "uniqueness": "{{name}} put their uniqueness into one phrase",
+      "stall": "{{name}} opened a stall in the Market",
+      "first_price": "{{name}} named a price for the first time",
+      "first_sale": "{{name}} made a first sale"
+    },
+    "own": {
+      "resident": "You entered the village",
+      "top_talent": "You found your top talent",
+      "mission": "You named your mission",
+      "uniqueness": "You put your uniqueness into one phrase",
+      "stall": "You opened a stall in the Market",
+      "first_price": "You named a price for the first time",
+      "first_sale": "You made a first sale"
+    },
+    "error": {
+      "generic": "It did not go through just now. Try again in a moment.",
+      "too_long": "Please shorten it: 140 characters at most.",
+      "too_short": "Please write at least 3 characters.",
+      "profanity": "Could you put it another way?"
+    }
+  },
+  "yourAiInstrument": {
+    "open": "Open My AI",
+    "close": "Close My AI",
+    "title": "My AI",
+    "powered": "Powered by My AI OS",
+    "replay": "Replay the tour",
+    "greeting": "I'm on every screen. Write to me, or open an app below.",
+    "placeholder": "Write to My AI…",
+    "send": "Send",
+    "thinking": "My AI is thinking…",
+    "turnError": "My AI didn't answer this time.",
+    "retry": "Retry",
+    "limitNote": "You've reached today's free My AI limit. It resets tomorrow.",
+    "limitPlaceholder": "Today's free limit is reached",
+    "turnsRemaining_one": "{{count}} turn left today",
+    "turnsRemaining_other": "{{count}} turns left today",
+    "go": "Go",
+    "nextSteps": "Suggested next steps",
+    "console": "Console",
+    "locked": "Closed",
+    "tourLabel": "My AI, a short tour",
+    "tourStep": "{{n}} of {{total}}",
+    "tourSkip": "Skip",
+    "tourNext": "Next",
+    "tourDone": "Done",
+    "tour": {
+      "header": "This is My AI, powered by My AI OS. It goes with you on every screen.",
+      "conversation": "It is built to know you, and it knows you closer as you play.",
+      "console": "The Console: every app is a button that does something powerful."
+    }
+  },
+  "musicPlayer": {
+    "pauseAria": "Pause playlist",
+    "playAria": "Play playlist",
+    "pause": "Pause",
+    "play": "Play",
+    "nextAria": "Next track",
+    "next": "Next",
+    "listen": "Listen on SoundCloud"
+  },
+  "instrument": {
+    "label": "Your instrument",
+    "open": "Open your instrument",
+    "notYet": "Your instrument isn't with you yet. It arrives when your top talent, mission and assets are saved. Your next move is below.",
+    "close": "Close your instrument",
+    "announceOpen": "Your instrument is open.",
+    "announceClose": "Your instrument is closed.",
+    "back": "Back to the instrument",
+    "bodies": "Bodies of your instrument",
+    "opensOnPath": "Opens on your path",
+    "body": {
+      "ether": "Ether",
+      "air": "Air",
+      "water": "Water",
+      "fire": "Fire",
+      "earth": "Earth"
+    },
+    "face": {
+      "air": "My AI",
+      "fire": "Growth",
+      "earth": "Work"
+    },
+    "ritual": {
+      "line": {
+        "ether": "Ether is lit. The Entry Portal is open to you.",
+        "water": "Water is lit. The Café is open to you.",
+        "fire": "Fire is lit. The Academy and FMF are open to you.",
+        "earth": "Earth is lit. The Collective is open to you."
+      }
+    },
+    "reveal": {
+      "label": "Meet your instrument",
+      "skip": "Skip tour",
+      "close": "Close",
+      "continue": "Continue",
+      "opensOnPath": "Opens on your path",
+      "step": "{{n}} of {{total}}",
+      "line": {
+        "dim": "The world dims. A small point of light appears.",
+        "gather": "The light gathers into a crystal. This is your instrument.",
+        "ring": "A ring of water closes around it. The moon on the ring is today's moon.",
+        "open": "It opens once, so you can see inside. After this it stays in the corner.",
+        "header": "This is My AI, powered by My AI OS. It goes with you on every screen.",
+        "conversation": "It is built to know you, and it knows you closer as you play.",
+        "console": "The Console: every app is a button that does something powerful.",
+        "outlines": "Three more bodies wait here as outlines. Each lights when its quarter opens.",
+        "settle": "Now it sits in the corner. Tap it any time to open it."
+      }
+    },
+    "glint": {
+      "label": "Changed since you were here"
+    },
+    "sound": {
+      "label": "Instrument sound",
+      "hint": "Soft tones when a body of your instrument lights, and a breath when it opens. Quiet by default.",
+      "ariaLabel": "Instrument sound"
+    }
+  },
+  "yourAiConsole": {
+    "tablist": "My AI views",
+    "tabConversation": "Conversation",
+    "tab": "Console",
+    "intro": "Five buttons. Each gives you one result and hands it to the next.",
+    "lap": "Lap {{n}}",
+    "closed": "Closed",
+    "locked": {
+      "2": "Opens when you have your goal. Inside: the case for it, with its risks.",
+      "3": "Opens when you have the case for your goal. Inside: your goal rewritten to answer every risk.",
+      "4": "Opens when you have your goal, version 2. Inside: what is weak in it, and how to fix it.",
+      "5": "Opens when you know what is weak in your goal. Inside: what is left once it has burned."
+    },
+    "working": "Working on it…",
+    "again": "Run again",
+    "copy": "Copy",
+    "copied": "Copied",
+    "next": "Next: {{label}}",
+    "readAll": "Read all",
+    "retryLine": "That answer did not come back in a form I can show. Try once more.",
+    "retry": "Try again",
+    "failedLine": "My AI didn't answer this time.",
+    "capLine": "You've used today's Console turns. They come back tomorrow.",
+    "signInLine": "Sign in to use the Console. It works from your profile.",
+    "goalInput": "Your goal",
+    "field": {
+      "why": "Why this goal",
+      "notThis": "What it is not",
+      "case": "The case",
+      "risks": "Risks",
+      "mistakes": "Mistakes you would likely make",
+      "sign": "Sign",
+      "goalV2": "Version 2",
+      "moves": "Three moves",
+      "whatChanged": "What changed",
+      "weak": "What is weak",
+      "fixes": "How to fix it",
+      "thirteenth": "The centre",
+      "survived": "What survived",
+      "burned": "What burned",
+      "nextMove": "Next move"
+    }
+  },
+  "moonPhase": {
+    "0": "New Moon",
+    "1": "Growing Crescent",
+    "2": "Growing Half",
+    "3": "Almost Full",
+    "4": "Full Moon",
+    "5": "Past Full",
+    "6": "Fading Half",
+    "7": "Fading Crescent"
+  },
+  "waterFace": {
+    "title": "Time",
+    "close": "Close your instrument",
+    "phase": {
+      "0": "New Moon",
+      "1": "Growing Crescent",
+      "2": "Growing Half",
+      "3": "Almost Full",
+      "4": "Full Moon",
+      "5": "Past Full",
+      "6": "Fading Half",
+      "7": "Fading Crescent"
+    },
+    "moon": {
+      "label": "The moon",
+      "day": "Day {{day}} of the lunar cycle"
+    },
+    "fmf": {
+      "label": "Next FMF",
+      "live": "FMF is on now",
+      "go": "Open FMF"
+    },
+    "gathering": {
+      "label": "Next Café gathering",
+      "none": "Nothing on the Café calendar yet.",
+      "loading": "Looking at the Café calendar…",
+      "go": "Open the Café",
+      "when": "{{date}}, {{time}}"
+    },
+    "changes": {
+      "label": "This cycle"
+    }
+  },
+  "etherFace": {
+    "title": "Path",
+    "label": "Your next move",
+    "go": "Show me the way",
+    "none": "Nothing to point to yet."
+  },
+  "inkLine": {
+    "offer": "Lost? Show me the way",
+    "offerLabel": "Show your next move with a line.",
+    "dismiss": "Not now",
+    "announce": "A line points to {{place}}."
+  },
+  "collective": {
+    "seoDescription": "Founders who build a business out of who they are, and build it alongside each other.",
+    "hero": {
+      "eyebrow": "By invitation",
+      "title": "Sovereign Founder Collective",
+      "lede": "Founders who build a business out of who they are, and build it alongside each other.",
+      "line": "Membership opens once your unique business works.",
+      "cta": "Start with your top talent",
+      "free": "Free."
+    },
+    "origin": {
+      "title": "It didn't start from zero",
+      "lede": "The collective grew out of years of work with founders, one person at a time.",
+      "figures": [
+        {
+          "value": "~100",
+          "label": "people in transformational work with Aleksandr"
+        },
+        {
+          "value": "~80",
+          "label": "took the uniqueness test with him"
+        },
+        {
+          "value": "33",
+          "label": "founders in founder and mystical containers"
+        },
+        {
+          "value": "~20",
+          "label": "clients of unique business sessions"
+        },
+        {
+          "value": "~13",
+          "label": "founders in the Fire circle"
+        }
+      ],
+      "figuresLabel": "Figures",
+      "footnote": "~ marks an estimate. The circles overlap, so we don't add them up."
+    },
+    "what": {
+      "title": "What it is",
+      "body": "A small circle of founders, each building a unique business: one only they could run, because it grows out of their own gift. Same method, same rhythm, and each other."
+    },
+    "inside": {
+      "title": "What you get inside",
+      "resultLabel": "Result",
+      "cards": [
+        {
+          "name": "Collaborations",
+          "gives": "joint offers, shared clients, co-built products, referrals.",
+          "result": "work a solo founder can't get alone."
+        },
+        {
+          "name": "Introductions",
+          "gives": "the right people meet: clients, partners, mentors.",
+          "result": "introductions that turn into work."
+        },
+        {
+          "name": "Founder Cockpit",
+          "gives": "one screen to run your business: offers, clients, the one next move.",
+          "result": "a business that is steered, not chased."
+        },
+        {
+          "name": "My AI",
+          "gives": "a ladder from AI as a mirror to your own AI company.",
+          "result": "the business does more without hiring."
+        },
+        {
+          "name": "Shared rhythm",
+          "gives": "the lunar month. Quiet weeks to gather and plan, strong weeks to lead and harvest.",
+          "result": "one beat, no meetings for meetings' sake."
+        },
+        {
+          "name": "Mutual promotion",
+          "gives": "each member's page shown here, each member introduced by the others.",
+          "result": "new clients from the collective's audience."
+        },
+        {
+          "name": "Scaling experts",
+          "gives": "sales, marketing, finance, legal, operations.",
+          "result": "the next stage of revenue with an expert beside you."
+        },
+        {
+          "name": "Mini-hackathons",
+          "gives": "one day or a weekend; founders ship one real piece together (landing, offer, funnel, AI routine).",
+          "result": "a shipped thing by evening."
+        }
+      ]
+    },
+    "public": {
+      "title": "Our business of businesses",
+      "sub": "While Aleksandr is at the center, this is how it actually went for him. New milestones appear here as they happen.",
+      "viewsLabel": "Choose a view",
+      "views": { "short": "Short", "key": "Key milestones", "full": "Full timeline" },
+      "short": "Day {{days}} · {{total}} earned so far.",
+      "latest": "Latest milestone",
+      "day": "Day {{day}}",
+      "link": "See the full dashboard"
+    },
+    "path": {
+      "title": "The path in",
+      "steps": [
+        "Find your top talent in the game. Free.",
+        "Walk the path: uniqueness, promise, first offer, landing, first clients.",
+        "When your unique business works, Aleksandr invites you in."
+      ]
+    },
+    "terms": {
+      "title": "Terms",
+      "items": [
+        "10% revenue share, only once your business earns. No equity.",
+        "At each 10x of your revenue, the agreement renews on the same terms, unless either side chooses to end it.",
+        "Today Aleksandr holds it as steward of the collective; it partly funds the shared tools.",
+        "Over 2027–2028 his roles pass step by step to members.",
+        "Later the 10% moves to an entity the members govern and nobody can sell."
+      ],
+      "motto": "The gift is free, the system is paid, the name is permanent."
+    },
+    "closing": {
+      "lede": "Your business, built from who you are. With people who build the same way.",
+      "cta": "Start with your top talent",
+      "ask": "Already a founder on the path? Ask Aleksandr for an invitation.",
+      "footer": "Sovereign Founder Collective · by invitation"
+    }
+  },
+  "clockStage": {
+    "aria": "Biologic clock",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "equilibrium": "Equilibrium →",
+    "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
+  },
+  "topTalentReveal": {
+    "prep1": "Take one breath.",
+    "prep2": "You'll see one sentence.",
+    "prep3": "10 pierces your heart: a punch in the gut, or a relaxation in the belly. 1 is a complete miss.",
+    "prep4": "We're not looking for beautiful words. We're looking for the ones that are yours.",
+    "landQuestion": "How does this land?",
+    "landScaleLabel": "Rate from 1 to 10",
+    "bodyQuestion": "Where do you feel it?",
+    "bodyChest": "chest",
+    "bodyBelly": "belly",
+    "bodyThroat": "throat",
+    "bodyNowhere": "nowhere",
+    "normalizing": "What we bring to others is often what's hardest for us. That's how it works.",
+    "missLine": "Thank you for the honesty. You don't have to take these words. You can make your own.",
+    "ownWordsLabel": "Say it in your own words",
+    "ownWordsSave": "Save",
+    "ownWordsSaved": "Saved",
+    "ownWordsError": "Couldn't save. Please try again.",
+    "continue": "Continue"
   }
 }

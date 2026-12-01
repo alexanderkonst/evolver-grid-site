@@ -273,7 +273,7 @@ const TitleScreen = () => {
   const items: MenuItem[] = [
     { key: "new", label: "New Game", hint: "Discover your Uniqueness", to: "/village/reception" },
     { key: "load", label: "Load Game", hint: "Continue your journey", to: loadTo },
-    { key: "multi", label: "Multiplayer", hint: "Mastermind & co-creation", to: "/build/mastermind" },
+    { key: "multi", label: "Multiplayer", hint: "FMF & co-creation", to: "/build/fmf" },
     // Sasha, 2026-11-02: ABOUT opens the Investor Room; TUTORIAL is gone from the menu.
     { key: "about", label: "About", hint: "The story · Investor Room", to: INVESTOR_HREF },
   ];
@@ -513,6 +513,8 @@ const TitleScreen = () => {
                     />
                   </div>
                   <span className="gt-mono">{p.name}</span>
+                  {/* Roast 2026-11-27: "Body · Earth" in text, not "BODYEARTH"; the dot is for text and readers only. */}
+                  <span className="gt-sep">{" · "}</span>
                   <span className="gt-mono gt-element">{p.element}</span>
                   <p>{p.line}</p>
                 </li>

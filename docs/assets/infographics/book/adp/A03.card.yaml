@@ -1,0 +1,20 @@
+# ADP series card (in book/book.yaml, chapter 1). Spec: issue #487; v2 labels: issue #495; photo figure (nautilus): issue #607.
+id: A03
+chapter: "1"
+number: 3
+of: 10
+title: "Each turn makes the next one easier and faster"
+caption: "Learn. Experience. Implement. Repeat. Growth compounds."
+skin: v4
+caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+text:
+  eyebrow: "Growth Acceleration Cycle"
+  photo: A03-nautilus.jpg
+  nodes: [Learn, Experience, Implement]   # round the spiral, about 120 degrees apart, the shell growing counter-clockwise on screen
+  center: Repeat                          # near the centre of the spiral
+sources:
+  - docs/08-content/activate_your_dormant_potential_transcripts.md (F01E03)
+  - src/data/courses/activateYourDormantPotential.ts
+  - issue #487 (title and line verbatim)
+  - issue #495 (labels: words from the card's own line only)
+  - issue #607 (photo figure: photos/A03-nautilus.jpg; spiral centre about (512,520) of 1024 px, rim radius about 420 px; labels Learn, Experience, Implement, Repeat per the issue table)

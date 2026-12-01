@@ -97,9 +97,11 @@ const SiteLogo = () => {
         // called this out repeatedly ("don't make me repeat this
         // instruction yet again"). Suppress here so only the SpacesRail
         // wordmark in pane 1 carries the brand on Equilibrium. Also
-        // covers /equilibrium (legacy redirect) and /preview/equilibrium-v2.
+        // covers /equilibrium (the iPad clock stage, issue #575) and /preview/equilibrium-v2.
         "/build/equilibrium",
         "/equilibrium",
+        // Partner intake form: the fixed wordmark floated over the form fields while scrolling.
+        "/bring-your-module",
         "/preview/equilibrium-v2",
         // Day 81 (Sasha 2026-05-23): /build/karime lives in GameShellV2
         // with hideLogo (Karime's offering page). Same fix shape as
@@ -111,6 +113,10 @@ const SiteLogo = () => {
         "/build/karime",
         "/proposalforwegoodovahere",
         "/build/cockpit",
+        // Issue #443 wave 3 (item 6): /build/mastermind sits in the game shell (rail + top bar carry
+        // the brand). The global lockup was a second «YOU — be original.» at the top of the content
+        // on desktop, and over the top-bar title ("Founder Tools") on a phone.
+        "/build/mastermind",
         // Day 123 (Sasha 2026-07-14): /you (YOU — Be Original) ships its own
         // header with the same lockup, left-aligned. The global SiteLogo
         // wordmark (fixed, top-center, z-50) was rendering on top of the

@@ -174,3 +174,13 @@ Sasha reported that aligned Russian wording helps establish Japanese order and e
 ## O38 — November 20: concrete examples make key importance clear
 
 Sasha approved a contrast from this/that/tasty tea to tea a friend bought, followed by person and station examples and the reason for teaching the operation now. Abstract wording about an item’s history had caused confusion. Both masters and JAPANESE-KEYBOOK.md now preserve the example and a rule for grounding compressed explanations in concrete possibilities.
+
+
+## O39 — November 29: several roles in a noun-description sentence
+
+[Session 029](sessions/029/record.md): the third task added a second friend and new betsu no while actor, recipient and desire forms were still effortful. Substantial exact-form support preceded the final answer. Keep the next task smaller. The saucer mnemonic lacked a clear sound link.
+
+
+## O40 — November 30: stable noun description with changing roles
+
+Session 030 kept one residence description while moving the friend between actor, companion and recipient roles. Final giving construction was correct on first completed attempt after earlier supported tasks. See sessions/030/record.md.

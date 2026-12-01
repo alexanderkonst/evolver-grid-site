@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { FONTS_HREF } from "@/lib/gameFonts";
 import { getVillageSky, villageSkyMood, type VillageSky } from "@/lib/villageSky";
+import { moonLevel, type LightOfDay } from "@/lib/villageLight";
+import VillageMapArt, { useLightOfDay } from "@/components/game/VillageMapArt";
 import {
   VILLAGE_MAP,
   VILLAGE_PLACES,
@@ -30,6 +32,7 @@ import {
   houseLit,
   nextMove,
   nextMoveCopy,
+  oneNextStates,
   placeLine,
   placeSaveFromSheet,
   placeState,
@@ -38,17 +41,26 @@ import {
 } from "@/lib/placeState";
 import { journeyOptionalWord } from "@/lib/journeyLabels";
 import { placeAlt, placeName, placeTagline, tr } from "@/lib/villageCopy";
+import { litQuarters } from "@/lib/quarters";
+import QuarterSign from "@/components/game/QuarterSign";
+import ElementCrystal from "@/components/game/ElementCrystal";
+import { crystalOfQuarter, type CrystalElement } from "@/lib/elementCrystals";
 import { displayName } from "@/lib/displayName";
 import { hasGuestTopTalentResult, readGuestTalentName, readGuestTopTalentPayload } from "@/lib/firstVisit";
 import SaveCharacterCta from "@/components/game/SaveCharacterCta";
 import { useVillageChanges } from "@/hooks/useVillageChanges";
 import { PlaceState, PlaceStateTag } from "@/components/game/PlaceState";
 import { LunarPaths, LunarWorldSync } from "@/components/skin/LunarWorld";
-import { unseenKeys, useLeave } from "@/lib/motion";
-import { useSceneSrc } from "@/lib/sceneSrc";
+import { prefersReducedMotion, unseenKeys, useLeave } from "@/lib/motion";
+import { isLightSkin, useDocumentSkin, useSceneSrc } from "@/lib/sceneSrc";
 import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor";
 import IntroSequence from "@/components/game/IntroSequence";
+import YourAiInstrument from "@/components/game/YourAiInstrument";
+import { requestInstrumentOpen } from "@/lib/instrument/openRequest";
+import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
+import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import MoonDial from "@/components/game/MoonDial";
+import PlaceRoomsPane from "@/components/game/PlaceRoomsPane";
 import { placeLight, placeSignalKey, type PlaceLight } from "@/lib/placeLight";
 import "./Village.css";
 
@@ -66,9 +78,9 @@ import "./Village.css";
  * A closed place shows its faded scene and one line, «Opens when <real event>.
  * Inside: <result>.», with no ENTER. A guest sees Reception, Academy and Fire
  * Circle open and everything else closed; "I already live here" leads to /auth
- * (same `?redirect=` contract as RequireAuth). No barrier language. A newcomer standing at any
- * closed place gets the one action that opens it: «Find your top talent», or, with a
- * finished test on this device, «Save your character» (WP-7b: result first, account to save).
+ * (same `?redirect=` contract as RequireAuth). No barrier language. Anyone standing at a
+ * closed place gets one enabled «Your next move: <the real next step>», the move the map glows
+ * with (§25.4); with a finished test on this device it is «Keep your light lit» (WP-7b).
  *
  * The map is the game screen (WP-6, §14.6): one next-move card (place · step · what it
  * gives · ENTER, from `nextMove`), one «what changed» line and a one-time reveal on places
@@ -86,11 +98,7 @@ type Direction = "left" | "right" | "up" | "down";
 
 const HOUSE_PLACE = "house";
 
-/**
- * Where a pin or list row goes. Every place opens its scene first, except Your AI: it is a
- * place of the game itself, open to guests, so its pin goes straight to /game/your-ai.
- */
-const pinTo = (p: VillagePlace) => (p.key === "oracle" ? p.to : `/village/${p.key}`);
+const pinTo = (p: VillagePlace) => `/village/${p.key}`;
 const RECEPTION_INDEX =VILLAGE_PLACES.findIndex((p) => p.key === "reception");
 const ASPECT = VILLAGE_MAP.width / VILLAGE_MAP.height;
 
@@ -137,6 +145,30 @@ const useIsMobile = () => {
   return mobile;
 };
 
+/** How long the active pin's crystal takes to fade out; it keeps turning until it is gone. */
+const CRYSTAL_FADE_MS = 300;
+/** Its size on the map (CSS px). */
+const CRYSTAL_PX = 40;
+
+/**
+ * The one crystal over the active building (desktop map). `target` is the crystal for the active, lit pin
+ * (or null); the returned value keeps the last crystal mounted for `CRYSTAL_FADE_MS` after the target goes,
+ * so it can fade out instead of vanishing. One element, never one per pin: at most one loop on the screen.
+ */
+type PinCrystal = { key: string; element: CrystalElement; x: number; y: number };
+const useLingeringCrystal = (target: PinCrystal | null) => {
+  const [held, setHeld] = useState<PinCrystal | null>(target);
+  useEffect(() => {
+    if (target) {
+      setHeld(target);
+      return;
+    }
+    const id = window.setTimeout(() => setHeld(null), CRYSTAL_FADE_MS);
+    return () => window.clearTimeout(id);
+  }, [target]);
+  return held;
+};
+
 /** null while the session is still being read. */
 const useSignedIn = () => {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
@@ -177,34 +209,48 @@ const useGuestResult = (): boolean => {
 };
 
 /**
- * Home, closed, for a signed-out visitor (WP-7b: result first, account only to save).
- * One primary action: no result yet → «Find your top talent» (Reception); a result but no
- * account → «Save your character» (the same save as after the test, TopTalentAuthGate).
- * «I already live here → sign in» stays beside it, quiet, for residents.
+ * A closed place's one enabled action (GoBY §25.4: the scene and the pane give one signal).
+ * It is the same next move the map's card glows with: «Your next move: <the real next step>»,
+ * leading where that card's ENTER leads. A guest holding a finished test on this device gets
+ * «Keep your light lit» (the save, WP-7b: result first, account to save) instead, which is
+ * that card's own move. A signed-out visitor also keeps «I already live here → sign in», quiet.
  */
-const NewcomerPath = ({
+const ClosedNextMove = ({
   hasResult,
+  label,
+  gives,
+  to,
   onGo,
   signInTo,
 }: {
   hasResult: boolean;
-  /** Leave for Reception with the village's own exit motion. */
+  /** «Your next move: <title>» for the move the map's card shows. */
+  label: string;
+  /** What the move gives: the result line of its quest row (§25.6). Empty when the card shows none. */
+  gives: string;
+  to: string;
+  /** Leave for `to` with the village's own exit motion. */
   onGo: (e: MouseEvent<HTMLElement>) => void;
-  signInTo: string;
+  /** Where a returning resident signs in; null for someone already signed in. */
+  signInTo: string | null;
 }) => {
   const { t } = useTranslation();
+  const givesId = useId();
   return (
     <div className="vl-newcomer-path">
       {hasResult && readGuestTopTalentPayload() ? (
         <SaveCharacterCta buttonClassName="vl-enter vl-newcomer" formClassName="vl-save" />
       ) : (
-        <Link className="vl-enter vl-newcomer" to="/village/reception" onClick={onGo}>
-          {tr(t, "village.findTopTalent", "Find your top talent")}
+        <Link className="vl-enter vl-newcomer" to={to} onClick={onGo} aria-describedby={gives ? givesId : undefined}>
+          {label}
         </Link>
       )}
-      <Link className="vl-mono vl-signin" to={signInTo}>
-        {tr(t, "village.signIn", "I already live here → sign in")}
-      </Link>
+      {gives ? <p id={givesId} className="vl-newcomer__gives">{gives}</p> : null}
+      {signInTo ? (
+        <Link className="vl-mono vl-signin" to={signInTo}>
+          {tr(t, "village.signIn", "I already live here → sign in")}
+        </Link>
+      ) : null}
     </div>
   );
 };
@@ -231,10 +277,12 @@ const skyVars = (sky: VillageSky): CSSProperties =>
     "--sky-moon-phase": sky.cycle.toFixed(3),
     // Width of the terminator ellipse relative to the disc: 1 at new/full, 0 at the quarters.
     "--sky-moon-squeeze": Math.abs(Math.cos(sky.cycle * 2 * Math.PI)).toFixed(3),
+    // The night sky in 8 levels of the real moon (new = darkest … full = brightest), for the veil over the night render.
+    "--sky-veil-illumination": (moonLevel(sky.illumination) / 7).toFixed(3),
   }) as CSSProperties;
 
-/** Night veil over a scene: darkest at new moon, gone at full moon. */
-const SkyVeil = () => <div className="vl-sky-veil" aria-hidden="true" />;
+/** Night veil over the night render: darkest at new moon, gone at full moon, in 8 levels. By day it fades out (CSS, `data-light`). */
+const SkyVeil = ({ light }: { light: LightOfDay }) => <div className="vl-sky-veil" data-light={light} aria-hidden="true" />;
 
 /** The moon disc with its real phase shape; lit on the right while waxing, the left while waning. */
 const SkyMoon = ({ sky }: { sky: VillageSky }) => (
@@ -328,6 +376,8 @@ const Village = () => {
     }
   }, []);
   const mobile = useIsMobile();
+  // px the open clock card runs past the map on a phone; the frame leaves this much room so the card pushes «Your next move» down
+  const [clockPush, setClockPush] = useState(0);
   const signedIn = useSignedIn();
   const sheet = useCharacterSheet();
   // W2: the one player name (Reception's «Welcome back, <name>»); null for a guest.
@@ -343,12 +393,22 @@ const Village = () => {
   const save = placeSaveFromSheet(sheet, now, { "guest-result": signedIn === false && guestResult });
   // The talent they saw, read from the same local result (nothing is sent anywhere).
   const guestTalent = signedIn === false && guestResult ? readGuestTalentName() : null;
-  const states: PlaceStateName[] = VILLAGE_PLACES.map((p) => placeState(p, save));
-  const shown: PlaceStateName[] = states.map((s) => (!ready && s === "closed" ? "open" : s));
   // One next move and what changed since the last visit (WP-6, §14.6). Both wait for the save;
   // the move also waits for the session, so a guest never sees Reception flash before Save.
   const move = ready && signedIn !== null ? nextMove(VILLAGE_PLACES, save) : null;
   const moveCopy = move ? nextMoveCopy(move, t) : null;
+  // §25.4 step 1: one glow. Only the move's place reads `next`, the same as the rail and the pane row.
+  const states: PlaceStateName[] = oneNextStates(VILLAGE_PLACES, VILLAGE_PLACES.map((p) => placeState(p, save)), move);
+  // WP8 polish: until the save has loaded, no place says anything about progress. Every place draws open and
+  // neutral and no state word shows (the empty save would otherwise print «Next» on the Entry Portal and «Open»
+  // on Market and Town Hall for a frame, then correct itself). `ready` gates every state word below.
+  const shown: PlaceStateName[] = states.map((s) => (!ready ? "open" : s));
+  // §25.14 earned light: a quarter's solid is lit once its first place is open. Nothing is lit until the save loads.
+  const quarterLit = litQuarters(VILLAGE_PLACES, ready ? shown : []);
+  // Same gate as the shell (#458): the glyph is carried only after the intro and once the player has the instrument.
+  const instrumentCarried =
+    !introOn &&
+    instrumentGate({ ever: readAiOsVisited(), topTalent: !!sheet.topTalent, mission: !!sheet.missionTitle, assets: sheet.assets.count > 0 });
   const changes = useVillageChanges(sheet.userId, VILLAGE_PLACES, save, ready);
   const changesLine = whatChangedLine(changes.fresh, t);
   const isNew = (p: VillagePlace) => changes.fresh.includes(p);
@@ -356,7 +416,7 @@ const Village = () => {
   // says so, in step with the next-move card, instead of «Not open yet».
   const gatedText = (p: VillagePlace) =>
     ready && gatedByUnsavedTalent(p, save)
-      ? tr(t, "village.state.gated", "Opens when your top talent is saved")
+      ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
       : undefined;
   // The first sale (J12, WP-11) lights the player's house on the map; its own state is unchanged.
   const isLit = (p: VillagePlace) => p.key === HOUSE_PLACE && ready && houseLit(save);
@@ -384,8 +444,11 @@ const Village = () => {
   const [lastPlace, setLastPlace] = useState<VillagePlace | undefined>(place);
   if (place && place !== lastPlace) setLastPlace(place);
   const mapSrc = useSceneSrc(VILLAGE_MAP.image);
+  // Light of the day (§14.11a): the render for the player's local time. Light skins keep their own day render of the village.
+  const skinName = useDocumentSkin();
+  const light = useLightOfDay(!isLightSkin(skinName));
   const placeSrc = useSceneSrc(lastPlace?.image ?? "");
-  const pinRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const pinRefs = useRef<(HTMLElement | null)[]>([]);
   const enterRef = useRef<HTMLAnchorElement>(null);
   // Particles left here by earlier players (WP-17). Follows the last scene so they fade with it.
   const particles = useVillageParticles(lastPlace?.key ?? null);
@@ -401,6 +464,20 @@ const Village = () => {
     hue: hueFromColor(soul.colors?.[0]),
     firstName: presencePrefs.showName ? firstNameOf(sheet.firstName) : null,
   });
+
+  // A crystal floats over the active building when its quarter is lit: desktop map only, one at a time.
+  const activePlace = active !== null ? VILLAGE_PLACES[active] : null;
+  const activeCrystal = activePlace && !mobile && !place && ready ? crystalOfQuarter(activePlace.element) : null;
+  const crystalTarget = useMemo<PinCrystal | null>(
+    () =>
+      activePlace && activeCrystal && quarterLit[activePlace.element]
+        ? { key: activePlace.key, element: activeCrystal, x: activePlace.x, y: activePlace.y }
+        : null,
+    // quarterLit is a fresh object each render; its one relevant bit is read here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activePlace, activeCrystal, activePlace ? quarterLit[activePlace.element] : false],
+  );
+  const pinCrystal = useLingeringCrystal(crystalTarget);
 
   // Fonts, scoped to this page.
   useEffect(() => {
@@ -425,6 +502,20 @@ const Village = () => {
     if (!place) return;
     setActive(VILLAGE_PLACES.findIndex((p) => p.key === place.key));
   }, [place]);
+
+  // The My AI pin opens the carried instrument; if it is not carried for this player yet, say so on the tap.
+  const [airNote, setAirNote] = useState<string | null>(null);
+  const openAirInstrument = useCallback(() => {
+    if (requestInstrumentOpen()) {
+      setAirNote(null);
+      return;
+    }
+    setAirNote(
+      t("instrument.notYet", {
+        defaultValue: "Your instrument is carried once your top talent, mission and assets are saved. Until then, your next move is below.",
+      }),
+    );
+  }, [t]);
 
   const select = useCallback((i: number, focus = false) => {
     setActive(i);
@@ -468,7 +559,7 @@ const Village = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [place, mobile, active, select, navigate]);
 
-  if (placeKey && !place) return <Navigate to="/village" replace />;
+  if (placeKey && (!place || place.key === "oracle")) return <Navigate to="/village" replace />;
 
   const current = active !== null ? VILLAGE_PLACES[active] : null;
   const lastIndex = lastPlace ? VILLAGE_PLACES.indexOf(lastPlace) : -1;
@@ -490,7 +581,10 @@ const Village = () => {
   const lastSoul = placeSoul(lastObjects);
 
   return (
-    <div className={`vl-root${leaving ? " is-leaving" : ""}`} data-view={place ? "place" : "map"} style={skyVars(sky)}>
+    <div className={`vl-root${leaving ? " is-leaving" : ""}`} data-view={place ? "place" : "map"} data-progress={ready ? "ready" : "loading"} data-instrument={instrumentCarried ? "on" : "off"} style={skyVars(sky)}>
+      {/* #562 item 8: on a phone the top controls are fixed over a scrolling page; this solid band sits
+          under them (and over the text) so nothing slides beneath the header. Hidden from 768px. */}
+      <div className="vl-topband" aria-hidden="true" data-testid="village-topband" />
       <div className="vl-grain" aria-hidden="true" />
       {/* Lunar only: the player's soul colors and the sky, from the same save as placeState (§14.11). */}
       <LunarWorldSync sheet={sheet} save={save} />
@@ -501,27 +595,30 @@ const Village = () => {
             <p className="vl-mono">{tr(t, "village.eyebrow", "The Game of Being You")}</p>
             <h1>{tr(t, "village.title", "The Digital Village")}</h1>
             <p className="vl-mono vl-moonline">{villageSkyMood(sky.phase, t)}</p>
-            {/* Village-as-dashboard step 2: tonight in Equilibrium, the player's own lines. */}
-            <MoonDial className="vl-dial" />
           </header>
 
           {/* --vl-zx/--vl-zy: the place the map zooms toward when it fades out (WP-15). */}
           <div
             className="vl-frame"
-            style={{ ...MAP_STAGE, "--vl-zx": `${lastPlace?.x ?? 50}%`, "--vl-zy": `${lastPlace?.y ?? 50}%` } as CSSProperties}
+            style={{
+              ...MAP_STAGE,
+              "--vl-zx": `${lastPlace?.x ?? 50}%`,
+              "--vl-zy": `${lastPlace?.y ?? 50}%`,
+              // phone: the open clock card runs below the map; this space makes it push «Your next move» down, never cover it
+              ...(clockPush > 0 ? { marginBottom: clockPush } : null),
+            } as CSSProperties}
           >
             <div className="vl-cover">
              <div className="vl-zoom">
               <div className="vl-drift">
-                <img
-                  className="vl-map-img"
-                  src={mapSrc}
+                <VillageMapArt
+                  light={light}
+                  nightSrc={mapSrc}
                   alt={tr(t, "village.map.alt", VILLAGE_MAP.alt)}
                   width={VILLAGE_MAP.width}
                   height={VILLAGE_MAP.height}
-                  decoding="async"
                 />
-                <SkyVeil />
+                <SkyVeil light={light} />
                 <LunarPaths states={shown} />
                 <ul className="vl-pins">
                   {VILLAGE_PLACES.map((p, i) => {
@@ -543,6 +640,26 @@ const Village = () => {
                           <span className="vl-pin__link" aria-hidden="true">
                             <span className="vl-dot ps-fade" />
                           </span>
+                        ) : p.key === "oracle" ? (
+                          // Issue #562 item 6: the air quarter's pin is the instrument's door. A tap opens it; where
+                          // it is not carried yet, the hint line below says why (never a dead container).
+                          <button
+                            type="button"
+                            ref={(el) => {
+                              pinRefs.current[i] = el;
+                            }}
+                            className="vl-pin__link vl-pin__link--instrument"
+                            data-testid="pin-instrument"
+                            aria-haspopup="dialog"
+                            aria-label={placeName(p, t)}
+                            onClick={openAirInstrument}
+                            onMouseEnter={() => select(i)}
+                            onFocus={() => select(i)}
+                          >
+                            <span className="vl-dot ps-fade" aria-hidden="true" />
+                            <span className="vl-pin__name">{placeName(p, t)}</span>
+                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
+                          </button>
                         ) : shown[i] === "closed" ? (
                           <a
                             ref={(el) => {
@@ -557,7 +674,8 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <PlaceStateTag state={shown[i]} text={gatedText(p)} />
+                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
+                            {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                           </a>
                         ) : (
                           <Link
@@ -571,7 +689,8 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <PlaceStateTag state={shown[i]} />
+                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
+                            {ready ? <PlaceStateTag state={shown[i]} /> : null}
                             {signal(i)}
                             {isNew(p) ? <NewTag /> : null}
                             {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
@@ -583,11 +702,27 @@ const Village = () => {
                     );
                   })}
                 </ul>
+                {pinCrystal ? (
+                  // One crystal, above the active building. It fades in on mount and out when the pin is no longer active.
+                  <span
+                    key={pinCrystal.key}
+                    className="vl-crystal"
+                    aria-hidden="true"
+                    data-testid="village-crystal"
+                    data-element={pinCrystal.element}
+                    style={{ left: `${pinCrystal.x}%`, top: `${pinCrystal.y}%`, opacity: crystalTarget ? 1 : 0 }}
+                  >
+                    <ElementCrystal element={pinCrystal.element} size={CRYSTAL_PX} spin reduced={prefersReducedMotion()} />
+                  </span>
+                ) : null}
               </div>
              </div>
             </div>
             <div className="vl-vignette" aria-hidden="true" />
             <SkyMoon sky={sky} />
+            {/* The biological clock (#385): a compact watch in the map's top-right corner; its card
+                (views 2–3, with the player's Moon Focus) drops down over the map. */}
+            <MoonDial className="vl-watch" onPush={setClockPush} />
           </div>
 
           <div className="vl-foot vl-intro">
@@ -596,12 +731,19 @@ const Village = () => {
               className={`vl-hint${current ? "" : " is-idle"}`}
               aria-live="polite"
             >
-              {current && active !== null
-                ? placeLine(current, shown[active], t, signedIn === true, playerName)
-                : tr(t, "village.choosePlace", "Choose a place")}
+              {airNote && current?.key === "oracle"
+                ? airNote
+                : current && active !== null
+                  ? placeLine(current, shown[active], t, signedIn === true, playerName)
+                  : tr(t, "village.choosePlace", "Choose a place")}
             </p>
           </div>
-          <Link className="vl-mono vl-corner" to="/" aria-label={tr(t, "village.backTitleAria", "Back to title")}>{tr(t, "village.backTitle", "← Title")}</Link>
+          {/* Home on every width (GoBY §25.12): «← Title» in the corner from 768px; on a phone the same link
+              is a compact «←» button in the top bar, left of the moon medallion. The name is the aria-label. */}
+          <Link className="vl-mono vl-corner" to="/" aria-label={tr(t, "village.backTitleAria", "Back to title")}>
+            <span className="vl-corner__full">{tr(t, "village.backTitle", "← Title")}</span>
+            <span className="vl-corner__icon" aria-hidden="true">←</span>
+          </Link>
 
           {/* WP-6 (§14.6): what changed since the last visit, and the one next move. One hint, never a list. */}
           {changesLine || move ? (
@@ -639,19 +781,19 @@ const Village = () => {
 
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
-              {VILLAGE_PLACES.map((p, i) => (
+              {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
                 <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false}>
                   {shown[i] === "closed" ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
-                      <span className="vl-list__name">{placeName(p, t)}</span>
-                      <PlaceStateTag state={shown[i]} text={gatedText(p)} />
+                      <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                       <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
                     </a>
                   ) : (
                     <Link to={pinTo(p)}>
-                      <span className="vl-list__name">{placeName(p, t)}</span>
-                      <PlaceStateTag state={shown[i]} />
+                      <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      {ready ? <PlaceStateTag state={shown[i]} /> : null}
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
                       {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
@@ -670,6 +812,8 @@ const Village = () => {
             aria-label={placeName(lastPlace, t)}
           >
             <Link className="vl-mono vl-back" to="/village">{tr(t, "village.backVillage", "← Village")}</Link>
+            {/* §25.3: the scene and the second pane stand together; keyed by place, so every entry opens it afresh. */}
+            <PlaceRoomsPane key={lastPlace.key} place={lastPlace} save={save} signedIn={signedIn === true} mobile={mobile} move={move} ready={ready} />
             <PlaceState
               state={lastState}
               className="vl-place__state"
@@ -730,25 +874,32 @@ const Village = () => {
                       startOpen={hasParticleInvite(lastPlace.key)}
                     />
                   )}
-                  {/* A closed place gives a newcomer the one step that opens it (every closed place
-                      waits on the top talent first): «Find your top talent», or «Save your character»
-                      with a result on this device. A returning resident can still sign in and come back. */}
-                  {signedIn === false && lastState === "closed" ? (
-                    <NewcomerPath
-                      key={guestResult ? "save" : "find"}
-                      hasResult={guestResult}
-                      onGo={(e) => leave(() => navigate("/village/reception"), e)}
-                      signInTo={`/auth?redirect=${encodeURIComponent(lastPlace.to)}`}
-                    />
-                  ) : null}
                 </>
+              }
+              afterEnabled={
+                // A closed place has no ENTER, so it gives one enabled move instead (§25.4): the
+                // same next move the map glows with. It sits outside the closed (aria-disabled)
+                // group, so it reads enabled; and it says what it gives (§25.6), as its quest row does.
+                // With a result on this device it is «Keep your light lit»; a returning resident can
+                // still sign in and come back.
+                lastState === "closed" && !lastPending && move && moveCopy && signedIn !== null ? (
+                  <ClosedNextMove
+                    key={guestResult ? "save" : "move"}
+                    hasResult={signedIn === false && guestResult}
+                    label={`${tr(t, "village.nextMove", "Your next move")}: ${moveCopy.title}`}
+                    gives={moveCopy.result}
+                    to={move.to}
+                    onGo={(e) => leave(() => navigate(move.to), e)}
+                    signInTo={signedIn === false ? `/auth?redirect=${encodeURIComponent(lastPlace.to)}` : null}
+                  />
+                ) : undefined
               }
             >
               <h2>{placeName(lastPlace, t)}</h2>
               {lastLine ? null : <p className="vl-place__line">{placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}
-            <SkyVeil />
+            <SkyVeil light="night" />
             <SkyMoon sky={sky} />
             <PlaceParticles particles={particles.particles} />
             <PresenceLights lights={presence[lastPlace.key]} variant="scene" />
@@ -756,6 +907,22 @@ const Village = () => {
         )}
       </main>
       {introOn ? <IntroSequence anchorSelector='[data-intro-anchor="start"]' onDone={endIntro} /> : null}
+      {/* The navigation instrument, carried onto the map (the map has no shell). Same gate as in the shell. */}
+      <YourAiInstrument
+        enabled={instrumentCarried}
+        ownerId={sheet.userId}
+        lit={quarterLit}
+        avoid=".vl-move__card"
+      />
+      {/* The first reveal of the instrument (architecture §5.3): once, after the profile exists and never
+          before the top talent result. Not tied to the glyph's gate;
+          only the game intro keeps it waiting. */}
+      <InstrumentRevealGate
+        enabled={!introOn}
+        ownerId={sheet.userId}
+        profileCreated={!!sheet.userId}
+        topTalentDone={!!sheet.topTalent}
+      />
     </div>
   );
 };

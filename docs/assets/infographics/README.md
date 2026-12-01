@@ -11,11 +11,16 @@ Square (1080×1080) grayscale cards for Find Your Top Talent, all drawn in code 
 | `assets/` | FYT octahedron mark, gold original and grayscale |
 | `speedrun-matching/` | 1 same direction, opposite gifts (collaborators) · 2 who complements you · 3 professional matchmaking tools. `python make.py` from inside the folder |
 | `solids/` | cover: Sasha's handmade platonic solids. `cutout.py` → `still.py` (solids-handmade.png); `turn.py` (solids-turning.mp4/.gif, 8 s seamless loop) |
+| `apps/` | app icons v6 (issue #559): five apps x four themes (lunar, lapis, aurum, grayscale) in `v6/` (1024 + @128 PNGs, `sheet-v6.png`), one spec per app with a `themes:` map; the site copies live in `public/apps/icons/`. `sheet.png`, `sheet-v2.png` and `sheet-v3.png` kept as history. Rules: [kit/README.md](kit/README.md#icons-v6-issue-559-approved-by-sasha-2026-11-27-the-current-icons) |
 | `carousel/` | LinkedIn carousel v1 (cover + cards 1–3) and caption draft |
 
 Requires: `pip install matplotlib pillow numpy scipy` (+ `rembg[cpu] onnxruntime` for cutout.py; ffmpeg for turn.py).
 
 The cash-flow card is kept out of this public repo for now; it lives in evolver-private-ledger/infographics/.
+
+## Kit: vocabulary, skins, card spec, lint (kit/)
+
+The v4 "lunar" engine ([engine-v4/](engine-v4/README.md)) is the latest style. `kit/` turns it into a small drawing vocabulary with three skins (`v4` default, `grayscale`, `moonworld`), a per-card spec (`<card>.card.yaml` beside `<card>.py` and `<card>.png`: id, chapter, title, caption, skin, all on-card text, sources), a lint that reads what a card drew (fit, 25 words, palette, one accent, margins, 16 px, footer, spec fields), `book_sync --check` against BOOK.md and the reader data, and one contact sheet per batch. New cards are specs; old cards migrate only when edited. Format, rules and commands: [kit/README.md](kit/README.md). `fyt_style.py` is now a shim onto the kit; old scripts run unchanged.
 
 ## Moon world (public)
 

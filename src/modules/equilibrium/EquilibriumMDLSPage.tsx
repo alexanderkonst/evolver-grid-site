@@ -27,6 +27,7 @@ import {
 import { SECTION_IDS } from "./types";
 import { EQ_INFO_COPY } from "./equilibriumCopy";
 import type { WatchMode } from "./components/WatchModeToggle";
+import { moonPhaseName } from "@/lib/moonPhaseNames";
 import {
   HeroHeadline,
   MattePolymerCard,
@@ -81,6 +82,7 @@ export const EquilibriumMDLSPage = () => {
   const eq = useEquilibriumV2();
   const { cycles } = useCycles(eq.birthday ?? undefined);
   const [mode, setMode] = useWatchMode();
+  const [birthdayDismissed, setBirthdayDismissed] = useState(false);
   const isAttune = mode === "attune";
 
   const activeWorkstream =
@@ -100,12 +102,15 @@ export const EquilibriumMDLSPage = () => {
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+      {!birthdayDismissed && (
       <BirthdayPrompt
         birthday={eq.birthday}
         loading={eq.loading}
         userId={eq.user?.id ?? null}
         onSaved={() => void eq.refresh()}
+        onDismiss={() => setBirthdayDismissed(true)}
       />
+      )}
 
       <header className="mb-10">
         <HeroHeadline
@@ -201,7 +206,7 @@ export const EquilibriumMDLSPage = () => {
                 currentLabel={cycles.lunar.currentLabel}
                 nextLabel={cycles.lunar.nextLabel}
                 activePillEmoji={cycles.lunar.holonicPhase.elementEmoji}
-                activePillEmojiTooltip={`${cycles.lunar.holonicPhase.element} — the umbrella for ${cycles.lunar.phase.name}`}
+                activePillEmojiTooltip={`${cycles.lunar.holonicPhase.element} — the umbrella for ${moonPhaseName(cycles.lunar.phase.name)}`}
                 activePillSubLabel={formatPhaseEndsAt(
                   cycles.lunar.phaseEndMs,
                   cycles.lunar.daysRemainingInPhase,

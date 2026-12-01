@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Five Elements, live</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      html, body { background: #0A0C16; color: #E8ECF6; }
+      body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .x-wrap { background: #0A0C16; max-width: 1680px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
+      .x-title { font: 600 26px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 0 6px; letter-spacing: -0.01em; color: #F2F5FB; }
+      .x-sub { margin: 0 0 22px; font-size: 15px; line-height: 1.45; color: rgba(232, 236, 246, 0.66); }
+      .x-controls { display: flex; gap: 10px; margin: 0 0 22px; flex-wrap: wrap; }
+      .x-btn {
+        min-height: var(--tap); min-width: var(--tap); padding: 0 18px;
+        border-radius: var(--r-pill); border: 1px solid rgba(232, 236, 246, 0.22);
+        background: #13162A; color: #E8ECF6;
+        font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer;
+      }
+      .x-btn:hover { background: #1C2036; }
+      .x-btn:focus-visible, .x-card:focus-visible { outline: 2px solid rgba(210, 230, 255, 0.8); outline-offset: 3px; }
+      .x-speed { display: inline-flex; border: 1px solid rgba(232, 236, 246, 0.22); border-radius: var(--r-pill); overflow: hidden; }
+      .x-speed .x-btn { border: 0; border-radius: 0; background: #13162A; }
+      .x-speed .x-btn[aria-pressed="true"] { background: #E8ECF6; color: #0A0C16; }
+      .x-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      @media (min-width: 900px) { .x-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      .x-card {
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        padding: 12px 8px 14px; border-radius: var(--r-m); cursor: pointer;
+        background: #0E1120; border: 1px solid #1A1E30;
+        color: inherit; font: inherit; text-align: center;
+      }
+      .x-card canvas { display: block; width: 100%; max-width: 320px; aspect-ratio: 1; height: auto; }
+      .x-label { font-size: 14px; line-height: 1.3; color: rgba(232, 236, 246, 0.82); }
+      .x-label b { font-weight: 600; color: #F2F5FB; }
+      .x-overlay {
+        position: fixed; inset: 0; z-index: 50; display: none;
+        flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: rgba(10, 12, 22, 0.96); padding: var(--gutter); cursor: pointer;
+      }
+      .x-overlay.is-open { display: flex; }
+      .x-overlay canvas { display: block; width: min(100%, 640px); aspect-ratio: 1; height: auto; }
+      .x-foot { margin: 32px 0 0; font-size: 13px; color: rgba(232, 236, 246, 0.5); }
+      .x-tex { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <main class="x-wrap">
+        <h1 class="x-title">Five Elements, live</h1>
+        <p class="x-sub">v3: Air as on My AI, cleaner insides, deeper salt.</p>
+        <div class="x-controls">
+          <button class="x-btn" id="play" type="button">Pause</button>
+          <div class="x-speed" role="group" aria-label="Speed">
+            <button class="x-btn" type="button" data-speed="1" aria-pressed="true">1x</button>
+            <button class="x-btn" type="button" data-speed="3" aria-pressed="false">3x</button>
+          </div>
+        </div>
+        <div class="x-grid" id="grid">
+          <button class="x-card" type="button" data-el="fire"><canvas aria-hidden="true"></canvas><span class="x-label"><b>Fire</b> · tetrahedron</span></button>
+          <button class="x-card" type="button" data-el="water"><canvas aria-hidden="true"></canvas><span class="x-label"><b>Water</b> · icosahedron</span></button>
+          <button class="x-card" type="button" data-el="earth"><canvas aria-hidden="true"></canvas><span class="x-label"><b>Earth</b> · cube</span></button>
+          <button class="x-card" type="button" data-el="air"><canvas aria-hidden="true"></canvas><span class="x-label"><b>Air</b> · octahedron (as on My AI)</span></button>
+          <button class="x-card" type="button" data-el="aether"><canvas aria-hidden="true"></canvas><span class="x-label"><b>Aether</b> · dodecahedron</span></button>
+        </div>
+        <p class="x-foot">Prototype for review, not on the site yet.</p>
+      </main>
+      <div class="x-overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Enlarged solid" tabindex="-1">
+        <canvas id="big" aria-hidden="true"></canvas>
+        <span class="x-label" id="big-label"></span>
+      </div>
+      <img class="x-tex" id="tex-fire" src="fire-inside-v3.jpg" alt="" />
+      <img class="x-tex" id="tex-water" src="water-inside-v3.jpg" alt="" />
+      <img class="x-tex" id="tex-aether" src="aether-inside-v3.jpg" alt="" />
+      <img class="x-tex" id="tex-earth" src="earth-clay.jpg" alt="" />
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var TAU = Math.PI * 2, PHI = (1 + Math.sqrt(5)) / 2, EPS = 1e-6;
+        function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+        function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+        function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+        function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+        var LIGHT = norm([-0.45, 0.6, 0.66]);
+
+        // ---- Regular solids, circumradius 1 ----
+        function tetra() {
+          var v = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(norm);
+          // pre-rotate so v[0] points to +Y (Rodrigues)
+          var a = v[0], Y = [0, 1, 0], k = norm(cross(a, Y)), th = Math.acos(dot(a, Y));
+          var c = Math.cos(th), s = Math.sin(th);
+          return v.map(function (p) {
+            var kxp = cross(k, p), kd = dot(k, p);
+            var q = [0, 1, 2].map(function (i) { return p[i] * c + kxp[i] * s + k[i] * kd * (1 - c); });
+            // then tilt about X by -0.45 rad so the pyramid is seen from the side
+            var cx = Math.cos(-0.45), sx = Math.sin(-0.45);
+            return [q[0], q[1] * cx - q[2] * sx, q[1] * sx + q[2] * cx];
+          });
+        }
+        function octa() { return [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]; }
+        function cube() {
+          var v = [];
+          [-1, 1].forEach(function (x) { [-1, 1].forEach(function (y) { [-1, 1].forEach(function (z) { v.push(norm([x, y, z])); }); }); });
+          return v;
+        }
+        function icosa() {
+          var v = [];
+          [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) {
+            v.push([0, a, b * PHI], [a, b * PHI, 0], [b * PHI, 0, a]);
+          }); });
+          return v.map(norm);
+        }
+        function dodeca() {
+          var v = [], ip = 1 / PHI;
+          [-1, 1].forEach(function (x) { [-1, 1].forEach(function (y) { [-1, 1].forEach(function (z) { v.push([x, y, z]); }); }); });
+          [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) {
+            v.push([0, a * ip, b * PHI], [a * ip, b * PHI, 0], [a * PHI, 0, b * ip]);
+          }); });
+          return v.map(norm);
+        }
+        function build(verts) {
+          var faces = [], seen = {}, n = verts.length;
+          for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) for (var k = j + 1; k < n; k++) {
+            var nm = cross(sub(verts[j], verts[i]), sub(verts[k], verts[i]));
+            if (Math.hypot(nm[0], nm[1], nm[2]) < EPS) continue;
+            nm = norm(nm);
+            var d = dot(nm, verts[i]);
+            if (d < 0) { nm = [-nm[0], -nm[1], -nm[2]]; d = -d; }
+            if (d < EPS) continue;
+            var ok = true, on = [];
+            for (var m = 0; m < n; m++) {
+              var e = dot(nm, verts[m]);
+              if (e > d + 1e-6) { ok = false; break; }
+              if (Math.abs(e - d) < 1e-6) on.push(m);
+            }
+            if (!ok) continue;
+            var key = on.slice().sort(function (a, b) { return a - b; }).join(",");
+            if (seen[key]) continue;
+            seen[key] = 1;
+            var c = [0, 0, 0];
+            on.forEach(function (m) { c[0] += verts[m][0]; c[1] += verts[m][1]; c[2] += verts[m][2]; });
+            c = c.map(function (q) { return q / on.length; });
+            var u = norm(sub(verts[on[0]], c)), w = cross(nm, u);
+            on.sort(function (a, b) {
+              var pa = sub(verts[a], c), pb = sub(verts[b], c);
+              return Math.atan2(dot(pa, w), dot(pa, u)) - Math.atan2(dot(pb, w), dot(pb, u));
+            });
+            // face-local uv in object space (e1 = first vertex - centre, e2 = n x e1): turns with the body
+            var uv = on.map(function (m) { var p = sub(verts[m], c); return [dot(p, u), dot(p, w)]; });
+            faces.push({ idx: on, n: nm, uv: uv });
+          }
+          var edges = {}, list = [];
+          faces.forEach(function (f, fi) {
+            f.idx.forEach(function (a, q) {
+              var b = f.idx[(q + 1) % f.idx.length], key = Math.min(a, b) + "-" + Math.max(a, b);
+              if (!edges[key]) { edges[key] = { a: a, b: b, faces: [] }; list.push(edges[key]); }
+              edges[key].faces.push(fi);
+            });
+          });
+          return { v: verts, faces: faces, edges: list };
+        }
+
+        var SOLIDS = {
+          fire: build(tetra()), water: build(icosa()), earth: build(cube()), air: build(octa()), aether: build(dodeca())
+        };
+        // approved seams: colour and core strength
+        var SEAM = { fire: ["255,240,225", 0.75], water: ["200,245,245", 0.6], earth: ["235,200,165", 0.5], aether: ["205,218,235", 0.45] };
+        // inlaid salt crystals per cube face: [x, y, size, angle] in face coords (seeded, rng 11)
+        var SALT = [[[0.499,0.573,0.052,0.232],[0.808,0.191,0.058,1.490],[0.588,0.406,0.081,1.041]],[[0.338,0.239,0.097,1.053],[0.509,0.728,0.083,1.541],[0.287,0.539,0.079,0.555]],[[0.309,0.718,0.102,0.202],[0.476,0.340,0.055,1.407],[0.450,0.246,0.090,0.318],[0.789,0.296,0.052,0.315],[0.389,0.478,0.104,1.095]],[[0.384,0.152,0.060,1.565],[0.471,0.638,0.053,0.053],[0.749,0.563,0.069,0.499],[0.204,0.264,0.051,1.318]],[[0.232,0.672,0.062,0.097],[0.571,0.785,0.052,1.265],[0.277,0.207,0.051,0.460]],[[0.664,0.495,0.101,0.341],[0.367,0.326,0.109,1.478],[0.385,0.454,0.069,1.173],[0.169,0.189,0.074,0.385]]];
+        var NAMES = { fire: "Fire · tetrahedron", water: "Water · icosahedron", earth: "Earth · cube", air: "Air · octahedron (as on My AI)", aether: "Aether · dodecahedron" };
+        var TEX = {
+          fire: document.getElementById("tex-fire"), water: document.getElementById("tex-water"),
+          aether: document.getElementById("tex-aether"), earth: document.getElementById("tex-earth")
+        };
+        function ready(img) { return img && img.complete && img.naturalWidth > 0; }
+
+        // ---- Pose ----
+        function makeRot(t) {
+          var yaw = 0.62 + t * TAU / 42, tilt = 0.52 + 0.38 * Math.sin(t * TAU / 61), roll = 0.14 + 0.22 * Math.sin(t * TAU / 83);
+          var cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt), cr = Math.cos(roll), sr = Math.sin(roll);
+          return function (p) {
+            var x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+            var y2 = p[1] * ct - z1 * st, z2 = p[1] * st + z1 * ct;
+            return [x1 * cr - y2 * sr, x1 * sr + y2 * cr, z2];
+          };
+        }
+
+        function polyPath(ctx, pts) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+        }
+        function hull(pts) {
+          var p = pts.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y; });
+          function cr(o, a, b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }
+          var lo = [], up = [];
+          p.forEach(function (q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+          for (var i = p.length - 1; i >= 0; i--) { var q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+          lo.pop(); up.pop();
+          return lo.concat(up);
+        }
+        function faceGrad(ctx, pts) {
+          var mx = 0, my = 0;
+          for (var i = 1; i < pts.length; i++) { mx += pts[i].x; my += pts[i].y; }
+          mx /= pts.length - 1; my /= pts.length - 1;
+          return ctx.createLinearGradient(pts[0].x, pts[0].y, mx, my);
+        }
+        function meanZ(pts) { var z = 0; pts.forEach(function (p) { z += p.z; }); return z / pts.length; }
+
+        // texture offsets for the six cube faces (512px clay image)
+        var CLAY = [[0, 0], [212, 0], [0, 212], [212, 212], [106, 46], [46, 150]], CLAY_S = 300;
+
+        // affine map from 3 source points [[u,v]] to 3 screen points [{x,y}] (exact under orthographic projection)
+        function affine(s, d) {
+          var u0 = s[0][0], v0 = s[0][1], du1 = s[1][0] - u0, dv1 = s[1][1] - v0, du2 = s[2][0] - u0, dv2 = s[2][1] - v0;
+          var det = du1 * dv2 - du2 * dv1;
+          if (Math.abs(det) < EPS) return null;
+          var x0 = d[0].x, y0 = d[0].y, dx1 = d[1].x - x0, dy1 = d[1].y - y0, dx2 = d[2].x - x0, dy2 = d[2].y - y0;
+          var a = (dx1 * dv2 - dx2 * dv1) / det, c = (dx2 * du1 - dx1 * du2) / det;
+          var b = (dy1 * dv2 - dy2 * dv1) / det, dd = (dy2 * du1 - dy1 * du2) / det;
+          return [a, b, c, dd, x0 - a * u0 - c * v0, y0 - b * u0 - dd * v0];
+        }
+
+        // the face's own piece of the inside image, in body coordinates, wrapping
+        function drawSlice(ctx, f, face, pat, tw, th) {
+          var ou = 0.5 + 0.23 * f.i, ov = 0.5 + 0.11 * f.i;
+          var s = face.uv.map(function (q) { return [(q[0] * 0.55 + ou) * tw, (q[1] * 0.55 + ov) * th]; });
+          var m = affine(s, f.pts);
+          if (!m) return;
+          var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          s.forEach(function (q) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); });
+          ctx.save();
+          polyPath(ctx, f.pts); ctx.clip();
+          ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
+          ctx.globalAlpha = 0.22; ctx.fillStyle = pat;
+          ctx.fillRect(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4);
+          ctx.restore();
+        }
+
+        // salt crystals inlaid in a clay face, fixed in face coordinates (colours pre-brightened x1.12)
+        // facets by quadrant: right 0.48, bottom 1.0, left 0.78, top 0.64
+        var SALT_FACET = { right: "rgba(127,125,123,0.62)", bottom: "rgba(255,255,255,0.62)", left: "rgba(206,203,199,0.62)", top: "rgba(169,166,163,0.62)" };
+        function poly(ctx, xy) { ctx.beginPath(); ctx.moveTo(xy[0], xy[1]); for (var i = 2; i < xy.length; i += 2) ctx.lineTo(xy[i], xy[i + 1]); ctx.closePath(); }
+        function drawSalt(ctx, f, face) {
+          var m = affine(face.uv, f.pts);
+          if (!m) return;
+          ctx.save();
+          polyPath(ctx, f.pts); ctx.clip();
+          SALT[f.i % 6].forEach(function (s) {
+            var k = 1.155 * s[2], ca = Math.cos(s[3]), sa = Math.sin(s[3]);
+            ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
+            ctx.transform(k * ca, k * sa, -k * sa, k * ca, (s[0] - 0.5) * 1.155, (s[1] - 0.5) * 1.155);
+            // small shadow down-right, outside the crystal: it sits in the clay
+            ctx.save();
+            ctx.beginPath(); ctx.rect(-4, -4, 8, 8); ctx.rect(-1, -0.8, 2, 1.6); ctx.clip("evenodd");
+            ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0.28 - 1.05, -0.28 - 0.84, 2.1, 1.68);
+            ctx.restore();
+            // translucent body in four facets, one per quadrant
+            ctx.fillStyle = SALT_FACET.right; poly(ctx, [0, 0, 0.8, 0.8, 1, 0.8, 1, -0.8, 0.8, -0.8]); ctx.fill();
+            ctx.fillStyle = SALT_FACET.bottom; poly(ctx, [0, 0, 0.8, 0.8, -0.8, 0.8]); ctx.fill();
+            ctx.fillStyle = SALT_FACET.left; poly(ctx, [0, 0, -0.8, 0.8, -1, 0.8, -1, -0.8, -0.8, -0.8]); ctx.fill();
+            ctx.fillStyle = SALT_FACET.top; poly(ctx, [0, 0, -0.8, -0.8, 0.8, -0.8]); ctx.fill();
+            // thin bright rim
+            ctx.globalCompositeOperation = "lighter";
+            ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 0.1;
+            ctx.strokeRect(-0.92, -0.736, 1.84, 1.472);
+            ctx.globalCompositeOperation = "source-over";
+          });
+          ctx.restore();
+        }
+
+        // approved seams: additive core + halo along each edge, drawn last
+        function drawSeams(ctx, S, P, el, sc) {
+          var col = SEAM[el][0], k = SEAM[el][1], sh = 0.024 * sc, wc = Math.max(1, 2 * 0.0054 * sc * 1.7);
+          var front = [], back = [];
+          S.edges.forEach(function (e) { ((P[e.a].z + P[e.b].z) / 2 > -0.02 ? front : back).push(e); });
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.globalCompositeOperation = "lighter";
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          function pass(list, coreK, haloK) {
+            if (!list.length) return;
+            ctx.beginPath();
+            list.forEach(function (e) { ctx.moveTo(P[e.a].x, P[e.a].y); ctx.lineTo(P[e.b].x, P[e.b].y); });
+            ctx.shadowColor = "rgb(" + col + ")"; ctx.shadowBlur = sh * 2;
+            ctx.lineWidth = 2.4 * sh; ctx.strokeStyle = "rgba(" + col + "," + haloK * 0.5 + ")"; ctx.stroke();
+            ctx.shadowBlur = 0; ctx.shadowColor = "rgba(0,0,0,0)";
+            ctx.lineWidth = wc; ctx.strokeStyle = "rgba(" + col + "," + Math.min(1, coreK * 0.35) + ")"; ctx.stroke();
+            ctx.lineWidth = Math.max(0.6, wc * 0.45); ctx.strokeStyle = "rgba(" + col + "," + Math.min(1, coreK * 0.38) + ")"; ctx.stroke();
+          }
+          if (el !== "earth") pass(back, 0.22, 0.03);
+          pass(front, k, 0.1);
+          ctx.restore();
+        }
+
+        function drawTexTri(ctx, img, s, d, dpr) {
+          var m = affine(s, d);
+          if (!m) return;
+          var a = m[0], b = m[1], c = m[2], dd = m[3], e = m[4], f = m[5];
+          // clip to the triangle, grown by 0.5 px to hide seams
+          var cx = (d[0].x + d[1].x + d[2].x) / 3, cy = (d[0].y + d[1].y + d[2].y) / 3, grow = 0.5 * dpr;
+          var g = d.map(function (p) {
+            var vx = p.x - cx, vy = p.y - cy, l = Math.hypot(vx, vy) || 1;
+            return { x: p.x + vx / l * grow, y: p.y + vy / l * grow };
+          });
+          ctx.save();
+          polyPath(ctx, g);
+          ctx.clip();
+          ctx.setTransform(a, b, c, dd, e, f);
+          ctx.drawImage(img, 0, 0);
+          ctx.restore();
+        }
+
+        function draw(canvas, el, t) {
+          var ctx = canvas.getContext("2d"), size = canvas.width, dpr = canvas._dpr || 1;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, size, canvas.height);
+          var S = SOLIDS[el], rot = makeRot(t), sc = size / 2 - 3 * dpr, c = size / 2;
+          var P = S.v.map(function (v) { var r = rot(v); return { x: c + r[0] * sc, y: c - r[1] * sc, z: r[2] }; });
+          var F = S.faces.map(function (f, i) {
+            var n = rot(f.n), pts = f.idx.map(function (k) { return P[k]; });
+            return { i: i, pts: pts, n: n, front: n[2] > 0, lit: Math.max(0, dot(n, LIGHT)), z: meanZ(pts) };
+          });
+          var order = F.slice().sort(function (a, b) { return a.z - b.z; });
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+          function strokeEdges(filter, rgb, alpha, width) {
+            ctx.strokeStyle = "rgba(" + rgb + "," + alpha + ")";
+            ctx.lineWidth = width * dpr;
+            ctx.beginPath();
+            S.edges.forEach(function (e) {
+              if (!filter(e)) return;
+              ctx.moveTo(P[e.a].x, P[e.a].y); ctx.lineTo(P[e.b].x, P[e.b].y);
+            });
+            ctx.stroke();
+          }
+          function edgeFront(e) { return e.faces.some(function (fi) { return F[fi].front; }); }
+
+          if (el === "air") {
+            // as on My AI (InstrumentGlyph): front faces only, vertical gradients, cloud highlight, white edges
+            var kA = sc / 41, best = null;
+            order.forEach(function (f) {
+              if (!f.front) return;
+              var top = f.pts[0], y0 = Infinity, y1 = -Infinity;
+              f.pts.forEach(function (p) { if (p.y < y0) { y0 = p.y; top = p; } y1 = Math.max(y1, p.y); });
+              var c0, c1;
+              if (f.n[1] > 0) { if (f.lit > 0.5) { c0 = "#eaf4fb"; c1 = "#9cc3e3"; } else { c0 = "#9cc3e3"; c1 = "#eaf4fb"; } }
+              else { if (f.lit > 0.3) { c0 = "#b5d2e9"; c1 = "#5f9fd6"; } else { c0 = "#9cc3e3"; c1 = "#5f9fd6"; } }
+              var gr = ctx.createLinearGradient(0, y0, 0, y1 > y0 ? y1 : y0 + 1);
+              gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+              ctx.save();
+              ctx.globalAlpha = 0.75; ctx.fillStyle = gr;
+              polyPath(ctx, f.pts); ctx.fill();
+              ctx.restore();
+              if (!best || f.lit > best.f.lit) best = { f: f, top: top };
+            });
+            if (best) { // soft cloud on the most lit face, blurred via an offset shadow
+              var bf = best.f, cx0 = 0, cy0 = 0;
+              bf.pts.forEach(function (p) { cx0 += p.x; cy0 += p.y; });
+              cx0 /= bf.pts.length; cy0 /= bf.pts.length;
+              var hx = best.top.x + 0.4 * (cx0 - best.top.x), hy = best.top.y + 0.4 * (cy0 - best.top.y), OFF = 4 * size;
+              ctx.save();
+              polyPath(ctx, bf.pts); ctx.clip();
+              ctx.shadowColor = "rgba(255,255,255,0.52)"; ctx.shadowBlur = 2 * 3 * kA; ctx.shadowOffsetX = OFF;
+              ctx.fillStyle = "#fff";
+              ctx.beginPath(); ctx.ellipse(hx - OFF, hy, 0.32 * sc, 0.10 * sc, 18 * Math.PI / 180, 0, TAU); ctx.fill();
+              ctx.restore();
+            }
+            ctx.save();
+            ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = kA;
+            ctx.beginPath();
+            S.edges.forEach(function (e) { if (!edgeFront(e)) return; ctx.moveTo(P[e.a].x, P[e.a].y); ctx.lineTo(P[e.b].x, P[e.b].y); });
+            ctx.stroke();
+            ctx.restore();
+            return;
+          }
+
+          if (el === "earth") {
+            var img = TEX.earth;
+            order.forEach(function (f) {
+              if (!f.front) return;
+              if (ready(img)) {
+                var o = CLAY[f.i % 6], u = o[0], v = o[1], s = CLAY_S;
+                var T = [[u, v], [u + s, v], [u + s, v + s], [u, v + s]];
+                drawTexTri(ctx, img, [T[0], T[1], T[2]], [f.pts[0], f.pts[1], f.pts[2]], dpr);
+                drawTexTri(ctx, img, [T[0], T[2], T[3]], [f.pts[0], f.pts[2], f.pts[3]], dpr);
+                // slightly brighter clay: add 0.12 of itself
+                ctx.save();
+                ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.12;
+                drawTexTri(ctx, img, [T[0], T[1], T[2]], [f.pts[0], f.pts[1], f.pts[2]], dpr);
+                drawTexTri(ctx, img, [T[0], T[2], T[3]], [f.pts[0], f.pts[2], f.pts[3]], dpr);
+                ctx.restore();
+              } else {
+                ctx.fillStyle = "rgb(168,123,90)";
+                polyPath(ctx, f.pts); ctx.fill();
+              }
+              drawSalt(ctx, f, S.faces[f.i]);
+              polyPath(ctx, f.pts);
+              ctx.fillStyle = "rgba(0,0,0," + 0.4 * (1 - f.lit) + ")";
+              ctx.fill();
+              ctx.save();
+              ctx.globalCompositeOperation = "lighter";
+              ctx.fillStyle = "rgba(255,230,200," + 0.1 * f.lit + ")";
+              ctx.fill();
+              ctx.restore();
+            });
+            drawSeams(ctx, S, P, el, sc);
+            return;
+          }
+
+          // Glass: fire, water, aether
+          var tex = TEX[el], texOk = ready(tex);
+          ctx.save();
+          polyPath(ctx, hull(P));
+          ctx.clip();
+          if (texOk) {
+            if (el === "water") { ctx.translate(c, c); ctx.rotate(-t * TAU / 90); ctx.translate(-c, -c); } // one turn per 90 s
+            ctx.drawImage(tex, 0, 0, size, size);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            if (el === "aether") { // dimmed toward moonstone
+              ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "rgb(219,227,242)"; ctx.fillRect(0, 0, size, size);
+              ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = "rgb(10,14,24)"; ctx.fillRect(0, 0, size, size);
+            }
+          }
+          if (el === "fire") { // warm heart, pulsing gently
+            var sig = 0.22 * sc, gy = c * 1.08, gs = 0.25 + 0.15 * Math.sin(t * TAU / 3);
+            var rg = ctx.createRadialGradient(c, gy, 0, c, gy, 3 * sig);
+            for (var q = 0; q <= 10; q++) {
+              var rr = q / 10 * 3;
+              rg.addColorStop(q / 10, "rgba(255,236,190," + (gs * Math.exp(-rr * rr / 2)).toFixed(4) + ")");
+            }
+            ctx.globalCompositeOperation = "lighter";
+            ctx.fillStyle = rg; ctx.fillRect(c - 3 * sig, gy - 3 * sig, 6 * sig, 6 * sig);
+          }
+          ctx.restore();
+          var pat = null;
+          if (texOk) {
+            canvas._pat = canvas._pat || {};
+            pat = canvas._pat[el] || (canvas._pat[el] = ctx.createPattern(tex, "repeat"));
+          }
+          order.forEach(function (f) {
+            if (!f.front) return;
+            if (pat) drawSlice(ctx, f, S.faces[f.i], pat, tex.naturalWidth, tex.naturalHeight);
+            var gr = faceGrad(ctx, f.pts);
+            gr.addColorStop(0, "rgba(255,255,255," + (0.22 * f.lit + 0.04) + ")");
+            gr.addColorStop(1, "rgba(255,255,255,0)");
+            polyPath(ctx, f.pts);
+            ctx.fillStyle = gr; ctx.fill();
+            ctx.fillStyle = "rgba(0,0,0," + 0.1 * (1 - f.lit) + ")"; ctx.fill();
+            if (el === "aether") { // light iridescent tint from the face normal
+              var h = f.n[0] * 0.7 + f.n[1] * 0.3 + f.i * 0.13;
+              var ir = [0, 1 / 3, 2 / 3].map(function (o) { return Math.round((Math.sin(TAU * (h + o)) * 0.5 + 0.5) * 255); });
+              ctx.save();
+              ctx.globalCompositeOperation = "lighter";
+              ctx.fillStyle = "rgba(" + ir.join(",") + ",0.035)"; ctx.fill();
+              ctx.restore();
+            }
+          });
+          drawSeams(ctx, S, P, el, sc);
+        }
+
+        // ---- Canvases ----
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".x-card"));
+        var items = cards.map(function (card) { return { el: card.dataset.el, canvas: card.querySelector("canvas") }; });
+        var overlay = document.getElementById("overlay"), big = document.getElementById("big"), bigLabel = document.getElementById("big-label");
+        var bigEl = null, lastCard = null;
+
+        function fit(canvas) {
+          var dpr = window.devicePixelRatio || 1, w = canvas.clientWidth;
+          if (!w) return;
+          var px = Math.round(w * dpr);
+          if (canvas.width !== px) { canvas.width = px; canvas.height = px; }
+          canvas._dpr = dpr;
+        }
+        function resizeAll() { items.forEach(function (it) { fit(it.canvas); }); if (bigEl) fit(big); render(); }
+
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var playing = !reduce, speed = 1, simT = 0, lastNow = null, raf = 0, lastDraw = 0;
+
+        function render() {
+          if (bigEl) draw(big, bigEl, simT);
+          else items.forEach(function (it) { if (it.canvas.width) draw(it.canvas, it.el, simT); });
+        }
+        function frame(now) {
+          raf = requestAnimationFrame(frame);
+          if (now - lastDraw < 1000 / 30 - 1) return;
+          if (lastNow !== null) simT += Math.min(0.1, (now - lastNow) / 1000) * speed;
+          lastNow = now; lastDraw = now;
+          render();
+        }
+        function start() { if (!raf && playing && !document.hidden) { lastNow = null; raf = requestAnimationFrame(frame); } }
+        function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+        var playBtn = document.getElementById("play");
+        function syncPlay() { playBtn.textContent = playing ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", String(!playing)); }
+        playBtn.addEventListener("click", function () { playing = !playing; syncPlay(); if (playing) start(); else { stop(); render(); } });
+        document.querySelectorAll("[data-speed]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            speed = Number(b.dataset.speed);
+            document.querySelectorAll("[data-speed]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+          });
+        });
+
+        cards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            bigEl = card.dataset.el; lastCard = card;
+            bigLabel.textContent = NAMES[bigEl];
+            overlay.classList.add("is-open");
+            document.body.style.overflow = "hidden";
+            fit(big); render(); overlay.focus();
+          });
+        });
+        function closeBig() {
+          if (!bigEl) return;
+          bigEl = null;
+          overlay.classList.remove("is-open");
+          document.body.style.overflow = "";
+          render();
+          if (lastCard) lastCard.focus();
+        }
+        overlay.addEventListener("click", closeBig);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBig(); });
+
+        document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+        window.addEventListener("resize", resizeAll);
+        Object.keys(TEX).forEach(function (k) { TEX[k].addEventListener("load", render); });
+        window.addEventListener("load", resizeAll);
+
+        syncPlay();
+        resizeAll();
+        start();
+      })();
+    </script>
+  </body>
+</html>

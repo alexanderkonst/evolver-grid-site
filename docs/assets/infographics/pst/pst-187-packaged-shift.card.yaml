@@ -1,0 +1,22 @@
+# PST card v2 (not published: not in book/book.yaml, waits for Sasha's yes). Spec: issue #527 (replaces v1 from #510). Template: infographic + spec-handoff.
+id: pst-187-packaged-shift
+chapter: "187"
+number: 1
+of: 1
+title: "The End Is the Door"
+caption: "The course ends with an infographic, and this becomes a powerful accelerator of integration. And any course is an entry into the game."
+skin: v4
+caption_size: 30   # body size of the Book ideal-client cards (the engine default is 26)
+max_words: 32      # waiver: the body is Sasha's own words, translated verbatim, no paraphrase (23) + title (5) + kicker (4)
+text:
+  eyebrow: Phase Shift Technology 187
+  attribution: "— Sasha (translated)"
+  stations:
+    - {title: Teaser}
+    - {title: Course}
+    - {title: Closing infographic, sub: integration}
+    - {title: The game}
+  invite: Invite the next
+sources:
+  - docs/01-vision/phase_shift_technology_library.md (Technology 187, Essence: Sasha's chat of 2026-11-25 17:49 MST, translated)
+  - issue #527 (title, kicker, body, figure and every label verbatim)

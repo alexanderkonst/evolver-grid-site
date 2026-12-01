@@ -145,7 +145,7 @@ Rows are shifts; columns are paths ordered from light to deep; each product is a
 
 **4. Price follows the depth of the shift,** not the volume of content. More hours, modules or pages never raise a price; a deeper, verified shift does. A cheaper path to the same shift is a better product, not a cheaper one. This is the 4 Levels of Value (v4.5) made concrete; bands in [shift-offer.md §7](../templates/shift-offer.md).
 
-**5. A meta-product.** One container where new technologies are born from live people. Sasha, of his own Mastermind: «Мастермайнд — мета-продукт. Там рождаются новые технологии, и цикл крутится на людях в живой реальности.» (The Mastermind is a meta-product. New technologies are born there, and the cycle turns on people in living reality.) It is a path on the map and, at the same time, the engine that adds new rows to it.
+**5. A meta-product.** One container where new technologies are born from live people. Sasha, of his own Mastermind (now FMF, 2026-11-24): «Мастермайнд — мета-продукт. Там рождаются новые технологии, и цикл крутится на людях в живой реальности.» (The Mastermind is a meta-product. New technologies are born there, and the cycle turns on people in living reality.) It is a path on the map and, at the same time, the engine that adds new rows to it.
 
 **6. The moat.** Steps can be copied; the vision they carry is born only with the founder. Open blueprints cost nothing (Principle 2) because what cannot be copied is the seeing that produces the next technology.
 
@@ -5417,7 +5417,7 @@ A Unique Business does not move in a straight line from articulation to revenue.
 
 ## Tactic: Find the Fandom of Your Uniqueness (November 17, 2026)
 
-A unique business looks unique, so it seems to have no market. It does: somewhere a book, a film or a game already carries the same core, and people already love it. Find that work, and its fans are the first customers: «I built X, but in real life.» Add a field to the canvas: **Cult analogues** (works whose core matches yours) and **their fan rooms**. Sasha's hypothesis (2026-11-17), to test: every unique business grows this way. Full technology: Phase Shift Technology Library, Technology 184.
+A unique business looks unique, so it seems to have no market. It does: somewhere a book, a film or a game already carries the same core, and people already love it. Find that work, and its fans are the first customers: «I built X, but in real life.» Add a field to the canvas: **Iconic analogues** (works whose core matches yours) and **their fan rooms**. Sasha's hypothesis (2026-11-17), to test: every unique business grows this way. Full technology: Phase Shift Technology Library, Technology 184.
 
 ---
 

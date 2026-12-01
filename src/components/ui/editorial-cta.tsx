@@ -52,6 +52,10 @@ export type EditorialCtaProps = {
     className?: string;
     type?: "button" | "submit" | "reset";
     ariaLabel?: string;
+    /** Greyed and inert. Pair it with `describedBy` so a player can read WHY it is off (#639). */
+    disabled?: boolean;
+    /** id of the element that explains the button (a disabled button says why). */
+    describedBy?: string;
 };
 
 const DefaultLeftIcon = () => (
@@ -88,6 +92,8 @@ export const EditorialCta = ({
     className,
     type = "button",
     ariaLabel,
+    disabled,
+    describedBy,
 }: EditorialCtaProps) => {
     // `icon === undefined` → render default (rotating ignite-logo).
     // `icon === null`      → omit entirely.
@@ -101,6 +107,8 @@ export const EditorialCta = ({
                 type={type}
                 onClick={onClick}
                 aria-label={ariaLabel}
+                disabled={disabled}
+                aria-describedby={describedBy}
                 className={cn(
                     "group liquid-glass rounded-full",
                     "inline-flex items-center justify-center gap-2 sm:gap-2.5",
@@ -108,6 +116,7 @@ export const EditorialCta = ({
                     "text-sm sm:text-base font-medium",
                     "transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]",
                     "focus-visible:ring-2 focus-visible:ring-[#0a1628]/30 outline-none",
+                    "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:active:scale-100",
                     className,
                 )}
                 style={{
@@ -138,6 +147,8 @@ export const EditorialCta = ({
             type={type}
             onClick={onClick}
             aria-label={ariaLabel}
+            disabled={disabled}
+            aria-describedby={describedBy}
             className={cn(
                 "group liquid-glass-dark cta-breath rounded-full",
                 "inline-flex items-center justify-center gap-2 sm:gap-2.5",
@@ -145,6 +156,7 @@ export const EditorialCta = ({
                 "text-sm sm:text-base font-semibold",
                 "transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]",
                 "focus-visible:ring-2 focus-visible:ring-white/40 outline-none",
+                "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:active:scale-100 disabled:[animation:none]",
                 className,
             )}
             style={{

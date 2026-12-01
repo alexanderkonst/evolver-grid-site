@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
 import { moduleClosedLine, moduleIntroState } from "@/data/journeyModules";
 import {
@@ -81,6 +82,7 @@ const ROOMS: RoomDef[] = [
 export const COLORS_CLOSED = {
   event: "your Spectrum Reading is ready",
   inside: "your soul colors",
+  key: "village.closed.colors",
 } as const;
 
 const roomState = (def: RoomDef, save: PlaceSave): PlaceStateName => {
@@ -91,24 +93,36 @@ const roomState = (def: RoomDef, save: PlaceSave): PlaceStateName => {
   return "open";
 };
 
-const roomLine = (def: RoomDef, state: PlaceStateName): string => {
+const roomLine = (def: RoomDef, state: PlaceStateName, t?: TFunction): string => {
   if (state !== "closed") return "";
   if (def.id === "colors") {
-    return closedLine({ line: "", rule: { opens: "spectrum-reading", closed: COLORS_CLOSED } });
+    return closedLine({ line: "", rule: { opens: "spectrum-reading", closed: COLORS_CLOSED } }, t);
   }
-  return def.step ? moduleClosedLine(def.step) : "";
+  return def.step ? moduleClosedLine(def.step, t) : "";
 };
 
-/** The rooms of the house for this save, in order. */
-export const houseRooms = (save: PlaceSave): HouseRoom[] =>
+/** The rooms of the house for this save, in order; closed lines in the reader's language when `t` is given. */
+export const houseRooms = (save: PlaceSave, t?: TFunction): HouseRoom[] =>
   ROOMS.map((def) => {
     const state = roomState(def, save);
-    return { ...def, state, line: roomLine(def, state) };
+    return { ...def, state, line: roomLine(def, state, t) };
   });
 
 /** The first room that is the single next move, if any. */
 export const nextHouseRoom = (rooms: HouseRoom[]): HouseRoom | undefined =>
   rooms.find((r) => r.state === "next");
+
+/**
+ * Issue #375: a fresh player's Home stacked four «Opens when…» blocks. The next locked room
+ * shows as one block (its «Inside: …» line kept); the other locked rooms fold into one quiet
+ * line. «Next» is the first closed room in order that waits on a Journey step: the soul-colors
+ * room waits on Spectrum Reading, which is not built, so it is folded and never leads.
+ */
+export const lockedRoomFold = (rooms: HouseRoom[]): { shown?: HouseRoom; folded: HouseRoom[] } => {
+  const closed = rooms.filter((r) => r.state === "closed");
+  const shown = closed.find((r) => r.step) ?? closed[0];
+  return { shown, folded: closed.filter((r) => r !== shown) };
+};
 
 export type HouseBadge = {
   step: JourneyItemId;
@@ -122,10 +136,10 @@ export type HouseBadge = {
  * One badge per Journey step, no counts, no levels, no rarity (§14.12). A badge is earned
  * exactly when its step is done; the rest are faint outlines, closed ones with their line.
  */
-export const houseBadges = (save: PlaceSave): HouseBadge[] =>
+export const houseBadges = (save: PlaceSave, t?: TFunction): HouseBadge[] =>
   JOURNEY_MAIN.map((item) => {
     const state = moduleIntroState(item.id, save);
-    return { step: item.id, state, line: state === "closed" ? moduleClosedLine(item.id) : "" };
+    return { step: item.id, state, line: state === "closed" ? moduleClosedLine(item.id, t) : "" };
   });
 
 /**

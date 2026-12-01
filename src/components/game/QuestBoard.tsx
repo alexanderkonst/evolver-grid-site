@@ -4,8 +4,10 @@ import { useTranslation } from "react-i18next";
 import PlaceState from "@/components/game/PlaceState";
 import ReflectionQuests from "@/components/game/ReflectionQuests";
 import SaveCharacterCta from "@/components/game/SaveCharacterCta";
+import VillageFeed from "@/components/game/VillageFeed";
 import { getJourneyModule, moduleText } from "@/data/journeyModules";
 import { getVillagePlace, sceneObjectPosition } from "@/data/villagePlaces";
+import { useAcceptedMicroQuest } from "@/hooks/useAcceptedMicroQuest";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import { usePlayerMetricHistory } from "@/hooks/usePlayerMetricHistory";
 import { measureMonthQuest } from "@/lib/playerMetrics";
@@ -22,6 +24,7 @@ import "./QuestBoard.css";
  * Design: docs/02-strategy/game_of_being_you.md §14.2, §14.3, §14.8 row WP-11.
  *
  *   the Quest Board scene · the one next quest · the Journey (J1–J7) · in the world (J8–J12)
+ *   · «What happened» (A16: the feed of real deeds, signed-in players)
  *
  * It replaces the next-move hub and Today (`/game/next-move*` and `/today` redirect here).
  * Every row is a real event in the save in one of the five states of `placeState`; no points,
@@ -38,6 +41,8 @@ const QuestBoard = () => {
   const journeyId = useId();
   const worldId = useId();
   const monthId = useId();
+  const microId = useId();
+  const microQuest = useAcceptedMicroQuest();
 
   // A guest who has finished the test holds the reading on this device: the next move is to
   // save it, the same «Save your character» that Home shows (WP-7b).
@@ -54,7 +59,7 @@ const QuestBoard = () => {
   const monthQuest = measureMonthQuest(metrics);
 
   return (
-    <section className="mf qb" aria-labelledby={headingId} aria-busy={sheet.isLoading || undefined}>
+    <section className="mf mf--fill qb" aria-labelledby={headingId} aria-busy={sheet.isLoading || undefined}>
       <Link className="mf__back" to="/village">
         {tr(t, "village.backVillage", "← Village")}
       </Link>
@@ -132,6 +137,23 @@ const QuestBoard = () => {
                 while the database part is missing or nothing is unread, so the board is unchanged. */}
             {sheet.userId ? <ReflectionQuests /> : null}
 
+            {/* A4: the micro-quest accepted after the reveal. Renders nothing until one is accepted. */}
+            {microQuest ? (
+              <section className="qb__group" aria-labelledby={microId}>
+                <h2 id={microId} className="qb__h">
+                  {t("zogEntry.microQuestBoardGroup")}
+                </h2>
+                <ol className="qb__list">
+                  <PlaceState as="li" state="open" className="qb__row">
+                    <span className="qb__name">{microQuest.quest}</span>
+                    {microQuest.potential ? (
+                      <p className="qb__done-when">{t("zogEntry.microQuestBoardFor", { title: microQuest.potential })}</p>
+                    ) : null}
+                  </PlaceState>
+                </ol>
+              </section>
+            ) : null}
+
             <section className="qb__group" aria-labelledby={journeyId}>
               <h2 id={journeyId} className="qb__h">
                 {tr(t, "village.quest.journey", "The Journey")}
@@ -180,6 +202,10 @@ const QuestBoard = () => {
                 ))}
               </ol>
             </section>
+
+            {/* A16: «What happened», below the open quests. Renders nothing while the database part
+                is missing, so the board is unchanged until the migration is deployed. */}
+            {sheet.userId ? <VillageFeed userId={sheet.userId} /> : null}
           </>
         )}
       </div>

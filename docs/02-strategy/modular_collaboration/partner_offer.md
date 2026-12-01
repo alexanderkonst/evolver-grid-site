@@ -1,10 +1,10 @@
 # Partner offer · Bring your module into the Game of Being You
 
-v1 draft · 2026-11-21 · Hark. Phase L1 of [launch_plan.md](./launch_plan.md). Not published; Sasha approves the text. Sources: [launch_from_corpus.md](./launch_from_corpus.md) §1.
+v2.1 draft · 2026-11-22 · Hark, from Sasha's chat decisions 2026-11-22 11:00–11:59 and 14:14 (firmer wording: social contract). Replaces v1 (10% commission). Not published; Sasha approves the text. Background: [referrals_both_ways.md](./referrals_both_ways.md), [launch_from_corpus.md](./launch_from_corpus.md) §1.
 
 ## The offer in one line
 
-Let's connect our systems: my players will come to you. You pay 10% of what each client who comes from the game pays you. No clients, nothing to pay.
+Let's connect our systems: my players will come to you. When the game brings you a buyer, 10% of that sale goes back to the game. That's our social contract: it grows the whole game, and everyone in it.
 
 ## How it works
 
@@ -12,17 +12,54 @@ Let's connect our systems: my players will come to you. You pay 10% of what each
 2. **Our AI drafts your module cards:** one card per thing you offer, each with one result and one button.
 3. **You check and confirm** the cards. Nothing goes live without your yes.
 4. **Your module appears in the village** in the place that fits it: a course in the Academy, a product in the Market, a session in the Mastermind. A whole ecosystem may get its own building, by Sasha's decision.
-5. **Players click through** to your site with a referral id. They stay as long as they want and buy what they want, on your site, on your terms.
+5. **Players click through** to your site with a referral id. They buy what they want, on your site, on your terms.
 
-## Terms
+## Terms (draft text for partners)
 
-- **Commission:** 10% of what each client who arrives through the game pays you. No clients, nothing to pay. (Sasha, 2026-11-02.)
-- **Nothing to sign:** listing your module is accepting these terms. Acceptance is recorded with the date.
-- **Attribution:** a client counts as game-sourced when they reach you through your module's link with its referral id. Window: 12 months from the first click (Sasha, 2026-11-21).
-- **Reporting at stage 1:** you report sales from game-sourced clients once a month; we trust by default and check only by exception. Later the payment split happens automatically.
-- **Your name stays yours:** your brand, your prices, your clients' data on your side. We never sell or share your data or your players' data.
-- **Exit any time:** remove your module and the terms end; commission is owed only on sales already made.
-- **No equity, no pooled funds,** ever.
+- **No contract.** We agree in words, and that's it. You can leave any time.
+- **Your module stays your own business.** You sell it yourself, on your own site, under your own terms. You handle your own taxes and payment fees.
+- **When the game brings you a buyer, 10% of what they paid goes to the game.** This is our social contract. No lawyer or court stands behind it, only our word to each other. It is a gift, and we count on it.
+- **Gifts go in crypto** to the game's wallet: [wallet address and network, to choose].
+- **Mark it as a gift everywhere:** in the transfer note and in your own books.
+- **Who brought the buyer:** the game remembers a player's first visit. No time limit.
+- **Once a month,** tell us how many buyers came from the game. We trust your word.
+
+## What the 10% is for
+
+- **The game itself:** new places, new modules, a better path for every player.
+- **The team that keeps it running:** the people and the AI that build it, review cards and bring players to you.
+- **Everyone in it:** more players for every module, yours included. The game exists to help each person find and live their unique gift, and through that, to help the whole planet flourish.
+
+The game brings you players for free. The 10% is how you keep that engine going for everyone.
+
+## Why it is built this way (Sasha, 2026-11-22)
+
+- **Money goes one way only:** author → game. The game never collects money for others and never pays out to many people. Paying "bringers" from the platform was rejected as a legal, financial, accounting and tax nightmare (Sasha 11:48).
+- **No pooled funds** (Spotify-style shared pot rejected, 11:36): against canon Three Terms.
+- **Modules are unique businesses** that sell a clearly described, measured result, not a commodity. So there is no competition between modules inside the game.
+- **Gift, not commission:** an obligatory 10% tied to sales is a commission in substance, whatever it's called. The 10% is a firm social norm (Sasha 14:14: «слишком мягко… надо быть более прямыми»), but nothing enforces it: no contract, no penalty, no removal for not giving. That keeps it a gift. Between partner and game, nothing for a legal system to hold: no contract, only trust (Sasha 14:15). What remains is one narrow question on the receiving side: gifts that arrive in the game's wallet are still money the game receives, so how the game records them (income or gift, in which country) is the one thing to check with an accountant or lawyer before real money moves.
+- **Gift, not donation:** "donation" reads as giving to a charity or nonprofit; the game is neither.
+- Replaces canon 66.6/33.3 and 90/10 author splits for partner modules at this stage (those assumed payment inside the platform).
+
+## Tax: what holds in any legal system (Hark, 2026-11-22 14:2x, for Sasha's question)
+
+Sasha's five traits: gift; optional, no enforcement, no consequence; a request on trust; transparent flow; crypto with minimal KYC.
+
+- **No label is invariant.** Tax systems judge substance over form. A payment made *because* the game brought a buyer is, in substance, payment for a service, whatever it is called (US: Commissioner v. Duberstein, 1960, a gift needs "detached and disinterested generosity"; Mexico and Russia treat money a business receives as income too).
+- **Crypto and minimal KYC change nothing** about whether it is income. Low KYC aimed at tax reads as evasion and is the one trait that adds risk.
+- **What actually holds everywhere:** the recipient declares what it receives. Then there is nothing to dig into: the game reports gifts as income and pays its tax; for the partner, the 10% is a normal business expense.
+- **Keep:** gift (culture), no enforcement (no contract to argue over), trust, transparent one-way flow. **Drop:** the goal of being non-taxable; minimal KYC as a tax tool.
+- **Only real way to make it a true gift:** cut the link to sales ("give what you want, when you want"). That loses the 10% rule, so not recommended.
+
+## Linux Foundation / Red Hat analogy
+
+- Game (shared core, open to every module) ≈ Linux; Sasha's company, courses and AI on top ≈ Red Hat (commercial layer on an open core).
+- Difference: the Linux Foundation is a separate nonprofit funded by fixed member dues, governed by its members. Here core and commercial layer have one owner, so the analogy holds fully only if the game later becomes its own entity with its own governance.
+
+## Not in v1 of the offer
+
+- **No visibility bonus for bringing players** (dropped 11:59: "ящик пандоры" — ranking can be gamed and feels unfair).
+- **Next stage (later):** make it recursive, so people earn according to their contribution to sales, through an automatic split at the moment of purchase (e.g. Stripe Connect or on-chain), so the game still never holds or redistributes money by hand.
 
 ## Quality bar
 
@@ -30,11 +67,7 @@ Let's connect our systems: my players will come to you. You pay 10% of what each
 - Stage 1: our AI checks each card, then one human review before it goes live.
 - We may decline or remove a module that misleads players or breaks the game's tone (inform and inspire, no pressure selling).
 
-## Players you send us
-
-Players who come to the game from your link are yours to credit: their referral id points back to you. (Rule to confirm with Sasha: whether partners earn anything on their players' purchases in the game.)
-
 ## Open for Sasha
 
-1. Rule for players partners send to us: nothing (simplest), or the same 10% back.
-2. Approve the text for the public page (L5).
+1. Wallet and network: Sasha already has them (14:16); the address goes into the public text when it is approved. Fiat as a rare exception or never: open.
+2. Approve the text for the public page.

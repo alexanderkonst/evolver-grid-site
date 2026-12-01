@@ -2,13 +2,15 @@
 
 # THE GAME OF BEING YOU — Game Blueprint
 
+> **Names (Sasha, 2026-11-24):** the business-creation Mastermind is now **FMF**, "Discover Founder-Market Fit in Three Days, Guaranteed" (`/build/fmf`); the BUILT / BUILD container is now **PMF**, "Early signal of Product-Market Fit in One Moon Cycle, Guaranteed" (`/products/pmf`). Old routes redirect. Older entries below keep the names used at the time. Canonical names, prices and FMF dates: [product_brief.md §0](../04-products/product_brief.md).
+
 > Master design doc for the game that findyourtoptalent.com becomes. The game is the blueprint: every product, page and funnel is a part of the game.
 > *Created: 2026-10-26 (Day 225). Owner: Aleksandr Konstantinov. Keeper: Evolver (Hark).*
 > Related: [game_multiplayer.md](./game_multiplayer.md) (Multiplayer: Meet, how players meet), [game_spaces.md](./game_spaces.md) (what you can do in each space), [module_taxonomy.md](./module_taxonomy.md), [../05-reference/brandbook.md](../05-reference/brandbook.md).
 
 **Subtitle:** Self-Discovery · Growth · Quality of Life · Uniqueness · Tribe · Village · Collective (Sasha, 2026-10-27; was «Self-Discovery · Quality of Life · Uniqueness · Growth · Tribe», 2026-10-26).
 **Tagline:** *Bring the full force of who you are to what you build.*
-**Moonshot (Sasha, 2026-10-26):** make a cult game, a "candy": polished, simple, hard to forget. We already have plenty of mystery, ritual and content; the work now is craft and form.
+**Moonshot (Sasha, 2026-10-26):** make an iconic game, a "candy": polished, simple, hard to forget. We already have plenty of mystery, ritual and content; the work now is craft and form.
 
 ## Meta-description (the game as the Blueprint lens)
 *Added 2026-10-27 by Evolver, per [Meta-Template](../templates/meta-template.md) §6 and T5; nothing below is restructured.*
@@ -17,9 +19,35 @@
 - What emerges: a person becoming themselves, played as one game: Uniqueness found, then mission, offer, first sale, tribe, village.
 - As a part of the whole: the Meta-Template seen as architecture (named in Meta-Template §2): every product, page and funnel is a place in one village, so the whole can be walked, built and re-run (§16, Village #1) as one form.
 - Siblings / repeats: §14.4 Module form, §13.4 Victories, §15.8 Koster facet check (its L3 parts, candidates to promote as one template); `game_spaces.md`, `module_taxonomy.md`; the real village (§16) as the same blueprint landing in a physical place.
-- Status · applied in · last reviewed: in use · findyourtoptalent.com (Journey build, WP-1…) · 2026-10-27
+- Status · applied in · last reviewed: in use · findyourtoptalent.com (Journey build, WP-1…) · 2026-10-27; contents and §24 status column added 2026-11-22. Where this file sits among the key documents: [golden_age_canon.md §0](./golden_age_canon.md)
 
-
+## Contents
+- [1. Core metaphor: one light in, your spectrum out](#1-core-metaphor-one-light-in-your-spectrum-out)
+- [2. Five paths = five Platonic solids = five elements](#2-five-paths--five-platonic-solids--five-elements)
+- [3. Soul colors: the Spectrum mechanic](#3-soul-colors-the-spectrum-mechanic-core-of-the-game)
+- [4. Title screen](#4-title-screen-homepage)
+- [5. Visual system and anti-kitsch rules](#5-visual-system-and-anti-kitsch-rules)
+- [6. Lead magnets = free parts of the game](#6-lead-magnets--free-parts-of-the-game)
+- [7. The golden thread of iconic virality](#7-the-golden-thread-of-iconic-virality)
+- [8. Decisions log](#8-decisions-log)
+- [9. Next](#9-next)
+- [10. Core loop v0.1: goal and levels](#10-core-loop-v01-goal-and-levels-2026-10-26)
+- [10a. Fidelity principle](#10a-fidelity-principle-2026-10-26-sasha)
+- [11. The Fifth Element](#11-the-fifth-element-2026-10-26-sasha)
+- [12. Ideas & findings log](#12-ideas--findings-log-append-only)
+- [13. Quest map over the existing modules](#13-quest-map-over-the-existing-modules-2026-10-27)
+- [14. Platform coherence: the whole site as one game — Scope of Work](#14-platform-coherence-the-whole-site-as-one-game--scope-of-work-2026-10-27)
+- [15. Game masters' principles — Sasha's verdicts](#15-game-masters-principles--sashas-verdicts-2026-10-27)
+- [16. The real village: San Pancho as Village #1](#16-the-real-village-san-pancho-as-village-1-sasha-2026-10-27)
+- [17. Shift offers per module](#17-shift-offers-per-module-2026-10-27)
+- [18. The player raises their own AI](#18-the-player-raises-their-own-ai-sasha-2026-10-29)
+- [19. Live audit 2026-10-30: what to fix, add, debug and polish](#19-live-audit-2026-10-30-what-to-fix-add-debug-and-polish)
+- [20. The Gift Path: the game's progress line](#20-the-gift-path-the-games-progress-line-sasha-2026-10-30)
+- [21. The World layer and the daily loop](#21-the-world-layer-and-the-daily-loop-sasha-2026-11-01)
+- [22. Strategy 2026-11-02: the reveal-activation loop and the living…](#22-strategy-2026-11-02-the-reveal-activation-loop-and-the-living-village)
+- [23. The Player One path](#23-the-player-one-path-sasha-2026-11-02)
+- [24. Mechanics from iconic games and real-life games](#24-mechanics-from-iconic-games-and-real-life-games-sashas-verdicts-2026-11-21)
+- [25. Navigation](#25-navigation-sasha-2026-11-24)
 
 ---
 
@@ -104,9 +132,9 @@ Experience and a personal result first, never "leave your email".
 | Closed beta / invitation | Multiplayer by invitation |
 | Free weekend | Open trial Mastermind sessions |
 
-## 7. The golden thread of cult virality
+## 7. The golden thread of iconic virality
 
-Cult things spread when they turn the audience into authors:
+Iconic things spread when they turn the audience into authors:
 1. **A world, not a product:** dense enough to live in, with gaps for interpretation.
 2. **A small, dense tribe of creators:** the first players create the culture.
 3. **Tools for remix:** players make their own things inside the world.
@@ -123,6 +151,14 @@ Applied: Mastermind = the creative "Factory"; participants are co-authors, not c
 - 2026-10-26: soul colors become the core Spectrum mechanic; profile page to be designed around the player's crystal.
 - 2026-10-26: build the real homepage from mockup v0.2 (GitHub issue).
 - 2026-10-27: San Pancho is Village #1: the Digital Village gets a physical twin; build first, then partner with the community network and individual shop owners (§16).
+- 2026-11-22: Circles v1 = a weekly circle hosted by a player; Care of a place is an ordinary event at a real place, no separate event dynamics.
+- 2026-11-22: the feed of real deeds lives on the Quest Board: finite, no ranking, one tap «I see you» (§24 #23, launch spec A16).
+- 2026-11-22: the «Which way?» fork stays: Faster (prompt to the player's own AI) and Guided (in-game assessment) both lead to the top talent reveal.
+- 2026-11-22: My AI place has no test: one screen «Take your AI» (copy the personal prompt into a new chat), then the outro.
+- 2026-11-22: place icons are painted gold engraving; every crystal is a dodecahedron; one set per skin; no religious or human figures.
+- 2026-11-22: loading screen gets a matte layer and a waxing moon; «Chat with us» hidden while loading; the cursor glow stays.
+- 2026-11-22: biologic clock: Moon and Week are primary, Year and Day open on tap; «Prepping» joins «Readying» for the lunar phase across Equilibrium.
+- 2026-11-22: open items in §24.2 and §24.3 parked; the mechanics synthesis branch is closed.
 
 ## 9. Next
 
@@ -137,10 +173,10 @@ Applied: Mastermind = the creative "Factory"; participants are co-authors, not c
 
 **Goal of the game** (Sasha, 2026-10-26: «прикольно»)**:** a high quality of life, as defined by the Quality of Life Map (8 domains × 10 stages: Wealth, Health, Happiness, Love & Relationships, Impact, Growth, Social Ties, Home; `src/modules/quality-of-life-map/qolConfig.ts`).
 
-- **Level = your bottleneck:** the lowest stage across all 8 domains. To level up, the whole map has to move up at least one stage (Sasha: "a level is at least one transition across the whole map"). Theory of Constraints / Liebig's barrel.
+- **Level = your bottleneck:** the lowest stage across all 8 domains. To level up, the whole map has to move up at least one stage (Sasha: "a level is at least one transition across the whole map"). Theory of Constraints / Liebig's barrel. *(Superseded 2026-11-22: levels only where they open something, and the word "level" is not used; Peak and badges are what cannot be lost, §24 #19.)*
 - **Main quest = suggested from the bottleneck, confirmed by the player.** Life is rarely black and white, so the game proposes the bottleneck domain as the main quest and the player confirms or picks another (Sasha, 2026-10-26: «не всегда будет черно белое… только если игрок подтверждает»).
 - **No artificial XP (Sasha, 2026-10-26: «может просто наша цель — точно показать саму жизнь? А не придумывать искусственные XP? Мы же саму жизнь артикулируем»).** Progress is the player's real movement on the QoL map, read from life, not points. What matters to people is what the platform shows, as far as possible. The five paths (Body, Emotions, Mind, Spirit, Uniqueness) are the skill tree; their practices move the player's real level in each domain.
-- **Leveling down is real** (life goes down too), so two meters: **Current level** (can fall, shown as weather, not punishment) and **Peak** (best level reached, kept). A drop opens a **Comeback quest**; its reward is the real recovery.
+- **Leveling down is real** (life goes down too), so two meters: **Current level** (can fall, shown as weather, not punishment) and **Peak** (best level reached, kept). A drop opens a **Comeback quest**; its reward is the real recovery. *(Superseded 2026-11-22 for the "Current level" meter wording only: the word "level" is not used, §24 #19; Peak stays.)*
 - **Input (confirmed):** a 60-second weekly **Save Point** ritual (each domain: up / same / down + one line) and a full map re-take each season.
 - **Rejected (Sasha, 2026-10-26: «ерунда! Не сработает»):** evidence from quests and peer witness from the party as XP/input.
 - **The crystal shows the level:** clarity and brightness of the player's spectrum grow with level; new facets unlock (Spectrum insights).
@@ -150,9 +186,9 @@ Applied: Mastermind = the creative "Factory"; participants are co-authors, not c
 2. Crystal brightens with level: visible identity progression.
 3. ✅ **Approved (Sasha, 2026-10-26).** Daily 5-minute quests (practices), gentle streak with freezes.
 4. Party / guild = Mastermind: shared season quest, contribution to others (feeds Impact and Social Ties).
-5. Seasons of ~6 weeks: Masterclass opens a season; a closing ceremony shows the before/after map.
-6. ✅ **Approved.** Real loot: first income from your unique offer is a boss drop.
-7. ✅ **Approved.** Bosses = real-life thresholds (first sale, a move, a hard conversation).
+5. Seasons of ~6 weeks: Masterclass opens a season; a closing ceremony shows the before/after map. *(Superseded 2026-11-21: 6-week seasons rejected, §24.5; rhythm = day / week / month / year, §24 #7.)*
+6. ✅ **Approved.** Real loot: first income from your unique offer is a boss drop. *(Superseded 2026-11-22 for the "boss drop" wording: no villains and battles, §24.5; first income is a significant step, §24.3.)*
+7. ✅ **Approved.** Bosses = real-life thresholds (first sale, a move, a hard conversation). *(Superseded 2026-11-22: no villains and battles, §24.5; real thresholds are marked as significant steps, §24.3.)*
 8. ✅ **Approved.** Compare only with your past self. No QoL leaderboard; if any leaderboard, only for contribution to others.
 9. Variable reward: new Spectrum insights and crystal facets.
 
@@ -275,7 +311,7 @@ Physical twin: San Pancho as Village #1 (§16).
 - **Inventory = assets** (Asset Mapping).
 - **Level = your real QoL score, not invented levels.** E.g. 6.1 out of 10, the weakest domain sets it. **Private:** only the player sees their own level, to track progress and look at their life soberly. No public levels, no leaderboards.
 - **Party = Mastermind, Guild = Venture Co-op.** Game names only where they serve.
-- **Cult game, not a generic game.** «Игры бывают разные! Нам не нужно перенимать всякую дребедень.» Take from games only what serves real transformation; no borrowed junk mechanics (no arbitrary points, no public status ladders, no grind).
+- **Iconic game, not a generic game.** «Игры бывают разные! Нам не нужно перенимать всякую дребедень.» Take from games only what serves real transformation; no borrowed junk mechanics (no arbitrary points, no public status ladders, no grind).
 
 ### 13.3 First quest chain: the path of uniqueness (Sasha, 2026-10-27)
 - **Gate = the uniqueness test.** Passing the Top Talent test is the entry to the village: this is how the Digital Village gets to know a new person. Test passed, then you enter.
@@ -482,8 +518,8 @@ Sizes: S ≤ 4 h, M 5–10 h, L > 10 h of Claude Code work; review = Hark review
 **Total: 133 h Claude Code + 47 h review = 180 h** (15 WPs; 5 L, 7 M, 3 S). *WP-15 added Oct 27 after Sasha asked whether transitions, visual design and UX/UI harmony were counted: visual design was inside WP-1/2/3/8, screen transitions and a harmony pass were not.* Upper bound; shrinks after the code inventory.
 
 **Status and totals (2026-10-28 14:10 CST).** 24 WPs, **177 h Claude Code + 62 h review = 239 h**. WP-7 is split: 7a and 7b shipped, 7 rest (save → village handoff, M · 2 · 1.5) in build #195; WP-7c (entry button) was built and then reverted 10-28 (Sasha: the player's own AI mirror stays the primary path on the entry page; the guided in-site test stays the secondary path).
-- **Update 2026-10-29 22:40 CST (night loop).** Since the 10-28 block: audit fixes shipped #209 (honest save line, one top talent), #210 (closed places readable, Mastermind follows the skin), #211 (own-AI paste error), #212 (phone menu), #213 (i18n of the game layer), #215/#216 fixes, #219 Workshop/Market as places, #223 Co-working shows real founders, #226 (splash advances on a mouse click; Café open to guests with the Nov 4 webinar and Mastermind cards). Published 22:35, live guest walk ok: Café pin open, Quest Board shows J8/J9, Market is a faded scene, not a sign-up redirect. In build: #224 «Your AI» place (self-experiment, no credits; branch pushed, rebase onto main asked), #228 Café polish (← Village, no Create Event for guests). Queue after them: WP-15 harmony pass, WP-12 Market stall. Parked: WP-10 (Fire Circle). Open for Sasha: the «Fire Circle» label on the map, and the questions in the audit (hide FOUNDER TOOLS from players; Oracle as the game form; $222 seat link).
-- **Update 2026-10-30 00:55 CST (night loop).** Merged: #227 «Your AI» (the Oracle place became Your AI, open to guests: intro → ask → reveal with 1–10 rating → outro with the map of what opens next; zero credits) and #229 Café polish (← Village, guests see only Browse Events, title «Café»). The «Your House» → «Home» rename (3799a6c) conflicted with #227; I merged main into the branch and resolved 5 files by hand. Live guest walk (00:55): Your AI pin open, /game/your-ai walks all four screens, /game/meet shows Café. Lovable already said «up to date» before any click. Cosmetic: text bleeds out of the centre ring on the outro map. Queue next: WP-15 harmony pass, WP-12 Market stall.
+- **Update 2026-10-29 22:40 CST (night loop).** Since the 10-28 block: audit fixes shipped #209 (honest save line, one top talent), #210 (closed places readable, Mastermind follows the skin), #211 (own-AI paste error), #212 (phone menu), #213 (i18n of the game layer), #215/#216 fixes, #219 Workshop/Market as places, #223 Co-working shows real founders, #226 (splash advances on a mouse click; Café open to guests with the Nov 4 webinar and Mastermind cards). Published 22:35, live guest walk ok: Café pin open, Quest Board shows J8/J9, Market is a faded scene, not a sign-up redirect. In build: #224 «My AI» place (self-experiment, no credits; branch pushed, rebase onto main asked), #228 Café polish (← Village, no Create Event for guests). Queue after them: WP-15 harmony pass, WP-12 Market stall. Parked: WP-10 (Fire Circle). Open for Sasha: the «Fire Circle» label on the map, and the questions in the audit (hide FOUNDER TOOLS from players; Oracle as the game form; $222 seat link).
+- **Update 2026-10-30 00:55 CST (night loop).** Merged: #227 «My AI» (the Oracle place became My AI, open to guests: intro → ask → reveal with 1–10 rating → outro with the map of what opens next; zero credits) and #229 Café polish (← Village, guests see only Browse Events, title «Café»). The «Your House» → «Home» rename (3799a6c) conflicted with #227; I merged main into the branch and resolved 5 files by hand. Live guest walk (00:55): My AI pin open, /game/your-ai walks all four screens, /game/meet shows Café. Lovable already said «up to date» before any click. Cosmetic: text bleeds out of the centre ring on the outro map. Queue next: WP-15 harmony pass, WP-12 Market stall.
 - **Done (≈ 158 h):** WP-1, WP-1b, WP-2, WP-3, WP-4, WP-5, WP-6, WP-7a, WP-7b, WP-8, WP-9, WP-11, WP-13, WP-14, WP-16, WP-17, WP-18, WP-19, WP-20, WP-21, WP-15 part 1 (motion), WP-10 date fix, `/ignite` title (#163, part of WP-12), playtest fixes (#189 Academy guest module, #190 course player, #191 village next move / newcomer path / mobile). Published 10-28 14:05 (Lovable says up to date); the live Quest Board at `/game/journey` and the village next-move card verified signed out.
 - **In progress (10-28 14:05, three builds, disjoint files):** WP-12 Town Hall v0 (#193: `CoopSpace`, `InvestorRoom`), ~~WP-10 rest (#194: `Mastermind.tsx`)~~ parked 10-28, WP-7 rest (#195: entry, Auth, shell routes). ≈ 18 h.
 - **Left after those: ≈ 63 h** (WP-12 Market stall, WP-15 harmony pass, residual review; WP-10 checkout parked with WP-10, 10-28).
@@ -557,6 +593,26 @@ The arc:
 6. Sky: as the Journey fills, the sky moves from deep night toward pre-dawn blue at the horizon; full Journey = first light. Subtle, never a progress bar.
 
 Outro moment: the light fills into the place on screen (the «what opened» beat, WP-15 motion). Other skins: the same 5 states via lock/live tokens; in Lunar the carrier is light (brightness, glow), while color comes only from the global bloom (#277). Implementation: `placeState` gains `done`; Lunar CSS maps `closed/open/next/done/live` to filter + tokens (`--place-glow`, brightness); soul/gift colors (from `useCharacterSheet`) feed the global bloom vars, not places. Lands in WP-2 + WP-3 (state) and WP-6/WP-15 (reveal).
+
+#### 14.11a Light of the day: the second layer (Sasha, look approved 2026-11-26 14:14 MST «оно!»; recorded 2026-11-29 «Именно! да»)
+
+The village map has two independent layers:
+
+1. **Colour = your journey** (§14.11 above). The map starts in moonlight, essentially grayscale except the lanterns; colour grows with the global bloom as you play.
+2. **Light = the real time of day**, for everyone at once, in the player's own timezone. The same village is lit as the coast of San Pancho: the sun rises on the right from behind the hills, sets over the ocean.
+
+| Part of day | Look |
+|---|---|
+| morning | low sun from the right (45°) out of the hills, haze on the slope, right sides of the domes gold, shadows long to the left |
+| day | high soft sun, ocean bright |
+| evening | golden hour over the ocean: honey light on the facades (not dusk) |
+| night | moonlight; the real moon phase sets the sky in 8 levels (CSS on the night render), lanterns stay lit |
+
+How (plan of 2026-11-26): four real renders of one geometry (morning, day, golden hour, night), only the current one loads; 8 lunar levels by CSS on the night render; sunrise and sunset computed from the player's timezone, offline. The two layers multiply: light sets the hour, the bloom sets how much colour the world holds. Night + no bloom = today's Lunar map.
+
+Sketches: [v4 three lights](research/iconic-mechanics/mockups/village-light-v4.jpg) · [morning](research/iconic-mechanics/mockups/village-light-sunrise-v4.jpg) · [day](research/iconic-mechanics/mockups/village-light-midday-v4.jpg) · [golden hour](research/iconic-mechanics/mockups/village-light-golden-v2.jpg). Status: look approved; **approved for build 2026-11-29 16:01 / 16:04 MST** (Sasha: «Именно! да, отлично, делай», «делай же я сказал уже»); built in issue #629. Do not break the live Lunar map.
+
+Built (issue #629): `src/lib/villageLight.ts` (solar function, `lightOfDay`, `moonLevel`; latitude is a coarse per-zone value, longitude the zone's standard meridian, fallback 06:30 / 18:30), `src/components/game/VillageMapArt.tsx` (one render loaded at a time, 1.5 s cross-fade, re-check every 10 min, no fade under reduced motion; the Aether crystal laid over the three day renders at the night map's spot, 51.5% / 22.6%). Renders: `public/game/village/light/{morning,day,golden}.webp`; night = the current map. Colour layer: CSS `grayscale()` / `saturate()` on the render in `lunar-world.css`, driven by `--lunar-dawn` (the Journey's share, the only bloom signal in code today; the discrete bloom stages of #277 are not wired yet). At 0 the filter equals `--scene-filter`, so Lunar at night with no bloom is today's map. Light skins (Lapis, The Dao) keep their own day render of the village.
 
 ### 14.12 Your stall assembles itself as you play (Sasha, 2026-10-27: «человек открывает свой магазин по ходу дела»)
 
@@ -991,8 +1047,8 @@ The first minute and the reveal are now honest and fast (about two minutes, a mo
 Mean 3.0 → **50**; laws: Fitts FAIL (Chat launcher still covers targets @390), Hick FAIL (FOUNDER TOOLS catalog), Doherty pass, Miller pass, Tesler pass → **40/100** (10-28: 38). The gain is the reveal, the Café, the stall and the honest save; the drag is consistency and i18n, which did not move.
 
 ### 19.3 Top 7 findings (by impact)
-1. **Spanish and Russian players get an English game** (blocks for ES/RU). #213 wired `t()` into the game layer but added the keys to `en` only: `node scripts/i18n-key-check.mjs` reports 563 missing entries (≈280 keys per language), of them all 158 `village.*` keys and 67 `familiar.*` (Your AI) keys, plus `market`, `course`, `eventsSpace`, `spacesRail`, `zogEntry`, `chatLauncher`. Live: `/es/village` and `/ru/village` show one localized sentence; Quest Board «Done when» lines, Your AI, Café cards and Academy rooms are English; the `/ru` title is the old NEW GAME menu with «You Are The Fifth Element», all English (`code` + `observed@390` + `observed@1920`). The translations that exist read naturally; one calque: «усиление» for power-up. → #239 (P0).
-2. **A guest who leaves is forgotten, and the result never leaves its card** (blocks conversion). After the reveal and «Not now, enter the village», reloading `/` shows the cold title menu, no «welcome back», no resume, «You are here» on step 01. The talent is not shown on the map, the Quest Board or Your AI. Five of six closed places offer a guest only «I already live here → sign in»; the Co-working sign-up wall has no way back @390 (`observed@1920`, `observed@390`). → #240 (P0).
+1. **Spanish and Russian players get an English game** (blocks for ES/RU). #213 wired `t()` into the game layer but added the keys to `en` only: `node scripts/i18n-key-check.mjs` reports 563 missing entries (≈280 keys per language), of them all 158 `village.*` keys and 67 `familiar.*` (My AI) keys, plus `market`, `course`, `eventsSpace`, `spacesRail`, `zogEntry`, `chatLauncher`. Live: `/es/village` and `/ru/village` show one localized sentence; Quest Board «Done when» lines, My AI, Café cards and Academy rooms are English; the `/ru` title is the old NEW GAME menu with «You Are The Fifth Element», all English (`code` + `observed@390` + `observed@1920`). The translations that exist read naturally; one calque: «усиление» for power-up. → #239 (P0).
+2. **A guest who leaves is forgotten, and the result never leaves its card** (blocks conversion). After the reveal and «Not now, enter the village», reloading `/` shows the cold title menu, no «welcome back», no resume, «You are here» on step 01. The talent is not shown on the map, the Quest Board or My AI. Five of six closed places offer a guest only «I already live here → sign in»; the Co-working sign-up wall has no way back @390 (`observed@1920`, `observed@390`). → #240 (P0).
 3. **One player, several truths** (reduces trust; signed-in). Same account, same session: Level 2/10 vs 4 vs 7, three different next moves (Quest Board / «Read Your Genius Profile» / «Articulate Your Top 3 Talents»); name «Umza · Montoya» in the rail, «Aleksandr Konstantinov» at Reception, «ALEKSANDR» at Home; `/asset-mapping` says «Opens when your mission is saved» with the button disabled, while Home shows 43 assets and the Quest Board marks Assets Done. Likely cause (`code`, `ModuleIntro.tsx`): after `SHEET_WAIT_MS` = 4 s the intro stops waiting and computes the state from a sheet that has not loaded, which reads as closed. Signed-in pages still say «No signup» (`/?path=match`, `/?path=build`) and «Welcome, guest» (`/map-classic` chip). → #241 (P0).
 4. **Internal tools inside the game** (adds friction; fork for Sasha). Mastermind, Workshop and Town Hall show a FOUNDER TOOLS sub-menu (Equilibrium, Commercial OS, Automated Venture Builder, Founder Cockpit, Playbook, Roadmap, Products, «Karime's Unique Offer», Dashboard, Holomap); right after sign-in the player lands on a method page with «Fork it on GitHub» (`signed-in`). Playbook / Roadmap / Dashboard must stay reachable (§14.13), so this is Sasha's question 1, not an issue.
 5. **Holes in the way around** (adds friction). «← Village» on Market and Workshop links to `/game`, which redirects to the Quest Board (`code`: `VillagePlaceHeader.tsx` line 8); Mastermind has no ← Village @390; Town Hall reached directly is a picture and a bounce, no closed line; `/spaces`, `/build`, `/xyz` show «Profile Private — This profile is not available right now.» (fall into `/:username`); the skin toggle loops Lapis → Aurum → Dao and never back to Lunar (`code`: `SpacesRail.tsx` `TOGGLE_NEXT_SKIN`); the Outro still says «Home, the Quest Board and the Oracle are open» (`code`: `journeyModules.ts`). → #242 (P1).
@@ -1003,7 +1059,7 @@ Mean 3.0 → **50**; laws: Fitts FAIL (Chat launcher still covers targets @390),
 - Honest save: guest reads «Your result is kept on this device», no false «saved» (#209). Reveal ~100–120 s with a moving bar (was several minutes of rotating lines). One top talent at Reception, Home and stall («Designing System Standards»).
 - Closed places say «Not open yet» as text in every skin; Mastermind follows the skin; Dao gold and Lapis-with-Lunar-art not reproduced (#210, #205). Latent: literal `#d4af37` in focus/hover rings in Dao.
 - Café open to guests with the Nov 4 free session (Luma) and the $222 Mastermind card, ← Village, no Create Event for guests (#226, #229).
-- Your AI place: intro → ask → two answers → outro, no raw keys (#227). Quest Board «Done when» under every quest (#233).
+- My AI place: intro → ask → two answers → outro, no raw keys (#227). Quest Board «Done when» under every quest (#233).
 - Market stall assembles from real data for a signed-in player: mission, stall name, top talent, three shelf items, signboard; «Your stall is open in the Market.» (#235, #238). #237 closed as done by #238.
 - Mastermind «Reserve my place» opens the live Stripe checkout for $222 (`3058c8d`; not paid, checked only).
 - Phone menu is an overlay drawer, closed places disabled in it (#212). Keyboard: focus ring visible, Tab reaches every pin and the next-move card, Escape closes menus.
@@ -1086,7 +1142,7 @@ The milestones on the line are Sasha's four words; the extra milestone **named g
 | I.6 | Get the shape of the business (tagline + 7 artifacts) | UBB tagline saved | Playbook 3.3; V4 |
 
 - **Boss: The Fog** — «I can't say what I do in one breath». Typical stall: 6–8/10 after any test (Playbook 2.2: no personality test gets further); the block is consent to the mirror, not its accuracy.
-- **/path to beat it faster:** free reveal + free 45-min Direction Call; Your AI copy-prompts (already in Playbook 1.2); micro-courses MC1–MC3 (§20.4); **Ignite** 2-hour session, Steps 2+3, $555; Oracle Reading $37 as an optional power-up.
+- **/path to beat it faster:** free reveal + free 45-min Direction Call; My AI copy-prompts (already in Playbook 1.2); micro-courses MC1–MC3 (§20.4); **Ignite** 2-hour session, Steps 2+3, $555; Oracle Reading $37 as an optional power-up.
 
 **Stage II · Named gift → First paid by a stranger** (Playbook 4–5, 6.3 · Transition stages 5→7, the Crossing · victories V5–V9)
 
@@ -1101,7 +1157,7 @@ The milestones on the line are Sasha's four words; the extra milestone **named g
 | II.7 | A stranger pays (the Slipper) | payment record | V9; Uniqueness 6→7 and Transition Crossing «at once» |
 
 - **Boss: The Gatekeeper of Worth** — giving forever for free, never naming the price, friends say yes and strangers don't. Ledger patterns: undefined exchange («сочтёмся») is where value leaks; donation with dignity converts where free leaks; a priced written proposal reads as service, not leak; money-shaped buyers need an income-framed promise.
-- **/path to beat it faster:** **BUILT** 3 weeks with other conscious founders, $1,111 (the team); **TEST**, $333; **Mastermind** $222 (the Room witnesses the first price); webinar; micro-courses MC4–MC7; Your AI: transcripts → testimonials (Playbook 4.2, 5.2).
+- **/path to beat it faster:** **BUILT** 3 weeks with other conscious founders, $1,111 (the team); **TEST**, $333; **Mastermind** $222 (the Room witnesses the first price); webinar; micro-courses MC4–MC7; My AI: transcripts → testimonials (Playbook 4.2, 5.2).
 
 **Stage III · First stranger → Product** (Playbook 5.3, 6.1–6.2 · venture map stage 1→2 · Uniqueness 6→7, having → transmitting)
 
@@ -1115,7 +1171,7 @@ The milestones on the line are Sasha's four words; the extra milestone **named g
 | III.6 | Someone buys without a call | a sale with no call before it | Playbook 6.1 («until the page can close without you») |
 
 - **Boss: The Explainer** — the offer only exists while you are in the room explaining it. Si-Do shock: packaged precisely enough that a stranger uses it without you.
-- **/path to beat it faster:** **LAUNCH** 2-week container (priced in conversation); Mastermind; Your AI: roasting prompts, Godfather Offer Architect (Playbook 6.1); micro-courses MC8–MC10. *Hark idea:* the player's own first product can itself be a micro-course made with course-from-source.
+- **/path to beat it faster:** **LAUNCH** 2-week container (priced in conversation); Mastermind; My AI: roasting prompts, Godfather Offer Architect (Playbook 6.1); micro-courses MC8–MC10. *Hark idea:* the player's own first product can itself be a micro-course made with course-from-source.
 
 **Stage IV · Product → Scale** (Playbook 7 · venture map 3→4 · IPDM founder tier 9–12)
 
@@ -1177,25 +1233,17 @@ Backlog with 13 candidates, two lines (Uniqueness · Professional development), 
 Sunday Save Point, Circle at new moon, Harvest at full moon. Sasha's idea: give every player an **Equilibrium** in some form (see `equilibrium` product: lunar/weekly rhythm planner). Hark draft: each player's house has a small Equilibrium clock showing their own cycle (this week's quest, this moon's intention); the Circle and Harvest are real gatherings per village (online or on the beach), led by its ambassador.
 
 ### 21.6 Daily journal in the house (good, secondary)
-A journal in Your House, dictated through Your AI, with deep prompts. Possibly the daily hook, not the main dynamic.
+A journal in Your House, dictated through My AI, with deep prompts. Possibly the daily hook, not the main dynamic.
 
-### 21.7 Learn from real-life games (to research; Hark's starting list)
-| Game | What it teaches us |
-|---|---|
-| Pokémon GO / Ingress | real places on a real map; gather in person; portals = real landmarks |
-| Heroes of Might and Magic | build your town, your hero, expand across a map |
-| Animal Crossing | a slow daily loop; visiting and trading between islands |
-| Duolingo | one linear path, visible next step, forgiving streaks |
-| Habitica | character grows from real-life tasks |
-| Strava | real activity → social recognition, local clubs, segments |
-| Couchsurfing / Burning Man regionals | ambassadors per city, gift economy, real gatherings |
+### 21.7 Learn from real-life games
+Done as the iconic-mechanics research (2026-11-21). Decisions: §24. Research: [research/iconic-mechanics/](./research/iconic-mechanics/).
 
 ### 21.8 Next
 Game-design session Sasha × Hark (next session): the quest sequence and its artifacts, what a village unlocks, what the world map shows on day one (San Pancho + one more real village).
 
 ## 22. Strategy 2026-11-02: the reveal-activation loop and the living village
 
-*Sasha, 2026-11-02 00:04 MST, reacting to Hark's 15-point list of the game's main aspects: «PLEASE DOCUMENT!!! This is our strategy coming together.»* Decisions below are his, in clean English. His leanings are marked **leaning**; undecided items are marked **OPEN**. This section extends §13 (game design), §16 (San Pancho), §18 (Your AI) and §21 (the World layer); it does not replace them except where noted.
+*Sasha, 2026-11-02 00:04 MST, reacting to Hark's 15-point list of the game's main aspects: «PLEASE DOCUMENT!!! This is our strategy coming together.»* Decisions below are his, in clean English. His leanings are marked **leaning**; undecided items are marked **OPEN**. This section extends §13 (game design), §16 (San Pancho), §18 (My AI) and §21 (the World layer); it does not replace them except where noted.
 
 ### 22.1 The game is the product (reaffirmed)
 Not a funnel. Quests and boss fights are real-life accomplishments on the hero's journey: the first offer aligned with your top talent packaged, the first time the product is offered, the first sale, the first 10, 100, 1000 (10^n) customers. **Every first is a victory and a game quest.** (Extends §13.4 and §20.)
@@ -1233,7 +1281,7 @@ Character = top talent + mission + a real photo. Your House is the character she
 - He has done sacred interior design in about 10 homes, with strong photos, mostly at night (he loves the night aesthetic; consistent with the blue hour/night village look).
 - **OPEN:** design protection, possibly through a design-portfolio site.
 
-### 22.7 Your AI: two theses (YES)
+### 22.7 My AI: two theses (YES)
 1. **Personal AI is the AI that knows you best, but it is limited by how well YOU know yourself.** The whole purpose of the game is to help you know yourself better, so **the game is the shortest path to personal AI.**
 2. **When AI knows your unique business, it is a different league.** A pioneering idea hidden in plain sight.
 (Extends §18.)
@@ -1313,7 +1361,7 @@ Sasha's open question: why does the conscious village use the platform? How exac
 Sub-quests: simple ones per step; Sasha designs them himself.
 
 ### 23.2 Artifacts (Sasha, 2026-11-02; mechanics below are Hark's [SUGGESTION], not decided)
-Sasha: artifacts can become interior objects in "Your House", jewelry amulets on the avatar, or real jewelry rings; easy to implement, a cult story; his sacred-object designs are world class. Open: protecting the designs.
+Sasha: artifacts can become interior objects in "Your House", jewelry amulets on the avatar, or real jewelry rings; easy to implement, an iconic story; his sacred-object designs are world class. Open: protecting the designs.
 
 [SUGGESTION] mechanics:
 - **Earned, never bought in-game.** One artifact per completed quest (Reveal, Activation, Mission, ...), as §20 already implies («артефакты за каждый, которые устанавливаются в каждый дом»).
@@ -1321,7 +1369,7 @@ Sasha: artifacts can become interior objects in "Your House", jewelry amulets on
 - **Worn on the avatar:** the player chooses one amulet to show in the village; it signals their gift and chapter to others and feeds matchmaking (a visible, honest signal).
 - **Unlocks, not power:** an artifact opens the next quest or a village place; no pay-to-win.
 - **Seasonal rares:** Mastermind and season artifacts, only for those who played that season.
-- **Physical edition:** a real ring or amulet for players who complete a chapter, made to order. A revenue line and the cult object; requires the design-protection decision first.
+- **Physical edition:** a real ring or amulet for players who complete a chapter, made to order. A revenue line and the iconic object; requires the design-protection decision first.
 
 ### 23.3 Step 10 wording (Sasha, 2026-11-02)
 - Sasha's choice: **"The business within"**, or simply **"Your personal business"**. (Hark's earlier candidates "The business you were born with" etc. rejected.)
@@ -1343,6 +1391,142 @@ Mechanics (Hark's proposal, accepted by Sasha):
 Real-life item (Sasha's extension):
 - At a certain stage (e.g. after a completed chapter) the player gets the right to **buy the physical item in real life**: a real ring or jewel of their artifact.
 - We **really sell it on the site**, made to order, with the page saying how long it takes to make ("ready in N weeks").
-- Sequence: earn it in the game first, then unlock the right to buy the real one. Cult story, world-class designs, new revenue line.
+- Sequence: earn it in the game first, then unlock the right to buy the real one. Iconic story, world-class designs, new revenue line.
 
 Open: design protection before any physical sale; which stage unlocks the purchase; maker/jeweler, price, lead time; whether village quests (§23.4) unlock village-only artifacts.
+
+## 24. Mechanics from iconic games and real-life games (Sasha's verdicts, 2026-11-21)
+
+Premise: everything is a game ([almanac](./game_design_almanac.md)); sources are any social structure that proved itself (taxonomy in the research folder).
+
+Single list of what we take into the game from the iconic-mechanics research. Reasoning and sources: [research/iconic-mechanics/](./research/iconic-mechanics/) (registry.md = status per mechanic, games/ = one analysis per game, taxonomy.md = map of all mechanics). A row of `game_launch_spec.md` changes only on Sasha's yes to its exact text.
+
+Owner: project «Модуль 1.1: Синтез механик знаковых игр» writes §24; other projects send it their verdicts. Status column: accepted → in spec → in work → live.
+
+Rule for every mechanic: a counter, streak or number only where it mirrors a real-world act, never a mindless hook. No linear planning or time estimates (Golden Age).
+
+### 24.1 Accepted
+| # | What we include | From | Lands | Sasha | Status |
+|---|---|---|---|---|---|
+| 1 | Forgiving streak on real acts only (2 earned freezes, never sold) | Duolingo DL-1 | A13 (in spec) | yes | in spec: A13 (issue #368) |
+| 2 | Town screen: Your House grows building by building from real steps | Heroes III H3-1 | Your House, A12 | "cool! iconic status" | accepted |
+| 3 | Interior from earned artifacts | Ready Player One RPO-2 | Your House, A12 | "cool" | accepted |
+| 4 | Constructor of buildings, interiors and villages; opens by steps (real deeds, no artificial limits) | H3-3, RPO-2, PG-1 | new row + §23 | yes | in spec: A14 |
+| 5 | Button "Create a new digital village" | Ingress PG-1 | World map, A11 | yes | accepted |
+| 6 | Constructor: presets and editing first, AI generation second; credits may buy generations, never artifacts, badges or rights | Sasha + §23.2 | constructor | "yes, but needs careful work" | accepted |
+| 7 | Rhythm: day = one real act; week = Monday step -> Sunday Save Point; month = real moon -> Harvest; year = New Year or the player's birthday. No 6-week seasons | Heroes III H3-6 | new row "Rhythm", A9, A13 | "LOVE IT!!!" | in spec: A15 |
+| 8 | Four rings as the personal biological clock: day / week / month / year, from the Equilibrium engine, NOT tied to actions (Sasha 16:35), on the main game screen. Spec: [docs/specs/equilibrium/biologic_clock_rings_spec.md](../specs/equilibrium/biologic_clock_rings_spec.md) | Apple Watch rings + H3-6 | A9, main game screen | yes; build this lunar cycle | live: A9 (#378) |
+| 9 | (merged into #24) Reviews of shops and products (Market) | Couchsurfing CS-2 | A6, A7 | yes | merged into #24 |
+| 10 | Circles: our own Luma inside GoBY. First launch: host (who created the circle) + co-host + hand the role on in one tap; succession rules added on demand | Facebook FB-2, Mafia | Circles project | "crucial"; host v1 "yes!!!! do it" | in work: Circles project |
+| 11 | Artifact sets: a finished chapter set opens the right to the physical artifact Sasha makes | Heroes III H3-8 | A12 | "VERY COOL!!!" | accepted |
+| 12 | Village music: A8 radio plays the village's musicians (Radio San Pancho stream, issue #371) | Heroes III H3-9 | A8 | "connect it" | in work: issue #371 |
+| 13 | Season Harvest of real projects: villagers offer real backing, no winners; part of the Collective; first version = locked section + email collection | Evoke JM-3 | Collective, A11 | "yes!" | accepted |
+| 14 | Camino stamps (the word "passport" is not used, Sasha 2026-11-21; name open): the player's book of stamps; a stamp = a villager confirming a real quest at their place; a full page = artifact set (#11). Visual form of A12 badges and village visits | Camino de Santiago | A12 | "COOL!!!" | accepted |
+| 15 | Core principle: quality is held by a person who already walked that path. This is how constructor steps open | Scouting, Camino, H3-7, JM-1 | constructor, §23.4 | "powerful, part of the solution" | accepted |
+| 16 | Proof model: daily act = the player alone, private; village quest = the villager who gave it confirms (H3-7); Journey step = one witness the player picks, checked against a pre-written "done when", answered in words, never scored; rights over others = two people already on that step, both needed, picked by the player from anyone on it. Proof is never sold, ranked or turned into points | proof-of-learning PL-1..14 | §23.4 | yes | accepted |
+| 17 | (merged into #21) Village quest: a villager pins one real deed to their place with a "done when" line; the player comes in person; the villager confirms -> stamp + artifact | Heroes III H3-7 | §23.4, World map | yes | merged into #21 |
+| 18 | Achievements for real-life deeds: closing a set (e.g. 3 sessions from 3 different people) = an achievement. Separate track: research/iconic-mechanics/achievements.md | §23.4, Camino, Scouting | A12 | "very cool, separate task" | accepted |
+| 19 | Levels matter only where they open something: a right to act, people, a new chapter. Earned right fits only as constructor steps; the word "level" is not used for it. No ranks or ratings that set people against each other. Chapter = Path J1-J12; what cannot be lost = Peak, badges | levels study LV-1..8 | constructor, §20 | "TRUE! smart! yes" 16:28 | accepted |
+| 20 | Shops: only people Sasha approves get a shop (an app store in essence); anyone can browse shops, filtered to any one village; an offer goes only where someone's open quest matches it (#21) (no spam, no mass mailing); matches searched across all villages, own village shown first; payment in whatever tool the shop uses, which is direct between people; no internal currency, no seller ratings: everyone is unique. "Quest at a place" dropped from shops | Needs & Offers (H3-7), CS-2 | Market, A6, A7 | "yes" 2026-11-21 | accepted |
+| 21 | Village quests: a villager pins a real request to their place with a "done when" line, with or without a price; the player comes in person; the villager confirms. A quest is only a request, never an offer (otherwise the map becomes a billboard). The word "needs" is not used; it is "quest". How confirmation works is decided case by case (two confirmers and false-confirmation handling parked until a real case) | Seer's Hut H3-7, Needs & Offers | village map, Market | "yes, quests are better" 2026-11-21 | accepted |
+| 22 | Village Charter (for now two lines): 1. A real place: we meet in person. 2. A real person behind every avatar. "Create a new digital village" opens once its founders accept it | Burning Man regionals | Create a village, H5 | "let's keep it like this for now" 2026-11-21 | accepted |
+| 23 | Feed of real deeds: one scrollable chronological feed of real events, finite because it holds only events that happened (no filler, no algorithmic ranking); it ends with "you're up to date". Only event types chosen one by one by Sasha get in. Type 1 (yes, 2026-11-21): "quest closed", confirmed by the one who posted the quest. Types accepted 2026-11-22 (Sasha: "yes … and so on, we outlined it"): the victories of §13.4 as they happen, e.g. a new resident entered the village, a new self-understanding (top talent, mission, uniqueness phrase), a new unique business (tagline, stall opened), first price named, first sale; plus "circle happened" (host confirmed who came, faces not numbers; includes Care of a place with its "after" photo). A self-understanding shows as the event only ("Ana found her top talent"); its content shows only if the player made it public on their profile. One tap "I see you" + optional written line; the doer sees who tapped; no public counts | Strava kudos, self-tracking apps; Burke & Kraut 2016, Allcott 2020 | Quest Board (village square): open quests on top, "What happened" below; not in Your House | "yes", event types chosen one by one, 2026-11-21; place "yes" 2026-11-22 | in spec: A16 |
+| 24 | Reviews after a real deal: one written line, no stars; both sides write blind and reviews open together (Airbnb RCT, Fradkin et al. 2021: negative text +12% guests, +17% hosts; 1-star retaliation -31%); a negative review goes first privately to the shop owner and to Sasha as approver | Airbnb, Couchsurfing CS-2 | Market, A6, A7 | "yes" 2026-11-21 | accepted |
+| 25 | Core bundle, the minimal set with the largest combined effect: Circle (#10) × Rhythm (#7) × Save Point speech rule × peer confirmation (#15, #16). A small circle of 5–12 people with a host meets every week. Each member sets a step on Monday, and the circle meets at the Sunday Save Point. There each person answers three questions: what I intended, what happened, what I take with me. Speak only from your own experience: no advice, no blame. A deed counts when someone already on that step confirms it (stamp, #14). The four parts work only together | AA, after-action reviews, Burning Man camps; mechanics atlas invariants 1–4 | Circles project, A9, §23.4 | "yes, great" 2026-11-22 | accepted |
+
+### 24.2 Considering (parked by Sasha 2026-11-22)
+- Shops, open parts: gift as a mode (not sure yet); offers also in reply to "Open to…" (parked).
+
+### 24.3 Open (parked by Sasha 2026-11-22)
+- How a false confirmation is detected (proposal: the person the deed concerned says it did not happen, or someone present disputes it, or the trail does not fit; the right is paused, two people on that step talk to both and decide).
+- Can a step be paused if someone harms the village, or is it permanent?
+- Significant steps (definition accepted, Sasha 2026-11-21 18:23 «Именно так!»; the list is built with the player's path; Sasha 17:00: «значимые шаги?») instead of "levels as milestones": a step marked only where something real turns (first real deal, chapter closed, first gathering hosted) and something opens. Earlier wording: levels as milestones of the path (Sasha 2026-11-21 16:28: "when the player's path exists, it will be clear whether levels are needed; levels as simple milestones of the path, that is the direction I was thinking"). Decide when the player's path is designed.
+
+### 24.4 Later (Sasha: too early)
+- Secret Santa: a talent gift to an unknown villager.
+
+### 24.5 Rejected
+Density gate before the next village (FB-1) · village book night (JM-4) · 6-week seasons · secret identity · villains and battles · points and levels as score · internal currency · votes · crisis simulations · ranking people · "raid" vocabulary.
+
+## 25. Navigation (Sasha, 2026-11-24; approved for build 2026-11-25 00:07 MST: «в спеку, и затем в работу»)
+
+Build: epic [#453](https://github.com/alexanderkonst/evolver-grid-site/issues/453).
+
+Source: the navigation synthesis of 40+ cult games ([synthesis v0](./research/navigation/synthesis.md)) and Sasha's verdicts on it, 2026-11-24 22:32 and 23:12 MST. This section is the source of truth for navigation; the UI rules that follow from it live in [ui_playbook Part X](../03-playbooks/ui_playbook.md).
+
+### 25.1 Principle
+One world, one home, and on every screen three answers: **where am I, where next, how do I get home.** The same grammar holds at four scales: world (village map) → place (scene with rooms) → module (Intro → one button → Outro) → moment (any screen). Much of this grammar was already in place before the research (village map, module form, lock rule); the research confirms it.
+
+### 25.2 Where am I: both answers
+- **Place in the village:** where I am in the game location. It makes moving simple.
+- **Step on the path:** where I am on my hero's journey (§14.2).
+
+### 25.3 One map, several views
+- Village = the full map. Rail = the same map folded (§14.1.2).
+- **The second pane stays, and so does the scene: both.** The place opens as one scene with its rooms, and the second pane shows all rooms and the order of quests at once, so the player takes in every option in one glance. It appears at the right moments and is open when the player looks at the order of quests (= steps of the hero's journey = moving from module to module). Using it must be obvious instantly.
+
+### 25.4 Where next: a bearing, not a route (the balance)
+Sasha: the game must feel like a game, not fully simple and not fully obvious; the sweet spot natural to people. Evidence: turn-by-turn guidance erodes the player's own mental map (GPS research), yet a vague signal loses players (Peacocke et al. 2018: a drawn path or rotating minimap beat a compass or light beam). So, a ladder of help, from least to most:
+1. **Always:** one next move glows; the whole map stays open and every open place can be entered. The player chooses.
+2. **Before entering:** the Intro pitch (25.6).
+3. **Only when lost:** a clear, drawn line to the next move, shown when the player asks («Where next?») or after clear signs of being lost (several entries into places that don't move them forward, or a long pause on one screen). Never by default.
+Discovery stays the game: rooms reveal what is inside only when you enter.
+
+### 25.5 Closed is visible, with one line
+Every closed place, room, quest, module and star says one line: **«Opens when <real event>. Inside: <result>.»** (§14.3, §14.1.5; in code since #354, `PlaceState`). Use it everywhere, including the second pane and the path view.
+
+### 25.6 Pitch before entering
+The Intro says two things in one line each: **what you get** (the transformational result; button law) and **what it opens** next. Not a lore mission briefing; closer to «what this item gives you», with one line of «why it matters on your path».
+
+### 25.7 Home that changes on return
+Your House answers «what changed since you were here» in at most 3 real lines (places opened, artifacts made or changed, village events that touch you); nothing when nothing changed. Task: #451.
+
+### 25.8 Progress shows as light; one private number
+The world fills with light as you live (§14.11): done places light up, the paths between them glow, the sky moves toward dawn. Real game-design lineage: progress shown in the world itself (Okami and Gris restore colour, Journey's ascent). Numbers: none public (§14.1.7); one private number, your real QoL level (§13.2). This «both» is what we already ship.
+
+### 25.9 The path as a constellation
+Your House shows the path as a constellation, not a ladder: walked steps lit, the next step glowing, closed steps faint with their 25.5 line; several next steps can be open at once (Civ's tech tree has lasted 30 years; Civ VII's linear Legacy Paths were criticised as «rails»). Sketch v0: `docs/assets/navigation/constellation_v0.png`. Built on player path v1 only after Sasha reviews it.
+
+### 25.10 My AI: an instrument you carry
+My AI is not a place on the map: it is used during play, so it opens natively and smoothly from anywhere, like the Pip-Boy (Fallout). Design and build run as their own project.
+
+Decisions (Sasha, 2026-11-24 23:46 MST, on brief v1):
+- **The object:** a clear octahedron of air and sky, the element of air: clarity. Reference: `docs/assets/your-ai/octahedron_reference.png`.
+- **How it opens:** option A. The instrument rises over the living world; the world stays visible, dimmed, behind it; the same gesture closes it and the player is exactly where they were. The exact look is still to be designed.
+- **Inside:** never «Take your AI» to an outside app. A Hark-like interface inside the game, sold the way Hark is sold. Phase 1 runs on a model through Lovable's AI gateway; phase 2 through direct APIs with usage tiers (5x / 10x / 20x / custom). Apps (= buttons = results) are free and paid: free ones come preinstalled (the suites and buttons AI OS already has), paid ones are added.
+- **The `oracle` place becomes a quest:** activate your AI; it names itself and grows into a companion that knows the player ever closer (§19 of the My AI tracker: one note in the chord, not a copy or «digital twin», Sasha agreed 2026-11-25). An interactive course on it, power-ups, and access to the Console.
+- **When it appears:** after the player's profile is created, without the quality-of-life test. The QoL test moves into the Academy as one of the first steps, after the first course, «Your Unfolding Potential» (renamed from «Activate Your Dormant Potential», same day).
+- **First receipt = its own landing** (Sasha, 2026-11-25): the first time the instrument appears, a micro-onboarding zooms by scale and light onto each group of the product in turn, one line each. What My AI is and how it is sold: My AI tracker §21. Build spec: `docs/specs/your-ai-instrument/sow.md`.
+
+### 25.11 Smoothness
+Every transition feels smooth: the whole interface is an ancient mystical instrument (§5; motion respects reduced-motion).
+
+### 25.12 The 3-second test (acceptance test of navigation)
+**A first-time player on any screen answers in 3 seconds, without help: where am I, my one next move and what it gives, how to get home.** Operationalized:
+1. **Every navigation or screen spec** (@claude issue, [spec-handoff](../templates/spec-handoff.md)) carries it in its Definition of Done.
+2. **Every module audit** ([module-form](../templates/module-form.md) §9) checks it per screen.
+3. **Live test with real first-timers** (San Pancho village, 5 people per round): show a screen for 3 seconds, hide it, ask the three questions; a screen passes when 4 of 5 answer all three. Results logged here per screen.
+4. **Hark's QA loop** runs it on every new screen before reporting it done.
+
+### 25.13 How we refine it: subtraction
+Each navigation screen is refined with the [subtraction loop](../templates/subtraction-loop.md) (after Will Wright's many cut-down versions of The Sims): name the model in the player's head, show it to first-timers without explanation, mark friction, cut what does not build the model or move it into the world, measure before and after, repeat until the 25.12 test passes.
+
+### 25.14 Five quarters: the village through the five elements (Sasha, 2026-11-25 11:03–11:32 MST)
+Sasha: «крутейшая новость, что действительно всё мэпится на 5». Any complex system can be read through the lens of the five elements; the village is read this way.
+
+| Element | Platonic solid | Meaning | Places |
+|---|---|---|---|
+| Ether | Dodecahedron | the path | Entry Portal, Home (hero's path and quests inside), Quest Board |
+| Air | Octahedron | mind | My AI (carried instrument, §25.10) |
+| Water | Icosahedron | cycles and connection | Café (where you meet), Co-working (where you collaborate), plus the time ring with the moon phase |
+| Fire | Tetrahedron | transformation, your own education | Academy, FMF |
+| Earth | Cube | structure | Workshop, Market, Town Hall |
+
+Rules:
+1. **An element is a quarter of the map, never a door.** The player taps Academy directly; fire shows as the quarter's colour and sign and as a face of the instrument. No extra click, no new menu.
+2. **Each solid lights at its step of the hero's path** (Sasha: «каждый из них активируется в какой-то момент пути героя - это факт»): a solid is a faint outline until the first place of its quarter opens. Order follows player path v1 after Sasha's review.
+3. **Carried vs in the world:** air (My AI) and water's time ring travel with the player in the instrument; ether, fire, earth live in the world as signs of their quarters. Tapping a lit solid in the instrument leads back to its place in the world.
+4. **Places are named as places, actions as verbs (Sasha, 2026-11-25 11:32: «где люди коллаборируют? нужно название места»):** Café is where you MEET (route `/game/meet`), Co-working is where you COLLABORATE (route `/game/collaborate/matches`). Place names stay as they are.
+5. **One world (Sasha, 2026-11-25 12:18 MST: «делай»; source, 2026-11-24: «весь проект интегрируется … в одно — игру, соц сеть, цифровой двойник поселений, магазин итд»):** the game, the social network, the digital twin of settlements and the store live in one world; anything new is built as a place inside a quarter, never as a separate site or app.
+
+Not yet decided: whether the village map is visually regrouped into quarters, and the instrument's first reveal (game entry). Both need Sasha's explicit yes to that exact change. Phases 3, 6, 8 of epic #453 are redesigned against this section.

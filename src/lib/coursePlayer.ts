@@ -4,9 +4,34 @@
  */
 import type { CourseEpisode, CourseModule } from "@/data/courses/types";
 
-/** Episodes whose YouTube id starts with "TBD" are placeholders — hidden in the UI. */
+const hasNoVideoId = (episode: CourseEpisode): boolean => {
+    const id = episode.youtubeId.trim();
+    return id === "" || id.toUpperCase().startsWith("TBD");
+};
+
+/** An episode with at least one point of text (see `CourseEpisode.points`). */
+const hasPoints = (episode: CourseEpisode): boolean => (episode.points?.length ?? 0) > 0;
+
+/**
+ * Episodes whose YouTube id starts with "TBD" are placeholders, hidden in the UI, unless they carry
+ * text: hidden only when there is no video AND no points.
+ */
 export const isEpisodePublished = (episode: CourseEpisode): boolean =>
-    !episode.youtubeId.toUpperCase().startsWith("TBD");
+    !episode.youtubeId.toUpperCase().startsWith("TBD") || hasPoints(episode);
+
+/**
+ * An episode with an empty `youtubeId` is listed, but its video is not uploaded yet: the player
+ * shows a calm "Video coming soon" state instead of an embed. ("TBD…" ids stay hidden, unless the
+ * episode has points.) True only when there is a real video id to embed.
+ */
+export const isEpisodeReady = (episode: CourseEpisode): boolean => !hasNoVideoId(episode);
+
+/** No video yet but text to read: the page shows points, practice and infographic(s) instead of the player. */
+export const isTextOnlyEpisode = (episode: CourseEpisode): boolean => hasNoVideoId(episode) && hasPoints(episode);
+
+/** `infographic` as a list: none, one or several images, in order. */
+export const episodeInfographics = (episode: CourseEpisode): string[] =>
+    episode.infographic === undefined ? [] : Array.isArray(episode.infographic) ? episode.infographic : [episode.infographic];
 
 /** Modules reduced to published episodes; modules left empty are dropped. */
 export const getPublishedModules = (modules: CourseModule[]): CourseModule[] =>

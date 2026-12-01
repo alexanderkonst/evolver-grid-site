@@ -1,0 +1,118 @@
+# The infographic constructor: the module registry (issue #580, W0 / L0). One entry per module of
+# docs/templates/infographic.md v2.0. A card spec = the modules it chooses + its content.
+#
+#   id       M1..M7, stable. The template's section heading is "### <id> · <name>".
+#   version  "major.minor" of the module. Major = existing cards re-render (their pixels or their rule changed);
+#            minor = something added that moves no existing card. Bump it, add a `log` line (newest last, starting
+#            with the version) and run `python3 kit/modules.py --lock` whenever the module's code changes: the lint
+#            fails while the code hash in kit/modules.lock.json differs and the version did not move.
+#   code     what implements the module, paths relative to docs/assets/infographics/. "file.py" = the whole file,
+#            "file.py::A,B.c" = only those top-level names (a def, a class, an assignment) or Class.method, "dir/" = every
+#            file in it. Hashed (see kit/modules.py), so a change to the code is seen as a change to the module.
+#   rules    the lint rules that check it. Names live in kit/lint.py (RULES, the as-is rules) or kit/modules.py (CARD_RULES);
+#            every rule of the kit belongs to exactly one module.
+#   params   what the module offers (skins, figure types, prism numbers, languages ...); kit/modules.py checks it
+#            against the code where it can.
+modules:
+  - id: M1
+    name: Style
+    version: "1.1"
+    changed: "2026-11-28"
+    code:
+      - kit/skins.py
+      - kit/vocab.py
+      - "engine-v4/moon.py::S,W,H,MOON,BRIGHT,DEEP,GLOW,BG_TOP,BG_BOT,font,Card._background"
+      - "engine-v4/primitives2.py::NEON,NEON_HI,NEON_LO,IRI"
+      - engine-v4/fonts/
+    rules: [palette, accent, margins, min-font, fit]
+    params:
+      skins: [v4, grayscale, moonworld]
+      default_skin: v4
+    log:
+      - "1.0 (2026-11-28): the v4 skin as it already renders, named as a module: colours, type, sizes, margins, layout grid, and the vocabulary that draws them (#580 W0). No pixel changed."
+      - "1.1 (2026-11-28): the soft glow behind the Moon follows MOON_CENTER instead of a literal (#595); it moves with the Moon (M4 2.0). Cards re-render because of M4, not because of this line."
+  - id: M2
+    name: Title
+    version: "1.1"
+    changed: "2026-11-28"
+    code:
+      - "engine-v4/primitives2.py::NCard._header"
+      - "kit/vocab.py::card"
+    rules: [words, title-caption]
+    params:
+      max_words: 25
+    log:
+      - "1.0 (2026-11-28): Title = the shift (#568) as a module: title in the largest type, topic to the eyebrow, caption never repeats the title; lint rule title-caption added (#580 W0). No pixel changed."
+      - "1.1 (2026-11-28): the eyebrow is placed by HEADER_CY (its capital-height centre) instead of a literal y (#595). Same place to within a quarter pixel: no visible change."
+  - id: M3
+    name: Visual harmony
+    version: "1.1"
+    changed: "2026-11-28"
+    code:
+      - book/adp/photo_figure.py
+    rules: [figure-photo]
+    params:
+      figures: [photo, geometry]
+      photo_dir: photos
+    log:
+      - "1.0 (2026-11-28): figure types and the idea-to-figure mapping as a module: full-colour photo (2026-11-27 law, kept in photos/ beside the cards) or geometry; lint rule figure-photo added (#580 W0). No pixel changed."
+      - "1.1 (2026-11-28): attribution() only hands the credit line to the footer (c.credit); the footer (M4) draws it on the footer centre line (#595)."
+  - id: M4
+    name: Invariants
+    version: "2.0"
+    changed: "2026-11-28"
+    code:
+      - "engine-v4/moon.py::MOON_PHOTO,MOON_CENTER,MOON_R,MOON_BBOX,HEADER_CY,FOOTER_CY,y_for_cap_center,_moon_sprite,Card._moon_photo"
+      - "engine-v4/v4lib.py::V4.credit,V4.footer,V4.star"
+      - engine-v4/moon-full.jpg
+      - engine-v4/fyt-mark-gold.png
+    rules: [footer, numbering, attribution, assets]
+    params:
+      site: findyourtoptalent.com
+      logo: engine-v4/fyt-mark-gold.png
+      moon: engine-v4/moon-full.jpg
+      moon_credit: NASA/GSFC/Arizona State University
+    log:
+      - "1.0 (2026-11-28): footer site, star logo, full Moon (#582), NN / TT numbering and attribution as one module; lint rules numbering, attribution and assets added (#580 W0). No pixel changed."
+      - "2.0 (2026-11-28): two vertical-centre invariants. Header: the Moon's centre y is the eyebrow's capital-height centre (HEADER_CY), size and right margin kept (Moon centre y 74 -> 89). Footer: logo, site, credit and NN / TT share one centre line (FOOTER_CY): capital-height centre for text, the star's own centre for the logo; the credit is drawn by the footer. Every card re-renders (#595, Sasha 2026-11-28 14:35 MST)."
+  - id: M5
+    name: Numeric prism
+    version: "1.0"
+    changed: "2026-11-28"
+    code:
+      - "engine-v4/v4lib.py::hexpts,V4.prism,V4.tri_split"
+    rules: [prism]
+    params:
+      numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      source: "BOOK.md entry line `- Prism: <number> · <form>` (docs/templates/infographic.md, Contents → content)"
+    log:
+      - "1.0 (2026-11-28): the numeric prism of a card (1 point, 2 poles, 3 triad, 4 quadrants, 6, 7, 12 ...) named as a module, read from its BOOK.md entry; lint rule prism added (#580 W0). No pixel changed."
+  - id: M6
+    name: Languages
+    version: "1.0"
+    changed: "2026-11-28"
+    code:
+      - book/adp/localize.py
+      - book/adp/fonts/
+    rules: [language]
+    params:
+      default: en
+      languages:
+        en: {script: latin}
+        es: {script: latin}
+        ru: {script: cyrillic, font: "book/adp/fonts/Manrope[wght].ttf"}
+    log:
+      - "1.0 (2026-11-28): language variants (B01.es, B01.ru) and the font per script as a module; lint rule language added (#580 W0). No pixel changed."
+  - id: M7
+    name: Lint and DoD
+    version: "1.0"
+    changed: "2026-11-28"
+    code:
+      - kit/lint.py
+      - kit/asis.py
+      - kit/book_sync.py
+    rules: [spec-fields, source-file, registry]
+    params:
+      dod: "python3 kit/book_build.py --check (renders and lints every card, checks the modules) and python3 -m unittest discover -s kit -p 'test_*.py' both green; no PNG changed unless a module change requires it"
+    log:
+      - "1.0 (2026-11-28): the checks and the Definition of Done as a module; lint rule registry added (every kit rule belongs to one module, code hashes locked) (#580 W0). No pixel changed."

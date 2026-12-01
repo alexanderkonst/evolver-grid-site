@@ -74,6 +74,9 @@ export type FunnelStep =
   // Return metric v0 (#287): the number to Nov 14 is players who passed the
   // top-talent reveal and came back on another day. See docs/specs/metrics/.
   | "reveal_seen"               // Top-talent reveal card shown (metadata.talent)
+  // #605: the moment the sentence landed. metadata: rating (1–10), body (chest | belly | throat
+  // | nowhere | skipped), own_words (true once saved, sent as a second event).
+  | "revelation_caught"
   | "game_open";                // Game route mounted, at most once per local day per device
 
 export interface FunnelEvent {

@@ -13,6 +13,18 @@
  */
 
 import type { PlaceInput, PlaceRule } from "@/lib/placeState";
+import { getRegistryModule } from "@/data/modules";
+import { FMF_PAGE_PATH, fmfLiveWindows } from "@/data/fmfSession";
+
+/** FMF live windows, one per lunar cycle (src/data/fmfSession.ts). */
+const FMF_WINDOWS = fmfLiveWindows();
+
+/** Start route of a module, read from the module registry (src/data/modules.ts), the one source of module data. */
+const moduleRoute = (slug: string): string => {
+  const route = getRegistryModule(slug)?.startRoute;
+  if (!route) throw new Error(`villagePlaces: module "${slug}" has no startRoute in the registry`);
+  return route;
+};
 
 export type VillagePlaceKey =
   | "reception"
@@ -27,9 +39,42 @@ export type VillagePlaceKey =
   | "market"
   | "town-hall";
 
+/**
+ * The five quarters of the village (GoBY §25.14, Sasha 2026-11-25): an element is a quarter of
+ * the map, never a door. Order is the order of the quarters in the rail.
+ */
+export type ElementKey = "ether" | "air" | "water" | "fire" | "earth";
+export type SolidKey = "dodecahedron" | "octahedron" | "icosahedron" | "tetrahedron" | "cube";
+
+export type VillageElement = {
+  key: ElementKey;
+  /** English name of the element; `village.quarter.<key>.name` translates «<Element> quarter». */
+  name: string;
+  solid: SolidKey;
+  /**
+   * The quarter's one accent colour. Each reaches AA (4.5:1) on the Lunar night scene at deep
+   * night and at first light (`--lunar-dawn` 0 and 1, src/styles/lunar-world.css) and on the
+   * rail's navy; src/data/__tests__/villageElements.test.ts holds the numbers.
+   */
+  color: string;
+};
+
+export const VILLAGE_ELEMENTS: readonly VillageElement[] = [
+  { key: "ether", name: "Ether", solid: "dodecahedron", color: "#c8b6ff" },
+  { key: "air", name: "Air", solid: "octahedron", color: "#9fd6ff" },
+  { key: "water", name: "Water", solid: "icosahedron", color: "#5fe0d3" },
+  { key: "fire", name: "Fire", solid: "tetrahedron", color: "#ff9d78" },
+  { key: "earth", name: "Earth", solid: "cube", color: "#dcc473" },
+];
+
+export const getVillageElement = (key: ElementKey): VillageElement =>
+  VILLAGE_ELEMENTS.find((e) => e.key === key)!;
+
 export type VillagePlace = {
   key: VillagePlaceKey;
   name: string;
+  /** The quarter the place stands in (§25.14). One place, one element. */
+  element: ElementKey;
   line: string;
   /** The line once a session exists (Reception: «Welcome back» instead of the guest's line). */
   lineReturning?: string;
@@ -83,12 +128,13 @@ const TOP_TALENT_SAVED = "your top talent is saved to your account";
 export const VILLAGE_PLACES: VillagePlace[] = [
   {
     key: "reception",
+    element: "ether",
     name: "Entry Portal",
-    // A guest is «you», never «guest» and never a name (cult spec §5 #4).
+    // A guest is «you», never «guest» and never a name (iconic spec §5 #4).
     line: "You're welcome here. Discover your uniqueness.",
     lineReturning: "Welcome back. Discover your uniqueness.",
     lineReturningNamed: "Welcome back, {{name}}. Discover your uniqueness.",
-    to: "/zone-of-genius/entry",
+    to: moduleRoute("zone-of-genius"),
     rule: { steps: ["find-top-talent"] },
     // The scene file is still named gate.webp; kept until a Reception scene is made.
     image: "/game/village/gate.webp",
@@ -99,6 +145,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "house",
+    element: "ether",
     name: "Home",
     line: "Your crystal, mission and save file.",
     to: "/game/me/overview",
@@ -117,6 +164,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "quest-board",
+    element: "ether",
     name: "Quest Board",
     line: "Your next quest.",
     to: "/game/journey",
@@ -132,7 +180,8 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "oracle",
-    name: "Your AI",
+    element: "air",
+    name: "My AI",
     line: "Ask your AI.",
     to: "/game/your-ai",
     // Open to everyone, guests included: the place shows what the AI already has (activated)
@@ -147,10 +196,11 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "cafe",
+    element: "water",
     name: "Café",
     line: "Meet people, professionally or simply.",
     to: "/game/meet",
-    // Open to guests: the Café holds the webinar (Nov 4) and the Mastermind invite, which a
+    // Open to guests: the Café holds the FMF invite, which a
     // visitor must be able to see before they have a character. The personal parts (create an
     // event, RSVPs) stay behind sign-in on their own routes.
     rule: {},
@@ -163,6 +213,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "coworking",
+    element: "water",
     name: "Co-working",
     line: "Find partners for the work.",
     to: "/game/collaborate/matches",
@@ -184,16 +235,17 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "fire-circle",
-    name: "Mastermind",
-    line: "Your Mastermind circle.",
-    to: "/build/mastermind",
+    element: "fire",
+    name: "FMF",
+    line: "Your FMF circle.",
+    to: FMF_PAGE_PATH,
     rule: {
-      // Mastermind sessions on Nov 9 and Nov 10 (src/pages/Mastermind.tsx). The session
-      // times are not in the code, so the window is the two days, Mexico City time.
+      // FMF (formerly the Mastermind), one per lunar cycle: Monday to Wednesday, Mexico City
+      // (src/data/fmfSession.ts). Session times are not in the code, so each window is the three days.
       live: {
-        from: "2026-11-09T00:00:00-06:00",
-        until: "2026-11-11T00:00:00-06:00",
-        line: "Live now: Mastermind, Nov 9–10.",
+        ...FMF_WINDOWS[0],
+        also: FMF_WINDOWS.slice(1),
+        line: "Live now: FMF, Monday to Wednesday.",
         key: "village.live.fire-circle",
       },
     },
@@ -205,19 +257,11 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "academy",
+    element: "fire",
     name: "Academy",
     line: "Grow in what matters most.",
     to: "/game/learn",
-    rule: {
-      // Webinar Wed Nov 4, 9:00 Mexico City (src/pages/Mastermind.tsx, bridgeLink).
-      // The length is not in the code; 90 minutes assumed.
-      live: {
-        from: "2026-11-04T09:00:00-06:00",
-        until: "2026-11-04T10:30:00-06:00",
-        line: "Live now: Webinar, Wed Nov 4.",
-        key: "village.live.academy",
-      },
-    },
+    rule: {},
     image: "/game/village/academy.webp",
     alt: "A grand library under a dome at night: curved wooden bookshelves, an armillary sphere, scrolls and an open book, and a crystal dodecahedron among the stars in the skylight",
     focus: { x: 50, y: 25 },
@@ -226,21 +270,22 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "workshop",
-    name: "Workshop",
-    line: "Craft your offer.",
-    to: "/ubb",
+    element: "earth",
+    name: "Collective",
+    line: "Founders building unique businesses together.",
+    to: "/collective",
     rule: {
       opens: "discover-mission",
       closed: {
         event: "your mission is saved",
-        inside: "your offer, built from your top talent",
+        inside: "the founders' collective and the tools to build your business",
         key: "village.closed.workshop",
       },
       steps: ["build-business"],
     },
-    opened: "The Workshop is open.",
-    image: "/game/village/workshop.webp",
-    alt: "A workshop under neon-edged arches: a 3D printer, a laser cutter, a large-format printer and a robotic arm, with a luminous crystal dodecahedron floating at the center",
+    opened: "The Collective is open.",
+    image: "/game/village/collective.webp",
+    alt: "A white domed courtyard at night on a hillside above the sea: a ring of low benches and cushions around a table, lantern-lit doorways all around, and a crystal dodecahedron among the stars",
     focus: { x: 50, y: 55 },
     x: 89,
     y: 39,
@@ -248,6 +293,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "market",
+    element: "earth",
     name: "Market",
     line: "Your shop and others'.",
     to: "/game/marketplace",
@@ -269,6 +315,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   },
   {
     key: "town-hall",
+    element: "earth",
     name: "Town Hall",
     line: "Build ventures together.",
     // Town Hall v0 (WP-12): src/pages/spaces/CoopSpace.tsx.
@@ -280,6 +327,8 @@ export const VILLAGE_PLACES: VillagePlace[] = [
         event: "your first sale is recorded",
         inside: "ventures built together, and your voice in the village",
         key: "village.closed.town-hall",
+        short: "Opens with your first sale.",
+        shortKey: "village.closedShort.town-hall",
       },
     },
     opened: "The Town Hall is open.",
@@ -301,7 +350,7 @@ export const ORACLE_READING: PlaceInput = {
   line: "Your deeper reveal.",
   rule: {
     opens: "find-top-talent",
-    closed: { event: "your top talent is saved", inside: "how to turn it into income" },
+    closed: { event: "your top talent is saved to your account", inside: "how to turn it into income", key: "rail.journey.activation.lockedHint" },
     steps: ["deeper-access"],
   },
 };
@@ -312,6 +361,9 @@ export const RECEPTION = VILLAGE_PLACES.find((p) => p.key === "reception")!;
 /** CSS object-position for a scene: its focal point, or centred. */
 export const sceneObjectPosition = (p: VillagePlace) =>
   `${p.focus?.x ?? 50}% ${p.focus?.y ?? 50}%`;
+
+/** A place's element, with its solid and colour. */
+export const placeElement = (p: Pick<VillagePlace, "element">): VillageElement => getVillageElement(p.element);
 
 export const getVillagePlace = (key: string | undefined) =>
   VILLAGE_PLACES.find((p) => p.key === key);

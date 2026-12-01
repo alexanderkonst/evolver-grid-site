@@ -1,0 +1,17 @@
+# Book chapter 4.2 (Branch B: Grow · next courses: Activation of Inner Vision, Nature). Words: Sasha's course text. Sasha 2026-11-30 «Да!».
+id: G01
+chapter: '4.2'
+number: 1
+of: 8
+title: Hold all twelve at once
+caption: And the whole sees what no single position caught.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: Activation of Inner Vision · The twelve
+  photo: V01-orange.jpg
+  pos: Twelve positions
+  logos: The thirteenth
+sources:
+- 'docs/08-content/activation_of_inner_vision_course.md: V01E02 Essence «twelve seeing-positions»; V01E03 Essence «Hold all twelve at once, and the whole sees what no single position caught.»'
+- photos/V01-orange.jpg (Hark, generate_image 2026-11-30)

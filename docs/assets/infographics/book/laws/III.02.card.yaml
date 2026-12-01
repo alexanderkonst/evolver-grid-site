@@ -1,0 +1,22 @@
+# Rebuilt from the committed PNG (draft v6; the v6 script is not in the repo). Style source: engine-v4/laws_v4.py.
+id: III.02
+chapter: "3.2"
+number: 5
+of: 6
+title: "Where the person is on their hero's journey picks the program"
+caption: "A micro-quiz: three questions, three programs."
+skin: v4
+max_words: 40
+waive:   # the committed v6 PNG draws these two lines outside the 80px margin; rebuilt pixel-identical
+  margins: "v6 PNG layout: the quiz questions reach x=63 and x=1034"
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 45 words, over the 40 this card was drawn with."
+text:
+  eyebrow: "Choosing a program · The hero’s journey"
+  stages:
+    - {ask: "Still in the old world?", program: "The Crossing"}
+    - {ask: "Sees the new, not living it yet?", program: "The Vector"}
+    - {ask: "Living it, ready to build?", program: "Build"}
+sources:
+  - docs/assets/infographics/book/laws/III.02.png
+  - docs/assets/infographics/BOOK.md (III.02)
+  - docs/assets/infographics/engine-v4/laws_v4.py (style source: l5 three states)

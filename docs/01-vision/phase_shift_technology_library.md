@@ -9669,7 +9669,7 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ### The steps
 1. **Core.** Name your product's core in one line (Game of Being You: a game that returns the player to real life).
-2. **Analogues.** List cult works with the same core (Ready Player One; Heroes III).
+2. **Analogues.** List iconic works with the same core (Ready Player One; Heroes III).
 3. **Rooms.** Find where their fans gather.
 4. **Bridge line.** «I built X, but in real life», said as a fan.
 5. **Ritual launch.** Borrow the fandom's own rituals (keys, quests, the call "Ready Player One?").
@@ -9677,7 +9677,7 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 ### 🧠 Significance — AI draft
 *AI draft, for Sasha to rewrite in his voice.*
 - **Essence.** Desire is the scarcest thing in marketing; a fandom is stored desire. The bridge spends no energy creating it.
-- **Consequences.** (1) The analogue is also the pitch: one sentence replaces a category explanation. (2) The canvas gains a field: cult analogues and their rooms. (3) Hypothesis, not yet law: "every unique business works this way"; test across clients (Gleb, Eva) before stating it as law.
+- **Consequences.** (1) The analogue is also the pitch: one sentence replaces a category explanation. (2) The canvas gains a field: iconic analogues and their rooms. (3) Hypothesis, not yet law: "every unique business works this way"; test across clients (Gleb, Eva) before stating it as law.
 - **Cautions.** Respect fan rooms' rules on self-promotion; the core must truly match, or fans read it as appropriation; never use a franchise's trademarks in the product name.
 
 ### Cross-references — Connects to
@@ -9738,3 +9738,102 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ### Cross-references — Connects to
 - `docs/templates/template-router.md` (Phase Shift Technology column); `docs/templates/meta-template.md` (Shift carried); *Technology 115: Articulation Is the Mechanism of Growth*; *Technology 174: The Product Map: Shifts × Paths*.
+
+## Technology 187: The Packaged Shift — App Store for AI, Console of Buttons (упакованный сдвиг: аппстор для ИИ, консоль кнопок) (oral, Nov 25, 2026)
+
+> *Oral · November 25, 2026 · chat with Hark, while drawing app icons for the courses (Potential, Crossing, Vision, Nature, My AI). Template: `docs/templates/course-as-app.md`.*
+
+**What it is.** The unit of value is one packaged shift, before → after. The same unit can be shown (an icon, a teaser, a closing infographic), walked (a course) or pressed (a button). The end of one person's shift, condensed into one image, is the door for the next person. A store of such shifts is a new kind of app store, one built for AI; quality is held by a curator who signs every app; and the AI interface simplifies to a console with two gestures: a question or a button that carries a whole layer of work.
+
+### 🫀 Essence — in Sasha's words
+
+> «у каждого курса будет инфографика, у инфографики будет тизер как лид магнит который ведет на курс. Инфографикой заканчивается курс, и это становится крутым ускорителем интеграции. И любой курс - вход в игру… И, важно, ПРИГЛАШАТЬ В ИГРУ!!!»
+> — *chat of 2026-11-25, 17:49 MST*
+
+> «Здесь кажется и про новый тип аппстора - применимый к ИИ, и приложения там именно такие. И значит нужно обеспечивать качество. Значит пока что я, и далее другие люди. И что ИИ интерфейс упрощается до КОНСОЛИ кнопок. Можно задать вопрос, то есть послать человеческий сигнал, а можно нажать кнопку которая берет на себя целый пласт работы, и чем дальше тем более невероятные пласты.»
+> — *chat of 2026-11-25, 18:12 MST*
+
+> «обогати его конкретикой того как его применить с помощью ИИ облегчив человеку задачу вплоть до исчезнования всего кроме одной кнопки.»
+> — *chat of 2026-11-25, 18:09 MST*
+
+### The steps
+1. **Name the shift:** before → after, one line. That is the app.
+2. **Package it** three ways: shown (icon, teaser, closing card), walked (course), pressed (button).
+3. **Sign it:** a curator signs every app before it ships (now Sasha, later others).
+4. **Shelve it** in the store: icon, bold name, tagline of the result.
+5. **Close the loop:** the closing image of one person's shift becomes the teaser for the next; the end of every course invites into the game.
+6. **Grow the buttons:** each new button takes on a bigger layer of work.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** Content stops being something you consume and leave; it becomes a shift you can hand over, show and trigger.
+- **Consequences.** (1) Every course ships as an app with a before → after icon. (2) The author's work collapses to one button (Make it an app → Sign → Publish); the learner's to one button (Enter the game). (3) Curation, not production, becomes the scarce role.
+
+### Cross-references — Connects to
+- `docs/templates/course-as-app.md`; `docs/templates/course-from-source.md`; *Technology 8: One Acorn, Every Magnification*; *Technology 183: Signal Authorship* (the question is the human signal); *Technology 185: The Visible Shift*; *Technology 186: Technologies → Template → Living Product*.
+
+---
+
+## Technology 188: Holonic App Store of the Golden Age (холонический аппстор золотого века) (oral, Nov 26, 2026)
+
+> *Oral · November 26, 2026 · chat with Evolver, 18:10 and 19:04 MST. Template: `docs/templates/meta-template.md` (§Console buttons), `docs/templates/course-as-app.md` (the stores). English lines are translated; the Russian quotes are Sasha's.*
+
+### 🫀 Essence — in Sasha's words
+
+> «ХОЛОНИЧЕСКИЙ АППСТОР ЗОЛОТОГО ВЕКА! … ВОТ НАША НОВАЯ ТЕХНОЛОГИЯ!»
+> — *translated:* "THE HOLONIC APP STORE OF THE GOLDEN AGE! … HERE IS OUR NEW TECHNOLOGY!"
+
+> «иконографика + результат (1-2 слова) + что дает … И что-то идет на вход!!!! То есть ИИ надо давать что-то на вход!!!! Не только текст, а что-то на вход!!!!!!!! Значит необязательно текст в этой парадигме, зачем если есть суперпромт в виде КНОПКИ!»
+> — *translated:* "iconography + result (1–2 words) + what it gives … And something goes in as input!!!! So AI must be given something as input!!!! Not only text, but something as input!!!!!!!! So text isn't necessary in this paradigm, why, if there is a superprompt in the form of a BUTTON!"
+
+> «этого ИИ компании не осознают что это номер 1 юз кейс - дать ИИ на что-то глянуть и что-то с этим сделать!!!!»
+> — *translated:* "AI companies don't realize this is the number 1 use case: give AI something to look at and do something with it!!!!"
+
+On the founders collective as a store:
+
+> «ОПАЧКИ!!! НУ КОНЕЧНО!!!! ГЕНИАЛЬНО!»
+> — *translated:* "WHOA!!! OF COURSE!!!! BRILLIANT!"
+
+Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power sits inside a training, a training inside an app, an app inside the game; one store with levels, not six separate stores.
+
+### Cross-references — Connects to
+- `docs/templates/meta-template.md` (§Console buttons: Power, Combo, Superpower); `docs/templates/course-as-app.md` (the stores); *Technology 187: The Packaged Shift*; *Technology 183: Signal Authorship*.
+
+---
+
+## Technology 189: Products as Initiations (продукт как инициация) (oral, Nov 28, 2026)
+
+> *Oral · November 27–28, 2026 · chat with Evolver (project «Навигация культовых игр»). Templates: `docs/templates/initiation.md` (the primitive), `docs/templates/digital-initiation.md` (Initiation Design Wizard for digital products). Research: `docs/02-strategy/research/initiation/`. English lines are translated; the Russian quotes are Sasha's.*
+
+**What it is.** Every product that truly changes a person is an initiation: a marked passage after which the person is someone new and is recognized as such. Seeing products this way, and designing them by the seven components of any initiation (transition, threshold, gap, cost, revelation, recognition, return), is one of the aspects that makes a product cult-level. The interface is the secular surface; the initiation is the depth. The user needs to see no ritual for it to work.
+
+### 🫀 Essence — in Sasha's words
+
+> «Нам нужно по сути разработать ритуал инициации человека через цифру… Это инициация через цифровые продукты.»
+> — *translated:* "We essentially need to design a ritual of initiating a person through digital… It is initiation through digital products." *(2026-11-27 15:51 MST)*
+
+> «Наши все продукты это инициации… Снаружи можно назвать светской инициацией, а по факту интегрально мистической, но звучащей как светский обряд.»
+> — *translated:* "All our products are initiations… From outside it can be called a secular initiation, but in fact an integrally mystical one, sounding like a secular rite." *(2026-11-27 15:51 MST)*
+
+> «Это технология фазового сдвига! Видеть продукты как инициации (как один из аспектов успешного культового продукта) - это про культовость и про Золотой Век, 100%. Запиши в технологии!!!»
+> — *translated:* "This is a phase shift technology! Seeing products as initiations (as one of the aspects of a successful cult product) is about cult status and about the Golden Age, 100%. Write it into the technologies!!!" *(2026-11-28 11:33 CST)*
+
+> «Посвящение через обряд ИИ через цифровые продукты - ГЕНИАЛЬНО ПОДМЕЧЕНО… Потому что по сути инициаторские продукты выказывались как бесплатные прикольные штучки на «о, интересно». Хотя у глубоких людей были крутые опыты, только без меня, и без ничьих глаз. Надо чтобы они оставляли свои слова которые увидят люди приходящие после них.»
+> — *translated:* "Initiation through an AI rite in digital products: brilliantly noticed… Initiating products were shown as free fun things for 'oh, interesting', though deep people had powerful experiences, only without me and without anyone's eyes. They need to leave their words, which the people coming after them will see." *(2026-11-29 19:03 CST)*
+
+### The steps
+1. **Session first:** name the live rite the product carries.
+2. **Name the transition:** from who → to who, a new status in universal words.
+3. **Map the journey:** every touch from the first sight to the return, each labelled with the component it carries.
+4. **Fill the gaps, cut the noise:** every component carried, no touch without one.
+5. **Keep it honest:** consent, clean exit, no recognition bought, nothing sold in the afterglow.
+6. **Design the return:** the dip named in advance, the feeling met again, the next degree opened.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** A product is not a tool used and left; it is a passage that changes who you are.
+- **Significance.** It explains why cult products feel sacred without saying so, and why most products fade: they stop at the reveal and skip the return.
+- **Consequences.** (1) Every product in the Holonic App Store gets an annotated journey map. (2) Return becomes part of the interface. (3) Usability laws are read as servants of the rite, not as its opposite.
+
+### Cross-references — Connects to
+- *Technology 188: Holonic App Store of the Golden Age* (the levels a product initiation lives at); *Technology 187: The Packaged Shift*; *Technology 185: The Visible Shift*; Apple Seed v2 in `docs/07-technology/unique_gift_technology.md` (the felt etalon and the devaluation dip); `docs/03-playbooks/integrated_product_building_workflow.md`.

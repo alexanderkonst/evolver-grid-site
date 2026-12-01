@@ -1,4 +1,4 @@
-# Course-from-Source Template
+# Mini-Training Constructor (Course-from-Source Template)
 
 > How *Activate Your Dormant Potential* was built; the reusable way to turn any body of Sasha's work (workshops, an article, infographics) into a mini-course.
 > *Moved here 2026-10-27 from [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md). Video settings (90–120 s Video Overview, style prompt): that file → Video Configuration Prompts.*
@@ -10,17 +10,46 @@
 - What emerges: a body of Sasha's work (workshops, an article, infographics) becomes a path other people can walk on their own: modules, episodes, one badge.
 - As a part of the whole: the Meta-Template sees this as emergence of a transmission into a learnable form: what arrived through Sasha is given a spine and a rhythm so it can be received, repeated and grown in another person without loss.
 - Siblings / repeats: testimonial-clips (the same transmission returning as others' words); the NotebookLM video production cluster (synthesized in below, 2026-10-27: Production line, Genealogy) and the micro-module format (still to merge, see README inventory); Hark specialty `course-from-source` is a mirror of this file.
-- Status · applied in · last reviewed: in use · Activate Your Dormant Potential; Consciousness Meets Science (draft) · 2026-10-27
+- Status · applied in · last reviewed: in use · Activate Your Dormant Potential; Consciousness Meets Science (draft) · 2026-11-22 (v2: 11 steps, words mini-training and wizard)
 
 > **Added:** 2026-10-27, in Sasha's words, as the reusable way to turn any body of his work (workshops, an article, infographics) into a mini-course. A living course: it keeps improving after release.
 
-### The 6 steps
+### Words (Sasha, 2026-11-22)
+- **Mini-training** is the one word for the product's form. Not "course", not "mini-course". (Older text in this file and in the Applications still says course; read it as mini-training.)
+- **Wizard** is what it is in essence: it leads a person to one result. Not "master".
+- A mini-training can be for a person or for an AI.
+
+### The 11 steps (v2, 2026-11-22, approved by Sasha)
+*Merges the 6 steps below (2026-10-27) with Sasha's sequence of 2026-11-21 (materials → synthesized lesson series → infographic + AI video, one NotebookLM per micro-module → wizard to a transformational result → our platform). Nothing added beyond his words.*
+1. **Result.** What the person can do after the mini-training. One line, never "a course about X".
+2. **Structure.** Sasha sets it. The structure is the spine; content hangs on it, never the other way round.
+3. **Materials.** Sasha gives his materials: training recordings, slides, articles, infographics.
+4. **Insights.** AI extracts the most powerful, biggest insights from the materials.
+5. **By theme.** The insights are sorted into the structure's themes.
+6. **Series of micro-modules.** A series of lessons: one micro-module = one idea, its own text and one promise line (as in Consciousness Meets Science). Each micro-module ends with an **«Ask AI» button**, after the video (order: video first, then the button; Sasha, 2026-11-24): a ready question the person asks the AI right away, so the AI itself illustrates the idea (Sasha, 2026-11-22). **The button's job** (2026-11-22, v0.2 of mini-training 1): the person *feels* the idea in their own conversation (not a retelling of the video), *practices* one rep of talking to AI, and brings *their own* work or life into it. Rule: the question works in any AI and cannot refute the video, whatever the answer; never ask AI to lecture about itself. **The button's form** (Sasha, 2026-11-22): a card with a ready prompt filled from what the platform already knows about the person (top talents, archetype, mission, life areas, uniqueness); one tap to send, editable, microphone as an option, never typing; all buttons in one chat; every prompt asks for an answer of up to 5 lines. A mini-training lasts **40 minutes at most** (Sasha, 2026-11-22), which is about 12 micro-modules with their questions.
+7. **Infographic and video.** One NotebookLM per micro-module: an infographic and a **90 s** video (Sasha, 2026-11-22: past 90 s it gets hard to follow; replaces 90–120 s). One look for the whole mini-training, one scene per episode (Look & feel below).
+8. **Signature.** Sasha signs under every word. Nothing ships that he would not sign.
+9. **Wizard.** The micro-modules are put together as a path that leads to the result of step 1.
+10. **Academy.** *(Then it ships as an app: [course-as-app.md](./course-as-app.md).)* A mini-training ships only inside the Academy on our platform, at its level (Academy → University → School; exact names to confirm). It has a mini-training page and a sales page.
+11. **Update the template.** After each mini-training, and during the work, the template is updated from experience. Many cycles. *(Updating a shipped mini-training with a new source: [course-update.md](./course-update.md), 2026-11-26.)*
+
+<details><summary>The 6 steps (v1, 2026-10-27), kept for history</summary>
+
 1. **Structure first.** Sasha sets the course structure himself. For ADP it is the six-path map (Foundational, Spirit, Mind, Emotions, Body, Genius) that has evolved over ~6 years. The structure is the spine; content hangs on it, never the other way round.
 2. **Harvest insights from the source.** Give AI the source material on the relevant themes (for ADP: recordings/transcripts of Sasha's workshops). Extract the most powerful, biggest insights.
 3. **Distribute by theme.** Sort the insights into the structure's themes. Result: dense material per theme.
 4. **Episodes and modules in NotebookLM.** Put the material into NotebookLM with clear instructions to break it into modules and episodes (text per episode).
 5. **Video Overview per episode.** For each episode, give NotebookLM that episode's text and ask for a Video Overview of **90–120 seconds** (see [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md) → Video Configuration Prompts).
 6. **Authorship check.** The Foundational module is written by Sasha himself, almost word for word. The other modules are mostly AI-written, but Sasha signs under practically every word. Nothing ships that he would not sign.
+
+</details>
+
+### Versioning
+*(Sasha's issue #522, 2026-11-26.)* Every mini-training is a living, versioned product with a level and a category. The fields live on its `CourseConfig` in `src/data/courses/` (rule also in `types.ts`).
+- **Fields:** `version` (semver, "1.0"), `updatedAt` (ISO date), `changelog` (`{ version, date, summary }[]`, oldest first in the file, shown newest first), `level` (`Fundamental` · `Intermediate` · `Advanced`), `category` (`General` · `Mind & Consciousness`; add a value only when an existing mini-training clearly needs one).
+- **Rule:** semver. **Minor** = a new episode or module. **Patch** = fixes and copy. **Major** = the structure changes. Every bump adds ONE changelog line and updates `updatedAt` to that line's date; `version` equals the last changelog entry.
+- **Shown:** one quiet line under the title, "Living mini-training, updated continuously. Current version v1.0 (YYYY-MM-DD).", a "What's new" disclosure with the changelog, and level and category chips, on the player page (`/grow/<slug>`) and the sales page (`/academy/<slug>`). Component: `CourseVersionInfo`.
+- **First version:** changelog `[{ version: "1.0", date, summary: "First public version" }]`.
 
 ### Look & feel (NotebookLM Video Overview)
 - Format: **Explainer (16:9)**, never Short 9:16 (too simplified). Add to the end of Custom topic: "Total video length must stay under 2 minutes."
@@ -36,9 +65,9 @@
 ### Production line (batch, from the February runs)
 *Synthesized 2026-10-27 from five production files (Genealogy below). Where they differ from the 6 steps above, the October rules win.*
 1. **Prepare all sources first.** One text per episode, in one batch file with clear separators (`===MODULE: <code> <title>===` … `===END===`), and the per-episode focus line pre-written in a table. No thinking during execution, only pasting.
-2. **Trigger, don't wait.** Per episode: new notebook → paste source → rename to the episode code → Video Overview → Customize → style line + focus line → Generate → **move to the next episode at once** (~60–90 s each). Several tabs in rotation, or the Playwright script `scripts/regenerate_videos.js` (`scripts/README_REGENERATION.md`), which continues on failure, marks ❌ and saves a screenshot.
+2. **Trigger, don't wait.** Per episode: new notebook → paste source → rename to the episode code → Video Overview → Customize → style line + focus line → Generate → **move to the next episode at once** (~60–90 s each). Click level: [notebooklm_video_production.md → Runbook: 8 actions per module](../04-workflows/notebooklm_video_production.md#runbook-8-actions-per-module) (Sasha's own, 2026-11-26). Several tabs in rotation, or the Playwright script `scripts/regenerate_videos.js` (`scripts/README_REGENERATION.md`), which continues on failure, marks ❌ and saves a screenshot.
 3. **Harvest after ~15–20 min**, in rolling batches. **Duration gate before download:** within target, else mark and regenerate with a stricter focus line.
-4. **Name and file:** `<module code><episode> — <Title>` (codes: F Foundational, S Spirit, M Mind, E Emotions, B Body, G Genius, C Consciousness; "seasons are called modules").
+4. **Name and file:** `<module code><episode> — <Title>` (codes: F Foundational, S Spirit, M Mind, E Emotions, B Body, G Genius, C Consciousness; "seasons are called modules"). Since 2026-11-26 the notebook name also carries the course version, `<code> <Title> v<version>` (the runbook).
 5. **Upload unlisted**, one playlist per module; description = one-sentence summary + the course link + 3–4 tags; log each URL in the tracker.
 6. **Tracker per course:** episode × (sourced, triggered, downloaded, uploaded, URL). Delegate batches of 10+ to a cheaper sub-agent with a self-contained task.
 
@@ -49,12 +78,18 @@
 - Module = a theme of the structure; course = a short, self-paced experience with Intro, Outro and one badge (Game of Being You rules).
 - Keep the source of each episode traceable (which workshop/paragraph) so the course can be improved live.
 - Mark claims honestly: established vs. hypothesis (esp. for science).
+- **Roast the architecture before writing episodes** (Nature, 2026-11-26): after steps 1–2, run one roast cycle + crash-test ([roasting.md](./roasting.md)) on result + structure, write architecture v2, then the texts. It caught the uncheckable result and the missing final rite.
+- **Three honesty labels** when a mini-training mixes biology and tradition (Nature, 2026-11-26): *established* · *tradition* · *practice*, one per episode on screen.
+- **End with a rite**: the last Ask AI makes the person produce the result of step 1 about their own life (Nature: "Read your Now").
+- **The overview card states the result in plain words** (Nature, Sasha 2026-11-27): the arc line is the before → after a newcomer gets at once ("out-of-sync → in-sync"), not internal degree names; the caption says what moving with it gives (business, inner state, energy). Open the PNG: lint does not catch a wrapped note line.
+- **After the signature, three tracks in parallel** (Nature, 2026-11-27): (a) videos: NotebookLM by the runbook, then YouTube unlisted; (b) infographics: one kit card per micro-module through an @claude issue; (c) platform: course data file + page through an @claude issue, youtubeIds filled when (a) lands. Keep the style line, focus lines and a production tracker in the content file before the run starts. A driver task carries all three to the end.
 
 ### Applications
 - 1. **Activate Your Dormant Potential** (6 modules, 38 episodes): [activate_your_dormant_potential_transcripts.md](../08-content/activate_your_dormant_potential_transcripts.md).
 - 2. **Consciousness Meets Science** (Mystery School intro, draft): plan in [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md) → Application 2; episode texts in [consciousness_meets_science_course.md](../08-content/consciousness_meets_science_course.md).
 - 3. **Activation of Inner Vision** (advanced micro-course from the /27 paper, unlocks after Integral Mystery School; 3 modules, 9 episodes, draft): [activation_of_inner_vision_course.md](../08-content/activation_of_inner_vision_course.md).
 - 4. **Micro-courses on Uniqueness and Professional Development** (backlog, 13 candidates of 1–3 episodes, each a power-up for one Gift Path boss; pricing note inside): [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md) → Application 4.
+- 5. **Nature · Aligns You With Natural Rhythms** (from the Equilibrium manual and holonic_cycles; 6 parts, 12 micro-modules; live v1.0, signed by Sasha, 12 videos + 12 cards on /grow/nature): [nature_mini_training.md](../08-content/nature_mini_training.md).
 
 ---
 

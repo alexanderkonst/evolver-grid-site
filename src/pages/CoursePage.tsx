@@ -9,12 +9,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Sparkles, Video } from "lucide-react";
 import type { CourseConfig } from "@/data/courses/types";
+import { COURSE_LANDING_COPY, courseLandingPath } from "@/data/courseSales";
+import CourseVersionInfo from "@/components/CourseVersionInfo";
+import CourseAskAiCard from "@/components/course/CourseAskAiCard";
+import InfographicLightbox from "@/components/course/InfographicLightbox";
+import { useCourseAskContext } from "@/hooks/useCourseAskContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
+    episodeInfographics,
     flattenEpisodes,
     getPublishedModules,
+    isEpisodeReady,
+    isTextOnlyEpisode,
     loadGuestWatched,
     loadLastEpisode,
     mergeGuestWatched,
@@ -38,6 +46,7 @@ const CARD_STYLE: React.CSSProperties = {
 const CoursePage = ({ course }: { course: CourseConfig }) => {
     const { t } = useTranslation();
     const COURSE_SLUG = course.slug;
+    const landingPath = courseLandingPath(course.slug);
     const [searchParams, setSearchParams] = useSearchParams();
 
     const modules = useMemo(() => getPublishedModules(course.modules), [course.modules]);
@@ -51,18 +60,29 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
         return byLast >= 0 ? byLast : 0;
     }, [episodes, requestedCode]);
     const current = episodes[currentIndex];
+    // Only read when the course has Ask AI cards; a guest or a failed read gives {} (every token falls back to «ask me»).
+    const askContext = useCourseAskContext();
+    const outro = course.outro ?? {
+        to: ZOG_ENTRY_PATH,
+        titleKey: "course.ctaTitle",
+        bodyKey: "course.ctaBody",
+        buttonKey: "course.ctaButton",
+    };
 
     // A guest's watched episodes live in their own localStorage list; a signed-in user's in the
     // account list. On sign-in the guest list is merged into the account (mergeGuestWatched).
     // Until the session resolves we show the guest list: the one a visitor can have made.
     const [watched, setWatched] = useState<string[]>(() => loadGuestWatched(COURSE_SLUG));
     const signedInRef = useRef(false);
+    // Until the session resolves the visitor is a guest: the safe door (a guest never lands behind sign-in).
+    const [signedIn, setSignedIn] = useState(false);
 
     useEffect(() => {
         let mounted = true;
         const apply = (signedIn: boolean) => {
             if (!mounted) return;
             signedInRef.current = signedIn;
+            setSignedIn(signedIn);
             setWatched(signedIn ? mergeGuestWatched(COURSE_SLUG) : loadGuestWatched(COURSE_SLUG));
         };
         const resolve = () =>
@@ -110,7 +130,16 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
 
     if (!current) return null;
 
+    // A guest goes to the outro's public page when its main one is behind sign-in (e.g. Equilibrium).
+    const outroTo = signedIn ? outro.to : outro.guestTo ?? outro.to;
+
     const isLast = currentIndex === episodes.length - 1;
+    // No video yet but text to read: points + practice card take the player's place (CourseEpisode.points).
+    const textOnly = isTextOnlyEpisode(current);
+    const infographics = episodeInfographics(current);
+    const courseTitle = t(`course.titles.${course.slug}`, { defaultValue: course.title });
+    const hasPoints = Boolean(current.points?.length);
+    const hasDo = Boolean(current.askPrompt || current.practice);
     const isWatched = watched.includes(current.code);
     const watchedCount = episodes.filter((e) => watched.includes(e.code)).length;
     const progressPct = Math.round((watchedCount / episodes.length) * 100);
@@ -134,9 +163,10 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                     style={TITLE_STYLE}
                 >
                     <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-                        {course.title}
+                        {courseTitle}
                     </span>
                 </h1>
+                <CourseVersionInfo course={course} />
                 <p className="text-base sm:text-lg italic max-w-2xl" style={BODY_STYLE}>
                     {t(course.taglineKey)}
                 </p>
@@ -145,31 +175,39 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         {t(course.leadKey)}
                     </p>
                 )}
+                {/* The whole mini-training on one sheet (CourseConfig.infographic, issue #613); no image, no card. */}
+                {course.infographic && (
+                    <section aria-label={t("course.wholeInfographic")} className="mt-4 max-w-2xl">
+                        <InfographicLightbox
+                            src={course.infographic}
+                            title={courseTitle}
+                            subtitle={t(course.taglineKey)}
+                            heading={t("course.wholeInfographic")}
+                            testId="course-infographic-card"
+                        />
+                    </section>
+                )}
+                {/* Back to the course's landing (/academy/<slug>, docs/templates/course-landing.md links checklist). */}
+                {landingPath && (
+                    <p className="mt-3 text-sm">
+                        <Link
+                            to={landingPath}
+                            className="underline underline-offset-4 hover:opacity-80"
+                            style={{ ...BODY_STYLE, textDecorationColor: "rgba(26,30,58,0.3)" }}
+                        >
+                            {t("course.aboutTraining", COURSE_LANDING_COPY.about)}
+                        </Link>
+                    </p>
+                )}
             </header>
 
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 lg:gap-8">
-                {/* Main column: player, controls, infographic, CTA, practices */}
+                {/* Main column: episode header, 1 See (infographic), 2 Understand (video, points), 3 Do (Ask AI, practice), prev/next, CTA, practices */}
                 <main className="min-w-0 space-y-6">
-                    <div
-                        className="relative w-full overflow-hidden rounded-2xl bg-black"
-                        style={{ aspectRatio: "16 / 9", ...CARD_STYLE }}
-                    >
-                        <iframe
-                            key={current.code}
-                            className="absolute inset-0 h-full w-full"
-                            src={youtubeEmbedUrl(current.youtubeId)}
-                            title={t("course.videoTitle", { title: current.title })}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                            allowFullScreen
-                            referrerPolicy="strict-origin-when-cross-origin"
-                        />
-                    </div>
-
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
                             <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
-                                {current.code} ·{" "}
-                                {t("course.episodeOf", { current: currentIndex + 1, total: episodes.length })}
+                                {`${current.code} · ${t("course.episodeOf", { current: currentIndex + 1, total: episodes.length })}`}
                             </div>
                             <h2 className="text-2xl sm:text-3xl font-semibold leading-tight" style={TITLE_STYLE}>
                                 {current.title}
@@ -197,6 +235,103 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
 
+                    {infographics.length > 0 && (
+                        <section aria-labelledby="course-step-see" className="space-y-3" data-testid="step-see">
+                            <h3 id="course-step-see" className="text-xl font-semibold" style={TITLE_STYLE}>
+                                {t("course.stepNumbered", { n: 1, label: t("course.step.see") })}
+                            </h3>
+                            {infographics.map((src, index) => (
+                                <InfographicLightbox
+                                    key={`${current.code}:${src}`}
+                                    src={src}
+                                    title={current.title}
+                                    subtitle={current.promiseKey ? t(current.promiseKey) : undefined}
+                                    position={{ index, total: infographics.length }}
+                                />
+                            ))}
+                        </section>
+                    )}
+
+                    <section aria-labelledby="course-step-understand" className="space-y-4" data-testid="step-understand">
+                        <h3 id="course-step-understand" className="text-xl font-semibold" style={TITLE_STYLE}>
+                            {t("course.stepNumbered", { n: 2, label: t("course.step.understand") })}
+                        </h3>
+                        {!textOnly && (
+                            <div
+                                className="relative w-full overflow-hidden rounded-2xl bg-black"
+                                style={{ aspectRatio: "16 / 9", ...CARD_STYLE }}
+                            >
+                                {isEpisodeReady(current) ? (
+                                    <iframe
+                                        key={current.code}
+                                        className="absolute inset-0 h-full w-full"
+                                        src={youtubeEmbedUrl(current.youtubeId)}
+                                        title={t("course.videoTitle", { title: current.title })}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                                        allowFullScreen
+                                        referrerPolicy="strict-origin-when-cross-origin"
+                                    />
+                                ) : (
+                                    <div
+                                        className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center"
+                                        role="status"
+                                        data-testid="video-coming-soon"
+                                        style={{ background: "linear-gradient(160deg, #0a1628 0%, #14243d 100%)", color: "rgba(255,255,255,0.85)" }}
+                                    >
+                                        <Video className="w-8 h-8 opacity-70" aria-hidden="true" />
+                                        <p className="text-base sm:text-lg font-medium">{t("course.videoSoon")}</p>
+                                        <p className="text-xs sm:text-sm opacity-70">{t("course.videoSoonHint")}</p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {hasPoints && (
+                            <section
+                                className="rounded-2xl p-5 sm:p-7 liquid-glass-strong"
+                                style={CARD_STYLE}
+                                data-testid="episode-text"
+                            >
+                                <ul className="space-y-3 list-disc pl-5 text-base sm:text-lg leading-snug" style={BODY_STYLE}>
+                                    {current.points?.map((point) => (
+                                        <li key={point}>{point}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                    </section>
+
+                    {hasDo && (
+                        <section aria-labelledby="course-step-do" className="space-y-4" data-testid="step-do">
+                            <h3 id="course-step-do" className="text-xl font-semibold" style={TITLE_STYLE}>
+                                {t("course.stepNumbered", { n: 3, label: t("course.step.do") })}
+                            </h3>
+                            {current.askPrompt && (
+                                <CourseAskAiCard
+                                    key={current.code}
+                                    code={current.code}
+                                    prompt={current.askPrompt}
+                                    context={askContext}
+                                />
+                            )}
+
+                            {current.practice && (
+                                <div
+                                    className="rounded-xl p-4 ring-1 ring-[rgba(212,175,55,0.35)] bg-[rgba(212,175,55,0.08)]"
+                                    data-testid="episode-practice"
+                                >
+                                    <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
+                                        {t("course.practiceLabel")}
+                                        {current.practiceDuration ? ` · ${current.practiceDuration}` : ""}
+                                    </div>
+                                    <p className="text-base leading-snug" style={BODY_STYLE}>
+                                        {current.practice}
+                                    </p>
+                                </div>
+                            )}
+                        </section>
+                    )}
+
                     <div className="flex items-center justify-between gap-3">
                         <button
                             type="button"
@@ -219,34 +354,22 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
 
-                    {current.infographic && (
-                        <section aria-label={t("course.infographic")}>
-                            <img
-                                src={current.infographic}
-                                alt={t("course.infographicAlt", { title: current.title })}
-                                loading="lazy"
-                                className="w-full h-auto rounded-2xl"
-                                style={CARD_STYLE}
-                            />
-                        </section>
-                    )}
-
                     {isLast && (
                         <section
                             className="rounded-2xl p-6 sm:p-8 text-center liquid-glass-strong"
                             style={CARD_STYLE}
                         >
                             <h3 className="text-2xl font-semibold mb-2" style={TITLE_STYLE}>
-                                {t("course.ctaTitle")}
+                                {t(outro.titleKey)}
                             </h3>
                             <p className="mb-5 italic" style={BODY_STYLE}>
-                                {t("course.ctaBody")}
+                                {t(outro.bodyKey)}
                             </p>
                             <Link
-                                to={ZOG_ENTRY_PATH}
+                                to={outroTo}
                                 className="course-cta inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
                             >
-                                {t("course.ctaButton")}
+                                {t(outro.buttonKey)}
                                 <ArrowRight className="w-4 h-4" />
                             </Link>
                         </section>
@@ -282,13 +405,13 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                     )}
                 </main>
 
-                {/* Sidebar: progress, episode list, subtle CTA */}
+                {/* Sidebar: progress and episode list. The outro door shows once, after the last episode. */}
                 <aside className="lg:sticky lg:top-6 lg:self-start space-y-4">
                     <div className="rounded-2xl p-4 liquid-glass-strong" style={CARD_STYLE}>
                         <div className="flex items-center justify-between mb-2">
                             <span className="text-[10.5px]" style={EYEBROW_STYLE}>
                                 {t("course.contents")}
-                            </span>
+                            </span>{" "}
                             <span className="text-xs tabular-nums" style={BODY_STYLE}>
                                 {t("course.progress", { done: watchedCount, total: episodes.length })}
                             </span>
@@ -297,6 +420,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             className="h-1.5 w-full rounded-full overflow-hidden mb-4"
                             style={{ background: "rgba(212, 175, 55, 0.16)" }}
                             role="progressbar"
+                            aria-label={t("course.progress", { done: watchedCount, total: episodes.length })}
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={progressPct}
@@ -311,7 +435,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             {modules.map((module) => (
                                 <div key={module.id}>
                                     <div className="text-[10.5px] mb-1.5" style={EYEBROW_STYLE}>
-                                        {module.title}
+                                        {t(`course.modules.${module.id}`, { defaultValue: module.title })}
                                     </div>
                                     <ul className="space-y-0.5">
                                         {module.episodes.map((episode) => {
@@ -345,7 +469,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                                         <span className="min-w-0 flex-1">
                                                             <span className="block text-[10px] tracking-wide opacity-60 tabular-nums">
                                                                 {episode.code}
-                                                            </span>
+                                                            </span>{" "}
                                                             <span className={cn("block leading-snug", isCurrent && "font-semibold")}>
                                                                 {episode.title}
                                                             </span>
@@ -359,15 +483,6 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             ))}
                         </nav>
                     </div>
-
-                    <Link
-                        to={ZOG_ENTRY_PATH}
-                        className="flex items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm ring-1 ring-[rgba(212,175,55,0.3)] hover:bg-[rgba(212,175,55,0.1)] transition-colors"
-                        style={{ color: "var(--skin-text-primary, #0a1628)" }}
-                    >
-                        <span>{t("course.ctaButton")}</span>
-                        <ArrowRight className="w-4 h-4 flex-shrink-0" />
-                    </Link>
                 </aside>
             </div>
         </div>

@@ -24,10 +24,31 @@
  * is a Telegram message to Aleksandr; the live group uses the existing waitlist
  * (WaitlistModal → send-waitlist-email).
  */
-import type { CourseModule } from "@/data/courses/types";
+import type { CourseConfig, CourseModule } from "@/data/courses/types";
 import { CONSCIOUSNESS_MEETS_SCIENCE, CMS_COURSE_PATH } from "@/data/courses/consciousnessMeetsScience";
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH as ADP_COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
+import { NATURE, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { ACTIVATION_OF_INNER_VISION, AIV_COURSE_PATH } from "@/data/courses/activationOfInnerVision";
+import { getRegistryModule } from "@/data/modules";
+import type { Module } from "@/types/module";
+
+/**
+ * Slug, title, price, promise and SEO text of every course come from the module registry
+ * (src/data/modules.ts, Module 2 · L2); this file keeps the sales copy only.
+ * Exception: Integral Mystery School. Its registry entry is the landing-page tile (status
+ * "Coming Soon", no price, its own tagline), and the tile must not change, so its sales
+ * fields stay local here.
+ */
+const registered = (slug: string): Module => {
+    const m = getRegistryModule(slug);
+    if (!m) throw new Error(`courseSales: "${slug}" is not in the module registry`);
+    return m;
+};
+const plainText = (html: string) => html.replace(/<[^>]+>/g, "");
+const fromRegistry = (slug: string) => {
+    const m = registered(slug);
+    return { slug: m.slug, title: m.title, promise: m.tagline, price: m.price, seoDescription: plainText(m.description) };
+};
 
 export const COURSE_SALES_BASE = "/academy";
 export const courseSalesPath = (slug: string) => `${COURSE_SALES_BASE}/${slug}`;
@@ -70,9 +91,37 @@ export interface CourseSalesData {
     order?: string;
     /** Small status line next to the contents, e.g. "Videos in production". */
     status?: string;
+    /**
+     * The course's series infographic or its teaser card (docs/templates/course-as-app.md steps 3–4).
+     * Set it only once the image is published under public/ (Sasha's yes); a card that sits only
+     * on the kit (docs/assets/infographics/…) is not published and stays unset here.
+     */
+    teaser?: { src: string; alt: string };
+    /** Version, changelog, level and category from the course data. Omitted for entries with no course data (live/recorded sessions). */
+    versioning?: Pick<CourseConfig, "version" | "updatedAt" | "changelog" | "level" | "category">;
     cta: CourseSalesCta;
     seoDescription: string;
 }
+
+/**
+ * Copy the landing template itself carries (section labels, the link back from a course page).
+ * Kept here so that every word on a landing comes from this file (docs/templates/course-landing.md).
+ */
+export const COURSE_LANDING_COPY = {
+    back: "Academy",
+    author: "By Aleksandr Konstantinov",
+    forWhom: "Who it's for",
+    inside: "What's inside",
+    teaser: "The series",
+    practice: "The practice",
+    related: "Related",
+    /** The link in a course page's header (/grow/<slug>) back to its landing. */
+    about: "About this mini-training",
+} as const;
+
+const versioningOf = ({ version, updatedAt, changelog, level, category }: CourseConfig) => ({
+    version, updatedAt, changelog, level, category,
+});
 
 const countEpisodes = (modules: CourseModule[], publishedOnly: boolean) =>
     modules.reduce(
@@ -81,16 +130,16 @@ const countEpisodes = (modules: CourseModule[], publishedOnly: boolean) =>
     );
 
 const cmsVideos = countEpisodes(CONSCIOUSNESS_MEETS_SCIENCE.modules, true);
+const natureEpisodes = countEpisodes(NATURE.modules, true);
 const adpVideos = countEpisodes(ACTIVATE_YOUR_DORMANT_POTENTIAL.modules, true);
 const aivVideos = countEpisodes(ACTIVATION_OF_INNER_VISION.modules, false);
 const aivPublished = countEpisodes(ACTIVATION_OF_INNER_VISION.modules, true);
 
 export const COURSE_SALES: CourseSalesData[] = [
     {
-        slug: CONSCIOUSNESS_MEETS_SCIENCE.slug,
-        title: CONSCIOUSNESS_MEETS_SCIENCE.title,
+        ...fromRegistry(CONSCIOUSNESS_MEETS_SCIENCE.slug),
+        versioning: versioningOf(CONSCIOUSNESS_MEETS_SCIENCE),
         eyebrow: "Free mini-course",
-        promise: "Inner insight and scientific knowledge are two sides of the same coin.",
         lead: `How inner experience and modern science co-reveal the nature of reality. In ${cmsVideos} short videos, see how what you feel inside and what science finds outside tell one story.`,
         forWhom: [
             "You have had moments you couldn't explain, and you also trust science.",
@@ -102,17 +151,31 @@ export const COURSE_SALES: CourseSalesData[] = [
             "Each episode ends with a short practice: a few breaths, one question, a minute of noticing.",
             "Science claims are marked as established or as hypothesis, so you always know which is which.",
         ],
-        price: "Free",
         format: `${cmsVideos} short videos · about 2 minutes each · watch at your own pace`,
         cta: { kind: "start", label: "Start the course", to: CMS_COURSE_PATH },
-        seoDescription:
-            "A free mini-course by Aleksandr Konstantinov: how inner experience and modern science co-reveal the nature of reality.",
     },
     {
-        slug: ACTIVATE_YOUR_DORMANT_POTENTIAL.slug,
-        title: ACTIVATE_YOUR_DORMANT_POTENTIAL.title,
-        eyebrow: "Free mini-course",
-        promise: "You grow first, and then the results follow.",
+        ...fromRegistry(NATURE.slug),
+        versioning: versioningOf(NATURE),
+        eyebrow: "Free mini-training",
+        lead: `Read where you stand in four rhythms in under a minute: your year, the moon, the week, the day. ${natureEpisodes} short episodes, each with one idea and one question to ask your AI.`,
+        forWhom: [
+            "Some days nothing moves, and you wonder if something is wrong with you.",
+            "You want to plan around your energy instead of against it.",
+            "You like a plain label on every claim: established, tradition or practice.",
+        ],
+        modules: NATURE.modules,
+        practice: [
+            "Each episode ends with one question for your AI, filled in with your birthday, today's date and your mission.",
+            "At the end you write your own Now: four lines and one action that goes with them.",
+        ],
+        format: `${natureEpisodes} short episodes · about 90 seconds each · watch at your own pace`,
+        cta: { kind: "start", label: "Start the mini-training", to: NATURE_COURSE_PATH },
+    },
+    {
+        ...fromRegistry(ACTIVATE_YOUR_DORMANT_POTENTIAL.slug),
+        versioning: versioningOf(ACTIVATE_YOUR_DORMANT_POTENTIAL),
+        eyebrow: "Free mini-training",
         lead: "How to master your spirit, mind, emotions, body and unique genius: the five paths of growth, one short video at a time.",
         forWhom: [
             "You want to grow on purpose, not by accident.",
@@ -121,17 +184,12 @@ export const COURSE_SALES: CourseSalesData[] = [
         ],
         modules: ACTIVATE_YOUR_DORMANT_POTENTIAL.modules,
         practice: ACTIVATE_YOUR_DORMANT_POTENTIAL.practices.map((p) => `${p.title} (${p.duration}), a guided audio practice.`),
-        price: "Free",
         format: `${adpVideos} short videos · ${ACTIVATE_YOUR_DORMANT_POTENTIAL.practices.length} audio practices · watch at your own pace`,
-        cta: { kind: "start", label: "Start the course", to: ADP_COURSE_PATH },
-        seoDescription:
-            "A free mini-course by Aleksandr Konstantinov: how to master your spirit, mind, emotions, body and unique genius.",
+        cta: { kind: "start", label: "Start the mini-training", to: ADP_COURSE_PATH },
     },
     {
-        slug: "founder-academy",
-        title: "Founder Academy",
+        ...fromRegistry("founder-academy"),
         eyebrow: "Recorded course · after the two free courses",
-        promise: "A map of how we grow, so that growth speeds up, and a playbook for building from your genius.",
         lead: "Five sessions, recorded live with the first cohort: human development, its acceleration, your Zone of Genius, a conscious entrepreneurship playbook, and AI.",
         forWhom: [
             "You are starting or building something of your own and want to grow as a person while you build.",
@@ -149,15 +207,12 @@ export const COURSE_SALES: CourseSalesData[] = [
         practice: [
             "One master practice, conscious breath and heart-centering, played as a daily game.",
         ],
-        price: "$111",
         format: "Recorded · 5 sessions, about 2 hours each",
         cta: {
             kind: "telegram",
             label: "Ask on Telegram",
             message: "Hi Aleksandr, I'd like to join Founder Academy ($111, recorded).",
         },
-        seoDescription:
-            "Founder Academy by Aleksandr Konstantinov: five recorded sessions on human development, your Zone of Genius, conscious entrepreneurship and AI.",
     },
     {
         slug: "integral-mystery-school",
@@ -194,10 +249,9 @@ export const COURSE_SALES: CourseSalesData[] = [
             "Integral Mystery School by Aleksandr Konstantinov: five recorded sessions on first principles, inspirited leadership, the soul's compass and integral mastery.",
     },
     {
-        slug: ACTIVATION_OF_INNER_VISION.slug,
-        title: "Advanced micro-course: Activation of Inner Vision",
+        ...fromRegistry(ACTIVATION_OF_INNER_VISION.slug),
+        versioning: versioningOf(ACTIVATION_OF_INNER_VISION),
         eyebrow: "Advanced micro-course · after Integral Mystery School",
-        promise: "See any situation whole, from 27 positions, and let the seeing land as one act.",
         lead: `${aivVideos} short videos on the 27-perspective instrument: two axes, twelve dimensions, the Logos, the octave of seeing the seer, and the 27th, where seeing becomes an act.`,
         forWhom: [
             "You finished Integral Mystery School and want an instrument, not only a map.",
@@ -207,7 +261,6 @@ export const COURSE_SALES: CourseSalesData[] = [
         practice: [
             `Every episode ends in a practice on your own real situation, the same one carried through all ${aivVideos}.`,
         ],
-        price: "$27",
         format: `${aivVideos} short videos · built on the paper “27-Perspective Vision”`,
         order: "After Integral Mystery School",
         status: aivPublished === 0 ? "Videos in production" : undefined,
@@ -216,14 +269,10 @@ export const COURSE_SALES: CourseSalesData[] = [
             label: "Ask on Telegram",
             message: "Hi Aleksandr, I'd like to take the advanced micro-course Activation of Inner Vision ($27).",
         },
-        seoDescription:
-            "An advanced micro-course on 27-perspective seeing, by Aleksandr Konstantinov. After Integral Mystery School.",
     },
     {
-        slug: "live-group",
-        title: "Live group",
+        ...fromRegistry("live-group"),
         eyebrow: "Live · 1 month",
-        promise: "Founder Academy and Integral Mystery School, live, together.",
         lead: "The live version of both courses: you go through them with a group, with Aleksandr, over one month.",
         forWhom: [
             "You'd rather learn live, with people, than alone with recordings.",
@@ -235,16 +284,37 @@ export const COURSE_SALES: CourseSalesData[] = [
             { title: "Integral Mystery School", note: "First principles, inspirited leadership, soul's compass, integral mastery, activation." },
         ],
         practice: ["The practices of both courses, done live with the group."],
-        price: "$333",
         format: "Live group · 1 month",
         cta: {
             kind: "waitlist",
             label: "Join the waitlist",
             waitlistName: "Live group: Founder Academy + Integral Mystery School ($333)",
         },
-        seoDescription:
-            "A one-month live group with Aleksandr Konstantinov: the live version of Founder Academy and Integral Mystery School.",
     },
 ];
 
 export const getCourseSales = (slug: string | undefined) => COURSE_SALES.find((c) => c.slug === slug);
+
+/** The landing of a course, when it has one: the course page's «About this mini-training» link. */
+export const courseLandingPath = (slug: string): string | undefined =>
+    getCourseSales(slug) ? courseSalesPath(slug) : undefined;
+
+export interface RelatedCourse {
+    slug: string;
+    title: string;
+    promise: string;
+    to: string;
+}
+
+/**
+ * The «Related» row of a landing: every other course with a landing, in the order of COURSE_SALES
+ * (title and promise come from the module registry through fromRegistry). A new course appears
+ * here by being added to COURSE_SALES, nothing else.
+ */
+export const relatedCourses = (slug: string): RelatedCourse[] =>
+    COURSE_SALES.filter((c) => c.slug !== slug).map((c) => ({
+        slug: c.slug,
+        title: c.title,
+        promise: c.promise,
+        to: courseSalesPath(c.slug),
+    }));

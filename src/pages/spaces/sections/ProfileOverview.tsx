@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import GameShellV2 from "@/components/game/GameShellV2";
 import { PlaceState, PlaceStateTag } from "@/components/game/PlaceState";
+import SinceYouWereHere from "@/components/game/SinceYouWereHere";
+import ProfileClock from "@/components/game/ProfileClock";
 import SoulDodecahedron from "@/components/SoulDodecahedron";
 import ProfilePictureUpload from "@/components/profile/ProfilePictureUpload";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import { usePlayerMetricHistory } from "@/hooks/usePlayerMetricHistory";
 import MetricHistory from "@/components/game/MetricHistory";
 import { useModuleChoices } from "@/hooks/useModuleChoice";
+import { useSinceYouWereHere } from "@/hooks/useSinceYouWereHere";
 import { useSoulColors } from "@/hooks/useSoulColors";
 import { choiceDate } from "@/data/journeyChoices";
 import { useLocalizedDomains } from "@/modules/quality-of-life-map/qolConfig";
@@ -17,6 +20,7 @@ import {
     badgeResult,
     houseBadges,
     houseRooms,
+    lockedRoomFold,
     nextHouseRoom,
     type HouseRoom,
     type HouseRoomId,
@@ -27,6 +31,7 @@ import { useStreakActs } from "@/hooks/useStreakActs";
 import { getVillagePlace } from "@/data/villagePlaces";
 import { placeTagline, tr } from "@/lib/villageCopy";
 import { displayName } from "@/lib/displayName";
+import { Skeleton } from "@/components/ui/skeleton";
 import "./CharacterSheet.css";
 
 /**
@@ -86,8 +91,12 @@ const HouseSheet = ({ sheet }: { sheet: Sheet }) => {
         () => placeSaveFromSheet({ chain: sheet.chain, offerSaved: sheet.offerSaved }),
         [sheet.chain, sheet.offerSaved],
     );
-    const rooms = useMemo(() => houseRooms(save), [save]);
-    const badges = useMemo(() => houseBadges(save), [save]);
+    const rooms = useMemo(() => houseRooms(save, t), [save, t]);
+    // WP6 (#451): what opened since the last visit, and the glint it writes on the instrument.
+    const sinceChanges = useSinceYouWereHere(sheet.userId, save);
+    // #375: one locked block (the next one) and one quiet line for the rest.
+    const lockedFold = useMemo(() => lockedRoomFold(rooms), [rooms]);
+    const badges = useMemo(() => houseBadges(save, t), [save, t]);
 
     // The next room starts open, and the shelf: the two things a returning player looks for.
     const [open, setOpen] = useState<Set<HouseRoomId>>(() => {
@@ -115,6 +124,8 @@ const HouseSheet = ({ sheet }: { sheet: Sheet }) => {
                           : null,
                       resonance: statsData.resonance,
                       income: statsData.income,
+                      circlesCameToYours: statsData.circles.cameToYours,
+                      circlesYouCameTo: statsData.circles.youCameTo,
                   })
                 : [],
         [statsData, sheet.qol, levelSeries],
@@ -250,18 +261,30 @@ const HouseSheet = ({ sheet }: { sheet: Sheet }) => {
         const isOpen = open.has(room.id);
 
         if (closed) {
+            // Folded rooms are named in the one line after the shown locked block.
+            if (room !== lockedFold.shown) return null;
             return (
-                <PlaceState
-                    key={room.id}
-                    as="li"
-                    state="closed"
-                    className="cs-room"
-                    tag={false}
-                    scene={<p className="cs-mono cs-room__label">{label(room)}</p>}
-                >
-                    <p className="cs-room__line">{room.line}</p>
-                    <PlaceStateTag state="closed" />
-                </PlaceState>
+                <Fragment key={room.id}>
+                    <PlaceState
+                        as="li"
+                        state="closed"
+                        className="cs-room"
+                        tag={false}
+                        scene={<p className="cs-mono cs-room__label">{label(room)}</p>}
+                    >
+                        <p className="cs-room__line">{room.line}</p>
+                        <PlaceStateTag state="closed" />
+                    </PlaceState>
+                    {lockedFold.folded.length > 0 && (
+                        <li className="cs-room-fold">
+                            <p className="cs-mono">
+                                {t("characterSheet.lockedFold", {
+                                    rooms: lockedFold.folded.map(label).join(", "),
+                                })}
+                            </p>
+                        </li>
+                    )}
+                </Fragment>
             );
         }
 
@@ -386,7 +409,11 @@ const HouseSheet = ({ sheet }: { sheet: Sheet }) => {
                     </>
                 )}
                 <h1 className="cs-name">{name}</h1>
+                {/* A9 (#377): the player's own biological clock, compact, in the page header. */}
+                <ProfileClock className="cs-clock" />
             </header>
+
+            <SinceYouWereHere changes={sinceChanges} />
 
             {(stats.length > 0 || streak) && (
                 <section className="cs-stats" aria-label={t("characterSheet.stats.title")}>
@@ -460,8 +487,26 @@ const ProfileOverviewContent = () => {
             </div>
             <div className="cs-grain" aria-hidden="true" />
             {sheet.isLoading ? (
-                <div className="cs-inner">
-                    <p className="cs-mono" aria-live="polite">{t("profileOverview.loading")}</p>
+                // Issue #370: the shared Skeleton in the shape of the sheet (crystal, name, rooms),
+                // not a bare line. The text stays for screen readers.
+                // The label sits on the region, not in a visible or clipped text node: a page read as text
+                // (the roast, 2026-11-27) no longer finds a «Loading profile...» line while the skeleton shows.
+                <div className="cs-inner" role="status" aria-busy="true" aria-label={t("profileOverview.loading")} data-testid="overview-skeleton">
+                    <div className="flex flex-col items-center gap-4" aria-hidden="true">
+                        <Skeleton className="h-28 w-28 rounded-full bg-white/15" />
+                        <Skeleton className="h-6 w-48 bg-white/15" />
+                    </div>
+                    {/* A9: the clock does not wait for the save, so it is on the page from the start. */}
+                    <div className="cs-hero">
+                        <ProfileClock className="cs-clock" />
+                    </div>
+                    <ol className="cs-rooms" aria-hidden="true">
+                        {[0, 1, 2, 3].map((i) => (
+                            <li key={i} className="cs-room">
+                                <Skeleton className="h-5 w-2/3 bg-white/15" />
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             ) : sheet.loadFailed ? (
                 // A failed or timed-out read: say so, never an endless loading line (#263).
@@ -470,6 +515,9 @@ const ProfileOverviewContent = () => {
                     <button type="button" className="cs-mono" onClick={() => sheet.retry()}>
                         {t("profileOverview.retry")}
                     </button>
+                    <div className="cs-hero">
+                        <ProfileClock className="cs-clock" />
+                    </div>
                 </div>
             ) : (
                 // Mounted once the save has loaded, so the open rooms start from the real state.

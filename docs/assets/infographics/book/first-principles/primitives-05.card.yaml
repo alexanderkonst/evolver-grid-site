@@ -1,0 +1,24 @@
+id: primitives-05
+chapter: "3.1"
+number: 5
+of: 19
+title: "The myth calls people who are walking through a transition"
+caption: "Between A and B time stands still, and staying still costs them."
+skin: v4
+max_words: 51
+parity: {module: primitives_v4, fn: p05, index: 5}
+waive:   # legacy layout, ported pixel-for-pixel; fix by redesign, not by editing lint
+  margins: "engine layout: tribe rings reach the left edge"
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 63 words, over the 51 this card was drawn with."
+text:
+  eyebrow: "Tribe and transition · Business from first principles"
+  tribe: {title: Tribe, sub: people who polarize toward the myth}
+  a: A
+  b: B
+  transition: {title: Transition, sub: the passage they are in right now}
+  axis: time standing still
+  cost: {title: Cost of inaction, sub: what staying still costs them}
+  quote: No transition, no reason to move.
+sources:
+  - docs/assets/infographics/engine-v4/primitives_v4.py (p05)
+  - docs/assets/infographics/BOOK.md (Business from first principles, card 05)

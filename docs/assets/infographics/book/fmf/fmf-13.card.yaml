@@ -1,0 +1,22 @@
+id: fmf-13
+chapter: '3.4'
+number: 13
+of: 19
+title: "The rest trickles down from these understandings"
+caption: "Uniqueness, shadow, myth, faculty, change."
+skin: v4
+max_words: 28
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 33 words, over the 28 this card was drawn with."
+text:
+  eyebrow: "The waterfall · Founder-market fit"
+  steps:
+  - Uniqueness
+  - Shadow
+  - Myth
+  - Faculty
+  - Change
+  note: 'Your talent has a shadow; talent and shadow reveal your myth: the faculty you bring to Earth.'
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p18)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'

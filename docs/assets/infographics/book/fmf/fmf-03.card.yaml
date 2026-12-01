@@ -1,0 +1,23 @@
+id: fmf-03
+chapter: '3.4'
+number: 3
+of: 19
+title: "Each trap has its exit"
+caption: "Build around your genius, with one essence and one focus per cycle."
+skin: v4
+max_words: 45
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 58 words, over the 45 this card was drawn with."
+text:
+  eyebrow: "Six traps (1/2) · Founder-market fit"
+  rows:
+  - trap: Blurry self-presentation
+    exit: One precise phrase about your uniqueness and who it creates value for
+  - trap: Someone else's role
+    sub: a CEO must…
+    exit: Build around your genius, hand other roles to people and agents
+  - trap: Multitalent, scattered
+    exit: One essence that links the talents, one focus per cycle
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p5)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'

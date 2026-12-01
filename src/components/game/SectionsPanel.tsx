@@ -16,6 +16,8 @@ import { FOUNDER_TOOL_OPENS_WHEN } from "@/data/founderTools";
 import { resolveFounderTools } from "@/lib/founderTools";
 import { COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
 import { CMS_COURSE_PATH } from "@/data/courses/consciousnessMeetsScience";
+import { NATURE_COURSE_PATH } from "@/data/courses/nature";
+import { COURSE_SALES, courseSalesPath } from "@/data/courseSales";
 import { useDeeperAccess } from "@/hooks/useDeeperAccess";
 import { useEntitlement } from "@/hooks/useEntitlement";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
@@ -23,6 +25,9 @@ import { useJourneyProgress, type JourneyProgress } from "@/hooks/useJourneyProg
 import { useLinkedQuizResult, type LinkedQuizResult } from "@/hooks/useLinkedQuizResult";
 import { useEntryPath } from "@/contexts/EntryPathContext";
 import { useSkin } from "@/contexts/SkinContext";
+import QuarterSign from "@/components/game/QuarterSign";
+import type { ElementKey } from "@/data/villagePlaces";
+import { useUnreadMessages } from "@/hooks/useUnreadMessages";
 import {
     TooltipProvider,
 } from "@/components/ui/tooltip";
@@ -131,7 +136,7 @@ const SPACE_SECTIONS: SpaceSections = {
     // (Benchmark) from the upgrade path (Pricing). The Suites parent
     // mirrors the ME `top-talent` parent-with-children pattern.
     "ai-os": {
-        title: "Your AI",
+        title: "My AI",
         sections: [
             {
                 id: "ai-os-install",
@@ -185,6 +190,10 @@ const SPACE_SECTIONS: SpaceSections = {
             // profile (identity, talents, mission, assets, QoL, collab
             // requests, history, LinkedIn, PDF export) as the first ME item.
             // Spec: docs/specs/profile-space/sow_and_dods.md.
+            // Sasha 2026-11-21 (step 2, front 4, option A): Home is the
+            // player's cabinet; it grows on /game/me/overview. The pane header
+            // already reads "Home" (the village place), and the village door
+            // opens that page, so no second "Home" row here (playtest 2026-11-22, #391).
             {
                 id: "me-profile",
                 label: "Character",
@@ -311,8 +320,11 @@ const SPACE_SECTIONS: SpaceSections = {
                 id: "people",
                 label: "People Directory",
                 path: "/game/collaborate/people",
-                locked: true,
-                lockedHint: "Coming soon. Directory needs profile permissions before it ships.",
+            },
+            {
+                id: "messages",
+                label: "Messages",
+                path: "/game/collaborate/messages",
             },
             {
                 id: "mission",
@@ -335,7 +347,7 @@ const SPACE_SECTIONS: SpaceSections = {
     // Which rows a player sees is decided by their journey stage, not here:
     // src/data/founderTools.ts (issue #250). No more branching on location.pathname.
     build: {
-        title: "THE FORGE",
+        title: "THE COLLECTIVE",
         sections: [
             { id: "build-header-founder-tools", label: "Founder Tools", path: "", isHeader: true },
             { id: "equilibrium-v2", label: "Equilibrium", path: "/build/equilibrium" },
@@ -350,7 +362,7 @@ const SPACE_SECTIONS: SpaceSections = {
             },
             { id: "founder-cockpit", label: "Founder Cockpit", path: "/build/cockpit" },
             { id: "founder-cockpit-dashboard", label: "Enter the Cockpit", path: "/build/cockpit/dashboard" },
-            { id: "founder-mastermind", label: "Founder Mastermind", path: "/build/mastermind" },
+            { id: "founder-mastermind", label: "FMF", path: "/build/fmf" },
             { id: "build-header-incubation", label: "Unique Startup Incubation", path: "", isHeader: true },
             { id: "build-playbook",   label: "Playbook",                                path: "/playbook" },
             { id: "build-path",       label: "Roadmap",                                 path: "/path" },
@@ -403,6 +415,7 @@ export const STATIC_LABEL_KEYS: Record<string, { label: string; lockedHint?: str
     "ai-os-benchmark": { label: "rail.aiOs.benchmark.label" },
     "ai-os-pricing": { label: "rail.aiOs.pricing.label" },
     // ME space
+    "public-profile": { label: "rail.publicProfile.label" },
     "me-profile": { label: "rail.me.profile.label" },
     "top-talent": { label: "rail.me.topTalent.label" },
     "tt-start-here": { label: "rail.me.ttStartHere.label" },
@@ -437,10 +450,8 @@ export const STATIC_LABEL_KEYS: Record<string, { label: string; lockedHint?: str
         label: "rail.collaborate.connections.label",
         lockedHint: "rail.collaborate.connections.lockedHint",
     },
-    people: {
-        label: "rail.collaborate.people.label",
-        lockedHint: "rail.collaborate.people.lockedHint",
-    },
+    people: { label: "rail.collaborate.people.label" },
+    messages: { label: "rail.collaborate.messages.label" },
     mission: {
         label: "rail.collaborate.missionGroups.label",
         lockedHint: "rail.collaborate.missionGroups.lockedHint",
@@ -502,10 +513,21 @@ interface SectionsPanelProps {
     activeSpaceId: string;
     /** Name of the village place the player stands in; the pane header (WP-4). */
     placeName?: string;
+    /** The place's quarter (§25.14); its sign sits beside the name. Absent = no sign. */
+    placeElement?: ElementKey;
+    /** The quarter's solid is lit: its first place is open. */
+    placeQuarterLit?: boolean;
     /** That place's one line from the village map; the pane subtitle. */
     placeLine?: string;
     onSectionSelect?: (path: string) => void;
     onClose?: () => void;
+    /**
+     * Issue #443 wave 3 (item 6): told whether this pane has any rows for the player. A place
+     * with none (a guest in the Workshop or the Fire Circle) leaves the pane to start closed
+     * instead of an open column holding only its header. Not called as "empty" while the save
+     * that stages the rows is still loading.
+     */
+    onEmptyChange?: (empty: boolean) => void;
     className?: string;
     /**
      * When the parent page renders its own full-screen background (e.g.
@@ -580,11 +602,11 @@ interface SectionsPanelProps {
  * "Coming soon," which read as broken rather than aspirational. Re-add
  * once any path actually has content.
  */
-const buildLearnSections = (): Section[] => {
+const buildLearnSections = (t: TFunction): Section[] => {
     // Free entry course (public). Same path in both scopes: the page is not auth-gated.
     const dormantPotentialRow: Section = {
         id: "activate-your-dormant-potential",
-        label: "Activate Your Dormant Potential",
+        label: "Your Unfolding Potential",
         path: COURSE_PATH,
     };
 
@@ -595,14 +617,33 @@ const buildLearnSections = (): Section[] => {
         path: CMS_COURSE_PATH,
     };
 
+    // Third free mini-training (public), same player: Nature (issue #551), listed after Consciousness Meets Science.
+    const natureRow: Section = {
+        id: "nature",
+        label: "Nature",
+        path: NATURE_COURSE_PATH,
+    };
+
     // Sasha, 2026-10-30: the Academy lists only the two courses we have, as one path
     // (Activate Your Dormant Potential, then Consciousness Meets Science, order swapped by
     // Sasha 2026-11-02; start with either).
     // The overview and the six Library rooms stay built and routed, just not listed here.
     return [
-        { id: "academy", label: "Academy", path: "/game/learn" },
+        { id: "academy", label: t("course.academy", "Academy"), path: "/game/learn" },
+        // Issue #524: every course, listed here; panel 3 (/game/learn/courses) shows them as the store.
+        {
+            id: "courses",
+            label: t("course.courses", "Courses"),
+            path: "/game/learn/courses",
+            // A row with sub-rows only expands on click, so the store (panel 3) is its first sub-row.
+            subSections: [
+                { id: "courses-store", label: t("course.allCourses", "All courses"), path: "/game/learn/courses" },
+                ...COURSE_SALES.map((c) => ({ id: `course-${c.slug}`, label: c.title, path: courseSalesPath(c.slug) })),
+            ],
+        },
         dormantPotentialRow,
         consciousnessMeetsScienceRow,
+        natureRow,
     ];
 };
 
@@ -704,7 +745,7 @@ const buildJourneySections = (
     // + chapter name once the user has a linked result.
     linkedQuizResult: LinkedQuizResult | null = null,
     onRetakeQuiz: () => void = () => {},
-    // W1 (cult spec §5 #1): a guest sees no price on the rail. The $37 power-up row
+    // W1 (iconic spec §5 #1): a guest sees no price on the rail. The $37 power-up row
     // waits for a signed-in player. The route `/activate-top-talent` stays reachable.
     signedIn: boolean = false,
 ): Section[] => {
@@ -804,9 +845,12 @@ const buildJourneySections = (
 const SectionsPanel = ({
     activeSpaceId,
     placeName,
+    placeElement,
+    placeQuarterLit = false,
     placeLine,
     onSectionSelect,
     onClose,
+    onEmptyChange,
     className,
     pageOwnsBackground = false,
     publicProfilePath = "/game/me/profile",
@@ -818,6 +862,8 @@ const SectionsPanel = ({
         skin !== "planetir" &&
         skin !== "techstars";
     const { t } = useTranslation();
+    // Spec A6: unread player messages show as the badge on the Collaborate "Messages" row.
+    const unreadMessages = useUnreadMessages();
     const location = useLocation();
     const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
     const [userEmail, setUserEmail] = useState<string | null>(null);
@@ -1007,7 +1053,7 @@ const SectionsPanel = ({
         if (activeSpaceId === "learn") {
             return {
                 title: "GROW",
-                sections: buildLearnSections(),
+                sections: buildLearnSections(t),
             };
         }
 
@@ -1079,7 +1125,14 @@ const SectionsPanel = ({
     // untouched (no-op map).
     const rawSpaceData = getSections();
     const spaceData = rawSpaceData
-        ? { ...rawSpaceData, sections: localizeSections(t, rawSpaceData.sections) }
+        ? {
+              ...rawSpaceData,
+              sections: localizeSections(t, rawSpaceData.sections).map((section) =>
+                  section.id === "messages" && unreadMessages > 0
+                      ? { ...section, badge: unreadMessages > 99 ? "99+" : String(unreadMessages) }
+                      : section,
+              ),
+          }
         : rawSpaceData;
 
     const toggleExpand = (sectionId: string) => {
@@ -1115,6 +1168,16 @@ const SectionsPanel = ({
             setExpandedSections((prev) => ({ ...prev, ...nextExpanded }));
         }
     }, [location.pathname]);
+
+    // Issue #443 wave 3 (item 6): report whether the pane has rows. The Workshop's rows are staged
+    // by the save, so while it loads the pane is not "empty", only unknown.
+    const paneEmpty =
+        !!spaceData &&
+        spaceData.sections.length === 0 &&
+        !(activeSpaceId === "build" && sheet.isLoading);
+    useEffect(() => {
+        onEmptyChange?.(paneEmpty);
+    }, [paneEmpty, activeSpaceId, onEmptyChange]);
 
     // Early return AFTER all hooks (Rules of Hooks compliance)
     if (!spaceData) return null;
@@ -1259,6 +1322,9 @@ const SectionsPanel = ({
                         }}
                     >
                         {placeName ?? spaceData.title}
+                        {placeElement && (
+                            <QuarterSign element={placeElement} lit={placeQuarterLit} size={16} className="ml-2 align-[-3px]" />
+                        )}
                     </div>
                     {/* The place's one line from the village map, under its name. A real block
                         (issue #354), so name and line never read as one run-together string. */}
@@ -1280,12 +1346,15 @@ const SectionsPanel = ({
                 )}
             </div>
 
+            {/* Issue #443 A3: a pane with no rows (a guest or a new player in the Workshop, where
+                nothing is staged yet) shows its header only, not an empty «THE FORGE path» box. */}
+            {spaceData.sections.length > 0 && (
             <ScrollArea className="flex-1">
             {/* Day 50 (Sasha): TooltipProvider wraps the pane so locked
                 section rows can render the same dark-glass + gold-hairline
                 tooltip as the locked space chips on pane 1. */}
             <TooltipProvider delayDuration={150} skipDelayDuration={0}>
-            <nav className="py-2 pt-1" aria-label={`${spaceData.title} path`}>
+            <nav className="py-2 pt-1" aria-label={t("rail.pathAria", { title: placeName ?? spaceData.title, defaultValue: "{{title}} path" })}>
                 {/* Day 52 (Sasha 2026-04-26): Fog-of-war effect.
                     Locked items in pane 2 are dimmed progressively: the
                     first locked item is clearly readable (still soft), and
@@ -1349,7 +1418,9 @@ const SectionsPanel = ({
                     const defaultExpanded =
                         section.id === "top-talent" || activeSpaceId === "build"
                             ? false
-                            : hasActiveChild;
+                            : section.id === "courses"
+                                ? true // #524: the course list is the point of this row
+                                : hasActiveChild;
                     const isExpanded = expandedSections[section.id] ?? defaultExpanded;
                     // Day 52 (Sasha 2026-04-26): when sibling sections share a
                     // common path prefix (e.g. UBB pane 2: /ubb, /ubb/session,
@@ -1751,10 +1822,10 @@ const SectionsPanel = ({
                                 }}
                             >
                                 {sectionText}
-                                {/* Issue #250: a Founder Tool one stage ahead says in plain words
-                                    what opens it, like the «Done when» lines (no hover needed on
-                                    a phone). */}
-                                {isLocked && activeSpaceId === "build" && section.lockedHint && (
+                                {/* Issue #250, GoBY §25.5: a closed row says in plain words what opens it,
+                                    like the «Done when» lines: always in the row (no hover needed on a
+                                    phone, and a screen reader reads it with the row's name), in every space. */}
+                                {isLocked && section.lockedHint && (
                                     <span
                                         className="block mt-0.5 text-[13px] italic font-normal leading-snug text-white/75"
                                         style={{ fontFamily: "'Inter', sans-serif", letterSpacing: 0 }}
@@ -2056,14 +2127,25 @@ const SectionsPanel = ({
             </nav>
             </TooltipProvider>
             </ScrollArea>
+            )}
         </div>
     );
 };
 
 const areEqual = (prev: SectionsPanelProps, next: SectionsPanelProps) => (
     prev.activeSpaceId === next.activeSpaceId &&
+    // Issue #443 A3: the header names the place, and two places can share one pane
+    // (Workshop and Mastermind, Home and the Cockpit's neighbours). A memo that ignored these
+    // kept the first place's name on screen after the player walked to the second.
+    prev.placeName === next.placeName &&
+    prev.placeElement === next.placeElement &&
+    prev.placeQuarterLit === next.placeQuarterLit &&
+    prev.placeLine === next.placeLine &&
+    prev.pageOwnsBackground === next.pageOwnsBackground &&
+    prev.publicProfilePath === next.publicProfilePath &&
     prev.onSectionSelect === next.onSectionSelect &&
     prev.onClose === next.onClose &&
+    prev.onEmptyChange === next.onEmptyChange &&
     prev.className === next.className
 );
 

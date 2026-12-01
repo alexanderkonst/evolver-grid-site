@@ -285,6 +285,156 @@ export type Database = {
           },
         ]
       }
+      circle_handoffs: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          event_id: string | null
+          from_user: string
+          id: string
+          series_id: string | null
+          to_user: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          event_id?: string | null
+          from_user: string
+          id?: string
+          series_id?: string | null
+          to_user: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          event_id?: string | null
+          from_user?: string
+          id?: string
+          series_id?: string | null
+          to_user?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_handoffs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circle_lines: {
+        Row: {
+          body: string
+          created_at: string
+          event_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          event_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          event_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_lines_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circle_notices: {
+        Row: {
+          audience: string
+          event_id: string | null
+          id: string
+          kind: string
+          sent_at: string
+          series_id: string | null
+          week_of: string | null
+        }
+        Insert: {
+          audience?: string
+          event_id?: string | null
+          id?: string
+          kind: string
+          sent_at?: string
+          series_id?: string | null
+          week_of?: string | null
+        }
+        Update: {
+          audience?: string
+          event_id?: string | null
+          id?: string
+          kind?: string
+          sent_at?: string
+          series_id?: string | null
+          week_of?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_notices_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circle_steps: {
+        Row: {
+          claimed_done_at: string | null
+          confirmed_at: string | null
+          created_at: string
+          done_when: string
+          id: string
+          series_id: string
+          step: string
+          user_id: string
+          week_of: string
+          witness_id: string | null
+          witness_note: string | null
+        }
+        Insert: {
+          claimed_done_at?: string | null
+          confirmed_at?: string | null
+          created_at?: string
+          done_when: string
+          id?: string
+          series_id: string
+          step: string
+          user_id: string
+          week_of: string
+          witness_id?: string | null
+          witness_note?: string | null
+        }
+        Update: {
+          claimed_done_at?: string | null
+          confirmed_at?: string | null
+          created_at?: string
+          done_when?: string
+          id?: string
+          series_id?: string
+          step?: string
+          user_id?: string
+          week_of?: string
+          witness_id?: string | null
+          witness_note?: string | null
+        }
+        Relationships: []
+      }
       commercial_outbound_actions: {
         Row: {
           action_type: string
@@ -364,6 +514,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      deed_seen: {
+        Row: {
+          created_at: string
+          doer_id: string
+          event_key: string
+          id: string
+          line: string | null
+          seer_id: string
+          seer_name: string | null
+        }
+        Insert: {
+          created_at?: string
+          doer_id: string
+          event_key: string
+          id?: string
+          line?: string | null
+          seer_id?: string
+          seer_name?: string | null
+        }
+        Update: {
+          created_at?: string
+          doer_id?: string
+          event_key?: string
+          id?: string
+          line?: string | null
+          seer_id?: string
+          seer_name?: string | null
+        }
+        Relationships: []
       }
       email_send_log: {
         Row: {
@@ -912,28 +1092,37 @@ export type Database = {
       }
       event_rsvps: {
         Row: {
+          came: boolean
+          came_marked_at: string | null
           created_at: string | null
           email: string | null
           event_id: string | null
           id: string
+          note: string | null
           status: string | null
           user_id: string | null
           wants_reminder: boolean | null
         }
         Insert: {
+          came?: boolean
+          came_marked_at?: string | null
           created_at?: string | null
           email?: string | null
           event_id?: string | null
           id?: string
+          note?: string | null
           status?: string | null
           user_id?: string | null
           wants_reminder?: boolean | null
         }
         Update: {
+          came?: boolean
+          came_marked_at?: string | null
           created_at?: string | null
           email?: string | null
           event_id?: string | null
           id?: string
+          note?: string | null
           status?: string | null
           user_id?: string | null
           wants_reminder?: boolean | null
@@ -950,43 +1139,76 @@ export type Database = {
       }
       events: {
         Row: {
+          after_photo_url: string | null
+          cancelled_at: string | null
+          capacity: number | null
+          cohost_id: string | null
           community_id: string | null
           created_at: string | null
           created_by: string | null
           description: string | null
+          end_time: string | null
           event_date: string
           event_time: string
+          host_id: string | null
           id: string
+          kind: string
           location: string | null
+          online_url: string | null
           photo_url: string | null
+          repeat_rule: string
+          requires_approval: boolean
+          series_id: string | null
           timezone: string | null
           title: string
           visibility: string | null
         }
         Insert: {
+          after_photo_url?: string | null
+          cancelled_at?: string | null
+          capacity?: number | null
+          cohost_id?: string | null
           community_id?: string | null
           created_at?: string | null
           created_by?: string | null
           description?: string | null
+          end_time?: string | null
           event_date: string
           event_time: string
+          host_id?: string | null
           id?: string
+          kind?: string
           location?: string | null
+          online_url?: string | null
           photo_url?: string | null
+          repeat_rule?: string
+          requires_approval?: boolean
+          series_id?: string | null
           timezone?: string | null
           title: string
           visibility?: string | null
         }
         Update: {
+          after_photo_url?: string | null
+          cancelled_at?: string | null
+          capacity?: number | null
+          cohost_id?: string | null
           community_id?: string | null
           created_at?: string | null
           created_by?: string | null
           description?: string | null
+          end_time?: string | null
           event_date?: string
           event_time?: string
+          host_id?: string | null
           id?: string
+          kind?: string
           location?: string | null
+          online_url?: string | null
           photo_url?: string | null
+          repeat_rule?: string
+          requires_approval?: boolean
+          series_id?: string | null
           timezone?: string | null
           title?: string
           visibility?: string | null
@@ -2283,6 +2505,42 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_submissions: {
+        Row: {
+          accepted_social_contract: boolean
+          created_at: string
+          email: string
+          id: string
+          modules: Json
+          name: string
+          project_name: string
+          project_url: string
+          status: string
+        }
+        Insert: {
+          accepted_social_contract: boolean
+          created_at?: string
+          email: string
+          id?: string
+          modules: Json
+          name: string
+          project_name: string
+          project_url: string
+          status?: string
+        }
+        Update: {
+          accepted_social_contract?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          modules?: Json
+          name?: string
+          project_name?: string
+          project_url?: string
+          status?: string
+        }
+        Relationships: []
+      }
       player_cards: {
         Row: {
           card: Json
@@ -2307,6 +2565,33 @@ export type Database = {
           created_at?: string
           id?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      player_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          read_at: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          recipient_id?: string
+          sender_id?: string
         }
         Relationships: []
       }
@@ -3459,6 +3744,10 @@ export type Database = {
       }
     }
     Functions: {
+      accept_circle_handoff: {
+        Args: { p_handoff_id: string }
+        Returns: undefined
+      }
       admin_founder_states: { Args: never; Returns: Json }
       admin_lookup_entitlement: {
         Args: { p_email: string }
@@ -3492,6 +3781,57 @@ export type Database = {
           previous_tier: Database["public"]["Enums"]["entitlement_tier"]
         }[]
       }
+      can_message_player: { Args: { p_recipient: string }; Returns: boolean }
+      can_see_player_deeds: { Args: { p_target: string }; Returns: boolean }
+      circle_face_visible: { Args: { p_user: string }; Returns: boolean }
+      circle_going_faces: {
+        Args: { p_event_ids: string[] }
+        Returns: {
+          avatar_url: string
+          event_id: string
+          first_name: string
+          going_count: number
+          user_id: string
+        }[]
+      }
+      circle_notify: {
+        Args: {
+          p_audience?: string
+          p_body: string
+          p_event_id: string
+          p_kind?: string
+          p_recipients: string[]
+        }
+        Returns: number
+      }
+      circle_people: {
+        Args: { p_event_id: string }
+        Returns: {
+          avatar_url: string
+          came: boolean
+          face_visible: boolean
+          first_name: string
+          last_name: string
+          role: string
+          status: string
+          user_id: string
+          username: string
+        }[]
+      }
+      circle_search_villagers: {
+        Args: { p_query: string }
+        Returns: {
+          avatar_url: string
+          first_name: string
+          last_name: string
+          user_id: string
+        }[]
+      }
+      circle_send_notices: { Args: never; Returns: number }
+      circle_step_notify: {
+        Args: { p_body: string; p_step_id: string; p_to_witness: boolean }
+        Returns: undefined
+      }
       claim_window: {
         Args: { p_token: string }
         Returns: {
@@ -3501,6 +3841,7 @@ export type Database = {
           token: string
         }[]
       }
+      deed_first_name: { Args: { p_name: string }; Returns: string }
       eq_complete_task: { Args: { p_task_id: string }; Returns: undefined }
       eq_promote_do_now: {
         Args: { p_item_id: string; p_item_type: string; p_owner: string }
@@ -3513,6 +3854,16 @@ export type Database = {
           p_profile_id?: string
         }
         Returns: string
+      }
+      get_message_partners: {
+        Args: { p_user_ids: string[] }
+        Returns: {
+          avatar_url: string
+          first_name: string
+          last_name: string
+          user_id: string
+          username: string
+        }[]
       }
       get_public_profile_by_username: {
         Args: { p_username: string }
@@ -3544,11 +3895,27 @@ export type Database = {
           share_slug: string
         }[]
       }
+      get_village_feed: {
+        Args: { p_limit?: number }
+        Returns: {
+          detail: string
+          doer_id: string
+          doer_name: string
+          event_key: string
+          is_own: boolean
+          kind: string
+          occurred_at: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_circle_member: {
+        Args: { p_series: string; p_user: string }
         Returns: boolean
       }
       knowledge_retrieve: {
@@ -3578,6 +3945,24 @@ export type Database = {
           moon_phase: string
           n: number
           token: string
+        }[]
+      }
+      list_directory_players: {
+        Args: { p_limit?: number }
+        Returns: {
+          archetype: string
+          avatar_url: string
+          can_write: boolean
+          first_name: string
+          last_name: string
+          location: string
+          show_location: boolean
+          show_mission: boolean
+          tagline: string
+          top_talent: string
+          user_id: string
+          username: string
+          visibility: string
         }[]
       }
       lit_windows_count: { Args: never; Returns: number }

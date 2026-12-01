@@ -17,13 +17,13 @@ const titleRules: TitleRule[] = [
   // Journey space — section-specific so each tab is self-identifying.
   { match: (path) => path === "/playbook" || path.startsWith("/playbook/"), title: "Playbook" },
   { match: (path) => path === "/path" || path.startsWith("/path/"), title: "Path" },
-  { match: (path) => path === "/ai-os" || path.startsWith("/ai-os/"), title: "Your AI" },
+  { match: (path) => path === "/ai-os" || path.startsWith("/ai-os/"), title: "My AI" },
   { match: (path) => path === "/dashboard", title: "Dashboard" },
   { match: (path) => path === "/build/cockpit/dashboard", title: "Founder Cockpit" },
   { match: (path) => path === "/build/cockpit/offers", title: "Offers Board" },
   { match: (path) => path === "/build/cockpit", title: "Founder Cockpit" },
-  { match: (path) => path === "/ubb" || path.startsWith("/ubb/"), title: "Workshop" },
-  { match: (path) => path === "/game/build" || path.startsWith("/game/build/"), title: "Workshop" },
+  { match: (path) => path === "/ubb" || path.startsWith("/ubb/"), title: "Collective" },
+  { match: (path) => path === "/game/build" || path.startsWith("/game/build/"), title: "Collective" },
   // Game vocabulary (Sasha 2026-10-26, issue #129): labels only. Specific
   // /game/learn/* pages come before the generic Training rule.
   { match: (path) => path === "/game/journey" || path.startsWith("/game/journey/"), title: "Quest Board" },
@@ -45,8 +45,9 @@ const titleRules: TitleRule[] = [
 
   // Other surfaces.
   { match: (path) => path === "/library" || path.startsWith("/library/"), title: "Library" },
-  { match: (path) => path === "/grow/activate-your-dormant-potential", title: "Activate Your Dormant Potential" },
+  { match: (path) => path === "/grow/activate-your-dormant-potential", title: "Your Unfolding Potential" },
   { match: (path) => path === "/grow/consciousness-meets-science", title: "Consciousness Meets Science" },
+  { match: (path) => path === "/grow/nature", title: "Nature" },
   { match: (path) => path === "/contact", title: "Contact" },
   { match: (path) => path === "/start", title: "Onboarding" },
   { match: (path) => path.startsWith("/quality-of-life-map"), title: "Quality of Life" },
@@ -58,8 +59,10 @@ const titleRules: TitleRule[] = [
   { match: (path) => path.startsWith("/game/events"), title: "Gatherings" },
   { match: (path) => path.startsWith("/game/meet"), title: "Café" },
   { match: (path) => path.startsWith("/game/coop"), title: "Town Hall" },
-  // WP-15: the Your AI place (FamiliarPage), named as the village names it.
-  { match: (path) => path === "/game/your-ai" || path.startsWith("/game/your-ai/"), title: "Your AI" },
+  // The direct link to the Your AI instrument.
+  { match: (path) => path === "/game/your-ai" || path.startsWith("/game/your-ai/"), title: "My AI" },
+  { match: (path) => path.startsWith("/mini-trainings/ai-as-a-mirror"), title: "Mini-training · AI as a Mirror" },
+  { match: (path) => path.startsWith("/mini-trainings/ai-that-knows-you"), title: "Mini-training · AI That Knows You" },
   { match: (path) => path.startsWith("/game/next-move"), title: "Next Move" },
   { match: (path) => path === "/game", title: "Game" },
   { match: (path) => path.startsWith("/resources/personality-tests"), title: "Personality Tests" },
@@ -70,8 +73,8 @@ const titleRules: TitleRule[] = [
   { match: (path) => path === "/holomap", title: "Morphogenetic Holo Map" },
   { match: (path) => path === "/founders", title: "The Originals — Founders" },
   { match: (path) => path === "/ignite", title: "Private Founder-Market Fit Session" },
-  // WP-15: the tab reads the place name, as the village labels it (Mastermind, §14.13).
-  { match: (path) => path === "/build/mastermind", title: "Mastermind" },
+  // WP-15: the tab reads the place name, as the village labels it (FMF, formerly Mastermind, §14.13).
+  { match: (path) => path === "/build/fmf", title: "FMF" },
   { match: (path) => path === "/quiz", title: "Where Are You" },
   { match: (path) => path === "/quiz2", title: "Top Talent Diagnostic" },
 ];

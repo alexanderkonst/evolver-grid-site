@@ -18,6 +18,7 @@
  */
 
 import { Play, Pause, SkipForward } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useSoundCloudPlayer } from "@/components/audio/SoundCloudPlayerProvider";
 import { cn } from "@/lib/utils";
 
@@ -61,6 +62,7 @@ interface SoundCloudMinimalPlayerProps {
 }
 
 const SoundCloudMinimalPlayer = ({ compact = false }: SoundCloudMinimalPlayerProps) => {
+    const { t } = useTranslation();
     const player = useSoundCloudPlayer();
 
     // Provider not mounted — render nothing. Defensive: prevents the
@@ -130,8 +132,8 @@ const SoundCloudMinimalPlayer = ({ compact = false }: SoundCloudMinimalPlayerPro
                 type="button"
                 onClick={toggle}
                 disabled={!ready}
-                aria-label={playing ? "Pause playlist" : "Play playlist"}
-                title={playing ? "Pause" : "Play"}
+                aria-label={playing ? t("musicPlayer.pauseAria", { defaultValue: "Pause playlist" }) : t("musicPlayer.playAria", { defaultValue: "Play playlist" })}
+                title={playing ? t("musicPlayer.pause", { defaultValue: "Pause" }) : t("musicPlayer.play", { defaultValue: "Play" })}
                 className="flex-shrink-0 inline-flex items-center justify-center rounded-full transition-all duration-200 hover:scale-[1.06] active:scale-[0.94] disabled:opacity-50 disabled:cursor-wait"
                 style={{
                     // V4 (Sasha 2026-05-19): play button shrunk from 28→22
@@ -188,8 +190,8 @@ const SoundCloudMinimalPlayer = ({ compact = false }: SoundCloudMinimalPlayerPro
                 type="button"
                 onClick={next}
                 disabled={!ready}
-                aria-label="Next track"
-                title="Next"
+                aria-label={t("musicPlayer.nextAria", { defaultValue: "Next track" })}
+                title={t("musicPlayer.next", { defaultValue: "Next" })}
                 className="flex-shrink-0 hidden lg:inline-flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200 hover:scale-[1.10] active:scale-[0.94] disabled:opacity-30 disabled:cursor-not-allowed"
                 style={{
                     color: "var(--skin-music-meta, rgba(255, 255, 255, 0.45))",
@@ -211,8 +213,8 @@ const SoundCloudMinimalPlayer = ({ compact = false }: SoundCloudMinimalPlayerPro
                 href={playlistUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Listen on SoundCloud"
-                title="Listen on SoundCloud"
+                aria-label={t("musicPlayer.listen", { defaultValue: "Listen on SoundCloud" })}
+                title={t("musicPlayer.listen", { defaultValue: "Listen on SoundCloud" })}
                 className="flex-shrink-0 hidden lg:inline-flex items-center justify-center transition-opacity duration-200 hover:opacity-100"
                 style={{
                     color: "var(--skin-music-meta, rgba(255, 255, 255, 0.45))",

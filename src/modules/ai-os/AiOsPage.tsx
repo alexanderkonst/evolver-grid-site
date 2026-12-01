@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { ITERATE_STRATEGY_CRUCIBLE_V2_PROMPT } from "@/prompts";
+import { ANOTHER_ROUND_PROMPT, ROAST_THE_RESULT_PROMPT } from "@/prompts/user/roastPrompts";
 import { AI_OS_PROMPT } from "@/modules/familiar/aiOsSource";
 import { tr } from "@/lib/villageCopy";
 // Day 120 (Sasha 2026-07-10): YOU · be original — holographic variant.
@@ -1776,61 +1777,14 @@ Format the 27th as:
     label: "ROAST THE RESULT",
     description: "27-perspective critique that sees your output from every angle at every depth — then tells you exactly what's weak and how to fix it. Brutal honesty, zero ego.",
     category: "iteration",
-    content: `Please divine-roast the result, no mercy. No fixing yet, just the roast. Do a truly deep dive into this.
-
-HOLONIC ROAST PROCEDURE:
-
-Before writing your critique, evaluate the artifact from each of these 12 perspectives. You don't need to write out all 12 separately — but each one informs the roast; skipping any creates a partial seeing.
-
-For each perspective, ask the specific question:
-
-ESSENCE ❤️ (Heart / Middle Dantian — What IS this? Being before interpretation):
-1. UL-Essence (I/❤️): Does this feel TRUE from the inside? Would the creator recognize themselves in this?
-2. UR-Essence (It/❤️): Does this WORK mechanically? Is the structure sound, the logic tight, the output measurable?
-3. LL-Essence (We/❤️): Does this create SHARED MEANING? Would the tribe feel "this is us" when reading it?
-4. LR-Essence (Its/❤️): Does this fit the SYSTEM? Is it architecturally sound at scale?
-
-SIGNIFICANCE 🧠 (Mind / Upper Dantian — Why does this MATTER? What understanding does it yield):
-5. UL-Significance (I/🧠): Does this matter to the individual soul? Does it liberate or constrain?
-6. UR-Significance (It/🧠): Do the metrics/data support the claims? Is the evidence real?
-7. LL-Significance (We/🧠): Is a cultural shift happening here? Does this move the collective?
-8. LR-Significance (Its/🧠): Does this advance the system architecture? Does it serve the larger mission?
-
-CONSEQUENCES 🔥 (Gut / Hara / Lower Dantian — What does this inevitably RESULT IN? What ripples and manifests):
-9. UL-Consequences (I/🔥): What must be done INTERNALLY next? What inner move is required?
-10. UR-Consequences (It/🔥): What must be BUILT or CHANGED concretely? Specific next actions?
-11. LL-Consequences (We/🔥): What must the TRIBE do together? How does this affect the collective?
-12. LR-Consequences (Its/🔥): What does this mean at SYSTEM scale? What infrastructure changes?
-
-13TH PERSPECTIVE — THE SUN LOGOS:
-13. Hold all 12 simultaneously. Not a summary — an emergence: the awareness that IS the holding-of-all-12. The 7th-person perspective. What does the WHOLE see that no single perspective caught?
-
-After completing this analysis internally, write your roast. It should be informed by ALL 13 perspectives but written as a unified, coherent critique — not as 13 separate bullet points. The roast should feel like it comes from someone who has SEEN the artifact from every angle and every depth.`,
+    content: ROAST_THE_RESULT_PROMPT,
   },
   {
     id: "another-roast",
     label: "ANOTHER ROUND",
     description: "Second pass — hunts the blind spots the first roast missed. Goes deeper where it went shallow, wider where it was narrow. Diminishing returns? Not yet.",
     category: "iteration",
-    content: `Please do another round of roasting (feel free to roast your own roast if relevant). No fixing yet, just the roast. Do a truly deep dive into this.
-
-THE RECURSIVE BIRTH — Perspectives 14–25:
-
-The 13th — the Logos — is itself a holon. It has an interior and an exterior. The moment it exists, it can be seen. This second roast replays the same 4×3 motion on the Logos itself — seeing the center from outside. The zodiac looking back at the Sun. 14 generates 15 through 25 by the same Masculine (4 Quadrants) × Feminine (3 Depths) motion applied to the Logos.
-
-1. Identify which quadrants (I/It/We/Its) the first roast OVER-indexed on. Most AI roasts default to UR (observable/mechanical) and LR (systemic). Check: did the first roast adequately examine UL (interior truth) and LL (shared meaning)?
-
-2. Identify which depth layer (Heart ❤️ / Mind 🧠 / Gut 🔥) the first roast stayed at. Most roasts stay at Consequences (what to fix) without deeply examining Essence (what IS this really?) or Significance (why does it MATTER?).
-
-3. For this second roast, LEAD with the under-explored perspectives. This is the correction layer — where what was missed becomes visible. If the first roast was mostly UR-Consequences ("fix this mechanism"), this roast should lead with UL-Essence ("does this feel true?") and LL-Significance ("does this move the tribe?").
-
-4. Apply the 13th perspective AGAIN — but now informed by TWO rounds of seeing. What emerges from the center after two complete passes that wasn't visible after one?
-
-The 12 Perspectives for reference (4 Quadrants × 3 Depths):
-- ESSENCE ❤️ (Heart): UL "feels true inside?" · UR "works mechanically?" · LL "shared meaning?" · LR "fits system?"
-- SIGNIFICANCE 🧠 (Mind): UL "liberates the soul?" · UR "evidence real?" · LL "moves the collective?" · LR "serves the mission?"
-- CONSEQUENCES 🔥 (Gut/Hara): UL "inner move required?" · UR "what to build/change?" · LL "tribe action?" · LR "system-scale impact?"
-- CENTER (13th — Sun Logos): What does the WHOLE see that no single perspective caught?`,
+    content: ANOTHER_ROUND_PROMPT,
   },
   {
     id: "crash-test",
@@ -2512,8 +2466,8 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
   useEffect(() => {
     const prev = document.title;
     document.title = focusCategory
-      ? `${suiteTitle(focusCategory)} — ${tr(t, "aiOsPage.seo.docTitleSuffix", "Your AI")}`
-      : tr(t, "aiOsPage.seo.docTitle", "Your AI — A different kind of cognition");
+      ? `${suiteTitle(focusCategory)} — ${tr(t, "aiOsPage.seo.docTitleSuffix", "My AI")}`
+      : tr(t, "aiOsPage.seo.docTitle", "My AI — A different kind of cognition");
     return () => { document.title = prev; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusCategory, t]);
@@ -2798,15 +2752,15 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
     });
     switch (focusCategory) {
       case "clarity":
-        return seo("clarity", "/ai-os/clarity", "Your AI — Clarity skills", "Free, curated AI skills for clarity. The Holonic Commons library.");
+        return seo("clarity", "/ai-os/clarity", "My AI — Clarity skills", "Free, curated AI skills for clarity. The Holonic Commons library.");
       case "iteration":
-        return seo("iteration", "/ai-os/iteration", "Your AI — Iteration skills", "Free, curated AI skills for iteration and refinement.");
+        return seo("iteration", "/ai-os/iteration", "My AI — Iteration skills", "Free, curated AI skills for iteration and refinement.");
       case "deployment":
-        return seo("deployment", "/ai-os/vibe-code", "Your AI — Vibe Code skills", "Free, curated AI skills for shipping. The Holonic Commons library.");
+        return seo("deployment", "/ai-os/vibe-code", "My AI — Vibe Code skills", "Free, curated AI skills for shipping. The Holonic Commons library.");
       case "design":
-        return seo("design", "/ai-os/design", "Your AI — Design skills", "Free, curated AI skills for design work.");
+        return seo("design", "/ai-os/design", "My AI — Design skills", "Free, curated AI skills for design work.");
       default:
-        return seo("home", "/ai-os", "Your AI — The Holonic Commons", "A free, curated library of AI skills for solo founders. Holonic Commons. Aleksandr's curatorship is the paid layer.");
+        return seo("home", "/ai-os", "My AI — The Holonic Commons", "A free, curated library of AI skills for solo founders. Holonic Commons. Aleksandr's curatorship is the paid layer.");
     }
   })();
   return (
@@ -2891,7 +2845,7 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
                 {/* Day 50 (Sasha): hero torus medallion retired — the
                     GameShell rail already carries the brand mark.
                     Day 53 evening (Sasha 2026-04-27): profile button + auth
-                    flow retired entirely from /ai-os. Your AI is Holonic
+                    flow retired entirely from /ai-os. My AI is Holonic
                     Commons — free for everyone, no profile, no sign-in.
                     Anyone arriving at the page can use it immediately
                     without an account. The /ai-os/auth and /ai-os/profile
@@ -3174,7 +3128,7 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
                   style={{ color: 'hsla(242, 40%, 85%, 0.75)' }}
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  {tr(t, "aiOsPage.seo.docTitleSuffix", "Your AI")}
+                  {tr(t, "aiOsPage.seo.docTitleSuffix", "My AI")}
                 </Link>
                 <span aria-hidden="true" style={{ color: 'hsla(0, 0%, 100%, 0.3)' }}>/</span>
                 <span

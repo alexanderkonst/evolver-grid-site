@@ -1,0 +1,24 @@
+id: fmf-14
+chapter: '3.4'
+number: 14
+of: 19
+title: "Identity is self-discovery. Myth is the unique shadow. Threshold is ripeness."
+caption: "Articulate, direct energy, feel alive."
+skin: v4
+max_words: 34
+waive:   # issue #604: reasons, not silent limits
+  words: "Title promoted to the card's own claim and the caption says how or why (issue #604, Wizard W3): prose is 39 words, over the 34 this card was drawn with."
+text:
+  eyebrow: "Conscious entrepreneurship · Founder-market fit"
+  centre: Do
+  turns:
+  - Identity
+  - Faculty + its shadow = Myth
+  - Threshold
+  - Articulate
+  - Direct energy
+  - 'The next move: a question of courage'
+  - Feel alive
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p18)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'

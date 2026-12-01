@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { parseBirthdate } from "../lib/parseBirthdate";
@@ -12,6 +13,11 @@ interface BirthdayPromptProps {
   userId: string | null;
   /** Called after a successful save so the hook can refresh state. */
   onSaved: (newBirthday: string) => void;
+  /** Optional «Not now» (also closes on Escape). Every caller passes it, so the prompt never traps a player. */
+  onDismiss?: () => void;
+  /** Cover the whole viewport instead of offsetting for the Equilibrium page's side rails
+   *  (the village clock sits outside that layout). */
+  fullViewport?: boolean;
 }
 
 /**
@@ -38,6 +44,8 @@ export const BirthdayPrompt = ({
   loading,
   userId,
   onSaved,
+  onDismiss,
+  fullViewport = false,
 }: BirthdayPromptProps) => {
   const [value, setValue] = useState("");
   const [saving, setSaving] = useState(false);
@@ -58,7 +66,18 @@ export const BirthdayPrompt = ({
     };
   }, [loading, userId, birthday]);
 
+  // Escape closes the modal when the caller allows dismissing.
+  useEffect(() => {
+    if (loading || !userId || birthday || !onDismiss) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onDismiss();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [loading, userId, birthday, onDismiss]);
+
   if (loading || !userId || birthday) return null;
+  if (typeof document === "undefined") return null;
 
   const parsed = parseBirthdate(value);
   const showInvalid = value.trim().length >= 8 && !parsed;
@@ -114,39 +133,38 @@ export const BirthdayPrompt = ({
     onSaved(value);
   };
 
-  return (
+  // Portaled to <body>: an ancestor with transform/filter/contain (the village
+  // MoonDial card) becomes the containing block for `fixed` and crushed the
+  // modal to a ~75px column at 1440 (#415).
+  return createPortal(
     <div
       className={cn(
         // Bounded to the 3rd pane on desktop — offset for SpacesRail
         // (280px) + SectionsPanel (260px) = 540px. On mobile the rails
         // collapse/overlay so we cover the full viewport. Sasha
         // 2026-05-16: modal should center within content pane, not full
-        // window.
-        "fixed top-0 right-0 bottom-0 left-0 lg:left-[540px]",
+        // window. `fullViewport` (village clock) skips the offset.
+        "fixed top-0 right-0 bottom-0 left-0",
+        !fullViewport && "lg:left-[540px]",
         "z-[100] flex items-center justify-center p-4",
       )}
-      style={{
-        background: "rgba(10, 22, 40, 0.55)",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
-      }}
+      // Issue #443 (A5): a solid scrim, no backdrop-filter. A blurred layer is the one
+      // thing that can stay painted after the portal unmounts ("Not now" left the blur up).
+      style={{ background: "rgba(5, 6, 8, 0.86)" }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="bd-prompt-title"
     >
       <div
-        className="liquid-glass-strong w-full max-w-sm rounded-3xl p-8 text-center"
-        style={{
-          background: "rgba(255,255,255,0.55)",
-        }}
+        className="w-full max-w-sm rounded-md border border-white/15 bg-[#0b0c0f] p-8 text-center text-white/90"
       >
         <h2
           id="bd-prompt-title"
-          className="eq-text-halo mb-2 font-serif text-2xl font-semibold text-[#0a1628]"
+          className="mb-3 font-serif text-lg font-medium uppercase tracking-[0.22em] text-white/90"
         >
           When were you born?
         </h2>
-        <p className="eq-text-halo mb-6 text-sm text-[#0a1628]/95">
+        <p className="mb-6 text-sm text-white/60">
           Your birthday anchors your personal solar cycle. Stored privately —
           never shown.
         </p>
@@ -168,15 +186,11 @@ export const BirthdayPrompt = ({
           aria-invalid={showInvalid}
           aria-describedby={showInvalid ? "bd-prompt-hint" : undefined}
           autoFocus
-          className="mb-2 w-full rounded-xl border border-[#0a1628]/15 bg-white/85 px-4 py-3 text-center text-base text-[#0a1628] outline-none focus:border-[#0a1628]/40"
-          style={{
-            boxShadow:
-              "inset 0 2px 4px rgba(10,22,40,0.08), inset 0 -1px 0 rgba(255,255,255,0.8)",
-          }}
+          className="mb-2 w-full rounded-md border border-white/20 bg-transparent px-4 py-3 text-center font-mono text-base text-white outline-none placeholder:text-white/30 focus:border-white/60"
         />
         <p
           id="bd-prompt-hint"
-          className="eq-text-halo mb-2 min-h-[1.25rem] text-xs text-[#0a1628]/80"
+          className="mb-2 min-h-[1.25rem] text-xs text-white/50"
           role={showInvalid ? "alert" : undefined}
         >
           {showInvalid
@@ -188,12 +202,22 @@ export const BirthdayPrompt = ({
           type="button"
           onClick={save}
           disabled={!parsed || saving}
-          className="liquid-glass-dark mt-2 w-full rounded-full px-6 py-3 font-semibold text-white transition hover:scale-[1.02] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 w-full rounded-md border border-white/40 bg-transparent px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors hover:border-white hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving ? "Saving…" : "Continue"}
         </button>
+        {onDismiss && (
+          <button
+            type="button"
+            onClick={onDismiss}
+            className="mt-3 min-h-[44px] font-mono text-xs uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
+          >
+            Not now
+          </button>
+        )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { PLACE_BACK_LINK_CLASS } from "@/components/game/VillagePlaceHeader";
-import { getVillagePlace } from "@/data/villagePlaces";
-import { placeName } from "@/lib/villageCopy";
+import { ModulePageHeader } from "@/components/game/VillagePlaceHeader";
 import { useTranslation } from "react-i18next";
 import { MapPin, Users, Languages } from "lucide-react";
 import { toast } from "sonner";
@@ -15,11 +13,13 @@ import { supabase } from "@/integrations/supabase/client";
 // suggest-asset-matches edge function — see §5 of the strategy doc.
 import MatchCard from "@/components/matchmaking/MatchCard";
 import MatchExplainer, { useMatchExplainerState } from "@/components/matchmaking/MatchExplainer";
-import { GOLD_TEXT_STYLE, Ornament } from "@/lib/landingDesign";
+import BokehSkeleton from "@/components/ui/bokeh-skeleton";
 import { TimeoutError, withTimeout } from "@/lib/withTimeout";
 
 // Ceiling for the matching engine call (LLM pass per candidate).
 const ASSET_MATCHES_TIMEOUT_MS = 14_000;
+// When the wait line starts to say how long it can take.
+const MATCHES_STILL_MS = 5_000;
 
 // ─────────────────────────────────────────────────────────────────────
 // Day 63 night (Sasha 2026-05-07) — Aurora register reskin + Strong
@@ -362,8 +362,6 @@ const _ParkedFreshMatchesMondayPanel = () => {
 
 const Matchmaking = () => {
   const { t } = useTranslation();
-  const coworking = getVillagePlace("coworking");
-  const coworkingName = coworking ? placeName(coworking, t) : "Co-working";
   // Day 80 (Sasha 2026-05-23): ?debug=1 in the URL surfaces the four
   // sub-scores below each match card. Validation-only — lets testers
   // give precise feedback on the algorithm ("rank 3 felt better than
@@ -392,7 +390,11 @@ const Matchmaking = () => {
   const [sameLocationOnly, setSameLocationOnly] = useState(false);
   const [sameLanguageOnly, setSameLanguageOnly] = useState(false);
   const [assetMatches, setAssetMatches] = useState<AssetMatchResult[]>([]);
-  const [assetMatchesLoading, setAssetMatchesLoading] = useState(false);
+  // True from the first render: the engine call starts on mount, so the empty state never shows
+  // for a frame before «Finding your matches» (#562 item 7). The effect ends it on every path.
+  const [assetMatchesLoading, setAssetMatchesLoading] = useState(true);
+  // After a few seconds the wait says how long it can take, so a slow engine never looks frozen.
+  const [matchesWaitedLong, setMatchesWaitedLong] = useState(false);
   // Day 80 (Sasha 2026-05-23): surface the edge function's contextual
   // message in the empty-state card. Previously the empty state was
   // hardcoded "Complete your Top Talent reveal", which read wrong for
@@ -425,19 +427,8 @@ const Matchmaking = () => {
   const [interestedUserIds, setInterestedUserIds] = useState<Set<string>>(new Set());
   const [mutualUserIds, setMutualUserIds] = useState<Set<string>>(new Set());
 
-  // Day 63 night: Skeleton bg matched to parchment-card surface so the
-  // shimmer reads against the cream wash, not against an inverted dark.
-  // Day 91 (Sasha 2026-06-09): tokenized for Aurum — dark skins define
-  // --skin-card-fill; lapis keeps the exact white/45 via the fallback.
-  const Skeleton = ({ className }: { className?: string }) => (
-    <div
-      className={`animate-pulse rounded-2xl ${className || ""}`}
-      style={{
-        background: "var(--skin-card-fill, rgba(255, 255, 255, 0.45))",
-        border: "0.5px solid var(--skin-rule-hairline, rgba(26, 30, 58, 0.08))",
-      }}
-    />
-  );
+  // Seam 2/4: the one shared dark skeleton (src/components/ui/bokeh-skeleton.tsx), not a light slab.
+  const Skeleton = ({ className }: { className?: string }) => <BokehSkeleton className={`rounded-2xl ${className || ""}`} />;
 
   // Day 80 (Sasha 2026-05-23): close Pane 2 on mount. The COLLABORATE
   // sub-nav (Find Collaborators / Connections / People Directory /
@@ -493,7 +484,10 @@ const Matchmaking = () => {
   useEffect(() => {
     const loadAssetMatches = async () => {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
+      if (!user) {
+        setAssetMatchesLoading(false);
+        return;
+      }
 
       setAssetMatchesLoading(true);
       try {
@@ -552,6 +546,15 @@ const Matchmaking = () => {
 
     loadAssetMatches();
   }, []);
+
+  useEffect(() => {
+    if (!assetMatchesLoading) {
+      setMatchesWaitedLong(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setMatchesWaitedLong(true), MATCHES_STILL_MS);
+    return () => window.clearTimeout(timer);
+  }, [assetMatchesLoading]);
 
   // Fetch "Founders in the village" when asset matches return empty / timed out / finished without matches
   useEffect(() => {
@@ -981,60 +984,13 @@ const Matchmaking = () => {
   return (
     <GameShellV2>
       <div className="p-6 pb-[calc(var(--chat-clearance)+1.5rem)] lg:p-8 max-w-3xl mx-auto">
-        <div className="mb-6">
-          {/* WP-15: the shared place header: «← Village» (same link as every place), then the place name. */}
-          <Link
-            to="/village"
-            className={PLACE_BACK_LINK_CLASS}
-            style={{ color: "var(--skin-goldDeep, #5d4307)", textShadow: "var(--skin-text-halo-soft, 0 1px 2px rgba(255,255,255,0.7))" }}
-          >
-            {t("village.backVillage", { defaultValue: "← Village" })}
-          </Link>
-          <p className="mt-1 font-mono text-xs font-light uppercase tracking-[0.2em] text-muted-foreground">
-            {coworkingName}
-          </p>
-        </div>
-
-        {/* ═══════ HEADER — Aurora editorial register ═══════ */}
-        {/* Cormorant headline with GOLD_TEXT_STYLE accent + italic echo
-            + Ornament — same rhythm as `/`, `/zone-of-genius`, dossier.
-            Day 79 (Sasha 2026-05-22) — title broadened to include
-            co-founders (match-path users are often founders looking
-            for co-founders, not just collaborators); subtitle promoted
-            from "resonates" to "complements" because the matching
-            mechanic is built on complementarity (different top talents
-            that fit together), not similarity. Subtitle font bumped
-            from clamp(16px,1.7vw,20px) → clamp(18px,2vw,22px) to read
-            as a real sub-promise, not an afterthought. */}
-        <header className="text-center mb-8">
-          <h1
-            className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-[-0.018em] mb-3 sm:mb-4"
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              color: "var(--skin-text-primary, #0a1628)",
-              textShadow: legibleHeadlineHalo,
-            }}
-          >
-            {t('matchmaking.headlineBefore')}{" "}
-            <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-              {t('matchmaking.headlineCollaborators')}
-            </span>
-            {" "}{t('matchmaking.headlineAnd')}{" "}
-            <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-              {t('matchmaking.headlineCoFounders')}
-            </span>
-          </h1>
-          <p
-            className="text-lg sm:text-xl md:text-2xl leading-[1.32]"
-            style={{
-              ...legibleItalicEcho,
-              fontSize: "clamp(18px, 2vw, 22px)",
-            }}
-          >
-            {t('matchmaking.subtitle')}
-          </p>
-          <Ornament className="my-6 sm:my-7" />
-        </header>
+        {/* Seam 2/4: one header. «← Village», then the village title voice and one line. The
+            sub-sidebar already names the place, so there is no mono place-name row, and the
+            headline loses its gold gradient: one ink, the same face as every module. */}
+        <ModulePageHeader
+          title={`${t('matchmaking.headlineBefore')} ${t('matchmaking.headlineCollaborators')} ${t('matchmaking.headlineAnd')} ${t('matchmaking.headlineCoFounders')}`}
+          line={t('matchmaking.subtitle')}
+        />
 
         {/* Day 79 (Sasha 2026-05-22): "How introductions work" explainer
             now uses a slot pattern. First-visit users see it
@@ -1103,6 +1059,19 @@ const Matchmaking = () => {
               >
                 {t('matchmaking.matchingBody')}
               </p>
+              {matchesWaitedLong && (
+                <p
+                  className="max-w-md"
+                  data-testid="matches-still"
+                  style={{
+                    fontSize: "14px",
+                    lineHeight: 1.6,
+                    color: "var(--skin-text-muted, rgba(10, 22, 40, 0.65))",
+                  }}
+                >
+                  {t('matchmaking.matchingStill')}
+                </p>
+              )}
             </div>
             <Skeleton className="h-48 w-full" />
             <Skeleton className="h-32 w-full" />
@@ -1194,7 +1163,24 @@ const Matchmaking = () => {
                 {matchesMessage ||
                   t('matchmaking.noMatchesYetBody')}
               </p>
+              {/* One next step (#562 item 7): the village holds the player's next move. */}
+              <Link
+                to="/village"
+                data-testid="matches-next-step"
+                className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full px-6 text-sm font-semibold"
+                style={{
+                  color: "var(--skin-goldDeep, #5d4307)",
+                  border: "1px solid var(--skin-goldDeep, #5d4307)",
+                }}
+              >
+                {t('matchmaking.emptyNextStep')}
+              </Link>
             </div>
+
+            {/* «How introductions work» stays with an empty page too: collapsed once it has been read. */}
+            {typeof seenAt === "string" && (
+              <MatchExplainer seenAt={seenAt} onDismiss={dismissExplainer} dismissing={explainerDismissing} />
+            )}
 
             {/* Founders in the Village section */}
             <div>
@@ -1210,7 +1196,7 @@ const Matchmaking = () => {
                   className="mb-1"
                 >
                   <Users className="w-3.5 h-3.5 inline-block mr-1.5 align-[-2px]" />
-                  Village Directory
+                  {t('matchmaking.directoryEyebrow')}
                 </div>
                 <h2
                   style={{
@@ -1220,7 +1206,7 @@ const Matchmaking = () => {
                     textShadow: legibleHeadlineHalo,
                   }}
                 >
-                  Founders in the Village
+                  {t('matchmaking.directoryTitle')}
                 </h2>
                 <p
                   className="italic"
@@ -1229,7 +1215,7 @@ const Matchmaking = () => {
                     fontSize: "15px",
                   }}
                 >
-                  Real members with saved top talents and public profiles
+                  {t('matchmaking.directorySub')}
                 </p>
               </div>
 
@@ -1324,7 +1310,7 @@ const Matchmaking = () => {
                       color: "var(--skin-text-muted, rgba(11,42,90,0.65))",
                     }}
                   >
-                    No public founder profiles found at this time.
+                    {t('matchmaking.directoryEmpty')}
                   </p>
                 </div>
               )}

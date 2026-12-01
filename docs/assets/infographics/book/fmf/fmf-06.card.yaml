@@ -1,0 +1,18 @@
+id: fmf-06
+chapter: '3.4'
+number: 6
+of: 19
+title: "Income grows exactly as much as you grow"
+caption: "I grow inside, my business grows outside."
+skin: v4
+waive:   # issue #604: reasons, not silent limits
+  margins: "The title's second line starts with a y, whose left overhang puts the glyph box about 2.5 px outside the 80 px margin (lint tolerance 2 px); the ink starts at the margin (same as B01)."
+text:
+  eyebrow: "The mirror principle · Founder-market fit"
+  left: Inner
+  right: Outer
+  left_note: I grow
+  right_note: My business grows
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p8–9)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'

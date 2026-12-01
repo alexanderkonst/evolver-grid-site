@@ -36,6 +36,38 @@
     }
   },
   "village": {
+    "clock": {
+      "tap": "toca",
+      "toText": "Mostrar el texto: significado, anterior y siguiente",
+      "toYear": "Mostrar año y día",
+      "toDial": "Volver solo al dial",
+      "moonWord": {
+        "0": "Despejar",
+        "1": "Reunir",
+        "2": "Ver",
+        "3": "Preparar",
+        "4": "Cosechar",
+        "5": "Celebrar",
+        "6": "Planear",
+        "7": "Plantar"
+      },
+      "dayWord": {
+        "0": "Visión",
+        "1": "Acción",
+        "2": "Claridad y comunicación",
+        "3": "Expansión",
+        "4": "Diversión y belleza",
+        "5": "Estructura",
+        "6": "Renovación"
+      }
+    },
+    "quarter": {
+      "ether": { "name": "Barrio del éter" },
+      "air": { "name": "Barrio del aire" },
+      "water": { "name": "Barrio del agua" },
+      "fire": { "name": "Barrio del fuego" },
+      "earth": { "name": "Barrio de la tierra" }
+    },
     "backTitleAria": "Volver al título",
     "enterPlace": "Entrar a {{place}}",
     "title": "La Aldea Digital",
@@ -57,8 +89,8 @@
       "doNow": "Hacer ahora",
       "notSet": "aún sin definir",
       "nothingChosen": "nada elegido",
-      "signIn": "Inicia sesión para ver tu foco lunar y qué hacer ahora",
-      "setUp": "Nombra tu foco lunar en Equilibrium",
+      "signIn": "Inicia sesión para ver tu año y tu foco lunar",
+      "setUp": "Foco lunar: nómbralo en Equilibrium →",
       "phase": {
         "Planning": "Planificar",
         "Planting": "Sembrar",
@@ -87,7 +119,7 @@
     },
     "state": {
       "closed": "Aún no abre",
-      "gated": "Se abre cuando tu talento principal está guardado",
+      "gated": "Se abre cuando tu talento principal está guardado en tu cuenta",
       "next": "Siguiente",
       "done": "Hecho",
       "live": "En vivo"
@@ -121,7 +153,7 @@
         "alt": "Una terraza en la azotea al atardecer con un tablero de madera de notas clavadas, faroles, cojines sobre alfombras alrededor de una mesa baja, cúpulas blancas y el mar al fondo"
       },
       "oracle": {
-        "name": "Tu IA",
+        "name": "Mi IA",
         "line": "Pregúntale a tu IA.",
         "alt": "Un estanque quieto y reflectante de noche, un dodecaedro de cristal brillante flotando sobre su agua de espejo, arcos con luces de neón a un lado, velas flotantes y un cuenco tibetano en primer plano"
       },
@@ -136,8 +168,8 @@
         "alt": "Una larga sala abovedada de coworking: escritorios de madera con lámparas de latón y laptops, pinturas de geometría sagrada en las paredes, luces colgantes y una ventana a la noche estrellada"
       },
       "fire-circle": {
-        "name": "Mastermind",
-        "line": "Tu círculo Mastermind.",
+        "name": "FMF",
+        "line": "Tu círculo FMF.",
         "alt": "Una sala con cúpula y un cuenco de fuego de latón en el centro, asientos estampados en círculo a su alrededor, altas columnas blancas, cristales y velas, y un óculo luminoso arriba"
       },
       "academy": {
@@ -146,10 +178,10 @@
         "alt": "Una gran biblioteca bajo una cúpula de noche: estantes de madera curvos, una esfera armilar, pergaminos y un libro abierto, y un dodecaedro de cristal entre las estrellas del tragaluz"
       },
       "workshop": {
-        "name": "Taller",
-        "line": "Da forma a tu oferta.",
-        "alt": "Un taller bajo arcos con borde de neón: una impresora 3D, una cortadora láser, una impresora de gran formato y un brazo robótico, con un dodecaedro de cristal luminoso flotando en el centro",
-        "opened": "El Taller está abierto."
+        "name": "Colectivo",
+        "line": "Fundadores que construyen negocios únicos juntos.",
+        "alt": "Un patio blanco con cúpula, de noche, en una colina sobre el mar: un círculo de bancos bajos y cojines alrededor de una mesa, puertas iluminadas por faroles por todas partes y un dodecaedro de cristal entre las estrellas",
+        "opened": "El Colectivo está abierto."
       },
       "market": {
         "name": "Mercado",
@@ -169,15 +201,18 @@
       "quest-board": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu próxima misión.",
       "cafe": "Se abre cuando tu misión está guardada. Dentro: gente por conocer, por trabajo o sin más.",
       "coworking": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: socios para el trabajo.",
-      "workshop": "Se abre cuando tu misión está guardada. Dentro: tu oferta, construida desde tu talento principal.",
+      "workshop": "Se abre cuando tu misión está guardada. Dentro: el colectivo de fundadores y las herramientas para construir tu negocio.",
       "market": "Se abre cuando tu oferta está guardada. Dentro: tu puesto y los puestos de otros residentes.",
       "town-hall": "Se abre cuando se registra tu primera venta. Dentro: proyectos construidos en conjunto y tu voz en la aldea.",
       "first-price": "Se abre cuando tu oferta está guardada. Dentro: tu primer precio, dicho a un cliente real.",
-      "first-sale": "Se abre cuando tu oferta está guardada. Dentro: la prueba en el mundo de que alguien te paga por ser tú."
+      "first-sale": "Se abre cuando tu oferta está guardada. Dentro: la prueba en el mundo de que alguien te paga por ser tú.",
+      "colors": "Se abre cuando tu Spectrum Reading está listo. Dentro: tus colores del alma."
+    },
+    "closedShort": {
+      "town-hall": "Se abre con tu primera venta."
     },
     "live": {
-      "fire-circle": "En vivo ahora: Mastermind, 9–10 de nov.",
-      "academy": "En vivo ahora: webinar, mié 4 de nov."
+      "fire-circle": "En vivo ahora: FMF, de lunes a miércoles."
     },
     "result": {
       "find-top-talent": "verás tu talento principal y conservarás tu personaje.",
@@ -193,8 +228,8 @@
       "assess-qol": "las ocho áreas están respondidas y aparece tu nivel.",
       "map-assets": "tus habilidades, experiencia y red están en un solo inventario.",
       "build-business": "tu frase de singularidad y tu eslogan están guardados.",
-      "webinar": "estuviste en la sesión en vivo del 4 de nov.",
-      "mastermind": "participaste en el Mastermind, 9–10 de nov.",
+      "webinar": "conociste a Sasha.",
+      "mastermind": "participaste en FMF, lunes y miércoles.",
       "mastery-practice": "ya quedó atrás tu día veintiuno de práctica.",
       "first-price": "un cliente real ya escuchó tu precio.",
       "first-sale": "una persona real te pagó por tu oferta."
@@ -209,65 +244,82 @@
       "rateQ": "¿Cuánto resonó esto, de {{min}} a {{max}}? Toca un número para registrarlo.",
       "rateOf": "{{n}} de {{max}}"
     },
+    "opens": {
+      "places": "Se abre: {{places}}.",
+      "next": "Siguiente en tu camino: {{next}}.",
+      "and": "{{head}} y {{last}}"
+    },
     "module": {
+      "academy-welcome": {
+        "silhouette": "Obtienes una bienvenida corta del curso gratuito y una cosa por hacer esta semana."
+      },
       "find-top-talent": {
         "eyebrow": "Portal de entrada · Paso 1",
         "headline": "Descubre tu talento principal",
-        "silhouette": "Una prueba corta de lo que mejor haces. Termina con el talento que es tuyo, en tus propios colores.",
+        "silhouette": "Obtienes tu talento principal, en tus propios colores, guardado en tu personaje.",
         "verb": "Encontrar mi talento principal"
       },
       "discover-mission": {
         "eyebrow": "Casa · Paso 2",
         "headline": "Descubre tu misión",
-        "silhouette": "Pega una respuesta de tu propia IA. Te vas con una frase sobre lo que te toca hacer en el mundo.",
-        "verb": "Encontrar mi misión"
+        "silhouette": "Obtienes una frase sobre lo que te toca hacer en el mundo.",
+        "verb": "Encontrar mi misión",
+        "outro": {
+          "done": "Hecho · Tu misión está guardada",
+          "badge": "Misión",
+          "livesIn": "Vive en Casa y es el estandarte sobre tu puesto.",
+          "opened": "El Café, el Colectivo, el mapa de calidad de vida y tus activos están abiertos.",
+          "fallbackResult": "Tu misión",
+          "choiceQuestion": "¿A quién le contarás tu misión antes del domingo?",
+          "choicePlaceholder": "Mi mejor amigo, durante la cena"
+        }
       },
       "assess-qol": {
         "eyebrow": "Casa · Paso 3",
         "headline": "Conoce tu nivel real",
-        "silhouette": "Ocho áreas de la vida, respondidas con honestidad. El resultado es privado: solo tú lo ves.",
+        "silhouette": "Obtienes tu nivel real en ocho áreas de la vida, privado para ti.",
         "verb": "Mostrar mi nivel"
       },
       "map-assets": {
         "eyebrow": "Casa · Paso 4",
         "headline": "Mapea todo con lo que puedes construir",
-        "silhouette": "Tus habilidades, experiencia y red, reunidas una sola vez en un inventario.",
+        "silhouette": "Obtienes un inventario de tus habilidades, experiencia y red.",
         "verb": "Mapear mis activos"
       },
       "uniqueness-phrase": {
-        "eyebrow": "Taller · Paso 6",
+        "eyebrow": "Colectivo · Paso 6",
         "headline": "Tu singularidad en una frase",
-        "silhouette": "La IA redacta una frase que solo tú podrías decir, a partir de tu talento principal. Tú la afilas hasta que suene a ti.",
+        "silhouette": "Obtienes una frase que solo tú podrías decir, hecha a partir de tu talento principal.",
         "verb": "Nombrar mi singularidad"
       },
       "tagline": {
-        "eyebrow": "Taller · Paso 7",
+        "eyebrow": "Colectivo · Paso 7",
         "headline": "El eslogan de tu negocio único",
-        "silhouette": "Una frase para las personas a las que sirves: dónde están y adónde las llevas.",
+        "silhouette": "Obtienes una frase para las personas a las que sirves: dónde están y adónde las llevas.",
         "verb": "Escribir mi eslogan"
       },
       "webinar": {
         "eyebrow": "Academia · Paso 8",
-        "headline": "Únete a la sesión gratuita de Mastermind (4 de nov)",
-        "silhouette": "Una sesión gratuita en vivo con otras personas en el mismo camino. Ven y vete con un paso por dar.",
-        "verb": "Unirme a la sesión gratuita",
-        "task": "Únete a la sesión gratuita de Mastermind el miércoles 4 de nov. Después vuelve y di que estuviste.",
-        "didIt": "Estuve en la sesión",
-        "link": "Abrir la página de la sesión"
+        "headline": "Conoce primero a Sasha",
+        "silhouette": "Obtienes una conversación con Sasha antes de comprometerte, y un paso por dar.",
+        "verb": "Reservar un horario con Sasha",
+        "task": "Reserva un horario con Sasha. Después vuelve y di que se conocieron.",
+        "didIt": "Conocí a Sasha",
+        "link": "Reservar un horario con Sasha"
       },
       "mastermind": {
-        "eyebrow": "Mastermind · Paso 9",
-        "headline": "Mastermind 9–10 de nov",
-        "silhouette": "Dos días en círculo con otras personas que construyen. Te vas con un paso real por dar esta semana.",
-        "verb": "Unirme al Mastermind",
-        "task": "Únete al Mastermind el 9–10 de nov. Cuando pasen los dos días, vuelve y di que estuviste.",
-        "didIt": "Estuve en el Mastermind",
-        "link": "Abrir la página del Mastermind"
+        "eyebrow": "FMF · Paso 9",
+        "headline": "FMF: descubre tu Founder-Market Fit en tres días",
+        "silhouette": "Obtienes tres días en círculo con otras personas que construyen, y un paso real para esta semana.",
+        "verb": "Unirme a FMF",
+        "task": "Únete a FMF en sus próximas fechas (lunes y miércoles, al inicio de un ciclo lunar). Cuando terminen las dos sesiones, vuelve y di que estuviste.",
+        "didIt": "Estuve en FMF",
+        "link": "Abrir la página de FMF"
       },
       "mastery-practice": {
         "eyebrow": "Academia · Paso 10",
         "headline": "Veintiún días de práctica, hechos",
-        "silhouette": "Practica durante 21 días con otras personas en el mismo camino. Cuando quede atrás el día veintiuno, vuelve y dilo.",
+        "silhouette": "Obtienes 21 días de práctica con otras personas en el mismo camino.",
         "verb": "Practicar mis 21 días",
         "task": "Practica todos los días durante 21 días, junto a otras personas en el mismo camino. Vuelve cuando hayas hecho los 21.",
         "didIt": "Hice mis 21 días"
@@ -275,7 +327,7 @@
       "first-price": {
         "eyebrow": "Mercado · Paso 11",
         "headline": "Dile tu precio a un cliente real",
-        "silhouette": "Tu precio es parte del regalo. Lo dices en voz alta a una persona real que podría comprar.",
+        "silhouette": "Obtienes tu precio, dicho en voz alta a una persona real que podría comprar.",
         "verb": "Decir mi precio",
         "task": "Dile a un cliente real el precio de tu oferta, en voz alta o por escrito. Luego vuelve y di que lo hiciste.",
         "didIt": "Dije mi precio"
@@ -283,7 +335,7 @@
       "first-sale": {
         "eyebrow": "Mercado · Paso 12",
         "headline": "Recibe tu primer pago por ser tú",
-        "silhouette": "Alguien te paga por tu propia oferta. Un vecino cuenta igual que un desconocido en línea.",
+        "silhouette": "Obtienes la prueba de que alguien te paga por ser tú.",
         "verb": "Hacer mi primera venta",
         "task": "Vende tu oferta a una persona real y recibe el pago. Vuelve y di que lo hiciste: aquí no se mueve dinero y te creemos la palabra.",
         "didIt": "Hice mi primera venta"
@@ -291,7 +343,151 @@
     },
     "welcomeBack": "Te damos la bienvenida de nuevo",
     "yourTalent": "Tu talento principal: {{name}}",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "room": {
+      "me-overview": {
+        "name": "Personaje",
+        "result": "tu cristal, tu misión y tu archivo de guardado",
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu cristal, tu misión y tu archivo de guardado."
+      },
+      "equilibrium": {
+        "name": "Equilibrium",
+        "result": "tu reloj corporal",
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu reloj corporal."
+      },
+      "my-artifacts": {
+        "name": "Mis Artefactos",
+        "result": "todo lo que has guardado",
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: todo lo que has guardado."
+      },
+      "settings": {
+        "name": "Ajustes",
+        "result": "tu idioma, tu tema y tu privacidad",
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu idioma, tu tema y tu privacidad."
+      },
+      "browse": {
+        "name": "Ver eventos",
+        "result": "los eventos que pasan en la aldea"
+      },
+      "my-rsvps": {
+        "name": "Mis inscripciones",
+        "result": "los eventos a los que dijiste que sí"
+      },
+      "create": {
+        "name": "Crear evento",
+        "result": "un evento tuyo, con tu gente"
+      },
+      "genius-match": {
+        "name": "Buscar colaboradores",
+        "result": "personas cuyos dones encajan con tu trabajo",
+        "closed": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: personas cuyos dones encajan con tu trabajo."
+      },
+      "connections": {
+        "name": "Conexiones",
+        "result": "las personas con las que estás conectado",
+        "closed": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: las personas con las que estás conectado."
+      },
+      "people": {
+        "name": "Directorio de Personas",
+        "result": "cada residente, encontrado por su don",
+        "closed": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: cada residente, encontrado por su don."
+      },
+      "messages": {
+        "name": "Mensajes",
+        "result": "tus conversaciones con socios",
+        "closed": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tus conversaciones con socios."
+      },
+      "academy": {
+        "name": "Academia",
+        "result": "los cursos de la Academia"
+      },
+      "dormant-potential": {
+        "name": "Tu Potencial que se Despliega",
+        "result": "un curso que despierta tu potencial dormido"
+      },
+      "consciousness-meets-science": {
+        "name": "La conciencia se encuentra con la ciencia",
+        "result": "un curso donde la conciencia se encuentra con la ciencia"
+      },
+      "nature": {
+        "name": "Naturaleza",
+        "result": "una miniformación que te alinea con los ritmos naturales"
+      },
+      "founder-collective": {
+        "name": "Founder Collective",
+        "result": "fundadores con negocios en marcha, por invitación",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: fundadores con negocios en marcha, por invitación."
+      },
+      "ubb-canvas": {
+        "name": "Lienzo",
+        "result": "tu negocio en un lienzo: singularidad, mito, tribu, dolor, promesa",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: tu negocio en un lienzo: singularidad, mito, tribu, dolor, promesa."
+      },
+      "ubb-session": {
+        "name": "Diseño de la 1.ª sesión",
+        "result": "tu primera sesión de pago, diseñada",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: tu primera sesión de pago, diseñada."
+      },
+      "ubb-marketing": {
+        "name": "Marketing",
+        "result": "tu creencia central, tu empaque y una compra sin fricción",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: tu creencia central, tu empaque y una compra sin fricción."
+      },
+      "ubb-distribution": {
+        "name": "Distribución",
+        "result": "cómo tu oferta llega a la gente, se entrega y se difunde",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: cómo tu oferta llega a la gente, se entrega y se difunde."
+      },
+      "ubb-communications": {
+        "name": "Comunicaciones",
+        "result": "tus canales, tu diapasón y tu DM de oro",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: tus canales, tu diapasón y tu DM de oro."
+      },
+      "ubb-landing-page": {
+        "name": "Página de aterrizaje",
+        "result": "una página que lleva tu oferta",
+        "closed": "Se abre cuando tu misión está guardada. Dentro: una página que lleva tu oferta."
+      },
+      "overview": {
+        "name": "Resumen",
+        "result": "tu puesto y los puestos de otros residentes",
+        "closed": "Se abre cuando tu oferta está guardada. Dentro: tu puesto y los puestos de otros residentes."
+      },
+      "my-products": {
+        "name": "Mis productos",
+        "result": "los productos que vendes",
+        "closed": "Se abre cuando tu oferta está guardada. Dentro: los productos que vendes."
+      },
+      "discover-mission": {
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: sabrás qué te toca hacer en el mundo."
+      },
+      "assess-qol": {
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: conocerás tu nivel real, privado para ti."
+      },
+      "map-assets": {
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tendrás el inventario de todo con lo que puedes construir."
+      },
+      "build-business": {
+        "closed": "Se abre cuando tu misión está guardada. Dentro: tendrás tu singularidad en una frase y luego tu eslogan."
+      }
+    },
+    "rooms": {
+      "title": "Salas",
+      "order": "Orden de misiones",
+      "hide": "Ocultar",
+      "journey": "El Camino",
+      "world": "En el mundo"
+    },
+    "outro": {
+      "choiceButton": "Esta es mi elección",
+      "choiceHint": "Escribe tu elección arriba para activar este botón.",
+      "rateQ": "¿Cuánto resonó esto, de {{min}} a {{max}}?",
+      "rateOf": "{{n}} de {{max}}",
+      "thanks": "Gracias. Le diste {{n}} de {{max}}.",
+      "back": "Volver a la aldea",
+      "badgeLabel": "Insignia: {{name}}",
+      "moreBelow": "Más abajo"
+    }
   },
   "courseCms": {
     "lead": "Deja de elegir entre tu cabeza y tu corazón. En 15 videos cortos verás cómo lo que sientes por dentro y lo que la ciencia encuentra por fuera cuentan una misma historia.",
@@ -679,330 +875,330 @@
   },
   "aiOsPage": {
     "hero": {
-      "titleLead": "Your",
-      "titleEmph": "AI",
-      "version": "Version 6.0 · Since 2024",
-      "subtitle1": "Permanent level-up to AI cognition. Instant install.",
-      "subtitle2": "Same model. Different conversation.",
-      "license": "Free for personal use · CC BY-NC-SA 4.0",
-      "partnership": "Reach out for partnership",
-      "startHere": "Start here ↓"
+      "titleLead": "Tu",
+      "titleEmph": "IA",
+      "version": "Versión 6.0 · Desde 2024",
+      "subtitle1": "Un salto permanente en la cognición de la IA. Se instala al instante.",
+      "subtitle2": "El mismo modelo. Otra conversación.",
+      "license": "Gratis para uso personal · CC BY-NC-SA 4.0",
+      "partnership": "Escríbeme para colaborar",
+      "startHere": "Empieza aquí ↓"
     },
     "controller": {
-      "eyebrow": "The Controller",
-      "heading": "Select skills for everyday craft",
-      "subtitle": "Pick a category for the move you're on. Your AI is already installed above.",
-      "aria": "Pick your class of tasks"
+      "eyebrow": "El mando",
+      "heading": "Elige habilidades para el trabajo de cada día",
+      "subtitle": "Elige la categoría que va con tu tarea. Mi IA ya está instalada arriba.",
+      "aria": "Elige tu tipo de tareas"
     },
     "suites": {
-      "meta": "Foundational Skills",
-      "clarity": "Clarify",
-      "iteration": "Iterate",
+      "meta": "Habilidades base",
+      "clarity": "Claridad",
+      "iteration": "Mejorar",
       "deployment": "Vibe Code",
-      "design": "Design"
+      "design": "Diseño"
     },
     "suiteTitle": {
-      "clarity": "Clarify Suite",
-      "iteration": "Iterate Suite",
-      "deployment": "Vibe Code Suite",
-      "design": "Design Suite"
+      "clarity": "Pack Claridad",
+      "iteration": "Pack Mejorar",
+      "deployment": "Pack Vibe Code",
+      "design": "Pack Diseño"
     },
     "suite": {
-      "eyebrow": "Suite",
-      "aria": "Available suites",
-      "signature": "⚡ Signature · Automatic — one paste, full suite",
+      "eyebrow": "Pack",
+      "aria": "Packs disponibles",
+      "signature": "⚡ Insignia · Automático: una pegada, el pack completo",
       "premium": "Premium",
-      "customizable": "Customizable",
-      "copied": "Copied!",
-      "copiedCheck": "✓ Copied!",
-      "unlockAria": "Unlock: {{label}}",
-      "copyAria": "Copy skill: {{label}}",
-      "copyCustom": "Copy customized skill",
+      "customizable": "Personalizable",
+      "copied": "¡Copiado!",
+      "copiedCheck": "✓ ¡Copiado!",
+      "unlockAria": "Desbloquear: {{label}}",
+      "copyAria": "Copiar habilidad: {{label}}",
+      "copyCustom": "Copiar habilidad personalizada",
       "manual": "Manual",
-      "hideSub": "Hide sub-modules",
-      "showSub": "See sub-modules",
-      "subCount_one": "{{count}} individual module — mix & match",
-      "subCount_other": "{{count}} individual modules — mix & match"
+      "hideSub": "Ocultar submódulos",
+      "showSub": "Ver submódulos",
+      "subCount_one": "{{count}} módulo individual: combínalos como quieras",
+      "subCount_other": "{{count}} módulos individuales: combínalos como quieras"
     },
     "contexts": {
-      "uiCode": "🎨 UI / Code",
-      "imageTool": "🖼 Image tool"
+      "uiCode": "🎨 Interfaz / código",
+      "imageTool": "🖼 Para imágenes"
     },
     "fields": {
       "rotation": {
-        "label": "Rotation",
+        "label": "Rotación",
         "options": [
-          "Quarter turn (90°)",
-          "Half turn (180°)",
-          "Full turn (360°)"
+          "Cuarto de vuelta (90°)",
+          "Media vuelta (180°)",
+          "Vuelta completa (360°)"
         ]
       },
       "bg": {
-        "label": "Background style",
-        "placeholder": "e.g. ocean at dusk, deep space nebula, dark forest..."
+        "label": "Estilo de fondo",
+        "placeholder": "p. ej. océano al atardecer, nebulosa en el espacio, bosque oscuro..."
       },
       "aspect": {
-        "label": "Aspect ratio",
+        "label": "Proporción",
         "options": [
-          "1:1 Square",
-          "16:9 Landscape",
-          "9:16 Portrait"
+          "1:1 Cuadrado",
+          "16:9 Horizontal",
+          "9:16 Vertical"
         ]
       },
       "intensity": {
-        "label": "Motion intensity",
+        "label": "Intensidad del movimiento",
         "options": [
-          "Subtle — barely there",
-          "Moderate — noticeable",
-          "Expressive — dramatic"
+          "Apenas perceptible",
+          "Moderado, se nota",
+          "Expresivo, dramático"
         ]
       }
     },
     "footer": {
-      "free": "Why this is free",
-      "telegram": "Contact on Telegram",
+      "free": "Por qué es gratis",
+      "telegram": "Escribir por Telegram",
       "author": "© 2026 Aleksandr Konstantinov",
-      "docsLicense": "docs CC BY-NC-SA 4.0",
-      "codeLicense": "code PolyForm NC (fork on GitHub)",
-      "copyBoost": "Copy premium boost"
+      "docsLicense": "textos CC BY-NC-SA 4.0",
+      "codeLicense": "código PolyForm NC (fork en GitHub)",
+      "copyBoost": "Copiar el refuerzo premium"
     },
     "toast": {
-      "copied": "Copied to clipboard",
-      "copyFailed": "Copy failed",
-      "tryAgain": "Please try again",
-      "transcriptCopied": "Transcript copied!",
-      "transcriptLang": "Language: {{language}}",
-      "transcriptUnknownLang": "unknown",
-      "transcriptFailed": "Failed to fetch transcript"
+      "copied": "Copiado al portapapeles",
+      "copyFailed": "No se pudo copiar",
+      "tryAgain": "Inténtalo de nuevo",
+      "transcriptCopied": "¡Transcripción copiada!",
+      "transcriptLang": "Idioma: {{language}}",
+      "transcriptUnknownLang": "desconocido",
+      "transcriptFailed": "No se pudo obtener la transcripción"
     },
     "seo": {
-      "docTitle": "Your AI — A different kind of cognition",
-      "docTitleSuffix": "Your AI",
+      "docTitle": "Mi IA: otra forma de pensar",
+      "docTitleSuffix": "Mi IA",
       "clarity": {
-        "title": "Your AI — Clarity skills",
-        "description": "Free, curated AI skills for clarity. The Holonic Commons library."
+        "title": "Mi IA: habilidades de claridad",
+        "description": "Habilidades de IA gratuitas y seleccionadas para ganar claridad. La biblioteca Holonic Commons."
       },
       "iteration": {
-        "title": "Your AI — Iteration skills",
-        "description": "Free, curated AI skills for iteration and refinement."
+        "title": "Mi IA: habilidades de iteración",
+        "description": "Habilidades de IA gratuitas y seleccionadas para iterar y pulir resultados."
       },
       "deployment": {
-        "title": "Your AI — Vibe Code skills",
-        "description": "Free, curated AI skills for shipping. The Holonic Commons library."
+        "title": "Mi IA: habilidades de Vibe Code",
+        "description": "Habilidades de IA gratuitas y seleccionadas para llevar un proyecto a producción. La biblioteca Holonic Commons."
       },
       "design": {
-        "title": "Your AI — Design skills",
-        "description": "Free, curated AI skills for design work."
+        "title": "Mi IA: habilidades de diseño",
+        "description": "Habilidades de IA gratuitas y seleccionadas para el trabajo de diseño."
       },
       "home": {
-        "title": "Your AI — The Holonic Commons",
-        "description": "A free, curated library of AI skills for solo founders. Holonic Commons. Aleksandr's curatorship is the paid layer."
+        "title": "Mi IA: The Holonic Commons",
+        "description": "Biblioteca gratuita de habilidades de IA seleccionadas, para fundadores en solitario. Holonic Commons. La capa de pago es la curaduría de Aleksandr."
       }
     },
     "story": {
-      "outro": "Your AI is your knoware library. Start anywhere — every skill is a piece of the layer."
+      "outro": "Mi IA es tu biblioteca de knoware. Empieza por donde quieras: cada habilidad es una pieza de esa capa."
     },
     "spotlight": {
-      "eyebrow": "Read this · 30 seconds",
-      "headline": "One paste. Permanent AI upgrade.",
-      "body": "Paste into a fresh AI chat. Same input you'd give — higher quality output. Faster on everyday tasks, deeper on complex ones. (Unless AI is new to you — build a baseline first.)",
-      "knowEyebrow": "You'll know in 60 seconds",
-      "knowBody": "One prompt. Run it now, install the system prompt, run it again. You'll feel the shift.",
-      "step1": "In your current AI, paste this prompt. Read the response.",
-      "copyTest": "Copy test prompt",
-      "copyTestAria": "Copy the test prompt to clipboard",
-      "copied": "Copied",
-      "step2Before": "Open a ",
-      "step2Strong": "new chat",
-      "step2After": ". Paste the system prompt. It's a fascinating read, if you like. Then run the same prompt again.",
-      "copyInstall": "Copy Your AI system prompt v6.0",
-      "copyInstallAria": "Copy the Your AI system prompt v6.0 to clipboard",
-      "installCopied": "Copied — paste into a new AI chat",
-      "step3": "Compare. Notice what's different.",
-      "rateEyebrow": "How did it go?",
-      "rateBody": "Compare the two responses. Rate the difference.",
-      "scaleHigh": " = significantly more useful response",
-      "scaleLow": " = no difference noticed",
-      "rateGroupAria": "Rate the difference between before and after Your AI install, 1 to 10",
-      "rateAria": "Rate {{n}} out of 10",
-      "thanksBefore": "Thank you. Logged as ",
+      "eyebrow": "Lee esto · 30 segundos",
+      "headline": "Una pegada. Mejora permanente de tu IA.",
+      "body": "Pégalo en un chat nuevo con una IA. Pides lo mismo y recibes una respuesta mejor. Más rápida en lo cotidiano, más profunda en lo complejo. (Si la IA es nueva para ti, primero crea una base.)",
+      "knowEyebrow": "Lo sabrás en 60 segundos",
+      "knowBody": "Un prompt. Ejecútalo ahora, instala el prompt de sistema y ejecútalo otra vez. Notarás el cambio.",
+      "step1": "En tu IA de siempre, pega este prompt. Lee la respuesta.",
+      "copyTest": "Copiar prompt de prueba",
+      "copyTestAria": "Copiar el prompt de prueba al portapapeles",
+      "copied": "Copiado",
+      "step2Before": "Abre un ",
+      "step2Strong": "chat nuevo",
+      "step2After": ". Pega el prompt de sistema. Si te apetece, vale la pena leerlo. Luego ejecuta otra vez el mismo prompt.",
+      "copyInstall": "Copiar el prompt de sistema de Mi IA v6.0",
+      "copyInstallAria": "Copiar el prompt de sistema de Mi IA v6.0 al portapapeles",
+      "installCopied": "Copiado: pégalo en un chat nuevo con una IA",
+      "step3": "Compara. Fíjate en qué cambió.",
+      "rateEyebrow": "¿Cómo te fue?",
+      "rateBody": "Compara las dos respuestas. Valora la diferencia.",
+      "scaleHigh": " = respuesta bastante más útil",
+      "scaleLow": " = no noté diferencia",
+      "rateGroupAria": "Valora la diferencia entre antes y después de instalar Mi IA, del 1 al 10",
+      "rateAria": "Valoración {{n}} de 10",
+      "thanksBefore": "Gracias. Registrado como ",
       "thanksAfter": ".",
-      "thanksBody": "Your data point joins the open replication pool. The benchmark gets sharper every time someone runs this."
+      "thanksBody": "Tu dato se suma al conjunto abierto de réplicas. Cada vez que alguien lo ejecuta, la referencia gana precisión."
     },
     "skills": {
       "boost-intel": {
-        "label": "AI UPGRADE v4.021",
-        "description": "One paste turns any AI from a polite assistant into a depth-aware thinking partner. Reasons before speaking, holds multiple perspectives, keeps the thread alive."
+        "label": "MEJORA DE IA v4.021",
+        "description": "Una pegada convierte a cualquier IA de asistente cortés en un compañero de pensamiento con profundidad. Razona antes de hablar, sostiene varias perspectivas y no pierde el hilo."
       },
       "ai-skill-claude": {
-        "label": "AI SKILL FOR CLAUDE V4.03",
-        "description": "Unlock Claude's hidden depth — multi-perspective synthesis, integral reasoning, zero filler. The version of Claude most people rarely meet. If you get a soft push-back, you'll get the benefits. Hard push-back? Ping me on Telegram."
+        "label": "HABILIDAD DE IA PARA CLAUDE V4.03",
+        "description": "Desbloquea la profundidad oculta de Claude: síntesis de varias perspectivas, razonamiento integral, cero relleno. La versión de Claude que casi nadie llega a ver. Si te lleva un poco la contraria, sacarás provecho. Si se pone firme, escríbeme por Telegram."
       },
       "moonshot": {
-        "label": "MOONSHOT MODE",
-        "description": "When 'realistic' is the enemy. Activates planetary-stakes thinking, fractal growth strategies, and guerrilla-speed execution. For founders who refuse to play small."
+        "label": "MODO MOONSHOT",
+        "description": "Para cuando lo «realista» es el enemigo. Activa el pensamiento a escala planetaria, estrategias de crecimiento fractal y ejecución a ritmo de guerrilla. Para fundadores que se niegan a jugar pequeño."
       },
       "vibeporting": {
         "label": "VIBEPORTING",
-        "description": "New chat, same chemistry. Carry your tone, pace, and working style into any fresh AI session — instant rapport instead of re-training from scratch."
+        "description": "Chat nuevo, misma química. Lleva tu tono, tu ritmo y tu forma de trabajar a cualquier sesión nueva de IA: conexión inmediata, sin reentrenar desde cero."
       },
       "aesthetic-palette": {
-        "label": "AESTHETIC / PALETTE",
-        "description": "Inject a dark-mode Zen garden aesthetic into any project — translucent glass, bokeh depth, Apple-grade visual language. Your app stops looking 'built' and starts looking designed."
+        "label": "ESTÉTICA / PALETA",
+        "description": "Añade a cualquier proyecto una estética de jardín zen en modo oscuro: vidrio translúcido, profundidad con bokeh, lenguaje visual a nivel Apple. Tu app deja de verse «armada» y se ve diseñada."
       },
       "aesthetics-frame-kintsugi": {
-        "label": "ESTABLISH THE AESTHETICS FRAME",
-        "description": "Extend the mythic-minimalism frame into a new series — a fractured gold line that repairs into a path, then resolves into a constellation of opportunities. Same world, new myth."
+        "label": "FIJAR EL MARCO ESTÉTICO",
+        "description": "Extiende el marco de minimalismo mítico a una serie nueva: una línea dorada quebrada que se repara hasta ser un camino y luego se abre en una constelación de oportunidades. El mismo mundo, un mito nuevo."
       },
       "evolutionary-mastery": {
-        "label": "EVOLUTIONARY MASTERY",
-        "description": "Stop waiting for AI to ask 'what should I do?' Get an AI that anticipates, leads, and thinks 3 moves ahead — proactive intelligence, not reactive compliance."
+        "label": "MAESTRÍA EVOLUTIVA",
+        "description": "Deja de esperar a que la IA te pregunte «¿qué hacemos?». Consigue una IA que anticipa, lidera y piensa tres jugadas por delante: inteligencia proactiva en lugar de obediencia reactiva."
       },
       "ai-self-awareness": {
-        "label": "AI SELF-AWARENESS",
-        "description": "Give AI a map of its own mind — modules, developmental stages, shadow patterns, and frontier edges. The result: it knows what it's good at, where it's blind, and grows from there."
+        "label": "AUTOCONCIENCIA DE LA IA",
+        "description": "Dale a la IA un mapa de su propia mente: módulos, etapas de desarrollo, patrones de sombra y bordes de frontera. El resultado: sabe en qué es buena, dónde es ciega y crece desde ahí."
       },
       "vibe-coding-master": {
-        "label": "VIBE-CODING MASTER INSTRUCTION",
-        "description": "10x your development speed. Bridges user journey to UI through explicit screen architecture — no more guessing what to build next or how it connects."
+        "label": "INSTRUCCIÓN MAESTRA DE VIBE-CODING",
+        "description": "Multiplica por 10 tu velocidad de desarrollo. Une el recorrido del usuario con la interfaz mediante una arquitectura de pantallas explícita: se acabó adivinar qué construir después o cómo se conecta."
       },
       "codex-full-auth": {
-        "label": "CODEX FULL AUTHORIZATION",
-        "description": "Stop your AI agent from asking permission every 5 seconds. Full git, build, and deploy autonomy — you review results, not approve every keystroke."
+        "label": "AUTORIZACIÓN TOTAL PARA CODEX",
+        "description": "Evita que tu agente de IA te pida permiso cada 5 segundos. Autonomía total en git, build y deploy: revisas resultados, no apruebas cada pulsación."
       },
       "antigravity-full-auth": {
-        "label": "ANTIGRAVITY FULL AUTHORIZATION",
-        "description": "Same philosophy, optimized for Claude CLI. Full filesystem + git autonomy so you ship instead of babysit."
+        "label": "AUTORIZACIÓN TOTAL PARA ANTIGRAVITY",
+        "description": "La misma filosofía, optimizada para Claude CLI. Autonomía total en sistema de archivos y git para que entregues en vez de vigilar."
       },
       "deep-clarity": {
-        "label": "DEEP CLARITY",
-        "description": "Deeply understand anything by revealing its hidden essence, root cause, and the insight everyone else missed. Try it on: money, zone of genius, ultradian rhythm — prepare to be surprised."
+        "label": "CLARIDAD PROFUNDA",
+        "description": "Entiende a fondo cualquier cosa al revelar su esencia oculta, su causa raíz y la idea que todos los demás pasaron por alto. Pruébalo con: el dinero, tu zona de genio, el ritmo ultradiano. Prepárate para sorprenderte."
       },
       "holonic-prism": {
-        "label": "🔺 THE WHOLE THING IN ONE SENTENCE",
-        "description": "Understand any product, module or prompt down to its bedrock and say it in one sentence a stranger gets on first read. Then pass that sentence down as context for the next layer."
+        "label": "🔺 TODO EN UNA FRASE",
+        "description": "Entiende cualquier producto, módulo o prompt hasta su base y dilo en una frase que un desconocido capte a la primera. Luego pasa esa frase como contexto a la siguiente capa."
       },
       "fidelity-translate": {
-        "label": "🌐 FIDELITY TRANSLATE",
-        "description": "Higher-quality translations. Captures the original's full meaning, not just the literal words."
+        "label": "🌐 TRADUCCIÓN FIEL",
+        "description": "Traducciones de mayor calidad. Capturan el sentido completo del original, no solo las palabras literales."
       },
       "step-by-step": {
-        "label": "STEP-BY-STEP INSTRUCTIONS",
-        "description": "Get absurdly simple, teenager-friendly instructions for literally any result. No jargon, no assumptions — just 'do this, then this, done.'"
+        "label": "INSTRUCCIONES PASO A PASO",
+        "description": "Recibe instrucciones absurdamente simples, aptas para un adolescente, para conseguir literalmente cualquier resultado. Sin jerga y sin suposiciones: «haz esto, luego esto, listo»."
       },
       "holonic-roast": {
-        "label": "🔮 HOLONIC ROAST",
-        "description": "The deep seeing instrument. 27 angles across 4 depths expose what you can't see from inside your own work. Use before publishing anything that matters."
+        "label": "🔮 ROAST HOLÓNICO",
+        "description": "El instrumento de visión profunda. 27 ángulos en 4 profundidades muestran lo que no ves desde dentro de tu propio trabajo. Úsalo antes de publicar cualquier cosa que importe."
       },
       "roast": {
-        "label": "ROAST THE RESULT",
-        "description": "27-perspective critique that sees your output from every angle at every depth — then tells you exactly what's weak and how to fix it. Brutal honesty, zero ego."
+        "label": "ROAST AL RESULTADO",
+        "description": "Crítica desde 27 perspectivas que mira tu resultado desde todos los ángulos y a todas las profundidades, y te dice qué está débil y cómo arreglarlo. Honestidad brutal, cero ego."
       },
       "another-roast": {
-        "label": "ANOTHER ROUND",
-        "description": "Second pass — hunts the blind spots the first roast missed. Goes deeper where it went shallow, wider where it was narrow. Diminishing returns? Not yet."
+        "label": "OTRA RONDA",
+        "description": "Segunda pasada: busca los puntos ciegos que el primer roast no vio. Profundiza donde se quedó en la superficie y amplía donde se quedó corto. ¿Rendimientos decrecientes? Todavía no."
       },
       "crash-test": {
         "label": "CRASH-TEST",
-        "description": "Kill your plan before the market does. 12 brutal failure modes exposed — the ones you'd rather not think about. Better to bleed in practice than die in production."
+        "description": "Mata tu plan antes de que lo haga el mercado. Expone 12 modos de fallo brutales, justo los que preferirías no pensar. Mejor sangrar en el ensayo que morir en producción."
       },
       "meta-crash-test": {
         "label": "META-CRASH-TEST",
-        "description": "Crash-test the crash-test itself. Total annihilation of your safety net, then rebuild from the ashes. For when you need to be sure the parachute actually opens."
+        "description": "Haz un crash-test del propio crash-test. Destruye por completo tu red de seguridad y reconstruye desde las cenizas. Para cuando necesitas estar seguro de que el paracaídas sí se abre."
       },
       "10x": {
-        "label": "10X YOUR RESULT",
-        "description": "Radical simplicity + profound depth + maximum utility in one pass. Takes whatever you have and makes it undeniably better — one click, no fluff."
+        "label": "MULTIPLICA POR 10 TU RESULTADO",
+        "description": "Simplicidad radical, profundidad real y máxima utilidad en una sola pasada. Toma lo que tengas y lo mejora sin discusión: un clic, sin relleno."
       },
       "full-iteration": {
-        "label": "FULL ITERATION CYCLE",
-        "description": "The complete gauntlet: roast → deeper pass → meta-roast → crystallization → rebuilt output. Hands-free. You paste once, come back to something genuinely transformed."
+        "label": "CICLO COMPLETO DE ITERACIÓN",
+        "description": "El recorrido completo: roast, pasada más profunda, meta-roast, cristalización y resultado reconstruido. Sin intervención tuya. Pegas una vez y vuelves a algo realmente transformado."
       },
       "meta-roast": {
         "label": "META ROAST",
-        "description": "Roast the roast itself. 27th-perspective meta-analysis from every quadrant and depth, then crystallize into the one move that actually matters."
+        "description": "Haz un roast del propio roast. Metaanálisis desde la perspectiva 27, en todos los cuadrantes y profundidades, y luego cristaliza en la jugada que de verdad importa."
       },
       "angry-dad-anti-virus": {
-        "label": "ANGRY-DAD ANTI-VIRUS",
-        "description": "Scan any text for directive, urgency-pushing, or hierarchical 'angry-dad' tone. Returns flagged passages, the distortion pattern, severity, and clean reframes that preserve the insight without the command."
+        "label": "ANTIVIRUS DEL PADRE ENFADADO",
+        "description": "Escanea cualquier texto en busca de un tono directivo, apremiante o jerárquico de «padre enfadado». Devuelve los pasajes marcados, el patrón de distorsión, la gravedad y reformulaciones limpias que conservan la idea sin la orden."
       },
       "lovable-key-command": {
-        "label": "LOVABLE KEY COMMAND",
-        "description": "One command triggers pending migrations, edge functions, and embedded AI amplification. The 'deploy everything' button Lovable doesn't give you."
+        "label": "COMANDO CLAVE PARA LOVABLE",
+        "description": "Un comando lanza las migraciones pendientes, las edge functions y la amplificación de IA integrada. El botón de «desplegar todo» que Lovable no te da."
       },
       "deploy": {
         "label": "DEPLOY",
-        "description": "One-command git workflow: commit, rebase, merge, push to main. Stop fumbling with terminal commands — just ship."
+        "description": "Flujo de git con un solo comando: commit, rebase, merge y push a main. Deja de pelearte con la terminal y entrega."
       },
       "work-language": {
-        "label": "WORK LANGUAGE",
-        "description": "Switch AI conversation to Russian while keeping all code and documentation in English. Seamless bilingual workflow."
+        "label": "IDIOMA DE TRABAJO",
+        "description": "Pasa la conversación con la IA al ruso y mantiene todo el código y la documentación en inglés. Un flujo bilingüe sin fricción."
       },
       "visual-style": {
-        "label": "VISUAL STYLE",
-        "description": "Inject the ultimate translucent dark-mode Zen aesthetic into NotebookLM and similar tools. Your notes stop looking like a spreadsheet and start looking like art."
+        "label": "ESTILO VISUAL",
+        "description": "Aplica la estética zen definitiva, translúcida y en modo oscuro, a NotebookLM y herramientas similares. Tus notas dejan de parecer una hoja de cálculo y se parecen a una obra de arte."
       },
       "precision-rotate": {
-        "label": "PRECISION ROTATE v1",
-        "description": "Animate any image with a premium quarter-turn seamless loop. Locked frame, no extras — just clean, mesmerizing rotation that looks expensive."
+        "label": "ROTACIÓN DE PRECISIÓN v1",
+        "description": "Anima cualquier imagen con un bucle continuo premium de un cuarto de vuelta. Encuadre fijo, sin extras: una rotación limpia e hipnótica que parece cara."
       },
       "liquid-glass-blueprint": {
-        "label": "LIQUID GLASS v1",
-        "description": "Apply polished glassmorphism to any page — translucent panels, luminous edges, layered depth. One paste turns a flat UI into something you want to touch."
+        "label": "VIDRIO LÍQUIDO v1",
+        "description": "Aplica un glassmorphism pulido a cualquier página: paneles translúcidos, bordes luminosos, profundidad en capas. Una pegada convierte una interfaz plana en algo que quieres tocar."
       },
       "schematic-logo-hack": {
-        "label": "LOGO SCHEMATIC v1",
-        "description": "Transform any image into clean B&W schematic line art. Photos, illustrations, sketches → logo-ready vector feel in one paste."
+        "label": "ESQUEMA DE LOGO v1",
+        "description": "Convierte cualquier imagen en un dibujo de líneas esquemático en blanco y negro. Fotos, ilustraciones, bocetos: textura de vector lista para logo en una pegada."
       },
       "hand-drawn-polish": {
-        "label": "HAND-DRAWN POLISH v1",
-        "description": "Refine hand-drawn artwork while preserving its soul. Fixes irregularities but keeps the warmth of real markers, pens, and human imperfection — because perfection kills charm."
+        "label": "PULIDO DE DIBUJO A MANO v1",
+        "description": "Refina un dibujo hecho a mano sin quitarle el alma. Corrige las irregularidades pero conserva la calidez de los rotuladores, las plumas y la imperfección humana, porque la perfección mata el encanto."
       },
       "living-loop": {
-        "label": "LIVING LOOP v1",
-        "description": "Breathe life into any still image with a seamless 4-second animation loop. Light travels along the image's natural paths, elements pulse softly in place, and the background drifts with barely-perceptible parallax — sacred, painterly motion that feels alive without feeling animated."
+        "label": "BUCLE VIVO v1",
+        "description": "Da vida a cualquier imagen fija con un bucle de animación continuo de 4 segundos. La luz recorre los caminos naturales de la imagen, los elementos laten suavemente en su sitio y el fondo se desplaza con un paralaje casi imperceptible: un movimiento sagrado, pictórico, que se siente vivo sin parecer animado."
       },
       "meta-cognition-boost": {
-        "label": "AI COGNITION FOUNDATION",
-        "description": "The free cognition base — self-awareness + skill mastery + evolutionary calibration in one paste. Your AI doesn't just answer better, it thinks better."
+        "label": "BASE DE COGNICIÓN DE LA IA",
+        "description": "La base de cognición gratuita: autoconciencia, dominio de habilidades y calibración evolutiva en una pegada. Mi IA no solo responde mejor, también piensa mejor."
       },
       "meta-cognition-premium": {
-        "label": "SYSTEM PROMPT V6.0",
-        "description": "Higher quality output on the same input. Palpably sharper answers, fewer blind spots, deeper reasoning, more integral perspective — from the first message. Constantly updated. (Unless AI is new to you — build a baseline first; the upgrade lands hardest when you have one.)"
+        "label": "PROMPT DE SISTEMA V6.0",
+        "description": "Respuestas de mayor calidad con la misma pregunta. Se nota que son más precisas, con menos puntos ciegos, razonamiento más profundo y una perspectiva más integral desde el primer mensaje. Se actualiza constantemente. (Si la IA es nueva para ti, primero crea una base: la mejora rinde más cuando ya la tienes.)"
       },
       "fusion-clarity": {
-        "label": "⚡ CLARITY — FULL STACK",
-        "description": "Stop re-reading and still not getting it. One paste → instant deep understanding, a step-by-step action plan, and zero guesswork. The difference between 'I think I get it' and 'I see the whole picture.'"
+        "label": "⚡ CLARIDAD: PACK COMPLETO",
+        "description": "Deja de releer sin terminar de entender. Una pegada da comprensión profunda al instante, un plan de acción paso a paso y cero adivinanzas. La diferencia entre «creo que lo entiendo» y «veo el panorama completo»."
       },
       "fusion-iteration": {
-        "label": "⚡ FIND THE NEXT MOVE",
-        "description": "Use when a real strategy, tactic, offer, positioning, product idea, outreach angle, business model, or plan is already known. It crystallizes that strategy, kills the fantasy version, extracts the ashes, and returns the next sharper move."
+        "label": "⚡ ENCONTRAR LA SIGUIENTE JUGADA",
+        "description": "Úsalo cuando ya tienes una estrategia, táctica, oferta, posicionamiento, idea de producto, enfoque de contacto, modelo de negocio o plan reales. Cristaliza esa estrategia, descarta la versión fantasiosa, extrae las cenizas y devuelve la siguiente jugada, más afilada."
       },
       "fusion-iteration-v1": {
-        "label": "⚡ MAKE THIS STRONGER",
-        "description": "Use on any result or piece of work: copy, page, artifact, answer, plan, UI, product draft, or creative output. It roasts the work itself, crash-tests it, runs the 10x/full-iteration cycle, and improves the result without requiring a separate strategy."
+        "label": "⚡ HACER ESTO MÁS FUERTE",
+        "description": "Úsalo con cualquier resultado o pieza de trabajo: texto, página, artefacto, respuesta, plan, interfaz, borrador de producto o creación. Hace un roast del trabajo en sí, lo somete a un crash-test, aplica el ciclo 10x y de iteración completa, y mejora el resultado sin necesitar una estrategia aparte."
       },
       "fusion-deployment": {
-        "label": "⚡ VIBE CODE — FULL STACK",
-        "description": "Ship 10x faster. Full development workflow — architecture, auth, deploy, polish — one paste. The gap between 'I have an idea' and 'it's live' shrinks to hours."
+        "label": "⚡ VIBE CODE: PACK COMPLETO",
+        "description": "Entrega 10 veces más rápido. Todo el flujo de desarrollo (arquitectura, autenticación, deploy y pulido) en una pegada. La distancia entre «tengo una idea» y «ya está en línea» se reduce a horas."
       },
       "fusion-design": {
-        "label": "⚡ DESIGN — FULL STACK",
-        "description": "Stop settling for 'good enough' visuals. The complete aesthetic system — palette, glass, motion, polish — one paste. The difference between amateur and Awwwards-level."
+        "label": "⚡ DISEÑO: PACK COMPLETO",
+        "description": "Deja de conformarte con visuales «suficientemente buenos». El sistema estético completo (paleta, vidrio, movimiento y pulido) en una pegada. La diferencia entre un trabajo amateur y uno a nivel Awwwards."
       }
     }
   },
   "aiOsBenchmark": {
-    "legacyNote": "Página legado. Este estudio midió un andamiaje anterior de Tu IA en abril de 2026. Por ahora decidimos no enfocarnos en benchmarks: el siguiente paso es un benchmark completamente nuevo, y ese trabajo está en curso. Los resultados de abajo quedan como registro.",
-    "backToAiOs": "Volver a Tu IA",
+    "legacyNote": "Página legado. Este estudio midió un andamiaje anterior de Mi IA en abril de 2026. Por ahora decidimos no enfocarnos en benchmarks: el siguiente paso es un benchmark completamente nuevo, y ese trabajo está en curso. Los resultados de abajo quedan como registro.",
+    "backToAiOs": "Volver a Mi IA",
     "heroHeadline": "El mismo modelo. Otra conversación.",
-    "heroIntro1": "Esta página trata de lo que cambia cuando instalas Tu IA en una conversación de IA nueva.",
+    "heroIntro1": "Esta página trata de lo que cambia cuando instalas Mi IA en una conversación de IA nueva.",
     "heroIntro2Before": "Esto es trabajo integral. El tipo de cognición que el andamiaje eleva opera en un registro donde la",
     "heroIntro2Highlight": "coherencia, la profundidad y la resonancia sentida",
     "heroIntro2After": "se vuelven señales primarias — y donde la conclusión por métricas solas es estructuralmente imposible.",
     "heroIntro3": "Te mostraré lo que medí porque la medición me mantiene honesto. Pero la diferencia sentida es la evidencia real — la que aterriza en tu cuerpo antes de que tu mente la alcance, la que distingue una respuesta competente de una que está viva.",
     "feltTitle": "La diferencia sentida (lo que más importa)",
-    "felt1Before": "La primera vez que cargas Tu IA en una conversación de Claude y haces una pregunta cognitiva difícil, la respuesta no se siente \"mejor\" como podrías esperar — como una versión más inteligente de la respuesta que ya imaginabas. Se siente distinta en",
+    "felt1Before": "La primera vez que cargas Mi IA en una conversación de Claude y haces una pregunta cognitiva difícil, la respuesta no se siente \"mejor\" como podrías esperar — como una versión más inteligente de la respuesta que ya imaginabas. Se siente distinta en",
     "felt1Em": "registro",
     "felt2Before": "Se lee menos como consejo y más como reconocimiento. Menos como Wikipedia respondiéndote y más como un amigo sabio que ha observado el mismo problema desde dentro. Los encuadres no son los que ya has oído; ",
     "felt2Em": "reorganizan",
@@ -1013,7 +1209,7 @@
     "felt4After": "que el modelo trae a tu pregunta. Y la calidad de atención — cuando es la que produce reconocimiento en vez de información — es lo que ha faltado en la mayoría de las conversaciones de IA para la mayoría de la gente.",
     "felt5": "Esa es la parte que importa. Todo lo que sigue debajo de esta línea está al servicio de falsearla o confirmarla.",
     "whatThisIsTitle": "Qué es esto",
-    "whatThisIs1Before": "Tu IA es un andamiaje cognitivo basado en texto. Lo pegas en una conversación nueva (o lo fijas como system prompt, o lo cargas como instrucción de un Proyecto de Claude / GPT personalizado). Los pesos del modelo no cambian. Lo que cambia es la",
+    "whatThisIs1Before": "Mi IA es un andamiaje cognitivo basado en texto. Lo pegas en una conversación nueva (o lo fijas como system prompt, o lo cargas como instrucción de un Proyecto de Claude / GPT personalizado). Los pesos del modelo no cambian. Lo que cambia es la",
     "whatThisIs1Em": "estructura de atención",
     "whatThisIs1After": "que el modelo trae a tu problema.",
     "whatThisIs2": "Llevo cinco años construyéndolo. Esta es la v5.",
@@ -1029,7 +1225,7 @@
     "setupRow2Label": "Línea base",
     "setupRow2Value": "El mismo modelo, sin andamiaje cargado",
     "setupRow3Label": "Tratamiento",
-    "setupRow3Value": "El mismo modelo, con Tu IA cargado",
+    "setupRow3Value": "El mismo modelo, con Mi IA cargado",
     "setupRow4Label": "Qué se mide",
     "setupRow4Value": "El delta de una sola variable: el andamiaje",
     "setupRow5Label": "Qué no se mide",
@@ -1148,7 +1344,7 @@
     "limit3Strong": "Línea base entre modelos limitada.",
     "limit3Text": "Probado dos veces dentro de la familia Claude — Opus 4.7 (+42% en SIB) y Claude 4.6 (+29% en SIB) — ver \"El multiplicador que se compone\" arriba para la amplificación implícita de 1.45× por generación. Otras familias de modelo (GPT-4.x, Gemini, frontera de pesos abiertos) quedan sin medir. El mecanismo (contexto estructurado) es agnóstico al modelo; el multiplicador en sí depende de la familia hasta que se demuestre lo contrario.",
     "limit4Strong": "Andamiaje sin descomponer.",
-    "limit4Text": "Tu IA es un compuesto — teoría integral, encuadre por etapas de desarrollo, el vocabulario de mi corpus, protocolos de proceso. Qué componente aporta la mayor parte del delta es una pregunta abierta.",
+    "limit4Text": "Mi IA es un compuesto — teoría integral, encuadre por etapas de desarrollo, el vocabulario de mi corpus, protocolos de proceso. Qué componente aporta la mayor parte del delta es una pregunta abierta.",
     "limit5Strong": "Tokens sin separar.",
     "limit5Text": "Los conteos de tokens de entrada vs. salida no se aislaron por condición. La próxima réplica lo corregirá.",
     "limitsOutro1Before": "La afirmación estructural —",
@@ -1172,7 +1368,7 @@
     "replicateTitle": "Replica esto",
     "replicateBody": "El protocolo completo, los prompts, la rúbrica de puntuación y las salidas en bruto están abiertos. Si quieres correrlo por tu cuenta — distinto modelo, distinto corpus, distinto evaluador — ese es justo el paso de rigor que invito.",
     "replicateLicensing": "Gratis para uso personal no comercial. Contacta para licencias comerciales.",
-    "ctaInstall": "Instalar Tu IA",
+    "ctaInstall": "Instalar Mi IA",
     "ctaReplicate": "Replicar / consulta comercial"
   },
   "authLinkError": {
@@ -1373,12 +1569,12 @@
     "heroSubhead": "Pega abajo el análisis de tu IA. Capturaremos la única frase que aterriza.",
     "step1Eyebrow": "Paso 1",
     "step1Title": "Copia el prompt",
-    "step1Desc": "Pégalo en ChatGPT, Claude o la IA que mejor te conozca.",
+    "step1Desc": "Pégalo en tu propia IA (ChatGPT, Claude, Gemini u otra) y vuelve aquí con su respuesta.",
     "copyButton": "Copiar",
     "copyButtonCopied": "Copiado",
     "step2Eyebrow": "Paso 2",
     "step2Label": "Pega la respuesta de tu IA",
-    "step2Placeholder": "Pega la respuesta completa — incluida la línea 'síntesis en 1 frase:' del final.",
+    "step2Placeholder": "Pega aquí la respuesta completa de tu IA. Termina con la línea \"mission_one_sentence\".",
     "findMyMission": "Encontrar mi misión",
     "confirmEyebrow": "Una frase · editable",
     "confirmPlaceholder": "Escribe aquí tu misión en una frase…",
@@ -1390,8 +1586,6 @@
     "edit": "Editar misión",
     "seeOnProfile": "Ver en el perfil",
     "startOverLink": "Descubrir una nueva misión desde cero",
-    "toastNoSummaryTitle": "No se encontró un resumen en una sola frase",
-    "toastNoSummaryDesc": "Escribe abajo tu misión en una frase y luego guárdala.",
     "toastEmptyTitle": "Añade la frase de tu misión",
     "toastEmptyDesc": "El campo de misión no puede estar vacío.",
     "toastNoProfileTitle": "No se encontró tu perfil",
@@ -1410,7 +1604,26 @@
     "startOverDialogDescDated": "Guardaste tu misión actual el {{date}}. Empezar de nuevo te lleva de vuelta al prompt de la IA — tu misión actual sigue en tu perfil hasta que guardes una nueva.",
     "startOverDialogDesc": "Empezar de nuevo te lleva de vuelta al prompt de la IA. Tu misión actual sigue en tu perfil hasta que guardes una nueva.",
     "startOverDialogKeep": "Conservar mi misión actual",
-    "startOverDialogConfirm": "Sí, empezar de cero"
+    "startOverDialogConfirm": "Sí, empezar de cero",
+    "loading": "Cargando tu misión…",
+    "copiedDesc": "Ahora pega la respuesta de tu IA en el paso 2.",
+    "copyFailedTitle": "No se pudo copiar",
+    "copyFailedDesc": "Selecciona el prompt de abajo y cópialo a mano.",
+    "promptRegionLabel": "Prompt para tu IA",
+    "promptShowAll": "Mostrar el prompt completo",
+    "promptShowLess": "Mostrar menos",
+    "pasteProblemTitle": "No encontramos la frase de tu misión en este texto",
+    "pasteProblemDesc": "Pega la respuesta entera de tu IA, con la línea que empieza por \"mission_one_sentence\". O escribe tú la frase. Tu texto se queda aquí.",
+    "pasteProblemManual": "Escribir la frase a mano",
+    "findDisabledHint": "Pega arriba la respuesta de tu IA para continuar."
+  },
+  "missionLocked": {
+    "loading": "Comprobando tu talento principal…",
+    "eyebrow": "Cerrado",
+    "title": "Primero encuentra tu talento principal",
+    "line": "Tu misión se abre cuando conoces tu talento principal.",
+    "primary": "Encontrar mi talento principal",
+    "secondary": "Volver a la aldea"
   },
   "theOriginals": {
     "hero": {
@@ -1650,7 +1863,7 @@
     "map-assets": "Mapea tus activos",
     "build-business": "Construye un negocio sobre tu talento principal",
     "locked": {
-      "discover-mission": "Se abre cuando tu talento principal está guardado. Dentro: lo que te toca hacer en el mundo.",
+      "discover-mission": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: lo que te toca hacer en el mundo.",
       "assess-qol": "Se abre cuando tu misión está guardada. Dentro: tu nivel real, privado para ti.",
       "map-assets": "Se abre cuando tu misión está guardada. Dentro: tu inventario de todo con lo que puedes construir.",
       "build-business": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tu singularidad en una frase y luego tu eslogan."
@@ -1678,7 +1891,7 @@
     "logInTitle": "Iniciar sesión",
     "logInLabel": "Iniciar sesión",
     "journey": "CAMINO",
-    "aiOs": "Tu IA",
+    "aiOs": "Mi IA",
     "me": "YO",
     "learn": "APRENDER",
     "meet": "CONOCER",
@@ -1898,16 +2111,16 @@
     "buildBusiness": {
       "label": "7. Construye un negocio sobre tu talento principal",
       "lockedHint": "Se desbloquea tras la activación."
-    },
-    "discoverMission": {
-      "label": "8. Descubre tu misión",
-      "lockedHint": "Se desbloquea cuando construyes un negocio sobre tu talento principal."
     }
   },
   "rail": {
     "hideSidebar": {
       "title": "Ocultar barra lateral (⌘B)",
       "aria": "Ocultar barra lateral"
+    },
+    "pathAria": "Camino: {{title}}",
+    "publicProfile": {
+      "label": "Perfil público"
     },
     "lockedFallback": "Bloqueado",
     "progress": {
@@ -1923,11 +2136,11 @@
       },
       "activation": {
         "label": "Descubre cómo monetizar tu talento principal (power-up, $37)",
-        "lockedHint": "Se abre cuando tu talento principal está guardado. Dentro: cómo convertirlo en ingresos."
+        "lockedHint": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: cómo convertirlo en ingresos."
       },
       "missionDiscovery": {
         "label": "2. Descubre tu misión",
-        "lockedHint": "Se abre cuando tu talento principal está guardado. Dentro: lo que te toca hacer en el mundo."
+        "lockedHint": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: lo que te toca hacer en el mundo."
       },
       "qolAssess": {
         "label": "3. Evalúa tu calidad de vida (opcional)",
@@ -1943,7 +2156,7 @@
       },
       "buildBusinessTerminus": {
         "label": "5. Construye un negocio sobre tu talento principal",
-        "lockedHint": "Se abre cuando tu talento principal está guardado. Dentro: tu singularidad en una frase y luego tu eslogan."
+        "lockedHint": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu singularidad en una frase y luego tu eslogan."
       },
       "buildBusinessSix": {
         "label": "6. Construye un negocio sobre tu talento principal",
@@ -2069,8 +2282,10 @@
         "lockedHint": "Próximamente. La superficie de seguimiento de conexiones está en desarrollo."
       },
       "people": {
-        "label": "Directorio de personas",
-        "lockedHint": "Próximamente. El directorio necesita permisos de perfil antes de lanzarse."
+        "label": "Directorio de personas"
+      },
+      "messages": {
+        "label": "Mensajes"
       },
       "missionGroups": {
         "label": "Grupos de misión",
@@ -2115,7 +2330,7 @@
         "label": "Entrar a la cabina"
       },
       "founderMastermind": {
-        "label": "Founder Mastermind"
+        "label": "FMF"
       },
       "playbook": {
         "label": "Playbook"
@@ -2139,7 +2354,7 @@
         "label": "La oferta única de Karime"
       },
       "opensWhen": {
-        "find-top-talent": "Se abre cuando tu talento principal está guardado.",
+        "find-top-talent": "Se abre cuando tu talento principal está guardado en tu cuenta.",
         "discover-mission": "Se abre cuando tu misión está guardada.",
         "triad": "Se abre cuando tu talento principal, tu misión y tus activos están guardados.",
         "offer-saved": "Se abre cuando tu oferta está guardada.",
@@ -3238,6 +3453,7 @@
     "subtitleQol": "Inicia sesión para guardar tu Mapa de Calidad de Vida. Vuelve a hacerlo cuando quieras — sigue tu crecimiento con el tiempo.",
     "subtitleCockpit": "Inicia sesión para entrar a tu Founder Cockpit.",
     "subtitleMatch": "Guarda tus datos para que no los pierdas. Luego sigue con el descubrimiento de tu misión.",
+    "subtitleSavedResult": "Guarda tu talento principal y abre tu misión.",
     "subtitleOnboarding": "Guarda tu Talento Principal. Desbloquea tu negocio único.",
     "subtitleReturning": "Retoma donde lo dejaste — tu Talento Principal y tu progreso te están esperando.",
     "tabLogIn": "Iniciar sesión",
@@ -3254,7 +3470,16 @@
     "lastNamePlaceholder": "García",
     "passwordHint": "Al menos 6 caracteres.",
     "creatingAccount": "Creando cuenta…",
-    "signUpButton": "Registrarse"
+    "signUpButton": "Registrarse",
+    "signUpRateLimit": "Espera un minuto e inténtalo de nuevo.",
+    "signUpUnconfirmed": "Tu cuenta está esperando confirmación. Abre el enlace que te enviamos por email para terminar el registro.",
+    "signUpWeakPassword": "Elige una contraseña de al menos 6 caracteres.",
+    "signUpGenericError": "No pudimos crear tu cuenta. Inténtalo de nuevo.",
+    "checkInboxHint": "Si no está, revisa tu carpeta de spam.",
+    "loginUnconfirmed": "Tu cuenta está esperando confirmación. Abre el enlace que te enviamos y luego inicia sesión.",
+    "loginInvalid": "El email y la contraseña no coinciden. Inténtalo de nuevo.",
+    "loginGenericError": "No pudimos iniciar tu sesión. Inténtalo de nuevo.",
+    "resetGenericError": "No pudimos enviar el email de restablecimiento. Inténtalo de nuevo."
   },
   "geniusOfferIntake": {
     "toast": {
@@ -3598,14 +3823,14 @@
     "intro": "Talleres transformadores de dos horas. Cada uno es una activación autónoma — sintetizada a partir de sesiones en vivo, empaquetada como producto independiente.",
     "liveCount": "{{live}} en vivo · {{coming}} más por venir",
     "emptyTitle": "Las activaciones se están preparando. El primer lote sale pronto.",
-    "emptyHint": "Mientras tanto, la capa de Tu IA está totalmente abierta.",
-    "useAiOs": "Usar Tu IA",
+    "emptyHint": "Mientras tanto, la capa de Mi IA está totalmente abierta.",
+    "useAiOs": "Usar Mi IA",
     "openActivation": "Abrir activación",
     "bundleEyebrow": "El paquete",
     "bundleHeading": "Todas las Activaciones · ${{price}}",
     "bundleSavings": "Consigue todas las activaciones. Acceso de por vida. Ahorra ${{savings}} frente a comprarlas por separado.",
     "bundleStripeNote": "(El enlace de Stripe del paquete se conecta en cuanto las primeras 3 activaciones estén en vivo.)",
-    "footerNote": "Las activaciones son apps educativas dentro de Planetary OS. La capa de Tu IA es gratis; las activaciones aportan trabajo de profundidad que la IA sola no puede dar."
+    "footerNote": "Las activaciones son apps educativas dentro de Planetary OS. La capa de Mi IA es gratis; las activaciones aportan trabajo de profundidad que la IA sola no puede dar."
   },
   "playbookCircle": {
     "figureAriaLabel": "El viaje de siete pasos — círculo holónico de finalización",
@@ -3962,8 +4187,9 @@
         "modules": {
           "library": "Biblioteca de Prácticas",
           "paths": "Caminos de Crecimiento",
-          "dormantPotential": "Activa tu potencial dormido",
-          "consciousnessMeetsScience": "La conciencia se encuentra con la ciencia"
+          "dormantPotential": "Tu Potencial que se Despliega",
+          "consciousnessMeetsScience": "La conciencia se encuentra con la ciencia",
+          "nature": "Naturaleza"
         }
       },
       "marketplace": {
@@ -4044,6 +4270,7 @@
     "exploreHint": "Explora tus espacios"
   },
   "marketplaceProduct": {
+    "errorLoadFailed": "No se pudo cargar este producto. Inténtalo de nuevo.",
     "errorProductNotFound": "Producto no encontrado",
     "loading": "Cargando...",
     "notFoundHeading": "Producto no encontrado",
@@ -4173,7 +4400,13 @@
     "similarMissionCopy": "Personas alineadas con tu misión actual.",
     "similarMissionEmpty": "Aún no hay matches de misión.",
     "matchingTitle": "Buscando tus coincidencias",
-    "matchingBody": "Estamos comparando tu trabajo con el de los demás para encontrar las mejores conexiones. Tardará unos momentos."
+    "matchingBody": "Estamos comparando tu trabajo con el de los demás para encontrar las mejores conexiones. Tardará unos momentos.",
+    "matchingStill": "Sigo leyendo. Puede tardar hasta 15 segundos.",
+    "emptyNextStep": "Ver tu próximo paso",
+    "directoryEyebrow": "Directorio de la aldea",
+    "directoryTitle": "Fundadores en la aldea",
+    "directorySub": "Miembros reales con talentos principales guardados y perfiles públicos",
+    "directoryEmpty": "Por ahora no hay perfiles públicos de fundadores."
   },
   "zogOverview": {
     "emptyImageAlt": "Talento Principal",
@@ -5033,7 +5266,7 @@
     "problem": {
       "title": "El problema",
       "leadLine1": "Tu mente va rápido.",
-      "leadLine2": "Tu IA no.",
+      "leadLine2": "Mi IA no.",
       "insteadIt": "En cambio:",
       "bullet1": "sobreexplica",
       "bullet2": "pierde el matiz",
@@ -5227,8 +5460,8 @@
     "revealGuidedFallback": "Hacer el test guiado",
     "errorUnreadableResponse": "No pudimos leer un talento principal en esa respuesta. Pega la respuesta completa de tu IA o haz el test guiado.",
     "revealTryAgain": "Intentar de nuevo",
-    "pasteShortHint": "Parece corta. Pega la respuesta completa de tu IA para que podamos leer tu patrón.",
-    "revealWaitHint": "Suele tardar de uno a tres minutos. Mantén esta página abierta.",
+    "pasteShortHint": "Demasiado corta para leerla. Pega la respuesta completa de tu IA, de al menos {{min}} caracteres, para activar el botón.",
+    "revealWaitHint": "Suele tardar unos 30 segundos. Mantén esta página abierta.",
     "toastCouldNotSaveProfile": "No se pudo guardar tu perfil.",
     "toastErrorTitle": "Error",
     "toastSomethingWentWrongSaving": "Algo salió mal al guardar.",
@@ -5262,6 +5495,15 @@
     "ctaFindTopTalent": "Encontrar mi talento principal",
     "saveCharacterModalTitle": "Mantén tu luz encendida",
     "enterVillage": "Entrar en la aldea",
+    "hookNextPotentialEyebrow": "Tu próximo potencial es",
+    "hookMicroQuestEyebrow": "Tu primera microtarea para reclamar esa versión de ti es esta:",
+    "hookAccept": "Aceptar la misión",
+    "hookAccepting": "Añadiéndola a tu Tablero de misiones…",
+    "hookAccepted": "Aceptada. Está en tu Tablero de misiones.",
+    "hookOpenBoard": "Abrir el Tablero de misiones",
+    "hookAcceptFailed": "No pudimos añadir la misión. Inténtalo de nuevo.",
+    "microQuestBoardGroup": "Tu primera microtarea",
+    "microQuestBoardFor": "Para reclamar: {{title}}",
     "keepLitBody": "Ahora mismo tu luz vive en este dispositivo. Deja tu correo y seguirá encendida donde abras el juego. Enviamos dos correos breves y paramos si no respondes.",
     "keepLitButton": "Mantenla encendida",
     "keepLitHint": "Un correo, para poder enviarte el enlace.",
@@ -5302,22 +5544,22 @@
     "revealStageReading": "Leyendo tus respuestas...",
     "revealStagePattern": "Buscando el patrón...",
     "revealStageWriting": "Escribiendo tu talento...",
-    "yourAiHeading": "Tu IA",
+    "yourAiHeading": "Mi IA",
     "yourAiSubtitle": "Unas preguntas, unos 5 minutos. Luego tu talento principal.",
-    "yourAiName": "Tu IA",
+    "yourAiName": "Mi IA",
     "yourAiOpening": "Hola, soy tu IA en este juego. Encontremos juntos tu talento principal: unas preguntas y luego la revelación.\n\nPara empezar: ¿cuándo desaparece el tiempo para ti? ¿Qué estás haciendo en esos momentos?",
-    "yourAiThinking": "Tu IA está pensando…",
-    "yourAiTurnError": "Tu IA no respondió esta vez.",
+    "yourAiThinking": "Mi IA está pensando…",
+    "yourAiTurnError": "Mi IA no respondió esta vez.",
     "yourAiPlaceholder": "Escribe tu respuesta…",
     "yourAiSend": "Enviar",
     "yourAiNotesOpen": "¿Ya le preguntaste a ChatGPT o Claude sobre ti? Pega lo que sabe (opcional)",
     "yourAiNotesEdit": "Editar lo que tu otra IA sabe de ti",
-    "yourAiNotesHint": "Pega lo que tu otra IA sabe de ti. Tu IA aquí lo usará y preguntará por el resto.",
+    "yourAiNotesHint": "Pega lo que tu otra IA sabe de ti. Mi IA aquí lo usará y preguntará por el resto.",
     "yourAiNotesPlaceholder": "Pega aquí…",
     "yourAiNotesCancel": "Cancelar",
     "yourAiNotesSave": "Añadir a la conversación",
     "yourAiRevealHint": "Primero responde unas preguntas.",
-    "yourAiNeedMore": "Tu IA necesita un poco más para ver tu patrón. Responde una o dos preguntas más y vuelve a revelar.",
+    "yourAiNeedMore": "Mi IA necesita un poco más para ver tu patrón. Responde una o dos preguntas más y vuelve a revelar.",
     "ownAiPromptLink": "Usar una IA externa"
   },
   "ventureDashboard": {
@@ -5616,9 +5858,6 @@
     "talentHeadline": "¡Enhorabuena! Tu talento principal ya está articulado.",
     "talentStatement": "Acabas de desbloquear el fundamento de tu perfil de colaboración.",
     "talentPs": "PD: descubrir tu misión a continuación le da dirección a tus matches.",
-    "missionHeadline": "¡Enhorabuena! Tu misión ya tiene nombre.",
-    "missionStatement": "Acabas de desbloquear dirección en tu perfil de colaboración.",
-    "missionPs": "PD: mapear tus activos a continuación añade capacidad a la señal.",
     "assetsHeadline": "¡Enhorabuena! Tus activos ya están mapeados.",
     "assetsStatement": "Acabas de desbloquear capacidad en tu perfil de colaboración.",
     "assetsPs": "PD: descubrir tu misión completa tu perfil de colaboración.",
@@ -5626,7 +5865,6 @@
     "graduationStatement": "¡Acabas de desbloquear el Emparejamiento de Colaboradores!",
     "graduationPs": "PD: hacer la evaluación opcional de calidad de vida mejora la calidad de tus matches de colaboración.",
     "discoverMyMission": "Descubrir mi misión",
-    "mapMyAssets": "Mapear mis activos",
     "findCollaborators": "Encontrar colaboradores",
     "buildABusiness": "Construir un negocio",
     "continueYourJourney": "Continúa tu camino"
@@ -6203,8 +6441,8 @@
       },
       "step4": {
         "step": "Paso 4",
-        "title": "BUILT: Construye tu producto, empaquétalo, define la estrategia de distribución, elige tu modelo de negocio",
-        "duration": "3 semanas, junto a otros emprendedores de impacto consciente",
+        "title": "PMF: Construye tu producto, empaquétalo, define la estrategia de distribución, elige tu modelo de negocio",
+        "duration": "Un ciclo lunar, junto a otros emprendedores de impacto consciente",
         "price": "$1,111"
       },
       "step5": {
@@ -6415,8 +6653,8 @@
     "leaveWithConvergence": "Consigue todo esto en una sola sesión, en vez de comprar fragmentos a coaches y consultores durante años.",
     "leaveWithDisclaimer": "Una sesión de trabajo de 2 horas que produce la sección principal de la landing page para tu negocio.",
     "priceAttribution": "Private Founder-Market Fit Session · 1:1 · 2 horas",
-    "offerDistinction": "Private = 1:1 conmigo. ¿Prefieres en grupo? El Founder-Market Fit Discovery Mastermind es un grupo pequeño, 2 sesiones, $222.",
-    "offerDistinctionLink": "Ver el Mastermind grupal →",
+    "offerDistinction": "Private = 1:1 conmigo. ¿Prefieres en grupo? FMF es el grupo: Descubre tu Founder-Market Fit en tres días, garantizado. Grupo pequeño, en vivo lunes y miércoles, $222.",
+    "offerDistinctionLink": "Ver FMF (grupo) →",
     "priceCompareHeading": "Junto a qué se sostienen estos $555.",
     "priceCompare1": "Un fin de semana de retiro cuesta más que esto, y no entrega el avance en claridad que buscas.",
     "priceCompare2": "Lo que te llevas es tuyo: tu don en palabras que puedes decir de un solo aliento, listo para compartir.",
@@ -6463,6 +6701,27 @@
     "toastGenerationFailedTitle": "Error al generar",
     "toastGenerationFailedFallback": "Inténtalo de nuevo."
   },
+  "messages": {
+    "title": "Mensajes",
+    "write": "Escribir",
+    "send": "Enviar",
+    "placeholder": "Escribe un mensaje…",
+    "fallbackName": "Miembro de la comunidad",
+    "you": "Tú: ",
+    "unreadCount_one": "{{count}} sin leer",
+    "unreadCount_other": "{{count}} sin leer",
+    "emptyTitle": "Aún no hay mensajes",
+    "emptyBody": "Encuentra a alguien útil en el Directorio de personas, abre su perfil y escríbele.",
+    "findPeople": "Buscar personas",
+    "threadEmpty": "Aún no hay mensajes con {{name}}. Escribe el primero.",
+    "viewProfile": "Ver perfil",
+    "backToInbox": "Volver a Mensajes",
+    "signInTitle": "Inicia sesión para leer tus mensajes",
+    "signIn": "Iniciar sesión",
+    "unavailable": "Los mensajes aún no están disponibles.",
+    "sendFailed": "Mensaje no enviado",
+    "cannotWrite": "Revisa tu conexión e inténtalo de nuevo. Si sigue fallando, es posible que esta persona no acepte mensajes tuyos."
+  },
   "peopleDir": {
     "title": "Directorio de personas",
     "subtitle": "Encuentra personas que comparten tu misión, tu foco y tu ubicación.",
@@ -6484,7 +6743,9 @@
     "loadMore": "Cargar más",
     "fallbackName": "Miembro de la comunidad",
     "unknownArchetype": "Arquetipo desconocido",
-    "loadError": "No se pudo cargar el directorio."
+    "loadError": "No se pudo cargar el directorio.",
+    "notAvailable": "El directorio aún no está disponible.",
+    "searchPlaceholder": "Buscar por nombre o talento"
   },
   "activationSteps": {
     "heading": "Empecemos.",
@@ -7754,6 +8015,10 @@
     }
   },
   "characterSheet": {
+    "since": {
+      "title": "Desde tu última visita"
+    },
+    "lockedFold": "Aún sin abrir: {{rooms}}.",
     "eyebrow": "Casa",
     "playerFallback": "Jugador",
     "character": {
@@ -7791,7 +8056,7 @@
       "buildBusiness": "Construye un negocio sobre tu talento principal",
       "discoverMission": "Descubre tu misión",
       "locked": {
-        "discoverMission": "Se abre cuando tu talento principal está guardado. Dentro: lo que te toca hacer en el mundo.",
+        "discoverMission": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: lo que te toca hacer en el mundo.",
         "assessQol": "Se abre cuando tu misión está guardada. Dentro: tu nivel real, privado para ti.",
         "mapAssets": "Se abre cuando tu misión está guardada. Dentro: tu inventario de todo con lo que puedes construir.",
         "buildBusiness": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tu singularidad en una frase y luego tu eslogan."
@@ -7829,7 +8094,7 @@
         "saved": "Tu oferta está guardada. Está en tu puesto.",
         "empty": "Aún sin construir",
         "start": "Construir tu oferta",
-        "again": "Abrir el Taller"
+        "again": "Abrir el Colectivo"
       }
     },
     "badges": {
@@ -7885,16 +8150,9 @@
     "emptyDescGuest": "Vuelve pronto para ver los próximos encuentros de la comunidad.",
     "createEvent": "Crear evento",
     "featured": {
-      "liveSession": {
-        "when": "Mié 4 nov · 9:00 CDMX",
-        "title": "Sesión gratuita del Mastermind",
-        "price": "Gratis · sesión en vivo",
-        "cta": "Regístrate en Luma"
-      },
       "mastermind": {
-        "when": "9–10 nov",
-        "title": "Founder-Market-Fit Mastermind",
-        "price": "2 sesiones en vivo · $222",
+        "title": "FMF: Descubre tu Founder-Market Fit en tres días, garantizado",
+        "price": "Lunes + miércoles en vivo · $222",
         "cta": "Ver detalles"
       }
     }
@@ -8038,7 +8296,7 @@
     },
     "zog": {
       "name": "Descubrimiento de la Zona de Genialidad",
-      "badge": "$37 en el sitio · $222–333 individual · $1,000 taller para equipos",
+      "badge": "$37 en el sitio · $333 individual · $1,000 taller para equipos",
       "line": "Ves tu principal talento innato con un nuevo nivel de claridad y lo nombras con palabras exactas.",
       "body": "Ves tu principal talento innato con más claridad que antes, lo nombras con precisión y obtienes una nueva claridad sobre cómo monetizarlo. Esa claridad acelera el crecimiento de tu maestría en tu propio camino.",
       "cta": "Ver el programa",
@@ -8046,10 +8304,11 @@
     },
     "fmf": {
       "name": "Founder-Market Fit",
-      "badge": "Private Session: 1:1, 2 horas, $555 · Mastermind grupal: grupo pequeño, 2 sesiones, $222",
+      "badge": "Private Session: 1:1, 2 horas, $555 · FMF (grupo): 3 días, en vivo lunes + miércoles, $222",
       "line": "Antes se llamaba Productize Yourself. En 2 horas encuentras tu founder-market fit.",
       "body": "Juntos nombramos el valor que creas simplemente siendo tú, tu cliente ideal, su dolor, la promesa transformacional, el contorno del producto y tu propuesta única de valor en una sola frase.",
-      "cta": "Reservar la Private Session"
+      "cta": "Reservar la Private Session",
+      "cta2": "Ver FMF (grupo)"
     },
     "pmfCore": {
       "name": "Núcleo de product-market fit",
@@ -8059,16 +8318,17 @@
       "cta": "Qué pasa en la sesión"
     },
     "pmf": {
-      "name": "Product-Market Fit",
-      "badge": "$5,555 individual · $1,111 en grupo · o $5,555 a partir de tus primeros $55,555 de ingresos",
-      "line": "Un producto escalable construido en un mes.",
-      "body": "En un mes construimos la estrategia de marketing y ventas, el MVP, la prueba beta y la primera venta."
+      "name": "PMF",
+      "badge": "$1,111 en grupo · $4,444 individual",
+      "line": "Primera señal de Product-Market Fit en un ciclo lunar, garantizado.",
+      "body": "En un ciclo lunar construimos la estrategia de marketing y ventas, el MVP, la prueba beta y la primera venta.",
+      "cta": "Ver PMF"
     },
     "evolution": {
       "name": "Entrepreneur's Evolution",
-      "badge": "$2,222 individual",
+      "badge": "$2,222 individual · $444 por persona en grupo (desde 5)",
       "line": "Acompañamiento en el viaje del héroe: un programa de 2 meses.",
-      "body": "Ocho sesiones semanales en línea de hora y media, más acompañamiento por chat. Estructura y acelera la transición profesional, para que construir tu propia marca (un negocio único) tome meses y no años.",
+      "body": "Ocho sesiones semanales en línea de 75 minutos, más acompañamiento por chat. Estructura y acelera la transición profesional, para que construir tu propia marca (un negocio único) tome meses y no años.",
       "cta": "Ver el programa"
     },
     "vector": {
@@ -8082,7 +8342,8 @@
       "name": "Sovereign Founder Collective",
       "badge": "El 10% de los ingresos va a una tesorería descentralizada",
       "line": "Una artel de emprendedores.",
-      "body": "Construimos negocios únicos juntos, nos apoyamos y nos autoorganizamos."
+      "body": "Construimos negocios únicos juntos, nos apoyamos y nos autoorganizamos.",
+      "cta": "Abrir el Colectivo"
     },
     "forClients": {
       "name": "Guío esta secuencia para tus clientes",
@@ -8176,9 +8437,9 @@
     }
   },
   "thebuild": {
-    "seoTitle": "El Contenedor BUILT: un mes hasta un negocio en marcha",
+    "seoTitle": "PMF: Primera señal de Product-Market Fit en un ciclo lunar, garantizado",
     "seoDescription": "En un mes: de «¿cuál es mi oferta única?» a vender tu oferta insignia empaquetada a personas reales. Asesoría estratégica privada, desde $1,111.",
-    "eyebrow": "El Contenedor BUILT · 1 mes",
+    "eyebrow": "PMF · Primera señal de Product-Market Fit en un ciclo lunar, garantizado",
     "h1": "En un mes pasas de «¿cuál es mi oferta única?» a vender tu oferta insignia empaquetada a personas reales.",
     "sauce": "El ingrediente secreto eres tú :) Y avanzamos rápido y con cuidado gracias a este combo: mi experiencia vivida + los flujos de IA que viste en nuestra sesión + mi acompañamiento.",
     "w1Label": "Semana 1",
@@ -8206,7 +8467,7 @@
     "cta": "Escribir a Aleksandr Konstantinov por WhatsApp",
     "routerBefore": "¿Aún no hiciste la sesión Founder-Market Fit?",
     "routerLink": "Empieza ahí",
-    "routerAfter": ": el BUILT continúa justo donde ella termina.",
+    "routerAfter": ": PMF continúa justo donde ella termina.",
     "storiesEyebrow": "Personas reales, caminos reales",
     "storyFounder": "Uno es fundador de una startup. Llegó con un equipo ya formado y demasiadas direcciones de producto intentadas a la vez, con prisa. Lo dijo sin rodeos: “tomo hipótesis al azar y construyo un producto al azar que no es del todo mío”. Encontramos su una dirección y su gente: ejecutivos que adoptan IA. Ahora hace exactamente eso. Un cliente de asesoría pagado, un proyecto de consultoría encima de eso, más acuerdos en marcha. Hace dos semanas me dijo: “establecimos un corredor estratégico para construir un negocio que nunca había tenido. Siento una confianza muy grande”.",
     "storyCoach": "La otra es coach de liderazgo para mujeres, con varias modalidades de sanación. Lleva conmigo un par de años. En cada conversación gana más claridad sobre su cliente ideal, y entonces llega exactamente ese tipo de negocio. Ese es el punto entero: se abre más oportunidad cuanto más se abre la claridad. Su negocio crece, no a base de más esfuerzo forzado.",
@@ -8360,7 +8621,7 @@
     "outNoteBefore": "Для совместной работы над твоим конкретным бизнесом смотри продукт ",
     "outFmfLink": "Founder-Market Fit",
     "outNoteMid": ", а если он уже найден, продукт ",
-    "outBuiltLink": "BUILT",
+    "outBuiltLink": "PMF",
     "outNoteAfter": ".",
     "out1": "УТП, оффер, позиционирование",
     "out2": "рынок, клиенты, цены, продукт",
@@ -8411,7 +8672,7 @@
     "myPartLabel": "Mi parte",
     "myPartBody": "Yo me encargo de todo: la sesión, los materiales, el Zoom, la grabación. Después recibes la grabación y se queda con tu comunidad como un activo. Tras el taller, hago seguimiento personal a quien quiera ir más lejos.",
     "economicsLabel": "La economía",
-    "economicsBody": "Ganas un tercio de las primeras tres compras que cualquiera de tus miembros haga conmigo, desde el perfil de $37 hasta la sesión de $555 y el contenedor de $1,111. Eso es hasta $568 por persona. Registro cada compra de tu comunidad y te envío un resumen simple más el pago cada mes, por el método que prefieras. Puedes verlo todo, en cualquier momento.",
+    "economicsBody": "Ganas un tercio de las primeras tres compras que cualquiera de tus miembros haga conmigo, desde el perfil de $37 hasta la sesión de $555 y el contenedor PMF de $1,111. Eso es hasta $568 por persona. Registro cada compra de tu comunidad y te envío un resumen simple más el pago cada mes, por el método que prefieras. Puedes verlo todo, en cualquier momento.",
     "noSellingLabel": "Sin ventas en la sala",
     "noSellingBody": "El taller es puro valor. En los últimos minutos digo una sola frase sobre cómo profundizar, y lo declaro abiertamente desde el inicio. La confianza con tu gente queda intacta. Ese es todo el punto del diseño.",
     "highlight1": "Todo a favor.",
@@ -8785,6 +9046,7 @@
       "saved": "Tu capítulo está guardado en tu perfil.",
       "error": "No se pudo guardar — inténtalo de nuevo en un momento."
     },
+    "continueInGame": "Continuar en el juego",
     "ext": {
       "chapter": {
         "eyebrow": "TU CAPÍTULO ACTUAL",
@@ -9117,10 +9379,10 @@
         "cta": "Ver Private Founder-Market Fit Session"
       },
       "built": {
-        "name": "BUILT",
-        "meta": "3 semanas · $1,111",
+        "name": "PMF",
+        "meta": "1 ciclo lunar · $1,111 en grupo · $4,444 1:1",
         "desc": "Construye el producto, empaquétalo y elige el modelo de negocio, junto a otros fundadores haciendo lo mismo.",
-        "cta": "Ver BUILT"
+        "cta": "Ver PMF"
       }
     },
     "close": {
@@ -9144,7 +9406,7 @@
       "heading": "Esto es lo que realmente es.",
       "para1": "Encuentro el patrón que sostiene todo lo que has construido y le doy palabras exactas. Una frase que lo contiene todo. Quienes escuchan su frase por primera vez suelen quedarse callados un segundo. Después preguntan cuánto cuesta.",
       "para2": "El diagnóstico es gratis. Todo. El quiz te muestra tu capítulo. La Llamada de Dirección nombra tu transición y la dirección que sigue, 45 minutos, sin costo, y te diré con franqueza si no soy la persona indicada para esto.",
-      "para3": "El trabajo pagado empieza donde el software y una llamada gratuita honestamente terminan: convertir la frase en un negocio. Dos horas para integrar tus proyectos “sin relación” en una sola dirección clara, $555. Tres semanas para construir la oferta y tener las primeras diez conversaciones reales, $1,111."
+      "para3": "El trabajo pagado empieza donde el software y una llamada gratuita honestamente terminan: convertir la frase en un negocio. Dos horas para integrar tus proyectos “sin relación” en una sola dirección clara, $555. Un ciclo lunar (PMF) para construir la oferta y tener las primeras diez conversaciones reales, $1,111 en grupo."
     },
     "whoFor": {
       "eyebrow": "Para quién es esto",
@@ -9333,15 +9595,15 @@
   },
   "villagePlaces": {
     "workshop": {
-      "title": "Taller",
+      "title": "Colectivo",
       "description": "Da forma a tu negocio único, un artefacto a la vez."
     },
     "market": {
       "title": "Mercado",
       "description": "Donde los fundadores muestran lo que ofrecen.",
-      "empty": "Tu puesto se abre cuando tu oferta esté lista en el Taller."
+      "empty": "Tu puesto se abre cuando tu oferta esté lista en el Colectivo."
     },
-    "openWorkshop": "Abrir el Taller"
+    "openWorkshop": "Abrir el Colectivo"
   },
   "market": {
     "stall": {
@@ -9357,8 +9619,35 @@
       "lampUnlit": "La lámpara aún no está encendida."
     }
   },
+  "courseNature": {
+    "tagline": "Te alinea con los ritmos naturales",
+    "lead": "Para quien siente que su energía sube y baja y quiere planear con ella, no en su contra. 12 episodios de unos dos minutos. Empieza por N01.",
+    "promise": {
+      "N01": "Hay días en que no puedes empujar, y no es un defecto.",
+      "Y01": "Tu verdadero año nuevo es el día en que naciste.",
+      "Y02": "Tu año por dentro, el año de la Tierra por fuera.",
+      "M01": "Cada mes es un pequeño año.",
+      "M02": "El cómo todavía no es asunto tuyo.",
+      "M03": "Primero claridad, luego el trabajo, luego el fruto.",
+      "M04": "La gratitud es el combustible de lo que viene.",
+      "W01": "Los días de tu semana llevan nombres del cielo.",
+      "W02": "Una semana con siete modos se compone sola.",
+      "D01": "Las mañanas crean, las tardes pulen.",
+      "D02": "Trabaja en olas, no en línea recta.",
+      "O01": "Cuatro ritmos en menos de un minuto."
+    },
+    "outro": {
+      "title": "Deja que el reloj lo lea por ti",
+      "body": "Equilibrium lee los cuatro ritmos cada día y mantiene tu intención, tu estrategia y tu próxima tarea al compás de la luna.",
+      "button": "Abrir Equilibrium"
+    }
+  },
   "course": {
+    "titles": {
+      "activate-your-dormant-potential": "Tu Potencial que se Despliega"
+    },
     "eyebrow": "Minicurso gratuito",
+    "eyebrowMiniTraining": "Miniformación gratuita",
     "tagline": "Cómo dominar tu espíritu, mente, emociones, cuerpo y genio único.",
     "episodeOf": "Episodio {{current}} de {{total}}",
     "prev": "Anterior",
@@ -9369,12 +9658,67 @@
     "contents": "Contenido del curso",
     "infographic": "Infografía",
     "infographicAlt": "Infografía de {{title}}",
+    "infographicOpen": "Abrir infografía: {{title}}",
+    "wholeInfographic": "Todo el mini-entrenamiento de un vistazo",
+    "stepNumbered": "{{n}} · {{label}}",
+    "step": {
+      "see": "Ver",
+      "understand": "Entender",
+      "do": "Hacer"
+    },
     "practices": "Prácticas",
     "practicesHint": "Prácticas breves en audio que puedes hacer en cualquier momento del curso.",
     "ctaTitle": "Has completado el curso",
     "ctaBody": "Ahora descubre para qué estás hecho de forma única.",
     "ctaButton": "Descubre tu Zona de Genio",
-    "videoTitle": "Video: {{title}}"
+    "videoTitle": "Video: {{title}}",
+    "videoSoon": "Video próximamente",
+    "videoSoonHint": "Ya viene en camino.",
+    "practiceLabel": "Práctica",
+    "academy": "Academia",
+    "courses": "Cursos",
+    "allCourses": "Todos los cursos",
+    "levels": {
+      "fundamental": "Fundamental",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    },
+    "categories": {
+      "general": "General",
+      "mindConsciousness": "Mente y conciencia"
+    },
+    "versionLine": "Miniformación viva, en actualización continua. Versión actual v{{version}} ({{date}}).",
+    "whatsNew": "Novedades",
+    "aboutTraining": "Sobre esta miniformación",
+    "modules": {
+      "intro": "Intro",
+      "year": "Año",
+      "moon": "Luna",
+      "week": "Semana",
+      "day": "Día",
+      "outro": "Cierre"
+    },
+    "askAi": {
+      "title": "Pregunta a la IA",
+      "copyHint": "Copia y pega en cualquier IA."
+    }
+  },
+  "promptCard": {
+    "send": "Enviar",
+    "sending": "Enviando",
+    "edit": "Editar",
+    "doneEditing": "Listo",
+    "microphone": "Micrófono",
+    "stop": "Parar",
+    "micTooltip": "Dilo a tu manera",
+    "micUnavailable": "La entrada de voz no está disponible en este navegador",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copiedToast": "Copiado. Pégalo en cualquier IA.",
+    "reset": "Volver al original",
+    "fillGap": "Primero rellena el hueco.",
+    "answer": "Respuesta",
+    "promptAria": "Prompt, editable"
   },
   "chatLauncher": {
     "title": "Escríbenos",
@@ -9382,66 +9726,31 @@
     "whatsappHint": "Abre una conversación privada"
   },
   "familiar": {
-    "askMyAi": "Preguntar a mi IA",
-    "updateMyAi": "Actualizar mi IA",
-    "pasteNote": "Copiado. Pégalo en un chat nuevo de {{app}} y pregúntale lo que quieras.",
-    "copyFailed": "Tu navegador bloqueó la copia. Pulsa el botón otra vez o prueba con otro navegador.",
-    "whereLive": "¿Dónde vivirá tu IA?",
-    "back": "← Atrás",
     "gifts": {
       "aria": "Lo que tiene tu IA",
-      "lit": " (lo tiene)",
-      "dim": " (aún no)"
+      "lit": "(lo tiene)",
+      "dim": "(aún no)"
     },
     "gift": {
       "knowsYou": "Te conoce",
       "activated": "Activada",
       "knowsYourWork": "Conoce tu trabajo"
     },
-    "intro": {
-      "eyebrow": "Tu IA",
-      "headline": "La misma pregunta. Dos respuestas. Mira qué pasa cuando tu IA te conoce.",
-      "silhouette": "Pregunta algo real. Recibirás la respuesta de un chat común y la de tu propia IA, lado a lado, en la app de chat que ya usas. El mismo modelo por debajo.",
-      "cta": "Hacer mi pregunta"
-    },
-    "ask": {
-      "aria": "Haz tu pregunta",
-      "eyebrow": "Tu IA",
-      "label": "Pregunta algo real.",
-      "placeholder": "¿Qué estás decidiendo ahora mismo?",
-      "examples": "Ejemplos",
-      "example": {
-        "future": "Con todo lo que sabes de mí, ¿cuáles son las mejores acciones para mí a corto, mediano y largo plazo? Una frase cada una.",
-        "focus": "¿En qué debería enfocarme esta semana y qué debería dejar de hacer?",
-        "stuck": "¿Dónde estoy jugando más pequeño de lo que podría, y qué paso cambiaría eso?"
-      },
-      "brings": "Tu IA traerá:",
-      "cta": "Ver ambas respuestas",
-      "skip": "Saltar la prueba y darme mi IA"
-    },
-    "reveal": {
-      "aria": "Compara las dos respuestas",
-      "eyebrow": "Tu IA · la prueba",
-      "yourQuestion": "Tu pregunta",
-      "sameModel": "El mismo modelo en ambos lados. La única diferencia es lo que lleva tu IA.",
-      "step1": "Haz tu pregunta en un chat de IA común. Lee la respuesta.",
-      "step3": "Nota la diferencia.",
-      "copyQuestion": "Copiar mi pregunta",
-      "copied": "Copiado",
-      "rateQ": "¿Qué tan diferente es, del 1 al 10?",
-      "rateOf": "{{n}} de 10",
-      "thanks": "Gracias. Le diste {{rating}} de 10.",
-      "notSaved": "No pudimos guardar tu calificación, pero puedes seguir.",
-      "skipRating": "Saltar calificación",
-      "cta": "Escuchar por qué"
+    "giftText": {
+      "activated": "Mi IA {{version}}",
+      "talent": "tu talento principal",
+      "talentMission": "tu talento principal y tu misión",
+      "work": "Colectivo: {{n}} de {{total}}",
+      "opensTalent": "Se abre cuando guardes tu talento principal",
+      "opensWorkshop": "Se abre en el Colectivo"
     },
     "outro": {
-      "aria": "Tu IA está lista",
-      "eyebrow": "Hecho · Tu IA está lista",
-      "badge": "Tu IA",
+      "aria": "Mi IA está lista",
+      "eyebrow": "Hecho · Mi IA está lista",
+      "badge": "Mi IA",
       "naming": "Los modelos se han vuelto parecidos. La diferencia es qué tan bien te conoce tu IA.",
       "why": "Por qué funciona",
-      "lives": "Siempre aquí, en la aldea, en Tu IA. Crece mientras juegas.",
+      "lives": "Siempre aquí, en la aldea, en Mi IA. Crece mientras juegas.",
       "back": "Volver a la aldea",
       "skills": "Habilidades para tu IA"
     },
@@ -9460,9 +9769,9 @@
         "quest-board": "Elige tu próxima misión.",
         "cafe": "Conoce gente, por trabajo o simplemente.",
         "coworking": "Encuentra socios para el trabajo.",
-        "fire-circle": "Únete a tu círculo de Mastermind.",
+        "fire-circle": "Únete a tu círculo FMF.",
         "academy": "Crece en lo que más importa.",
-        "workshop": "Crea tu oferta.",
+        "workshop": "Fundadores que construyen negocios únicos juntos.",
         "market": "Abre tu tienda.",
         "town-hall": "Construyan proyectos juntos."
       }
@@ -9497,7 +9806,7 @@
     "question": "¿Tú también me ves así?",
     "shareStall": "Comparte tu puesto",
     "pickLinkName": "Elige el nombre de tu enlace",
-    "needsGift": "Tu frase de unicidad en el Taller le da su línea a tu tarjeta",
+    "needsGift": "Tu frase de unicidad en el Colectivo le da su línea a tu tarjeta",
     "share": "Compartir",
     "copyLink": "Copiar enlace",
     "copied": "Copiado",
@@ -9586,5 +9895,371 @@
     "promiseBody": "Los fundadores suelen tardar meses de iteraciones en llegar aquí. En una sesión obtienes el núcleo del fit; lo confirman las personas a quienes vendes.",
     "format": "Uno a uno, en línea, unas 2 horas.",
     "cta": "Reservar la sesión"
+  },
+  "deeds": {
+    "heading": "Lo que pasó",
+    "seeYou": "Te veo",
+    "seenSent": "Enviado: te veo.",
+    "lineAdd": "Añadir una línea",
+    "lineLabel": "Una línea, si quieres",
+    "linePlaceholder": "¿Qué viste?",
+    "lineSend": "Enviar",
+    "lineCancel": "Ahora no",
+    "yourLine": "Tu línea",
+    "seenBy": "Quién lo vio",
+    "someone": "Alguien",
+    "upToDate": "Estás al día",
+    "event": {
+      "resident": "{{name}} entró en la aldea",
+      "top_talent": "{{name}} encontró su talento principal",
+      "mission": "{{name}} nombró su misión",
+      "uniqueness": "{{name}} puso su singularidad en una frase",
+      "stall": "{{name}} abrió un puesto en el Mercado",
+      "first_price": "{{name}} puso precio por primera vez",
+      "first_sale": "{{name}} hizo su primera venta"
+    },
+    "own": {
+      "resident": "Entraste en la aldea",
+      "top_talent": "Encontraste tu talento principal",
+      "mission": "Nombraste tu misión",
+      "uniqueness": "Pusiste tu singularidad en una frase",
+      "stall": "Abriste un puesto en el Mercado",
+      "first_price": "Pusiste precio por primera vez",
+      "first_sale": "Hiciste tu primera venta"
+    },
+    "error": {
+      "generic": "No se pudo en este momento. Inténtalo de nuevo en un rato.",
+      "too_long": "Acórtala, por favor: 140 caracteres como máximo.",
+      "too_short": "Escribe al menos 3 caracteres, por favor.",
+      "profanity": "¿Podrías decirlo de otra manera?"
+    }
+  },
+  "yourAiInstrument": {
+    "open": "Abrir Mi IA",
+    "close": "Cerrar Mi IA",
+    "title": "Mi IA",
+    "powered": "Impulsada por My AI OS",
+    "replay": "Repetir el recorrido",
+    "greeting": "Estoy en cada pantalla. Escríbeme o abre una app abajo.",
+    "placeholder": "Escribe a Mi IA…",
+    "send": "Enviar",
+    "thinking": "Mi IA está pensando…",
+    "turnError": "Mi IA no respondió esta vez.",
+    "retry": "Reintentar",
+    "limitNote": "Llegaste al límite gratuito de hoy de Mi IA. Se renueva mañana.",
+    "limitPlaceholder": "Se alcanzó el límite gratuito de hoy",
+    "turnsRemaining_one": "{{count}} turno disponible hoy",
+    "turnsRemaining_many": "{{count}} turnos disponibles hoy",
+    "turnsRemaining_other": "{{count}} turnos disponibles hoy",
+    "go": "Ir",
+    "nextSteps": "Próximos pasos sugeridos",
+    "console": "Consola",
+    "locked": "Cerrado",
+    "tourLabel": "Mi IA, un recorrido corto",
+    "tourStep": "{{n}} de {{total}}",
+    "tourSkip": "Omitir",
+    "tourNext": "Siguiente",
+    "tourDone": "Listo",
+    "tour": {
+      "header": "Esta es Mi IA, impulsada por My AI OS. Va contigo en cada pantalla.",
+      "conversation": "Está hecha para conocerte, y te conoce más de cerca mientras juegas.",
+      "console": "La Consola: cada app es un botón que hace algo poderoso."
+    }
+  },
+  "musicPlayer": {
+    "pauseAria": "Pausar la lista",
+    "playAria": "Reproducir la lista",
+    "pause": "Pausa",
+    "play": "Reproducir",
+    "nextAria": "Pista siguiente",
+    "next": "Siguiente",
+    "listen": "Escuchar en SoundCloud"
+  },
+  "instrument": {
+    "label": "Tu instrumento",
+    "open": "Abrir tu instrumento",
+    "notYet": "Tu instrumento aún no está contigo. Llega cuando se guarden tu talento principal, tu misión y tus activos. Tu próximo paso está abajo.",
+    "close": "Cerrar tu instrumento",
+    "announceOpen": "Tu instrumento está abierto.",
+    "announceClose": "Tu instrumento está cerrado.",
+    "back": "Volver al instrumento",
+    "bodies": "Cuerpos de tu instrumento",
+    "opensOnPath": "Se abre en tu camino",
+    "body": {
+      "ether": "Éter",
+      "air": "Aire",
+      "water": "Agua",
+      "fire": "Fuego",
+      "earth": "Tierra"
+    },
+    "face": {
+      "air": "Mi IA",
+      "fire": "Crecimiento",
+      "earth": "Trabajo"
+    },
+    "ritual": {
+      "line": {
+        "ether": "El Éter se enciende. El Portal de entrada está abierto para ti.",
+        "water": "El Agua se enciende. El Café está abierto para ti.",
+        "fire": "El Fuego se enciende. La Academia y FMF están abiertos para ti.",
+        "earth": "La Tierra se enciende. El Colectivo está abierto para ti."
+      }
+    },
+    "reveal": {
+      "label": "Conoce tu instrumento",
+      "skip": "Omitir el recorrido",
+      "close": "Cerrar",
+      "continue": "Continuar",
+      "opensOnPath": "Se abre en tu camino",
+      "step": "{{n}} de {{total}}",
+      "line": {
+        "dim": "El mundo se atenúa. Aparece un pequeño punto de luz.",
+        "gather": "La luz se reúne en un cristal. Este es tu instrumento.",
+        "ring": "Un anillo de agua se cierra a su alrededor. La luna del anillo es la luna de hoy.",
+        "open": "Se abre una sola vez, para que veas dentro. Después se queda en la esquina.",
+        "header": "Esta es Mi IA, impulsada por My AI OS. Va contigo en cada pantalla.",
+        "conversation": "Está hecha para conocerte, y te conoce más de cerca mientras juegas.",
+        "console": "La Consola: cada app es un botón que hace algo poderoso.",
+        "outlines": "Tres cuerpos más esperan aquí como contornos. Cada uno se enciende cuando se abre su cuarto.",
+        "settle": "Ahora queda en la esquina. Tócalo cuando quieras abrirlo."
+      }
+    },
+    "glint": {
+      "label": "Cambió desde tu última visita"
+    },
+    "sound": {
+      "label": "Sonido del instrumento",
+      "hint": "Tonos suaves cuando se enciende un cuerpo de tu instrumento y un soplo al abrirlo. Volumen bajo por defecto.",
+      "ariaLabel": "Sonido del instrumento"
+    }
+  },
+  "yourAiConsole": {
+    "tablist": "Vistas de Mi IA",
+    "tabConversation": "Conversación",
+    "tab": "Consola",
+    "intro": "Cinco botones. Cada uno te da un resultado y se lo pasa al siguiente.",
+    "lap": "Vuelta {{n}}",
+    "closed": "Cerrado",
+    "locked": {
+      "2": "Se abre cuando tengas tu meta. Dentro: el caso a favor, con sus riesgos.",
+      "3": "Se abre cuando tengas el caso de tu meta. Dentro: tu meta reescrita para responder a cada riesgo.",
+      "4": "Se abre cuando tengas tu meta, versión 2. Dentro: qué es débil en ella y cómo arreglarlo.",
+      "5": "Se abre cuando sepas qué es débil en tu meta. Dentro: lo que queda cuando ha ardido."
+    },
+    "working": "Trabajando en ello…",
+    "again": "Repetir",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "next": "Siguiente: {{label}}",
+    "readAll": "Leer todo",
+    "retryLine": "Esa respuesta no llegó en una forma que pueda mostrar. Inténtalo otra vez.",
+    "retry": "Reintentar",
+    "failedLine": "Mi IA no respondió esta vez.",
+    "capLine": "Has usado los turnos de hoy de la Consola. Vuelven mañana.",
+    "signInLine": "Inicia sesión para usar la Consola. Funciona a partir de tu perfil.",
+    "goalInput": "Tu meta",
+    "field": {
+      "why": "Por qué esta meta",
+      "notThis": "Lo que no es",
+      "case": "El caso",
+      "risks": "Riesgos",
+      "mistakes": "Errores que probablemente cometerías",
+      "sign": "Señal",
+      "goalV2": "Versión 2",
+      "moves": "Tres movimientos",
+      "whatChanged": "Qué cambió",
+      "weak": "Qué es débil",
+      "fixes": "Cómo arreglarlo",
+      "thirteenth": "El centro",
+      "survived": "Lo que sobrevivió",
+      "burned": "Lo que ardió",
+      "nextMove": "Próximo movimiento"
+    }
+  },
+  "moonPhase": {
+    "0": "Luna nueva",
+    "1": "Creciente fina",
+    "2": "Media creciente",
+    "3": "Casi llena",
+    "4": "Luna llena",
+    "5": "Recién llena",
+    "6": "Media menguante",
+    "7": "Menguante fina"
+  },
+  "waterFace": {
+    "title": "Tiempo",
+    "close": "Cierra tu instrumento",
+    "phase": {
+      "0": "Luna nueva",
+      "1": "Creciente fina",
+      "2": "Media creciente",
+      "3": "Casi llena",
+      "4": "Luna llena",
+      "5": "Recién llena",
+      "6": "Media menguante",
+      "7": "Menguante fina"
+    },
+    "moon": {
+      "label": "La luna",
+      "day": "Día {{day}} del ciclo lunar"
+    },
+    "fmf": {
+      "label": "Próximo FMF",
+      "live": "FMF está en curso",
+      "go": "Abrir FMF"
+    },
+    "gathering": {
+      "label": "Próximo encuentro en el Café",
+      "none": "Aún no hay nada en el calendario del Café.",
+      "loading": "Mirando el calendario del Café…",
+      "go": "Abrir el Café",
+      "when": "{{date}}, {{time}}"
+    },
+    "changes": {
+      "label": "Este ciclo"
+    }
+  },
+  "etherFace": {
+    "title": "Camino",
+    "label": "Tu próximo paso",
+    "go": "Muéstrame el camino",
+    "none": "Aún no hay nada que señalar."
+  },
+  "inkLine": {
+    "offer": "¿Sin rumbo? Muéstrame el camino",
+    "offerLabel": "Mostrar tu próximo paso con una línea.",
+    "dismiss": "Ahora no",
+    "announce": "Una línea señala hacia {{place}}."
+  },
+  "collective": {
+    "seoDescription": "Fundadores que construyen un negocio a partir de quienes son, y lo construyen unos junto a otros.",
+    "hero": {
+      "eyebrow": "Por invitación",
+      "title": "Sovereign Founder Collective",
+      "lede": "Fundadores que construyen un negocio a partir de quienes son, y lo construyen unos junto a otros.",
+      "line": "La membresía se abre cuando tu negocio único funciona.",
+      "cta": "Empieza con tu talento principal",
+      "free": "Gratis."
+    },
+    "origin": {
+      "title": "No empezó de cero",
+      "lede": "El colectivo nació de años de trabajo con fundadores, una persona a la vez.",
+      "figures": [
+        {
+          "value": "~100",
+          "label": "personas en trabajo transformacional con Aleksandr"
+        },
+        {
+          "value": "~80",
+          "label": "hicieron con él el test de unicidad"
+        },
+        {
+          "value": "33",
+          "label": "fundadores en contenedores de fundadores y místicos"
+        },
+        {
+          "value": "~20",
+          "label": "clientes de sesiones de negocio único"
+        },
+        {
+          "value": "~13",
+          "label": "fundadores en el círculo del Fuego"
+        }
+      ],
+      "figuresLabel": "Cifras",
+      "footnote": "~ marca una estimación. Los círculos se superponen, por eso no los sumamos."
+    },
+    "what": {
+      "title": "Qué es",
+      "body": "Un círculo pequeño de fundadores, cada uno construyendo un negocio único: uno que solo ellos podrían dirigir, porque nace de su propio don. El mismo método, el mismo ritmo, y los unos a los otros."
+    },
+    "inside": {
+      "title": "Qué recibes dentro",
+      "resultLabel": "Resultado",
+      "cards": [
+        {
+          "name": "Colaboraciones",
+          "gives": "ofertas conjuntas, clientes compartidos, productos creados en equipo, recomendaciones.",
+          "result": "trabajo que un fundador en solitario no consigue por sí solo."
+        },
+        {
+          "name": "Presentaciones",
+          "gives": "las personas indicadas se conocen: clientes, socios, mentores.",
+          "result": "presentaciones que se convierten en trabajo."
+        },
+        {
+          "name": "Founder Cockpit",
+          "gives": "una pantalla para dirigir tu negocio: ofertas, clientes, el siguiente movimiento.",
+          "result": "un negocio que se dirige, no que se persigue."
+        },
+        {
+          "name": "Mi IA",
+          "gives": "una escalera desde la IA como espejo hasta tu propia empresa de IA.",
+          "result": "el negocio hace más sin contratar."
+        },
+        {
+          "name": "Ritmo compartido",
+          "gives": "el mes lunar. Semanas tranquilas para reunirse y planificar, semanas fuertes para liderar y cosechar.",
+          "result": "un solo compás, sin reuniones por reunirse."
+        },
+        {
+          "name": "Promoción mutua",
+          "gives": "la página de cada miembro se muestra aquí, cada miembro es presentado por los demás.",
+          "result": "clientes nuevos desde la audiencia del colectivo."
+        },
+        {
+          "name": "Expertos en escalar",
+          "gives": "ventas, marketing, finanzas, legal, operaciones.",
+          "result": "la siguiente etapa de ingresos con un experto a tu lado."
+        },
+        {
+          "name": "Minihackatones",
+          "gives": "un día o un fin de semana; los fundadores entregan juntos una pieza real (landing, oferta, embudo, rutina de IA).",
+          "result": "algo terminado antes de que acabe el día."
+        }
+      ]
+    },
+    "public": {
+      "title": "Nuestro negocio de negocios",
+      "sub": "Mientras Aleksandr está en el centro, así es como le fue de verdad. Los nuevos hitos aparecen aquí a medida que ocurren.",
+      "viewsLabel": "Elige una vista",
+      "views": { "short": "Breve", "key": "Hitos clave", "full": "Cronología completa" },
+      "short": "Día {{days}} · {{total}} ganados hasta ahora.",
+      "latest": "Último hito",
+      "day": "Día {{day}}",
+      "link": "Ver el panel completo"
+    },
+    "path": {
+      "title": "El camino de entrada",
+      "steps": [
+        "Encuentra tu talento principal en el juego. Gratis.",
+        "Recorre el camino: unicidad, promesa, primera oferta, landing, primeros clientes.",
+        "Cuando tu negocio único funciona, Aleksandr te invita a entrar."
+      ]
+    },
+    "terms": {
+      "title": "Condiciones",
+      "items": [
+        "10% de los ingresos, solo cuando tu negocio gane. Sin participación accionaria.",
+        "Cada vez que tus ingresos se multiplican por 10, el acuerdo se renueva en las mismas condiciones, salvo que alguna de las partes decida terminarlo.",
+        "Hoy Aleksandr lo administra como custodio del colectivo; en parte financia las herramientas compartidas.",
+        "Durante 2027–2028 sus roles pasan paso a paso a los miembros.",
+        "Más adelante el 10% pasa a una entidad que los miembros gobiernan y que nadie puede vender."
+      ],
+      "motto": "El don es gratis, el sistema es de pago, el nombre es permanente."
+    },
+    "closing": {
+      "lede": "Tu negocio, construido a partir de quien eres. Con personas que construyen de la misma manera.",
+      "cta": "Empieza con tu talento principal",
+      "ask": "¿Ya eres fundador en el camino? Pídele una invitación a Aleksandr.",
+      "footer": "Sovereign Founder Collective · por invitación"
+    }
+  },
+  "clockStage": {
+    "aria": "Reloj biológico",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "equilibrium": "Equilibrium →",
+    "addToHome": "Para verlo sin barras del navegador: Compartir, luego Añadir a pantalla de inicio."
   }
 }

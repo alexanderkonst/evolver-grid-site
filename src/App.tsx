@@ -25,6 +25,7 @@ const TransitionQuizPage = lazy(() => import("./modules/transition-quiz/Transiti
 const TransitionQuizResultPage = lazy(() => import("./modules/transition-quiz/TransitionQuizResultPage"));
 import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
 import CockpitLanding from "./pages/CockpitLanding";
+import CollectiveLanding from "./pages/CollectiveLanding";
 import CockpitDashboard from "./pages/CockpitDashboard";
 import CockpitOffersBoard from "./pages/CockpitOffersBoard";
 import PreviewBanner from "@/components/skin/PreviewBanner";
@@ -65,6 +66,7 @@ import ContactNew from "./pages/ContactNew";
 import Library from "./pages/Library";
 import ActivateYourDormantPotential from "./pages/ActivateYourDormantPotential";
 import ConsciousnessMeetsScience from "./pages/ConsciousnessMeetsScience";
+import Nature from "./pages/Nature";
 import ActivationOfInnerVision from "./pages/ActivationOfInnerVision";
 import ModuleDetail from "./pages/ModuleDetail";
 import ModuleLandingPage from "./pages/ModuleLandingPage";
@@ -84,9 +86,11 @@ import { pathUsesLayoutShell, pathHidesLogo, zogEntryRedirectTarget, ZOG_ENTRY_P
 import MorphogeneticHolomap from "./pages/MorphogeneticHolomap";
 import IgniteSession from "./pages/IgniteSession";
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
-// Your AI (village place `oracle`): carries the 5,400-word AI OS prompt, so it loads on demand.
-const FamiliarPage = lazy(() => import("./modules/familiar/FamiliarPage"));
+
+const MiniTrainingMirror = lazy(() => import("./pages/MiniTrainingMirror"));
+const MiniTrainingKnowsYou = lazy(() => import("./pages/MiniTrainingKnowsYou"));
 const Mastermind = lazy(() => import("./pages/Mastermind"));
+const BringYourModule = lazy(() => import("./pages/BringYourModule"));
 const EvolutionPortal = lazy(() => import("./pages/EvolutionPortal"));
 const EvolutionPortalKarime = lazy(() => import("./pages/EvolutionPortalKarime"));
 const BuildContainer = lazy(() => import("./pages/BuildContainer"));
@@ -146,6 +150,7 @@ const TestimonialsPreview = lazy(() => import("./pages/TestimonialsPreview"));
 // in-platform per-founder offer surface. Lives in BUILD space, route
 // is public so the direct URL is shareable cold; sidebar row gated.
 import KarimeOffer from "./pages/KarimeOffer";
+import ClockStagePage from "./pages/ClockStagePage";
 import KarimeIntroduction from "./pages/KarimeIntroduction";
 // Day 81 (Sasha 2026-05-23): Karime's preparatory page — Sasha sends
 // this URL manually on WhatsApp after the initial inbound from the
@@ -235,8 +240,11 @@ import TransformationGeniusAssessment from "./pages/spaces/transformation/Transf
 import EventDetail from "./pages/EventDetail";
 import CreateEvent from "./pages/events/CreateEvent";
 import MyRsvps from "./pages/events/MyRsvps";
+import ManageCircle from "./pages/events/ManageCircle";
+import MarkCame from "./pages/events/MarkCame";
 import CommunityEvents from "./pages/CommunityEvents";
 import Connections from "./pages/Connections";
+import Messages from "./pages/Messages";
 import Matchmaking from "./pages/Matchmaking";
 import PeopleDirectory from "./pages/PeopleDirectory";
 import MissionSelection from "./pages/MissionSelection";
@@ -336,6 +344,8 @@ function ExternalRedirect({ to }: { to: string }) {
 // Space pages - renamed: GROW, LEARN, MEET, COLLABORATE, BUILD, OFFER
 const GrowSpace = lazy(() => import("./pages/spaces/ProfileSpace")); // was Profile
 const LearnSpace = lazy(() => import("./pages/spaces/TransformationSpace")); // was Transformation
+const CourseStorePage = lazy(() => import("./pages/spaces/CourseStorePage")); // /game/learn/courses — the educational app store (#524), public
+const ElementsModel = lazy(() => import("./pages/spaces/transformation/Elements")); // /game/learn/elements — the five elements in 3D (C1)
 const InfographicBook = lazy(() => import("./pages/spaces/transformation/InfographicBook")); // /game/learn/book: Book of Infographics reader (C4), public
 const CourseSales = lazy(() => import("./pages/CourseSales")); // /academy/:slug — one sales page per course (Sasha 2026-10-30)
 const MeetSpace = lazy(() => import("./pages/spaces/EventsSpace")); // was Events
@@ -505,11 +515,14 @@ const GlobalChrome = () => {
   // guests — language choice matters most on this cold entry, and it kept
   // vanishing for logged-in testers.
   const isQuiz = /\/quiz(2)?(\/|$)/.test(location.pathname);
+  // #460: inside the game (village and /game/*; the router basename already strips /ru, /es and skins)
+  // the chip's accessible name carries its visible code. The title screen at `/` is left as it was.
+  const isInGame = /^\/(village|game)(\/|$)/.test(location.pathname);
 
   return (
     <>
       {!isHeroQuiz && <SiteLogo />}
-      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && <GlobalLanguageSwitcher always={isQuiz} />}
+      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
 
       <TitleManager />
       <ScrollRestoration />
@@ -572,6 +585,8 @@ const App = () => (
                   <Route path="/home2" element={<HomeLandingPage />} />
                   <Route path="/hero" element={<HeroQuiz />} />
                   <Route path="/build/cockpit" element={<CockpitLanding />} />
+                  {/* Issue #489: public Sovereign Founder Collective landing (copy v2), no auth, no shell. */}
+                  <Route path="/collective" element={<CollectiveLanding />} />
                   {/* Cockpit dashboard: any signed-in user. Founder-only data (the owner's
                       CRM/pulse snapshots, offers, AI lenses) is gated inside the page;
                       the offers board below stays admin-only. */}
@@ -606,6 +621,9 @@ const App = () => (
                   <Route path="/license" element={<License />} />
                   <Route path="/intros" element={<Intros />} />
                   <Route path="/profile/:userId" element={<PublicProfile />} />
+                  {/* Issue #417: the standard resident profile for a username whose root slug is a static
+                      page (/sasha). The People Directory links here so the card gets the Write button. */}
+                  <Route path="/profile/u/:username" element={<PublicProfileRoute />} />
                   <Route path="/u/:username" element={<LegacyPublicProfileRedirect />} />
                   <Route path="/p/:slug" element={<CreatorPage />} />
                   <Route path="/mp/:slug" element={<MarketplaceProductPage />} />
@@ -634,8 +652,11 @@ const App = () => (
                       stale links. /ai-os/pricing kept for the Holonic Commons
                       tip / patronage flow (no auth needed).  */}
                   <Route path="/ai-os" element={<GameShellV2><AiOsPage /></GameShellV2>} />
-                  {/* Your AI (game v1, issue #224): the village place `oracle`. Open to guests. */}
-                  <Route path="/game/your-ai" element={<GameShellV2><FamiliarPage /></GameShellV2>} />
+                  <Route path="/game/your-ai" element={<JourneyPage showQuestBoard />} />
+                  {/* Mini-training 1 (issue #392): route only, linked from nowhere public (not in the sitemap or any nav) until announced. */}
+                  <Route path="/mini-trainings/ai-as-a-mirror" element={<GameShellV2><MiniTrainingMirror /></GameShellV2>} />
+                  {/* Mini-training 2: route only; the one link to it is the «Next» line at the end of mini-training 1. */}
+                  <Route path="/mini-trainings/ai-that-knows-you" element={<GameShellV2><MiniTrainingKnowsYou /></GameShellV2>} />
                   <Route path="/ai-os/auth" element={<Navigate to="/ai-os" replace />} />
                   {/* Day 54+ (Sasha 2026-04-28): /ai-os/pricing renamed to
                       /ai-os/work-with-us. The page no longer leads with
@@ -684,8 +705,12 @@ const App = () => (
                   <Route path="/ignite" element={<IgniteSession />} />
                   {/* Oct 23 (Sasha): Mastermind lives in the BUILD space so the rail + pane 2
                       render. /mastermind stays alive for old email/Luma links. */}
-                  <Route path="/build/mastermind" element={<Mastermind />} />
-                  <Route path="/mastermind" element={<Navigate to="/build/mastermind" replace />} />
+                  {/* 2026-11-24 (Sasha): the Mastermind is now FMF. /build/fmf is canonical;
+                      /build/mastermind, /mastermind and /fmf stay alive as redirects. */}
+                  <Route path="/build/fmf" element={<Mastermind />} />
+                  <Route path="/build/mastermind" element={<Navigate to="/build/fmf" replace />} />
+                  <Route path="/mastermind" element={<Navigate to="/build/fmf" replace />} />
+                  <Route path="/fmf" element={<Navigate to="/build/fmf" replace />} />
                   <Route path="/products" element={<ProductsPage />} />
                   {/* Day 130: Client Evolution Portal (Practitioner Node) landing — public. */}
                   <Route path="/products/evolution-portal" element={<EvolutionPortal />} />
@@ -694,16 +719,20 @@ const App = () => (
                   <Route path="/products/evolution-portal/karime" element={<EvolutionPortalKarime />} />
                   <Route path="/products/evolution-protocol" element={<Navigate to="/products/evolution-portal" replace />} />
                   <Route path="/product/evolution-portal" element={<Navigate to="/products/evolution-portal" replace />} />
-                  <Route path="/products/built" element={<BuildContainer />} />
+                  {/* 2026-11-24 (Sasha): BUILT is now PMF. /products/built and /products/build redirect. */}
+                  <Route path="/products/pmf" element={<BuildContainer />} />
+                  <Route path="/products/built" element={<Navigate to="/products/pmf" replace />} />
                   <Route path="/products/crossing" element={<TheCrossing />} />
                   <Route path="/products/vector" element={<TheVector />} />
                   <Route path="/products/founder-read" element={<FounderRead />} />
                   <Route path="/products/pmf-core" element={<PmfCore />} />
                   <Route path="/communities" element={<CommunityWebinar />} />
-                  <Route path="/products/build" element={<Navigate to="/products/built" replace />} />
+                  <Route path="/products/build" element={<Navigate to="/products/pmf" replace />} />
                   {/* Day 133: plain-language data promise + legal companions. */}
                   <Route path="/data" element={<YourDataPlainly />} />
                   <Route path="/privacy" element={<PrivacyPolicy />} />
+                  {/* Issue #383: partner intake. Deliberately not linked from any screen until Sasha says publish. */}
+                  <Route path="/bring-your-module" element={<BringYourModule />} />
                   <Route path="/terms" element={<TermsOfService />} />
                   {/* Day 80 Wave 2.4 (Sasha 2026-05-22): $37 Top Talent
                       Activation as its own clean landing — extracted
@@ -734,6 +763,7 @@ const App = () => (
                   {/* Free entry course — public, no auth. GROW space (shell supplied by SmartShellLayout). */}
                   <Route path="/grow/activate-your-dormant-potential" element={<ActivateYourDormantPotential />} />
                   <Route path="/grow/consciousness-meets-science" element={<ConsciousnessMeetsScience />} />
+                  <Route path="/grow/nature" element={<Nature />} />
                   {/* Advanced micro-course built on /27; unlocks after Integral Mystery School (label only). Sasha 2026-10-30. */}
                   <Route path="/grow/activation-of-inner-vision" element={<ActivationOfInnerVision />} />
                   {/* Course sales pages, one shared template (src/components/CourseSalesPage.tsx). Sasha 2026-10-30. */}
@@ -851,6 +881,9 @@ const App = () => (
                   {/* Issue #186: the Academy is open to a guest, who plays one module and is asked
                       for the account only at «Save». The sub-routes below still need it. */}
                   <Route path="/game/learn" element={<LearnSpace />} />
+                  {/* C1: the five elements as a playable 3D model. Public, like /game/learn. */}
+                  <Route path="/game/learn/courses" element={<CourseStorePage />} />
+                  <Route path="/game/learn/elements" element={<ElementsModel />} />
                   <Route path="/game/learn/book" element={<InfographicBook />} />
                   <Route path="/game/learn/today" element={<RequireAuth><TodaysPractice /></RequireAuth>} />
                   <Route path="/game/learn/paths" element={<RequireAuth><TransformationGrowthPaths /></RequireAuth>} />
@@ -892,7 +925,10 @@ const App = () => (
                   <Route path="/game/collaborate/connections" element={<RequireAuth><Connections /></RequireAuth>} />
                   <Route path="/game/collaborate/mission" element={<RequireAuth><MissionSelection /></RequireAuth>} />
                   <Route path="/game/collaborate/people" element={<RequireAuth><PeopleDirectory /></RequireAuth>} />
+                  <Route path="/game/collaborate/messages" element={<RequireAuth><Messages /></RequireAuth>} />
+                  <Route path="/game/collaborate/messages/:userId" element={<RequireAuth><Messages /></RequireAuth>} />
                   {/* Legacy redirects */}
+                  <Route path="/game/messages" element={<Navigate to="/game/collaborate/messages" replace />} />
                   <Route path="/game/teams" element={<Navigate to="/game/collaborate" replace />} />
                   <Route path="/game/matches" element={<Navigate to="/game/collaborate/matches" replace />} />
                   <Route path="/connections" element={<Navigate to="/game/collaborate/connections" replace />} />
@@ -903,6 +939,12 @@ const App = () => (
                   <Route path="/game/meet" element={<MeetSpace />} />
                   <Route path="/game/meet/create" element={<RequireAuth><CreateEvent /></RequireAuth>} />
                   <Route path="/game/meet/my-rsvps" element={<RequireAuth><MyRsvps /></RequireAuth>} />
+                  {/* Circles v1 (#384): "Host a circle" is also /new in the spec; the circle page is public so guests can browse. */}
+                  <Route path="/game/meet/new" element={<Navigate to="/game/meet/create" replace />} />
+                  <Route path="/game/meet/:id" element={<EventDetail />} />
+                  <Route path="/game/meet/:id/edit" element={<RequireAuth><CreateEvent /></RequireAuth>} />
+                  <Route path="/game/meet/:id/manage" element={<RequireAuth><ManageCircle /></RequireAuth>} />
+                  <Route path="/game/meet/:id/came" element={<RequireAuth><MarkCame /></RequireAuth>} />
                   {/* Legacy redirects */}
                   <Route path="/game/events" element={<Navigate to="/game/meet" replace />} />
                   <Route path="/game/events/*" element={<Navigate to="/game/meet" replace />} />
@@ -1041,9 +1083,8 @@ const App = () => (
                       retired — single paste-and-extract flow is the only
                       Mission Discovery surface now. The /wizard route
                       redirects to the landing so any legacy bookmarks or
-                      deep links don't 404; the MissionDiscoveryWizard +
-                      CommitFlow components stay in the tree as genealogy
-                      but are no longer reachable from active code. */}
+                      deep links don't 404. The Wizard and CommitFlow
+                      components were deleted (#639). */}
                   <Route path="/mission-discovery" element={<RequireAuth><GameShellV2 hideLogo><MissionDiscoveryLanding /></GameShellV2></RequireAuth>} />
                   <Route path="/mission-discovery/wizard" element={<Navigate to="/mission-discovery" replace />} />
                   {/* Asset Mapping */}
@@ -1068,9 +1109,11 @@ const App = () => (
                   </Route>
                   {/* Tools */}
                   <Route path="/transcriber" element={<RequireAuth><Transcriber /></RequireAuth>} />
-                  {/* Equilibrium v1.x clock retired in favor of v2 — redirect.
-                      Sasha 2026-05-15: cut-over confirmed; bookmarks land on v2. */}
-                  <Route path="/equilibrium" element={<Navigate to="/build/equilibrium" replace />} />
+                  {/* iPad clock stage (issue #575, Sasha 2026-11-26 17:45): /equilibrium is the full-screen
+                      Biologic Clock. It was a redirect to /build/equilibrium (the product page, unchanged).
+                      Public: a guest sees the real moon and week. The page mounts its own shell (holdout in
+                      shellRoutes.ts) so the nav starts folded. */}
+                  <Route path="/equilibrium" element={<ClockStagePage />} />
                   {/* Equilibrium v2 — Biologic Watch (platform-resident, BUILD space) */}
                   <Route path="/build/equilibrium" element={<MeGate><GameShellV2 hideLogo><EquilibriumV2Page /></GameShellV2></MeGate>} />
                   {/* Day 80 (Sasha 2026-05-23): Karime's offering page.
