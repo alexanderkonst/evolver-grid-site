@@ -30,7 +30,7 @@ from collections import namedtuple
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kit import asis, book_sync, ideas, lint, modules, render, sheet, skins, spec as specmod  # noqa: E402
+from kit import asis, book_change, book_sync, ideas, lint, modules, render, sheet, skins, spec as specmod  # noqa: E402
 
 REPO = os.path.normpath(os.path.join(skins.INFOGRAPHICS, "..", "..", ".."))
 Paths = namedtuple("Paths", "book public ts md")  # book = dir holding book.yaml, cards and sheet.png
@@ -482,6 +482,7 @@ def check(paths=DEFAULT, skip_lint=False, say=print):
         return _report(bad, say)
     bad += [f"ideas: {e}" for e in idea_problems(chapters, paths)]
     bad += [f"modules: {e}" for e in module_problems(chapters, paths)]
+    bad += [f"changes: {e}" for e in book_change.history_problems(paths.book)]
     cards = cards_of(chapters)
     lock = read_lock(paths)
     if lock.get("renderer") != fingerprint_renderer():
