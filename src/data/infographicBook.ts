@@ -114,7 +114,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     depth: 2,
     coming: false,
     cards: [
-      { id: "integrated-marketing-01", title: "Integrated Marketing", caption: "Myth, Threshold, Identity: the path to business and client", image: "/infographics/book/integrated-marketing/integrated-marketing-01.png", status: "approved v1" },
+      { id: "integrated-marketing-01", title: "Marketing is one signal, not many channels", caption: "Myth, Threshold, Identity: the path to business and client", image: "/infographics/book/integrated-marketing/integrated-marketing-01.png", status: "approved v1" },
       { id: "primitives-01", title: "Every business, even deep tech, is a relationship between people", caption: "One gives. The other receives, and restores the balance.", image: "/infographics/book/first-principles/primitives-01.png", status: "draft v4" },
       { id: "primitives-02", title: "The receiver restores the balance: money, and not only money", caption: "Process is how the change is made. Change is the result the receiver gets.", image: "/infographics/book/first-principles/primitives-02.png", status: "draft v4" },
       { id: "primitives-03", title: "Every business that holds has all six cells", caption: "The founder’s uniqueness is the single source.", image: "/infographics/book/first-principles/primitives-03.png", status: "draft v4" },
@@ -133,7 +133,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "primitives-16", title: "The equity game sees the founder as replaceable", caption: "Anyone who ticks the same boxes will do.", image: "/infographics/book/first-principles/primitives-16.png", status: "draft v4" },
       { id: "primitives-17", title: "Sell What They Want", caption: "Give what they need inside it.", image: "/infographics/book/first-principles/primitives-17.png", status: "draft v4" },
       { id: "primitives-18", title: "Every tradition that asked this found the same four things", caption: "Hunger, emptiness, trust, capacity.", image: "/infographics/book/first-principles/primitives-18.png", status: "draft v4" },
-      { id: "primitives-19", title: "Find the Primitive", caption: "A session plan: from one question to one sentence.", image: "/infographics/book/first-principles/primitives-19.png", status: "draft v4" },
+      { id: "primitives-19", title: "Find the primitive and the solution finds you", caption: "A session plan: from one question to one sentence.", image: "/infographics/book/first-principles/primitives-19.png", status: "draft v4" },
     ],
   },
   {
@@ -188,8 +188,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "fmf-14", title: "Identity is self-discovery. Myth is the unique shadow. Threshold is ripeness.", caption: "Articulate, direct energy, feel alive.", image: "/infographics/book/fmf/fmf-14.png", status: "draft v1" },
       { id: "fmf-15", title: "Strategy is the riverbanks that focus the lens", caption: "Clarity, then strategy, then execution. The hero's journey is the business.", image: "/infographics/book/fmf/fmf-15.png", status: "draft v1" },
       { id: "fmf-16", title: "The next move feels simple and alive", caption: "Do and be, in turn.", image: "/infographics/book/fmf/fmf-16.png", status: "draft v1" },
-      { id: "fmf-17", title: "Metaphysical Basis: Elements and Centres", caption: "Thesis, antithesis, synthesis.", image: "/infographics/book/fmf/fmf-17.png", status: "draft v1" },
-      { id: "fmf-18", title: "The Eight Phases", caption: "Camelot of the Golden Age: a kingdom of kings and queens, a queendom of queens and kings.", image: "/infographics/book/fmf/fmf-18.png", status: "draft v1" },
+      { id: "fmf-17", title: "A business stands on the same elements as a body", caption: "Thesis, antithesis, synthesis.", image: "/infographics/book/fmf/fmf-17.png", status: "draft v1" },
+      { id: "fmf-18", title: "Every business moves through eight phases", caption: "Camelot of the Golden Age: a kingdom of kings and queens, a queendom of queens and kings.", image: "/infographics/book/fmf/fmf-18.png", status: "draft v1" },
       { id: "fmf-19", title: "AI needs your whole business in context", caption: "You must have that map.", image: "/infographics/book/fmf/fmf-19.png", status: "draft v1" },
     ],
   },
@@ -238,7 +238,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     cards: [
       { id: "VII.01", title: "Each shift exists as a product, a game step and a software module", caption: "You buy it, you live it, the code runs it.", image: "/infographics/book/laws/VII.01.png", status: "draft v6" },
       { id: "noosphere-1", title: "Every Cell Has a Neighbor", caption: "The world already knows each piece. Nobody holds all six from one source.", image: "/infographics/book/noosphere/noosphere-1.png", status: "draft v4" },
-      { id: "noosphere-2", title: "The Founder, Replaced", caption: "Year 3: 50% still CEO. Year 4: 40%. At IPO: 25% led it, at most.", image: "/infographics/book/noosphere/noosphere-2.png", status: "draft v4" },
+      { id: "noosphere-2", title: "VC equity treats the founder as replaceable", caption: "Year 3: 50% still CEO. Year 4: 40%. At IPO: 25% led it, at most.", image: "/infographics/book/noosphere/noosphere-2.png", status: "draft v4" },
       { id: "noosphere-3", title: "Most Venture Funds Lose to an Index Fund", image: "/infographics/book/noosphere/noosphere-3.png", status: "draft v4" },
     ],
   },
