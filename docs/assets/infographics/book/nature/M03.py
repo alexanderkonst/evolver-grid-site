@@ -1,4 +1,4 @@
-"""M03 · The Harvest Half. Four phases of the second half, top to bottom. All text from M03.card.yaml."""
+"""M03 · The waning moon is for harvest and release. Four phases of the second half, top to bottom. All text from M03.card.yaml."""
 import math
 from kit import vocab as K
 
