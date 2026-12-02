@@ -208,6 +208,8 @@ One change to the Book, recomputed across its cards, languages and surfaces, in 
 | Command (from `docs/assets/infographics/`) | |
 |---|---|
 | `python3 kit/book_change.py --plan <file>` | the impact set, writes nothing: ideas touched, cards to re-render, sections whose order changes, courses and copies that use the cards, language variants that go stale, the versions. `--json` prints it as JSON. Exit 1 and a `BLOCKED` line where the change cannot be made |
+
+The same plan, as a preview, is computed in the browser by `src/lib/bookWizardPlan.ts` for the propose path of `/book/wizard` (issue #648, W4): **Change this** → plan → **Approve** opens a prefilled GitHub issue for `@claude` with the change file. Keep the two in step: a rule changed here changes there, and `src/lib/__tests__/bookWizardPlan.test.ts` pins the rules (including language variants listed as stale). The preview does not see a card's `text:` block or the Book's lint; the engine's `--plan` stays the authority.
 | `python3 kit/book_change.py --apply <file>` | the same simulation, then: write the YAML, `book_build.py` (only the cards whose spec changed re-render), `--check`, bump versions, one changelog line per change in BOOK.md and in each touched card's header comment, and `plan:` / `result:` appended to the file. Any failure puts every file back. The file must live in `book/changes/` and have no `result:` yet |
 | `python3 kit/book_change.py --history` | the changes in date order, applied or pending |
 | `python3 kit/book_change.py --check` | lint of `book/changes/` (name, fields, a `result:` carries its plan and a Book version); also run by `book_build.py --check` |

@@ -1,8 +1,8 @@
-# Template · Book change · v1.0 (2026-11-28)
+# Template · Book change · v1.1 (2026-12-02)
 
 How one change to the *Book of Psychoactive Infographics* (a better wording, a card in a better place, a new term, a sharper claim) reaches every card, every language and every surface that uses it, fast, checked and in a version. The Book's contents stay in one place, [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md); the change engine only edits what that page's manifest [book.yaml](../assets/infographics/book/book.yaml) and the card specs say, and then runs the build. Code and commands: [kit/README.md → Change engine](../assets/infographics/kit/README.md#change-engine-issue-580-w2); the card format it edits: [infographic.md](./infographic.md).
 
-Source: Sasha, 2026-11-28 11:05 CST, dictated (paraphrased in issue #580): a Wizard, for him first and AI agents second, so that any change to the content or structure of the Book is recomputed across the whole Book fast and optimally: the individual cards change, each card lands where it belongs, and it all happens in versions. This template is the second layer of that epic (L2, W2). The first is the idea layer (claims in book.yaml, W1); the third is the Wizard screen (W3).
+Source: Sasha, 2026-11-28 11:05 CST, dictated (paraphrased in issue #580): a Wizard, for him first and AI agents second, so that any change to the content or structure of the Book is recomputed across the whole Book fast and optimally: the individual cards change, each card lands where it belongs, and it all happens in versions. This template is the second layer of that epic (L2, W2). The first is the idea layer (claims in book.yaml, W1); the third is the Wizard screen: the read-only navigator (W3) and its propose path (W4, [The Wizard screen](#the-wizard-screen-propose-path-w4) below).
 
 ## Meta-description
 - **Level / parent:** L2 · Content & Transmission · parent: [meta-template.md](./meta-template.md)
@@ -11,7 +11,7 @@ Source: Sasha, 2026-11-28 11:05 CST, dictated (paraphrased in issue #580): a Wiz
 - **What emerges:** a replayable history of the Book: `book/changes/*.yaml` in date order is every change, who asked, why, the ask in his words, what was affected and what happened.
 - **As a part of the whole:** the change layer of the holonic Book: ideas (claims) above, cards below, languages beside; one change moves all three together.
 - **Siblings:** [infographic.md](./infographic.md) (the card constructor; a change to a *module* follows its runbook "Changing a module", not this one), [course-update.md](./course-update.md) (a source in → new cards; the cards it adds are not changes of existing ones), [spec-handoff.md](./spec-handoff.md) (the issue that asks an agent for a change)
-- **Status · last reviewed:** v1.0 · 2026-11-28
+- **Status · last reviewed:** v1.1 · 2026-12-02
 
 ## 0 · Wizard (change the Book)
 | Step | Ask / do | Input | Output | Gate |
@@ -50,6 +50,17 @@ changes:                   # applied in this order; each is one version step of 
 Not supported yet: `split-idea`, `merge-ideas`, `add-idea`, `add-language`, `restructure`. The plan names them and stops; do them by hand and record them in a change file with the YAML recipes of the kit README.
 
 **Versions.** A card's status in book.yaml (`draft v4`, `approved v3.4`) carries its version. Wording change = patch: `draft v4` → `draft v4.0.1`, `approved v3.4` → `approved v3.4.1`. A change of the figure or of the card's structure is a minor (`v3.4` → `v3.5`) and is made by hand today, with the card's script. The Book's version is in the first line of BOOK.md (`# … · v0.14.1 (2026-11-29)`): minor per change in the file (`v0.14.1` → `v0.15`), major for a restructure (`v0.14.1` → `v1.0`); each change adds one line under `## Changelog` in BOOK.md and one line in the header comment of each card spec it touched.
+
+## The Wizard screen: propose path (W4)
+`/book/wizard` (not linked from the game, intro, reveal, themes, quiz or map) walks the Book by holon level; **Change this** on any node is W1 and W2 done for a person who does not use a terminal:
+
+1. **The short form.** What kind of change (the claim, a card's title or caption, a card's place, a word everywhere), the new wording, the ask in his words (kept verbatim), why, who. A card with language variants shows them as one card with it (below).
+2. **The plan.** The impact set of the table below, computed in the browser from the reader data by `src/lib/bookWizardPlan.ts`, the same rules as `--plan`. It writes nothing and calls no AI.
+3. **Approve.** Opens a prefilled GitHub new-issue link for `@claude` carrying the request as `book/changes/YYYY-MM-DD-<slug>.yaml` and the plan the screen showed; a person presses Submit there. `@claude` then runs the engine's own `--plan` (the authority; if it is `BLOCKED` or reaches more than the preview said, it stops and says so), applies, does the W5 steps and opens the PR. No direct write from the browser.
+
+What the preview cannot see (it says so on screen, under "Not checked here"): a card's `text:` block, the Book's lint (manifest, idea layer, module rules, card word count and margins) and the exact files edited. A `rename-term` is therefore previewed on titles, captions and claims only.
+
+**Languages (L4).** A card's language variants (`B01.es`, `B01.ru`) are one card with `B01`. A wording change to `B01` lists every variant as STALE in the plan; translation is a step of the plan, never silent. The form lets the requester write a variant's wording in the same request (it becomes its own `edit-title` / `edit-caption` change on `B01.es`, which renders it); left empty, the variant stays stale and translating it is the next change.
 
 ## What the plan shows (the impact set)
 | Line | Meaning |
@@ -121,8 +132,9 @@ Read at W3: one card, no language variant, the course names the image and holds 
 | [infographic.md](./infographic.md) "Changing a module" | 2026-11-28 | the runbook for module changes, which this one leaves to it |
 
 ## Changelog
+- v1.1 (2026-12-02): the Wizard screen's propose path and languages: Change this → plan (client-side, same rules as `--plan`) → Approve opens a prefilled issue for `@claude` (issue #648, W4).
 - v1.0 (2026-11-28): first version. Change file format, five kinds (`edit-claim`, `edit-title`, `edit-caption`, `rename-term`, `move-card`), `--plan` / `--apply`, versions, history (issue #580, W2).
 
 ---
-Template: book-change v1.0 · Version: docs v1.0 · Shift check: the plan names every card, language and surface before a file is written
-Template change: book-change v1.0 (new): issue #580 W2 (restart of #600 on main, issue #628): engine `kit/book_change.py`, history `book/changes/`, linked from infographic.md and kit/README.md
+Template: book-change v1.1 · Version: docs v1.1 · Shift check: the plan names every card, language and surface before a file is written
+Template change: book-change v1.1 (the Wizard screen's propose path and languages, issue #648 W4; v1.0 was new: issue #580 W2 (restart of #600 on main, issue #628): engine `kit/book_change.py`, history `book/changes/`, linked from infographic.md and kit/README.md)

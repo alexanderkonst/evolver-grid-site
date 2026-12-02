@@ -1,20 +1,31 @@
 import { useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { BOOK_CHAPTERS, BOOK_CLAIM, BOOK_TITLE } from "@/data/infographicBook";
 import bookMd from "../../../docs/assets/infographics/BOOK.md?raw";
 import { buildBookWizardTree, parseBookVersion, pathTo } from "@/lib/bookWizardTree";
 import type { WizardNode } from "@/lib/bookWizardTree";
+import { variantsFromPaths } from "@/lib/bookWizardPlan";
+import { ChangePanel } from "./BookWizardChange";
+
+// Only the file NAMES of the language variants are read (B01.es.card.yaml -> B01.es); their text loads only if asked.
+const VARIANT_FILES = import.meta.glob("../../../docs/assets/infographics/book/*/*.[a-z][a-z].card.yaml", { query: "?raw", import: "default" });
+// The course data, to list where an affected card is used. Loaded on the first plan, not with the page.
+const COURSE_FILES = import.meta.glob("../../data/courses/*.ts", { query: "?raw", import: "default" });
+
+const loadCourseFiles = async (): Promise<Record<string, string>> =>
+  Object.fromEntries(await Promise.all(Object.entries(COURSE_FILES).map(async ([path, load]) => [path, (await load()) as string] as const)));
 
 /**
- * BookWizard: the read-only holon navigator of the Book at /book/wizard (issue #646, W3 of epic #580).
+ * BookWizard: the holon navigator of the Book at /book/wizard (issue #646, W3 of epic #580; propose path #648, W4).
  *
  * Walk the Book by level: Book > chapter > section > idea > card. At each level: the claim, the children,
- * the cards beneath (what a change here would touch), the version and the relations. Nothing is written
- * and nothing is asked of an AI: no forms, no network. Not linked from the game, the intro, the reveal,
- * the themes, the quiz or the map; it is reached by its address. The place of the node is in the URL
- * (`?n=ch:3.2`) so a view can be shared.
+ * the cards beneath (what a change here would touch), the version and the relations. Reading writes nothing.
+ * "Change this" (`&change=1`) opens a short form, shows the plan of the change (the rules of `book_change.py --plan`,
+ * computed here) and "Approve" opens a prefilled GitHub issue for @claude: no write from the browser, no AI call.
+ * Not linked from the game, the intro, the reveal, the themes, the quiz or the map; it is reached by its address.
+ * The place of the node is in the URL (`?n=ch:3.2`) so a view can be shared.
  */
 
 const INK = "#0a1628";
@@ -67,7 +78,7 @@ const Row = ({ node }: { node: WizardNode }) => (
   </li>
 );
 
-const Detail = ({ node }: { node: WizardNode }) => {
+const Detail = ({ node, changing }: { node: WizardNode; changing: boolean }) => {
   const tag = claimTag(node.claimStatus);
   return (
     <section aria-label="This node" className="rounded-xl bg-white/70 p-5" style={{ boxShadow: "0 0 0 1px rgba(212,175,55,0.3)" }}>
@@ -141,20 +152,35 @@ const Detail = ({ node }: { node: WizardNode }) => {
       {node.image && (
         <img src={node.image} alt={node.title} className="mt-4 w-full max-w-xs rounded-lg" loading="lazy" />
       )}
+      {!changing && (
+        <p className="mt-4">
+          <Link
+            to={`?n=${encodeURIComponent(node.id)}&change=1`}
+            className="inline-block rounded-md border border-black/30 px-4 py-2 text-sm font-semibold"
+            data-testid="wizard-change-this"
+          >
+            Change this
+          </Link>
+        </p>
+      )}
     </section>
   );
 };
 
 const BookWizard = () => {
   const [params] = useSearchParams();
-  const tree = useMemo(
-    () => buildBookWizardTree(BOOK_TITLE, BOOK_CHAPTERS, BOOK_CLAIM, parseBookVersion(bookMd)),
-    [],
+  const navigate = useNavigate();
+  const bookVersion = useMemo(() => parseBookVersion(bookMd), []);
+  const tree = useMemo(() => buildBookWizardTree(BOOK_TITLE, BOOK_CHAPTERS, BOOK_CLAIM, bookVersion), [bookVersion]);
+  const planData = useMemo(
+    () => ({ chapters: BOOK_CHAPTERS, bookClaim: BOOK_CLAIM, bookVersion, variants: variantsFromPaths(Object.keys(VARIANT_FILES)) }),
+    [bookVersion],
   );
   const wanted = params.get("n") ?? "book";
   const node = tree.byId.get(wanted) ?? tree.root;
   const trail = pathTo(tree, node.id);
   const childLabel = CHILD_LABEL[node.level];
+  const changing = params.get("change") === "1";
 
   return (
     <ErrorBoundary>
@@ -164,7 +190,7 @@ const BookWizard = () => {
           <meta name="robots" content="noindex" />
         </Helmet>
         <p className="text-sm mb-2" style={{ color: MUTED }}>
-          Book navigator · read only
+          Book navigator
         </p>
         <nav aria-label="Where you are" className="text-sm mb-6 flex flex-wrap gap-x-2">
           {trail.map((n, i) => (
@@ -183,7 +209,18 @@ const BookWizard = () => {
           ))}
         </nav>
 
-        <Detail node={node} />
+        <Detail node={node} changing={changing} />
+
+        {changing && (
+          <ChangePanel
+            key={node.id}
+            node={node}
+            tree={tree}
+            data={planData}
+            loadCourseFiles={loadCourseFiles}
+            onClose={() => navigate(node.id === "book" ? "?" : `?n=${encodeURIComponent(node.id)}`)}
+          />
+        )}
 
         {node.children.length > 0 && (
           <section aria-label={childLabel} className="mt-8">
