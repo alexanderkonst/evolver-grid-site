@@ -1,4 +1,4 @@
-"""fmf-17 · Metaphysical Basis: Elements and Centres. All text comes from fmf-17.card.yaml."""
+"""fmf-17 · A business stands on the same elements as a body. All text comes from fmf-17.card.yaml."""
 import math
 
 from kit import vocab as K

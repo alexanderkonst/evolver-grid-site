@@ -1,4 +1,4 @@
-"""N00 · Nature, overview. Four nested rhythms around one person. All text from N00.card.yaml."""
+"""N00 · Live by nature's clocks, not against them, overview. Four nested rhythms around one person. All text from N00.card.yaml."""
 import math
 from kit import vocab as K
 
