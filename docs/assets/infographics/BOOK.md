@@ -1,4 +1,4 @@
-# The Book of Psychoactive Infographics · v0.14.1 (2026-11-29)
+# The Book of Psychoactive Infographics · v0.14.2 (2026-12-02)
 
 RU: «Книга психоактивной инфографики». Single source of truth for the book's taxonomy, contents and card files. Format: [docs/templates/infographic.md](../../templates/infographic.md). License: [LICENSE.md](LICENSE.md) (CC BY-NC-SA 4.0; commercial use by agreement with Aleksandr). Card images: [book/](book/). The word "psychoactive" is the book's name only; it never appears on a card.
 
@@ -251,6 +251,7 @@ Private, not in this book (evolver-private-ledger): client book "The Crossing" (
 - Status: draft v6 · File: [book/laws/VII.01.png](book/laws/VII.01.png)
 
 ## Changelog
+- v0.14.2 (2026-12-02): the read-only Wizard (issue #580, W3): hidden route `/book/wizard` in the reader, nested by holon level (Book, chapter, section, idea, card) with claim, children, cards, version and relations; its loader `src/data/bookWizard.ts` reads the `ideas` block above and the reader data. No card, contents or data change.
 - v0.14.1 (2026-11-29): the change engine (issue #580, W2): `kit/book_change.py`, history in `book/changes/`, runbook `docs/templates/book-change.md` v1.0; one sentence under the reader paragraph. No card, contents or data change.
 - v0.14 (2026-11-30): chapter 4.2 drawn: G01 to G08, Activation of Inner Vision and Nature, one card per module (photo figures, Sasha's course lines).
 - v0.13 (2026-11-29): chapter 4.1 Consciousness Meets Science drawn: C01 to C05, one card per module (photo figures, Sasha's course lines).
