@@ -66,5 +66,12 @@ export default defineConfig({
       name: "reduced-motion",
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" },
     },
+    // #639: WebKit on an iPhone 15 for the Mission Discovery fixes (clipboard and layout differ there).
+    // Scoped to its own spec so the rest of the suite keeps its four Chromium viewports.
+    {
+      name: "iphone15-webkit",
+      testMatch: /mission-discovery-639\.spec\.ts/,
+      use: { ...devices["iPhone 15"] },
+    },
   ],
 });

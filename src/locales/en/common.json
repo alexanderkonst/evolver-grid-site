@@ -281,10 +281,6 @@
     "buildBusiness": {
       "label": "7. Build a business off your top talent",
       "lockedHint": "Unlocks after activation."
-    },
-    "discoverMission": {
-      "label": "8. Discover your mission",
-      "lockedHint": "Unlocks after you build a business off your top talent."
     }
   },
   "onboarding": {
@@ -451,12 +447,12 @@
     "heroSubhead": "Paste your AI's analysis below. We'll capture the one sentence that lands.",
     "step1Eyebrow": "Step 1",
     "step1Title": "Copy the prompt",
-    "step1Desc": "Paste it into My AI, then bring its response back here.",
+    "step1Desc": "Paste it into your own AI (ChatGPT, Claude, Gemini or another), then bring its answer back here.",
     "copyButton": "Copy",
     "copyButtonCopied": "Copied",
     "step2Eyebrow": "Step 2",
     "step2Label": "Paste your AI's response",
-    "step2Placeholder": "Paste the full response — including the '1 sentence synthesis:' line at the end.",
+    "step2Placeholder": "Paste the full answer from your AI here. It ends with a \"mission_one_sentence\" line.",
     "findMyMission": "Find my mission",
     "confirmEyebrow": "One sentence · editable",
     "confirmPlaceholder": "Type your one-sentence mission here…",
@@ -468,8 +464,6 @@
     "edit": "Edit mission",
     "seeOnProfile": "See on profile",
     "startOverLink": "Discover a new mission from scratch",
-    "toastNoSummaryTitle": "Couldn't find a single-sentence summary",
-    "toastNoSummaryDesc": "Type your one-sentence mission below, then save.",
     "toastEmptyTitle": "Add your mission sentence",
     "toastEmptyDesc": "The mission field can't be empty.",
     "toastNoProfileTitle": "Couldn't find your profile",
@@ -488,7 +482,26 @@
     "startOverDialogDescDated": "You saved your current mission on {{date}}. Starting over routes you back to the AI prompt — your current mission stays on your profile until you save a new one.",
     "startOverDialogDesc": "Starting over routes you back to the AI prompt. Your current mission stays on your profile until you save a new one.",
     "startOverDialogKeep": "Keep my current mission",
-    "startOverDialogConfirm": "Yes, start fresh"
+    "startOverDialogConfirm": "Yes, start fresh",
+    "loading": "Loading your mission…",
+    "copiedDesc": "Now paste your AI's answer in step 2.",
+    "copyFailedTitle": "Couldn't copy",
+    "copyFailedDesc": "Select the prompt below and copy it by hand.",
+    "promptRegionLabel": "Prompt for your AI",
+    "promptShowAll": "Show the full prompt",
+    "promptShowLess": "Show less",
+    "pasteProblemTitle": "We couldn't find your mission sentence in this text",
+    "pasteProblemDesc": "Paste the whole answer your AI gave you, including the line that starts with \"mission_one_sentence\". Or type your one sentence yourself. Your text stays here.",
+    "pasteProblemManual": "Type my sentence instead",
+    "findDisabledHint": "Paste your AI's answer above to continue."
+  },
+  "missionLocked": {
+    "loading": "Checking your top talent…",
+    "eyebrow": "Locked",
+    "title": "Find your top talent first",
+    "line": "Your mission opens once you know your top talent.",
+    "primary": "Find your top talent",
+    "secondary": "Back to the village"
   },
   "assetLanding": {
     "toastPleaseSignIn": "Please sign in",
@@ -3753,7 +3766,16 @@
         "eyebrow": "Home · Step 2",
         "headline": "Discover your mission",
         "silhouette": "You get one sentence about what is yours to do in the world.",
-        "verb": "Find my mission"
+        "verb": "Find my mission",
+        "outro": {
+          "done": "Done · Your mission is saved",
+          "badge": "Mission",
+          "livesIn": "It lives at Home, and it is the banner over your stall.",
+          "opened": "The Café, the Collective, the quality-of-life map and your assets are open.",
+          "fallbackResult": "Your mission",
+          "choiceQuestion": "Who will you tell your mission to by Sunday?",
+          "choicePlaceholder": "My closest friend, over dinner"
+        }
       },
       "assess-qol": {
         "eyebrow": "Home · Step 3",
@@ -3955,6 +3977,16 @@
       "hide": "Hide",
       "journey": "The Journey",
       "world": "In the world"
+    },
+    "outro": {
+      "choiceButton": "This is my choice",
+      "choiceHint": "Write your choice above to turn this button on.",
+      "rateQ": "How much did this resonate, {{min}}–{{max}}?",
+      "rateOf": "{{n}} of {{max}}",
+      "thanks": "Thank you. You gave it {{n}} of {{max}}.",
+      "back": "Back to the village",
+      "badgeLabel": "Badge: {{name}}",
+      "moreBelow": "More below"
     }
   },
   "chatLauncher": {
@@ -6537,9 +6569,6 @@
     "talentHeadline": "Congrats — your Top Talent is articulated!",
     "talentStatement": "You just unlocked the foundation of your collaboration profile.",
     "talentPs": "PS: discovering your mission next gives your matches direction.",
-    "missionHeadline": "Congrats — your Mission is named!",
-    "missionStatement": "You just unlocked direction in your collaboration profile.",
-    "missionPs": "PS: mapping your assets next adds capacity to the signal.",
     "assetsHeadline": "Congrats — your Assets are mapped!",
     "assetsStatement": "You just unlocked capacity in your collaboration profile.",
     "assetsPs": "PS: discovering your mission completes your collaboration profile.",
@@ -6547,7 +6576,6 @@
     "graduationStatement": "You just unlocked Collaborator Matching!",
     "graduationPs": "PS: taking the optional Quality of Life assessment improves collaboration match quality.",
     "discoverMyMission": "Discover My Mission",
-    "mapMyAssets": "Map My Assets",
     "findCollaborators": "Find Collaborators",
     "buildABusiness": "Build A Business",
     "continueYourJourney": "Continue your journey"

@@ -165,3 +165,13 @@ See [session 027](sessions/027/record.md). Miru needed an explicit reminder. Lea
 ## November 20 — session 028 complete
 
 Action-before-noun descriptions locally demonstrated with varying support. Kinō katta ocha and friend ga katta ocha composed with desire, trying and giving. Explicit reminders: time words and ageru. Next: action-before-noun with another familiar verb. See sessions/028/record.md.
+
+
+## November 29 — session 029 complete
+
+[Session 029](sessions/029/record.md): three noun-description tasks completed after cues. Permission frame initially retrieved. Past katta, location expression, actor ga, desire mitai desu and recipient ni needed varying support. Explicit reminder: ageru. Betsu no introduced. Next: shorter transfer with familiar vocabulary and one role change at a time.
+
+
+## November 30 — session 030 complete
+
+See [session 030](sessions/030/record.md). Introduced sunde iru before a noun, after sumu reminder and location ni cue. Described friend used with ga, then to after a role cue. Final recipient ni plus agetai desu built without an answer-bearing cue for that task. Explicit reminders: sumu and hanasu.
