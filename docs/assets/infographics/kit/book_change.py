@@ -16,7 +16,7 @@ A change is a file `book/changes/YYYY-MM-DD-<slug>.yaml`: who asked, why, the as
                                                                           whole-word, in every card of the Book and its variants
   - {kind: move-card,    card: B03, to: "3.1", [before: <id> | after: <id>]}   to another section, or a new place in its own
 Not supported yet (the plan says so and stops): split-idea, merge-ideas, add-idea, add-language, restructure. Do those by hand
-with the runbook, docs/templates/book-change.md.
+with the runbook, docs/etalons/book-change.md.
 
 --plan and --apply run the SAME simulation: every edit is made on an in-memory copy of the files, the result is validated
 (manifest, idea layer, module rules: the rules of book_build.py --check) and diffed. --plan prints the diff as an impact set;
@@ -307,7 +307,7 @@ def schema_problems(doc):
             continue
         kind = e.get("kind")
         if kind in PLANNED:
-            bad.append(f"{where}: kind {kind!r} is not supported yet (supported: {', '.join(SUPPORTED)}); do it by hand with docs/templates/book-change.md")
+            bad.append(f"{where}: kind {kind!r} is not supported yet (supported: {', '.join(SUPPORTED)}); do it by hand with docs/etalons/book-change.md")
         elif kind not in SUPPORTED:
             bad.append(f"{where}: kind {kind!r} is not one of {', '.join(SUPPORTED)}")
         else:

@@ -1,6 +1,6 @@
 # Mini-training 1 · AI as a Mirror
 
-> Mini-training constructor (`docs/templates/course-from-source.md`), steps 1–2. Ladder of five (Sasha's yes, 2026-11-22): **1 AI as a Mirror** · 2 AI That Knows You · 3 AI in Your Business · 4 Your Harness · 5 AI Company. Rungs 2–5 are planned in [00-ladder.md](./00-ladder.md) (steps 1–2). Line between rungs 1 and 2: here **the game** knows the person; in rung 2 they make **any AI** know them, and learn to talk to it (goal · context · cycles, roast → next version). So nothing in rung 1 teaches prompting.
+> Mini-training constructor (`docs/etalons/course-from-source.md`), steps 1–2. Ladder of five (Sasha's yes, 2026-11-22): **1 AI as a Mirror** · 2 AI That Knows You · 3 AI in Your Business · 4 Your Harness · 5 AI Company. Rungs 2–5 are planned in [00-ladder.md](./00-ladder.md) (steps 1–2). Line between rungs 1 and 2: here **the game** knows the person; in rung 2 they make **any AI** know them, and learn to talk to it (goal · context · cycles, roast → next version). So nothing in rung 1 teaches prompting.
 > Format (Sasha, 2026-11-22): 40 minutes at most · each micro-module = one idea, a **90 s** video, an **«Ask AI» button**.
 > Status: **v0.6** (2026-11-22, after the first button test on real profiles). For Sasha to edit. No production (NotebookLM, YouTube) without his yes.
 

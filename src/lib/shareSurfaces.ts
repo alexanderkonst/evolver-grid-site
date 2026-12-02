@@ -5,7 +5,7 @@ import { flipToFirstPerson, flipToSecondPerson } from "./zogProfileVoice";
 /**
  * shareSurfaces: how the older share surfaces take their text and link from the one builder
  * (Share card, slice 3). Design: docs/02-strategy/game_of_being_you.md §14.12a,
- * docs/templates/module-form.md §11.
+ * docs/etalons/module-form.md §11.
  *
  * Pure. The copy and the link come from `buildShareCard`; nothing here writes its own.
  * No level, QoL, metrics or prices reach a share text: the builder never receives them.

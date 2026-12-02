@@ -20,4 +20,4 @@ Five proven agent skills, copied in with their license and a source line at the 
 
 Skill text that says `superpowers:<name>` means the sibling folder of the same name here.
 
-Routing lives in `CLAUDE.md` → "Verify before claiming". How they plug into QA: `docs/templates/qa-pass.md` §13.
+Routing lives in `CLAUDE.md` → "Verify before claiming". How they plug into QA: `docs/etalons/qa-pass.md` §13.

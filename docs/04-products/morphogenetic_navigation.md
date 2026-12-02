@@ -456,7 +456,7 @@ This is the same as:
 
 ## Holonavigation — See · Aim · Act (update 2026-10-30)
 
-> *Added October 30, 2026. Approach named by Sasha: **Holonavigation**; method and cycle: **See · Aim · Act** (Technology 182, The Holo-Trinity). Approved by Sasha 2026-10-30. Builds on Technology 181 (Holostrategy, `docs/templates/meta-template.md` § Holostrategy, mechanics 0–9) and on the Map of Maps in the knowledge graph (layers 0–9). Everything above this section is the March–April 2026 snapshot of Morphogenetic Navigation; this section is how the same field now runs on any system.*
+> *Added October 30, 2026. Approach named by Sasha: **Holonavigation**; method and cycle: **See · Aim · Act** (Technology 182, The Holo-Trinity). Approved by Sasha 2026-10-30. Builds on Technology 181 (Holostrategy, `docs/etalons/meta-template.md` § Holostrategy, mechanics 0–9) and on the Map of Maps in the knowledge graph (layers 0–9). Everything above this section is the March–April 2026 snapshot of Morphogenetic Navigation; this section is how the same field now runs on any system.*
 
 **What it is.** A deep metaphysical framework for seeing and changing any system: a person, a venture, a platform, a partnership, a village, a planet. Not a product, and not the $555 session. Its energetic essence is like Asimov's Prime Radiant: one place where the whole and its likely future can be seen. That is a metaphor, not a name.
 

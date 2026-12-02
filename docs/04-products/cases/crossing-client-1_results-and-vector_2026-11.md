@@ -2,9 +2,9 @@
 
 > **Source doc (verbatim transcript, anonymized).** A 9-page closing deck sent to client 1 of The Crossing («Переход») after the closing call on 2026-11-10, with the offer of the next container, The Vector («Вектор»). Transcribed from a scanned PDF (no text layer), 2026-11-24, by Hark. Page locators `[p. N]`.
 >
-> **Anonymized for this public repo:** the client's name, contacts and anything that identifies him are removed; he is "the client" / «клиент». The deck addresses him as «ты»; that is kept. Scores, goals and quotes are the client's own words and numbers, published here as an anonymized case (rule: [transformation-results.md](../../templates/transformation-results.md), "public pages show it only anonymized").
+> **Anonymized for this public repo:** the client's name, contacts and anything that identifies him are removed; he is "the client" / «клиент». The deck addresses him as «ты»; that is kept. Scores, goals and quotes are the client's own words and numbers, published here as an anonymized case (rule: [transformation-results.md](../../etalons/transformation-results.md), "public pages show it only anonymized").
 >
-> **Method:** [docs/templates/transformation-results.md](../../templates/transformation-results.md) (PST 185 The Visible Shift). **Products:** [product_brief.md](../product_brief.md) rows 5 (The Crossing) and 5b (The Vector); public page [findyourtoptalent.com/products/vector](https://findyourtoptalent.com/products/vector), $3,600 per program (public price, not shown in the deck).
+> **Method:** [docs/etalons/transformation-results.md](../../etalons/transformation-results.md) (PST 185 The Visible Shift). **Products:** [product_brief.md](../product_brief.md) rows 5 (The Crossing) and 5b (The Vector); public page [findyourtoptalent.com/products/vector](https://findyourtoptalent.com/products/vector), $3,600 per program (public price, not shown in the deck).
 >
 > **Dates:** first session 2026-07-23 (request in one phrase); closing call 2026-11-10 (scores, next request). Program length as stated in the deck: 2 months.
 >

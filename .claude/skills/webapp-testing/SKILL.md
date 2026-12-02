@@ -4,7 +4,7 @@ description: Toolkit for interacting with and testing local web applications usi
 license: Complete terms in LICENSE
 ---
 
-> Vendored from [anthropics/skills](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/webapp-testing) @ `e4bb5d9` (this source line and the LICENSE file name are the only changes) · Apache License 2.0 (see `LICENSE` in this folder). Third-party; not Sasha's original work. For the repo's own CI suite see `docs/templates/qa-pass.md` and `e2e/`.
+> Vendored from [anthropics/skills](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/webapp-testing) @ `e4bb5d9` (this source line and the LICENSE file name are the only changes) · Apache License 2.0 (see `LICENSE` in this folder). Third-party; not Sasha's original work. For the repo's own CI suite see `docs/etalons/qa-pass.md` and `e2e/`.
 
 # Web Application Testing
 

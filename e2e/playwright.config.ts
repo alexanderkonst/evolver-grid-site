@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 import { BYPASS_STATE } from "./global-setup";
 
 /**
- * QA as code (docs/templates/qa-pass.md).
+ * QA as code (docs/etalons/qa-pass.md).
  *
  * The suite checks a deployed URL: the PR's Vercel preview in CI, or a local dev server.
  *   PREVIEW_URL=https://<preview>.vercel.app npx playwright test

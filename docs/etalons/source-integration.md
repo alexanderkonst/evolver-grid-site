@@ -22,7 +22,7 @@
 **Default, Mode B via Hark:** Hark fetches the transcript itself (its video-transcript tool works where YouTube blocks yt-dlp from cloud and GitHub IPs), commits it verbatim to the step 3 path, opens an issue in `knowledgegraph` with the three lines below plus "step 2 done, start from step 3", and adds it to `90 System/import-queue.yml` (the import chain dispatches Claude, Codex on fallback). Hark then checks the PR against §DoD and brings Sasha only the reflection.
 
 ```
-Run docs/templates/source-integration.md (evolver-grid-site) on: <URL or file path>.
+Run docs/etalons/source-integration.md (evolver-grid-site) on: <URL or file path>.
 Depth: <A deep | B standard | C skim>. Privacy: <public | private>. Why now: <one line, optional>.
 ```
 
@@ -200,7 +200,7 @@ Mark the chunk `done: true` in the card when its block is written.
 
 Only where the source **changes something we do**: a module, a template, a playbook, a strategy doc, a product.
 
-- Find the target through `docs/docs_index.md` and `docs/templates/README.md`.
+- Find the target through `docs/docs_index.md` and `docs/etalons/README.md`.
 - **Never multiply docs** (Sasha's rule): extend an existing doc with a dated section `### Extension from <Author>, <Title> (<date>)`, 3–10 lines, linking the graph note. A new doc only when nothing fits, and say why in the PR.
 - Never rewrite Sasha's locked texts or his stated positions; add, mark, link.
 - Depth C makes no corpus edits; it may list candidates in the reflection.

@@ -28,7 +28,7 @@
 Sasha drops a link and names the mini-training (or Hark infers it from his words). Hark writes the intake line and runs the loop; Sasha answers only at the gates.
 
 ```
-Run docs/templates/course-update.md (evolver-grid-site) on: <course slug> ← <source URL or path>[, <source 2>].
+Run docs/etalons/course-update.md (evolver-grid-site) on: <course slug> ← <source URL or path>[, <source 2>].
 Module: <module id in the course data file, e.g. body>. Why now: <one line, optional>.
 ```
 

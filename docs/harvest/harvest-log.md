@@ -8,7 +8,7 @@
 3. **Each entry = the prism in three lines** (Essence / Significance / Consequences) + one link to the result + holon ID (once the holon core exists; until then "—").
 4. **Learning loop.** Every ✗ or reframe becomes a line in "What Sasha counts as harvest" below. At each cycle end I report my hit rate (proposed → confirmed). Goal: my proposals match his marks, then he stops marking.
 5. **Technology check.** Some breakthroughs are, or become, Phase Shift Technologies. When an entry looks like one, I say so in the chat the same turn and mark it «Technology candidate» here; Sasha decides whether it enters the library (Sasha, 2026-11-19).
-6. **Cycle end (lunar).** Run the whole cycle's entries through [holonic-prism.md](../templates/holonic-prism.md): the harvest in one sentence + one infographic. Claude Code adds an entry in a PR body only when the PR delivers a marked result.
+6. **Cycle end (lunar).** Run the whole cycle's entries through [holonic-prism.md](../etalons/holonic-prism.md): the harvest in one sentence + one infographic. Claude Code adds an entry in a PR body only when the PR delivers a marked result.
 
 ## What Sasha counts as harvest (learned rules)
 - A new law, principle or understanding that changes how we build or sell (seed, 2026-11-19).
@@ -311,7 +311,7 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 - **Essence:** six calls and demos of the evolutionary avant-garde read through source-integration §4b; nearly all of it is already built or in work.
 - **Significance:** confirms the direction; the stream's value is the gaps.
 - **Consequences:** gaps: a profile that actually travels across partner systems; outcome cases with real numbers.
-- Link: [source-integration.md](../templates/source-integration.md) §4b · Holon: —
+- Link: [source-integration.md](../etalons/source-integration.md) §4b · Holon: —
 
 ### 2026-11-21 · Result Wizards, not courses (marked by Sasha)
 - **Essence:** Sasha's materials → micro-modules → each one an infographic + AI video (one NotebookLM per micro-module) → chained into a wizard that walks a person to a transformational result, on our platform.
@@ -403,7 +403,7 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 - **Essence:** links, essays and papers go through one template with an authorship standard and a Use Map; the first source (a16z reading list, 25 texts) entered the graph.
 - **Significance:** outside thought enters the corpus credited and tested against Sasha's technologies.
 - **Consequences:** PST 75 refined: fear as a signal → move toward the problem; fear as a grip → ease first.
-- Link: [source-integration.md](../templates/source-integration.md) · Holon: H0.T
+- Link: [source-integration.md](../etalons/source-integration.md) · Holon: H0.T
 
 ### 2026-11-21 · The ontology formalized end to end, first result proved (Hark proposed; confirmed by Sasha 2026-11-24)
 - **Essence:** universal_ontology.md formalized in order, from self-relation (Step 1) to Step 75; the Grail field is an exact Maxwell field that inversion with time reversal maps onto itself (φ*F = F, proved analytically; helicity π²/16).
@@ -446,19 +446,19 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 - **Significance:** this is how each product comes alive in the game, in all its aspects.
 - **Consequences:** the router's technology column grows from one number per row to each product's set; the product's template is derived from its technologies, not written from scratch.
 - **Technology:** entered the library as Technology 186 (Sasha, 2026-11-19).
-- Link: [template-router.md](../templates/template-router.md) · Holon: —
+- Link: [template-router.md](../etalons/template-router.md) · Holon: —
 
 ### 2026-11-19 · Template Router named a load-bearing module
 - **Essence:** one table maps any task to its template, for every agent.
 - **Significance:** his method reaches every agent action without him repeating it.
 - **Consequences:** agents work at his level by default; one template fix upgrades every future artifact.
-- Link: [template-router.md](../templates/template-router.md) · Holon: —
+- Link: [template-router.md](../etalons/template-router.md) · Holon: —
 
 ### 2026-11-19 · Button law
 - **Essence:** a button's label IS the transformational result it delivers.
 - **Significance:** every screen, template and product says what the person gets, not what it does.
 - **Consequences:** the router's Result column = the Controller's buttons; one law across game, book, console.
-- Link: [template-router.md](../templates/template-router.md) (rule 5) · Holon: —
+- Link: [template-router.md](../etalons/template-router.md) (rule 5) · Holon: —
 
 ### 2026-11-19 · One axis, four mirrors (project as holons)
 - **Essence:** product brief, module taxonomy, book contents, Controller, templates and Phase Shift Technologies are facets of one invariant core.
@@ -470,7 +470,7 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 - **Essence:** Essence / Significance / Consequences → one sentence → passed down, top to bottom.
 - **Significance:** any product, module or prompt can be seen whole and said in one sentence.
 - **Consequences:** the prism is the base every template stands on, and the first Controller button.
-- Link: [holonic-prism.md](../templates/holonic-prism.md) · Holon: —
+- Link: [holonic-prism.md](../etalons/holonic-prism.md) · Holon: —
 
 ### 2026-11-19 · "Your AI" and the Controller
 - **Essence:** one name for the in-platform AI; its button panel is the Controller («Джойстик»).
@@ -488,7 +488,7 @@ Sources: Sasha's notebook (spread «Великий синтез» and pages on l
 - **Essence:** client names the change, scores 0–10 at start/mid/end, and says less / as / more than expected.
 - **Significance:** we sell transformation and can show it, without selling hours.
 - **Consequences:** The Crossing and The Vector both measured this way.
-- Link: [transformation-results.md](../templates/transformation-results.md) · Holon: —
+- Link: [transformation-results.md](../etalons/transformation-results.md) · Holon: —
 
 ### 2026-11-18 · Book of Psychoactive Infographics = the game journey
 - **Essence:** the book's contents follow the player's path, chapter by space.

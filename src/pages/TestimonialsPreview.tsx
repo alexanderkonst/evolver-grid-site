@@ -8,7 +8,7 @@ import "./TestimonialsPreview.css";
  * Sasha (2026-10-27): publish the first batch of testimonial clips so he can
  * review them in context; consent from each person comes after his review.
  * Hidden: noindex/nofollow, not in any nav or sitemap.
- * Template: docs/templates/testimonial-clips.md (§7 placement after an Outro).
+ * Template: docs/etalons/testimonial-clips.md (§7 placement after an Outro).
  */
 
 const FONTS_HREF =

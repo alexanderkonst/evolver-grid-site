@@ -378,7 +378,7 @@ describe("the request and the Approve link", () => {
     expect(link.filePath).toBe("docs/assets/infographics/book/changes/2026-12-02-make-the-title-say-it.yaml");
     expect(link.url.startsWith("https://github.com/alexanderkonst/evolver-grid-site/issues/new?title=")).toBe(true);
     const body = new URL(link.url).searchParams.get("body")!;
-    expect(body.startsWith("@claude Template: docs/templates/book-change.md")).toBe(true);
+    expect(body.startsWith("@claude Template: docs/etalons/book-change.md")).toBe(true);
     expect(body).toContain(link.filePath);
     expect(body).toContain(toChangeYaml(request).trimEnd());
     expect(body).toContain("language variants now STALE (2)");

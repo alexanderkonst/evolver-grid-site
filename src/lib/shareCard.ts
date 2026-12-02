@@ -2,7 +2,7 @@ import i18next from "i18next";
 
 /**
  * shareCard: the one builder behind every share surface (Share card, slice 1).
- * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/templates/module-form.md §11.
+ * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/etalons/module-form.md §11.
  *
  * Pure: takes what the Character Sheet already holds, returns what the card shows.
  * The input and the output carry no level, QoL, metrics, talents list or prices, by

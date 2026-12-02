@@ -28,7 +28,7 @@ A template has two halves. The **Template** is the etalon of the result: what a 
 - **Archive rule:** a template not applied in 60 days, or applied with Shift check «no» three times in a row, is proposed to Sasha for merge or archive. Archived templates leave the router.
 
 ### One source of truth
-Templates live only here in `docs/templates/`. Hark specialties and other agents **link** to them and never keep a copy of their content.
+Templates live only here in `docs/etalons/`. Hark specialties and other agents **link** to them and never keep a copy of their content.
 
 ### Sasha's door
 Sasha never edits templates. He speaks (step 1) and roasts (step 4); agents do steps 2, 3 and 5.
@@ -37,7 +37,7 @@ Sasha never edits templates. He speaks (step 1) and roasts (step 4); agents do s
 
 ## Appendix A: Sasha's transmission (2026-10-27), unchanged
 
-*Transmission from Sasha, 2026-10-27 (chat, dictated; recorded close to his words). Status: canonical root of `docs/templates/`. Every other template is read as a part of this one.*
+*Transmission from Sasha, 2026-10-27 (chat, dictated; recorded close to his words). Status: canonical root of `docs/etalons/`. Every other template is read as a part of this one.*
 
 ## 1. Name
 **The Meta-Template**: the template of templates. One holonic, modular description of the whole that every concrete template is a part of.
@@ -139,7 +139,7 @@ Everything we build is assembled from five primitives. They are the central chai
 ## 7. Self-extension protocol (for AI agents)
 1. Before creating a template, find its place in the levels; extend an existing one if it fits (never multiply docs).
 2. Write the meta-description first, then the Wizard (§9), then the body; start with the «Shift carried» line (§2b): if you cannot name the shift and its check, you do not yet know what the template is for, or it is Craft.
-3. Register it in `docs/templates/README.md` under its L1 domain.
+3. Register it in `docs/etalons/README.md` under its L1 domain.
 4. After each use, add what was learned to the template (as in the improvement loop's retro), and note whether the shift check was seen: the check, not the finished file, says whether the template works.
 5. When two templates turn out to be one, merge them and leave a pointer.
 6. Anything that changes L0 or L1 goes to Sasha first: these levels carry his transmission.
@@ -155,7 +155,7 @@ Everything we build is assembled from five primitives. They are the central chai
 - [ ] T3 Confirm the L1 domain list with Sasha from the inventory.
 - [ ] T4 Write a meta-description for each L1 domain: how the Meta-Template sees that domain.
 - [x] T5 Add the meta-description block to every existing L2 template (course-from-source, testimonial-clips, improvement-loop first) (2026-10-27: all three + the game blueprint as the Blueprint lens; templates promoted later get theirs on arrival, §7.2).
-- [ ] T6 Promote the strongest templates found in the corpus into `docs/templates/`, each with its meta-description; synthesize duplicates (§7.7) (in progress 2026-10-27: holonic-seeing, session-script, unique-business-canvas, spec-handoff, module-form, roasting; course production folded into course-from-source).
+- [ ] T6 Promote the strongest templates found in the corpus into `docs/etalons/`, each with its meta-description; synthesize duplicates (§7.7) (in progress 2026-10-27: holonic-seeing, session-script, unique-business-canvas, spec-handoff, module-form, roasting; course production folded into course-from-source).
 - [x] T7 Write the four lenses out (Blueprint, Causal, Ideal Forms, Unity) as short sections with an example each; link the game blueprint as the Blueprint lens (2026-10-27, §2a).
 - [ ] T8 Link each L1 domain to the evolutionary avant-garde flavors it serves.
 - [ ] T9 Import the Meta-Template and its tree into the knowledge graph.

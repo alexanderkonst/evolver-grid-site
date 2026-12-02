@@ -1,6 +1,6 @@
 # Etalon audit v1 · every Book card against Style etalon v1.0 · Wizard W1–W6 (2026-11-28)
 
-Template: [infographic v2.2](../../../templates/infographic.md) (Wizard W1–W6, Style etalon v1.0) · Issue #604 · Request: Sasha, 2026-11-28 15:14 MST («Да, делай. И примени шаблон (визард) инфографики ко всей инфографике. Затем поставь последнюю версию на Книгу на платформе.») · Objects: all 67 cards of [book/book.yaml](../../../assets/infographics/book/book.yaml), chapter 1 first.
+Template: [infographic v2.2](../../../etalons/infographic.md) (Wizard W1–W6, Style etalon v1.0) · Issue #604 · Request: Sasha, 2026-11-28 15:14 MST («Да, делай. И примени шаблон (визард) инфографики ко всей инфографике. Затем поставь последнюю версию на Книгу на платформе.») · Objects: all 67 cards of [book/book.yaml](../../../assets/infographics/book/book.yaml), chapter 1 first.
 
 **Scope of this pass: the text layer.** Etalon-check lines 1, 2, 4, 5, 7, 8 were run on every card and fixed using only words already on the card, in its BOOK.md entry, its spec comments or its section claim. Lines 3 (figure is one full-colour natural form) and 6 (the reader is in the picture) are the **photo wave**: figures are untouched in this PR. **Photo wave 2 (issue #607, 2026-11-29): ADP A01, A02, A03, A05, A06, A07, A08 now carry full-colour photo figures (as B01 to B03), so L3 and L6 read ✓ for these seven; every other card is still waiting.** Line 9 (side by side with the etalon sheet) is judged after the photo wave.
 

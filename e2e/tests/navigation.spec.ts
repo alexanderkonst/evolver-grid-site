@@ -15,7 +15,7 @@ import {
 
 /**
  * GoBY §25 navigation DoD (epic #453), guest view. Each test name starts with the DoD row it checks,
- * so the PR comment table reads as the checklist. docs/templates/qa-pass.md §3.
+ * so the PR comment table reads as the checklist. docs/etalons/qa-pass.md §3.
  */
 
 // Rooms every place must list (qa-pass §3). Update with the blueprint when a room is added or removed.

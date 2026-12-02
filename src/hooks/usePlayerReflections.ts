@@ -6,7 +6,7 @@ import { checkParticle, type ParticleRejection } from "@/lib/particleGuard";
 /**
  * Player reflections (share card, slice 2): a visitor answers «Do you see me this
  * way too?» and the answer comes back to the player as a quest.
- * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/templates/module-form.md §11.
+ * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/etalons/module-form.md §11.
  * Database (PROPOSED, not applied): docs/specs/share-card/share_card.proposed.sql
  * (`player_reflections` table + `leave_reflection` RPC).
  *

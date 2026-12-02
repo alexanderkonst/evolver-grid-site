@@ -67,7 +67,7 @@ export interface CourseChangelogEntry {
  * Semver. Minor = a new episode or module. Patch = fixes and copy. Major = the structure changes.
  * Every bump adds ONE changelog line (newest LAST in the array; the UI shows newest first) and sets
  * `updatedAt` to that line's date. `version` always equals the last changelog entry's version.
- * Also written in docs/templates/course-from-source.md → Versioning.
+ * Also written in docs/etalons/course-from-source.md → Versioning.
  */
 export interface CourseConfig {
     slug: string;

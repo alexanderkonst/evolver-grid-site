@@ -1,5 +1,5 @@
-> Synthesized into docs/templates/course-from-source.md (2026-10-27). This file is kept as a source.
-> Exception, 2026-11-26: the **Runbook** section below is live and canonical for the click level. [course-update.md](../templates/course-update.md) step 5 and [course-from-source.md](../templates/course-from-source.md) → Production line link to it and never copy it.
+> Synthesized into docs/etalons/course-from-source.md (2026-10-27). This file is kept as a source.
+> Exception, 2026-11-26: the **Runbook** section below is live and canonical for the click level. [course-update.md](../etalons/course-update.md) step 5 and [course-from-source.md](../etalons/course-from-source.md) → Production line link to it and never copy it.
 
 # NotebookLM Video Production Workflow
 
@@ -17,7 +17,7 @@ Batch production of educational videos from micro-learning modules using Noteboo
 
 **Runbook v1.1.2 · last changed: 2026-11-27 · last verified: 2026-11-27** (Hark browser run, Nature v1.0, 12 modules) · change log: [Runbook changelog](#runbook-changelog)
 
-*Sasha's own workflow, added 2026-11-26 (chat, 11:55 MST; issue #525). It is the click level under [course-update.md](../templates/course-update.md) step 5 and [course-from-source.md](../templates/course-from-source.md) → Production line, step 2. Those files say what and why. This section says which button.*
+*Sasha's own workflow, added 2026-11-26 (chat, 11:55 MST; issue #525). It is the click level under [course-update.md](../etalons/course-update.md) step 5 and [course-from-source.md](../etalons/course-from-source.md) → Production line, step 2. Those files say what and why. This section says which button.*
 
 **Fallback.** If a label is missing or moved, or an extra dialog appears (NotebookLM changed its UI), follow the goal-level step above it: the first seven lines of Sasha's text (create notebook → upload module text → Video Overview, Customize → style box → focus box → download → upload). Finish the module that way, then run the [UI drift loop](#when-the-ui-drifts) below.
 
@@ -68,14 +68,14 @@ Key: don't wait between steps, no snapshot after each click.
 - **Fragility.** These UI paths break when NotebookLM changes. Hence the "last verified" date, the Fallback above, and the drift loop below.
 
 ### Measure it
-Sasha's hypothesis (2026-11-26, [meta-template.md](../templates/meta-template.md) §7) is that a click-level runbook makes the agent faster and cheaper. For each run, log **minutes per module and tool calls per module**, from action 1 to the end-of-module check, before the runbook (goal-level steps only) and with it. The log goes in the worked example of the template that ran it (course-update §5). Baseline from February: about 9 min per module serial with a snapshot after every action, about 90 s optimized (§Optimization history). Tool calls were not counted then.
+Sasha's hypothesis (2026-11-26, [meta-template.md](../etalons/meta-template.md) §7) is that a click-level runbook makes the agent faster and cheaper. For each run, log **minutes per module and tool calls per module**, from action 1 to the end-of-module check, before the runbook (goal-level steps only) and with it. The log goes in the worked example of the template that ran it (course-update §5). Baseline from February: about 9 min per module serial with a snapshot after every action, about 90 s optimized (§Optimization history). Tool calls were not counted then.
 
 ### Open
-- **Video length is not controlled by the focus box.** Measured 2026-11-26 (Sasha's live run, ADP Body, 2 modules): a focus line that asked for 90 s still produced videos of **2:59** and **3:11**. Next run: test a shorter source text, or an explicit "under 90 seconds" line in the focus box, and log the resulting length. Until then the 90-second constraint in Phase 1 is a request, not a guarantee, and the duration gate in [course-update.md](../templates/course-update.md) step 5 will trip on these videos.
+- **Video length is not controlled by the focus box.** Measured 2026-11-26 (Sasha's live run, ADP Body, 2 modules): a focus line that asked for 90 s still produced videos of **2:59** and **3:11**. Next run: test a shorter source text, or an explicit "under 90 seconds" line in the focus box, and log the resulting length. Until then the 90-second constraint in Phase 1 is a request, not a guarantee, and the duration gate in [course-update.md](../etalons/course-update.md) step 5 will trip on these videos.
 
 
 ### When the UI drifts
-*Sasha, 2026-11-26 12:02 MST: «интерфейсы постоянно меняются, это должна быть часть изменения шаблонов, петля обратной связи обратно в шаблон, с изменением версии» (interfaces change all the time; this must be part of how templates change: a feedback loop back into the template, with a version change). The general form is [course-update.md](../templates/course-update.md) step 10; this is it for this runbook.*
+*Sasha, 2026-11-26 12:02 MST: «интерфейсы постоянно меняются, это должна быть часть изменения шаблонов, петля обратной связи обратно в шаблон, с изменением версии» (interfaces change all the time; this must be part of how templates change: a feedback loop back into the template, with a version change). The general form is [course-update.md](../etalons/course-update.md) step 10; this is it for this runbook.*
 
 1. **Finish first.** An action that does not match the UI (label renamed, button moved, extra dialog) never stops the run: finish the module by the Fallback.
 2. **Name it.** Write, in the job's report, `Template change: runbook step N, old → new`, e.g. `Template change: NotebookLM runbook action 6, "Customize Video Overview" → "Customize"`.

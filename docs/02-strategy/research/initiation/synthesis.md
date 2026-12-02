@@ -1,6 +1,6 @@
 # Initiation: integral holonic synthesis and the etalon ritual (v0, 2026-11-27)
 
-Method: [integral-synthesis.md](../../../templates/integral-synthesis.md). Frame: [frame.md](./frame.md). Schema: [SCHEMA.md](./SCHEMA.md). Dossiers (6 clusters, 35 exemplars, every fact with a URL or transcript line): [Gilbert](./exemplars/gilbert.md) · [anthropology](./exemplars/anthro.md) · [mystery schools](./exemplars/mystery.md) · [modern rites](./exemplars/modern.md) · [science of ritual and integration](./exemplars/science.md) · [digital and game](./exemplars/digital.md).
+Method: [integral-synthesis.md](../../../etalons/integral-synthesis.md). Frame: [frame.md](./frame.md). Schema: [SCHEMA.md](./SCHEMA.md). Dossiers (6 clusters, 35 exemplars, every fact with a URL or transcript line): [Gilbert](./exemplars/gilbert.md) · [anthropology](./exemplars/anthro.md) · [mystery schools](./exemplars/mystery.md) · [modern rites](./exemplars/modern.md) · [science of ritual and integration](./exemplars/science.md) · [digital and game](./exemplars/digital.md).
 
 Sasha, 2026-11-27 15:51 MST: «Нам нужно по сути разработать ритуал инициации человека через цифру… все мои продукты это инициации… снаружи можно назвать светской инициацией, а по факту интегрально мистической, но звучащей как светский обряд.»
 

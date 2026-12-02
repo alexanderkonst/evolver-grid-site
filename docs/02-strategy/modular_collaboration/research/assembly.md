@@ -24,7 +24,7 @@ Hark, 2026-11-21. Read-only, snapshot `/workspace/work/egs2` (docs + `DISTRIBUTO
 - Host terms:
   - `outreach_ops.md` §3.6 (July): host gets *"33% of their first two purchases"*. This is a capped referral, paid *by us*.
   - `community_whitelabel_spec.md` Host Bridge Offer (draft 2026-10-30): 50/50 on Mastermind seats. White-label standing price $1,500 setup + $75/mo.
-  - UB Product Map §8 cell licence (split TBD), §9 Ecosystem Offer (`templates/ecosystem-offer.md`).
+  - UB Product Map §8 cell licence (split TBD), §9 Ecosystem Offer (`etalons/ecosystem-offer.md`).
 
 **Collaboration structures**
 - `collaboration_spectrum.md` (2026-01-27): stage 4 Collabs *"revenue-shared but compartmental"*; unlock 3→4 *"Propose a project with aligned revenue share."*
@@ -64,8 +64,8 @@ Hark, 2026-11-21. Read-only, snapshot `/workspace/work/egs2` (docs + `DISTRIBUTO
 - **Retired line vs canon.** connector.md retires *"can I incorporate into your system"*, but golden_age_canon §3 and the README still carry it as canon (B2-23). Canon needs Sasha's update.
 - **"Individual pricing"** (B2-45) vs uniform mass terms. Read it as "partner sets their own prices" and keep our share uniform. Confirm with Sasha.
 - **Duplicates.**
-  - The card in connector.md §2 overlaps `05-reference/module_registry.md` (superseded, had Source/Inputs), `src/types/module.ts`, and `templates/module-form.md` (UX form, not partner card). Name one owner.
-  - The partner pitch overlaps `templates/ecosystem-offer.md`. That is a high-touch track (proof, call, founder sends personally); state Module 2 is the light one.
+  - The card in connector.md §2 overlaps `05-reference/module_registry.md` (superseded, had Source/Inputs), `src/types/module.ts`, and `etalons/module-form.md` (UX form, not partner card). Name one owner.
+  - The partner pitch overlaps `etalons/ecosystem-offer.md`. That is a high-touch track (proof, call, founder sends personally); state Module 2 is the light one.
 - **Do not reuse the equity remnants**: unique_business_cooperative v1 "Venture Equity" (superseded), taxonomy "Business co-founding (equity split)", Playbook l.925 "equity / persistent rev-share" and l.3835 "PARTNERSHIP · equity".
 - **Pooled money**: product_brief #6 "общая казна" and the canon Fund fork conflict with "no pooled funds". Module 2 should route no share into any treasury until Sasha settles it (the funnel_map_v1 §3 conflict stands).
 

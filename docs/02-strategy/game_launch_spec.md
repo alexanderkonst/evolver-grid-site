@@ -13,7 +13,7 @@ Key documents and this moon: [golden_age_canon.md §0](./golden_age_canon.md) (t
 | [biologic_clock_rings_spec.md](../specs/equilibrium/biologic_clock_rings_spec.md) | project «Биологические часы Equilibrium» |
 | Circles (our own Luma), spec when written | project «Круги в GoBY» |
 | [modular_collaboration/](./modular_collaboration/): Module 2 launch plan, partner offer, connector, research | project «Модуль 2: модульная коллаборация» |
-| [source-integration.md](../templates/source-integration.md) (v2.0) and the knowledge intake stream | project «Интейк знаний в проект» |
+| [source-integration.md](../etalons/source-integration.md) (v2.0) and the knowledge intake stream | project «Интейк знаний в проект» |
 | [collective_terms_roadmap.md](./collective/collective_terms_roadmap.md), [funnel_map_v1.md](./unique-businesses/funnel_map_v1.md), [ai-suite/](./ai-suite/) (My AI suite spec, AI course outline, Result Wizards spec, wizards/) | project «Модуль 3: коллектив фаундеров» |
 | Formalization of the universal ontology (theory layer, private repo knowledgegraph) | project «Модуль 1: Формализация Теории Всего» |
 

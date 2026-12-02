@@ -2,7 +2,7 @@
 
 Sasha 2026-11-28 11:45 CST: «сначала нужно найти модульный примитив для интерфейсной части, и посмотреть какое это даст нам улучшение продуктовой части. И потом мы сможем интегрировать эти две полярности.»
 
-Draft by Evolver. Not new research: the interface primitive is distilled from what our corpus already holds and Sasha already approved: the Integrated Product Building workflow (Transformative-Result Pattern, Three Dan Tians, result-verb CTA), [module-form.md](../../../templates/module-form.md) (Intro → one button → result → Outro), the navigation synthesis ([research/navigation/synthesis.md](../navigation/synthesis.md), 8 invariants from cult games, GoBY §25), the 3-second test, [subtraction-loop.md](../../../templates/subtraction-loop.md), the fidelity test (GoBY §10a). Initiation side: [primitive.md](./primitive.md).
+Draft by Evolver. Not new research: the interface primitive is distilled from what our corpus already holds and Sasha already approved: the Integrated Product Building workflow (Transformative-Result Pattern, Three Dan Tians, result-verb CTA), [module-form.md](../../../etalons/module-form.md) (Intro → one button → result → Outro), the navigation synthesis ([research/navigation/synthesis.md](../navigation/synthesis.md), 8 invariants from cult games, GoBY §25), the 3-second test, [subtraction-loop.md](../../../etalons/subtraction-loop.md), the fidelity test (GoBY §10a). Initiation side: [primitive.md](./primitive.md).
 
 ## 1. The interface primitive (three holonic levels, one grammar)
 

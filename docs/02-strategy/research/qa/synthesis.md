@@ -1,6 +1,6 @@
 # QA and testing for a tiny agent-run team: integral holonic synthesis (v0, 2026-11-27)
 
-Method: [integral-synthesis.md](../../../templates/integral-synthesis.md), phases 1-12 in one pass. Frame: `frame.md`. Schema: `SCHEMA.md`. Dossiers: `exemplars/{engineering,games,ux,rehearsal,postmortem,agents}.md` (36 exemplars, 6 clusters, 9 negatives, out-of-domain controls: NASA, aviation, surgery, theatre, Army, Toyota).
+Method: [integral-synthesis.md](../../../etalons/integral-synthesis.md), phases 1-12 in one pass. Frame: `frame.md`. Schema: `SCHEMA.md`. Dossiers: `exemplars/{engineering,games,ux,rehearsal,postmortem,agents}.md` (36 exemplars, 6 clusters, 9 negatives, out-of-domain controls: NASA, aviation, surgery, theatre, Army, Toyota).
 
 ## The whole in one sentence
 Find each failure as early and as cheaply as possible, by someone who did not build the thing, and make sure it can never be found twice.
@@ -34,7 +34,7 @@ Conditional (need volume we lack): canaries at 2%, heatmaps, soft-launch retenti
 Dedicated QA staff, chaos in production, canary percentages, biometric playtests, paid QA vendors, 5-whys single root cause (replaced by a contributing-factors tree: Cook, Etsy).
 
 ## 5. What changes for FYTT
-- New template [qa-testing.md](../../../templates/qa-testing.md) sits above `qa-pass.md` (L1) and `roasting.md` (critique).
+- New template [qa-testing.md](../../../etalons/qa-testing.md) sits above `qa-pass.md` (L1) and `roasting.md` (critique).
 - Every bug from today's roast becomes a spec in `e2e/` before its fix.
 - Pre-mortem line added to spec-handoff DoD (proposal).
 - One-page debrief after every failed release or broken first-use path.
@@ -83,7 +83,7 @@ v0's «find it cheap, find it once» survives as the *how*. The *what* is new: *
 All four Blockers «work as coded» and violate canon lines (GoBY §25: the same gesture closes the instrument and the player is where they were; architecture: Esc closes, focus returns). A bug list saw them as UI issues; the etalon line shows they are one deviation: the instrument acting without the player.
 
 ## What we cut (v1)
-A separate qa-testing template (now [calibration.md](../../../templates/calibration.md)); dedicated QA staff; statistical gates on 5 users; any check without an etalon line.
+A separate qa-testing template (now [calibration.md](../../../etalons/calibration.md)); dedicated QA staff; statistical gates on 5 users; any check without an etalon line.
 
 ## Decisions for Sasha
 1. Name: `calibration.md` / «Сверка с эталоном». Recommendation: yes; English «calibration» carries «etalon» where «etalon» does not live in English.

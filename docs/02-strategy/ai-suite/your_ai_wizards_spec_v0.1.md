@@ -4,7 +4,7 @@
 
 - **Date:** 2026-11-21
 - **Status:** v0.1, will be revised after each wizard (Sasha, 2026-11-21 14:47). Prepared by Hark for Sasha (Aleksandr Konstantinov). Docs only.
-- **Template:** spec-handoff ([spec-handoff.md](../../templates/spec-handoff.md), §2 product chain + planning-SoW shape), routed by [template-router.md](../../templates/template-router.md) row "agent spec". Production line from [course-from-source.md](../../templates/course-from-source.md); infographic cards per [infographic.md](../../templates/infographic.md).
+- **Template:** spec-handoff ([spec-handoff.md](../../etalons/spec-handoff.md), §2 product chain + planning-SoW shape), routed by [template-router.md](../../etalons/template-router.md) row "agent spec". Production line from [course-from-source.md](../../etalons/course-from-source.md); infographic cards per [infographic.md](../../etalons/infographic.md).
 - **Scope:** Module 3, branch 3.4 "AI setup". Supersedes the *course* framing of [ai_course_outline_v0.1.md](./ai_course_outline_v0.1.md) (its ladder and §5 defaults stay valid and are linked here, not copied). Sibling: [founders_ai_suite_spec_v0.1.md](./founders_ai_suite_spec_v0.1.md) (**Suite spec**).
 - **Sources:** Sasha 2026-11-21 14:41 (wizard concept), 14:45 («ОФИГЕННО! делай!!!!!»: ladder + 4 defaults), 14:47 (platform decided; iterative loop) · Module 3 notebook sections «ИИ СЕТАП» and «ШАБЛОН «МАТЕРИАЛЫ → ВИЗАРД»» (Hark working file, not in repo) · repo at `7ee69e0`.
 - **Out of scope:** the Unique Business playbook, the session method, `/playbook` copy (Sasha's zone); prices and names (Sasha's); any `src/` change, Lovable, NotebookLM run or outreach before Sasha's yes.
@@ -44,8 +44,8 @@ Not courses («кому интересен курс? никому… курсо�
 | 4 | **One step** | The single action the founder takes | One action; if two, split the unit |
 | 5 | **Visible check** | What they see that proves the result | Observable by them; pass/fail, no self-rating alone |
 | 6 | **Setup piece handed over** | The artifact released when the check passes, with its path | Link to the file (e.g. a prompt in `system-prompts/`) or "none" (level 0) |
-| 7 | **Infographic brief** | One card: subtitle, prism number + form, scheme with keys | Entry shape of [infographic.md](../../templates/infographic.md) |
-| 8 | **NotebookLM video brief** | Source text for one notebook, focus line, course look + episode scene, 90–120 s, Explainer 16:9 | [course-from-source.md](../../templates/course-from-source.md) Look & feel |
+| 7 | **Infographic brief** | One card: subtitle, prism number + form, scheme with keys | Entry shape of [infographic.md](../../etalons/infographic.md) |
+| 8 | **NotebookLM video brief** | Source text for one notebook, focus line, course look + episode scene, 90–120 s, Explainer 16:9 | [course-from-source.md](../../etalons/course-from-source.md) Look & feel |
 | 9 | **System prompt / skill it installs** | The prompt or skill that keeps producing the result after the unit | Must exist before the unit ships (product law) |
 | 10 | **Done criteria** | Unit is shippable when: fields 1–9 filled, Sasha signed the text, infographic and video exist, check tested on one real founder | All ✅ with evidence (link, file, URL) |
 

@@ -97,7 +97,7 @@ Apple Seed now catches not only the words but the feeling they evoke. See **Appl
 
 ### 🧠 Significance (AI draft)
 - **From phrase to felt etalon.** Apple Seed v1 maximized the signal-to-noise ratio of the words. v2 keeps the signal itself. As the kilogram moved from a bar in a vault to a constant of nature, the person's measure moves from a sentence they can forget or re-word to a feeling they can evoke again and check against.
-- **The only direct measure of the return.** A rating 1–10 is an indirect instrument. The felt moment is the contact (E0 in `docs/templates/calibration.md`).
+- **The only direct measure of the return.** A rating 1–10 is an indirect instrument. The felt moment is the contact (E0 in `docs/etalons/calibration.md`).
 - **The 3→4 crossing, lived.** In the uniqueness holomap the reveal is Initiation → Recognition («landed in my body»). The feeling is that Mi-Fa shock in the body; that is why it divides life into before and after.
 - **The sword of truth.** Once caught, the feeling sorts: what does not resonate with it is not you. This is how articulation cuts mental garbage and becomes a tool for more contact (Technology 115).
 
@@ -128,7 +128,7 @@ Sasha's account of how it works in people, close to his words:
 
 **The spiral (Sasha's words, close):** formulation → give it to their own AI (the model they use now) → the knowledge integrates into psyche, nervous system, brain → they start seeing more possibilities, talk to the AI differently, act from the new seeing → the next turn of the spiral. Maturation: within one moon for almost everyone, one week for some, one lunar phase for those who are aimed.
 
-**Calibration (draft, built on Technology 185 The Visible Shift and `docs/templates/calibration.md` E0)**
+**Calibration (draft, built on Technology 185 The Visible Shift and `docs/etalons/calibration.md` E0)**
 1. *Before:* uniqueness stage (quiz Q2 or holomap self-placement); professional life 0–10 from the quality-of-life test; the change they want, in their own words (no target number).
 2. *Promise, said before and after, honestly:* «expect a tangible, important shift in your professional life within one moon: maybe money, maybe new possibilities that were not visible before». Name what to notice, never guarantee an amount.
 3. *Check-ins at one lunar phase and one moon:* «Has X happened?», a short list of observable signs: a new door or opportunity seen; a new conversation, request or offer; they talk to their AI differently; one decision made from the phrase; money. Plus: can they still feel the caught feeling (same, deeper, gone)? Plus: professional life 0–10 again and «how much has your described change come true?» (−2…+2).
@@ -160,7 +160,7 @@ The person can evoke the feeling again the next day, the same or deeper, and mak
 Gendlin's felt sense and felt shift (Focusing); the Experiencing research of Rogers, Gendlin and colleagues: clients who spoke more from directly felt experience tended to do better, a small-to-medium link (r ≈ .19, 2017 meta-analysis); Ignatian discernment (consolation, decide in consolation); affect labeling (Lieberman); peak-end (Kahneman); context reinstatement (Smith); self-defining memories (Singer); Reflected Best Self (Roberts et al.); Barnum/Forer as the negative.
 
 ### Connects to
-Technologies 56 (share to verify identity), 115 (articulation as growth), 118 (seer invariant), 125 (social physics of the mirror), 128 (the name is the result), 137 (sealed mirror), 154 (the mirror must not lag), 156 (feeling vs emotion), 185 (the visible shift); `docs/holomaps/uniqueness_holomap.md` (3→4→5); `docs/templates/calibration.md` (E0).
+Technologies 56 (share to verify identity), 115 (articulation as growth), 118 (seer invariant), 125 (social physics of the mirror), 128 (the name is the result), 137 (sealed mirror), 154 (the mirror must not lag), 156 (feeling vs emotion), 185 (the visible shift); `docs/holomaps/uniqueness_holomap.md` (3→4→5); `docs/etalons/calibration.md` (E0).
 
 ---
 

@@ -1,4 +1,4 @@
-> Technology 15 (§15a–i), §37 and Technology 66 are synthesized into docs/templates/holonic-seeing.md (2026-10-27). This file is kept as a source.
+> Technology 15 (§15a–i), §37 and Technology 66 are synthesized into docs/etalons/holonic-seeing.md (2026-10-27). This file is kept as a source.
 
 # Unusually Rapid Phase Shift Technology Library
 
@@ -9029,7 +9029,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 - *Technology 155: Testimony Frequency (The Tuning Fork as Lived Transmission)*.
 - *Technology 56: Externalized Self-Recognition*.
-- Testimonial clips template, evolver-grid-site docs/templates (2026-10-27).
+- Testimonial clips template, evolver-grid-site docs/etalons (2026-10-27).
 
 ---
 
@@ -9080,7 +9080,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 - *Technology 96: Signal-Preserving Holonic Artifact Propagation*.
 - *Technology 119: Bring Your Own Clerk — The Self-Replicating Operating System*.
 - *Technology 161: The Hexagon Cycle*: the same cycle of feeling and contact with reality.
-- `docs/templates/meta-template.md` and `docs/templates/README.md` (2026-10-27).
+- `docs/etalons/meta-template.md` and `docs/etalons/README.md` (2026-10-27).
 
 ---
 
@@ -9217,7 +9217,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 173: Sell the Shift, Not the Content (продаём сдвиги, а не контент) (oral, Oct 27, 2026)
 
-> *Oral · October 27, 2026 · chat with Hark. Provenance, honestly: the first line came from Hark, in the synthesis of the BE/DO cycle (technology = shift, template = path; `docs/templates/meta-template.md` §2b): «Продаём сдвиги, а не контент. Язык предложения звучит как "ты увидишь…", а не "ты получишь курс"». Sasha recognised it and took it further himself: because we know which template carries which shift, the offer can name the result directly and promise it, which makes it a principle of product management. He asked for it to be added to the library («Это технология в библиотеку!»).*
+> *Oral · October 27, 2026 · chat with Hark. Provenance, honestly: the first line came from Hark, in the synthesis of the BE/DO cycle (technology = shift, template = path; `docs/etalons/meta-template.md` §2b): «Продаём сдвиги, а не контент. Язык предложения звучит как "ты увидишь…", а не "ты получишь курс"». Sasha recognised it and took it further himself: because we know which template carries which shift, the offer can name the result directly and promise it, which makes it a principle of product management. He asked for it to be added to the library («Это технология в библиотеку!»).*
 
 ### 🫀 Essence — in Sasha's words
 
@@ -9252,13 +9252,13 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 - *Technology 128: The Name Is the Result*: the offer line is the name of the result, said to the buyer.
 - *Technology 103: The Splitting Principle — Shelf and Cathedral*: sell the result people can name, deliver what has no name yet.
 - *Technology 102: The Guru Loop and the Skin-in-the-Game Antidote*: promise only what the person can verify outside our own loop.
-- `docs/templates/shift-offer.md` (2026-10-27): the template that turns any template, module or product into an offer.
+- `docs/etalons/shift-offer.md` (2026-10-27): the template that turns any template, module or product into an offer.
 
 ---
 
 ## Technology 174: The Product Map: Shifts × Paths (карта продуктов: сдвиги × пути) (oral, Oct 28, 2026)
 
-> *Oral · October 28, 2026 · chat with Hark. Provenance: dictated by Sasha right after PST 173 (Sell the Shift, Not the Content). Where PST 173 says what one offer sells (a named shift), this one says what a whole business is: a map of shifts and the paths that deliver them. He asked for it to be both a library technology and a template (`docs/templates/product-map.md`).*
+> *Oral · October 28, 2026 · chat with Hark. Provenance: dictated by Sasha right after PST 173 (Sell the Shift, Not the Content). Where PST 173 says what one offer sells (a named shift), this one says what a whole business is: a map of shifts and the paths that deliver them. He asked for it to be both a library technology and a template (`docs/etalons/product-map.md`).*
 
 ### 🫀 Essence — in Sasha's words
 
@@ -9291,7 +9291,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 - *Technology 160: Function, Not Form*: the format of a path does not change the shift it carries.
 - *Technology 114: The Holonic Wants→Products Matrix*: an earlier matrix of products by layer; the product map reads them by shift and path.
 - *Technology 103: The Splitting Principle — Shelf and Cathedral*: light paths as the shelf, deep paths as the cathedral.
-- `docs/templates/product-map.md` (2026-10-28): the template that draws a business's product map.
+- `docs/etalons/product-map.md` (2026-10-28): the template that draws a business's product map.
 
 ---
 
@@ -9528,7 +9528,7 @@ The taxonomy stops being a map and becomes a convening instrument. Once every ni
 
 ## Technology 181: Holomethodology of Phase Shifts (Holostrategy) (холостратегия) (oral, Oct 30, 2026)
 
-> *Oral · October 30, 2026, 18:01 CST · voice message to Hark, after the "invisible players" scan: 14 of 20 leaders found on Substack in about 10 minutes. Full template: `docs/templates/meta-template.md` § "Holostrategy — meta-template (v0, 2026-10-30)". Builds on Technology 78 (The Planetary Holomap) and Technology 169 (The Template of Templates).*
+> *Oral · October 30, 2026, 18:01 CST · voice message to Hark, after the "invisible players" scan: 14 of 20 leaders found on Substack in about 10 minutes. Full template: `docs/etalons/meta-template.md` § "Holostrategy — meta-template (v0, 2026-10-30)". Builds on Technology 78 (The Planetary Holomap) and Technology 169 (The Template of Templates).*
 
 > *Status: v0 Sasha-confirmed 2026-10-30, 19:38 CST («ОЧЕНЬ КРУТО! Документируй»). The three layers read as one instrument in Technology 182 (the holo-trinity: see, aim, act).*
 
@@ -9548,7 +9548,7 @@ A **phase shift** is not just change or transformation: it is change with a conc
 
 ### Cross-references — Connects to
 
-- `docs/templates/meta-template.md` § Holostrategy: principles, mechanics 0–9, the planetary particular case.
+- `docs/etalons/meta-template.md` § Holostrategy: principles, mechanics 0–9, the planetary particular case.
 - *Technology 78: The Planetary Holomap*; *Technology 169: The Template of Templates*; *Technology 180: Gather the Leaders of the New Economy into Guilds*.
 - *Technology 182: The Holo-Trinity — See · Aim · Act*: the three layers as one instrument, applied as Holonavigation (`docs/04-products/morphogenetic_navigation.md`).
 
@@ -9556,7 +9556,7 @@ A **phase shift** is not just change or transformation: it is change with a conc
 
 ## Technology 182: The Holo-Trinity — See · Aim · Act (холотроица: увидеть, направить, действовать) (oral, Oct 30, 2026)
 
-> *Oral · October 30, 2026, 19:34 CST · chat with Hark, after Holostrategy v0 (Technology 181). Sasha calls it a mega-technology for the library: the three layers of Technology 181 read as one instrument with three centres, head / heart / gut. Builds on Technology 181 (Holomethodology of Phase Shifts), Technology 78 (The Planetary Holomap) and Technology 169 (The Template of Templates). Template: `docs/templates/meta-template.md` § "Holostrategy — meta-template (v0, 2026-10-30)".*
+> *Oral · October 30, 2026, 19:34 CST · chat with Hark, after Holostrategy v0 (Technology 181). Sasha calls it a mega-technology for the library: the three layers of Technology 181 read as one instrument with three centres, head / heart / gut. Builds on Technology 181 (Holomethodology of Phase Shifts), Technology 78 (The Planetary Holomap) and Technology 169 (The Template of Templates). Template: `docs/etalons/meta-template.md` § "Holostrategy — meta-template (v0, 2026-10-30)".*
 
 > *Renamed by Sasha, 2026-10-30 20:28 CST: "Prime Radiant" is no longer a name for this technology. The earlier title was "The Holo-Trinity — See, Aim, Act (Prime Radiant, working name)".*
 
@@ -9621,14 +9621,14 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 - *Technology 181: Holomethodology of Phase Shifts (Holostrategy)*: the three layers this technology joins into one instrument.
 - *Technology 78: The Planetary Holomap*; *Technology 169: The Template of Templates*.
-- `docs/templates/meta-template.md` § Holostrategy (principles, mechanics 0–9, planetary case).
+- `docs/etalons/meta-template.md` § Holostrategy (principles, mechanics 0–9, planetary case).
 - `docs/04-products/morphogenetic_navigation.md` § Holonavigation: the one-button template (steps 0–10), the Act loop, the boost from three schools, three worked examples (solo founder, FindYourTopTalent platform, Evolver itself).
 
 ---
 
 ## Technology 183: Signal Authorship — Human Signal, Convergent Writing (человек подаёт сигнал, пишет конвергенция) (oral, Nov 3, 2026)
 
-> *Oral · November 3, 2026, 15:34 MST · chat with Hark, replying to Hark's note that Emergent Ventures and Mozilla screen out AI-written applications. Dictated; quoted close to his words. Builds on Technology 179 (AI Is Imitation), Technology 175 (Every Entity Has Its Own AI), Technology 168 (A Unique Particle of Yourself). Applied first in `docs/templates/application-loop.md` (§ 0, added the same day).*
+> *Oral · November 3, 2026, 15:34 MST · chat with Hark, replying to Hark's note that Emergent Ventures and Mozilla screen out AI-written applications. Dictated; quoted close to his words. Builds on Technology 179 (AI Is Imitation), Technology 175 (Every Entity Has Its Own AI), Technology 168 (A Unique Particle of Yourself). Applied first in `docs/etalons/application-loop.md` (§ 0, added the same day).*
 
 **What it is.** Authorship in the AI era is not "the human wrote it" or "the AI wrote it". The human gives the signal (why this exists, what it must say); the AI helps write; the human takes part in the iterations; once the text matches the signal or strengthens it, the human steps in to make the final version and edits out whatever does not fit what they themselves mean to say. The question stops being *who wrote it* and becomes *how far the human passed the AI's output through themselves*.
 
@@ -9653,7 +9653,7 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ### Cross-references — Connects to
 - *Technology 179: AI Is Imitation*; *Technology 175: Every Entity Has Its Own AI*; *Technology 168: A Unique Particle of Yourself*.
-- `docs/templates/application-loop.md` § 0 (first application of this technology).
+- `docs/etalons/application-loop.md` § 0 (first application of this technology).
 
 
 ## Technology 184: Fandom Bridge — "I Built X, but in Real Life" (мост через фанбазу) (oral, Nov 17, 2026)
@@ -9686,7 +9686,7 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ## Technology 185: The Visible Shift — Measure in Their Words (видимый сдвиг: замер словами клиента) (oral, Nov 17, 2026)
 
-> *Oral · November 17, 2026 · chat with Hark, building the results template after The Crossing with client 1 (average 2.5 → 5.3, +113%). Template: `docs/templates/transformation-results.md` v1.1. Applied in `docs/03-playbooks/unique_business_playbook.md` (Make the Shift Visible).*
+> *Oral · November 17, 2026 · chat with Hark, building the results template after The Crossing with client 1 (average 2.5 → 5.3, +113%). Template: `docs/etalons/transformation-results.md` v1.1. Applied in `docs/03-playbooks/unique_business_playbook.md` (Make the Shift Visible).*
 
 **What it is.** A transformation is real for the client only when they see it. The shift becomes visible through two measures taken in the client's own frame: a 0–10 score (how much moved) and a verdict against their own written description of the desired change (how far it came true). Seen value restores a fair exchange by itself; unseen value distorts it.
 
@@ -9710,12 +9710,12 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 - **Roots.** Goal Attainment Scaling (Kiresuk & Sherman, 1968); routine outcome monitoring (Miller & Duncan).
 
 ### Cross-references — Connects to
-- `docs/templates/transformation-results.md`; product_brief §0.4 (guarantee), §0.5 (The Vector measures); *Technology 184: Fandom Bridge* (a visible result is also the story fans retell).
+- `docs/etalons/transformation-results.md`; product_brief §0.4 (guarantee), §0.5 (The Vector measures); *Technology 184: Fandom Bridge* (a visible result is also the story fans retell).
 
 
 ## Technology 186: Technologies → Template → Living Product (технологии оживляют продукт) (oral, Nov 19, 2026)
 
-> *Oral · November 19, 2026 · chat with Hark, after adding the Phase Shift Technology column to the template router (`docs/templates/template-router.md` v1.2). Logged in `docs/harvest/harvest-log.md`.*
+> *Oral · November 19, 2026 · chat with Hark, after adding the Phase Shift Technology column to the template router (`docs/etalons/template-router.md` v1.2). Logged in `docs/harvest/harvest-log.md`.*
 
 **What it is.** A product is not designed from scratch. It carries several Phase Shift Technologies, often a whole conceptual architecture of them. Put together, that set dictates the product's methodology and its complete template: how it is run, how it is sold, and how it lives in the game in all its aspects. The same move works for every product, which is why it is a technology of its own.
 
@@ -9737,11 +9737,11 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 - **Consequences.** (1) The router's technology column grows from one number per row to each product's set. (2) A new product starts from its technologies, not a blank page. (3) The library stops being a reading list and becomes the source code of the products.
 
 ### Cross-references — Connects to
-- `docs/templates/template-router.md` (Phase Shift Technology column); `docs/templates/meta-template.md` (Shift carried); *Technology 115: Articulation Is the Mechanism of Growth*; *Technology 174: The Product Map: Shifts × Paths*.
+- `docs/etalons/template-router.md` (Phase Shift Technology column); `docs/etalons/meta-template.md` (Shift carried); *Technology 115: Articulation Is the Mechanism of Growth*; *Technology 174: The Product Map: Shifts × Paths*.
 
 ## Technology 187: The Packaged Shift — App Store for AI, Console of Buttons (упакованный сдвиг: аппстор для ИИ, консоль кнопок) (oral, Nov 25, 2026)
 
-> *Oral · November 25, 2026 · chat with Hark, while drawing app icons for the courses (Potential, Crossing, Vision, Nature, My AI). Template: `docs/templates/course-as-app.md`.*
+> *Oral · November 25, 2026 · chat with Hark, while drawing app icons for the courses (Potential, Crossing, Vision, Nature, My AI). Template: `docs/etalons/course-as-app.md`.*
 
 **What it is.** The unit of value is one packaged shift, before → after. The same unit can be shown (an icon, a teaser, a closing infographic), walked (a course) or pressed (a button). The end of one person's shift, condensed into one image, is the door for the next person. A store of such shifts is a new kind of app store, one built for AI; quality is held by a curator who signs every app; and the AI interface simplifies to a console with two gestures: a question or a button that carries a whole layer of work.
 
@@ -9770,13 +9770,13 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 - **Consequences.** (1) Every course ships as an app with a before → after icon. (2) The author's work collapses to one button (Make it an app → Sign → Publish); the learner's to one button (Enter the game). (3) Curation, not production, becomes the scarce role.
 
 ### Cross-references — Connects to
-- `docs/templates/course-as-app.md`; `docs/templates/course-from-source.md`; *Technology 8: One Acorn, Every Magnification*; *Technology 183: Signal Authorship* (the question is the human signal); *Technology 185: The Visible Shift*; *Technology 186: Technologies → Template → Living Product*.
+- `docs/etalons/course-as-app.md`; `docs/etalons/course-from-source.md`; *Technology 8: One Acorn, Every Magnification*; *Technology 183: Signal Authorship* (the question is the human signal); *Technology 185: The Visible Shift*; *Technology 186: Technologies → Template → Living Product*.
 
 ---
 
 ## Technology 188: Holonic App Store of the Golden Age (холонический аппстор золотого века) (oral, Nov 26, 2026)
 
-> *Oral · November 26, 2026 · chat with Evolver, 18:10 and 19:04 MST. Template: `docs/templates/meta-template.md` (§Console buttons), `docs/templates/course-as-app.md` (the stores). English lines are translated; the Russian quotes are Sasha's.*
+> *Oral · November 26, 2026 · chat with Evolver, 18:10 and 19:04 MST. Template: `docs/etalons/meta-template.md` (§Console buttons), `docs/etalons/course-as-app.md` (the stores). English lines are translated; the Russian quotes are Sasha's.*
 
 ### 🫀 Essence — in Sasha's words
 
@@ -9797,13 +9797,13 @@ On the founders collective as a store:
 Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power sits inside a training, a training inside an app, an app inside the game; one store with levels, not six separate stores.
 
 ### Cross-references — Connects to
-- `docs/templates/meta-template.md` (§Console buttons: Power, Combo, Superpower); `docs/templates/course-as-app.md` (the stores); *Technology 187: The Packaged Shift*; *Technology 183: Signal Authorship*.
+- `docs/etalons/meta-template.md` (§Console buttons: Power, Combo, Superpower); `docs/etalons/course-as-app.md` (the stores); *Technology 187: The Packaged Shift*; *Technology 183: Signal Authorship*.
 
 ---
 
 ## Technology 189: Products as Initiations (продукт как инициация) (oral, Nov 28, 2026)
 
-> *Oral · November 27–28, 2026 · chat with Evolver (project «Навигация культовых игр»). Templates: `docs/templates/initiation.md` (the primitive), `docs/templates/digital-initiation.md` (Initiation Design Wizard for digital products). Research: `docs/02-strategy/research/initiation/`. English lines are translated; the Russian quotes are Sasha's.*
+> *Oral · November 27–28, 2026 · chat with Evolver (project «Навигация культовых игр»). Templates: `docs/etalons/initiation.md` (the primitive), `docs/etalons/digital-initiation.md` (Initiation Design Wizard for digital products). Research: `docs/02-strategy/research/initiation/`. English lines are translated; the Russian quotes are Sasha's.*
 
 **What it is.** Every product that truly changes a person is an initiation: a marked passage after which the person is someone new and is recognized as such. Seeing products this way, and designing them by the seven components of any initiation (transition, threshold, gap, cost, revelation, recognition, return), is one of the aspects that makes a product cult-level. The interface is the secular surface; the initiation is the depth. The user needs to see no ritual for it to work.
 
