@@ -178,7 +178,7 @@ What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*
 | `python3 kit/book_build.py --check` | write nothing; exit 1 if anything is out of sync: stale PNG, stale public copy, hand-edited generated file, card not in the manifest, lint FAIL, spec vs BOOK.md prose. Compares fingerprints (`book/book.lock.json`), not pixels, so it is machine-independent |
 | `python3 kit/book_build.py --list` | the Book in manifest order |
 
-Generated: `infographicBook.ts`, the `<!-- book:begin … -->` blocks of `BOOK.md` (contents, idea flow, card lists), `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
+Generated: `infographicBook.ts` (since #646 it also carries the idea layer: `BOOK_CLAIM`, each chapter's `claim`, `claimStatus`, `relates`, and a card's own `ideas`; the read-only navigator at `/book/wizard` reads them), the `<!-- book:begin … -->` blocks of `BOOK.md` (contents, idea flow, card lists), `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
 
 ### Idea layer (holon tree of claims, issue #580 W1)
 

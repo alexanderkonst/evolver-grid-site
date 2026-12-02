@@ -192,6 +192,14 @@ export interface BookCard {
   image: string;
   /** Status as BOOK.md states it, e.g. "draft v4". */
   status: string;
+  /** The card's own ideas (its spec's `ideas:`), main idea first. Absent where the card says what its section says. */
+  ideas?: string[];
+}
+
+/** A relation between two nodes of the idea layer: `to` is a chapter or section number. */
+export interface BookRelation {
+  to: string;
+  kind: "supports" | "contrasts" | "precedes" | "example-of";
 }
 
 export interface BookChapter {
@@ -206,6 +214,17 @@ export interface BookChapter {
   coming: boolean;
   /** Cards in BOOK.md order. Empty for a coming chapter and for a part that only holds chapters. */
   cards: BookCard[];
+  /** The idea layer (book.yaml): the shift this node says, one complete thought. */
+  claim?: string;
+  /** `draft` = not yet signed by Sasha, `signed` = his. */
+  claimStatus?: "draft" | "signed";
+  relates?: BookRelation[];
+}
+
+/** The Book's own claim (top of book.yaml), the root of the idea layer. */
+export interface BookClaim {
+  claim: string;
+  claimStatus: "draft" | "signed";
 }
 '''
 
@@ -220,14 +239,23 @@ def _j(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-def gen_ts(title, chapters):
-    out = [TS_HEAD, f"\nexport const BOOK_TITLE = {_j(title)};\n\n", "export const BOOK_CHAPTERS: BookChapter[] = [\n"]
+def gen_ts(title, chapters, book=(None, None)):
+    """`book` = (claim, claim_status) of the Book itself (ideas.book_claim); the idea layer is emitted only where it is set."""
+    out = [TS_HEAD, f"\nexport const BOOK_TITLE = {_j(title)};\n\n"]
+    if book[0]:
+        out.append(f"export const BOOK_CLAIM: BookClaim = {{ claim: {_j(book[0])}, claimStatus: {_j(book[1] or 'draft')} }};\n\n")
+    out.append("export const BOOK_CHAPTERS: BookChapter[] = [\n")
     for ch in chapters:
         out.append("  {\n")
         out.append(f"    number: {_j(ch['number'])},\n    title: {_j(ch['title'])},\n    depth: {ch['depth']},\n")
         if ch["note"]:
             out.append(f"    note: {_j(ch['note'])},\n")
         out.append(f"    coming: {'true' if ch['coming'] else 'false'},\n")
+        if ch.get("claim"):
+            out.append(f"    claim: {_j(ch['claim'])},\n    claimStatus: {_j(ch.get('claim_status') or 'draft')},\n")
+        if ch.get("relates"):
+            rel = ", ".join(f"{{ to: {_j(str(r['to']))}, kind: {_j(r['kind'])} }}" for r in ch["relates"])
+            out.append(f"    relates: [{rel}],\n")
         cards = [c for c in ch["cards"] if not c["placeholder"]]
         if not cards:
             out.append("    cards: [],\n")
@@ -235,8 +263,9 @@ def gen_ts(title, chapters):
             out.append("    cards: [\n")
             for c in cards:
                 cap = f" caption: {_j(c['caption'])}," if c["caption"] else ""
+                own = f", ideas: {_j([str(i) for i in c['ideas']])}" if c.get("ideas") else ""
                 out.append(f"      {{ id: {_j(c['id'])}, title: {_j(c['title'])},{cap} "
-                           f"image: {_j('/infographics/book/' + c['image'])}, status: {_j(c['status'])} }},\n")
+                           f"image: {_j('/infographics/book/' + c['image'])}, status: {_j(c['status'])}{own} }},\n")
             out.append("    ],\n")
         out.append("  },\n")
     out.append(TS_TAIL)
@@ -451,7 +480,7 @@ def build(paths=DEFAULT, force=False, say=print):
     for img in _pngs(paths.book):
         if img not in wanted and os.path.basename(img) != "sheet.png" and not img.startswith(UNPUBLISHED):
             say(f"WARNING  book/{img} is not in book.yaml (kept; delete it or list it)")
-    _write(paths.ts, gen_ts(title, chapters))
+    _write(paths.ts, gen_ts(title, chapters, ideas.book_claim(paths.book)))
     md, found = apply_markers(_read(paths.md), blocks_for(chapters, paths))
     _write(paths.md, md)
     if TOC_NEEDED not in found:
@@ -510,7 +539,7 @@ def check(paths=DEFAULT, skip_lint=False, say=print):
         sheet_png = os.path.join(paths.book, "sheet.png")
         if not os.path.exists(sheet_png) or lock.get("sheet") != fingerprint_sheet(cards, paths):
             bad.append("book/sheet.png is missing or older than the cards: run kit/book_build.py")
-    if not os.path.exists(paths.ts) or _read(paths.ts) != gen_ts(title, chapters):
+    if not os.path.exists(paths.ts) or _read(paths.ts) != gen_ts(title, chapters, ideas.book_claim(paths.book)):
         bad.append(f"{os.path.relpath(paths.ts, REPO)} is not what book.yaml generates: run kit/book_build.py")
     md = _read(paths.md)
     blocks = blocks_for(chapters, paths)

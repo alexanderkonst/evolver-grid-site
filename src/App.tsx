@@ -347,6 +347,7 @@ const LearnSpace = lazy(() => import("./pages/spaces/TransformationSpace")); // 
 const CourseStorePage = lazy(() => import("./pages/spaces/CourseStorePage")); // /game/learn/courses — the educational app store (#524), public
 const ElementsModel = lazy(() => import("./pages/spaces/transformation/Elements")); // /game/learn/elements — the five elements in 3D (C1)
 const InfographicBook = lazy(() => import("./pages/spaces/transformation/InfographicBook")); // /game/learn/book: Book of Infographics reader (C4), public
+const BookWizard = lazy(() => import("./pages/book/BookWizard")); // /book/wizard: read-only holon navigator of the Book (#646, W3); unlinked, reached by address
 const CourseSales = lazy(() => import("./pages/CourseSales")); // /academy/:slug — one sales page per course (Sasha 2026-10-30)
 const MeetSpace = lazy(() => import("./pages/spaces/EventsSpace")); // was Events
 const CollaborateSpace = lazy(() => import("./pages/spaces/TeamsSpace")); // was Teams/Discover
@@ -885,6 +886,8 @@ const App = () => (
                   <Route path="/game/learn/courses" element={<CourseStorePage />} />
                   <Route path="/game/learn/elements" element={<ElementsModel />} />
                   <Route path="/game/learn/book" element={<InfographicBook />} />
+                  {/* Book Wizard W3 (#646): read-only; not linked from the game, intro, reveal, themes, quiz or map. */}
+                  <Route path="/book/wizard" element={<BookWizard />} />
                   <Route path="/game/learn/today" element={<RequireAuth><TodaysPractice /></RequireAuth>} />
                   <Route path="/game/learn/paths" element={<RequireAuth><TransformationGrowthPaths /></RequireAuth>} />
                   <Route path="/game/learn/path/:pathId" element={<RequireAuth><PathSection /></RequireAuth>} />
