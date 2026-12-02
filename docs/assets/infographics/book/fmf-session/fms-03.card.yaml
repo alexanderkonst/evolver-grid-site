@@ -1,0 +1,18 @@
+id: fms-03
+chapter: "3.5"
+number: 3
+of: 4
+title: "Every uniqueness casts its own shadow"
+caption: "A live shadow stings. Score it twice: how true, and how charged."
+skin: v4
+max_words: 90
+text:
+  eyebrow: "Shadow · Founder Market Fit session"
+  light: {t: "Uniqueness", s: "the gift, in one phrase"}
+  shadow: {t: "Shadow", s: "the same gift, turned against you"}
+  scores:
+    - {t: "Resonance", s: "how true it is"}
+    - {t: "Charge", s: "how much it stings"}
+  quote: "Name the shadow, and it becomes the dragon on your hero's path."
+sources:
+  - FMF client sessions 2026-11-30 and 2026-12-02 (Sasha, live)

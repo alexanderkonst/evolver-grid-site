@@ -1,0 +1,19 @@
+id: fms-01
+chapter: "3.5"
+number: 1
+of: 4
+title: "Resonance is scored by the body, not by the head"
+caption: "Each version gets a number and a recognition line. Only a higher score replaces."
+skin: v4
+max_words: 90
+text:
+  eyebrow: "Resonance scale · Founder Market Fit session"
+  ticks:
+    - {n: "1", t: "not about me", s: "random words"}
+    - {n: "3–5", t: "near me", s: "but almost missing"}
+    - {n: "6–7", t: "clearly me", s: "big holes still itch"}
+    - {n: "8–9", t: "wow", s: "the best words I ever had"}
+  ten: {t: "10 does not exist", s: "at 9+ the scale opens to 100: 92, 95"}
+  quote: "Without a number you can't tell if you move forward or spin in place."
+sources:
+  - FMF client sessions 2026-11-30 and 2026-12-02 (Sasha, live)
