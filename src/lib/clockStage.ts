@@ -59,14 +59,37 @@ export const driftOffset = (random: () => number = Math.random): { x: number; y:
 export const STAGE_MARGIN_PX = 16;
 export const STAGE_CROWN_ROOM = 1.08;
 
+/** What the page keeps under the dial: the «Open Equilibrium →» door (44 px) and the 8 px above it (issue #652). */
+export const STAGE_RESERVE_PX = 52;
+
+const FIT_MARGIN = `2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`;
+
 /**
  * The dial fits the box it lives in (issue #626): the smaller of the box's width and of its height (less what sits under the dial), each less
- * the margins, divided by `--bc-grow` (the dial's outer square is 1× the size in views 1–2 and 1.38× in view 3, so «the dial» never outgrows
+ * the margins, divided by `--bc-grow` (the dial's outer square is 1× the size in view 1 and 1.38× in view 3, so «the dial» never outgrows
  * the box). The box is `.clock-stage` itself (`container-type: size`, ClockStagePage.css), so `cqw` / `cqh` are the width and height the shell
  * leaves it, with the menu open or folded: not the window (`100vw` ignored the menu, `100dvh` ignored the shell's top bar).
- * `--stage-reserve` is what the page keeps under the dial: the «tap» chip in view 1, the words panel in views 2–3 (ClockStagePage.css).
- * Passed to `BiologicClock` as its `size`; it is resolved on the clock, where `--bc-grow` lives.
+ * `--stage-reserve` is what the page keeps under the dial: the «Open Equilibrium →» door (ClockStagePage.css).
+ * Used only inside `@supports (width: 1cqw)` (see `stageSizeRules`): iPadOS < 16 has no container units.
  */
 export const STAGE_SIZE_CSS =
-  `calc(min((100cqw - 2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)) / ${STAGE_CROWN_ROOM}, ` +
-  `100cqh - 2 * var(--stage-margin, ${STAGE_MARGIN_PX}px) - var(--stage-reserve, 0px)) / var(--bc-grow, 1))`;
+  `calc(min((100cqw - ${FIT_MARGIN}) / ${STAGE_CROWN_ROOM}, ` +
+  `100cqh - ${FIT_MARGIN} - var(--stage-reserve, 0px)) / var(--bc-grow, 1))`;
+
+/**
+ * The same fit without container units (issue #652: on an iPad with no `cqw`, the size was invalid and nothing was drawn). The stage's
+ * width and visible height come from the page, measured in px (`--stage-w`, `--stage-vh`, set in ClockStagePage.tsx on resize, rotation and
+ * when the menu folds); before the first measure they are the window (`100vw`, `100vh`). Every unit here is old (vw, vh, calc, min: Safari 11.1).
+ */
+export const STAGE_SIZE_FALLBACK_CSS =
+  `calc(min((var(--stage-w, 100vw) - ${FIT_MARGIN}) / ${STAGE_CROWN_ROOM}, ` +
+  `var(--stage-vh, 100vh) - var(--stage-top, 0px) - ${FIT_MARGIN} - var(--stage-reserve, 0px)) / var(--bc-grow, 1))`;
+
+/**
+ * The dial's size as rules on the clock itself (not an inline `--bc-size`: an inline value cannot be put behind `@supports`, and a `cq` value
+ * the browser does not know makes the dial's width invalid, so nothing is drawn). The fallback always applies; the container-unit fit
+ * replaces it where `cqw` exists. The rules sit on `.bio-clock`, where `--bc-grow` lives.
+ */
+export const stageSizeRules = (): string =>
+  `.clock-stage .bio-clock{--bc-size:${STAGE_SIZE_FALLBACK_CSS};}` +
+  `@supports (width: 1cqw){.clock-stage .bio-clock{--bc-size:${STAGE_SIZE_CSS};}}`;

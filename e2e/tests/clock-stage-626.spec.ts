@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * /equilibrium clock stage after issue #626 (spec docs/specs/equilibrium/biologic_clock_rings_spec.md, «Live bugs after #625»).
+ * /equilibrium clock stage after issue #626 (spec docs/specs/equilibrium/biologic_clock_rings_spec.md, «Live bugs after #625»), updated for #652.
  * Guest view, no sign-in. The dial fits the stage with the menu open or folded; no empty second panel; the menu chevron folds it back;
- * the decided week words; the panel under the dial; no «day / day» pair.
+ * the decided week words; the door under the dial (no text panel); no «day / day» pair.
  *   PREVIEW_URL=http://127.0.0.1:8080 npx playwright test tests/clock-stage-626.spec.ts
  */
 
@@ -30,14 +30,14 @@ for (const size of SIZES) {
     test.describe(`${size.width}×${size.height}, menu ${menu}`, () => {
       test.use({ viewport: { width: size.width, height: size.height } });
 
-      for (const view of [1, 2, 3] as const) {
+      for (const view of [1, 3] as const) {
         test(`view ${view}: the whole dial is inside the stage and on screen, centred; no second panel`, async ({ page }) => {
           await open(page);
           if (menu === "open") {
             await page.locator('[data-seam="rail"]').click();
             await page.waitForTimeout(400);
           }
-          for (let i = 1; i < view; i++) await tapDial(page);
+          if (view === 3) await tapDial(page);
           await page.waitForTimeout(400);
           const stage = await box(page, ".clock-stage");
           const dial = await box(page, ".bio-clock__stage");
@@ -52,11 +52,12 @@ for (const size of SIZES) {
           // no empty second panel: its wrapper is 0 wide and there is no expand strip for it
           expect(await page.evaluate(() => document.querySelector('[data-pane="2"]')?.getBoundingClientRect().width ?? 0)).toBe(0);
           await expect(page.locator('[data-seam="sections"]')).toHaveCount(0);
-          if (view > 1) {
-            const panel = await box(page, ".bio-clock__readout");
-            expect(panel.y, "the panel starts at or below the dial").toBeGreaterThanOrEqual(dial.y + dial.height);
-            expect(panel.y + panel.height, "panel bottom on screen").toBeLessThanOrEqual(size.height);
-          }
+          // no text panel; the door «Open Equilibrium →» sits under the dial, on screen
+          await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
+          const door = await box(page, ".bio-clock__door");
+          expect(door.y, "the door starts at or below the dial").toBeGreaterThanOrEqual(dial.y + dial.height);
+          expect(door.y + door.height, "door bottom on screen").toBeLessThanOrEqual(size.height);
+          expect(door.height, "door >= 44 px").toBeGreaterThanOrEqual(44);
         });
       }
     });
@@ -81,25 +82,17 @@ test.describe("the menu chevron (desktop)", () => {
 
 test.describe("words and labels", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
-  test("today's week word is one of the decided words, in the centre and on the card; never «threshold»", async ({ page }) => {
+  test("today's week word is one of the decided words, in the centre; no text card; never «threshold»", async ({ page }) => {
     await open(page);
+    const centre = (await page.locator('[data-ring="centre"] text').allTextContents()).map((t) => t.trim());
+    expect(DECIDED.some((w) => centre.includes(w)), centre.join(" / ")).toBe(true);
     await tapDial(page);
-    await expect(page.locator(".bio-clock__readout")).toBeVisible();
-    const card = (await page.locator(".bio-clock__block", { hasText: /^WEEK/i }).locator(".bio-clock__name").first().textContent())!.trim();
-    expect(DECIDED).toContain(card);
-    const centre = await page.locator('[data-ring="centre"] text').allTextContents();
-    expect(centre.map((t) => t.trim())).toContain(card);
+    await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
     expect((await page.locator(".clock-stage").textContent())!.toLowerCase()).not.toContain("threshold");
-    const around = (await page.locator(".bio-clock__block", { hasText: /^WEEK/i }).locator(".bio-clock__around").textContent())!;
-    const named = around.match(/before (.+) · next (.+), tomorrow/);
-    expect(named, around).not.toBeNull();
-    expect(DECIDED).toContain(named![1]);
-    expect(DECIDED).toContain(named![2]);
   });
 
   test("view 3: the Day label never repeats its word («day / day»)", async ({ page }) => {
     await open(page);
-    await tapDial(page);
     await tapDial(page);
     await page.waitForTimeout(300);
     const day = page.locator('[data-plasma-label="day"] text');
