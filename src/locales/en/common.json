@@ -3537,8 +3537,7 @@
   },
   "village": {
     "clock": {
-      "tap": "tap",
-      "toText": "Show the text: meaning, previous and next",
+      "open": "Open Equilibrium →",
       "toYear": "Show Year and day",
       "toDial": "Back to the dial only",
       "moonWord": {
@@ -10269,7 +10268,6 @@
     "aria": "Biologic clock",
     "fullscreen": "Full screen",
     "exitFullscreen": "Exit full screen",
-    "equilibrium": "Equilibrium →",
     "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
   },
   "topTalentReveal": {
