@@ -81,23 +81,25 @@ test.describe("/equilibrium", () => {
     await expect(page).not.toHaveURL(/\/equilibrium$/);
   });
 
-  test("the clay tile is on screen at 1:1: drawn at 512 CSS px, the moonlit clay is dimmed by no more than 20%", async ({ page }) => {
+  test("the clay is ONE disc image (approved 7de0256 file), not a repeating tile, and the moonlit brightness is the original 0.55 … 1", async ({ page }) => {
     await open(page, "/equilibrium");
     const tile = await page.locator(".bio-clock__tile").first().evaluate((el) => {
       const cs = getComputedStyle(el);
-      return { image: cs.backgroundImage, size: cs.backgroundSize, repeat: cs.backgroundRepeat };
+      const r = el.getBoundingClientRect();
+      return { image: cs.backgroundImage, size: cs.backgroundSize, repeat: cs.backgroundRepeat, w: r.width, h: r.height };
     });
     expect(tile.image).toContain("/assets/equilibrium/clay/clay-moonlit.webp");
-    expect(tile.size).toBe("512px 512px");
-    expect(tile.repeat).toContain("repeat");
+    expect(tile.size).toBe("100% 100%");
+    expect(tile.repeat).toBe("no-repeat");
+    expect(Math.abs(tile.w - tile.h)).toBeLessThan(1);
     const brightness = await page.locator(".bio-clock__disc").first().evaluate((el) => getComputedStyle(el).filter);
     const m = /brightness\(([\d.]+)\)/.exec(brightness);
-    if (m) expect(Number(m[1])).toBeGreaterThanOrEqual(0.8);
-    // the tile image really loaded (not a broken URL)
+    if (m) expect(Number(m[1])).toBeGreaterThanOrEqual(0.55);
+    // the image really loaded (not a broken URL) and is the 384 px disc
     const loaded = await page.evaluate(
       (url) => new Promise<boolean>((resolve) => {
         const img = new Image();
-        img.onload = () => resolve(img.naturalWidth === 1024);
+        img.onload = () => resolve(img.naturalWidth === 384 && img.naturalHeight === 384);
         img.onerror = () => resolve(false);
         img.src = url;
       }),

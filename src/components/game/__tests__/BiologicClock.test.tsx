@@ -7,7 +7,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
   BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
-  MOON_SEGMENT_COLOURS, MOONLIT_FLOOR, VIEW_KEY, YEAR_GOLD, YEAR_GOLD_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
+  MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_GOLD, YEAR_GOLD_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
   type ClockView, type Finish,
@@ -734,14 +734,13 @@ describe("Craft layer: finishes, moonlight (#574)", () => {
     expect(read("BiologicClock.tsx")).toContain("setLeaving(null), 220");
   });
 
-  it("moonlight: brightness 0.8 + 0.2 × illumination (dark finish only; the floor was 0.55, which crushed the clay texture, #652), glints 0.15 + 0.85 × illumination, sheen on the moon's side", () => {
+  it("moonlight: brightness 0.55 + 0.45 × illumination (dark finish only), glints 0.15 + 0.85 × illumination, sheen on the moon's side", () => {
     expect(moonIllumination(0)).toBeCloseTo(0, 10);
     expect(moonIllumination(0.5)).toBeCloseTo(1, 10);
     expect(moonIllumination(0.25)).toBeCloseTo(0.5, 10);
-    expect(MOONLIT_FLOOR).toBeGreaterThanOrEqual(0.8);
-    expect(moonlight(0, true, true).brightness).toBeCloseTo(0.8, 10);
+    expect(moonlight(0, true, true).brightness).toBeCloseTo(0.55, 10);
     expect(moonlight(1, true, true).brightness).toBeCloseTo(1, 10);
-    expect(moonlight(0.5, true, true).brightness).toBeCloseTo(0.9, 10);
+    expect(moonlight(0.5, true, true).brightness).toBeCloseTo(0.775, 10);
     expect(moonlight(0, true, true).glints).toBeCloseTo(0.15, 10);
     expect(moonlight(1, true, true).glints).toBeCloseTo(1, 10);
     expect(moonlight(0.2, true, false).brightness).toBe(1); // beige clay is never dimmed (dark ink would drop under AA)
@@ -1253,36 +1252,22 @@ describe("walk-through point fixes (#614)", () => {
     expect(css).not.toMatch(/bio-clock__readout/);
   });
 
-  it("3 · the clay is a plain seamless tile; the grooves are SVG arcs (no straight edges, no stepped shadows)", () => {
-    // tiles: 1024 px, drawn at 512 CSS px (1:1 on 2x screens), repeated, never stretched to the dial
+  it("3 · the clay is the approved 7de0256 file drawn as ONE disc image: no tiling, no SVG grooves, no overlay on the image", () => {
+    // the files are the approved ones (384 × 384, the full dial disc with the ring channels baked in)
     for (const finish of FINISHES) {
       const buf = readFileSync(new URL(`../../../../public/assets/equilibrium/clay/${FINISH_STYLE[finish].tile}`, import.meta.url));
       expect(buf.subarray(8, 12).toString()).toBe("WEBP");
       const kind = buf.subarray(12, 16).toString();
       const w = kind === "VP8X" ? 1 + buf.readUIntLE(24, 3) : buf.readUInt16LE(26) & 0x3fff;
       const h = kind === "VP8X" ? 1 + buf.readUIntLE(27, 3) : buf.readUInt16LE(28) & 0x3fff;
-      expect([w, h]).toEqual([1024, 1024]);
+      expect([w, h]).toEqual([384, 384]);
     }
-    expect(rule(".bio-clock__tile")).toMatch(/background-size: 512px 512px; background-repeat: repeat/);
-    expect(rule(".bio-clock__tile")).not.toMatch(/100% 100%/);
-    // one arc per ring segment (8 Moon + 7 Week), made only of M and A commands: circular arcs, nothing straight
+    expect(rule(".bio-clock__tile")).toMatch(/background-size: 100% 100%; background-repeat: no-repeat; background-position: center/);
+    expect(rule(".bio-clock__tile")).not.toMatch(/512px/);
+    expect(css).not.toMatch(/bio-clock__tile::after/);
+    // the channels are in the image: the SVG carries no groove layer that could double them
     const html = v1();
-    const mask = /<mask id="bc-groove-mask-[^"]*"[^>]*>(.*?)<\/mask>/s.exec(html)![1];
-    const ds = [...mask.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
-    expect(ds).toHaveLength(2);
-    expect(ds[0].match(/M/g)).toHaveLength(8);
-    expect(ds[1].match(/M/g)).toHaveLength(7);
-    for (const d of ds) expect(d.replace(/[MA\d.\s-]/g, "")).toBe("");
-    expect(ds.join(" ")).not.toMatch(/[LHVZCSQT]/);
-    // the channel is drawn under every ring, as wide as the ring plus its pad, shaded by shifted copies (no filter, no polygons)
-    const channels = /<g class="bio-clock__channels"[^>]*>.*?(?=<g class="bio-clock__ring")/s.exec(html)![0];
-    expect(channels).toMatch(/bio-clock__channel-lip/);
-    expect(channels).toMatch(/bio-clock__channel-floor" mask="url\(#bc-groove-mask-/);
-    expect(channels).not.toMatch(/<rect|<polygon|<polyline|filter/);
-    expect(channels).toContain(`stroke-width="${(ringStroke(84) + 1.6).toFixed(2)}"`);
-    expect(channels).toContain(`stroke-width="${(ringStroke(56) + 1.6).toFixed(2)}"`);
-    // the groove colours are per finish
-    for (const finish of FINISHES) expect(FINISH_STYLE[finish].groove.floor).toMatch(/^#[0-9a-f]{6}$/);
+    expect(html).not.toMatch(/bio-clock__channels|bc-groove-mask/);
   });
 
   it("4 · the crown is centred exactly on the 3 o'clock axis, its shadow does not pull it off", () => {

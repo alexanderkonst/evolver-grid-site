@@ -20,8 +20,8 @@ import "./BiologicClock.css";
 /**
  * BiologicClock v10 (issue #652): the text panel is gone. The dial has two views: the dial alone (1) and the dial with the Year and Day
  * rings outside (3); one tap toggles them, nothing opens text. Under the dial one pill, «Open Equilibrium →», is the door to the full
- * Equilibrium section (`/build/equilibrium`); it replaces the «+ tap» chip. The moonlit clay is dimmed less (brightness floor 0.8), so
- * the tile's texture and the carved grooves stay readable at the new moon.
+ * Equilibrium section (`/build/equilibrium`); it replaces the «+ tap» chip. The clay is the three approved finishes of 2026-11-26
+ * (commit 7de0256), each ONE image of the whole disc with the Moon and Week channels baked in (no SVG grooves, no tiling, no new texture).
  *
  * BiologicClock v9 (issue #608): Year and Day are two thin plasma rings OUTSIDE the clay rim (view 3): four sections each with gaps (Year: the
  * four seasons from the birthday; Day: night, morning, day, evening), lived and ahead the same width (lived dim, ahead glowing), a bright
@@ -195,11 +195,10 @@ export const nextFinish = (f: Finish): Finish => FINISHES[(FINISHES.indexOf(f) +
  * `dim`: the moonlight may dim the disc (CSS brightness 0.55 … 1). Only the dark finish can: dark ink on beige clay is at 4.6:1 already.
  * `base`: the plain clay colour that carries the disc beyond the tile in view 3 (the tile is the 200-unit dial with the Moon and Week grooves baked in).
  */
-export type GrooveInk = { floor: string; shade: string; lip: string };
-export const FINISH_STYLE: Record<Finish, { name: string; tile: string; word: string; ink: string; bg: number; tone: "light" | "dark"; dim: boolean; base: string; groove: GrooveInk }> = {
-  wheel: { name: "Wheel clay", tile: "clay-wheel.webp", word: "wordmark-wheel.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#948a81", groove: { floor: "#443c35", shade: "#1f1a15", lip: "#f1e6d4" } },
-  dry: { name: "Dry clay", tile: "clay-dry.webp", word: "wordmark-dry.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#998f85", groove: { floor: "#4a423a", shade: "#231d17", lip: "#f4eadb" } },
-  moonlit: { name: "Moonlit clay", tile: "clay-moonlit.webp", word: "wordmark-moonlit.webp", ink: "#efe9dc", bg: 0.075, tone: "light", dim: true, base: "#505767", groove: { floor: "#1e222d", shade: "#090c14", lip: "#c4d0ee" } },
+export const FINISH_STYLE: Record<Finish, { name: string; tile: string; word: string; ink: string; bg: number; tone: "light" | "dark"; dim: boolean; base: string }> = {
+  wheel: { name: "Wheel clay", tile: "clay-wheel.webp", word: "wordmark-wheel.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#948a81" },
+  dry: { name: "Dry clay", tile: "clay-dry.webp", word: "wordmark-dry.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#998f85" },
+  moonlit: { name: "Moonlit clay", tile: "clay-moonlit.webp", word: "wordmark-moonlit.webp", ink: "#efe9dc", bg: 0.075, tone: "light", dim: true, base: "#505767" },
 };
 /** The day word's colour per finish: light chakra tone on dark clay (Thursday #c9b6ff), deep chakra tone on beige (Thursday #4a2a78). */
 export const dayWordColour = (finish: Finish, day: number): string => {
@@ -227,12 +226,11 @@ export const moonIsUp = (progress: number, hour: number): boolean => {
   return Math.min(d, 24 - d) < 6;
 };
 /**
- * Moonlight on the clay (Craft layer item 8): the disc brightness 0.8 … 1 (was 0.55 … 1: the clay texture vanished at the new moon, issue #652) with tonight's illumination (dark finish only),
+ * Moonlight on the clay (Craft layer item 8): the disc brightness 0.55 … 1 with tonight's illumination (dark finish only),
  * the glints' opacity 0.15 … 1, the sheen on the moon's side of the sky (upper right while the moon is up, else a warm upper left).
  */
-export const MOONLIT_FLOOR = 0.8;
 export const moonlight = (illumination: number, up: boolean, dim: boolean) => ({
-  brightness: dim ? MOONLIT_FLOOR + (1 - MOONLIT_FLOOR) * illumination : 1,
+  brightness: dim ? 0.55 + 0.45 * illumination : 1,
   glints: 0.15 + 0.85 * illumination,
   sheen: up
     ? `radial-gradient(circle at 78% 22%, rgba(223, 232, 255, ${(0.03 + 0.11 * illumination).toFixed(3)}) 0, rgba(223, 232, 255, 0) 38%)`
@@ -523,43 +521,6 @@ const RingSegment = ({
           <path className="bio-clock__arc-shade" d={shade} stroke="#000" strokeOpacity={0.3} strokeWidth={0.9} />
         </g>
       )}
-    </g>
-  );
-};
-
-// ── Crisp v1 (issue #614): the grooves are vector arcs carved in a plain clay tile ──
-/** A groove is the ring's stroke plus this much (the inlay and its lacquer hairline sit inside it). */
-const GROOVE_PAD = 1.6;
-/** Half a bridge of clay between two grooves, in turns (a little less than the inlay's own gap). */
-const GROOVE_BRIDGE = SEG_GAP * 0.7;
-/** The pale lip on the lower-right wall of a groove: it carries the groove at 200 px and on the light stage (was 0.2, issue #652). */
-const LIP_OPACITY = 0.42;
-const GROOVE_RINGS = [{ r: RING.moon, n: 8 }, { r: RING.week, n: 7 }] as const;
-const grooveWidth = (r: number): number => ringStroke(r) + GROOVE_PAD;
-/** One smooth circular arc per segment of the ring: no straight edges except the radial ends. */
-export const grooveArcs = (r: number, n: number): string[] =>
-  Array.from({ length: n }, (_, i) => arcPath(r, i / n + GROOVE_BRIDGE, (i + 1) / n - GROOVE_BRIDGE));
-
-/**
- * The carved channels of the Moon and Week rings, drawn in the dial's own SVG at its real size (never a bitmap, so they are as crisp at 1400 px
- * as at 200 px). One light from the upper left: a dark floor with an inner shadow along the upper-left walls (the floor shape shifted down-right
- * over a darker one, clipped to the groove by a mask) and a pale lip peeking out of the lower-right edge. No filter.
- */
-const ClayGrooves = ({ ink, uid }: { ink: GrooveInk; uid: string }) => {
-  const shapes = GROOVE_RINGS.map(({ r, n }) => ({ d: grooveArcs(r, n).join(" "), w: grooveWidth(r) }));
-  const mask = `bc-groove-mask-${uid}`;
-  const paths = (stroke: string, opacity: number, key: string, extra?: { transform?: string }) =>
-    shapes.map((sh) => <path key={`${key}-${sh.w}`} d={sh.d} stroke={stroke} strokeOpacity={opacity} strokeWidth={f(sh.w)} transform={extra?.transform} />);
-  return (
-    <g className="bio-clock__channels" aria-hidden="true" fill="none" strokeLinecap="butt">
-      <mask id={mask} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
-        {shapes.map((sh) => <path key={sh.w} d={sh.d} stroke="#fff" strokeWidth={f(sh.w)} />)}
-      </mask>
-      <g className="bio-clock__channel-lip">{paths(ink.lip, LIP_OPACITY, "lip", { transform: "translate(0.6 0.7)" })}</g>
-      <g className="bio-clock__channel-floor" mask={`url(#${mask})`}>
-        {paths(ink.shade, 0.95, "shade")}
-        {paths(ink.floor, 0.95, "floor", { transform: "translate(0.9 1.1)" })}
-      </g>
     </g>
   );
 };
@@ -1242,9 +1203,6 @@ export const BiologicClockFace = ({
             {discs.map((d, i) => <circle key={i} cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill="#000" />)}
           </mask>
         </defs>
-
-        {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
-        <ClayGrooves ink={style.groove} uid={uid} />
 
         {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, all in solar gold, a gap between sections ── */}
         {expanded && (
