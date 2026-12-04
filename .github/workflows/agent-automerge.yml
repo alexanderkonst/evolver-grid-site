@@ -115,10 +115,13 @@ jobs:
                 if (!OK.has(w.conclusion)) return `workflow run ${w.conclusion}: ${w.name}`;
               }
               // Legacy commit statuses
+              // Vercel is not part of our pipeline (live site = Lovable; Vercel team blocked since 2026-11-29): its status is ignored.
               const combined = await github.rest.repos.getCombinedStatusForRef({ owner, repo, ref: sha });
-              if (combined.data.total_count > 0 && combined.data.state !== 'success') return `commit status ${combined.data.state}`;
+              const statuses = combined.data.statuses.filter((s) => !/vercel/i.test(s.context));
+              const badStatus = statuses.find((s) => s.state !== 'success');
+              if (badStatus) return `commit status ${badStatus.state}: ${badStatus.context}`;
               // Nothing at all registered yet -> too early to call it green
-              if (runs.length === 0 && combined.data.total_count === 0 && wfRuns.filter((w) => w.path !== SELF_PATH).length === 0) {
+              if (runs.length === 0 && statuses.length === 0 && wfRuns.filter((w) => w.path !== SELF_PATH).length === 0) {
                 return 'no checks reported yet';
               }
               return null;

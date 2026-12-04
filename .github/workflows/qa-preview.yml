@@ -4,7 +4,7 @@
 # GitHub App that opened PR #460 may not write under .github/workflows/.
 #   git mv e2e/workflow/qa-preview.yml .github/workflows/qa-preview.yml
 #
-# Runs the Playwright + axe suite in e2e/ against the PR's Vercel preview at 1440x900, 768x1024,
+# Runs the Playwright + axe suite in e2e/ against the PR's app built and served in this job at 1440x900, 768x1024,
 # 390x844 and desktop with reduced motion; uploads screenshots; edits one PR comment with the table.
 # It reports. It does not block merge: leave it out of the required checks until it has run green twice.
 #
@@ -57,18 +57,21 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Wait for the Vercel preview
+      # No Vercel: build the PR's app in this job and serve it locally (Vercel removed from the pipeline 2026-12-04).
+      - name: Build and serve the app
         id: preview
+        working-directory: .
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           MANUAL_URL: ${{ github.event.inputs.preview_url }}
         run: |
           if [ -n "$MANUAL_URL" ]; then
             echo "url=$MANUAL_URL" >> "$GITHUB_OUTPUT"
           else
-            node scripts/wait-for-preview.mjs
+            npm install --no-audit --no-fund
+            npx vite build
+            (npx vite preview --port 4173 --strictPort > /tmp/preview.log 2>&1 &)
+            npx --yes wait-on -t 60000 http://localhost:4173
+            echo "url=http://localhost:4173" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run the QA pass
