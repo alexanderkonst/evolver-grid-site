@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import BiologicClock from "@/components/game/BiologicClock";
 import {
-  DRIFT_EVERY_MS, STAGE_BGS, STAGE_BG_CSS, STAGE_SIZE_CSS, STAGE_TICK_MS,
-  driftOffset, loadStageBg, nextStageBg, saveStageBg, type StageBg,
+  DRIFT_EVERY_MS, STAGE_BGS, STAGE_BG_CSS, STAGE_RESERVE_PX, STAGE_TICK_MS,
+  driftOffset, stageSizeRules, loadStageBg, nextStageBg, saveStageBg, type StageBg,
 } from "@/lib/clockStage";
 import "./ClockStagePage.css";
 
 /**
- * /equilibrium: the iPad clock stage. The same BiologicClock (same engine, dial taps, words card),
+ * /equilibrium: the iPad clock stage. The same BiologicClock (same engine, dial taps, the «Open Equilibrium →» door under it),
  * full screen on a full-moon-light field. Spec: docs/specs/equilibrium/biologic_clock_rings_spec.md,
  * «iPad clock stage on /equilibrium». The product page stays at /build/equilibrium.
  */
@@ -87,10 +86,11 @@ const useDrift = (): { x: number; y: number } => {
 /**
  * The shell puts the stage under its own header (phone, tablet) and inside the pane's top padding.
  * Measure both so the stage ends exactly at the bottom of the screen and covers the padding.
- * Re-measured on resize and rotation.
+ * Re-measured on resize and rotation. Also the stage's own width and the window's visible height in px (`w`, `vh`): the fallback for a
+ * browser with no container units or no `dvh` sizes the dial from them (clockStage.ts, issue #652).
  */
-const useStageBox = (ref: { current: HTMLElement | null }): { top: number; pull: number } => {
-  const [box, setBox] = useState({ top: 0, pull: 0 });
+const useStageBox = (ref: { current: HTMLElement | null }): { top: number; pull: number; w: number; vh: number } => {
+  const [box, setBox] = useState({ top: 0, pull: 0, w: 0, vh: 0 });
   useLayoutEffect(() => {
     const measure = () => {
       const el = ref.current;
@@ -98,14 +98,20 @@ const useStageBox = (ref: { current: HTMLElement | null }): { top: number; pull:
       const main = el.closest("main");
       const top = Math.max(0, Math.round((main ?? el).getBoundingClientRect().top));
       const pull = main ? Math.max(0, parseFloat(getComputedStyle(main).paddingTop) || 0) : 0;
-      setBox((b) => (b.top === top && b.pull === pull ? b : { top, pull }));
+      const w = Math.round(el.clientWidth);
+      const vh = Math.round(window.innerHeight || document.documentElement.clientHeight || 0);
+      setBox((b) => (b.top === top && b.pull === pull && b.w === w && b.vh === vh ? b : { top, pull, w, vh }));
     };
     measure();
     window.addEventListener("resize", measure);
     window.addEventListener("orientationchange", measure);
+    // the menu folding changes the stage's width without a window resize
+    const ro = typeof ResizeObserver === "function" && ref.current ? new ResizeObserver(measure) : null;
+    if (ro && ref.current) ro.observe(ref.current);
     return () => {
       window.removeEventListener("resize", measure);
       window.removeEventListener("orientationchange", measure);
+      ro?.disconnect();
     };
   }, [ref]);
   return box;
@@ -170,8 +176,8 @@ export const ClockStage = () => {
     }
   };
 
-  // A tap anywhere outside the dial (and its card and controls) cycles the background A → B → C → A.
-  // Taps on the dial keep the dial → words → Year and Day cycle. A portalled dialog is not inside the
+  // A tap anywhere outside the dial (and its door and controls) cycles the background A → B → C → A.
+  // Taps on the dial toggle dial ↔ dial + Year and Day. A portalled dialog is not inside the
   // stage in the DOM, so a click in the birthday prompt never reaches here as a stage tap.
   const onStageClick = (e: MouseEvent<HTMLDivElement>) => {
     const target = e.target as Element;
@@ -184,7 +190,13 @@ export const ClockStage = () => {
     });
   };
 
-  const style = { "--stage-top": `${box.top}px`, "--stage-pull": `${box.pull}px`, "--drift-x": `${drift.x}px`, "--drift-y": `${drift.y}px` } as CSSProperties;
+  const style = {
+    "--stage-top": `${box.top}px`, "--stage-pull": `${box.pull}px`, "--drift-x": `${drift.x}px`, "--drift-y": `${drift.y}px`,
+    "--stage-reserve": `${STAGE_RESERVE_PX}px`,
+    // not measured yet (first paint, tests): the CSS fallbacks 100vw / 100vh apply
+    ...(box.w > 0 ? { "--stage-w": `${box.w}px` } : {}),
+    ...(box.vh > 0 ? { "--stage-vh": `${box.vh}px` } : {}),
+  } as CSSProperties;
 
   return (
     <div ref={rootRef} className="clock-stage" data-bg={bg} style={style} onClick={onStageClick} role="presentation">
@@ -192,13 +204,12 @@ export const ClockStage = () => {
         <div key={b} className="clock-stage__bg" data-bg-layer={b} data-on={b === bg ? "true" : "false"} aria-hidden="true" style={{ background: STAGE_BG_CSS[b] }} />
       ))}
 
-      <div className="clock-stage__square" role="region" aria-label={t("clockStage.aria", "Biologic clock")}>
-        <BiologicClock place="village" placement="card" size={STAGE_SIZE_CSS} tickMs={STAGE_TICK_MS} />
-      </div>
+      {/* The dial's size: rules on the clock with a fallback that always draws, the container-unit fit inside @supports (clockStage.ts) */}
+      <style>{stageSizeRules()}</style>
 
-      <Link to="/build/equilibrium" className="clock-stage__control clock-stage__control--link" data-stage-control>
-        {t("clockStage.equilibrium", "Equilibrium →")}
-      </Link>
+      <div className="clock-stage__square" role="region" aria-label={t("clockStage.aria", "Biologic clock")}>
+        <BiologicClock place="village" placement="card" tickMs={STAGE_TICK_MS} />
+      </div>
 
       {fullscreenOk && (
         <button
