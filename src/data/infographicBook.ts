@@ -239,6 +239,21 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     ],
   },
   {
+    number: "3.5",
+    title: "FMF Session",
+    depth: 2,
+    coming: false,
+    claim: "Resonance is scored by the body, not by the head.",
+    claimStatus: "draft",
+    relates: [{ to: "3.4", kind: "example-of" }],
+    cards: [
+      { id: "fms-01", title: "Resonance is scored by the body, not by the head", caption: "Each version gets a number and a recognition line. Only a higher score replaces.", image: "/infographics/book/fmf-session/fms-01.png", status: "draft v1" },
+      { id: "fms-02", title: "Myth is two poles: the lie the world believes and the truth you stand for", caption: "Part of you still believes the lie. That is why you can speak to those who do.", image: "/infographics/book/fmf-session/fms-02.png", status: "draft v1" },
+      { id: "fms-03", title: "Every uniqueness casts its own shadow", caption: "A live shadow stings. Score it twice: how true, and how charged.", image: "/infographics/book/fmf-session/fms-03.png", status: "draft v1" },
+      { id: "fms-04", title: "Artifacts are alive: each new version must score higher", caption: "The founder speaks raw. AI writes the next version. The body scores it.", image: "/infographics/book/fmf-session/fms-04.png", status: "draft v1" },
+    ],
+  },
+  {
     number: "4",
     title: "Branch B: Grow",
     depth: 1,

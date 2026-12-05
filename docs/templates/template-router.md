@@ -37,6 +37,7 @@
 | Whole business map of shifts × paths | [product-map.md](./product-map.md) | Your whole business on one map | 174 The Product Map: Shifts × Paths |
 | Proposal to an existing ecosystem | [ecosystem-offer.md](./ecosystem-offer.md) | A proposal that fits their mission | 122 Two Wholes, One Shared Core (candidate) |
 | Founder's business on half a page | [unique-business-canvas.md](./unique-business-canvas.md) | Your business on half a page | 158 It Descends into the Body |
+| Two-session Founder Market Fit container, live | [fmf-session.md](./fmf-session.md) | A business from the founder, in two sessions | 158 It Descends into the Body |
 | Direction call / $555 session / recognition ritual | [session-script.md](./session-script.md) | A session that ends in clear direction | 125 The Social Physics of the Mirror |
 | @claude issue, agent spec, bug-fix PR or PR comment | [spec-handoff.md](./spec-handoff.md) | A spec any agent builds right the first time | Craft (nearest 115) |
 | Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page) | [site-routing-change.md](./site-routing-change.md) | A place renamed or moved in one pass, nothing left pointing at the old one | Craft (nearest 115) |

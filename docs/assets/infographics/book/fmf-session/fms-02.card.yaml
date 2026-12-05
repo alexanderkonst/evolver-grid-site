@@ -1,0 +1,17 @@
+id: fms-02
+chapter: "3.5"
+number: 2
+of: 4
+title: "Myth is two poles: the lie the world believes and the truth you stand for"
+caption: "Part of you still believes the lie. That is why you can speak to those who do."
+skin: v4
+max_words: 90
+text:
+  eyebrow: "Myth · Founder Market Fit session"
+  lie: {t: "The lie", s: "what the world, and part of you, still believes"}
+  truth: {t: "The truth", s: "what you stand for with your whole gut"}
+  you: {t: "You", s: "walked from one pole to the other"}
+  line: {t: "Myth in one line", s: "polarizes: draws your people, repels the rest"}
+  quote: "The myth is the uniqueness and the shadow, told as one story."
+sources:
+  - FMF client sessions 2026-11-30 and 2026-12-02 (Sasha, live)
