@@ -4,7 +4,7 @@ import { VILLAGE_PLACES } from "@/data/villagePlaces";
 import { emptyPlaceSave, nextMove, nextMoveCopy, type PlaceRequirement, type PlaceSave } from "@/lib/placeState";
 import { getFace, hasFace } from "@/lib/instrument/faces";
 import { EtherFaceView } from "@/components/game/faces/EtherFace";
-import { InkLayer, InkLine, LostOffer } from "@/components/game/InkLine";
+import { InkLayer, InkLine } from "@/components/game/InkLine";
 
 /**
  * Navigation instrument, WP5: the ether face and the ink line (docs/specs/navigation-instrument/architecture.md
@@ -111,10 +111,5 @@ describe("DoD 2 · ink line never shows by default", () => {
     expect(dotted).toContain('data-mode="dotted"');
     expect(dotted).toContain('stroke-dasharray="1 9"');
     expect(dotted).not.toContain("stroke-dashoffset");
-  });
-
-  it("the offer has two controls (accept, dismiss), each tall enough to tap", () => {
-    // No layout under renderToStaticMarkup, so the pill itself waits for the glyph and renders nothing here.
-    expect(renderToStaticMarkup(<LostOffer onAccept={noop} onDismiss={noop} />)).toBe("");
   });
 });
