@@ -1,43 +1,43 @@
 /**
- * The closed glyph, as data: where each lit body sits inside the crystal (the ritual draws them; the closed glyph no longer does) and
- * where the octahedron's vertices fall (architecture §4). Pure, so the drawing rules are testable without a canvas;
+ * The closed glyph, as data: where each lit body sits inside the crystal (the ritual draws them; the closed glyph no longer does) and how the moon sits on
+ * the sphere (architecture §4). Pure, so the drawing rules are testable without a canvas;
  * `src/components/game/InstrumentGlyph.tsx` only paints what this returns.
  */
 import { VILLAGE_ELEMENTS, type ElementKey, type SolidKey } from "@/data/villagePlaces";
 
-/** Canvas box, CSS px. It is the glyph's tap target (104 px, far over the 44 px minimum); only the octahedron inside it is small. */
+/** Canvas box, CSS px. */
 export const GLYPH_PX = 104;
 export const OCTAHEDRON_SCALE = 41;
 
 type Point = readonly [number, number];
 
-/** The octahedron is drawn at 75% of its old size (issue #653), about the centre of the box. */
-export const GLYPH_SIZE_FACTOR = 0.75;
-/** The centre of the octahedron in the box. */
-export const GLYPH_CENTER = { x: 52, y: 52 } as const;
-const shrink = ([x, y]: Point): Point => [
-  GLYPH_CENTER.x + (x - GLYPH_CENTER.x) * GLYPH_SIZE_FACTOR,
-  GLYPH_CENTER.y + (y - GLYPH_CENTER.y) * GLYPH_SIZE_FACTOR,
-];
-
 /**
- * The octahedron's drawn vertices in the box. They were drawn once on a circle of radius 41.5 about (52, 52)
- * (a best-fit circle through the first drawing: 53,10 · 11,54 · 93,53 · 51,94); the circle itself, the glass sphere
- * and the moon on it are gone (issue #653), and the vertices are scaled by `GLYPH_SIZE_FACTOR` about the centre.
- * `front` is the near vertex.
+ * The octahedron's drawn vertices in the box. The four outer ones lie on one circle (the glass
+ * sphere): a best-fit circle through the first drawing (53,10 · 11,54 · 93,53 · 51,94) has centre
+ * (52, 52) and radius 41.5, and each vertex was moved onto it by under 0.5 px. `front` is the near
+ * vertex, inside the sphere.
  */
 export const OCTAHEDRON = {
-  top: shrink([53, 10.5]),
-  left: shrink([10.5, 54]),
-  right: shrink([93.5, 53]),
-  bottom: shrink([51, 93.5]),
-  front: shrink([58, 63]),
+  top: [53, 10.5],
+  left: [10.5, 54],
+  right: [93.5, 53],
+  bottom: [51, 93.5],
+  front: [58, 63],
 } as const satisfies Record<string, Point>;
 
-/** Radius of the circle through the octahedron's four outer vertices (41.5 × 0.75). Nothing is drawn on it; the reveal lands on it. */
-export const CRYSTAL_RADIUS = 41.5 * GLYPH_SIZE_FACTOR;
+/** The transparent sphere the octahedron is inscribed in. */
+export const SPHERE_CENTER = { x: 52, y: 52 } as const;
+export const SPHERE_RADIUS = 41.5;
+/** Radius of the small moon on the sphere's rim. */
+export const MOON_RADIUS = 5;
+/** The moon sits on the rim at the upper right (45°); the top vertex is at the top. */
+export const MOON_ANGLE_DEG = 45;
+export const moonCenter = (): { x: number; y: number } => {
+  const a = (MOON_ANGLE_DEG * Math.PI) / 180;
+  return { x: SPHERE_CENTER.x + SPHERE_RADIUS * Math.cos(a), y: SPHERE_CENTER.y - SPHERE_RADIUS * Math.sin(a) };
+};
 /** The glint dot on the closed glyph, at the octahedron's right vertex. */
-export const GLINT_DOT = { cx: OCTAHEDRON.right[0], cy: OCTAHEDRON.right[1], r: 3 } as const;
+export const GLINT_DOT = { cx: 93, cy: 53, r: 3 } as const;
 
 /** Where each earthly body nests inside the air (offsets from the centre, px). Air is the crystal itself. */
 const SLOTS: Record<Exclude<ElementKey, "air">, { x: number; y: number }> = {

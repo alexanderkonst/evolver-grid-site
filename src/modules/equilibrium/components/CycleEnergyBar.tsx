@@ -109,12 +109,6 @@ export interface CycleEnergyBarProps {
    * "ends Tue May 19 · 2.3 days remaining". Turns a vibe into a window.
    */
   activePillSubLabel?: string;
-  /**
-   * The true Sun–Moon elongation now, in degrees (`getLunarState().progress * 360`). When set, the CURRENT moon orb shows the
-   * real illumination and side (a thin crescent late in the Fading Half window), not its phase's icon. The other orbs stay
-   * the phase icons (issue #653).
-   */
-  currentMoonElongationDeg?: number;
   /** Override container className. */
   className?: string;
 }
@@ -129,7 +123,6 @@ const CycleEnergyBarBase = ({
   activePillEmoji,
   activePillEmojiTooltip,
   activePillSubLabel,
-  currentMoonElongationDeg,
   className,
 }: CycleEnergyBarProps) => {
 
@@ -226,7 +219,7 @@ const CycleEnergyBarBase = ({
                         !isLit && "opacity-50",
                       )}
                     >
-                      <MoonOrb phaseIndex={seg.moonPhaseIndex} elongationDeg={isCurrent ? currentMoonElongationDeg : undefined} size={36} />
+                      <MoonOrb phaseIndex={seg.moonPhaseIndex} size={36} />
                     </div>
                   ) : (
                     <span

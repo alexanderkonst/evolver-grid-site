@@ -2,7 +2,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import InstrumentGlyph from "../InstrumentGlyph";
-import { CRYSTAL_RADIUS, GLINT_DOT, GLYPH_CENTER, GLYPH_PX, GLYPH_SIZE_FACTOR, OCTAHEDRON } from "@/lib/instrument/glyph";
+import { GLINT_DOT, GLYPH_PX, MOON_RADIUS, OCTAHEDRON, SPHERE_CENTER, SPHERE_RADIUS, moonCenter } from "@/lib/instrument/glyph";
 
 const ALL_LIT = { ether: true, air: true, water: true, fire: true, earth: true };
 
@@ -17,30 +17,49 @@ describe("closed glyph (#592)", () => {
   it("draws no element icons inside the octahedron, even with every quarter lit", () => {
     const { container } = draw();
     expect(svg(container).querySelectorAll("polyline")).toHaveLength(0);
+    // Only the glass, the highlight and the moon are groups/circles besides the octahedron.
+    expect(svg(container).querySelectorAll("g[transform]")).toHaveLength(1);
+    expect(svg(container).querySelectorAll('g[data-testid="instrument-glyph-moon"]')).toHaveLength(1);
   });
 
-  it("only the octahedron floats: no sphere, no highlight, no moon (issue #653)", () => {
+  it("draws a transparent sphere centred on the octahedron, through its four vertices, with no ring or sweep", () => {
     const { container } = draw();
-    expect(container.querySelector('[data-testid="instrument-glyph-sphere"]')).toBeNull();
-    expect(container.querySelector('[data-testid="instrument-glyph-moon"]')).toBeNull();
-    expect(container.querySelector('[data-testid="instrument-glyph-highlight"]')).toBeNull();
-    expect(container.querySelector(".instrument-glyph-sweep")).toBeNull();
-    // Nothing round is drawn: the faces, the cloud and the seams are all there is (the glint dot appears only on a glint).
-    expect(svg(container).querySelectorAll("circle")).toHaveLength(0);
-    expect(container.querySelectorAll("radialGradient")).toHaveLength(0);
-    expect(svg(container).querySelectorAll('polygon[fill^="url("]')).toHaveLength(4);
-  });
-
-  it("is 25% smaller: the outer vertices sit at 0.75 of their old distance from the centre, and the tap target stays over 44 px", () => {
-    expect(GLYPH_SIZE_FACTOR).toBe(0.75);
-    expect(CRYSTAL_RADIUS).toBeCloseTo(41.5 * 0.75, 6);
+    const sphere = container.querySelector('[data-testid="instrument-glyph-sphere"]')!;
+    expect(Number(sphere.getAttribute("cx"))).toBe(SPHERE_CENTER.x);
+    expect(Number(sphere.getAttribute("cy"))).toBe(SPHERE_CENTER.y);
+    expect(Number(sphere.getAttribute("r"))).toBe(SPHERE_RADIUS);
+    expect(sphere.getAttribute("fill")).toMatch(/^url\(#.+-glass\)$/);
+    expect(sphere.getAttribute("stroke")).toBe("white");
+    expect(sphere.getAttribute("stroke-opacity")).toBe(".35");
+    expect(sphere.getAttribute("stroke-width")).toBe(".75");
     for (const [x, y] of [OCTAHEDRON.top, OCTAHEDRON.left, OCTAHEDRON.right, OCTAHEDRON.bottom]) {
-      expect(Math.abs(Math.hypot(x - GLYPH_CENTER.x, y - GLYPH_CENTER.y) - CRYSTAL_RADIUS)).toBeLessThan(0.1);
+      expect(Math.abs(Math.hypot(x - SPHERE_CENTER.x, y - SPHERE_CENTER.y) - SPHERE_RADIUS)).toBeLessThan(0.1);
     }
+    expect(container.querySelector(".instrument-glyph-sweep")).toBeNull();
+    expect(svg(container).querySelectorAll("circle:not([data-testid])").length).toBe(1); // the moon disc only
+    // The glass: a radial gradient, white 0.04 at the centre to 0.14 at the rim.
+    const stops = container.querySelectorAll("radialGradient stop");
+    expect(Array.from(stops).map((s) => s.getAttribute("stop-opacity"))).toEqual([".04", ".14"]);
+    expect(Array.from(stops).every((s) => s.getAttribute("stop-color") === "white")).toBe(true);
+  });
+
+  it("paints the sphere before the octahedron and the highlight after it", () => {
     const { container } = draw();
-    const button = container.querySelector("button")!;
-    expect(Number(button.style.width.replace("px", ""))).toBeGreaterThanOrEqual(44);
-    expect(Number(button.style.height.replace("px", ""))).toBeGreaterThanOrEqual(44);
+    const kids = Array.from(svg(container).children);
+    const at = (sel: string) => kids.findIndex((k) => k.matches(sel));
+    const sphere = at('[data-testid="instrument-glyph-sphere"]');
+    const faces = at("polygon");
+    const highlight = at('[data-testid="instrument-glyph-highlight"]');
+    expect(sphere).toBeGreaterThan(-1);
+    expect(faces).toBeGreaterThan(sphere);
+    expect(highlight).toBeGreaterThan(faces);
+    const spec = container.querySelector('[data-testid="instrument-glyph-highlight"]')!;
+    expect(spec.getAttribute("fill-opacity")).toBe(".35");
+    expect(Number(spec.getAttribute("rx"))).toBeCloseTo(SPHERE_RADIUS * 0.35, 6);
+    expect(Number(spec.getAttribute("ry"))).toBeCloseTo(SPHERE_RADIUS * 0.14, 6);
+    // Upper left of the centre.
+    expect(Number(spec.getAttribute("cx"))).toBeLessThan(SPHERE_CENTER.x);
+    expect(Number(spec.getAttribute("cy"))).toBeLessThan(SPHERE_CENTER.y);
   });
 
   it("draws the octahedron by its faces: sky-tone gradient fills, hairline seams, no bright line", () => {
@@ -61,6 +80,17 @@ describe("closed glyph (#592)", () => {
     expect(alpha).toBeGreaterThanOrEqual(0.18);
     expect(alpha).toBeLessThanOrEqual(0.22);
     expect(seams.getAttribute("filter")).toBeNull();
+  });
+
+  it("puts the moon on the rim at the upper right with a white-alpha stroke", () => {
+    const { container } = draw();
+    const moon = container.querySelector('[data-testid="instrument-glyph-moon"]')!;
+    const { x, y } = moonCenter();
+    expect(moon.getAttribute("transform")).toBe(`translate(${x} ${y})`);
+    const disc = moon.querySelector("circle")!;
+    expect(Number(disc.getAttribute("r"))).toBe(MOON_RADIUS);
+    expect(disc.getAttribute("stroke")).toBe("white");
+    expect(disc.getAttribute("stroke-opacity")).toBe(".5");
   });
 
   it("shows no dot when nothing glints", () => {

@@ -69,10 +69,21 @@ describe("week words (issue #626 item 3)", () => {
     }
   });
 
-  it.each(DECIDED.map((w, i) => [i, w] as const))("day %i: the centre says «%s» (no text card since #652)", (i, word) => {
+  it.each(DECIDED.map((w, i) => [i, w] as const))("day %i: the centre and the card say «%s»", (i, word) => {
     const dial = render(i);
     expect(centreWords(dial)).toContain(word); // the centre text keeps the word as written (lower-cased by CSS)
-    expect(dial).not.toContain("bio-clock__name");
+    const card = render(i, { view: 2 });
+    expect(card).toMatch(new RegExp(`bio-clock__name[^>]*>${word}<`));
+  });
+
+  it("the «before … / next …» line reads the decided words too (Sunday: before Structure, next Envisioning; Friday: before Expansion, next Structure)", () => {
+    expect(render(6, { view: 2 })).toContain("before Structure · next Envisioning, tomorrow");
+    expect(render(4, { view: 2 })).toContain("before Expansion · next Structure, tomorrow");
+    expect(render(1, { view: 2 })).toContain("before Envisioning · next Clarity & comms, tomorrow");
+    expect(render(2, { view: 2 })).toContain("before Action · next Expansion, tomorrow");
+    expect(render(3, { view: 2 })).toContain("before Clarity & comms · next Fun & beauty, tomorrow");
+    expect(render(5, { view: 2 })).toContain("before Fun & beauty · next Renewal, tomorrow");
+    expect(render(0, { view: 2 })).toContain("before Renewal · next Action, tomorrow");
   });
 
   it("no surface of the clock still says «threshold»", () => {

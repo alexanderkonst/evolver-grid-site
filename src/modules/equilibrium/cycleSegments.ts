@@ -16,7 +16,6 @@ import {
   ZODIAC_SIGNS,
 } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN } from "@/lib/moonPhaseNames";
-import { MOON_DISPLAY_ORDER, moonDisplayPosition } from "@/lib/moonRing";
 import type { CycleSegmentSpec } from "./components/CycleEnergyBar";
 
 // ─── LUNAR (8 phases) ─────────────────────────────────────────
@@ -25,28 +24,45 @@ const LUNAR_ACCENT = "#a080c0"; // Lunar Violet (v1.6 palette)
 const LUNAR_LANDMARK_PHASES = new Set(["New Moon", "Full Moon"]);
 
 /**
- * The bar's visual order is the Equilibrium instrument's order (issue #653): the cycle starts after Celebrating, at the
- * LAST QUARTER. Phase 1 is Fading Half · Intending, then Fading Crescent · Planning, New Moon · Clearing, Growing
- * Crescent · Resourcing, Growing Half · Clarifying, Almost Full · Prepping, Full Moon · Harvesting, and Past Full ·
- * Celebrating LAST. (Round 2 of 2026-05-18 started the bar at Waning Gibbous, Celebrating; Sasha moved Celebrating to the
- * end on 2026-12-04, so the bar, the clock's Moon ring and the village moon dial all begin where the cycle begins.)
+ * Sasha's preferred visual order (2026-05-18 round 2): the bar starts
+ * at WANING GIBBOUS — the phase immediately AFTER Full Moon. Reasoning
+ * (Sasha 2026-05-18): "Full Moon is still celebration happening, so
+ * it's really the closure more than it is the opening. And Waning
+ * Gibbous is the opening." This matches the start of the Holonic Will
+ * (Fire) quadrant — the seed-fire of the next intention igniting just
+ * after the visible peak.
  *
  * Visual sequence (left → right):
- *   0: Last Quarter      (Fading Half · phase 1, the opening of Will)
- *   1: Waning Crescent
- *   2: New Moon
- *   3: Waxing Crescent
- *   4: First Quarter
- *   5: Waxing Gibbous
- *   6: Full Moon
- *   7: Waning Gibbous    (Celebrating, closure; loops back to the Last Quarter)
+ *   0: Waning Gibbous   (start of Will — opening)
+ *   1: Last Quarter
+ *   2: Waning Crescent
+ *   3: New Moon
+ *   4: Waxing Crescent
+ *   5: First Quarter
+ *   6: Waxing Gibbous
+ *   7: Full Moon        (closure — loops back to Waning Gibbous)
  *
- * Internally MOON_PHASES stays astronomically ordered (New Moon = 0) because cycle math uses `days from New Moon` as the
- * origin. The rotation is purely visual and lives in ONE place, `src/lib/moonRing.ts`, which reads `PHASE_PLAN`.
+ * Internally MOON_PHASES stays astronomically ordered (New Moon = 0)
+ * because cycle math uses `days from New Moon` as the origin. The
+ * rotation is purely visual.
  *
- * Closed form: `displayIdx = (astronomicalIdx + 2) % 8`
+ * Mapping (astronomical → display):
+ *   Waning Gibbous (5)   → 0   ← display origin
+ *   Last Quarter (6)     → 1
+ *   Waning Crescent (7)  → 2
+ *   New Moon (0)         → 3
+ *   Waxing Crescent (1)  → 4
+ *   First Quarter (2)    → 5
+ *   Waxing Gibbous (3)   → 6
+ *   Full Moon (4)        → 7
+ *
+ * Closed form: `displayIdx = (astronomicalIdx + 3) % 8`
+ *
+ * Round-1 version (2026-05-18 earlier) placed Full Moon at display 0;
+ * Sasha caught this as wrong same-day. The full-moon-celebration is
+ * closure of the OLD wheel, not the opening of the NEW one.
  */
-const LUNAR_DISPLAY_TO_ASTRONOMICAL = MOON_DISPLAY_ORDER;
+const LUNAR_DISPLAY_TO_ASTRONOMICAL = [5, 6, 7, 0, 1, 2, 3, 4] as const;
 
 /**
  * Per-position liquid-glass gradient (Sasha 2026-05-18 design brief).
@@ -57,7 +73,7 @@ const LUNAR_DISPLAY_TO_ASTRONOMICAL = MOON_DISPLAY_ORDER;
  * the spectrum, so the user reads cycle position by glance: where in
  * the rainbow am I?
  *
- * Index is DISPLAY position (0 = Last Quarter, Fading Half, ... 7 = Waning Gibbous, Past Full).
+ * Index is DISPLAY position (0 = Waning Gibbous, ... 7 = Full Moon).
  *
  * Brief verbatim:
  *   1: dark ruby/terracotta → red
@@ -99,10 +115,10 @@ export const LUNAR_SEGMENTS: CycleSegmentSpec[] = LUNAR_DISPLAY_TO_ASTRONOMICAL.
 
 /**
  * Convert a `getLunarState().segmentIndex` (astronomical, New Moon = 0)
- * into the display index used by LUNAR_SEGMENTS (Last Quarter, Fading Half = 0).
+ * into the display index used by LUNAR_SEGMENTS (Waning Gibbous = 0).
  */
 export function lunarDisplayIndex(astronomicalIdx: number): number {
-  return moonDisplayPosition(astronomicalIdx);
+  return (astronomicalIdx + 3) % 8;
 }
 
 // ─── DAY-OF-WEEK (7 planets) ──────────────────────────────────

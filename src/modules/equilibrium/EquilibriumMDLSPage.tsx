@@ -28,7 +28,6 @@ import { SECTION_IDS } from "./types";
 import { EQ_INFO_COPY } from "./equilibriumCopy";
 import type { WatchMode } from "./components/WatchModeToggle";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
-import { elongationFromProgress } from "@/lib/moonRing";
 import {
   HeroHeadline,
   MattePolymerCard,
@@ -200,10 +199,9 @@ export const EquilibriumMDLSPage = () => {
             <div className="mt-4">
               <CycleEnergyBar
                 segments={LUNAR_SEGMENTS}
-                // Rotated display: the Last Quarter (Fading Half, phase 1) = position 0, Celebrating last (Sasha 2026-12-04, #653).
+                // Rotated display: Full Moon = position 0 (Sasha 2026-05-18).
                 currentIndex={lunarDisplayIndex(cycles.lunar.segmentIndex)}
                 progress={cycles.lunar.progress}
-                currentMoonElongationDeg={elongationFromProgress(cycles.lunar.progress)}
                 prevLabel={cycles.lunar.prevLabel}
                 currentLabel={cycles.lunar.currentLabel}
                 nextLabel={cycles.lunar.nextLabel}

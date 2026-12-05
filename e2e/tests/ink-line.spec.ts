@@ -90,8 +90,10 @@ test.describe("ether face and ink line", () => {
     }
   });
 
-  test("no «Lost? Show me the way» offer appears, however many places are entered (issue #653)", async ({ page }) => {
+  test("DoD 4 · three non-advancing entries offer the line; accepting draws it", async ({ page }) => {
     await openVillage(page);
+    await expect(page.getByTestId("ink-offer")).toHaveCount(0);
+    // Three places entered, none of them the Entry Portal that holds the next move.
     for (const key of ["academy", "cafe", "fire-circle"]) {
       await page.evaluate((k) => {
         window.history.pushState({}, "", `/village/${k}`);
@@ -99,18 +101,41 @@ test.describe("ether face and ink line", () => {
       }, key);
       await page.waitForTimeout(150);
     }
-    await expect(page.getByTestId("ink-offer")).toHaveCount(0);
-    await expect(page.getByText(/Lost\?/)).toHaveCount(0);
+    const offer = page.getByTestId("ink-offer");
+    await expect(offer).toBeVisible();
+    await expect(lineOf(page)).toHaveCount(0);
+    await offer.getByRole("button").first().click();
+    await expect(offer).toHaveCount(0);
+    await expect(lineOf(page)).toBeVisible();
   });
 });
 
 test.describe("phone, 390x844", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test("DoD 5 · no overlap at 390x844: the ether face, the glyph, the chat pill and the next-move card keep apart", async ({ page }) => {
+  test("DoD 5 · no overlap at 390x844: the ether face, the offer, the glyph, the chat pill and the next-move card keep apart", async ({ page }) => {
     await openVillage(page);
     const chat = page.getByRole("button", { name: "Chat with us" });
     const card = page.locator(".vl-move__card").first();
+
+    // The offer, on signs of being lost.
+    for (const key of ["academy", "cafe", "fire-circle"]) {
+      await page.evaluate((k) => {
+        window.history.pushState({}, "", `/village/${k}`);
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      }, key);
+      await page.waitForTimeout(150);
+    }
+    const offer = page.getByTestId("ink-offer");
+    await expect(offer).toBeVisible();
+    const o = await box(offer);
+    expect(o.left, "offer inside the screen (left)").toBeGreaterThanOrEqual(0);
+    expect(o.right, "offer inside the screen (right)").toBeLessThanOrEqual(390);
+    expect(intersects(o, await box(glyphOf(page))), "offer overlaps the glyph").toBe(false);
+    if (await chat.isVisible()) expect(intersects(o, await box(chat)), "offer overlaps the chat pill").toBe(false);
+    if (await card.isVisible()) expect(intersects(o, await box(card)), "offer overlaps the next-move card").toBe(false);
+    await offer.getByRole("button").nth(1).click();
+    await expect(offer).toHaveCount(0);
 
     // The face.
     await openEtherFace(page);

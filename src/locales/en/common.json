@@ -3537,18 +3537,19 @@
   },
   "village": {
     "clock": {
-      "open": "Open Equilibrium →",
+      "tap": "tap",
+      "toText": "Show the text: meaning, previous and next",
       "toYear": "Show Year and day",
       "toDial": "Back to the dial only",
       "moonWord": {
         "0": "Clearing",
-        "1": "Resourcing",
-        "2": "Clarifying",
+        "1": "Gathering",
+        "2": "Seeing",
         "3": "Prepping",
         "4": "Harvesting",
         "5": "Celebrating",
-        "6": "Intending",
-        "7": "Planning"
+        "6": "Planning",
+        "7": "Planting"
       },
       "dayWord": {
         "0": "Envisioning",
@@ -10135,6 +10136,9 @@
     "none": "Nothing to point to yet."
   },
   "inkLine": {
+    "offer": "Lost? Show me the way",
+    "offerLabel": "Show your next move with a line.",
+    "dismiss": "Not now",
     "announce": "A line points to {{place}}."
   },
   "collective": {
@@ -10265,6 +10269,7 @@
     "aria": "Biologic clock",
     "fullscreen": "Full screen",
     "exitFullscreen": "Exit full screen",
+    "equilibrium": "Equilibrium →",
     "addToHome": "For a view without browser bars: Share, then Add to Home Screen."
   },
   "topTalentReveal": {

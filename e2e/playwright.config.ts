@@ -73,12 +73,5 @@ export default defineConfig({
       testMatch: /mission-discovery-639\.spec\.ts/,
       use: { ...devices["iPhone 15"] },
     },
-    // #652: the biologic clock on iPads, WebKit, both orientations. Scoped to its own spec. The iPad (gen 7) descriptor is the 810×1080
-    // screen of the iPad (gen 9) (this Playwright has no gen 9 descriptor).
-    ...(["iPad Pro 11", "iPad Pro 11 landscape", "iPad (gen 7)", "iPad (gen 7) landscape"] as const).map((device) => ({
-      name: `ipad-webkit: ${device}`,
-      testMatch: /clock-door-652\.spec\.ts/,
-      use: { ...devices[device] },
-    })),
   ],
 });

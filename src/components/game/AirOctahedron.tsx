@@ -15,7 +15,6 @@ import {
   EDGE_ALPHA_FRONT,
   EDGE_WIDTH_FRONT,
   FACE_ALPHA,
-  OCTAHEDRON_SIZE_FACTOR,
   STATIC_POSE,
   frameGate,
   poseAt,
@@ -49,10 +48,10 @@ const hexA = (hex: string, a: number) => {
 };
 
 /**
- * Paint the crystal. `scale` is pixels per unit of r (default: the box less a 3px margin, times
- * `OCTAHEDRON_SIZE_FACTOR` = 0.75, issue #653); `clear: false` lets the instrument glyph paint the ring and inner bodies on the same canvas.
+ * Paint the crystal. `scale` is pixels per unit of r (default: fill the box, 3px margin so edges are
+ * never clipped); `clear: false` lets the instrument glyph paint the ring and inner bodies on the same canvas.
  */
-export const drawOctahedron = (ctx: CanvasRenderingContext2D, size: number, pose: Pose, scale = (size / 2 - 3) * OCTAHEDRON_SIZE_FACTOR, clear = true) => {
+export const drawOctahedron = (ctx: CanvasRenderingContext2D, size: number, pose: Pose, scale = size / 2 - 3, clear = true) => {
   const c = size / 2;
   if (clear) ctx.clearRect(0, 0, size, size);
   ctx.lineJoin = "round";

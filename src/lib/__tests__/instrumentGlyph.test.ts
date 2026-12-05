@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { VILLAGE_ELEMENTS, VILLAGE_PLACES } from "@/data/villagePlaces";
 import { litQuarters } from "../quarters";
 import type { PlaceStateName } from "../placeState";
-import { GLINT_DOT, GLYPH_PX, INNER_BODY_PX, CRYSTAL_RADIUS, GLYPH_CENTER, OCTAHEDRON, innerBodies, liftAbove, moonLitPolygon } from "../instrument/glyph";
+import { GLINT_DOT, GLYPH_PX, INNER_BODY_PX, MOON_RADIUS, OCTAHEDRON, SPHERE_CENTER, SPHERE_RADIUS, innerBodies, liftAbove, moonCenter, moonLitPolygon } from "../instrument/glyph";
 import { FACES, getFace, hasFace, registerFace, type FaceProps } from "../instrument/faces";
 
 // The registry now imports the fire and earth faces (WP4), which read the save through the supabase client.
@@ -40,27 +40,37 @@ describe("inner body slots", () => {
     // No two bodies share a slot, and every body stays inside the ring and the box.
     expect(new Set(bodies.map((b) => `${b.x},${b.y}`)).size).toBe(bodies.length);
     for (const b of bodies) {
-      expect(Math.hypot(b.x, b.y) + INNER_BODY_PX / 2).toBeLessThan(CRYSTAL_RADIUS);
+      expect(Math.hypot(b.x, b.y) + INNER_BODY_PX / 2).toBeLessThan(SPHERE_RADIUS);
       expect(b.size).toBe(INNER_BODY_PX);
     }
   });
 });
 
-describe("the floating octahedron (no sphere, 25% smaller, issue #653)", () => {
+describe("glass sphere", () => {
   const vertices = [OCTAHEDRON.top, OCTAHEDRON.left, OCTAHEDRON.right, OCTAHEDRON.bottom];
 
-  it("every outer vertex lies on one circle about the centre, at 0.75 of the old 41.5 radius", () => {
+  it("every outer octahedron vertex lies on the sphere", () => {
     for (const [x, y] of vertices) {
-      expect(Math.abs(Math.hypot(x - GLYPH_CENTER.x, y - GLYPH_CENTER.y) - CRYSTAL_RADIUS)).toBeLessThan(0.1);
+      expect(Math.abs(Math.hypot(x - SPHERE_CENTER.x, y - SPHERE_CENTER.y) - SPHERE_RADIUS)).toBeLessThan(0.1);
     }
-    expect(CRYSTAL_RADIUS).toBeCloseTo(31.125, 6);
   });
 
-  it("the near vertex is inside that circle, and the octahedron fits the canvas box", () => {
+  it("the near vertex is inside it, and the sphere fits the canvas box", () => {
     const [fx, fy] = OCTAHEDRON.front;
-    expect(Math.hypot(fx - GLYPH_CENTER.x, fy - GLYPH_CENTER.y)).toBeLessThan(CRYSTAL_RADIUS);
-    expect(GLYPH_CENTER.x - CRYSTAL_RADIUS).toBeGreaterThanOrEqual(0);
-    expect(GLYPH_CENTER.y + CRYSTAL_RADIUS).toBeLessThanOrEqual(GLYPH_PX);
+    expect(Math.hypot(fx - SPHERE_CENTER.x, fy - SPHERE_CENTER.y)).toBeLessThan(SPHERE_RADIUS);
+    expect(SPHERE_CENTER.x - SPHERE_RADIUS).toBeGreaterThanOrEqual(0);
+    expect(SPHERE_CENTER.y + SPHERE_RADIUS).toBeLessThanOrEqual(GLYPH_PX);
+  });
+
+  it("the moon sits on the rim at the upper right (45°) and inside the box", () => {
+    const { x, y } = moonCenter();
+    expect(Math.hypot(x - SPHERE_CENTER.x, y - SPHERE_CENTER.y)).toBeCloseTo(SPHERE_RADIUS, 6);
+    expect(x - SPHERE_CENTER.x).toBeCloseTo(SPHERE_CENTER.y - y, 6);
+    expect(x).toBeGreaterThan(SPHERE_CENTER.x);
+    expect(y).toBeLessThan(SPHERE_CENTER.y);
+    expect(x + MOON_RADIUS).toBeLessThanOrEqual(GLYPH_PX);
+    expect(y - MOON_RADIUS).toBeGreaterThanOrEqual(0);
+    expect(MOON_RADIUS * 2).toBeLessThan(SPHERE_RADIUS);
   });
 
   it("the glint dot sits at the right vertex", () => {

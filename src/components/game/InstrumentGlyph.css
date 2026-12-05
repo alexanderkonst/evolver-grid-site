@@ -1,7 +1,6 @@
 .instrument-glyph-haze {
   position: absolute;
-  /* the halo hugs the octahedron: 75% of its old size (issue #653), so it no longer reads as a sphere */
-  inset: -1px;
+  inset: -19px;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.58), rgba(179, 214, 241, 0.34) 35%, transparent 70%);
