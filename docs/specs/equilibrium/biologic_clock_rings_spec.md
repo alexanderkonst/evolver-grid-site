@@ -17,7 +17,7 @@ A personal biological clock: in 5 seconds the player feels **where they are in t
 ## Default view: two rings (Moon, Week)
 | Ring | Phases | Symbol | Information |
 |---|---|---|---|
-| Moon (outer) | 8, New Moon at top, clockwise | the real moon of each phase (`MoonOrb`) | `MOON_PHASES[i].energy`: first word = phase word, the rest = meaning line |
+| Moon (outer) | 8, **Fading Half (phase 1, the Last Quarter) at top**, clockwise to Past Full (Celebrating last), the Equilibrium instrument's order (issue #653; was New Moon at top) | the real moon of each phase (`MoonOrb`); the CURRENT moon is drawn from the true elongation (real illumination and side), not the phase icon | `MOON_PHASES[i].energy`: first word = phase word, the rest = meaning line |
 | Week (inner) | 7, Monday at top, clockwise | the planet as a photo (table below); the chakra colour on the ring track | `PLANETARY_DAYS[i]`: first word of `energy` = day word, `description` = meaning line |
 
 Drawing (one grammar for both rings):

@@ -105,21 +105,26 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(html).not.toContain("bio-clock__readout");
   });
 
-  it("moon: eight moons, lived dim, ahead full, now (Almost Full = 3) one large symbol", () => {
+  it("moon: eight moons in the Equilibrium order (issue #653: Fading Half first), lived dim, ahead full, now (Almost Full = engine 3, ring position 5) one large symbol", () => {
     const html = render(BIRTHDAY);
     expect(html.match(/data-moon-segment=/g)).toHaveLength(8);
-    expect(html).toMatch(/data-moon-segment="3" class="bio-clock__moon is-now"/);
-    expect(html.match(/bio-clock__moon is-lived/g)).toHaveLength(3);
-    expect(html.match(/bio-clock__moon is-ahead/g)).toHaveLength(4);
+    expect(html).toMatch(/data-moon-segment="5" data-moon-phase="3" class="bio-clock__moon is-now"/);
+    expect(html.match(/bio-clock__moon is-lived/g)).toHaveLength(5);
+    expect(html.match(/bio-clock__moon is-ahead/g)).toHaveLength(2);
     expect(html).toContain('data-moon="3"');
+    expect(html).toContain('data-moon-pos="5"');
+    // the ring reads Fading Half (engine 6) at the top, then 7, 0, 1, 2, 3, 4, 5: Past Full (Celebrating) last
+    expect([...html.matchAll(/data-moon-segment="(\d)" data-moon-phase="(\d)"/g)].map((m) => `${m[1]}:${m[2]}`)).toEqual(
+      ["0:6", "1:7", "2:0", "3:1", "4:2", "5:3", "6:4", "7:5"],
+    );
   });
 
   it("current moon and today's planet are about 2× the others (r 11 vs 6 on the 200 viewBox)", () => {
     const html = render(BIRTHDAY);
     // MoonOrb box = 2r / 0.92: the current moon r 11 (v19: it fits inside its ring) → 23.91, the others r 6 → 13.04
-    const now = /data-moon-segment="3"[^>]*>.*?<\/g><\/g>/s.exec(html)![0];
+    const now = /data-moon-segment="5"[^>]*>.*?<\/g><\/g>/s.exec(html)![0];
     expect(now).toMatch(/width="23\.91/);
-    expect(/data-moon-segment="2"[^>]*>.*?<\/g><\/g>/s.exec(html)![0]).toMatch(/width="13\.04/);
+    expect(/data-moon-segment="4"[^>]*>.*?<\/g><\/g>/s.exec(html)![0]).toMatch(/width="13\.04/);
     // the glow is the same radius as the moon (11), centred 1.5 inside the Moon ring radius
     expect(now).toMatch(/<circle [^>]*r="11"/);
     // today's planet (Saturn, ×1.7): 11 × 1.7 × 2 = 37.40; Mars 5.5 × 2 = 11.00 (fits the 10-wide Week stroke)
@@ -177,24 +182,27 @@ describe("BiologicClock v5: two rings from one engine", () => {
     const { lunar } = getAllCyclesV2(NOW, BIRTHDAY);
     const html = render(BIRTHDAY);
     const arc = (i: number) => moonSeg(html, i);
-    // segments 0–2 are lived: one thin path, no full band; 4–7 are ahead: one full band, no thin line
-    for (const i of [0, 1, 2]) {
+    // ring positions 0–4 are lived (Fading Half … Growing Half): one thin path, no full band; 6–7 are ahead: one full band, no thin line
+    for (const i of [0, 1, 2, 3, 4]) {
       expect(arc(i)).toContain("bio-clock__arc-lived");
       expect(arc(i)).not.toContain("bio-clock__arc-ahead");
     }
-    for (const i of [4, 5, 6, 7]) {
+    for (const i of [6, 7]) {
       expect(arc(i)).toContain("bio-clock__arc-ahead");
       expect(arc(i)).not.toContain("bio-clock__arc-lived");
     }
-    // the current one (3) has both, split at lunar.progress
-    expect(arc(3)).toContain("bio-clock__arc-lived");
-    expect(arc(3)).toContain("bio-clock__arc-ahead");
-    const a = lunar.progress * 2 * Math.PI - Math.PI / 2;
+    // the current one (position 5, Almost Full) has both, split at now on the rotated ring (progress − 6/8)
+    expect(arc(5)).toContain("bio-clock__arc-lived");
+    expect(arc(5)).toContain("bio-clock__arc-ahead");
+    const turn = (lunar.progress - 6 / 8 + 1) % 1;
+    expect(turn).toBeGreaterThan(5 / 8);
+    expect(turn).toBeLessThan(6 / 8);
+    const a = turn * 2 * Math.PI - Math.PI / 2;
     const split = `${(100 + 84 * Math.cos(a)).toFixed(2)} ${(100 + 84 * Math.sin(a)).toFixed(2)}`;
-    expect(arc(3).split(split).length - 1).toBeGreaterThanOrEqual(2); // the lived paths end and the ahead paths start on the same point
+    expect(arc(5).split(split).length - 1).toBeGreaterThanOrEqual(2); // the lived paths end and the ahead paths start on the same point
     // silver wire (nunome zōgan): #c9ced8, 12% of 15 = 1.80, opacity .85, a white hair on it and a trace of the segment colour
     expect(arc(0)).toMatch(/class="bio-clock__arc-lived"[^>]*stroke="#c9ced8"[^>]*stroke-width="1\.80"[^>]*stroke-opacity="0\.85"/);
-    expect(arc(0)).toContain(`stroke="${MOON_SEGMENT_COLOURS[0]}" stroke-width="0.75" stroke-opacity="0.35"`);
+    expect(arc(0)).toContain(`stroke="${MOON_SEGMENT_COLOURS[6]}" stroke-width="0.75" stroke-opacity="0.35"`); // position 0 is the engine's phase 6, Fading Half
     expect(arc(0)).toMatch(/stroke="#fff" stroke-width="0\.5" stroke-opacity="0\.35"/);
     // week: Monday–Friday lived (wire), Saturday split, Sunday ahead; wire = max(12% of 10, 1.1) = 1.20
     const day = (i: number) => weekSeg(html, i);
@@ -208,19 +216,20 @@ describe("BiologicClock v5: two rings from one engine", () => {
   it("Rings v7 item 8: «Light flow» — each ahead band is stroked with a gradient: 35% of the previous colour at the start, its own in the middle, 35% of the next at the end", () => {
     const html = render(BIRTHDAY);
     const arc = (i: number) => moonSeg(html, i);
-    const own = MOON_SEGMENT_COLOURS[5];
-    const seg = arc(5);
-    expect(seg).toMatch(/<linearGradient id="bc-flow-moon-[^"]*-5" gradientUnits="userSpaceOnUse" x1="[\d.-]+" y1="[\d.-]+" x2="[\d.-]+" y2="[\d.-]+">/);
-    expect(seg).toContain(`<stop offset="0" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[4], 0.35)}"`);
+    // ring position 6 is the engine's phase 4 (Full Moon): ahead, so it carries the gradient; its neighbours are phases 3 and 5
+    const own = MOON_SEGMENT_COLOURS[4];
+    const seg = arc(6);
+    expect(seg).toMatch(/<linearGradient id="bc-flow-moon-[^"]*-6" gradientUnits="userSpaceOnUse" x1="[\d.-]+" y1="[\d.-]+" x2="[\d.-]+" y2="[\d.-]+">/);
+    expect(seg).toContain(`<stop offset="0" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[3], 0.35)}"`);
     expect(seg).toContain(`<stop offset="0.5" stop-color="${own}"`);
-    expect(seg).toContain(`<stop offset="1" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[6], 0.35)}"`);
-    expect(seg).toMatch(/class="bio-clock__arc-ahead"[^>]*stroke="url\(#bc-flow-moon-[^"]*-5\)"/);
+    expect(seg).toContain(`<stop offset="1" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[5], 0.35)}"`);
+    expect(seg).toMatch(/class="bio-clock__arc-ahead"[^>]*stroke="url\(#bc-flow-moon-[^"]*-6\)"/);
     // the gradient runs from the segment's start point to its end point (r 84, 0.004 turn in from each side, the cut a hair off)
-    const p0 = [100 + 84 * Math.cos((5 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2), 100 + 84 * Math.sin((5 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2)];
+    const p0 = [100 + 84 * Math.cos((6 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2), 100 + 84 * Math.sin((6 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2)];
     const g = /x1="([\d.-]+)" y1="([\d.-]+)"/.exec(seg)!;
     expect(Math.hypot(Number(g[1]) - p0[0], Number(g[2]) - p0[1])).toBeLessThan(0.3);
-    // it wraps: the last segment flows into the first, the first comes from the last
-    expect(arc(7)).toContain(`stop-color="${mixHex(MOON_SEGMENT_COLOURS[7], MOON_SEGMENT_COLOURS[0], 0.35)}"`);
+    // it wraps: the last position (phase 5) flows into the first (phase 6), the first comes from the last
+    expect(arc(7)).toContain(`stop-color="${mixHex(MOON_SEGMENT_COLOURS[5], MOON_SEGMENT_COLOURS[6], 0.35)}"`);
     expect(arc(0)).not.toContain("<linearGradient"); // lived: flat silver wire, no gradient
     expect(arc(0)).not.toContain("url(#");
     // week: Sunday (ahead) flows from Saturday's yellow towards Monday's indigo
@@ -1355,7 +1364,7 @@ describe("walk-through point fixes (#614)", () => {
     const holes = [...mask.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)" fill="#000"/g)].map((m) => m.slice(1).map(Number));
     expect(holes).toHaveLength(8 + 7); // every moon and every planet
     // the first eight sit on the Moon ring (r 84, the current one 1.5 inside); the last seven on the Week ring (r 56)
-    const now = getAllCyclesV2(NOW, BIRTHDAY).lunar.segmentIndex;
+    const now = (getAllCyclesV2(NOW, BIRTHDAY).lunar.segmentIndex + 2) % 8; // ring position (Fading Half = 0)
     holes.slice(0, 8).forEach(([x, y], i) => expect(Math.hypot(x - 100, y - 100)).toBeCloseTo(i === now ? 82.5 : 84, 1));
     holes.slice(8).forEach(([x, y]) => expect(Math.hypot(x - 100, y - 100)).toBeCloseTo(56, 1));
     for (const ring of ["moon", "week"]) expect(html).toMatch(new RegExp(`data-ring="${ring}" mask="url\\(#${id}\\)"`));
