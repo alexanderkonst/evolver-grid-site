@@ -31,6 +31,12 @@ export const OCTAHEDRON_EDGES: ReadonlyArray<readonly [number, number]> = [
   [2, 4], [2, 5], [3, 4], [3, 5],
 ];
 
+/**
+ * The octahedron is drawn at 75% of its old size everywhere (issue #653: 25% smaller). The canvas box keeps its size, so
+ * the tap target does not shrink (it stays well over 44 px); only the crystal inside it does.
+ */
+export const OCTAHEDRON_SIZE_FACTOR = 0.75;
+
 /** Slow and endless: one full turn about the vertical axis in about 42 seconds. */
 export const YAW_RAD_PER_SEC = (Math.PI * 2) / 42;
 /** The tilt drifts on its own slower beat so the turn never repeats the same faces in the same order. */

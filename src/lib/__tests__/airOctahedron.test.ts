@@ -14,6 +14,7 @@ import {
   MAX_FPS,
   OCTAHEDRON_EDGES,
   OCTAHEDRON_FACES,
+  OCTAHEDRON_SIZE_FACTOR,
   STATIC_POSE,
   crystalPx,
   frameGate,
@@ -215,6 +216,21 @@ describe("drawOctahedron paints the etalon", () => {
     }
     expect((rec.ctx as unknown as { shadowBlur: number }).shadowBlur).toBe(0);
     expect(rec.ctx.globalCompositeOperation).toBe("source-over");
+  });
+});
+
+describe("the octahedron is 25% smaller (issue #653)", () => {
+  it("draws at 0.75 of the old scale (box less 3 px) and keeps the box, so the tap target does not shrink", async () => {
+    expect(OCTAHEDRON_SIZE_FACTOR).toBe(0.75);
+    const { drawOctahedron } = await import("@/components/game/AirOctahedron");
+    const extent = (scale?: number) => {
+      const rec = recordingContext();
+      drawOctahedron(rec.ctx, 96, STATIC_POSE, scale);
+      const xs = rec.fills.flatMap((f) => f.path.map((p) => p[0]));
+      return Math.max(...xs) - Math.min(...xs);
+    };
+    const old = extent(96 / 2 - 3);
+    expect(extent()).toBeCloseTo(old * 0.75, 6);
   });
 });
 

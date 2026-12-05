@@ -3542,13 +3542,13 @@
       "toDial": "Back to the dial only",
       "moonWord": {
         "0": "Clearing",
-        "1": "Gathering",
-        "2": "Seeing",
+        "1": "Resourcing",
+        "2": "Clarifying",
         "3": "Prepping",
         "4": "Harvesting",
         "5": "Celebrating",
-        "6": "Planning",
-        "7": "Planting"
+        "6": "Intending",
+        "7": "Planning"
       },
       "dayWord": {
         "0": "Envisioning",
@@ -10135,9 +10135,6 @@
     "none": "Nothing to point to yet."
   },
   "inkLine": {
-    "offer": "Lost? Show me the way",
-    "offerLabel": "Show your next move with a line.",
-    "dismiss": "Not now",
     "announce": "A line points to {{place}}."
   },
   "collective": {

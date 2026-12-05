@@ -699,8 +699,8 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
           if (!raised) openInstrument();
         }}
       />
-      {/* The ink line (WP5): never shown by default; drawn on the ether face's choice, offered when the player seems lost. */}
-      <InkGuide raised={raised} reduced={reduced} request={inkRequest} />
+      {/* The ink line (WP5): never shown by default; drawn only on the ether face's choice. */}
+      <InkGuide reduced={reduced} request={inkRequest} />
       {/* The body-lit ritual (WP2) and the breath on open and close: queued, plays at a calm moment, never over a module form. */}
       <InstrumentRitual enabled={enabled} ownerId={ownerId} lit={lit} raised={raised} />
       {/* One short line on open and on close, for screen readers. */}

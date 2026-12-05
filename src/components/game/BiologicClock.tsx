@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -7,10 +7,12 @@ import {
   PLANETARY_DAYS,
   SOLAR_HOLONIC,
   SOLAR_HOLONIC_ORDER,
+  getAllCyclesV2,
+  getLunarState,
   phaseWord,
   type AllCyclesV2,
 } from "@/lib/equilibrium-cycles";
-import { useCycles } from "@/modules/equilibrium/hooks/useCycles";
+import { elongationFromProgress, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn } from "@/lib/moonRing";
 import { useEquilibriumV2 } from "@/modules/equilibrium/hooks/useEquilibriumV2";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
 import MoonOrb from "@/modules/equilibrium/components/MoonOrb";
@@ -18,6 +20,12 @@ import BirthdayPrompt from "@/modules/equilibrium/components/BirthdayPrompt";
 import "./BiologicClock.css";
 
 /**
+ * BiologicClock v11 (issue #653): ONE moon. Every moon on the dial (centre words, the lit ring segment, the moon picture) is read from a single
+ * `getLunarState(nowMs)` inside the face, never from a cached snapshot. The Moon ring is turned to the Equilibrium instrument's order: phase 1,
+ * Fading Half · Intending (the Last Quarter), sits at 12 o'clock and the rest follow clockwise, Past Full · Celebrating last (`src/lib/moonRing.ts`);
+ * the engine array order (New Moon = 0) is untouched, `data-moon-arc` / `data-moon-segment` are DISPLAY positions and `data-moon-phase` the engine
+ * index. The picture of the current moon is drawn from the true elongation (real illumination and side), not the phase's icon.
+ *
  * BiologicClock v10 (issue #652): the text panel is gone. The dial has two views: the dial alone (1) and the dial with the Year and Day
  * rings outside (3); one tap toggles them, nothing opens text. Under the dial one pill, «Open Equilibrium →», is the door to the full
  * Equilibrium section (`/build/equilibrium`); it replaces the «+ tap» chip. The clay is the three approved finishes of 2026-11-26
@@ -56,7 +64,7 @@ import "./BiologicClock.css";
  * address and time left, current symbol + word with `was … · next …`, one meaning sentence.
  * It shows cycles only: no progress, scores, streaks, actions, clock time or Do now.
  *
- * ONE ENGINE: every value comes from `useCycles` (`getAllCyclesV2`). Words are the engine's:
+ * ONE ENGINE: every value comes from `getAllCyclesV2` / `getLunarState` at one `nowMs`. Words are the engine's:
  * phase word = first word of `MOON_PHASES[i].energy` / `PLANETARY_DAYS[i].energy`, meaning = the
  * rest of the moon energy / the day's `description`. The only values not in the engine are the day
  * fraction (local time / 24h) for the gold arc and the days to the next birthday, taken from the
@@ -392,11 +400,11 @@ type Fmt = (key: string, english: string, vars?: Record<string, string | number>
 const makeFmt = (t: TFunction): Fmt => (key, english, vars) => String(t(key, { defaultValue: english, ...vars }));
 
 /** A real-phase moon: `MoonOrb` placed by its centre on the dial. */
-const MoonAt = ({ x, y, r, phaseIndex }: { x: number; y: number; r: number; phaseIndex: number }) => {
+const MoonAt = ({ x, y, r, phaseIndex, elongationDeg }: { x: number; y: number; r: number; phaseIndex: number; elongationDeg?: number }) => {
   const size = (r * 2) / 0.92; // MoonOrb draws the disc at 46% of its box
   return (
     <g transform={`translate(${f(x - size / 2)} ${f(y - size / 2)})`}>
-      <MoonOrb phaseIndex={phaseIndex} size={size} />
+      <MoonOrb phaseIndex={phaseIndex} elongationDeg={elongationDeg} size={size} />
     </g>
   );
 };
@@ -1030,7 +1038,9 @@ export const BiologicClockFace = ({
   const fmt = makeFmt(t);
   const uid = useId().replace(/:/g, "");
 
-  const { solar, lunar, dayOfWeek } = cycles;
+  const { solar, dayOfWeek } = cycles;
+  // The ONE moon: read here, from `nowMs`, by the one engine call. Whatever snapshot the caller cached, the dial never shows another phase.
+  const lunar = getLunarState(nowMs);
   const stageRef = useRef<HTMLDivElement>(null);
   const expanded = view === 3; // the Day and Year rings, outside
   const hasBirthday = !!birthday;
@@ -1042,9 +1052,12 @@ export const BiologicClockFace = ({
   const centreFont = Math.max(CENTRE_FONT_RATIO * 200, (CENTRE_FONT_MIN_PX * 200) / dialPx);
   const centreMax = (line: number) => centreWidth(line, centreFont);
 
-  const moonNow = lunar.segmentIndex;
+  const moonNow = lunar.segmentIndex; // the engine's index (New Moon = 0): the key of words, colours and icons
+  const moonPos = moonDisplayPosition(moonNow); // where it sits on the ring: Fading Half (phase 1) = 0, at 12 o'clock
+  const moonElongation = elongationFromProgress(lunar.progress); // the true Sun–Moon angle: the current moon's picture is drawn from it
   const weekNow = dayOfWeek.segmentIndex;
-  const moonP = lunar.progress;
+  const moonP = lunar.progress; // elongation / 360: the lit part of the sky, moonlight and the sheen
+  const moonTurn = moonDisplayTurn(moonP); // the same instant on the rotated ring
   const dayP = dayFraction(nowMs);
   const yearP = solar.personalProgress;
   const weekP = (weekNow + dayP) / 7; // where «now» is on the Week ring: the day plus how much of it has passed
@@ -1128,7 +1141,8 @@ export const BiologicClockFace = ({
     : undefined;
 
   // ── Ring grammar: lived = thin line, ahead = full band, now = large symbol (the current segment splits at now) ──
-  const moonSeg = (i: number) => (i === moonNow ? "now" : i < moonNow ? "lived" : "ahead");
+  // i is a ring position (0 = Fading Half at the top): lived before now, ahead after
+  const moonSeg = (i: number) => (i === moonPos ? "now" : i < moonPos ? "lived" : "ahead");
   const weekSeg = (i: number) => (i === weekNow ? "today" : i < weekNow ? "lived" : "ahead");
   const seasonSeg = (q: number) => (q === seasonNow ? "now" : q < seasonNow ? "lived" : "ahead");
 
@@ -1136,7 +1150,7 @@ export const BiologicClockFace = ({
   // disc shows clay through it, never a line (issue #614, item 7). Saturn's disc is small inside its rings: the cut is a little wider.
   const discs: Disc[] = [
     ...Array.from({ length: 8 }, (_, i) => {
-      const isNow = i === moonNow;
+      const isNow = i === moonPos;
       const [x, y] = polar(isNow ? RING.moon - MOON_NOW_INWARD : RING.moon, (i + 0.5) / 8);
       return { x, y, r: isNow ? MOON_R_NOW : MOON_R };
     }),
@@ -1174,6 +1188,7 @@ export const BiologicClockFace = ({
         tabIndex={0}
         aria-label={onCycleView ? `${summary}. ${nextLabel}` : summary}
         data-moon={moonNow}
+        data-moon-pos={moonPos}
         data-day={weekNow}
         onClick={onCycleView}
         onKeyDown={onKeyDown}
@@ -1262,25 +1277,28 @@ export const BiologicClockFace = ({
           </g>
         )}
 
-        {/* ── Moon: 8 segments (New Moon at the top, clockwise), each as bright as the phase is lit ── */}
+        {/* ── Moon: 8 segments (Fading Half, phase 1, at the top, clockwise to Past Full), each as bright as the phase is lit ── */}
         <g className="bio-clock__ring" data-ring="moon" mask={discMask}>
           <title>{moonName}</title>
-          {MOON_SEGMENT_COLOURS.map((colour, i) => (
-            <RingSegment
-              key={`arc-${i}`}
-              gid={`bc-flow-moon-${uid}-${i}`}
-              r={RING.moon}
-              a0={i / 8 + SEG_GAP}
-              a1={(i + 1) / 8 - SEG_GAP}
-              now={moonP}
-              colour={colour}
-              prev={MOON_SEGMENT_COLOURS[mod(i - 1, 8)]}
-              next={MOON_SEGMENT_COLOURS[mod(i + 1, 8)]}
-              seed={10 + i}
-              className="bio-clock__arc"
-              data={{ "data-moon-arc": i }}
-            />
-          ))}
+          {Array.from({ length: 8 }, (_, i) => {
+            const phase = moonAstronomicalIndex(i); // the engine's phase at this ring position (colour, brightness)
+            return (
+              <RingSegment
+                key={`arc-${i}`}
+                gid={`bc-flow-moon-${uid}-${i}`}
+                r={RING.moon}
+                a0={i / 8 + SEG_GAP}
+                a1={(i + 1) / 8 - SEG_GAP}
+                now={moonTurn}
+                colour={MOON_SEGMENT_COLOURS[phase]}
+                prev={MOON_SEGMENT_COLOURS[mod(phase - 1, 8)]}
+                next={MOON_SEGMENT_COLOURS[mod(phase + 1, 8)]}
+                seed={10 + i}
+                className="bio-clock__arc"
+                data={{ "data-moon-arc": i, "data-moon-phase": phase }}
+              />
+            );
+          })}
         </g>
 
         {/* ── Week: 7 days (Monday at the top), chakra colours, same grammar as the Moon ── */}
@@ -1307,12 +1325,13 @@ export const BiologicClockFace = ({
         {/* ── Symbols, above the carved word ring: small moons and planets on their segments, the current ones large with a glow ── */}
         <g className="bio-clock__symbols" data-ring="symbols">
           {Array.from({ length: 8 }, (_, i) => {
-            const isNow = i === moonNow;
+            const isNow = i === moonPos;
+            const phase = moonAstronomicalIndex(i);
             const [x, y] = polar(isNow ? RING.moon - MOON_NOW_INWARD : RING.moon, (i + 0.5) / 8);
             return (
-              <g key={i} data-moon-segment={i} className={`bio-clock__moon is-${moonSeg(i)}`}>
+              <g key={i} data-moon-segment={i} data-moon-phase={phase} className={`bio-clock__moon is-${moonSeg(i)}`}>
                 {isNow && <circle cx={f(x)} cy={f(y)} r={MOON_R_NOW} fill={`url(#bc-glow-moon-${uid})`} />}
-                <MoonAt x={x} y={y} r={isNow ? MOON_R_NOW : MOON_R} phaseIndex={i} />
+                <MoonAt x={x} y={y} r={isNow ? MOON_R_NOW : MOON_R} phaseIndex={phase} elongationDeg={isNow ? moonElongation : undefined} />
               </g>
             );
           })}
@@ -1418,7 +1437,7 @@ const useClockFinish = (): [Finish, () => void] => {
 
 /**
  * The connected clock: birthday from the same source Equilibrium uses (`useEquilibriumV2`),
- * cycles from the same hook (`useCycles`). A guest sees the real moon and week and an empty year.
+ * cycles from the engine at the tick's `nowMs`. A guest sees the real moon and week and an empty year.
  * In view 3 (Year and day) with no birthday, a signed-in player gets Equilibrium's BirthdayPrompt.
  * `place` keys the remembered view: the village and the profile each keep their own.
  */
@@ -1434,10 +1453,10 @@ export const BiologicClock = ({
   tickMs?: number;
 }) => {
   const { birthday, loading, user, refresh } = useEquilibriumV2();
-  const { cycles, nowMs: cyclesNowMs } = useCycles(birthday ?? undefined);
-  // `useCycles` re-stamps its nowMs only when a cycle changes (hours apart); the day arc and the
-  // time left need the 5-minute tick. Never older than the cycles themselves.
+  // One clock for everything on the dial: the tick. (`useCycles` re-stamps only when a cycle changes, hours apart, so the dial
+  // used to mix a stale snapshot with a fresh tick; issue #653.) The cycles are computed from that same instant.
   const tick = useNowTick(tickMs);
+  const cycles = useMemo(() => getAllCyclesV2(tick, birthday ?? undefined), [tick, birthday]);
   const [view, cycleView] = useClockView(place);
   const [finish, cycleFinish] = useClockFinish();
   const [promptDismissed, setPromptDismissed] = useState(false);
@@ -1447,7 +1466,7 @@ export const BiologicClock = ({
     <>
       <BiologicClockFace
         cycles={cycles}
-        nowMs={Math.max(tick, cyclesNowMs)}
+        nowMs={tick}
         birthday={birthday}
         birthdayLoading={loading && !birthday}
         view={view}
