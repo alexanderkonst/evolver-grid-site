@@ -12,7 +12,7 @@ import {
   phaseWord,
   type AllCyclesV2,
 } from "@/lib/equilibrium-cycles";
-import { elongationFromProgress, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn } from "@/lib/moonRing";
+import { elongationFromProgress, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn, moonSegmentLight } from "@/lib/moonRing";
 import { useEquilibriumV2 } from "@/modules/equilibrium/hooks/useEquilibriumV2";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
 import MoonOrb from "@/modules/equilibrium/components/MoonOrb";
@@ -487,23 +487,31 @@ const URUSHI_EXTRA = 1.6;
  * hand (a stable ±0.1°).
  */
 const RingSegment = ({
-  gid, r, a0, a1, now, colour, prev, next, className, data, seed = 0,
+  gid, r, a0, a1, now, colour, prev, next, className, data, seed = 0, litPassed = false,
 }: {
   gid: string; r: number; a0: number; a1: number; now: number; colour: string; prev: string; next: string;
   className?: string; data?: Record<string, string | number>; seed?: number;
+  /**
+   * Moon ring (issue #656): the grammar is turned round. The part BEFORE `now` is the lit band (the inlay, `bio-clock__arc-ahead` is its
+   * look class) and the part AFTER `now` is the thin line (`bio-clock__arc-lived` is its look class): only what has passed is lit.
+   */
+  litPassed?: boolean;
 }) => {
   const width = ringStroke(r);
   const inlay = width * INLAY;
   const c0 = cutEnd(a0, seed * 2 + 1);
   const c1 = cutEnd(a1, seed * 2 + 2);
   const split = Math.min(c1, Math.max(c0, now));
-  const lived = arcPath(r, c0, split);
-  const ahead = arcPath(r, split, c1);
+  // `lived` = the thin line, `ahead` = the lit band (names are the look's). Week: line before now, band after. Moon: band before, line after.
+  const lived = litPassed ? arcPath(r, split, c1) : arcPath(r, c0, split);
+  const ahead = litPassed ? arcPath(r, c0, split) : arcPath(r, split, c1);
+  const bandFrom = litPassed ? c0 : split;
+  const bandTo = litPassed ? split : c1;
   const [x0, y0] = polar(r, c0);
   const [x1, y1] = polar(r, c1);
   const half = inlay / 2;
-  const glint = ahead ? arcPath(r + half - 0.35, split, c1) : "";
-  const shade = ahead ? arcPath(r - half + 0.45, split, c1) : "";
+  const glint = ahead ? arcPath(r + half - 0.35, bandFrom, bandTo) : "";
+  const shade = ahead ? arcPath(r - half + 0.45, bandFrom, bandTo) : "";
   const wire = Math.max(width * 0.12, 1.1);
   return (
     <g className={className} {...data}>
@@ -1316,7 +1324,8 @@ export const BiologicClockFace = ({
           </g>
         )}
 
-        {/* ── Moon: 8 segments (Fading Half, phase 1, at the top, clockwise to Past Full), each as bright as the phase is lit ── */}
+        {/* ── Moon: 8 segments (Fading Half, phase 1, at the top, clockwise to Past Full), each as bright as the phase is lit.
+            Issue #656: only what has PASSED is lit (12 o'clock up to now); everything ahead of now is the thin line. ── */}
         <g className="bio-clock__ring" data-ring="moon" mask={discMask}>
           <title>{moonName}</title>
           {Array.from({ length: 8 }, (_, i) => {
@@ -1333,8 +1342,9 @@ export const BiologicClockFace = ({
                 prev={MOON_SEGMENT_COLOURS[mod(phase - 1, 8)]}
                 next={MOON_SEGMENT_COLOURS[mod(phase + 1, 8)]}
                 seed={10 + i}
+                litPassed
                 className="bio-clock__arc"
-                data={{ "data-moon-arc": i, "data-moon-phase": phase }}
+                data={{ "data-moon-arc": i, "data-moon-phase": phase, "data-moon-light": moonSegmentLight(i, moonPos) }}
               />
             );
           })}

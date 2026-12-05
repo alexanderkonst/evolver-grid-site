@@ -31,6 +31,15 @@ export const moonAstronomicalIndex = (displayPosition: number): number => mod(di
  */
 export const moonDisplayTurn = (progress: number): number => mod(progress - MOON_DISPLAY_START / 8, 1);
 
+/**
+ * How a Moon ring segment is lit (issue #656): only what has PASSED is lit. The lit band runs from 12 o'clock (phase 1, Fading Half)
+ * up to now: every segment before the current one is `lit`, the current one is `now` (lit up to now, the thin lived line after it),
+ * everything ahead is `thin`. The Week ring keeps its own grammar; this is the Moon ring only.
+ */
+export type MoonSegmentLight = "lit" | "now" | "thin";
+export const moonSegmentLight = (position: number, nowPosition: number): MoonSegmentLight =>
+  position === nowPosition ? "now" : position < nowPosition ? "lit" : "thin";
+
 /** The true Sun–Moon elongation in degrees [0, 360), from the engine's `progress`. */
 export const elongationFromProgress = (progress: number): number => mod(progress * 360, 360);
 

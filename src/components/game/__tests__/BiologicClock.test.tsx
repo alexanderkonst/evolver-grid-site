@@ -178,33 +178,41 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(MOON_SEGMENT_COLOURS[7]).toBe(MOON_SEGMENT_COLOURS[1]);
   });
 
-  it("Rings v7 item 4 + craft layer: ahead = inlay, lived = silver wire (12% of the ring) at opacity .85, the current segment splits at now", () => {
+  it("Rings v7 item 4 + craft layer (Moon, issue #656): PASSED = lit inlay, ahead of now = silver wire (12% of the ring) at opacity .85, the current segment splits at now", () => {
     const { lunar } = getAllCyclesV2(NOW, BIRTHDAY);
     const html = render(BIRTHDAY);
     const arc = (i: number) => moonSeg(html, i);
-    // ring positions 0–4 are lived (Fading Half … Growing Half): one thin path, no full band; 6–7 are ahead: one full band, no thin line
+    // ring positions 0–4 have passed (Fading Half … Growing Half): one full lit band, no thin line; 6–7 are ahead: one thin line, no band
     for (const i of [0, 1, 2, 3, 4]) {
-      expect(arc(i)).toContain("bio-clock__arc-lived");
-      expect(arc(i)).not.toContain("bio-clock__arc-ahead");
-    }
-    for (const i of [6, 7]) {
       expect(arc(i)).toContain("bio-clock__arc-ahead");
       expect(arc(i)).not.toContain("bio-clock__arc-lived");
+      expect(arc(i)).toContain('data-moon-light="lit"');
     }
-    // the current one (position 5, Almost Full) has both, split at now on the rotated ring (progress − 6/8)
+    for (const i of [6, 7]) {
+      expect(arc(i)).toContain("bio-clock__arc-lived");
+      expect(arc(i)).not.toContain("bio-clock__arc-ahead");
+      expect(arc(i)).toContain('data-moon-light="thin"');
+    }
+    // the current one (position 5, Almost Full) has both: lit up to now, thin after, split at now on the rotated ring (progress − 6/8)
     expect(arc(5)).toContain("bio-clock__arc-lived");
     expect(arc(5)).toContain("bio-clock__arc-ahead");
+    expect(arc(5)).toContain('data-moon-light="now"');
     const turn = (lunar.progress - 6 / 8 + 1) % 1;
     expect(turn).toBeGreaterThan(5 / 8);
     expect(turn).toBeLessThan(6 / 8);
     const a = turn * 2 * Math.PI - Math.PI / 2;
     const split = `${(100 + 84 * Math.cos(a)).toFixed(2)} ${(100 + 84 * Math.sin(a)).toFixed(2)}`;
-    expect(arc(5).split(split).length - 1).toBeGreaterThanOrEqual(2); // the lived paths end and the ahead paths start on the same point
+    expect(arc(5).split(split).length - 1).toBeGreaterThanOrEqual(2); // the lit paths end and the thin paths start on the same point
+    // the lit band of the current segment is the part BEFORE now: its path starts at the segment's start, not at the split
+    const band = /class="bio-clock__arc-ahead" d="M([\d.]+) ([\d.]+) A84 84/.exec(arc(5))!;
+    expect(`${band[1]} ${band[2]}`).not.toBe(split);
+    const thin = /class="bio-clock__arc-lived" d="M([\d.]+) ([\d.]+) A84 84/.exec(arc(5))!;
+    expect(`${thin[1]} ${thin[2]}`).toBe(split);
     // silver wire (nunome zōgan): #c9ced8, 12% of 15 = 1.80, opacity .85, a white hair on it and a trace of the segment colour
-    expect(arc(0)).toMatch(/class="bio-clock__arc-lived"[^>]*stroke="#c9ced8"[^>]*stroke-width="1\.80"[^>]*stroke-opacity="0\.85"/);
-    expect(arc(0)).toContain(`stroke="${MOON_SEGMENT_COLOURS[6]}" stroke-width="0.75" stroke-opacity="0.35"`); // position 0 is the engine's phase 6, Fading Half
-    expect(arc(0)).toMatch(/stroke="#fff" stroke-width="0\.5" stroke-opacity="0\.35"/);
-    // week: Monday–Friday lived (wire), Saturday split, Sunday ahead; wire = max(12% of 10, 1.1) = 1.20
+    expect(arc(6)).toMatch(/class="bio-clock__arc-lived"[^>]*stroke="#c9ced8"[^>]*stroke-width="1\.80"[^>]*stroke-opacity="0\.85"/);
+    expect(arc(6)).toContain(`stroke="${MOON_SEGMENT_COLOURS[4]}" stroke-width="0.75" stroke-opacity="0.35"`); // position 6 is the engine's phase 4, Full Moon
+    expect(arc(6)).toMatch(/stroke="#fff" stroke-width="0\.5" stroke-opacity="0\.35"/);
+    // week (unchanged grammar): Monday–Friday lived (wire), Saturday split, Sunday ahead; wire = max(12% of 10, 1.1) = 1.20
     const day = (i: number) => weekSeg(html, i);
     for (const i of [0, 1, 2, 3, 4]) expect(day(i)).not.toContain("bio-clock__arc-ahead");
     expect(day(5)).toContain("bio-clock__arc-lived");
@@ -213,25 +221,43 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(day(0)).toMatch(/stroke-width="1\.20" stroke-opacity="0\.85"/);
   });
 
-  it("Rings v7 item 8: «Light flow» — each ahead band is stroked with a gradient: 35% of the previous colour at the start, its own in the middle, 35% of the next at the end", () => {
+  it("Moon ring #656 gate at 2026-12-05 (Fading Crescent): Fading Half fully lit, Fading Crescent lit up to now, the other six thin", () => {
+    const t = new Date(2026, 11, 5, 15, 0).getTime();
+    const html = renderAt(t);
+    const arc = (i: number) => moonSeg(html, i);
+    expect(html).toContain('data-moon-pos="1"');
+    expect(arc(0)).toContain("bio-clock__arc-ahead");
+    expect(arc(0)).not.toContain("bio-clock__arc-lived");
+    expect(arc(1)).toContain("bio-clock__arc-ahead");
+    expect(arc(1)).toContain("bio-clock__arc-lived");
+    for (const i of [2, 3, 4, 5, 6, 7]) {
+      expect(arc(i)).toContain("bio-clock__arc-lived");
+      expect(arc(i)).not.toContain("bio-clock__arc-ahead");
+      expect(arc(i)).not.toContain("<linearGradient");
+    }
+    const ring = /data-ring="moon".*?(?=data-ring="week")/s.exec(html)![0];
+    expect(ring.match(/class="bio-clock__arc-ahead"/g)).toHaveLength(2); // only the two passed segments carry a lit band
+  });
+
+  it("Rings v7 item 8: «Light flow» — each lit Moon band is stroked with a gradient: 35% of the previous colour at the start, its own in the middle, 35% of the next at the end", () => {
     const html = render(BIRTHDAY);
     const arc = (i: number) => moonSeg(html, i);
-    // ring position 6 is the engine's phase 4 (Full Moon): ahead, so it carries the gradient; its neighbours are phases 3 and 5
-    const own = MOON_SEGMENT_COLOURS[4];
-    const seg = arc(6);
-    expect(seg).toMatch(/<linearGradient id="bc-flow-moon-[^"]*-6" gradientUnits="userSpaceOnUse" x1="[\d.-]+" y1="[\d.-]+" x2="[\d.-]+" y2="[\d.-]+">/);
-    expect(seg).toContain(`<stop offset="0" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[3], 0.35)}"`);
+    // ring position 1 is the engine's phase 7 (Fading Crescent): passed, so it carries the gradient; its neighbours are phases 6 and 0
+    const own = MOON_SEGMENT_COLOURS[7];
+    const seg = arc(1);
+    expect(seg).toMatch(/<linearGradient id="bc-flow-moon-[^"]*-1" gradientUnits="userSpaceOnUse" x1="[\d.-]+" y1="[\d.-]+" x2="[\d.-]+" y2="[\d.-]+">/);
+    expect(seg).toContain(`<stop offset="0" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[6], 0.35)}"`);
     expect(seg).toContain(`<stop offset="0.5" stop-color="${own}"`);
-    expect(seg).toContain(`<stop offset="1" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[5], 0.35)}"`);
-    expect(seg).toMatch(/class="bio-clock__arc-ahead"[^>]*stroke="url\(#bc-flow-moon-[^"]*-6\)"/);
+    expect(seg).toContain(`<stop offset="1" stop-color="${mixHex(own, MOON_SEGMENT_COLOURS[0], 0.35)}"`);
+    expect(seg).toMatch(/class="bio-clock__arc-ahead"[^>]*stroke="url\(#bc-flow-moon-[^"]*-1\)"/);
     // the gradient runs from the segment's start point to its end point (r 84, 0.004 turn in from each side, the cut a hair off)
-    const p0 = [100 + 84 * Math.cos((6 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2), 100 + 84 * Math.sin((6 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2)];
+    const p0 = [100 + 84 * Math.cos((1 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2), 100 + 84 * Math.sin((1 / 8 + 0.004) * 2 * Math.PI - Math.PI / 2)];
     const g = /x1="([\d.-]+)" y1="([\d.-]+)"/.exec(seg)!;
     expect(Math.hypot(Number(g[1]) - p0[0], Number(g[2]) - p0[1])).toBeLessThan(0.3);
-    // it wraps: the last position (phase 5) flows into the first (phase 6), the first comes from the last
-    expect(arc(7)).toContain(`stop-color="${mixHex(MOON_SEGMENT_COLOURS[5], MOON_SEGMENT_COLOURS[6], 0.35)}"`);
-    expect(arc(0)).not.toContain("<linearGradient"); // lived: flat silver wire, no gradient
-    expect(arc(0)).not.toContain("url(#");
+    // it wraps: the first position (phase 6) comes from the last phase (5)
+    expect(arc(0)).toContain(`stop-color="${mixHex(MOON_SEGMENT_COLOURS[6], MOON_SEGMENT_COLOURS[5], 0.35)}"`);
+    expect(arc(7)).not.toContain("<linearGradient"); // ahead of now: flat silver wire, no gradient
+    expect(arc(7)).not.toContain("url(#");
     // week: Sunday (ahead) flows from Saturday's yellow towards Monday's indigo
     const sunday = weekSeg(html, 6);
     expect(sunday).toContain(`stop-color="${mixHex("#4fb06e", "#e8c447", 0.35)}"`);

@@ -11,7 +11,7 @@ import { getVillageSky } from "@/lib/villageSky";
 import { moonDialNow } from "@/lib/moonDial";
 import { cycleToday } from "@/lib/instrument/waterFace";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
-import { MOON_DISPLAY_ORDER, elongationFromProgress, litFraction, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn } from "@/lib/moonRing";
+import { MOON_DISPLAY_ORDER, elongationFromProgress, litFraction, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn, moonSegmentLight } from "@/lib/moonRing";
 
 // English fallbacks, as in the clock's own tests.
 vi.mock("react-i18next", () => ({
@@ -68,6 +68,31 @@ describe("the display order is the Equilibrium instrument's", () => {
     expect(moonDisplayTurn(270 / 360)).toBeCloseTo(0, 10);
     expect(moonDisplayTurn(315 / 360)).toBeCloseTo(1 / 8, 10);
     expect(moonDisplayTurn(269.9 / 360)).toBeGreaterThan(0.99);
+  });
+});
+
+describe("only what has passed is lit on the Moon ring (issue #656)", () => {
+  it("lit from 12 o'clock up to now, the current segment lit up to now, everything ahead thin", () => {
+    expect(moonSegmentLight(0, 1)).toBe("lit");
+    expect(moonSegmentLight(1, 1)).toBe("now");
+    expect([2, 3, 4, 5, 6, 7].map((i) => moonSegmentLight(i, 1))).toEqual(Array(6).fill("thin"));
+    // at the start of the cycle nothing has passed: the first segment is the current one, the other seven are thin
+    expect(Array.from({ length: 8 }, (_, i) => moonSegmentLight(i, 0))).toEqual(["now", ...Array(7).fill("thin")]);
+    // at the end, seven are lit and the last is the current one
+    expect(Array.from({ length: 8 }, (_, i) => moonSegmentLight(i, 7))).toEqual([...Array(7).fill("lit"), "now"]);
+  });
+
+  it("2026-12-05 is Fading Crescent (ring position 1): Fading Half fully lit, Fading Crescent lit up to now, six thin", () => {
+    const lunar = getLunarState(Date.parse("2026-12-05T12:00:00Z"));
+    expect(MOON_PHASE_DISPLAY_EN[lunar.segmentIndex]).toBe("Fading Crescent");
+    const pos = moonDisplayPosition(lunar.segmentIndex);
+    expect(pos).toBe(1);
+    const lights = Array.from({ length: 8 }, (_, i) => moonSegmentLight(i, pos));
+    expect(lights.filter((l) => l === "lit")).toHaveLength(1);
+    expect(lights.filter((l) => l === "now")).toHaveLength(1);
+    expect(lights.filter((l) => l === "thin")).toHaveLength(6);
+    const html = clock(Date.parse("2026-12-05T12:00:00Z"));
+    expect([...html.matchAll(/data-moon-light="(\w+)"/g)].map((m) => m[1])).toEqual(lights);
   });
 });
 
