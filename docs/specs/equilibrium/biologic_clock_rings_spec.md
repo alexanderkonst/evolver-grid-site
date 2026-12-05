@@ -255,6 +255,29 @@ Sasha's inputs: background makes the dial physical; light through stone; Excalib
 ### Year ring colour (Sasha, 2026-11-29 15:56 MST)
 «неон, причем золотой, это же солнечный год». The Year ring is gold neon (the solar year), replacing `SEASON_COLOURS` and the teal/green/amber/rust mockup palette. Decided and built (Sasha 2026-11-29 16:01 / 16:04 MST, issue #629): Year = light sun gold on all four sections, core rgb 255, 214, 120 (`YEAR_GOLD`), glow rgb 255, 190, 80 (`YEAR_GOLD_GLOW`); lived part keeps the same thickness and dimness. Day = warm amber from rgb 245, 160, 70 (night end) to rgb 214, 120, 60 (evening end), so the two rings read apart. The «Day» line under the rings (its dot and the «Today» text) takes the Day ring's amber, so it still points at its ring. `SEASON_COLOURS` is gone; the four seasons are told apart by their names, not by colour.
 
+## Redo after revert (2026-12-05)
+
+Sasha 2026-12-05 09:03 CST: «Порекомендуй что сделать, сделай спеку, и выполни».
+
+**What happened.** #654 and #655 (2026-12-04) went live broken: the 7de0256 files `clay-{moonlit,dry,wheel}.webp` are whole 384 px mockup discs with ring channels and finish baked in, and #654 drew one under the live SVG. Result on live: a huge embossed wordmark, half the moon ring painted pale, wires in channels. Commit b0ae69a reverted main to the tree of f501fc2 (undoes b60ed4f, a911a38, #654, #655). Lesson: the 7de0256 files are mockup renders, never textures.
+
+### A. Redo now (approved 2026-12-04 16:24 and 16:30 CST; no new look)
+Clay stays exactly as live after b0ae69a: no file under `public/assets/equilibrium/clay/` changes, no dial background image is added.
+1. iPad: fallbacks so the stage always draws (`100vh` before `100dvh`; vmin/px size before the cq formula; container-type only inside `@supports`).
+2. Text panel removed. Dial tap toggles dial ↔ dial + Year/Day rings only.
+3. One pill under the dial, «Open Equilibrium →» → /build/equilibrium, ≥44 px, focusable; on /equilibrium, /village, /game/me/overview.
+4. Moon phase from one call `getLunarState(now)` on every surface; current moon picture shows real illumination and side.
+5. Moon ring display order starts at Fading Half at 12 o'clock, clockwise, as the Equilibrium instrument. Engine order unchanged.
+6. «Lost? Show me the way» removed.
+7. Your AI octahedron: no sphere, no tiny moon icon, ×0.75, hit area ≥44 px.
+
+Gate: before merge Hark compares PR screenshots (390×844, 1024×1366, 1440×900, all three finishes) against the live look; anything beyond items 1–7 visibly changed → not merged.
+
+### B. Premium direction (concept agreed 2026-12-05 09:03 «с этим продолжаю быть согласен»)
+Decided: three cycles always visible (Moon, Week, Year), no Day ring, no clicks between views; light only inside the inlay channel (no thin lines in channels); Moon and Week light what has passed (moonlight; neon metal in each day's planet colour); Year lights what remains in solar gold and starts at 12 o'clock on the birthday; all metal and lettering in electrum, one tonality; no sapphire glint; crown as on the sketch with three small lights at crown level; guilloché in the centre optional, later maybe three patterns; whole dial vector (SVG). Three clays stay as the disc material under the electrum (Sasha 2026-12-04 decision), restored only from real texture, never redrawn.
+Next: sketch v4 from the live screenshot, fixing the roast of premium-next-v3 (clay kept, carved v5 wordmark, moon glow inside the channel, week as lit metal not tubes, fewer rims, planet scale, no moiré) → Sasha's yes on the look → build issue. Part A ships first; no-clicks/no-Day ships with premium.
+
+
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
 
