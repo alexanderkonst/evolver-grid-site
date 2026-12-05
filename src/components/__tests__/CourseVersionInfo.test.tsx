@@ -30,7 +30,7 @@ describe("course versioning data", () => {
         expect(c.updatedAt).toBe(last.date);
     });
 
-    it("ADP is a Fundamental / General course at v1.1: the first public version, then two Body episodes", () => {
+    it("ADP is a Fundamental / General course at v1.1: the first public version, two Body episodes, then their videos", () => {
         const c = ACTIVATE_YOUR_DORMANT_POTENTIAL;
         expect(c.version).toBe("1.1");
         expect(c.level).toBe("Fundamental");
@@ -38,8 +38,13 @@ describe("course versioning data", () => {
         expect(c.changelog).toEqual([
             { version: "1.0", date: "2026-11-25", summary: "First public version" },
             { version: "1.1", date: "2026-11-28", summary: "Body: two new episodes, after Bashar and Michio Kushi" },
+            {
+                version: "1.1",
+                date: "2026-11-29",
+                summary: "Body: videos added to B02E01 Excitement as a body signal and B02E02 Energy is received",
+            },
         ]);
-        expect(c.updatedAt).toBe("2026-11-28");
+        expect(c.updatedAt).toBe("2026-11-29");
     });
 });
 
