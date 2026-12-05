@@ -1,21 +1,20 @@
 /**
  * InstrumentGlyph — the closed instrument (docs/specs/navigation-instrument/architecture.md §4):
- * the air octahedron inscribed in a transparent glass sphere, with today's moon on the sphere's rim.
- * No element icons inside: a glint on any element shows as one small dot at the right vertex.
+ * the air octahedron alone, floating, 25% smaller than before (issue #653: the glass sphere around it and
+ * the small moon on the sphere are gone). No element icons inside: a glint on any element shows as one
+ * small dot at the right vertex.
  *
- * The SVG holds the glass, the octahedron and the moon. CSS animates the haze. The button also
+ * The SVG holds the octahedron. CSS animates the haze. The button also
  * opens on Enter or a swipe up.
  */
-import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useId, useRef } from "react";
 import type { ElementKey } from "@/data/villagePlaces";
-import { getVillageSky } from "@/lib/villageSky";
 import { SWIPE_OPEN_PX } from "@/lib/yourAiInstrument";
 import { FACE_ALPHA, GLYPH_SEAM_ALPHA, GLYPH_SEAM_WIDTH, SKY_DEEP, SKY_LIGHT, SKY_MID } from "@/lib/airOctahedron";
-import { GLINT_DOT, GLYPH_PX, MOON_RADIUS, OCTAHEDRON as O, SPHERE_CENTER, SPHERE_RADIUS, liftAbove, moonCenter, moonLitPolygon } from "@/lib/instrument/glyph";
+import { GLINT_DOT, GLYPH_CENTER, GLYPH_PX, GLYPH_SIZE_FACTOR, OCTAHEDRON as O, liftAbove } from "@/lib/instrument/glyph";
 import type { Glints } from "@/lib/instrument/glint";
 import "./InstrumentGlyph.css";
 
-const MOON_REFRESH_MS = 15 * 60 * 1000;
 const pt = ([x, y]: readonly [number, number]) => `${x},${y}`;
 /** The four visible faces carry the look (Sasha's etalon): sky tones, upper left lightest, lower right deepest. */
 const FACES = [
@@ -24,17 +23,16 @@ const FACES = [
   { points: [O.left, O.front, O.bottom].map(pt).join(" "), ...SKY_MID },
   { points: [O.front, O.right, O.bottom].map(pt).join(" "), ...SKY_DEEP },
 ];
+/** The pale cloud on the lightest face, scaled with the octahedron (it was 43,41 · 13 × 4 · blur 3). */
+const CLOUD = {
+  cx: GLYPH_CENTER.x + (43 - GLYPH_CENTER.x) * GLYPH_SIZE_FACTOR,
+  cy: GLYPH_CENTER.y + (41 - GLYPH_CENTER.y) * GLYPH_SIZE_FACTOR,
+  rx: 13 * GLYPH_SIZE_FACTOR,
+  ry: 4 * GLYPH_SIZE_FACTOR,
+  blur: 3 * GLYPH_SIZE_FACTOR,
+};
 const OUTLINE = `M${O.top.join(" ")} ${O.right.join(" ")} ${O.bottom.join(" ")} ${O.left.join(" ")}Z`;
 const SPOKES = `M${O.top.join(" ")} ${O.front.join(" ")} ${O.bottom.join(" ")} M${O.left.join(" ")} ${O.front.join(" ")} ${O.right.join(" ")}`;
-/** The specular highlight: upper left, tangent to the rim, inside the sphere (0.35R × 0.14R). */
-const HIGHLIGHT = {
-  cx: SPHERE_CENTER.x - SPHERE_RADIUS * 0.55 * Math.SQRT1_2,
-  cy: SPHERE_CENTER.y - SPHERE_RADIUS * 0.55 * Math.SQRT1_2,
-  rx: SPHERE_RADIUS * 0.35,
-  ry: SPHERE_RADIUS * 0.14,
-};
-const MOON = moonCenter();
-
 type Props = {
   /** `litQuarters` for this player. The closed glyph no longer draws the lit bodies; callers still pass it. */
   lit?: Record<ElementKey, boolean>;
@@ -145,19 +143,7 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLIN
     applyLift(liftRef.current);
   }, [open, applyLift]);
 
-  const [moon, setMoon] = useState(() => getVillageSky().cycle);
   const swipeRef = useRef<{ x: number; y: number } | null>(null);
-
-  // The moon moves slowly: look again every quarter of an hour and when the tab comes back.
-  useEffect(() => {
-    const look = () => setMoon(getVillageSky().cycle);
-    const timer = window.setInterval(look, MOON_REFRESH_MS);
-    document.addEventListener("visibilitychange", look);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", look);
-    };
-  }, []);
 
   const onTouchStart = (e: React.TouchEvent) => {
     swipeRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -210,23 +196,16 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLIN
               <stop offset="1" stopColor={to} />
             </linearGradient>
           ))}
-          <radialGradient id={`${svgId}-glass`} cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="white" stopOpacity=".04" />
-            <stop offset="1" stopColor="white" stopOpacity=".14" />
-          </radialGradient>
           <clipPath id={`${svgId}-cloud-clip`}><polygon points={FACES[0].points} /></clipPath>
-          <filter id={`${svgId}-cloud-blur`} x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="3" /></filter>
-          <filter id={`${svgId}-spec-blur`} x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="2" /></filter>
+          <filter id={`${svgId}-cloud-blur`} x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation={CLOUD.blur} /></filter>
         </defs>
-        <circle data-testid="instrument-glyph-sphere" cx={SPHERE_CENTER.x} cy={SPHERE_CENTER.y} r={SPHERE_RADIUS}
-          fill={`url(#${svgId}-glass)`} stroke="white" strokeOpacity=".35" strokeWidth=".75" />
         {carried && (
           <>
             {FACES.map(({ points }, i) => (
               <polygon key={i} points={points} fill={`url(#${svgId}-face-${i})`} fillOpacity={FACE_ALPHA} />
             ))}
             <g clipPath={`url(#${svgId}-cloud-clip)`}>
-              <ellipse cx="43" cy="41" rx="13" ry="4" transform="rotate(18 43 41)" fill="white" opacity=".52"
+              <ellipse cx={CLOUD.cx} cy={CLOUD.cy} rx={CLOUD.rx} ry={CLOUD.ry} transform={`rotate(18 ${CLOUD.cx} ${CLOUD.cy})`} fill="white" opacity=".52"
                 filter={`url(#${svgId}-cloud-blur)`} />
             </g>
             <path d={`${OUTLINE} ${SPOKES}`}
@@ -237,12 +216,6 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLIN
             )}
           </>
         )}
-        <ellipse data-testid="instrument-glyph-highlight" cx={HIGHLIGHT.cx} cy={HIGHLIGHT.cy} rx={HIGHLIGHT.rx} ry={HIGHLIGHT.ry}
-          transform={`rotate(-45 ${HIGHLIGHT.cx} ${HIGHLIGHT.cy})`} fill="white" fillOpacity=".35" filter={`url(#${svgId}-spec-blur)`} />
-        <g data-testid="instrument-glyph-moon" transform={`translate(${MOON.x} ${MOON.y})`}>
-          <circle r={MOON_RADIUS} fill="#0b0e13" stroke="white" strokeOpacity=".5" />
-          <polygon points={moonLitPolygon(moon, MOON_RADIUS - 0.5).map((point) => point.join(",")).join(" ")} fill="#f2f6f8" />
-        </g>
       </svg>
     </button>
   );

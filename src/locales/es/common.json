@@ -37,8 +37,7 @@
   },
   "village": {
     "clock": {
-      "tap": "toca",
-      "toText": "Mostrar el texto: significado, anterior y siguiente",
+      "open": "Abrir Equilibrium →",
       "toYear": "Mostrar año y día",
       "toDial": "Volver solo al dial",
       "moonWord": {
@@ -10110,9 +10109,6 @@
     "none": "Aún no hay nada que señalar."
   },
   "inkLine": {
-    "offer": "¿Sin rumbo? Muéstrame el camino",
-    "offerLabel": "Mostrar tu próximo paso con una línea.",
-    "dismiss": "Ahora no",
     "announce": "Una línea señala hacia {{place}}."
   },
   "collective": {
@@ -10243,7 +10239,6 @@
     "aria": "Reloj biológico",
     "fullscreen": "Pantalla completa",
     "exitFullscreen": "Salir de pantalla completa",
-    "equilibrium": "Equilibrium →",
     "addToHome": "Para verlo sin barras del navegador: Compartir, luego Añadir a pantalla de inicio."
   }
 }

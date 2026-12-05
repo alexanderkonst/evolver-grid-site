@@ -29,8 +29,13 @@ import { useId } from "react";
 const MOON_PHOTO_URL = "/assets/equilibrium/moon-full.jpg";
 
 interface MoonOrbProps {
-  /** Astronomical phase index (0–7), from `getLunarState().segmentIndex`. */
+  /** Astronomical phase index (0–7), from `getLunarState().segmentIndex`. Draws that phase's icon (the eight 45° steps). */
   phaseIndex: number;
+  /**
+   * The true Sun–Moon elongation in degrees (`getLunarState().progress * 360`). When given it wins over `phaseIndex`:
+   * the picture shows the real illumination and the waxing or waning side now. Pass it for the CURRENT moon only.
+   */
+  elongationDeg?: number;
   /** Orb diameter in pixels. */
   size?: number;
 }
@@ -54,40 +59,49 @@ interface MoonOrbProps {
  *     terminator ellipse arc closing back.
  */
 export function getLitRegionPath(phaseIndex: number, r: number, cx: number, cy: number): string {
+  return getLitRegionPathAt(phaseIndex * 45, r, cx, cy);
+}
+
+/**
+ * The same lit region for ANY true Sun–Moon elongation (degrees, 0 = new, 90 = first quarter, 180 = full, 270 = last
+ * quarter), so the picture of the current moon is the sky's, not its phase's icon (issue #653): at 306° the Moon is a
+ * waning crescent about 21% lit, though the window it is in (Fading Half) is drawn as a half.
+ *
+ * Terminator: an ellipse of horizontal radius r · |cos e|; lit side right while waxing (e < 180), left while waning;
+ * a crescent (cos e > 0) carves in, a gibbous (cos e < 0) bulges out. At the eight 45° steps this is exactly the old
+ * per-phase path.
+ */
+export function getLitRegionPathAt(elongationDeg: number, r: number, cx: number, cy: number): string {
   const top = cy - r;
   const bottom = cy + r;
-  if (phaseIndex === 0) return "";
-  if (phaseIndex === 4) {
+  const e = ((elongationDeg % 360) + 360) % 360;
+  const rad = (e * Math.PI) / 180;
+  const lit = (1 - Math.cos(rad)) / 2;
+  if (lit < 0.0005) return "";
+  if (lit > 0.9995) {
     return `M ${cx} ${top} A ${r} ${r} 0 1 1 ${cx} ${bottom} A ${r} ${r} 0 1 1 ${cx} ${top} Z`;
   }
 
-  const phaseFraction = phaseIndex / 8;
-  const terminatorRx = r * Math.abs(Math.cos(phaseFraction * 2 * Math.PI));
-
-  const isWaxing = phaseIndex < 4; // 1, 2, 3
-  const isCrescent = phaseIndex === 1 || phaseIndex === 7;
+  const cos = Math.cos(rad);
+  const terminatorRx = r * Math.abs(cos);
+  const isWaxing = e < 180;
+  const isCrescent = cos > 1e-9;
 
   // Outer arc sweep: 1 = right side (waxing); 0 = left side (waning).
   const outerSweep = isWaxing ? 1 : 0;
 
   // Terminator inner-arc sweep:
-  //   waxing crescent (1) → 0 (bulges left, carves IN to a thin crescent)
-  //   waxing gibbous  (3) → 1 (bulges right, extends OUT past half)
-  //   waning gibbous  (5) → 0 (mirror of waxing gibbous)
-  //   waning crescent (7) → 1 (mirror of waxing crescent)
-  // First quarter (2) and Last quarter (6) collapse — rx = 0 makes the
-  // terminator a vertical line; either sweep flag yields the same line.
-  let innerSweep: number;
-  if (isWaxing) {
-    innerSweep = isCrescent ? 0 : 1;
-  } else {
-    innerSweep = isCrescent ? 1 : 0;
-  }
+  //   waxing crescent → 0 (bulges right, carves IN to a thin crescent)
+  //   waxing gibbous  → 1 (bulges left, extends OUT past half)
+  //   waning gibbous  → 0 (mirror of waxing gibbous)
+  //   waning crescent → 1 (mirror of waxing crescent)
+  // At the quarters rx = 0: the terminator is a vertical line, either flag gives the same line.
+  const innerSweep = isWaxing ? (isCrescent ? 0 : 1) : isCrescent ? 1 : 0;
 
   return `M ${cx} ${top} A ${r} ${r} 0 0 ${outerSweep} ${cx} ${bottom} A ${terminatorRx} ${r} 0 0 ${innerSweep} ${cx} ${top} Z`;
 }
 
-export const MoonOrb = ({ phaseIndex, size = 44 }: MoonOrbProps) => {
+export const MoonOrb = ({ phaseIndex, elongationDeg, size = 44 }: MoonOrbProps) => {
   const uid = useId().replace(/:/g, "");
   const moonClipId = `moon-circle-${uid}`;
 
@@ -108,7 +122,8 @@ export const MoonOrb = ({ phaseIndex, size = 44 }: MoonOrbProps) => {
   // fill-rule evenodd. A filled path needs no clipPath and no filter, so
   // it renders identically on every engine.
   const fullCircle = `M ${cx} ${top} A ${r} ${r} 0 1 1 ${cx} ${bottom} A ${r} ${r} 0 1 1 ${cx} ${top} Z`;
-  const litPath = getLitRegionPath(phaseIndex, r, cx, cy);
+  const e = elongationDeg ?? phaseIndex * 45;
+  const litPath = getLitRegionPathAt(e, r, cx, cy);
   // Shadow = full circle MINUS lit region. evenodd makes the lit sub-path
   // a hole. New moon: litPath is "" → whole disc shadowed. Full moon:
   // litPath === fullCircle → the two cancel → no shadow. Both fall out of
@@ -146,7 +161,7 @@ export const MoonOrb = ({ phaseIndex, size = 44 }: MoonOrbProps) => {
       {/* Shadow over the unlit side — a filled path (no clipPath). Kept
           semi-transparent so the surface stays faintly visible in shadow
           (earthshine), matching the prior look. */}
-      {phaseIndex !== 4 && (
+      {litPath !== fullCircle && (
         <path d={shadowPath} fillRule="evenodd" fill="rgba(7, 9, 18, 0.86)" />
       )}
     </svg>

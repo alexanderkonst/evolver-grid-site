@@ -12,7 +12,7 @@ vi.mock("react-i18next", () => ({
 // One clock, same component as the village: here a probe that prints the props the stage hands it.
 vi.mock("@/components/game/BiologicClock", () => ({
   default: (p: { size?: string; tickMs?: number; placement?: string }) => (
-    <div className="bio-clock" data-probe data-size={p.size} data-tick={p.tickMs} data-placement={p.placement} />
+    <div className="bio-clock" data-probe data-size={p.size ?? "none"} data-tick={p.tickMs} data-placement={p.placement} />
   ),
 }));
 vi.mock("@/components/game/GameShellV2", () => ({
@@ -24,7 +24,7 @@ vi.mock("@/components/game/GameShellV2", () => ({
 }));
 
 import ClockStagePage, { ClockStage } from "../ClockStagePage";
-import { STAGE_SIZE_CSS } from "@/lib/clockStage";
+import { STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS, stageSizeRules } from "@/lib/clockStage";
 
 const stage = () => renderToStaticMarkup(<MemoryRouter><ClockStage /></MemoryRouter>);
 
@@ -41,11 +41,19 @@ describe("ClockStagePage (spec «iPad clock stage», architecture)", () => {
     expect(html).toContain('data-no-pane2="true"');
   });
 
-  it("renders one BiologicClock at the stage size, ticking once a minute", () => {
+  it("renders one BiologicClock, ticking once a minute; its size comes from rules, not an inline value (#652)", () => {
     const html = stage();
     expect(html.match(/data-probe/g)).toHaveLength(1);
     expect(html).toContain('data-tick="60000"');
-    expect(html).toContain(`data-size="${STAGE_SIZE_CSS.replace(/&/g, "&amp;")}"`);
+    expect(html).toContain('data-size="none"'); // an inline --bc-size cannot sit behind @supports
+    expect(html).toContain(`--stage-reserve:${STAGE_RESERVE_PX}px`);
+    // the rules: the fallback always applies, the container-unit fit only inside @supports
+    const rules = stageSizeRules();
+    expect(html).toContain("<style>");
+    expect(rules.indexOf(STAGE_SIZE_FALLBACK_CSS)).toBeGreaterThan(-1);
+    expect(rules.indexOf("@supports (width: 1cqw)")).toBeGreaterThan(rules.indexOf(STAGE_SIZE_FALLBACK_CSS));
+    expect(rules.slice(rules.indexOf("@supports"))).toContain(STAGE_SIZE_CSS);
+    expect(rules.slice(0, rules.indexOf("@supports"))).not.toMatch(/cq[wh]/);
   });
 
   it("opens on background B, with all three layers present", () => {
@@ -56,11 +64,25 @@ describe("ClockStagePage (spec «iPad clock stage», architecture)", () => {
     expect(html).toMatch(/data-bg-layer="C" data-on="false"/);
   });
 
-  it("carries the «Equilibrium →» link to the product page and the full-screen button", () => {
+  it("has the full-screen button, and no second «Equilibrium →» link: the door is the clock's own pill under the dial (#652)", () => {
     const html = stage();
-    expect(html).toContain('href="/build/equilibrium"');
-    expect(html).toContain("Equilibrium →");
     expect(html).toContain("Full screen");
+    expect(html).not.toContain("clock-stage__control--link");
+    expect(html).not.toContain("Equilibrium →"); // the real clock draws the door; the probe here draws none
+  });
+
+  it("old iPad safety (#652): the stage always has a height and a size; container units, dvh and :has() are only progressive", () => {
+    const css = readFileSync(new URL("../ClockStagePage.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const base = /\.clock-stage \{[^}]*\}/s.exec(css)![0];
+    expect(base).toMatch(/height: calc\(var\(--stage-vh, 100vh\) - var\(--stage-top, 0px\)\)/);
+    expect(base).not.toMatch(/dvh|container-type/);
+    expect(css).toMatch(/@supports \(height: 100dvh\) \{[^}]*\.clock-stage \{[^}]*height: calc\(100dvh/s);
+    expect(css).toMatch(/@supports \(width: 1cqw\) \{[^}]*\.clock-stage \{ container-type: size; \}/s);
+    expect(css).not.toMatch(/:has\(/);
+    expect(css).not.toMatch(/(^|[^-\w])inset:/m);
+    // the fallback size has no container units and needs only vw / vh / px
+    expect(STAGE_SIZE_FALLBACK_CSS).not.toMatch(/cq[wh]|dvh|svh|lvh/);
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-reserve");
   });
 
   it("cross-fades in 400 ms, and not with reduced motion", () => {

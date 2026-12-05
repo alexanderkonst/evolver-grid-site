@@ -271,6 +271,8 @@ Clay stays exactly as live after b0ae69a: no file under `public/assets/equilibri
 6. «Lost? Show me the way» removed.
 7. Your AI octahedron: no sphere, no tiny moon icon, ×0.75, hit area ≥44 px.
 
+Built (issue #656, 2026-12-05): items 1–7 as the approved parts of #654 / #655, re-applied on the tree of main with every clay line kept as live: no file under `public/assets/equilibrium/clay/` touched, no image behind the dial, SVG grooves, 512 px tile, brightness 0.55 … 1 as before. Item 1 is `e2e/tests/clock-redo-656.spec.ts` (WebKit iPad Pro 11 and iPad gen 9 screen, portrait and landscape, /equilibrium and /village); item 4 is `src/lib/__tests__/moonSurfaces.test.tsx` (2026-12-04T22:30Z, 2026-11-24, 2026-12-09); item 5 is `src/lib/moonRing.ts` (lived = ring positions before now). Screenshots: `e2e/screenshots/issue-redo-*` (script `e2e/scripts/shots-656.mjs`). Not built here: `/game/me/overview` is behind sign-in, so its door is covered by the shared `BiologicClock` unit tests, not a screenshot.
+
 Gate: before merge Hark compares PR screenshots (390×844, 1024×1366, 1440×900, all three finishes) against the live look; anything beyond items 1–7 visibly changed → not merged.
 
 ### B. Premium direction (concept agreed 2026-12-05 09:03 «с этим продолжаю быть согласен»)
