@@ -1,0 +1,217 @@
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import SEO from "@/components/SEO";
+import "./EtalonPage.css";
+
+/**
+ * EtalonPage: public static page for the Etalon System.
+ *
+ * Route: /etalon (public, no auth, no DB, no AI calls, no game shell).
+ * English only. Copy is verbatim from issue #663 plus Sasha's overrides of
+ * 2026-12-06 (14:29 MST: no Traction section, three-item "Built on" list;
+ * 14:36 MST: new line under "Seven steps"). Do not add copy, numbers or
+ * claims here that are not in the issue.
+ *
+ * Template followed: docs/templates/site-routing-change.md (new route) and
+ * docs/templates/module-form.md §12 (landing copy law). `hark-brief` named in
+ * the issue does not exist in docs/templates.
+ */
+
+const TITLE = "The Etalon System — Infrastructure of the Golden Age";
+const THESIS =
+  "Entrepreneurship becomes radically simpler when you build directly from your own signal of uniqueness.";
+const PLAY_NOW = "/";
+
+type Marker = { kind: "solid" | "outlined"; text: string };
+
+type Step = {
+  n: string;
+  title: string;
+  tag?: string;
+  body: string;
+  builtOn?: string[];
+  today?: string;
+  next?: string;
+  marker?: Marker;
+};
+
+const STEPS: Step[] = [
+  {
+    n: "01",
+    title: "The thesis",
+    body: "Entrepreneurship radically simplifies when you build directly from your signal of uniqueness.",
+  },
+  {
+    n: "02",
+    title: "The signal can be formulated, and it pays to",
+    body: "It is possible, and extremely useful, to put this signal into words. The more precise the formulation, the more the business pours out of the person's unique signal like a waterfall. It reveals where their energy naturally flows, and every part of the business becomes a fractal of their uniqueness.",
+  },
+  {
+    n: "03",
+    title: "The uniqueness scanner",
+    body: "A technology built for exactly this. It formulates the signal in minutes.",
+  },
+  {
+    n: "04",
+    title: "One laser focus in ~3 hours",
+    body: "With Aleksandr's facilitation, and an AI trained on examples of such businesses and a sequential playbook, the business strategy for one founder or a group comes together into one laser focus in about 3 hours of work.",
+  },
+  {
+    n: "05",
+    title: "Commercial readiness in 1 month",
+    body: "The playbook continues, grounding the business into commercial readiness and an early product-market-fit signal within 1 month. First sales are guaranteed.",
+    marker: { kind: "solid", text: "Tested and working up to here." },
+  },
+  {
+    n: "06",
+    title: "The Founders Collective",
+    tag: "10% revenue share",
+    body: "A simple, self-organizing, decentralized collective of collaborating sovereign founders. 10% revenue share to the collective, as a ladder, based on current financial results. Leave anytime, your IP is yours.",
+    marker: { kind: "outlined", text: "Next stage: no one has reached it yet" },
+  },
+  {
+    n: "07",
+    title: "January 2027",
+    tag: "January 2027 launch",
+    body: "A game / digital village / online training center / social network / market / matchmaker / hyper-personalized AI activated through evolutionary self-awareness.",
+    builtOn: [
+      "A constellation of evolutionary holonic theories: applied business building, AI development, evolutionary holonic linguistics, strategic holonavigation, and others",
+      "A whole suite of transformational products, tested and sold",
+      "And more",
+    ],
+    today: "Playable, roughly v0.8",
+    next: "v1.0 beta likely in January",
+  },
+];
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
+export default function EtalonPage() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  // Scroll reveal. Content is visible without JS; the hiding class is only
+  // added once the observer is ready, and never under reduced motion.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("et-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
+    root.classList.add("et-anim");
+    items.forEach((item) => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      root.classList.remove("et-anim");
+    };
+  }, []);
+
+  return (
+    <main ref={rootRef} className="et">
+      <SEO title={TITLE} description={THESIS} path="/etalon" />
+
+      {/* Hero */}
+      <section className="et-hero">
+        <img
+          className="et-hero-img"
+          src="/etalon/etalon-hero.webp"
+          width={1376}
+          height={768}
+          alt=""
+          fetchPriority="high"
+        />
+        <div className="et-hero-shade" aria-hidden="true" />
+        <div className="et-hero-copy">
+          <h1>The Etalon System</h1>
+          <p className="et-subtitle">Infrastructure of the Golden Age</p>
+          <p className="et-byline">Aleksandr Konstantinov</p>
+        </div>
+      </section>
+
+      <section className="et-sec et-lead">
+        <div className="et-wrap et-narrow">
+          <p className="et-lede">{THESIS}</p>
+          <div className="et-cta">
+            <Link className="et-btn" to={PLAY_NOW}>Play now</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Seven steps */}
+      <section className="et-sec" aria-labelledby="et-steps">
+        <div className="et-wrap et-narrow">
+          <h2 id="et-steps" data-reveal>Seven steps</h2>
+          <p className="et-lede et-sub" data-reveal style={delay(60)}>
+            From your unique signal and your business to a network of sovereign entrepreneurs playing a browser AI game of self-evolution.
+          </p>
+
+          <ol className="et-steps">
+            {STEPS.map((s) => (
+              <li key={s.n} className="et-step" data-reveal>
+                <span className="et-step-n" aria-hidden="true">{s.n}</span>
+                <div className="et-step-body">
+                  <h3>
+                    {s.title}
+                    {s.tag && <span className="et-tag">{s.tag}</span>}
+                  </h3>
+                  <p>{s.body}</p>
+
+                  {s.builtOn && (
+                    <>
+                      <p className="et-built-label">Built on:</p>
+                      <ul className="et-built">
+                        {s.builtOn.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+
+                  {(s.today || s.next) && (
+                    <dl className="et-status">
+                      {s.today && (
+                        <div>
+                          <dt>Today:</dt>
+                          <dd>{s.today}</dd>
+                        </div>
+                      )}
+                      {s.next && (
+                        <div>
+                          <dt>Next:</dt>
+                          <dd>{s.next}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
+
+                  {s.marker && (
+                    <p className={`et-marker et-marker-${s.marker.kind}`}>{s.marker.text}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Closing */}
+      <section className="et-sec et-close">
+        <div className="et-wrap">
+          <p className="et-lede et-close-lede" data-reveal>Find your signal today.</p>
+          <div className="et-cta" data-reveal style={delay(80)}>
+            <Link className="et-btn" to={PLAY_NOW}>Play now</Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
