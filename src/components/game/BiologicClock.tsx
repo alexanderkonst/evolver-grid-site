@@ -135,9 +135,6 @@ const SILVER = "#d9d1b4"; // the Year ring on the card (rgb 217, 209, 180)
 /** The Day ring: warm amber, from the night end (rgb 245, 160, 70) to the evening end (rgb 214, 120, 60), so it reads apart from the gold Year. */
 const AMBER = "#f5a046";
 const AMBER_DEEP = "#d6783c";
-/** The Year ring is the solar year: gold neon, one colour on all four sections (Sasha, 2026-11-29). Core rgb 255, 214, 120; glow rgb 255, 190, 80. */
-export const YEAR_GOLD = "#ffd678";
-export const YEAR_GOLD_GLOW = "#ffbe50";
 const MOON_DARK = "#343640"; // a new moon: dark
 const MOON_LIT = "#fff1d6"; // a full moon: cream
 /** How lit each phase is, in `MOON_PHASES` order (New Moon … Waning Crescent): the segment colour is a mix by this. */
@@ -174,6 +171,25 @@ export const mixHex = (a: string, b: string, t: number): string => {
 };
 /** The Moon ring's eight segment colours: dark → cream by how lit the phase is. */
 export const MOON_SEGMENT_COLOURS: readonly string[] = MOON_ILLUMINATION.map((k) => mixHex(MOON_DARK, MOON_LIT, k));
+
+/**
+ * The Year ring is the solar year burning down (Sasha 2026-12-05, spec «Year ring: solar burn-down, yellow → amber»): its colour is set by
+ * POSITION on the ring, not by today. From the birthday (turn 0, top) the core runs bright solar yellow → the old gold at mid-year → orange-amber
+ * at the next birthday (turn 1); the glow runs yellow-gold → deep orange. Linear in RGB on each half, so the knot at 0.5 is the old gold exactly.
+ */
+const YEAR_START = "#ffe27a";
+const YEAR_MID = "#ffd678";
+const YEAR_END = "#ffa13c";
+const YEAR_GLOW_START = "#ffd24a";
+const YEAR_GLOW_END = "#ff8a24";
+const clampTurn = (turn: number) => Math.min(1, Math.max(0, turn));
+/** The Year ring's core colour at a turn (0 = birthday … 1 = next birthday). The one place the Year's colour is defined. */
+export const YEAR_COLOUR_AT = (turn: number): string => {
+  const t = clampTurn(turn);
+  return t <= 0.5 ? mixHex(YEAR_START, YEAR_MID, t / 0.5) : mixHex(YEAR_MID, YEAR_END, (t - 0.5) / 0.5);
+};
+/** The Year ring's glow colour at a turn (0 = birthday … 1 = next birthday). */
+export const YEAR_GLOW_AT = (turn: number): string => mixHex(YEAR_GLOW_START, YEAR_GLOW_END, clampTurn(turn));
 
 /** A colour a little darker or lighter (towards `to`) until it reaches `min`:1 on a background of luminance `bgLum`. */
 const reachContrast = (hex: string, bgLum: number, to: "#ffffff" | "#000000", min = 4.5): string => {
@@ -630,6 +646,36 @@ const PlasmaDot = ({ ring, r, turn, colour, uid }: { ring: "year" | "day"; r: nu
       <circle cx={f(x)} cy={f(y)} r={8.5} fill={`url(#bc-plasma-halo-${uid})`} />
       <circle cx={f(x)} cy={f(y)} r={3.1} fill="#fff8ea" stroke={colour} strokeWidth={1} strokeOpacity={0.9} />
     </g>
+  );
+};
+
+/** Stops per Year section gradient: the section is cut into this many equal steps of turn. */
+const YEAR_GRADIENT_STEPS = 4;
+/**
+ * The Year section's colour along its arc, as two linear gradients (core and glow) laid on the chord from the section's start to its end. Each stop
+ * sits at the chord position of the arc point it colours, so the colour follows the arc and no step shows at any size (no arcs cut into pieces).
+ * The colours are read at the section's own ends (the gap is empty, the colour continues on the other side of it).
+ */
+const YearGradients = ({ id, r, a0, a1 }: { id: string; r: number; a0: number; a1: number }) => {
+  const [x0, y0] = polar(r, a0);
+  const [x1, y1] = polar(r, a1);
+  const [dx, dy] = [x1 - x0, y1 - y0];
+  const len2 = dx * dx + dy * dy;
+  const stops = Array.from({ length: YEAR_GRADIENT_STEPS + 1 }, (_, k) => {
+    const turn = a0 + ((a1 - a0) * k) / YEAR_GRADIENT_STEPS;
+    const [px, py] = polar(r, turn);
+    return { turn, offset: Math.min(1, Math.max(0, ((px - x0) * dx + (py - y0) * dy) / len2)) };
+  });
+  const gradient = (kind: "core" | "glow", at: (turn: number) => string) => (
+    <linearGradient id={`${id}-${kind}`} gradientUnits="userSpaceOnUse" x1={f(x0)} y1={f(y0)} x2={f(x1)} y2={f(y1)}>
+      {stops.map((s, k) => <stop key={k} offset={s.offset.toFixed(4)} stopColor={at(s.turn)} />)}
+    </linearGradient>
+  );
+  return (
+    <>
+      {gradient("core", YEAR_COLOUR_AT)}
+      {gradient("glow", YEAR_GLOW_AT)}
+    </>
   );
 };
 
@@ -1151,7 +1197,7 @@ export const BiologicClockFace = ({
   if (hasBirthday && corners.year) {
     labelDefs.push({
       ring: "year", corner: corners.year, name: fmt("village.clock.yearRing", "Year").toLowerCase(),
-      word: yearName.toLowerCase(), colour: labelColour(YEAR_GOLD), dot: polar(PLASMA.year, yearP),
+      word: yearName.toLowerCase(), colour: labelColour(YEAR_COLOUR_AT(yearP)), dot: polar(PLASMA.year, yearP),
     });
   }
   const dayPart = dayPartIndex(dayP);
@@ -1266,12 +1312,18 @@ export const BiologicClockFace = ({
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
         <ClayGrooves ink={style.groove} uid={uid} />
 
-        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, all in solar gold, a gap between sections ── */}
+        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, a gap between sections; the solar colour burns down
+            from yellow (birthday) to amber (next birthday) by position along the ring ── */}
         {expanded && (
           <g className="bio-clock__ring" data-ring="year">
             {!birthdayLoading && <title>{hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress}</title>}
             {hasBirthday ? (
               <>
+                <defs>
+                  {SOLAR_HOLONIC_ORDER.map((_, q) => (
+                    <YearGradients key={q} id={`bc-year-${uid}-${q}`} r={PLASMA.year} a0={q / 4 + SEG_GAP} a1={(q + 1) / 4 - SEG_GAP} />
+                  ))}
+                </defs>
                 {SOLAR_HOLONIC_ORDER.map((_, q) => (
                   <PlasmaSection
                     key={q}
@@ -1279,13 +1331,13 @@ export const BiologicClockFace = ({
                     a0={q / 4 + SEG_GAP}
                     a1={(q + 1) / 4 - SEG_GAP}
                     now={yearP}
-                    colour={YEAR_GOLD}
-                    glow={YEAR_GOLD_GLOW}
+                    colour={`url(#bc-year-${uid}-${q}-core)`}
+                    glow={`url(#bc-year-${uid}-${q}-glow)`}
                     className="bio-clock__year"
                     data={{ "data-season": q }}
                   />
                 ))}
-                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={YEAR_GOLD} uid={uid} />
+                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={YEAR_COLOUR_AT(yearP)} uid={uid} />
               </>
             ) : (
               // no birthday: the four sections still read, at the ring's own thickness, in neutral silver; no glow, no dot, no season colours

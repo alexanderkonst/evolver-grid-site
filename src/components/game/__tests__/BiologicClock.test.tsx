@@ -4,10 +4,11 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
+import { MOON_DISPLAY_ORDER } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
   BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
-  MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_GOLD, YEAR_GOLD_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
+  MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_COLOUR_AT, YEAR_GLOW_AT, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
   type ClockView, type Finish,
@@ -117,6 +118,15 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect([...html.matchAll(/data-moon-segment="(\d)" data-moon-phase="(\d)"/g)].map((m) => `${m[1]}:${m[2]}`)).toEqual(
       ["0:6", "1:7", "2:0", "3:1", "4:2", "5:3", "6:4", "7:5"],
     );
+  });
+
+  it("moon ring order is pinned (src/lib/moonRing.ts): Fading Half · Intending at 12 o'clock, Past Full · Celebrating last", () => {
+    expect(MOON_DISPLAY_ORDER).toEqual([6, 7, 0, 1, 2, 3, 4, 5]);
+    const named = MOON_DISPLAY_ORDER.map((i) => `${MOON_PHASE_DISPLAY_EN[i]} · ${phaseWord(MOON_PHASES[i].energy)}`);
+    expect(named[0]).toBe("Fading Half · Intending"); // ring position 0 is drawn from 12 o'clock
+    expect(named[7]).toBe("Past Full · Celebrating");
+    // and the clock draws exactly that order, clockwise from the top
+    expect([...render(BIRTHDAY).matchAll(/data-moon-segment="(\d)" data-moon-phase="(\d)"/g)].map((m) => Number(m[2]))).toEqual([...MOON_DISPLAY_ORDER]);
   });
 
   it("current moon and today's planet are about 2× the others (r 11 vs 6 on the 200 viewBox)", () => {
@@ -892,16 +902,64 @@ describe("Year and Day v9: plasma rings (#608)", () => {
     expect(dayPartIndex(0.9999)).toBe(3);
   });
 
-  it("section colours: Year = gold neon on all four sections (glow in a warmer gold); Day = amber, deeper towards the evening", () => {
-    const year = yearRing(v3(), );
+  it("YEAR_COLOUR_AT / YEAR_GLOW_AT: yellow at the birthday, the old gold at mid-year, amber at the next birthday", () => {
+    expect(YEAR_COLOUR_AT(0)).toBe("#ffe27a");
+    expect(YEAR_COLOUR_AT(0.5)).toBe("#ffd678");
+    expect(YEAR_COLOUR_AT(1)).toBe("#ffa13c");
+    expect(YEAR_GLOW_AT(0)).toBe("#ffd24a");
+    expect(YEAR_GLOW_AT(1)).toBe("#ff8a24");
+    expect(YEAR_GLOW_AT(0.5)).toBe(mixHex("#ffd24a", "#ff8a24", 0.5));
+    // outside the ring the colour stays at its ends
+    expect(YEAR_COLOUR_AT(-0.2)).toBe("#ffe27a");
+    expect(YEAR_COLOUR_AT(1.3)).toBe("#ffa13c");
+    // smooth: the green channel only falls as the year burns down, and no step between neighbouring turns is large
+    let prevG = parseInt(YEAR_COLOUR_AT(0).slice(3, 5), 16);
+    for (let i = 1; i <= 200; i++) {
+      const g = parseInt(YEAR_COLOUR_AT(i / 200).slice(3, 5), 16);
+      expect(g).toBeLessThanOrEqual(prevG);
+      expect(prevG - g).toBeLessThanOrEqual(2);
+      prevG = g;
+    }
+  });
+
+  it("section colours: Year = solar burn-down by position (yellow → amber), one smooth gradient per section; Day = amber, deeper towards the evening", () => {
+    const html = v3();
+    const year = yearRing(html);
+    const stopsOf = (q: number) => {
+      const g = new RegExp(`<linearGradient id="bc-year-[^"]*-${q}-core"[^>]*>(.*?)</linearGradient>`, "s").exec(year)![1];
+      return [...g.matchAll(/<stop offset="([\d.]+)" stop-color="(#[0-9a-f]{6})"/g)].map((m) => ({ offset: Number(m[1]), colour: m[2] }));
+    };
+    const glowStopsOf = (q: number) => {
+      const g = new RegExp(`<linearGradient id="bc-year-[^"]*-${q}-glow"[^>]*>(.*?)</linearGradient>`, "s").exec(year)![1];
+      return [...g.matchAll(/stop-color="(#[0-9a-f]{6})"/g)].map((m) => m[1]);
+    };
     for (let q = 0; q < 4; q++) {
       const sec = new RegExp(`data-season="${q}".*?(?=data-season="${q + 1}"|data-now-dot|data-ring=|$)`, "s").exec(year)![0];
-      expect(sec).toContain(`stroke="${YEAR_GOLD}"`);
+      // the core and the glow are painted by that section's gradients, not one flat colour
+      expect(sec).toMatch(new RegExp(`class="bio-clock__plasma-core"[^>]*stroke="url\\(#bc-year-[^)]*-${q}-core\\)"`));
+      if (sec.includes("bio-clock__plasma-glow")) expect(sec).toMatch(new RegExp(`class="bio-clock__plasma-glow"[^>]*stroke="url\\(#bc-year-[^)]*-${q}-glow\\)"`));
+      const stops = stopsOf(q);
+      expect(stops.length).toBeGreaterThanOrEqual(3);
+      expect(stops[0].offset).toBe(0);
+      expect(stops[stops.length - 1].offset).toBe(1);
+      stops.forEach((s, i) => { if (i > 0) expect(s.offset).toBeGreaterThan(stops[i - 1].offset); });
+      // the colours are the helper's, read at the section's own ends (the gap is empty, the colour continues past it)
+      expect(stops[0].colour).toBe(YEAR_COLOUR_AT(q / 4 + SEG_GAP));
+      expect(stops[stops.length - 1].colour).toBe(YEAR_COLOUR_AT((q + 1) / 4 - SEG_GAP));
+      expect(glowStopsOf(q)[0]).toBe(YEAR_GLOW_AT(q / 4 + SEG_GAP));
     }
-    expect(year).toMatch(new RegExp(`class="bio-clock__plasma-glow"[^>]*stroke="${YEAR_GOLD_GLOW}"`)); // the part ahead glows warmer
-    expect(YEAR_GOLD).toBe("#ffd678"); // rgb 255, 214, 120
-    expect(YEAR_GOLD_GLOW).toBe("#ffbe50"); // rgb 255, 190, 80
-    for (const old of ["#6f8fd8", "#6cbf7a", "#eb8a3d", "#b5503f"]) expect(year).not.toContain(old);
+    // one line through the four sections: where one section ends and the next begins the colour differs by a hair
+    for (let q = 0; q < 3; q++) {
+      const end = stopsOf(q).at(-1)!.colour;
+      const start = stopsOf(q + 1)[0].colour;
+      for (const i of [1, 3, 5]) expect(Math.abs(parseInt(end.slice(i, i + 2), 16) - parseInt(start.slice(i, i + 2), 16))).toBeLessThanOrEqual(2);
+    }
+    // the whole ring runs yellow → amber: first stop near #ffe27a, last near #ffa13c
+    expect(contrastRatio(stopsOf(0)[0].colour, "#ffe27a")).toBeLessThan(1.02);
+    expect(contrastRatio(stopsOf(3).at(-1)!.colour, "#ffa13c")).toBeLessThan(1.02);
+    // the plasma dot takes the colour at its position
+    expect(new RegExp(`data-now-dot="year"[^>]*>.*?<circle[^>]*stroke="${YEAR_COLOUR_AT(yearP)}"`, "s").test(year)).toBe(true);
+    for (const old of ["#6f8fd8", "#6cbf7a", "#eb8a3d", "#b5503f", "#ffbe50"]) expect(year).not.toContain(old);
     const day = dayRing(v3());
     const colours = DAY_PARTS.map((p, i) => {
       const sec = new RegExp(`data-day-part="${p}".*?(?=data-day-part="${DAY_PARTS[i + 1]}"|data-now-dot|data-ring=|$)`, "s").exec(day)![0];
@@ -958,6 +1016,9 @@ describe("Year and Day v9: plasma rings (#608)", () => {
     expect(texts(year)).toEqual(["year", "harvest"]);
     expect(texts(day)).toEqual(["day"]); // 16:38 is the «day» part: «day / day» is one line, not the same word twice (issue #626)
     expect(html).not.toMatch(/\d{1,2}:\d{2}/);
+    // the year word takes the colour of the dot's position on the ring (burn-down), as long as that already reads at 4.5:1
+    expect(contrastRatio(YEAR_COLOUR_AT(yearP), "#070b16")).toBeGreaterThanOrEqual(4.5);
+    expect(year).toContain(`fill:${YEAR_COLOUR_AT(yearP)}`);
     // regular word + bold word
     expect(year).toMatch(/bio-clock__plasma-label--name[^>]*>year</);
     expect(year).toMatch(/bio-clock__plasma-label--word[^>]*>harvest</);
