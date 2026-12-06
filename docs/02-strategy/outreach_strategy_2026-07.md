@@ -207,7 +207,7 @@ Operational guardrails from the Day 123 roast: response sweeps every 30-60 min o
 - No LinkedIn bulk automation (ToS/account risk). Week 1 manual with Claude-prepped artifacts; week 2 supervised Chrome-assist; email = the one truly automatable channel. Details: `outreach_tactics_2026-07.md`.
 
 ## 10c. Prism landings (Sasha, 2026-12-06 15:03 MST)
-Several landings, each the whole system seen through one aspect. Each invitation goes to a person under the aspect that interests them most, linking to that prism's landing. My AI is one prism. Prism list: open. Details: roadmap.md, Focus Dec 2026.
+Several landings, each the whole system seen through one aspect. Each invitation goes to a person under the aspect that interests them most, linking to that prism's landing. My AI is one prism. Prism list: open. Details: roadmap.md, Focus Dec 2026. Page architecture (structure and content per prism): prism_landings.md.
 
 ## 11. Open decisions
 
