@@ -184,3 +184,8 @@ Sasha approved a contrast from this/that/tasty tea to tea a friend bought, follo
 ## O40 — November 30: stable noun description with changing roles
 
 Session 030 kept one residence description while moving the friend between actor, companion and recipient roles. Final giving construction was correct on first completed attempt after earlier supported tasks. See sessions/030/record.md.
+
+
+## O41 — December 5: transfer and repeated role difficulty
+
+[Session 031](sessions/031/record.md) combined one noun description with actor, companion and recipient roles. Companion and recipient still needed cues. Tutor-induced ambiguity in the Russian prompt was repaired. Learner asked about the curriculum direction; next selection should expand communicative range.

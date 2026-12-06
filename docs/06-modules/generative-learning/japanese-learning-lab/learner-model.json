@@ -1,5 +1,5 @@
 {
-  "status": "Session 030 complete; construction-first phase",
+  "status": "Session 031 complete; construction-first phase",
   "learner": "Sasha",
   "target_language": "Japanese",
   "explanation_language": {
@@ -404,7 +404,7 @@
   "pronunciation": "unassessed",
   "listening": "unassessed",
   "literacy": "Learner explicitly reports no Japanese-script reading/writing; glyphs are dictation",
-  "sessions_observed": 30,
+  "sessions_observed": 31,
   "canonical_learner_state": "LEARNER-STATE.md",
   "retention": "Prior material used across September and October; intervening exposure unknown",
   "introduced_not_demonstrated": [
@@ -414,7 +414,7 @@
   "proposed_not_taught": [
     "-te kuremasu ka as a possible next key; verify register and prerequisites first"
   ],
-  "next_lesson": "Three short aligned tasks extending action-before-noun descriptions in a fresh familiar context; reuse described-person roles naturally.",
+  "next_lesson": "Select a distinct useful operation with familiar vocabulary. Explanatory n desu is a candidate requiring verified pragmatic preparation, not taught. Three short aligned Russian prompts.",
   "session_count_note": "Archival records, not verified distinct learning days; 006 includes catch-up material",
   "latest_reflection": "Learner expects rapid compounding from grammar, high-value words, foundational principles and real response patterns; near-error-free common construction within a month is learner forecast, unverified",
   "evolution_map": "JAPANESE-EVOLUTION-MAP.md",

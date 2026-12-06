@@ -175,3 +175,8 @@ Action-before-noun descriptions locally demonstrated with varying support. Kinō
 ## November 30 — session 030 complete
 
 See [session 030](sessions/030/record.md). Introduced sunde iru before a noun, after sumu reminder and location ni cue. Described friend used with ga, then to after a role cue. Final recipient ni plus agetai desu built without an answer-bearing cue for that task. Explicit reminders: sumu and hanasu.
+
+
+## December 5 — session 031 complete
+
+See [session 031](sessions/031/record.md). Ongoing nonde iru before tomodachi combined with residence, wanting to talk and wanting to give water. Role particles required cues; agetai desu retrieved. No old word explicitly reported forgotten. Next: choose a distinct meaningful operation with familiar vocabulary.

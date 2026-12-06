@@ -112,3 +112,6 @@ Latest November 29: session 029 closed after three tasks. Read sessions/029/reco
 
 
 Latest November 30: session 030 closed after three tasks. Read sessions/030/record.md. Sunde iru introduced before noun after sumu reminder; hanasu also reminded. Final described-friend recipient sentence built independently within the lesson. Next: another short action-before-noun use in a fresh context.
+
+
+Latest December 5: session 031 closed after three tasks. Read sessions/031/record.md. Select a distinct useful operation with familiar vocabulary; explanatory n desu is only a candidate requiring preparation. Keep Russian aligned prompts, romaji feedback and brief concrete key rationale.
