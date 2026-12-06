@@ -280,6 +280,23 @@ Decided: three cycles always visible (Moon, Week, Year), no Day ring, no clicks 
 Next: sketch v4 from the live screenshot, fixing the roast of premium-next-v3 (clay kept, carved v5 wordmark, moon glow inside the channel, week as lit metal not tubes, fewer rims, planet scale, no moiré) → Sasha's yes on the look → build issue. Part A ships first; no-clicks/no-Day ships with premium.
 
 
+### Year ring: solar burn-down, yellow → amber (Sasha 2026-12-05 18:50 CST «Да, делай спеку и отправляй»). Supersedes «Year ring colour» (2026-11-29, one gold colour) where they differ.
+
+Why: the solar year's energy runs out toward the birthday; the colour shows it without words.
+
+1. **Colour by position, not by today.** Along the Year ring, from the birthday (start, top) clockwise to the next birthday (end), the core colour moves smoothly from bright solar yellow `#ffe27a` (glow `#ffd24a`) through the current gold `#ffd678` at mid-year to orange-amber `#ffa13c` (glow `#ff8a24`) at the end. The lit arc (days left) therefore always ends in amber; early in the year it is mostly yellow, near the birthday (now) mostly amber.
+2. **All four seasons keep their gaps**; the gradient runs through them as one line (the gap is empty, the colour continues on the other side).
+3. **Plasma dot** at today takes the colour of its position. Year label colour (`labelColour`) follows the dot.
+4. **No visible steps** at 390 px and 1280 px: implement as short arcs (≤ 2° each) or per-section `linearGradient` along the arc — the builder picks; result must read as one smooth gradient.
+5. **Constants:** replace `YEAR_GOLD` / `YEAR_GOLD_GLOW` with `YEAR_COLOUR_AT(turn)` / `YEAR_GLOW_AT(turn)` in one place; tests: turn 0 → `#ffe27a`, 0.5 → `#ffd678`, 1 → `#ffa13c`.
+6. **Nothing else changes.** Moon ring order stays as live (`src/lib/moonRing.ts`: Fading Half · Intending at 12, Past Full · Celebrating last) — the Hark sketch v10 had it wrong, live code is right; add a test that pins this order. Wordmark ring, crown, Day ring, layout untouched.
+
+Risks
+- **Year amber vs Day amber** (Day runs `rgb(245,160,70)` → `rgb(214,120,60)`): in view 3 both rings sit close and may read as one colour near the end of the year. Mitigation: Year keeps its stronger neon glow and the gap between rings; check side by side on the screenshot; if they merge, Sasha decides (shift Day toward copper or Year end toward red-amber).
+- **Gold identity:** the Year was «solar gold» by decision 2026-11-29; near the birthday it will look orange, not gold. This is the intended change.
+- **Main screen = core flow:** PR is held until Sasha sees a screenshot of /equilibrium and /village view 3 (guest, 390 and 1280) and says yes.
+
+
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
 
