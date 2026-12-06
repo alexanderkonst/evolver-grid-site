@@ -101,6 +101,8 @@
 **Several prism landings for the January launch (Sasha, 2026-12-06 15:03 MST; corrects the 14:52 "My AI as the single hook" reading)**
 - The whole is offered through several landings, each one the whole system seen through the prism of one aspect (positioning per prism).
 - Invitations go to each person under the aspect that interests them most.
+- Each entry (facet) gets its own landing, then its own splash screen (Sasha, 2026-12-06 15:22 MST). Today: game landing; system landing (Etalon, /etalon); AI landing (My AI, in progress).
+- Village entry: probably a separate entry, at least a landing; some villages are likely ready for it (Sasha, 15:22). Candidate facets proposed by Hark: village, uniqueness scanner, unique business, Founders Collective market. Choice is Sasha's.
 - My AI (an AI that knows you, switched on through your signal of uniqueness; cheap model free, frontier paid) is one of these prisms, not the only hook. Its working minimum still rests on D9 and D11.
 - **The gadget entry (Sasha, 2026-12-06 14:52):** whoever wants a cool new gadget thinks they are entering My AI; the splash screen and video change with who they are in the game. From there the process itself unfolds: game, through AI, economic, and so on. This resolves the long-standing block "everything together, but none of it one thing": the whole enters through whichever face fits the person.
 
