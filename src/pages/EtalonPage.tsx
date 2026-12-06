@@ -54,7 +54,7 @@ const STEPS: Step[] = [
   {
     n: "04",
     title: "One laser focus in ~3 hours",
-    body: "With Aleksandr's facilitation, and an AI trained on examples of such businesses and a sequential playbook, the business strategy for one founder or a group comes together into one laser focus in about 3 hours of work.",
+    body: "With facilitation, and an AI trained on examples of such businesses and a sequential playbook, the business strategy for one founder or a group comes together into one laser focus in about 3 hours of work.",
   },
   {
     n: "05",
