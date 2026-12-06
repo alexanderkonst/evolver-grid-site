@@ -66,23 +66,21 @@ describe("/equilibrium: a tap on empty stage space cycles the background A → B
     expect(stage.getAttribute("data-bg")).toBe("A");
   });
 
-  it("a click on the stage itself and on the dial's transparent corner (the SVG's own box outside its circle) cycles, without toggling the dial's view", () => {
-    const { stage, getByTestId } = setup();
+  it("a click on the stage itself cycles, and the dial gets no tap", () => {
+    const { stage } = setup();
     fireEvent.click(stage, { clientX: 5, clientY: 5 });
     expect(stage.getAttribute("data-bg")).toBe("B");
-    // the SVG's top-left corner (402, 252) is 138 px from the centre: outside the 100 px disc
-    fireEvent.click(getByTestId("dial"), { clientX: 402, clientY: 252 });
-    expect(stage.getAttribute("data-bg")).toBe("C");
     expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(0);
   });
 
-  it("a click on the dial's disc or a ring is the dial's: no background change, the dial gets the tap", () => {
+  it("a click anywhere on the dial's SVG square is the dial's: no background change, the dial gets the tap (clock-redo-656 taps its corner)", () => {
     const { stage, getByTestId } = setup();
     fireEvent.click(getByTestId("dial"), { clientX: 500, clientY: 350 }); // the centre
     fireEvent.click(getByTestId("dial"), { clientX: 590, clientY: 350 }); // near the rim (90 px)
     fireEvent.click(getByTestId("ring"), { clientX: 410, clientY: 350 }); // a drawn ring
+    fireEvent.click(getByTestId("dial"), { clientX: 408, clientY: 258 }); // the square's top-left corner, 8 px in: outside the disc, still the dial
     expect(stage.getAttribute("data-bg")).toBe("A");
-    expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(3);
+    expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(4);
   });
 
   it("the crown, the door and the controls are not stage taps", () => {
@@ -101,13 +99,15 @@ describe("/equilibrium: a tap on empty stage space cycles the background A → B
     expect(window.localStorage.getItem(STAGE_BG_KEY)).toBe("B");
   });
 
-  it("expanded view (Year and Day): the circle is the Year ring's outer edge; the square's corner outside it cycles", () => {
+  it("expanded view (Year and Day): the whole square is the dial's; only space outside it cycles", () => {
     view = "3";
     const { stage, getByTestId } = setup();
     rect(getByTestId("dial"), { left: 362, top: 212, width: 276, height: 276 }); // 276 units: 1 px per unit; centre (500, 350)
     fireEvent.click(getByTestId("dial"), { clientX: 500 + 120, clientY: 350 }); // on the Year ring (r 121)
+    fireEvent.click(getByTestId("dial"), { clientX: 370, clientY: 220 }); // the corner, 8 px in
     expect(stage.getAttribute("data-bg")).toBe("A");
-    fireEvent.click(getByTestId("dial"), { clientX: 364, clientY: 214 }); // the corner, 190 px out
+    expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(2);
+    fireEvent.click(getByTestId("clock"), { clientX: 100, clientY: 350 }); // `.bio-clock` outside the dial's square
     expect(stage.getAttribute("data-bg")).toBe("B");
   });
 });

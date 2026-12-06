@@ -46,22 +46,26 @@ test.describe("/equilibrium: a tap on empty stage space cycles the background A 
       await open(page, "/equilibrium");
       const bg = () => page.locator(".clock-stage").getAttribute("data-bg");
       const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
+      const door = (await page.locator(".bio-clock__door").boundingBox())!;
       const box = (await page.locator(".bio-clock").boundingBox())!;
-      // a point inside .bio-clock's box that is not on the disc: the dial square's corner
-      const corner = { x: dial.x + 3, y: dial.y + 3 };
-      expect(corner.x).toBeGreaterThanOrEqual(box.x);
+      // empty stage space: inside .bio-clock's box (it is as wide as the stage), level with the door pill, beside it; not on the dial's square
+      const empty = { x: (box.x + door.x) / 2, y: door.y + door.height / 2 };
+      expect(empty.x, "inside .bio-clock's box").toBeGreaterThanOrEqual(box.x);
+      expect(empty.y, "below the dial's square").toBeGreaterThan(dial.y + dial.height);
       expect(await bg()).toBe("A");
-      await page.mouse.click(corner.x, corner.y);
+      await page.mouse.click(empty.x, empty.y);
       await expect.poll(bg).toBe("B");
-      await page.mouse.click(corner.x, corner.y);
+      await page.mouse.click(empty.x, empty.y);
       await expect.poll(bg).toBe("C");
-      await page.mouse.click(corner.x, corner.y);
+      await page.mouse.click(empty.x, empty.y);
       await expect.poll(bg).toBe("A");
-      // the disc is the dial's: a tap in its middle toggles the view and leaves the background alone
-      await page.mouse.click(dial.x + dial.width / 2, dial.y + dial.height / 2);
-      await page.waitForTimeout(300);
-      expect(await bg()).toBe("A");
+      // the dial is its whole square (clock-redo-656 taps its corner): a tap there, or in the middle, toggles the view and leaves the background alone
+      await page.mouse.click(dial.x + 8, dial.y + 8);
       await expect(page.locator(".bio-clock")).toHaveAttribute("data-view", "3");
+      expect(await bg()).toBe("A");
+      await page.mouse.click(dial.x + dial.width / 2, dial.y + dial.height / 2);
+      await expect(page.locator(".bio-clock")).toHaveAttribute("data-view", "1");
+      expect(await bg()).toBe("A");
     });
   }
 });
