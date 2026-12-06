@@ -110,6 +110,9 @@
 **Market quests with referral bounty (Sasha, 2026-12-06 15:10 MST)**
 - The market will have quests. Whoever recommended a person gets a bounty. The parties agree on it themselves; our default is 10%.
 
+**Default page designs (Sasha, 2026-12-06 15:12 MST)**
+- Make default page designs (templates) for the platform. AI slop has crept into the pages; without defaults we will end up redoing a lot later.
+
 **Platform rules landed this month**
 - **Excalibur notification (Sasha, 2026-12-06 14:05–14:11):** every Excalibur pull (a player sees their unique business) sends Sasha a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself.
 - **One attempt per lunar cycle (Sasha, 2026-12-06 14:07):** a player may try to pull Excalibur once per moon.
