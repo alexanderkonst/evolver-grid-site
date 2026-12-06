@@ -103,6 +103,10 @@
 - My AI (an AI that knows you, switched on through your signal of uniqueness; cheap model free, frontier paid) is one of these prisms, not the only hook. Its working minimum still rests on D9 and D11.
 - **The gadget entry (Sasha, 2026-12-06 14:52):** whoever wants a cool new gadget thinks they are entering My AI; the splash screen and video change with who they are in the game. From there the process itself unfolds: game, through AI, economic, and so on. This resolves the long-standing block "everything together, but none of it one thing": the whole enters through whichever face fits the person.
 
+**Player harness for My AI (Sasha, 2026-12-06 15:04 MST)**
+- Idea: build our own harness around each player, so My AI is a Hark-like AI inside our ecosystem plus head and heart: a memory.md per player and more; later, vibe-coding the player's own store.
+- Layers (Hark's reading, a hypothesis): heart = the player's signal profile (Excalibur, Appleseed, myth, mission); memory = files the AI keeps on the player's growth, people and projects, plus a daily log; head = Powers and Combos from the holonic app store as the AI's skills; rhythm = scheduled check-ins tied to the moon and the biologic clock; hands = connected accounts; later, the store (offers as apps, Founders Collective).
+
 **Platform rules landed this month**
 - **Excalibur notification (Sasha, 2026-12-06 14:05–14:11):** every Excalibur pull (a player sees their unique business) sends Sasha a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself.
 - **One attempt per lunar cycle (Sasha, 2026-12-06 14:07):** a player may try to pull Excalibur once per moon.
