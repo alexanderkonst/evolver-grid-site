@@ -831,22 +831,38 @@ export const CROWN = {
  * Ancient-futurist finish (spec «Ancient-futurist finish», sketch v12). Static; nothing is removed, the clays are untouched.
  * The crown's middle third is a smooth electrum band (the knurl stays at both ends); the moonlight seam runs along it and as one thin ring just
  * inside the outer rim (r 98.8: inside the clay edge at 100, outside the sockets' ring at 95.75 + 2.3), so it flows from the rim into the crown.
- * Cool light (core #d6e4ff, glow #5a78aa) against the warm Year fuel; the glow never reaches the clay's edge, so it cannot tint the Year ring.
+ * Cool light (core #b8cdff, glow #5a78aa) against the warm Year fuel; the glow never reaches the clay's edge, so it cannot tint the Year ring.
+ * Finish fixes (#661): the core is a clear moon-blue (was near-white #d6e4ff, which read white at 200 px) and the blue glow is stronger.
  */
 export const CROWN_BAND = { halfH: CROWN.headHalfH / 3 } as const;
 export const MOON_SEAM = {
-  core: "#d6e4ff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
-  /** core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100. */
-  coreW: 1.1, glowW: [2.2, 1.6] as readonly number[], glowOpacity: [0.16, 0.3] as readonly number[], coreOpacity: 0.92,
+  core: "#b8cdff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
+  /** core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100 (98.8 + 2.4 / 2). */
+  coreW: 1.1, glowW: [2.4, 1.6] as readonly number[], glowOpacity: [0.4, 0.75] as readonly number[], coreOpacity: 0.95,
 } as const;
 /**
  * Guilloché on the centre plate: a rose of fine ellipses turned about the centre (the look of an engine-turned dial), under the words and the
- * emblem. The live dial had no vector guilloché to measure «2× more visible» against, so the baseline is the 0.11 hairline of the sketch before
- * v12; contrast is doubled (0.22) and the line stays hair-thin (0.2 unit) so the words keep their 4.5:1. Ink follows the clay.
+ * emblem. Ink follows the clay. Finish fixes (#661): at 200 px the 0.22 / 0.2 rose read as a smooth grey disc, so it is raised to 0.45 and
+ * 0.3 units (the 0.11 hairline of the sketch before v12 stays the baseline). The words keep their 4.5:1 because the rose is dimmed to
+ * `underWords` of that strength inside each word's box (a mask), so no line crosses a word at full strength.
  */
 export const GUILLOCHE = {
-  lines: 48, rx: 49.5, ry: 27, width: 0.2, baselineOpacity: 0.11, opacity: 0.22,
+  lines: 48, rx: 49.5, ry: 27, width: 0.3, baselineOpacity: 0.11, opacity: 0.45,
+  /** Inside a word's box the rose shows at this fraction of its strength (0.45 × 0.3 ≈ 0.14, below the old 0.22 that held the words at AA). */
+  underWords: 0.3,
   ink: { wheel: "#2b2620", dry: "#2b2620", moonlit: "#e4dbc6" } as Record<Finish, string>,
+} as const;
+/** The box a centre word's dimming mask covers: a glyph is about this many font sizes wide, with this much air round the word (units). */
+export const GUILLOCHE_WORD_EM = 0.62;
+export const GUILLOCHE_WORD_PAD = 1.5;
+/**
+ * Word ring finish fix (#661): the ЭКВИЛИБРИУМ image is drawn in the SVG above the Moon and Week rings (so the lit segment cannot cover it),
+ * with a soft dark under-edge: three stacked strokes along the word's arc (no filter), widest and faintest first. The word runs from about
+ * 2.5° to 65.5° clockwise from 12 o'clock at r 68.8 (measured on the 1000 px image).
+ */
+export const WORD_RING_EDGE = {
+  from: 0.004, to: 0.186, ink: "#080b12",
+  layers: [{ w: WORD_RING_LETTER + 3.4, o: 0.1 }, { w: WORD_RING_LETTER + 2, o: 0.14 }, { w: WORD_RING_LETTER + 0.6, o: 0.18 }] as readonly { w: number; o: number }[],
 } as const;
 
 /** Sockets run top → bottom beside the crown: wheel (top), dry (middle), moonlit (bottom). */
@@ -1105,7 +1121,7 @@ export const EQUILIBRIUM_HREF = "/build/equilibrium";
 export const clockSizeValue = (size: number | string): string => (typeof size === "number" ? `${size}px` : size);
 
 /**
- * The clay disc of one finish and its carved word ring (both pre-rendered images, decoration only). The tile is the 200-unit dial with the
+ * The clay disc of one finish (a pre-rendered image, decoration only; the carved word ring is drawn in the dial's SVG, above the rings, #661). The tile is the 200-unit dial with the
  * Moon and Week grooves baked in (`--bc-k` scales it, so in view 3 it sits in the middle of a wider disc of plain clay of the same colour;
  * the Day groove drawn over its edge hides the seam).
  */
@@ -1119,7 +1135,6 @@ const ClayLayer = ({ finish, brightness, className }: { finish: Finish; brightne
       >
         <div className="bio-clock__tile" style={{ backgroundImage: `url(${CLAY(style.tile)})` }} />
       </div>
-      <img className="bio-clock__word-ring" src={CLAY(style.word)} alt="" draggable={false} decoding="async" />
     </div>
   );
 };
@@ -1349,6 +1364,20 @@ export const BiologicClockFace = ({
     }),
   ];
   const discMask = `url(#bc-disc-cut-${uid})`;
+  // The centre words' boxes (the guilloché is dimmed inside them): each word's estimated width, capped by the line's clear chord.
+  const dimGrey = Math.round(GUILLOCHE.underWords * 255).toString(16).padStart(2, "0");
+  const dimFill = `#${dimGrey}${dimGrey}${dimGrey}`;
+  const centreBoxes = [
+    { line: "moon-name", text: moonName }, { line: "moon-word", text: moonWord }, { line: "day-name", text: dayName }, { line: "day-word", text: dayWord },
+  ].map(({ line, text }, i) => {
+    const dy = CENTRE_LINES[i] * 200;
+    return {
+      line,
+      y: C + dy,
+      w: Math.min(centreMax(CENTRE_LINES[i]), text.length * centreFont * GUILLOCHE_WORD_EM) + 2 * GUILLOCHE_WORD_PAD,
+      h: centreFont * 1.4 + 2 * GUILLOCHE_WORD_PAD,
+    };
+  });
 
   return (
     <div
@@ -1405,6 +1434,13 @@ export const BiologicClockFace = ({
             <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
             {discs.map((d, i) => <circle key={i} cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill="#000" />)}
           </mask>
+          {/* the rose at full strength everywhere except inside the four centre words' boxes, where it is dimmed (#661) */}
+          <mask id={`bc-guilloche-dim-${uid}`} maskUnits="userSpaceOnUse" x={0} y={0} width={200} height={200}>
+            <rect x={0} y={0} width={200} height={200} fill="#fff" />
+            {centreBoxes.map((b) => (
+              <rect key={b.line} data-dim-line={b.line} x={f(C - b.w / 2)} y={f(b.y - b.h / 2)} width={f(b.w)} height={f(b.h)} rx={f(b.h / 2)} fill={dimFill} />
+            ))}
+          </mask>
         </defs>
 
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
@@ -1417,7 +1453,7 @@ export const BiologicClockFace = ({
           ))}
           <circle cx={C} cy={C} r={MOON_SEAM.rimR} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={MOON_SEAM.coreW} />
         </g>
-        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} aria-hidden="true">
+        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} mask={`url(#bc-guilloche-dim-${uid})`} aria-hidden="true">
           {Array.from({ length: GUILLOCHE.lines }, (_, i) => (
             <ellipse key={i} cx={C} cy={C} rx={GUILLOCHE.rx} ry={GUILLOCHE.ry} transform={`rotate(${f((i * 180) / GUILLOCHE.lines)} ${C} ${C})`} />
           ))}
@@ -1528,6 +1564,17 @@ export const BiologicClockFace = ({
               data={{ "data-week-track": i }}
             />
           ))}
+        </g>
+
+        {/* ── The carved word ring (#661): above the Moon and Week rings, so the lit segment never covers the letters, with a soft dark
+            under-edge along the word's arc; still under the symbols and the centre words. Reads clockwise from the top right, as before. ── */}
+        <g className="bio-clock__word-ring-top" aria-hidden="true">
+          <g fill="none" strokeLinecap="round" data-word-edge="">
+            {WORD_RING_EDGE.layers.map((l) => (
+              <path key={l.w} d={arcPath(WORD_RING_R, WORD_RING_EDGE.from, WORD_RING_EDGE.to)} stroke={WORD_RING_EDGE.ink} strokeOpacity={l.o} strokeWidth={l.w} />
+            ))}
+          </g>
+          <image href={CLAY(style.word)} x={0} y={0} width={200} height={200} preserveAspectRatio="none" />
         </g>
 
         {/* ── Symbols, above the carved word ring: small moons and planets on their segments, the current ones large with a glow ── */}

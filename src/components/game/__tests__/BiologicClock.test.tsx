@@ -7,7 +7,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
-  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, MOON_SEAM, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
+  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, MOON_SEAM, WORD_RING_EDGE, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_COLOUR_AT, YEAR_GLOW_AT, YEAR_BIRTHDAY_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, daysSinceBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
@@ -403,7 +403,7 @@ describe("BiologicClock v5: two rings from one engine", () => {
     }
   });
 
-  it("word ring: ЭКВИЛИБРИУМ at radius 68.8 with letters 8.2 high, a pre-rendered WebP per finish under the symbols", () => {
+  it("word ring: ЭКВИЛИБРИУМ at radius 68.8 with letters 8.2 high, a pre-rendered WebP per finish, drawn in the SVG above the rings", () => {
     expect(WORD_RING_R).toBe(68.8);
     expect(WORD_RING_LETTER).toBe(8.2);
     // between the Moon ring's inner edge (84 − 7.5) and the Week ring's outer edge (56 + 5), letters inside that gap
@@ -416,9 +416,48 @@ describe("BiologicClock v5: two rings from one engine", () => {
     const html = render(BIRTHDAY);
     expect(html).toContain("wordmark-moonlit.webp");
     expect(html).not.toContain("wordmark-wheel.webp");
-    // drawn under the SVG, so the orbs and the rings are above the letters
-    expect(html.indexOf("bio-clock__word-ring")).toBeLessThan(html.indexOf("<svg"));
-    expect(read("BiologicClock.css")).toMatch(/\.bio-clock__word-ring \{[^}]*top: 0; left: 0; width: 100%/s); // fills the dial-sized clay layer
+    // #661: drawn inside the dial SVG, above the Moon and Week rings (so the lit segment cannot cover the letters), under the symbols and the centre words
+    const dial = html.slice(html.indexOf('<svg class="bio-clock__dial'));
+    const word = dial.indexOf("bio-clock__word-ring-top");
+    expect(word).toBeGreaterThan(-1);
+    expect(word).toBeGreaterThan(dial.indexOf('data-ring="moon"'));
+    expect(word).toBeGreaterThan(dial.indexOf('data-ring="week"'));
+    expect(word).toBeLessThan(dial.indexOf('data-ring="symbols"'));
+    expect(word).toBeLessThan(dial.indexOf('data-ring="centre"'));
+    expect(html.slice(0, html.indexOf("<svg"))).not.toContain("bio-clock__word-ring"); // no second copy under the SVG
+    // same place and size as before: the 200-unit dial square, the image untouched (same file, no flip or rotation)
+    const img = /<image [^>]*wordmark-moonlit\.webp[^>]*>/.exec(dial)![0];
+    expect(img).toMatch(/\sx="0"/);
+    expect(img).toMatch(/\sy="0"/);
+    expect(img).toMatch(/\swidth="200"/);
+    expect(img).toMatch(/\sheight="200"/);
+    expect(img).not.toMatch(/transform=/);
+  });
+
+  it("word ring #661: a soft dark under-edge along the word's arc, three stacked strokes, no filter, as wide as the letters plus a margin", () => {
+    const dial = render(BIRTHDAY).slice(render(BIRTHDAY).indexOf('<svg class="bio-clock__dial'));
+    const edge = /<g class="bio-clock__word-ring-top"[^>]*>\s*<g [^>]*data-word-edge[^>]*>(.*?)<\/g>/s.exec(dial)![1];
+    const strokes = [...edge.matchAll(/<path [^>]*>/g)].map((m) => m[0]);
+    expect(strokes).toHaveLength(WORD_RING_EDGE.layers.length);
+    for (const st of strokes) {
+      expect(st).toContain(`stroke="${WORD_RING_EDGE.ink}"`);
+      expect(Number(/stroke-width="([\d.]+)"/.exec(st)![1])).toBeGreaterThan(WORD_RING_LETTER); // wider than the letters: an edge, not a fill
+    }
+    // widest first and faintest first: the edge fades outward
+    const widths = WORD_RING_EDGE.layers.map((l) => l.w);
+    expect([...widths].sort((a, b) => b - a)).toEqual(widths);
+    const opac = WORD_RING_EDGE.layers.map((l) => l.o);
+    expect([...opac].sort((a, b) => a - b)).toEqual(opac);
+    // it stays in the gap between the rings (Moon inner edge 84 − 7.5, Week outer edge 56 + 5) and keeps the word's start at the top right
+    for (const l of WORD_RING_EDGE.layers) {
+      expect(WORD_RING_R + l.w / 2).toBeLessThan(84 - 7.5 + 2);
+      expect(WORD_RING_R - l.w / 2).toBeGreaterThan(56 + 5 - 2);
+    }
+    expect(WORD_RING_EDGE.from).toBeLessThan(WORD_RING_EDGE.to);
+    expect(WORD_RING_EDGE.to).toBeLessThan(0.25); // reading direction: top → right, clockwise, never past 3 o'clock
+    for (const finish of FINISHES) {
+      expect(render(BIRTHDAY, { finish })).toContain(FINISH_STYLE[finish].word);
+    }
   });
 
   it("no text card in any view (#652): the dial, the rings and the door are all that is drawn", () => {
@@ -1535,10 +1574,38 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
       // static: nothing animates
       expect(g).not.toMatch(/<animate|animation|transition/);
     }
-    // contrast roughly doubled (0.11 → 0.22), still faint enough for the words (≥ 4.5:1 is kept by thin hairlines, not by hiding the pattern)
-    expect(GUILLOCHE.opacity).toBeGreaterThanOrEqual(2 * GUILLOCHE.baselineOpacity - 0.001);
-    expect(GUILLOCHE.opacity).toBeLessThanOrEqual(0.3);
-    expect(GUILLOCHE.width).toBeLessThanOrEqual(0.25);
+    // #661: visible at 200 px (the 0.22 / 0.2 rose read as a smooth disc): about 0.45 and 0.3 units, 4× the sketch's hairline
+    expect(GUILLOCHE.opacity).toBeGreaterThanOrEqual(0.4);
+    expect(GUILLOCHE.opacity).toBeLessThanOrEqual(0.5);
+    expect(GUILLOCHE.opacity).toBeGreaterThanOrEqual(4 * GUILLOCHE.baselineOpacity - 0.001);
+    expect(GUILLOCHE.width).toBeGreaterThanOrEqual(0.3);
+    expect(GUILLOCHE.width).toBeLessThanOrEqual(0.35);
+  });
+
+  it("1c · guilloché #661: dimmed inside each of the four centre words' boxes (a mask), full strength elsewhere, so no line crosses a word at full strength", () => {
+    for (const finish of FINISHES) {
+      const html = render(BIRTHDAY, { finish });
+      const dial = dialHtml(html);
+      const g = /<g class="bio-clock__guilloche"[^>]*>/.exec(dial)![0];
+      const id = /mask="url\(#([^)]+)\)"/.exec(g)![1];
+      const mask = new RegExp(`<mask id="${id}"[^>]*>(.*?)</mask>`, "s").exec(dial)![1];
+      expect(mask).toMatch(/<rect x="0" y="0" width="200" height="200" fill="#fff"/); // full strength by default
+      const boxes = [...mask.matchAll(/<rect [^>]*data-dim-line="([^"]+)"[^>]*>/g)];
+      expect(boxes.map((b) => b[1])).toEqual(["moon-name", "moon-word", "day-name", "day-word"]);
+      const grey = (GUILLOCHE.underWords * 255).toFixed(0);
+      for (const [tag, line] of boxes) {
+        const cy = num(tag, "y") + num(tag, "height") / 2;
+        const lineIdx = ["moon-name", "moon-word", "day-name", "day-word"].indexOf(line);
+        expect(cy).toBeCloseTo(100 + CENTRE_LINES[lineIdx] * 200, 1); // centred on the word's line
+        expect(num(tag, "x") + num(tag, "width") / 2).toBeCloseTo(100, 1); // and on the dial's axis
+        const fill = attrOf(tag, "fill")!;
+        expect(parseInt(fill.slice(1, 3), 16)).toBe(Number(grey));
+        // the dimmed rose under a word is no stronger than the old 0.22 that held the words at AA
+        expect(GUILLOCHE.opacity * (parseInt(fill.slice(1, 3), 16) / 255)).toBeLessThanOrEqual(0.22 + 0.001);
+      }
+      // the dim boxes stay inside the Week ring's clear chord: the rose itself never leaves r 51
+      expect(GUILLOCHE.underWords).toBeLessThan(1);
+    }
   });
 
   it("1b · guilloché ink follows the clay: light lines on the dark finish, dark ink lines on the beige ones", () => {
@@ -1630,6 +1697,14 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(num(core, "stroke-width")).toBeGreaterThanOrEqual(1);
     expect(num(core, "stroke-width")).toBeLessThanOrEqual(1.4);
     expect(circles.some((c) => attrOf(c, "stroke") === MOON_SEAM.glow)).toBe(true);
+    // #661: the core reads blue, not white, at 200 px: the blue channel leads red by ≥ 50 and green by ≥ 15; the glow is visibly stronger
+    const [cr, cg, cb] = [1, 3, 5].map((i) => parseInt(MOON_SEAM.core.slice(i, i + 2), 16));
+    expect(MOON_SEAM.core.toLowerCase()).toBe("#b8cdff");
+    expect(cb - cr).toBeGreaterThanOrEqual(50);
+    expect(cb - cg).toBeGreaterThanOrEqual(15);
+    expect(MOON_SEAM.glow).toBe("#5a78aa");
+    expect(MOON_SEAM.glowOpacity[0]).toBeGreaterThan(0.3);
+    expect(MOON_SEAM.glowOpacity[1]).toBeGreaterThan(0.5);
     // drawn before the Year ring, the Moon and Week rings and the centre words
     expect(dial.indexOf("bio-clock__rim-seam")).toBeLessThan(dial.indexOf('data-ring="centre"'));
     expect(dial.indexOf("bio-clock__rim-seam")).toBeLessThan(dial.indexOf('data-ring="year"'));
