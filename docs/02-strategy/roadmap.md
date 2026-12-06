@@ -107,6 +107,9 @@
 - Idea: build our own harness around each player, so My AI is a Hark-like AI inside our ecosystem plus head and heart: a memory.md per player and more; later, vibe-coding the player's own store.
 - Layers (Hark's reading, a hypothesis): heart = the player's signal profile (Excalibur, Appleseed, myth, mission); memory = files the AI keeps on the player's growth, people and projects, plus a daily log; head = Powers and Combos from the holonic app store as the AI's skills; rhythm = scheduled check-ins tied to the moon and the biologic clock; hands = connected accounts; later, the store (offers as apps, Founders Collective).
 
+**Market quests with referral bounty (Sasha, 2026-12-06 15:10 MST)**
+- The market will have quests. Whoever recommended a person gets a bounty. The parties agree on it themselves; our default is 10%.
+
 **Platform rules landed this month**
 - **Excalibur notification (Sasha, 2026-12-06 14:05–14:11):** every Excalibur pull (a player sees their unique business) sends Sasha a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself.
 - **One attempt per lunar cycle (Sasha, 2026-12-06 14:07):** a player may try to pull Excalibur once per moon.
