@@ -65,7 +65,7 @@ describe("/etalon page", () => {
   it("renders the seven steps in order", () => {
     const titles = [
       "01", "The thesis",
-      "02", "The signal can be formulated, and it pays to",
+      "02", "The signal can be articulated, and it pays to",
       "03", "The uniqueness scanner",
       "04", "One laser focus in ~3 hours",
       "05", "Commercial readiness in 1 month",
@@ -113,5 +113,6 @@ describe("/etalon page", () => {
     ]);
     expect(plain).toContain("Find your signal today.");
     expect(plain).not.toMatch(/competitor/i);
+    expect(plain).not.toMatch(/formulat/i);
   });
 });
