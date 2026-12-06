@@ -22,7 +22,7 @@ The prism landing is the reference for every public page that speaks to one audi
 | Network states and decentralization | `/network-states` | The community's own term |
 | Consciousness growth | `/consciousness` | Short, the subculture's core word |
 | Metacrisis and integral thinkers | `/metacrisis` | The term that community gathers around |
-| Unique business and founders | `/unique-business` | `/founders` is taken by an existing page; this is Sasha's own name for the prism |
+| Unique business and founders | `/business` (`/unique-business` 301) | Sasha 2026-12-06: «давай просто business» |
 
 Related faces: game `/`, system `/etalon`, AI `/ai` (spec: [`my-ai-page/spec.md`](../my-ai-page/spec.md)).
 
