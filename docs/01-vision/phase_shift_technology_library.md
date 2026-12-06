@@ -9840,19 +9840,16 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ---
 
-## Technology 190: The Site Is the Console: the One-Person AI Company (сайт и есть консоль; ИИ-компания из одного человека) (oral, Dec 6, 2026)
+## Technology 190: The Site Is the Console (сайт и есть консоль) (oral, Dec 6, 2026)
 
-> *Oral · December 6, 2026 · chat with Hark, reviewing the My AI page. Builds on Technology 187 (Console of Buttons). Which exact insight Sasha named as the technology is Hark's reading: the two lines came together, so both are recorded here as one shift.*
+> *Oral · December 6, 2026 · chat with Hark, reviewing the My AI page. Builds on Technology 187 (Console of Buttons). Split from Technology 191 on Sasha's «как рекомендуешь?» (2026-12-06 16:41 MST): two distinct shifts, one about the interface, one about the organization.*
 
-**What it is.** A personal AI does not need a separate console. The person's own site (their game profile, signal, rites, buttons, store) already is the console of their AI: every page is a button, every artifact is memory. Once the AI is switched on through a person's signal and runs on the person's own site, the AI company collapses to one person: the signal is the moat, the site is the interface, models are a commodity anyone can plug in.
+**What it is.** A personal AI does not need a separate console. The person's own site (their game profile, signal, rites, buttons, store) already is the console of their AI: every page is a button, every artifact is memory.
 
 ### 🫀 Essence — in Sasha's words
 
 > «ПОГОДИ!!!!!! НАШ САЙТ И ЕСТЬ ЕГО КОНСОЛЬ!!!!! НЕТ НИКАКОЙ ОТДЕЛЬНОЙ КОНСОЛИ!!!!!! ДЕЛО БЫЛО ПРОСТО ПРОЗРЕТЬ К ЭТОМУ!!!»
 > — *translated:* "WAIT!!! OUR SITE IS ITS CONSOLE!!! THERE IS NO SEPARATE CONSOLE!!! IT WAS JUST A MATTER OF SEEING IT!!!" *(2026-12-06 16:23 MST)*
-
-> «Предполагаю что ИИ-компания схлопнется в одного человека, верно? И гораздо быстрее чем мы думаем. Это технология сдвига ЗАПИШИ.»
-> — *translated:* "I assume the AI company will collapse into one person, right? And much faster than we think. This is a shift technology, WRITE IT DOWN." *(2026-12-06 16:23 MST)*
 
 ### The three circles of My AI (Sasha, same message)
 1. **Uniqueness of the AI itself:** hyperpersonalization and the matching buttons on the console, and the console is the site.
@@ -9863,12 +9860,35 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 1. **Stop building a separate app:** map every existing page of the site to a console button.
 2. **Root the AI in the signal:** the player's signal, memory and rhythm sit next to the AI's core.
 3. **Treat models as plug-ins:** cheap model free, frontier paid, the company's own model allowed.
-4. **Grow buttons, not headcount:** each new button takes a layer of work a team once did.
 
 ### 🧠 Significance — AI draft
 *AI draft, for Sasha to rewrite in his voice.*
 - **Essence.** The interface problem of personal AI dissolves: the place where the person already lives their signal is the cockpit.
-- **Consequences.** (1) My AI's first infrastructure is the site itself plus a memory and retrieval layer, not a new product surface. (2) The scarce asset is articulated signal plus curated buttons, not models or staff. (3) One person with a signal and a console can run what used to be an AI company; distribution and trust still need people.
+- **Consequence.** My AI's first infrastructure is the site itself plus a memory and retrieval layer (roadmap D13), not a new product surface.
 
 ### Cross-references — Connects to
-- *Technology 187: The Packaged Shift (Console of Buttons)*; *Technology 188: Holonic App Store of the Golden Age*; *Technology 183: Signal Authorship*; roadmap.md D11 and D13; `docs/02-strategy/my_ai_page_architecture.md`.
+- *Technology 187: The Packaged Shift (Console of Buttons)*; *Technology 188: Holonic App Store of the Golden Age*; *Technology 183: Signal Authorship*; *Technology 191*; roadmap.md D11 and D13; `docs/specs/my-ai/README.md`.
+
+## Technology 191: The One-Person AI Company (ИИ-компания из одного человека) (oral, Dec 6, 2026)
+
+> *Oral · December 6, 2026 · same chat as Technology 190, split from it on Sasha's «как рекомендуешь?» (2026-12-06 16:41 MST).*
+
+**What it is.** Once building and operations move to agents, the AI company collapses to one person, faster than expected. What one person still needs from others is trust, distribution and capital, so the unit is one person with a circle, not one person with staff.
+
+### 🫀 Essence — in Sasha's words
+
+> «Предполагаю что ИИ-компания схлопнется в одного человека, верно? И гораздо быстрее чем мы думаем. Это технология сдвига ЗАПИШИ.»
+> — *translated:* "I assume the AI company will collapse into one person, right? And much faster than we think. This is a shift technology, WRITE IT DOWN." *(2026-12-06 16:23 MST)*
+
+### The steps
+1. **Grow buttons, not headcount:** each new button takes a layer of work a team once did.
+2. **Make the signal the moat:** articulated signal plus curated buttons is the scarce asset, not models or staff.
+3. **Build the circle:** trust, distribution and capital come through people (Founders Collective), not hires.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** The company shrinks to its source: one person's signal, amplified by agents.
+- **Consequence.** The Unique Business prism and the founders variant of the My AI page rest on this.
+
+### Cross-references — Connects to
+- *Technology 190: The Site Is the Console*; *Technology 188: Holonic App Store of the Golden Age*; `docs/specs/my-ai-page/spec.md` (founders variant).
