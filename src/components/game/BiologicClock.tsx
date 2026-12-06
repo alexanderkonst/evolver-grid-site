@@ -135,9 +135,6 @@ const SILVER = "#d9d1b4"; // the Year ring on the card (rgb 217, 209, 180)
 /** The Day ring: warm amber, from the night end (rgb 245, 160, 70) to the evening end (rgb 214, 120, 60), so it reads apart from the gold Year. */
 const AMBER = "#f5a046";
 const AMBER_DEEP = "#d6783c";
-/** The Year ring is the solar year: gold neon, one colour on all four sections (Sasha, 2026-11-29). Core rgb 255, 214, 120; glow rgb 255, 190, 80. */
-export const YEAR_GOLD = "#ffd678";
-export const YEAR_GOLD_GLOW = "#ffbe50";
 const MOON_DARK = "#343640"; // a new moon: dark
 const MOON_LIT = "#fff1d6"; // a full moon: cream
 /** How lit each phase is, in `MOON_PHASES` order (New Moon … Waning Crescent): the segment colour is a mix by this. */
@@ -174,6 +171,40 @@ export const mixHex = (a: string, b: string, t: number): string => {
 };
 /** The Moon ring's eight segment colours: dark → cream by how lit the phase is. */
 export const MOON_SEGMENT_COLOURS: readonly string[] = MOON_ILLUMINATION.map((k) => mixHex(MOON_DARK, MOON_LIT, k));
+
+/**
+ * The Year ring is a fuel gauge (spec «Year ring: solar burn-down, fuel gauge»): the colour belongs to the POSITION on the ring, from the
+ * birthday (turn 0, top) clockwise to the next one (turn 1), bright yellow → deep yellow → orangish → amber → deep orange-amber. Linear
+ * mix between the stops, so the colour never steps. [turn, core, glow].
+ */
+const YEAR_STOPS: ReadonlyArray<readonly [number, string, string]> = [
+  [0, "#fff07a", "#ffe04a"],
+  [0.25, "#ffd23c", "#ffc21e"],
+  [0.5, "#ffb53a", "#ffa01e"],
+  [0.75, "#ff9a2a", "#ff8418"],
+  [0.875, "#f57a1c", "#e86410"],
+  [1, "#e8661a", "#d8540c"],
+];
+const yearStopMix = (turn: number, which: 1 | 2): string => {
+  const x = Math.min(1, Math.max(0, turn));
+  let i = 0;
+  while (i < YEAR_STOPS.length - 2 && x > YEAR_STOPS[i + 1][0]) i++;
+  const [t0, ...a] = YEAR_STOPS[i];
+  const [t1, ...b] = YEAR_STOPS[i + 1];
+  return mixHex(a[which - 1], b[which - 1], (x - t0) / (t1 - t0));
+};
+/** The Year ring's core colour at a position (0 = birthday … 1 = next birthday). */
+export const YEAR_COLOUR_AT = (turn: number): string => yearStopMix(turn, 1);
+/** The Year ring's glow colour at a position. */
+export const YEAR_GLOW_AT = (turn: number): string => yearStopMix(turn, 2);
+/**
+ * The extra halo on the lit Year ring after the birthday, by whole days since it: the birthday itself the strongest, the 2 days after about half,
+ * then none. `radius` scales the glow strokes' width (1 = normal), `opacity` is the extra on their opacity (0.6 = +60%).
+ */
+export const YEAR_BIRTHDAY_GLOW = (daysSinceBirthday: number | null): { radius: number; opacity: number } =>
+  daysSinceBirthday === 0 ? { radius: 2, opacity: 0.6 }
+  : daysSinceBirthday === 1 || daysSinceBirthday === 2 ? { radius: 1.5, opacity: 0.3 }
+  : { radius: 1, opacity: 0 };
 
 /** A colour a little darker or lighter (towards `to`) until it reaches `min`:1 on a background of luminance `bgLum`. */
 const reachContrast = (hex: string, bgLum: number, to: "#ffffff" | "#000000", min = 4.5): string => {
@@ -392,6 +423,20 @@ export const daysToBirthday = (birthday: string, nowMs: number): { days: number;
   return { days: Math.round((next - today) / 86_400_000), label: `${day} ${MONTHS[month - 1]}` };
 };
 
+/** Whole local days from the last birthday (today counts as 0) to now; null for a malformed birthday. */
+export const daysSinceBirthday = (birthday: string, nowMs: number): number | null => {
+  const parts = birthday.split("-");
+  if (parts.length !== 3) return null;
+  const month = parseInt(parts[1], 10);
+  const day = parseInt(parts[2], 10);
+  if (!(month >= 1 && month <= 12) || !(day >= 1 && day <= 31)) return null;
+  const now = new Date(nowMs);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  let last = new Date(now.getFullYear(), month - 1, day).getTime();
+  if (last > today) last = new Date(now.getFullYear() - 1, month - 1, day).getTime();
+  return Math.round((today - last) / 86_400_000);
+};
+
 /** Keys that activate the dial like a button. */
 export const isActivationKey = (key: string): boolean => key === "Enter" || key === " ";
 
@@ -591,30 +636,60 @@ const dayPartColour = (i: number): string => mixHex(AMBER, AMBER_DEEP, (i + 0.5)
 /** Where a section is relative to now: lived (all before), now (split by it), ahead (all after). */
 const sectionState = (a0: number, a1: number, now: number): "lived" | "now" | "ahead" => (now >= a1 ? "lived" : now < a0 ? "ahead" : "now");
 
+/** The longest piece of a position-coloured arc: 2° (spec: no visible steps). */
+const ARC_PIECE_TURN = 2 / 360;
+/** An opaque core piece runs this far (0.1°) into the next one. */
+const ARC_OVERLAP = 0.1 / 360;
+/** `from..to` (turns) cut into equal pieces of at most 2°, each with its middle. */
+const arcPieces = (from: number, to: number): Array<{ from: number; to: number; mid: number }> => {
+  const n = Math.max(1, Math.ceil((to - from) / ARC_PIECE_TURN - 1e-9));
+  const step = (to - from) / n;
+  return Array.from({ length: n }, (_, i) => ({ from: from + i * step, to: from + (i + 1) * step, mid: from + (i + 0.5) * step }));
+};
+
 /**
  * One section of a plasma ring, `a0..a1` turns (the gaps already taken off). The part AHEAD of now glows: stacked wider strokes
  * under a core of the section's colour and a hot centre line; the part LIVED is the same core width, dim, with no glow. No SVG filter.
  */
 const PlasmaSection = ({
-  r, a0, a1, now, colour, glow = colour, className, data,
-}: { r: number; a0: number; a1: number; now: number; colour: string; glow?: string; className: string; data: Record<string, string | number> }) => {
+  r, a0, a1, now, colour, glow = colour, colourAt, glowAt, halo = { radius: 1, opacity: 0 }, className, data,
+}: {
+  r: number; a0: number; a1: number; now: number; colour: string; glow?: string;
+  /** A colour by position (turns): the arcs are cut into short pieces, each in its own colour, so the section reads as one smooth gradient. */
+  colourAt?: (turn: number) => string; glowAt?: (turn: number) => string;
+  /** Extra halo on the glow (birthday): the glow strokes `radius` times wider, their opacity raised by `opacity`. */
+  halo?: { radius: number; opacity: number };
+  className: string; data: Record<string, string | number>;
+}) => {
   const split = Math.min(a1, Math.max(a0, now));
   const lived = arcPath(r, a0, split);
   const ahead = arcPath(r, split, a1);
+  const pieces = (from: number, to: number) => (colourAt ? arcPieces(from, to) : [{ from, to, mid: (from + to) / 2 }]);
+  const coreAt = (mid: number) => (colourAt ? colourAt(mid) : colour);
+  const glowOf = (mid: number) => (glowAt ? glowAt(mid) : glow);
+  const glowOpacity = (i: number) => Math.min(1, GLOW_OPACITY[i] * (1 + halo.opacity));
   return (
     <g className={`${className} is-${sectionState(a0, a1, now)}`} {...data} data-from={a0.toFixed(3)} data-to={a1.toFixed(3)}>
       <path className="bio-clock__plasma-under" d={arcPath(r, a0, a1)} fill="none" stroke={NIGHT} strokeOpacity={PLASMA_UNDER_OPACITY} strokeWidth={PLASMA.width + PLASMA_UNDER_EXTRA} strokeLinecap="butt" />
       {lived && (
         <g className="bio-clock__plasma-lived" fill="none" strokeLinecap="butt">
-          <path className="bio-clock__plasma-core" d={lived} stroke={colour} strokeWidth={PLASMA.width} strokeOpacity={LIVED_OPACITY} />
+          {pieces(a0, split).map((p) => (
+            <path key={p.from} className="bio-clock__plasma-core" d={arcPath(r, p.from, p.to)} stroke={coreAt(p.mid)} strokeWidth={PLASMA.width} strokeOpacity={LIVED_OPACITY} />
+          ))}
         </g>
       )}
       {ahead && (
         <g className="bio-clock__plasma-ahead" fill="none" strokeLinecap="butt">
-          {GLOW_WIDTHS.map((k, i) => (
-            <path key={k} className="bio-clock__plasma-glow" d={ahead} stroke={glow} strokeWidth={f(PLASMA.width * k)} strokeOpacity={GLOW_OPACITY[i]} />
+          {/* every glow layer first, then every core, so a neighbour's glow never paints over a core */}
+          {GLOW_WIDTHS.flatMap((k, i) =>
+            pieces(split, a1).map((p) => (
+              <path key={`${k}-${p.from}`} className="bio-clock__plasma-glow" d={arcPath(r, p.from, p.to)} stroke={glowOf(p.mid)} strokeWidth={f(PLASMA.width * k * halo.radius)} strokeOpacity={glowOpacity(i)} />
+            )),
+          )}
+          {pieces(split, a1).map((p, i, all) => (
+            // the opaque core of a piece runs a hair into the next one, so no seam shows between them
+            <path key={p.from} className="bio-clock__plasma-core" d={arcPath(r, p.from, i < all.length - 1 ? p.to + ARC_OVERLAP : p.to)} stroke={coreAt(p.mid)} strokeWidth={PLASMA.width} />
           ))}
-          <path className="bio-clock__plasma-core" d={ahead} stroke={colour} strokeWidth={PLASMA.width} />
           <path className="bio-clock__plasma-hot" d={ahead} stroke="#fff" strokeWidth={f(PLASMA.width * 0.34)} strokeOpacity={0.55} />
         </g>
       )}
@@ -1106,6 +1181,7 @@ export const BiologicClockFace = ({
   const yearP = solar.personalProgress;
   const weekP = (weekNow + dayP) / 7; // where «now» is on the Week ring: the day plus how much of it has passed
   const seasonNow = Math.min(3, Math.floor(yearP * 4));
+  const yearHalo = YEAR_BIRTHDAY_GLOW(birthday ? daysSinceBirthday(birthday, nowMs) : null); // the birthday and the 2 days after glow wider
 
   // ── Words ──
   const weekDay = (i: number) => PLANETARY_DAYS[mod(i, 7)];
@@ -1151,7 +1227,7 @@ export const BiologicClockFace = ({
   if (hasBirthday && corners.year) {
     labelDefs.push({
       ring: "year", corner: corners.year, name: fmt("village.clock.yearRing", "Year").toLowerCase(),
-      word: yearName.toLowerCase(), colour: labelColour(YEAR_GOLD), dot: polar(PLASMA.year, yearP),
+      word: yearName.toLowerCase(), colour: labelColour(YEAR_COLOUR_AT(yearP)), dot: polar(PLASMA.year, yearP),
     });
   }
   const dayPart = dayPartIndex(dayP);
@@ -1266,7 +1342,7 @@ export const BiologicClockFace = ({
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
         <ClayGrooves ink={style.groove} uid={uid} />
 
-        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, all in solar gold, a gap between sections ── */}
+        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, one burn-down gradient (yellow → amber) by position, a gap between sections ── */}
         {expanded && (
           <g className="bio-clock__ring" data-ring="year">
             {!birthdayLoading && <title>{hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress}</title>}
@@ -1279,13 +1355,15 @@ export const BiologicClockFace = ({
                     a0={q / 4 + SEG_GAP}
                     a1={(q + 1) / 4 - SEG_GAP}
                     now={yearP}
-                    colour={YEAR_GOLD}
-                    glow={YEAR_GOLD_GLOW}
+                    colour={YEAR_COLOUR_AT(yearP)}
+                    colourAt={YEAR_COLOUR_AT}
+                    glowAt={YEAR_GLOW_AT}
+                    halo={yearHalo}
                     className="bio-clock__year"
                     data={{ "data-season": q }}
                   />
                 ))}
-                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={YEAR_GOLD} uid={uid} />
+                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={YEAR_COLOUR_AT(yearP)} uid={uid} />
               </>
             ) : (
               // no birthday: the four sections still read, at the ring's own thickness, in neutral silver; no glow, no dot, no season colours

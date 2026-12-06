@@ -4,11 +4,12 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
+import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
   BiologicClockFace, CROWN, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
-  MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_GOLD, YEAR_GOLD_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
-  daysToBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
+  MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_COLOUR_AT, YEAR_GLOW_AT, YEAR_BIRTHDAY_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
+  daysToBirthday, daysSinceBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
   type ClockView, type Finish,
 } from "../BiologicClock";
@@ -892,16 +893,20 @@ describe("Year and Day v9: plasma rings (#608)", () => {
     expect(dayPartIndex(0.9999)).toBe(3);
   });
 
-  it("section colours: Year = gold neon on all four sections (glow in a warmer gold); Day = amber, deeper towards the evening", () => {
-    const year = yearRing(v3(), );
-    for (let q = 0; q < 4; q++) {
-      const sec = new RegExp(`data-season="${q}".*?(?=data-season="${q + 1}"|data-now-dot|data-ring=|$)`, "s").exec(year)![0];
-      expect(sec).toContain(`stroke="${YEAR_GOLD}"`);
-    }
-    expect(year).toMatch(new RegExp(`class="bio-clock__plasma-glow"[^>]*stroke="${YEAR_GOLD_GLOW}"`)); // the part ahead glows warmer
-    expect(YEAR_GOLD).toBe("#ffd678"); // rgb 255, 214, 120
-    expect(YEAR_GOLD_GLOW).toBe("#ffbe50"); // rgb 255, 190, 80
-    for (const old of ["#6f8fd8", "#6cbf7a", "#eb8a3d", "#b5503f"]) expect(year).not.toContain(old);
+  it("section colours: Year = solar burn-down (bright yellow at the birthday → deep orange-amber at the next one), one gradient through all four sections; Day = amber, deeper towards the evening", () => {
+    const year = yearRing(v3());
+    // the first colour on the ring is the start of the ring, the last is its end; every core colour is the helper's colour at some position
+    const cores = [...year.matchAll(/<path class="bio-clock__plasma-core"[^>]*stroke="(#[0-9a-f]{6})"/g)].map((m) => m[1]);
+    expect(cores.length).toBeGreaterThan(40); // short arcs, not four flat sections
+    expect(new Set(cores).size).toBeGreaterThan(8); // smooth: many different colours
+    const rank = (hex: string) => parseInt(hex.slice(3, 5), 16); // green channel falls from #f0 to #66 along the ring
+    const ahead = [...year.matchAll(/<g class="bio-clock__plasma-ahead"[^>]*>(.*?)<\/g>/gs)].map((m) => m[1]);
+    const aheadCores = ahead.flatMap((a) => [...a.matchAll(/<path class="bio-clock__plasma-core"[^>]*stroke="(#[0-9a-f]{6})"/g)].map((m) => m[1]));
+    for (let i = 1; i < aheadCores.length; i++) expect(rank(aheadCores[i])).toBeLessThanOrEqual(rank(aheadCores[i - 1])); // never goes back: no steps up
+    expect(aheadCores[aheadCores.length - 1]).toMatch(/^#e[89a-f]/); // the end of the ring is deep orange-amber
+    for (const old of ["#6f8fd8", "#6cbf7a", "#eb8a3d", "#b5503f", "#ffd678", "#ffbe50"]) expect(year).not.toContain(old);
+    // the glow takes the glow colour at its position
+    expect(year).toMatch(/class="bio-clock__plasma-glow"[^>]*stroke="#[0-9a-f]{6}"/);
     const day = dayRing(v3());
     const colours = DAY_PARTS.map((p, i) => {
       const sec = new RegExp(`data-day-part="${p}".*?(?=data-day-part="${DAY_PARTS[i + 1]}"|data-now-dot|data-ring=|$)`, "s").exec(day)![0];
@@ -1421,5 +1426,84 @@ describe("walk-through point fixes (#614)", () => {
       expect(new Set(under).size).toBe(1);
       expect(Number(under[0])).toBeGreaterThan(PLASMA.width);
     }
+  });
+});
+
+describe("Year ring colour helpers (spec «Year ring: solar burn-down, fuel gauge»)", () => {
+  it("YEAR_COLOUR_AT / YEAR_GLOW_AT hit the spec stops exactly", () => {
+    expect([0, 0.25, 0.5, 0.75, 0.875, 1].map(YEAR_COLOUR_AT)).toEqual(["#fff07a", "#ffd23c", "#ffb53a", "#ff9a2a", "#f57a1c", "#e8661a"]);
+    expect([0, 0.25, 0.5, 0.75, 0.875, 1].map(YEAR_GLOW_AT)).toEqual(["#ffe04a", "#ffc21e", "#ffa01e", "#ff8418", "#e86410", "#d8540c"]);
+  });
+
+  it("between two stops the colour is strictly between them (a gradient, never a step); outside 0..1 it clamps", () => {
+    const [c, a, b] = [YEAR_COLOUR_AT(0.125), YEAR_COLOUR_AT(0), YEAR_COLOUR_AT(0.25)];
+    expect(c).not.toBe(a);
+    expect(c).not.toBe(b);
+    expect(c).toBe(mixHex("#fff07a", "#ffd23c", 0.5));
+    const g = [YEAR_GLOW_AT(0.125), YEAR_GLOW_AT(0), YEAR_GLOW_AT(0.25)];
+    expect(g[0]).toBe(mixHex("#ffe04a", "#ffc21e", 0.5));
+    expect(YEAR_COLOUR_AT(-1)).toBe("#fff07a");
+    expect(YEAR_COLOUR_AT(2)).toBe("#e8661a");
+    // the green channel only ever falls along the ring
+    let prev = 256;
+    for (let i = 0; i <= 200; i++) {
+      const gch = parseInt(YEAR_COLOUR_AT(i / 200).slice(3, 5), 16);
+      expect(gch).toBeLessThanOrEqual(prev);
+      prev = gch;
+    }
+  });
+
+  it("birthday glow: day 0 strongest, days 1–2 weaker, day 3 on none", () => {
+    const [d0, d1, d2, d3, d100] = [0, 1, 2, 3, 100].map(YEAR_BIRTHDAY_GLOW);
+    expect(d0.radius).toBeCloseTo(2, 5);
+    expect(d0.opacity).toBeCloseTo(0.6, 5);
+    expect(d1).toEqual(d2);
+    expect(d1.radius).toBeCloseTo(1.5, 5);
+    expect(d1.opacity).toBeCloseTo(0.3, 5);
+    expect(d1.radius).toBeLessThan(d0.radius);
+    expect(d1.opacity).toBeLessThan(d0.opacity);
+    expect(d3).toEqual({ radius: 1, opacity: 0 });
+    expect(d100).toEqual(d3);
+  });
+
+  it("daysSinceBirthday counts local days from the last birthday; null for a malformed one", () => {
+    const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h, 0).getTime();
+    expect(daysSinceBirthday("1985-01-04", at(2026, 1, 4, 0))).toBe(0);
+    expect(daysSinceBirthday("1985-01-04", at(2026, 1, 4, 23))).toBe(0);
+    expect(daysSinceBirthday("1985-01-04", at(2026, 1, 6))).toBe(2);
+    expect(daysSinceBirthday("1985-01-04", at(2026, 1, 7))).toBe(3);
+    expect(daysSinceBirthday("1985-01-04", at(2026, 1, 3))).toBe(364); // the day before: almost a full year since the last one
+    expect(daysSinceBirthday("nonsense", at(2026, 1, 4))).toBeNull();
+  });
+
+  it("the Year ring, dot and label follow the helper; the birthday halo shows on the birthday and fades by day 3", () => {
+    const at = (y: number, m: number, d: number) => new Date(y, m - 1, d, 12, 0).getTime();
+    const html = (t: number) =>
+      renderToStaticMarkup(
+        <MemoryRouter>
+          <BiologicClockFace cycles={getAllCyclesV2(t, "1985-01-04")} nowMs={t} birthday="1985-01-04" view={3} onCycleView={() => {}} size={340} />
+        </MemoryRouter>,
+      );
+    const widest = (h: string) => Math.max(...[...h.matchAll(/class="bio-clock__plasma-glow"[^>]*stroke-width="([\d.]+)"/g)].map((m) => Number(m[1])));
+    const yearOf = (h: string) => /data-ring="year".*?(?=data-ring="day")/s.exec(h)![0];
+    const w = [at(2026, 1, 4), at(2026, 1, 5), at(2026, 1, 7), at(2026, 6, 1)].map((t) => widest(yearOf(html(t))));
+    expect(w[0]).toBeGreaterThan(w[1]);
+    expect(w[1]).toBeGreaterThan(w[2]);
+    expect(w[2]).toBe(w[3]); // day 3 = the normal glow
+    // the dot takes the core colour at its position
+    const t = at(2026, 6, 1);
+    const p = getAllCyclesV2(t, "1985-01-04").solar.personalProgress;
+    expect(yearOf(html(t))).toMatch(new RegExp(`data-now-dot="year".*?stroke="${YEAR_COLOUR_AT(p)}"`, "s"));
+  });
+});
+
+describe("Moon ring order is pinned (src/lib/moonRing.ts; not changed by the Year ring work)", () => {
+  it("Fading Half · Intending at 12 o'clock, clockwise, Past Full · Celebrating last", () => {
+    expect(MOON_DISPLAY_ORDER).toEqual([6, 7, 0, 1, 2, 3, 4, 5]);
+    expect(MOON_DISPLAY_ORDER.map((i) => `${MOON_PHASE_DISPLAY_EN[i]} · ${phaseWord(MOON_PHASES[i].energy)}`)).toEqual([
+      "Fading Half · Intending", "Fading Crescent · Planning", "New Moon · Clearing", "Growing Crescent · Resourcing",
+      "Growing Half · Clarifying", "Almost Full · Prepping", "Full Moon · Harvesting", "Past Full · Celebrating",
+    ]);
+    expect(moonDisplayTurn(270 / 360)).toBeCloseTo(0, 10); // phase 1 opens at 12 o'clock
   });
 });
