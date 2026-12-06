@@ -12,8 +12,10 @@
 /consciousness/   /consciousness/index.html   200
 /metacrisis   /metacrisis/index.html   200
 /metacrisis/   /metacrisis/index.html   200
-/unique-business   /unique-business/index.html   200
-/unique-business/   /unique-business/index.html   200
+/business   /business/index.html   200
+/business/   /business/index.html   200
+/unique-business   /business   301
+/unique-business/   /business   301
 
 # SPA fallback for the React app (everything else).
 /* /index.html 200

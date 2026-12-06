@@ -17,11 +17,11 @@
       "destination": "/metacrisis/index.html"
     },
     {
-      "source": "/unique-business",
-      "destination": "/unique-business/index.html"
+      "source": "/business",
+      "destination": "/business/index.html"
     },
     {
-      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|unique-business|.*\\..*$).*)",
+      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|business|.*\\..*$).*)",
       "destination": "/index.html"
     }
   ],
@@ -52,6 +52,18 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/unique-business",
+      "destination": "/business",
+      "permanent": true
+    },
+    {
+      "source": "/unique-business/",
+      "destination": "/business",
+      "permanent": true
     }
   ]
 }
