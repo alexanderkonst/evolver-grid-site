@@ -827,6 +827,28 @@ export const CROWN = {
   headX0: 202, headX1: 207.6, headHalfH: 9, stripW: 1.2,
   hitPxW: 44, hitPxH: 64, dragStepPx: 18,
 } as const;
+/**
+ * Ancient-futurist finish (spec «Ancient-futurist finish», sketch v12). Static; nothing is removed, the clays are untouched.
+ * The crown's middle third is a smooth electrum band (the knurl stays at both ends); the moonlight seam runs along it and as one thin ring just
+ * inside the outer rim (r 98.8: inside the clay edge at 100, outside the sockets' ring at 95.75 + 2.3), so it flows from the rim into the crown.
+ * Cool light (core #d6e4ff, glow #5a78aa) against the warm Year fuel; the glow never reaches the clay's edge, so it cannot tint the Year ring.
+ */
+export const CROWN_BAND = { halfH: CROWN.headHalfH / 3 } as const;
+export const MOON_SEAM = {
+  core: "#d6e4ff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
+  /** core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100. */
+  coreW: 1.1, glowW: [2.2, 1.6] as readonly number[], glowOpacity: [0.16, 0.3] as readonly number[], coreOpacity: 0.92,
+} as const;
+/**
+ * Guilloché on the centre plate: a rose of fine ellipses turned about the centre (the look of an engine-turned dial), under the words and the
+ * emblem. The live dial had no vector guilloché to measure «2× more visible» against, so the baseline is the 0.11 hairline of the sketch before
+ * v12; contrast is doubled (0.22) and the line stays hair-thin (0.2 unit) so the words keep their 4.5:1. Ink follows the clay.
+ */
+export const GUILLOCHE = {
+  lines: 48, rx: 49.5, ry: 27, width: 0.2, baselineOpacity: 0.11, opacity: 0.22,
+  ink: { wheel: "#2b2620", dry: "#2b2620", moonlit: "#e4dbc6" } as Record<Finish, string>,
+} as const;
+
 /** Sockets run top → bottom beside the crown: wheel (top), dry (middle), moonlit (bottom). */
 /** The finish's socket, in turns from 12 o'clock: wheel at the top of the crown, dry in the middle (3 o'clock), moonlit at the bottom. */
 export const finishPointTurn = (finish: Finish): number => 0.25 + (CROWN.firstDeg + FINISHES.indexOf(finish) * CROWN.stepDeg) / 360;
@@ -836,16 +858,25 @@ const GROOVE_TO = 0.25 + (CROWN.firstDeg + 2 * CROWN.stepDeg + 2) / 360;
 /** Knurl grooves along the head's axis: one line every 0.9 unit, clear of the end face where the light strip sits. */
 const KNURL_STEP = 0.9;
 const KNURL_Y0 = 100 - CROWN.headHalfH + 0.9;
-const KNURL_GROOVES = Math.floor((2 * CROWN.headHalfH - 1.8) / KNURL_STEP) + 1;
+const KNURL_ALL = Math.floor((2 * CROWN.headHalfH - 1.8) / KNURL_STEP) + 1;
+/** The knurl stays at both ends; the middle third (the smooth band) has none. */
+const KNURL_YS = Array.from({ length: KNURL_ALL }, (_, i) => KNURL_Y0 + i * KNURL_STEP).filter((y) => Math.abs(y - 100) > CROWN_BAND.halfH + 0.2);
+const KNURL_GROOVES = KNURL_YS.length;
 const crownKnurlPath = (): string => {
   const out: string[] = [];
-  for (let i = 0; i < KNURL_GROOVES; i++) {
-    const y = KNURL_Y0 + i * KNURL_STEP;
+  for (const y of KNURL_YS) {
     out.push(`M${f(CROWN.headX0 + 0.4)} ${f(y)} L${f(CROWN.headX1 - CROWN.stripW - 0.2)} ${f(y)}`);
   }
   return out.join(" ");
 };
 const CROWN_KNURL = crownKnurlPath();
+/** Carved sun-ray ticks in the band, above and below the seam: slightly slanted, four lengths, never a mechanical row of identical bars. */
+const CROWN_MARKS = [203.0, 203.9, 204.8, 205.7]
+  .flatMap((x, i) => {
+    const len = [1.6, 1.0, 1.9, 1.3][i];
+    return [-1, 1].map((sgn) => `M${f(x)} ${f(100 + sgn * 0.95)} L${f(x + 0.25)} ${f(100 + sgn * (0.95 + len))}`);
+  })
+  .join(" ");
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -878,6 +909,7 @@ const FinishCrown = ({
   const headW = CROWN.headX1 - CROWN.headX0;
   const stripX = CROWN.headX1 - CROWN.stripW;
   const stripH = 2 * CROWN.headHalfH - 2;
+  const bandW = headW - CROWN.stripW; // the band stops at the end face, where the light strip sits
   const svg = (
     <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <defs>
@@ -900,6 +932,23 @@ const FinishCrown = ({
           <stop offset="50%" stopColor="#fff4dc" />
           <stop offset="100%" stopColor="#e8c06a" />
         </linearGradient>
+        {/* the smooth middle band: electrum, softer than the knurled ends (light from the upper left, one soft sheen) */}
+        <linearGradient id={`bc-crown-band-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#7c7465" />
+          <stop offset="28%" stopColor="#e9dfc6" />
+          <stop offset="50%" stopColor="#cfc3a8" />
+          <stop offset="100%" stopColor="#5f574a" />
+        </linearGradient>
+        {/* the moonstone cabochon: milky blue-white, lit from the upper left */}
+        <radialGradient id={`bc-moonstone-${uid}`} cx="0.38" cy="0.34" r="0.75">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="45%" stopColor={MOON_SEAM.stone} />
+          <stop offset="100%" stopColor="#8fa6d4" />
+        </radialGradient>
+        <radialGradient id={`bc-moonstone-glow-${uid}`}>
+          <stop offset="30%" stopColor="#bcd0ff" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#bcd0ff" stopOpacity="0" />
+        </radialGradient>
         <radialGradient id={`bc-crown-halo-${uid}`}>
           <stop offset="20%" stopColor="#ffe9b0" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#ffe9b0" stopOpacity="0" />
@@ -948,6 +997,25 @@ const FinishCrown = ({
           <rect x={f(stripX - 0.4)} y={f(top + 1 - 0.4)} width={f(CROWN.stripW + 0.8)} height={f(stripH + 0.8)} rx={1} strokeWidth={0.7} strokeOpacity={0.3} />
         </g>
         <rect className="bio-clock__crown-strip" x={f(stripX)} y={f(top + 1)} width={f(CROWN.stripW)} height={f(stripH)} rx={0.6} fill={`url(#bc-crown-strip-${uid})`} />
+        {/* the smooth band over the middle third: thin engraved edges (a dark cut and a light lip), small carved sun-ray ticks, the moonlight seam */}
+        <rect className="bio-clock__crown-band" x={CROWN.headX0} y={f(100 - CROWN_BAND.halfH)} width={f(bandW)} height={f(2 * CROWN_BAND.halfH)} fill={`url(#bc-crown-band-${uid})`} />
+        {[-1, 1].map((sgn) => (
+          <line key={sgn} className="bio-clock__crown-band-edge" x1={CROWN.headX0} y1={f(100 + sgn * CROWN_BAND.halfH)} x2={f(CROWN.headX0 + bandW)} y2={f(100 + sgn * CROWN_BAND.halfH)} stroke="#1d1812" strokeOpacity={0.62} strokeWidth={0.3} />
+        ))}
+        <path className="bio-clock__crown-band-lip" d={`M${CROWN.headX0} ${f(100 - CROWN_BAND.halfH + 0.32)} L${f(CROWN.headX0 + bandW)} ${f(100 - CROWN_BAND.halfH + 0.32)} M${CROWN.headX0} ${f(100 + CROWN_BAND.halfH + 0.32)} L${f(CROWN.headX0 + bandW)} ${f(100 + CROWN_BAND.halfH + 0.32)}`} fill="none" stroke="#fff" strokeOpacity={0.3} strokeWidth={0.2} />
+        <g className="bio-clock__crown-marks" fill="none">
+          <path d={CROWN_MARKS} stroke="#1d1812" strokeOpacity={0.6} strokeWidth={0.26} strokeLinecap="round" />
+        </g>
+        <g className="bio-clock__crown-moonseam" fill="none" strokeLinecap="round">
+          <line x1={f(100 + MOON_SEAM.rimR)} y1={C} x2={f(CROWN.headX0 + bandW - 0.2)} y2={C} stroke={MOON_SEAM.glow} strokeOpacity={MOON_SEAM.glowOpacity[1]} strokeWidth={1.5} />
+          <line className="bio-clock__crown-seam-link" x1={f(100 + MOON_SEAM.rimR)} y1={C} x2={CROWN.headX0} y2={C} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={0.45} />
+          <line x1={CROWN.headX0} y1={C} x2={f(CROWN.headX0 + bandW - 0.2)} y2={C} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={0.45} />
+        </g>
+        <g className="bio-clock__crown-moonstone">
+          <circle cx={f(CROWN.headX1 - 1)} cy={C} r={4.2} fill={`url(#bc-moonstone-glow-${uid})`} fillOpacity={0.5} />
+          <ellipse className="bio-clock__crown-moonstone-body" cx={f(CROWN.headX1 - 1)} cy={C} rx={1.15} ry={2.6} fill={`url(#bc-moonstone-${uid})`} stroke="#6d6557" strokeWidth={0.25} />
+          <ellipse className="bio-clock__crown-moonstone-highlight" cx={f(CROWN.headX1 - 1.35)} cy={f(C - 1.1)} rx={0.32} ry={0.85} fill="#fff" fillOpacity={0.85} />
+        </g>
       </g>
 
       {onCycle && (
@@ -1341,6 +1409,19 @@ export const BiologicClockFace = ({
 
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
         <ClayGrooves ink={style.groove} uid={uid} />
+
+        {/* ── Ancient-futurist finish (static): the moonlight seam as one thin ring just inside the outer rim, and the guilloché on the centre plate ── */}
+        <g className="bio-clock__rim-seam" fill="none" aria-hidden="true">
+          {MOON_SEAM.glowW.map((w, i) => (
+            <circle key={w} cx={C} cy={C} r={MOON_SEAM.rimR} stroke={MOON_SEAM.glow} strokeOpacity={MOON_SEAM.glowOpacity[i]} strokeWidth={w} />
+          ))}
+          <circle cx={C} cy={C} r={MOON_SEAM.rimR} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={MOON_SEAM.coreW} />
+        </g>
+        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} aria-hidden="true">
+          {Array.from({ length: GUILLOCHE.lines }, (_, i) => (
+            <ellipse key={i} cx={C} cy={C} rx={GUILLOCHE.rx} ry={GUILLOCHE.ry} transform={`rotate(${f((i * 180) / GUILLOCHE.lines)} ${C} ${C})`} />
+          ))}
+        </g>
 
         {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, one burn-down gradient (yellow → amber) by position, a gap between sections ── */}
         {expanded && (
