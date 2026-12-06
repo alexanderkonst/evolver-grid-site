@@ -486,3 +486,13 @@ Tests: `BiologicClock.test.tsx` (4b, 4c) and `e2e/tests/clock-panel-623.spec.ts`
 
 Not changed (by decision): Moon / Week ring design, emblem, finishes, crown look. Left as is, for Sasha: the Moon block's «before …» line still reads the engine word (Resourcing) while the centre reads the locale word (Gathering) for the second phase.
 Tests: `BiologicClock.dayWords.test.tsx`, `BiologicClock.test.tsx` (4, 4c, 4d), `clockStage.test.ts`, `ClockStagePage.test.tsx`, `shellWave3.test.ts`, and `e2e/tests/clock-stage-626.spec.ts` (1280×800, 1440×900, 1920×1200, 1024×1366 with the menu open and folded; 390×844; guest).
+
+### Finish fixes after the live check (Sasha «Да делай», 2026-12-06 12:54 CST)
+
+Live check of #660 on /village (guest, 200 px dial) found three gaps. Fix only these; nothing else changes.
+
+1. **Guilloché must be visible.** At 200 px the centre plate reads as a smooth grey disc. Raise contrast until the engraved rose is clearly seen at 200 px and at 1280 (target: opacity about 0.45 on moonlit, stroke about 0.3 units, or whatever reaches that), while the centre words stay fully readable (no line crosses inside a word's box at full strength; dim under the words if needed).
+2. **Rim seam must read blue, not white.** Keep it thin and inside the rim. Shift the core toward a clear moon-blue (for example `#b8cdff`) and strengthen the `#5a78aa` glow so the blue tint is visible at 200 px. It must still not touch or tint the Year ring.
+3. **ЭКВИЛИБРИУМ must stay readable where the lit moon segment crosses it.** Position, size and letter shapes stay exactly as now. Draw the word ring above the lit segment and give the letters a soft dark under-edge (or local dimming of the segment under the letters) so they keep contrast on the cream light. Check its reading direction is unchanged.
+
+Crown: no change in this pass (its details are fine when zoomed; size is a separate decision).
