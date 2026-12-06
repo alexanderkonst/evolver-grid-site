@@ -11,8 +11,8 @@ Plain English: every part of the system exists to help something return to the e
 ## The system in seven steps (Sasha, 2026-12-06)
 Sasha's own short description of the Etalon System (Infrastructure of the Golden Age), 2026-12-06 13:52–14:05 MST, in plain English:
 1. **Thesis.** Entrepreneurship becomes radically simpler when you build directly from your signal of uniqueness.
-2. **The signal can be formulated, and it pays to.** The more precise the formulation, the more the business pours out of the person's unique signal like a waterfall: it shows where their energy flows, fractally reflecting their uniqueness.
-3. **Uniqueness scanner.** A technology that formulates the signal in minutes.
+2. **The signal can be articulated, and it pays to.** The more precise the articulation, the more the business pours out of the person's unique signal like a waterfall: it shows where their energy flows, fractally reflecting their uniqueness.
+3. **Uniqueness scanner.** A technology that articulates the signal in minutes.
 4. **One laser focus in ~3 hours.** With Sasha's facilitation, an AI trained on examples of such businesses and a sequential playbook build the business strategy for one founder or a group.
 5. **Commercial readiness in 1 month.** The playbook continues to commercial readiness and an early product-market-fit signal; first sales guaranteed. *Tested and working up to here.*
 6. **Founders Collective.** A simple, self-organizing, decentralized collective of sovereign founders; 10% revenue share to the collective, stepwise on current results; leave anytime. *No one has reached it yet.*
