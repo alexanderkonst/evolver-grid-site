@@ -280,22 +280,38 @@ Decided: three cycles always visible (Moon, Week, Year), no Day ring, no clicks 
 Next: sketch v4 from the live screenshot, fixing the roast of premium-next-v3 (clay kept, carved v5 wordmark, moon glow inside the channel, week as lit metal not tubes, fewer rims, planet scale, no moiré) → Sasha's yes on the look → build issue. Part A ships first; no-clicks/no-Day ships with premium.
 
 
-### Year ring: solar burn-down, yellow → amber (Sasha 2026-12-05 18:50 CST «Да, делай спеку и отправляй»). Supersedes «Year ring colour» (2026-11-29, one gold colour) where they differ.
+### Year ring: solar burn-down, fuel gauge (Sasha 2026-12-05 18:50 CST «Да, делай спеку и отправляй»; colours and birthday glow refined 18:56 CST «Спеку, и делай»). Supersedes «Year ring colour» (2026-11-29, one gold colour) where they differ.
 
-Why: the solar year's energy runs out toward the birthday; the colour shows it without words.
+Why: the Year ring is a fuel tank. What is lit is what is left of this solar year; its colour shows how far the fuel has burned.
 
-1. **Colour by position, not by today.** Along the Year ring, from the birthday (start, top) clockwise to the next birthday (end), the core colour moves smoothly from bright solar yellow `#ffe27a` (glow `#ffd24a`) through the current gold `#ffd678` at mid-year to orange-amber `#ffa13c` (glow `#ff8a24`) at the end. The lit arc (days left) therefore always ends in amber; early in the year it is mostly yellow, near the birthday (now) mostly amber.
-2. **All four seasons keep their gaps**; the gradient runs through them as one line (the gap is empty, the colour continues on the other side).
-3. **Plasma dot** at today takes the colour of its position. Year label colour (`labelColour`) follows the dot.
-4. **No visible steps** at 390 px and 1280 px: implement as short arcs (≤ 2° each) or per-section `linearGradient` along the arc — the builder picks; result must read as one smooth gradient.
-5. **Constants:** replace `YEAR_GOLD` / `YEAR_GOLD_GLOW` with `YEAR_COLOUR_AT(turn)` / `YEAR_GLOW_AT(turn)` in one place; tests: turn 0 → `#ffe27a`, 0.5 → `#ffd678`, 1 → `#ffa13c`.
-6. **Nothing else changes.** Moon ring order stays as live (`src/lib/moonRing.ts`: Fading Half · Intending at 12, Past Full · Celebrating last) — the Hark sketch v10 had it wrong, live code is right; add a test that pins this order. Wordmark ring, crown, Day ring, layout untouched.
+1. **Lit = what is left.** As today (unchanged): from today clockwise to the next birthday the arc is lit; the lived part from the birthday to today is dark.
+2. **Colour by position on the ring, not by today.** From the birthday (turn 0, top) clockwise to the next birthday (turn 1):
+   - 0 – 1/4: bright yellow
+   - 1/4 – 1/2: deep yellow
+   - 1/2 – 3/4: orange-tinted (orangish yellow)
+   - 3/4 – 7/8: amber
+   - 7/8 – 1: deep orange-amber
+   **Transitions are gradients, never steps.** Colour stops (core / glow), linear interpolation between them:
+   | turn | core | glow | name |
+   |---|---|---|---|
+   | 0 | `#fff07a` | `#ffe04a` | bright yellow |
+   | 0.25 | `#ffd23c` | `#ffc21e` | deep yellow |
+   | 0.5 | `#ffb53a` | `#ffa01e` | orangish |
+   | 0.75 | `#ff9a2a` | `#ff8418` | amber |
+   | 0.875 | `#f57a1c` | `#e86410` | deep orange-amber |
+   | 1 | `#e8661a` | `#d8540c` | deep orange-amber, end |
+   The band names hold across each quarter/eighth; the stops sit at the band starts so the gradient flows through every band with no edge.
+3. **Birthday glow.** On the birthday (local day of `birthday`) the whole lit ring gets an extra outer glow (halo ≈ 2× the normal Year glow radius, opacity +60%). On the 2 days after the birthday the same halo at about half that strength (radius ≈ 1.5×, opacity +30%). From day 3 the normal glow. Glow colour = the ring's glow colour at each position.
+4. **All four seasons keep their gaps**; the gradient runs through them as one line.
+5. **Plasma dot** at today takes the core colour of its position; Year label (`labelColour`) follows the dot.
+6. **No visible steps** at 390 px and 1280 px: short arcs (≤ 2°) or per-section `linearGradient` along the arc; result reads as one smooth gradient.
+7. **Constants:** replace `YEAR_GOLD` / `YEAR_GOLD_GLOW` with `YEAR_COLOUR_AT(turn)` / `YEAR_GLOW_AT(turn)` and `YEAR_BIRTHDAY_GLOW(daysSinceBirthday)` → `{ radius, opacity }` in one place. Tests: turn 0 → `#fff07a`, 0.25 → `#ffd23c`, 0.5 → `#ffb53a`, 0.75 → `#ff9a2a`, 0.875 → `#f57a1c`, 1 → `#e8661a`; 0.125 is strictly between the first two stops; birthday glow: day 0 strongest, days 1–2 weaker, day 3 none.
+8. **Nothing else changes.** Moon ring order stays as live (`src/lib/moonRing.ts`: Fading Half · Intending at 12, Past Full · Celebrating last); add a test that pins this order. Wordmark ring, crown, Day ring, layout untouched.
 
 Risks
-- **Year amber vs Day amber** (Day runs `rgb(245,160,70)` → `rgb(214,120,60)`): in view 3 both rings sit close and may read as one colour near the end of the year. Mitigation: Year keeps its stronger neon glow and the gap between rings; check side by side on the screenshot; if they merge, Sasha decides (shift Day toward copper or Year end toward red-amber).
-- **Gold identity:** the Year was «solar gold» by decision 2026-11-29; near the birthday it will look orange, not gold. This is the intended change.
-- **Main screen = core flow:** PR is held until Sasha sees a screenshot of /equilibrium and /village view 3 (guest, 390 and 1280) and says yes.
-
+- **Year amber vs Day amber** (Day runs `rgb(245,160,70)` → `rgb(214,120,60)`): near the end of the year both rings may read as one colour in view 3. Mitigation: Year keeps its stronger neon glow and the gap; check side by side; if they merge, Sasha decides.
+- **Gold identity:** near the birthday the Year reads deep orange, not gold. Intended.
+- **Main screen = core flow:** PR held (label `hold`) until Sasha sees screenshots of /equilibrium and /village view 3 (guest, 390 and 1280) and says yes.
 
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
