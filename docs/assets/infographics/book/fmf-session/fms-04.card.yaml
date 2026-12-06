@@ -1,0 +1,19 @@
+id: fms-04
+chapter: "3.5"
+number: 4
+of: 4
+title: "Artifacts are alive: each new version must score higher"
+caption: "The founder speaks raw. AI writes the next version. The body scores it."
+skin: v4
+max_words: 90
+text:
+  eyebrow: "Living artifacts · Founder Market Fit session"
+  steps:
+    - {t: "Speak", s: "raw reaction, on a voice note"}
+    - {t: "Synthesize", s: "AI writes the next version"}
+    - {t: "Score", s: "body number + recognition"}
+    - {t: "Keep", s: "only a higher score replaces"}
+  chain: "Uniqueness → Shadow → Myth → Tribe → Transition → Promise → Tagline"
+  quote: "The first draft is clumsy. Having one beats starting from zero."
+sources:
+  - FMF client sessions 2026-11-30 and 2026-12-02 (Sasha, live)
