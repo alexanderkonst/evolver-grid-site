@@ -96,6 +96,7 @@
 | D9 | **Design the AI console and My AI** | 🔴 open | |
 | D10 | **Skill tree, quest tree (synthesis)** | 🔴 open | |
 | D11 | **My AI through three prisms** | 🔴 open | Plus compute and payment done right (cheap model free, frontier model paid); take the core of the most advanced AIs (Orion, Hark, etc.); add self-knowledge to the console (sports, film recommendations, etc.). My AI is the first product, MVP by January; the engine is ready (Sasha, 2026-12-05 18:23). Why it wins (Sasha, 2026-12-05): belly = raw model power, head = narrow technique (prompts, agents), heart = precise understanding of the person, almost empty in the market; market personalization rests on clicks, not on the person's gift. MVP gap brief: not yet («рано», 2026-12-05) |
+| D12 | **Default page designs** | 🔴 open | **First priority, mandatory** (Sasha, 2026-12-06 15:19 MST: «это обязательно и в первую очередь»). AI slop crept into the pages; without defaults we redo a lot later. |
 
 **Several prism landings for the January launch (Sasha, 2026-12-06 15:03 MST; corrects the 14:52 "My AI as the single hook" reading)**
 - The whole is offered through several landings, each one the whole system seen through the prism of one aspect (positioning per prism).
@@ -111,7 +112,7 @@
 - The market will have quests. Whoever recommended a person gets a bounty. The parties agree on it themselves; our default is 10%.
 
 **Default page designs (Sasha, 2026-12-06 15:12 MST)**
-- Make default page designs (templates) for the platform. AI slop has crept into the pages; without defaults we will end up redoing a lot later.
+- Make default page designs (templates) for the platform. Mandatory and first priority (Sasha, 15:19), D12. AI slop has crept into the pages; without defaults we will end up redoing a lot later.
 
 **Platform rules landed this month**
 - **Excalibur notification (Sasha, 2026-12-06 14:05–14:11):** every Excalibur pull (a player sees their unique business) sends Sasha a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself.
