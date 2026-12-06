@@ -76,7 +76,13 @@ Shared constraints: English; default page design (D12); no byline; no competitor
 - **System** (/etalon): the kernel; linked from every prism's section 4.
 - **AI** (My AI): the companion face; launching January 2027.
 
-## 5. Open for Sasha
+## 5. Decisions (Sasha, 2026-12-06 16:31 MST: «БЛЕСТЯЩЕ!!!»)
+1. **Build v1 landing pages for every prism that has none yet.** All five get a first version now.
+2. **Copy:** Hark's hero and missing-piece lines are taken as is («мне везде откликается»); Sasha refines later as better words come.
+3. **Village:** keeps its own prism (3.1). The village concept also lives in the game: each player chooses which village they are in, their current location. Their business travels with them from village to village, and their store always runs online from their home-base village.
+4. **Proof:** not now. Later Sasha can pull strong testimonials from his conversations with all kinds of people.
+
+## 6. Open for Sasha (superseded by §5)
 1. Which prisms ship for January, and which first (Hark recommends regeneration first).
 2. His words for every hero and missing-piece line.
 3. Whether the village entry is a prism or a separate path.
