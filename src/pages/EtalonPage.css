@@ -1,0 +1,178 @@
+/* The Etalon System (/etalon). Same Lunar "Moonlight" register as the Collective
+   landing (CollectiveLanding.css): night ground, silver ink, serif letter-spaced
+   uppercase headings, thin-border buttons, one moonlight accent, no glow, no gradient
+   on surfaces (the hero shade is a legibility scrim over the photo only). Standalone
+   (no game shell). Mobile first, 390 px. Every rule is scoped under .et. */
+
+.et {
+  --et-bg: #090d13;
+  --et-ink: #e6ebf2;    /* 16.3:1 on --et-bg */
+  --et-mute: #b4bcc8;   /* 10.2:1 */
+  --et-dim: #939aa5;    /* 6.9:1 */
+  --et-line: rgba(200, 210, 222, 0.14);
+  --et-moon: var(--moonlight, #e9e4cf);
+  --et-moon-deep-rgb: var(--moonlight-deep-rgb, 207, 194, 154);
+  --et-moon-glow-rgb: var(--moonlight-glow-rgb, 236, 230, 208);
+  --et-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --et-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--et-bg);
+  color: var(--et-ink);
+  font-family: system-ui, -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.et *,
+.et *::before,
+.et *::after { box-sizing: border-box; }
+.et h1, .et h2, .et h3, .et p, .et ul, .et ol { margin: 0; padding: 0; }
+.et ul, .et ol { list-style: none; }
+
+/* Type */
+.et h1 {
+  font-family: var(--et-serif); font-size: clamp(34px, 8.4vw, 58px); font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.15; overflow-wrap: anywhere;
+}
+.et h2 {
+  font-family: var(--et-serif); font-size: clamp(26px, 3.6vw, 42px); font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.25; overflow-wrap: anywhere;
+}
+.et-sub { margin-top: 14px; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.45; color: var(--et-mute); }
+
+/* Layout */
+.et-sec { position: relative; padding: clamp(56px, 9vw, 112px) clamp(20px, 5vw, 48px); }
+.et-sec + .et-sec { border-top: 1px solid rgba(200, 210, 222, 0.07); }
+.et-wrap { position: relative; max-width: 1140px; margin: 0 auto; }
+.et-narrow { max-width: 760px; }
+
+/* Buttons: thin moonlight hairline, mono caps, no fill. */
+.et-btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 48px; padding: 12px 28px; border-radius: 2px;
+  background: transparent; color: var(--et-ink);
+  box-shadow: inset 0 0 0 1px rgba(var(--et-moon-deep-rgb), 0.7);
+  font-family: var(--et-mono); font-size: 12px; font-weight: 300; letter-spacing: 0.2em;
+  text-transform: uppercase; text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.et-btn:hover { background: rgba(var(--et-moon-glow-rgb), 0.08); box-shadow: inset 0 0 0 1px var(--et-moon); }
+.et-btn:focus-visible { outline: 2px solid var(--et-moon); outline-offset: 3px; }
+
+/* Hero: photo fills the block; copy sits bottom-left over the dark ground of the image.
+   Mobile keeps the sword (about 72% across the photo) in frame. */
+.et-hero {
+  position: relative; display: flex; align-items: flex-end;
+  min-height: min(88svh, 720px); overflow: hidden; background: var(--et-bg);
+}
+.et-hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 50%;
+}
+.et-hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(9, 13, 19, 0.94) 0%, rgba(9, 13, 19, 0.78) 38%, rgba(9, 13, 19, 0.15) 72%, rgba(9, 13, 19, 0) 100%);
+}
+.et-hero-copy {
+  position: relative; width: 100%; max-width: 1140px; margin: 0 auto;
+  padding: 120px clamp(20px, 5vw, 48px) clamp(36px, 6vw, 72px);
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.et-subtitle {
+  margin-top: 14px; font-family: var(--et-serif); font-size: clamp(22px, 3.2vw, 34px);
+  line-height: 1.25; color: var(--et-ink);
+}
+.et-byline {
+  margin-top: 18px; font-family: var(--et-mono); font-size: 12px; font-weight: 300;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--et-mute);
+}
+.et-lead {
+  margin-top: 28px; max-width: 560px; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.5; color: var(--et-ink);
+}
+.et-hero .et-btn { margin-top: 28px; }
+
+/* Traction */
+.et-figures {
+  display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--et-line);
+}
+.et-figures li {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px 16px 24px 0;
+  border-bottom: 1px solid var(--et-line);
+}
+.et-fig-value {
+  font-family: var(--et-serif); font-size: clamp(40px, 6vw, 60px); font-weight: 500; line-height: 1;
+}
+.et-fig-label { font-size: 15px; line-height: 1.4; color: var(--et-mute); }
+
+/* Seven steps */
+.et-steps { margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--et-line); }
+.et-step {
+  display: flex; align-items: flex-start; gap: 20px; padding: 28px 0;
+  border-bottom: 1px solid var(--et-line);
+}
+.et-step-n {
+  flex: none; width: 28px; padding-top: 4px; color: var(--et-dim);
+  font-family: var(--et-mono); font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.et-step-main { min-width: 0; flex: 1; }
+.et-step h3 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font-family: var(--et-serif); font-size: clamp(21px, 2.4vw, 26px); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; overflow-wrap: anywhere;
+}
+.et-tag {
+  display: inline-block; padding: 4px 10px; border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(var(--et-moon-deep-rgb), 0.7);
+  font-family: var(--et-mono); font-size: 11px; font-weight: 300; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--et-moon);
+}
+.et-body { margin-top: 12px; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.55; color: var(--et-mute); }
+
+/* Status markers: solid = reached and tested, outlined = not yet reached. */
+.et-status {
+  display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 2px;
+  font-family: var(--et-mono); font-size: 12px; font-weight: 300; letter-spacing: 0.12em;
+  line-height: 1.4; text-transform: uppercase;
+}
+.et-status-solid { background: var(--et-moon); color: var(--et-bg); box-shadow: inset 0 0 0 1px var(--et-moon); }
+.et-status-outlined { background: transparent; color: var(--et-mute); box-shadow: inset 0 0 0 1px rgba(200, 210, 222, 0.45); }
+
+/* Step 07 */
+.et-built-label { margin-top: 18px; font-size: 16px; color: var(--et-ink); }
+.et-built { margin-top: 8px; }
+.et-built li {
+  position: relative; padding: 8px 0 8px 24px; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.5; color: var(--et-mute);
+}
+.et-built li::before {
+  content: ""; position: absolute; left: 4px; top: 1.1em; width: 6px; height: 6px;
+  border-radius: 50%; background: rgba(var(--et-moon-deep-rgb), 0.8);
+}
+.et-now { margin-top: 8px; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.5; color: var(--et-mute); }
+.et-now:first-of-type { margin-top: 18px; }
+.et-now b { font-weight: 500; color: var(--et-ink); }
+
+/* Closing */
+.et-close { text-align: center; }
+.et-close-line {
+  font-family: var(--et-serif); font-style: italic; font-size: clamp(28px, 4.4vw, 48px); line-height: 1.3; color: var(--et-ink);
+}
+.et-cta { margin-top: 32px; display: flex; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .et-btn { transition: none; }
+}
+
+/* Tablet and up */
+@media (min-width: 640px) {
+  .et-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .et-step { gap: 28px; }
+  .et-step-n { width: 36px; font-size: 14px; }
+}
+@media (min-width: 960px) {
+  .et-hero { min-height: min(82svh, 760px); }
+  .et-hero-img { object-position: 50% 50%; }
+  .et-hero-shade {
+    background:
+      linear-gradient(to top, rgba(9, 13, 19, 0.9) 0%, rgba(9, 13, 19, 0.5) 34%, rgba(9, 13, 19, 0) 62%),
+      linear-gradient(to right, rgba(9, 13, 19, 0.7) 0%, rgba(9, 13, 19, 0.25) 45%, rgba(9, 13, 19, 0) 70%);
+  }
+}

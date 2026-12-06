@@ -26,6 +26,7 @@ const TransitionQuizResultPage = lazy(() => import("./modules/transition-quiz/Tr
 import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
 import CockpitLanding from "./pages/CockpitLanding";
 import CollectiveLanding from "./pages/CollectiveLanding";
+import EtalonPage from "./pages/EtalonPage";
 import CockpitDashboard from "./pages/CockpitDashboard";
 import CockpitOffersBoard from "./pages/CockpitOffersBoard";
 import PreviewBanner from "@/components/skin/PreviewBanner";
@@ -588,6 +589,8 @@ const App = () => (
                   <Route path="/build/cockpit" element={<CockpitLanding />} />
                   {/* Issue #489: public Sovereign Founder Collective landing (copy v2), no auth, no shell. */}
                   <Route path="/collective" element={<CollectiveLanding />} />
+                  {/* Issue #663 (Sasha 2026-12-06): public static Etalon System page, no auth, no shell. */}
+                  <Route path="/etalon" element={<EtalonPage />} />
                   {/* Cockpit dashboard: any signed-in user. Founder-only data (the owner's
                       CRM/pulse snapshots, offers, AI lenses) is gated inside the page;
                       the offers board below stays admin-only. */}
