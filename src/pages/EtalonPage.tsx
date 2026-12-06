@@ -43,13 +43,13 @@ const STEPS: Step[] = [
   },
   {
     n: "02",
-    title: "The signal can be formulated, and it pays to",
-    body: "It is possible, and extremely useful, to put this signal into words. The more precise the formulation, the more the business pours out of the person's unique signal like a waterfall. It reveals where their energy naturally flows, and every part of the business becomes a fractal of their uniqueness.",
+    title: "The signal can be articulated, and it pays to",
+    body: "It is possible, and extremely useful, to put this signal into words. The more precise the articulation, the more the business pours out of the person's unique signal like a waterfall. It reveals where their energy naturally flows, and every part of the business becomes a fractal of their uniqueness.",
   },
   {
     n: "03",
     title: "The uniqueness scanner",
-    body: "A technology built for exactly this. It formulates the signal in minutes.",
+    body: "A technology built for exactly this. It articulates the signal in minutes.",
   },
   {
     n: "04",
