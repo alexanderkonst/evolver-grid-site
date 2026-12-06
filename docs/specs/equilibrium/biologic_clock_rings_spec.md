@@ -313,6 +313,18 @@ Risks
 - **Gold identity:** near the birthday the Year reads deep orange, not gold. Intended.
 - **Main screen = core flow:** PR held (label `hold`) until Sasha sees screenshots of /equilibrium and /village view 3 (guest, 390 and 1280) and says yes.
 
+### Ancient-futurist finish: guilloché, crown, rim seam (Sasha 2026-12-05 19:21 CST «Красиво!» to sketch v12, answering «Да на корону и шов? Тогда в спеку»)
+
+Sketch: [bioclock-premium-v12.png](../../02-strategy/research/iconic-mechanics/mockups/bioclock-premium-v12.png). Clays stay exactly as they are (Sasha: «материалы нет нужды менять, они уже крутые»). Nothing is removed; only finish is added.
+
+1. **Guilloché** on the centre plate: about 2× more visible than now (line contrast roughly doubled), still under the words; words stay fully readable.
+2. **Crown:** keep the live crown and its knurl at both ends. Middle third becomes a smooth electrum band with thin engraved edges and small carved marks (sun-ray ticks, ancient script feel, not mechanical). Along the band a thin **moonlight seam** (cool white-blue `#d6e4ff` core, soft glow `#5a78aa`). On the outer face a small **moonstone cabochon** (milky blue-white, one highlight, faint glow). The three small lights next to the crown are unchanged.
+3. **Rim seam:** the same moonlight seam runs as one thin ring just inside the outer electrum rim, all around the dial (≈ 2–3 px at 1280, ≥ 1 px at 390), with a soft glow; it visually flows into the crown seam. Cool light against the warm Year fuel; must not cross or tint the Year ring.
+4. **Static.** No animation, no sapphire glint, no clicks added.
+5. **Nothing else changes**: rings, words, wordmark ring, layout.
+
+Risk: on light backgrounds the rim seam can disappear; check the screenshot at 390 and 1280 and raise glow if needed. Main screen = core flow: PR held (`hold`) until Sasha sees screenshots and says yes.
+
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
 
