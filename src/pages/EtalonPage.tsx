@@ -134,7 +134,6 @@ export default function EtalonPage() {
           <h1>The Etalon System</h1>
           <p className="et-tagline">Kernel Module for the Golden Age Infrastructure</p>
           <p className="et-subtitle">Infrastructure of the Golden Age</p>
-          <p className="et-byline">Aleksandr Konstantinov</p>
         </div>
       </section>
 

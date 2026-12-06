@@ -49,7 +49,9 @@ describe("/etalon page", () => {
       html.indexOf("Infrastructure of the Golden Age</p>"),
     );
     expect(plain).toContain("Infrastructure of the Golden Age");
-    expect(plain).toContain("Aleksandr Konstantinov");
+    // No author signature (Sasha, 16:01 MST). Step 04 mentions "Aleksandr's facilitation" as body copy.
+    expect(plain).not.toContain("Konstantinov");
+    expect(html).not.toContain("et-byline");
     expect(html).toContain('src="/etalon/etalon-hero.webp"');
   });
 
