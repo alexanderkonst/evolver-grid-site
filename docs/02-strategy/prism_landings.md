@@ -82,6 +82,9 @@ Shared constraints: English; default page design (D12); no byline; no competitor
 3. **Village:** keeps its own prism (3.1). The village concept also lives in the game: each player chooses which village they are in, their current location. Their business travels with them from village to village, and their store always runs online from their home-base village.
 4. **Proof:** not now. Later Sasha can pull strong testimonials from his conversations with all kinds of people.
 
+## 5a. Live (2026-12-06 16:48 MST)
+URLs `/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/unique-business`; spec and presentation standard: [`docs/specs/prism-landings/spec.md`](../specs/prism-landings/spec.md).
+
 ## 6. Open for Sasha (superseded by §5)
 1. Which prisms ship for January, and which first (Hark recommends regeneration first).
 2. His words for every hero and missing-piece line.

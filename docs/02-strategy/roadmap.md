@@ -106,6 +106,7 @@
 - **Shift technologies:** 190 The Site Is the Console; 191 The One-Person AI Company.
 
 **Several prism landings for the January launch (Sasha, 2026-12-06 15:03 MST; corrects the 14:52 "My AI as the single hook" reading)**
+- **Live 2026-12-06:** `/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/unique-business`. Their way of presenting is the standard for audience pages and the base for D12 (Sasha, 16:48 MST): [`docs/specs/prism-landings/spec.md`](../specs/prism-landings/spec.md).
 - The whole is offered through several landings, each one the whole system seen through the prism of one aspect (positioning per prism).
 - Invitations go to each person under the aspect that interests them most.
 - Each entry (facet) gets its own landing, then its own splash screen (Sasha, 2026-12-06 15:22 MST). Today: game landing; system landing (Etalon, /etalon); AI landing (My AI, in progress).

@@ -1,7 +1,27 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api|assets|commercial-os|karime|.*\\..*$).*)",
+      "source": "/regeneration",
+      "destination": "/regeneration/index.html"
+    },
+    {
+      "source": "/network-states",
+      "destination": "/network-states/index.html"
+    },
+    {
+      "source": "/consciousness",
+      "destination": "/consciousness/index.html"
+    },
+    {
+      "source": "/metacrisis",
+      "destination": "/metacrisis/index.html"
+    },
+    {
+      "source": "/unique-business",
+      "destination": "/unique-business/index.html"
+    },
+    {
+      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|unique-business|.*\\..*$).*)",
       "destination": "/index.html"
     }
   ],
