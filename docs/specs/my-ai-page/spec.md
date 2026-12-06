@@ -20,7 +20,7 @@ My AI lives at the intersection. Without any one of them it is just another AI.
 1. **Hero.** Segment promise (headline + one sub line). Button «Activate My AI». Hero image.
 2. **Three circles.** Overlap diagram (three circles, My AI at the center), one line per circle.
 3. **Lead circle.** The segment's lead circle in depth, in the segment's language. 3–4 short points max.
-4. **The console.** Live screenshots of the real site (buttons, memory, rhythm) with three captions. No mockups. Current sections Heart, Memory, Spells, Rhythm, Store, Pricing fold into this section or move to a depth page (`/my-ai/inside`).
+4. **The console.** Live screenshots of the real site (buttons, memory, rhythm) with three captions. No mockups. Current sections Heart, Memory, Spells, Rhythm, Store, Pricing fold into this section or move to a depth page (`/ai/inside`).
 5. **One proof.** One real example only (quote or before/after), with permission. Until it exists the section is hidden, not faked.
 6. **Entry.** «Activate» = reveal your signal. Price in one line. «Launching January 2027.» Button «Activate My AI» → the signal reveal entry (game).
 
@@ -37,7 +37,9 @@ Only hero, lead circle and example change. Sections 2, 4, 6 are identical.
 | 4 | Companies, teams | "What about my team?" | Models + an AI per person | «An AI for every person on your team, tuned to their gift.» | Roles follow gifts; bring your own model | Waits for first pilot (section hidden) |
 | 5 | Evolutionary avant-garde, integral thinkers | "Grounded, or another wrapper?" | Activation as grounded metaphysics | «Metaphysics, grounded into an AI you can use.» | How a metaphysical signal becomes a working switch; link to the Etalon | — (hidden until real) |
 
-**Default (main page `/my-ai`): segment 3, advanced AI users** (they are the ones searching for an AI page). Variants live at `/my-ai/self-evolvers`, `/my-ai/founders`, `/my-ai/teams`, `/my-ai/integral`.
+**Default (main page `/ai`): segment 3, advanced AI users** (they are the ones searching for an AI page). Variants live at `/ai/self-evolvers`, `/ai/founders`, `/ai/teams`, `/ai/integral`.
+
+**Route decision (Sasha asked for a recommendation, 2026-12-06 16:37 MST):** `/ai` is the canonical URL; `/myai` and `/my-ai` redirect to it. Why: shortest to say and type, no hyphen ambiguity, reads as «findyourtoptalent.com/ai», and the page title still says «My AI», so the personal word lives on the page while the URL stays clean.
 
 ## 5. Routing
 - Each prism landing links to its matching variant: Regeneration → self-evolvers (until a village variant exists); Network states → founders; Consciousness → self-evolvers; Metacrisis & integral → integral; Unique business → founders.
