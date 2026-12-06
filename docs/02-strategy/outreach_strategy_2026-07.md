@@ -3,6 +3,13 @@
 > *© 2026 Alexander Konstantinov · CC BY-NC-SA 4.0*
 > **v3.0 — July 13, 2026 (Day 123).** Roasted via Strategy Iteration Button; Sasha's verdict: strategy holds, run ALL engines as a parallel experiment portfolio. Objections raised in the crash-test are now hypotheses the tests measure, not reasons to pre-kill channels. The single strategy document: bullets only, precise and concise. Execution logs: `tribe_outreach_tracker.md` (reachouts), `strategic_crm_outreach_tracker.md` (relationships).
 
+## v4.1 — December 6, 2026 · selective invitation to the Founders Collective
+
+- **Selective invitation (Sasha, 2026-12-06 14:05):** Sasha invites people into the game selectively, straight toward the Founders Collective. He chooses them so they can enter the collective without working with him: they can pull Excalibur on their own, and he knows it with high probability.
+- **What reaches him:** each Excalibur pull sends him a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself (Sasha, 2026-12-06 14:11).
+- **One attempt per lunar cycle** to pull Excalibur (Sasha, 2026-12-06 14:07).
+- **Framing law (Sasha, 2026-12-05 18:12):** «Я не играю в конкуренцию. Я играю в уникальный бизнес и в Камелот Золотого Века.» Other people and businesses are never described as competitors; they are read through their uniqueness and their place in Camelot, not through market and scarcity.
+
 ## v4.0 — August 28, 2026 (Day 169) · the faculty layer and the three streams
 
 > *v3.0 below is preserved verbatim as genealogy. It is a July document and it was right for July. What changed since: Tribe v6.1 replaced "one buyer plus non-buyers" with three streams (Day 166); Technology 138 named the faculty gate and made it readable off a public profile; Technology 139 named the load order and Stream 0; the Quiz replaced the pitch as the cold door; and six Boardy intros produced six good conversations and zero clients, which is what forced the correction.*

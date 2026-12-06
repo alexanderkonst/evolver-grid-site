@@ -8,6 +8,18 @@ Template: meta-template v3 · Version: v0.1 · 2026-11-27 · Shift check: unknow
 
 Plain English: every part of the system exists to help something return to the etalon of its own selfhood.
 
+## The system in seven steps (Sasha, 2026-12-06)
+Sasha's own short description of the Etalon System (Infrastructure of the Golden Age), 2026-12-06 13:52–14:05 MST, in plain English:
+1. **Thesis.** Entrepreneurship becomes radically simpler when you build directly from your signal of uniqueness.
+2. **The signal can be formulated, and it pays to.** The more precise the formulation, the more the business pours out of the person's unique signal like a waterfall: it shows where their energy flows, fractally reflecting their uniqueness.
+3. **Uniqueness scanner.** A technology that formulates the signal in minutes.
+4. **One laser focus in ~3 hours.** With Sasha's facilitation, an AI trained on examples of such businesses and a sequential playbook build the business strategy for one founder or a group.
+5. **Commercial readiness in 1 month.** The playbook continues to commercial readiness and an early product-market-fit signal; first sales guaranteed. *Tested and working up to here.*
+6. **Founders Collective.** A simple, self-organizing, decentralized collective of sovereign founders; 10% revenue share to the collective, stepwise on current results; leave anytime. *No one has reached it yet.*
+7. **January 2027 launch.** Game / digital village / online training center / social network / market / matchmaker / hyper-personalized AI activated through evolutionary self-awareness, built on the math-and-physics formalization of a theory of everything, holonic theories (applied business building, AI development, holonic linguistics, strategic holonavigation), dozens of transformational products, ~200 phase-shift technologies and digital artifacts. Playable now at findyourtoptalent.com (~v0.8); v1.0 beta likely January.
+
+Traction as of 2026-12-06: tested on many dozens of founders; 7 pulled Excalibur (saw their unique business) with Sasha, 7 more in process.
+
 ## Three words
 - **Etalon**: the true measure of a thing's own selfhood. Not a norm imposed from outside; each system has its own.
 - **Deviation**: how far the thing has drifted from its etalon.

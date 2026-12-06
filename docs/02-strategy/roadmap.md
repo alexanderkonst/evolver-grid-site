@@ -78,7 +78,31 @@
 
 ---
 
-## 🌒 This Week's Scope (September 8 - 14, 2026)
+## 🌕 Focus — December 2026: Etalon to the January launch
+
+> **Goal (Sasha, 2026-12-06 13:57 MST):** prepare Etalon for launch in January 2027. Order is Sasha's. The roadmap is updated when we update it (Sasha, 2026-12-06 14:10: this file is the single source for platform insights).
+>
+> *Etalon in seven steps (the system description): [`docs/core/etalon.md`](../core/etalon.md#the-system-in-seven-steps-sasha-2026-12-06). Invitation rules: [`outreach_strategy_2026-07.md`](outreach_strategy_2026-07.md#v41--december-6-2026--selective-invitation-to-the-founders-collective).*
+
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| D2 | **Player path** | 🔴 open | Sasha dictates the player path first, then the platform conformance pass against Etalon (design, usability, every screen, navigation), so nothing is fixed twice (Sasha, 2026-12-01) |
+| D3 | **Tidy the academy** | 🔴 open | |
+| D4 | **Prepare group containers** | 🔴 open | |
+| D5 | **Polish the site** | 🔴 open | |
+| D6 | **Prepare the digital village** | 🔴 open | |
+| D7 | **Let players add villages** | 🔴 open | |
+| D8 | **Shared text chat with AI moderation** | 🔴 open | |
+| D9 | **Design the AI console and My AI** | 🔴 open | |
+| D10 | **Skill tree, quest tree (synthesis)** | 🔴 open | |
+| D11 | **My AI through three prisms** | 🔴 open | Plus compute and payment done right (cheap model free, frontier model paid); take the core of the most advanced AIs (Orion, Hark, etc.); add self-knowledge to the console (sports, film recommendations, etc.). My AI is the first product, MVP by January; the engine is ready (Sasha, 2026-12-05 18:23). Why it wins (Sasha, 2026-12-05): belly = raw model power, head = narrow technique (prompts, agents), heart = precise understanding of the person, almost empty in the market; market personalization rests on clicks, not on the person's gift. MVP gap brief: not yet («рано», 2026-12-05) |
+
+**Platform rules landed this month**
+- **Excalibur notification (Sasha, 2026-12-06 14:05–14:11):** every Excalibur pull (a player sees their unique business) sends Sasha a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself.
+- **One attempt per lunar cycle (Sasha, 2026-12-06 14:07):** a player may try to pull Excalibur once per moon.
+- **Founders Collective entry without sessions:** invited players can enter the collective without working with Sasha (see the invitation rules).
+
+## 🌒 Week Scope, historical (September 8 - 14, 2026)
 
 > **Energetic context:** the instrument is built; now it has to touch strangers. Gleb's The Crossing is in delivery (the first paid container). The three-stream outreach system and the Commercial OS tool are operational, and the first cold conversation has landed (Danil, Day 177). The week's real edge: convert cold signal, not only warm relationships. Running alongside: the corpus-sync pass (this SoW) to bring every mirror current.
 >
