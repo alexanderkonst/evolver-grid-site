@@ -9,7 +9,7 @@ import "./EtalonPage.css";
  * Route: /etalon (public, no auth, no DB, no AI calls, no game shell).
  * English only. Copy is verbatim from issue #663 plus Sasha's overrides of
  * 2026-12-06 (14:29 MST: no Traction section, three-item "Built on" list;
- * 14:36 MST: new line under "Seven steps"). Do not add copy, numbers or
+ * 14:36 MST: new line under "Seven steps"; 15:48 MST: hero tagline under the title). Do not add copy, numbers or
  * claims here that are not in the issue.
  *
  * Template followed: docs/templates/site-routing-change.md (new route) and
@@ -132,6 +132,7 @@ export default function EtalonPage() {
         <div className="et-hero-shade" aria-hidden="true" />
         <div className="et-hero-copy">
           <h1>The Etalon System</h1>
+          <p className="et-tagline">Kernel Module for the Golden Age Infrastructure</p>
           <p className="et-subtitle">Infrastructure of the Golden Age</p>
           <p className="et-byline">Aleksandr Konstantinov</p>
         </div>

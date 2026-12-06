@@ -41,6 +41,13 @@ describe("/etalon page", () => {
 
   it("has the hero copy and the hero image", () => {
     expect(html).toContain("<h1>The Etalon System</h1>");
+    expect(html).toContain(
+      '<p class="et-tagline">Kernel Module for the Golden Age Infrastructure</p>',
+    );
+    expect(html.indexOf("</h1>")).toBeLessThan(html.indexOf("Kernel Module for the Golden Age Infrastructure"));
+    expect(html.indexOf("Kernel Module for the Golden Age Infrastructure")).toBeLessThan(
+      html.indexOf("Infrastructure of the Golden Age</p>"),
+    );
     expect(plain).toContain("Infrastructure of the Golden Age");
     expect(plain).toContain("Aleksandr Konstantinov");
     expect(html).toContain('src="/etalon/etalon-hero.webp"');
