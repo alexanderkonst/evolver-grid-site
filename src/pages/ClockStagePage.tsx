@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
-import BiologicClock from "@/components/game/BiologicClock";
+import BiologicClock, { PLASMA } from "@/components/game/BiologicClock";
 import {
   DRIFT_EVERY_MS, STAGE_BGS, STAGE_BG_CSS, STAGE_RESERVE_PX, STAGE_TICK_MS,
   driftOffset, stageSizeRules, loadStageBg, nextStageBg, saveStageBg, type StageBg,
@@ -117,6 +117,27 @@ const useStageBox = (ref: { current: HTMLElement | null }): { top: number; pull:
   return box;
 };
 
+/** The rim of the dial's own circle, in viewBox units from its centre: the clay disc (r 100), or in view 3 the outer edge of the Year ring. */
+const dialOuterUnits = (view: string | null | undefined): number => (view === "3" ? PLASMA.year + PLASMA.width / 2 + 1 : 100);
+
+/**
+ * Is a tap at (x, y) on the dial, its crown, its door or a stage control? The dial's SVG is a square box over the disc: a hit on a drawn part of
+ * it (a ring, a label, a word) counts; a hit on the bare SVG counts only inside its circle. Everything else, including the rest of `.bio-clock`'s
+ * box, is empty stage space.
+ */
+export const isOnDial = (target: Element, x: number, y: number): boolean => {
+  if (target.closest("[data-stage-control], .bio-clock__crown, .bio-clock__door")) return true;
+  const dial = target.closest<SVGSVGElement>(".bio-clock__dial");
+  if (!dial) return false;
+  if (target !== dial) return true; // a ring, a word or a label: drawn, so on the dial
+  const box = dial.getBoundingClientRect();
+  if (box.width <= 0) return true; // not laid out: keep the dial's own behaviour
+  const view = dial.closest(".bio-clock")?.getAttribute("data-view");
+  const units = dial.viewBox?.baseVal?.width || (view === "3" ? 2 * (100 + 38) : 200);
+  const radiusPx = (dialOuterUnits(view) / units) * box.width;
+  return Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2)) <= radiusPx;
+};
+
 export const ClockStage = () => {
   const { t } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -176,13 +197,16 @@ export const ClockStage = () => {
     }
   };
 
-  // A tap anywhere outside the dial (and its door and controls) cycles the background A → B → C → A.
-  // Taps on the dial toggle dial ↔ dial + Year and Day. A portalled dialog is not inside the
-  // stage in the DOM, so a click in the birthday prompt never reaches here as a stage tap.
+  // A tap on empty stage space cycles the background A → B → C → A. «On the dial» is only the dial's own disc and rings (in the expanded view
+  // also the Year and Day rings and their labels), the crown, the door and the controls: `.bio-clock` itself is as wide as the stage (issue #661),
+  // so «inside .bio-clock» says nothing. Taps on the dial toggle dial ↔ dial + Year and Day. A portalled dialog is not inside the stage in the
+  // DOM, so a click in the birthday prompt never reaches here as a stage tap.
+  // Capture phase: a tap in the dial's transparent square outside its circle (the SVG's own box) must not also toggle the view.
   const onStageClick = (e: MouseEvent<HTMLDivElement>) => {
     const target = e.target as Element;
     if (!e.currentTarget.contains(target)) return;
-    if (target.closest(".bio-clock, [data-stage-control]")) return;
+    if (isOnDial(target, e.clientX, e.clientY)) return;
+    if (target.closest(".bio-clock")) e.stopPropagation();
     setBg((cur) => {
       const next = nextStageBg(cur);
       saveStageBg(browserStorage(), next);
@@ -199,7 +223,7 @@ export const ClockStage = () => {
   } as CSSProperties;
 
   return (
-    <div ref={rootRef} className="clock-stage" data-bg={bg} style={style} onClick={onStageClick} role="presentation">
+    <div ref={rootRef} className="clock-stage" data-bg={bg} style={style} onClickCapture={onStageClick} role="presentation">
       {STAGE_BGS.map((b) => (
         <div key={b} className="clock-stage__bg" data-bg-layer={b} data-on={b === bg ? "true" : "false"} aria-hidden="true" style={{ background: STAGE_BG_CSS[b] }} />
       ))}

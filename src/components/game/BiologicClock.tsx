@@ -835,17 +835,24 @@ export const CROWN = {
  */
 export const CROWN_BAND = { halfH: CROWN.headHalfH / 3 } as const;
 export const MOON_SEAM = {
-  core: "#d6e4ff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
-  /** core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100. */
-  coreW: 1.1, glowW: [2.2, 1.6] as readonly number[], glowOpacity: [0.16, 0.3] as readonly number[], coreOpacity: 0.92,
+  core: "#b8cdff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
+  /**
+   * core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100.
+   * Finish fixes (#661): the core is a clear moon-blue (it read white at #d6e4ff) and the #5a78aa glow is about twice as strong, so the blue shows at 200 px.
+   */
+  coreW: 1.1, glowW: [2.2, 1.8] as readonly number[], glowOpacity: [0.34, 0.6] as readonly number[], coreOpacity: 0.95,
 } as const;
 /**
  * Guilloché on the centre plate: a rose of fine ellipses turned about the centre (the look of an engine-turned dial), under the words and the
  * emblem. The live dial had no vector guilloché to measure «2× more visible» against, so the baseline is the 0.11 hairline of the sketch before
- * v12; contrast is doubled (0.22) and the line stays hair-thin (0.2 unit) so the words keep their 4.5:1. Ink follows the clay.
+ * v12; contrast was doubled (0.22, 0.2 unit) and still read as a smooth disc at 200 px. Finish fixes (#661): opacity 0.45 and 0.3 unit so the
+ * rose is seen at 200 px and at 1280; under each centre word a mask (`dim`, a share of full strength) takes the lines down, so the words keep
+ * their 4.5:1. Ink follows the clay.
  */
 export const GUILLOCHE = {
-  lines: 48, rx: 49.5, ry: 27, width: 0.2, baselineOpacity: 0.11, opacity: 0.22,
+  lines: 48, rx: 49.5, ry: 27, width: 0.3, baselineOpacity: 0.11, opacity: 0.45, dim: 0.2,
+  /** The dim box round a centre word: a share of the font size above and below the line's centre, and the room the word may take sideways. */
+  boxHalfH: 0.62,
   ink: { wheel: "#2b2620", dry: "#2b2620", moonlit: "#e4dbc6" } as Record<Finish, string>,
 } as const;
 
@@ -1109,8 +1116,17 @@ export const clockSizeValue = (size: number | string): string => (typeof size ==
  * Moon and Week grooves baked in (`--bc-k` scales it, so in view 3 it sits in the middle of a wider disc of plain clay of the same colour;
  * the Day groove drawn over its edge hides the seam).
  */
-const ClayLayer = ({ finish, brightness, className }: { finish: Finish; brightness: number; className?: string }) => {
+const ClayLayer = ({ finish, brightness, className, part }: { finish: Finish; brightness: number; className?: string; part: "disc" | "word" }) => {
   const style = FINISH_STYLE[finish];
+  // The word ring is its own layer ABOVE the dial's SVG (z 4, spec «Finish fixes after the live check» item 3): the lit moon segment is drawn
+  // in the SVG, and under it the letters lost their contrast on the cream light. Same box, same image: position, size and shapes are unchanged.
+  if (part === "word") {
+    return (
+      <div className={`bio-clock__layer bio-clock__layer--word${className ? ` ${className}` : ""}`} data-clay-word={finish} aria-hidden="true">
+        <img className="bio-clock__word-ring" src={CLAY(style.word)} alt="" draggable={false} decoding="async" />
+      </div>
+    );
+  }
   return (
     <div className={`bio-clock__layer${className ? ` ${className}` : ""}`} data-clay={finish} aria-hidden="true">
       <div
@@ -1119,13 +1135,12 @@ const ClayLayer = ({ finish, brightness, className }: { finish: Finish; brightne
       >
         <div className="bio-clock__tile" style={{ backgroundImage: `url(${CLAY(style.tile)})` }} />
       </div>
-      <img className="bio-clock__word-ring" src={CLAY(style.word)} alt="" draggable={false} decoding="async" />
     </div>
   );
 };
 
 /** Only the active finish's images load. On a change the old finish stays for 200 ms under the new one, which fades in (CSS; none with reduced motion). */
-const ClayLayers = ({ finish, brightness }: { finish: Finish; brightness: number }) => {
+const ClayLayers = ({ finish, brightness, part }: { finish: Finish; brightness: number; part: "disc" | "word" }) => {
   const [leaving, setLeaving] = useState<Finish | null>(null);
   const last = useRef(finish);
   useEffect(() => {
@@ -1137,8 +1152,8 @@ const ClayLayers = ({ finish, brightness }: { finish: Finish; brightness: number
   }, [finish]);
   return (
     <>
-      {leaving && <ClayLayer key={`out-${leaving}`} finish={leaving} brightness={brightness} className="is-leaving" />}
-      <ClayLayer key={finish} finish={finish} brightness={brightness} className={leaving ? "is-entering" : undefined} />
+      {leaving && <ClayLayer key={`out-${leaving}`} finish={leaving} brightness={brightness} className="is-leaving" part={part} />}
+      <ClayLayer key={finish} finish={finish} brightness={brightness} className={leaving ? "is-entering" : undefined} part={part} />
     </>
   );
 };
@@ -1365,7 +1380,7 @@ export const BiologicClockFace = ({
         style={{ "--bc-k": 200 / (200 + pad * 2) } as CSSProperties}
       >
         {/* The clay: one tile per finish clipped to the disc, moonlit by CSS brightness; the carved word ring on it. Decoration only. */}
-        <ClayLayers finish={finish} brightness={light.brightness} />
+        <ClayLayers finish={finish} brightness={light.brightness} part="disc" />
         <div className="bio-clock__glints" style={{ backgroundImage: `url(${CLAY("clay-glints.webp")})`, opacity: light.glints }} aria-hidden="true" />
         <div className="bio-clock__sheen" style={{ backgroundImage: light.sheen }} aria-hidden="true" />
         {finish === "moonlit" && <div className="bio-clock__plate" aria-hidden="true" />}
@@ -1405,6 +1420,20 @@ export const BiologicClockFace = ({
             <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
             {discs.map((d, i) => <circle key={i} cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill="#000" />)}
           </mask>
+          {/* The guilloché is dimmed under the four centre words (full strength everywhere else) */}
+          <mask id={`bc-guilloche-dim-${uid}`} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
+            <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
+            {CENTRE_LINES.map((line, i) => {
+              const w = centreMax(line);
+              const h = 2 * GUILLOCHE.boxHalfH * centreFont;
+              return (
+                <rect
+                  key={i} data-guilloche-dim={i} x={f(C - w / 2)} y={f(C + line * 200 - h / 2)} width={f(w)} height={f(h)} rx={f(h / 2)}
+                  fill={`rgb(${Math.round(GUILLOCHE.dim * 255)},${Math.round(GUILLOCHE.dim * 255)},${Math.round(GUILLOCHE.dim * 255)})`}
+                />
+              );
+            })}
+          </mask>
         </defs>
 
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
@@ -1417,7 +1446,7 @@ export const BiologicClockFace = ({
           ))}
           <circle cx={C} cy={C} r={MOON_SEAM.rimR} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={MOON_SEAM.coreW} />
         </g>
-        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} aria-hidden="true">
+        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} mask={`url(#bc-guilloche-dim-${uid})`} aria-hidden="true">
           {Array.from({ length: GUILLOCHE.lines }, (_, i) => (
             <ellipse key={i} cx={C} cy={C} rx={GUILLOCHE.rx} ry={GUILLOCHE.ry} transform={`rotate(${f((i * 180) / GUILLOCHE.lines)} ${C} ${C})`} />
           ))}
@@ -1568,6 +1597,8 @@ export const BiologicClockFace = ({
           <PlasmaLabel key={d.ring} ring={d.ring} corner={d.corner} name={d.name} word={d.word} colour={d.colour} font={labelFont} box={d.box} />
         ))}
       </svg>
+        {/* The word ring, above the dial's SVG so the lit moon segment cannot wash it out (decoration only, no taps) */}
+        <ClayLayers finish={finish} brightness={light.brightness} part="word" />
         <img
           className="bio-clock__emblem"
           src={CLAY("emblem-2x.webp")}

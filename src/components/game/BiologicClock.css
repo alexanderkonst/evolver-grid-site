@@ -85,6 +85,14 @@
 }
 .bio-clock__layer.is-entering { animation: bc-fade-in 200ms ease both; }
 .bio-clock__layer.is-leaving { z-index: -1; }
+/* Finish fixes after the live check (#661, item 3): the word ring is drawn ABOVE the dial's SVG (z 3), so the lit moon segment cannot wash the letters out
+   (same box and image as before: position, size and shapes unchanged). A soft dark under-edge keeps them readable on the cream light. It takes no taps. */
+.bio-clock__layer--word, .bio-clock__layer--word.is-leaving { z-index: 4; }
+.bio-clock__layer--word .bio-clock__word-ring { filter: drop-shadow(0 0 0.7px rgba(7, 11, 22, 0.7)) drop-shadow(0 0.6px 0.9px rgba(7, 11, 22, 0.5)); }
+@supports (width: 1cqw) {
+  /* the stage is an inline-size container: the edge grows with the dial (0.35% of its width = 0.7 px at 200 px) */
+  .bio-clock__layer--word .bio-clock__word-ring { filter: drop-shadow(0 0 0.35cqw rgba(7, 11, 22, 0.7)) drop-shadow(0 0.3cqw 0.45cqw rgba(7, 11, 22, 0.5)); }
+}
 @keyframes bc-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .bio-clock__glints { z-index: 1; background-size: 100% 100%; background-repeat: no-repeat; mix-blend-mode: screen; }
 .bio-clock__sheen { z-index: 1; }
