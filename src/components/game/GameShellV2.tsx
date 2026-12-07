@@ -417,6 +417,11 @@ interface GameShellV2Props {
     hideSectionsPane?: boolean;
     /** Force a conceptual space for root-level surfaces such as /:username. */
     spaceOverride?: string;
+    /**
+     * Clock manual K-STG-1 (F-9): the page's own name for the phone top bar («Equilibrium» on the clock stage). When set, the bar shows
+     * it instead of the section name (VILLAGE / ДЕРЕВНЯ) and no section line. Without it the bar is unchanged.
+     */
+    headerTitle?: string;
 }
 
 /** Day 119 (Sasha 2026-07-09): platform-wide pane-1 minimize preference. */
@@ -468,7 +473,7 @@ export const GameShellV2 = (props: GameShellV2Props) => {
  * Panel 2: SectionsPanel (sections list)
  * Panel 3: Content area
  */
-const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, hideSectionsPane = false, spaceOverride }: GameShellV2Props) => {
+const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, hideSectionsPane = false, spaceOverride, headerTitle }: GameShellV2Props) => {
     const { t } = useTranslation();
     const { toast } = useToast();
     const location = useLocation();
@@ -2243,12 +2248,14 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             space name when the section can't be derived
                             (e.g., paths that aren't section-mapped). */}
                         {(() => {
-                            const spaceLabel = activePlaceData ? activePlaceData.name : t("shell.breadcrumb.spaceFallback");
+                            const spaceLabel = headerTitle ?? (activePlaceData ? activePlaceData.name : t("shell.breadcrumb.spaceFallback"));
                             const pathname = location.pathname;
 
                             // Resolve active section label.
                             let sectionLabel: string | null = null;
-                            if (activeSpaceId === "journey") {
+                            if (headerTitle) {
+                                // the page names itself (clock stage): no section line under it
+                            } else if (activeSpaceId === "journey") {
                                 const match = JOURNEY_SECTION_LABELS.find(
                                     (s) =>
                                         pathname === s.path ||

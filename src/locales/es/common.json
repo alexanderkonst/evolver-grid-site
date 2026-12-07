@@ -40,6 +40,12 @@
       "open": "Abrir Equilibrium →",
       "toYear": "Mostrar año y día",
       "toDial": "Volver solo al dial",
+      "finish": "Acabado del reloj: {{name}}. Toca para el siguiente",
+      "finishName": {
+        "moonlit": "Lunar",
+        "wheel": "Torno",
+        "dry": "Seca"
+      },
       "moonWord": {
         "0": "Despejar",
         "1": "Reunir",
@@ -10236,6 +10242,7 @@
     }
   },
   "clockStage": {
+    "title": "Equilibrium",
     "aria": "Reloj biológico",
     "fullscreen": "Pantalla completa",
     "exitFullscreen": "Salir de pantalla completa",

@@ -7,7 +7,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
-  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, MOON_SEAM, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
+  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, MOON_SEAM, RIM, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_COLOUR_AT, YEAR_GLOW_AT, YEAR_BIRTHDAY_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, daysSinceBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
@@ -389,17 +389,27 @@ describe("BiologicClock v5: two rings from one engine", () => {
     for (const c of WEEK_TEXT_COLOURS) expect(contrastRatio(c, "#070b16")).toBeGreaterThanOrEqual(4.5); // and on the dark card
   });
 
-  it("emblem: 26/200 of the dial, 2x / 3x WebP at the exact centre, decoration only", () => {
+  it("emblem: 26/200 of the dial, w-descriptor srcset (256 / 512 / 1024) with sizes = the drawn width, at the exact centre, decoration only (K-RND-1, K-GEO-6, F-2)", () => {
     expect(EMBLEM_RATIO).toBe(0.13);
     const html = render(BIRTHDAY);
-    expect(html).toMatch(/<img class="bio-clock__emblem" src="\/assets\/equilibrium\/clay\/emblem-2x\.webp" srcSet="[^"]*emblem-2x\.webp 2x, [^"]*emblem-3x\.webp 3x" alt="" aria-hidden="true"/);
+    const clay = "/assets/equilibrium/clay";
+    expect(html).toMatch(new RegExp(`<img class="bio-clock__emblem" src="${clay}/emblem-256\\.webp" srcSet="${clay}/emblem-256\\.webp 256w, ${clay}/emblem-512\\.webp 512w, ${clay}/emblem-1024\\.webp 1024w" sizes="[0-9.]+px" alt="" aria-hidden="true"`));
+    expect(html).not.toMatch(/emblem-[23]x|\b[23]x\b/); // no density descriptors: the picture's size changes with the dial
+    // sizes = the drawn width: 26/200 of the dial (the 300 px default → 39 px; a 942 px stage dial → 122.5 px)
+    expect(/class="bio-clock__emblem"[^>]*sizes="([0-9.]+)px"/.exec(render(BIRTHDAY, { size: 300 }))![1]).toBe("39.0");
     expect(read("BiologicClock.css")).toMatch(/\.bio-clock__emblem \{[^}]*left: 50%; top: 50%; transform: translate\(-50%, -50%\);[^}]*width: calc\(var\(--bc-k\) \* 13%\)/s);
-    // never upscaled: the largest the emblem is drawn is 13% of the iPad stage (about 942 px → 122 px); the files are 256 and 384 px
-    for (const [file, px] of [["emblem-2x.webp", 256], ["emblem-3x.webp", 384]] as const) {
-      const buf = readFileSync(new URL(`../../../../public/assets/equilibrium/clay/${file}`, import.meta.url));
+    // never upscaled: the emblem is drawn 26 … 182 CSS px (a 200 … 1400 px dial) at 1x … 3x = up to 546 device px; the sources are real WebP files of 256, 512, 1024 px
+    for (const px of [256, 512, 1024]) {
+      const buf = readFileSync(new URL(`../../../../public/assets/equilibrium/clay/emblem-${px}.webp`, import.meta.url));
       expect(buf.subarray(0, 4).toString()).toBe("RIFF");
       expect(buf.subarray(8, 12).toString()).toBe("WEBP");
-      expect(px).toBeGreaterThanOrEqual(Math.ceil(942 * 0.13)); // ≥ the emblem's largest drawn size, so never upscaled
+      // VP8L / VP8X canvas: width − 1 is stored in 3 bytes at offset 24 (VP8X)
+      if (buf.subarray(12, 16).toString() === "VP8X") expect(buf.readUIntLE(24, 3) + 1).toBe(px);
+    }
+    for (const dial of [200, 400, 942, 1400]) for (const dpr of [1, 2, 3]) {
+      const need = dial * EMBLEM_RATIO * dpr;
+      const pick = [256, 512, 1024].find((w) => w >= need) ?? 1024;
+      expect(pick, `dial ${dial} px at ${dpr}x draws ${need} device px`).toBeGreaterThanOrEqual(need);
     }
   });
 
@@ -1264,7 +1274,7 @@ describe("size prop (#574)", () => {
     expect(render(BIRTHDAY, { size: 320 })).toContain("--bc-size:320px");
     expect(render(BIRTHDAY, { size: 942, view: 3 })).toContain("--bc-size:942px");
     const src = read("BiologicClock.tsx");
-    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, place, size, tickMs,\n\}/);
+    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, place, size, tickMs, onViewChange,\n\}/);
     expect(read("ProfileClock.tsx")).toContain("size?: number");
     expect(read("MoonDial.tsx")).toContain("size?: number");
   });
@@ -1651,15 +1661,23 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     for (const c of circles) {
       expect(num(c, "cx")).toBe(100);
       expect(num(c, "cy")).toBe(100);
-      expect(num(c, "r")).toBeCloseTo(MOON_SEAM.rimR, 6);
+      expect(num(c, "r")).toBeLessThan(RIM.inner); // every seam ring lies inside the electrum rim
     }
     expect(g).toMatch(/^<g class="bio-clock__rim-seam" fill="none"/); // rings, never discs
-    // inside the clay (r 100), outside the Moon ring's outer edge (91.5), clear of the sockets' ring (95.75 + 2.3)
-    expect(MOON_SEAM.rimR).toBeGreaterThan(98);
-    expect(MOON_SEAM.rimR).toBeLessThan(100);
-    // the glow never crosses the clay's edge, so it cannot tint the Year / Day rings outside it
+    // K-MAT-5 (F-5): the electrum rim at r 98.6–100; the seam's core at about r 97.4 inside it; the glow is weighted inward and never reaches the rim
+    expect(RIM.inner).toBe(98.6);
+    expect(RIM.outer).toBe(100);
+    expect(MOON_SEAM.coreR).toBeCloseTo(97.4, 6);
+    const rim = /<circle class="bio-clock__rim"[^>]*>/.exec(dial)![0];
+    expect(num(rim, "r") - num(rim, "stroke-width") / 2).toBeCloseTo(98.6, 6);
+    expect(num(rim, "r") + num(rim, "stroke-width") / 2).toBeCloseTo(100, 6);
+    const coreC = circles.find((c) => attrOf(c, "stroke") === MOON_SEAM.core)!;
+    expect(num(coreC, "r")).toBeCloseTo(97.4, 6);
+    for (const c of circles) expect(num(c, "r") + num(c, "stroke-width") / 2, "glow stays out of the rim").toBeLessThanOrEqual(RIM.inner);
+    // weighted inward: the glow is centred inward of the core
+    for (const c of circles.filter((x) => attrOf(x, "stroke") === MOON_SEAM.glow)) expect(num(c, "r")).toBeLessThan(MOON_SEAM.coreR);
     const widest = Math.max(...circles.map((c) => num(c, "stroke-width")));
-    expect(MOON_SEAM.rimR + widest / 2).toBeLessThanOrEqual(100);
+    expect(widest).toBeLessThan(RIM.outer - MOON_SEAM.coreR); // never reaches the clay's edge, so it cannot tint the Year / Day rings outside it
     // thin: ≥ 1 px at the 200 px phone dial (1 unit = 1 px), ≈ 2–3 px at 1280 (a ≈ 560–720 px dial = 2.8–3.6 px per unit)
     const core = circles.find((c) => attrOf(c, "stroke") === MOON_SEAM.core)!;
     expect(core).toBeTruthy();
@@ -1680,7 +1698,7 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     // the crown carries the same seam on to the band: the link starts on the rim seam's radius at 3 o'clock
     const body = crownBody(withCrown());
     const link = /<line class="bio-clock__crown-seam-link"[^>]*>/.exec(body)![0];
-    expect(num(link, "x1")).toBeCloseTo(100 + MOON_SEAM.rimR, 6);
+    expect(num(link, "x1")).toBeCloseTo(100 + MOON_SEAM.coreR, 6);
     expect(num(link, "y1")).toBe(100);
     expect(num(link, "x2")).toBeGreaterThanOrEqual(CROWN.headX0);
     expect(attrOf(link, "stroke")).toBe(MOON_SEAM.core);
@@ -1708,7 +1726,8 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(css).not.toMatch(/bio-clock__(guilloche|rim-seam|crown-band|crown-moonseam|crown-moonstone)[^{]*\{[^}]*animation/);
     expect(src).not.toMatch(/sapphire/i);
     // the clay files stay as they are
-    for (const f of FINISHES) expect(src).toContain(FINISH_STYLE[f].tile);
+    const manualSrc = readFileSync(new URL("../../../lib/clock/manual.ts", import.meta.url), "utf8");
+    for (const f of FINISHES) expect(manualSrc).toContain(FINISH_STYLE[f].tile);
     expect(FINISH_STYLE.moonlit.tile).toBe("clay-moonlit.webp");
     expect(FINISH_STYLE.wheel.tile).toBe("clay-wheel.webp");
     expect(FINISH_STYLE.dry.tile).toBe("clay-dry.webp");

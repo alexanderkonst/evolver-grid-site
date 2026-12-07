@@ -164,3 +164,10 @@ Before building or writing anything (a module screen, copy, an offer, a spec, a 
 
 ## Verify before claiming (Sasha, 2026-11-25)
 Before saying "done", "fixed" or "passing", run the check and quote fresh output (`.claude/skills/verification-before-completion`). Every bug found becomes a failing test first, then the fix (`test-driven-development`; root cause before any fix, stop after 3 failed fixes and question the design: `systematic-debugging`). Review severity-ranked, Critical blocks (`requesting-code-review`). Browser checks: `webapp-testing`, and the repo's own `docs/templates/qa-pass.md` + `e2e/`. Vendored third-party skills, see `.claude/skills/README.md`.
+
+## Clock (Sasha, 2026-12-07)
+The biologic clock has one law: `docs/specs/equilibrium/clock/README.md` (the clock manual). It wins over the old spec and over the code; when they disagree the code is the bug. Its numbers live in one module, `src/lib/clock/manual.ts`; `BiologicClock` and the tests import from it.
+- A clock PR names the `K-…` IDs it touches (PR template, «Clock» section) and updates the manual's §13 row it fixes to «fixed in #PR».
+- A change of look edits the manual and `src/lib/clock/manual.ts` in the same PR and carries the label `hold`. Hark merges only after Sasha says yes on screenshots of both places (`/village` and `/equilibrium`, 390 and 1280, views 1 and 3).
+- A new difference between places needs a line in K-ONE-2 first. No look prop and no place-only CSS.
+- `e2e/tests/clock-parity.spec.ts` (village vs stage SVG) and `scripts/clock-manual-check.mjs` (every `K-…` ID named by a test, every test ID in the manual) must stay green. Open decisions (O-1 … O-5) are Sasha's; do not touch them.
