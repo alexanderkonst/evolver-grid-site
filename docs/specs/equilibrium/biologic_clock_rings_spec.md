@@ -16,7 +16,7 @@ A personal biological clock: in 5 seconds the player feels **where they are in t
 - No mechanical clock time on the clock (it should not hurry anyone). No moon in the centre. No Do now.
 - 5-second test without a legend before any UI change ships.
 
-## Default view: two rings (Moon, Week)
+## (history; law: clock/README.md) Default view: two rings (Moon, Week)
 | Ring | Phases | Symbol | Information |
 |---|---|---|---|
 | Moon (outer) | 8, New Moon at top, clockwise | the real moon of each phase (`MoonOrb`) | `MOON_PHASES[i].energy`: first word = phase word, the rest = meaning line |
@@ -47,7 +47,7 @@ Planet images: `public/assets/equilibrium/planets/{moon,mars,mercury,jupiter,ven
 - Waxing Gibbous again (Sasha 2026-11-22 21:09): `Readying` → **`Prepping`**, in the clock and everywhere in Equilibrium.
 - Sunday: `Illumination & Celebration` → **`Threshold & Celebration`** (liminal day between weeks; later decided as **Renewal**, commits 7c52860, 69c0924, see «Live bugs after #625»); description starts «Between weeks: vision, ceremony, sharing with community. Write, don't send; seed Monday.»
 
-## Where it lives
+## (history; law: clock/README.md) Where it lives
 - Village map: a compact watch in the **top-right corner of the map** (Sasha asked where; my pick 2026-11-22: it stays visible while you look at the village, never covers place labels, and on a phone it sits as a small dial over the map's corner). Views 2–3 open as a card dropping down from the dial over the map, closing back to the dial. Replaces the old `MoonDial` block in the header; Do now gone.
 - Character sheet header `/game/me/overview`: the same component, beside the name, same three views (opens in place, pushing content down).
 - Sizes (Sasha 2026-11-22 15:36 «слишком маленькие», commit 056d963): village dial 200 px desktop, 148 px phone; profile up to 320 px. Phone (~390 px): the card is full width under the dial; nothing clipped. v6: the centre words never render below 12 px, so the phone dial is 200 px too (148 px gave ~9 px words).
@@ -246,7 +246,7 @@ Sasha's inputs: background makes the dial physical; light through stone; Excalib
 - Moonlight: CSS on the disc only: `filter: brightness(b)` with b = 0.55 + 0.45 × illumination (from the engine), glints layer opacity = 0.15 + 0.85 × illumination; sheen = radial gradient #dfe8ff on the moon's side (upper-right when the moon is up, else upper-left warm #fff6e0 for daytime).
 - Budget: +20 KB images, no WebGL/canvas/runtime filters (CSS brightness is GPU), works offline; `prefers-reduced-motion` unaffected (nothing moves).
 
-**Finishes + side button** (Sasha 2026-11-26 14:02 «Как бы нам сделать кнопку которая меняет цвет дисплея между этими тремя опциями… кнопку стиля Apple… справа… большую зону реакции… Одна кнопка, и нажатие на сами часы»). Mockup [v18](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v18-finishes.png), finishes compared in [v17](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v17-ab.jpg).
+**(history; law: clock/README.md) Finishes + side button** (Sasha 2026-11-26 14:02 «Как бы нам сделать кнопку которая меняет цвет дисплея между этими тремя опциями… кнопку стиля Apple… справа… большую зону реакции… Одна кнопка, и нажатие на сами часы»). Mockup [v18](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v18-finishes.png), finishes compared in [v17](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v17-ab.jpg).
 - Three finishes, same rings and inlay, only the clay tile and ink change: **1 Wheel clay** `clay-wheel.webp` (v15, beige with faint wheel lines, ink #2b2620, week word deep chakra tone); **2 Dry clay** `clay-dry.webp` (v17a, beige, chalky, rare hairline cracks, sparkle, tan lip, same ink); **3 Moonlit clay** `clay-moonlit.webp` (v17b, dark slate, ink #efe6d6, week word light chakra tone e.g. Thursday #c8b2ff). All in `public/assets/equilibrium/clay/` (384 px, ~14–20 KB each; load only the active one). `clay-glints.webp` shared. Replaces the single `clay-surface.webp`.
 - Default finish: 3 Moonlit clay (approved by Sasha 2026-11-26 14:06, «моя любимая! Делай»).
 - Active moon fits inside its ring (Sasha 2026-11-26 14:13: it ran over the dial edge): radius 11/200 of dial size (was 15), centre 1.5/200 inward from the Moon ring radius, glow the same radius. Its outer edge stays at least 4/200 inside the clay rim. Mockup bioclock-v19-finishes.
@@ -327,7 +327,7 @@ Sketch: [bioclock-premium-v12.png](../../02-strategy/research/iconic-mechanics/m
 
 Risk: on light backgrounds the rim seam can disappear; check the screenshot at 390 and 1280 and raise glow if needed. Main screen = core flow: PR held (`hold`) until Sasha sees screenshots and says yes.
 
-## Done when
+## (history; law: clock/README.md) Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
 
 ## History
@@ -379,7 +379,7 @@ Ask (Sasha 2026-11-26 17:40): the same clock, same function and design, full scr
 - Update the path lists that name `/equilibrium` (SiteLogo.tsx, GameShellV2.tsx, shellRoutes.ts) so the stage gets: logo hidden, no video, nav collapsed.
 - External links to `/equilibrium` that expect the product (old posts, emails) will now land on the clock; the stage carries one small text link «Equilibrium →» to `/build/equilibrium` in the restore corner.
 
-### Done when
+### (history; law: clock/README.md) Done when
 On iPad Safari, `/equilibrium` shows only the clock in full-moon light; full screen works from one tap; the screen stays on for 30 minutes; finish button and dial taps work as on the village; the shell opens from its toggle; `/build/equilibrium` still works; `/equilibrium/` no longer serves the old static app.
 
 ## Concept: realistic inlay and light through it (NOT APPROVED FOR BUILD, 2026-11-26)

@@ -3540,6 +3540,12 @@
       "open": "Open Equilibrium →",
       "toYear": "Show Year and day",
       "toDial": "Back to the dial only",
+      "finish": "Clock finish: {{name}}. Tap for next",
+      "finishName": {
+        "moonlit": "Moonlit",
+        "wheel": "Wheel",
+        "dry": "Dry"
+      },
       "moonWord": {
         "0": "Clearing",
         "1": "Resourcing",
@@ -10262,6 +10268,7 @@
     }
   },
   "clockStage": {
+    "title": "Equilibrium",
     "aria": "Biologic clock",
     "fullscreen": "Full screen",
     "exitFullscreen": "Exit full screen",
