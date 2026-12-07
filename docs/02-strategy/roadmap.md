@@ -101,6 +101,8 @@
 
 **🌑 Next moon cycle: Sasha's list (handwritten, given 2026-12-07 12:46 MST; new moon ~2026-12-08). Order is Sasha's; arrows show where each item lives.**
 
+> **The whole, as Hark mirrored it and Sasha confirmed (2026-12-07 12:55 MST: «все откликается»):** a cycle of gathering into one and packaging, not new building. Four movements: (1) one whole: one roadmap, map of key documents, modules = products = buttons, holonic app store, Founder OS placed; (2) form: page design, navigation, polish, game path (D2, D5, D12); (3) word: book v1, infographics, courses from ready material, formalization; (4) people and money: circles, villages and places of power, profile → offer pairs, My AI in commercial form, LinkedIn. Liveliest item: the reveal as self-initiation, joining game path, My AI (heart) and courses.
+
 *Sheet 1, "Next moon cycle planning"*
 - New page design → D12
 - This planning task itself → this block
