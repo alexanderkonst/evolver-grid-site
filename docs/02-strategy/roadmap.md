@@ -102,13 +102,24 @@
 **🧭 The whole in five streams (Hark's synthesis, Sasha 2026-12-07 13:03 MST: «синтез все упростил ничего не теряя»)**
 - **Aim:** in January a person enters through their own door and walks one path where My AI comes to know them.
 - **1. Form:** D12 default designs (first priority), new navigation, D5 polish.
-- **2. Catalog (accepted, Sasha 13:03: «Нравится идея каталога!»):** one artifact, one list of modules, each with its function, product, button and place in the tree. Merges: map of key documents, modules = products = buttons, holonic app store, the harness "head", D10 skill and quest tree, the place of Founder OS. Console, app store and storefront are views of this one list; a field "whose" separates own skills from others' powers.
+- **2. Catalog = the holonic app store of etalons (Sasha, 2026-12-07 13:03 «Нравится идея каталога!»; meaning set 14:01, see block below):** module_taxonomy.md v3.3 is its starting list.
 - **3. Player path:** D2 (Sasha dictates), game path, deep reveal as self-initiation, Excalibur once per moon, UBB chain.
 - **4. My AI:** D9, D11, D13, commercial form, player harness.
 - **5. People and world:** prism landings, D3 courses, D4 circles, D6–D7 villages, D8 shared chat, profile → offer pairs, market quests, LinkedIn.
 - **Word feeds all five:** book v1, infographics, formalization.
 - **Dependencies, not dates:** Form → Catalog → Path → My AI on the path → doors.
 - **Nothing is deferred past January** (Sasha, 13:03: disagrees with deferring). **Reveal as My AI's first experience: decided later** (Sasha, 13:03); core flow, needs his yes.
+
+**🧩 The holonic app store of etalons (Sasha, 2026-12-07 14:01 MST, his words in meaning)**
+- Everything in the system is a module. The whole system is a holonic, modular etalon, so **every module is itself an etalon**. Hence quality control matters so much.
+- Every module is a product at some stage of readiness, in perspective a commercial product; many are already productized that far.
+- Every product moves toward its packaged form: **a button with a transformational result**, what is meant by an app.
+- So **everything in the system is a holonic app store of etalons**: etalon = module = product = button = app.
+- Each one lives in three places at once: in the game, in My AI, and in its own meta-module. That is the holonicity.
+- **Meta-modules named so far:** Training Center; My AI console (grew out of the AI OS suites); skill tree = the player's development, in essence the Academy's interface; the game path.
+- **Game path, RPG-style:** main quests (EN "main quests", also "main story quests"; RU «основные / сюжетные квесты») and optional side quests (EN "side quests"; RU «побочные квесты»), taken in any order, wherever the player is drawn.
+- **Where this leads:** understanding what the game path will be, which quests are main and which optional, which modules exist, and how to organize all of it into the **navigation of the game**. Part of D2 and the navigation instrument.
+- **Rooms as a fourth pane: not accepted** (Sasha, 14:01: visually looks bad; a giant design decision that intuitively does not land; it duplicates pane 2). **Develop pane 2 instead** to show nesting.
 
 **🌑 Next moon cycle: Sasha's list (handwritten, given 2026-12-07 12:46 MST; new moon ~2026-12-08). Order is Sasha's; arrows show where each item lives.**
 
