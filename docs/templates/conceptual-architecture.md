@@ -11,7 +11,7 @@
 | W1 | **Name the object and its level.** What is being architected (page, product, module, document, system) and what is it part of? | the brief: text, link, file, an existing page | object + level + parent | named in one line |
 | W2 | **Read the sources.** Collect what already decides this: canon, specs, templates, the person's own words. Self-serve; ask only what no source holds (≤2 questions, each with a default) | repo, memory, the page itself | source table: source → what it gives | every load-bearing claim has a source |
 | W3 | **One person, one shift.** Who exactly is it for, what do they already believe (their words), where are they stuck, what result do they get | W2 | audience + before / after | the result is named, not described |
-| W4 | **The whole in one sentence** (Holonic Prism: essence, significance, consequences) | W3 | one sentence | a stranger gets it on first read |
+| W4 | **The whole in one sentence** ([holonic-prism.md](./holonic-prism.md): essence, significance, consequences) | W3 | one sentence | a stranger gets it on first read |
 | W5 | **Structure.** Pick the type (or the layers); fixed order of parts; one job per part; the one action | W3–W4, page types in `specs/default-design/architecture.md` §4 | section table: # · section · job · content · rule | 5–8 parts; no part without a job; one action |
 | W6 | **Content.** Write each part's real content: facts, the person's lines verbatim, builder lines marked draft; empty slots for anything unearned | W5 | filled section table | nothing invented; drafts marked |
 | W7 | **Close.** Roast once (what is missing, what is extra), cut, list decisions for the owner; write the trace line and «Template change: …» | W6 | the architecture file + decisions | owner's yes before a public build |
@@ -43,8 +43,9 @@ An architecture file has these parts, in this order:
 - Invented proof «to be replaced later».
 - Asking the owner what the repo or memory already holds.
 
-## 3. Worked example
-`docs/specs/default-design/architecture.md` (2026-12-06): one sentence, seven sources, five layers, laws, six page types, kit, flow, three open decisions.
+## 3. Worked examples
+- Cold run on a live page: `/business` → architecture reproduced, two-button weakness found (`specs/default-design/architecture.md` §10, 2026-12-06).
+- `docs/specs/default-design/architecture.md` (2026-12-06): one sentence, seven sources, five layers, laws, six page types, kit, flow, three open decisions.
 
 ## Genealogy
 | Source | Date | Who | What it gave |

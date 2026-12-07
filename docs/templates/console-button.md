@@ -63,7 +63,7 @@ My AI console record (`specs/my-ai/console-v1.md`, Button format): `{id, label{e
 | Integral synthesis | Power | open | **Wholeness** («Цельность») | a domain or a set of exemplars | open | [integral-synthesis.md](./integral-synthesis.md) |
 | Roast + Integral synthesis | Combo | open | **Growth potential** («Потенциал роста») | your artifact | open | both |
 | 🔺 The whole thing in one sentence | Power | 🔺 | one sentence a stranger gets | any product, module or prompt | AI OS · Clarify (`holonic-prism`) | [holonic-prism.md](./holonic-prism.md) |
-| 📐 Structure and content | Power | 📐 | the structure and content of anything, before its look | a brief, a page, a product | AI OS · Design (`conceptual-architecture`), first | [conceptual-architecture.md](./conceptual-architecture.md) |
+| 📐 Structure and content | Power | 📐 | the structure and content of anything, before its look | a brief, a page, a product | AI OS · Design (`conceptual-architecture`), first; cold run on /business passed 2026-12-06 | [conceptual-architecture.md](./conceptual-architecture.md) |
 
 First worked Combo: Roast + Integral synthesis on the app icons, 2026-11-26. Store list with levels (a Power inside a training, a training inside an app, an app inside the game): [course-as-app.md](./course-as-app.md) §The stores.
 
