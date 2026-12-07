@@ -24,7 +24,7 @@ The prism landing is the reference for every public page that speaks to one audi
 | Metacrisis and integral thinkers | `/metacrisis` | The term that community gathers around |
 | Unique business and founders | `/business` (`/unique-business` 301) | Sasha 2026-12-06: «давай просто business» |
 
-Related faces: game `/`, system `/etalon`, AI `/ai` (spec: [`my-ai-page/spec.md`](../my-ai-page/spec.md)).
+Related faces: game `/`, system `/etalon`, AI `/ai` (spec: [`my-ai/page-spec.md`](../my-ai/page-spec.md)).
 
 ## 3. Implementation (v1, live)
 - Static pages, same pattern as `/karime/bluelotus`: `public/<slug>/index.html` + `public/<slug>/hero.webp`; shared design files in `public/prisms/` (`hark.css`, `hark-hero.css`, `hark.js`).

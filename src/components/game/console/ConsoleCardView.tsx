@@ -1,6 +1,6 @@
 /**
  * One Console card: the result a button gave, in its own shape, with the model's full text under
- * «Read all». Spec: docs/specs/your-ai-console/console-v1.md. Raw JSON is never shown.
+ * «Read all». Spec: docs/specs/my-ai/console-v1.md. Raw JSON is never shown.
  */
 import { useTranslation } from "react-i18next";
 import {

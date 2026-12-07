@@ -1,8 +1,8 @@
 # My AI: the first ritual and the master prompt (v0)
 
 Status: v0 draft for Sasha's edit, 2026-11-25 17:30 MST. Sasha 17:16 MST proposed the ritual; 17:20 «делай!» to this spec.
-Place in the ladder: rung 1 (activation) of `docs/specs/ai-familiar/your-ai-architecture.md`. Principle «by hand first, then connector».
-Tracker: `docs/specs/ai-familiar/ai-familiar_tracker.md` §22 (parts: AI OS, memory import, preinstalled apps).
+Place in the ladder: rung 1 (activation) of `docs/specs/my-ai/your-ai-architecture.md`. Principle «by hand first, then connector».
+Tracker: `docs/specs/my-ai/ai-familiar_tracker.md` §22 (parts: AI OS, memory import, preinstalled apps).
 
 ## 1. What the player lives through
 

@@ -65,7 +65,7 @@ Status: **есть** exists · **частично** partly · **нет** missing
 | 2 | Instrument appears: first reveal, micro-onboarding of the five lines | частично: octahedron phase 1 merged (#458); reveal sequence approved, build in WP7 | [navigation architecture §5.3](../navigation-instrument/architecture.md), [sow.md](../navigation-instrument/sow.md) |
 | 3 | My AI chat with the profile (air face) | частично: live in ZoG entry via `library-advisor`; drift and invented copy to fix | tracker §20.1, §20.4 |
 | 4 | Rung 1 «AI as a Mirror» | есть (live) | `/mini-trainings/ai-as-a-mirror`, [01-ai-as-a-mirror.md](../../02-strategy/ai-suite/mini-trainings/01-ai-as-a-mirror.md) |
-| 5 | Console: the Phoenix chain, five buttons | частично: spec v1.1, build queued (#475) | [console-v1.md](../your-ai-console/console-v1.md) |
+| 5 | Console: the Phoenix chain, five buttons | частично: spec v1.1, build queued (#475) | [console-v1.md](../my-ai/console-v1.md) |
 | 6 | Preinstalled apps in the Console | частично: prompt suites live at `/ai-os`, not yet inside the instrument | `src/modules/ai-os/` |
 | 7 | Rung 2 «AI That Knows You»: one-page profile, portable | частично: page merged (#468), texts v0.1 draft | [02-ai-that-knows-you.md](../../02-strategy/ai-suite/mini-trainings/02-ai-that-knows-you.md) |
 | 8 | Memory from other AIs, imported | нет | tracker §22 #7 |

@@ -9317,7 +9317,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ### 🔥 Implications — AI draft
 
-- **1st order.** The player's own AI (Sputnik, `docs/specs/ai-familiar/ai-familiar_tracker.md`) is the first instance: the human holon gets its companion first, grown from top talent, AI OS and business corpus.
+- **1st order.** The player's own AI (Sputnik, `docs/specs/my-ai/ai-familiar_tracker.md`) is the first instance: the human holon gets its companion first, grown from top talent, AI OS and business corpus.
 - **2nd order.** The same pattern scales holon by holon: the business gets its AI (corporate analogue: Qwatra's "every node has a goal, a voice and an economy"), then teams, families, communities. Memory and relationship live with the entity; the model underneath is swappable.
 - **3rd order.** A network of companion AIs, each serving one entity's nature, negotiating with each other on behalf of their beings: an economy of entities that know themselves, on top of a shared, near-free planetary intelligence.
 
@@ -9329,7 +9329,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ### Cross-references — Connects to
 
 - `docs/ai/README.md` §0 (three orthogonal shifts) and §0b (how humanity named the personal AI).
-- `docs/specs/ai-familiar/ai-familiar_tracker.md`: Sputnik, your AI, the product of this technology for the human holon.
+- `docs/specs/my-ai/ai-familiar_tracker.md`: Sputnik, your AI, the product of this technology for the human holon.
 - *Technology 164: Forecasting the Next Shift by the Invariant*: what keeps growing when models converge is how well the AI knows the entity.
 - *Technology 168: A Unique Particle of Yourself*: the companion carries that particle forward.
 
@@ -9337,7 +9337,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 176: We Are Not Model Makers, We Are the Interface (мы создатели интерфейса с ИИ) (oral, Oct 29, 2026)
 
-> *Oral · October 29, 2026 · chat with Hark, while designing the player's own AI (`docs/specs/ai-familiar/ai-familiar_tracker.md` §16). Sasha: «это можно прямо напрямую в библиотеку технологий записывать. Записывай.»*
+> *Oral · October 29, 2026 · chat with Hark, while designing the player's own AI (`docs/specs/my-ai/ai-familiar_tracker.md` §16). Sasha: «это можно прямо напрямую в библиотеку технологий записывать. Записывай.»*
 
 ### 🫀 Essence — in Sasha's words
 
@@ -9377,7 +9377,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 - *Technology 175: The Era of AI Companions*: models converge; the companion and its interface carry the value.
 - *Technology 173: Sell the Shift, Not the Content*: the button is named by the shift it gives.
-- `docs/specs/ai-familiar/ai-familiar_tracker.md` §15 (button principle) and §16 (our AI, not theirs).
+- `docs/specs/my-ai/ai-familiar_tracker.md` §15 (button principle) and §16 (our AI, not theirs).
 
 ---
 
@@ -9426,7 +9426,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 178: The Workstream Wall (окна потоков, которые ИИ открывает и закрывает сам) (oral, Oct 29, 2026)
 
-> *Oral · October 29, 2026 · chat with Hark, after a day of many parallel threads in one Hark chat. Sasha: «у меня идёт поток, трансмиссия про экраны, про интерфейсы». Feature list in `docs/specs/ai-familiar/ai-familiar_tracker.md` §17. Builds on Technology 176 (We Are Not Model Makers, We Are the Interface).*
+> *Oral · October 29, 2026 · chat with Hark, after a day of many parallel threads in one Hark chat. Sasha: «у меня идёт поток, трансмиссия про экраны, про интерфейсы». Feature list in `docs/specs/my-ai/ai-familiar_tracker.md` §17. Builds on Technology 176 (We Are Not Model Makers, We Are the Interface).*
 
 ### 🫀 Essence — in Sasha's words
 
@@ -9454,7 +9454,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 - *Technology 176: We Are Not Model Makers, We Are the Interface*.
 - *Technology 177: Market Maps as an X-ray of the Inner Turn*: same method, map first, then the future reveals itself.
-- `docs/specs/ai-familiar/ai-familiar_tracker.md` §17: feature backlog F1–F5.
+- `docs/specs/my-ai/ai-familiar_tracker.md` §17: feature backlog F1–F5.
 
 ---
 
@@ -9487,7 +9487,7 @@ Latin *imitari* "to copy, portray", from the PIE root *\*aim-* "to copy". From t
 
 - *Technology 176 / 178*: interface that disappears.
 - *Technology 177*: market maps; same mapping workstream.
-- `docs/specs/ai-familiar/ai-familiar_tracker.md`: mirror, not clone.
+- `docs/specs/my-ai/ai-familiar_tracker.md`: mirror, not clone.
 
 ---
 
@@ -9891,4 +9891,4 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 - **Consequence.** The Unique Business prism and the founders variant of the My AI page rest on this.
 
 ### Cross-references — Connects to
-- *Technology 190: The Site Is the Console*; *Technology 188: Holonic App Store of the Golden Age*; `docs/specs/my-ai-page/spec.md` (founders variant).
+- *Technology 190: The Site Is the Console*; *Technology 188: Holonic App Store of the Golden Age*; `docs/specs/my-ai/page-spec.md` (founders variant).

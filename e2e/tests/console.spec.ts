@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Your AI Console v1, the Phoenix chain (docs/specs/your-ai-console/console-v1.md), guest view.
+ * Your AI Console v1, the Phoenix chain (docs/specs/my-ai/console-v1.md), guest view.
  * No sign-in and no model call: a guest sees the five buttons and the locked lines, and pressing
  * button 1 gives the sign-in line without a single request to an edge function.
  *   PREVIEW_URL=http://127.0.0.1:8080 npx playwright test tests/console.spec.ts

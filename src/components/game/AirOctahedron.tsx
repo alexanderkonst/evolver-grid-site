@@ -1,6 +1,6 @@
 /**
  * AirOctahedron — the carried object, drawn as a clear octahedron of air
- * (docs/specs/your-ai-instrument/sow.md D1; reference docs/assets/your-ai/octahedron_reference.png).
+ * (docs/specs/my-ai/instrument-sow.md D1; reference docs/assets/your-ai/octahedron_reference.png).
  *
  * One small 2D canvas, no WebGL, no library. Only the front faces are painted, each a sky-tone gradient
  * (lighter toward the upper left light, deeper below) with a pale cloud on the brightest one, near-opaque

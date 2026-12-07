@@ -185,7 +185,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
     line: "Ask your AI.",
     to: "/game/your-ai",
     // Open to everyone, guests included: the place shows what the AI already has (activated)
-    // and what opens the rest (docs/specs/ai-familiar/ai-familiar_tracker.md §1.5). The key
+    // and what opens the rest (docs/specs/my-ai/ai-familiar_tracker.md §1.5). The key
     // stays `oracle` so saves and the rail keep working.
     rule: {},
     image: "/game/village/oracle.webp",

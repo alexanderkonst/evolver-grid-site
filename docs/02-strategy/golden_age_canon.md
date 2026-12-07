@@ -81,7 +81,7 @@ Every big insight lands here in the same turn it is said: one row, who said it a
 | **Every breakthrough path is one solution, working at once, integrated** (game, ToE, decentralization, collaboration, regeneration, eco-villages, education, consciousness, love, AI, uniqueness, founders, network states, metacrisis). | Sasha, chat 2026-11-29 | [harvest-log.md](../harvest/harvest-log.md) |
 | **The Grail law = self-relation**, an easter egg hidden in plain sight; exact form not found in prior art (not proven new). | Sasha, chat 2026-11-29 | [harvest-log.md](../harvest/harvest-log.md) |
 | **Product = result + system prompt.** A product follows from a result (a language or a skill gained) plus the system prompt built for it. | B1-37 | [ai_os_v6_plan.md](./ai_os_v6_plan.md) |
-| **My AI is an AI company**, not just an AI prompt or even an "OS". Sasha's own harnesses become the company's harnesses. | B1-36, B1-40 | [ai-familiar_tracker.md](../specs/ai-familiar/ai-familiar_tracker.md) §20 |
+| **My AI is an AI company**, not just an AI prompt or even an "OS". Sasha's own harnesses become the company's harnesses. | B1-36, B1-40 | [ai-familiar_tracker.md](../specs/my-ai/ai-familiar_tracker.md) §20 |
 | **Every button = a prism.** A button on the Controller = look at a situation / skillset / ecosystem / business / story / event through one chosen lens. | B1-38 | [template-router.md](../templates/template-router.md), [holonic-prism.md](../templates/holonic-prism.md) |
 | **The template router is the know-how** («роутер шаблонов — НОУХАУ!»). | B1-42 | [template-router.md](../templates/template-router.md) |
 | **Selling time → selling results.** | B1-08 | [product_brief.md](../04-products/product_brief.md) §0.4 |
@@ -108,7 +108,7 @@ Every big insight lands here in the same turn it is said: one row, who said it a
 
 ## 4. Modules per face
 
-Abbreviations: GoBY = [game_of_being_you.md](./game_of_being_you.md) · PB = [product_brief.md](../04-products/product_brief.md) · MT = [module_taxonomy.md](./module_taxonomy.md) · UB = [alexanders_unique_business.md](./unique-businesses/alexanders_unique_business.md) · SFC = [sovereign_founder_collective.md](./sovereign_founder_collective.md) · AIF = [ai-familiar_tracker.md](../specs/ai-familiar/ai-familiar_tracker.md).
+Abbreviations: GoBY = [game_of_being_you.md](./game_of_being_you.md) · PB = [product_brief.md](../04-products/product_brief.md) · MT = [module_taxonomy.md](./module_taxonomy.md) · UB = [alexanders_unique_business.md](./unique-businesses/alexanders_unique_business.md) · SFC = [sovereign_founder_collective.md](./sovereign_founder_collective.md) · AIF = [ai-familiar_tracker.md](../specs/my-ai/ai-familiar_tracker.md).
 
 ### Ring · My AI (through all faces, tentative)
 **Six linked things** (Sasha, 2026-11-22, «в целом всё так»): (1) **My AI**: an AI that already carries all of Sasha's harnesses, plus a console of buttons (most from the AI OS suites); (2) **Sasha's own AI harness**: how he works with AI, packageable for founders; (3) **Founder Cockpit**: the business harness (face 3, 3.2); (4) **AI training**: run by Sasha several times (4 workshop PDFs, 2 Fathom calls, [Training 5 // AI // Founder Academy Level 1](https://youtu.be/NZeUR7-OMSk)); (5) **Course constructor**: turns any of Sasha's material into a mini-course with a stated result (face 4 row); (6) **the founders' collective**, which all of this serves. Chain: 4 goes through 5 into a mini-course → the founder uses AI like 2, in the business like 3, all inside 1, serving 6.

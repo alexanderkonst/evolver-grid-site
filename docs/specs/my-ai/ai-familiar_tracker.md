@@ -436,7 +436,7 @@ Generative UI. My AI proposes the next buttons; the player taps or types. **A pr
 
 **Phases:** 1, the model through Lovable's AI gateway (billed from the same Lovable credits as building; the on-platform My AI already runs this way via `library-advisor`, §20.1), with the per-player daily cap of §20.5; 2, direct APIs with the usage tiers above.
 
-**The landing lives inside the game.** The first time the player receives the instrument (GoBY §25.10), a micro-onboarding: a smooth zoom, by scale and light, onto each group of the product in turn, one line each (the five lines above). Spec: `docs/specs/your-ai-instrument/sow.md`.
+**The landing lives inside the game.** The first time the player receives the instrument (GoBY §25.10), a micro-onboarding: a smooth zoom, by scale and light, onto each group of the product in turn, one line each (the five lines above). Spec: `docs/specs/my-ai/instrument-sow.md`.
 
 
 ## 22. What My AI is made of: eleven parts (Sasha, 2026-11-25 13:54 MST)
@@ -451,7 +451,7 @@ Generative UI. My AI proposes the next buttons; the player taps or types. **A pr
 
 | # | Part | Status | Where it lives | Phase (proposed) |
 |---|---|---|---|---|
-| 1 | Console with buttons | частично: spec v1.1, build queued (#475) | `docs/specs/your-ai-console/console-v1.md` | 1 |
+| 1 | Console with buttons | частично: spec v1.1, build queued (#475) | `docs/specs/my-ai/console-v1.md` | 1 |
 | 2 | Main system prompt (AI OS v6.0) | есть | `src/modules/familiar/aiOsSource.ts`, `system-prompts/v6.0/` | 1 |
 | 3 | Other harness (player card, knowledge graph, Phase Shift Library) | частично: client-side card and library doc exist; graph retrieval not built | §20.2, §20.4 | 2 |
 | 4 | Panels | нет | not specced | 4 |

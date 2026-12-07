@@ -2,7 +2,7 @@
  * Your AI Console v1: the client call to the `your-ai-console` edge function.
  * A signed-out player never reaches the model: this refuses before the network, and the function
  * refuses again (401). The daily cap comes back as a calm line, never a raw error.
- * Spec: docs/specs/your-ai-console/console-v1.md
+ * Spec: docs/specs/my-ai/console-v1.md
  */
 import { supabase } from "@/integrations/supabase/client";
 import type { ConsoleRequest } from "./phoenixChain";

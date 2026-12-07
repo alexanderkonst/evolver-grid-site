@@ -1,5 +1,5 @@
 /**
- * The Console tab of the air face: the Phoenix chain (docs/specs/your-ai-console/console-v1.md).
+ * The Console tab of the air face: the Phoenix chain (docs/specs/my-ai/console-v1.md).
  * Five buttons, each label the result it gives. Button N opens when card N-1 exists; before that it
  * shows the «Opens when… Inside…» line. Each result is a card; button 5 hands its survivor to button 1
  * and the next lap starts. Nothing here sends anything outward.

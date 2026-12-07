@@ -102,7 +102,7 @@
 **My AI: the section (hub: [`docs/specs/my-ai/README.md`](../specs/my-ai/README.md); D9, D11, D13)**
 - **Three circles:** Your AI (hyper-personal; the site is the console, Technology 190), Models (commodity, for everyone; cheap free, frontier paid, bring your own), Activation (the signal switches the AI on; the evolutionary core).
 - **Corpus in three layers (D13, Sasha 2026-12-06 16:40 MST):** (1) Core: Etalon, the player's signal and the glossary always sit in the AI's context; (2) Map: the corpus table of contents; (3) Search: the whole corpus as vectors in the site's Supabase, the AI finds quotes with their source itself. The original stays in the repo and syncs on every commit.
-- **Page:** spec [`docs/specs/my-ai-page/spec.md`](../specs/my-ai-page/spec.md), canonical URL `/ai` (`/myai`, `/my-ai` redirect), default segment advanced AI users, five segment variants.
+- **Page:** spec [`docs/specs/my-ai/page-spec.md`](../specs/my-ai/page-spec.md), canonical URL `/ai` (`/myai`, `/my-ai` redirect), default segment advanced AI users, five segment variants.
 - **Shift technologies:** 190 The Site Is the Console; 191 The One-Person AI Company.
 
 **Several prism landings for the January launch (Sasha, 2026-12-06 15:03 MST; corrects the 14:52 "My AI as the single hook" reading)**

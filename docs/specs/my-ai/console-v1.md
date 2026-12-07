@@ -1,7 +1,7 @@
 # My AI Console v1: the Phoenix chain
 
 Status: spec v1.1 after roast, 2026-11-25 13:45 MST (Hark). Build waits on his yes and on WP1 (#472) merging.
-Canon: Sasha 2026-11-24 21:48 (AI OS = the system prompt that activates AI potential; Console = apps = buttons = results; the chain below). Button law 2026-11-19: the label IS the result the button gives. My AI SoW `docs/specs/your-ai-instrument/sow.md` (D3: never «Take your AI» outward, Hark-like interface inside the game). Navigation instrument `docs/specs/navigation-instrument/architecture.md` (air octahedron = My AI: chat, installed apps, what it knows of you).
+Canon: Sasha 2026-11-24 21:48 (AI OS = the system prompt that activates AI potential; Console = apps = buttons = results; the chain below). Button law 2026-11-19: the label IS the result the button gives. My AI SoW `docs/specs/my-ai/instrument-sow.md` (D3: never «Take your AI» outward, Hark-like interface inside the game). Navigation instrument `docs/specs/navigation-instrument/architecture.md` (air octahedron = My AI: chat, installed apps, what it knows of you).
 
 ## TLDR
 Five buttons, one chain. Each label names the result. Each button reads the player's profile plus the result of the step before, runs one prompt on top of AI OS v6.0, shows the result as a card, and hands it to the next button. Button 5 feeds button 1, so the chain is a loop: every turn the goal comes back sharper.

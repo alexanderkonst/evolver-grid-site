@@ -1,6 +1,6 @@
 /**
  * The octahedron of air: the pure geometry and timing behind the corner object
- * (docs/specs/your-ai-instrument/sow.md, D1). The canvas lives in
+ * (docs/specs/my-ai/instrument-sow.md, D1). The canvas lives in
  * `src/components/game/AirOctahedron.tsx`.
  *
  * Approach from docs/assets/your-ai/platonic_canonical_interactive.html: exact vertices, plain 2D

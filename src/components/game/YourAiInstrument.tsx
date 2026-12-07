@@ -1,6 +1,6 @@
 /**
  * YourAiInstrument — the navigation instrument's host (docs/specs/navigation-instrument/architecture.md
- * §4–§5.1, GoBY §25.10) and the air face, Your AI (docs/specs/your-ai-instrument/sow.md, #458).
+ * §4–§5.1, GoBY §25.10) and the air face, Your AI (docs/specs/my-ai/instrument-sow.md, #458).
  *
  * Closed: the glyph in the corner (`InstrumentGlyph`) opens Your AI over the living world. The Back
  * button shows the raised crystal and quarter arc. The live world stays mounted under the scrim.
@@ -286,7 +286,7 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
                   </button>
                 </header>
 
-                {/* Tabs: the conversation, and the Console (the Phoenix chain, docs/specs/your-ai-console/console-v1.md) */}
+                {/* Tabs: the conversation, and the Console (the Phoenix chain, docs/specs/my-ai/console-v1.md) */}
                 <div role="tablist" aria-label={t("yourAiConsole.tablist")} className="flex gap-1" onKeyDown={onTabKeyDown} style={lit("conversation")}>
                   {(["conversation", "console"] as const).map((k) => (
                     <button

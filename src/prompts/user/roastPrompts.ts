@@ -2,7 +2,7 @@
  * The two iteration prompts the Console (Phoenix chain, button 4) reuses from `/ai-os`.
  * Moved here verbatim from the suite data in `src/modules/ai-os/AiOsPage.tsx` (labels
  * "ROAST THE RESULT" and "ANOTHER ROUND"); `AiOsPage` imports them back. Text unchanged.
- * docs/specs/your-ai-console/console-v1.md
+ * docs/specs/my-ai/console-v1.md
  */
 
 export const ROAST_THE_RESULT_PROMPT = `Please divine-roast the result, no mercy. No fixing yet, just the roast. Do a truly deep dive into this.
