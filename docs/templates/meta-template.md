@@ -252,31 +252,6 @@ Finding people is cheap (minutes). Contacting at scale is the constraint. Linked
 
 ---
 
-## Console buttons (addendum, 2026-11-26)
+## Console buttons
 
-*Source: PST 188 Holonic App Store of the Golden Age. Sasha, chat 2026-11-26 18:10 and 19:04 MST; Russian quotes are his, English is *translated*.*
-
-### Button formula
-**icon + result (1–2 words) + input.**
-- The **input** is a thing, not only text: an image sheet, a file, a link, a card, another button's result. The prompt lives in the button.
-- Sasha: «ИИ надо давать что-то на вход … Не только текст … зачем если есть суперпромпт в виде КНОПКИ!» (*translated:* "AI must be given something as input … not only text … why, if there is a superprompt in the form of a BUTTON!")
-
-### Three categories
-Sasha: «так и сделаем. Три категории кнопок» (*translated:* "so we will do it. Three categories of buttons").
-
-| Category | What it is |
-|---|---|
-| **Power** | One button = one template. |
-| **Combo** | Two Powers in sequence. A Combo that worked is saved as a new Power with its own icon. |
-| **Superpower** | A rare combo of three or more Powers. |
-
-### Seed entries
-| Button | Category | Icon | Result | Input |
-|---|---|---|---|---|
-| Roasting ([roasting.md](./roasting.md)) | Power | idea (Sasha): a comedian roasting the audience | «увидеть потенциал для роста!» (*translated:* "see the potential for growth!") | any artifact |
-| Integral synthesis ([integral-synthesis.md](./integral-synthesis.md)) | Power | open | **Wholeness** («Цельность»): the common denominator of the best solutions | a domain or a set of exemplars |
-| Roast + Integral synthesis | Combo | open | **Growth potential** («Потенциал роста») | your artifact |
-
-First worked Combo: Roast + Integral synthesis on the app icons, 2026-11-26.
-
-Where the buttons live: one store with levels (a Power inside a training, a training inside an app, an app inside the game). Store list: [course-as-app.md](./course-as-app.md) §The stores.
+Moved 2026-12-06 to its own template, v1 with Wizard: [console-button.md](./console-button.md) (formula, three categories, where a button goes, record shapes, DoD, register).

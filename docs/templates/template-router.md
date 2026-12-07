@@ -30,6 +30,8 @@
 |---|---|---|---|
 | Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES | [linguistic-etalon.md](./linguistic-etalon.md) | The word whose function still lives | Craft (nearest 115) |
 | See anything at depth and say it in one sentence; any product / module / prompt | [holonic-prism.md](./holonic-prism.md) | The whole thing in one sentence | 115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate) |
+| Structure and content of a page, product, module, document or system, before its look; any new public page (D12) | [conceptual-architecture.md](./conceptual-architecture.md) | 📐 The structure and content of anything, before its look | candidate 115 Articulation Is the Mechanism of Growth |
+| Turn a template into a console button (AI OS or My AI console) | [console-button.md](./console-button.md) | 🔘 Any method, one press away | 188 Holonic App Store |
 | Game module, place, room, any screen; landing / intro copy; final / reveal headline | [module-form.md](./module-form.md) (§12 Landing and Final copy law) | A module a player gets in one screen | 81 The Specificity Loop |
 | Offer for a module / product / template | [shift-offer.md](./shift-offer.md) | An offer that names the shift and its price | 173 Sell the Shift, Not the Content |
 | One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor | [infographic.md](./infographic.md) v2.0 (modules M1–M7; code in `docs/assets/infographics/kit/`) | One insight, one card, in the Book | Craft (nearest 115) |
