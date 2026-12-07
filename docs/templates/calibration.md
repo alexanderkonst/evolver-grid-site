@@ -129,6 +129,7 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 - [ ] After-screen state contradicts the rite just completed (2026-11-29)
 - [ ] A control cut by the screen edge (crown of a dial placed in a corner): visible but untappable (2026-12-07)
 - [ ] A new aria-label or button text added only in en; es/ru fall back to English (2026-12-07)
+- (2026-12-07, clock) **Same thing on two pages → diff the DOM, not screenshots.** Freeze time (`page.clock.set_fixed_time`), serialise the component's SVG in its own units, normalise generated ids, diff page A vs page B; every remaining line is either an allowed difference written in the etalon or a bug. Also: tap the part of a control that is on screen (a hit rect can extend past the viewport), and check every bitmap's `naturalWidth` against its drawn width × device pixel ratio.
 
 ## 12. Anti-patterns
 A check with no etalon. Calibrating the agent with the agent. Dismissing a disagreeing check. One layer. The builder measures only their own work. A date beats the evidence. A finding with no owner. Retrying to green. Trusting «done». A limit written as an instruction. Statistics from 5 people. A single root cause. «Etalon» as decoration without a line it points to.
@@ -144,5 +145,3 @@ Roast of the live game, two sessions ([roast-2026-11-27.md](../02-strategy/resea
 | [synthesis v1](../02-strategy/research/qa/synthesis.md), 7 clusters / 42 exemplars | 2026-11-27 | etalon chain, traceability, instrument check, damped etalon change, recall, adaptive intervals (metrology); layers, adversary, close the loop (6 other clusters) |
 | Sasha, «инвариант всей системы» | 2026-11-27 13:18 MST | the frame: return to the etalon of selfhood of anything |
 | skill `scout-playtest-review` patterns log | 2026-10-28 → 2026-11-27 | agent rules, recurring deviations |
-
-- (2026-12-07, clock) **Same thing on two pages → diff the DOM, not screenshots.** Freeze time (`page.clock.set_fixed_time`), serialise the component's SVG in its own units, normalise generated ids, diff page A vs page B; every remaining line is either an allowed difference written in the etalon or a bug. Also: tap the part of a control that is on screen (a hit rect can extend past the viewport), and check every bitmap's `naturalWidth` against its drawn width × device pixel ratio.
