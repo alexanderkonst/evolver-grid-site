@@ -115,3 +115,6 @@ Latest November 30: session 030 closed after three tasks. Read sessions/030/reco
 
 
 Latest December 5: session 031 closed after three tasks. Read sessions/031/record.md. Select a distinct useful operation with familiar vocabulary; explanatory n desu is only a candidate requiring preparation. Keep Russian aligned prompts, romaji feedback and brief concrete key rationale.
+
+
+Latest December 7: session 032 complete. Explanatory n desu taught with iku, agetai, matte iru. See sessions/032/record.md. Next: new familiar explanatory context, possibly explanatory question after preparation. Three short aligned prompts.

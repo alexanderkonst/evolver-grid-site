@@ -1,5 +1,5 @@
 {
-  "status": "Session 031 complete; construction-first phase",
+  "status": "Session 032 complete; construction-first phase",
   "learner": "Sasha",
   "target_language": "Japanese",
   "explanation_language": {
@@ -399,22 +399,26 @@
       "key": "action clause before noun",
       "state": "locally demonstrated with lexical, attachment and particle cues",
       "evidence": "sessions/028/record.md"
+    },
+    {
+      "key": "explanatory n desu",
+      "state": "locally built with iku after instruction; agetai and matte iru after role/form cues",
+      "evidence": "sessions/032/record.md"
     }
   ],
   "pronunciation": "unassessed",
   "listening": "unassessed",
   "literacy": "Learner explicitly reports no Japanese-script reading/writing; glyphs are dictation",
-  "sessions_observed": 31,
+  "sessions_observed": 32,
   "canonical_learner_state": "LEARNER-STATE.md",
   "retention": "Prior material used across September and October; intervening exposure unknown",
   "introduced_not_demonstrated": [
-    "tsukaremasu",
-    "explanatory -n desu (learner produced; not taught)"
+    "tsukaremasu"
   ],
   "proposed_not_taught": [
     "-te kuremasu ka as a possible next key; verify register and prerequisites first"
   ],
-  "next_lesson": "Select a distinct useful operation with familiar vocabulary. Explanatory n desu is a candidate requiring verified pragmatic preparation, not taught. Three short aligned Russian prompts.",
+  "next_lesson": "Use explanatory n desu in a fresh familiar context. Consider an explanatory question after contextual and attachment preparation. Three short aligned prompts.",
   "session_count_note": "Archival records, not verified distinct learning days; 006 includes catch-up material",
   "latest_reflection": "Learner expects rapid compounding from grammar, high-value words, foundational principles and real response patterns; near-error-free common construction within a month is learner forecast, unverified",
   "evolution_map": "JAPANESE-EVOLUTION-MAP.md",

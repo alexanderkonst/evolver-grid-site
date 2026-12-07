@@ -180,3 +180,8 @@ See [session 030](sessions/030/record.md). Introduced sunde iru before a noun, a
 ## December 5 — session 031 complete
 
 See [session 031](sessions/031/record.md). Ongoing nonde iru before tomodachi combined with residence, wanting to talk and wanting to give water. Role particles required cues; agetai desu retrieved. No old word explicitly reported forgotten. Next: choose a distinct meaningful operation with familiar vocabulary.
+
+
+## December 7 — session 032 complete
+
+[Session 032](sessions/032/record.md): explanatory n desu applied to iku, agetai and matte iru. First task correct after instruction; later tasks needed role cues and matte reminder. Learner requested particle table. Next: fresh explanatory context, then consider explanatory question if useful.
