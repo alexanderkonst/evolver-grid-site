@@ -99,6 +99,17 @@
 | D12 | **Default page designs** | 🔴 open | **First priority, mandatory** (Sasha, 2026-12-06 15:19 MST: «это обязательно и в первую очередь»). AI slop crept into the pages; without defaults we redo a lot later. Conceptual architecture v0.1: [`specs/default-design/architecture.md`](../specs/default-design/architecture.md) (2026-12-06). |
 | D13 | **My AI infrastructure, phase 1** | 🔴 open | Understand this month what My AI means as infrastructure at the first stage (Sasha, 2026-12-06 16:23 MST: «Надо будет реально понять в этом месяце»). Starting point: the site is the console, no separate console (Technology 190); corpus as a retrieval layer close to the AI's core; models as plug-ins. Corpus in three layers (Sasha, 2026-12-06 16:40 MST: «записывай в раздел про Мой ИИ»): see **My AI** block below. |
 
+**🧭 The whole in five streams (Hark's synthesis, Sasha 2026-12-07 13:03 MST: «синтез все упростил ничего не теряя»)**
+- **Aim:** in January a person enters through their own door and walks one path where My AI comes to know them.
+- **1. Form:** D12 default designs (first priority), new navigation, D5 polish.
+- **2. Catalog (accepted, Sasha 13:03: «Нравится идея каталога!»):** one artifact, one list of modules, each with its function, product, button and place in the tree. Merges: map of key documents, modules = products = buttons, holonic app store, the harness "head", D10 skill and quest tree, the place of Founder OS. Console, app store and storefront are views of this one list; a field "whose" separates own skills from others' powers.
+- **3. Player path:** D2 (Sasha dictates), game path, deep reveal as self-initiation, Excalibur once per moon, UBB chain.
+- **4. My AI:** D9, D11, D13, commercial form, player harness.
+- **5. People and world:** prism landings, D3 courses, D4 circles, D6–D7 villages, D8 shared chat, profile → offer pairs, market quests, LinkedIn.
+- **Word feeds all five:** book v1, infographics, formalization.
+- **Dependencies, not dates:** Form → Catalog → Path → My AI on the path → doors.
+- **Nothing is deferred past January** (Sasha, 13:03: disagrees with deferring). **Reveal as My AI's first experience: decided later** (Sasha, 13:03); core flow, needs his yes.
+
 **🌑 Next moon cycle: Sasha's list (handwritten, given 2026-12-07 12:46 MST; new moon ~2026-12-08). Order is Sasha's; arrows show where each item lives.**
 
 > **The whole, as Hark mirrored it and Sasha confirmed (2026-12-07 12:55 MST: «все откликается»):** a cycle of gathering into one and packaging, not new building. Four movements: (1) one whole: one roadmap, map of key documents, modules = products = buttons, holonic app store, Founder OS placed; (2) form: page design, navigation, polish, game path (D2, D5, D12); (3) word: book v1, infographics, courses from ready material, formalization; (4) people and money: circles, villages and places of power, profile → offer pairs, My AI in commercial form, LinkedIn. Liveliest item: the reveal as self-initiation, joining game path, My AI (heart) and courses.
