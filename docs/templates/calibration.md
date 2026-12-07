@@ -9,7 +9,7 @@
 - **Shift carried:** Craft (nearest PST 115) · check: a fresh agent runs the Wizard on a feature and every finding names its etalon line
 - **What emerges:** work that reaches players true to every etalon above it, and instruments we can trust
 - **As a part of the whole:** the Etalon system's invariant turned on itself: before anything asks a person to return to their etalon, it has returned to its own
-- **Version:** v1 · last changed 2026-11-27 · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
+- **Version:** v1.1 · last changed 2026-12-07 (click-through instrument rules §10, two §11 lines) · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
 - **Status · applied in:** draft v1 · first run: issue #562 (roast fixes)
 
 ---
@@ -106,6 +106,9 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 - No «done» to the founder before a live walk: the agent plays the flow on the live site under its own account, pastes its own answer in one action, and a calibration runs in parallel. Report only what was seen; mark the rest «not checked».
 - A status driver must see what it drives (query branches by issue number across all pages) or report itself blind.
 
+- Click-through instruments (2026-12-07, bioclock run): (a) tap a control at its visible hit area and assert `elementFromPoint` at the tap point IS that control; a button's box can be as big as the whole dial (crown 200×200) and its centre then hits a neighbour. (b) Every control: its hit area fully inside the viewport at 390 and 1280. (c) Set the language the way the app reads it (`localStorage app-language` or the `/ru` `/es` prefix) and confirm the header changed before judging strings. (d) Expected behaviour comes from the code and spec of the build under test (e.g. which place a component is mounted as), never from memory. (e) Keep a console-noise allowlist (third-party «Permissions policy violation: unload») so real errors stand out. (f) A failing check is first rerun with the instrument fixed: in this run 6 of 9 first failures were the script, 3 were the product.
+- Machine click-through script for a component: [tools/clickthrough_qa.py](./tools/clickthrough_qa.py) (local Playwright, guest) (every page × 390 touch + 1280 mouse × reduced motion × en/es/ru; each control by pointer AND keyboard; state read from data-* attributes; persistence after reload; screenshots per state). Copy and adapt for any interactive surface.
+
 ## 11. Recurring deviations (append one line per closed debrief; prune per §9)
 - [ ] Floating launcher (Chat) or instrument glyph covers a primary control at 390 / 768 / 1440
 - [ ] Content slides under a fixed transparent header on scroll
@@ -124,6 +127,8 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 - [ ] Reload mid-ritual drops the player into a legacy screen (2026-11-29)
 - [ ] Primary button dead or misrouted while the entry animation runs (2026-11-29)
 - [ ] After-screen state contradicts the rite just completed (2026-11-29)
+- [ ] A control cut by the screen edge (crown of a dial placed in a corner): visible but untappable (2026-12-07)
+- [ ] A new aria-label or button text added only in en; es/ru fall back to English (2026-12-07)
 
 ## 12. Anti-patterns
 A check with no etalon. Calibrating the agent with the agent. Dismissing a disagreeing check. One layer. The builder measures only their own work. A date beats the evidence. A finding with no owner. Retrying to green. Trusting «done». A limit written as an instruction. Statistics from 5 people. A single root cause. «Etalon» as decoration without a line it points to.
