@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/ai",
+      "destination": "/ai/index.html"
+    },
+    {
+      "source": "/ai/",
+      "destination": "/ai/index.html"
+    },
+    {
       "source": "/regeneration",
       "destination": "/regeneration/index.html"
     },
@@ -21,7 +29,7 @@
       "destination": "/business/index.html"
     },
     {
-      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|business|.*\\..*$).*)",
+      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|business|ai/?$|.*\\..*$).*)",
       "destination": "/index.html"
     }
   ],
@@ -63,6 +71,16 @@
     {
       "source": "/unique-business/",
       "destination": "/business",
+      "permanent": true
+    },
+    {
+      "source": "/myai",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/my-ai",
+      "destination": "/ai",
       "permanent": true
     }
   ]

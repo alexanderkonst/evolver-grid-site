@@ -4,6 +4,10 @@
 /karime/bluelotus/           /karime/bluelotus/index.html   200
 
 # Prism landings (static) — served before the SPA catch-all.
+/ai   /ai/index.html   200
+/ai/   /ai/index.html   200
+/myai   /ai   301
+/my-ai   /ai   301
 /regeneration   /regeneration/index.html   200
 /regeneration/   /regeneration/index.html   200
 /network-states   /network-states/index.html   200
