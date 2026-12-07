@@ -144,3 +144,5 @@ Roast of the live game, two sessions ([roast-2026-11-27.md](../02-strategy/resea
 | [synthesis v1](../02-strategy/research/qa/synthesis.md), 7 clusters / 42 exemplars | 2026-11-27 | etalon chain, traceability, instrument check, damped etalon change, recall, adaptive intervals (metrology); layers, adversary, close the loop (6 other clusters) |
 | Sasha, «инвариант всей системы» | 2026-11-27 13:18 MST | the frame: return to the etalon of selfhood of anything |
 | skill `scout-playtest-review` patterns log | 2026-10-28 → 2026-11-27 | agent rules, recurring deviations |
+
+- (2026-12-07, clock) **Same thing on two pages → diff the DOM, not screenshots.** Freeze time (`page.clock.set_fixed_time`), serialise the component's SVG in its own units, normalise generated ids, diff page A vs page B; every remaining line is either an allowed difference written in the etalon or a bug. Also: tap the part of a control that is on screen (a hit rect can extend past the viewport), and check every bitmap's `naturalWidth` against its drawn width × device pixel ratio.
