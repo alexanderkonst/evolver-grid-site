@@ -99,6 +99,37 @@
 | D12 | **Default page designs** | 🔴 open | **First priority, mandatory** (Sasha, 2026-12-06 15:19 MST: «это обязательно и в первую очередь»). AI slop crept into the pages; without defaults we redo a lot later. Conceptual architecture v0.1: [`specs/default-design/architecture.md`](../specs/default-design/architecture.md) (2026-12-06). |
 | D13 | **My AI infrastructure, phase 1** | 🔴 open | Understand this month what My AI means as infrastructure at the first stage (Sasha, 2026-12-06 16:23 MST: «Надо будет реально понять в этом месяце»). Starting point: the site is the console, no separate console (Technology 190); corpus as a retrieval layer close to the AI's core; models as plug-ins. Corpus in three layers (Sasha, 2026-12-06 16:40 MST: «записывай в раздел про Мой ИИ»): see **My AI** block below. |
 
+**🌑 Next moon cycle: Sasha's list (handwritten, given 2026-12-07 12:46 MST; new moon ~2026-12-08). Order is Sasha's; arrows show where each item lives.**
+
+*Sheet 1, "Next moon cycle planning"*
+- New page design → D12
+- This planning task itself → this block
+- List of the most important documents and their functions → new; also the "Map" layer of the corpus (D13)
+- List of modules = products = buttons → new; console buttons (D9, D11)
+- Infographic from the conversation with Karime → send to her (Sasha sends)
+- Put the roadmap in order → this block + one roadmap (below)
+- New infographic → open (which one: Sasha)
+- Holonic app store: organize its understanding and terms → new; the "head" of the player harness
+- Gleb's infographic into the book → book
+- Bring My AI to a commercial form → D11, D13
+- First version of the book → reopens "Evolutionary Book of Life" (Parked, captured 2026-10-14)
+- Deep top talent reveal as a self-initiation: a hyper-personalized self-knowledge journey, a mini-training in ME → new; core flow, any change needs Sasha's yes
+- NEXT items into the one roadmap → done here
+- Place Founder OS where it belongs → open (where: Sasha)
+- New platform navigation → D2, D5 (navigation instrument)
+- Study Daniel Ospina's project and angle → new, research
+
+*Sheet 2, "Next"*
+- New courses from ready material → D3
+- LinkedIn reach-outs → running (invites); messages are Sasha's
+- Village creator + cult places (San Pancho, Bali) → D6, D7
+- Game path → D2
+- Continue the formalization → formal work (theory)
+- Circles: men's circles (Nettle), my calls on the latest in the track, venture-studio calls → D4
+- Clean and polish the system and the game → D5
+- Profile → offer pairs → new; market and Founders Collective
+- Client session → infographic update → session delivery layer
+
 **Live tails from earlier sprints (moved here 2026-12-07; history in [`docs/archive/roadmap_history_2026-04_and_09.md`](../archive/roadmap_history_2026-04_and_09.md))**
 - **F14 duplicates in the corpus:** waits on Sasha's call per pair since September ([`corpus-sync/scope_of_work.md`](../specs/corpus-sync/scope_of_work.md)); Karime canvases stay held.
 - **UBB artifact chain + phenomenon-naming guard (ex C8–C9):** part of D2, fixed in the same pass as the player path. Chain includes Shadow and Proof; Specificity Test precedes Lead Magnet; Surface Inventory feeds Reach / Delivery / Spread / Tuning Fork / DM; the Day 166 language law in generation + improve prompts. No parallel spec.
