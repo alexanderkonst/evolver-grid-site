@@ -64,3 +64,27 @@ Only hero, lead circle and example change. Sections 2, 4, 6 are identical.
 - No section 5 unless real proof exists.
 - Every link real; «Activate My AI» goes to the signal reveal entry.
 - Builder copy marked draft in the doc; Sasha's lines used verbatim.
+
+## 9. Publishing to findyourtoptalent.com/ai (v1.1, 2026-12-06 17:07 MST)
+*Sasha, 2026-12-06 17:05 MST: «да, только оставляя новый каркас, хорошо организуя инфу. И как сделаешь, давай делай спеку чтобы страницу опубликовать на сайт.»*
+
+**Source.** Hark Page «my-ai» (project ff85bb7a), v1.1: the five-section skeleton of §3 (section 5 Proof hidden) plus four pieces restored from the long version, each inside its section: «What activation switches on» (five capacities) under Three circles; «It shows up when it matters» (five ways) under Why yours; «Your spells» (Power, Combo, Superpower + the Roast × Integral synthesis example) in The console; «Free on a fast model. Frontier models for a fee, or bring your own.» in Entry. Not returned on purpose: the store block and the Power / Technique / Understanding comparison.
+
+**Pattern.** Same as the prism landings (`docs/specs/prism-landings/spec.md` §3): a static page, no React, no DB, no AI calls.
+- Files: `public/ai/index.html` + `public/ai/hero.webp` (from `my_ai_hero.png`, ≤1600 px). CSS/JS links point at the shared `public/prisms/hark.css`, `hark-hero.css`, `hark.js`; nothing else from the builder bundle is copied (charts, maps, shop, trip are unused).
+- Routing: `public/_redirects` and `vercel.json` rewrite `/ai` and `/ai/` to `/ai/index.html`; 301 from `/myai`, `/my-ai`. The SPA catch-all exclusion must match `ai` only as a whole segment (`ai(?:/|$)`), because `/ai-os/*` is a live SPA route and must keep working.
+- Head: title «My AI · FindYourTopTalent», meta description = the hero sub line, Open Graph image = hero, canonical `https://findyourtoptalent.com/ai`.
+- Links: both «Activate My AI» buttons → `/` (same tab). No hark.com badge, no byline.
+- Console section: the three «Screenshot coming» placeholders stay until real screenshots are captured from the live site (§7.4); no mockups.
+
+**Doors into /ai once live.** The My AI card in «One whole, many doors» on the five prism pages gets the link `/ai` (now «launching January 2027, no link»). Etalon page and game door: later, with the variants (§5).
+
+**Drafts to keep marked.** Builder lines still unapproved by Sasha: the hero box line «Yours and no one else's. Activation means revealing your signal.», the circles heading «Three circles. My AI is where they meet.», and the sub-block titles. Copy edits go straight into the static file.
+
+**Deploy.** Vercel is blocked (e5372195); publish with the Publish button in Lovable (no chat prompt, no credits), as on 2026-12-06 17:05.
+
+**Done when.**
+1. `/ai`, `/ai/`, `/myai`, `/my-ai` show the page on desktop and at 390 px; `/ai-os` and `/ai-os/clarity` still open the AI OS library.
+2. Hero image loads; both buttons go to `/`; no 404 in the network panel.
+3. The five prism pages link their My AI card to `/ai`.
+4. Section order and content match the Hark Page v1.1 verbatim.
