@@ -943,7 +943,7 @@ Concept  Prototype  PoC   Alpha   MVP  Commercial
 
 - **One catalog** across the platform. Every product has an author and a module; a person's store is a filter by author, not a separate shop. Browse by author (author → objects) or by module/department.
 - **Art** — its own module. Sells what you can do with the art (usage licenses), not access. Seed: АРХАЗМ ART (`/art`), departments incl. PAINTINGS. License ladder: high-res non-commercial personal use → commercial rights in three tiers: digital, physical, phygital; collabs = co-authorship shares in the license.
-- **Experiences («Проживания»)** — its own module for live activations, split from online trainings (Training Center = online). Confirmed by Sasha 2026-12-08 («проживания стопудово»).
+- **Experiences («Проживания»)** — a category inside the Training Center for live activations, next to the online trainings category. Confirmed by Sasha 2026-12-08 («проживания стопудово»; «Проживания - это категория в тренинговом центре»).
 - **Goods types** on the market: physical, digital, phygital.
 - **Finding** — by the taxonomy, through a wizard that quickly brings a person to what they seek. If nothing fits, they open a **quest with a bounty** (quest creation to be designed; see roadmap).
 
@@ -1039,7 +1039,7 @@ Concept  Prototype  PoC   Alpha   MVP  Commercial
 
 ## 📝 CHANGELOG
 
-- **v3.4 (2026-12-08):** one catalog (author × module); Art and Experiences («Проживания») as modules; goods types physical/digital/phygital; wizard + quest-with-bounty for finding. Sasha's yes.
+- **v3.4 (2026-12-08):** one catalog (author × module); Art as a module; Experiences («Проживания») as a Training Center category; goods types physical/digital/phygital; wizard + quest-with-bounty for finding. Sasha's yes.
 
 ### v3.3 (2026-07-27, Day 137)
 - **Refresh pass** — audited the Version Matrix and Standalone/System/BUILD/MEET sections against live `src/App.tsx` route registrations (last audit was v3.1, 2026-03-16 — ~4 months of drift).

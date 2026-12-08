@@ -242,11 +242,11 @@
 Status: captured (draft). Does not change the December focus D2–D11.
 
 - **One catalog.** Every product = author × module. A person's store is a filter by author, not a separate shop. Two lenses: browse by artist (artist → their objects) or by department (type of art → objects). Simpler than Amazon-style marketplaces.
-- **New modules.** Art (what you can do with the art: usage licenses, not access). Experiences / «Проживания» (live activations), split from online trainings in the Training Center.
+- **Art module** (what you can do with the art: usage licenses, not access). **Experiences / «Проживания»** = a category in the Training Center (live activations), next to online trainings.
 - **Art Gallery.** Departments by type of art; artists; objects. Seed: the existing АРХАЗМ ART section (`/art`, visible to signed-in users), now with a PAINTINGS department and its first object «Я выбираю клиентов» (2026-12-07, web version with © line). Next: load the objects Sasha keeps in folders.
 - **License ladder (Sasha's frame).** High-res for non-commercial personal use → right to use commercially, opening into three pricing tiers: digital, physical, phygital. Collabs: co-authorship written into the license with a revenue split.
 - **First music items.** Two Spotify playlists curated by Sasha («Divinely-Aligned Work Accompaniment», «Happy Dance Trance Energy»). Tracks belong to their artists, so these are curation (free entry / a base for Experiences), not licensed music.
-- **Experiences («Проживания»)** confirmed by Sasha 2026-12-08; online trainings and live split. Taxonomy v3.4.
+- **Experiences («Проживания»)** confirmed by Sasha 2026-12-08 as a Training Center category; online and live split. Taxonomy v3.4.
 - **Goods types:** physical, digital, phygital.
 - **Finding wizard.** People find products by the taxonomy, through a wizard that quickly brings them to what they seek.
 - **Quest with a bounty (to design).** If nothing is found, the person opens a quest with a bounty. Quest creation needs its own design pass.
