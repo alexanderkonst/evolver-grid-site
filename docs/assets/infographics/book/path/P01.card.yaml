@@ -1,0 +1,19 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: P01
+chapter: '3.6'
+number: 1
+of: 7
+title: You live across a few stages, not on one step
+caption: Most days near your center, some days thrown back.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Faculty stages · Center of gravity
+  photo: P01-spiral-stair.jpg
+  center: Your center
+  centers: most days
+  back: Thrown back
+  backs: some days
+sources:
+- Sasha, Unique Business session 2026-12-03, 00:41 (transcript in private ledger)
+- photos/P01-spiral-stair.jpg (Hark, generate_image 2026-12-07)

@@ -1,0 +1,21 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of I02 (not listed in book.yaml; used in the client's session PDF). Script I02.ru.py runs I02.py on this spec.
+id: I02.ru
+lang: ru
+chapter: '4.3'
+number: 2
+of: 6
+title: Поток и структура — это бытие и делание; уравновесь их
+caption: Бытие — женское начало, делание — мужское. Нужны оба.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Баланс · Бытие и делание
+  photo: I02-water-crystal.jpg
+  flow: Поток
+  flows: бытие
+  struct: Структура
+  structs: делание
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:04 (transcript in private ledger)
+- photos/I02-water-crystal.jpg (Hark, generate_image 2026-12-07)

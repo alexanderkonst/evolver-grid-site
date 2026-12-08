@@ -1,0 +1,17 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: P06
+chapter: '3.6'
+number: 6
+of: 7
+title: Give people what they can take in, not everything you have
+caption: Overfeeding pushes them away and drains you. Each repeat trains your eye.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Giving · Calibration
+  photo: P06-overflowing-cup.jpg
+  hold: What they hold
+  spill: Spilled over
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:25 to 00:31 (transcript in private ledger)
+- photos/P06-overflowing-cup.jpg (Hark, generate_image 2026-12-07)

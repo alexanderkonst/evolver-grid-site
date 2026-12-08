@@ -1,0 +1,18 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: I04
+chapter: '4.3'
+number: 4
+of: 6
+title: There is no fully expressed you, only the next step
+caption: Waiting for a finish line means waiting forever.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Potential · No finish line
+  photo: I04-fern-unfurling.jpg
+  next: Next
+  nexts: still coiled
+  now: Expressed now
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:21 (transcript in private ledger)
+- photos/I04-fern-unfurling.jpg (Hark, generate_image 2026-12-07)

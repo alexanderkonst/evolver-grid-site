@@ -1,0 +1,20 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: P07
+chapter: '3.6'
+number: 7
+of: 7
+title: Read what AI gave back, and the next insight ripens
+caption: Raw insight, AI organizes, you polish, you read.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Signal · The fourth step
+  photo: P07-loop.jpg
+  s1: Raw insight
+  s2: AI
+  s2s: organizes
+  s3: You polish
+  s4: You read
+sources:
+- 'Sasha, Unique Business session 2026-12-07, 00:52 to 00:57: signal, AI, polish, read (transcript in private ledger)'
+- photos/P07-loop.jpg (Hark, generate_image 2026-12-07)

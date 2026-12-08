@@ -1,0 +1,18 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X12
+chapter: "3.5"
+number: 12
+of: 12
+title: "Clear edges keep the work deep and life rested"
+caption: "Start and end on time. Between sessions, a journal. Direct access is extra."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Container · Clear edges"
+  photo: X12-tide-pool.jpg
+  inside: "The work"
+  ring: "Clear edges"
+  outside: "Rest of life"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X12-tide-pool.jpg (Hark, generate_image 2026-12-07)"

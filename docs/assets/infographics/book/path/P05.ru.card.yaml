@@ -1,0 +1,19 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P05 (not listed in book.yaml; used in the client's session PDF). Script P05.ru.py runs P05.py on this spec.
+id: P05.ru
+lang: ru
+chapter: '3.6'
+number: 5
+of: 7
+title: Сопротивление похоже на стену, пока не увидишь обход
+caption: Когда тень отпускает, становится виден край.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Сопротивление · Стена
+  photo: P05-wall-way-around.jpg
+  wall: Стена
+  around: Путь в обход
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:24 (transcript in private ledger)
+- photos/P05-wall-way-around.jpg (Hark, generate_image 2026-12-07)

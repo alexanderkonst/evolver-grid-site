@@ -1,0 +1,17 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X07
+chapter: "3.5"
+number: 7
+of: 12
+title: "You don't need to be fully healed to guide the next step"
+caption: "The truth is how fast a low state passes."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Shadow · Not binary"
+  photo: X07-healed-tree.jpg
+  wound: "The old wound"
+  rings: "How it healed"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X07-healed-tree.jpg (Hark, generate_image 2026-12-07)"

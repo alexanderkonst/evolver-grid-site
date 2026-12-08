@@ -1,0 +1,17 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: I01
+chapter: '4.3'
+number: 1
+of: 6
+title: What you truly see in yourself can't be unseen
+caption: Insights are planted like seeds. They grow in days or weeks.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Integration · Seeds
+  photo: I01-seed.jpg
+  seed: An insight
+  grow: Grows by itself
+sources:
+- Sasha, Unique Business session 2026-12-03, 01:15 (transcript in private ledger)
+- photos/I01-seed.jpg (Hark, generate_image 2026-12-07)

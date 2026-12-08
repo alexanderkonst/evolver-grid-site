@@ -1,0 +1,18 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X08
+chapter: "3.5"
+number: 8
+of: 12
+title: "To rise, cut the sandbags"
+caption: "Shadow work comes first in every session, and its share shrinks."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Shadow work · Part of the work"
+  photo: X08-balloon-sandbags.jpg
+  rise: "You rise"
+  bags: "Fears, not ready"
+  bagss: "cut loose"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X08-balloon-sandbags.jpg (Hark, generate_image 2026-12-07)"

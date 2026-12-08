@@ -1,0 +1,17 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: P02
+chapter: '3.6'
+number: 2
+of: 7
+title: Waiting has a price; naming it is an act of love
+caption: Say plainly what staying stuck costs. Tough love, not pressure.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Transition · Cost of waiting
+  photo: P02-hourglass.jpg
+  wait: Each month waiting
+  price: The price
+sources:
+- 'Sasha, Unique Business session 2026-12-03, 00:58: cost of inaction (transcript in private ledger)'
+- photos/P02-hourglass.jpg (Hark, generate_image 2026-12-07)

@@ -1,0 +1,22 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P07 (not listed in book.yaml; used in the client's session PDF). Script P07.ru.py runs P07.py on this spec.
+id: P07.ru
+lang: ru
+chapter: '3.6'
+number: 7
+of: 7
+title: Прочитай, что вернул ИИ, и следующий инсайт созреет
+caption: Сырой инсайт, ИИ упорядочивает, ты шлифуешь, ты читаешь.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Сигнал · Четвёртый шаг
+  photo: P07-loop.jpg
+  s1: Сырой инсайт
+  s2: ИИ
+  s2s: упорядочивает
+  s3: Ты шлифуешь
+  s4: Ты читаешь
+sources:
+- 'Sasha, Unique Business session 2026-12-07, 00:52 to 00:57: signal, AI, polish, read (transcript in private ledger)'
+- photos/P07-loop.jpg (Hark, generate_image 2026-12-07)

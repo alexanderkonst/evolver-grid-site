@@ -1,0 +1,19 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P02 (not listed in book.yaml; used in the client's session PDF). Script P02.ru.py runs P02.py on this spec.
+id: P02.ru
+lang: ru
+chapter: '3.6'
+number: 2
+of: 7
+title: У ожидания есть цена, и назвать её значит проявить любовь
+caption: Скажи прямо, во что обходится застревание. Строгая любовь, не давление.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Переход · Цена бездействия
+  photo: P02-hourglass.jpg
+  wait: Месяцы ожидания
+  price: Цена
+sources:
+- 'Sasha, Unique Business session 2026-12-03, 00:58: cost of inaction (transcript in private ledger)'
+- photos/P02-hourglass.jpg (Hark, generate_image 2026-12-07)

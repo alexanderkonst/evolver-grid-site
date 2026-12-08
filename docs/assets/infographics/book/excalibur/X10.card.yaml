@@ -1,0 +1,17 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X10
+chapter: "3.5"
+number: 10
+of: 12
+title: "Your landing page is alive: one sentence changes it"
+caption: "Your tagline becomes the page. Tell AI what to move, and it moves."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Landing page · Ownership"
+  photo: X10-growing-vine.jpg
+  root: "Your tagline"
+  tip: "Tell AI"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X10-growing-vine.jpg (Hark, generate_image 2026-12-07)"

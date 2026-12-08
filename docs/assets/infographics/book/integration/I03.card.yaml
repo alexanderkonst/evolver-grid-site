@@ -1,0 +1,19 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: I03
+chapter: '4.3'
+number: 3
+of: 6
+title: Ride today's spark; the morning glow comes by itself
+caption: Follow the moment's excitement. Steady glow is a side effect of your path.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Excitement · Two kinds
+  photo: I03-spark-glow.jpg
+  spark: The spark
+  sparks: ride it now
+  glow: The glow
+  glows: side effect
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:16 to 00:20 (transcript in private ledger)
+- photos/I03-spark-glow.jpg (Hark, generate_image 2026-12-07)

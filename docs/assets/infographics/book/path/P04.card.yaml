@@ -1,0 +1,18 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: P04
+chapter: '3.6'
+number: 4
+of: 7
+title: Pulling the sword means stepping onto your path
+caption: Each next step needs a bigger you, so new shadows rise.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Excalibur · After the sword
+  photo: P04-sword-path.jpg
+  sword: Your sword
+  path: The path
+  shadows: New shadows
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:06 and 00:23 (transcript in private ledger)
+- photos/P04-sword-path.jpg (Hark, generate_image 2026-12-07)

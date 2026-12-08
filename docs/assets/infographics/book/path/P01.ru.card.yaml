@@ -1,0 +1,21 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P01 (not listed in book.yaml; used in the client's session PDF). Script P01.ru.py runs P01.py on this spec.
+id: P01.ru
+lang: ru
+chapter: '3.6'
+number: 1
+of: 7
+title: Ты живёшь на нескольких стадиях, а не на одной ступени
+caption: Чаще всего у своего центра, иногда тебя отбрасывает назад.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Стадии мастерства · Центр тяжести
+  photo: P01-spiral-stair.jpg
+  center: Твой центр
+  centers: чаще всего
+  back: Отбросило
+  backs: иногда
+sources:
+- Sasha, Unique Business session 2026-12-03, 00:41 (transcript in private ledger)
+- photos/P01-spiral-stair.jpg (Hark, generate_image 2026-12-07)

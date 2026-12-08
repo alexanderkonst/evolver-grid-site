@@ -1,0 +1,17 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X04
+chapter: "3.5"
+number: 4
+of: 12
+title: "A good tagline comes back in their own words"
+caption: "I help [who] in [this transition] make [this shift] with [my method]."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Tagline · The table test"
+  photo: X04-ripples-echo.jpg
+  say: "You say it"
+  back: "They repeat it"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X04-ripples-echo.jpg (Hark, generate_image 2026-12-07)"

@@ -1,0 +1,19 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X11
+chapter: "3.5"
+number: 11
+of: 12
+title: "The build ends in first sales you can repeat"
+caption: "Product, page, channel, funnel. Pick only ripe fruit: calls closing 30 to 60%."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Build · First sales"
+  photo: X11-fruit-tree.jpg
+  fruit: "First sales"
+  roots: "Results, not hours"
+  branches: "Branches"
+  branchess: "product, channel, funnel"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X11-fruit-tree.jpg (Hark, generate_image 2026-12-07)"

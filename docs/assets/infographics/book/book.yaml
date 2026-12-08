@@ -151,6 +151,41 @@ chapters:
           - {id: fmf-17, spec: fmf/fmf-17.card.yaml, status: draft v1}
           - {id: fmf-18, spec: fmf/fmf-18.card.yaml, status: draft v1}
           - {id: fmf-19, spec: fmf/fmf-19.card.yaml, status: draft v1}
+      - number: "3.5"
+        title: From Excalibur to Build
+        claim: "Pull your sword, then build: three sentences take you from your name to your first sales."   # X01; Sasha's Unique Business session 2026-12-04, added on his ask 2026-12-07
+        claim_status: draft
+        relates:
+          - {to: "3.4", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: X01, spec: excalibur/X01.card.yaml, status: draft v1}
+          - {id: X02, spec: excalibur/X02.card.yaml, status: draft v1}
+          - {id: X03, spec: excalibur/X03.card.yaml, status: draft v1}
+          - {id: X04, spec: excalibur/X04.card.yaml, status: draft v1}
+          - {id: X05, spec: excalibur/X05.card.yaml, status: draft v1}
+          - {id: X06, spec: excalibur/X06.card.yaml, status: draft v1}
+          - {id: X07, spec: excalibur/X07.card.yaml, status: draft v1}
+          - {id: X08, spec: excalibur/X08.card.yaml, status: draft v1}
+          - {id: X09, spec: excalibur/X09.card.yaml, status: draft v1}
+          - {id: X10, spec: excalibur/X10.card.yaml, status: draft v1}
+          - {id: X11, spec: excalibur/X11.card.yaml, status: draft v1}
+          - {id: X12, spec: excalibur/X12.card.yaml, status: draft v1}
+      - number: "3.6"
+        title: "After the sword: walking the path"
+        claim: "Pulling the sword means stepping onto your path."   # P04 title; Sasha's Unique Business sessions 2026-12-03 and 2026-12-07, added on his ask 2026-12-07
+        claim_status: draft
+        relates:
+          - {to: "3.5", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: P01, spec: path/P01.card.yaml, status: draft v1}
+          - {id: P02, spec: path/P02.card.yaml, status: draft v1}
+          - {id: P03, spec: path/P03.card.yaml, status: draft v1}
+          - {id: P04, spec: path/P04.card.yaml, status: draft v1}
+          - {id: P05, spec: path/P05.card.yaml, status: draft v1}
+          - {id: P06, spec: path/P06.card.yaml, status: draft v1}
+          - {id: P07, spec: path/P07.card.yaml, status: draft v1}
   - number: "4"
     title: "Branch B: Grow"
     claim: "Grow: further learning and activation of potential."   # book.yaml note of the chapter
@@ -181,6 +216,19 @@ chapters:
           - {id: G06, spec: grow/G06.card.yaml, status: draft v1}
           - {id: G07, spec: grow/G07.card.yaml, status: draft v1}
           - {id: G08, spec: grow/G08.card.yaml, status: draft v1}
+      - number: "4.3"
+        title: Integration and balance
+        claim: "What you truly see in yourself can't be unseen."   # I01 title; same sessions 2026-12-03 and 2026-12-07
+        claim_status: draft
+        relates:
+          - {to: "3.6", kind: supports}
+        cards:
+          - {id: I01, spec: integration/I01.card.yaml, status: draft v1}
+          - {id: I02, spec: integration/I02.card.yaml, status: draft v1}
+          - {id: I03, spec: integration/I03.card.yaml, status: draft v1}
+          - {id: I04, spec: integration/I04.card.yaml, status: draft v1}
+          - {id: I05, spec: integration/I05.card.yaml, status: draft v1}
+          - {id: I06, spec: integration/I06.card.yaml, status: draft v1}
   - number: "5"
     title: "Closing: the system behind it"
     claim: "Each shift we deliver exists as a product, a game step and a software module."   # VII.01 subtitle in BOOK.md; relates 3.1: noosphere-1 "Nobody holds all six from one source" (the six cells of 3.1)

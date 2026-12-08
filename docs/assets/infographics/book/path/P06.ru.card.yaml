@@ -1,0 +1,19 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P06 (not listed in book.yaml; used in the client's session PDF). Script P06.ru.py runs P06.py on this spec.
+id: P06.ru
+lang: ru
+chapter: '3.6'
+number: 6
+of: 7
+title: Давай людям столько, сколько они могут принять, а не всё, что у тебя есть
+caption: Перекорм отталкивает их и истощает тебя. Каждый повтор тренирует глаз.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Отдавать · Калибровка
+  photo: P06-overflowing-cup.jpg
+  hold: Что вмещают
+  spill: Перелилось
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:25 to 00:31 (transcript in private ledger)
+- photos/P06-overflowing-cup.jpg (Hark, generate_image 2026-12-07)

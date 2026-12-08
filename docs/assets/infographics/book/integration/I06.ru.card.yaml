@@ -1,0 +1,20 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of I06 (not listed in book.yaml; used in the client's session PDF). Script I06.ru.py runs I06.py on this spec.
+id: I06.ru
+lang: ru
+chapter: '4.3'
+number: 6
+of: 6
+title: Прожитое понимание, увиденное снова картинкой, опускается в тело
+caption: Оно оседает глубже, чем заметки или факты.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Интеграция · После сессии
+  photo: I06-drop-into-water.jpg
+  seen: Увидено снова
+  body: В тело
+  bodys: оседает
+sources:
+- Sasha, Unique Business session 2026-12-07, 01:06 to 01:08 (transcript in private ledger)
+- photos/I06-drop-into-water.jpg (Hark, generate_image 2026-12-07)

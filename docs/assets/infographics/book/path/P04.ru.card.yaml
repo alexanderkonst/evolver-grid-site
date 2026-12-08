@@ -1,0 +1,20 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P04 (not listed in book.yaml; used in the client's session PDF). Script P04.ru.py runs P04.py on this spec.
+id: P04.ru
+lang: ru
+chapter: '3.6'
+number: 4
+of: 7
+title: Вытащить меч значит встать на свой путь
+caption: Каждый следующий шаг требует большей версии тебя, поэтому поднимаются новые тени.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Экскалибур · После меча
+  photo: P04-sword-path.jpg
+  sword: Твой меч
+  path: Путь
+  shadows: Новые тени
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:06 and 00:23 (transcript in private ledger)
+- photos/P04-sword-path.jpg (Hark, generate_image 2026-12-07)

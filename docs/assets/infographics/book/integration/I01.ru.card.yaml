@@ -1,0 +1,19 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of I01 (not listed in book.yaml; used in the client's session PDF). Script I01.ru.py runs I01.py on this spec.
+id: I01.ru
+lang: ru
+chapter: '4.3'
+number: 1
+of: 6
+title: То, что ты по-настоящему увидела в себе, нельзя развидеть
+caption: Инсайты посажены как семена. Они прорастают за дни или недели, не по команде.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Интеграция · Семена
+  photo: I01-seed.jpg
+  seed: Инсайт
+  grow: Растёт сам
+sources:
+- Sasha, Unique Business session 2026-12-03, 01:15 (transcript in private ledger)
+- photos/I01-seed.jpg (Hark, generate_image 2026-12-07)

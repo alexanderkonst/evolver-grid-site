@@ -1,0 +1,18 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X06
+chapter: "3.5"
+number: 6
+of: 12
+title: "Serve people a few stages behind, not beginners and not peers"
+caption: "The threshold is where they get stuck inside a stage."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Faculty stages · Sweet spot"
+  photo: X06-nautilus.jpg
+  you: "You"
+  clients: "Your clients"
+  early: "Too early"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X06-nautilus.jpg (Hark, generate_image 2026-12-07)"

@@ -1,0 +1,20 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-03 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of P03 (not listed in book.yaml; used in the client's session PDF). Script P03.ru.py runs P03.py on this spec.
+id: P03.ru
+lang: ru
+chapter: '3.6'
+number: 3
+of: 7
+title: Бизнесу нужны продукт, маркетинг и дистрибуция, все три
+caption: Маркетинг делает продукт понятным. Дистрибуция ставит его людям перед глазами.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Заземление · Три ножки
+  photo: P03-three-leg-stool.jpg
+  l1: Продукт
+  l2: Маркетинг
+  l3: Дистрибуция
+sources:
+- 'Sasha, Unique Business session 2026-12-03, 01:09: Steve Jobs'' product, marketing, distribution (transcript in private ledger)'
+- photos/P03-three-leg-stool.jpg (Hark, generate_image 2026-12-07)

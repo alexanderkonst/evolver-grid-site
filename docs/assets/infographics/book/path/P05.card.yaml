@@ -1,0 +1,17 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: P05
+chapter: '3.6'
+number: 5
+of: 7
+title: A wall of resistance hides an easy way around it
+caption: When the shadow lets go, the edge shows.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Resistance · The wall
+  photo: P05-wall-way-around.jpg
+  wall: The wall
+  around: The way around
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:24 (transcript in private ledger)
+- photos/P05-wall-way-around.jpg (Hark, generate_image 2026-12-07)
