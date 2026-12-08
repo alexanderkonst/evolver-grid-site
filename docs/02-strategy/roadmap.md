@@ -87,14 +87,14 @@
 | # | Item | Status | Notes |
 |---|------|--------|-------|
 | D2 | **Player path** | 🔴 open | Sasha dictates the player path first, then the platform conformance pass against Etalon (design, usability, every screen, navigation), so nothing is fixed twice (Sasha, 2026-12-01) |
-| D3 | **Tidy the academy** | 🔴 open | |
-| D4 | **Prepare group containers** | 🔴 open | |
-| D5 | **Polish the site** | 🔴 open | |
-| D6 | **Prepare the digital village** | 🔴 open | |
-| D7 | **Let players add villages** | 🔴 open | |
-| D8 | **Shared text chat with AI moderation** | 🔴 open | |
-| D9 | **Design the AI console and My AI** | 🔴 open | |
-| D10 | **Skill tree, quest tree (synthesis)** | 🔴 open | |
+| D3 | **Tidy the academy** | 🔴 open | [Card](../tasks/D3.md) |
+| D4 | **Prepare group containers** | 🔴 open | [Card](../tasks/D4.md) |
+| D5 | **Polish the site** | 🔴 open | [Card](../tasks/D5.md) |
+| D6 | **Prepare the digital village** | 🔴 open | [Card](../tasks/D6.md) |
+| D7 | **Let players add villages** | 🔴 open | [Card](../tasks/D7.md) |
+| D8 | **Shared text chat with AI moderation** | 🔴 open | [Card](../tasks/D8.md) |
+| D9 | **Design the AI console and My AI** | 🔴 open | [Card](../tasks/D9.md) |
+| D10 | **Skill tree, quest tree (synthesis)** | 🔴 open | [Card](../tasks/D10.md) |
 | D11 | **My AI through three prisms** | 🔴 open | Plus compute and payment done right (cheap model free, frontier model paid); take the core of the most advanced AIs (Orion, Hark, etc.); add self-knowledge to the console (sports, film recommendations, etc.). My AI is the first product, MVP by January; the engine is ready (Sasha, 2026-12-05 18:23). Why it wins (Sasha, 2026-12-05): belly = raw model power, head = narrow technique (prompts, agents), heart = precise understanding of the person, almost empty in the market; market personalization rests on clicks, not on the person's gift. MVP gap brief: not yet («рано», 2026-12-05) The site is the console, no separate console (Sasha, 2026-12-06 16:23 MST; Technology 190). Three intersecting circles: uniqueness of the AI (hyperpersonalization, console buttons), models (for everyone, companies included), activation (Sasha's original work grounding metaphysics). Page architecture by segment: my_ai_page_architecture.md. |
 | D12 | **Default page designs** | 🔴 open | **First priority, mandatory** (Sasha, 2026-12-06 15:19 MST: «это обязательно и в первую очередь»). AI slop crept into the pages; without defaults we redo a lot later. Conceptual architecture v0.1: [`specs/default-design/architecture.md`](../specs/default-design/architecture.md) (2026-12-06). |
 | D13 | **My AI infrastructure, phase 1** | 🔴 open | Understand this month what My AI means as infrastructure at the first stage (Sasha, 2026-12-06 16:23 MST: «Надо будет реально понять в этом месяце»). Starting point: the site is the console, no separate console (Technology 190); corpus as a retrieval layer close to the AI's core; models as plug-ins. Corpus in three layers (Sasha, 2026-12-06 16:40 MST: «записывай в раздел про Мой ИИ»): see **My AI** block below. |

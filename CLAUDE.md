@@ -164,3 +164,6 @@ Before building or writing anything (a module screen, copy, an offer, a spec, a 
 
 ## Verify before claiming (Sasha, 2026-11-25)
 Before saying "done", "fixed" or "passing", run the check and quote fresh output (`.claude/skills/verification-before-completion`). Every bug found becomes a failing test first, then the fix (`test-driven-development`; root cause before any fix, stop after 3 failed fixes and question the design: `systematic-debugging`). Review severity-ranked, Critical blocks (`requesting-code-review`). Browser checks: `webapp-testing`, and the repo's own `docs/templates/qa-pass.md` + `e2e/`. Vendored third-party skills, see `.claude/skills/README.md`.
+
+## Task cards (Sasha, 2026-12-07)
+Read the task's card `docs/tasks/<ID>.md` (standard: `docs/tasks/README.md`) and the glossary `docs/canon/glossary.md` before building. Work only from a card with status `ready`.
