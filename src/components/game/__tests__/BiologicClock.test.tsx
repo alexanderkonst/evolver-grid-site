@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
+import { getAllCyclesV2, getLunarState, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
@@ -14,13 +14,24 @@ import {
   type ClockView, type Finish,
 } from "../BiologicClock";
 
-// English fallbacks, with the {{vars}} filled like i18next does.
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (_key: string, opts?: Record<string, unknown>) =>
-      String(opts?.defaultValue ?? "").replace(/\{\{(\w+)\}\}/g, (_m, k: string) => String(opts?.[k])),
-  }),
-}));
+// English fallbacks, with the {{vars}} filled like i18next does. `lang.current` = "ru" / "es" reads the real locale table for the key (K-ENG-9 tests).
+const lang = vi.hoisted(() => ({ current: "en" }));
+vi.mock("react-i18next", async () => {
+  const { readFileSync: read } = await import("node:fs");
+  const table = (l: string) => JSON.parse(read(new URL(`../../../locales/${l}/common.json`, import.meta.url), "utf8"));
+  const fill = (s: string, opts?: Record<string, unknown>) => s.replace(/\{\{(\w+)\}\}/g, (_m, k: string) => String(opts?.[k]));
+  return {
+    useTranslation: () => ({
+      t: (key: string, opts?: Record<string, unknown>) => {
+        if (lang.current !== "en") {
+          const hit = key.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], table(lang.current));
+          if (typeof hit === "string") return fill(hit, opts);
+        }
+        return fill(String(opts?.defaultValue ?? ""), opts);
+      },
+    }),
+  };
+});
 
 // The connected wrapper reads Supabase; these tests drive the view (BiologicClockFace) directly.
 vi.mock("@/modules/equilibrium/hooks/useEquilibriumV2", () => ({
@@ -43,9 +54,11 @@ const render = (birthday: string | null, extra: Record<string, unknown> = {}) =>
   );
 
 // Trimmed: the centre texts end in a space SVG never draws; it gives axe word breaks in the dial's visible text (#460).
-const texts = (html: string) => [...html.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].trim());
+// The K-ENG-9 phase verb is a <tspan> inside the moon-word text; these helpers read the words without it (the verb has its own tests).
+const withoutVerb = (inner: string) => inner.replace(/<tspan[^>]*>.*?<\/tspan>/g, "").replace(/ {2,}/g, " ");
+const texts = (html: string) => [...html.matchAll(/<text[^>]*>(.*?)<\/text>/g)].map((m) => withoutVerb(m[1]).trim());
 // The same two texts, untrimmed: the word break must stay, or axe label-in-name flags the dial again.
-const rawCentreTexts = (html: string) => [...html.matchAll(/<text[^>]*(?:bio-clock__address|bio-clock__word)[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+const rawCentreTexts = (html: string) => [...html.matchAll(/<text[^>]*(?:bio-clock__address|bio-clock__word)[^>]*>(.*?)<\/text>/g)].map((m) => withoutVerb(m[1]));
 
 // One ring segment's markup, up to the next segment (the segment holds nested groups, so a lazy «to the first </g>» would stop too early).
 const moonSeg = (html: string, i: number) => new RegExp(`data-moon-arc="${i}".*?(?=data-moon-arc="${i + 1}"|data-ring="week")`, "s").exec(html)![0];
@@ -315,7 +328,7 @@ describe("BiologicClock v5: two rings from one engine", () => {
     const html = render(BIRTHDAY);
     expect(texts(html)).toEqual(["Almost Full", "Prepping", "Saturday", "Structure"]);
     expect(html).not.toMatch(/\d{1,2}:\d{2}/);
-    expect(html).toContain('aria-label="Almost Full, Prepping, Saturday, Structure"');
+    expect(html).toContain('aria-label="Almost Full, Prepping, equip, Saturday, Structure"');
     const centre = html.slice(html.indexOf('data-ring="centre"'));
     expect(centre).toMatch(/data-centre-line="moon-name"/);
     expect(centre.match(/data-centre-line=/g)).toHaveLength(4);
@@ -511,7 +524,7 @@ describe("three views, one tap cycles them (#385)", () => {
   it("the dial itself is the control: role button, focusable, aria-label names the summary and the next view", () => {
     const v1 = render(BIRTHDAY, { view: 1, onCycleView: () => {} });
     expect(v1).toMatch(/<svg[^>]*role="button"[^>]*tabindex="0"/);
-    expect(v1).toContain('aria-label="Almost Full, Prepping, Saturday, Structure. Show Year and day"');
+    expect(v1).toContain('aria-label="Almost Full, Prepping, equip, Saturday, Structure. Show Year and day"');
     expect(render(BIRTHDAY, { view: 3, onCycleView: () => {} })).toContain(". Back to the dial only\"");
   });
 
@@ -721,7 +734,7 @@ describe("Fixes v6.3 (#448)", () => {
   it("item 5: the centre words are hidden from the tree (the dial's name carries them)", () => {
     const html = render(BIRTHDAY, { view: 3, onCycleView: () => {} });
     expect(html).toMatch(/data-ring="centre" class="bio-clock__centre" aria-hidden="true"/);
-    expect(html).toContain('aria-label="Almost Full, Prepping, Saturday, Structure.');
+    expect(html).toContain('aria-label="Almost Full, Prepping, equip, Saturday, Structure.');
   });
 });
 
@@ -1720,5 +1733,55 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(html.match(/data-moon-arc="/g)).toHaveLength(8);
     expect(html.match(/data-week-track="/g)).toHaveLength(7);
     expect(html.match(/data-finish-point=/g)).toHaveLength(3);
+  });
+});
+
+describe("Phase verbs v1.0 (K-ENG-9, docs/specs/equilibrium/clock/phase_verbs.md)", () => {
+  // 2026-11-21: engine segment 3 (Waxing Gibbous, shown Almost Full, energy Prepping) → verb «equip»
+  const verbText = (html: string) => /<tspan[^>]*data-centre-verb="moon-word"[^>]*>([^<]*)<\/tspan>/.exec(html)?.[1];
+
+  it("K-ENG-9: the verb of the current phase sits beside the one-word moon energy, on the moon-word line only", () => {
+    const html = render(BIRTHDAY, { view: 1, onCycleView: () => {} });
+    expect(verbText(html)).toBe("equip");
+    expect(html.match(/bio-clock__verb/g)).toHaveLength(1); // day words get no verb
+    expect(html).toMatch(/data-centre-line="moon-word"[^>]*>Prepping <tspan class="bio-clock__verb"/);
+    expect(texts(html)).toEqual(["Almost Full", "Prepping", "Saturday", "Structure"]); // still four lines (K-GEO-6)
+  });
+
+  it("K-ENG-9: small and secondary: regular weight, softer, smaller than the energy but never under 12 px (K-ONE-2b)", () => {
+    const style = (html: string) => /<tspan[^>]*data-centre-verb="moon-word"[^>]*style="([^"]*)"/.exec(html)![1];
+    const wide = render(BIRTHDAY, { size: 600 }); // 600 px dial: energy 10 units = 30 px, verb 8 units = 24 px
+    expect(style(wide)).toMatch(/font-size:8(\.00)?px/);
+    expect(style(wide)).toContain("font-weight:400");
+    expect(style(wide)).toMatch(/opacity:0\.\d+/);
+    const small = render(BIRTHDAY, { size: 200 }); // 200 px dial: energy at the 12 px floor, the verb at the floor too
+    expect(style(small)).toMatch(/font-size:12(\.00)?px/);
+  });
+
+  it("K-ENG-9: the dial's accessible name carries the verb after the energy", () => {
+    const html = render(BIRTHDAY, { view: 1, onCycleView: () => {} });
+    expect(html).toContain('aria-label="Almost Full, Prepping, equip, Saturday, Structure. Show Year and day"');
+  });
+
+  it("K-ENG-9: ru and es render their verbs from the locale tables", () => {
+    try {
+      lang.current = "ru";
+      expect(verbText(render(BIRTHDAY))).toBe("снаряжайся");
+      expect(render(BIRTHDAY)).toContain(", Подготовка, снаряжайся,");
+      lang.current = "es";
+      expect(verbText(render(BIRTHDAY))).toBe("equípate");
+    } finally {
+      lang.current = "en";
+    }
+  });
+
+  it("K-ENG-9: every phase reads its own verb on the dial (engine index, one source)", () => {
+    const expected = ["release", "receive", "see", "equip", "reap", "thank", "notice", "note"];
+    for (let i = 0; i < 8; i++) {
+      // the first half-day in a month when the engine's moon is in segment i
+      let t = Date.UTC(2026, 10, 1);
+      while (getLunarState(t).segmentIndex !== i) t += 12 * 3_600_000;
+      expect(verbText(renderAt(t))).toBe(expected[i]);
+    }
   });
 });

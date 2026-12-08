@@ -3550,6 +3550,16 @@
         "6": "Intending",
         "7": "Planning"
       },
+      "moonVerb": {
+        "0": "release",
+        "1": "receive",
+        "2": "see",
+        "3": "equip",
+        "4": "reap",
+        "5": "thank",
+        "6": "notice",
+        "7": "note"
+      },
       "dayWord": {
         "0": "Envisioning",
         "1": "Action",
