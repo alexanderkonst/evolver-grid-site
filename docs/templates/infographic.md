@@ -1,4 +1,4 @@
-# Template · Infographic card · v2.4 (2026-12-07)
+# Template · Infographic card · v2.5 (2026-12-07)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -122,16 +122,21 @@ All three are Sasha's own final files (`final3_B01.png`, `final3_B01.es.png`, se
 
 **Changing the etalon:** a new version (v1.1 for a small change, v2.0 for a new look) only on Sasha's yes; freeze the new copies in a new folder, keep the old one, add a changelog line here.
 
-## Session series (client work → the Book) · v2.4, 2026-12-07
+## Session series (client work → the Book) · v2.5, 2026-12-07
 Source: Sasha, 2026-12-07 19:06 MST: «Наша задача — через работу с клиентами пополнять и обновлять Книгу Психоактивной Инфографики». Worked on Karime's sessions of 2026-12-04 (section 3.5, X01–X12) and 2026-12-07 (section 3.7, D01–D09).
 
-| Step | Do | Output |
-|---|---|---|
-| S1 | Read the transcript; list the key moments in session order, in Sasha's words | a numbered list of moments |
-| S2 | For each moment, grep the BOOK.md claims; where a card already says it, reuse that card | a reuse map (moment → card id or "new") |
-| S3 | Make each new card by W1–W6 in generic words: no client name, no client data | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` |
-| S4 | Place the series as one new section of chapter 3 after the newest one, so no existing numbering moves; `git pull` first, another chat may have added a section | book.yaml entries, `status: draft` |
-| S5 | Session PDF for the client: a cover + all cards (new and reused) in session order; private; Sasha sends it himself | `<Client>_Session_<date>_in_Pictures.pdf` |
+Registered as an etalon in [docs/core/etalon.md](../core/etalon.md#registered-etalons-e2). **Shift carried:** a client session leaves two things: a private PDF for the client and a stronger public Book. **check:** after each session the Book has a new or reused card for every key moment, and this section has at least one new lesson line or says "no new lesson".
+
+| Step | Do | Output | Gate |
+|---|---|---|---|
+| S1 | Read the transcript; list the key moments in session order, in Sasha's words | a numbered list of moments | every moment has a timestamp from the transcript |
+| S2 | For each moment, grep the BOOK.md claims; where a card already says it, reuse that card | a reuse map (moment → card id or "new") | no new card repeats a Book claim |
+| S3 | Make each new card by W1–W6 in generic words: no client name, no client data | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` | lint PASS; a stranger reading the card cannot tell who the client is |
+| S4 | Place the series as one new section of chapter 3 after the newest one, so no existing numbering moves; `git pull` first, another chat may have added a section | book.yaml entries, `status: draft` | `book_build.py --check` PASS; `approved` only on Sasha's yes (W6) |
+| S5 | Session PDF for the client: a cover + all cards (new and reused) in session order; private, never in the repo; Sasha sends it himself | `<Client>_Session_<date>_in_Pictures.pdf` | every page opened and looked at; nothing sent by Hark |
+| S6 | Feed back: write what this batch taught into the lessons below (or into the module it changes, M1–M7), dated; bump this section's version and add a changelog line | a dated lesson line, or "no new lesson" in the trace | the next batch starts from the updated text |
+
+Short form: **one session → moments → reuse or new card → one Book section (draft) → client PDF → one lesson back into this etalon.** Source of S6: Sasha, 2026-12-07 19:06 MST: «Используй (и обновляй) эталон соответствующий».
 
 **Lessons from the two batches:**
 - The 25-word limit counts eyebrow + title + caption together: budget about 3 + 9 + 12. Every label line, a tag's sub-line too, is a label: at most 3 words.
@@ -192,6 +197,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.5 (2026-12-07): Session series registered as an etalon; shift + check, gate column, S6 feed-back step, privacy of the PDF (Sasha 19:36 MST: «сделай как рекомендуешь и улучши»).
 - v2.4 (2026-12-07): Session series S1–S5 and lessons from two client-session batches (Sasha 19:06 MST).
 - v2.3 (2026-11-29): link to [book-change.md](./book-change.md) v1.0 (the change engine, issue #580 W2) in the meta-description and in "Changing a module" step 5. No rule, module or card changed.
 - v2.2 (2026-11-28): M4 Invariants 2.0: the header and footer vertical-centre invariants (Moon on the eyebrow's capital-height centre; logo, site, credit and `NN / TT` on one footer centre line). Source: Sasha, 2026-11-28 14:35 MST; issue #595. Every v4 card re-rendered; ADP B01 caption lost its ":)" (EN, ES, RU).
