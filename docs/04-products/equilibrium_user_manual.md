@@ -176,6 +176,8 @@ The chosen action collapses everything above into one move.
 
 ## The eight phases: essence, ACT, trap
 
+Each phase also has one verb, shown beside its one-word energy on the watch: see [Clock · Phase Verbs](../specs/equilibrium/clock/phase_verbs.md) (single source, versioned).
+
 **Inner half: the seed ("the how is none of your business")**
 
 ### 1. Planning · Last Quarter · 🔥
@@ -225,6 +227,8 @@ The chosen action collapses everything above into one move.
 ---
 
 ## The full sequence at a glance
+
+The verb for each phase (what you do in it) lives in [Clock · Phase Verbs](../specs/equilibrium/clock/phase_verbs.md).
 
 ```
 Full Moon          ─► Harvesting     · ship what's ripe · use DO NOW
