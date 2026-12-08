@@ -47,6 +47,7 @@ A card spec = the modules it chooses + its content. The registry is [kit/modules
 ### M1 · Style
 Colours, type, sizes, margins, the layout grid, and the code that draws them. One skin renders: **v4** (engine-v4, lunar: night ground, moonlit ink, one neon accent in the title, Cormorant Garamond + Space Grotesk, 1080×1350, 80 px margin, 16 px minimum type, at most 25 words). `grayscale` and `moonworld` are token sets only. The vocabulary (`K.card`, `K.tag`, `K.name`, `K.note`, orbs, lines, arcs) is the only way to draw: lint reads what was drawn through it.
 - **Law:** rule 8 below, format is fixed. A card that seems to need another format is not drawn that way; the format changes for all cards first, on Sasha's yes.
+- **Owner themes:** cards for one person outside the Book take that person's theme, see [theme-layer.md](../05-reference/theme-layer.md); Book cards keep v4 (rule 8).
 - **Where it lives:** [kit/README.md → Skins](../assets/infographics/kit/README.md#skins). Tokens in `kit/skins.py`.
 - **Lint:** `palette`, `accent`, `margins`, `min-font`, `fit`.
 - **Done when:** a card renders on `v4` and passes those five rules without a waiver, or the waiver names why (ported legacy cards only).

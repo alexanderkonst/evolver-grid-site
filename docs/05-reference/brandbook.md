@@ -220,6 +220,8 @@ Three signature palettes for different vibes:
 
 ### The Inscription Font
 
+> Every theme carries its own inscription slot. Theme layer (brandbook → theme → formats): [theme-layer.md](./theme-layer.md).
+
 For special moments — something that feels **etched**, not printed.
 
 Options to explore:
