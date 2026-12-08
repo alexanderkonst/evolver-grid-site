@@ -28,3 +28,14 @@ All formats read from this file. A change anywhere = a new theme version for all
 |---|---|---|---|
 | Evolver | brandbook | Book cards (engine-v4, lunar) | Cormorant Garamond + Space Grotesk |
 | Karime | v1 (2026-12-07) | client results infographic | rose (#C4949A / #ABA39C / #8FA996), Venus, smoke biogeometry, etalon star, neon light; Italiana + Bodoni Moda italic + Tenor Sans; Sasha's own title font pending |
+
+## Module: a unique brandbook from existing manifestation · v0.1 (2026-12-08)
+Sasha's technology: AI collapses the product to one button, and its personalised making to one button. Input = what the person already manifests; output = their theme v1 and its first load-bearing format.
+
+1. **Gather the manifestation.** Their own words (all calls, transcripts), and what they already make and wear: art, clothing, jewellery, spaces, photos they chose. Their art is reference only: never copied, traced, embedded, or stored in a corpus.
+2. **Read (the reader's act, Sasha's).** Name what repeats across words and objects: ground colour, accent pair, a stone or element, a line quality (veins, smoke, waves), a celestial body, an archetype in their words.
+3. **Translate into the theme core.** One file: hero symbol (photoreal), corner body, biogeometry (5 forms of their line quality), light, palette (ground + 2 pairs), scales, fonts (titles / quotes / body, distinct from every other theme), inscription in the reader's hand lettering (raster, never a font file) in the door's colour pair.
+4. **Prove it in the first format.** Their results infographic, 7 cards: cover, brief, three circles of wishes in their own words with Then/Now scales, shift, vector. If the theme carries meaning here, it carries it everywhere.
+5. **Hand it over as theirs.** «Its yours; change what you want.» Next changes are new versions, never parallel variants.
+
+Commercial rule (Sasha, 2026-12-08): a paid gift. The money conversation comes before the gift, never after. Two channels: directly to Sasha's clients; to coaches, for themselves and for each of their clients.
