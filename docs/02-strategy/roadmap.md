@@ -246,6 +246,10 @@ Status: captured (draft). Does not change the December focus D2–D11.
 - **Art Gallery.** Departments by type of art; artists; objects. Seed: the existing АРХАЗМ ART section (`/art`, visible to signed-in users), now with a PAINTINGS department and its first object «Я выбираю клиентов» (2026-12-07, web version with © line). Next: load the objects Sasha keeps in folders.
 - **License ladder (Sasha's frame).** High-res for non-commercial personal use → right to use commercially, opening into three pricing tiers: digital, physical, phygital. Collabs: co-authorship written into the license with a revenue split.
 - **First music items.** Two Spotify playlists curated by Sasha («Divinely-Aligned Work Accompaniment», «Happy Dance Trance Energy»). Tracks belong to their artists, so these are curation (free entry / a base for Experiences), not licensed music.
+- **Experiences («Проживания»)** confirmed by Sasha 2026-12-08; online trainings and live split. Taxonomy v3.4.
+- **Goods types:** physical, digital, phygital.
+- **Finding wizard.** People find products by the taxonomy, through a wizard that quickly brings them to what they seek.
+- **Quest with a bounty (to design).** If nothing is found, the person opens a quest with a bounty. Quest creation needs its own design pass.
 - **Technology question.** Holonic app store + modern marketplace + authorship and licensing, applied to art, then to every domain and its subdomains: a forming Golden Age taxonomy. Candidate for the technology library next to 188 (awaits Sasha's yes).
 
 ### Day 130 — Practitioner Node follow-ons
