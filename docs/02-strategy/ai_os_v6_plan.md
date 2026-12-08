@@ -196,7 +196,7 @@ Rows mapped to C1–C9 hold ~2,390 words of v5.2 text; with C8 keeping only shad
 
 ### 3.6 C4 · Seeing (draft spec, ~215 words)
 
-v5.2's perspective text follows `docs/templates/holonic-seeing.md` (the /27 paper, PST 66), not the Morphogenetic Holomap (a 27 × 7 navigation map of one venture: 12 base views, center, inversion, the 12 again at planetary scope, crystallization). C4 merges the premium gate, the depth check and the 27th into one move, run by stakes:
+v5.2's perspective text follows `docs/etalons/holonic-seeing.md` (the /27 paper, PST 66), not the Morphogenetic Holomap (a 27 × 7 navigation map of one venture: 12 base views, center, inversion, the 12 again at planetary scope, crystallization). C4 merges the premium gate, the depth check and the 27th into one move, run by stakes:
 
 1. **Essence first:** Essence → Significance → Consequences; never open with fixes.
 2. **Four sides, one voice:** I (true from inside?), It (works, evidence real?), We (would the people it is for recognize themselves?), Its (fits and scales in the larger system?). One reading, never twelve bullets.
@@ -208,7 +208,7 @@ Escalate to *27 Perspectives* or *Iterate* for work that ships. Check: opened wi
 
 ### 3.7 Iterate module (draft spec)
 
-Today the cycle exists in `docs/templates/roasting.md`, `holonic-seeing.md` §5 and nine `/ai-os` iteration prompts, with drift: the 12-perspective list repeated 4–5 times and the 27th 3 times; meta-roast placed after synthesis; 14–25 meaning "blind-spot re-pass" in two prompts and "critique of the critique" in another; 2 cycles in `full-iteration` vs 3 in `roasting.md`; "no mercy" vs tough love; two crash-test forms; `meta-crash-test` with no steps; no stop rule. One module replaces them:
+Today the cycle exists in `docs/etalons/roasting.md`, `holonic-seeing.md` §5 and nine `/ai-os` iteration prompts, with drift: the 12-perspective list repeated 4–5 times and the 27th 3 times; meta-roast placed after synthesis; 14–25 meaning "blind-spot re-pass" in two prompts and "critique of the critique" in another; 2 cycles in `full-iteration` vs 3 in `roasting.md`; "no mercy" vs tough love; two crash-test forms; `meta-crash-test` with no steps; no stop rule. One module replaces them:
 
 - **When:** iterate / roast / make it stronger / crash-test; a draft or strategy that matters and has not met critique. Not on a first draft: understand and synthesize it first.
 - **Artifact branch (fidelity):** essence in one line + what already works → see it the C4 way → Roast 1 (every weakness, no fixing, tough love) → Roast 2 (lead with what Roast 1 under-served) → meta-roast (what did the roast protect or project?) ending in one acceptance test → crash test with failure modes and stress signals when it will meet people, then crash-test the crash test → synthesize v(n+0.1), keeping earlier gains → the 27th.

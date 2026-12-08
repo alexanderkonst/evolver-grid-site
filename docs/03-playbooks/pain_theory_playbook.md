@@ -1,4 +1,4 @@
-> The 5-Layer Pain Slicer and the Pain Mapping Template are synthesized into docs/templates/unique-business-canvas.md (2026-10-27). This file is kept as a source.
+> The 5-Layer Pain Slicer and the Pain Mapping Template are synthesized into docs/etalons/unique-business-canvas.md (2026-10-27). This file is kept as a source.
 
 # Pain Theory Playbook
 

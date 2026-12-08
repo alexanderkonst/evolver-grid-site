@@ -1,6 +1,6 @@
 # The felt moment of recognition: integral holonic synthesis (v0, 2026-11-27)
 
-Method: [integral-synthesis.md](../../../templates/integral-synthesis.md). Frame: [frame.md](./frame.md). Schema: [SCHEMA.md](./SCHEMA.md). Dossiers (6 clusters, 37 exemplars, every fact with a URL or repo path): [therapy](./exemplars/therapy.md) · [neuro](./exemplars/neuro.md) · [anchor](./exemplars/anchor.md) · [traditions](./exemplars/traditions.md) · [recognition](./exemplars/recognition.md) · [our corpus](./exemplars/corpus.md).
+Method: [integral-synthesis.md](../../../etalons/integral-synthesis.md). Frame: [frame.md](./frame.md). Schema: [SCHEMA.md](./SCHEMA.md). Dossiers (6 clusters, 37 exemplars, every fact with a URL or repo path): [therapy](./exemplars/therapy.md) · [neuro](./exemplars/neuro.md) · [anchor](./exemplars/anchor.md) · [traditions](./exemplars/traditions.md) · [recognition](./exemplars/recognition.md) · [our corpus](./exemplars/corpus.md).
 
 Sasha, 2026-11-27 14:29 MST: «он получает то ЧУВСТВО которое он чувствует в момент прочтения фразы и тени. Оно ТОНКОЕ и ОЧЕНЬ ВИБРАЦИОННО БЛИЗКОЕ К ЕГО СУТИ. поймать само это чувство - бесценно. Делит на до и после.»
 
@@ -43,7 +43,7 @@ Missing: the product never catches the feeling itself (body place + own word), h
 ## 6. What changes (proposals; the reveal is a core flow, nothing ships without Sasha's yes to the exact change)
 1. **Technology:** written as Apple Seed v2 (Sasha: an upgrade, not a new technology) in [unique_gift_technology.md](../../../07-technology/unique_gift_technology.md).
 2. **Screens:** parked by Sasha («рано идти в мысли про экран»); [old draft](./appleseed-felt-upgrade-spec-draft.md) kept as a record.
-3. **E0 in [calibration.md](../../../templates/calibration.md):** felt layer = caught (body + own word) and re-evoked next day with the same or deeper shape; evolutionary layer = holomap stage over weeks + one decision made from it in 30 days.
+3. **E0 in [calibration.md](../../../etalons/calibration.md):** felt layer = caught (body + own word) and re-evoked next day with the same or deeper shape; evolutionary layer = holomap stage over weeks + one decision made from it in 30 days.
 
 ## 7. Acceptance test
 A first-timer reads the phrase and shadow, taps where it landed, gives it their own word, the next day can feel it again (same or deeper), and within 30 days makes one choice by it.

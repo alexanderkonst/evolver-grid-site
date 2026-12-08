@@ -1,6 +1,6 @@
 # AI mini-trainings: the ladder of five (steps 1–2 for each)
 
-> Mini-training constructor (`docs/templates/course-from-source.md`), steps 1–2 (result + structure) for the whole AI ladder. Rung 1 lives in its own file: [01-ai-as-a-mirror.md](./01-ai-as-a-mirror.md) (v0.4). Rungs 2–5 are planned here at the same depth; each gets its own file when Sasha starts it.
+> Mini-training constructor (`docs/etalons/course-from-source.md`), steps 1–2 (result + structure) for the whole AI ladder. Rung 1 lives in its own file: [01-ai-as-a-mirror.md](./01-ai-as-a-mirror.md) (v0.4). Rungs 2–5 are planned here at the same depth; each gets its own file when Sasha starts it.
 > Status: **v0.1** (2026-11-22, Sasha: «Давай сделаем теперь такое же самое планирование для остальных мини-тренингов по ИИ»). For Sasha to edit. No production without his yes.
 > Ladder names approved by Sasha (2026-11-22): 1 AI as a Mirror · 2 AI That Knows You · 3 AI in Your Business · 4 Your Harness · 5 AI Company.
 

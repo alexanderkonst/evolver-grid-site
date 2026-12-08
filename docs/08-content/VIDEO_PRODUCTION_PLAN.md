@@ -1,4 +1,4 @@
-> Its production method is synthesized into docs/templates/course-from-source.md (2026-10-27). This file is kept as a source.
+> Its production method is synthesized into docs/etalons/course-from-source.md (2026-10-27). This file is kept as a source.
 
 # Video Production Plan — NotebookLM → YouTube → Platform
 
@@ -13,7 +13,7 @@
 
 ## 🧭 Course-from-Source Template
 
-Moved to [docs/templates/course-from-source.md](../templates/course-from-source.md) (2026-10-27).
+Moved to [docs/etalons/course-from-source.md](../etalons/course-from-source.md) (2026-10-27).
 
 ## 🧭 Course-from-Source Application 2: "Consciousness Meets Science" (Mystery School intro) — draft, awaiting Sasha
 Source: Sasha's Medium article *Consciousness Meets Science: How Inner Experiences and Science Co-Reveal the Nature of Reality* (EN; RU version «Сознание и наука» on the same Medium). The article already carries its structure; Step 1 = adopt it, Sasha adjusts.
@@ -50,7 +50,7 @@ Episode texts, prompts and word counts: `activation_of_inner_vision_course.md`. 
 ## 🧭 Course-from-Source Application 4: Micro-courses on Uniqueness and Professional Development — backlog, awaiting Sasha
 **Sasha, 2026-10-30 22:11 (verbatim, excerpt; full message in [game_of_being_you.md §20](../02-strategy/game_of_being_you.md)):** «Кстати, давай сделаем микро-курсы по уникальности на основании карт которые у нас есть? И по профессиональному развитию? Мы можем сделать офигенные супер короткие микро-курсы. И вообще их стоит за доллар например продавать. Или криптой тоже чтобы было можно. Или валютой телеграмма к примеру.. Продумаем.»
 
-**Format:** [course-from-source](../templates/course-from-source.md), super short: **1–3 episodes of 90–120 s**, one idea per episode, one badge. Season code **MC**. Each course is a power-up for one Gift Path boss (§20.2 of the game doc) and sits on the Quest Board next to that stage.
+**Format:** [course-from-source](../etalons/course-from-source.md), super short: **1–3 episodes of 90–120 s**, one idea per episode, one badge. Season code **MC**. Each course is a power-up for one Gift Path boss (§20.2 of the game doc) and sits on the Quest Board next to that stage.
 
 **Two lines.** *Uniqueness*: one course per map in `knowledgegraph/20 Maps/Map of Maps.md` that carries a teachable idea. *Professional development*: from the Integral Professional Development Map (16 stages, 4 tiers) and the venture development map.
 

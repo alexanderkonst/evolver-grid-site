@@ -187,7 +187,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         />
                     </section>
                 )}
-                {/* Back to the course's landing (/academy/<slug>, docs/templates/course-landing.md links checklist). */}
+                {/* Back to the course's landing (/academy/<slug>, docs/etalons/course-landing.md links checklist). */}
                 {landingPath && (
                     <p className="mt-3 text-sm">
                         <Link

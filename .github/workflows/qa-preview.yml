@@ -1,4 +1,4 @@
-# QA as code (docs/templates/qa-pass.md, issue #460).
+# QA as code (docs/etalons/qa-pass.md, issue #460).
 #
 # MOVE THIS FILE to .github/workflows/qa-preview.yml. It lives in e2e/workflow/ only because the
 # GitHub App that opened PR #460 may not write under .github/workflows/.

@@ -1,7 +1,7 @@
 import { expect, test } from "../helpers/guest";
 
 /**
- * Course landing template (docs/templates/course-landing.md), applied to ADP (issue #523), guest view.
+ * Course landing template (docs/etalons/course-landing.md), applied to ADP (issue #523), guest view.
  * The links checklist as a walk: Academy → landing → start → course page → «About this mini-training» → landing.
  *   PREVIEW_URL=http://127.0.0.1:8080 npx playwright test tests/course-landing.spec.ts
  */

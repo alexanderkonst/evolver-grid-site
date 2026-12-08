@@ -1,6 +1,6 @@
-> The Artifact Production Sequence and the canvas laws are synthesized into docs/templates/unique-business-canvas.md (2026-10-27). This file is kept as a source.
+> The Artifact Production Sequence and the canvas laws are synthesized into docs/etalons/unique-business-canvas.md (2026-10-27). This file is kept as a source.
 
-> Step 4 (Mirror Session) is synthesized into docs/templates/session-script.md (2026-10-27). This file is kept as a source.
+> Step 4 (Mirror Session) is synthesized into docs/etalons/session-script.md (2026-10-27). This file is kept as a source.
 
 # The Integrated Unique Business Playbook
 
@@ -125,7 +125,7 @@ The whole method explains itself in six visual frames (canonical infographic set
 
 ## The Product Method: Shifts × Paths (2026-10-27)
 
-> *Found 2026-10-27 by Sasha and Evolver; Sasha called it (translated) "a huge upgrade in quality, simplicity, applicability, practical use". Sasha's own words are quoted. Templates: [shift-offer.md](../templates/shift-offer.md) (one product, PST 173) and [product-map.md](../templates/product-map.md) (the whole map, PST 174). Applied to one business: `alexanders_unique_business.md`, Product Map section.*
+> *Found 2026-10-27 by Sasha and Evolver; Sasha called it (translated) "a huge upgrade in quality, simplicity, applicability, practical use". Sasha's own words are quoted. Templates: [shift-offer.md](../etalons/shift-offer.md) (one product, PST 173) and [product-map.md](../etalons/product-map.md) (the whole map, PST 174). Applied to one business: `alexanders_unique_business.md`, Product Map section.*
 
 The canvas says who the business is. This method says what it sells.
 
@@ -137,13 +137,13 @@ The canvas says who the business is. This method says what it sells.
 - Who leaves (B)?
 - How do we know the shift happened, in a form the person names themselves?
 
-No answer means **Craft**: a skill or service, sold honestly as such, with no transformation promised. The answers fill one [shift offer](../templates/shift-offer.md), whose line reads "You will see… and you will…".
+No answer means **Craft**: a skill or service, sold honestly as such, with no transformation promised. The answers fill one [shift offer](../etalons/shift-offer.md), whose line reads "You will see… and you will…".
 
 **3. The product map.** In Sasha's words: «Каждый уникальный бизнес - это создание уникальной карты продуктов, специализируясь в своей нише сдвигов (сознания или физической реальности). Карта продуктов - это фазовые сдвиги × реплицируемые и упрощенные пути их реализации. У одной технологии может быть несколько путей разной глубины: видео, модуль игры, сессия. А один путь может нести несколько сдвигов.» (Every unique business is the creation of a unique product map, specialising in its niche of shifts, of consciousness or of physical reality. The product map is phase shifts × replicable, simplified paths that realise them. One technology can have several paths of different depth: a video, a game module, a session. And one path can carry several shifts.)
 
-Rows are shifts; columns are paths ordered from light to deep; each product is a cell; an empty cell is a visible choice. Build the map with [product-map.md](../templates/product-map.md). This is the same signal the Waterfall carries, seen from the offer side: uniqueness sets the niche of shifts, and the map is how that niche reaches people.
+Rows are shifts; columns are paths ordered from light to deep; each product is a cell; an empty cell is a visible choice. Build the map with [product-map.md](../etalons/product-map.md). This is the same signal the Waterfall carries, seen from the offer side: uniqueness sets the niche of shifts, and the map is how that niche reaches people.
 
-**4. Price follows the depth of the shift,** not the volume of content. More hours, modules or pages never raise a price; a deeper, verified shift does. A cheaper path to the same shift is a better product, not a cheaper one. This is the 4 Levels of Value (v4.5) made concrete; bands in [shift-offer.md §7](../templates/shift-offer.md).
+**4. Price follows the depth of the shift,** not the volume of content. More hours, modules or pages never raise a price; a deeper, verified shift does. A cheaper path to the same shift is a better product, not a cheaper one. This is the 4 Levels of Value (v4.5) made concrete; bands in [shift-offer.md §7](../etalons/shift-offer.md).
 
 **5. A meta-product.** One container where new technologies are born from live people. Sasha, of his own Mastermind (now FMF, 2026-11-24): «Мастермайнд — мета-продукт. Там рождаются новые технологии, и цикл крутится на людях в живой реальности.» (The Mastermind is a meta-product. New technologies are born there, and the cycle turns on people in living reality.) It is a path on the map and, at the same time, the engine that adds new rows to it.
 
@@ -167,7 +167,7 @@ Rows are shifts; columns are paths ordered from light to deep; each product is a
 
 **6. The founder writes, as a sovereign.** The founder sends the message personally and sets the terms (gift circle for the case, revenue share, or paid circle). Agents prepare the page and fit the words.
 
-Template: [ecosystem-offer.md](../templates/ecosystem-offer.md).
+Template: [ecosystem-offer.md](../etalons/ecosystem-offer.md).
 
 ## The deepest claim: ignorance-stuckness eliminated
 
@@ -185,7 +185,7 @@ The pricing tiers map directly onto this spectrum. See Phase Shift Technology 83
 ## Where to look next
 
 - **Operating the methodology in your own life:** continue with Part 0 onward.
-- **Turning technologies into products and a product map:** [The Product Method](#the-product-method-shifts--paths-2026-10-27) above, with [shift-offer.md](../templates/shift-offer.md) and [product-map.md](../templates/product-map.md).
+- **Turning technologies into products and a product map:** [The Product Method](#the-product-method-shifts--paths-2026-10-27) above, with [shift-offer.md](../etalons/shift-offer.md) and [product-map.md](../etalons/product-map.md).
 - **Choosing a vehicle for the function (startup, 1:1, product, ecosystem role, connector):** [Function, not form](#function-not-form-configurations-of-a-unique-business), in Part I.
 - **Operating the Builder:** the artifact prompts in `supabase/functions/_shared/ubb-prompts.ts` are this playbook compiled into machine instructions.
 - **The two paths through the stack and the source-of-truth architecture:** Phase Shift Technology Library, Technology 83.
@@ -3834,7 +3834,7 @@ CHECK:  "Does the ladder lead to recurring revenue?"
 | 4 | **RETAINER** | Ongoing access | $497-2,997/mo | Sustained results |
 | 5 | **PARTNERSHIP** | Co-creation, equity | Custom | Long-term collaboration |
 
-> *2026-10-27:* order the tiers by the depth of the shift each one carries, and let price follow that depth; every tier passes the one product test or is sold as Craft ([The Product Method](#the-product-method-shifts--paths-2026-10-27); [product-map.md](../templates/product-map.md) for the full map). The price ranges below are an earlier generic reference.
+> *2026-10-27:* order the tiers by the depth of the shift each one carries, and let price follow that depth; every tier passes the one product test or is sold as Craft ([The Product Method](#the-product-method-shifts--paths-2026-10-27); [product-map.md](../etalons/product-map.md) for the full map). The price ranges below are an earlier generic reference.
 
 **Differentiation Logic:**
 - Cohort vs Intensive: speed, access, price
@@ -5423,4 +5423,4 @@ A unique business looks unique, so it seems to have no market. It does: somewher
 
 ## Tactic: Make the Shift Visible — Results in the Client's Own Words (November 17, 2026)
 
-A unique business sells a shift, and a shift is invisible until the person who lives it sees it. At the start, write each goal and the desired change in the client's own words, plus a 0–10 score. Mid and end: «сколько сейчас из 10?» and, reading back their own description, «насколько это сбылось?» (−2…+2). Never ask them to price it: a person who sees what they received balances the exchange themselves. Template: `docs/templates/transformation-results.md`. Full technology: Phase Shift Technology Library, Technology 185.
+A unique business sells a shift, and a shift is invisible until the person who lives it sees it. At the start, write each goal and the desired change in the client's own words, plus a 0–10 score. Mid and end: «сколько сейчас из 10?» and, reading back their own description, «насколько это сбылось?» (−2…+2). Never ask them to price it: a person who sees what they received balances the exchange themselves. Template: `docs/etalons/transformation-results.md`. Full technology: Phase Shift Technology Library, Technology 185.

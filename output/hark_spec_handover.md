@@ -1,4 +1,4 @@
-> Synthesized into docs/templates/spec-handoff.md (2026-10-27). This file is kept as a source.
+> Synthesized into docs/etalons/spec-handoff.md (2026-10-27). This file is kept as a source.
 
 # How We Write Specs — Handover to Hark
 

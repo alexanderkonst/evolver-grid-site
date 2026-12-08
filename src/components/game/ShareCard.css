@@ -1,6 +1,6 @@
 /*
  * ShareCard (Share card, slice 1): the player's stall turned outward.
- * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/templates/module-form.md §11.
+ * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/etalons/module-form.md §11.
  *
  * Same tokens as the Journey harmony pass (MyStall.css): semantic scene tokens and the
  * --vl-* type and space scales, never a literal, so every skin renders the card, Lunar

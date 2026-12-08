@@ -43,9 +43,9 @@ Offline minimum, so the agent works without the link (inferred minimal set; sour
 ## 3 · Templates first
 
 Before producing anything (a spec, an issue, copy, an offer, a screen, a plan, a review), check the template router for a template that covers the task:
-https://raw.githubusercontent.com/alexanderkonst/evolver-grid-site/main/docs/templates/template-router.md
+https://raw.githubusercontent.com/alexanderkonst/evolver-grid-site/main/docs/etalons/etalon-router.md
 
-- Templates linked there as `./name.md` live at `https://raw.githubusercontent.com/alexanderkonst/evolver-grid-site/main/docs/templates/name.md`.
+- Templates linked there as `./name.md` live at `https://raw.githubusercontent.com/alexanderkonst/evolver-grid-site/main/docs/etalons/name.md`.
 - Found one: follow it, and name it in your report or PR in one line ("Template: spec-handoff").
 - None fits: do the work, say so in one line. If the same shape repeats, propose a template for this repo.
 - Label = result: every button, heading, PR title or report line you write names the result the reader gets, not the activity ("Signup works on mobile", not "Worked on signup").

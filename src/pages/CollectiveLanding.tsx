@@ -19,7 +19,7 @@ import "./CollectiveLanding.css";
  * Section 5 ("Our business, in public") reads src/data/ventureTimeline.ts, the same
  * data /dashboard uses. Milestone text is data (English); the chrome around it is i18n.
  *
- * Template followed: docs/templates/module-form.md (§12 Landing and Final screen copy law).
+ * Template followed: docs/etalons/module-form.md (§12 Landing and Final screen copy law).
  */
 
 const ZOG_ENTRY = "/zone-of-genius/entry";

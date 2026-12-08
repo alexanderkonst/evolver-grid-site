@@ -82,8 +82,8 @@ Every big insight lands here in the same turn it is said: one row, who said it a
 | **The Grail law = self-relation**, an easter egg hidden in plain sight; exact form not found in prior art (not proven new). | Sasha, chat 2026-11-29 | [harvest-log.md](../harvest/harvest-log.md) |
 | **Product = result + system prompt.** A product follows from a result (a language or a skill gained) plus the system prompt built for it. | B1-37 | [ai_os_v6_plan.md](./ai_os_v6_plan.md) |
 | **My AI is an AI company**, not just an AI prompt or even an "OS". Sasha's own harnesses become the company's harnesses. | B1-36, B1-40 | [ai-familiar_tracker.md](../specs/my-ai/ai-familiar_tracker.md) §20 |
-| **Every button = a prism.** A button on the Controller = look at a situation / skillset / ecosystem / business / story / event through one chosen lens. | B1-38 | [template-router.md](../templates/template-router.md), [holonic-prism.md](../templates/holonic-prism.md) |
-| **The template router is the know-how** («роутер шаблонов — НОУХАУ!»). | B1-42 | [template-router.md](../templates/template-router.md) |
+| **Every button = a prism.** A button on the Controller = look at a situation / skillset / ecosystem / business / story / event through one chosen lens. | B1-38 | [etalon-router.md](../etalons/etalon-router.md), [holonic-prism.md](../etalons/holonic-prism.md) |
+| **The template router is the know-how** («роутер шаблонов — НОУХАУ!»). | B1-42 | [etalon-router.md](../etalons/etalon-router.md) |
 | **Selling time → selling results.** | B1-08 | [product_brief.md](../04-products/product_brief.md) §0.4 |
 | **180° shift: "let's connect our systems, my players will come to you"** (reworded 2026-11-21; the old line "can I incorporate into your system" read as joining). Instead of pitching, connect the two systems both ways. Founder → corpus + AI; corpus ↔ corpus, two AIs do the rest automatically (founder+AI ↔ founder+AI). The point of modularity: «у меня module rack». | B2-23, B2-25, B2-27, B2-28 · outside confirmation, three independent voices: Alexander Keehnen (Gaianet) and G (Symviosis), both 2025-05-09; Adam Apollo (Meta Mappers, 2025-03-24: interop between categories, not one taxonomy): no single meta-platform wins; networks stay distinct and connect in the back end through data and AI (knowledgegraph `30 Sources/`, 2026-11-22) | [ai_matchmaker_brief.md](./ai_matchmaker_brief.md), [docs/specs/proactive-matchmaker/](../specs/proactive-matchmaker/scope_of_work.md) |
 | **The profile travels, not the platform.** People fill a deep profile only when it moves with them across allied systems; the portable profile is the person-side twin of "connect our systems". Outside demand: Holomovement asked for "Google Maps for the movement", a profile that sends each person to their next step across groups (Sasha's IntegralOS demo, 2024). | Cross-source, avant-garde stream sources 2 and 5 (Symviosis 2025-05-09; Holomovement 2024), knowledgegraph `30 Sources/`, 2026-11-22 | [game_of_being_you.md](./game_of_being_you.md) |
@@ -100,11 +100,11 @@ Every big insight lands here in the same turn it is said: one row, who said it a
 | **Coordinated media burst at launch.** Invite every partner to one media wave for the game at once: a big wave of players walks the game and reaches each partner's profile, so every module gains. Possible only through the ecosystem; social and economic mechanic still to design. | Sasha, Module 2, 2026-11-22 10:36 | [launch_plan.md](./modular_collaboration/launch_plan.md) «Later: coordinated media burst» |
 | **Six separate but linked things, and courses live only in the Academy.** AI training → course constructor → a mini-course; after it a founder uses AI the way Sasha does (his harness), in the business too (Founder Cockpit), all inside My AI, all serving the collective. | Sasha, Module 3, 2026-11-22 («в целом всё так») | §4 Ring · My AI, «Six linked things» |
 | **Partner terms, stage one: a gift, not a contract.** No contract; the author sells on their own; when the game brings a buyer, the author gives the game a voluntary gift (10% recommended) in crypto; money flows one way only, no shared pots, no payouts to referrers. Replaces 66.6/33.3 and 90/10 for partners. | Sasha, Module 2, 2026-11-22 | [partner_offer.md](./modular_collaboration/partner_offer.md) |
-| **«Ask AI» buttons are built from what the game already knows** about the person (talents, archetype, mission, life areas, uniqueness): a ready prompt sent in one tap, editable or spoken, no keyboard. | Sasha, Module 3, 2026-11-22 («now we're talking») | [course-from-source.md](../templates/course-from-source.md) step 6 |
+| **«Ask AI» buttons are built from what the game already knows** about the person (talents, archetype, mission, life areas, uniqueness): a ready prompt sent in one tap, editable or spoken, no keyboard. | Sasha, Module 3, 2026-11-22 («now we're talking») | [course-from-source.md](../etalons/course-from-source.md) step 6 |
 | **Time is really cycles.** The clock shows in 5 seconds where I am in cycles, not in clock time, so it never rushes; Moon and Week by default, Year and Day behind a toggle. | Sasha, Biologic Clock, 2026-11-22 | [biologic_clock_rings_spec.md](../specs/equilibrium/biologic_clock_rings_spec.md) |
 | **Partner modules, first stage: a voluntary gift, money one way.** No contract; the author sells on their own; when the game brings a buyer, the author gives the game a voluntary gift (10% recommended) in crypto; no shared pots, no payouts to referrers. Replaces 66.6/33.3 and 90/10 for partners. | Sasha, Module 2, 2026-11-22 | [partner_offer.md](./modular_collaboration/partner_offer.md) |
 | **Time is really cycles** («время — это на самом деле циклы»). The biological clock shows in 5 seconds where you are in cycles, never clock time: each rhythm = phases with a symbol and meaning, previous / next / time left; Moon and Week by default, Year and Day behind a toggle. Reuse Equilibrium components first. | Sasha, Biologic Clock project, 2026-11-22 | [biologic_clock_rings_spec.md](../specs/equilibrium/biologic_clock_rings_spec.md) |
-| **«Ask AI» buttons are built from what the game already knows** about the person (talents, archetype, mission, life areas, uniqueness): a ready prompt sent in one tap, editable or spoken, no keyboard. | Sasha, Module 3, 2026-11-22 («now we're talking») | [course-from-source.md](../templates/course-from-source.md) step 6 |
+| **«Ask AI» buttons are built from what the game already knows** about the person (talents, archetype, mission, life areas, uniqueness): a ready prompt sent in one tap, editable or spoken, no keyboard. | Sasha, Module 3, 2026-11-22 («now we're talking») | [course-from-source.md](../etalons/course-from-source.md) step 6 |
 
 ## 4. Modules per face
 
@@ -117,8 +117,8 @@ Abbreviations: GoBY = [game_of_being_you.md](./game_of_being_you.md) · PB = [pr
 |---|---|---|---|
 | My AI | live | `/game/your-ai`; AIF §20; GoBY §18 · B1-25, B1-53 | The player's own AI with our harness. |
 | AI OS (system prompt v6.0) | live | `/ai-os/*`; [ai_os_v6_plan.md](./ai_os_v6_plan.md) · B1-26 | The installable prompt ("current template"). |
-| Controller (remote with lens buttons) | spec | AIF §20.3; [template-router.md](../templates/template-router.md) · B1-28, B1-38, B1-85 | One button = one lens on any situation. |
-| Template router | spec | [template-router.md](../templates/template-router.md) · B1-42 | The right template, every time, unasked. |
+| Controller (remote with lens buttons) | spec | AIF §20.3; [etalon-router.md](../etalons/etalon-router.md) · B1-28, B1-38, B1-85 | One button = one lens on any situation. |
+| Template router | spec | [etalon-router.md](../etalons/etalon-router.md) · B1-42 | The right template, every time, unasked. |
 | AI credits / pricing | spec | PB §6 · B1-39 | Free tier, then credit packs (pricing via Hark API: notebook). |
 | Next-interface features (one chat + projects) | spec | AIF §17; [interface_almanac.md](../ai/interface_almanac.md) · B1-32 | One chat with projects; windows per workstream. |
 | Deep AI training (The Nature of AI, mental-garbage clearings on AI) | spec, partial | PB 0.2 · B1-34, B1-35 | Understand AI for years ahead. |
@@ -159,7 +159,7 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 | Module | Status | Source | Result |
 |---|---|---|---|
 | Simplest collaboration structure | notebook | B2-32 | The minimum shape of working together. |
-| Module rack / plug-in ("let's connect our systems") | spec, partial | [module-form.md](../templates/module-form.md); [module_registry.md](../05-reference/module_registry.md) (superseded) · B2-23, B2-25 | Others' modules plug into Sasha's system. |
+| Module rack / plug-in ("let's connect our systems") | spec, partial | [module-form.md](../etalons/module-form.md); [module_registry.md](../05-reference/module_registry.md) (superseded) · B2-23, B2-25 | Others' modules plug into Sasha's system. |
 | Connector (integral view) | draft v2 | [modular_collaboration/connector.md](./modular_collaboration/connector.md) · B2-26 | What a module connector looks like: module cards + link + integration roadmap 0–4. |
 | Founder+AI ↔ founder+AI matching | spec | [ai_matchmaker_brief.md](./ai_matchmaker_brief.md); [proactive-matchmaker](../specs/proactive-matchmaker/scope_of_work.md) · B2-27, B2-28 | Two founders' AIs find the fit and arrange the deal. |
 | Living conceptual architecture | spec | [holon-core.md](../01-vision/holon-core.md) · B2-29 | The architecture as a living tree of holons. |
@@ -170,7 +170,7 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 | Thought leadership on LinkedIn | spec | UB §Content Strategy · B1-72 | Public voice that draws collaborators. |
 | Collaboration Spectrum (11 stages) | spec | [collaboration_spectrum.md](./collaboration_spectrum.md) | Readiness levels for collaboration. |
 | Run the path for a partner's clients | spec | PB 0.1 #7 | Sasha delivers, partner brings clients. |
-| Ecosystem offer | spec | [ecosystem-offer.md](../templates/ecosystem-offer.md) | A proposal that fits the partner's mission. |
+| Ecosystem offer | spec | [ecosystem-offer.md](../etalons/ecosystem-offer.md) | A proposal that fits the partner's mission. |
 
 ### Face 3 · Collective of sovereign founders
 | Branch | Module | Status | Source | Result |
@@ -180,14 +180,14 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 | | Commercial OS | live (admin) | `/built-by-you/commercial-os`; [docs/specs/commercial-os/](../specs/commercial-os/) | Relationships, outreach, ledger. |
 | | Holonic panel of business states | spec, partial | `/build/cockpit/dashboard`, `/holomap`; MT · B1-52 | The state of each business on one panel. |
 | 3.3 Unique business constructor (B1-11, B1-45) | Unique Business Builder · Canvas · Playbook · Product Builder | live | `/ubb/*`, `/game/build/canvas`, `/playbook`, `/product-builder`; [unique_business_playbook.md](../03-playbooks/unique_business_playbook.md) · B1-18 | Uniqueness → offer → product. |
-| | Framework system · copyable modules | spec | [docs/templates/](../templates/README.md) · B1-46, B1-47 | Reusable frameworks and module forms. |
+| | Framework system · copyable modules | spec | [docs/etalons/](../etalons/README.md) · B1-46, B1-47 | Reusable frameworks and module forms. |
 | | Uniqueness articulation system | live, partial | ZoG + UBB; [uniqueness_holomap.md](../holomaps/uniqueness_holomap.md) · B1-48 | Uniqueness put into words. |
 | | Transformation containers (BUILD, The Crossing, The Vector) | live | `/products/build`, `/products/crossing`, `/products/vector`; PB 0.1 · B1-49, B1-09 | Paid programs to first sale. |
 | | Train-the-trainer | spec | SFC · B1-50 | Trainers carry the method as it scales. |
 | | Licence scheme | live, partial | `/license`; PB 0.1 #8 · B1-51 | Others run the method under licence. |
 | | Lead magnets: infographic sets per person and situation, before/after and other psychoactive images, first game levels, hero-path test, (5) TBD | live, partial | `/quiz`; [BOOK.md](../assets/infographics/BOOK.md); GoBY §6 · B1-20..24 | Free entry points. |
 | | Landing pages for each founder | live, partial | `/p/:slug`, `/ubl/:slug` · B1-80, B1-84 | A landing page per unique business. |
-| | Source intake (lead-magnet video, client sessions, NotebookLM videos and PDFs, keynote, iPhone images → Gemini transcription) | notebook | B1-12..17, B1-19; nearest [source-integration.md](../templates/source-integration.md) | Raw materials feeding the constructor. |
+| | Source intake (lead-magnet video, client sessions, NotebookLM videos and PDFs, keynote, iPhone images → Gemini transcription) | notebook | B1-12..17, B1-19; nearest [source-integration.md](../etalons/source-integration.md) | Raw materials feeding the constructor. |
 | | Spirographics for Gleb and Eva | notebook | B1-86 | Visual result maps for two clients. |
 | 3.4 AI setup | see Ring · My AI above | | B1-53 | |
 | 3.5 Equilibrium (B1-54) | Equilibrium + bot | live | `/build/equilibrium`, `/equilibrium`; [equilibrium_v2_spec.md](../specs/equilibrium/equilibrium_v2_spec.md) | Plans by natural cycles: year, month, week, day. |
@@ -195,8 +195,8 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 | | ATTUNE / ACT (ACT opens on business work) · biological clock | spec | equilibrium_v2_spec §11 · B1-55, B1-56 | Effort follows rhythm and real work. |
 | 3.6 Financial terms (B1-57) | Licence · collective · steps of our funnel | spec + live page | PB 0.1 #6, #8; UB "The Three Terms"; `/license` | The money terms of joining. |
 | 3.7 Fund (B1-58) | Investment thesis · self-governance · decentralization | spec, partial | [uniqueness_economy_thesis.md](./uniqueness_economy_thesis.md); `/investor` | **In conflict with SFC, see §6.** |
-| 3.8 Self-organization (B1-59) | Templates library · facilitation · holonic circles · Sovereign Founder Collective | spec / live, partial | [docs/templates/](../templates/README.md); [session-script.md](../templates/session-script.md); `/build/mastermind`; SFC | Founders organize themselves as peers. |
-| 3.9 Meta-template and meta-building (B1-60) | Meta-template · self-improvement loops · product incubator · living organism, meta-awareness, self-healing | spec / notebook | [meta-template.md](../templates/meta-template.md); [improvement-loop.md](../templates/improvement-loop.md); MT | The system builds and heals itself. |
+| 3.8 Self-organization (B1-59) | Templates library · facilitation · holonic circles · Sovereign Founder Collective | spec / live, partial | [docs/etalons/](../etalons/README.md); [session-script.md](../etalons/session-script.md); `/build/mastermind`; SFC | Founders organize themselves as peers. |
+| 3.9 Meta-template and meta-building (B1-60) | Meta-template · self-improvement loops · product incubator · living organism, meta-awareness, self-healing | spec / notebook | [meta-template.md](../etalons/meta-template.md); [improvement-loop.md](../etalons/improvement-loop.md); MT | The system builds and heals itself. |
 
 ### Face 4 · The Theory of Everything
 | Module | Status | Source | Result |
@@ -213,7 +213,7 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 | Industry-polarization template | notebook | B1-68, B1-69 | How industries polarize, projected onto technologies. |
 | Educational game: 3D model of the elements | spec, partial | GoBY §2 · B1-74 | The elements as a playable 3D model. |
 | Book of Psychoactive Infographics | spec | [BOOK.md](../assets/infographics/BOOK.md) · B1-77, B1-78 | The journey as infographic cards. |
-| Course constructor ← infographics | spec | [course-from-source.md](../templates/course-from-source.md) · B1-75 | Courses from sources and infographics. Two pieces today (this template; Sasha's 2026-11-21 sequence: materials → lesson series → infographic + NotebookLM video per micro-module → wizard-like micro-course → platform); to be merged into one template that Sasha edits first, nothing added by Hark. Output goes only to the Academy. Owner of the merge: Module 3 project. |
+| Course constructor ← infographics | spec | [course-from-source.md](../etalons/course-from-source.md) · B1-75 | Courses from sources and infographics. Two pieces today (this template; Sasha's 2026-11-21 sequence: materials → lesson series → infographic + NotebookLM video per micro-module → wizard-like micro-course → platform); to be merged into one template that Sasha edits first, nothing added by Hark. Output goes only to the Academy. Owner of the merge: Module 3 project. |
 | Holonic-intuitive learning sequence | notebook | B1-76 | Learning ordered holonically and intuitively. |
 | New courses: session rotation = Platonic solids | notebook | B1-79 | Sasha's sessions rotated through the five solids. |
 | Insight → integration → formalization → application | notebook | B1-66 | From mystical insight to applied product. |

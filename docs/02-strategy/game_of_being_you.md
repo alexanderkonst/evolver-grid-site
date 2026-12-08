@@ -1,4 +1,4 @@
-> §10a, §13.4, §14.3, §14.4, §15.5 and §15.8 (the module form and its rules) are synthesized into docs/templates/module-form.md (2026-10-27). This file is kept as a source.
+> §10a, §13.4, §14.3, §14.4, §15.5 and §15.8 (the module form and its rules) are synthesized into docs/etalons/module-form.md (2026-10-27). This file is kept as a source.
 
 # THE GAME OF BEING YOU — Game Blueprint
 
@@ -13,8 +13,8 @@
 **Moonshot (Sasha, 2026-10-26):** make an iconic game, a "candy": polished, simple, hard to forget. We already have plenty of mystery, ritual and content; the work now is craft and form.
 
 ## Meta-description (the game as the Blueprint lens)
-*Added 2026-10-27 by Evolver, per [Meta-Template](../templates/meta-template.md) §6 and T5; nothing below is restructured.*
-- Level / parent: L2 · The Game & the Village (proposed L1, awaiting Sasha's confirmation, Meta-Template T3) · parent: [meta-template.md](../templates/meta-template.md)
+*Added 2026-10-27 by Evolver, per [Meta-Template](../etalons/meta-template.md) §6 and T5; nothing below is restructured.*
+- Level / parent: L2 · The Game & the Village (proposed L1, awaiting Sasha's confirmation, Meta-Template T3) · parent: [meta-template.md](../etalons/meta-template.md)
 - Lens(es): **Blueprint** (main: the whole platform drawn as one architecture of places, paths, locks and a canonical journey) · **Unity** (one light in, your spectrum out: form, colour and light carry one meaning, §1, §5, §14.11)
 - What emerges: a person becoming themselves, played as one game: Uniqueness found, then mission, offer, first sale, tribe, village.
 - As a part of the whole: the Meta-Template seen as architecture (named in Meta-Template §2): every product, page and funnel is a place in one village, so the whole can be walked, built and re-run (§16, Village #1) as one form.
@@ -635,7 +635,7 @@ Before J7 the stall is visible only to you (a preview, «under construction» fe
 
 ### 14.12a The Share card: «Do you see me this way too?» (Sasha, 2026-10-30)
 
-Sasha said yes to a player share card, inspired by Delphi.ai's profile card (link + QR + a starter question). Ours is the stall turned outward: one card the player sends, one question the visitor answers, one trace that comes back. Micro-template: [`docs/templates/module-form.md` §11](../templates/module-form.md).
+Sasha said yes to a player share card, inspired by Delphi.ai's profile card (link + QR + a starter question). Ours is the stall turned outward: one card the player sends, one question the visitor answers, one trace that comes back. Micro-template: [`docs/etalons/module-form.md` §11](../etalons/module-form.md).
 
 **What existed before (audit 2026-10-30).** Seven share surfaces, none of them the player's own link: the Top Talent reveal card (`RevelatoryHero`) has the only QR, and it points to the homepage; its Share popover (`CardActions`) sends text plus the homepage; the Step 4 «Share this reveal» button (hardcoded English) and the Genius Business «published» screen use their own `navigator.share` copies; `ShareQol` shares Quality of Life results; `InviteFriendPrompt` is unused. The public page `/{username}` exists (narrow `get_public_profile_by_username` projection, audience gate) but is half-English hardcoded copy («Profile Private», «Core Vibration», «Connect»), sets its browser title to «| Planetary OS», and asks the visitor nothing. The stall (`MyStall`, §14.12) says «open in the Market» but has no way out of the app. No surface carries a question, and nothing a visitor does ever comes back to the player.
 
@@ -801,7 +801,7 @@ Applied first to the Journey modules J1–J12 when WP-5 lands; Evolver keeps the
 
 ## 17. Shift offers per module (2026-10-27)
 
-*Applies [`docs/templates/shift-offer.md`](../templates/shift-offer.md) (PST 173, Sell the Shift, Not the Content) to every module of the game. Written by Evolver, 2026-10-27, from §13–§14 and the code at main (`src/data/journeySequence.ts`, `src/data/villagePlaces.ts`); no code was changed. Module names are as in code: Journey id (`JOURNEY_SEQUENCE`), route, village place key. Offer lines are in English (product language). Where no library technology fits honestly, the module is marked **Craft** rather than forced. **For the game loop:** these lines can be wired into each module's Intro (headline + button, §14.4) and the checks into its Outro later; nothing here is wired yet. The guarantee wording ("guaranteed" as the checkable shift, or money-back style) is Sasha's open fork (shift-offer.md §6) and is not used in the lines below.*
+*Applies [`docs/etalons/shift-offer.md`](../etalons/shift-offer.md) (PST 173, Sell the Shift, Not the Content) to every module of the game. Written by Evolver, 2026-10-27, from §13–§14 and the code at main (`src/data/journeySequence.ts`, `src/data/villagePlaces.ts`); no code was changed. Module names are as in code: Journey id (`JOURNEY_SEQUENCE`), route, village place key. Offer lines are in English (product language). Where no library technology fits honestly, the module is marked **Craft** rather than forced. **For the game loop:** these lines can be wired into each module's Intro (headline + button, §14.4) and the checks into its Outro later; nothing here is wired yet. The guarantee wording ("guaranteed" as the checkable shift, or money-back style) is Sasha's open fork (shift-offer.md §6) and is not used in the lines below.*
 
 ### 17.1 Journey modules
 
@@ -1503,13 +1503,13 @@ Every transition feels smooth: the whole interface is an ancient mystical instru
 
 ### 25.12 The 3-second test (acceptance test of navigation)
 **A first-time player on any screen answers in 3 seconds, without help: where am I, my one next move and what it gives, how to get home.** Operationalized:
-1. **Every navigation or screen spec** (@claude issue, [spec-handoff](../templates/spec-handoff.md)) carries it in its Definition of Done.
-2. **Every module audit** ([module-form](../templates/module-form.md) §9) checks it per screen.
+1. **Every navigation or screen spec** (@claude issue, [spec-handoff](../etalons/spec-handoff.md)) carries it in its Definition of Done.
+2. **Every module audit** ([module-form](../etalons/module-form.md) §9) checks it per screen.
 3. **Live test with real first-timers** (San Pancho village, 5 people per round): show a screen for 3 seconds, hide it, ask the three questions; a screen passes when 4 of 5 answer all three. Results logged here per screen.
 4. **Hark's QA loop** runs it on every new screen before reporting it done.
 
 ### 25.13 How we refine it: subtraction
-Each navigation screen is refined with the [subtraction loop](../templates/subtraction-loop.md) (after Will Wright's many cut-down versions of The Sims): name the model in the player's head, show it to first-timers without explanation, mark friction, cut what does not build the model or move it into the world, measure before and after, repeat until the 25.12 test passes.
+Each navigation screen is refined with the [subtraction loop](../etalons/subtraction-loop.md) (after Will Wright's many cut-down versions of The Sims): name the model in the player's head, show it to first-timers without explanation, mark friction, cut what does not build the model or move it into the world, measure before and after, repeat until the 25.12 test passes.
 
 ### 25.14 Five quarters: the village through the five elements (Sasha, 2026-11-25 11:03–11:32 MST)
 Sasha: «крутейшая новость, что действительно всё мэпится на 5». Any complex system can be read through the lens of the five elements; the village is read this way.

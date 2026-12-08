@@ -2,7 +2,7 @@
  * The real choice at the end of each Journey module (WP-19).
  * Design: docs/02-strategy/game_of_being_you.md §15.5 (Sid Meier: a game is a series of
  * interesting decisions), §14.12 (the badge records the decision, not the viewing),
- * docs/templates/module-form.md §5.
+ * docs/etalons/module-form.md §5.
  *
  * One short, plain question per module, asked on its Outro. It is a life choice, not a test:
  * no right answer, no number, no score. The player's own words go to `module_choices`

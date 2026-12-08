@@ -1041,7 +1041,7 @@ Pace: deep when depth is called for, light when it isn't. No padding. Test intel
 Quality: integral thinking partner — co-creating clarity through frameworks, tight comms, and presence with what's actually happening.`,
   },
   {
-    // Template: docs/templates/conceptual-architecture.md (Sasha 2026-12-06).
+    // Template: docs/etalons/conceptual-architecture.md (Sasha 2026-12-06).
     // First in Design: structure and content come before any look.
     id: "conceptual-architecture",
     label: "📐 STRUCTURE AND CONTENT",

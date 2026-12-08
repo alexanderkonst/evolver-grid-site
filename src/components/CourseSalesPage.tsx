@@ -21,7 +21,7 @@ import "@/pages/CoursePage.css";
 /**
  * CourseSalesPage — the ONE template for every Academy course's landing
  * (/academy/<slug>). Content lives in src/data/courseSales.ts; this file only lays it out,
- * in the order of docs/templates/course-landing.md §Sections:
+ * in the order of docs/etalons/course-landing.md §Sections:
  * title → promise → (level + category chips, version line: #522) → start CTA → who it's for →
  * what's inside (modules and episodes from the course data) → the series (only when published) →
  * the practice → price + format + CTA → related courses.

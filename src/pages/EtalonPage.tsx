@@ -12,9 +12,9 @@ import "./EtalonPage.css";
  * 14:36 MST: new line under "Seven steps"; 15:48 MST: hero tagline under the title). Do not add copy, numbers or
  * claims here that are not in the issue.
  *
- * Template followed: docs/templates/site-routing-change.md (new route) and
- * docs/templates/module-form.md §12 (landing copy law). `hark-brief` named in
- * the issue does not exist in docs/templates.
+ * Template followed: docs/etalons/site-routing-change.md (new route) and
+ * docs/etalons/module-form.md §12 (landing copy law). `hark-brief` named in
+ * the issue does not exist in docs/etalons.
  */
 
 const TITLE = "The Etalon System — Infrastructure of the Golden Age";

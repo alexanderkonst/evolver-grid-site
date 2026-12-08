@@ -1,6 +1,6 @@
 # Default page design: conceptual architecture (v0.2)
 
-> Hark, 2026-12-06 17:10 MST, on Sasha's request («Давай дизайн попробуем собрать типовой используя наши плейбуки и изыскания по новые типы цифрового дизайна»). Roadmap D12 (first priority). Made with [`docs/templates/conceptual-architecture.md`](../../templates/conceptual-architecture.md) v1. Status: draft for Sasha; builder wording is draft until he approves. v0.2 (17:35 MST): roast fixes on Sasha's «да» (2026-12-06 17:27): laws point to their sources instead of restating them, layer 0 Playbook, icon rule, success measure, type F as candidate, two form languages named, first audit of live pages (§8), the button run on a live page (§9).
+> Hark, 2026-12-06 17:10 MST, on Sasha's request («Давай дизайн попробуем собрать типовой используя наши плейбуки и изыскания по новые типы цифрового дизайна»). Roadmap D12 (first priority). Made with [`docs/etalons/conceptual-architecture.md`](../../etalons/conceptual-architecture.md) v1. Status: draft for Sasha; builder wording is draft until he approves. v0.2 (17:35 MST): roast fixes on Sasha's «да» (2026-12-06 17:27): laws point to their sources instead of restating them, layer 0 Playbook, icon rule, success measure, type F as candidate, two form languages named, first audit of live pages (§8), the button run on a live page (§9).
 
 ## 0. The whole in one sentence
 **Every page is one transformation aimed at one kind of person: it names the result in their language, lets one real object carry the feeling, asks for one act, and nothing on it is decoration or unearned.**
@@ -32,11 +32,11 @@ Intent governs structure, structure governs content, content governs form. Desig
 
 ### 3.1 Structure and copy laws (live in their sources; not restated here)
 - Ordering, aiming, one subculture, one action, nothing unearned: [`specs/prism-landings/spec.md`](../prism-landings/spec.md) §1.
-- Result named, button in the reader's voice, landing and final: [`templates/module-form.md`](../../templates/module-form.md) §12.
+- Result named, button in the reader's voice, landing and final: [`etalons/module-form.md`](../../etalons/module-form.md) §12.
 - New here, and only here:
   1. **5–8 sections on a first page;** depth behind one link.
   2. **The whole as doors:** other faces of the system appear as small doors, never as an explanation.
-  3. **Icons belong to buttons, never to headings.** A console button carries one icon (formula in [`templates/console-button.md`](../../templates/console-button.md)); a section heading carries none.
+  3. **Icons belong to buttons, never to headings.** A console button carries one icon (formula in [`etalons/console-button.md`](../../etalons/console-button.md)); a section heading carries none.
   4. **Builder lines are marked draft** until Sasha approves them.
 
 ### 3.2 Form law (Bloom, applied to pages)
@@ -63,7 +63,7 @@ Each type is one fixed order of sections. A new page picks a type; a new type ne
 | **B. System page** | anyone who wants the kernel | Hero (thesis) → Steps (numbered, with honest status markers: tested / not yet) → Traction (real numbers only) → Entry | `/etalon` |
 | **C. Product page** | one product, one segment | Hero → The idea in one diagram → Why it is yours (lead) → How it works (the console / the object) → Proof (hidden until real) → Entry with price line | `/ai` (spec ready) |
 | **D. Module landing and final** | a player at one step of the game | Landing: result named + one image + one button; Final: essence named again + one line «first time in your life» + one button back | Entry Portal, Top Talent |
-| **E. Course landing** | a mini-training | per `templates/course-landing.md` | `/academy/<slug>` |
+| **E. Course landing** | a mini-training | per `etalons/course-landing.md` | `/academy/<slug>` |
 | **F. Personal page (stall, profile)** · *candidate, Hark's proposal, not yet Sasha's decision* | one person or business | Name → their uniqueness in their clients' words → promise → signature offer → one action (claim / book) | San Pancho stalls preview |
 
 ## 5. Kit (two form languages, named)
@@ -77,7 +77,7 @@ Today there are two: static pages wear the Hark page-builder style (Geist, light
 2. Sasha's yes to the architecture when the page is public-facing.
 3. Hero image: one real object under real light; sketch first, his yes, then final.
 4. Build with the kit; mark builder lines draft.
-5. Calibration ([`templates/calibration.md`](../../templates/calibration.md)): the anti-slop list, 390 px, one action, every link real.
+5. Calibration ([`etalons/calibration.md`](../../etalons/calibration.md)): the anti-slop list, 390 px, one action, every link real.
 
 ## 7. Measure (how we know the default works)
 - **Five-second test:** a stranger shown the hero for five seconds says who it is for and what they get. One fresh agent and one human per new page.

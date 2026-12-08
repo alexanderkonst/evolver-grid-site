@@ -1,6 +1,6 @@
 # Mini-training 2 · AI That Knows You
 
-> Mini-training constructor (`docs/templates/course-from-source.md`), steps 1–2, made from the Rung 2 plan in [00-ladder.md](./00-ladder.md) (v0.1). Ladder of five (Sasha's yes, 2026-11-22): 1 AI as a Mirror · **2 AI That Knows You** · 3 AI in Your Business · 4 Your Harness · 5 AI Company.
+> Mini-training constructor (`docs/etalons/course-from-source.md`), steps 1–2, made from the Rung 2 plan in [00-ladder.md](./00-ladder.md) (v0.1). Ladder of five (Sasha's yes, 2026-11-22): 1 AI as a Mirror · **2 AI That Knows You** · 3 AI in Your Business · 4 Your Harness · 5 AI Company.
 > Line between rungs 1 and 2: in rung 1 **the game** knows the person; here the person **builds and carries their own** context, so **any AI** knows them.
 > Format (Sasha, 2026-11-22): 40 minutes at most · each micro-module = one idea, a **90 s** video, an **«Ask AI» button** · video first, then the button (Sasha, 2026-11-24).
 > Status: **draft v0.1** (2026-11-25), for Sasha's signature. Texts: [02-ai-that-knows-you-texts.md](./02-ai-that-knows-you-texts.md). Page: `/mini-trainings/ai-that-knows-you` (route only; the one link to it is the «Next» line at the end of rung 1). No production (NotebookLM, YouTube) without his yes.

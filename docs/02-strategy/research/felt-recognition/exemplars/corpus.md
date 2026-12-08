@@ -151,10 +151,10 @@ Source: repo alexanderkonst/evolver-grid-site, read at commit 66e89d5 (2026-11-2
 | Reflection | "what landed (her words)"; "energy and vibration read" | Evolver, after | same day |
 
 **3. Seed questions**
-- Q1 The spoken sentence, then three probes (`R/docs/templates/session-script.md#L79`).
+- Q1 The spoken sentence, then three probes (`R/docs/etalons/session-script.md#L79`).
 - Q2 «The body scores… If the facilitator or the AI says 9 and the founder feels 7, it's 7» and «is it "this isn't me" or "I don't want this to be me"?» (`R/docs/02-strategy/unique_business_canvas_template.md#L16-21`). Two Dials: resonance for light, CHARGE (0–10, "how much does this sting?") for shadow; landed = high charge AND, a minute later, «"это про меня"» (`R/docs/03-playbooks/unique_business_playbook.md#L2260-2272`).
 - Q3 Probe B: body place + what moved (chills, warmth, tears, a drop, a breath). Verbatim words logged into the Nuance list (canvas law 7).
-- Q4 Versioned, dated scores; «Only higher replaces»; reflection §3 "resonance map" (`R/docs/templates/session-reflection.md#L33-34`).
+- Q4 Versioned, dated scores; «Only higher replaces»; reflection §3 "resonance map" (`R/docs/etalons/session-reflection.md#L33-34`).
 - Q5 Feed "what landed" into the next session. No ritual for the client to re-evoke alone.
 - Q6 «Derive from the highest-rated version» (canvas law 6): the body score is used as the reference for building downstream artifacts.
 - Q7 Body score 1–10 + charge 0–10; client-assigned scores (Ogi: Myth 8.9, Shadow 11.23, overall 10/10).

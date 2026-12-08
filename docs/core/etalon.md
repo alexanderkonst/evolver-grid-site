@@ -28,7 +28,7 @@ Traction as of 2026-12-06: tested on many dozens of founders; 7 pulled Excalibur
 ## Traceability chain (from metrology)
 Every measurement compares a thing with an etalon; etalons nest, and every working ruler traces to the primary.
 Universal etalon (E-top) → the person's etalon (E0) → Sasha's canon (E1) → specs and templates (E2) → tests (E3) → the live screen (E4).
-Lessons we adopt (source: `docs/02-strategy/research/qa/exemplars/metrology.md`, template `docs/templates/calibration.md`):
+Lessons we adopt (source: `docs/02-strategy/research/qa/exemplars/metrology.md`, template `docs/etalons/calibration.md`):
 1. An etalon cannot be checked against itself: agents never give final sign-off on each other; the independent check at the top is Sasha and live first-timers.
 2. Check the checkers: the instrument itself can be off; a disagreeing check is never dismissed.
 3. A failed etalon recalls everything it passed.
@@ -59,8 +59,8 @@ Found in practice, not designed: Sasha's client programs already measure return 
 ## Registered etalons (E2)
 | Etalon | Version | Where | Since |
 |---|---|---|---|
-| Infographic card style | v1.0 | [docs/templates/infographic.md → Style etalon](../templates/infographic.md#style-etalon-v10); frozen cards in `docs/assets/infographics/etalon/infographic-v1.0/` | 2026-11-28 (Sasha) |
-| Session series: client work → the Book | v2.5 | [docs/templates/infographic.md → Session series](../templates/infographic.md#session-series-client-work--the-book--v25-2026-12-07) | 2026-12-07 (Sasha) |
+| Infographic card style | v1.0 | [docs/etalons/infographic.md → Style etalon](../etalons/infographic.md#style-etalon-v10); frozen cards in `docs/assets/infographics/etalon/infographic-v1.0/` | 2026-11-28 (Sasha) |
+| Session series: client work → the Book | v2.5 | [docs/etalons/infographic.md → Session series](../etalons/infographic.md#session-series-client-work--the-book--v25-2026-12-07) | 2026-12-07 (Sasha) |
 
 ## Open
 - E0 for the game (no coach present): the program method above is the reference; the game version (felt now + choices within 30 days) is still a draft. One phrase cannot prove progress (Sasha).

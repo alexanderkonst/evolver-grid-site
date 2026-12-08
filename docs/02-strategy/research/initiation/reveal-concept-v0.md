@@ -2,7 +2,7 @@
 
 Template: digital-initiation v0.3 (Initiation Design Wizard) · Version: v0.2 (roast 2026-11-28) · Shift check: unknown (concept, not built)
 Status: **concept for Sasha's look. Nothing goes to the site** (Sasha 2026-11-28 12:12 CST: «покажи мне прежде чем ставить на сайт»). Every change below touches a core flow and needs his yes to that exact change.
-Inputs: [reveal-map-now.md](./reveal-map-now.md) (today's reveal, 20 touches, from code) · the session etalon (W0) from Sasha's recorded sessions (private notes in the project workspace; names not kept here) · [digital-initiation.md](../../../templates/digital-initiation.md).
+Inputs: [reveal-map-now.md](./reveal-map-now.md) (today's reveal, 20 touches, from code) · the session etalon (W0) from Sasha's recorded sessions (private notes in the project workspace; names not kept here) · [digital-initiation.md](../../../etalons/digital-initiation.md).
 
 ## W0. The etalon: what Sasha does live (5 people with a clear moment, March–November 2026)
 Recurring sequence (how many of 5 show it):
