@@ -1,0 +1,17 @@
+# Book section 3.7 (One Business, Many Doors). Words: Sasha's Unique Business session with a client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 19:06 MST: «через работу с клиентами пополнять и обновлять Книгу».
+id: D09
+chapter: "3.7"
+number: 9
+of: 9
+title: "You already have the content; structure is the launch"
+caption: "Years of practice fill every room. Give them walls and doors."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Structure · Launch"
+  photo: D09-crystal-cluster.jpg
+  raw: "Your content"
+  form: "Structure"
+sources:
+  - "Sasha, Unique Business session 2026-12-07 (transcript in project uploads)"
+  - "photos/D09-crystal-cluster.jpg (Hark, generate_image 2026-12-07)"

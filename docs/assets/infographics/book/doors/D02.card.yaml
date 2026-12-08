@@ -1,0 +1,17 @@
+# Book section 3.7 (One Business, Many Doors). Words: Sasha's Unique Business session with a client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 19:06 MST: «через работу с клиентами пополнять и обновлять Книгу».
+id: D02
+chapter: "3.7"
+number: 2
+of: 9
+title: "A download becomes a product when you can hold it"
+caption: "Give it a name, a page, a price, a length, a method."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Product · From insight"
+  photo: D02-seed-in-hands.jpg
+  seed: "The download"
+  hold: "Price, method"
+sources:
+  - "Sasha, Unique Business session 2026-12-07 (transcript in project uploads)"
+  - "photos/D02-seed-in-hands.jpg (Hark, generate_image 2026-12-07)"

@@ -186,6 +186,23 @@ chapters:
           - {id: P05, spec: path/P05.card.yaml, status: draft v1}
           - {id: P06, spec: path/P06.card.yaml, status: draft v1}
           - {id: P07, spec: path/P07.card.yaml, status: draft v1}
+      - number: "3.7"
+        title: One Business, Many Doors
+        claim: "Many entry doors, one business."   # D04; Sasha's Unique Business session 2026-12-07 (Karime), added on his ask 2026-12-07 19:06 MST
+        claim_status: draft
+        relates:
+          - {to: "3.5", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: D01, spec: doors/D01.card.yaml, status: draft v1}
+          - {id: D02, spec: doors/D02.card.yaml, status: draft v1}
+          - {id: D03, spec: doors/D03.card.yaml, status: draft v1}
+          - {id: D04, spec: doors/D04.card.yaml, status: draft v1}
+          - {id: D05, spec: doors/D05.card.yaml, status: draft v1}
+          - {id: D06, spec: doors/D06.card.yaml, status: draft v1}
+          - {id: D07, spec: doors/D07.card.yaml, status: draft v1}
+          - {id: D08, spec: doors/D08.card.yaml, status: draft v1}
+          - {id: D09, spec: doors/D09.card.yaml, status: draft v1}
   - number: "4"
     title: "Branch B: Grow"
     claim: "Grow: further learning and activation of potential."   # book.yaml note of the chapter

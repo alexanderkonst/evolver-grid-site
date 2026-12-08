@@ -1,4 +1,4 @@
-# Template · Infographic card · v2.3 (2026-11-29)
+# Template · Infographic card · v2.4 (2026-12-07)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -122,6 +122,24 @@ All three are Sasha's own final files (`final3_B01.png`, `final3_B01.es.png`, se
 
 **Changing the etalon:** a new version (v1.1 for a small change, v2.0 for a new look) only on Sasha's yes; freeze the new copies in a new folder, keep the old one, add a changelog line here.
 
+## Session series (client work → the Book) · v2.4, 2026-12-07
+Source: Sasha, 2026-12-07 19:06 MST: «Наша задача — через работу с клиентами пополнять и обновлять Книгу Психоактивной Инфографики». Worked on Karime's sessions of 2026-12-04 (section 3.5, X01–X12) and 2026-12-07 (section 3.7, D01–D09).
+
+| Step | Do | Output |
+|---|---|---|
+| S1 | Read the transcript; list the key moments in session order, in Sasha's words | a numbered list of moments |
+| S2 | For each moment, grep the BOOK.md claims; where a card already says it, reuse that card | a reuse map (moment → card id or "new") |
+| S3 | Make each new card by W1–W6 in generic words: no client name, no client data | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` |
+| S4 | Place the series as one new section of chapter 3 after the newest one, so no existing numbering moves; `git pull` first, another chat may have added a section | book.yaml entries, `status: draft` |
+| S5 | Session PDF for the client: a cover + all cards (new and reused) in session order; private; Sasha sends it himself | `<Client>_Session_<date>_in_Pictures.pdf` |
+
+**Lessons from the two batches:**
+- The 25-word limit counts eyebrow + title + caption together: budget about 3 + 9 + 12. Every label line, a tag's sub-line too, is a label: at most 3 words.
+- A title over about 9 words breaks the margin rule: shorten the title, never the margin.
+- Keep labels above the footer zone (the bottom ~170 px): the photo's fade there swallows text.
+- Photo prompt that matches the Book: photoreal natural form, night, full-moon light from upper right, iridescent teal-violet highlights, edges fading to black, no text; pass an existing Book photo as the style reference. The reference can leak an object (a geode, a stone) into the new photo, so look at every photo before placing labels.
+- Shared photo-card helper: `book/excalibur/xfig.py` (one photo + leader-line labels, points in photo px); copy it into the new series folder.
+
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
 
@@ -174,6 +192,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.4 (2026-12-07): Session series S1–S5 and lessons from two client-session batches (Sasha 19:06 MST).
 - v2.3 (2026-11-29): link to [book-change.md](./book-change.md) v1.0 (the change engine, issue #580 W2) in the meta-description and in "Changing a module" step 5. No rule, module or card changed.
 - v2.2 (2026-11-28): M4 Invariants 2.0: the header and footer vertical-centre invariants (Moon on the eyebrow's capital-height centre; logo, site, credit and `NN / TT` on one footer centre line). Source: Sasha, 2026-11-28 14:35 MST; issue #595. Every v4 card re-rendered; ADP B01 caption lost its ":)" (EN, ES, RU).
 - v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 in EN/ES/RU, Sasha's final files, frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
