@@ -75,8 +75,8 @@ Needed from Sasha: confirm 10% as the one line in the launch message (Hark's pic
 Level 0 is only a link; if few people play, partners see little flow and the offer feels empty. The connector's value grows with the number of players, so the game's traction comes first.
 
 ## Related in the corpus
-- [module-form.md](../../templates/module-form.md): existing module form template
-- [ecosystem-offer.md](../../templates/ecosystem-offer.md): proposal that fits a partner's mission
+- [module-form.md](../../etalons/module-form.md): existing module form template
+- [ecosystem-offer.md](../../etalons/ecosystem-offer.md): proposal that fits a partner's mission
 - [collaboration_spectrum.md](../collaboration_spectrum.md): 11 readiness stages
 - [community_whitelabel_spec.md](../community_whitelabel_spec.md): partner skins (level 3)
 - [ai_matchmaker_brief.md](../ai_matchmaker_brief.md), [matchmaking_strategy.md](../matchmaking_strategy.md): person-to-person matching; project profiles parked in §7

@@ -9,7 +9,7 @@ import "./ShareCard.css";
 /**
  * ShareCard: name (+ photo), the gift in one sentence, the question, and (for the owner)
  * the link as text and a QR. One component for every share surface.
- * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/templates/module-form.md §11.
+ * Design: docs/02-strategy/game_of_being_you.md §14.12a, docs/etalons/module-form.md §11.
  *
  * `owner`   : the player's own card, with Share, Copy link, Save image.
  * `visitor` : what the player's public page leads with: name, photo, gift, the question.

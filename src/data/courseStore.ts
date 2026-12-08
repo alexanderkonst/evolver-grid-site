@@ -6,7 +6,7 @@
  * and version come from its `versioning` (the course's own CourseConfig, #535). A course with no
  * course data (a live or recorded session) shows no chips and no version. A new course appears in
  * the store when its entry is added to courseSales.ts, and nowhere else.
- * Template: docs/templates/course-as-app.md (step 2, the app tile).
+ * Template: docs/etalons/course-as-app.md (step 2, the app tile).
  */
 import { COURSE_SALES, courseSalesPath } from "@/data/courseSales";
 import type { CourseCategory, CourseLevel } from "@/data/courses/types";

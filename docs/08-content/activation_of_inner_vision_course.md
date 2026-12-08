@@ -1,7 +1,7 @@
 # Activation of Inner Vision — Advanced Micro-Course (Season V)
 
 > **Added:** 2026-10-30 · advanced micro-course in the Academy, unlocks after Integral Mystery School (it goes deeper) · EN
-> **Source:** Sasha's (Aleksandr Konstantinov) paper *27-Perspective Vision: Person-Perspectives as Dimensions of Reality* v1.2 (2026-10-14), public at [findyourtoptalent.com/27](https://findyourtoptalent.com/27) (`src/pages/IntegralTheoryUpgrade1.tsx`). Method: `../templates/course-from-source.md`; plan: `VIDEO_PRODUCTION_PLAN.md` → Course-from-Source Application 3.
+> **Source:** Sasha's (Aleksandr Konstantinov) paper *27-Perspective Vision: Person-Perspectives as Dimensions of Reality* v1.2 (2026-10-14), public at [findyourtoptalent.com/27](https://findyourtoptalent.com/27) (`src/pages/IntegralTheoryUpgrade1.tsx`). Method: `../etalons/course-from-source.md`; plan: `VIDEO_PRODUCTION_PLAN.md` → Course-from-Source Application 3.
 > **Decisions (Sasha, 2026-10-30):** micro-course of advanced knowledge, ~3 short modules; built by the Course-from-Source template; one idea per episode, 220–280 spoken words; no price shown for now; shown as "Advanced micro-course · unlocks after Integral Mystery School". The earlier ideas of a bespoke /inner-vision sales page, a live 1-month group course at $333 and a waitlist CTA were dropped the same evening.
 > **Status:** in production (2026-10-30). Hark reviewed every [added] sentence against /27: bridges that were really /27 wording relocated are untagged; invented bridges cut or trimmed (V01E03, V03E03); the string-theory label kept. The remaining [added] tags mark the practices, kept as the course spine. Upload files are tag-free. Sasha's final word still stands (Step 6). Course name in RU: «Активация внутреннего видения».
 

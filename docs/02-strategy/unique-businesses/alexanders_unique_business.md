@@ -1,4 +1,4 @@
-> Ignition Session SOP v1.0 and v2.0 are synthesized into docs/templates/session-script.md (2026-10-27). This file is kept as a source.
+> Ignition Session SOP v1.0 and v2.0 are synthesized into docs/etalons/session-script.md (2026-10-27). This file is kept as a source.
 
 # Alexander's Unique Business
 
@@ -518,7 +518,7 @@ This is the playbook applied to Sasha's own business, and at the same time a com
 
 ## ⭐ Product Map — the business as shifts × paths (2026-10-27)
 
-*Findings of Sasha and Evolver, 2026-10-27. Sasha's own words are quoted (Russian original); everything else is the written synthesis. Generic method for any founder: [Unique Business Playbook, The Product Method](../../03-playbooks/unique_business_playbook.md#the-product-method-shifts--paths-2026-10-27). Templates: [shift-offer.md](../../templates/shift-offer.md) (PST 173, one product) and [product-map.md](../../templates/product-map.md) (PST 174, the whole map).*
+*Findings of Sasha and Evolver, 2026-10-27. Sasha's own words are quoted (Russian original); everything else is the written synthesis. Generic method for any founder: [Unique Business Playbook, The Product Method](../../03-playbooks/unique_business_playbook.md#the-product-method-shifts--paths-2026-10-27). Templates: [shift-offer.md](../../etalons/shift-offer.md) (PST 173, one product) and [product-map.md](../../etalons/product-map.md) (PST 174, the whole map).*
 
 ### 1. Template = methodology = product
 A Phase Shift Technology is point B: a new vision. A template is the path to it from point A, the old vision. Together they make a product. Every product of this business is therefore a packaged shift, and the [Phase Shift Technology Library](../../01-vision/phase_shift_technology_library.md) is a catalogue of future products. With 172+ technologies on file the library works as a development lab: the question is not "what to sell" but "which shift gets a path first".
@@ -533,12 +533,12 @@ Sasha's definition: «Каждый уникальный бизнес - это с
 | Path (light → deep) | Role on the map |
 |---|---|
 | **Game** | Showcase of paths: every module is a template with a named shift; the 1–10 rating at the end shows whether the person reached B |
-| **Course** (short videos) | A light, replicable path that runs without Sasha live ([course-from-source.md](../../templates/course-from-source.md)) |
+| **Course** (short videos) | A light, replicable path that runs without Sasha live ([course-from-source.md](../../etalons/course-from-source.md)) |
 | **Direction Call** (free, 45 min) | The entry door, on /ignite together with the webinar |
 | **$555 Private Founder-Market Fit Session** (2 hours, 1:1) | Full recognition: the one-sentence business; no guarantee (removed 2026-10-28, §7) |
 | **Founder-Market Fit Discovery Mastermind** (small group, 2 sessions, $222) | A held group shift, and the meta-product (§3) |
 
-Price follows the depth of the shift, not the volume of content (bands: [shift-offer.md §7](../../templates/shift-offer.md)). More hours or more modules never raise a rung's price; a deeper, verified shift does.
+Price follows the depth of the shift, not the volume of content (bands: [shift-offer.md §7](../../etalons/shift-offer.md)). More hours or more modules never raise a rung's price; a deeper, verified shift does.
 
 ### 3. The Mastermind as meta-product
 Sasha: «Мастермайнд — мета-продукт. Там рождаются новые технологии, и цикл крутится на людях в живой реальности.» (The Mastermind is a meta-product. New technologies are born there, and the cycle turns on people in living reality.) It has two roles at once: a path on the map (a held shift for a group, $222 on the first run, Nov 9–10, 2026, per the Webinar Engine case below), and the engine that adds new rows to the map, because each run with live people surfaces technologies that then get their own paths.
@@ -555,7 +555,7 @@ Describe A in the client's own words and B as what they will see and do. Name th
 ### 7. Related decisions of 2026-10-27
 - Entry door: the 45-minute Direction Call on /ignite, plus the webinar.
 - Mastermind name: **Founder-Market Fit Discovery Mastermind**.
-- The canvas has six parts: Uniqueness, Shadow, Myth, Tribe, Transition, Transformational Promise ([unique-business-canvas.md](../../templates/unique-business-canvas.md)). The longer canvases below stay as genealogy.
+- The canvas has six parts: Uniqueness, Shadow, Myth, Tribe, Transition, Transformational Promise ([unique-business-canvas.md](../../etalons/unique-business-canvas.md)). The longer canvases below stay as genealogy.
 - Guarantee: **Decision (Sasha, 2026-10-28): no guarantee, neither money-back nor pay-after-recognition.** Recognition can be blocked by the client's own resistance (the shadow shows up as resistance and lowers resonance), so a guarantee would hand the verdict to that resistance and put Sasha in the position of justifying himself. Instead: an honest promise of what the session does, and the free 45-minute Direction Call as the readiness filter. Removed from /ignite and /founder-market-fit on 2026-10-28.
 
 ### 8. Cell licence for community hosts (offer draft, 2026-10-28)
@@ -565,7 +565,7 @@ Describe A in the client's own words and B as what they will see and do. Name th
 
 **What a host gets**
 - **The right to run one cell** of the Product Map for their own community: one shift (a row, e.g. PST 5 From Invisible Gift to Articulated Genius) on one path (a column: a live session, a short video sequence, or a guided game module). One cell per licence; more cells are separate licences.
-- **Materials for that cell:** the shift offer sheet ([shift-offer.md](../../templates/shift-offer.md) §3: point A in members' words, what they will see and do, the offer line), the path's script or template (e.g. [session-script.md](../../templates/session-script.md), [course-from-source.md](../../templates/course-from-source.md), [module-form.md](../../templates/module-form.md)), the infographics for that shift, and the self-check below.
+- **Materials for that cell:** the shift offer sheet ([shift-offer.md](../../etalons/shift-offer.md) §3: point A in members' words, what they will see and do, the offer line), the path's script or template (e.g. [session-script.md](../../etalons/session-script.md), [course-from-source.md](../../etalons/course-from-source.md), [module-form.md](../../etalons/module-form.md)), the infographics for that shift, and the self-check below.
 - **A short briefing with Sasha** before the first run, and a debrief after it (format TBD for Sasha).
 - **Attribution line** for the host's channels: "Run with FindYourTopTalent.com" (wording TBD for Sasha).
 
@@ -625,7 +625,7 @@ The seven-part system is not named in the message.
 
 **Where all workstreams converge:** the Mastermind of Nov 9–10 as the first seed, one circle where all seven appear in small scale. The game is its onboarding, the thesis needs its numbers, the ecosystem offer needs its case, the who × what map chooses who comes next, and the public diary tells its story. In substance they converge on one asset: the verified genius profile.
 
-Template: [ecosystem-offer.md](../../templates/ecosystem-offer.md). Method in the playbook: "The Ecosystem Offer: seven in every scale".
+Template: [ecosystem-offer.md](../../etalons/ecosystem-offer.md). Method in the playbook: "The Ecosystem Offer: seven in every scale".
 
 ### 10. Integrated holonic multi-vector strategy v0.1 (2026-10-30)
 *Drafted by Evolver, October 30, 2026; Sasha's response the same day (translated): «Отлично, это очень круто»; not cannibalization, «они все друг друга полностью поддерживают… одна интегрированная холоническая история». His name for it: an **integrated, holonic, modular and whole multi-vector strategy**. He noted the workstreams are converging: «стратегия начинает быть очень лазерно сфокусирована, несмотря на её масштаб». The three vectors are his; D–G are Evolver's hypotheses, kept on his request.*

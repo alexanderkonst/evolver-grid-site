@@ -1,5 +1,5 @@
 # The infographic constructor: the module registry (issue #580, W0 / L0). One entry per module of
-# docs/templates/infographic.md v2.0. A card spec = the modules it chooses + its content.
+# docs/etalons/infographic.md v2.0. A card spec = the modules it chooses + its content.
 #
 #   id       M1..M7, stable. The template's section heading is "### <id> · <name>".
 #   version  "major.minor" of the module. Major = existing cards re-render (their pixels or their rule changed);
@@ -84,7 +84,7 @@ modules:
     rules: [prism]
     params:
       numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-      source: "BOOK.md entry line `- Prism: <number> · <form>` (docs/templates/infographic.md, Contents → content)"
+      source: "BOOK.md entry line `- Prism: <number> · <form>` (docs/etalons/infographic.md, Contents → content)"
     log:
       - "1.0 (2026-11-28): the numeric prism of a card (1 point, 2 poles, 3 triad, 4 quadrants, 6, 7, 12 ...) named as a module, read from its BOOK.md entry; lint rule prism added (#580 W0). No pixel changed."
   - id: M6

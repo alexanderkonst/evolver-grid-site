@@ -1,6 +1,6 @@
 # Roast · ADP series A01–A10 · content, infographicity, psychoactivity · v1 (2026-11-28)
 
-Template: roasting v2 (Full cycle, Iteration Suite) · Object: `docs/assets/infographics/book/adp/A01–A10` as on main 2026-11-28 · Measured against: [infographic style etalon v1.0](../../../templates/infographic.md#style-etalon-v10) (ADP B01 EN/ES/RU, B02, B03) · Source request: Sasha, 2026-11-28 14:05 MST («Прожарь САМ КОНТЕНТ И ЕГО ИНФОГРАФИЧНОСТЬ И ПСИХОАКТИВНОСТЬ используя кнопки iteration suite»).
+Template: roasting v2 (Full cycle, Iteration Suite) · Object: `docs/assets/infographics/book/adp/A01–A10` as on main 2026-11-28 · Measured against: [infographic style etalon v1.0](../../../etalons/infographic.md#style-etalon-v10) (ADP B01 EN/ES/RU, B02, B03) · Source request: Sasha, 2026-11-28 14:05 MST («Прожарь САМ КОНТЕНТ И ЕГО ИНФОГРАФИЧНОСТЬ И ПСИХОАКТИВНОСТЬ используя кнопки iteration suite»).
 
 Three axes: **content** (is the insight true, whole, one per card), **infographicity** (does the picture carry the idea's structure, could it stand without words), **psychoactivity** (does the reader feel the shift in the body, not only understand it).
 

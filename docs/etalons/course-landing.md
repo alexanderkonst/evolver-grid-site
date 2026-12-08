@@ -21,7 +21,7 @@
 Hark (or Sasha) opens one @claude issue with this line. The agent does the rest without asking.
 
 ```
-Template: course-landing. Run docs/templates/course-landing.md for: <course slug>. CTA label: <Sasha's words, or "default">. Teaser: <public/ path, or "none">.
+Template: course-landing. Run docs/etalons/course-landing.md for: <course slug>. CTA label: <Sasha's words, or "default">. Teaser: <public/ path, or "none">.
 ```
 
 Doubts go into the PR body as open questions. The agent never stops to ask.

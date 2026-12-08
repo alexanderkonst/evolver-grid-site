@@ -1,4 +1,4 @@
-> §4d (Holonic Seeing Mode) is synthesized into docs/templates/holonic-seeing.md (2026-10-27). This file is kept as a source.
+> §4d (Holonic Seeing Mode) is synthesized into docs/etalons/holonic-seeing.md (2026-10-27). This file is kept as a source.
 
 # Universal Ontology
 

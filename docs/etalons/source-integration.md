@@ -22,7 +22,7 @@
 **Default, Mode B via Hark:** Hark fetches the transcript itself (its video-transcript tool works where YouTube blocks yt-dlp from cloud and GitHub IPs), commits it verbatim to the step 3 path, opens an issue in `knowledgegraph` with the three lines below plus "step 2 done, start from step 3", and adds it to `90 System/import-queue.yml` (the import chain dispatches Claude, Codex on fallback). Hark then checks the PR against §DoD and brings Sasha only the reflection.
 
 ```
-Run docs/templates/source-integration.md (evolver-grid-site) on: <URL or file path>.
+Run docs/etalons/source-integration.md (evolver-grid-site) on: <URL or file path>.
 Depth: <A deep | B standard | C skim>. Privacy: <public | private>. Why now: <one line, optional>.
 ```
 
@@ -200,7 +200,7 @@ Mark the chunk `done: true` in the card when its block is written.
 
 Only where the source **changes something we do**: a module, a template, a playbook, a strategy doc, a product.
 
-- Find the target through `docs/docs_index.md` and `docs/templates/README.md`.
+- Find the target through `docs/docs_index.md` and `docs/etalons/README.md`.
 - **Never multiply docs** (Sasha's rule): extend an existing doc with a dated section `### Extension from <Author>, <Title> (<date>)`, 3–10 lines, linking the graph note. A new doc only when nothing fits, and say why in the PR.
 - Never rewrite Sasha's locked texts or his stated positions; add, mark, link.
 - Depth C makes no corpus edits; it may list candidates in the reflection.
@@ -215,7 +215,7 @@ The graph remembers; the Use Map decides. After §5 and §6, take every `NEW`, `
 **Targets (fixed list, pick the nearest):**
 1. **Knowledge graph** (always; already done in §5).
 2. **Phase Shift Technology Library** (`docs/01-vision/phase_shift_technology_library.md`): a new shift in seeing → *candidate* technology; enters the library only when Sasha confirms (it carries his transmission).
-3. **A template** (find it via [template-router.md](./template-router.md)): the source improves how we do a kind of work → a dated extension to that template.
+3. **A template** (find it via [etalon-router.md](./etalon-router.md)): the source improves how we do a kind of work → a dated extension to that template.
 4. **The game and its modules** (`docs/02-strategy/game_of_being_you.md`, module specs): a mechanic, a quest, a module idea. Changes to the reveal, the start screen and intro, the themes, or how a player enters need Sasha's explicit yes to that exact change.
 5. **Product / platform** (findyourtoptalent.com): a feature or fix → a spec via [spec-handoff.md](./spec-handoff.md).
 6. **Academy / course** ([course-from-source.md](./course-from-source.md)): material for an episode or module.

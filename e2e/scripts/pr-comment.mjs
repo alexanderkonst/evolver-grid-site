@@ -73,7 +73,7 @@ const lines = [
   MARKER,
   `### QA pass · ${verdict}`,
   "",
-  `Template: [qa-pass](https://github.com/${process.env.REPO ?? ""}/blob/main/docs/templates/qa-pass.md) · preview: ${process.env.PREVIEW_URL ?? "n/a"}${process.env.HEAD_SHA ? ` · \`${process.env.HEAD_SHA.slice(0, 7)}\`` : ""}`,
+  `Template: [qa-pass](https://github.com/${process.env.REPO ?? ""}/blob/main/docs/etalons/qa-pass.md) · preview: ${process.env.PREVIEW_URL ?? "n/a"}${process.env.HEAD_SHA ? ` · \`${process.env.HEAD_SHA.slice(0, 7)}\`` : ""}`,
   "",
   table,
   "",

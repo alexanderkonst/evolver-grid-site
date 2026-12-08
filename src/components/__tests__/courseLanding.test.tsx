@@ -30,7 +30,7 @@ import { getPublishedModules } from "@/lib/coursePlayer";
 import en from "@/locales/en/common.json";
 
 /**
- * Course landing template (docs/templates/course-landing.md), applied to ADP (issue #523).
+ * Course landing template (docs/etalons/course-landing.md), applied to ADP (issue #523).
  * The landing renders every template section from src/data/courseSales.ts, in order, and every
  * link of the template's links checklist is present.
  */

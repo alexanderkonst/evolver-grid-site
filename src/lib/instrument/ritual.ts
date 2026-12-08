@@ -55,7 +55,7 @@ export const lineVisibleAt = (elapsedMs: number, reduced = false): boolean =>
 export const CALM_PATHS: readonly string[] = ["/game/journey", "/game/learn"];
 export const CALM_PREFIXES: readonly string[] = ["/village"];
 
-/** `.mf` is the module form (intro, steps, outro): ModuleForm.css, docs/templates/module-form.md. */
+/** `.mf` is the module form (intro, steps, outro): ModuleForm.css, docs/etalons/module-form.md. */
 export const MODULE_FORM_SELECTOR = ".mf, [data-module-form]";
 
 export const isCalmPath = (pathname: string): boolean =>

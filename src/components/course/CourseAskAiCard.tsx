@@ -4,7 +4,7 @@ import PromptButtonCard from "@/components/mini-training/PromptButtonCard";
 import { fillAskPrompt, type CourseAskContext } from "@/lib/courseAskAi";
 
 /**
- * The Ask AI card after an episode's video (docs/templates/course-from-source.md: video first, then
+ * The Ask AI card after an episode's video (docs/etalons/course-from-source.md: video first, then
  * the button). It reuses the mini-training PromptButtonCard: the prompt is filled from the platform's
  * own knowledge of the person (src/lib/courseAskAi.ts), editable, and Copy takes it to any AI.
  *

@@ -1,4 +1,4 @@
-> The method lives in [docs/templates/unique-business-canvas.md](../templates/unique-business-canvas.md) (canonical, synthesized 2026-10-27). This file is the founder's fill-in skeleton built on it.
+> The method lives in [docs/etalons/unique-business-canvas.md](../etalons/unique-business-canvas.md) (canonical, synthesized 2026-10-27). This file is the founder's fill-in skeleton built on it.
 
 > **Changelog.** v7.0 (2026-10-28): rebuilt on the **six main artifacts**: Uniqueness, Shadow, Myth, Tribe, Transition, Transformational Promise. Full Shadow section; Pain becomes **Transition** (5-Layer Slicer v2.0, empathy first); Promise becomes **Transformational Promise** (formerly also "Promised Land"); the **recognition line** (familiarity, body, "too simple") after every body score; Lead Magnet and Value Ladder move downstream to "From canvas to market". The 7-artifact count of v5.0–v6.0 is superseded. · v6.0 (2026-09-11): five method laws. · v5.0 (2026-03-12): two forms, status table, canvas.
 
@@ -6,7 +6,7 @@
 
 > *© 2026 Alexander Konstantinov · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)*
 
-> **How to use:** Fill in order. Each artifact derives from the one above it. Copy this file as `[name]s_unique_business.md`. Method: [Unique Business Canvas (canonical)](../templates/unique-business-canvas.md) · long form: [Unique Business Playbook](../03-playbooks/unique_business_playbook.md)
+> **How to use:** Fill in order. Each artifact derives from the one above it. Copy this file as `[name]s_unique_business.md`. Method: [Unique Business Canvas (canonical)](../etalons/unique-business-canvas.md) · long form: [Unique Business Playbook](../03-playbooks/unique_business_playbook.md)
 
 ---
 

@@ -1,7 +1,7 @@
 # Consciousness Meets Science — Mini-Course (Season C)
 
 > **Added:** 2026-10-27 · Mystery School intro in the Academy · EN
-> **Source:** Sasha's (Aleksandr Konstantinov) Medium article *Consciousness Meets Science: How Inner Experiences and Science Co-Reveal the Nature of Reality*, plus his core idea (method: `../templates/course-from-source.md`; plan: `VIDEO_PRODUCTION_PLAN.md` → Course-from-Source Application 2).
+> **Source:** Sasha's (Aleksandr Konstantinov) Medium article *Consciousness Meets Science: How Inner Experiences and Science Co-Reveal the Nature of Reality*, plus his core idea (method: `../etalons/course-from-source.md`; plan: `VIDEO_PRODUCTION_PLAN.md` → Course-from-Source Application 2).
 > **Decisions (Sasha, 2026-10-27):** only from the article for now (expand later); short, dense videos of 90–120 s; NotebookLM works only from the text prepared per episode; the core idea is the spine (opens in C01E00, closes in C05E03).
 > **Status:** ready to load, awaiting Sasha's authorship check (Step 6).
 
@@ -410,7 +410,7 @@ Night sky slowly turning to dawn — deep indigo fading into soft gold, fine sil
 ---
 
 ## Part 3 — The shift this course makes (working notes with Sasha, 2026-10-28; not final)
-Method: [shift-offer.md](../templates/shift-offer.md) §1a (primitive vs shift; three questions).
+Method: [shift-offer.md](../etalons/shift-offer.md) §1a (primitive vs shift; three questions).
 
 **Primitive (mechanism):** split → wholeness. Two sides of one coin (C01E01): inner and outer are two windows on one reality.
 **Deeper candidate (universal):** separateness → belonging. From "I am a random speck in a dead mechanical universe, meaning is private" to "I am part of a living, conscious whole, and science does not contradict it".

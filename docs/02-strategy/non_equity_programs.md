@@ -1,8 +1,8 @@
 ---
 title: Non-equity programs: the queue
 date: 2026-11-03
-status: living tracker (one program at a time, run through docs/templates/application-loop.md)
-companions: docs/02-strategy/capital_landscape_scan_2026-07.md (equity and revenue-share vehicles, July 2026), docs/templates/application-loop.md
+status: living tracker (one program at a time, run through docs/etalons/application-loop.md)
+companions: docs/02-strategy/capital_landscape_scan_2026-07.md (equity and revenue-share vehicles, July 2026), docs/etalons/application-loop.md
 updated: 2026-11-03 (third pass: * items re-verified, "not yet checked" list closed, URL column added)
 ---
 

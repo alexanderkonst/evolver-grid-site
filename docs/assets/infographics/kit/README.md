@@ -12,8 +12,8 @@ Needs `pip install pillow numpy pyyaml` (matplotlib + scipy only for the old `fy
 | `lint.py` | 8 rules on a rendered card, read from `card.log` (not image recognition) |
 | `book_build.py` | the Book from one manifest: `book/book.yaml` → render, lint, PNGs, reader data, BOOK.md blocks, `book/sheet.png`; `--check` for CI (see Book below) |
 | `asis.py` | as-is cards (`kind: as_is`): the author's picture converted to PNG, never drawn or restyled; its two lint rules (see Recipe: add a card the author drew) |
-| `modules.py`, `modules.yaml`, `modules.lock.json` | the infographic constructor: the seven modules of [infographic.md](../../../templates/infographic.md) v2.0 (version, code, lint rules each), their lint and the card rules that belong to them (see Modules below) |
-| `book_change.py`, `test_book_change.py` | the change engine: a change file in `book/changes/` → `--plan` (impact set, writes nothing) / `--apply` (edit YAML, re-render only the changed cards, bump versions, log); see Change engine below and [book-change.md](../../../templates/book-change.md) |
+| `modules.py`, `modules.yaml`, `modules.lock.json` | the infographic constructor: the seven modules of [infographic.md](../../../etalons/infographic.md) v2.0 (version, code, lint rules each), their lint and the card rules that belong to them (see Modules below) |
+| `book_change.py`, `test_book_change.py` | the change engine: a change file in `book/changes/` → `--plan` (impact set, writes nothing) / `--apply` (edit YAML, re-render only the changed cards, bump versions, log); see Change engine below and [book-change.md](../../../etalons/book-change.md) |
 | `book_sync.py` | `--check`: spec title/caption equal `BOOK.md` and `src/data/infographicBook.ts` |
 | `sheet.py` | one contact sheet PNG per batch: grid, each card with id + title |
 | `compare.py` | mean abs pixel diff of a ported card against the engine-v4 render it came from |
@@ -49,14 +49,14 @@ Fixed elements of the `v4` skin: the same on every card, in the same place, neve
 
 ## Modules (the constructor, issue #580 W0)
 
-[infographic.md](../../../templates/infographic.md) v2.0 is one template built from seven modules: M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD. `kit/modules.yaml` is their registry: per module its `version` (`major.minor`), the `code` that implements it, the lint `rules` that check it, `params` (what it offers), and a `log` (one line per version, newest last). `kit/modules.py` reads it:
+[infographic.md](../../../etalons/infographic.md) v2.0 is one template built from seven modules: M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD. `kit/modules.yaml` is their registry: per module its `version` (`major.minor`), the `code` that implements it, the lint `rules` that check it, `params` (what it offers), and a `log` (one line per version, newest last). `kit/modules.py` reads it:
 
 | Command (from `docs/assets/infographics/`) | |
 |---|---|
 | `python3 kit/modules.py` | check the registry and the card rules over the Book's cards and language variants (also run by `book_build.py` and `--check`) |
 | `python3 kit/modules.py --list` | the modules, versions and rules |
 | `python3 kit/modules.py --affected M3 [--choice photo]` | the cards that use a module (a module change lists these for re-render); a spec's `modules:` pin that is behind is marked |
-| `python3 kit/modules.py --write` | regenerate the module table in `docs/templates/infographic.md` |
+| `python3 kit/modules.py --write` | regenerate the module table in `docs/etalons/infographic.md` |
 | `python3 kit/modules.py --lock` | record each module's code hash in `modules.lock.json`; refuses while code changed under an unchanged version |
 
 **A card spec = the modules it chooses + its content.** The choice is read from the spec's own fields: `skin` (M1), `text.photo` (M3: photo or geometry), `number` / `of` (M4), the `- Prism: <number> · <form>` line of its BOOK.md entry (M5), `lang` (M6). An optional `modules: {M1: "1.0"}` pins the module versions the card was drawn with. It draws nothing, so, like `ideas:`, its lines are left out of the lock fingerprint (`ideas.strip_ideas`): adding a pin never marks a PNG stale.
@@ -84,7 +84,7 @@ One file per card, beside its script and PNG: `<card>.card.yaml`, `<card>.py`, `
 |---|---|---|
 | `id` | yes | Book id: `ideal-client-02`, `primitives-07`, `III.01` |
 | `chapter` | yes | Book chapter number as a string, `"3.2"` |
-| `title` | yes | the shift, one complete thought, largest type (rule: [Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst)); the neon title on the card; equals the Book title. Topic or series name goes to `text.eyebrow`. Format is the standard card, no deviation (rules 8–9 in the same page) |
+| `title` | yes | the shift, one complete thought, largest type (rule: [Title = the shift](../../../etalons/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst)); the neon title on the card; equals the Book title. Topic or series name goes to `text.eyebrow`. Format is the standard card, no deviation (rules 8–9 in the same page) |
 | `caption` | yes | the one line under the title; equals the Book caption (`""` only if the Book has none, then the script draws its own line from `text`) |
 | `skin` | yes | `v4` \| `grayscale` \| `moonworld` |
 | `text` | yes | every other on-card string, any shape your script wants. `eyebrow` is read by `vocab.card()` |
@@ -156,7 +156,7 @@ Make a card: write the two files, then `python3 kit/render.py <card>.card.yaml` 
 | `footer` | no star mark or no `findyourtoptalent.com` |
 | `spec-fields` | a required spec field missing or empty, or an unknown skin |
 
-TODO (proposed, not implemented): rule `title-claim` ([Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), points 1 and 3). Fails when the title has no verb, or when it equals the eyebrow. Whether a title is the whole insight stays the author's self-check (point 6); lint only catches the two mechanical failures. Needs a verb test that works for EN titles first; open question: RU titles.
+TODO (proposed, not implemented): rule `title-claim` ([Title = the shift](../../../etalons/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), points 1 and 3). Fails when the title has no verb, or when it equals the eyebrow. Whether a title is the whole insight stays the author's self-check (point 6); lint only catches the two mechanical failures. Needs a verb test that works for EN titles first; open question: RU titles.
 
 What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*` / `c.gd.*` PIL calls inside a card script are invisible to it; use the vocabulary.
 
@@ -203,7 +203,7 @@ The build writes the idea flow (the holon tree: Book > chapter > section > card 
 
 ### Change engine (issue #580, W2)
 
-One change to the Book, recomputed across its cards, languages and surfaces, in a version. Runbook (Wizard W1–W6, change-file format, worked example): [book-change.md](../../../templates/book-change.md). A change is a file `book/changes/YYYY-MM-DD-<slug>.yaml` (`who`, `why`, `ask` verbatim, `changes:`); `kit/book_change.py` reads it:
+One change to the Book, recomputed across its cards, languages and surfaces, in a version. Runbook (Wizard W1–W6, change-file format, worked example): [book-change.md](../../../etalons/book-change.md). A change is a file `book/changes/YYYY-MM-DD-<slug>.yaml` (`who`, `why`, `ask` verbatim, `changes:`); `kit/book_change.py` reads it:
 
 | Command (from `docs/assets/infographics/`) | |
 |---|---|
@@ -248,7 +248,7 @@ Square icons for the course-apps (Potential, Crossing, Vision, Nature, My AI) li
 
 Each icon is one idea as before → after: before on the left in QUIET / silver, after on the right with the one NEON accent, a bold chevron and a dawn bloom between. No text. A script builds `K`-style: `c = icon.card(spec)`, then `with c.side("before"): ...` / `with c.side("after"): ...` using `orb`, `dot`, `ring`, `path`, `fill`, `iri_fill`, `chevron` (call list in `icon.py`). The spec's `title` is the tile's **Name**, `caption` its tagline, `text.before` / `text.after` say the idea in words.
 
-Every icon spec carries `shift:`, one phrase naming the shift the icon shows: the "after" side is the shift, the same rule as for cards ([Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), point 7). Example: `shift: "a seed opens into a bud"`. Lint does not check it yet; new and edited icon specs add it, existing ones when next edited.
+Every icon spec carries `shift:`, one phrase naming the shift the icon shows: the "after" side is the shift, the same rule as for cards ([Title = the shift](../../../etalons/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst), point 7). Example: `shift: "a seed opens into a bud"`. Lint does not check it yet; new and edited icon specs add it, existing ones when next edited.
 
 `python3 kit/lint.py apps/<id>.card.yaml` runs the icon rules instead of the card rules:
 
@@ -307,7 +307,7 @@ The 32 px test: `card.silhouette(32)` redraws the sign as a filled black shape. 
 
 ## Figures: full-colour photos (from 2026-11-27)
 
-Rules 8 and 9 of [Title = the shift](../../../templates/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst) (Sasha, 16:37 MST). The card stays the standard `K.card(spec)` in the v4 skin: eyebrow, neon title, caption, footer, fonts, sizes and margins do not change. Only the figure area changes: a full-colour photoreal image of a natural form replaces plain geometric shapes, and the idea's structure is placed on the form (five steps at the five ribs of a five-ribbed flower, a cycle as a circle, "You" at the centre). Lighting may carry mood. The photo is not recoloured or tinted; a soft fade of its edges into the card background is fine. Photos sit next to the cards in `photos/` (ADP: `book/adp/photos/`, e.g. `B01-flower-moon.jpg`). Labels still use `K.tag` / `K.name` / `K.note` and the 3-word label limit. Worked example: ADP Body B01–B03 (#569).
+Rules 8 and 9 of [Title = the shift](../../../etalons/infographic.md#title--the-shift-first-principle-sasha-2026-11-27-1625-mst) (Sasha, 16:37 MST). The card stays the standard `K.card(spec)` in the v4 skin: eyebrow, neon title, caption, footer, fonts, sizes and margins do not change. Only the figure area changes: a full-colour photoreal image of a natural form replaces plain geometric shapes, and the idea's structure is placed on the form (five steps at the five ribs of a five-ribbed flower, a cycle as a circle, "You" at the centre). Lighting may carry mood. The photo is not recoloured or tinted; a soft fade of its edges into the card background is fine. Photos sit next to the cards in `photos/` (ADP: `book/adp/photos/`, e.g. `B01-flower-moon.jpg`). Labels still use `K.tag` / `K.name` / `K.note` and the 3-word label limit. Worked example: ADP Body B01–B03 (#569).
 
 TODO (not implemented): the vocabulary has no photo call yet, so a photo is pasted with raw PIL in the card script and lint does not see it (see "What lint sees"). A `K.photo(path, fade=...)` call that logs the image is the proposed fix; until then, a card that is edited keeps the standard format and uses the photo as its figure. Cards drawn with geometric figures stay as they are until edited.
 

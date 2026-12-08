@@ -19,7 +19,7 @@
  *  - `askPrompt` is the Ask AI prompt of section 6, with tokens the platform fills
  *    (src/lib/courseAskAi.ts). Text signed by Sasha 2026-11-27.
  * Source: docs/08-content/nature_mini_training.md (sections 4, 6, 7).
- * Template followed: docs/templates/course-update.md (steps 6-8), course-landing.md.
+ * Template followed: docs/etalons/course-update.md (steps 6-8), course-landing.md.
  */
 import type { CourseConfig, CourseModule } from "./types";
 

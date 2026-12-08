@@ -1,6 +1,6 @@
 # Cult companion interfaces for My AI: integral holonic synthesis (v0)
 
-2026-11-25 · Status: draft for Sasha (Aleksandr Konstantinov) · Template: [integral-synthesis](../../../templates/integral-synthesis.md) · Evidence grades A/B/C as in [Mechanic Transplant, rule 1](../iconic-mechanics/template.md)
+2026-11-25 · Status: draft for Sasha (Aleksandr Konstantinov) · Template: [integral-synthesis](../../../etalons/integral-synthesis.md) · Evidence grades A/B/C as in [Mechanic Transplant, rule 1](../iconic-mechanics/template.md)
 Corpus: 18 exemplars in 4 clusters (§A) · Invariants: 7 core (§B) · Keeper: Evolver (Hark)
 
 Owner's ask (Sasha, 2026-11-25): «фокус на культовость... пока это просто саас элемент... применяй шаблон глубокого синтеза к тому какие есть культовые решения подобных интерфейсов, включая даже физические которые нас могут вдохновить» (focus on cult status; right now it is just a SaaS element; apply the deep synthesis template to cult solutions of such interfaces, physical ones included).

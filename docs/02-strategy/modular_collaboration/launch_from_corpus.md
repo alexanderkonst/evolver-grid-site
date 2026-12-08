@@ -21,7 +21,7 @@ v1 · 2026-11-21 · Hark. Read of the whole corpus on matchmaking, modules, asse
 | Self-serve acceptance | «Nothing to sign on day one — the act of going commercial is the act of accepting»; trust by default, audit by exception; Stripe Connect auto-split | Distributor Agreement v0.6 (see research/assembly.md) |
 | Why connection, not more pieces | «We're building the connection, not another piece»; «attribution and licensing per module» | planetary_os_assembly.md Step 12; insight 2026-04-06 |
 | Shared vs own | «Layer 2 (modules) should be shared. Layer 3 (branding) should be distinct.» Mission: «Create the module protocol» | 06-architecture/integration_layer_manifesto.md, 2026-04-06 |
-| Module standard | «one transformational result and one button»; Intro → Passage → Outro; «a module without an assigned artifact is not finished» | templates/module-form.md, 2026-10-27 / 11-03 |
+| Module standard | «one transformational result and one button»; Intro → Passage → Outro; «a module without an assigned artifact is not finished» | etalons/module-form.md, 2026-10-27 / 11-03 |
 | Partner place | «a building of their own» in the village, not a card inside ours | matchmaker_brief_v5.1 |
 | Tone of the mass message | «Inform and inspire only», no scarcity, urgency or closing; everyone keeps «their own way out»; live-session invitations only from Sasha | matchmaker_brief_v5.1 |
 | Matching | Matching is «the optimization function the entire platform converges on»; tiebreaker «more real collaborations… or fewer?» | matchmaking_strategy.md §0, v3 2026-05-22 |

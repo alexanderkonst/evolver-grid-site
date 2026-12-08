@@ -1,6 +1,6 @@
 # Navigation instrument: scope of work and delegation plan
 
-Status: draft v1, 2026-11-25 (Hark). Architecture: [architecture.md](./architecture.md). Canon: GoBY §25. Template: [spec-handoff](../../templates/spec-handoff.md). Epic: #453.
+Status: draft v1, 2026-11-25 (Hark). Architecture: [architecture.md](./architecture.md). Canon: GoBY §25. Template: [spec-handoff](../../etalons/spec-handoff.md). Epic: #453.
 
 ## TLDR
 Eight work packages (WP) in four waves. Each WP = one @claude issue = one job = one branch = one PR, opened and merged by Hark when checks are green and every DoD row has evidence. WP7 (first reveal) is built only on Sasha's explicit yes. The My AI instrument (PR #458) becomes the base of WP1.

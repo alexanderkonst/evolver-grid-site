@@ -1,6 +1,6 @@
 # Nature · Aligns You With Natural Rhythms (mini-training)
 
-> Draft v0.2 (2026-11-26), built by Hark on Sasha's brief of 2026-11-26 18:44 MST. Template: [course-from-source.md](../templates/course-from-source.md) (11 steps), roast: [roasting.md](../templates/roasting.md). Name and caption as in [apps/nature.card.yaml](../assets/infographics/apps/nature.card.yaml) (Nature, "Aligns You With Natural Rhythms"); Sasha's working words: "Nature · Align with rhythms of nature".
+> Draft v0.2 (2026-11-26), built by Hark on Sasha's brief of 2026-11-26 18:44 MST. Template: [course-from-source.md](../etalons/course-from-source.md) (11 steps), roast: [roasting.md](../etalons/roasting.md). Name and caption as in [apps/nature.card.yaml](../assets/infographics/apps/nature.card.yaml) (Nature, "Aligns You With Natural Rhythms"); Sasha's working words: "Nature · Align with rhythms of nature".
 > Status: **signed by Sasha 2026-11-27 11:50 CST** («Супер! Продолжай по шаблону»). Ships as course version **1.0**. In production: NotebookLM videos, episode infographics, platform.
 
 ## Sources (step 3)

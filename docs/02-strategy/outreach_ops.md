@@ -1,4 +1,4 @@
-> §4a (Reflection Proposal) is synthesized into docs/templates/session-script.md (2026-10-27). This file is kept as a source.
+> §4a (Reflection Proposal) is synthesized into docs/etalons/session-script.md (2026-10-27). This file is kept as a source.
 
 # Outreach Ops — the one file
 

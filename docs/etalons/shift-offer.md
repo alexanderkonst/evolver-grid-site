@@ -34,7 +34,7 @@ A **primitive** names the mechanism (e.g. split → wholeness). It is not yet th
 ## 3. The offer sheet (fill one per template, module or product)
 ```
 ## Shift offer: <product / module name, as the buyer sees it>
-- Template used: <docs/templates/… or module, route>
+- Template used: <docs/etalons/… or module, route>
 - Technology carried: PST N <name> | Craft: <the skill it is>
 - Point A (their words): <what they see and feel now, as they would say it>
 - Primitive (mechanism): <e.g. split → wholeness>

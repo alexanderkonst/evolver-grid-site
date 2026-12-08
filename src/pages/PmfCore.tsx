@@ -1,7 +1,7 @@
 /**
  * /products/pmf-core — "Product-Market Fit Core in One Session" (2026-11-12).
  * Explains what happens in the session. No client case on purpose (Sasha, 2026-11-12).
- * Copy law: docs/templates/module-form.md §12 (result named, one button, one image).
+ * Copy law: docs/etalons/module-form.md §12 (result named, one button, one image).
  */
 import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";

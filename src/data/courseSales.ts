@@ -92,7 +92,7 @@ export interface CourseSalesData {
     /** Small status line next to the contents, e.g. "Videos in production". */
     status?: string;
     /**
-     * The course's series infographic or its teaser card (docs/templates/course-as-app.md steps 3–4).
+     * The course's series infographic or its teaser card (docs/etalons/course-as-app.md steps 3–4).
      * Set it only once the image is published under public/ (Sasha's yes); a card that sits only
      * on the kit (docs/assets/infographics/…) is not published and stays unset here.
      */
@@ -105,7 +105,7 @@ export interface CourseSalesData {
 
 /**
  * Copy the landing template itself carries (section labels, the link back from a course page).
- * Kept here so that every word on a landing comes from this file (docs/templates/course-landing.md).
+ * Kept here so that every word on a landing comes from this file (docs/etalons/course-landing.md).
  */
 export const COURSE_LANDING_COPY = {
     back: "Academy",

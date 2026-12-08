@@ -1,5 +1,5 @@
 # Roast of qa-testing.md v0 (2026-11-27)
-Template: roasting v2 · mode: Full iteration cycle · object: docs/templates/qa-testing.md v0 (L2 template)
+Template: roasting v2 · mode: Full iteration cycle · object: docs/etalons/qa-testing.md v0 (L2 template)
 
 ## Round 1: roast (perspectives 1–13)
 - **I · Essence: does it feel true from inside?** No. It reads like a good Silicon Valley QA handbook. Nothing in it would make Sasha say «это наше». The word it never uses is the one the system is now built on: эталон. It measures bugs, not whether anything got closer to its own measure.

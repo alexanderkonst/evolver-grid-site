@@ -18,7 +18,7 @@ import type { CourseCategory, CourseLevel } from "@/data/courses/types";
  * CourseStore — panel 3 of the Learn space (/game/learn/courses): the educational app store.
  * Panel 2 (SectionsPanel, Learn) lists the courses; this panel shows them as tiles.
  *
- * One tile per course (docs/templates/course-as-app.md, step 2): icon, bold short name, result
+ * One tile per course (docs/etalons/course-as-app.md, step 2): icon, bold short name, result
  * tagline, level + category chips, version. Tapping the tile opens the course landing
  * (/academy/<slug>); "Start" opens the course page. Level and category filter client-side.
  * Data: src/data/courseStore.ts. No animation and no transform: the ornament of the other Academy pages (a looping spin) is left out on purpose, so reduced motion needs no case.

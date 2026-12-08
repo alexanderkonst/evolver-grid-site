@@ -1,4 +1,4 @@
-# The worked example of docs/templates/book-change.md: a caption edit on one approved card.
+# The worked example of docs/etalons/book-change.md: a caption edit on one approved card.
 # Not applied (no `result:`); `python3 kit/book_change.py --plan kit/fixtures/change-example.yaml` prints its impact set.
 who: Sasha
 why: Example for the runbook. Shorter second sentence, same thought.

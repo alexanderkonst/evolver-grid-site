@@ -1,7 +1,7 @@
 /**
  * Plan builder of the Book Wizard propose path (issue #648, W4 of epic #580; L3 propose path + L4 languages).
  *
- * The same rules as `python3 kit/book_change.py --plan` (docs/templates/book-change.md), computed in the browser from the
+ * The same rules as `python3 kit/book_change.py --plan` (docs/etalons/book-change.md), computed in the browser from the
  * reader data (src/data/infographicBook.ts) and the list of language-variant files. Pure: no I/O, no writes, no network, no AI.
  * It answers one question before anything is written: what would this change reach?
  *
@@ -204,7 +204,7 @@ export function requestProblems(req: ChangeRequest): string[] {
     const where = `change ${i + 1}`;
     const kind = e?.kind as string;
     if (PLANNED.includes(kind)) {
-      bad.push(`${where}: kind ${q(kind)} is not supported yet (supported: ${Object.keys(SUPPORTED).join(", ")}); do it by hand with docs/templates/book-change.md`);
+      bad.push(`${where}: kind ${q(kind)} is not supported yet (supported: ${Object.keys(SUPPORTED).join(", ")}); do it by hand with docs/etalons/book-change.md`);
     } else if (!(kind in SUPPORTED)) {
       bad.push(`${where}: kind ${q(String(kind))} is not one of ${Object.keys(SUPPORTED).join(", ")}`);
     } else {
@@ -699,7 +699,7 @@ function planLines(plan: Plan): string[] {
 
 /**
  * The new-issue link the Approve button opens. No write, no API call: the browser opens GitHub, a person presses Submit, and
- * `@claude` takes it from the request (docs/templates/book-change.md: W1 the file, W2 the plan, W4 apply, W5 the steps the engine leaves).
+ * `@claude` takes it from the request (docs/etalons/book-change.md: W1 the file, W2 the plan, W4 apply, W5 the steps the engine leaves).
  */
 export function buildIssueLink(req: ChangeRequest, plan: Plan, repo: string = BOOK_REPO): IssueLink {
   const file = `${plan.id}.yaml`;
@@ -707,7 +707,7 @@ export function buildIssueLink(req: ChangeRequest, plan: Plan, repo: string = BO
   const yaml = toChangeYaml(req);
   const title = `Book change: ${short(req.ask, 70)}`;
   const head = [
-    "@claude Template: docs/templates/book-change.md (book-change v1.1)",
+    "@claude Template: docs/etalons/book-change.md (book-change v1.1)",
     "",
     `A change to the Book, asked from the Book navigator (/book/wizard, Wizard W4 of #580). Write the request below as \`${filePath}\` (exactly as it is), then:`,
     "1. From `docs/assets/infographics/`, run `python3 kit/book_change.py --plan` on it and read the plan against the ask. If it is BLOCKED or reaches more than the plan below says, stop and say so in a comment: do not apply.",

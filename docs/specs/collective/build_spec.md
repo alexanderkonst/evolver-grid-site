@@ -1,7 +1,7 @@
 # Collective: build spec and delegation plan v0.2
 
 Status: draft v0.2, 2026-11-25 (Hark), rewritten after Sasha's roast «да» the same day. Replaces v0.1 (5c9aaed), which built 13 packages for members who don't exist yet.
-Sources: [collective_architecture_v0.1.md](../../02-strategy/collective/collective_architecture_v0.1.md) (v0.4) · [collective_in_game_v0.1.md](../../02-strategy/collective/collective_in_game_v0.1.md) (v0.5) · [collective_terms_roadmap.md](../../02-strategy/collective/collective_terms_roadmap.md) · [active-intro_product_spec.md](../match-mechanic/active-intro_product_spec.md) · template [spec-handoff.md](../../templates/spec-handoff.md) · delegation mechanics from [navigation-instrument/sow.md](../navigation-instrument/sow.md).
+Sources: [collective_architecture_v0.1.md](../../02-strategy/collective/collective_architecture_v0.1.md) (v0.4) · [collective_in_game_v0.1.md](../../02-strategy/collective/collective_in_game_v0.1.md) (v0.5) · [collective_terms_roadmap.md](../../02-strategy/collective/collective_terms_roadmap.md) · [active-intro_product_spec.md](../match-mechanic/active-intro_product_spec.md) · template [spec-handoff.md](../../etalons/spec-handoff.md) · delegation mechanics from [navigation-instrument/sow.md](../navigation-instrument/sow.md).
 
 ## TLDR
 

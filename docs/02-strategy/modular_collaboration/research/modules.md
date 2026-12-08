@@ -8,7 +8,7 @@ Read-only, 2026-11-21, snapshot /workspace/work/egs2. Paths are relative to docs
 
 **The only external-module template.** `05-reference/module_registry.md` (2025-01-03, superseded 2026-08-16): «LEGO blocks… from all aligned projects». Fields: **Source, Version, Status (⚪ External), Description, Inputs, Outputs, Integration Notes, Contact**. Entries for Priroda and Boardy.
 
-**Module form (canonical).** `templates/module-form.md` (2026-10-27; §12 Sasha 2026-11-03).
+**Module form (canonical).** `etalons/module-form.md` (2026-10-27; §12 Sasha 2026-11-03).
 - «Every product and module has one transformational result and one button.»
 - Intro: headline = Master Result; button = «the result as a verb», in the player's voice. Passage: «the form wraps, it doesn't rebuild». Then Result, then Outro («never a toast»).
 - Around them: the 1–10 rating, the real choice, the Koster check, and the fidelity test («something true about the player's life»).
@@ -38,8 +38,8 @@ Read-only, 2026-11-21, snapshot /workspace/work/egs2. Paths are relative to docs
 - UB §4496: «Plug into people who already hold your tribe».
 
 **Neighbours.**
-- `templates/ecosystem-offer.md` runs in reverse (our circle into their community). Rules: «Under 90 words», «One ask, one link», «The founder sends it personally».
-- `templates/source-integration.md` v1.2 is the existing «AI reads a source» pipeline: an intake card with url, date and privacy. Its rule: «Someone else's unreleased work is their IP… never in the public corpus».
+- `etalons/ecosystem-offer.md` runs in reverse (our circle into their community). Rules: «Under 90 words», «One ask, one link», «The founder sends it personally».
+- `etalons/source-integration.md` v1.2 is the existing «AI reads a source» pipeline: an intake card with url, date and privacy. Its rule: «Someone else's unreleased work is their IP… never in the public corpus».
 - `product-map.md`: a business as shifts × paths.
 - `product_formats_taxonomy.md`: a «kind» vocabulary; «Stage 5: ECOSYSTEM».
 - `roadmap.md` L4 (Apr 2026, not done): «`/playbook/discover?src=oyi` + rev-share tracking», the earlier level 0/1.

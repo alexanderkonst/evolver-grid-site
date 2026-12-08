@@ -1,6 +1,6 @@
 # Top Talent Reveal, as built: touch map (2026-11-28)
 
-**What this is.** The current Top Talent Reveal (J1, "Find my top talent") on findyourtoptalent.com, mapped touch by touch with the touch card of [digital-initiation.md §1a](../../../templates/digital-initiation.md), checked against §2 (seven components and anti-patterns) and §5 (signals). Read from code and specs only, `main` as pulled 2026-11-28 ~12:15 CST. No browser, no AI calls. Copy is en, quoted from `src/locales/en/common.json` or the component.
+**What this is.** The current Top Talent Reveal (J1, "Find my top talent") on findyourtoptalent.com, mapped touch by touch with the touch card of [digital-initiation.md §1a](../../../etalons/digital-initiation.md), checked against §2 (seven components and anti-patterns) and §5 (signals). Read from code and specs only, `main` as pulled 2026-11-28 ~12:15 CST. No browser, no AI calls. Copy is en, quoted from `src/locales/en/common.json` or the component.
 
 **Main path traced:** signed-in or guest player, default "match" funnel (`?path=build` variant noted where it differs), Faster route (outside AI prompt → paste). The Guided route (`/zone-of-genius/assessment/step-1..4`) and the in-game "My AI" dialogue (`YourAiDialogue.tsx`) are other doors to the same result and are **not** mapped touch by touch here.
 
@@ -91,4 +91,4 @@
 - `IntroSequence` details (skip, reduced motion) only from comments and issue #562, not re-read.
 - 3-second and fidelity calls are my judgment from code, not tested with people.
 
-Sources: code at `alexanderkonst/evolver-grid-site` main (paths above); `docs/templates/digital-initiation.md` §1a, §2, §4, §5; `docs/specs/navigation-instrument/architecture.md` §5.3; `docs/02-strategy/game_of_being_you.md` §14.4–14.5 (lines 429–445), badges (614).
+Sources: code at `alexanderkonst/evolver-grid-site` main (paths above); `docs/etalons/digital-initiation.md` §1a, §2, §4, §5; `docs/specs/navigation-instrument/architecture.md` §5.3; `docs/02-strategy/game_of_being_you.md` §14.4–14.5 (lines 429–445), badges (614).

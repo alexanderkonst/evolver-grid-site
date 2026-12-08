@@ -25,7 +25,7 @@
 *(Sasha's corrections, 2026-11-26, PST 188 Holonic App Store of the Golden Age. They replace any older list of stores. One store with levels: a Power sits inside a training, a training inside an app, an app inside the game; not six separate stores.)*
 1. **Training Center / Library** of mini-trainings: Potential, Crossing, Vision, Nature. Name open: «Библиотека» or «Тренинговый Центр».
 2. **PST Library**: a different thing from 1 («это две совсем разные вещи»). Source: `docs/01-vision/phase_shift_technology_library.md`.
-3. **Templates = console Powers** (`docs/templates/`; button grammar in [meta-template.md](./meta-template.md) §Console buttons).
+3. **Templates = console Powers** (`docs/etalons/`; button grammar in [meta-template.md](./meta-template.md) §Console buttons).
 4. **Infographic Book** (card corpus): each card is a teaser and an entry into a training.
 5. **Founders Collective** (`/collective`): people's unique offers as apps for each other.
 6. **Combo store**: combinations of Powers that worked.

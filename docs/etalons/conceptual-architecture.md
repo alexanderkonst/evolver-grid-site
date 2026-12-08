@@ -1,6 +1,6 @@
 # Conceptual Architecture (structure and content)
 
-> Button (= the result): **📐 The structure and content of anything, before its look**. Console: AI OS, Design suite (`/ai-os/design`), first button. Source: Sasha, 2026-12-06 17:01 MST («создай концептуальную архитектуру (структуру и содержание) - кстати сделай эталон (визард плюс шаблон получившегося результата)»). Template: meta-template §9. Routed by [template-router.md](./template-router.md).
+> Button (= the result): **📐 The structure and content of anything, before its look**. Console: AI OS, Design suite (`/ai-os/design`), first button. Source: Sasha, 2026-12-06 17:01 MST («создай концептуальную архитектуру (структуру и содержание) - кстати сделай эталон (визард плюс шаблон получившегося результата)»). Template: meta-template §9. Routed by [etalon-router.md](./etalon-router.md).
 
 - **Status · applied in · last reviewed:** v1 · default page design (`docs/specs/default-design/architecture.md`), earlier by hand: prism landings (`docs/02-strategy/prism_landings.md`), My AI page (`docs/02-strategy/my_ai_page_architecture.md`) · 2026-12-06
 - **Shift carried:** candidate 115 Articulation Is the Mechanism of Growth. Before: a thing is built from its look or its feature list, and slop fills the gaps. After: one sentence of the whole, one person, one shift, and every section has one job. Check: a stranger reads the architecture and can say who it is for, what changes in them, and what each section does.

@@ -5,7 +5,7 @@ Approved by Sasha 2026-12-07 19:59 MST («да» to v1). Etalon: Mission Command
 ## Where
 - One card per task: `docs/tasks/<ID>.md`. The roadmap row stays one line + a link to its card (single source of truth).
 - Terms: [`docs/canon/glossary.md`](../canon/glossary.md). Cards link terms there; never redefine a term inside a card.
-- Etalons: the router `docs/templates/template-router.md` (moves to `docs/etalons/` with issue #651).
+- Etalons: the router `docs/etalons/etalon-router.md` (moved from `docs/templates/` with issue #651, 2026-12-07).
 
 ## The card
 1. **Serves**: the roadmap block or goal one level up.
@@ -29,4 +29,4 @@ Big tasks add a backbrief: how Hark will do it, 3 lines.
 - Big (money, public, irreversible, core flow): card + readback + backbrief + cold-agent test.
 
 ## Cold-agent test (calibration against the etalon)
-A fresh agent with no history gets only the card and restates intent, end state, checks, no-gos in 4 lines. A mismatch with Sasha's approved readback means fix the card or the glossary, never the agent. Method: `docs/templates/calibration.md` («Сверка с эталоном»).
+A fresh agent with no history gets only the card and restates intent, end state, checks, no-gos in 4 lines. A mismatch with Sasha's approved readback means fix the card or the glossary, never the agent. Method: `docs/etalons/calibration.md` («Сверка с эталоном»).
