@@ -2,7 +2,7 @@
 import math
 from kit import vocab as K
 
-# cycle order from Planning (top) clockwise: Planning, Planting, Clearing, Gathering, Seeing, Prep, Harvesting, Celebrating
+# cycle order from Intending (top) clockwise (v8 energies): Intending, Planning, Clearing, Resourcing, Clarifying, Prepping, Harvesting, Celebrating
 FRAC = [(0.5, False), (0.25, False), (0.0, False), (0.25, True), (0.5, True), (0.75, True), (1.0, True), (0.75, False)]
 
 

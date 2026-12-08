@@ -11,8 +11,8 @@ text:
   eyebrow: "Nature · Moon"
   label: "practice"
   phases:
-    - {name: Seeing, sub: first quarter, act: write and lock}
-    - {name: Prep for Harvest, sub: waxing gibbous, act: workstreams and tasks}
+    - {name: Clarifying, sub: first quarter, act: write and lock}
+    - {name: Prepping, sub: waxing gibbous, act: workstreams and tasks}
     - {name: Harvesting, sub: full moon, act: ship and close}
     - {name: Celebrating, sub: waning gibbous, act: give thanks}
 sources:
