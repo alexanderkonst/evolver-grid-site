@@ -1,17 +1,31 @@
-"""Rebuilds the four tagline lockups and the share image for the tagline «the original / ME» (issue #678).
+"""Rebuilds the four tagline lockups and the share image for the tagline «original / ME» (issue #678, final wording of Sasha, 2026-12-08 23:14 MST:
+no article; ES stays «YO original»; RU untouched).
 
 Why this script exists: the repo held the lockups only as finished rasters (no master, no font file). So the emblem (and the bar) are KEPT
 pixel for pixel from the previous rasters, stored unchanged in src/ (you-be-original-*.webp/png, opengraph-image-v4.png), and only the text
-block is replaced:
-  1. the old text columns are cleared (alpha 0);
-  2. the new text («the original» small on top, «ME» large below) is typeset with Liberation Sans Regular (SIL OFL, src/fonts/), the closest
-     available face to the old lettering; the old letters were not a font file that is in the repo;
-  3. the colour is taken from the OLD letters: a smooth colour field is read off the old big line and the old small line (normalised
-     convolution over the old glyph pixels), then laid over the new glyphs by normalised position. Gold stays gold, holographic stays holographic.
-The text block keeps the old box (left, right, top, bottom), the old gap between lines and the old tracking (as a fraction of the font size);
-the large line is now ME, as Sasha decided (issue #678, Q3: «the big line is ME», no period).
+block is replaced. Version 2 (after Sasha's review of version 1, «not harmonious yet»):
+  1. COMPOSITION. The new block uses the SAME BOX as the old «YOU / be original.» block: same top, same bottom, same horizontal centre line, the
+     box centred on the same vertical line (the old box is the reference, measured on the old rasters). Small line «original» on top, big word
+     «ME» below, both centred on the block centre line. The gap between the two lines (nearest ink to nearest ink, measured from the flat baseline)
+     equals the old gap between YOU and «be original.».
+  2. ME has the cap height of the old YOU (measured on the flat Y), the same stroke weight (font weight solved so that stem / cap height equals the
+     old U stem / cap height) and the old YOU letter-spacing (the width of the old YOU against the natural width of YOU in the new face).
+  3. «original» has the size of the old «be original.» (ascender top to descender bottom of the string), its stroke weight and its tracking, in that
+     same lockup.
+  4. FONT. The old lettering is a geometric sans with a double-storey «a», a single-storey «g» with an open hook, round i-dots and a round O; it is
+     not a font file in the repo. The closest open face is Montserrat (SIL OFL 1.1, src/fonts/, variable weight axis); it replaces Liberation
+     Sans of version 1. Jost was tried first and rejected: its «a» is single-storey and its M is splayed with pointed apexes.
+  5. MATERIAL. Copied from the old letters, not drawn: (a) a smooth colour field read off the old glyph pixels (normalised convolution); (b) a bevel
+     profile: the mean offset of the old pixels from that field, binned by distance from the glyph edge (relative to the stroke half-width) and by
+     the direction of the edge normal. The same profile is laid over the new glyphs, so the gold keeps its rim, shine and shadow. ME takes the
+     profile of the old YOU, «original» the profile of the old «be original.».
+     Gold lockups (main, lockup): each line keeps its own vertical gradient (colour field mapped by position inside the line's ink box).
+     Holographic lockups (holo, holo-transparent): ONE colour field over the whole text block, built from both old lines and sampled at the same canvas
+     coordinates by both new lines, so the gradient flows across the two lines like across the old YOU.
 
-Usage: python3 scripts/tagline-lockups/build.py [out-dir-for-previews]   (needs numpy and Pillow with WebP)
+Usage: python3 scripts/tagline-lockups/build.py [--preview DIR] [--compare DIR]
+  (no flag: writes the assets)  (--preview DIR: writes previews only, assets untouched)  (--compare DIR: also writes before/after PNGs)
+Needs numpy, scipy and Pillow with WebP.
 Writes (same names, formats and sizes as before):
   src/assets/you-be-original-main-lockup.webp       856x641  WebP alpha lossless
   src/assets/you-be-original-lockup.webp            640x198  WebP alpha lossless
@@ -19,170 +33,339 @@ Writes (same names, formats and sizes as before):
   src/assets/you-be-original-holo-transparent.png   859x308  PNG RGBA
   public/opengraph-image-v5.png                     1200x630 PNG RGB (main lockup canvas x974/856 centred on white, as v4 was)
 """
-import sys
+import argparse
+import math
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage as ndi
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SRC = HERE / "src"
-FONT = str(SRC / "fonts" / "LiberationSans-Regular.ttf")
+FONT = str(SRC / "fonts" / "Montserrat[wght].ttf")
 SS = 4  # supersampling for the glyph mask
 
-SMALL_TXT, BIG_TXT = "the original", "ME"
+SMALL_TXT, BIG_TXT = "original", "ME"
+OLD_SMALL_TXT, OLD_BIG_TXT = "be original.", "YOU"
 
-# name -> (source, target, clear-from-x, old big bbox, old small bbox, colour-field sigma (x, y), save kwargs)
+# name -> source, target, clear-from-x, old big bbox, old small bbox, colour mode, save kind.
 # bbox = (x0, y0, x1, y1), inclusive, measured on the old files at alpha > 40.
 JOBS = {
     "main": dict(src="you-be-original-main-lockup.webp", dst="src/assets/you-be-original-main-lockup.webp", clear_x=400,
-                 big=(405, 234, 692, 337), small=(442, 361, 657, 402), sigma=(30, 1.5), webp="lossless"),
+                 big=(405, 234, 692, 337), small=(442, 361, 657, 402), mode="lines", webp="lossless", bg=(255, 255, 255)),
     "lockup": dict(src="you-be-original-lockup.webp", dst="src/assets/you-be-original-lockup.webp", clear_x=200,
-                   big=(224, 12, 638, 137), small=(258, 151, 628, 197), sigma=(30, 1.5), webp="lossless"),
+                   big=(224, 12, 638, 137), small=(258, 151, 628, 197), mode="lines", webp="lossless", bg=(255, 255, 255)),
     "holo": dict(src="you-be-original-holo.webp", dst="src/assets/you-be-original-holo.webp", clear_x=240,
-                 big=(267, 10, 635, 140), small=(308, 166, 604, 224), sigma=(14, 12), webp="lossy"),
+                 big=(267, 10, 635, 140), small=(308, 166, 604, 224), mode="block", webp="lossy", bg=(20, 20, 28)),
     "holo-transparent": dict(src="you-be-original-holo-transparent.png", dst="src/assets/you-be-original-holo-transparent.png", clear_x=320,
-                             big=(359, 14, 852, 189), small=(414, 224, 811, 301), sigma=(18, 16), webp=False),
+                             big=(359, 14, 852, 189), small=(414, 224, 811, 301), mode="block", webp=False, bg=(255, 255, 255)),
 }
 
 
-def gauss_kernel(sigma):
-    r = max(1, int(round(sigma * 3)))
-    x = np.arange(-r, r + 1)
-    k = np.exp(-0.5 * (x / max(sigma, 1e-3)) ** 2)
-    return k / k.sum()
-
-
-def blur(a, sx, sy):
-    kx, ky = gauss_kernel(sx), gauss_kernel(sy)
-    pad_x, pad_y = len(kx) // 2, len(ky) // 2
-    p = np.pad(a, ((pad_y, pad_y), (pad_x, pad_x)) + ((0, 0),) * (a.ndim - 2), mode="edge")
-    tmp = np.zeros((p.shape[0], a.shape[1]) + a.shape[2:])
-    for i, w in enumerate(kx):
-        tmp += w * p[:, i:i + a.shape[1]]
-    out = np.zeros_like(a, dtype=np.float64)
-    for i, w in enumerate(ky):
-        out += w * tmp[i:i + a.shape[0]]
-    return out
-
-
-def colour_field(rgba, bbox, sigma):
-    """Smooth RGB over the old glyph pixels of one line, extrapolated into the gaps (normalised convolution)."""
+# ------------------------------------------------------------------ measuring the old lettering
+def components(alpha, bbox, min_area=6):
+    """Connected ink components of the old line, sorted left to right: (x0, x1, y0, y1) absolute, x1 / y1 exclusive."""
     x0, y0, x1, y1 = bbox
-    m = 12
-    ox, oy = max(0, x0 - m), max(0, y0 - m)
-    sub = rgba[oy:y1 + m + 1, ox:x1 + m + 1].astype(np.float64)
-    a = (sub[..., 3] > 200).astype(np.float64)
-    num = blur(sub[..., :3] * a[..., None], *sigma)
-    den = blur(a, *sigma)[..., None]
-    field = num / np.maximum(den, 1e-6)
-    # where the support is still too thin, widen the blur
-    wide = blur(sub[..., :3] * a[..., None], sigma[0] * 4, sigma[1] * 4) / np.maximum(blur(a, sigma[0] * 4, sigma[1] * 4)[..., None], 1e-6)
-    field = np.where(den < 1e-3, wide, field)
-    return field, (ox, oy)
+    sub = alpha[y0:y1 + 1, x0:x1 + 1] > 0.5
+    lab, _ = ndi.label(sub)
+    out = []
+    for o in ndi.find_objects(lab):
+        h, w = o[0].stop - o[0].start, o[1].stop - o[1].start
+        if h * w > min_area:
+            out.append((x0 + o[1].start, x0 + o[1].stop, y0 + o[0].start, y0 + o[0].stop))
+    return sorted(out)
 
 
-def font_at(px):
-    return ImageFont.truetype(FONT, int(round(px * SS)))
+def run_width(alpha, row, x_from, x_to):
+    """Width (px, sub-pixel from the alpha) of the first ink run on `row` between x_from and x_to."""
+    line = alpha[row, x_from:x_to]
+    on = np.nonzero(line > 0.5)[0]
+    if not len(on):
+        return 0.0
+    i = on[0]
+    while i > 0 and line[i - 1] > 0.05:
+        i -= 1
+    j = on[0]
+    while j < len(line) and line[j] > 0.05:
+        j += 1
+    return float(line[i:j].sum())
 
 
-def natural_width(txt, px):
-    f = font_at(px)
-    return f.getlength(txt) / SS
+def measure_old(rgba, big, small):
+    a = rgba[..., 3].astype(np.float64) / 255.0
+    yc, oc, uc = components(a, big)[:3]
+    cap_h = yc[3] - yc[2]                       # flat Y: top to baseline
+    baseline = yc[3]                            # pixel boundary under the flat letters
+    row_u = uc[2] + int(round(0.35 * (uc[3] - uc[2])))
+    stem_big = run_width(a, row_u, uc[0], uc[0] + (uc[1] - uc[0]) // 2)
+    sc = components(a, small)
+    b = sc[0]                                   # the «b»: stem + bowl
+    row_b = b[2] + int(round(0.22 * (b[3] - b[2])))
+    stem_small = run_width(a, row_b, b[0], b[1])
+    sx0, sy0, sx1, sy1 = small
+    bx0, by0, bx1, by1 = big
+    return dict(
+        cap_h=float(cap_h), baseline=float(baseline), stem_big_ratio=stem_big / cap_h,
+        stem_small_ratio=stem_small / (b[3] - b[2]),
+        small_h=float(sy1 + 1 - sy0), small_top=float(sy0), small_bottom=float(sy1 + 1),
+        small_w=float(sx1 - sx0 + 1), big_w=float(bx1 - bx0 + 1),
+        gap=float(sy0 - baseline),             # flat baseline of YOU to the top of the small line
+        box=(min(bx0, sx0), min(by0, sy0), max(bx1, sx1), max(by1, sy1)),
+    )
 
 
-def typeset(txt, px, track_px, cx, baseline):
-    """Alpha mask (float 0..1, full canvas coordinates handled by caller) of txt, centred on cx, baseline at y=baseline. Returns (mask, x_off, y_off)."""
-    f = font_at(px)
-    advs = [f.getlength(c) / SS for c in txt]
-    # kerning-aware: use pair lengths
-    total = f.getlength(txt) / SS + track_px * (len(txt) - 1)
+# ------------------------------------------------------------------ the font
+_fonts = {}
+
+
+def font_at(px, wght):
+    key = (int(round(px * SS)), int(round(wght)))
+    if key not in _fonts:
+        f = ImageFont.truetype(FONT, key[0])
+        f.set_variation_by_axes([float(wght)])
+        _fonts[key] = f
+    return _fonts[key]
+
+
+def stem_ratio(char, wght, row_frac):
+    """stem width / glyph height of `char` at weight `wght`, measured on a 400 px render like the old lettering was."""
+    f = ImageFont.truetype(FONT, 400)
+    f.set_variation_by_axes([float(wght)])
+    im = Image.new("L", (600, 700), 0)
+    ImageDraw.Draw(im).text((100, 500), char, font=f, fill=255, anchor="ls")
+    a = np.asarray(im) > 127
+    ys, xs = np.nonzero(a)
+    h = ys.max() - ys.min() + 1
+    row = ys.min() + int(round(row_frac * h))
+    xr = np.nonzero(a[row])[0]
+    return (xr.max() - xr.min() + 1) / h
+
+
+def solve_weight(char, row_frac, target):
+    ws = np.arange(100, 901, 10)
+    rs = np.array([stem_ratio(char, w, row_frac) for w in ws])
+    return float(np.interp(target, rs, ws))
+
+
+def metric_ratios(wght):
+    ref = 250.0  # reference size in px (font_at renders it at ref * SS)
+    f = font_at(ref, wght)
+    cap = -f.getbbox("E", anchor="ls")[1] / SS / ref
+    top = -f.getbbox(SMALL_TXT, anchor="ls")[1] / SS / ref
+    bot = f.getbbox(SMALL_TXT, anchor="ls")[3] / SS / ref
+    return cap, top, bot
+
+
+def natural_width(txt, px, wght):
+    return font_at(px, wght).getlength(txt) / SS
+
+
+def typeset(txt, px, wght, track_px, cx, baseline):
+    """Alpha mask (float 0..1) of txt with the ink centred on cx (float) and the baseline at y=baseline (float, pixel boundary).
+    Returns (mask, x_off, y_off): mask[0, 0] sits at canvas (x_off, y_off)."""
+    f = font_at(px, wght)
     asc, desc = f.getmetrics()
-    W = int(total + px * 0.6) + 8
-    H = int((asc + desc) / SS + px * 0.4) + 8
-    im = Image.new("L", (W * SS, H * SS), 0)
-    d = ImageDraw.Draw(im)
-    x = 4 * SS + px * 0.3 * SS
-    base_y = int((asc / SS + px * 0.2 + 4) * SS)
-    for i, c in enumerate(txt):
-        d.text((x, base_y), c, font=f, fill=255, anchor="ls")
-        # advance with kerning to the next char
-        nxt = txt[i + 1] if i + 1 < len(txt) else ""
-        adv = (f.getlength(c + nxt) - f.getlength(nxt)) if nxt else f.getlength(c)
-        x += adv + track_px * SS
-    a = np.asarray(im.resize((W, H), Image.LANCZOS)).astype(np.float64) / 255.0
-    ys, xs = np.nonzero(a > 0.02)
-    ink_x0, ink_x1 = xs.min(), xs.max() + 1
-    # place so that the ink is centred on cx
-    x_off = int(round(cx - (ink_x0 + ink_x1) / 2.0))
-    y_off = int(round(baseline - (base_y / SS)))
-    return a, x_off, y_off, (ink_x0 + x_off, ink_x1 + x_off)
+    total = f.getlength(txt) / SS + track_px * (len(txt) - 1)
+    W = int(total + px * 0.8) + 8
+    pad_top = int(math.ceil(asc / SS)) + 4
+    H = pad_top + int(math.ceil(desc / SS)) + 8
+    base_int = math.floor(baseline)
+    base_frac = baseline - base_int
+
+    def render(start_x_ss):
+        im = Image.new("L", (W * SS, H * SS), 0)
+        d = ImageDraw.Draw(im)
+        x = start_x_ss
+        by = int(round((pad_top + base_frac) * SS))
+        for i, c in enumerate(txt):
+            d.text((x, by), c, font=f, fill=255, anchor="ls")
+            nxt = txt[i + 1] if i + 1 < len(txt) else ""
+            adv = (f.getlength(c + nxt) - f.getlength(nxt)) if nxt else f.getlength(c)  # kerning-aware advance
+            x += adv + track_px * SS
+        return np.asarray(im)
+
+    start = int(round(px * 0.4 * SS))
+    m = render(start)
+    xs = np.nonzero(m.max(axis=0) > 5)[0]
+    centre_ss = (xs.min() + xs.max() + 1) / 2.0 / SS
+    x_off = math.floor(cx - centre_ss)
+    shift = (cx - centre_ss) - x_off                 # 0..1 px
+    m = render(start + int(round(shift * SS)))
+    a = np.asarray(Image.fromarray(m).reduce(SS)).astype(np.float64) / 255.0   # box filter: no ringing
+    return a, x_off, base_int - pad_top
 
 
-def ink_bbox(mask, x_off, y_off):
-    ys, xs = np.nonzero(mask > 0.5)
-    return xs.min() + x_off, ys.min() + y_off, xs.max() + x_off, ys.max() + y_off
+# ------------------------------------------------------------------ material copied from the old letters
+NB, NA, LUT = 12, 8, 64
+
+
+def norm_conv(rgb, w, sigma):
+    num = np.stack([ndi.gaussian_filter(rgb[..., c] * w, sigma, mode="nearest") for c in range(3)], axis=-1)
+    den = ndi.gaussian_filter(w, sigma, mode="nearest")[..., None]
+    field = num / np.maximum(den, 1e-9)
+    wide_num = np.stack([ndi.gaussian_filter(rgb[..., c] * w, sigma * 4, mode="nearest") for c in range(3)], axis=-1)
+    wide_den = ndi.gaussian_filter(w, sigma * 4, mode="nearest")[..., None]
+    return np.where(den < 1e-3, wide_num / np.maximum(wide_den, 1e-9), field)
+
+
+def edge_geometry(mask):
+    """Distance from the glyph edge (inside, px), and the direction bin of the inward edge normal (-1 where flat)."""
+    p = np.pad(mask, 2)
+    dist = ndi.distance_transform_edt(p)[2:-2, 2:-2]
+    ds = ndi.gaussian_filter(dist, 0.8)
+    gy, gx = np.gradient(ds)
+    mag = np.hypot(gx, gy)
+    ang = np.arctan2(gy, gx)
+    k = np.floor((ang + math.pi) / (2 * math.pi) * NA).astype(int) % NA
+    k[mag < 0.25] = -1
+    return dist, k
+
+
+class Material:
+    """Colour field + bevel profile of ONE old line."""
+
+    def __init__(self, rgba, bbox):
+        x0, y0, x1, y1 = bbox
+        pad = 4
+        X0, Y0 = max(0, x0 - pad), max(0, y0 - pad)
+        X1, Y1 = min(rgba.shape[1], x1 + pad + 1), min(rgba.shape[0], y1 + pad + 1)
+        sub = rgba[Y0:Y1, X0:X1].astype(np.float64)
+        a = sub[..., 3] / 255.0
+        mask = a > 0.5
+        dist, k = edge_geometry(mask)
+        self.hw = float(np.percentile(dist[mask], 95))
+        w = (a > 0.9).astype(np.float64)
+        sigma = max(1.5, 1.2 * self.hw)
+        self.field = norm_conv(sub[..., :3], w, sigma)
+        self.off = (X0, Y0)
+        # bevel profile: mean (old - field) by (direction, distance from the edge)
+        inside = w > 0
+        dn = np.clip(dist / self.hw, 0, 1)
+        bi = np.minimum((dn * NB).astype(int), NB - 1)
+        delta = sub[..., :3] - self.field
+        tab_all = np.zeros((NB, 3))
+        cnt_all = np.zeros(NB)
+        sel = inside
+        for c in range(3):
+            tab_all[:, c] = np.bincount(bi[sel], weights=delta[..., c][sel], minlength=NB)
+        cnt_all = np.bincount(bi[sel], minlength=NB).astype(float)
+        tab_all = tab_all / np.maximum(cnt_all, 1)[:, None]
+        tab_dir = np.zeros((NA, NB, 3))
+        for d in range(NA):
+            s = inside & (k == d)
+            cnt = np.bincount(bi[s], minlength=NB).astype(float)
+            for c in range(3):
+                tab_dir[d, :, c] = np.bincount(bi[s], weights=delta[..., c][s], minlength=NB)
+            tab_dir[d] = tab_dir[d] / np.maximum(cnt, 1)[:, None]
+            weak = cnt < 8  # too few samples: fall back to the all-direction profile
+            tab_dir[d][weak] = tab_all[weak]
+            tab_dir[d] = 0.6 * tab_dir[d] + 0.4 * tab_all  # damp the direction-specific part: few samples per direction make blotches
+        centres = (np.arange(NB) + 0.5) / NB
+        grid = np.linspace(0, 1, LUT)
+        self.lut_all = np.stack([np.interp(grid, centres, tab_all[:, c]) for c in range(3)], axis=-1)
+        self.lut_dir = np.stack([np.stack([np.interp(grid, centres, tab_dir[d, :, c]) for c in range(3)], axis=-1) for d in range(NA)])
+
+    def bevel(self, mask_new):
+        """Additive RGB offsets (HxWx3) for a new glyph mask (float alpha)."""
+        m = mask_new > 0.5
+        dist, k = edge_geometry(m)
+        hw_new = float(np.percentile(dist[m], 95))
+        dn = np.clip(dist / max(hw_new, 1e-6), 0, 1)
+        li = np.round(dn * (LUT - 1)).astype(int)
+        out = self.lut_all[li]
+        for d in range(NA):
+            s = k == d
+            out[s] = self.lut_dir[d][li[s]]
+        return out
+
+
+def block_field(rgba, boxes, sigma):
+    """ONE colour field over the whole old text block (both lines), for the holographic lockups."""
+    xs0 = min(b[0] for b in boxes) - 4
+    ys0 = min(b[1] for b in boxes) - 4
+    xs1 = max(b[2] for b in boxes) + 5
+    ys1 = max(b[3] for b in boxes) + 5
+    X0, Y0 = max(0, xs0), max(0, ys0)
+    X1, Y1 = min(rgba.shape[1], xs1), min(rgba.shape[0], ys1)
+    sub = rgba[Y0:Y1, X0:X1].astype(np.float64)
+    w = np.zeros(sub.shape[:2])
+    for (bx0, by0, bx1, by1) in boxes:
+        w[max(0, by0 - 2 - Y0):by1 + 3 - Y0, max(0, bx0 - 2 - X0):bx1 + 3 - X0] = 1.0
+    w *= (sub[..., 3] > 0.9 * 255)
+    return norm_conv(sub[..., :3], w, sigma), (X0, Y0)
+
+
+# ------------------------------------------------------------------ build one lockup
+def mark_centre_y(alpha, clear_x):
+    ys = np.nonzero((alpha[:, :clear_x] > 0.5).any(axis=1))[0]
+    return (ys.min() + ys.max() + 1) / 2.0
 
 
 def build(job):
     rgba = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).copy()
     H, W = rgba.shape[:2]
-    big_old, small_old = job["big"], job["small"]
-    field_big, off_big = colour_field(rgba, big_old, job["sigma"])
-    field_small, off_small = colour_field(rgba, small_old, job["sigma"])
+    old = measure_old(rgba, job["big"], job["small"])
 
-    # ---- old geometry -> new geometry (same block box, same gap, same tracking per font size) ----
-    bx0, by0, bx1, by1 = big_old
-    sx0, sy0, sx1, sy1 = small_old
-    block_cx = (min(bx0, sx0) + max(bx1, sx1)) / 2.0
-    T, B = min(by0, sy0), max(by1, sy1)
-    gap_old = sy0 - by1  # old gap between the big line bottom and the small line top
+    # weights: stem / height of the old lettering, solved on the new face
+    w_big = solve_weight("I", 0.5, old["stem_big_ratio"])
+    w_small = solve_weight("l", 0.5, old["stem_small_ratio"])
 
-    # small font size: ascender-top to descender-bottom of "the original" must equal the old small line height (b ... g)
-    f_ref = font_at(100)
-    asc_h = -f_ref.getbbox("h", anchor="ls")[1] / SS      # ascender height per 100 px
-    desc_d = f_ref.getbbox("g", anchor="ls")[3] / SS      # descender depth per 100 px
-    old_small_h = sy1 - sy0 + 1
-    small_px = old_small_h / ((asc_h + desc_d) / 100.0)
-    # old tracking of the small line, in px, from the old width vs the natural width of the old words
-    old_small_w = sx1 - sx0 + 1
-    nat_old_small = natural_width("be original.", small_px)
-    track_small = (old_small_w - nat_old_small) / (len("be original.") - 1)
-    track_small = max(track_small, 0.0)
+    # sizes: ME = old cap height (flat Y); original = old height of «be original.» (ascender top .. descender bottom)
+    cap_r, _, _ = metric_ratios(w_big)
+    big_px = old["cap_h"] / cap_r
+    _, top_r, bot_r = metric_ratios(w_small)
+    small_px = old["small_h"] / (top_r + bot_r)
+    small_asc, small_desc = top_r * small_px, bot_r * small_px
 
-    small_asc = asc_h / 100.0 * small_px
-    small_desc = desc_d / 100.0 * small_px
-    small_base = T + small_asc
-    small_bottom = small_base + small_desc
-    big_base = B - small_desc                   # ME stands where the old small line stood (its baseline)
-    cap_ref = -f_ref.getbbox("E", anchor="ls")[1] / SS  # cap height per 100 px
-    cap_h = big_base - (small_bottom + gap_old)  # the gap is kept; ME takes what is left of the old block height
-    big_px = cap_h / (cap_ref / 100.0)
-    nat_old_big = natural_width("YOU", cap_h_old_px(bx1, bx0, by1, by0, cap_ref))
-    track_big_em = (((bx1 - bx0 + 1) - nat_old_big) / 2.0) / cap_h_old_px(bx1, bx0, by1, by0, cap_ref)
-    track_big = max(track_big_em * big_px, 0.0)
+    # tracking: small = old tracking of «be original.»; big = old letter-spacing of YOU (both read from the old width against the natural one)
+    nat_small_old = natural_width(OLD_SMALL_TXT, small_px, w_small)
+    track_small = max((old["small_w"] - nat_small_old) / (len(OLD_SMALL_TXT) - 1), -0.04 * small_px)
+    nat_big_old = natural_width(OLD_BIG_TXT, big_px, w_big)
+    track_big = float(np.clip((old["big_w"] - nat_big_old) / (len(OLD_BIG_TXT) - 1), -0.05 * big_px, 0.15 * big_px))
+
+    # the box: same horizontal centre line, same vertical centre, same total height as the old block
+    bx0, by0, bx1, by1 = old["box"]
+    cx = (bx0 + bx1 + 1) / 2.0
+    cy = (by0 + by1 + 1) / 2.0
+    total_h = old["small_h"] + old["gap"] + old["cap_h"]
+    top = cy - total_h / 2.0
+    small_base = top + small_asc
+    me_top = top + old["small_h"] + old["gap"]
+    me_base = me_top + old["cap_h"]
 
     out = rgba.copy()
     out[:, job["clear_x"]:, :] = 0
 
-    for txt, px, tr, base, fld, off, old_bb in (
-        (SMALL_TXT, small_px, track_small, small_base, field_small, off_small, small_old),
-        (BIG_TXT, big_px, track_big, big_base, field_big, off_big, big_old),
+    mat_big = Material(rgba, job["big"])
+    mat_small = Material(rgba, job["small"])
+    if job["mode"] == "block":
+        fld, foff = block_field(rgba, [job["big"], job["small"]], max(1.5, 1.2 * mat_big.hw))
+
+    placed = {}
+    for key, txt, px, wg, tr, base, mat, old_bb in (
+        ("small", SMALL_TXT, small_px, w_small, track_small, small_base, mat_small, job["small"]),
+        ("big", BIG_TXT, big_px, w_big, track_big, me_base, mat_big, job["big"]),
     ):
-        mask, xo, yo, _ = typeset(txt, px, tr, block_cx, base)
-        nx0, ny0, nx1, ny1 = ink_bbox(mask, xo, yo)
-        ox0, oy0, ox1, oy1 = old_bb
-        fh, fw = fld.shape[:2]
+        mask, xo, yo = typeset(txt, px, wg, tr, cx, base)
         hh, ww = mask.shape
+        ys, xs = np.nonzero(mask > 0.5)
+        nx0, ny0, nx1, ny1 = xs.min() + xo, ys.min() + yo, xs.max() + xo, ys.max() + yo
         yy, xx = np.mgrid[0:hh, 0:ww]
         gx, gy = xx + xo, yy + yo
-        u = (gx - nx0) / max(nx1 - nx0, 1)
-        v = (gy - ny0) / max(ny1 - ny0, 1)
-        fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - off[0]).astype(int), 0, fw - 1)
-        fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - off[1]).astype(int), 0, fh - 1)
-        col = fld[fy, fx]
-        # paste with "over" compositing into the cleared canvas
+        if job["mode"] == "lines":
+            ox0, oy0, ox1, oy1 = old_bb
+            u = (gx - nx0) / max(nx1 - nx0, 1)
+            v = (gy - ny0) / max(ny1 - ny0, 1)
+            fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - mat.off[0]).astype(int), 0, mat.field.shape[1] - 1)
+            fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - mat.off[1]).astype(int), 0, mat.field.shape[0] - 1)
+            base_rgb = mat.field[fy, fx]
+        else:  # one field for the whole block, same canvas coordinates for both lines
+            fx = np.clip(gx - foff[0], 0, fld.shape[1] - 1)
+            fy = np.clip(gy - foff[1], 0, fld.shape[0] - 1)
+            base_rgb = fld[fy, fx]
+        col = np.clip(base_rgb + mat.bevel(mask), 0, 255)
         y_lo, y_hi = max(0, yo), min(H, yo + hh)
         x_lo, x_hi = max(0, xo), min(W, xo + ww)
         a_new = mask[y_lo - yo:y_hi - yo, x_lo - xo:x_hi - xo]
@@ -194,15 +377,23 @@ def build(job):
         rgb = (c_new * a_n + dst[..., :3] * a_old * (1 - a_n)) / np.maximum(a_out, 1e-6)
         out[y_lo:y_hi, x_lo:x_hi, :3] = np.clip(rgb, 0, 255).round().astype(np.uint8)
         out[y_lo:y_hi, x_lo:x_hi, 3] = np.clip(a_out[..., 0] * 255, 0, 255).round().astype(np.uint8)
-    return out, dict(small_px=small_px, big_px=big_px, track_small=track_small, track_big=track_big, cap_h=cap_h, gap_old=gap_old)
+        placed[key] = (nx0, ny0, nx1, ny1)
+
+    # report: where did things land against the old box and the mark
+    mark_cy = mark_centre_y(rgba[..., 3].astype(np.float64) / 255.0, job["clear_x"])
+    new_all = (min(placed["small"][1], placed["big"][1]), max(placed["small"][3], placed["big"][3]) + 1)
+    info = dict(
+        w_me=w_big, w_orig=w_small, me_px=big_px, orig_px=small_px, track_me=track_big, track_orig=track_small,
+        old_box=old["box"], mark_cy=mark_cy, old_box_cy=cy, new_box_cy=(new_all[0] + new_all[1]) / 2.0,
+        block_cx=cx, me_cx=(placed["big"][0] + placed["big"][2] + 1) / 2.0, orig_cx=(placed["small"][0] + placed["small"][2] + 1) / 2.0,
+        gap_old=old["gap"], gap_new=placed["big"][1] - (placed["small"][3] + 1), cap_h=old["cap_h"],
+        me_h=placed["big"][3] + 1 - placed["big"][1], orig_h=placed["small"][3] + 1 - placed["small"][1], old_small_h=old["small_h"],
+        me_w=placed["big"][2] - placed["big"][0] + 1, orig_w=placed["small"][2] - placed["small"][0] + 1, old_big_w=old["big_w"], old_small_w=old["small_w"],
+    )
+    return out, info
 
 
-def cap_h_old_px(bx1, bx0, by1, by0, cap_ref):
-    """Font size (px) at which the old big line's cap height was set: its height without the round-letter overshoot (~2 %)."""
-    old_cap = (by1 - by0 + 1) / 1.03
-    return old_cap / (cap_ref / 100.0)
-
-
+# ------------------------------------------------------------------ outputs
 def save(arr, path, webp):
     """webp: "lossless" (emblem and bar stay exactly as decoded from the old file; <= 100 KB), "lossy" (q95, for the holographic one that
     would pass 100 KB lossless) or False for PNG."""
@@ -225,23 +416,76 @@ def og_v5(main_rgba):
     return bg.convert("RGB")
 
 
-if __name__ == "__main__":
-    preview = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-    main_out = None
+def on_bg(arr, rgb):
+    bg = Image.new("RGBA", (arr.shape[1], arr.shape[0]), rgb + (255,))
+    bg.alpha_composite(Image.fromarray(arr, "RGBA"))
+    return bg
+
+
+def panel(arr, bg, box, scale, label):
+    im = on_bg(arr, bg)
+    d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = box
+    d.rectangle([x0 - 1, y0 - 1, x1 + 1, y1 + 1], outline=(255, 0, 140, 255), width=1)  # the old text block box
+    im = im.resize((int(im.width * scale), int(im.height * scale)), Image.LANCZOS)
+    title = Image.new("RGBA", (im.width, 28), (200, 200, 200, 255))
+    ImageDraw.Draw(title).text((6, 5), label, font=ImageFont.truetype(FONT, 16), fill=(0, 0, 0, 255))
+    out = Image.new("RGBA", (im.width, im.height + 28), (200, 200, 200, 255))
+    out.paste(title, (0, 0))
+    out.paste(im, (0, 28))
+    return out
+
+
+def compare_sheets(results, outdir):
+    """One before/after PNG per lockup (magenta frame = the old text block box, identical on both sides) and one sheet with all four."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for name, (new_arr, job, info) in results.items():
+        old_arr = np.asarray(Image.open(SRC / job["src"]).convert("RGBA"))
+        scale = max(1.0, 760.0 / old_arr.shape[1])
+        backs = [job["bg"]] if name != "holo-transparent" else [(255, 255, 255), (20, 20, 28)]
+        for bg in backs:
+            tag = "" if len(backs) == 1 else ("-on-white" if bg[0] == 255 else "-on-dark")
+            a = panel(old_arr, bg, info["old_box"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
+            b = panel(new_arr, bg, info["old_box"], scale, f"{name}{tag} · AFTER «original / ME»")
+            row = Image.new("RGBA", (a.width + b.width + 12, a.height), (200, 200, 200, 255))
+            row.paste(a, (0, 0))
+            row.paste(b, (a.width + 12, 0))
+            row.convert("RGB").save(outdir / f"{name}{tag}-before-after.png", optimize=True)
+            rows.append(row)
+    sheet = Image.new("RGBA", (max(r.width for r in rows), sum(r.height for r in rows) + 12 * len(rows)), (200, 200, 200, 255))
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height + 12
+    sheet.convert("RGB").save(outdir / "all-four-before-after.png", optimize=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--preview", type=Path, help="write previews only (assets untouched)")
+    ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
+    args = ap.parse_args()
+    results = {}
     for name, job in JOBS.items():
         arr, info = build(job)
-        print(name, {k: round(v, 2) for k, v in info.items()})
-        if preview:
-            preview.mkdir(parents=True, exist_ok=True)
-            bg = Image.new("RGBA", (arr.shape[1], arr.shape[0]), (255, 255, 255, 255) if name != "holo" else (20, 20, 28, 255))
-            bg.alpha_composite(Image.fromarray(arr, "RGBA"))
-            bg.save(preview / f"{name}.png")
+        results[name] = (arr, job, info)
+        print(name, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in info.items()})
+        if args.preview:
+            args.preview.mkdir(parents=True, exist_ok=True)
+            on_bg(arr, job["bg"]).save(args.preview / f"{name}.png")
         else:
             save(arr, ROOT / job["dst"], job["webp"])
-        if name == "main":
-            main_out = arr
-    og = og_v5(main_out)
-    if preview:
-        og.save(preview / "og-v5.png")
+    og = og_v5(results["main"][0])
+    if args.preview:
+        og.save(args.preview / "og-v5.png")
     else:
         og.save(ROOT / "public/opengraph-image-v5.png", "PNG", optimize=True)
+    if args.compare:
+        compare_sheets(results, args.compare)
+    elif args.preview:
+        compare_sheets(results, args.preview / "compare")
+
+
+if __name__ == "__main__":
+    main()

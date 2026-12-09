@@ -1,5 +1,7 @@
 # Audit: where the tagline «YOU / be original.» lives
 
+*Correction, 2026-12-08 23:14 MST (Sasha): the final EN wording has no article, `original` / `ME`; this audit keeps the 21:28 text («the original») as its dated record, [spec.md](./spec.md) is updated.*
+
 *Phase 1 of issue #678 (docs only). Decision by Sasha, 2026-12-08 21:28 MST: replace the tagline with `the original` / `ME`. Additions 21:30 MST: also check the old game name, and record the game-title rename (#675 / PR #676) as a second worked example in [brand-element-change.md](../../templates/brand-element-change.md).*
 
 Template: [brand-element-change](../../templates/brand-element-change.md) v0 (draft) · Version: v1.0 · Shift check: unknown

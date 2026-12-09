@@ -36,7 +36,7 @@ const ZoneOfGeniusAssessmentLayout = ({
           The star mark now reads as a real presence, not a tiny ornament. */}
       <img
         src={brandLogo}
-        alt="the original ME"
+        alt="original ME"
         className="w-[120px] h-auto mx-auto opacity-85 mb-5"
       />
 

@@ -5,7 +5,7 @@ import en from "@/locales/en/common.json";
 import es from "@/locales/es/common.json";
 
 /**
- * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the tagline is «the original / ME».
+ * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the tagline is «original / ME» (Sasha, final wording 2026-12-08 23:14 MST: no article).
  * Most of it is pixels (the lockup images), so these tests pin the places where it is TEXT:
  * the alt of every lockup <img>, the /you page strings, and the share-image references.
  * RU strings are on hold (Sasha, 2026-12-08): they are deliberately not asserted here.
@@ -13,7 +13,7 @@ import es from "@/locales/es/common.json";
 
 const source = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
-const NEW_ALT = "the original ME";
+const NEW_ALT = "original ME";
 
 /** Every component that renders a tagline lockup, with the number of lockup <img> tags that carry an alt. */
 const LOCKUP_COMPONENTS: Record<string, number> = {
@@ -27,7 +27,7 @@ const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/pages/YouBeOriginal.tsx": 2,
 };
 
-describe("tagline «the original / ME» · alt text of the lockup images", () => {
+describe("tagline «original / ME» · alt text of the lockup images", () => {
   for (const [path, count] of Object.entries(LOCKUP_COMPONENTS)) {
     it(`${path} describes the lockup as «${NEW_ALT}»`, () => {
       const code = source(path);
@@ -40,15 +40,21 @@ describe("tagline «the original / ME» · alt text of the lockup images", () =>
     expect(source("src/pages/YouBeOriginal.tsx")).toContain(`aria-label="${NEW_ALT}"`);
   });
 
+  it("no lockup component keeps the article («the original ME»)", () => {
+    for (const path of Object.keys(LOCKUP_COMPONENTS)) {
+      expect(source(path)).not.toContain("the original ME");
+    }
+  });
+
   it("the intro lockup stays decorative (the promise line carries the words)", () => {
     expect(source("src/components/game/WordlessIntro.tsx")).toMatch(/className="wi-brand__logo"[^>]*alt=""|alt=""[^>]*className="wi-brand__logo"/s);
   });
 });
 
-describe("tagline «the original / ME» · /you page strings", () => {
+describe("tagline «original / ME» · /you page strings", () => {
   it("en", () => {
-    expect(en.youpage.seoTitle).toBe("the original ME · Professional Orientation for Teenagers");
-    expect(en.youpage.footerBrand).toBe("THE ORIGINAL · ME");
+    expect(en.youpage.seoTitle).toBe("original ME · Professional Orientation for Teenagers");
+    expect(en.youpage.footerBrand).toBe("ORIGINAL · ME");
   });
 
   it("es: the big line is YO (Sasha's line: «YO original»)", () => {
@@ -61,9 +67,14 @@ describe("tagline «the original / ME» · /you page strings", () => {
       expect(JSON.stringify(catalog.youpage)).not.toMatch(/be original/i);
     }
   });
+
+  it("en has no article: «original ME», never «the original ME»", () => {
+    // heroIndex «[ 01 · THE ORIGINAL ]» is a different line (section label), so only the two tagline strings are checked
+    expect(`${en.youpage.seoTitle} ${en.youpage.footerBrand}`).not.toMatch(/the original/i);
+  });
 });
 
-describe("tagline «the original / ME» · share preview", () => {
+describe("tagline «original / ME» · share preview", () => {
   const png = (path: string) => {
     const buf = readFileSync(resolve(process.cwd(), path));
     return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), bytes: buf.length };
@@ -86,7 +97,7 @@ describe("tagline «the original / ME» · share preview", () => {
   });
 });
 
-describe("tagline «the original / ME» · lockup files keep their names and sizes", () => {
+describe("tagline «original / ME» · lockup files keep their names and sizes", () => {
   it("the holographic PNG for /you is still 859×308", () => {
     const buf = readFileSync(resolve(process.cwd(), "src/assets/you-be-original-holo-transparent.png"));
     expect([buf.readUInt32BE(16), buf.readUInt32BE(20)]).toEqual([859, 308]);

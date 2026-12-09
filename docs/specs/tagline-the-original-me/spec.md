@@ -1,4 +1,6 @@
-# Spec: tagline «YOU / be original.» → «the original / ME»
+# Spec: tagline «YOU / be original.» → «original / ME»
+
+*Wording correction (Sasha, final, 2026-12-08 23:14 MST): **no article**. The EN tagline is `original` (small line) / `ME` (big word), not `the original`. The folder keeps its name (`tagline-the-original-me`); the 21:28 MST decision text is quoted in the issue. Everything below is updated to the final wording; the Phase 1 audit keeps the 21:28 text as its dated record.*
 
 *Phase 1 of issue #678: spec only, no change in `src/`, `public/` or any image. Decision by Sasha, 2026-12-08 21:28 MST (quoted in the issue). Evidence: [audit.md](./audit.md) (every occurrence, with paths and lines). Process behind it: [brand-element-change.md](../../templates/brand-element-change.md) (DRAFT).*
 
@@ -8,7 +10,7 @@ Template: [spec-handoff](../../templates/spec-handoff.md) · [brand-element-chan
 | | Line 1 | Line 2 |
 |---|---|---|
 | Now | `YOU` | `be original.` |
-| New | `the original` (lowercase) | `ME` (uppercase) |
+| New | `original` (lowercase, no article) | `ME` (uppercase) |
 
 - It replaces the tagline **everywhere it appears**, and nothing else. Sasha approved exactly this text change.
 - Why: the game was renamed **THE GAME OF BEING ME** (PR #676). The tagline speaks in the same first-person voice and lands on ME.
@@ -33,25 +35,25 @@ Template: [spec-handoff](../../templates/spec-handoff.md) · [brand-element-chan
 ## 3. Exact strings
 | Where | New text |
 |---|---|
-| Lockup images (I1–I4) | line 1 `the original` · line 2 `ME` (same size slots, see Q3) |
-| `alt` of every lockup `<img>` that has one (U2–U9) | `the original ME` (proposal; old alt was `YOU — be original.`) |
-| `youpage.seoTitle` (en), **if Q2 = yes** | `the original ME · Professional Orientation for Teenagers` |
-| `youpage.footerBrand` (en), **if Q2 = yes** | `THE ORIGINAL · ME` |
+| Lockup images (I1–I4) | line 1 `original` · line 2 `ME` (same size slots, see Q3) |
+| `alt` of every lockup `<img>` that has one (U2–U9) | `original ME` (proposal; old alt was `YOU — be original.`) |
+| `youpage.seoTitle` (en), **if Q2 = yes** | `original ME · Professional Orientation for Teenagers` |
+| `youpage.footerBrand` (en), **if Q2 = yes** | `ORIGINAL · ME` |
 | `og:image`, `twitter:image` | `https://findyourtoptalent.com/opengraph-image-v5.png` |
 | Decorative lockup (U1, `alt=""`) | stays `alt=""` (the promise line carries the words) |
 
 Today the tagline is English in all three languages (audit §4 note). English stays the brand line in EN. ES and RU are below.
 
 ## 4. ES and RU lines — DECISION FOR SASHA
-I do not pick. The function of the line, in plain words: «the original» names who you are when you are fully yourself; **ME** is the first person that lands. A word chosen for it passes [linguistic-etalon.md](../../templates/linguistic-etalon.md) (RU, EN, ES) and Sasha's three-second test **before** phase 2; I did not run that etalon here (no sources fetched, no etymology), so nothing below is a verdict.
+I do not pick. The function of the line, in plain words: «original» names who you are when you are fully yourself; **ME** is the first person that lands. A word chosen for it passes [linguistic-etalon.md](../../templates/linguistic-etalon.md) (RU, EN, ES) and Sasha's three-second test **before** phase 2; I did not run that etalon here (no sources fetched, no etymology), so nothing below is a verdict.
 
 **ES** (the game title is «El Juego de Ser Yo»; `YO` matches it)
 | Option | Line 1 | Line 2 | Note |
 |---|---|---|---|
-| ES-A | `el original` | `YO` | masculine, the usual form of «the original» (a thing, a work) |
+| ES-A | `el original` | `YO` | masculine, the usual form of «the original» (a thing, a work). Decided: the ES line stays `YO original` (Sasha, 2026-12-08 23:14 MST) |
 | ES-B | `la original` | `YO` | feminine; reads as a person or «la persona original» |
 | ES-C | `lo original` | `YO` | neuter, the abstract «what is original» |
-| ES-D | `the original` | `ME` | keep English in ES, as today |
+| ES-D | `original` | `ME` | keep English in ES, as today |
 
 **RU** (the game title is «Игра Быть Собой»; the instrumental «Собой» has no direct short twin of ME)
 | Option | Line 1 | Line 2 | Note |
@@ -59,7 +61,7 @@ I do not pick. The function of the line, in plain words: «the original» names 
 | RU-A | `оригинал` | `Я` | the common word, a noun, close to the English |
 | RU-B | `подлинник` | `Я` | «the authentic one», a heavier, older word |
 | RU-C | `подлинный` | `Я` | adjective: «the authentic I» |
-| RU-D | `the original` | `ME` | keep English in RU, as today |
+| RU-D | `original` | `ME` | keep English in RU, as today |
 
 What a choice touches: ES / RU change **text only** (`youpage.*`, alt text) because the images are English-only today. A translated line on a **picture** would need a second set of images per language. That is new work, not in this phase (Q6).
 
@@ -70,7 +72,8 @@ Rule from the issue: same template, fonts, layout, colours; no new designs.
 
 Paths, in order of fidelity:
 1. **From the masters** (default). Sasha supplies the master of each lockup, or says where it is. Only the text is replaced. Same emblem, bar, gold treatment, canvas, padding.
-2. **Re-set the text on the existing raster.** Keep emblem and bar pixels from the current file; cover the old text area; typeset `the original` / `ME` in the **same typeface** with the **same gold treatment**. Needs the typeface name (not in repo; the current lettering looks like a geometric sans, not Cormorant / Source Serif / Space Grotesk, the only fonts in `public/fonts`). Sasha names the font or the original master.
+2. **Re-set the text on the existing raster.** Keep emblem and bar pixels from the current file; cover the old text area; typeset `original` / `ME` in the **same typeface** with the **same gold treatment**. Needs the typeface name (not in repo; the current lettering looks like a geometric sans, not Cormorant / Source Serif / Space Grotesk, the only fonts in `public/fonts`). Sasha names the font or the original master.
+   *Taken in phase 2 (v2, after Sasha's review): the old lettering is a geometric sans with a double-storey «a» and a single-storey «g»; the closest open face is **Montserrat** (SIL OFL), a variable font whose weight is solved per line so the stem / cap-height ratio equals the old one. Same box as the old text block, `ME` at the cap height of the old `YOU`, `original` at the size and tracking of the old `be original.`, material (bevel and gradient) copied from the old letters. Recipe: `scripts/tagline-lockups/build.py`; before / after: [compare/](./compare/).*
 3. **Image-model edit of the current file** (the method of `output/imagegen/*-prompt.md`: «built-in image_gen edit», «Keep every word exactly»). Letterform and gold fidelity are not guaranteed; only with Sasha's explicit yes and a human check of the pixels.
 
 **Asset → how it will be rebuilt** (formats and sizes are today's, measured with `file`; phase 2 must reproduce them):
@@ -100,7 +103,7 @@ Rules for all: one package = one small PR, independently mergeable, opened as dr
 | WP | Package | Files | Depends on | Package DoD (on top of the common rows) |
 |---|---|---|---|---|
 | **WP-0** | Decisions and inputs (no PR) | — | — | Sasha answers Q1–Q3 (masters or font, `/you` in or out, size hierarchy and period), and picks ES and RU lines (§4) or «keep English». Recorded in the issue in his words. |
-| **WP-1** | Main lockup I1 + its alt texts | `src/assets/you-be-original-main-lockup.webp`; `alt` in `SiteLogo.tsx`, `SpacesRail.tsx` (×2), `ZoneOfGeniusAssessmentLayout.tsx`, `TransitionQuizPage.tsx`; new test | WP-0 | (a) I1 is **855×640**, WebP with alpha, ≤ ~100 KB, same name, emblem and bar pixel-identical to the old file (side-by-side diff of the left 45 % of the canvas attached). (b) The intro (`WordlessIntro.tsx`, untouched in the diff) shows the new lockup at 375 and 1440. (c) Moon-medallion ring still sits exactly over the emblem in the expanded rail (screenshot, 16 px and 24 px root font per brandbook). (d) Every changed `alt` equals `the original ME`; test asserts it. (e) `spellBreakers.test.ts:87` passes unchanged. (f) Build output shows the asset fingerprinted. (g) Gate G. |
+| **WP-1** | Main lockup I1 + its alt texts | `src/assets/you-be-original-main-lockup.webp`; `alt` in `SiteLogo.tsx`, `SpacesRail.tsx` (×2), `ZoneOfGeniusAssessmentLayout.tsx`, `TransitionQuizPage.tsx`; new test | WP-0 | (a) I1 is **855×640**, WebP with alpha, ≤ ~100 KB, same name, emblem and bar pixel-identical to the old file (side-by-side diff of the left 45 % of the canvas attached). (b) The intro (`WordlessIntro.tsx`, untouched in the diff) shows the new lockup at 375 and 1440. (c) Moon-medallion ring still sits exactly over the emblem in the expanded rail (screenshot, 16 px and 24 px root font per brandbook). (d) Every changed `alt` equals `original ME`; test asserts it. (e) `spellBreakers.test.ts:87` passes unchanged. (f) Build output shows the asset fingerprinted. (g) Gate G. |
 | **WP-2** | Reveal and profile lockup I2 + alts | `src/assets/you-be-original-lockup.webp`; `alt` in `RevelatoryHero.tsx`, `ZoneOfGeniusOverview.tsx` | WP-0 (independent of WP-1) | (a) I2 is **639×197**, WebP alpha, same name, champagne gold kept. (b) Live reveal and profile overview show it at 375 / 1440. (c) `RevelatoryHero.tsx` diff is the `alt` line only (`withLockup` logic untouched). (d) Gate G. |
 | **WP-3** | AI OS holo lockup I3 + alt | `src/assets/you-be-original-holo.webp`; `alt` in `AiOsPage.tsx` | WP-0 | I3 is **639×228**, WebP alpha, same name, same holographic palette; AI OS header shown at 375 / 1440. |
 | **WP-4** | Share preview v5 | new `public/opengraph-image-v5.png`; `index.html` (2 lines); `src/components/SEO.tsx:20` | WP-1 (reuses the rebuilt lockup) | (a) File is PNG **1200×630**, ≤ ~300 KB, lockup ~76 % width, centred on white. (b) **Both** references changed (`index.html:55, 66` and `SEO.tsx:20`); `rg -n "opengraph-image-v4" src index.html` returns nothing; v4 file still in `public/`. (c) OG preview check: after publish, the production URL pasted into a fresh OG debugger (e.g. opengraph.xyz) **and** into WhatsApp or Telegram shows the new image; screenshot attached. (d) `PublicProfile.tsx` per-page override reviewed, result noted. |
@@ -115,7 +118,7 @@ Order that keeps the live site coherent: WP-0 → WP-1 → (WP-2, WP-3 in any or
 |---|---|---|---|---|
 | R1 | No masters in repo; an image-model edit misdraws a letter or the gold | §5 | path 1 default; path 3 only on Sasha's yes; pixel check in the PR | not merged until Gate G |
 | R2 | New lockup shifts the emblem; the moon-medallion ring no longer sits on it | `MoonMedallion.tsx`, `SpacesRail.tsx` | WP-1 DoD (a), (c): pixel diff of the emblem region, rail screenshot | revert the WP-1 PR (the old file returns, same name) |
-| R3 | New text is wider or taller than the old (`the original` is longer than `YOU`) and the canvas or rail clips it | I1 padding geometry (~93.5 % × 47.5 %) | keep canvas sizes; fit the text into the old text block; rail screenshot | revert |
+| R3 | New text is wider or taller than the old (`original` is longer than `YOU`) and the canvas or rail clips it | I1 padding geometry (~93.5 % × 47.5 %) | keep canvas sizes; fit the text into the old text block; rail screenshot | revert |
 | R4 | Share previews keep the old image for people who shared the link before | OG | new file name `…-v5.png`; old v4 kept | point both references back to v4 (2 lines in `index.html`, 1 in `SEO.tsx`) |
 | R5 | Word collision: «original» already names the Original octahedron mark (`original-octahedron-mark.png`), `TheOriginalsPage`, and `/you` «[ 01 · THE ORIGINAL ]» | repo-wide | check the canon glossary and Sasha's intent; he approved the line, so this is a note, not a block | — |
 | R6 | A same-name image replaced in `public/` would not refresh caches | `public/*` | only `src/assets/*` is replaced in place | — |
@@ -131,7 +134,7 @@ Rollback in one line: each package is a plain revert; images are replaced under 
 |---|---|---|---|
 | Q1 | Where are the masters of the lockups (I1–I4), and which typeface is the lettering? | «Regenerate from existing sources» has no source in the repo (§5) | none; image work waits |
 | Q2 | Is `/you` («YOU · BE ORIGINAL», teen orientation page; I4, 6 strings) inside «everywhere»? | It is a separate product page whose brand **is** the old tagline | in scope, because the issue says «everywhere it appears»; WP-5 is separable |
-| Q3 | Size hierarchy: today line 1 `YOU` is large and line 2 `be original.` small. For `the original` / `ME`, is `ME` the large line (it lands on ME) or does size follow position? And does the new text keep the final period (`ME.`)? | «Same layout» and «land on ME» can pull apart; the issue's exact strings carry no period | strings exactly as in §1 (no period); size: ask |
+| Q3 | Size hierarchy: today line 1 `YOU` is large and line 2 `be original.` small. For `original` / `ME`, is `ME` the large line (it lands on ME) or does size follow position? And does the new text keep the final period (`ME.`)? | «Same layout» and «land on ME» can pull apart; the issue's exact strings carry no period | strings exactly as in §1 (no period); size: ask |
 | Q4 | Images not opened by eye: `opengraph-image-v2.png`, `docs/08-content/carousel/*`, the rest of `docs/08-content/**` PNGs, rendered `start-0N` PNGs. Any more carry the tagline? | audit lists them as «unknown» | treated as historic (leave) |
 | Q5 | `etched-you-logo-on-lapis-v{1,2}` (I6) have no importer. Rebuild, leave, or delete? | the etched stone render has no source either | leave |
 | Q6 | ES / RU: text only, or also images per language? | per-language images are new work | text only (images English, as today) |
@@ -139,7 +142,7 @@ Rollback in one line: each package is a plain revert; images are replaced under 
 | Q8 | `docs/specs/my-ai/ai-familiar_tracker.md:286` rhymes «You → The Game of Being You → your AI». With Me the rhyme changes. | text decision, not a find-and-replace | leave, Sasha decides |
 | Q9 | Keep the emblem and the vertical bar exactly, so only the two text lines change? (I assume yes.) | the issue says text only | yes |
 | Q10 | Who publishes and how is it verified? (Lovable Publish per `site-routing-change.md`; Vercel check failed on #676.) | OG and live check happen after publish | author asks Sasha at WP-1 |
-| Q11 | Alt text: `the original ME` (proposal), or a different reading aloud? | accessibility wording is a new string | proposal |
+| Q11 | Alt text: `original ME` (proposal), or a different reading aloud? | accessibility wording is a new string | proposal |
 
 ## 9. Task-card and glossary note
 There is no card `docs/tasks/<ID>.md` for this issue (cards cover D-items). I read `docs/canon/glossary.md`; it has no entry for «original» or «tagline», and I added none. Terms the etalon needs are under «Proposed terms (draft)» in [brand-element-change.md](../../templates/brand-element-change.md), not here.
