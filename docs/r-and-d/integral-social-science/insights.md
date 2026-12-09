@@ -58,4 +58,4 @@ Open question: name, first holon, first prototype (a network of people building 
 - Non-state by design: a network of people, communities and cities; states are not members by default. Open membership, every participant's sovereignty.
 - First time in this lineage: digital infrastructure (the kontor, law and ledger become software).
 - Conscious infrastructure of uniqueness: membership and voice grow from each person's made-legible uniqueness and created value, not from origin or tokens.
-- Same pattern as the project: THE GAME OF BEING YOU / Digital Village = the person-level holon; Sovereign Founder Collective nodes = kontors; Planetary OS / knowledge graph = shared law; economy first, governance earned ("a village is people who already feed each other").
+- Same pattern as the project: THE GAME OF BEING ME / Digital Village = the person-level holon; Sovereign Founder Collective nodes = kontors; Planetary OS / knowledge graph = shared law; economy first, governance earned ("a village is people who already feed each other").

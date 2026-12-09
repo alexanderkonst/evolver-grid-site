@@ -592,7 +592,7 @@ const Village = () => {
       <main>
         <section className={`vl-layer vl-map${place ? "" : " is-on"}`} aria-label={tr(t, "village.mapAria", "Digital Village map")}>
           <header className="vl-head vl-intro">
-            <p className="vl-mono">{tr(t, "village.eyebrow", "The Game of Being You")}</p>
+            <p className="vl-mono">{tr(t, "village.eyebrow", "The Game of Being Me")}</p>
             <h1>{tr(t, "village.title", "The Digital Village")}</h1>
             <p className="vl-mono vl-moonline">{villageSkyMood(sky.phase, t)}</p>
           </header>

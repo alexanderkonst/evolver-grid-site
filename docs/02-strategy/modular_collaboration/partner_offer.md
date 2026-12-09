@@ -1,4 +1,4 @@
-# Partner offer · Bring your module into the Game of Being You
+# Partner offer · Bring your module into the Game of Being Me
 
 v2.1 draft · 2026-11-22 · Hark, from Sasha's chat decisions 2026-11-22 11:00–11:59 and 14:14 (firmer wording: social contract). Replaces v1 (10% commission). Not published; Sasha approves the text. Background: [referrals_both_ways.md](./referrals_both_ways.md), [launch_from_corpus.md](./launch_from_corpus.md) §1.
 

@@ -13,7 +13,7 @@ v1 · 2026-11-21 · Hark. Sasha asked (2026-11-21 13:16): read their landing, bl
 
 https://www.planetir.org/planeteers/aleksandr_konstantinov_3s012
 
-Filled: headline and bio (his canon wording: founder of FindYourTopTalent.com / The Game of Being You, MIT Sloan MBA, ex-Google), home «Nayarit, Mexico» (the map has no San Pancho), interests Collaboration · AI & Human-Centered Technology · consciousness exploration, LinkedIn and website links. Completeness 7/7. Left for Sasha: photo (shows «AK» initials), Soulprint, reflection prompts. Existing content kept (5 creations, dreams, 8 «I'm open to»).
+Filled: headline and bio (his canon wording: founder of FindYourTopTalent.com / The Game of Being Me, MIT Sloan MBA, ex-Google), home «Nayarit, Mexico» (the map has no San Pancho), interests Collaboration · AI & Human-Centered Technology · consciousness exploration, LinkedIn and website links. Completeness 7/7. Left for Sasha: photo (shows «AK» initials), Soulprint, reflection prompts. Existing content kept (5 creations, dreams, 8 «I'm open to»).
 
 ## Inside the platform (observed 2026-11-21)
 
@@ -103,7 +103,7 @@ Read-only desk research. No one was contacted. Prior intel: `docs/02-strategy/pa
 - **Partners named in 2026:** Vocating, RedPill, The Board Whisperers, Contexis/Cambridge, TPC and NO.17 Foundation (Impact Week), Four Worlds International Institute, The Hague Center, Internet Society NL, Save Palawan Movement.
 - **Funding:** round still open. No public close since May.
 
-## 6. Implications for a mutual connection with "The Game of Being You"
+## 6. Implications for a mutual connection with "The Game of Being Me"
 
 **Fit:**
 1. **Model match.**

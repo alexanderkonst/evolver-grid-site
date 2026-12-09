@@ -2,7 +2,7 @@
 
 *Sasha, 2026-10-27: «Продолжай привносить улучшения в игру по плану. Отчитывайся, пересматривай план в сторону улучшения самого планирования работ.»*
 
-A standing instruction for any long-running build (first applied to The Game of Being You). Evolver runs it without asking; forks that are Sasha's (money, strategy, public-facing, privacy, migrations) still go to him.
+A standing instruction for any long-running build (first applied to The Game of Being Me). Evolver runs it without asking; forks that are Sasha's (money, strategy, public-facing, privacy, migrations) still go to him.
 
 ## Meta-description
 - Level / parent: L2 · Ops & Agents (proposed L1, awaiting Sasha's confirmation, Meta-Template T3) · parent: [meta-template.md](./meta-template.md)
@@ -11,7 +11,7 @@ A standing instruction for any long-running build (first applied to The Game of 
 - What emerges: a long build that keeps getting done, and a way of planning that gets better with every wave.
 - As a part of the whole: the Meta-Template sees this as the template applied to its own evolution: emergence turned back on the process that produces it, so the whole improves not only what it makes but how it makes it (the same move as Meta-Template §7.4 and T11).
 - Siblings / repeats: Meta-Template §7 self-extension protocol and T11 review rhythm (this loop at the level of templates); Equilibrium daily loop and the Hexagon Cycle (PST Technology 161) as the same cycle in a person and a product; Spec & handoff to Claude Code (its build step).
-- Status · applied in · last reviewed: in use · The Game of Being You (from 2026-10-27) · 2026-10-27
+- Status · applied in · last reviewed: in use · The Game of Being Me (from 2026-10-27) · 2026-10-27
 
 ## The loop
 1. **Take the next item from the plan.** The plan is the source of truth (for the game: `docs/02-strategy/game_of_being_you.md` §14.8 Scope of Work and the §15 queue). Work in the plan's order; don't invent side quests.
@@ -40,4 +40,4 @@ A standing instruction for any long-running build (first applied to The Game of 
 | 2026-10-30 | Game v1 (#227, #229) | A branch left waiting while main moved (the Home rename touched 5 of its files) cost ~25 min of hand-merging in a sandbox with no git remote; the rename sweep and the new place were planned on the same files. Lovable showed «up to date» before any Publish click: merges to main appear to deploy on their own. | Land a repo-wide rename before queued branches start, or after they merge, never in between; when a branch is behind, merge main into it through the git data API (tarball → `git merge-file` → blobs/tree/commit with two parents) rather than waiting for Claude. Check the live site first; click Publish only if Lovable shows pending changes. |
 
 ## Applied in
-- The Game of Being You (from 2026-10-27)
+- The Game of Being Me (from 2026-10-27)

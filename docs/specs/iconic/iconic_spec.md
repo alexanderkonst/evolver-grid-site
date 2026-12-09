@@ -1,4 +1,4 @@
-# The Game of Being You — Iconic Spec: from 43 to 75 in six weeks
+# The Game of Being Me — Iconic Spec: from 43 to 75 in six weeks
 
 **Started:** 2026-10-30 · **Author:** Evolver (Hark), for Sasha's review
 **Status:** v1 spec. No `src/` changes, no issues opened yet.

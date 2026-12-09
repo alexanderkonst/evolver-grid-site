@@ -75,7 +75,7 @@
 
 ### Rules of thumb
 - One episode = one idea, 90–120 s (about 220–300 spoken words).
-- Module = a theme of the structure; course = a short, self-paced experience with Intro, Outro and one badge (Game of Being You rules).
+- Module = a theme of the structure; course = a short, self-paced experience with Intro, Outro and one badge (Game of Being Me rules).
 - Keep the source of each episode traceable (which workshop/paragraph) so the course can be improved live.
 - Mark claims honestly: established vs. hypothesis (esp. for science).
 - **Roast the architecture before writing episodes** (Nature, 2026-11-26): after steps 1–2, run one roast cycle + crash-test ([roasting.md](./roasting.md)) on result + structure, write architecture v2, then the texts. It caught the uncheckable result and the missing final rite.

@@ -8760,7 +8760,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ### 🔥 Implications — AI draft
 
-- **1st order.** The Game of Being You does not compete with other games on fun. It stands at the point where the map meets the territory.
+- **1st order.** The Game of Being Me does not compete with other games on fun. It stands at the point where the map meets the territory.
 - **2nd order.** The pitch line: games spent five thousand years imitating life; this is a game that is your life.
 - **3rd order.** After the turn, the craft of game design becomes a craft of designing real lives, groups and places.
 
@@ -8775,13 +8775,13 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 - *Technology 164: Forecasting the Next Shift by the Invariant*: the almanac this came from.
 - *Technology 136: The Business Learns to Recognize Itself (Mirror Fidelity as Growth)*: fidelity of the mirror as growth.
 - *Technology 117: The Learning Ledger and the Meta-Game*.
-- Game design almanac and Game of Being You blueprint, evolver-grid-site docs (written 2026-10-26/27).
+- Game design almanac and Game of Being Me blueprint, evolver-grid-site docs (written 2026-10-26/27).
 
 ---
 
 ## Technology 163: Articulating Life Itself (мы же саму жизнь артикулируем) (oral, Oct 26–27, 2026)
 
-> *Oral · October 26–27, 2026 · chat with Hark, designing the mechanics of The Game of Being You. The idea is Sasha's own, said as a question.*
+> *Oral · October 26–27, 2026 · chat with Hark, designing the mechanics of The Game of Being Me. The idea is Sasha's own, said as a question.*
 
 ### 🫀 Essence — in Sasha's words
 
@@ -8820,7 +8820,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 - *Technology 162: The Map Becomes the Territory*.
 - *Technology 136: The Business Learns to Recognize Itself (Mirror Fidelity as Growth)*.
 - *Technology 154: The Mirror Must Not Lag*: the reflection stays live.
-- Game of Being You blueprint, "Fidelity Principle" (decision of 2026-10-26).
+- Game of Being Me blueprint, "Fidelity Principle" (decision of 2026-10-26).
 
 ---
 
@@ -8940,7 +8940,7 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 - *Technology 165: Entry at 8, Compatible with 9 and 10*: stage 9 in miniature.
 - *Technology 144: Terms Once, Attribution Cheapest (The Commons Bedrock)*.
 - *Technology 139: The Load Order (Scales Grow Concurrently, Open Sequentially)*.
-- Game of Being You blueprint, Village chapter (2026-10-27).
+- Game of Being Me blueprint, Village chapter (2026-10-27).
 
 ---
 
@@ -9668,7 +9668,7 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 > — *chat of 2026-11-17, 13:27 MST*
 
 ### The steps
-1. **Core.** Name your product's core in one line (Game of Being You: a game that returns the player to real life).
+1. **Core.** Name your product's core in one line (Game of Being Me: a game that returns the player to real life).
 2. **Analogues.** List iconic works with the same core (Ready Player One; Heroes III).
 3. **Rooms.** Find where their fans gather.
 4. **Bridge line.** «I built X, but in real life», said as a fan.
@@ -9681,7 +9681,7 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 - **Cautions.** Respect fan rooms' rules on self-promotion; the core must truly match, or fans read it as appropriation; never use a franchise's trademarks in the product name.
 
 ### Cross-references — Connects to
-- Game of Being You; *Technology 183: Signal Authorship* (the bridge line is a signal, AI helps find rooms).
+- Game of Being Me; *Technology 183: Signal Authorship* (the bridge line is a signal, AI helps find rooms).
 
 
 ## Technology 185: The Visible Shift — Measure in Their Words (видимый сдвиг: замер словами клиента) (oral, Nov 17, 2026)

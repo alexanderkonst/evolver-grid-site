@@ -67,7 +67,7 @@ Ordered from outside the model to the person. Microsoft's definition: the harnes
 | **7. Personal AI OS (all layers joined, many models underneath)** | One "my AI" across apps and models | OpenClaw, Hermes Agent, Poke, Perplexity Computer, Hark; Sasha's setup | The companion itself (Sputnik) |
 | **8. Sovereign / local stack** | The AI lives with you, not a provider | llama.cpp, Ollama, LM Studio, MLX, vLLM; Qwatra Node | The home |
 
-**What the market lacks (finding).** Layers 2–5 are crowded and standardising (Linux Foundation). Layer 6, a deep model of the person's uniqueness (top talent, developmental stage, values, purpose), is almost empty: products store *facts and preferences* about a user, not *who they are*. The Game of Being You produces exactly that data. This is the defensible gap.
+**What the market lacks (finding).** Layers 2–5 are crowded and standardising (Linux Foundation). Layer 6, a deep model of the person's uniqueness (top talent, developmental stage, values, purpose), is almost empty: products store *facts and preferences* about a user, not *who they are*. The Game of Being Me produces exactly that data. This is the defensible gap.
 
 ---
 

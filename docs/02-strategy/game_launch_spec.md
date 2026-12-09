@@ -1,4 +1,4 @@
-# The Game of Being You — launch spec (Module 1)
+# The Game of Being Me — launch spec (Module 1)
 
 v1, 2026-11-21. Source of the rows: Sasha's notebook (2026-11-20, ledger B1/B2). Canon: [golden_age_canon.md](./golden_age_canon.md) face 1 · Blueprint: [game_of_being_you.md](./game_of_being_you.md) (GoBY).
 Key documents and this moon: [golden_age_canon.md §0](./golden_age_canon.md) (the set to keep in view) and its §5 (this moon's tasks).

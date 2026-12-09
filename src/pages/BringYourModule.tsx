@@ -158,8 +158,8 @@ const BringYourModule = () => {
       }}
     >
       <SEO
-        title="Bring your module | Game of Being You"
-        description="Bring your course, product or sessions into the Game of Being You."
+        title="Bring your module | Game of Being Me"
+        description="Bring your course, product or sessions into the Game of Being Me."
         path="/bring-your-module"
         noIndex
       />
@@ -190,7 +190,7 @@ const BringYourModule = () => {
           Bring your module
         </h1>
         <p className="text-base sm:text-lg" style={body}>
-          Bring your course, product or sessions into the Game of Being You. Players find your work inside the
+          Bring your course, product or sessions into the Game of Being Me. Players find your work inside the
           game's village and go to your own site to buy. You keep your site, your prices and your clients.
         </p>
         <p className="text-base sm:text-lg" style={body}>
