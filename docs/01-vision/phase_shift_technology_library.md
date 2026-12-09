@@ -10357,11 +10357,20 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 > «В каждый момент подсознанию видно человека, который наиболее похож на идеального клиента (ВАЖНЕЙШАЯ ЗАМЕТКА: РОВНО В ТОЙ СТЕПЕНИ, НАСКОЛЬКО МЫ НАШЕГО ИДЕАЛЬНОГО КЛИЕНТА ВИДИМ)» — *translated:* "At every moment the subconscious sees the person most like the ideal client (MOST IMPORTANT NOTE: EXACTLY TO THE DEGREE THAT WE SEE OUR IDEAL CLIENT)." *(2026-12-09 15:24 MST)*
 >
 > «То есть рич аут - просто по одному писать конкретным людям личное сообщение, такое, как получится. И смотреть что будет. Дальше просто повторять этот процесс.» — *translated:* "So outreach is simply writing, one at a time, to specific people a personal message, however it comes out. And watching what happens. Then just repeating the process." *(2026-12-09 15:24 MST)*
+>
+> «Это как "лазерная указка" идеальных клиентов устроена. 2 компонента: ИИ находит по одному людей максимально похожих на идеальных клиентов. А дальше каждый акт - просто написать кому-то кто приходит в голову.» — *translated:* "This is how the 'laser pointer' to ideal clients works. Two components: AI finds, one at a time, the people most like the ideal clients. And then each act is simply writing to someone who comes to mind." *(2026-12-09 16:09 MST)*
+>
+> «Если никто из существующих коннекшенов не приходит, то можно открывать ЛинкдИн и писать там. Или подобный канал который позволяет писать. Или в комментариях писать человеку. ИИ все это может находить. А усилитель для поля - свой сигнал в разных местах расположить.» — *translated:* "If none of the existing connections comes to mind, you can open LinkedIn and write there. Or a similar channel that lets you write. Or write to the person in the comments. AI can find all of this. And the amplifier for the field is placing your own signal in different places." *(2026-12-09 16:09 MST)*
+>
+> «Надо только чтобы уникальный бизнес был оформленный уже.» — *translated:* "It only needs the unique business to be already formed." *(2026-12-09 16:09 MST)*
 
 ### The steps
-1. **See.** Let the person most like your ideal client come into view. How clearly you see the ideal client sets how well you choose.
-2. **Write to one.** One personal message to that one person, however it comes out.
+0. **Prerequisite: a formed unique business.** The clearer it is, the clearer the picture of the ideal client.
+1. **See (the laser pointer).** Two components: AI finds, one at a time, the people most like the ideal client; and you notice whoever comes to mind. How clearly you see the ideal client sets how well you choose.
+2. **Write to one.** One personal message to that one person, however it comes out: to an existing connection; if none comes to mind, on LinkedIn or another channel that lets you write, or in the comments under their post.
 3. **Watch.** See what happens. Then repeat.
+
+**Amplifier for the field.** Place your own signal in many places: every profile and page where you can be found says who you are and whom you serve.
 
 ### 🧠 Significance — AI draft
 *AI draft, for Sasha to rewrite in his voice.*
