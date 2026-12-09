@@ -277,6 +277,8 @@ export const NATURE: CourseConfig = {
     taglineKey: "courseNature.tagline",
     infographic: "/infographics/courses/nature/N00.png",
     leadKey: "courseNature.lead",
+    // Sasha, 2026-12-09 (issue #688): the page shows only the videos. All the data above stays; the page does not draw it.
+    videosOnly: true,
     modules: NATURE_COURSE_MODULES,
     practices: [],
     outro: {

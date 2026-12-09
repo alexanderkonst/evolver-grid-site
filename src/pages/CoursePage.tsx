@@ -62,6 +62,8 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     const current = episodes[currentIndex];
     // Only read when the course has Ask AI cards; a guest or a failed read gives {} (every token falls back to «ask me»).
     const askContext = useCourseAskContext();
+    // Videos-only page (CourseConfig.videosOnly, issue #688): title + video per episode, nothing else.
+    const lean = course.videosOnly === true;
     const outro = course.outro ?? {
         to: ZOG_ENTRY_PATH,
         titleKey: "course.ctaTitle",
@@ -166,17 +168,17 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         {courseTitle}
                     </span>
                 </h1>
-                <CourseVersionInfo course={course} />
+                {!lean && <CourseVersionInfo course={course} />}
                 <p className="text-base sm:text-lg italic max-w-2xl" style={BODY_STYLE}>
                     {t(course.taglineKey)}
                 </p>
-                {course.leadKey && (
+                {!lean && course.leadKey && (
                     <p className="text-sm sm:text-base max-w-2xl mt-3" style={BODY_STYLE}>
                         {t(course.leadKey)}
                     </p>
                 )}
                 {/* The whole mini-training on one sheet (CourseConfig.infographic, issue #613); no image, no card. */}
-                {course.infographic && (
+                {!lean && course.infographic && (
                     <section aria-label={t("course.wholeInfographic")} className="mt-4 max-w-2xl">
                         <InfographicLightbox
                             src={course.infographic}
@@ -203,7 +205,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
 
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 lg:gap-8">
                 {/* Main column: episode header, 1 See (infographic), 2 Understand (video, points), 3 Do (Ask AI, practice), prev/next, CTA, practices */}
-                <main className="min-w-0 space-y-6">
+                <main className="min-w-0 space-y-6" data-testid="course-episode">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
                             <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
@@ -212,7 +214,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             <h2 className="text-2xl sm:text-3xl font-semibold leading-tight" style={TITLE_STYLE}>
                                 {current.title}
                             </h2>
-                            {current.promiseKey && (
+                            {!lean && current.promiseKey && (
                                 <p className="mt-1 text-sm sm:text-base leading-snug" style={BODY_STYLE}>
                                     {t(current.promiseKey)}
                                 </p>
@@ -235,7 +237,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
 
-                    {infographics.length > 0 && (
+                    {!lean && infographics.length > 0 && (
                         <section aria-labelledby="course-step-see" className="space-y-3" data-testid="step-see">
                             <h3 id="course-step-see" className="text-xl font-semibold" style={TITLE_STYLE}>
                                 {t("course.stepNumbered", { n: 1, label: t("course.step.see") })}
@@ -252,10 +254,17 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </section>
                     )}
 
-                    <section aria-labelledby="course-step-understand" className="space-y-4" data-testid="step-understand">
-                        <h3 id="course-step-understand" className="text-xl font-semibold" style={TITLE_STYLE}>
-                            {t("course.stepNumbered", { n: 2, label: t("course.step.understand") })}
-                        </h3>
+                    <section
+                        aria-labelledby={lean ? undefined : "course-step-understand"}
+                        aria-label={lean ? current.title : undefined}
+                        className="space-y-4"
+                        data-testid="step-understand"
+                    >
+                        {!lean && (
+                            <h3 id="course-step-understand" className="text-xl font-semibold" style={TITLE_STYLE}>
+                                {t("course.stepNumbered", { n: 2, label: t("course.step.understand") })}
+                            </h3>
+                        )}
                         {!textOnly && (
                             <div
                                 className="relative w-full overflow-hidden rounded-2xl bg-black"
@@ -286,7 +295,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             </div>
                         )}
 
-                        {hasPoints && (
+                        {!lean && hasPoints && (
                             <section
                                 className="rounded-2xl p-5 sm:p-7 liquid-glass-strong"
                                 style={CARD_STYLE}
@@ -301,7 +310,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         )}
                     </section>
 
-                    {hasDo && (
+                    {!lean && hasDo && (
                         <section aria-labelledby="course-step-do" className="space-y-4" data-testid="step-do">
                             <h3 id="course-step-do" className="text-xl font-semibold" style={TITLE_STYLE}>
                                 {t("course.stepNumbered", { n: 3, label: t("course.step.do") })}

@@ -93,6 +93,13 @@ export interface CourseConfig {
     modules: CourseModule[];
     practices: CoursePractice[];
     /**
+     * Videos-only page (Nature, issue #688): the player shows the course name, one subtitle, and per
+     * episode its title and its video, plus the contents, prev/next and the outro door. It does NOT render
+     * the lead line, version info, infographics, points, Ask AI card or practice. The data stays in the
+     * course file; the page just does not draw it. Omitted = the full See / Understand / Do page.
+     */
+    videosOnly?: boolean;
+    /**
      * Where the last episode leads. Omitted = the default door to Zone of Genius.
      * All three texts are i18n keys.
      */
