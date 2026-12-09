@@ -54,8 +54,8 @@ jobs:
       - name: Install the suite
         run: npm ci --no-audit --no-fund
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
 
       # No Vercel: build the PR's app in this job and serve it locally (Vercel removed from the pipeline 2026-12-04).
       - name: Build and serve the app
