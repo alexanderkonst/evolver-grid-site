@@ -3422,7 +3422,7 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
             <div className="flex justify-center pt-6 pb-2">
               <img
                 src={youHoloLockup}
-                alt="original ME"
+                alt="as I am"
                 className="h-12 w-auto object-contain select-none"
                 draggable={false}
                 style={{ opacity: 0.88, filter: 'drop-shadow(0 0 18px rgba(140, 120, 255, 0.22))' }}

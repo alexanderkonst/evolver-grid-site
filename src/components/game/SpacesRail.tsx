@@ -770,7 +770,7 @@ const SpacesRail = ({
                                 {isDefaultYouSkin ? (
                                     <img
                                         src={brandLogo}
-                                        alt="original ME"
+                                        alt="as I am"
                                         className="w-[304px] max-w-none h-auto object-contain opacity-[0.82]"
                                         draggable={false}
                                         style={{
@@ -781,7 +781,7 @@ const SpacesRail = ({
                                 ) : (
                                     <img
                                         src={brandLogo}
-                                        alt="original ME"
+                                        alt="as I am"
                                         className="w-[304px] max-w-none h-auto object-contain brand-breath"
                                         draggable={false}
                                     />

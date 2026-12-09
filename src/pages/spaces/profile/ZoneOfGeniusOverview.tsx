@@ -851,7 +851,7 @@ const ZoneOfGeniusOverview = () => {
                 <div className="mt-10 mb-4 flex justify-center">
                     <img
                         src={youLockup}
-                        alt="original ME"
+                        alt="as I am"
                         className="h-12 w-auto object-contain opacity-90 select-none"
                         draggable={false}
                     />

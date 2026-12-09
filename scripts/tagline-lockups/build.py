@@ -60,8 +60,9 @@ NOKERN = {"features": ["-kern"]} if features.check("raqm") else {}
 # "lines" = each line keeps the colour of its own old line. GOLD_FIELD=block python3 build.py writes that variant.
 GOLD_MODE = os.environ.get("GOLD_FIELD", "you")
 # Tagline per language. EN: «original» above, ME below (no article). ES (Sasha, 2026-12-09 14:32 MST): YO above, «original» below. RU (Sasha, 2026-12-09: «Вот я»): «вот» above, «Я» below, the same v4 rules.
-TAGLINES = {"en": ("original", "ME"), "es": ("original", "YO"), "ru": ("вот", "Я")}
-ORDERS = {"en": "small_top", "es": "big_top", "ru": "small_top"}
+TAGLINES = {"en": ("as", "I"), "es": ("original", "YO"), "ru": ("вот", "Я")}
+THREE = ("as", "I", "am")   # EN (Sasha, 2026-12-09): three stacked lines «as» (small), «I» (big), «am» (small); build3()
+ORDERS = {"en": "three_line", "es": "big_top", "ru": "small_top"}
 ORDER = ORDERS["en"]
 LANG = "en"
 SMALL_TXT, BIG_TXT = TAGLINES[LANG]
@@ -421,6 +422,23 @@ def fit_big_weight(rgba, big, old):
 
 
 # ------------------------------------------------------------------ build one lockup
+def paste_line(out, mask, xo, yo, col):
+    """Alpha-composite one coloured line (mask float 0..1 at canvas offset xo, yo; col = RGB per mask pixel) onto the RGBA canvas `out`, in place."""
+    H, W = out.shape[:2]
+    hh, ww = mask.shape
+    y_lo, y_hi = max(0, yo), min(H, yo + hh)
+    x_lo, x_hi = max(0, xo), min(W, xo + ww)
+    a_new = mask[y_lo - yo:y_hi - yo, x_lo - xo:x_hi - xo]
+    c_new = col[y_lo - yo:y_hi - yo, x_lo - xo:x_hi - xo]
+    dst = out[y_lo:y_hi, x_lo:x_hi].astype(np.float64)
+    a_dst = dst[..., 3:4] / 255.0
+    a_n = a_new[..., None]
+    a_out = a_n + a_dst * (1 - a_n)
+    rgb = (c_new * a_n + dst[..., :3] * a_dst * (1 - a_n)) / np.maximum(a_out, 1e-6)
+    out[y_lo:y_hi, x_lo:x_hi, :3] = np.clip(rgb, 0, 255).round().astype(np.uint8)
+    out[y_lo:y_hi, x_lo:x_hi, 3] = np.clip(a_out[..., 0] * 255, 0, 255).round().astype(np.uint8)
+
+
 def mark_centre_y(alpha, clear_x):
     ys = np.nonzero((alpha[:, :clear_x] > 0.5).any(axis=1))[0]
     return (ys.min() + ys.max() + 1) / 2.0
@@ -544,17 +562,7 @@ def build(job):
             fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - fmat.off[1]).astype(int), 0, fmat.field.shape[0] - 1)
             base_rgb = fmat.field[fy, fx]
         col = np.clip(base_rgb + mat.bevel(mask), 0, 255)
-        y_lo, y_hi = max(0, yo), min(H, yo + hh)
-        x_lo, x_hi = max(0, xo), min(W, xo + ww)
-        a_new = mask[y_lo - yo:y_hi - yo, x_lo - xo:x_hi - xo]
-        c_new = col[y_lo - yo:y_hi - yo, x_lo - xo:x_hi - xo]
-        dst = out[y_lo:y_hi, x_lo:x_hi].astype(np.float64)
-        a_dst = dst[..., 3:4] / 255.0
-        a_n = a_new[..., None]
-        a_out = a_n + a_dst * (1 - a_n)
-        rgb = (c_new * a_n + dst[..., :3] * a_dst * (1 - a_n)) / np.maximum(a_out, 1e-6)
-        out[y_lo:y_hi, x_lo:x_hi, :3] = np.clip(rgb, 0, 255).round().astype(np.uint8)
-        out[y_lo:y_hi, x_lo:x_hi, 3] = np.clip(a_out[..., 0] * 255, 0, 255).round().astype(np.uint8)
+        paste_line(out, mask, xo, yo, col)
         placed[key] = (nx0, ny0, nx1, ny1)
 
     # re-centre the WHOLE lockup (mark + text) on its canvas, by whole pixels
@@ -577,6 +585,121 @@ def build(job):
         me_h=placed["big"][3] + 1 - placed["big"][1], orig_h=placed["small"][3] + 1 - placed["small"][1], old_small_h=old["small_h"],
         you_iou=iou_you, you=dict(px=px_fit, wght=w_fit, track=tr_fit, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old["baseline"], box=job["big"]),
         me_w=placed["big"][2] - placed["big"][0] + 1, orig_w=placed["small"][2] - placed["small"][0] + 1, old_big_w=old["big_w"], old_small_w=old["small_w"],
+    )
+    return out, info
+
+
+def ink_ratios(txt, wght):
+    """Ink extent of txt per px of font size: (above the baseline, below the baseline)."""
+    b = font_at(250.0, wght).getbbox(txt, anchor="ls")
+    return -b[1] / SS / 250.0, b[3] / SS / 250.0
+
+
+def build3(job):
+    """EN «as / I / am» (Sasha, 2026-12-09): three stacked lines centred on one axis, «as» (small), «I» (big), «am» (small).
+    Small words: Inter 400, tracking 0.08 em, ONE font size for both, the size of the old «be original.» letters (the round «o» of the old line, width and height).
+    «I»: Inter 425, as large as the block allows: cap height = the ink height of the old YOU (rule 1), and smaller only as far as the block must fit the height of the mark.
+    Gaps (ink to ink) = the old gap between YOU and «be original.» (twice). The block is centred on the emblem. The left edge of the block is where the old YOU's left edge was
+    (the widest line starts there), then the whole lockup is re-centred on its canvas. ONE colour field over all three lines (the old YOU's field stretched over the block)."""
+    rgba = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).copy()
+    H, W = rgba.shape[:2]
+    old = measure_old(rgba, job["big"], job["small"])
+    a_old = rgba[..., 3].astype(np.float64) / 255.0
+    w_fit, iou_you = fit_big_weight(rgba, job["big"], old)   # evidence for the font only (compare/you-overlay-*.png)
+    px_fit, tr_fit = you_params(old, w_fit)
+    w_big, w_small = W_BIG, W_SMALL
+
+    bx0, by0, bx1, by1 = old["box"]
+    cy = mark_centre_y(a_old, job["clear_x"])
+    m_rows = np.nonzero((a_old[:, :job["clear_x"]] > 0.5).any(axis=1))[0]
+    win_top, win_bot = float(m_rows.min()), float(m_rows.max() + 1)
+    room = (win_bot - win_top) - 1.0   # 1 px of air: the round «a», «s», «m» overshoot, and their antialiased fringe must not reach the mark's rows
+
+    # small size: the old «be original.» letters (its round «o»), width and height averaged, as in v3
+    ow_r, oh_r = o_ratios(w_small)
+    small_px = 0.5 * (old["o_w"] / ow_r + old["o_h"] / oh_r)
+    track_small = TRACK_SMALL * small_px
+    t_as, b_as = ink_ratios(THREE[0], w_small)
+    t_am, b_am = ink_ratios(THREE[2], w_small)
+    h_as, h_am = (t_as + b_as) * small_px, (t_am + b_am) * small_px
+    gap = old["gap"]
+    cap_r, _, _ = metric_ratios(w_big)
+    i_target = old["big_ink_h"]                                  # rule 1: cap height = the ink height of the old YOU
+    i_room = room - h_as - h_am - 2 * gap
+    i_h = min(i_target, i_room)
+    big_px = i_h / cap_r
+    total_h = h_as + gap + i_h + gap + h_am
+
+    top = cy - total_h / 2.0
+    as_base = top + t_as * small_px
+    big_base = top + h_as + gap + i_h
+    am_base = big_base + gap + t_am * small_px
+
+    # widest line of the block starts where the old YOU's left edge was; the other two lines are centred on the same axis
+    widths = {k: ink_width(t, px, w, tr) for k, t, px, w, tr in
+              (("as", THREE[0], small_px, w_small, track_small), ("I", THREE[1], big_px, w_big, 0.0), ("am", THREE[2], small_px, w_small, track_small))}
+    block_w = max(widths.values())
+    widest = max(widths, key=widths.get)
+    cx = job["big"][0] + block_w / 2.0
+    spec = {"as": (THREE[0], small_px, w_small, track_small, as_base), "I": (THREE[1], big_px, w_big, 0.0, big_base), "am": (THREE[2], small_px, w_small, track_small, am_base)}
+    for _ in range(6):
+        t, px, wg, tr, base = spec[widest]
+        m0, xo0, _y = typeset(t, px, wg, tr, cx, base)
+        lx = int(np.nonzero((m0 > 0.5).any(axis=0))[0].min()) + xo0
+        if lx == job["big"][0]:
+            break
+        cx += (job["big"][0] - lx) * 0.25
+    mark_right_old = int(np.nonzero((a_old[:, :job["big"][0]] > 0.5).any(axis=0))[0].max()) + 1
+
+    out = rgba.copy()
+    out[:, job["clear_x"]:, :] = 0
+    mat_big, mat_small = Material(rgba, job["big"]), Material(rgba, job["small"])
+    lines = {}
+    for key, (t, px, wg, tr, base) in spec.items():
+        mask, xo, yo = typeset(t, px, wg, tr, cx, base)
+        ys, xs = np.nonzero(mask > 0.5)
+        lines[key] = (mask, xo, yo, (xs.min() + xo, ys.min() + yo, xs.max() + xo, ys.max() + yo))
+    nb = (min(l[3][0] for l in lines.values()), min(l[3][1] for l in lines.values()), max(l[3][2] for l in lines.values()), max(l[3][3] for l in lines.values()))
+    mode = "you" if os.environ.get("GOLD_FIELD") == "you" and job["mode"] != "block" else "block"   # default: ONE field over all three lines; GOLD_FIELD=you: each gold line runs the YOU gradient on its own
+    placed = {}
+    for key in ("as", "I", "am"):
+        mask, xo, yo, (nx0, ny0, nx1, ny1) = lines[key]
+        mat = mat_big if key == "I" else mat_small
+        hh, ww = mask.shape
+        yy, xx = np.mgrid[0:hh, 0:ww]
+        gx, gy = xx + xo, yy + yo
+        ox0, oy0, ox1, oy1 = job["big"]
+        if mode == "block":
+            u = (gx - nb[0]) / max(nb[2] - nb[0], 1)    # ONE field over the whole three-line block
+            v = (gy - nb[1]) / max(nb[3] - nb[1], 1)
+        else:
+            u = (gx - nx0) / max(nx1 - nx0, 1)
+            v = (gy - ny0) / max(ny1 - ny0, 1)
+        fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - mat_big.off[0]).astype(int), 0, mat_big.field.shape[1] - 1)
+        fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - mat_big.off[1]).astype(int), 0, mat_big.field.shape[0] - 1)
+        base_rgb = (mat_big.field_wide if job["mode"] == "block" else mat_big.field)[fy, fx]
+        paste_line(out, mask, xo, yo, np.clip(base_rgb + mat.bevel(mask), 0, 255))
+        placed[key] = (nx0, ny0, nx1, ny1)
+
+    cols = np.nonzero((out[..., 3] > INK_A).any(axis=0))[0]
+    dx = int(round(W / 2.0 - (int(cols.min()) + int(cols.max()) + 1) / 2.0))
+    out = shift_x(out, dx)
+    rows = np.nonzero((out[..., 3] > INK_A).any(axis=1))[0]
+    cols = np.nonzero((out[..., 3] > INK_A).any(axis=0))[0]
+    margins = dict(left=int(cols.min()), right=int(W - 1 - cols.max()), top=int(rows.min()), bottom=int(H - 1 - rows.max()))
+    new_top, new_bot = placed["as"][1], placed["am"][3] + 1
+    cxs = {k: (v[0] + v[2] + 1) / 2.0 for k, v in placed.items()}
+    info = dict(
+        w_me=w_big, w_orig=w_small, me_px=big_px, orig_px=small_px, track_me=0.03 * big_px, track_orig=track_small,
+        old_box=old["box"], shift=dx, margins=margins, mark_cy=cy, win=(win_top, win_bot), block=(new_top, new_bot),
+        block_fits=bool(new_top >= win_top - 0.5 and new_bot <= win_bot + 0.5), block_cy=(new_top + new_bot) / 2.0,
+        mark_to_text_old=float(job["big"][0] - mark_right_old), mark_to_text_new=float(min(v[0] for v in placed.values()) - mark_right_old),
+        scale=i_h / i_target, block_cx=cx, me_cx=cxs["I"], orig_cx=cxs["as"], am_cx=cxs["am"],
+        gap_old=old["gap"], gap_new=(placed["I"][1] - (placed["as"][3] + 1)), gap_new2=(placed["am"][1] - (placed["I"][3] + 1)), cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
+        me_h=placed["I"][3] + 1 - placed["I"][1], orig_h=placed["as"][3] + 1 - placed["as"][1], old_small_h=old["small_h"],
+        you_iou=iou_you, you=dict(px=px_fit, wght=w_fit, track=tr_fit, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old["baseline"], box=job["big"]),
+        me_w=placed["I"][2] - placed["I"][0] + 1, orig_w=placed["as"][2] - placed["as"][0] + 1, am_w=placed["am"][2] - placed["am"][0] + 1,
+        old_big_w=old["big_w"], old_small_w=old["small_w"], i_target=i_target, old_o=(old["o_w"], old["o_h"]), field_mode=mode,
     )
     return out, info
 
@@ -637,7 +760,7 @@ def compare_sheets(results, outdir, lang="en"):
             a = panel(old_arr, bg, info["old_box"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
             ob = info["old_box"]
             sb = (ob[0] + info["shift"], ob[1], ob[2] + info["shift"], ob[3])   # the new lockup is re-centred on its canvas: the old frame moves with it
-            b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{' / '.join((SMALL_TXT, BIG_TXT) if ORDER == 'small_top' else (BIG_TXT, SMALL_TXT))}»")
+            b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{' / '.join(THREE if ORDER == 'three_line' else (SMALL_TXT, BIG_TXT) if ORDER == 'small_top' else (BIG_TXT, SMALL_TXT))}»")
             row = Image.new("RGBA", (a.width + b.width + 12, a.height), (200, 200, 200, 255))
             row.paste(a, (0, 0))
             row.paste(b, (a.width + 12, 0))
@@ -715,10 +838,22 @@ def main():
     results = {}
     metrics = {}
     for name, job in JOBS.items():
-        arr, info = build(job)
+        arr, info = (build3 if ORDER == "three_line" else build)(job)
         results[name] = (arr, job, info)
         print(name, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in info.items()})
-        metrics[name] = dict(
+        if ORDER == "three_line":
+            metrics[name] = dict(
+                small=THREE[0], big=THREE[1], small2=THREE[2], order=ORDER, small_w=int(info["orig_w"]), small2_w=int(info["am_w"]), big_w=int(info["me_w"]),
+                small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4), big_px=round(info["me_px"], 2),
+                big_h_px=int(info["me_h"]), big_target_h_px=int(info["i_target"]), big_wght=info["w_me"], small_wght=info["w_orig"],
+                gap_top_px=int(info["gap_new"]), gap_bottom_px=int(info["gap_new2"]), gap_old_px=int(info["gap_old"]),
+                mark_to_text_px=round(info["mark_to_text_new"], 1), mark_to_text_old_px=round(info["mark_to_text_old"], 1),
+                block_fits_mark=info["block_fits"], block_rows=[round(float(v), 1) for v in info["block"]], mark_rows=[round(float(v), 1) for v in info["win"]],
+                block_cy=round(info["block_cy"], 1), mark_cy=round(info["mark_cy"], 1), margins=info["margins"], shift_px=info["shift"], field=info["field_mode"],
+                small_cx=round(float(info["orig_cx"]), 2), small2_cx=round(float(info["am_cx"]), 2), big_cx=round(float(info["me_cx"]), 2), block_cx=round(info["block_cx"], 2),
+            )
+        else:
+          metrics[name] = dict(
             small=SMALL_TXT, big=BIG_TXT, order=ORDER, small_w=int(info["orig_w"]), big_w=int(info["me_w"]),
             small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4),
             big_px=round(info["me_px"], 2), big_tracking_em=round(info["track_me"] / info["me_px"], 4),

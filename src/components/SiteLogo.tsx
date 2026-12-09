@@ -163,7 +163,7 @@ const SiteLogo = () => {
         >
             <img
                 src={brandLogo}
-                alt="original ME"
+                alt="as I am"
                 className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
                 style={{
                     filter: "drop-shadow(0 0 14px rgba(244, 212, 114, 0.3))",

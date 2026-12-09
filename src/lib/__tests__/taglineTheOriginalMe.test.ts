@@ -5,7 +5,7 @@ import en from "@/locales/en/common.json";
 import es from "@/locales/es/common.json";
 
 /**
- * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the tagline is «original / ME» (Sasha, final wording 2026-12-08 23:14 MST: no article).
+ * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the EN tagline is «as I am» (Sasha, 2026-12-09; it replaced «original ME», which had replaced «YOU / be original.»).
  * Most of it is pixels (the lockup images), so these tests pin the places where it is TEXT:
  * the alt of every lockup <img>, the /you page strings, and the share-image references.
  * RU strings are on hold (Sasha, 2026-12-08): they are deliberately not asserted here.
@@ -13,7 +13,7 @@ import es from "@/locales/es/common.json";
 
 const source = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
-const NEW_ALT = "original ME";
+const NEW_ALT = "as I am";
 
 /** Every component that renders a tagline lockup, with the number of lockup <img> tags that carry an alt. */
 const LOCKUP_COMPONENTS: Record<string, number> = {
@@ -27,7 +27,7 @@ const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/pages/YouBeOriginal.tsx": 2,
 };
 
-describe("tagline «original / ME» · alt text of the lockup images", () => {
+describe("tagline «as I am» / ES / RU · alt text of the lockup images", () => {
   for (const [path, count] of Object.entries(LOCKUP_COMPONENTS)) {
     it(`${path} describes the lockup as «${NEW_ALT}»`, () => {
       const code = source(path);
@@ -40,9 +40,9 @@ describe("tagline «original / ME» · alt text of the lockup images", () => {
     expect(source("src/pages/YouBeOriginal.tsx")).toContain(`aria-label="${NEW_ALT}"`);
   });
 
-  it("no lockup component keeps the article («the original ME»)", () => {
+  it("no lockup component keeps an earlier wording («original ME», «the original ME»)", () => {
     for (const path of Object.keys(LOCKUP_COMPONENTS)) {
-      expect(source(path)).not.toContain("the original ME");
+      expect(source(path)).not.toMatch(/(alt|aria-label)="[^"]*original ME/);
     }
   });
 
@@ -51,10 +51,10 @@ describe("tagline «original / ME» · alt text of the lockup images", () => {
   });
 });
 
-describe("tagline «original / ME» · /you page strings", () => {
+describe("tagline «as I am» / ES / RU · /you page strings", () => {
   it("en", () => {
-    expect(en.youpage.seoTitle).toBe("original ME · Professional Orientation for Teenagers");
-    expect(en.youpage.footerBrand).toBe("ORIGINAL · ME");
+    expect(en.youpage.seoTitle).toBe("as I am · Professional Orientation for Teenagers");
+    expect(en.youpage.footerBrand).toBe("AS I AM");
   });
 
   it("es: the big line is YO (Sasha's line: «YO original»)", () => {
@@ -68,13 +68,13 @@ describe("tagline «original / ME» · /you page strings", () => {
     }
   });
 
-  it("en has no article: «original ME», never «the original ME»", () => {
+  it("en carries no earlier wording: neither «original ME» nor «the original ME»", () => {
     // heroIndex «[ 01 · THE ORIGINAL ]» is a different line (section label), so only the two tagline strings are checked
-    expect(`${en.youpage.seoTitle} ${en.youpage.footerBrand}`).not.toMatch(/the original/i);
+    expect(`${en.youpage.seoTitle} ${en.youpage.footerBrand}`).not.toMatch(/original/i);
   });
 });
 
-describe("tagline «original / ME» · share preview", () => {
+describe("tagline «as I am» / ES / RU · share preview", () => {
   const png = (path: string) => {
     const buf = readFileSync(resolve(process.cwd(), path));
     return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), bytes: buf.length };
@@ -97,7 +97,7 @@ describe("tagline «original / ME» · share preview", () => {
   });
 });
 
-describe("tagline «original / ME» · lockup files keep their names and sizes", () => {
+describe("tagline «as I am» / ES / RU · lockup files keep their names and sizes", () => {
   it("the holographic PNG for /you is still 859×308", () => {
     const buf = readFileSync(resolve(process.cwd(), "src/assets/you-be-original-holo-transparent.png"));
     expect([buf.readUInt32BE(16), buf.readUInt32BE(20)]).toEqual([859, 308]);
@@ -116,7 +116,7 @@ describe("tagline «original / ME» · lockup files keep their names and sizes",
  * (EN «original» over «ME»; ES «YO» over «original», order confirmed by Sasha 2026-12-09 14:32 MST). scripts/tagline-lockups/build.py measures the ink of the two lines it
  * places and writes the numbers next to the before/after pictures; these tests read them (±1 px: antialiased edges).
  */
-describe("tagline «original / ME» · the small line is as wide as the big word", () => {
+describe("tagline «as I am» / ES / RU · the small line is as wide as the big word (ES, RU)", () => {
   const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
   const metrics = (lang: string) =>
     JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<
@@ -124,7 +124,7 @@ describe("tagline «original / ME» · the small line is as wide as the big word
       { small: string; big: string; small_w: number; big_w: number; small_cx: number; big_cx: number; small_tracking_em: number }
     >;
 
-  for (const [lang, small, big] of [["en", "original", "ME"], ["es", "original", "YO"], ["ru", "вот", "Я"]] as const) {
+  for (const [lang, small, big] of [["es", "original", "YO"], ["ru", "вот", "Я"]] as const) {
     for (const name of LOCKUPS) {
       it(`${lang} · ${name}: «${small}» spans the width of «${big}», both centred on the same axis`, () => {
         const m = metrics(lang)[name];
@@ -136,7 +136,7 @@ describe("tagline «original / ME» · the small line is as wide as the big word
   }
 
   it("the four lockups share one tracking for the small line", () => {
-    const tr = LOCKUPS.map((n) => metrics("en")[n].small_tracking_em);
+    const tr = LOCKUPS.map((n) => metrics("es")[n].small_tracking_em);
     expect(Math.max(...tr) - Math.min(...tr)).toBeLessThan(0.005);
   });
 
@@ -161,7 +161,7 @@ describe("tagline «original / ME» · the small line is as wide as the big word
  * Sasha (2026-12-09): ME must be set in exactly the font of the old YOU. The font was identified from the old raster (scripts/tagline-lockups/identify_font.py):
  * Inter, display optical size, no pair kerning. The overlay numbers are written by build.py next to the pictures (compare/you-overlay-*.png).
  */
-describe("tagline «original / ME» · ME is set in the font of the old YOU", () => {
+describe("tagline «as I am» / ES / RU · ME is set in the font of the old YOU", () => {
   const dir = "docs/specs/tagline-the-original-me/compare";
   const overlay = () =>
     JSON.parse(source(`${dir}/you-overlay.json`)) as Record<string, { iou: number; face: string; opsz: number; wght: number; tracking_em: number }>;
@@ -205,7 +205,7 @@ describe("tagline «original / ME» · ME is set in the font of the old YOU", ()
  * Rules v4 (Sasha approved the sketch docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp, 2026-12-09 14:23 MST), EN and ES (ES order: YO on
  * top, «original» below, Sasha 2026-12-09 14:32 MST). build.py writes the measurements next to the pictures (metrics-en.json, metrics-es.json).
  */
-describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
+describe("tagline «as I am» / ES / RU · rules v4 (EN, ES)", () => {
   const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
   type M = {
     big_wght: number; small_wght: number; big_tracking_em: number; small_tracking_em: number; gap_px: number; gap_old_px: number;
@@ -213,11 +213,10 @@ describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
     order: string;
   };
   const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, M>;
-  const m = () => metricsOf("en");
 
-  for (const [lang, order] of [["en", "small_top"], ["es", "big_top"], ["ru", "small_top"]] as const) {
+  for (const [lang, order] of [["en", "three_line"], ["es", "big_top"], ["ru", "small_top"]] as const) {
     for (const name of LOCKUPS) {
-      it(`${lang} · ${name}: ${lang === "es" ? "YO above «original»" : lang === "ru" ? "«вот» above «Я»" : "«original» above ME"}`, () => {
+      it(`${lang} · ${name}: ${lang === "es" ? "YO above «original»" : lang === "ru" ? "«вот» above «Я»" : "«as» / «I» / «am», three lines"}`, () => {
         expect(metricsOf(lang)[name].order).toBe(order);
       });
     }
@@ -236,7 +235,7 @@ describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
     expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/all-four-ru-before-after.png"))).toBe(true);
   });
 
-  for (const [lang, mm] of [["en", m], ["es", () => metricsOf("es")], ["ru", () => metricsOf("ru")]] as const) {
+  for (const [lang, mm] of [["es", () => metricsOf("es")], ["ru", () => metricsOf("ru")]] as const) {
   for (const name of LOCKUPS) {
     it(`${lang} · ${name}: big word Inter 425 at 0.03 em, «original» Inter 400 at 0.08 em`, () => {
       const x = mm()[name];
@@ -261,9 +260,9 @@ describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
   }
   }
 
-  it("only the 198 px «lockup» canvas needs the block scaled down to fit its emblem; the other three keep the old sizes", () => {
-    const all = m();
-    for (const n of ["main", "holo", "holo-transparent"]) expect(all[n].block_scale).toBe(1);
+  it("the ES block keeps the old sizes on main, holo and holo-transparent, and is scaled down on the 198 px «lockup» to fit its emblem", () => {
+    const all = metricsOf("es");
+    expect(all.main.block_scale).toBe(1);
     expect(all.lockup.block_scale).toBeGreaterThanOrEqual(0.9);
     expect(all.lockup.block_scale).toBeLessThan(1);
   });
@@ -271,5 +270,78 @@ describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
   it("the approved sketch and its script are committed as the reference", () => {
     expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp"))).toBe(true);
     expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/hark-v4-sketch.py"))).toBe(true);
+  });
+});
+
+/**
+ * EN «as I am» (Sasha, 2026-12-09): three stacked lines on one axis, «as» (small), «I» (big), «am» (small). Small words: Inter 400, tracking 0.08 em, one size for both.
+ * «I»: Inter 425, as large as the block allows (target: the ink height of the old YOU). The block fits the height of the mark, is centred on the emblem, and one colour
+ * field runs over all three lines. build.py writes the numbers to compare/metrics-en.json.
+ */
+describe("tagline «as I am» · EN three-line lockups", () => {
+  const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
+  type E = {
+    small: string; big: string; small2: string; order: string; small_w: number; small2_w: number; big_w: number; small_px: number; small_tracking_em: number;
+    big_h_px: number; big_target_h_px: number; big_wght: number; small_wght: number; gap_top_px: number; gap_bottom_px: number; gap_old_px: number;
+    mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_rows: number[]; mark_rows: number[]; block_cy: number; mark_cy: number;
+    margins: { left: number; right: number; top: number; bottom: number }; field: string; small_cx: number; small2_cx: number; big_cx: number;
+  };
+  const metrics = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-en.json")) as Record<string, E>;
+
+  for (const name of LOCKUPS) {
+    it(`${name}: «as» above «I» above «am», one axis`, () => {
+      const x = metrics()[name];
+      expect([x.small, x.big, x.small2, x.order]).toEqual(["as", "I", "am", "three_line"]);
+      expect(Math.abs(x.small_cx - x.big_cx)).toBeLessThanOrEqual(1);
+      expect(Math.abs(x.small2_cx - x.big_cx)).toBeLessThanOrEqual(1);
+    });
+
+    it(`${name}: small words Inter 400 at 0.08 em, «I» Inter 425`, () => {
+      const x = metrics()[name];
+      expect(x.small_wght).toBe(400);
+      expect(x.big_wght).toBe(425);
+      expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
+    });
+
+    it(`${name}: «I» is as large as the block allows (at most the old YOU height), the block fits the mark and is centred on the emblem`, () => {
+      const x = metrics()[name];
+      expect(x.big_h_px).toBeLessThanOrEqual(x.big_target_h_px);
+      expect(x.big_h_px).toBeGreaterThanOrEqual(0.75 * x.big_target_h_px);
+      expect(x.block_fits_mark).toBe(true);
+      expect(x.block_rows[0]).toBeGreaterThanOrEqual(x.mark_rows[0] - 0.5);
+      expect(x.block_rows[1]).toBeLessThanOrEqual(x.mark_rows[1] + 0.5);
+      expect(Math.abs(x.block_cy - x.mark_cy)).toBeLessThanOrEqual(1);
+      // "as" and "am" fill what is left: any more room would have gone to «I» (up to its target)
+      const left = x.mark_rows[1] - x.mark_rows[0] - (x.block_rows[1] - x.block_rows[0]);
+      expect(x.big_h_px >= x.big_target_h_px - 1 || left <= 4).toBe(true);
+    });
+
+    it(`${name}: both gaps are the old gap between YOU and «be original.»; mark-to-text distance is the old one`, () => {
+      const x = metrics()[name];
+      expect(Math.abs(x.gap_top_px - x.gap_old_px)).toBeLessThanOrEqual(1.5);
+      expect(Math.abs(x.gap_bottom_px - x.gap_old_px)).toBeLessThanOrEqual(1.5);
+      expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
+    });
+
+    it(`${name}: one colour field over all three lines; the lockup is centred on its canvas, nothing touches the edge`, () => {
+      const x = metrics()[name];
+      expect(x.field).toBe("block");
+      expect(Math.abs(x.margins.left - x.margins.right)).toBeLessThanOrEqual(1);
+      expect(Math.min(x.margins.left, x.margins.right, x.margins.top, x.margins.bottom)).toBeGreaterThanOrEqual(1);
+    });
+  }
+
+  it("the small words are one size and the same across the four lockups' ratio to «I» (no lockup has a different look)", () => {
+    const all = metrics();
+    const ratio = LOCKUPS.map((n) => all[n].small_px / all[n].big_h_px);
+    expect(Math.max(...ratio) - Math.min(...ratio)).toBeLessThan(0.25);
+  });
+
+  it("the before/after sheets are committed (white and dark, all four)", () => {
+    const dir = "docs/specs/tagline-the-original-me/compare";
+    expect(existsSync(resolve(process.cwd(), `${dir}/all-four-before-after.png`))).toBe(true);
+    for (const n of ["main", "lockup", "holo", "holo-transparent"]) {
+      for (const bg of ["white", "dark"]) expect(existsSync(resolve(process.cwd(), `${dir}/${n}-on-${bg}-before-after.png`))).toBe(true);
+    }
   });
 });
