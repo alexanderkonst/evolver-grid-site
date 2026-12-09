@@ -1,8 +1,8 @@
 # Signal Everywhere ETALON: one signal, every profile
 
 ## Meta-description
-- Name: Signal Everywhere ETALON · Version: v0.1 · born: 2026-12-09 (Sasha, 16:09 MST, from Technology 194 «I Choose My Clients»: «усилитель для поля - свой сигнал в разных местах расположить… апдейтить профили на всех страницах где профили могут висеть. И дать такую задачу ИИ.»).
-- Essence: the field amplifier of Technology 194. Wherever a person can find you, the same living signal says who you are and whom you serve, so the people most like your ideal client recognise themselves.
+- Name: Signal Everywhere ETALON · Version: v0.2 · born: 2026-12-09; v0.2 16:13 registry = Digital Surface Holomap, antenna of Technology 195 (Sasha, 16:09 MST, from Technology 194 «I Choose My Clients»: «усилитель для поля - свой сигнал в разных местах расположить… апдейтить профили на всех страницах где профили могут висеть. И дать такую задачу ИИ.»).
+- Essence: the antenna of Technology 195 «The Laser and the Antenna». Wherever a person can find you, the same living signal says who you are and whom you serve, so the people most like your ideal client recognise themselves.
 - Prerequisite: a formed unique business (canvas). No canvas, no run: the signal would be noise.
 - Shift carried: before: profiles written one by one, years apart, saying different things · after: one kernel, many surfaces, all on the same version · check: every surface in the registry shows the current kernel version.
 - Applies to: Sasha first (pilot), then every founder after their Unique Business canvas.
@@ -12,7 +12,7 @@
 2. **Approve once, render many.** The founder approves the kernel (one decision). Renderings to each surface's limits are mechanical and need no new decision.
 3. **Diff, never redo.** The registry stores which kernel version each surface carries. A run touches only stale surfaces. Nothing is re-read or re-written that is already current.
 4. **Cheapest channel first.** API or form the founder already has open > a link the founder pastes in 10 seconds > browser agent. Browser only where nothing cheaper exists, one session per site, a written path reused next time.
-5. **Highest-yield surfaces first.** Order by where the ideal client actually looks, not by how many surfaces exist. A pilot is the top three.
+5. **Highest-yield surfaces first.** The registry and the ranking are the [Digital Surface Holomap](../02-strategy/digital_surface_holomap.md) (Technology 50): its CSV is the one list of surfaces, its Yield = (Attention × Clout × Alignment) / Energy Cost sets the order. This etalon adds only two columns to it: kernel version on the surface, last updated. A pilot is the top three by Yield.
 6. **Trigger, not schedule.** A run starts when the kernel changes (new canvas version, new offer), never on a timer.
 7. **Self-replicating.** The same etalon serves every founder: the canvas fills the kernel, the registry is theirs, the run is the same.
 
@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | S1 | Check prerequisite | unique business canvas | canvas version named | canvas exists and is current |
 | S2 | Write the kernel | canvas (uniqueness, myth, tribe, promise, offer) | §1 kernel, RU / EN / ES as needed | founder's one «yes» to the kernel |
-| S3 | Build or refresh the registry | known accounts, saved logins, search of own name | §2 registry | every surface has URL, field limits, channel, yield rank |
+| S3 | Refresh the registry | [digital_surface_holomap.csv](../02-strategy/digital_surface_holomap.csv) | rows with kernel version + last updated | every active surface has URL, field limits, channel |
 | S4 | Render | kernel + each surface's limits | text per surface | each fits its limits, nothing added beyond the kernel |
 | S5 | Apply to stale surfaces, top yield first | renderings, registry | surfaces updated | version recorded per surface |
 | S6 | Trace | the run | one line + «Template change: …» | line written |
@@ -38,8 +38,7 @@ Button: `signal everywhere = S1 → S2 → S3 → S4 → S5 → S6`
 - Variants: 1 line (≤60 chars) · short (≤160) · medium (≤300) · long (≤2,000)
 
 ### 2. Registry
-| Surface | URL | Fields and limits | Channel (api / paste / browser) | Yield rank | Kernel version on it | Last updated |
-|---|---|---|---|---|---|---|
+Lives in the Digital Surface Holomap CSV (single source of truth). Columns this etalon reads or writes: surface, URL, Yield, fields and limits, channel (api / paste / browser), kernel version on it, last updated.
 
 ### 3. Run log
 - date · kernel version · surfaces touched · surfaces skipped (current) · cost note
