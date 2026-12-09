@@ -569,7 +569,7 @@ const App = () => (
                       lifted out of per-page mounts so it persists across nav. */}
                   <Route element={<SmartShellLayout />}>
                   {/* ══════ PUBLIC ROUTES (no login required) ══════ */}
-                  {/* Issue #127 (Sasha 2026-10-27): THE GAME OF BEING YOU title screen is
+                  {/* Issue #127 (Sasha 2026-10-27): THE GAME OF BEING ME title screen is
                       now the homepage. The previous homepage (JourneyPage) stays
                       reachable at /journey (and still at /game/journey). */}
                   <Route path="/" element={<RootRoute />} />

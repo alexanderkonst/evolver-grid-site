@@ -360,7 +360,7 @@ Network School = how to make life easy, work easy, play easy, community easy. Bu
 **The Hack:** don't build an audience from zero. Go where people already know they love something, and say "I built the thing you love, only it's real".
 
 **Examples:**
-- *Ready Player One* fans (novel by Ernest Cline, 2011; Spielberg film, 2018): «I built Ready Player One. The OASIS hides keys; the final prize is reality. Game of Being You is a game that returns the player to real life. Ready Player One?»
+- *Ready Player One* fans (novel by Ernest Cline, 2011; Spielberg film, 2018): «I built Ready Player One. The OASIS hides keys; the final prize is reality. Game of Being Me is a game that returns the player to real life. Ready Player One?»
 - *Heroes of Might and Magic III* fans: «Like Heroes III, but your own life is the map, and the hero is you.»
 
 **Setup:**

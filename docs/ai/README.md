@@ -16,7 +16,7 @@
 
 This is, in effect, the thesis of a whole AI company. It extends the thread below (knowledge structure as an axis orthogonal to model capability) from "inside one conversation" to "who you are, how the AI is activated, what it knows about your work".
 
-**Where it lives in the product.** Each shift has a place in the Game of Being You: (1) the character sheet and top talent (Zone of Genius); (2) the Oracle / AI OS; (3) the Workshop artifacts, which are the start of the player's corpus.
+**Where it lives in the product.** Each shift has a place in the Game of Being Me: (1) the character sheet and top talent (Zone of Genius); (2) the Oracle / AI OS; (3) the Workshop artifacts, which are the start of the player's corpus.
 
 **Open design problem.** A player won't grasp how big this is from being told. The game has to let them *feel* the difference first (same question, generic answer vs. answer from an AI that knows them), and only then name it.
 

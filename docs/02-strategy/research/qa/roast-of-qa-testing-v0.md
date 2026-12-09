@@ -4,7 +4,7 @@ Template: roasting v2 · mode: Full iteration cycle · object: docs/templates/qa
 ## Round 1: roast (perspectives 1–13)
 - **I · Essence: does it feel true from inside?** No. It reads like a good Silicon Valley QA handbook. Nothing in it would make Sasha say «это наше». The word it never uses is the one the system is now built on: эталон. It measures bugs, not whether anything got closer to its own measure.
 - **It · Essence: does it work?** Mostly. The 8-step loop is sound but heavy for two people and a few agents; there is no Wizard, so a fresh agent has to read 11 KB to start. The severity scale is copied from qa-pass instead of linked (two sources of truth). "4 of 5 pass" is an unconfirmed threshold stated as a gate.
-- **We · Essence: shared meaning?** Weak. First-timers are "test subjects". In the Game of Being You the village is the tribe; a playtest in San Pancho could be a village ritual, not a lab session.
+- **We · Essence: shared meaning?** Weak. First-timers are "test subjects". In the Game of Being Me the village is the tribe; a playtest in San Pancho could be a village ritual, not a lab session.
 - **Its · Essence: fits the system?** Overlaps qa-pass (L1) and roasting (critique) with blurred borders. §10 checklist will grow without a pruning rule.
 - **It · Significance: is the evidence real?** "36 exemplars" and "8 invariants" sound stronger than the grades: most game and post-mortem claims are B/C, several from search excerpts.
 - **Consequences:** no Wizard step names who runs which step when; no tie to the driver tasks that actually run it; no Shift check for the template itself.

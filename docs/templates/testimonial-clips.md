@@ -1,6 +1,6 @@
 # Testimonial clips — template
 
-**Produces:** ultra-short video clips (4–20 s) of real people speaking about Sasha's work **in their own words**, cut from recorded calls, with burned-in English subtitles, in two framings (original 16:9 and vertical 9:16), plus one 30–45 s compilation. First use: notes after a module's Outro at each village place in *The Game of Being You* (§14.4: Outro → back to the village).
+**Produces:** ultra-short video clips (4–20 s) of real people speaking about Sasha's work **in their own words**, cut from recorded calls, with burned-in English subtitles, in two framings (original 16:9 and vertical 9:16), plus one 30–45 s compilation. First use: notes after a module's Outro at each village place in *The Game of Being Me* (§14.4: Outro → back to the village).
 
 ## Meta-description
 - Level / parent: L2 · Content & Transmission (proposed L1, awaiting Sasha's confirmation, Meta-Template T3) · parent: [meta-template.md](./meta-template.md)

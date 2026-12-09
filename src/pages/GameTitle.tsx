@@ -10,7 +10,7 @@ import { useSceneSrc } from "@/lib/sceneSrc";
 import "./GameTitle.css";
 
 /**
- * GameTitle — "THE GAME OF BEING YOU" title screen, the homepage at `/`.
+ * GameTitle — "THE GAME OF BEING ME" title screen, the homepage at `/`.
  *
  * Source of truth: docs/02-strategy/game_of_being_you.md (§2, §4, §5).
  * Reference mockup: docs/assets/game-of-being-you/homepage_mockup_v0.2.html.
@@ -286,7 +286,7 @@ const TitleScreen = () => {
     link.href = FONTS_HREF;
     document.head.appendChild(link);
     const prevTitle = document.title;
-    document.title = "The Game of Being You · FindYourTopTalent";
+    document.title = "The Game of Being Me · FindYourTopTalent";
     return () => {
       link.remove();
       document.title = prevTitle;
@@ -406,7 +406,7 @@ const TitleScreen = () => {
           />
           <div className="gt-screen__copy">
             <header className="gt-screen__head">
-            <h1>The Game of Being&nbsp;You</h1>
+            <h1>The Game of Being&nbsp;Me</h1>
             <p className="gt-sub">Self-Discovery · Growth · Quality of Life · Uniqueness · Tribe · Village · Collective</p>
             </header>
             {talent ? (

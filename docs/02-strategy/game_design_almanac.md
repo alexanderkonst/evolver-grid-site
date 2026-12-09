@@ -43,7 +43,7 @@ How close the game's state is to the real world. It rises with every stage and r
 | 9 | Civilization Game (forecast) | **Reality as output.** The world is the rendered result of rules people design. |
 | 10 | The Self-Playing World (forecast) | **Reality as self.** Designer, player and world coincide: the world plays itself, consciously. |
 
-**Insight (Sasha: «Это ЗОЛОТО», 2026-10-26):** for 7 stages games chased reality; at 7 they catch it. After that, reality starts approaching the game: life designed with the clarity of good game design. That inversion is the value proposition of THE GAME OF BEING YOU.
+**Insight (Sasha: «Это ЗОЛОТО», 2026-10-26):** for 7 stages games chased reality; at 7 they catch it. After that, reality starts approaching the game: life designed with the clarity of good game design. That inversion is the value proposition of THE GAME OF BEING ME.
 
 ## Forecast: the next octave (8 and 9)
 
@@ -56,7 +56,7 @@ The invariant keeps widening by one order of magnitude: move → strategy → pe
 
 Octave reading: 7 = Do of the new octave, 8 = Re, 9 = Mi. The next **Mi–Fa interval** waits after 9: the leap from authoring civilization's rules to whatever lies beyond the human scale.
 
-**Where we sit:** THE GAME OF BEING YOU is a stage-7 game (your life is the game state) whose multiplayer layer (party, Mastermind, contribution leaderboard, "Finding Your Tribe") is an on-ramp to stage 8.
+**Where we sit:** THE GAME OF BEING ME is a stage-7 game (your life is the game state) whose multiplayer layer (party, Mastermind, contribution leaderboard, "Finding Your Tribe") is an on-ramp to stage 8.
 
 ### Stage 10 (forecast, beyond the Mi–Fa interval)
 
@@ -81,7 +81,7 @@ Honest limit: this is extrapolation from a pattern, not data. Precursors confirm
 
 *Sasha: «ЗОЛОТО! ГЛУБОЧАЙШИЕ ПОНИМАНИЯ!!!»*
 
-THE GAME OF BEING YOU is a stage-7 game with an on-ramp to stage 8, built on primitives that won't need to change at the scales of stages 9 and 10:
+THE GAME OF BEING ME is a stage-7 game with an on-ramp to stage 8, built on primitives that won't need to change at the scales of stages 9 and 10:
 
 - **The unit is uniqueness.** Stage 10 is civilization as one character, assembled from unique players. We build the cell of that character.
 - **No artificial points.** Proof comes as a byproduct of real results. That can scale into civic mechanisms; XP can't.
@@ -137,4 +137,4 @@ Per lens:
 
 **26, the Meta-Logos: the shadow.** (1) Teleology bias: free play (Caillois' paidia) always had full authorship; what is new is designed rules (ludus) handing authorship to players. (2) Circle, not line: stage 1 "the gods author" and stage 10 "the world authors itself" are the same note an octave apart (Lila): the gods turn out to be us. (3) Nominal authorship: a platform can claim to hand over authorship while it owns the rules. Test for any game, ours included: can the player change the rules and fork them? (4) My own bias: heavy on system and evidence, light on the felt joy of play.
 
-**27, the act.** In THE GAME OF BEING YOU the player's first move is to write their own quest from their uniqueness, and the rules can be forked. Authorship passes at the neck of the hourglass on the first day, not as a promise.
+**27, the act.** In THE GAME OF BEING ME the player's first move is to write their own quest from their uniqueness, and the rules can be forked. Authorship passes at the neck of the hourglass on the first day, not as a promise.

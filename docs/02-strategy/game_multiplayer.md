@@ -1,6 +1,6 @@
 # Multiplayer: Meet
 
-> How players meet each other in the Game of Being You and the Digital Village.
+> How players meet each other in the Game of Being Me and the Digital Village.
 > *Created: 2026-10-28 by Evolver (Hark) with Aleksandr Konstantinov. Status: concept, nothing built. Owner: Aleksandr. Keeper: Evolver.*
 > Related: [game_of_being_you.md](./game_of_being_you.md) (game blueprint, the Village §13.1, San Pancho as Village #1 §16), [game_spaces.md](./game_spaces.md) (spaces; to be nested under buildings), [matchmaking_strategy.md](./matchmaking_strategy.md), [ai_matchmaker_brief.md](./ai_matchmaker_brief.md).
 

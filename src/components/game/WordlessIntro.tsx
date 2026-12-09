@@ -56,7 +56,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
     link.href = FONTS_HREF;
     document.head.appendChild(link);
     const prevTitle = document.title;
-    document.title = "The Game of Being You · FindYourTopTalent";
+    document.title = "The Game of Being Me · FindYourTopTalent";
     return () => {
       link.remove();
       document.title = prevTitle;
@@ -140,7 +140,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
         {/* Screen readers get what the eyes get, in words. Visually hidden. */}
         {phase === "dark" && (
           <p className="wi-sr">
-            The Game of Being You. A village at night, every window dark. One faint light
+            The Game of Being Me. A village at night, every window dark. One faint light
             breathes at the Reception. Press any key or tap anywhere and it lights.
           </p>
         )}
@@ -175,7 +175,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
         {phase === "dark" && (
           <div className="wi-brand" aria-hidden="true">
             <img className="wi-brand__logo" src={brandLogo} alt="" decoding="async" />
-            <p className="wi-brand__promise">Find your top talent and play the game of being you.</p>
+            <p className="wi-brand__promise">Find your top talent and play the game of being me.</p>
           </div>
         )}
         {phase === "dark" && (

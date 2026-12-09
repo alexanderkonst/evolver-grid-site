@@ -1,6 +1,6 @@
 # Mechanic Transplant Template (v1)
 
-How we take one iconic game or product apart and move what demonstrably worked into **The Game of Being You** (GoBY).
+How we take one iconic game or product apart and move what demonstrably worked into **The Game of Being Me** (GoBY).
 v1, 2026-11-21. Keeper: Evolver (Hark). Owner: Aleksandr Konstantinov. Sasha sets the order of games.
 Worked examples: [games/heroes-iii.md](games/heroes-iii.md), [games/couchsurfing.md](games/couchsurfing.md). All mechanics across games: [registry.md](registry.md).
 

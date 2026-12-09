@@ -4,7 +4,7 @@
 
 > "The interface doesn't represent the transformation — it transmits it."
 
-> **Version 2026-10-31 (v2.1, Bloom).** Single source of truth for UI across *The Game of Being You* / Find Your Top Talent. Never fork it: extend this file. **Part A** — the paradigm (history kept below, 2026-01 → 2026-05). **Part B** — applied: the whole game interface (rules, then screen by screen). **Part C** — anti-patterns we never ship. **Part D** — decisions (resolved 2026-10-31). Game design (places, Journey, lock rule) lives in [`game_of_being_you.md`](../02-strategy/game_of_being_you.md) §13–14; this doc owns how it looks, moves and feels.
+> **Version 2026-10-31 (v2.1, Bloom).** Single source of truth for UI across *The Game of Being Me* / Find Your Top Talent. Never fork it: extend this file. **Part A** — the paradigm (history kept below, 2026-01 → 2026-05). **Part B** — applied: the whole game interface (rules, then screen by screen). **Part C** — anti-patterns we never ship. **Part D** — decisions (resolved 2026-10-31). Game design (places, Journey, lock rule) lives in [`game_of_being_you.md`](../02-strategy/game_of_being_you.md) §13–14; this doc owns how it looks, moves and feels.
 
 ---
 
