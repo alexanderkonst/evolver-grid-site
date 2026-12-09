@@ -1,6 +1,6 @@
 # The Meta-Template: the template of templates
 
-## Core v3 (one screen) · Version: v3.2 · 2026-11-28 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a)
+## Core v3 (one screen) · Version: v3.3 · 2026-12-09 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: «The cycle is holonavigation», link to [holonavigation.md](./holonavigation.md))
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
 **Essence.** A template is how a shift Sasha sees becomes repeatable without him. The Meta-Template is not a document to read; it is **one cycle and one line**.
@@ -12,6 +12,18 @@
 3. **Apply.** Do the work by the template.
 4. **Roast the result.** After real use: what worked, what broke, what was missing ([roasting.md](./roasting.md)).
 5. **Edit the template, new version.** Every finished piece of work ends with one line «Template change: …» (or «none»). If there is a change, the template gets it and its version goes up.
+
+### The cycle is holonavigation (v3.3, Hark reading, Sasha approved 2026-12-08)
+Sasha, 2026-12-08 18:46 CST, on the insight: «Это очень круто!» (*translated:* "This is very cool!"). The cycle above is the holo-trinity See · Aim · Act (Technology 182) run on the Meta-Template itself:
+
+| Cycle step | Holonavigation | What happens |
+|---|---|---|
+| 1 Transmission | **See** | a new seeing enters |
+| 2 Router (and 2a) | **Aim** | which form now |
+| 3 Apply | **Act** | the work is done by the template |
+| 4 Roast, 5 Edit the template | **See again** | the result is read, the template gets a new version, the loop closes |
+
+So the Meta-Template does not only see all forms; it navigates itself through them. The Etalon System, taken as one etalon, is the Meta-Template. The detailed etalon of this cycle (steps 0–10, Wizard, holomaps, scales) is [holonavigation.md](./holonavigation.md). Authorship: the mapping is the Hark reading, approved by Sasha 2026-12-08.
 
 ### The trace line (in every artifact made by a template)
 `Template: <name> vN · Version: vX.Y · Shift check: yes / no / unknown`
@@ -203,6 +215,7 @@ Rules:
 - **Holomethodology of phase shifts**: the library of technologies that move any system from phase n to n+1 (lives in [`phase_shift_technology_library.md`](../01-vision/phase_shift_technology_library.md)). A phase shift is not just change or transformation: it is change with a concrete result that puts the system into its next phase. Seven phases, then an octave shift: the whole system becomes one module of a larger register.
 - **Evolver** = a system for moving systems to their next evolutionary levels.
 - **As one instrument (Technology 182, the holo-trinity, 2026-10-30):** holomap = **see** (head); holostrategy = **aim**: focus and point the magnet (heart); holomethodology / holo-roadmap = **act** through a concrete, grounded, step-by-step roadmap that produces results (gut). Together: the *Prime Radiant* (working name), morphological holonavigation.
+- **Etalon (2026-12-09):** how this runs on any system (steps 0–10, Wizard, holomaps, scales) lives in [holonavigation.md](./holonavigation.md); this section links, it does not repeat.
 
 ### Principles
 1. **Holonic.** One template for a person, a product, a venture, a village, a planet. The planetary case is a "particular case" on a galactic scale.
