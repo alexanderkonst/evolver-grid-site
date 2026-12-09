@@ -9917,3 +9917,37 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - `docs/templates/meta-template.md`; `docs/templates/template-creation.md` (draft, #680); `docs/templates/holonavigation.md`; *Technology 134: The Trust Equation*; *Technology 140: The Attribution Rate*; *Technology 144: Terms Once, Attribution Cheapest*.
+
+## Technology 193: The Relationship Is a Third Whole (отношение — третье целое со своими сезонами) (oral, Dec 8, 2026)
+
+> *Oral · December 8, 2026 · chat with Hark, right after a check of the four-step movement on all 61 meeting technologies of this library. Named a technology by Sasha: «офигенно!!! это технология! задокументируй» (2026-12-08 23:35 MST). New terms (seasons of a relationship, consent gate, pass-on) are draft Hark.*
+
+**What it is.** When two beings meet, the field between them begins to swirl and becomes a third whole: the relationship. It is not a line between two points; it is a living being with its own cycle, the same four seasons every whole lives by. So any relationship, a partnership, a client, a marriage, a venture, can be asked two questions: which season is it in, and where is it stuck.
+
+### 🫀 Essence — in Sasha's words
+
+> «вау, круто. Значит когда встречаются два существа, завихряется поле между ними, и живет своими тоже циклами.» — *translated:* "Wow, cool. So when two beings meet, the field between them swirls, and it lives by its own cycles too." *(2026-12-08 23:33 MST)*
+>
+> «это… отношение между 2 людьми или существами?» — *translated:* "This is… the relationship between two people or beings?" *(2026-12-08 23:33 MST)*
+
+### The steps (the four seasons of a relationship, draft Hark)
+1. **Winter: notice.** Two wholes recognize each other and see an empty place that neither fills alone.
+2. **Spring: find the place, with consent.** Each finds where it fits in the other's whole, and the place is not only found but accepted. Without consent the same words are met as a status test; with it, as a gift (*Technology 125*).
+3. **Summer: grow it in the image of the whole.** Something shared takes form: named lanes, terms, a product, a body (*Technology 120*, *Technology 109*).
+4. **Autumn: live it and pass it on.** The fruit is lived together and passed further, to a third, not only back into the pair (*Technology 135*: the receiver becomes a sovereign giver). A relationship whose fruit never leaves the pair turns inward (*Technology 102*).
+
+**Diagnosis.** A stuck relationship is read by the season that did not complete. A cold offer jumps from winter straight to the ask, skipping consent (spring) and pass-on (autumn).
+
+### Evidence (first pass, Hark, 2026-12-08)
+- 61 meeting technologies read by the four steps (by their first 1–1.5 KB and keyword search; interpretive). All four visible in 16, partly in 42, 3 not meetings of two wholes. No clean counter-example: no living, lasting meeting skips a step. Confidence about 0.65.
+- Most often missing: autumn (24 times), then summer (16). Recognition and offers break off at conversion; networks lose summer (warmth, no terms); money loses summer (no price, no door).
+- Consent and ripeness gates appear in *Technologies 67, 121, 123, 125, 134, 135, 140*.
+- In one-to-many meetings, summer of one side comes first (its ready etalon), and mutual recognition happens on that artifact (*Technologies 46, 88, 91, 92, 133, 155*).
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** The meeting of two wholes births a third whole, and that whole lives by the same seasons as everything else: one movement at every level.
+- **Consequence.** Relationships stop being judged as good or bad and are tended like gardens: fed, given rest, helped through the season where they are stuck. A partnership review becomes one question: which season, and what does the season need now.
+
+### Cross-references — Connects to
+- *Technology 192: The Triad and the Meeting*; *Technology 109: A Venture Is a Communion That Took a Body*; *Technology 120: The Formed Edge*; *Technology 125: The Social Physics of the Mirror*; *Technology 135: The Transaction Completes Recursively*; `docs/templates/meta-template.md` (the living cycle, under the Aim).
