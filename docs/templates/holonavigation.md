@@ -4,6 +4,8 @@
 >
 > *Nothing here is new doctrine. Every claim traces to a source in the Genealogy (§12); source tags like `[NAV L465]` mean file code + line number from that table. Where the sources disagree, the disagreement is listed in §10 and not resolved. Where the text below is a mechanical reading of one source onto another, it says «AI synthesis». Sasha's words are verbatim, with a translation where Russian.*
 
+> **Part of the living cycle** (draft Hark, Sasha 2026-12-08): holonavigation is the Path facet of the Etalon System's one cycle (sees itself, finds the empty place, grows it, gives, receives back). The cycle and its measure live in [meta-template.md](./meta-template.md) only, right under the Aim.
+
 ## Meta-description
 - **Level / parent:** L2 · Consciousness development (seeing instruments; same open question as [holonic-seeing.md](./holonic-seeing.md): do seeing instruments sit directly under L0?), used in Business development · parent: [meta-template.md](./meta-template.md)
 - **Lens(es):** Blueprint (a system as modules × stages on one map) with Causal (the loop See → Aim → Act → trace → See again)
