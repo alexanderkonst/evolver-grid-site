@@ -9,7 +9,7 @@
 - **What emerges:** artifacts of one shape across all agents; every lesson lands in one template and reaches every future use
 - **As a part of the whole:** the load-bearing joint of the architecture. Templates are the MODULE layer (methodology); the router is the `//` that connects any task to its module, so the methodology reaches the PROMPT layer (agents) without Sasha in the loop
 - **Siblings:** [README.md](./README.md) (full inventory, source of truth for what exists), [holonic-prism.md](./holonic-prism.md) (the prism every template stands on), `CLAUDE.md` §Templates first, Hark specialty `templates-first` (points to this file)
-- **Status · last reviewed:** v1.5 · 2026-11-26 (template-creation row, draft v0.1, 2026-12-09; course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
+- **Status · last reviewed:** v1.6 · 2026-12-09 (template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
 
 ## Through the prism
 - **Essence:** a switch between "what is asked" and "the form that already knows how to do it".
@@ -43,6 +43,7 @@
 | Direction call / $555 session / recognition ritual | [session-script.md](./session-script.md) | A session that ends in clear direction | 125 The Social Physics of the Mirror |
 | @claude issue, agent spec, bug-fix PR or PR comment | [spec-handoff.md](./spec-handoff.md) | A spec any agent builds right the first time | Craft (nearest 115) |
 | Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page) | [site-routing-change.md](./site-routing-change.md) | A place renamed or moved in one pass, nothing left pointing at the old one | Craft (nearest 115) |
+| Change one modular brand element across the whole site (a tagline, the game title, a name, a lockup, a share image): audit every place incl. images → scope → DoD → rebuild images from their sources → verify → publish. **DRAFT, awaiting Sasha's approval** | [brand-element-change.md](./brand-element-change.md) (DRAFT v0.1; first runs: game title #675 → PR #676, tagline #678) | One element changed, everywhere it lives, nothing left behind (candidate label) | Craft (nearest 115) |
 | Testing and QA of anything (a PR, a feature, a release, a template): check it against its etalon chain, measure with machines, outsiders and people, close every deviation into a correction | [calibration.md](./calibration.md) (children: qa-pass, roasting) | «Сверить с эталоном» | Craft (nearest 115) |
 | QA of a screen or module against its spec / DoD: viewports, a11y, reduced motion, overlaps, regressions; what code asserts vs what an agent judges | [qa-pass.md](./qa-pass.md) (code in `e2e/`) | A screen checked at three widths, row by row | Craft (nearest 115) |
 | Building a whole product from a proven session (product → architecture → UI → code) | `docs/03-playbooks/integrated_product_building_workflow.md` (IPB) | A proven session turned into a product | 83 The Integrated Founder Stack (candidate) |

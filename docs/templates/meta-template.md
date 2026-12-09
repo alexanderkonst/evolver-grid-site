@@ -3,6 +3,19 @@
 ## Core v3 (one screen) · Version: v3.2 · 2026-11-28 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
+> **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
+
+> **The living cycle of the Etalon System** (draft Hark, approved by Sasha 2026-12-08 23:32 MST: «да! ставь в документы»). The aim says *where to*; the cycle says *how the whole lives*. One simple movement, the same at every level, from one etalon to the whole system:
+> 1. **Sees itself.** Every part of the corpus and every button carries its facet: Form, Growth or Path.
+> 2. **Finds the empty place.** An audit by facets shows where the whole is missing something.
+> 3. **Grows it.** The etalon of creating etalons writes what is missing, in the image of the whole.
+> 4. **Gives.** What is new becomes a button, that is a product: a seed for another person.
+> 5. **Receives back.** A person grows their own whole, and their experience returns to the corpus.
+>
+> **Measure** (Sasha, 2026-12-08 23:25 MST): each turn of the cycle is checked against one thing: did well-being grow, in depth and in breadth. Living wholes are born by themselves, as fruits; their count is never the measure.
+>
+> Linked from [template-creation.md](./template-creation.md) (Growth) and [holonavigation.md](./holonavigation.md) (Path). This block is the one source; they only link here.
+
 **Essence.** A template is how a shift Sasha sees becomes repeatable without him. The Meta-Template is not a document to read; it is **one cycle and one line**.
 
 ### The cycle (5 steps, every piece of work)
