@@ -203,6 +203,7 @@ Rules:
 - **Holomethodology of phase shifts**: the library of technologies that move any system from phase n to n+1 (lives in [`phase_shift_technology_library.md`](../01-vision/phase_shift_technology_library.md)). A phase shift is not just change or transformation: it is change with a concrete result that puts the system into its next phase. Seven phases, then an octave shift: the whole system becomes one module of a larger register.
 - **Evolver** = a system for moving systems to their next evolutionary levels.
 - **As one instrument (Technology 182, the holo-trinity, 2026-10-30):** holomap = **see** (head); holostrategy = **aim**: focus and point the magnet (heart); holomethodology / holo-roadmap = **act** through a concrete, grounded, step-by-step roadmap that produces results (gut). Together: the *Prime Radiant* (working name), morphological holonavigation.
+- **Etalon (2026-12-09):** how this runs on any system (steps 0–10, Wizard, holomaps, scales) lives in [holonavigation.md](./holonavigation.md); this section links, it does not repeat.
 
 ### Principles
 1. **Holonic.** One template for a person, a product, a venture, a village, a planet. The planetary case is a "particular case" on a galactic scale.
