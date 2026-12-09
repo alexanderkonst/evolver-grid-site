@@ -10370,6 +10370,7 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - *Technology 193: The Relationship Is a Third Whole* (winter: notice); *Technology 192: The Triad and the Meeting* (recognition, Form × Form); *Technology 125: The Social Physics of the Mirror*.
+- *Technology 195: The Laser and the Antenna* (how this choice becomes a working system).
 
 ---
 
