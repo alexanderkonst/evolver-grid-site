@@ -21,8 +21,7 @@
 1. **Integrate the business vision.** One picture of the business, with uniqueness at the center (under the hood, never rendered publicly).
 2. **Build the laser and the antenna.** Laser: choosing clients one by one and writing to them ([Technology 194](../01-vision/phase_shift_technology_library.md), [Technology 195](../01-vision/phase_shift_technology_library.md)). Antenna: the field on every surface, mapped by the [Digital Surface Holomap](../02-strategy/digital_surface_holomap.md) and kept current by [Signal Everywhere ETALON](../templates/signal-everywhere.md).
 3. **Touch reality, document.** Every contact with the market is written down.
-4. **Sasha gives the scaffold for documenting.** *(Open: the scaffold itself, from Sasha.)*
-5. **The business starts to grow fast.**
+4. **The business starts to grow fast.**
 
 ## Why it does not overload the founder
 
