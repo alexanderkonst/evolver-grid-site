@@ -10337,3 +10337,36 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - *Technology 192: The Triad and the Meeting*; *Technology 109: A Venture Is a Communion That Took a Body*; *Technology 120: The Formed Edge*; *Technology 125: The Social Physics of the Mirror*; *Technology 135: The Transaction Completes Recursively*; `docs/templates/meta-template.md` (the living cycle, under the Aim).
+
+## Technology 194: I Choose My Clients (Я выбираю клиентов) (oral, Dec 9, 2026)
+
+> **Facet: Path.** Client search as an intentional, intuitive choice of one person at a time. *Reach for it when* outreach feels like hunting, or you don't know who to write to next.
+
+> *Oral · December 9, 2026 · chat with Hark. Card painted by Sasha, received December 7, 2026. Named a technology by Sasha: «это важнейший код того как я сам свой бизнес уникальный строил… наверное это технология!» and «да!» (2026-12-09 15:38 MST).*
+
+![I Choose My Clients, card by Aleksandr Konstantinov](../assets/infographics/ya-vybirayu-klientov.jpg)
+
+**What it is.** The deepest bedrock about business: I choose my clients. Searching for clients is not hunting; it is an intentional, intuitive choice. At every moment the subconscious already sees the person most like the ideal client, exactly to the degree that we see our ideal client. Outreach is one personal message to one specific person, then watching what happens, then repeating.
+
+### 🫀 Essence — in Sasha's words
+
+> «Я ВЫБИРАЮ КЛИЕНТОВ - это самый глубокий уровень bedrock про бизнес который мне доступен, до этого только в моменты особенной ясности и покоя и силы.» — *translated:* "I CHOOSE MY CLIENTS is the deepest bedrock about business available to me; before, only in moments of special clarity, calm and strength." *(2026-12-09 15:24 MST)*
+>
+> «Я выбираю клиентов, то есть мой поиск клиентов - это намеренный интуитивный выбор клиентов.» — *translated:* "I choose my clients: my search for clients is an intentional, intuitive choice of clients." *(2026-12-09 15:24 MST)*
+>
+> «В каждый момент подсознанию видно человека, который наиболее похож на идеального клиента (ВАЖНЕЙШАЯ ЗАМЕТКА: РОВНО В ТОЙ СТЕПЕНИ, НАСКОЛЬКО МЫ НАШЕГО ИДЕАЛЬНОГО КЛИЕНТА ВИДИМ)» — *translated:* "At every moment the subconscious sees the person most like the ideal client (MOST IMPORTANT NOTE: EXACTLY TO THE DEGREE THAT WE SEE OUR IDEAL CLIENT)." *(2026-12-09 15:24 MST)*
+>
+> «То есть рич аут - просто по одному писать конкретным людям личное сообщение, такое, как получится. И смотреть что будет. Дальше просто повторять этот процесс.» — *translated:* "So outreach is simply writing, one at a time, to specific people a personal message, however it comes out. And watching what happens. Then just repeating the process." *(2026-12-09 15:24 MST)*
+
+### The steps
+1. **See.** Let the person most like your ideal client come into view. How clearly you see the ideal client sets how well you choose.
+2. **Write to one.** One personal message to that one person, however it comes out.
+3. **Watch.** See what happens. Then repeat.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** The founder is the one who chooses, not the one who is chosen; the quality of the choice equals the clarity of the picture of the ideal client.
+- **Consequence.** Outreach stops being volume and becomes practice of seeing: when choices miss, sharpen the picture of the ideal client, not the message.
+
+### Cross-references — Connects to
+- *Technology 193: The Relationship Is a Third Whole* (winter: notice); *Technology 192: The Triad and the Meeting* (recognition, Form × Form); *Technology 125: The Social Physics of the Mirror*.
