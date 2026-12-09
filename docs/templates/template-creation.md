@@ -4,6 +4,8 @@
 >
 > *Nothing here is new doctrine. The frame (§1–§4) is Sasha's skeleton of 2026-12-08, quoted. The rules under it are read from [meta-template.md](./meta-template.md) (source tags `[MT …]`), the router (`[ROUTER …]`) and [holonavigation.md](./holonavigation.md) (`[HNAV …]`). Where a line is an AI reading and not a quote, it says «AI reading». New words are not canon: they sit in «Proposed terms (draft)» (§9). Nothing is moved or deleted from meta-template.md (§10).*
 
+> **Part of the living cycle** (draft Hark, Sasha 2026-12-08): this etalon is the Growth facet of the Etalon System's one cycle (sees itself, finds the empty place, grows it, gives, receives back). The cycle and its measure live in [meta-template.md](./meta-template.md) only, right under the Aim.
+
 ## Meta-description
 - **Level / parent:** L1 · Ops & Agents (**proposed**: the same place as its step 2, the router; a level call is Sasha's, `[MT §7.6]`) · parent: [meta-template.md](./meta-template.md)
 - **Lens(es):** Causal (one movement: notice → place → write → live → notice) with Blueprint (every new etalon gets a place: level, parent, neighbours) and Ideal Forms (every etalon takes one form, §3)
