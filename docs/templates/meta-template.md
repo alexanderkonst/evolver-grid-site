@@ -192,6 +192,8 @@ Rules:
 
 **Rollout.** New templates are born with a Wizard. Existing ones get theirs when next touched (first: roasting v2, calibration v1, 2026-11-27).
 
+**Etalon creation (2026-12-09, DRAFT v0.1):** the cycle of Core v3, §6, §7 and §9 are read as one movement in [template-creation.md](./template-creation.md), awaiting Sasha's yes. Nothing is moved from here; this file stays the source until he says yes.
+
 ## Holostrategy — meta-template (v0, 2026-10-30)
 *Transmission from Sasha, 2026-10-30 (voice, recorded close to his words), after the "invisible players" scan. Library entry: Phase Shift Technology Library, Technology 181 ([`docs/01-vision/phase_shift_technology_library.md`](../01-vision/phase_shift_technology_library.md)). Holomap background in the same library: §2 Navigating Systems as Living Wholes (Holomaps), §25 Navigation, Not Dashboard (Morphogenetic Holomap), Technology 78 The Planetary Holomap. Holonic levels of this file: §5.*
 
