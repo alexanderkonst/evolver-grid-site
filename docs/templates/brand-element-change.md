@@ -14,7 +14,7 @@
 - **As a part of the whole:** the Meta-Template's cycle (transmission → router → apply → roast → edit) applied to the brand layer: one element of the whole is changed and the whole is re-read so it stays one thing
 - **Siblings / repeats:** [site-routing-change.md](./site-routing-change.md) (a place or route; the rules «rename the label, keep the key», «hard lines need Sasha's yes»), [spec-handoff.md](./spec-handoff.md) (the issue and the PR), [qa-pass.md](./qa-pass.md) (the check), [linguistic-etalon.md](./linguistic-etalon.md) (the word), [name-vibration.md](./name-vibration.md) (when the element is a name), [infographic.md](./infographic.md) and [book-change.md](./book-change.md) (when the element also sits in the Book's cards), [calibration.md](./calibration.md) (the wider return-to-etalon), `docs/05-reference/brandbook.md` §«Logo Change SOP & Checklist» (the existing checklist for a logo)
 - **Version:** v0.1 · last changed 2026-12-09 · change log: v0.1 = first draft, written while phase 1 of issue #678 ran (audit and spec: [docs/specs/tagline-the-original-me/](../specs/tagline-the-original-me/)); second worked example reconstructed from PR #676
-- **Status · applied in · last reviewed:** DRAFT v0.1 · worked examples: tagline (#678, phase 1 done, phase 2 not started) and game title (#675 → PR #676, merged) · 2026-12-09
+- **Status · applied in · last reviewed:** DRAFT v0.1 · worked examples: tagline (#678, phase 1 and phase 2 built; images await Sasha's yes) and game title (#675 → PR #676, merged) · 2026-12-09
 
 ## What it is, in one sentence
 A brand element (a tagline, a title, a name, a mark) is changed in one pass: find every place it lives, including the ones made of pixels; fix the scope and the Definition of Done before touching a file; rebuild images from their existing sources; verify; publish; search again for the old one.
@@ -110,14 +110,23 @@ Branches: a text-only element with no images and no core flow → W1, W2, W3, W5
 - Editing dated history to make the search come out clean.
 
 ## 4. Worked example 1 · the tagline «YOU / be original.» → «the original / ME» (issue #678)
-Status: phase 1 (audit, spec, this draft) done in one docs-only PR; phase 2 not started. Full material: [audit.md](../specs/tagline-the-original-me/audit.md), [spec.md](../specs/tagline-the-original-me/spec.md).
+Status: phase 1 (audit, spec, this draft) merged as a docs-only PR (#681); phase 2 built in one PR on 2026-12-09 (draft, images await Sasha's yes, RU on hold). Full material: [audit.md](../specs/tagline-the-original-me/audit.md), [spec.md](../specs/tagline-the-original-me/spec.md).
 
 | Wizard step | What happened |
 |---|---|
 | W1 | Old `YOU` / `be original.`; new `the original` / `ME`; core flow yes (intro lockup, rail, reveal); Sasha's decision quoted from the issue (2026-12-08 21:28 MST). |
 | W2 | **Pixels, not strings:** the tagline lives inside 6 raster files imported by 9 components; no i18n key holds it; the only text rows are the `/you` page strings and one canon doc line. Live share image `opengraph-image-v4.png` carries it. No test asserts the text (one asserts a file name). **No source file for any lockup in the repo.** |
 | W3 | Scope in / out; ES and RU options marked **DECISION FOR SASHA**; image map with sizes (855×640, 639×197, 639×228, 859×308, 1200×630); 8 packages (WP-0…WP-7) each with DoD; 11 open questions. |
-| W4–W7 | Pending: gated on Sasha's answers (masters or typeface, `/you` in or out, size hierarchy) and his yes to each image. |
+| W4 | Sasha answered (2026-12-08 23:14 MST): find the masters in the codebase; `/you` in scope; the big line is `ME` / `YO` / `Я`, no period; **RU on hold** (strings and RU images unchanged until his follow-up). |
+| W5 | **The masters are not in the repo** (searched every SVG, font and image file; no layered file, no script, no font name). Route taken: keep the emblem and bar pixels of the old rasters, re-typeset only the text block in the closest available face (Liberation Sans Regular, SIL OFL; stem widths 15 px vs 14 px against the old lettering), colour read off the old letters. The recipe is now a script, `scripts/tagline-lockups/build.py`, with the old rasters stored next to it as its input. The four lockups keep names and sizes; the emblem is bit-identical in the two lossless WebPs and the PNG (the holographic WebP is q95, so near-identical). OG got a new name, `opengraph-image-v5.png`, built the way v4 was (lockup canvas ×974/856, centred on white). |
+| W6 | Alt text is a plain string on 11 `<img>` tags, so the test reads the source files and counts `alt="the original ME"` per file (17 assertions, 13 failed before the change). RU strings are deliberately not asserted while RU is on hold. |
+| W7 | Pending: Sasha's yes to the before / after pictures (Gate G), then publish and the OG preview check. No Lovable publish in this PR (Sasha's rule). |
+
+**What phase 2 added to the recipe**
+1. **Images shared across languages cannot stay «unchanged» for one language.** The lockups carry English only, so while RU strings wait, RU visitors already see the new English lockup. Say it in the PR; do not claim the RU images are untouched.
+2. **When the masters are missing, write the rebuild as a script and keep its inputs.** The next change of this element then starts from a source, not from a screenshot.
+3. **Prefer lossless for a small flat-colour lockup** when it stays under the size budget: it keeps the parts that must not change identical.
+4. **Installing dependencies can dirty the tree.** `npm install` regenerated `supabase/functions/mcp/index.ts` (bundled env values); it was restored before commit, as in the #676 anti-pattern above. Check `git status` before every commit.
 
 ## 5. Worked example 2 · the game title: «The Game of Being You» → «The Game of Being Me» (issue #675 → PR #676)
 *Reconstructed on 2026-12-09 from the issue, `gh pr view 676` (title, body, 49 files, commits, checks) and `gh pr diff 676`. I did not see the publish itself; the date «published 2026-12-08» is Sasha's, from the #678 comment.*

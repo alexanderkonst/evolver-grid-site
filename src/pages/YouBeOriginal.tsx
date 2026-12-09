@@ -44,8 +44,8 @@ export default function YouBeOriginal() {
       </Helmet>
 
       <header className="you-header">
-        <a className="you-brand" href="/you" aria-label="YOU — be original">
-          <img src={logo} alt="YOU — be original" />
+        <a className="you-brand" href="/you" aria-label="the original ME">
+          <img src={logo} alt="the original ME" />
         </a>
         <p>{t("youpage.headerTagline")}</p>
         <div className="you-header-actions">
@@ -135,7 +135,7 @@ export default function YouBeOriginal() {
       </section>
 
       <section className="you-final">
-        <img src={logo} alt="YOU — be original" />
+        <img src={logo} alt="the original ME" />
         <p>{t("youpage.finalLabel")}</p>
         <h2>
           {t("youpage.finalH2Pre")} <em>{t("youpage.finalH2Em")}</em>

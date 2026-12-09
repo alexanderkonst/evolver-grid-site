@@ -530,7 +530,7 @@ const RevelatoryHero = ({
                 >
                     <img
                         src={youLockup}
-                        alt="YOU — be original."
+                        alt="the original ME"
                         className="h-12 w-auto object-contain opacity-90 select-none"
                         draggable={false}
                         style={{

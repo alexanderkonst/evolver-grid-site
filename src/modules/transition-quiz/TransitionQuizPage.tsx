@@ -658,7 +658,7 @@ export function QuizCorridorHeader({ progress }: { progress?: number }) {
   return (
     <header className="tq-corridor-header">
       <Link to="/" className="tq-corridor-logo" aria-label="Find Your Top Talent — home">
-        <img src={brandLogo} alt="YOU — be original." draggable={false} />
+        <img src={brandLogo} alt="the original ME" draggable={false} />
       </Link>
       <div
         className={`tq-progress-bar${progressValue === null ? " is-idle" : ""}`}
