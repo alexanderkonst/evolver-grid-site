@@ -175,7 +175,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
         {phase === "dark" && (
           <div className="wi-brand" aria-hidden="true">
             <img className="wi-brand__logo" src={brandLogo} alt="" decoding="async" />
-            <p className="wi-brand__promise">Find your top talent and play the game of being me.</p>
+            <p className="wi-brand__promise">Find your top talent and play The Game of Being Me.</p>
           </div>
         )}
         {phase === "dark" && (
