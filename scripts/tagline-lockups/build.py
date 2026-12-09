@@ -32,7 +32,6 @@ Writes (same names, formats and sizes as before):
   src/assets/you-be-original-holo.webp              640x229  WebP alpha q95
   src/assets/you-be-original-holo-transparent.png   859x308  PNG RGBA
   public/opengraph-image-v5.png                     1200x630 PNG RGB (main lockup canvas x974/856 centred on white, as v4 was)
-Preview mode (an out-dir is given) writes the four lockups and the share image there on white (holo on dark) and writes nothing else.
 """
 import argparse
 import math
@@ -53,7 +52,6 @@ OLD_SMALL_TXT, OLD_BIG_TXT = "be original.", "YOU"
 
 # name -> source, target, clear-from-x, old big bbox, old small bbox, colour mode, save kind.
 # bbox = (x0, y0, x1, y1), inclusive, measured on the old files at alpha > 40.
-# bevel = (strength of the light/shade from the top left, strength of the darker rim); flip_small = mirror the small line's colour field.
 JOBS = {
     "main": dict(src="you-be-original-main-lockup.webp", dst="src/assets/you-be-original-main-lockup.webp", clear_x=400,
                  big=(405, 234, 692, 337), small=(442, 361, 657, 402), mode="lines", webp="lossless", bg=(255, 255, 255)),
@@ -305,7 +303,6 @@ def mark_centre_y(alpha, clear_x):
     return (ys.min() + ys.max() + 1) / 2.0
 
 
-# ---------------------------------------------------------------------------------------------- one lockup
 def build(job):
     rgba = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).copy()
     H, W = rgba.shape[:2]
@@ -340,8 +337,6 @@ def build(job):
 
     out = rgba.copy()
     out[:, job["clear_x"]:, :] = 0
-    info = dict(w_big=w_big, w_small=w_small, big_px=big_px, small_px=small_px, track_small=track_small, track_small_old=info_track_old, track_big=track_big,
-                cap=om["cap"], gap_old=gap_old, shift=shift)
 
     mat_big = Material(rgba, job["big"])
     mat_small = Material(rgba, job["small"])
@@ -377,7 +372,7 @@ def build(job):
         c_new = col[y_lo - yo:y_hi - yo, x_lo - xo:x_hi - xo]
         dst = out[y_lo:y_hi, x_lo:x_hi].astype(np.float64)
         a_old = dst[..., 3:4] / 255.0
-        a_n = mask[..., None]
+        a_n = a_new[..., None]
         a_out = a_n + a_old * (1 - a_n)
         rgb = (c_new * a_n + dst[..., :3] * a_old * (1 - a_n)) / np.maximum(a_out, 1e-6)
         out[y_lo:y_hi, x_lo:x_hi, :3] = np.clip(rgb, 0, 255).round().astype(np.uint8)
