@@ -237,6 +237,19 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-08 — Holonic image of the Etalon System on `/etalon` (Sasha; draft)
+
+Status: captured (draft). Does not change the December focus D2–D11; sits next to D12 (page designs).
+
+- **Insight (Sasha + Hark, 2026-12-08 18:31–18:46 CST).** The Etalon System seen as one etalon *is* the Meta-Template (etalon of etalons). Its own cycle already is holonavigation: transmission = See, router = Aim, apply = Act, roast + edit = new seeing (Hark's hypothesis; folded into issue #673).
+- **Task: a clickable holonic image of the whole system on the `/etalon` landing**, by sections and taxonomy. Faces (game, My AI, app store, hero's journey…) sorted by the four lenses; parts placed on the grid of five primitives (gift · step · trace · My AI · room) × See · Aim · Act (Hark's draft, not yet confirmed).
+- **Lead visual: 3D pine cone** you can turn and pick a module on (Sasha liked the cone of Book card D03, «Your value ladder is a cone of products»). Concept draft: scales grow on the Fibonacci spiral (nature's own etalon of growth); tip = entry, crown = the goal; a scale opens when its module is lived, and a fully open cone releases the seed (the player's unique business); the pineal gland («шишковидная железа») = the organ of seeing, the See face. Alternatives: Etalon star (circle + 15 chords), dodecahedron crystal, Prime Radiant, nested holarchy circles.
+- Next: Sasha's pick of the visual → sketch → 3D prototype through @claude.
+
+### 2026-12-08 — Review pass: roadmap items Hark may have misread (Sasha)
+
+Status: open, for Sasha. Some roadmap items are written from Hark's reading, not Sasha's words. Hark marks each such item with ❓ and one line «how I understood it»; Sasha goes through them one by one and comments; Hark rewrites or removes. (Sasha, 2026-12-08 18:43 CST.)
+
 ### 2026-12-08 — Art Gallery and one catalog (Sasha; gallery target: before January)
 
 Status: captured (draft). Does not change the December focus D2–D11.
