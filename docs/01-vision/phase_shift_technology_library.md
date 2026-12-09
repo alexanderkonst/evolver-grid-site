@@ -10357,20 +10357,11 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 > «В каждый момент подсознанию видно человека, который наиболее похож на идеального клиента (ВАЖНЕЙШАЯ ЗАМЕТКА: РОВНО В ТОЙ СТЕПЕНИ, НАСКОЛЬКО МЫ НАШЕГО ИДЕАЛЬНОГО КЛИЕНТА ВИДИМ)» — *translated:* "At every moment the subconscious sees the person most like the ideal client (MOST IMPORTANT NOTE: EXACTLY TO THE DEGREE THAT WE SEE OUR IDEAL CLIENT)." *(2026-12-09 15:24 MST)*
 >
 > «То есть рич аут - просто по одному писать конкретным людям личное сообщение, такое, как получится. И смотреть что будет. Дальше просто повторять этот процесс.» — *translated:* "So outreach is simply writing, one at a time, to specific people a personal message, however it comes out. And watching what happens. Then just repeating the process." *(2026-12-09 15:24 MST)*
->
-> «Это как "лазерная указка" идеальных клиентов устроена. 2 компонента: ИИ находит по одному людей максимально похожих на идеальных клиентов. А дальше каждый акт - просто написать кому-то кто приходит в голову.» — *translated:* "This is how the 'laser pointer' to ideal clients works. Two components: AI finds, one at a time, the people most like the ideal clients. And then each act is simply writing to someone who comes to mind." *(2026-12-09 16:09 MST)*
->
-> «Если никто из существующих коннекшенов не приходит, то можно открывать ЛинкдИн и писать там. Или подобный канал который позволяет писать. Или в комментариях писать человеку. ИИ все это может находить. А усилитель для поля - свой сигнал в разных местах расположить.» — *translated:* "If none of the existing connections comes to mind, you can open LinkedIn and write there. Or a similar channel that lets you write. Or write to the person in the comments. AI can find all of this. And the amplifier for the field is placing your own signal in different places." *(2026-12-09 16:09 MST)*
->
-> «Надо только чтобы уникальный бизнес был оформленный уже.» — *translated:* "It only needs the unique business to be already formed." *(2026-12-09 16:09 MST)*
 
 ### The steps
-0. **Prerequisite: a formed unique business.** The clearer it is, the clearer the picture of the ideal client.
-1. **See (the laser pointer).** Two components: AI finds, one at a time, the people most like the ideal client; and you notice whoever comes to mind. How clearly you see the ideal client sets how well you choose.
-2. **Write to one.** One personal message to that one person, however it comes out: to an existing connection; if none comes to mind, on LinkedIn or another channel that lets you write, or in the comments under their post.
+1. **See.** Let the person most like your ideal client come into view. How clearly you see the ideal client sets how well you choose.
+2. **Write to one.** One personal message to that one person, however it comes out.
 3. **Watch.** See what happens. Then repeat.
-
-**Amplifier for the field.** Place your own signal in many places: every profile and page where you can be found says who you are and whom you serve.
 
 ### 🧠 Significance — AI draft
 *AI draft, for Sasha to rewrite in his voice.*
@@ -10379,3 +10370,34 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - *Technology 193: The Relationship Is a Third Whole* (winter: notice); *Technology 192: The Triad and the Meeting* (recognition, Form × Form); *Technology 125: The Social Physics of the Mirror*.
+
+---
+
+## Technology 195: The Laser and the Antenna (лазерная указка и магнетизирующая антенна) (oral, Dec 9, 2026)
+
+> **Facet: Path.** How the choice of Technology 194 becomes a working system: a laser that points to one person at a time, and a field that magnetizes. *Reach for it when* you know whom you serve and want the right people to find you and be found by you, without hunting.
+
+*Named a separate technology by Sasha, 2026-12-09 16:13 MST.*
+
+**What it is.** Two components point the laser at ideal clients: AI finds, one at a time, the people most like the ideal client; and each act is simply writing to someone who comes to mind. The field around it works as a magnetizing antenna: your own signal placed on every surface where you can be found. The antenna is amplified by the Digital Surface Holomap (Technology 50) and by the Signal Everywhere ETALON.
+
+### Essence, in Sasha's words
+> «Это как "лазерная указка" идеальных клиентов устроена. 2 компонента: ИИ находит по одному людей максимально похожих на идеальных клиентов. А дальше каждый акт - просто написать кому-то кто приходит в голову.» — *translated:* "This is how the 'laser pointer' to ideal clients works. Two components: AI finds, one at a time, the people most like the ideal clients. And then each act is simply writing to someone who comes to mind." *(2026-12-09 16:09 MST)*
+>
+> «Если никто из существующих коннекшенов не приходит, то можно открывать ЛинкдИн и писать там. Или подобный канал который позволяет писать. Или в комментариях писать человеку. ИИ все это может находить. А усилитель для поля - свой сигнал в разных местах расположить.» — *translated:* "If none of the existing connections comes to mind, you can open LinkedIn and write there. Or a similar channel that lets you write. Or write to the person in the comments. AI can find all of this. And the amplifier for the field is placing your own signal in different places." *(2026-12-09 16:09 MST)*
+>
+> «Надо только чтобы уникальный бизнес был оформленный уже.» — *translated:* "It only needs the unique business to be already formed." *(2026-12-09 16:09 MST)*
+>
+> «Лазер из 2 компонентов, и поле как магнетизирующая антенна усиливается нашим подходом digital surface holomapping, и эталоном который сейчас строим.» — *translated:* "A laser of two components, and the field as a magnetizing antenna, amplified by our digital surface holomapping approach and by the etalon we are building now." *(2026-12-09 16:13 MST)*
+
+### The parts
+0. **Prerequisite: a formed unique business.** The clearer it is, the sharper the laser and the stronger the antenna.
+1. **Laser, component 1: AI finds.** One at a time, the people most like the ideal client.
+2. **Laser, component 2: write to whoever comes to mind.** An existing connection; if none comes, LinkedIn or another channel that lets you write, or a comment under their post.
+3. **Antenna: your signal everywhere.** Every surface where you can be found says who you are and whom you serve. Mapped and ranked by the [Digital Surface Holomap](../02-strategy/digital_surface_holomap.md); kept current by the [Signal Everywhere ETALON](../templates/signal-everywhere.md).
+
+### Significance (AI draft, for you to rewrite)
+- **Essence.** Outreach and presence are one system: the laser goes out to one person, the antenna draws people in, and both run on the same picture of the ideal client.
+- **Consequence.** The work of finding clients becomes maintenance of a clear signal plus one honest message at a time; AI carries the search and the upkeep.
+
+**Connects to:** Technology 194 (I choose my clients), Technology 50 (Digital Surface Holomap).
