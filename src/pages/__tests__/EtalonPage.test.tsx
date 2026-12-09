@@ -32,7 +32,7 @@ describe("/etalon page", () => {
   const plain = text(html);
 
   it("sets the document title and a meta description from the thesis line", () => {
-    expect(seo.props?.title).toBe("The Etalon System — Infrastructure of the Golden Age");
+    expect(seo.props?.title).toBe("Meta-Etalon — Infrastructure of the Golden Age");
     expect(seo.props?.description).toBe(
       "Entrepreneurship becomes radically simpler when you build directly from your own signal of uniqueness.",
     );
@@ -40,7 +40,7 @@ describe("/etalon page", () => {
   });
 
   it("has the hero copy and the hero image", () => {
-    expect(html).toContain("<h1>The Etalon System</h1>");
+    expect(html).toContain("<h1>Meta-Etalon</h1>");
     expect(html).toContain(
       '<p class="et-tagline">Kernel Module for the Golden Age Infrastructure</p>',
     );
