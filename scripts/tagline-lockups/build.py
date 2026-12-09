@@ -8,7 +8,7 @@ block is replaced. Version 2 (after Sasha's review of version 1, «not harmoniou
      box centred on the same vertical line (the old box is the reference, measured on the old rasters). Small line «original» on top, big word
      «ME» below, both centred on the block centre line. The gap between the two lines (nearest ink to nearest ink, measured from the flat baseline)
      equals the old gap between YOU and «be original.».
-  2. ME has the cap height of the old YOU (measured on the flat Y), the same stroke weight (font weight solved so that stem / cap height equals the
+  2. ME has the ink height of the old YOU word, the same stroke weight (font weight solved so that stem / cap height equals the
      old U stem / cap height) and the old YOU letter-spacing (the width of the old YOU against the natural width of YOU in the new face).
   3. «original» has the size of the old «be original.» (ascender top to descender bottom of the string), its stroke weight and its tracking, in that
      same lockup.
@@ -35,6 +35,7 @@ Writes (same names, formats and sizes as before):
 """
 import argparse
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -47,16 +48,21 @@ SRC = HERE / "src"
 FONT = str(SRC / "fonts" / "Montserrat[wght].ttf")
 SS = 4  # supersampling for the glyph mask
 
+# Gold lockups: "lines" = each line keeps the colour of its own old line (legible: the small line stays the old small line's tone);
+# "block" = ONE field read off the whole old block at the same canvas coordinates (literal single field, but the small line, which now sits where
+# the pale top of YOU was, turns pale on white). GOLD_FIELD=block python3 build.py writes the second variant.
+GOLD_MODE = os.environ.get("GOLD_FIELD", "lines")
 SMALL_TXT, BIG_TXT = "original", "ME"
+TRACK_SMALL, TRACK_BIG = -0.04, -0.03   # letter-spacing as a fraction of the font size, one value for all four lockups
 OLD_SMALL_TXT, OLD_BIG_TXT = "be original.", "YOU"
 
 # name -> source, target, clear-from-x, old big bbox, old small bbox, colour mode, save kind.
 # bbox = (x0, y0, x1, y1), inclusive, measured on the old files at alpha > 40.
 JOBS = {
     "main": dict(src="you-be-original-main-lockup.webp", dst="src/assets/you-be-original-main-lockup.webp", clear_x=400,
-                 big=(405, 234, 692, 337), small=(442, 361, 657, 402), mode="lines", webp="lossless", bg=(255, 255, 255)),
+                 big=(405, 234, 692, 337), small=(442, 361, 657, 402), mode=GOLD_MODE, webp="lossless", bg=(255, 255, 255)),
     "lockup": dict(src="you-be-original-lockup.webp", dst="src/assets/you-be-original-lockup.webp", clear_x=200,
-                   big=(224, 12, 638, 137), small=(258, 151, 628, 197), mode="lines", webp="lossless", bg=(255, 255, 255)),
+                   big=(224, 12, 638, 137), small=(258, 151, 628, 197), mode=GOLD_MODE, webp="lossless", bg=(255, 255, 255)),
     "holo": dict(src="you-be-original-holo.webp", dst="src/assets/you-be-original-holo.webp", clear_x=240,
                  big=(267, 10, 635, 140), small=(308, 166, 604, 224), mode="block", webp="lossy", bg=(20, 20, 28)),
     "holo-transparent": dict(src="you-be-original-holo-transparent.png", dst="src/assets/you-be-original-holo-transparent.png", clear_x=320,
@@ -106,8 +112,9 @@ def measure_old(rgba, big, small):
     stem_small = run_width(a, row_b, b[0], b[1])
     sx0, sy0, sx1, sy1 = small
     bx0, by0, bx1, by1 = big
+    o = sc[2]                                   # the round «o» of «be original.» (b, e, o ...)
     return dict(
-        cap_h=float(cap_h), baseline=float(baseline), stem_big_ratio=stem_big / cap_h,
+        cap_h=float(cap_h), baseline=float(baseline), big_ink_h=float(by1 + 1 - by0), o_w=float(o[1] - o[0]), o_h=float(o[3] - o[2]), stem_big_ratio=stem_big / cap_h,
         stem_small_ratio=stem_small / (b[3] - b[2]),
         small_h=float(sy1 + 1 - sy0), small_top=float(sy0), small_bottom=float(sy1 + 1),
         small_w=float(sx1 - sx0 + 1), big_w=float(bx1 - bx0 + 1),
@@ -156,6 +163,20 @@ def metric_ratios(wght):
     top = -f.getbbox(SMALL_TXT, anchor="ls")[1] / SS / ref
     bot = f.getbbox(SMALL_TXT, anchor="ls")[3] / SS / ref
     return cap, top, bot
+
+
+def o_ratios(wght):
+    """Width and height of the round «o» of «original» in the new face, per px of font size."""
+    ref = 250.0
+    m, _, _ = typeset("original", ref, wght, 0.0, 300.0, 100.0)
+    c = components(m, (0, 0, m.shape[1] - 1, m.shape[0] - 1))[0]   # leftmost component = the «o»
+    return (c[1] - c[0]) / ref, (c[3] - c[2]) / ref
+
+
+def big_px_ink_h(px, wght):
+    """Ink height of ME (flat letters) at font size px."""
+    cap_r, _, _ = metric_ratios(wght)
+    return cap_r * px
 
 
 def natural_width(txt, px, wght):
@@ -312,28 +333,40 @@ def build(job):
     w_big = solve_weight("I", 0.5, old["stem_big_ratio"])
     w_small = solve_weight("l", 0.5, old["stem_small_ratio"])
 
-    # sizes: ME = old cap height (flat Y); original = old height of «be original.» (ascender top .. descender bottom)
+    # sizes. ME: the ink height of the old word YOU (round O and U overshoot the flat Y a little, the word's own box is what the eye compares).
+    # original: the SIZE OF THE LETTERS of the old «be original.» (width and height of the round «o», geometric mean), not the ascender-to-descender
+    # span of the string: Montserrat's «o» is wider than the old one, so matching the span made the small line read bigger (v2 holo).
     cap_r, _, _ = metric_ratios(w_big)
-    big_px = old["cap_h"] / cap_r
+    big_px = old["big_ink_h"] / cap_r
     _, top_r, bot_r = metric_ratios(w_small)
-    small_px = old["small_h"] / (top_r + bot_r)
+    o_w_r, o_h_r = o_ratios(w_small)
+    ow_old, oh_old = old["o_w"], old["o_h"]
+    small_px = math.sqrt((ow_old / o_w_r) * (oh_old / o_h_r))
     small_asc, small_desc = top_r * small_px, bot_r * small_px
+    small_h = small_asc + small_desc
 
-    # tracking: small = old tracking of «be original.»; big = old letter-spacing of YOU (both read from the old width against the natural one)
-    nat_small_old = natural_width(OLD_SMALL_TXT, small_px, w_small)
-    track_small = max((old["small_w"] - nat_small_old) / (len(OLD_SMALL_TXT) - 1), -0.04 * small_px)
-    nat_big_old = natural_width(OLD_BIG_TXT, big_px, w_big)
-    track_big = float(np.clip((old["big_w"] - nat_big_old) / (len(OLD_BIG_TXT) - 1), -0.05 * big_px, 0.15 * big_px))
+    # tracking: the SAME on all four lockups (fractions of the font size). v2 copied each old line's own tracking, which made the gold
+    # «lockup» wide-spaced and the others tight.
+    track_small = TRACK_SMALL * small_px
+    track_big = TRACK_BIG * big_px
 
-    # the box: same horizontal centre line, same vertical centre, same total height as the old block
+    # the box: same horizontal centre line as the old block, vertically centred on the emblem (equal clear rows above and below); the block never leaves the emblem's
+    # own vertical extent (the old «lockup» canvas had the descender of «g» on the last pixel row; the emblem has 6 clear rows there)
     bx0, by0, bx1, by1 = old["box"]
     cx = (bx0 + bx1 + 1) / 2.0
-    cy = (by0 + by1 + 1) / 2.0
-    total_h = old["small_h"] + old["gap"] + old["cap_h"]
+    cy = (mark_centre_y(rgba[..., 3].astype(np.float64) / 255.0, job["clear_x"]))   # centred on the emblem, so the clear rows above and below match
+    total_h = small_h + old["gap"] + big_px_ink_h(big_px, w_big)
     top = cy - total_h / 2.0
+    a_all = rgba[..., 3].astype(np.float64) / 255.0
+    m_rows = np.nonzero((a_all[:, :job["clear_x"]] > 0.5).any(axis=1))[0]
+    win_top, win_bot = float(m_rows.min()), float(m_rows.max() + 1)
+    if top + total_h > win_bot:
+        top = win_bot - total_h
+    if top < win_top:
+        top = win_top
     small_base = top + small_asc
-    me_top = top + old["small_h"] + old["gap"]
-    me_base = me_top + old["cap_h"]
+    me_top = top + small_h + old["gap"]
+    me_base = me_top + cap_r * big_px
 
     out = rgba.copy()
     out[:, job["clear_x"]:, :] = 0
@@ -443,9 +476,8 @@ def compare_sheets(results, outdir):
     for name, (new_arr, job, info) in results.items():
         old_arr = np.asarray(Image.open(SRC / job["src"]).convert("RGBA"))
         scale = max(1.0, 760.0 / old_arr.shape[1])
-        backs = [job["bg"]] if name != "holo-transparent" else [(255, 255, 255), (20, 20, 28)]
-        for bg in backs:
-            tag = "" if len(backs) == 1 else ("-on-white" if bg[0] == 255 else "-on-dark")
+        for bg in ((255, 255, 255), (20, 20, 28)):
+            tag = "-on-white" if bg[0] == 255 else "-on-dark"
             a = panel(old_arr, bg, info["old_box"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
             b = panel(new_arr, bg, info["old_box"], scale, f"{name}{tag} · AFTER «original / ME»")
             row = Image.new("RGBA", (a.width + b.width + 12, a.height), (200, 200, 200, 255))
