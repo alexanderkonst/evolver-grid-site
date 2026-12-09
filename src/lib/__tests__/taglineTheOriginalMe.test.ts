@@ -124,11 +124,11 @@ describe("tagline «original / ME» · the small line is as wide as the big word
       { small: string; big: string; small_w: number; big_w: number; small_cx: number; big_cx: number; small_tracking_em: number }
     >;
 
-  for (const [lang, big] of [["en", "ME"], ["es", "YO"]] as const) {
+  for (const [lang, small, big] of [["en", "original", "ME"], ["es", "original", "YO"], ["ru", "вот", "Я"]] as const) {
     for (const name of LOCKUPS) {
-      it(`${lang} · ${name}: «original» spans the width of «${big}», both centred on the same axis`, () => {
+      it(`${lang} · ${name}: «${small}» spans the width of «${big}», both centred on the same axis`, () => {
         const m = metrics(lang)[name];
-        expect([m.small, m.big]).toEqual(["original", big]);
+        expect([m.small, m.big]).toEqual([small, big]);
         expect(Math.abs(m.small_w - m.big_w)).toBeLessThanOrEqual(1);
         expect(Math.abs(m.small_cx - m.big_cx)).toBeLessThanOrEqual(1);
       });
@@ -215,9 +215,9 @@ describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
   const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, M>;
   const m = () => metricsOf("en");
 
-  for (const [lang, order] of [["en", "small_top"], ["es", "big_top"]] as const) {
+  for (const [lang, order] of [["en", "small_top"], ["es", "big_top"], ["ru", "small_top"]] as const) {
     for (const name of LOCKUPS) {
-      it(`${lang} · ${name}: ${order === "small_top" ? "«original» above ME" : "YO above «original»"}`, () => {
+      it(`${lang} · ${name}: ${lang === "es" ? "YO above «original»" : lang === "ru" ? "«вот» above «Я»" : "«original» above ME"}`, () => {
         expect(metricsOf(lang)[name].order).toBe(order);
       });
     }
@@ -229,7 +229,14 @@ describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
     }
   });
 
-  for (const [lang, mm] of [["en", m], ["es", () => metricsOf("es")]] as const) {
+  it("the RU lockup files («вот Я», Sasha 2026-12-09) are built next to the review pictures (same names with -ru; not wired in the app)", () => {
+    for (const f of ["main-lockup-ru.webp", "lockup-ru.webp", "holo-ru.webp", "holo-transparent-ru.png"]) {
+      expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/ru/you-be-original-${f}`))).toBe(true);
+    }
+    expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/all-four-ru-before-after.png"))).toBe(true);
+  });
+
+  for (const [lang, mm] of [["en", m], ["es", () => metricsOf("es")], ["ru", () => metricsOf("ru")]] as const) {
   for (const name of LOCKUPS) {
     it(`${lang} · ${name}: big word Inter 425 at 0.03 em, «original» Inter 400 at 0.08 em`, () => {
       const x = mm()[name];

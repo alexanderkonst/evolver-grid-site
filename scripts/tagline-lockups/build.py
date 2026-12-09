@@ -1,5 +1,5 @@
 """Rebuilds the four tagline lockups and the share image for the tagline «original / ME» (issue #678, final wording of Sasha, 2026-12-08 23:14 MST:
-no article; RU untouched). EN only is built and shipped; ES is on hold until Sasha confirms its line order (Sasha 2026-12-09), so no ES picture is regenerated.
+no article). EN is built and shipped; ES («YO» over «original») and RU («вот» over «Я», Sasha 2026-12-09) are built as review pictures and unwired lockup files.
 
 Why this script exists: the repo held the lockups only as finished rasters (no master, no font file). So the emblem (and the bar) are KEPT
 pixel for pixel from the previous rasters, stored unchanged in src/ (you-be-original-*.webp/png, opengraph-image-v4.png), and only the text
@@ -8,7 +8,7 @@ v3 to v5 rules this script followed before):
   1. BIG WORD (ME): Inter (the identified font of the old YOU, identify_font.py), wght 425, opsz 32, NATURAL tracking 0.03 em in all four lockups (no tracking solved
      to the old YOU width). Cap height = the old YOU word's ink height (round O and U included: 104 px on main, as in the sketch).
   2. SMALL LINE «original»: Inter wght 400, tracking 0.08 em in all four, font size solved so that its ink width = the ink width of the big word below it.
-  3. ORDER top to bottom, per language (ORDERS): EN «original», then ME. ES (Sasha, 2026-12-09 14:32 MST): the big word YO on top, then «original» below it,
+  3. ORDER top to bottom, per language (ORDERS): EN «original», then ME. RU (Sasha 2026-12-09, «Вот я»): «вот» (Inter 400, 0.08 em, width = width of «Я»), then «Я» (Inter 425, 0.03 em). ES (Sasha, 2026-12-09 14:32 MST): the big word YO on top, then «original» below it,
      sized to the ink width of YO. The gap rule (4) is the same, ink to ink.
   4. GAP between the two lines (ink to ink) = the old gap between YOU and «be original.». The block (top of «original» to baseline of the big word) is vertically
      centred on the emblem; its height must fit the height of the mark (emblem / divider).
@@ -19,7 +19,7 @@ v3 to v5 rules this script followed before):
      Holographic lockups (holo, holo-transparent): ONE colour field (the old YOU's, which carries the saturated colours) stretched over the whole new block (both lines), so the
      gradient flows across both lines and «original» is not flat.
 
-Usage: python3 scripts/tagline-lockups/build.py [--lang es] [--preview DIR] [--compare DIR]
+Usage: python3 scripts/tagline-lockups/build.py [--lang es|ru] [--preview DIR] [--compare DIR]
   (no flag: writes the assets)  (--preview DIR: writes previews only, assets untouched)  (--compare DIR: also writes before/after PNGs)
 Needs numpy, scipy and Pillow with WebP.
 Writes (same names, formats and sizes as before):
@@ -59,9 +59,9 @@ NOKERN = {"features": ["-kern"]} if features.check("raqm") else {}
 # "block" = ONE field (the old YOU's) stretched over the whole new block (the small line then sits in the pale top of the gradient: paler on white).
 # "lines" = each line keeps the colour of its own old line. GOLD_FIELD=block python3 build.py writes that variant.
 GOLD_MODE = os.environ.get("GOLD_FIELD", "you")
-# Tagline per language. EN: «original» above, ME below (no article). ES (Sasha, 2026-12-09 14:32 MST): YO above, «original» below. RU is on hold and not built here.
-TAGLINES = {"en": ("original", "ME"), "es": ("original", "YO")}
-ORDERS = {"en": "small_top", "es": "big_top"}
+# Tagline per language. EN: «original» above, ME below (no article). ES (Sasha, 2026-12-09 14:32 MST): YO above, «original» below. RU (Sasha, 2026-12-09: «Вот я»): «вот» above, «Я» below, the same v4 rules.
+TAGLINES = {"en": ("original", "ME"), "es": ("original", "YO"), "ru": ("вот", "Я")}
+ORDERS = {"en": "small_top", "es": "big_top", "ru": "small_top"}
 ORDER = ORDERS["en"]
 LANG = "en"
 SMALL_TXT, BIG_TXT = TAGLINES[LANG]
@@ -703,7 +703,7 @@ def you_overlay(results, outdir):
 def main():
     global SMALL_TXT, BIG_TXT, ORDER
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es is written to --preview / --compare only")
+    ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es and ru are written to --preview / --compare only")
     ap.add_argument("--preview", type=Path, help="write previews only (assets untouched)")
     ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
     args = ap.parse_args()
@@ -711,7 +711,7 @@ def main():
     ORDER = ORDERS[args.lang]
     es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages are pictures for review (no image of them is wired in the app)
     if es_only and not (args.preview or args.compare):
-        ap.error("--lang es writes review pictures only: pass --compare DIR or --preview DIR")
+        ap.error("--lang es / ru write review pictures only: pass --compare DIR or --preview DIR")
     results = {}
     metrics = {}
     for name, job in JOBS.items():
@@ -734,11 +734,11 @@ def main():
         elif not es_only:
             save(arr, ROOT / job["dst"], job["webp"])
         elif args.compare:
-            # ES lockup files, ready for when the app serves a Spanish lockup: same names and formats as the EN assets, with -es, kept next to the review pictures (not wired in the app)
-            es_dir = args.compare / "es"
+            # ES / RU lockup files, ready for when the app serves that language: same names and formats as the EN assets, with -es / -ru, kept next to the review pictures (not wired in the app)
+            es_dir = args.compare / args.lang
             es_dir.mkdir(parents=True, exist_ok=True)
             dst = Path(job["dst"])
-            save(arr, es_dir / f"{dst.stem}-es{dst.suffix}", job["webp"])
+            save(arr, es_dir / f"{dst.stem}-{args.lang}{dst.suffix}", job["webp"])
     og = og_v5(results["main"][0])
     if args.preview:
         og.save(args.preview / "og-v5.png")
