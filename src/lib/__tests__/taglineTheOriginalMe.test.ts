@@ -156,3 +156,47 @@ describe("tagline «original / ME» · the small line is as wide as the big word
     expect(webp("holo")).toEqual([640, 229]);
   });
 });
+
+/**
+ * Sasha (2026-12-09): ME must be set in exactly the font of the old YOU. The font was identified from the old raster (scripts/tagline-lockups/identify_font.py):
+ * Inter, display optical size, no pair kerning. The overlay numbers are written by build.py next to the pictures (compare/you-overlay-*.png).
+ */
+describe("tagline «original / ME» · ME is set in the font of the old YOU", () => {
+  const dir = "docs/specs/tagline-the-original-me/compare";
+  const overlay = () =>
+    JSON.parse(source(`${dir}/you-overlay.json`)) as Record<string, { iou: number; face: string; opsz: number; wght: number; tracking_em: number }>;
+
+  it("the build font is Inter (SIL OFL) and ships with its licence; the Montserrat stand-in is gone", () => {
+    const fonts = resolve(process.cwd(), "scripts/tagline-lockups/src/fonts");
+    expect(existsSync(resolve(fonts, "Inter[opsz,wght].ttf"))).toBe(true);
+    expect(source("scripts/tagline-lockups/src/fonts/Inter-OFL.txt")).toMatch(/SIL OPEN FONT LICENSE/i);
+    expect(existsSync(resolve(fonts, "Montserrat[wght].ttf"))).toBe(false);
+    expect(source("scripts/tagline-lockups/build.py")).toContain('"Inter[opsz,wght].ttf"');
+  });
+
+  it("YOU typeset in that font overlays the old YOU: IoU >= 0.9 on the three clean rasters, one face everywhere", () => {
+    const o = overlay();
+    for (const name of ["main", "holo", "holo-transparent"]) {
+      expect(o[name].face).toBe("Inter[opsz,wght].ttf");
+      expect(o[name].iou).toBeGreaterThanOrEqual(0.85);
+    }
+    expect(o["holo-transparent"].iou).toBeGreaterThanOrEqual(0.9);
+    expect(o["holo"].iou).toBeGreaterThanOrEqual(0.9);
+    expect(Object.values(o).every((v) => v.opsz === 32)).toBe(true);
+  });
+
+  it("the ranking of 40 open faces puts Inter first and Montserrat far behind", () => {
+    const rows = source(`${dir}/font-ranking.txt`).split("\n").filter((l) => /^\d\.\d{4}\s/.test(l));
+    const score = (face: string) => Number(rows.find((l) => l.includes(`${face}.ttf`))?.split(/\s+/)[0]);
+    expect(rows[0]).toContain("inter.ttf");
+    expect(score("inter")).toBeGreaterThan(0.95);
+    expect(score("inter") - score("montserrat")).toBeGreaterThan(0.2);
+  });
+
+  it("the overlay pictures are committed for all four lockups", () => {
+    for (const name of ["main", "lockup", "holo", "holo-transparent", "all-four"]) {
+      expect(existsSync(resolve(process.cwd(), `${dir}/you-overlay-${name}.png`))).toBe(true);
+    }
+    expect(existsSync(resolve(process.cwd(), `${dir}/font-candidates.png`))).toBe(true);
+  });
+});

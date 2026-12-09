@@ -12,9 +12,9 @@ block is replaced. Version 2 (after Sasha's review of version 1, «not harmoniou
      old U stem / cap height) and the old YOU letter-spacing (the width of the old YOU against the natural width of YOU in the new face).
   3. «original» has the size of the old «be original.» (ascender top to descender bottom of the string), its stroke weight and its tracking, in that
      same lockup.
-  4. FONT. The old lettering is a geometric sans with a double-storey «a», a single-storey «g» with an open hook, round i-dots and a round O; it is
-     not a font file in the repo. The closest open face is Montserrat (SIL OFL 1.1, src/fonts/, variable weight axis); it replaces Liberation
-     Sans of version 1. Jost was tried first and rejected: its «a» is single-storey and its M is splayed with pointed apexes.
+  4. FONT. v5: the old lettering is Inter (display cut, no pair kerning), identified from the rasters by identify_font.py (40 faces, IoU of Y, O, U at the old cap
+     height; Inter 0.96, Montserrat, the v2-v4 stand-in, 0.72). SIL OFL 1.1, src/fonts/. ME is set at the size of YOU, tracking solved to the old YOU width, weight
+     fitted by overlap; compare/you-overlay-*.png shows YOU typeset like ME over the old YOU.
   5. MATERIAL. Copied from the old letters, not drawn: (a) a smooth colour field read off the old glyph pixels (normalised convolution); (b) a bevel
      profile: the mean offset of the old pixels from that field, binned by distance from the glyph edge (relative to the stroke half-width) and by
      the direction of the edge normal. The same profile is laid over the new glyphs, so the gold keeps its rim, shine and shadow. ME takes the
@@ -23,7 +23,7 @@ block is replaced. Version 2 (after Sasha's review of version 1, «not harmoniou
      Holographic lockups (holo, holo-transparent): ONE colour field over the whole text block, built from both old lines and sampled at the same canvas
      coordinates by both new lines, so the gradient flows across the two lines like across the old YOU.
 
-Usage: python3 scripts/tagline-lockups/build.py [--preview DIR] [--compare DIR]
+Usage: python3 scripts/tagline-lockups/build.py [--lang es] [--preview DIR] [--compare DIR]
   (no flag: writes the assets)  (--preview DIR: writes previews only, assets untouched)  (--compare DIR: also writes before/after PNGs)
 Needs numpy, scipy and Pillow with WebP.
 Writes (same names, formats and sizes as before):
@@ -40,16 +40,23 @@ import os
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 from scipy import ndimage as ndi
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SRC = HERE / "src"
-# The old lettering is NOT a font in the repo or its history (searched: every font, SVG and design file ever committed). Montserrat is the closest open face.
-# If Sasha provides the real file: TAGLINE_FONT=/path/to/font.ttf python3 build.py  (a variable font gets its weight solved per line; a static one is used as is).
-FONT = os.environ.get("TAGLINE_FONT") or str(SRC / "fonts" / "Montserrat[wght].ttf")
+# FONT (v5, Sasha 2026-12-09: «ME in exactly the font of the old YOU»). The old lettering is not a font file in the repo or its history, so it was IDENTIFIED from the
+# rasters: identify_font.py rendered Y, O, U of 40 open faces at the old cap height and scored the overlap with the old letters (IoU). Inter wins by a wide margin
+# (0.97 on the largest raster; Montserrat, the v2-v4 stand-in, 0.72). Inter variable (SIL OFL 1.1), optical size 30 (the display cut: best fit plateau is 28-32),
+# weight solved per line from the stroke of the old letters (it lands at about Regular, 400). See compare/font-candidates.png and compare/you-overlay-*.png.
+# If Sasha has the real file: TAGLINE_FONT=/path/to/font.ttf python3 build.py  (a variable font gets its weight solved per line; a static one is used as is).
+FONT = os.environ.get("TAGLINE_FONT") or str(SRC / "fonts" / "Inter[opsz,wght].ttf")
+OPSZ = 32.0   # Inter optical-size axis (14..32): 32 = the display cut ("Inter Display"); ignored by fonts without that axis
 SS = 4  # supersampling for the glyph mask
+# The old lettering has NO pair kerning (measured: ink gap Y-O 24 px vs O-U 37 px at cap height 169, where Inter kerns Y-O down to 2 px): every letter sits at its plain
+# advance plus one tracking. So the new text is typeset with kerning off (needs raqm for the feature switch; without it Pillow's basic layout does not kern Inter anyway).
+NOKERN = {"features": ["-kern"]} if features.check("raqm") else {}
 
 # Gold lockups: "block" (default, Sasha 2026-12-09: «gradient as one field») = ONE colour field read off the whole old block at the same canvas coordinates, so the
 # gradient flows from «original» into ME like it flowed through YOU. Cost: «original» now sits where the pale top of YOU was, so on white it is paler than the old
@@ -59,11 +66,12 @@ GOLD_MODE = os.environ.get("GOLD_FIELD", "block")
 TAGLINES = {"en": ("original", "ME"), "es": ("original", "YO")}
 LANG = "en"
 SMALL_TXT, BIG_TXT = TAGLINES[LANG]
-TRACK_SMALL, TRACK_BIG = 0.16, -0.03   # letter-spacing as a fraction of the font size, the same on all four lockups
-# RULE (Sasha, 2026-12-09): the small line is exactly as wide as the big word below it (ink edge to ink edge). ME is two letters, so «original» at the old
-# size would need very wide tracking. One tracking for all four (TRACK_SMALL) keeps them alike; the size of «original» follows from the width rule (within
-# about 7 % of the old «be original.» size, 0.94-1.13). 0.16 is the smallest tracking at which the tallest block (the 198 px «lockup» canvas) still fits
-# inside the emblem's own vertical extent, with ME at the full size of YOU.
+TRACK_SMALL = 0.26   # letter-spacing of «original» as a fraction of its font size, the same on all four lockups. (ME takes the old YOU tracking, solved per lockup.)
+# RULE (Sasha, 2026-12-09): the small line is exactly as wide as the big word below it (ink edge to ink edge). ME is two letters, so «original» at the old size would
+# need very wide tracking. One tracking for all four (TRACK_SMALL) keeps them alike; the size of «original» follows from the width rule. v5: ME is now at the true size of
+# YOU in the true face (narrower than the v4 stand-in), so 0.16 left the 198 px «lockup» block 7 px taller than the emblem (clipping, Sasha's v3 review). 0.24 left the block 0.3 px over the emblem extent (ink on row 0 of the canvas, alpha 32); 0.26 is the smallest
+# value (step 0.02) at which the tallest block fits inside the emblem's own vertical extent with a margin. Cost: «original» comes out about 0.9-0.8x the old «be original.» size in main, holo, holo-transparent
+# and 1.1x in lockup (whose old small line was very widely tracked). Lower it for bigger small letters (the lockup block then overflows the emblem extent).
 OLD_SMALL_TXT, OLD_BIG_TXT = "be original.", "YOU"
 
 # name -> source, target, clear-from-x, old big bbox, old small bbox, colour mode, save kind.
@@ -137,11 +145,30 @@ def measure_old(rgba, big, small):
 _fonts = {}
 
 
+_axes = {}
+
+
 def _set_weight(f, wght):
-    try:
-        f.set_variation_by_axes([float(wght)])
-    except (OSError, AttributeError):   # a static font has no weight axis
-        pass
+    """Weight axis = wght, optical-size axis = OPSZ, any other axis at its default. A static font has no axes: nothing to set."""
+    key = getattr(f, "path", FONT)
+    if key not in _axes:
+        try:
+            _axes[key] = f.get_variation_axes()
+        except (OSError, AttributeError):
+            _axes[key] = []
+    vals = []
+    for ax in _axes[key]:
+        n = ax["name"].decode() if isinstance(ax["name"], bytes) else str(ax["name"])
+        n = n.lower()
+        if "weight" in n or n == "wght":
+            v = wght
+        elif "optical" in n or n == "opsz":
+            v = OPSZ
+        else:
+            v = ax["default"]
+        vals.append(float(min(max(v, ax["minimum"]), ax["maximum"])))
+    if vals:
+        f.set_variation_by_axes(vals)
 
 
 def font_at(px, wght):
@@ -217,7 +244,7 @@ def big_px_ink_h(px, wght):
 
 
 def natural_width(txt, px, wght):
-    return font_at(px, wght).getlength(txt) / SS
+    return font_at(px, wght).getlength(txt, **NOKERN) / SS
 
 
 def typeset(txt, px, wght, track_px, cx, baseline):
@@ -225,7 +252,7 @@ def typeset(txt, px, wght, track_px, cx, baseline):
     Returns (mask, x_off, y_off): mask[0, 0] sits at canvas (x_off, y_off)."""
     f = font_at(px, wght)
     asc, desc = f.getmetrics()
-    total = f.getlength(txt) / SS + track_px * (len(txt) - 1)
+    total = sum(f.getlength(c, **NOKERN) for c in txt) / SS + track_px * (len(txt) - 1)
     W = int(total + px * 0.8) + 8
     pad_top = int(math.ceil(asc / SS)) + 4
     H = pad_top + int(math.ceil(desc / SS)) + 8
@@ -239,9 +266,7 @@ def typeset(txt, px, wght, track_px, cx, baseline):
         by = int(round((pad_top + base_frac) * SS))
         for i, c in enumerate(txt):
             d.text((x, by), c, font=f, fill=255, anchor="ls")
-            nxt = txt[i + 1] if i + 1 < len(txt) else ""
-            adv = (f.getlength(c + nxt) - f.getlength(nxt)) if nxt else f.getlength(c)  # kerning-aware advance
-            x += adv + track_px * SS
+            x += f.getlength(c, **NOKERN) + track_px * SS   # plain advance, no pair kerning (see NOKERN)
         return np.asarray(im)
 
     start = int(round(px * 0.4 * SS))
@@ -355,6 +380,42 @@ def block_field(rgba, boxes, sigma):
     return norm_conv(sub[..., :3], w, sigma), (X0, Y0)
 
 
+def place_mask(m, xo, yo, X0, Y0, shape):
+    """Put a typeset mask (canvas offset xo, yo) into a window of `shape` whose top-left is canvas (X0, Y0)."""
+    B = np.zeros(shape)
+    ys0, xs0 = max(0, yo - Y0), max(0, xo - X0)
+    ys1, xs1 = min(shape[0], yo - Y0 + m.shape[0]), min(shape[1], xo - X0 + m.shape[1])
+    B[ys0:ys1, xs0:xs1] = m[ys0 - (yo - Y0):ys1 - (yo - Y0), xs0 - (xo - X0):xs1 - (xo - X0)]
+    return B
+
+
+def you_params(old, w):
+    """Size, tracking and centre of «YOU» (= of ME) in the new face at weight w: the flat Y cap height of the old word, and the tracking that gives the old ink width."""
+    cap_r, _, _ = metric_ratios(w)
+    px = old["cap_h"] / cap_r
+    track = (old["big_w"] - ink_width(OLD_BIG_TXT, px, w, 0.0)) / (len(OLD_BIG_TXT) - 1)
+    return px, track
+
+
+def fit_big_weight(rgba, big, old):
+    """Weight (opsz fixed) at which «YOU» typeset in the new face overlaps the old YOU best (IoU of the binary masks), with size and tracking solved as above.
+    Measured on the raster itself: the stroke of the old gold letters carries a rim, so a stem measurement alone is biased; the overlap is the criterion."""
+    x0, y0, x1, y1 = big
+    pad = min(8, x0, y0)
+    X0, Y0 = x0 - pad, y0 - pad
+    A = rgba[Y0:y1 + pad + 1, X0:x1 + pad + 1, 3] / 255.0 > 0.5
+    cx, base = (x0 + x1 + 1) / 2.0, old["baseline"]
+    best = (-1.0, 400.0)
+    for w in range(340, 601, 10):
+        px, tr = you_params(old, w)
+        m, xo, yo = typeset(OLD_BIG_TXT, px, w, tr, cx, base)
+        B = place_mask(m, xo, yo, X0, Y0, A.shape) > 0.5
+        iou = (A & B).sum() / max((A | B).sum(), 1)
+        if iou > best[0]:
+            best = (iou, float(w))
+    return best[1], best[0]
+
+
 # ------------------------------------------------------------------ build one lockup
 def mark_centre_y(alpha, clear_x):
     ys = np.nonzero((alpha[:, :clear_x] > 0.5).any(axis=1))[0]
@@ -367,19 +428,20 @@ def build(job):
     old = measure_old(rgba, job["big"], job["small"])
 
     # weights: stem / height of the old lettering, solved on the new face
-    w_big = solve_weight("I", 0.5, old["stem_big_ratio"])
+    w_big, iou_you = fit_big_weight(rgba, job["big"], old)   # v5: ME weight = the weight at which YOU overlaps the old YOU best (was: stem solve)
     w_small = solve_weight("l", 0.5, old["stem_small_ratio"])
 
     # sizes. ME: the ink height of the old word YOU (round O and U overshoot the flat Y a little, the word's own box is what the eye compares).
     # original: the SIZE OF THE LETTERS of the old «be original.» (width and height of the round «o», geometric mean), not the ascender-to-descender
     # span of the string: Montserrat's «o» is wider than the old one, so matching the span made the small line read bigger (v2 holo).
+    # v5: the font IS the old font, so ME is set at the very size of YOU (flat Y cap height = cap height of the flat M and E), no compensation for overshoot.
     cap_r, _, _ = metric_ratios(w_big)
-    big_px = old["big_ink_h"] / cap_r
+    big_px, track_big = you_params(old, w_big)
     _, top_r, bot_r = metric_ratios(w_small)
     o_w_r, o_h_r = o_ratios(w_small)
     ow_old, oh_old = old["o_w"], old["o_h"]
     small_px = math.sqrt((ow_old / o_w_r) * (oh_old / o_h_r))
-    track_big = TRACK_BIG * big_px
+    # tracking of ME = tracking of the old YOU: solved so that «YOU» typeset here has the ink width of the old YOU (the same call serves the YOU overlay picture)
     # RULE: the small line is as wide as the big word below it. ME keeps the YOU size and its tracking; «original» keeps the old small size and its
     # tracking is solved to the width of ME (v3 used one fixed tracking, which left «original» wider or narrower than ME by a different amount per lockup).
     me_w = ink_width(BIG_TXT, big_px, w_big, track_big)
@@ -455,10 +517,11 @@ def build(job):
     new_all = (min(placed["small"][1], placed["big"][1]), max(placed["small"][3], placed["big"][3]) + 1)
     info = dict(
         w_me=w_big, w_orig=w_small, me_px=big_px, orig_px=small_px, track_me=track_big, track_orig=track_small,
-        old_box=old["box"], mark_cy=mark_cy, old_box_cy=cy, new_box_cy=(new_all[0] + new_all[1]) / 2.0,
+        old_box=old["box"], mark_cy=mark_cy, overflow=total_h - (win_bot - win_top), old_box_cy=cy, new_box_cy=(new_all[0] + new_all[1]) / 2.0,
         block_cx=cx, me_cx=(placed["big"][0] + placed["big"][2] + 1) / 2.0, orig_cx=(placed["small"][0] + placed["small"][2] + 1) / 2.0,
         gap_old=old["gap"], gap_new=placed["big"][1] - (placed["small"][3] + 1), cap_h=old["cap_h"],
         me_h=placed["big"][3] + 1 - placed["big"][1], orig_h=placed["small"][3] + 1 - placed["small"][1], old_small_h=old["small_h"],
+        you_iou=iou_you, you=dict(px=big_px, wght=w_big, track=track_big, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old["baseline"], box=job["big"]),
         me_w=placed["big"][2] - placed["big"][0] + 1, orig_w=placed["small"][2] - placed["small"][0] + 1, old_big_w=old["big_w"], old_small_w=old["small_w"],
     )
     return out, info
@@ -532,6 +595,55 @@ def compare_sheets(results, outdir, lang="en"):
     sheet.convert("RGB").save(outdir / f"all-four{'' if lang == 'en' else '-' + lang}-before-after.png", optimize=True)
 
 
+def you_overlay(results, outdir):
+    """Proof that the font is the old font: «YOU» typeset with the very parameters of ME (same face, size, weight, tracking) on the old YOU. Red = old only,
+    blue = new only, dark = both. One picture per lockup (old raster | new render | overlay) and one sheet with all four. Writes the IoU into you-overlay.json."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    rows, report = [], {}
+    for name, (new_arr, job, info) in results.items():
+        y = info["you"]
+        old = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).astype(np.float64)
+        x0, y0, x1, y1 = y["box"]
+        pad = min(12, x0, y0)
+        X0, Y0, X1, Y1 = x0 - pad, y0 - pad, x1 + pad + 1, y1 + pad + 1
+        A = old[Y0:Y1, X0:X1, 3] / 255.0
+        m, xo, yo = typeset(OLD_BIG_TXT, y["px"], y["wght"], y["track"], y["cx"], y["baseline"])
+        B = place_mask(m, xo, yo, X0, Y0, A.shape)
+        iou = float(((A > 0.5) & (B > 0.5)).sum() / max(((A > 0.5) | (B > 0.5)).sum(), 1))
+        report[name] = dict(iou=round(iou, 4), face=Path(FONT).name, opsz=OPSZ, wght=round(float(y["wght"]), 1), px=round(float(y["px"]), 2),
+                            tracking_em=round(float(y["track"] / y["px"]), 4))
+        ab, a_only, b_only = A * B, A * (1 - B), B * (1 - A)
+        white = np.full(A.shape + (3,), 255.0)
+        ov = white - a_only[..., None] * (white - np.array([225, 40, 40])) - b_only[..., None] * (white - np.array([40, 100, 235])) \
+            - ab[..., None] * (white - np.array([25, 25, 25]))
+        old_flat = white - A[..., None] * (white - np.array([25, 25, 25]))
+        new_flat = white - B[..., None] * (white - np.array([25, 25, 25]))
+        sc = max(1.0, 420.0 / A.shape[1])
+        tiles = []
+        for img, cap in ((old_flat, "OLD YOU (raster from main)"), (new_flat, f"NEW «YOU» · {Path(FONT).stem.split('[')[0]} wght {y['wght']:.0f}"),
+                         (ov, f"OVERLAY red=old blue=new · IoU {iou:.3f}")):
+            im = Image.fromarray(img.round().astype(np.uint8), "RGB")
+            im = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+            t = Image.new("RGB", (im.width, im.height + 26), (200, 200, 200))
+            t.paste(im, (0, 26))
+            ImageDraw.Draw(t).text((6, 5), f"{name} · {cap}", font=ImageFont.truetype(FONT, 14), fill=(0, 0, 0))
+            tiles.append(t)
+        row = Image.new("RGB", (sum(t.width for t in tiles) + 8 * 2, tiles[0].height), (200, 200, 200))
+        xx = 0
+        for t in tiles:
+            row.paste(t, (xx, 0))
+            xx += t.width + 8
+        row.save(outdir / f"you-overlay-{name}.png", optimize=True)
+        rows.append(row)
+    sheet = Image.new("RGB", (max(r.width for r in rows), sum(r.height + 8 for r in rows)), (200, 200, 200))
+    yy = 0
+    for r in rows:
+        sheet.paste(r, (0, yy))
+        yy += r.height + 8
+    sheet.save(outdir / "you-overlay-all-four.png", optimize=True)
+    (outdir / "you-overlay.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
 def main():
     global SMALL_TXT, BIG_TXT
     ap = argparse.ArgumentParser()
@@ -568,6 +680,8 @@ def main():
     out_dir = args.compare or (args.preview / "compare" if args.preview else None)
     if out_dir:
         compare_sheets(results, out_dir, args.lang)
+        if args.lang == "en":
+            you_overlay(results, out_dir)
         (out_dir / f"metrics-{args.lang}.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
 
