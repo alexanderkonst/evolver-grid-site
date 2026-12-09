@@ -61,6 +61,7 @@ Found in practice, not designed: Sasha's client programs already measure return 
 |---|---|---|---|
 | Infographic card style | v1.0 | [docs/templates/infographic.md → Style etalon](../templates/infographic.md#style-etalon-v10); frozen cards in `docs/assets/infographics/etalon/infographic-v1.0/` | 2026-11-28 (Sasha) |
 | Session series: client work → the Book | v2.5 | [docs/templates/infographic.md → Session series](../templates/infographic.md#session-series-client-work--the-book--v25-2026-12-07) | 2026-12-07 (Sasha) |
+| Unique Business Canvas · clean edition (чистовик) | v1.0 | [docs/templates/unique-business-canvas.md → §10](../templates/unique-business-canvas.md#10-clean-edition-the-canvas-written-out-чистовик--etalon-v10-2026-12-09); renderer `docs/assets/canvas/canvas_clean_pdf.py` | 2026-12-09 (Sasha) |
 
 ## Open
 - E0 for the game (no coach present): the program method above is the reference; the game version (felt now + choices within 30 days) is still a draft. One phrase cannot prove progress (Sasha).
@@ -69,6 +70,7 @@ Found in practice, not designed: Sasha's client programs already measure return 
 - System map, Etalon check in Meta-Template, English name: next steps of the plan.
 
 ## Changelog
+- v0.2.3 (2026-12-09): registered the Unique Business Canvas clean edition (чистовик) v1.0, on Sasha's ask.
 - v0.2.2 (2026-12-07): registered the Session series etalon (client work → the Book), Sasha 19:36 MST.
 - v0.1 (2026-11-27): first core, on Sasha's «делай!».
 - v0.2.1 (2026-11-27): two metrology technologies (Sasha 18:12), not two programs.
