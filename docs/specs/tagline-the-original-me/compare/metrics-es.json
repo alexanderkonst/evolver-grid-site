@@ -1,0 +1,54 @@
+{
+  "main": {
+    "small": "original",
+    "big": "YO",
+    "small_w": 206,
+    "big_w": 206,
+    "small_px": 42.85,
+    "small_tracking_em": 0.16,
+    "big_px": 148.57,
+    "big_tracking_em": -0.03,
+    "small_cx": 549.0,
+    "big_cx": 549.0,
+    "block_cx": 549.0
+  },
+  "lockup": {
+    "small": "original",
+    "big": "YO",
+    "small_w": 245,
+    "big_w": 245,
+    "small_px": 51.53,
+    "small_tracking_em": 0.16,
+    "big_px": 180.0,
+    "big_tracking_em": -0.03,
+    "small_cx": 431.5,
+    "big_cx": 431.5,
+    "block_cx": 431.5
+  },
+  "holo": {
+    "small": "original",
+    "big": "YO",
+    "small_w": 257,
+    "big_w": 257,
+    "small_px": 53.49,
+    "small_tracking_em": 0.16,
+    "big_px": 187.14,
+    "big_tracking_em": -0.03,
+    "small_cx": 451.5,
+    "big_cx": 451.5,
+    "block_cx": 451.5
+  },
+  "holo-transparent": {
+    "small": "original",
+    "big": "YO",
+    "small_w": 346,
+    "big_w": 346,
+    "small_px": 71.82,
+    "small_tracking_em": 0.16,
+    "big_px": 251.43,
+    "big_tracking_em": -0.03,
+    "small_cx": 606.0,
+    "big_cx": 606.0,
+    "block_cx": 606.0
+  }
+}

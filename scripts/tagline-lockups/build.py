@@ -34,6 +34,7 @@ Writes (same names, formats and sizes as before):
   public/opengraph-image-v5.png                     1200x630 PNG RGB (main lockup canvas x974/856 centred on white, as v4 was)
 """
 import argparse
+import json
 import math
 import os
 from pathlib import Path
@@ -45,15 +46,24 @@ from scipy import ndimage as ndi
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SRC = HERE / "src"
-FONT = str(SRC / "fonts" / "Montserrat[wght].ttf")
+# The old lettering is NOT a font in the repo or its history (searched: every font, SVG and design file ever committed). Montserrat is the closest open face.
+# If Sasha provides the real file: TAGLINE_FONT=/path/to/font.ttf python3 build.py  (a variable font gets its weight solved per line; a static one is used as is).
+FONT = os.environ.get("TAGLINE_FONT") or str(SRC / "fonts" / "Montserrat[wght].ttf")
 SS = 4  # supersampling for the glyph mask
 
-# Gold lockups: "lines" = each line keeps the colour of its own old line (legible: the small line stays the old small line's tone);
-# "block" = ONE field read off the whole old block at the same canvas coordinates (literal single field, but the small line, which now sits where
-# the pale top of YOU was, turns pale on white). GOLD_FIELD=block python3 build.py writes the second variant.
-GOLD_MODE = os.environ.get("GOLD_FIELD", "lines")
-SMALL_TXT, BIG_TXT = "original", "ME"
-TRACK_SMALL, TRACK_BIG = -0.04, -0.03   # letter-spacing as a fraction of the font size, one value for all four lockups
+# Gold lockups: "block" (default, Sasha 2026-12-09: «gradient as one field») = ONE colour field read off the whole old block at the same canvas coordinates, so the
+# gradient flows from «original» into ME like it flowed through YOU. Cost: «original» now sits where the pale top of YOU was, so on white it is paler than the old
+# «be original.». "lines" = each line keeps the colour of its own old line (more contrast on white). GOLD_FIELD=lines python3 build.py writes that variant.
+GOLD_MODE = os.environ.get("GOLD_FIELD", "block")
+# Tagline per language: small line above, big word below. EN «original / ME» (no article); ES «original / YO». RU is on hold and not built here.
+TAGLINES = {"en": ("original", "ME"), "es": ("original", "YO")}
+LANG = "en"
+SMALL_TXT, BIG_TXT = TAGLINES[LANG]
+TRACK_SMALL, TRACK_BIG = 0.16, -0.03   # letter-spacing as a fraction of the font size, the same on all four lockups
+# RULE (Sasha, 2026-12-09): the small line is exactly as wide as the big word below it (ink edge to ink edge). ME is two letters, so «original» at the old
+# size would need very wide tracking. One tracking for all four (TRACK_SMALL) keeps them alike; the size of «original» follows from the width rule (within
+# about 7 % of the old «be original.» size, 0.94-1.13). 0.16 is the smallest tracking at which the tallest block (the 198 px «lockup» canvas) still fits
+# inside the emblem's own vertical extent, with ME at the full size of YOU.
 OLD_SMALL_TXT, OLD_BIG_TXT = "be original.", "YOU"
 
 # name -> source, target, clear-from-x, old big bbox, old small bbox, colour mode, save kind.
@@ -127,11 +137,18 @@ def measure_old(rgba, big, small):
 _fonts = {}
 
 
+def _set_weight(f, wght):
+    try:
+        f.set_variation_by_axes([float(wght)])
+    except (OSError, AttributeError):   # a static font has no weight axis
+        pass
+
+
 def font_at(px, wght):
     key = (int(round(px * SS)), int(round(wght)))
     if key not in _fonts:
         f = ImageFont.truetype(FONT, key[0])
-        f.set_variation_by_axes([float(wght)])
+        _set_weight(f, wght)
         _fonts[key] = f
     return _fonts[key]
 
@@ -139,7 +156,7 @@ def font_at(px, wght):
 def stem_ratio(char, wght, row_frac):
     """stem width / glyph height of `char` at weight `wght`, measured on a 400 px render like the old lettering was."""
     f = ImageFont.truetype(FONT, 400)
-    f.set_variation_by_axes([float(wght)])
+    _set_weight(f, wght)
     im = Image.new("L", (600, 700), 0)
     ImageDraw.Draw(im).text((100, 500), char, font=f, fill=255, anchor="ls")
     a = np.asarray(im) > 127
@@ -171,6 +188,26 @@ def o_ratios(wght):
     m, _, _ = typeset("original", ref, wght, 0.0, 300.0, 100.0)
     c = components(m, (0, 0, m.shape[1] - 1, m.shape[0] - 1))[0]   # leftmost component = the «o»
     return (c[1] - c[0]) / ref, (c[3] - c[2]) / ref
+
+
+def ink_width(txt, px, wght, track_px):
+    """Ink width (px, sub-pixel at both edges) of txt, edge to edge."""
+    m, _, _ = typeset(txt, px, wght, track_px, 300.0, 100.0)
+    col = m.max(axis=0)
+    xs = np.nonzero(col > 0.5)[0]
+    lo, hi = xs.min(), xs.max()
+    left = col[lo - 1] if lo > 0 else 0.0
+    right = col[hi + 1] if hi + 1 < len(col) else 0.0
+    return float(hi - lo + 1 + min(left, 0.5) + min(right, 0.5))
+
+
+def fit_small_to_big(target_w, px0, wght, n_gaps):
+    """Make the small line exactly target_w wide at ONE tracking (TRACK_SMALL em) on all four lockups: the size follows from the width. Returns (px, track_px).
+    px0 (the old small size) is only the starting point of the search."""
+    px = px0
+    for _ in range(4):
+        px *= target_w / ink_width(SMALL_TXT, px, wght, TRACK_SMALL * px)
+    return px, TRACK_SMALL * px
 
 
 def big_px_ink_h(px, wght):
@@ -342,13 +379,14 @@ def build(job):
     o_w_r, o_h_r = o_ratios(w_small)
     ow_old, oh_old = old["o_w"], old["o_h"]
     small_px = math.sqrt((ow_old / o_w_r) * (oh_old / o_h_r))
-    small_asc, small_desc = top_r * small_px, bot_r * small_px
-    small_h = small_asc + small_desc
-
-    # tracking: the SAME on all four lockups (fractions of the font size). v2 copied each old line's own tracking, which made the gold
-    # «lockup» wide-spaced and the others tight.
-    track_small = TRACK_SMALL * small_px
     track_big = TRACK_BIG * big_px
+    # RULE: the small line is as wide as the big word below it. ME keeps the YOU size and its tracking; «original» keeps the old small size and its
+    # tracking is solved to the width of ME (v3 used one fixed tracking, which left «original» wider or narrower than ME by a different amount per lockup).
+    me_w = ink_width(BIG_TXT, big_px, w_big, track_big)
+    small_px, track_small = fit_small_to_big(me_w, small_px, w_small, len(SMALL_TXT) - 1)
+    top_r_px, bot_r_px = top_r * small_px, bot_r * small_px
+    small_asc, small_desc = top_r_px, bot_r_px
+    small_h = small_asc + small_desc
 
     # the box: same horizontal centre line as the old block, vertically centred on the emblem (equal clear rows above and below); the block never leaves the emblem's
     # own vertical extent (the old «lockup» canvas had the descender of «g» on the last pixel row; the emblem has 6 clear rows there)
@@ -469,7 +507,7 @@ def panel(arr, bg, box, scale, label):
     return out
 
 
-def compare_sheets(results, outdir):
+def compare_sheets(results, outdir, lang="en"):
     """One before/after PNG per lockup (magenta frame = the old text block box, identical on both sides) and one sheet with all four."""
     outdir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -477,46 +515,60 @@ def compare_sheets(results, outdir):
         old_arr = np.asarray(Image.open(SRC / job["src"]).convert("RGBA"))
         scale = max(1.0, 760.0 / old_arr.shape[1])
         for bg in ((255, 255, 255), (20, 20, 28)):
-            tag = "-on-white" if bg[0] == 255 else "-on-dark"
+            tag = ("-on-white" if bg[0] == 255 else "-on-dark")
+            sfx = "" if lang == "en" else f"-{lang}"
             a = panel(old_arr, bg, info["old_box"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
-            b = panel(new_arr, bg, info["old_box"], scale, f"{name}{tag} · AFTER «original / ME»")
+            b = panel(new_arr, bg, info["old_box"], scale, f"{name}{tag} · AFTER «{SMALL_TXT} / {BIG_TXT}»")
             row = Image.new("RGBA", (a.width + b.width + 12, a.height), (200, 200, 200, 255))
             row.paste(a, (0, 0))
             row.paste(b, (a.width + 12, 0))
-            row.convert("RGB").save(outdir / f"{name}{tag}-before-after.png", optimize=True)
+            row.convert("RGB").save(outdir / f"{name}{tag}{sfx}-before-after.png", optimize=True)
             rows.append(row)
     sheet = Image.new("RGBA", (max(r.width for r in rows), sum(r.height for r in rows) + 12 * len(rows)), (200, 200, 200, 255))
     y = 0
     for r in rows:
         sheet.paste(r, (0, y))
         y += r.height + 12
-    sheet.convert("RGB").save(outdir / "all-four-before-after.png", optimize=True)
+    sheet.convert("RGB").save(outdir / f"all-four{'' if lang == 'en' else '-' + lang}-before-after.png", optimize=True)
 
 
 def main():
+    global SMALL_TXT, BIG_TXT
     ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es is written to --preview / --compare only")
     ap.add_argument("--preview", type=Path, help="write previews only (assets untouched)")
     ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
     args = ap.parse_args()
+    SMALL_TXT, BIG_TXT = TAGLINES[args.lang]
+    es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages are pictures for review (no image of them is wired in the app)
+    if es_only and not (args.preview or args.compare):
+        ap.error("--lang es writes review pictures only: pass --compare DIR or --preview DIR")
     results = {}
+    metrics = {}
     for name, job in JOBS.items():
         arr, info = build(job)
         results[name] = (arr, job, info)
         print(name, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in info.items()})
+        metrics[name] = dict(
+            small=SMALL_TXT, big=BIG_TXT, small_w=int(info["orig_w"]), big_w=int(info["me_w"]),
+            small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4),
+            big_px=round(info["me_px"], 2), big_tracking_em=round(info["track_me"] / info["me_px"], 4),
+            small_cx=round(float(info["orig_cx"]), 2), big_cx=round(float(info["me_cx"]), 2), block_cx=round(info["block_cx"], 2),
+        )
         if args.preview:
             args.preview.mkdir(parents=True, exist_ok=True)
             on_bg(arr, job["bg"]).save(args.preview / f"{name}.png")
-        else:
+        elif not es_only:
             save(arr, ROOT / job["dst"], job["webp"])
     og = og_v5(results["main"][0])
     if args.preview:
         og.save(args.preview / "og-v5.png")
-    else:
+    elif not es_only:
         og.save(ROOT / "public/opengraph-image-v5.png", "PNG", optimize=True)
-    if args.compare:
-        compare_sheets(results, args.compare)
-    elif args.preview:
-        compare_sheets(results, args.preview / "compare")
+    out_dir = args.compare or (args.preview / "compare" if args.preview else None)
+    if out_dir:
+        compare_sheets(results, out_dir, args.lang)
+        (out_dir / f"metrics-{args.lang}.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
 
 if __name__ == "__main__":

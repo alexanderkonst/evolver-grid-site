@@ -110,3 +110,49 @@ describe("tagline «original / ME» · lockup files keep their names and sizes",
     }
   });
 });
+
+/**
+ * Rule from Sasha (2026-12-09): the small line is exactly as wide as the big word below it, in every lockup and every language
+ * (EN «original» over «ME», ES «original» over «YO»). scripts/tagline-lockups/build.py measures the ink of the two lines it
+ * places and writes the numbers next to the before/after pictures; these tests read them (±1 px: antialiased edges).
+ */
+describe("tagline «original / ME» · the small line is as wide as the big word", () => {
+  const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
+  const metrics = (lang: string) =>
+    JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<
+      string,
+      { small: string; big: string; small_w: number; big_w: number; small_cx: number; big_cx: number; small_tracking_em: number }
+    >;
+
+  for (const [lang, big] of [["en", "ME"], ["es", "YO"]] as const) {
+    for (const name of LOCKUPS) {
+      it(`${lang} · ${name}: «original» spans the width of «${big}», both centred on the same axis`, () => {
+        const m = metrics(lang)[name];
+        expect([m.small, m.big]).toEqual(["original", big]);
+        expect(Math.abs(m.small_w - m.big_w)).toBeLessThanOrEqual(1);
+        expect(Math.abs(m.small_cx - m.big_cx)).toBeLessThanOrEqual(1);
+      });
+    }
+  }
+
+  it("the four lockups share one tracking for the small line", () => {
+    const tr = LOCKUPS.map((n) => metrics("en")[n].small_tracking_em);
+    expect(Math.max(...tr) - Math.min(...tr)).toBeLessThan(0.005);
+  });
+
+  it("the lockup canvases keep their sizes (the text block is re-set inside them)", () => {
+    const webp = (name: string) => {
+      const b = readFileSync(resolve(process.cwd(), `src/assets/you-be-original-${name}.webp`));
+      // VP8L (lossless): 14-bit width-1 and height-1 packed after the 0x2f signature byte at offset 21
+      if (b.toString("ascii", 12, 16) === "VP8L") {
+        const bits = b.readUInt32LE(21);
+        return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+      }
+      // VP8X (extended, used for lossy + alpha): 24-bit width-1 and height-1 at offsets 24 and 27
+      return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    };
+    expect(webp("main-lockup")).toEqual([856, 641]);
+    expect(webp("lockup")).toEqual([640, 198]);
+    expect(webp("holo")).toEqual([640, 229]);
+  });
+});
