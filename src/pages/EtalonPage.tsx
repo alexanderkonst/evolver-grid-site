@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import "./EtalonPage.css";
 
 /**
- * EtalonPage: public static page for the Etalon System.
+ * EtalonPage: public static page for Meta-Etalon.
  *
  * Route: /etalon (public, no auth, no DB, no AI calls, no game shell).
  * English only. Copy is verbatim from issue #663 plus Sasha's overrides of
@@ -17,7 +17,7 @@ import "./EtalonPage.css";
  * the issue does not exist in docs/templates.
  */
 
-const TITLE = "The Etalon System — Infrastructure of the Golden Age";
+const TITLE = "Meta-Etalon — Infrastructure of the Golden Age";
 const THESIS =
   "Entrepreneurship becomes radically simpler when you build directly from your own signal of uniqueness.";
 const PLAY_NOW = "/";
@@ -131,7 +131,7 @@ export default function EtalonPage() {
         />
         <div className="et-hero-shade" aria-hidden="true" />
         <div className="et-hero-copy">
-          <h1>The Etalon System</h1>
+          <h1>Meta-Etalon</h1>
           <p className="et-tagline">Kernel Module for the Golden Age Infrastructure</p>
           <p className="et-subtitle">Infrastructure of the Golden Age</p>
         </div>
