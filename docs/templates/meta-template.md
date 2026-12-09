@@ -5,6 +5,8 @@
 
 **Essence.** A template is how a shift Sasha sees becomes repeatable without him. The Meta-Template is not a document to read; it is **one cycle and one line**.
 
+**Etalon creation (2026-12-09, DRAFT):** the cycle below, §6, §7 and §9 are assembled as one step-by-step etalon in [template-creation.md](./template-creation.md), awaiting Sasha's yes. Nothing is moved from here yet; this file stays the source until he says yes.
+
 ### The cycle (5 steps, every piece of work)
 1. **Transmission.** Sasha names a vision, a formula or a workflow in chat. That is the input; the agent records it close to his words.
 2. **Router.** Check [template-router.md](./template-router.md): does a template already cover it? If yes, use it. If a near one exists, extend it. A new template only when none fits (check the router and [README.md](./README.md) for duplicates first).
