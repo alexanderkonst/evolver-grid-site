@@ -3,6 +3,8 @@
 ## Core v3 (one screen) · Version: v3.2 · 2026-11-28 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
+> **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
+
 **Essence.** A template is how a shift Sasha sees becomes repeatable without him. The Meta-Template is not a document to read; it is **one cycle and one line**.
 
 ### The cycle (5 steps, every piece of work)
