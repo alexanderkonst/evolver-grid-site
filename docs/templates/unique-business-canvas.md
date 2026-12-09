@@ -123,6 +123,29 @@ Name & surfaces · tribe (9+) · top talent (9+) · **Master Tuning Forks** (pri
 
 ---
 
+
+## 10. Clean edition: the canvas written out (чистовик) · etalon v1.0 (2026-12-09)
+
+*Born 2026-12-09 on Sasha's ask «Напиши Уникальный Бизнес Канвас Эвы… И мой тоже… Давай сделаем эталон под это». First applied: Eva (client), Sasha (own). Model: Elya's clean file of 2026-12-02.*
+
+**What it is.** One readable document of a person's unique business: only the current version of every artifact, nothing else. The working canvas stays the single source of truth (all versions, the nuance list, session notes); the clean edition is a view rendered from it, never edited by hand and never kept as a second source. Regenerate it any time; the date goes in the file name.
+
+**Shape (top to bottom).**
+1. Title «Уникальный бизнес <Имя>» (or in the person's language) and one italic line: date, after which session, «только действующие версии; история — в рабочем канвасе».
+2. One italic line on the scale: body scores 1–10, from 9+ the scale opens to 100.
+3. **State table**, one row per artifact: `# · Артефакт · Версия (vX.Y · date) · Текущая формулировка (one sentence) · Резонанс · Статус`. Numbering follows the person's own canvas. Resonance is the person's own number or their words; never invented; «—» when not scored; an earlier version's score may stand in brackets.
+4. **One section per artifact**, in canvas order, heading `N. ARTIFACT vX.Y`: the current formulation in bold first, then its forms (full signal, plain words, tagline), the person's recognition in their own words, and the collapse condition or test where the artifact has one. A candidate version may stand next to the current one, marked «кандидат».
+5. Product and price, then **Проверка реальностью** (dated facts only: sales, clients, next step).
+6. Homework line when the person still has scores to give.
+
+**Rules.**
+- The person's language (Eva: Russian). Their own wording stays word for word; Sasha's own canvas is copied verbatim from its current version.
+- No facilitator notes, no attributions («Sasha:»), no nuance list, no other clients, no Sasha's own fee from the client.
+- Every number, date and score comes from the canvas; nothing filled in.
+- Outputs: `.md` + PDF (A4, serif body, gold section rule, table first). Renderer: `docs/assets/canvas/canvas_clean_pdf.py` (pandoc → HTML → WeasyPrint). Private clients' files stay out of this repo.
+
+**Check.** The person reads page 1 and can say where their business stands, artifact by artifact, in under a minute; every line traces to a version in the working canvas.
+
 ## Genealogy
 | Source | Date | Provenance | What it contributed |
 |---|---|---|---|
