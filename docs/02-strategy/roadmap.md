@@ -242,7 +242,7 @@
 Status: captured (draft). Does not change the December focus D2–D11; sits next to D12 (page designs).
 
 - **Insight (Sasha + Hark, 2026-12-08 18:31–18:46 CST).** The Etalon System seen as one etalon *is* the Meta-Template (etalon of etalons). Its own cycle already is holonavigation: transmission = See, router = Aim, apply = Act, roast + edit = new seeing (Hark's hypothesis; folded into issue #673).
-- **Task: a clickable holonic image of the whole system on the `/etalon` landing**, by sections and taxonomy. Faces (game, My AI, app store, hero's journey…) sorted by the four lenses; parts placed on the grid of five primitives (gift · step · trace · My AI · room) × See · Aim · Act (Hark's draft, not yet confirmed).
+- **Task: a clickable holonic image of the whole system on the `/etalon` landing**, by sections and taxonomy. How to sort what goes where: not decided. Hark proposed telling apart «faces» (the whole seen one way: game, My AI, hero's journey) and «places» (parts with an address: Village, Academy); the vocabulary is NOT approved by Sasha (2026-12-08 18:51 CST: «Ничего из этого мы не апрувили как язык»).
 - **Lead visual: 3D pine cone** you can turn and pick a module on (Sasha liked the cone of Book card D03, «Your value ladder is a cone of products»). Concept draft: scales grow on the Fibonacci spiral (nature's own etalon of growth); tip = entry, crown = the goal; a scale opens when its module is lived, and a fully open cone releases the seed (the player's unique business); the pineal gland («шишковидная железа») = the organ of seeing, the See face. Alternatives: Etalon star (circle + 15 chords), dodecahedron crystal, Prime Radiant, nested holarchy circles.
 - Next: Sasha's pick of the visual → sketch → 3D prototype through @claude.
 
