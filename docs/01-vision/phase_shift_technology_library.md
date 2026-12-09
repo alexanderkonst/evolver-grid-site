@@ -9892,3 +9892,28 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - *Technology 190: The Site Is the Console*; *Technology 188: Holonic App Store of the Golden Age*; `docs/specs/my-ai/page-spec.md` (founders variant).
+
+## Technology 192: The Triad and the Meeting (Форма · Рост · Путь; встреча — та же троица уровнем выше) (oral, Dec 8, 2026)
+
+> *Oral · December 8, 2026 · chat with Hark, after a first pass that sorted all 191 technologies by facet (Form 44, Growth 43, Path 44, meeting of two wholes 60). Accepted by Sasha as a working rule, not canon: «ДА!» (2026-12-08 22:37 MST). New terms are draft.*
+
+**What it is.** Every whole has three facets: **Form** (what it is), **Growth** (how it grows), **Path** (where it goes). There is no fourth facet. When two wholes meet, the meeting itself unfolds into the same triad one level up: Form × Form is recognition, Path × Path is network, Growth × Growth is transmission. Two cells that meet become one cell of the next holon: a triangle inside a triangle.
+
+### 🫀 Essence — in Sasha's words
+
+> «давай форма лучше, не тело.» — *translated:* "Let's say Form, not Body." *(2026-12-08 22:25 MST)*
+>
+> «Тогда треугольник в треугольнике фрактально.» — *translated:* "Then it's a triangle inside a triangle, fractally." *(2026-12-08 22:33 MST)*
+
+### The steps
+1. **Name the facet:** for any whole, ask what it is (Form), how it grows (Growth), where it goes (Path).
+2. **Read a meeting by the same triad:** recognition (Form × Form), offer (Form × Path), walking together (Path × Path), growing through each other (Growth × Growth).
+3. **Give the etalon its outer side:** Form × Growth, one whole's finished form becoming the seed of another's growth, is the near-empty cell of this library. It is what an etalon does when a client takes it.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** One law at every scale: the meeting of wholes does not add a new dimension, it births the next whole.
+- **Consequence.** The Etalon system reads as one living organism: meta-template = Form, template-creation = Growth, holonavigation = Path. Money is the trace of a meeting that lets it repeat. Candidate primitive (draft Hark): *birth of a whole*, recognize → offer → walk together → grow through each other; no step can be skipped.
+
+### Cross-references — Connects to
+- `docs/templates/meta-template.md`; `docs/templates/template-creation.md` (draft, #680); `docs/templates/holonavigation.md`; *Technology 134: The Trust Equation*; *Technology 140: The Attribution Rate*; *Technology 144: Terms Once, Attribution Cheapest*.
