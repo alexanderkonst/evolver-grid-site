@@ -90,6 +90,12 @@ export interface CourseConfig {
      * (course title + tagline) that opens the image full screen. Omitted = no card.
      */
     infographic?: string;
+    /**
+     * Videos-only page (Nature, issue #688): each episode shows its title, its infographic and its video,
+     * and nothing else. The promise line, points, practice card, Ask AI card, the See / Understand / Do
+     * headings and the course lead line stay in the data but are not rendered. Omitted = the full page.
+     */
+    videosOnly?: boolean;
     modules: CourseModule[];
     practices: CoursePractice[];
     /**

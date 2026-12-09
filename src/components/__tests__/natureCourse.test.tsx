@@ -187,17 +187,19 @@ describe("Nature course page", () => {
     expect(getPageTitle(NATURE_COURSE_PATH)).toBe("Nature");
   });
 
-  it.each(EXPECTED)("%s · %s renders its title, promise line, video or empty-video state, and Ask AI card", (_module, code, title) => {
+  it.each(EXPECTED)("%s · %s renders its title, infographic and video, and nothing else (issue #688)", (_module, code, title) => {
     const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=${code}`);
     expect(html).toContain(escapeHtml(title));
-    expect(html).toContain(escapeHtml(lookup(en, `courseNature.promise.${code}`) as string));
-    expect(html).toContain(`data-testid="ask-ai-${code}"`);
     const id = VIDEO_IDS[code];
     // Every episode embeds its video, and there is no empty state.
     expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}`);
     expect(html).not.toContain("video-coming-soon");
-    // Video first, then the Ask AI button.
-    expect(html.indexOf("youtube-nocookie.com")).toBeLessThan(html.indexOf(`ask-ai-${code}`));
+    // Title, then the infographic button, then the video (Sasha, 2026-12-09).
+    expect(html).toContain('data-testid="infographic-card"');
+    expect(html.indexOf('data-testid="infographic-card"')).toBeLessThan(html.indexOf("youtube-nocookie.com"));
+    // No promise line, no Ask AI card.
+    expect(html).not.toContain(escapeHtml(lookup(en, `courseNature.promise.${code}`) as string));
+    expect(html).not.toContain("ask-ai-");
   });
 
   it("shows a calm «Video coming soon» state, no embed, when an id is blank", () => {
@@ -212,30 +214,74 @@ describe("Nature course page", () => {
     expect(html).toContain("Video coming soon");
     expect(html).not.toContain("<iframe");
     expect(html).not.toContain("youtube-nocookie.com/embed");
-    expect(html.indexOf("video-coming-soon")).toBeLessThan(html.indexOf("ask-ai-N01"));
+    expect(html).not.toContain("ask-ai-");
   });
 
-  it("shows the lead line under the tagline, and each episode's points and practice", () => {
-    const first = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=N01`);
-    expect(first).toContain(escapeHtml(en.courseNature.lead));
+  it("shows no text blocks: no lead line, points, practice, See / Understand / Do headings or Ask AI card (issue #688)", () => {
+    expect(NATURE.videosOnly).toBe(true);
     for (const e of episodes) {
       const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=${e.code}`);
-      for (const point of e.points ?? []) expect(html, e.code).toContain(escapeHtml(point));
-      expect(html, e.code).toContain(escapeHtml(e.practice as string));
-      expect(html, e.code).toContain('data-testid="episode-practice"');
-      // Understand: video, then points; Do: Ask AI, then the practice.
-      expect(html.indexOf("youtube-nocookie.com"), e.code).toBeLessThan(html.indexOf(escapeHtml((e.points ?? [])[0])));
-      expect(html.indexOf(`ask-ai-${e.code}`), e.code).toBeLessThan(html.indexOf('data-testid="episode-practice"'));
+      for (const point of e.points ?? []) expect(html, e.code).not.toContain(escapeHtml(point));
+      expect(html, e.code).not.toContain(escapeHtml(e.practice as string));
+      expect(html, e.code).not.toContain('data-testid="episode-text"');
+      expect(html, e.code).not.toContain('data-testid="episode-practice"');
+      for (const step of ["step-see", "step-understand", "step-do"]) expect(html, e.code).not.toContain(`data-testid="${step}"`);
+      expect(html, e.code).not.toMatch(/\b[123]\. (See|Understand|Do)\b/);
+      expect(html, e.code).not.toContain("ask-ai-");
+      expect(html, e.code).not.toContain(escapeHtml(en.courseNature.lead));
+      expect(html, e.code).not.toContain("<ul class=\"space-y-3 list-disc");
     }
   });
 
-  it("has no Send button on the Ask AI card; Copy is the primary button with its hint", () => {
+  it("keeps the header to the course name and one short subtitle", () => {
     const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=N01`);
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    expect(header).toContain("Nature");
+    // The whole-course card carries the tagline once; no second tagline line, no eyebrow, no version line.
+    expect(header.split(escapeHtml(en.courseNature.tagline)).length - 1).toBe(1);
+    expect(header).toContain('data-testid="course-infographic-card"');
+    expect(header).not.toContain("Free mini-training");
+    expect(header).not.toContain("Fundamental");
+    expect(header).not.toContain("<p class=\"text-base sm:text-lg italic");
+    // The navigation to the landing stays.
+    expect(anchors(header)).toContainEqual({ href: "/academy/nature", text: "About this mini-training" });
+  });
+
+  it("keeps the player box sized by padding, not CSS aspect-ratio, so it shows on older iPads (issue #688)", () => {
+    for (const e of episodes) {
+      const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=${e.code}`);
+      expect(html, e.code).toContain("padding-top:56.25%");
+      expect(html, e.code).not.toMatch(/aspect-ratio/i);
+    }
+    // The shared player, so every course keeps the same box.
+    expect(source("../../pages/CoursePage.tsx")).not.toContain("aspectRatio");
+  });
+
+  it("leaves the full page (promise, points, practice, headings) to the courses that are not videos-only", () => {
+    const full = { ...NATURE, videosOnly: false };
+    const html = render(<CoursePage course={full} />, `${NATURE_COURSE_PATH}?ep=Y01`);
+    expect(html).toContain('data-testid="step-see"');
+    expect(html).toContain('data-testid="step-understand"');
+    expect(html).toContain('data-testid="step-do"');
+    expect(html).toContain('data-testid="ask-ai-Y01"');
+    expect(html).toContain('data-testid="episode-practice"');
+    expect(html).toContain(escapeHtml(lookup(en, "courseNature.promise.Y01") as string));
+  });
+
+  it("the Ask AI card (shown on full course pages) has no Send button; Copy is the primary button with its hint", () => {
+    // Nature itself is videos-only (issue #688), so the card is checked on the full page of the same data.
+    const html = render(<CoursePage course={{ ...NATURE, videosOnly: false }} />, `${NATURE_COURSE_PATH}?ep=N01`);
     const card = html.slice(html.indexOf('data-testid="ask-ai-N01"'));
     expect(card).not.toMatch(/>\s*(<svg[^>]*>.*?<\/svg>)?\s*Send</);
     expect(html).not.toContain("isn&#x27;t ready yet");
     expect(html).toContain("Copy, then paste into any AI.");
     expect(card).toMatch(/<button[^>]*bg-primary[^>]*>(?:(?!<\/button>).)*Copy/s);
+  });
+
+  it("fills the Ask AI prompt on the full page (a guest gets the «ask me» wording)", () => {
+    const html = render(<CoursePage course={{ ...NATURE, videosOnly: false }} />, `${NATURE_COURSE_PATH}?ep=Y01`);
+    expect(html).toContain("My birthday is (ask me). Today is ");
+    expect(html).not.toMatch(/\{birthday\}|\{today\}/);
   });
 
   it("names the month module Moon", () => {
@@ -244,10 +290,10 @@ describe("Nature course page", () => {
     expect(NATURE_COURSE_MODULES.some((m) => m.title === "Month")).toBe(false);
   });
 
-  it("fills the Ask AI prompt on the page (a guest gets the «ask me» wording)", () => {
+  it("keeps the Ask AI prompts in the data (not rendered on the page), still without baked-in dates", () => {
     const html = render(<CoursePage course={NATURE} />, `${NATURE_COURSE_PATH}?ep=Y01`);
-    expect(html).toContain("My birthday is (ask me). Today is ");
-    expect(html).not.toMatch(/\{birthday\}|\{today\}/);
+    expect(html).not.toContain("My birthday is");
+    expect(episodes.every((e) => Boolean(e.askPrompt))).toBe(true);
   });
 
   it("lists all 12 episodes in the contents", () => {
@@ -257,7 +303,6 @@ describe("Nature course page", () => {
       expect(html).toContain(escapeHtml(title));
     }
     expect(html).toContain("Episode 1 of 12");
-    expect(html).toContain("Free mini-training");
   });
 
   it("shows the video when an id is set, and no empty state", () => {

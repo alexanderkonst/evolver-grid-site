@@ -277,6 +277,8 @@ export const NATURE: CourseConfig = {
     taglineKey: "courseNature.tagline",
     infographic: "/infographics/courses/nature/N00.png",
     leadKey: "courseNature.lead",
+    // Issue #688 (Eva, via Sasha, 2026-12-09): the page shows title + infographic + video per episode, no text.
+    videosOnly: true,
     modules: NATURE_COURSE_MODULES,
     practices: [],
     outro: {

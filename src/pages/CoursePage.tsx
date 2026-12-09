@@ -138,11 +138,45 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     const textOnly = isTextOnlyEpisode(current);
     const infographics = episodeInfographics(current);
     const courseTitle = t(`course.titles.${course.slug}`, { defaultValue: course.title });
-    const hasPoints = Boolean(current.points?.length);
-    const hasDo = Boolean(current.askPrompt || current.practice);
+    // Videos-only courses (CourseConfig.videosOnly, issue #688): title + infographic + video, no text blocks.
+    const videosOnly = Boolean(course.videosOnly);
+    const hasPoints = !videosOnly && Boolean(current.points?.length);
+    const hasDo = !videosOnly && Boolean(current.askPrompt || current.practice);
     const isWatched = watched.includes(current.code);
     const watchedCount = episodes.filter((e) => watched.includes(e.code)).length;
     const progressPct = Math.round((watchedCount / episodes.length) * 100);
+
+    // The player box takes its height from padding, not from CSS aspect-ratio: Safari before 15 (older iPads)
+    // has no aspect-ratio, and an absolutely positioned iframe in a zero-height box is invisible (issue #688).
+    const player = textOnly ? null : (
+        <div
+            className="relative w-full overflow-hidden rounded-2xl bg-black"
+            style={{ paddingTop: "56.25%", ...CARD_STYLE }}
+        >
+            {isEpisodeReady(current) ? (
+                <iframe
+                    key={current.code}
+                    className="absolute inset-0 h-full w-full"
+                    src={youtubeEmbedUrl(current.youtubeId)}
+                    title={t("course.videoTitle", { title: current.title })}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                />
+            ) : (
+                <div
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center"
+                    role="status"
+                    data-testid="video-coming-soon"
+                    style={{ background: "linear-gradient(160deg, #0a1628 0%, #14243d 100%)", color: "rgba(255,255,255,0.85)" }}
+                >
+                    <Video className="w-8 h-8 opacity-70" aria-hidden="true" />
+                    <p className="text-base sm:text-lg font-medium">{t("course.videoSoon")}</p>
+                    <p className="text-xs sm:text-sm opacity-70">{t("course.videoSoonHint")}</p>
+                </div>
+            )}
+        </div>
+    );
 
     const handleNext = () => {
         markWatched(current.code, true);
@@ -152,12 +186,14 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     return (
         <div className="p-4 pb-24 sm:p-6 lg:p-10 lg:pb-12 max-w-6xl mx-auto">
             <header className="mb-6">
-                <div className="inline-flex items-center gap-2 mb-3">
-                    <Sparkles className="w-4 h-4" style={{ color: "rgba(160, 109, 8, 0.85)" }} />
-                    <span className="text-[10.5px]" style={EYEBROW_STYLE}>
-                        {t(course.eyebrowKey ?? "course.eyebrow")}
-                    </span>
-                </div>
+                {!videosOnly && (
+                    <div className="inline-flex items-center gap-2 mb-3">
+                        <Sparkles className="w-4 h-4" style={{ color: "rgba(160, 109, 8, 0.85)" }} />
+                        <span className="text-[10.5px]" style={EYEBROW_STYLE}>
+                            {t(course.eyebrowKey ?? "course.eyebrow")}
+                        </span>
+                    </div>
+                )}
                 <h1
                     className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] mb-2"
                     style={TITLE_STYLE}
@@ -166,11 +202,14 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         {courseTitle}
                     </span>
                 </h1>
-                <CourseVersionInfo course={course} />
-                <p className="text-base sm:text-lg italic max-w-2xl" style={BODY_STYLE}>
-                    {t(course.taglineKey)}
-                </p>
-                {course.leadKey && (
+                {!videosOnly && <CourseVersionInfo course={course} />}
+                {/* Videos-only: the whole-course sheet's card carries the tagline, so it is the one subtitle. */}
+                {!(videosOnly && course.infographic) && (
+                    <p className="text-base sm:text-lg italic max-w-2xl" style={BODY_STYLE}>
+                        {t(course.taglineKey)}
+                    </p>
+                )}
+                {course.leadKey && !videosOnly && (
                     <p className="text-sm sm:text-base max-w-2xl mt-3" style={BODY_STYLE}>
                         {t(course.leadKey)}
                     </p>
@@ -203,7 +242,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
 
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 lg:gap-8">
                 {/* Main column: episode header, 1 See (infographic), 2 Understand (video, points), 3 Do (Ask AI, practice), prev/next, CTA, practices */}
-                <main className="min-w-0 space-y-6">
+                <main className="min-w-0 space-y-6" data-testid="course-episode">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
                             <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
@@ -212,7 +251,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             <h2 className="text-2xl sm:text-3xl font-semibold leading-tight" style={TITLE_STYLE}>
                                 {current.title}
                             </h2>
-                            {current.promiseKey && (
+                            {current.promiseKey && !videosOnly && (
                                 <p className="mt-1 text-sm sm:text-base leading-snug" style={BODY_STYLE}>
                                     {t(current.promiseKey)}
                                 </p>
@@ -235,7 +274,26 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
 
-                    {infographics.length > 0 && (
+                    {videosOnly && (
+                        // Title (above), infographic, video. No headings, no text.
+                        <>
+                            {infographics.length > 0 && (
+                                <div className="space-y-3" data-testid="episode-infographics">
+                                    {infographics.map((src, index) => (
+                                        <InfographicLightbox
+                                            key={`${current.code}:${src}`}
+                                            src={src}
+                                            title={current.title}
+                                            position={{ index, total: infographics.length }}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                            {player}
+                        </>
+                    )}
+
+                    {!videosOnly && infographics.length > 0 && (
                         <section aria-labelledby="course-step-see" className="space-y-3" data-testid="step-see">
                             <h3 id="course-step-see" className="text-xl font-semibold" style={TITLE_STYLE}>
                                 {t("course.stepNumbered", { n: 1, label: t("course.step.see") })}
@@ -252,54 +310,28 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </section>
                     )}
 
-                    <section aria-labelledby="course-step-understand" className="space-y-4" data-testid="step-understand">
-                        <h3 id="course-step-understand" className="text-xl font-semibold" style={TITLE_STYLE}>
-                            {t("course.stepNumbered", { n: 2, label: t("course.step.understand") })}
-                        </h3>
-                        {!textOnly && (
-                            <div
-                                className="relative w-full overflow-hidden rounded-2xl bg-black"
-                                style={{ aspectRatio: "16 / 9", ...CARD_STYLE }}
-                            >
-                                {isEpisodeReady(current) ? (
-                                    <iframe
-                                        key={current.code}
-                                        className="absolute inset-0 h-full w-full"
-                                        src={youtubeEmbedUrl(current.youtubeId)}
-                                        title={t("course.videoTitle", { title: current.title })}
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                                        allowFullScreen
-                                        referrerPolicy="strict-origin-when-cross-origin"
-                                    />
-                                ) : (
-                                    <div
-                                        className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center"
-                                        role="status"
-                                        data-testid="video-coming-soon"
-                                        style={{ background: "linear-gradient(160deg, #0a1628 0%, #14243d 100%)", color: "rgba(255,255,255,0.85)" }}
-                                    >
-                                        <Video className="w-8 h-8 opacity-70" aria-hidden="true" />
-                                        <p className="text-base sm:text-lg font-medium">{t("course.videoSoon")}</p>
-                                        <p className="text-xs sm:text-sm opacity-70">{t("course.videoSoonHint")}</p>
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                    {!videosOnly && (
+                        <section aria-labelledby="course-step-understand" className="space-y-4" data-testid="step-understand">
+                            <h3 id="course-step-understand" className="text-xl font-semibold" style={TITLE_STYLE}>
+                                {t("course.stepNumbered", { n: 2, label: t("course.step.understand") })}
+                            </h3>
+                            {player}
 
-                        {hasPoints && (
-                            <section
-                                className="rounded-2xl p-5 sm:p-7 liquid-glass-strong"
-                                style={CARD_STYLE}
-                                data-testid="episode-text"
-                            >
-                                <ul className="space-y-3 list-disc pl-5 text-base sm:text-lg leading-snug" style={BODY_STYLE}>
-                                    {current.points?.map((point) => (
-                                        <li key={point}>{point}</li>
-                                    ))}
-                                </ul>
-                            </section>
-                        )}
-                    </section>
+                            {hasPoints && (
+                                <section
+                                    className="rounded-2xl p-5 sm:p-7 liquid-glass-strong"
+                                    style={CARD_STYLE}
+                                    data-testid="episode-text"
+                                >
+                                    <ul className="space-y-3 list-disc pl-5 text-base sm:text-lg leading-snug" style={BODY_STYLE}>
+                                        {current.points?.map((point) => (
+                                            <li key={point}>{point}</li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
+                        </section>
+                    )}
 
                     {hasDo && (
                         <section aria-labelledby="course-step-do" className="space-y-4" data-testid="step-do">
