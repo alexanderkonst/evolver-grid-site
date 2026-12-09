@@ -113,7 +113,7 @@ describe("tagline «original / ME» · lockup files keep their names and sizes",
 
 /**
  * Rule from Sasha (2026-12-09): the small line is exactly as wide as the big word below it, in every lockup and every language
- * (EN «original» over «ME», ES «original» over «YO»). scripts/tagline-lockups/build.py measures the ink of the two lines it
+ * (EN «original» over «ME»; ES «YO» over «original», order confirmed by Sasha 2026-12-09 14:32 MST). scripts/tagline-lockups/build.py measures the ink of the two lines it
  * places and writes the numbers next to the before/after pictures; these tests read them (±1 px: antialiased edges).
  */
 describe("tagline «original / ME» · the small line is as wide as the big word", () => {
@@ -202,38 +202,56 @@ describe("tagline «original / ME» · ME is set in the font of the old YOU", ()
 });
 
 /**
- * Rules v4 (Sasha approved the sketch docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp, 2026-12-09 14:23 MST), EN only: ES is on hold until
- * Sasha confirms its line order, so its numbers are not asserted against v4. build.py writes the measurements next to the pictures (metrics-en.json).
+ * Rules v4 (Sasha approved the sketch docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp, 2026-12-09 14:23 MST), EN and ES (ES order: YO on
+ * top, «original» below, Sasha 2026-12-09 14:32 MST). build.py writes the measurements next to the pictures (metrics-en.json, metrics-es.json).
  */
-describe("tagline «original / ME» · rules v4 (EN)", () => {
+describe("tagline «original / ME» · rules v4 (EN, ES)", () => {
   const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
   type M = {
     big_wght: number; small_wght: number; big_tracking_em: number; small_tracking_em: number; gap_px: number; gap_old_px: number;
     mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_scale: number; margins: { left: number; right: number };
+    order: string;
   };
-  const m = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-en.json")) as Record<string, M>;
+  const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, M>;
+  const m = () => metricsOf("en");
 
+  for (const [lang, order] of [["en", "small_top"], ["es", "big_top"]] as const) {
+    for (const name of LOCKUPS) {
+      it(`${lang} · ${name}: ${order === "small_top" ? "«original» above ME" : "YO above «original»"}`, () => {
+        expect(metricsOf(lang)[name].order).toBe(order);
+      });
+    }
+  }
+
+  it("the ES lockup files are built next to the review pictures (same names with -es; not wired in the app)", () => {
+    for (const f of ["main-lockup-es.webp", "lockup-es.webp", "holo-es.webp", "holo-transparent-es.png"]) {
+      expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/es/you-be-original-${f}`))).toBe(true);
+    }
+  });
+
+  for (const [lang, mm] of [["en", m], ["es", () => metricsOf("es")]] as const) {
   for (const name of LOCKUPS) {
-    it(`${name}: big word Inter 425 at 0.03 em, «original» Inter 400 at 0.08 em`, () => {
-      const x = m()[name];
+    it(`${lang} · ${name}: big word Inter 425 at 0.03 em, «original» Inter 400 at 0.08 em`, () => {
+      const x = mm()[name];
       expect(x.big_wght).toBe(425);
       expect(x.small_wght).toBe(400);
       expect(Math.abs(x.big_tracking_em - 0.03)).toBeLessThanOrEqual(0.002);
       expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
     });
 
-    it(`${name}: mark-to-text distance and gap are the old ones; the block fits the mark`, () => {
-      const x = m()[name];
+    it(`${lang} · ${name}: mark-to-text distance and gap are the old ones; the block fits the mark`, () => {
+      const x = mm()[name];
       expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
       expect(Math.abs(x.gap_px - x.gap_old_px * x.block_scale)).toBeLessThanOrEqual(1.5);
       expect(x.block_fits_mark).toBe(true);
     });
 
-    it(`${name}: the whole lockup is centred on its canvas, nothing touches the edge`, () => {
-      const { left, right } = m()[name].margins;
+    it(`${lang} · ${name}: the whole lockup is centred on its canvas, nothing touches the edge`, () => {
+      const { left, right } = mm()[name].margins;
       expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
       expect(Math.min(left, right)).toBeGreaterThanOrEqual(8);
     });
+  }
   }
 
   it("only the 198 px «lockup» canvas needs the block scaled down to fit its emblem; the other three keep the old sizes", () => {

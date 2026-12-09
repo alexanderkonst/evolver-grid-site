@@ -8,7 +8,8 @@ v3 to v5 rules this script followed before):
   1. BIG WORD (ME): Inter (the identified font of the old YOU, identify_font.py), wght 425, opsz 32, NATURAL tracking 0.03 em in all four lockups (no tracking solved
      to the old YOU width). Cap height = the old YOU word's ink height (round O and U included: 104 px on main, as in the sketch).
   2. SMALL LINE «original»: Inter wght 400, tracking 0.08 em in all four, font size solved so that its ink width = the ink width of the big word below it.
-  3. ORDER top to bottom: «original», then the big word.
+  3. ORDER top to bottom, per language (ORDERS): EN «original», then ME. ES (Sasha, 2026-12-09 14:32 MST): the big word YO on top, then «original» below it,
+     sized to the ink width of YO. The gap rule (4) is the same, ink to ink.
   4. GAP between the two lines (ink to ink) = the old gap between YOU and «be original.». The block (top of «original» to baseline of the big word) is vertically
      centred on the emblem; its height must fit the height of the mark (emblem / divider).
   5. HORIZONTAL: the left edge of the big word stays where the old YOU's left edge was (so mark to text distance is the old one); «original» is centred over the big word.
@@ -58,9 +59,10 @@ NOKERN = {"features": ["-kern"]} if features.check("raqm") else {}
 # "block" = ONE field (the old YOU's) stretched over the whole new block (the small line then sits in the pale top of the gradient: paler on white).
 # "lines" = each line keeps the colour of its own old line. GOLD_FIELD=block python3 build.py writes that variant.
 GOLD_MODE = os.environ.get("GOLD_FIELD", "you")
-# Tagline per language: small line above, big word below. EN «original / ME» (no article). ES is on hold (line order being confirmed with Sasha, 2026-12-09): the entry stays
-# for later, but no ES picture is regenerated and --lang es is not run for this version. RU is on hold and not built here.
+# Tagline per language. EN: «original» above, ME below (no article). ES (Sasha, 2026-12-09 14:32 MST): YO above, «original» below. RU is on hold and not built here.
 TAGLINES = {"en": ("original", "ME"), "es": ("original", "YO")}
+ORDERS = {"en": "small_top", "es": "big_top"}
+ORDER = ORDERS["en"]
 LANG = "en"
 SMALL_TXT, BIG_TXT = TAGLINES[LANG]
 # RULES v4 (Sasha, approved sketch 2026-12-09): the same in every lockup.
@@ -229,7 +231,13 @@ def fit_small_to_big(target_w, px0, wght, n_gaps):
     px = px0
     for _ in range(4):
         px *= target_w / ink_width(SMALL_TXT, px, wght, TRACK_SMALL * px)
-    return px, TRACK_SMALL * px
+    track = TRACK_SMALL * px
+    # The glyph size is quantised to 1/SS px (font_at), the tracking is not: when that leaves the line more than 0.75 px off the target (seen on ES «YO», main: 2 px),
+    # close the rest with the tracking (a few thousandths of an em; 0.08 em stays 0.08 to two decimals).
+    err = target_w - ink_width(SMALL_TXT, px, wght, track)
+    if abs(err) > 0.75:
+        track += err / (len(SMALL_TXT) - 1)
+    return px, track
 
 
 def big_px_ink_h(px, wght):
@@ -448,6 +456,8 @@ def build(job):
 
     _, top_r, bot_r = metric_ratios(w_small)
     cap_r, _, _ = metric_ratios(w_big)
+    fb = font_at(250.0, w_big).getbbox(BIG_TXT, anchor="ls")   # ink of the big word per px of size, above / below the baseline (ME is flat: cap, 0; ES «YO»: the round O overshoots both ways)
+    bt_r, bb_r = -fb[1] / SS / 250.0, fb[3] / SS / 250.0
 
     def block_at(scale):
         # BIG WORD: cap height = the ink height of the old YOU word (the sketch: 104 px on main), natural tracking 0.03 em.
@@ -460,29 +470,42 @@ def build(job):
         small_asc, small_desc = top_r * small_px, bot_r * small_px
         gap = old["gap"] * scale
         return dict(cap_px=cap_px, big_px=big_px, track_big=track_big, me_w=me_w, small_px=small_px, track_small=track_small,
-                    small_asc=small_asc, small_h=small_asc + small_desc, gap=gap, total_h=small_asc + small_desc + gap + cap_px)
+                    small_asc=small_asc, small_h=small_asc + small_desc, gap=gap, total_h=small_asc + small_desc + gap + (bt_r + bb_r) * big_px)
 
     # Every length of the block (letters, gap) scales together, so the block height is linear in `scale`. On three canvases the block at the old sizes fits the mark;
     # on the 198 px «lockup» canvas it is taller than the emblem, and then the whole block (sizes, gap) is scaled down uniformly until it fits exactly: all the
     # ratios of the rules (tracking, width of «original» = width of ME, gap / cap height) stay as they are.
     blk = block_at(1.0)
     scale = 1.0
-    if blk["total_h"] > win_bot - win_top:
-        scale = (win_bot - win_top) / blk["total_h"]
+    # A big word with round overshoot (ES «YO») gets 1 px of air against the mark's rows: the antialiased fringe of the O must not reach the canvas edge (rule 5).
+    room = (win_bot - win_top) - (1.0 if bb_r > 0.002 else 0.0)
+    if blk["total_h"] > room:
+        scale = room / blk["total_h"]
         blk = block_at(scale)
-        blk = block_at(scale * (win_bot - win_top) / blk["total_h"])   # one correction step: ink_width rounding
+        blk = block_at(scale * room / blk["total_h"])   # one correction step: ink_width rounding
     cap_px, big_px, track_big, me_w = blk["cap_px"], blk["big_px"], blk["track_big"], blk["me_w"]
     small_px, track_small, small_asc, small_h, gap = blk["small_px"], blk["track_small"], blk["small_asc"], blk["small_h"], blk["gap"]
 
     # vertical: the block (top of «original» to baseline of the big word) centred on the mark (emblem / divider); gap = the old gap, ink to ink
     total_h = blk["total_h"]
     top = cy - total_h / 2.0
-    small_base = top + small_asc
-    big_top = top + small_h + gap
-    big_base = big_top + cap_px
+    if ORDER == "small_top":                                    # EN: «original» above, ME below
+        small_base = top + small_asc
+        big_base = top + small_h + gap + bt_r * big_px
+    else:                                                       # ES: YO above, «original» below (the old YOU / be original. order: baseline of the big word to the top of the small line = the old gap)
+        big_base = top + bt_r * big_px
+        small_base = big_base + bb_r * big_px + gap + small_asc
 
     # horizontal: the left edge of the big word is the old YOU's left edge (same distance from the mark); «original» is centred over it
     cx = job["big"][0] + me_w / 2.0
+    # The left ink edge of the big word must land on the old YOU's left edge to the pixel (pixels above alpha 0.5): a diagonal first letter (ES «Y») can come out 1 px
+    # right of the centred position, so nudge cx by sub-pixel steps until it does.
+    for _ in range(6):
+        m0, xo0, _y = typeset(BIG_TXT, big_px, w_big, track_big, cx, big_base)
+        lx = int(np.nonzero((m0 > 0.5).any(axis=0))[0].min()) + xo0
+        if lx == job["big"][0]:
+            break
+        cx += (job["big"][0] - lx) * 0.25
     mark_right_old = int(np.nonzero((a_old[:, :job["big"][0]] > 0.5).any(axis=0))[0].max()) + 1
 
     out = rgba.copy()
@@ -550,7 +573,7 @@ def build(job):
         block_fits=bool(new_top >= win_top - 0.5 and new_bot <= win_bot + 0.5), block_cy=(new_top + new_bot) / 2.0,
         mark_to_text_old=float(job["big"][0] - mark_right_old), mark_to_text_new=float(placed["big"][0] - mark_right_old),
         scale=scale, block_cx=cx, me_cx=(placed["big"][0] + placed["big"][2] + 1) / 2.0, orig_cx=(placed["small"][0] + placed["small"][2] + 1) / 2.0,
-        gap_old=old["gap"], gap_new=placed["big"][1] - (placed["small"][3] + 1), cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
+        gap_old=old["gap"], gap_new=(placed["big"][1] - (placed["small"][3] + 1)) if ORDER == "small_top" else (placed["small"][1] - (placed["big"][3] + 1)), cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
         me_h=placed["big"][3] + 1 - placed["big"][1], orig_h=placed["small"][3] + 1 - placed["small"][1], old_small_h=old["small_h"],
         you_iou=iou_you, you=dict(px=px_fit, wght=w_fit, track=tr_fit, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old["baseline"], box=job["big"]),
         me_w=placed["big"][2] - placed["big"][0] + 1, orig_w=placed["small"][2] - placed["small"][0] + 1, old_big_w=old["big_w"], old_small_w=old["small_w"],
@@ -614,7 +637,7 @@ def compare_sheets(results, outdir, lang="en"):
             a = panel(old_arr, bg, info["old_box"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
             ob = info["old_box"]
             sb = (ob[0] + info["shift"], ob[1], ob[2] + info["shift"], ob[3])   # the new lockup is re-centred on its canvas: the old frame moves with it
-            b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{SMALL_TXT} / {BIG_TXT}»")
+            b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{' / '.join((SMALL_TXT, BIG_TXT) if ORDER == 'small_top' else (BIG_TXT, SMALL_TXT))}»")
             row = Image.new("RGBA", (a.width + b.width + 12, a.height), (200, 200, 200, 255))
             row.paste(a, (0, 0))
             row.paste(b, (a.width + 12, 0))
@@ -678,13 +701,14 @@ def you_overlay(results, outdir):
 
 
 def main():
-    global SMALL_TXT, BIG_TXT
+    global SMALL_TXT, BIG_TXT, ORDER
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es is written to --preview / --compare only")
     ap.add_argument("--preview", type=Path, help="write previews only (assets untouched)")
     ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
     args = ap.parse_args()
     SMALL_TXT, BIG_TXT = TAGLINES[args.lang]
+    ORDER = ORDERS[args.lang]
     es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages are pictures for review (no image of them is wired in the app)
     if es_only and not (args.preview or args.compare):
         ap.error("--lang es writes review pictures only: pass --compare DIR or --preview DIR")
@@ -695,7 +719,7 @@ def main():
         results[name] = (arr, job, info)
         print(name, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in info.items()})
         metrics[name] = dict(
-            small=SMALL_TXT, big=BIG_TXT, small_w=int(info["orig_w"]), big_w=int(info["me_w"]),
+            small=SMALL_TXT, big=BIG_TXT, order=ORDER, small_w=int(info["orig_w"]), big_w=int(info["me_w"]),
             small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4),
             big_px=round(info["me_px"], 2), big_tracking_em=round(info["track_me"] / info["me_px"], 4),
             big_wght=info["w_me"], small_wght=info["w_orig"], gap_px=int(info["gap_new"]), gap_old_px=int(info["gap_old"]),
@@ -709,6 +733,12 @@ def main():
             on_bg(arr, job["bg"]).save(args.preview / f"{name}.png")
         elif not es_only:
             save(arr, ROOT / job["dst"], job["webp"])
+        elif args.compare:
+            # ES lockup files, ready for when the app serves a Spanish lockup: same names and formats as the EN assets, with -es, kept next to the review pictures (not wired in the app)
+            es_dir = args.compare / "es"
+            es_dir.mkdir(parents=True, exist_ok=True)
+            dst = Path(job["dst"])
+            save(arr, es_dir / f"{dst.stem}-es{dst.suffix}", job["webp"])
     og = og_v5(results["main"][0])
     if args.preview:
         og.save(args.preview / "og-v5.png")

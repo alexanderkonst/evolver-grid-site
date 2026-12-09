@@ -2,6 +2,7 @@
   "main": {
     "small": "original",
     "big": "ME",
+    "order": "small_top",
     "small_w": 196,
     "big_w": 196,
     "small_px": 54.69,
@@ -38,6 +39,7 @@
   "lockup": {
     "small": "original",
     "big": "ME",
+    "order": "small_top",
     "small_w": 222,
     "big_w": 222,
     "small_px": 61.93,
@@ -74,6 +76,7 @@
   "holo": {
     "small": "original",
     "big": "ME",
+    "order": "small_top",
     "small_w": 246,
     "big_w": 247,
     "small_px": 68.85,
@@ -110,6 +113,7 @@
   "holo-transparent": {
     "small": "original",
     "big": "ME",
+    "order": "small_top",
     "small_w": 332,
     "big_w": 332,
     "small_px": 92.49,
