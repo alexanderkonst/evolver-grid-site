@@ -9,7 +9,7 @@
 - **What emerges:** artifacts of one shape across all agents; every lesson lands in one template and reaches every future use
 - **As a part of the whole:** the load-bearing joint of the architecture. Templates are the MODULE layer (methodology); the router is the `//` that connects any task to its module, so the methodology reaches the PROMPT layer (agents) without Sasha in the loop
 - **Siblings:** [README.md](./README.md) (full inventory, source of truth for what exists), [holonic-prism.md](./holonic-prism.md) (the prism every template stands on), `CLAUDE.md` §Templates first, Hark specialty `templates-first` (points to this file)
-- **Status · last reviewed:** v1.6 · 2026-12-09 (brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
+- **Status · last reviewed:** v1.6 · 2026-12-09 (template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
 
 ## Through the prism
 - **Essence:** a switch between "what is asked" and "the form that already knows how to do it".
@@ -66,6 +66,7 @@
 | Simplify a screen or interface by testing and cutting until it gets out of the way | [subtraction-loop.md](./subtraction-loop.md) | An interface a first-timer gets in seconds | 115 Articulation Is the Mechanism of Growth (candidate) |
 | Design or examine any initiation (a rite, a passage, a change of status): the seven components, three roles, ethics, return | [initiation.md](./initiation.md) | A passage that changes who you are, and holds | candidate (not yet in the library) |
 | Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns | [digital-initiation.md](./digital-initiation.md) | A product that changes who you are, and shows it | candidate (not yet in the library) |
+| How a new etalon is born and grows: notice what came out better, find its place (does one exist? new version or new etalon next to its parent), check the name, write it in the image of the whole, live it, roast, release a version with parent and trace; rules for an agent adding one alone (L0 / L1 to Sasha first) | [template-creation.md](./template-creation.md) (**DRAFT v0.1**, awaiting Sasha; the same rules still live in meta-template.md) | A new part, born in the image of the whole (candidate label) | Craft (nearest 115) |
 | Anything else / a new template | [meta-template.md](./meta-template.md), then [README.md](./README.md) | A new form for a new kind of work | Craft (nearest 115) |
 
 **Trace line (Meta-Template v3, 2026-11-26):** every artifact made by a template carries `Template: <name> vN · Version: vX.Y · Shift check: yes / no / unknown`, and every finished work ends with «Template change: …» or «none» ([meta-template.md](./meta-template.md) Core v3).
