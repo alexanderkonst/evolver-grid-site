@@ -232,6 +232,10 @@ def fit_small_to_big(target_w, px0, wght, n_gaps):
     px = px0
     for _ in range(4):
         px *= target_w / ink_width(SMALL_TXT, px, wght, TRACK_SMALL * px)
+    # The width is a staircase in the font size (glyph advances snap at 1/SS px: steps of up to 1.5 px on a short word like «вот»): of the sizes next to the solved one
+    # take the one whose width, at tracking 0.08 em, is closest to the target, so the tracking has to absorb as little as possible.
+    q0 = int(round(px * SS))
+    px = min((q / SS for q in range(q0 - 8, q0 + 9)), key=lambda p: (abs(ink_width(SMALL_TXT, p, wght, TRACK_SMALL * p) - target_w), abs(p - px)))
     track = TRACK_SMALL * px
     # The glyph size is quantised to 1/SS px (font_at), the tracking is not: when that leaves the line more than 0.75 px off the target (seen on ES «YO», main: 2 px),
     # close the rest with the tracking (a few thousandths of an em; 0.08 em stays 0.08 to two decimals).
@@ -455,15 +459,75 @@ def shift_x(arr, dx):
     return out
 
 
-def build(job):
+MARGIN = 6   # px of clear canvas above and below ALL ink (alpha > 0, the emblem's faint fringe included) in every lockup; checked on the saved files (file_margins)
+
+
+def font_evidence(job):
+    """Evidence for the font (compare/you-overlay-*.png): weight, size and tracking of YOU in the new face, fitted on the UNSCALED old raster."""
+    rgba0 = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).copy()
+    old0 = measure_old(rgba0, job["big"], job["small"])
+    w_fit, iou = fit_big_weight(rgba0, job["big"], old0)
+    px_fit, tr_fit = you_params(old0, w_fit)
+    you = dict(px=px_fit, wght=w_fit, track=tr_fit, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old0["baseline"], box=job["big"])
+    return iou, you, old0["box"]
+
+
+def fit_old_to_canvas(job):
+    """Load the old lockup and, where its emblem + bar leave less than MARGIN px of clear canvas above or below (lockup, holo, holo-transparent: the old mark runs to the edge,
+    its antialiasing fringe touches pixel row 0), shrink the WHOLE old lockup uniformly and centre its ink vertically, so top and bottom margins are equal and >= MARGIN.
+    Everything the build measures off the old lettering (cap height, gap, widths, material) is measured on this scaled raster, so all the v4 ratios hold at the new scale.
+    Returns (rgba, job with big / small / clear_x mapped onto it, scale)."""
     rgba = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).copy()
+    H, W = rgba.shape[:2]
+    cxl = job["clear_x"]
+    rows = np.nonzero((rgba[:, :cxl, 3] > 0).any(axis=1))[0]
+    r0, r1 = int(rows.min()), int(rows.max())
+    if r0 >= MARGIN and H - 1 - r1 >= MARGIN:
+        return rgba, job, 1.0
+    ink_h = r1 + 1 - r0
+    Hn = int(math.floor(H * (H - 2 * MARGIN) / ink_h))
+    Wn = int(round(W * Hn / H))
+    sx, sy = Wn / W, Hn / H
+    f = rgba.astype(np.float32)
+    f[..., :3] *= f[..., 3:4] / 255.0                          # premultiplied: no dark fringes while resampling
+    chans = [np.asarray(Image.fromarray(f[..., c], "F").resize((Wn, Hn), Image.LANCZOS)) for c in range(4)]
+    sm = np.stack(chans, axis=-1)
+    sm[..., 3] = np.clip(sm[..., 3], 0, 255)
+    sm[..., :3] = np.clip(sm[..., :3] / np.maximum(sm[..., 3:4] / 255.0, 1e-3), 0, 255)
+    oy = int(round(H / 2.0 - (r0 + r1 + 1) / 2.0 * sy))
+    ox = (W - Wn) // 2
+    out = np.zeros_like(rgba)
+    ya, xa = max(oy, 0), max(ox, 0)
+    yb, xb = min(oy + Hn, H), min(ox + Wn, W)
+    out[ya:yb, xa:xb] = np.clip(np.round(sm[ya - oy:yb - oy, xa - ox:xb - ox]), 0, 255).astype(np.uint8)
+
+    def remap(b):
+        x0, y0, x1, y1 = b
+        X0, Y0 = int(math.floor(x0 * sx + ox)) - 3, int(math.floor(y0 * sy + oy)) - 3
+        X1, Y1 = int(math.ceil((x1 + 1) * sx + ox)) + 3, int(math.ceil((y1 + 1) * sy + oy)) + 3
+        sub = out[Y0:Y1, X0:X1, 3] > INK_A
+        ys, xs = np.nonzero(sub)
+        return (int(xs.min()) + X0, int(ys.min()) + Y0, int(xs.max()) + X0, int(ys.max()) + Y0)
+
+    j2 = dict(job, big=remap(job["big"]), small=remap(job["small"]), clear_x=int(round(cxl * sx + ox)))
+    return out, j2, sy
+
+
+def margins_of(arr, thr):
+    """Clear pixels between the canvas edge and the ink (alpha > thr) on each side."""
+    H, W = arr.shape[:2]
+    rows = np.nonzero((arr[..., 3] > thr).any(axis=1))[0]
+    cols = np.nonzero((arr[..., 3] > thr).any(axis=0))[0]
+    return dict(left=int(cols.min()), right=int(W - 1 - cols.max()), top=int(rows.min()), bottom=int(H - 1 - rows.max()))
+
+
+def build(job):
+    # RULES v4: fixed weights, fixed tracking. (The fitted weight is ONLY the evidence for the font: compare/you-overlay-*.png, measured on the unscaled raster.)
+    iou_you, you_ev, old_box_orig = font_evidence(job)
+    rgba, job, canvas_scale = fit_old_to_canvas(job)
     H, W = rgba.shape[:2]
     old = measure_old(rgba, job["big"], job["small"])
     a_old = rgba[..., 3].astype(np.float64) / 255.0
-
-    # RULES v4: fixed weights, fixed tracking. (The fitted weight below is ONLY the evidence for the font: compare/you-overlay-*.png.)
-    w_fit, iou_you = fit_big_weight(rgba, job["big"], old)
-    px_fit, tr_fit = you_params(old, w_fit)
     w_big, w_small = W_BIG, W_SMALL
 
     # mark window (emblem / divider rows): the block must fit inside it
@@ -583,7 +647,7 @@ def build(job):
         scale=scale, block_cx=cx, me_cx=(placed["big"][0] + placed["big"][2] + 1) / 2.0, orig_cx=(placed["small"][0] + placed["small"][2] + 1) / 2.0,
         gap_old=old["gap"], gap_new=(placed["big"][1] - (placed["small"][3] + 1)) if ORDER == "small_top" else (placed["small"][1] - (placed["big"][3] + 1)), cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
         me_h=placed["big"][3] + 1 - placed["big"][1], orig_h=placed["small"][3] + 1 - placed["small"][1], old_small_h=old["small_h"],
-        you_iou=iou_you, you=dict(px=px_fit, wght=w_fit, track=tr_fit, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old["baseline"], box=job["big"]),
+        you_iou=iou_you, you=you_ev, old_box_orig=old_box_orig, canvas_scale=canvas_scale, margins_any=margins_of(out, 0),
         me_w=placed["big"][2] - placed["big"][0] + 1, orig_w=placed["small"][2] - placed["small"][0] + 1, old_big_w=old["big_w"], old_small_w=old["small_w"],
     )
     return out, info
@@ -601,12 +665,11 @@ def build3(job):
     «I»: Inter 425, as large as the block allows: cap height = the ink height of the old YOU (rule 1), and smaller only as far as the block must fit the height of the mark.
     Gaps (ink to ink) = the old gap between YOU and «be original.» (twice). The block is centred on the emblem. The left edge of the block is where the old YOU's left edge was
     (the widest line starts there), then the whole lockup is re-centred on its canvas. ONE colour field over all three lines (the old YOU's field stretched over the block)."""
-    rgba = np.asarray(Image.open(SRC / job["src"]).convert("RGBA")).copy()
+    iou_you, you_ev, old_box_orig = font_evidence(job)   # evidence for the font only (compare/you-overlay-*.png), on the unscaled raster
+    rgba, job, canvas_scale = fit_old_to_canvas(job)
     H, W = rgba.shape[:2]
     old = measure_old(rgba, job["big"], job["small"])
     a_old = rgba[..., 3].astype(np.float64) / 255.0
-    w_fit, iou_you = fit_big_weight(rgba, job["big"], old)   # evidence for the font only (compare/you-overlay-*.png)
-    px_fit, tr_fit = you_params(old, w_fit)
     w_big, w_small = W_BIG, W_SMALL
 
     bx0, by0, bx1, by1 = old["box"]
@@ -697,7 +760,7 @@ def build3(job):
         scale=i_h / i_target, block_cx=cx, me_cx=cxs["I"], orig_cx=cxs["as"], am_cx=cxs["am"],
         gap_old=old["gap"], gap_new=(placed["I"][1] - (placed["as"][3] + 1)), gap_new2=(placed["am"][1] - (placed["I"][3] + 1)), cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
         me_h=placed["I"][3] + 1 - placed["I"][1], orig_h=placed["as"][3] + 1 - placed["as"][1], old_small_h=old["small_h"],
-        you_iou=iou_you, you=dict(px=px_fit, wght=w_fit, track=tr_fit, cx=(job["big"][0] + job["big"][2] + 1) / 2.0, baseline=old["baseline"], box=job["big"]),
+        you_iou=iou_you, you=you_ev, old_box_orig=old_box_orig, canvas_scale=canvas_scale, margins_any=margins_of(out, 0),
         me_w=placed["I"][2] - placed["I"][0] + 1, orig_w=placed["as"][2] - placed["as"][0] + 1, am_w=placed["am"][2] - placed["am"][0] + 1,
         old_big_w=old["big_w"], old_small_w=old["small_w"], i_target=i_target, old_o=(old["o_w"], old["o_h"]), field_mode=mode,
     )
@@ -757,7 +820,7 @@ def compare_sheets(results, outdir, lang="en"):
         for bg in ((255, 255, 255), (20, 20, 28)):
             tag = ("-on-white" if bg[0] == 255 else "-on-dark")
             sfx = "" if lang == "en" else f"-{lang}"
-            a = panel(old_arr, bg, info["old_box"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
+            a = panel(old_arr, bg, info["old_box_orig"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
             ob = info["old_box"]
             sb = (ob[0] + info["shift"], ob[1], ob[2] + info["shift"], ob[3])   # the new lockup is re-centred on its canvas: the old frame moves with it
             b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{' / '.join(THREE if ORDER == 'three_line' else (SMALL_TXT, BIG_TXT) if ORDER == 'small_top' else (BIG_TXT, SMALL_TXT))}»")
@@ -831,6 +894,8 @@ def main():
     ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
     args = ap.parse_args()
     SMALL_TXT, BIG_TXT = TAGLINES[args.lang]
+    if args.lang == "ru":
+        assert SMALL_TXT == SMALL_TXT.lower() == "вот", "RU small word is lowercase «вот» (Sasha)"
     ORDER = ORDERS[args.lang]
     es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages are pictures for review (no image of them is wired in the app)
     if es_only and not (args.preview or args.compare):
@@ -849,7 +914,7 @@ def main():
                 gap_top_px=int(info["gap_new"]), gap_bottom_px=int(info["gap_new2"]), gap_old_px=int(info["gap_old"]),
                 mark_to_text_px=round(info["mark_to_text_new"], 1), mark_to_text_old_px=round(info["mark_to_text_old"], 1),
                 block_fits_mark=info["block_fits"], block_rows=[round(float(v), 1) for v in info["block"]], mark_rows=[round(float(v), 1) for v in info["win"]],
-                block_cy=round(info["block_cy"], 1), mark_cy=round(info["mark_cy"], 1), margins=info["margins"], shift_px=info["shift"], field=info["field_mode"],
+                block_cy=round(info["block_cy"], 1), mark_cy=round(info["mark_cy"], 1), margins=info["margins"], margins_any=info["margins_any"], canvas_scale=round(info["canvas_scale"], 4), shift_px=info["shift"], field=info["field_mode"],
                 small_cx=round(float(info["orig_cx"]), 2), small2_cx=round(float(info["am_cx"]), 2), big_cx=round(float(info["me_cx"]), 2), block_cx=round(info["block_cx"], 2),
             )
         else:
@@ -860,7 +925,7 @@ def main():
             big_wght=info["w_me"], small_wght=info["w_orig"], gap_px=int(info["gap_new"]), gap_old_px=int(info["gap_old"]),
             mark_to_text_px=round(info["mark_to_text_new"], 1), mark_to_text_old_px=round(info["mark_to_text_old"], 1),
             block_fits_mark=info["block_fits"], block_rows=[round(float(v), 1) for v in info["block"]], mark_rows=[round(float(v), 1) for v in info["win"]],
-            margins=info["margins"], shift_px=info["shift"], block_scale=round(info["scale"], 4),
+            margins=info["margins"], margins_any=info["margins_any"], canvas_scale=round(info["canvas_scale"], 4), small_ink_h_px=int(info["orig_h"]), small_px_for_h=round(info["orig_px"], 2), shift_px=info["shift"], block_scale=round(info["scale"], 4),
             small_cx=round(float(info["orig_cx"]), 2), big_cx=round(float(info["me_cx"]), 2), block_cx=round(info["block_cx"], 2),
         )
         if args.preview:
@@ -868,12 +933,14 @@ def main():
             on_bg(arr, job["bg"]).save(args.preview / f"{name}.png")
         elif not es_only:
             save(arr, ROOT / job["dst"], job["webp"])
+            metrics[name]["file_margins"] = margins_of(np.asarray(Image.open(ROOT / job["dst"]).convert("RGBA")), 0)
         elif args.compare:
             # ES / RU lockup files, ready for when the app serves that language: same names and formats as the EN assets, with -es / -ru, kept next to the review pictures (not wired in the app)
             es_dir = args.compare / args.lang
             es_dir.mkdir(parents=True, exist_ok=True)
             dst = Path(job["dst"])
             save(arr, es_dir / f"{dst.stem}-{args.lang}{dst.suffix}", job["webp"])
+            metrics[name]["file_margins"] = margins_of(np.asarray(Image.open(es_dir / f"{dst.stem}-{args.lang}{dst.suffix}").convert("RGBA")), 0)
     og = og_v5(results["main"][0])
     if args.preview:
         og.save(args.preview / "og-v5.png")

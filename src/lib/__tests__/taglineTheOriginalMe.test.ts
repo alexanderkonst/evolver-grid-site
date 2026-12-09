@@ -345,3 +345,65 @@ describe("tagline «as I am» · EN three-line lockups", () => {
     }
   });
 });
+
+/**
+ * Sasha 2026-12-09: nothing may be cropped. The emblem's faint antialiasing fringe (alpha > 0) used to touch pixel row 0 in lockup, holo and holo-transparent, so the old
+ * lockup is shrunk a little and centred vertically before the text is set (build.py fit_old_to_canvas). build.py re-decodes every file it writes and records the clear pixels
+ * between the canvas edge and ANY ink (alpha > 0) on each side as `file_margins` in metrics-<lang>.json.
+ */
+describe("tagline «as I am» / ES / RU · no ink touches the canvas edge (4 logos × EN/ES/RU)", () => {
+  const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
+  type F = { file_margins: { left: number; right: number; top: number; bottom: number }; margins_any: { left: number; right: number; top: number; bottom: number } };
+  const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, F & Record<string, unknown>>;
+  const MIN_CLEAR = 6;
+
+  for (const lang of ["en", "es", "ru"]) {
+    for (const name of LOCKUPS) {
+      it(`${lang} · ${name}: at least ${MIN_CLEAR} clear px on every side of the saved file, top and bottom equal within 1 px`, () => {
+        const x = metricsOf(lang)[name];
+        for (const side of ["left", "right", "top", "bottom"] as const) {
+          expect(x.file_margins[side]).toBeGreaterThanOrEqual(MIN_CLEAR);
+          expect(x.margins_any[side]).toBeGreaterThanOrEqual(MIN_CLEAR);
+        }
+        expect(Math.abs(x.file_margins.top - x.file_margins.bottom)).toBeLessThanOrEqual(1);
+      });
+    }
+  }
+
+  it("the metrics describe the saved files (file_margins is written for every lockup and language)", () => {
+    for (const lang of ["en", "es", "ru"]) {
+      for (const name of LOCKUPS) expect(metricsOf(lang)[name].file_margins).toBeDefined();
+    }
+  });
+});
+
+/** RU small word (Sasha 2026-12-09): lowercase «вот», Inter 400, 0.08 em, as wide as «Я». Cyrillic в, о, т are x-height letters shaped like small capitals; the checks below pin that the string and the ink height are lowercase. */
+describe("tagline «as I am» / ES / RU · RU small word is lowercase «вот»", () => {
+  const ru = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-ru.json")) as Record<string, { small: string; big: string; small_w: number; big_w: number; small_wght: number; small_tracking_em: number; small_ink_h_px: number; small_px_for_h: number }>;
+
+  it("the build string is U+0432 U+043E U+0442, never the capitals", () => {
+    for (const name of ["main", "lockup", "holo", "holo-transparent"]) {
+      const x = ru()[name];
+      expect(x.small).toBe("вот");
+      expect([...x.small].map((c) => c.codePointAt(0))).toEqual([0x432, 0x43e, 0x442]);
+      expect(x.small).not.toBe("ВОТ");
+    }
+    expect(source("scripts/tagline-lockups/build.py")).toContain('"ru": ("вот", "Я")');
+  });
+
+  it("the ink is lowercase height: x-height (about 0.53 em in Inter), not cap height (0.73 em)", () => {
+    for (const name of ["main", "lockup", "holo", "holo-transparent"]) {
+      const x = ru()[name];
+      expect(x.small_ink_h_px / x.small_px_for_h).toBeLessThan(0.6);
+    }
+  });
+
+  it("Inter 400 at 0.08 em, width equal to «Я»", () => {
+    for (const name of ["main", "lockup", "holo", "holo-transparent"]) {
+      const x = ru()[name];
+      expect(x.small_wght).toBe(400);
+      expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
+      expect(Math.abs(x.small_w - x.big_w)).toBeLessThanOrEqual(1);
+    }
+  });
+});
