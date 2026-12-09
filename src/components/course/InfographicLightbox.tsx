@@ -31,9 +31,11 @@ interface Props {
     heading?: string;
     /** data-testid of the card. Default "infographic-card". */
     testId?: string;
+    /** Text on the card instead of the title and subtitle (a page that already shows the title above it). The dialog name stays the title. */
+    cardLabel?: string;
 }
 
-const InfographicLightbox = ({ src, title, subtitle, position, heading, testId = "infographic-card" }: Props) => {
+const InfographicLightbox = ({ src, title, subtitle, position, heading, testId = "infographic-card", cardLabel }: Props) => {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
     const cardRef = useRef<HTMLButtonElement>(null);
@@ -84,7 +86,7 @@ const InfographicLightbox = ({ src, title, subtitle, position, heading, testId =
         };
     }, [open, close]);
 
-    const subtitleLine = [subtitle, position && position.total > 1 ? `${position.index + 1}/${position.total}` : ""]
+    const subtitleLine = [cardLabel ? undefined : subtitle, position && position.total > 1 ? `${position.index + 1}/${position.total}` : ""]
         .filter(Boolean)
         .join(" · ");
 
@@ -102,7 +104,7 @@ const InfographicLightbox = ({ src, title, subtitle, position, heading, testId =
             >
                 <span className="min-w-0">
                     <span className="block text-lg sm:text-xl font-semibold leading-snug" style={TITLE_STYLE}>
-                        {title}
+                        {cardLabel ?? title}
                     </span>
                     {subtitleLine && (
                         <span className="mt-0.5 block text-sm sm:text-base leading-snug" style={BODY_STYLE}>

@@ -15,6 +15,7 @@ import { COURSE_LANDING_COPY, courseLandingPath } from "@/data/courseSales";
 import CourseVersionInfo from "@/components/CourseVersionInfo";
 import CourseAskAiCard from "@/components/course/CourseAskAiCard";
 import InfographicLightbox from "@/components/course/InfographicLightbox";
+import CourseVideoList, { episodeAnchorId } from "@/components/course/CourseVideoList";
 import { useCourseAskContext } from "@/hooks/useCourseAskContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -49,6 +50,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     const landingPath = courseLandingPath(course.slug);
     const [searchParams, setSearchParams] = useSearchParams();
 
+    const videosOnly = Boolean(course.videosOnly);
     const modules = useMemo(() => getPublishedModules(course.modules), [course.modules]);
     const episodes = useMemo(() => flattenEpisodes(modules), [modules]);
 
@@ -111,11 +113,28 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
         (index: number) => {
             const target = episodes[index];
             if (!target) return;
+            if (videosOnly) {
+                // Every episode is on the page: bring this one to the top of the view. The URL stays as it is: a
+                // search-param change makes the app-wide ScrollRestoration jump back to the top.
+                document.getElementById(episodeAnchorId(target.code))?.scrollIntoView({ behavior: "smooth", block: "start" });
+                return;
+            }
             setSearchParams({ ep: target.code }, { replace: true });
             window.scrollTo({ top: 0, behavior: "smooth" });
         },
-        [episodes, setSearchParams],
+        [episodes, setSearchParams, videosOnly],
     );
+
+    // A ?ep= deep link on a videos-only page opens at that episode.
+    useEffect(() => {
+        if (!videosOnly || !requestedCode) return;
+        const toEpisode = () => document.getElementById(episodeAnchorId(requestedCode))?.scrollIntoView({ block: "start" });
+        toEpisode();
+        // ScrollRestoration scrolls to the top after a page opens; once more after it has run.
+        window.setTimeout(toEpisode, 300);
+        // Once, on arrival: later changes of ?ep= come from goTo, which scrolls itself.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const markWatched = useCallback((code: string, value: boolean) => {
         setWatched((prev) => {
@@ -166,17 +185,17 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         {courseTitle}
                     </span>
                 </h1>
-                <CourseVersionInfo course={course} />
+                {!videosOnly && <CourseVersionInfo course={course} />}
                 <p className="text-base sm:text-lg italic max-w-2xl" style={BODY_STYLE}>
                     {t(course.taglineKey)}
                 </p>
-                {course.leadKey && (
+                {course.leadKey && !videosOnly && (
                     <p className="text-sm sm:text-base max-w-2xl mt-3" style={BODY_STYLE}>
                         {t(course.leadKey)}
                     </p>
                 )}
                 {/* The whole mini-training on one sheet (CourseConfig.infographic, issue #613); no image, no card. */}
-                {course.infographic && (
+                {course.infographic && !videosOnly && (
                     <section aria-label={t("course.wholeInfographic")} className="mt-4 max-w-2xl">
                         <InfographicLightbox
                             src={course.infographic}
@@ -201,9 +220,20 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                 )}
             </header>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 lg:gap-8">
+            {/* The layout shell takes about half of an iPad's width in landscape (rail and menu pane), so on a videos-only
+                page the contents sit beside the episodes only where there is room for both (2xl), not from lg. */}
+            <div
+                className={cn(
+                    "grid grid-cols-1 gap-6 lg:gap-8",
+                    videosOnly ? "2xl:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_320px]",
+                )}
+            >
                 {/* Main column: episode header, 1 See (infographic), 2 Understand (video, points), 3 Do (Ask AI, practice), prev/next, CTA, practices */}
                 <main className="min-w-0 space-y-6">
+                    {videosOnly ? (
+                        <CourseVideoList episodes={episodes} watched={watched} onToggleWatched={markWatched} />
+                    ) : (
+                    <>
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
                             <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
@@ -353,8 +383,10 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             <ChevronRight className="w-4 h-4" />
                         </button>
                     </div>
+                    </>
+                    )}
 
-                    {isLast && (
+                    {(videosOnly || isLast) && (
                         <section
                             className="rounded-2xl p-6 sm:p-8 text-center liquid-glass-strong"
                             style={CARD_STYLE}
@@ -406,7 +438,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                 </main>
 
                 {/* Sidebar: progress and episode list. The outro door shows once, after the last episode. */}
-                <aside className="lg:sticky lg:top-6 lg:self-start space-y-4">
+                <aside className={cn("space-y-4", videosOnly ? "2xl:sticky 2xl:top-6 2xl:self-start" : "lg:sticky lg:top-6 lg:self-start")}>
                     <div className="rounded-2xl p-4 liquid-glass-strong" style={CARD_STYLE}>
                         <div className="flex items-center justify-between mb-2">
                             <span className="text-[10.5px]" style={EYEBROW_STYLE}>
@@ -439,7 +471,8 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                     </div>
                                     <ul className="space-y-0.5">
                                         {module.episodes.map((episode) => {
-                                            const isCurrent = episode.code === current.code;
+                                            // Every episode is on a videos-only page: none is "the current one".
+                                            const isCurrent = !videosOnly && episode.code === current.code;
                                             const done = watched.includes(episode.code);
                                             return (
                                                 <li key={episode.code}>
