@@ -200,3 +200,55 @@ describe("tagline «original / ME» · ME is set in the font of the old YOU", ()
     expect(existsSync(resolve(process.cwd(), `${dir}/font-candidates.png`))).toBe(true);
   });
 });
+
+/**
+ * Sasha approved the v4 sketch (2026-12-09 14:23 MST). Rules, same in every lockup and language; build.py writes the numbers next to the pictures.
+ * Sketch: docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp
+ */
+describe("tagline «original / ME» · rules of the approved v4 sketch", () => {
+  const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
+  type M = {
+    big_wght: number; small_wght: number; opsz: number; small_tracking_em: number; big_tracking_em: number; small_w: number; big_w: number;
+    big_h: number; old_ink_h: number; scale: number; gap_px: number; gap_old_px: number; left_old: number; left_new: number;
+    margins: { left: number; right: number }; text_rows: [number, number]; mark_rows: [number, number]; shift: number;
+  };
+  const metrics = (lang: string) =>
+    JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, M>;
+
+  for (const lang of ["en", "es"]) {
+    for (const name of LOCKUPS) {
+      it(`${lang} · ${name}: Inter 425 / 400, tracking 0.03 / 0.08 em, opsz 32`, () => {
+        const m = metrics(lang)[name];
+        expect([m.big_wght, m.small_wght, m.opsz]).toEqual([425, 400, 32]);
+        expect(m.big_tracking_em).toBeCloseTo(0.03, 2);
+        expect(m.small_tracking_em).toBeCloseTo(0.08, 2);
+      });
+
+      it(`${lang} · ${name}: gap = old gap, divider-to-block distance = old divider-to-YOU, centred on the canvas, block inside the emblem height`, () => {
+        const m = metrics(lang)[name];
+        expect(Math.abs(m.gap_px - m.gap_old_px * m.scale)).toBeLessThanOrEqual(1.5);
+        expect(m.left_new).toBe(m.left_old);
+        expect(Math.abs(m.margins.left - m.margins.right)).toBeLessThanOrEqual(2);
+        expect(m.margins.left).toBeGreaterThan(10);
+        expect(m.text_rows[0]).toBeGreaterThanOrEqual(m.mark_rows[0]);
+        expect(m.text_rows[1]).toBeLessThanOrEqual(m.mark_rows[1]);
+      });
+    }
+  }
+
+  it("the big word keeps the ink height of the old YOU in the three lockups where the block fits (the 640×198 lockup is scaled as one block)", () => {
+    const m = metrics("en");
+    for (const name of ["main", "holo", "holo-transparent"]) {
+      expect(m[name].scale).toBe(1);
+      expect(Math.abs(m[name].big_h - m[name].old_ink_h)).toBeLessThanOrEqual(1);
+    }
+    expect(m["lockup"].scale).toBeGreaterThan(0.9);
+    expect(m["lockup"].scale).toBeLessThan(1);
+  });
+
+  it("the approved sketch and its reference script are in the repo", () => {
+    for (const f of ["hark-v4-approved-sketch.webp", "hark-v4-sketch.py"]) {
+      expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/${f}`))).toBe(true);
+    }
+  });
+});
