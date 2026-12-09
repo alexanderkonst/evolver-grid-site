@@ -15,6 +15,7 @@ A complete mapping and scoring of **every accessible digital, physical, and hybr
 **Raw data:** [digital_surface_holomap.csv](./digital_surface_holomap.csv)
 **Universal reference:** [universal_digital_surface_map.md](./universal_digital_surface_map.md) — the complete territory (every surface that EXISTS across all platforms)
 **Paid & hidden layers:** [paid_and_hidden_surfaces.md](./paid_and_hidden_surfaces.md) — buyable visibility + ambient always-on surfaces
+**Antenna of:** [Technology 195 «The Laser and the Antenna»](../01-vision/phase_shift_technology_library.md) · **kept current by:** [Signal Everywhere ETALON](../templates/signal-everywhere.md) (this CSV is its registry)
 
 ---
 
