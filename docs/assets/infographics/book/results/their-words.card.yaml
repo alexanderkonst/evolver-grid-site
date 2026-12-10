@@ -8,14 +8,18 @@ skin: v4
 max_words: 95
 text:
   eyebrow: "Results, not hours · Technology 196"
+  why:
+    - {title: "The guide's world", sub: "sees more"}
+    - {title: "The client's world", sub: "sees less, hears their own words"}
+  bridge: "out of love, speak their language"
+  center: "THEIR WORDS"
   steps:
-    - {title: "Their request", sub: "in their own words"}
-    - {title: "Your offer", sub: "said back in their words"}
-    - {title: "The unpacking", sub: "their request opened in their words"}
-    - {title: "Their progress", sub: "measured by their words"}
-    - {title: "Their result", sub: "named in their words"}
-    - {title: "Repeat", sub: "the next cycle starts from their new words"}
-  loop: "AGAIN"
-  quote: "The client sees less. Out of love, speak their language."
+    - {title: "Request", sub: "as they say it"}
+    - {title: "Offer", sub: "said back in their words"}
+    - {title: "Unpacking", sub: "their request opened"}
+    - {title: "Progress", sub: "measured by their words"}
+    - {title: "Result", sub: "named by them"}
+  loop: "then the cycle repeats"
+  quote: "A result they can name is a result they can buy. Not hours."
 sources:
   - docs/01-vision/phase_shift_technology_library.md (Technology 196)

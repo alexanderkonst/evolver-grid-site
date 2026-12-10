@@ -1,40 +1,50 @@
 """their-words · Sell results in the client's words. All text comes from their-words.card.yaml."""
-from PIL import Image, ImageDraw
+import math
 
 from kit import vocab as K
 
 
 def build(spec):
     t = spec.text
-    S = K.S
     c = K.card(spec)
-    y0 = c.body_top + 40
-    mx = 280
-    step = 108
-    ys = [y0 + 40 + k*step for k in range(len(t["steps"]))]
-    # spine between the steps
-    for a, b in zip(ys, ys[1:]):
-        c.ln([(mx, a + 34), (mx, b - 34)], K.SILVER, 150, 2)
-    al = [120, 150, 180, 210, 240, 200]
-    for k, (d, y) in enumerate(zip(t["steps"], ys)):
-        c.orb(mx, y, 30 if k < 5 else 24, glow=al[k] // 3)
-        c.ctext(mx, y - 16, str(k + 1), "serif", 26, K.DARK, 255)
-        c.text(350, y - 32, d["title"], "serif", 32, K.BRIGHT, 255, maxw=640)
-        c.text(350, y + 10, d["sub"], "sans", 21, K.SILVER, 225, maxw=640)
-    # the loop: from the last step back to the first
-    lx = 150
-    c.ln([(mx - 34, ys[-1]), (lx, ys[-1])], K.QUIET, 170, 1.6)
-    c.ln([(lx, ys[-1]), (lx, ys[0])], K.QUIET, 170, 1.6)
-    c.ln([(lx, ys[0]), (mx - 34, ys[0])], K.QUIET, 170, 1.6)
-    c.ln([(mx - 48, ys[0] - 9), (mx - 34, ys[0]), (mx - 48, ys[0] + 9)], K.QUIET, 200, 1.6)
-    f = K.font("sansm", 16); txt = t["loop"]
-    tw = int(c.d.textlength(txt, font=f)) + 8*S*len(txt)
-    tmp = Image.new("RGBA", (tw + 20*S, 30*S), (0, 0, 0, 0)); td = ImageDraw.Draw(tmp); xx = 10*S
-    for ch in txt:
-        td.text((xx, 4*S), ch, font=f, fill=K.rgba(K.BLUSH, 240)); xx += td.textlength(ch, font=f) + 4*S
-    tmp = tmp.rotate(90, expand=True)
-    my = (ys[0] + ys[-1])/2
-    c.d.rectangle([(lx - 14)*S, (my - tmp.size[1]/S/2 - 10)*S, (lx + 14)*S, (my + tmp.size[1]/S/2 + 10)*S], fill=(12, 15, 26, 255))
-    c.layer.alpha_composite(tmp, (int(lx*S - tmp.size[0]/2), int(my*S - tmp.size[1]/2)))
-    c.quote(80, ys[-1] + 110, 920, t["quote"], 30)
+    y0 = c.body_top + 20
+    # why: two worlds and the bridge between them
+    w = t["why"]
+    c.orb(250, y0 + 40, 34, glow=70)
+    c.orb(830, y0 + 40, 20, glow=25)
+    c.ln([(290, y0 + 40), (805, y0 + 40)], K.QUIET, 170, 1.6)
+    c.ln([(790, y0 + 31), (805, y0 + 40), (790, y0 + 49)], K.QUIET, 200, 1.6)
+    c.ctext(250, y0 + 88, w[0]["title"], "serif", 26, K.BRIGHT, 255, maxw=320)
+    c.ctext(250, y0 + 124, w[0]["sub"], "sans", 19, K.SILVER, 225, maxw=320)
+    c.ctext(830, y0 + 88, w[1]["title"], "serif", 26, K.BRIGHT, 255, maxw=320)
+    c.ctext(830, y0 + 124, w[1]["sub"], "sans", 19, K.SILVER, 225, maxw=300)
+    c.ctext(540, y0 + 2, t["bridge"], "sans", 19, K.BLUSH, 240, maxw=420)
+    # the cycle: five steps around their words
+    cx, cy, r = 540, y0 + 425, 190
+    c.orb(cx, cy, 70, glow=110)
+    c.ctext(cx, cy - 26, t["center"], "sansm", 17, K.DARK, 255, maxw=120)
+    n = len(t["steps"])
+    pts = [(cx + r*math.cos(math.radians(-90 + k*360/n)), cy + r*math.sin(math.radians(-90 + k*360/n))) for k in range(n)]
+    arc = [(cx + r*math.cos(math.radians(a)), cy + r*math.sin(math.radians(a))) for a in range(0, 361, 3)]
+    c.ln(arc, K.SILVER, 120, 1.6)
+    for k, ((x, y), d) in enumerate(zip(pts, t["steps"])):
+        c.orb(x, y, 28, glow=60)
+        c.ctext(x, y - 16, str(k + 1), "serif", 26, K.DARK, 255, maxw=40)
+        if k == 0:
+            lx, ly, al = x, y - 92, "c"
+        elif x > cx:
+            lx, ly, al = x + 44, y - 30, "l"
+        else:
+            lx, ly, al = x - 44, y - 30, "r"
+        if al == "c":
+            c.ctext(lx, ly, d["title"], "serif", 30, K.BRIGHT, 255, maxw=300)
+            c.ctext(lx, ly + 38, d["sub"], "sans", 19, K.SILVER, 225, maxw=300)
+        elif al == "l":
+            c.text(lx, ly, d["title"], "serif", 30, K.BRIGHT, 255, maxw=250)
+            c.text(lx, ly + 40, d["sub"], "sans", 19, K.SILVER, 225, maxw=250)
+        else:
+            c.rtext(lx, ly, d["title"], "serif", 30, K.BRIGHT, 255, maxw=250)
+            c.rtext(lx, ly + 40, d["sub"], "sans", 19, K.SILVER, 225, maxw=250)
+    c.ctext(cx, cy + r + 40, t["loop"], "sans", 19, K.BLUSH, 240, maxw=400)
+    c.quote(80, cy + r + 92, 920, t["quote"], 30)
     return c
