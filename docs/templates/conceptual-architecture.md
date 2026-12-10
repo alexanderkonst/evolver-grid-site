@@ -49,7 +49,7 @@ An architecture file has these parts, in this order:
 
 ## Children
 - `interface-etalon.md`: the Interface ETALON (draft v0.2, 2026-12-09): from this architecture to screens; one tree of possibilities, the same grammar at every level.
-  - `interface-etalon-example-education.md`: worked example, the education store as one tree (draft v0.1).
+  - `interface-etalon-example-education.md`: worked example, the education store as one tree (draft v0.2).
 
 ## Genealogy
 | Source | Date | Who | What it gave |
