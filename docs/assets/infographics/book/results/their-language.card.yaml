@@ -1,0 +1,17 @@
+id: their-language
+chapter: "3.3"
+number: 1
+of: 2
+title: "The client sees less. Out of love, speak their language"
+caption: "You see more than your client. They hear only their own words. So you meet them there."
+skin: v4
+max_words: 80
+text:
+  eyebrow: "Results, not hours · Technology 196"
+  guide: {title: "The guide's world", sub: "sees more: the whole path, the names for it"}
+  client: {title: "The client's world", sub: "sees less, hears only their own words"}
+  bridge: "their words"
+  note: "love crosses the gap"
+  quote: "Your words land only when they are theirs."
+sources:
+  - docs/01-vision/phase_shift_technology_library.md (Technology 196)

@@ -8,19 +8,8 @@ def build(spec):
     t = spec.text
     c = K.card(spec)
     y0 = c.body_top + 20
-    # why: two worlds and the bridge between them
-    w = t["why"]
-    c.orb(250, y0 + 40, 34, glow=70)
-    c.orb(830, y0 + 40, 20, glow=25)
-    c.ln([(290, y0 + 40), (805, y0 + 40)], K.QUIET, 170, 1.6)
-    c.ln([(790, y0 + 31), (805, y0 + 40), (790, y0 + 49)], K.QUIET, 200, 1.6)
-    c.ctext(250, y0 + 88, w[0]["title"], "serif", 26, K.BRIGHT, 255, maxw=320)
-    c.ctext(250, y0 + 124, w[0]["sub"], "sans", 19, K.SILVER, 225, maxw=320)
-    c.ctext(830, y0 + 88, w[1]["title"], "serif", 26, K.BRIGHT, 255, maxw=320)
-    c.ctext(830, y0 + 124, w[1]["sub"], "sans", 19, K.SILVER, 225, maxw=300)
-    c.ctext(540, y0 + 2, t["bridge"], "sans", 19, K.BLUSH, 240, maxw=420)
     # the cycle: five steps around their words
-    cx, cy, r = 540, y0 + 425, 190
+    cx, cy, r = 540, y0 + 300, 215
     c.orb(cx, cy, 70, glow=110)
     c.ctext(cx, cy - 26, t["center"], "sansm", 17, K.DARK, 255, maxw=120)
     n = len(t["steps"])

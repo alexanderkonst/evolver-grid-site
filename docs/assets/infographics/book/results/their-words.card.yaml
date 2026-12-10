@@ -1,17 +1,13 @@
 id: their-words
 chapter: "3.3"
-number: 1
-of: 1
+number: 2
+of: 2
 title: "You sell results when every step speaks the client's words"
 caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats."
 skin: v4
-max_words: 105
+max_words: 95
 text:
   eyebrow: "Results, not hours · Technology 196"
-  why:
-    - {title: "The guide's world", sub: "sees more"}
-    - {title: "The client's world", sub: "sees less, hears their own words"}
-  bridge: "out of love, speak their language"
   center: "THEIR WORDS"
   steps:
     - {title: "Request", sub: "as they say it"}
