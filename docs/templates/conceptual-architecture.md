@@ -47,6 +47,9 @@ An architecture file has these parts, in this order:
 - Cold run on a live page: `/business` → architecture reproduced, two-button weakness found (`specs/default-design/architecture.md` §10, 2026-12-06).
 - `docs/specs/default-design/architecture.md` (2026-12-06): one sentence, seven sources, five layers, laws, six page types, kit, flow, three open decisions.
 
+## Children
+- `interface-etalon.md`: the Interface ETALON (draft v0.2, 2026-12-09): from this architecture to screens; one tree of possibilities, the same grammar at every level.
+
 ## Genealogy
 | Source | Date | Who | What it gave |
 |---|---|---|---|
