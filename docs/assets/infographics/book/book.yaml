@@ -121,6 +121,7 @@ chapters:
         claim: "Seen change gets paid fairly."   # VI.03 title
         claim_status: draft
         cards:
+          - {id: their-words, spec: results/their-words.card.yaml, status: draft v1}
           - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
           - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
           - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}

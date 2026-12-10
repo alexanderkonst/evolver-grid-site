@@ -10402,3 +10402,44 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 - **Consequence.** The work of finding clients becomes maintenance of a clear signal plus one honest message at a time; AI carries the search and the upkeep.
 
 **Connects to:** Technology 194 (I choose my clients), Technology 50 (Digital Surface Holomap).
+
+---
+
+## Technology 196: Results in the Client's Words (результат словами клиента) (oral, Dec 9, 2026)
+
+> **Facet: Path.** Selling results instead of hours by holding the whole cycle in the client's own language. *Reach for it when* the result you deliver feels real to you but the client cannot see or name it, or when you catch yourself selling time.
+
+> *Oral · December 9, 2026 · chat with Hark. Named a technology by Sasha: «Это на технологию как минимум» (2026-12-09 19:03 CST).*
+
+![Results in the Client's Words, card](../assets/infographics/book/results/their-words.png)
+
+**What it is.** There is the world of one person, the client, and the world of the guide. By definition the client sees less, so words from a higher state and a more developed capacity simply will not land. Out of love, the only possible way is to speak the client's language. Each client's language is unique, from a unique position, stage of development and evolutionary address. That is why every step of the cycle is carried in the client's words: the request, the offer, the unpacking, the measure of progress, the name of the result, and then the cycle again. This is the only way to sell the result and not the hours.
+
+### 🫀 Essence — in Sasha's words
+
+> «Приходит: есть мир одного человека, клиента, и есть мир проводника. Клиент по определению видит меньше. Значит он слова из более высокого состояния и развития способности просто не воспримет.» — *translated:* "It comes: there is the world of one person, the client, and there is the world of the guide. By definition the client sees less. So words from a higher state and development of capacity he simply will not take in." *(2026-12-09 19:03 CST)*
+>
+> «Но по любви и единственно возможный путь - это говорить на языке клиента.» — *translated:* "But out of love, the only possible way is to speak the client's language." *(2026-12-09 19:03 CST)*
+>
+> «Но факт, что у каждого уникальный язык, и каждый клиент в уникальной позиции, и стадии развития и с уникальным эволюционным адресом.» — *translated:* "But the fact is that each has a unique language, and each client is in a unique position and stage of development, with a unique evolutionary address." *(2026-12-09 19:03 CST)*
+>
+> «Именно поэтому 1) запрос словами клиента 2) бизнес-предложение клиенту его словами 3) распаковка его запроса его словами 4) оценка прогресса по его словам 5) название итогового результата их словами 6) повторение цикла - это единственно возможный путь чтобы продавать результат а не часы.» — *translated:* "That is exactly why 1) the request in the client's words 2) the business offer to the client in his words 3) unpacking his request in his words 4) assessing progress by his words 5) naming the final result in their words 6) repeating the cycle is the only possible way to sell the result and not hours." *(2026-12-09 19:03 CST)*
+>
+> «Это понимание ускользало от меня ГОДАМИ. Казалось неразрешимым шифром.» — *translated:* "This understanding escaped me for YEARS. It seemed an unsolvable cipher." *(2026-12-09 19:03 CST)*
+
+### The steps
+1. **The request** in the client's words.
+2. **The offer** to the client in their words.
+3. **The unpacking** of their request in their words.
+4. **The progress** assessed by their words.
+5. **The result** named in their words.
+6. **Repeat** the cycle.
+
+### 🧠 Significance — AI draft
+*AI draft, for Sasha to rewrite in his voice.*
+- **Essence.** A result is sold only when the client can see it; the client sees in their own words; so the guide's job is translation down, not elevation of vocabulary.
+- **Consequence.** Pricing for outcomes becomes possible: the client named the request, recognizes the progress and names the result, so the value is theirs to see, not the guide's to prove.
+
+### Cross-references — Connects to
+- *Technology 194: I Choose My Clients*; *Technology 195: The Laser and the Antenna*.
+- Book chapter 3.3 *Results and fair exchange* («Seen change gets paid fairly»).

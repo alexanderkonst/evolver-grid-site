@@ -1,0 +1,21 @@
+id: their-words
+chapter: "3.3"
+number: 1
+of: 1
+title: "You sell results when every step speaks the client's words"
+caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats."
+skin: v4
+max_words: 95
+text:
+  eyebrow: "Results, not hours · Technology 196"
+  steps:
+    - {title: "Their request", sub: "in their own words"}
+    - {title: "Your offer", sub: "said back in their words"}
+    - {title: "The unpacking", sub: "their request opened in their words"}
+    - {title: "Their progress", sub: "measured by their words"}
+    - {title: "Their result", sub: "named in their words"}
+    - {title: "Repeat", sub: "the next cycle starts from their new words"}
+  loop: "AGAIN"
+  quote: "The client sees less. Out of love, speak their language."
+sources:
+  - docs/01-vision/phase_shift_technology_library.md (Technology 196)
