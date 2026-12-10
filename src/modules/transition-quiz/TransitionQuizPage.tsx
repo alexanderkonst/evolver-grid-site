@@ -26,7 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { rememberLocalQuizResult } from "@/lib/quizOwnership";
 import { GOLD_TEXT_STYLE, Ornament } from "@/lib/landingDesign";
 import { EditorialCta } from "@/components/ui/editorial-cta";
-import brandLogo from "@/assets/you-be-original-main-lockup.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 import glowStar from "@/assets/mc-glow-star.png";
 import lapisField from "@/assets/lapis-still-background.webp";
 import { trackPageView, trackCTAClick } from "@/lib/funnelAnalytics";
@@ -653,12 +653,13 @@ const TransitionQuizPage = () => {
 };
 
 export function QuizCorridorHeader({ progress }: { progress?: number }) {
+  const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
   const progressValue = typeof progress === "number" ? Math.round(progress * 100) : null;
 
   return (
     <header className="tq-corridor-header">
       <Link to="/" className="tq-corridor-logo" aria-label="Find Your Top Talent — home">
-        <img src={brandLogo} alt="YOU — be original." draggable={false} />
+        <img src={brandLogo} alt={brandAlt} draggable={false} />
       </Link>
       <div
         className={`tq-progress-bar${progressValue === null ? " is-idle" : ""}`}

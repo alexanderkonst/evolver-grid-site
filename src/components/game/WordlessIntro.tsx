@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { FONTS_HREF } from "@/lib/gameFonts";
 import { markIntroSeen } from "@/lib/firstVisit";
 import { RECEPTION, VILLAGE_MAP } from "@/data/villagePlaces";
-import brandLogo from "@/assets/you-be-original-main-lockup.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 import "./WordlessIntro.css";
 
 /**
@@ -45,6 +45,7 @@ type Props = {
 };
 
 const WordlessIntro = ({ onSkip }: Props) => {
+  const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
   const [phase, setPhase] = useState<Phase>("dark");
   const [eager, setEager] = useState(false);
   const enterRef = useRef<HTMLAnchorElement>(null);
@@ -174,7 +175,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
             (the screen-reader line above says the same in words). Gone once lit. */}
         {phase === "dark" && (
           <div className="wi-brand" aria-hidden="true">
-            <img className="wi-brand__logo" src={brandLogo} alt="" decoding="async" />
+            <img className="wi-brand__logo" src={brandLogo} alt={brandAlt} decoding="async" />
             <p className="wi-brand__promise">Find your top talent and play The Game of Being Me.</p>
           </div>
         )}

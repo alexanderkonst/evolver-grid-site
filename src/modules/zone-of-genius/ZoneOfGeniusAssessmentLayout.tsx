@@ -4,7 +4,7 @@ import { ZoneOfGeniusProvider } from "./ZoneOfGeniusContext";
 import { cn } from "@/lib/utils";
 import { getZogAssessmentBasePath, getZogAssessmentSteps } from "./zogRoutes";
 // W1 (iconic spec §5 #2): the game frame, not the "Genius Business" logo, on game routes.
-import brandLogo from "@/assets/you-be-original-main-lockup.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 import GameShellV2 from "@/components/game/GameShellV2";
 
 interface ZoneOfGeniusAssessmentLayoutProps {
@@ -15,6 +15,7 @@ const ZoneOfGeniusAssessmentLayout = ({
   renderMode = "standalone",
 }: ZoneOfGeniusAssessmentLayoutProps) => {
   const location = useLocation();
+  const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
   const basePath = getZogAssessmentBasePath(location.pathname);
   const steps = getZogAssessmentSteps(basePath);
 
@@ -36,7 +37,7 @@ const ZoneOfGeniusAssessmentLayout = ({
           The star mark now reads as a real presence, not a tiny ornament. */}
       <img
         src={brandLogo}
-        alt="YOU — be original."
+        alt={brandAlt}
         className="w-[120px] h-auto mx-auto opacity-85 mb-5"
       />
 

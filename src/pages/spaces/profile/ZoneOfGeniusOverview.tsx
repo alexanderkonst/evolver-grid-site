@@ -55,7 +55,7 @@ import { useShareIdentity } from "@/hooks/useShareIdentity";
 import { buildOverviewShareText, buildOwnRevealCard } from "@/lib/shareSurfaces";
 // Day 119 (Sasha 2026-07-09): inside-layer brand signature (see the
 // matching placement in RevelatoryHero).
-import youLockup from "@/assets/you-be-original-lockup.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 
 /**
  * Strip decorative glyphs (✦ ✧ ◆ ◇ ❖ ✱ ★ ☆) some AI generators wrap
@@ -182,6 +182,7 @@ const parseMonetizationAvenue = (
 
 const ZoneOfGeniusOverview = () => {
     const { t } = useTranslation();
+    const taglineLockups = useTaglineLockups();
     const { identity } = useShareIdentity();
     const navigate = useNavigate();
     const heroCardRef = useRef<HTMLElement | null>(null);
@@ -850,8 +851,8 @@ const ZoneOfGeniusOverview = () => {
                     RevelatoryHero: small, no link, a signature not a CTA. */}
                 <div className="mt-10 mb-4 flex justify-center">
                     <img
-                        src={youLockup}
-                        alt="YOU — be original."
+                        src={taglineLockups.lockup}
+                        alt={taglineLockups.alt}
                         className="h-12 w-auto object-contain opacity-90 select-none"
                         draggable={false}
                     />

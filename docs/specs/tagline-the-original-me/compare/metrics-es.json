@@ -1,0 +1,190 @@
+{
+  "main": {
+    "word": "YO",
+    "order": "single",
+    "big_w": 196,
+    "old_big_w": 288,
+    "big_h_px": 107,
+    "big_target_h_px": 104,
+    "big_px": 143.05,
+    "big_tracking_em": 0.03,
+    "big_wght": 425.0,
+    "size_scale": 1.0,
+    "mark_to_text_px": 43.0,
+    "mark_to_text_old_px": 43.0,
+    "block_fits_mark": true,
+    "block_rows": [
+      262.0,
+      369.0
+    ],
+    "mark_rows": [
+      217.0,
+      414.0
+    ],
+    "block_cy": 315.5,
+    "mark_cy": 315.5,
+    "margins": {
+      "left": 187,
+      "right": 188,
+      "top": 217,
+      "bottom": 226
+    },
+    "margins_any": {
+      "left": 94,
+      "right": 188,
+      "top": 48,
+      "bottom": 48
+    },
+    "canvas_scale": 1.0,
+    "shift_px": 66,
+    "field": "you",
+    "word_cx": 569.0,
+    "file_margins": {
+      "left": 94,
+      "right": 188,
+      "top": 48,
+      "bottom": 48
+    }
+  },
+  "lockup": {
+    "word": "YO",
+    "order": "single",
+    "big_w": 226,
+    "old_big_w": 394,
+    "big_h_px": 123,
+    "big_target_h_px": 120,
+    "big_px": 165.06,
+    "big_tracking_em": 0.03,
+    "big_wght": 425.0,
+    "size_scale": 1.0,
+    "mark_to_text_px": 35.0,
+    "mark_to_text_old_px": 35.0,
+    "block_fits_mark": true,
+    "block_rows": [
+      36.0,
+      159.0
+    ],
+    "mark_rows": [
+      7.0,
+      188.0
+    ],
+    "block_cy": 97.5,
+    "mark_cy": 97.5,
+    "margins": {
+      "left": 101,
+      "right": 102,
+      "top": 7,
+      "bottom": 10
+    },
+    "margins_any": {
+      "left": 98,
+      "right": 102,
+      "top": 6,
+      "bottom": 7
+    },
+    "canvas_scale": 0.9495,
+    "shift_px": 82,
+    "field": "you",
+    "word_cx": 424.0,
+    "file_margins": {
+      "left": 98,
+      "right": 102,
+      "top": 6,
+      "bottom": 7
+    }
+  },
+  "holo": {
+    "word": "YO",
+    "order": "single",
+    "big_w": 236,
+    "old_big_w": 349,
+    "big_h_px": 129,
+    "big_target_h_px": 125,
+    "big_px": 171.94,
+    "big_tracking_em": 0.03,
+    "big_wght": 425.0,
+    "size_scale": 1.0,
+    "mark_to_text_px": 47.0,
+    "mark_to_text_old_px": 47.0,
+    "block_fits_mark": true,
+    "block_rows": [
+      50.0,
+      179.0
+    ],
+    "mark_rows": [
+      8.0,
+      221.0
+    ],
+    "block_cy": 114.5,
+    "mark_cy": 114.5,
+    "margins": {
+      "left": 76,
+      "right": 75,
+      "top": 8,
+      "bottom": 8
+    },
+    "margins_any": {
+      "left": 75,
+      "right": 75,
+      "top": 6,
+      "bottom": 6
+    },
+    "canvas_scale": 0.9476,
+    "shift_px": 58,
+    "field": "block",
+    "word_cx": 446.0,
+    "file_margins": {
+      "left": 75,
+      "right": 75,
+      "top": 6,
+      "bottom": 6
+    }
+  },
+  "holo-transparent": {
+    "word": "YO",
+    "order": "single",
+    "big_w": 319,
+    "old_big_w": 475,
+    "big_h_px": 174,
+    "big_target_h_px": 169,
+    "big_px": 232.46,
+    "big_tracking_em": 0.03,
+    "big_wght": 425.0,
+    "size_scale": 1.0,
+    "mark_to_text_px": 65.0,
+    "mark_to_text_old_px": 65.0,
+    "block_fits_mark": true,
+    "block_rows": [
+      67.0,
+      241.0
+    ],
+    "mark_rows": [
+      9.0,
+      299.0
+    ],
+    "block_cy": 154.0,
+    "mark_cy": 154.0,
+    "margins": {
+      "left": 98,
+      "right": 98,
+      "top": 8,
+      "bottom": 8
+    },
+    "margins_any": {
+      "left": 96,
+      "right": 98,
+      "top": 6,
+      "bottom": 6
+    },
+    "canvas_scale": 0.961,
+    "shift_px": 80,
+    "field": "block",
+    "word_cx": 600.5,
+    "file_margins": {
+      "left": 96,
+      "right": 98,
+      "top": 6,
+      "bottom": 6
+    }
+  }
+}

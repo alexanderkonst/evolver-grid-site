@@ -1,0 +1,34 @@
+{
+  "main": {
+    "iou": 0.8582,
+    "face": "Inter[opsz,wght].ttf",
+    "opsz": 32.0,
+    "wght": 450.0,
+    "px": 137.55,
+    "tracking_em": 0.0323
+  },
+  "lockup": {
+    "iou": 0.6515,
+    "face": "Inter[opsz,wght].ttf",
+    "opsz": 32.0,
+    "wght": 440.0,
+    "px": 169.19,
+    "tracking_em": 0.2127
+  },
+  "holo": {
+    "iou": 0.9049,
+    "face": "Inter[opsz,wght].ttf",
+    "opsz": 32.0,
+    "wght": 440.0,
+    "px": 171.94,
+    "tracking_em": 0.058
+  },
+  "holo-transparent": {
+    "iou": 0.9514,
+    "face": "Inter[opsz,wght].ttf",
+    "opsz": 32.0,
+    "wght": 410.0,
+    "px": 232.46,
+    "tracking_em": 0.0533
+  }
+}
