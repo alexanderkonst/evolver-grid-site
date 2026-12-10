@@ -184,7 +184,9 @@ An interface spec file has these parts, in this order:
 2. **Skill tree = the five paths = the five elements.** Body = earth, Emotions = water, Mind = air, Spirit = fire, Uniqueness = the fifth element, the essence. Level read from life, no points.
 3. **Roots: L1 domains** (meta-template §5). Power / Combo / Superpower stay a button type, not a category. (Question re-explained to Sasha; awaiting confirmation.)
 4. **Name and image: open.** Sasha: «дерево? не шишка? мы о чем здесь?» The image of the whole (tree, pine cone, other) is to be settled with him before the Linguistic ETALON check.
-5. **Place:** `docs/templates/`, child of `conceptual-architecture.md`. Brand book and design framework merge in next.
+5. **One door of the crown: «I want:»** (Sasha, 2026-12-09 22:08: «давай так попробуем»). The navigator (for the person) and the router (for the AI) are one organ of the Meta-Etalon with two inputs. First level: grow a skill, build a business, join events, open or improve a shop, find people on the path. «Add your app» stays a visible button.
+6. **Three ways to the next step, the same tree:** (a) by interest, through «I want:»; (b) by where I am now, on the skill tree (five paths); (c) a recommended step. Order: first the required steps, then a few recommended ones, then free choice by (a), (b) or (c). App stores and the skill tree are fractals of one tree. First real test: the taxonomy of the education app store.
+7. **Place:** `docs/templates/`, child of `conceptual-architecture.md`. Brand book and design framework merge in next.
 
 ## Proposed terms (draft, not canon)
 Node · node card · lit next move · touch · tree card · crown / trunk / roots (Sasha's image, used as zone names).
