@@ -41,7 +41,7 @@ import SoundCloudMinimalPlayer from "@/components/SoundCloudMinimalPlayer";
 // Mobile (rail compressed to 72px) uses the standalone torus image
 // — the wordmark would crop off on a 72px column, so a dedicated
 // mark-only asset is cleaner.
-import brandLogo from "@/assets/you-be-original-main-lockup.webp"; // Day 123 (Sasha 2026-07-13): main brand -> YOU be original
+import { useTaglineLockups } from "@/lib/taglineLockups"; // #678: the lockup carries the one-word tagline of the active language
 // Day 119 (Sasha 2026-07-09): mark-only brand logo swapped from the
 // torus to the ORIGINAL octahedron-in-sphere (the canonical Prime
 // Attractor artifact — docs/assets/canonical-artifact/). The wordmark
@@ -267,6 +267,7 @@ const SpacesRail = ({
     soulColorSeed,
 }: SpacesRailProps) => {
     const { t } = useTranslation();
+    const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
     // The shell mounts this rail twice (desktop + phone), so ids need a per-instance prefix.
     const uid = useId();
     const { hasSoulColors, ringGradient, glowColor } = useSoulColors(soulColors, soulColorSeed);
@@ -770,7 +771,7 @@ const SpacesRail = ({
                                 {isDefaultYouSkin ? (
                                     <img
                                         src={brandLogo}
-                                        alt="as I am"
+                                        alt={brandAlt}
                                         className="w-[304px] max-w-none h-auto object-contain opacity-[0.82]"
                                         draggable={false}
                                         style={{
@@ -781,7 +782,7 @@ const SpacesRail = ({
                                 ) : (
                                     <img
                                         src={brandLogo}
-                                        alt="as I am"
+                                        alt={brandAlt}
                                         className="w-[304px] max-w-none h-auto object-contain brand-breath"
                                         draggable={false}
                                     />

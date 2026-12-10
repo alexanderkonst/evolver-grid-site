@@ -1,5 +1,5 @@
 """Rebuilds the four tagline lockups and the share image for the ONE-WORD tagline (issue #678; Sasha, 2026-12-09 18:38 CST: EN «I», ES «YO», RU «Я»; no small words, no
-article, no second line). EN is built and shipped; ES and RU are built as review pictures and unwired lockup files.
+article, no second line). EN is built and shipped; ES and RU lockup files go to src/assets/lockups/<lang>/ (served by language, src/lib/taglineLockups.ts) and their review pictures to --compare.
 
 Why this script exists: the repo held the lockups only as finished rasters (no master, no font file). So the emblem (and the bar) are KEPT from the previous rasters, stored
 unchanged in src/ (you-be-original-*.webp/png, opengraph-image-v4.png), and only the text is replaced. RULES (they supersede every earlier layout: «original / ME», «as / I / am»,
@@ -662,14 +662,14 @@ def you_overlay(results, outdir):
 def main():
     global BIG_TXT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es and ru are written to --preview / --compare only")
+    ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es and ru write src/assets/lockups/<lang>/ (needs --compare DIR or --preview DIR; with --preview nothing is written to the assets)")
     ap.add_argument("--preview", type=Path, help="write previews only (assets untouched)")
     ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
     args = ap.parse_args()
     BIG_TXT = TAGLINES[args.lang]
-    es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages are pictures for review (no image of them is wired in the app)
+    es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages go to src/assets/lockups/<lang>/ and are chosen by language in the app (src/lib/taglineLockups.ts)
     if es_only and not (args.preview or args.compare):
-        ap.error("--lang es / ru write review pictures only: pass --compare DIR or --preview DIR")
+        ap.error("--lang es / ru write src/assets/lockups/<lang>/ plus review pictures: pass --compare DIR (or --preview DIR for pictures only)")
     results = {}
     metrics = {}
     for name, job in JOBS.items():
@@ -691,8 +691,8 @@ def main():
             save(arr, ROOT / job["dst"], job["webp"])
             metrics[name]["file_margins"] = margins_of(np.asarray(Image.open(ROOT / job["dst"]).convert("RGBA")), 0)
         elif args.compare:
-            # ES / RU lockup files, ready for when the app serves that language: same names and formats as the EN assets, with -es / -ru, kept next to the review pictures (not wired in the app)
-            es_dir = args.compare / args.lang
+            # ES / RU lockup files, served by language through src/lib/taglineLockups.ts: same names and formats as the EN assets, with -es / -ru, in src/assets/lockups/<lang>/
+            es_dir = ROOT / "src/assets/lockups" / args.lang
             es_dir.mkdir(parents=True, exist_ok=True)
             dst = Path(job["dst"])
             save(arr, es_dir / f"{dst.stem}-{args.lang}{dst.suffix}", job["webp"])

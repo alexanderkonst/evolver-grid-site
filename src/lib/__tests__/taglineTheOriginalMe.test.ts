@@ -8,18 +8,20 @@ import es from "@/locales/es/common.json";
  * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the tagline is ONE word: EN «I», ES «YO», RU «Я» (Sasha, 2026-12-09 18:38 CST; it replaced «as I am», «original ME» and «YOU / be original.»).
  * Most of it is pixels (the lockup images), so these tests pin the places where it is TEXT:
  * the alt of every lockup <img>, the /you page strings, and the share-image references.
- * RU strings are on hold (Sasha, 2026-12-08): they are deliberately not asserted here.
+ * The lockups are served per language (src/lib/taglineLockups.ts); the strings are asserted for EN, ES and RU.
  */
 
 const source = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
-const NEW_ALT = "as I am";
+/** The one word per language (the lockups carry it as pixels; alt text and page strings carry it as text). */
+const WORD = { en: "I", es: "YO", ru: "Я" } as const;
+const ru = JSON.parse(source("src/locales/ru/common.json")) as typeof en;
+const catalogs = { en, es, ru } as const;
 
-/** Every component that renders a tagline lockup, with the number of lockup <img> tags that carry an alt. */
+/** Every component that renders a tagline lockup and picks it by language: {path: number of lockup <img> tags}. */
 const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/components/SiteLogo.tsx": 1,
   "src/components/game/SpacesRail.tsx": 2,
-  "src/components/game/RevelatoryHero.tsx": 1,
   "src/modules/zone-of-genius/ZoneOfGeniusAssessmentLayout.tsx": 1,
   "src/modules/transition-quiz/TransitionQuizPage.tsx": 1,
   "src/pages/spaces/profile/ZoneOfGeniusOverview.tsx": 1,
@@ -27,50 +29,114 @@ const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/pages/YouBeOriginal.tsx": 2,
 };
 
-describe("tagline «as I am» / ES / RU · alt text of the lockup images", () => {
+/** Left as they were on purpose (Sasha 2026-12-10: do not change reveal, intro, themes or login): they still import the EN files directly. */
+const NOT_TOUCHED = ["src/components/game/RevelatoryHero.tsx", "src/components/game/WordlessIntro.tsx"];
+
+describe("tagline «I» / «YO» / «Я» · the lockup images are chosen by language and carry the word as alt text", () => {
   for (const [path, count] of Object.entries(LOCKUP_COMPONENTS)) {
-    it(`${path} describes the lockup as «${NEW_ALT}»`, () => {
+    it(`${path} takes its lockup and alt from useTaglineLockups`, () => {
       const code = source(path);
-      expect(code.split(`alt="${NEW_ALT}"`).length - 1).toBe(count);
+      expect(code).toContain('from "@/lib/taglineLockups"');
+      expect(code).toMatch(/useTaglineLockups\(\)/);
+      // no hard-coded lockup file and no hard-coded tagline in the alt
+      expect(code).not.toMatch(/@\/assets\/you-be-original-(main-lockup|lockup|holo|holo-transparent)\./);
+      expect(code).not.toMatch(/alt="(as I am|I|YO|Я|the original ME|original ME)"/);
       expect(code).not.toMatch(/alt="YOU\s*[—,-]\s*be original/i);
+      const alts = code.match(/alt=\{(brandAlt|taglineLockups\.alt|tagline\.alt)\}/g) ?? [];
+      expect(alts.length).toBe(count);
     });
   }
 
-  it("the /you brand link is labelled with the new tagline", () => {
-    expect(source("src/pages/YouBeOriginal.tsx")).toContain(`aria-label="${NEW_ALT}"`);
+  it("the /you brand link is labelled with the word of the language", () => {
+    expect(source("src/pages/YouBeOriginal.tsx")).toContain("aria-label={tagline.alt}");
   });
 
-  it("no lockup component keeps an earlier wording («original ME», «the original ME»)", () => {
-    for (const path of Object.keys(LOCKUP_COMPONENTS)) {
-      expect(source(path)).not.toMatch(/(alt|aria-label)="[^"]*original ME/);
-    }
+  it("the alt strings are exactly the one word: EN «I», ES «YO», RU «Я»", () => {
+    for (const lng of ["en", "es", "ru"] as const) expect((catalogs[lng] as unknown as { brandLockup: { alt: string } }).brandLockup.alt).toBe(WORD[lng]);
   });
 
   it("the intro lockup stays decorative (the promise line carries the words)", () => {
     expect(source("src/components/game/WordlessIntro.tsx")).toMatch(/className="wi-brand__logo"[^>]*alt=""|alt=""[^>]*className="wi-brand__logo"/s);
   });
+
+  it("reveal and intro are not part of this change: they do not use the helper", () => {
+    for (const path of NOT_TOUCHED) expect(source(path)).not.toContain("taglineLockups");
+  });
 });
 
-describe("tagline «as I am» / ES / RU · /you page strings", () => {
-  it("en", () => {
-    expect(en.youpage.seoTitle).toBe("as I am · Professional Orientation for Teenagers");
-    expect(en.youpage.footerBrand).toBe("AS I AM");
-  });
+describe("tagline «I» / «YO» / «Я» · src/lib/taglineLockups.ts serves each language its own files", () => {
+  const code = source("src/lib/taglineLockups.ts");
+  const NAMES = { main: "main-lockup", lockup: "lockup", holo: "holo", holoTransparent: "holo-transparent" } as const;
+  const ext = (n: string) => (n === "holo-transparent" ? "png" : "webp");
 
-  it("es: the big line is YO (Sasha's line: «YO original»)", () => {
-    expect(es.youpage.seoTitle).toBe("YO original · Orientación profesional para adolescentes");
-    expect(es.youpage.footerBrand).toBe("YO · ORIGINAL");
-  });
-
-  it("neither en nor es keeps the old tagline", () => {
-    for (const catalog of [en, es]) {
-      expect(JSON.stringify(catalog.youpage)).not.toMatch(/be original/i);
+  it("12 files exist (4 lockups × EN/ES/RU) and every one is imported by the helper", () => {
+    for (const lng of ["en", "es", "ru"] as const) {
+      for (const n of Object.values(NAMES)) {
+        const rel = lng === "en" ? `src/assets/you-be-original-${n}.${ext(n)}` : `src/assets/lockups/${lng}/you-be-original-${n}-${lng}.${ext(n)}`;
+        expect(existsSync(resolve(process.cwd(), rel)), rel).toBe(true);
+        expect(code).toContain(`"@/${rel.replace("src/", "")}"`);
+      }
     }
   });
 
-  it("en carries no earlier wording: neither «original ME» nor «the original ME»", () => {
-    // heroIndex «[ 01 · THE ORIGINAL ]» is a different line (section label), so only the two tagline strings are checked
-    expect(`${en.youpage.seoTitle} ${en.youpage.footerBrand}`).not.toMatch(/original/i);
+  it("each language maps to its own set; ES and RU files differ from EN and from each other", async () => {
+    const { lockupsFor, TAGLINE_LOCKUPS } = await import("@/lib/taglineLockups");
+    expect(lockupsFor("es")).toBe(TAGLINE_LOCKUPS.es);
+    expect(lockupsFor("es-MX")).toBe(TAGLINE_LOCKUPS.es);
+    expect(lockupsFor("ru")).toBe(TAGLINE_LOCKUPS.ru);
+    expect(lockupsFor("en")).toBe(TAGLINE_LOCKUPS.en);
+    expect(lockupsFor(undefined)).toBe(TAGLINE_LOCKUPS.en);
+    expect(lockupsFor("de")).toBe(TAGLINE_LOCKUPS.en);
+    for (const key of ["main", "lockup", "holo", "holoTransparent"] as const) {
+      const urls = new Set(["en", "es", "ru"].map((l) => TAGLINE_LOCKUPS[l as "en"][key]));
+      expect(urls.size).toBe(3);
+    }
+  });
+
+  it("the ES and RU files are the ones build.py wrote (same canvas size as the EN file, one word, per language)", () => {
+    const size = (rel: string) => {
+      const b = readFileSync(resolve(process.cwd(), rel));
+      if (rel.endsWith(".png")) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+      if (b.toString("ascii", 12, 16) === "VP8L") {
+        const bits = b.readUInt32LE(21);
+        return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+      }
+      return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    };
+    for (const n of Object.values(NAMES)) {
+      const en0 = size(`src/assets/you-be-original-${n}.${ext(n)}`);
+      for (const lng of ["es", "ru"]) expect(size(`src/assets/lockups/${lng}/you-be-original-${n}-${lng}.${ext(n)}`)).toEqual(en0);
+    }
+  });
+});
+
+describe("tagline «I» / «YO» / «Я» · /you page strings", () => {
+  for (const lng of ["en", "es", "ru"] as const) {
+    it(`${lng}: seoTitle starts with «${WORD[lng]}» and footerBrand is «${WORD[lng]}»`, () => {
+      const y = catalogs[lng].youpage;
+      expect(y.seoTitle.startsWith(`${WORD[lng]} · `)).toBe(true);
+      expect(y.footerBrand).toBe(WORD[lng]);
+    });
+  }
+
+  it("the exact titles", () => {
+    expect(en.youpage.seoTitle).toBe("I · Professional Orientation for Teenagers");
+    expect(es.youpage.seoTitle).toBe("YO · Orientación profesional para adolescentes");
+    expect(ru.youpage.seoTitle).toBe("Я · Профориентация для подростков");
+  });
+
+  it("no catalog keeps an earlier tagline in the two tagline strings", () => {
+    for (const lng of ["en", "es", "ru"] as const) {
+      const y = catalogs[lng].youpage;
+      expect(`${y.seoTitle} ${y.footerBrand}`).not.toMatch(/as I am|original|be original|оригинал|YOU/i);
+    }
+  });
+
+  it("no tagline string anywhere in the three catalogs says «as I am» as the brand", () => {
+    for (const lng of ["en", "es", "ru"] as const) {
+      const y = catalogs[lng].youpage;
+      expect(JSON.stringify(y)).not.toMatch(/AS I AM|as I am ·/);
+    }
   });
 });
 
@@ -236,12 +302,13 @@ describe("tagline · ONE word (EN «I», ES «YO», RU «Я»)", () => {
     for (const gone of [/\bTHREE\b/, /\bWORD_GAP\b/, /\bTRACK_SMALL\b/, /\bW_SMALL\b/, /def build_line/, /(?<![A-Z_])SMALL_TXT\b/]) expect(code).not.toMatch(gone);
   });
 
-  it("the ES and RU lockup files are built next to the review pictures (same names with -es / -ru; not wired in the app)", () => {
-    for (const [lang, ext] of [["es", ""], ["ru", ""]] as const) {
+  it("the ES and RU lockup files are written by build.py into src/assets/lockups/<lang>/ (same names with -es / -ru)", () => {
+    for (const lang of ["es", "ru"]) {
       for (const f of [`main-lockup-${lang}.webp`, `lockup-${lang}.webp`, `holo-${lang}.webp`, `holo-transparent-${lang}.png`]) {
-        expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/${lang}/you-be-original-${f}${ext}`))).toBe(true);
+        expect(existsSync(resolve(process.cwd(), `src/assets/lockups/${lang}/you-be-original-${f}`))).toBe(true);
       }
     }
+    expect(source("scripts/tagline-lockups/build.py")).toContain('ROOT / "src/assets/lockups" / args.lang');
   });
 
   it("the before/after sheets are committed (white and dark, all four, EN / ES / RU)", () => {

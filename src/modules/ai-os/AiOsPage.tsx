@@ -20,7 +20,7 @@ import { tr } from "@/lib/villageCopy";
 // The inside-layer brand's second temperature: gold signs the human/warm
 // surfaces (reveal, saved profile), holo signs the AI-native layer.
 // AI OS is that layer's front room.
-import youHoloLockup from "@/assets/you-be-original-holo.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 // Day 53 evening (Sasha 2026-04-27): useAiOsAuth retired from /ai-os.
 // The page is Holonic Commons — free for everyone, no profile, no sign-in.
 
@@ -2482,6 +2482,7 @@ const CONTEXT_KEY: Record<string, string> = {
 
 const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
   const { t } = useTranslation();
+  const taglineLockups = useTaglineLockups();
   // Copy that lives in the data above stays the English source; translate it at render.
   const suiteName = (category: string, english: string) => tr(t, `aiOsPage.suites.${category}`, english);
   const suiteTitle = (category: string) => tr(t, `aiOsPage.suiteTitle.${category}`, SUITE_TITLE[category]);
@@ -3421,8 +3422,8 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
                 existing indigo-violet glow palette. */}
             <div className="flex justify-center pt-6 pb-2">
               <img
-                src={youHoloLockup}
-                alt="as I am"
+                src={taglineLockups.holo}
+                alt={taglineLockups.alt}
                 className="h-12 w-auto object-contain select-none"
                 draggable={false}
                 style={{ opacity: 0.88, filter: 'drop-shadow(0 0 18px rgba(140, 120, 255, 0.22))' }}

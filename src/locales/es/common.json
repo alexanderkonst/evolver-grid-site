@@ -8665,8 +8665,11 @@
     "cta": "Llevar esto a mi comunidad",
     "dataLink": "Cómo manejamos tus datos"
   },
+  "brandLockup": {
+    "alt": "YO"
+  },
   "youpage": {
-    "seoTitle": "YO original · Orientación profesional para adolescentes",
+    "seoTitle": "YO · Orientación profesional para adolescentes",
     "seoDescription": "Conoce quién eres antes de que el mundo decida por ti. Una sesión pagada de una hora para adolescentes.",
     "headerTagline": "Orientación profesional para adolescentes",
     "headerCta": "Reservar la sesión",
@@ -8714,7 +8717,7 @@
     "finalH2Em": "adivinar correctamente.",
     "finalCopy": "Empieza con una conversación honesta sobre lo que ya es verdad en ti, y los experimentos que podrían convertirlo en un rumbo profesional real.",
     "finalCta": "Reservar la sesión",
-    "footerBrand": "YO · ORIGINAL",
+    "footerBrand": "YO",
     "footerTagline": "ORIENTACIÓN PROFESIONAL PARA VIDAS ORIGINALES"
   },
   "dataplainly": {
