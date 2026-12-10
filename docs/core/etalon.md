@@ -72,6 +72,13 @@ Plain English: this is the telos of the being, where its liveness (Form, Growth,
 
 Lineage (who saw a facet): Vernadsky's noosphere, Teilhard de Chardin's convergence toward Omega, the Global Brain (Heylighen), Weiser's calm, invisible computing. What is added here: the direction of the pull (toward reality, not a metaverse) and the measure (each being becomes more itself). Register: vision [M], not a claim.
 
+## The fractal button (Sasha and Hark, 2026-12-09 21:27 MST)
+The button is a small hero's path: entry, shift, result. The hero's path is made of etalons, and every etalon holds its own path and its own button. Roots and crown share one form, the same at every scale.
+
+So the interface is absurdly simple. Every screen has the same five parts: where you are (the result), one lit next button, what is inside, what you have already reached, and the way home. Understand one screen and you understand all of them. The only thing to decide is whether to press this button.
+
+Register: insight [M], a design law for the interface etalon (draft v0.1, not yet in the repo).
+
 ## Registered etalons (E2)
 | Etalon | Version | Where | Since |
 |---|---|---|---|
@@ -86,6 +93,7 @@ Lineage (who saw a facet): Vernadsky's noosphere, Teilhard de Chardin's converge
 - System map, Etalon check in Meta-Template, English name: next steps of the plan.
 
 ## Changelog
+- v0.3.3 (2026-12-09): the fractal button; why the interface is absurdly simple (Sasha 21:27, «Давай задокументируем этот инсайт»).
 - v0.3.2 (2026-12-09): the horizon, a living planetary nervous system, transparent, enlivening reality (Sasha 20:43).
 - v0.3.1 (2026-12-09): the being is named the Etalon (capital), its cells etalons (lowercase).
 - v0.3 (2026-12-09): the being as a third whole (Technology 197), two faces, the hero's path as the bridge; document vs page /etalon.
