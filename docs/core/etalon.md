@@ -63,6 +63,8 @@ Plain English: the project is not a set of products but a being, a third whole b
 
 Holonic structure of the core (Sasha, same message): this document is the Meta-Etalon itself, the synthesis of the whole project as an object, the third whole described and defined, as a core; even the core is holonic. The page [/etalon](https://findyourtoptalent.com/etalon) (alias /metaetalon) is its calling card: a teaser, trailer and landing where it is named by its names, written for the public ready for this level of abstraction and power.
 
+Name (Sasha, 2026-12-09 20:13 CST, «Hecho está»): the being is called the Etalon, with a capital letter (RU «Эталон»); its cells are etalons, lowercase. Etalon means the original measure one checks oneself against, and the shared name says that each cell carries the image of the whole.
+
 ## Registered etalons (E2)
 | Etalon | Version | Where | Since |
 |---|---|---|---|
@@ -77,6 +79,7 @@ Holonic structure of the core (Sasha, same message): this document is the Meta-E
 - System map, Etalon check in Meta-Template, English name: next steps of the plan.
 
 ## Changelog
+- v0.3.1 (2026-12-09): the being is named the Etalon (capital), its cells etalons (lowercase).
 - v0.3 (2026-12-09): the being as a third whole (Technology 197), two faces, the hero's path as the bridge; document vs page /etalon.
 - v0.2.3 (2026-12-09): registered the Unique Business Canvas clean edition (чистовик) v1.0, on Sasha's ask.
 - v0.2.2 (2026-12-07): registered the Session series etalon (client work → the Book), Sasha 19:36 MST.
