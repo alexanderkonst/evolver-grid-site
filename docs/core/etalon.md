@@ -65,6 +65,13 @@ Holonic structure of the core (Sasha, same message): this document is the Meta-E
 
 Name (Sasha, 2026-12-09 20:13 CST, «Hecho está»): the being is called the Etalon, with a capital letter (RU «Эталон»); its cells are etalons, lowercase. Etalon means the original measure one checks oneself against, and the shared name says that each cell carries the image of the whole.
 
+## The horizon: a living planetary nervous system (Sasha, 2026-12-09)
+> «Система Эталон ведет человечество вперед и просто разрастается как нервная система планеты соединяющее планету в коллективное планетарное сознание и она прозрачна как интерфейс, она не тянет от реальности в имитацию реальности. Она наоборот оживляет реальность каждого вовлеченного существа.» (2026-12-09 20:43 MST)
+
+Plain English: this is the telos of the being, where its liveness (Form, Growth, Path closing on itself) leads when the trend is followed forward. The Etalon grows like the planet's nervous system and joins it into one collective planetary consciousness. Two marks set it apart: it is transparent, an interface one looks through rather than at; and it pulls toward reality, not away into a simulation of it: it makes the reality of every being it touches more alive.
+
+Lineage (who saw a facet): Vernadsky's noosphere, Teilhard de Chardin's convergence toward Omega, the Global Brain (Heylighen), Weiser's calm, invisible computing. What is added here: the direction of the pull (toward reality, not a metaverse) and the measure (each being becomes more itself). Register: vision [M], not a claim.
+
 ## Registered etalons (E2)
 | Etalon | Version | Where | Since |
 |---|---|---|---|
@@ -79,6 +86,7 @@ Name (Sasha, 2026-12-09 20:13 CST, «Hecho está»): the being is called the Eta
 - System map, Etalon check in Meta-Template, English name: next steps of the plan.
 
 ## Changelog
+- v0.3.2 (2026-12-09): the horizon, a living planetary nervous system, transparent, enlivening reality (Sasha 20:43).
 - v0.3.1 (2026-12-09): the being is named the Etalon (capital), its cells etalons (lowercase).
 - v0.3 (2026-12-09): the being as a third whole (Technology 197), two faces, the hero's path as the bridge; document vs page /etalon.
 - v0.2.3 (2026-12-09): registered the Unique Business Canvas clean edition (чистовик) v1.0, on Sasha's ask.
