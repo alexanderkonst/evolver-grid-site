@@ -30,3 +30,7 @@ One letter first (YO, richest), through all stages; the method then runs on Я a
 ## Stage 1 verdict (Sasha 23:49): materials v0.1 REJECTED, «клипарт из 90х». Formula shading has no real texture.
 - Neon ref = his 4 UV photos (files/uploads/image-fc0c512d7aaa.png, Screenshot 2026-12-09 at 23.47.23 / 23.48.35 / 23.49.51): UV-reactive ink on skin under blacklight: pale mint/cyan-green to yellow-green fluorescence, soft, bleeding into violet-blue ambient. NOT saturated lime.
 - Proposed: photoreal macro samples via generate_image from real refs (his UV photos; gold leaf; electrum close-ups), then transfer onto his strokes. Awaiting his word.
+
+## Materials v0.3 (Sasha 2026-12-09 23:59: «Да 1 и 2»)
+- UV neon (materials/mat-neon.jpg) and gold (materials/mat-gold.jpg) APPROVED.
+- Electrum: much whiter, not yellow, so it never blends with the gold; texture from sample 3 kept, colour graded to neutral white (materials/mat-electrum.jpg).
