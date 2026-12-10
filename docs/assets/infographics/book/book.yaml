@@ -105,6 +105,7 @@ chapters:
         relates:
           - {to: "2.1", kind: supports}
         cards:
+          - {id: find-clients, spec: ideal-client/find-clients.card.yaml, status: draft v1}
           - {id: ideal-client-01, spec: ideal-client/ideal-client-01.card.yaml, status: draft v1}
           - {id: ideal-client-02, spec: ideal-client/ideal-client-02.card.yaml, status: draft v1}
           - {id: ideal-client-03, spec: ideal-client/ideal-client-03.card.yaml, status: draft v1}

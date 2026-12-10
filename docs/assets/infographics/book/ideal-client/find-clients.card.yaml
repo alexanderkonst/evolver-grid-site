@@ -1,0 +1,22 @@
+id: find-clients
+chapter: "3.2"
+number: 1
+of: 1
+title: "To find your clients, find yourself"
+caption: "Your ideal client is you, a few steps back. Know yourself, and you know whom to look for, where they are and what to say."
+skin: v4
+max_words: 105
+text:
+  eyebrow: "How to find clients · the mechanism"
+  center: "YOU"
+  steps:
+    - {title: "Know yourself", sub: "your talent, your path"}
+    - {title: "See your client", sub: "you, a few steps back"}
+    - {title: "Go where you were", sub: "their places, their pain"}
+    - {title: "Speak their words", sub: "the result they want"}
+    - {title: "They come", sub: "seeing themselves in you"}
+    - {title: "Serve them", sub: "and see more of yourself"}
+  loop: "each client shows you more of you"
+  quote: "Not a hunt. A recognition."
+sources:
+  - Sasha, 2026-12-09 21:22 (idea-stream)
