@@ -182,6 +182,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     claimStatus: "draft",
     relates: [{ to: "2.1", kind: "supports" }],
     cards: [
+      { id: "find-clients", title: "To find clients, find yourself", caption: "Your ideal client is you, a few steps back. Know yourself, and you know whom to look for, where they are and what to say.", image: "/infographics/book/ideal-client/find-clients.png", status: "draft v1" },
       { id: "ideal-client-01", title: "Your Ideal Client Is You", caption: "No one else is you. So measure everyone by how close they are to you.", image: "/infographics/book/ideal-client/ideal-client-01.png", status: "draft v1" },
       { id: "ideal-client-02", title: "Two corners make them like you, one corner makes them want to buy", caption: "Identity and myth are similar. Threshold is the difference.", image: "/infographics/book/ideal-client/ideal-client-02.png", status: "draft v1" },
       { id: "ideal-client-03", title: "Marketing speaks to identity, myth and threshold", caption: "Speak to who they are, what they believe, and where they are crossing.", image: "/infographics/book/ideal-client/ideal-client-03.png", status: "draft v1" },
