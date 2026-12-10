@@ -34,3 +34,9 @@ One letter first (YO, richest), through all stages; the method then runs on Я a
 ## Materials v0.3 (Sasha 2026-12-09 23:59: «Да 1 и 2»)
 - UV neon (materials/mat-neon.jpg) and gold (materials/mat-gold.jpg) APPROVED.
 - Electrum: much whiter, not yellow, so it never blends with the gold; texture from sample 3 kept, colour graded to neutral white (materials/mat-electrum.jpg).
+
+## Restored v1, stages 2–5 (2026-12-10, on Sasha's «да» to stage 2 and «доводи до самой цели… до трех букв в стадии готовности на сайте»)
+- Stage 2 geometry: YO: Y core = graph (junction + 3 branches, polyline vertices kept, angles measured, never smoothed: left 125°, right 28°, stem −92°); O vesica and counter = contour low-pass; ink band constant; neon = silhouette shifted (Y right, O left). Я, I: layers ink / gold / electrum / neon; marker tremor removed per line, his curves kept; Я tongue: three lines re-laid perfectly straight and parallel (never cross); I neon = quiet disc behind the centre.
+- Stage 3 material: photoreal pass from the approved materials v0.3 (gold leaf, white electrum, UV neon, black ink), using the locked geometry as the only shape reference.
+- Stage 4 lock: every material clipped to its locked mask (AI drift refilled from the same material). Ink kept deep black (rim = accident).
+- Stage 5 door: site-ready/ ya_ru.png, i_en.png, yo_es.png = 512×512 RGBA layers for the crystal centre (normal alpha blend, not screen, so the black ink stays visible). Not on the site: publishing waits for Sasha's «да».
