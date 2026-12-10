@@ -21,8 +21,8 @@ import "./GameTitle.css";
 const HERO_SRC = "/game/hero_forest.webp";
 // The Telegram contact CTA now lives inside the room itself (InvestorRoom.tsx).
 const INVESTOR_HREF = "/investor";
-/** New Game · Load Game · Multiplayer · About (the cursor wraps over these). */
-const MENU_COUNT = 4;
+/** New Game · Load Game · About (the cursor wraps over these). Multiplayer removed (Sasha, 2026-12-09). */
+const MENU_COUNT = 3;
 
 type MenuItem = {
   key: string;
@@ -273,7 +273,6 @@ const TitleScreen = () => {
   const items: MenuItem[] = [
     { key: "new", label: "New Game", hint: "Discover your Uniqueness", to: "/village/reception" },
     { key: "load", label: "Load Game", hint: "Continue your journey", to: loadTo },
-    { key: "multi", label: "Multiplayer", hint: "FMF & co-creation", to: "/build/fmf" },
     // Sasha, 2026-11-02: ABOUT opens the Investor Room; TUTORIAL is gone from the menu.
     { key: "about", label: "About", hint: "The story · Investor Room", to: INVESTOR_HREF },
   ];
