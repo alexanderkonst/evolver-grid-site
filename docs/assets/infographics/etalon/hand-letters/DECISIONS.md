@@ -40,3 +40,9 @@ One letter first (YO, richest), through all stages; the method then runs on Я a
 - Stage 3 material: photoreal pass from the approved materials v0.3 (gold leaf, white electrum, UV neon, black ink), using the locked geometry as the only shape reference.
 - Stage 4 lock: every material clipped to its locked mask (AI drift refilled from the same material). Ink kept deep black (rim = accident).
 - Stage 5 door: site-ready/ ya_ru.png, i_en.png, yo_es.png = 512×512 RGBA layers for the crystal centre (normal alpha blend, not screen, so the black ink stays visible). Not on the site: publishing waits for Sasha's «да».
+
+## v2: his paint kept (2026-12-10 11:51, Sasha «Да»)
+- Source: daylight photo IMG_4345 (sources/IMG_4345-daylight.jpeg); the dark photo hid detail (Я lines are continuous, neon dots at Я top tip and I top serif, green brush strokes inside I).
+- Sasha: the hand style adds artistry, the artist is visible, game elements made by an artist look alive.
+- Rule: keep his painted surface, tremor and silhouette (no smoothing). Materials (gold, electrum, UV neon, black) are lifted over his paint; output clipped to his own silhouette. v1 smoothing retired.
+- v2/: ya, i, yo final2 RGBA; site-ready/ layers replaced with v2. Not on the site; publishing waits for «да».
