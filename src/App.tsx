@@ -591,6 +591,9 @@ const App = () => (
                   <Route path="/collective" element={<CollectiveLanding />} />
                   {/* Issue #663: public static Etalon page, English only, no auth/DB/AI, no shell. */}
                   <Route path="/etalon" element={<EtalonPage />} />
+                  {/* Sasha 2026-12-09: /metaetalon is an alias of /etalon. */}
+                  <Route path="/metaetalon" element={<Navigate to="/etalon" replace />} />
+                  <Route path="/meta-etalon" element={<Navigate to="/etalon" replace />} />
                   {/* Cockpit dashboard: any signed-in user. Founder-only data (the owner's
                       CRM/pulse snapshots, offers, AI lenses) is gated inside the page;
                       the offers board below stays admin-only. */}
