@@ -1,23 +1,16 @@
-"""Rebuilds the four tagline lockups and the share image for the tagline «original / ME» (issue #678, final wording of Sasha, 2026-12-08 23:14 MST:
-no article). EN is built and shipped; ES («YO» over «original») and RU («вот» over «Я», Sasha 2026-12-09) are built as review pictures and unwired lockup files.
+"""Rebuilds the four tagline lockups and the share image for the ONE-WORD tagline (issue #678; Sasha, 2026-12-09 18:38 CST: EN «I», ES «YO», RU «Я»; no small words, no
+article, no second line). EN is built and shipped; ES and RU are built as review pictures and unwired lockup files.
 
-Why this script exists: the repo held the lockups only as finished rasters (no master, no font file). So the emblem (and the bar) are KEPT
-pixel for pixel from the previous rasters, stored unchanged in src/ (you-be-original-*.webp/png, opengraph-image-v4.png), and only the text
-block is replaced. RULES v4 (Sasha approved the sketch docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp, 2026-12-09 14:23 MST; they supersede the
-v3 to v5 rules this script followed before):
-  1. BIG WORD (ME): Inter (the identified font of the old YOU, identify_font.py), wght 425, opsz 32, NATURAL tracking 0.03 em in all four lockups (no tracking solved
-     to the old YOU width). Cap height = the old YOU word's ink height (round O and U included: 104 px on main, as in the sketch).
-  2. SMALL LINE «original»: Inter wght 400, tracking 0.08 em in all four, font size solved so that its ink width = the ink width of the big word below it.
-  3. ORDER top to bottom, per language (ORDERS): EN «original», then ME. RU (Sasha 2026-12-09, «Вот я»): «вот» (Inter 400, 0.08 em, width = width of «Я»), then «Я» (Inter 425, 0.03 em). ES (Sasha, 2026-12-09 14:32 MST): the big word YO on top, then «original» below it,
-     sized to the ink width of YO. The gap rule (4) is the same, ink to ink.
-  4. GAP between the two lines (ink to ink) = the old gap between YOU and «be original.». The block (top of «original» to baseline of the big word) is vertically
-     centred on the emblem; its height must fit the height of the mark (emblem / divider).
-  5. HORIZONTAL: the left edge of the big word stays where the old YOU's left edge was (so mark to text distance is the old one); «original» is centred over the big word.
-     Then the WHOLE lockup (emblem + divider + block) is re-centred on its canvas: nothing touches the canvas edge.
-  6. MATERIAL copied from the old letters (colour field plus bevel profile, see Material). Gold lockups (main, lockup): the field of the old YOU, mapped over each line (this
-     is what the approved sketch does: each line runs the YOU gradient top to bottom). GOLD_FIELD=block gives ONE field over the whole block instead (paler «original» on white).
-     Holographic lockups (holo, holo-transparent): ONE colour field (the old YOU's, which carries the saturated colours) stretched over the whole new block (both lines), so the
-     gradient flows across both lines and «original» is not flat.
+Why this script exists: the repo held the lockups only as finished rasters (no master, no font file). So the emblem (and the bar) are KEPT from the previous rasters, stored
+unchanged in src/ (you-be-original-*.webp/png, opengraph-image-v4.png), and only the text is replaced. RULES (they supersede every earlier layout: «original / ME», «as / I / am»,
+«as I am», «вот / Я»):
+  1. THE WORD: Inter (the identified font of the old YOU, identify_font.py), wght 425, opsz 32, tracking 0.03 em, kerning off. Cap height = the old YOU word's ink height
+     (104 px on main), reduced only as far as the ink must fit the height of the mark (emblem / bar) with 1 px of air. The same size rule in every language.
+  2. VERTICAL: the ink of the word is centred on the emblem.
+  3. HORIZONTAL: the left ink edge of the word is where the old YOU's left edge was (bar to text distance as before); then the WHOLE lockup (emblem + bar + word) is re-centred on its
+     canvas by whole pixels: nothing touches or clips the canvas edge (fit_old_to_canvas keeps >= MARGIN clear px above and below ALL ink).
+  4. MATERIAL: ONE gradient, the colour field plus bevel profile of the old YOU, mapped over the ink box of the word. Gold lockups: the field itself; holographic lockups
+     (holo, holo-transparent): its smoothed version (field_wide), as before.
 
 Usage: python3 scripts/tagline-lockups/build.py [--lang es|ru] [--preview DIR] [--compare DIR]
   (no flag: writes the assets)  (--preview DIR: writes previews only, assets untouched)  (--compare DIR: also writes before/after PNGs)
@@ -55,31 +48,21 @@ SS = 4  # supersampling for the glyph mask
 # advance plus one tracking. So the new text is typeset with kerning off (needs raqm for the feature switch; without it Pillow's basic layout does not kern Inter anyway).
 NOKERN = {"features": ["-kern"]} if features.check("raqm") else {}
 
-# Gold lockups: "you" (default, the approved sketch) = the colour field of the old YOU is mapped over each line, top to bottom, so both lines run the YOU gold gradient.
-# "block" = ONE field (the old YOU's) stretched over the whole new block (the small line then sits in the pale top of the gradient: paler on white).
-# "lines" = each line keeps the colour of its own old line. GOLD_FIELD=block python3 build.py writes that variant.
-GOLD_MODE = os.environ.get("GOLD_FIELD", "you")
-# Tagline per language. EN: «original» above, ME below (no article). ES (Sasha, 2026-12-09 14:32 MST): YO above, «original» below. RU (Sasha, 2026-12-09: «Вот я»): «вот» above, «Я» below, the same v4 rules.
-TAGLINES = {"en": ("as", "I"), "es": ("original", "YO"), "ru": ("вот", "Я")}
-THREE = ("as", "I", "am")   # EN (Sasha, 2026-12-09 18:08 CST): ONE line «as I am», «as» / «am» small, «I» big; build_line()
-WORD_GAP = 0.32   # ink gap between the words of the EN line, in em of the small size
-ORDERS = {"en": "one_line", "es": "big_top", "ru": "small_top"}
-ORDER = ORDERS["en"]
+# The tagline per language: ONE word (Sasha, 2026-12-09 18:38 CST).
+TAGLINES = {"en": "I", "es": "YO", "ru": "Я"}
 LANG = "en"
-SMALL_TXT, BIG_TXT = TAGLINES[LANG]
-# RULES v4 (Sasha, approved sketch 2026-12-09): the same in every lockup.
-W_BIG, W_SMALL = 425.0, 400.0     # Inter weights: big word, small line (optical size OPSZ = 32 for both)
-TRACK_BIG = 0.03                  # natural letter-spacing of the big word, em
-TRACK_SMALL = 0.08                # letter-spacing of «original», em; its font SIZE is solved so that its ink width = the ink width of the big word
+BIG_TXT = TAGLINES[LANG]
+W_BIG = 425.0                     # Inter weight of the word (optical size OPSZ = 32)
+TRACK_BIG = 0.03                  # natural letter-spacing of the word, em
 OLD_SMALL_TXT, OLD_BIG_TXT = "be original.", "YOU"
 
 # name -> source, target, clear-from-x, old big bbox, old small bbox, colour mode, save kind.
 # bbox = (x0, y0, x1, y1), inclusive, measured on the old files at alpha > 40.
 JOBS = {
     "main": dict(src="you-be-original-main-lockup.webp", dst="src/assets/you-be-original-main-lockup.webp", clear_x=400,
-                 big=(405, 234, 692, 337), small=(442, 361, 657, 402), mode=GOLD_MODE, webp="lossless", bg=(255, 255, 255)),
+                 big=(405, 234, 692, 337), small=(442, 361, 657, 402), mode="you", webp="lossless", bg=(255, 255, 255)),
     "lockup": dict(src="you-be-original-lockup.webp", dst="src/assets/you-be-original-lockup.webp", clear_x=200,
-                   big=(224, 12, 638, 137), small=(258, 151, 628, 197), mode=GOLD_MODE, webp="lossless", bg=(255, 255, 255)),
+                   big=(224, 12, 638, 137), small=(258, 151, 628, 197), mode="you", webp="lossless", bg=(255, 255, 255)),
     "holo": dict(src="you-be-original-holo.webp", dst="src/assets/you-be-original-holo.webp", clear_x=240,
                  big=(267, 10, 635, 140), small=(308, 166, 604, 224), mode="block", webp="lossy", bg=(20, 20, 28)),
     "holo-transparent": dict(src="you-be-original-holo-transparent.png", dst="src/assets/you-be-original-holo-transparent.png", clear_x=320,
@@ -200,20 +183,11 @@ def solve_weight(char, row_frac, target):
 
 
 def metric_ratios(wght):
+    """Cap height of the face (flat letters, «E») per px of font size at weight `wght`."""
     ref = 250.0  # reference size in px (font_at renders it at ref * SS)
     f = font_at(ref, wght)
     cap = -f.getbbox("E", anchor="ls")[1] / SS / ref
-    top = -f.getbbox(SMALL_TXT, anchor="ls")[1] / SS / ref
-    bot = f.getbbox(SMALL_TXT, anchor="ls")[3] / SS / ref
-    return cap, top, bot
-
-
-def o_ratios(wght):
-    """Width and height of the round «o» of «original» in the new face, per px of font size."""
-    ref = 250.0
-    m, _, _ = typeset("original", ref, wght, 0.0, 300.0, 100.0)
-    c = components(m, (0, 0, m.shape[1] - 1, m.shape[0] - 1))[0]   # leftmost component = the «o»
-    return (c[1] - c[0]) / ref, (c[3] - c[2]) / ref
+    return cap, 0.0, 0.0
 
 
 def ink_width(txt, px, wght, track_px):
@@ -225,31 +199,6 @@ def ink_width(txt, px, wght, track_px):
     left = col[lo - 1] if lo > 0 else 0.0
     right = col[hi + 1] if hi + 1 < len(col) else 0.0
     return float(hi - lo + 1 + min(left, 0.5) + min(right, 0.5))
-
-
-def fit_small_to_big(target_w, px0, wght, n_gaps):
-    """Make the small line exactly target_w wide at ONE tracking (TRACK_SMALL em) on all four lockups: the size follows from the width. Returns (px, track_px).
-    px0 (the old small size) is only the starting point of the search."""
-    px = px0
-    for _ in range(4):
-        px *= target_w / ink_width(SMALL_TXT, px, wght, TRACK_SMALL * px)
-    # The width is a staircase in the font size (glyph advances snap at 1/SS px: steps of up to 1.5 px on a short word like «вот»): of the sizes next to the solved one
-    # take the one whose width, at tracking 0.08 em, is closest to the target, so the tracking has to absorb as little as possible.
-    q0 = int(round(px * SS))
-    px = min((q / SS for q in range(q0 - 8, q0 + 9)), key=lambda p: (abs(ink_width(SMALL_TXT, p, wght, TRACK_SMALL * p) - target_w), abs(p - px)))
-    track = TRACK_SMALL * px
-    # The glyph size is quantised to 1/SS px (font_at), the tracking is not: when that leaves the line more than 0.75 px off the target (seen on ES «YO», main: 2 px),
-    # close the rest with the tracking (a few thousandths of an em; 0.08 em stays 0.08 to two decimals).
-    err = target_w - ink_width(SMALL_TXT, px, wght, track)
-    if abs(err) > 0.75:
-        track += err / (len(SMALL_TXT) - 1)
-    return px, track
-
-
-def big_px_ink_h(px, wght):
-    """Ink height of ME (flat letters) at font size px."""
-    cap_r, _, _ = metric_ratios(wght)
-    return cap_r * px
 
 
 def natural_width(txt, px, wght):
@@ -372,22 +321,6 @@ class Material:
             s = k == d
             out[s] = self.lut_dir[d][li[s]]
         return out
-
-
-def block_field(rgba, boxes, sigma):
-    """ONE colour field over the whole old text block (both lines), for the holographic lockups."""
-    xs0 = min(b[0] for b in boxes) - 4
-    ys0 = min(b[1] for b in boxes) - 4
-    xs1 = max(b[2] for b in boxes) + 5
-    ys1 = max(b[3] for b in boxes) + 5
-    X0, Y0 = max(0, xs0), max(0, ys0)
-    X1, Y1 = min(rgba.shape[1], xs1), min(rgba.shape[0], ys1)
-    sub = rgba[Y0:Y1, X0:X1].astype(np.float64)
-    w = np.zeros(sub.shape[:2])
-    for (bx0, by0, bx1, by1) in boxes:
-        w[max(0, by0 - 2 - Y0):by1 + 3 - Y0, max(0, bx0 - 2 - X0):bx1 + 3 - X0] = 1.0
-    w *= (sub[..., 3] > 0.9 * 255)
-    return norm_conv(sub[..., :3], w, sigma), (X0, Y0)
 
 
 def place_mask(m, xo, yo, X0, Y0, shape):
@@ -522,246 +455,87 @@ def margins_of(arr, thr):
     return dict(left=int(cols.min()), right=int(W - 1 - cols.max()), top=int(rows.min()), bottom=int(H - 1 - rows.max()))
 
 
-def build(job):
-    # RULES v4: fixed weights, fixed tracking. (The fitted weight is ONLY the evidence for the font: compare/you-overlay-*.png, measured on the unscaled raster.)
-    iou_you, you_ev, old_box_orig = font_evidence(job)
-    rgba, job, canvas_scale = fit_old_to_canvas(job)
-    H, W = rgba.shape[:2]
-    old = measure_old(rgba, job["big"], job["small"])
-    a_old = rgba[..., 3].astype(np.float64) / 255.0
-    w_big, w_small = W_BIG, W_SMALL
-
-    # mark window (emblem / divider rows): the block must fit inside it
-    bx0, by0, bx1, by1 = old["box"]
-    cy = mark_centre_y(a_old, job["clear_x"])
-    m_rows = np.nonzero((a_old[:, :job["clear_x"]] > 0.5).any(axis=1))[0]
-    win_top, win_bot = float(m_rows.min()), float(m_rows.max() + 1)
-
-    _, top_r, bot_r = metric_ratios(w_small)
-    cap_r, _, _ = metric_ratios(w_big)
-    fb = font_at(250.0, w_big).getbbox(BIG_TXT, anchor="ls")   # ink of the big word per px of size, above / below the baseline (ME is flat: cap, 0; ES «YO»: the round O overshoots both ways)
-    bt_r, bb_r = -fb[1] / SS / 250.0, fb[3] / SS / 250.0
-
-    def block_at(scale):
-        # BIG WORD: cap height = the ink height of the old YOU word (the sketch: 104 px on main), natural tracking 0.03 em.
-        cap_px = old["big_ink_h"] * scale
-        big_px = cap_px / cap_r
-        track_big = TRACK_BIG * big_px
-        me_w = ink_width(BIG_TXT, big_px, w_big, track_big)
-        # SMALL LINE: wght 400, tracking 0.08 em, font size solved so that its ink width = the big word's ink width.
-        small_px, track_small = fit_small_to_big(me_w, old["small_h"] * 0.8 * scale, w_small, len(SMALL_TXT) - 1)
-        small_asc, small_desc = top_r * small_px, bot_r * small_px
-        gap = old["gap"] * scale
-        return dict(cap_px=cap_px, big_px=big_px, track_big=track_big, me_w=me_w, small_px=small_px, track_small=track_small,
-                    small_asc=small_asc, small_h=small_asc + small_desc, gap=gap, total_h=small_asc + small_desc + gap + (bt_r + bb_r) * big_px)
-
-    # Every length of the block (letters, gap) scales together, so the block height is linear in `scale`. On three canvases the block at the old sizes fits the mark;
-    # on the 198 px «lockup» canvas it is taller than the emblem, and then the whole block (sizes, gap) is scaled down uniformly until it fits exactly: all the
-    # ratios of the rules (tracking, width of «original» = width of ME, gap / cap height) stay as they are.
-    blk = block_at(1.0)
-    scale = 1.0
-    # A big word with round overshoot (ES «YO») gets 1 px of air against the mark's rows: the antialiased fringe of the O must not reach the canvas edge (rule 5).
-    room = (win_bot - win_top) - (1.0 if bb_r > 0.002 else 0.0)
-    if blk["total_h"] > room:
-        scale = room / blk["total_h"]
-        blk = block_at(scale)
-        blk = block_at(scale * room / blk["total_h"])   # one correction step: ink_width rounding
-    cap_px, big_px, track_big, me_w = blk["cap_px"], blk["big_px"], blk["track_big"], blk["me_w"]
-    small_px, track_small, small_asc, small_h, gap = blk["small_px"], blk["track_small"], blk["small_asc"], blk["small_h"], blk["gap"]
-
-    # vertical: the block (top of «original» to baseline of the big word) centred on the mark (emblem / divider); gap = the old gap, ink to ink
-    total_h = blk["total_h"]
-    top = cy - total_h / 2.0
-    if ORDER == "small_top":                                    # EN: «original» above, ME below
-        small_base = top + small_asc
-        big_base = top + small_h + gap + bt_r * big_px
-    else:                                                       # ES: YO above, «original» below (the old YOU / be original. order: baseline of the big word to the top of the small line = the old gap)
-        big_base = top + bt_r * big_px
-        small_base = big_base + bb_r * big_px + gap + small_asc
-
-    # horizontal: the left edge of the big word is the old YOU's left edge (same distance from the mark); «original» is centred over it
-    cx = job["big"][0] + me_w / 2.0
-    # The left ink edge of the big word must land on the old YOU's left edge to the pixel (pixels above alpha 0.5): a diagonal first letter (ES «Y») can come out 1 px
-    # right of the centred position, so nudge cx by sub-pixel steps until it does.
-    for _ in range(6):
-        m0, xo0, _y = typeset(BIG_TXT, big_px, w_big, track_big, cx, big_base)
-        lx = int(np.nonzero((m0 > 0.5).any(axis=0))[0].min()) + xo0
-        if lx == job["big"][0]:
-            break
-        cx += (job["big"][0] - lx) * 0.25
-    mark_right_old = int(np.nonzero((a_old[:, :job["big"][0]] > 0.5).any(axis=0))[0].max()) + 1
-
-    out = rgba.copy()
-    out[:, job["clear_x"]:, :] = 0
-
-    mat_big = Material(rgba, job["big"])
-    mat_small = Material(rgba, job["small"])
-    lines = {}
-    for key, txt, px, wg, tr, base in (("small", SMALL_TXT, small_px, w_small, track_small, small_base), ("big", BIG_TXT, big_px, w_big, track_big, big_base)):
-        mask, xo, yo = typeset(txt, px, wg, tr, cx, base)
-        ys, xs = np.nonzero(mask > 0.5)
-        lines[key] = (mask, xo, yo, (xs.min() + xo, ys.min() + yo, xs.max() + xo, ys.max() + yo))
-    nb = (min(l[3][0] for l in lines.values()), min(l[3][1] for l in lines.values()), max(l[3][2] for l in lines.values()), max(l[3][3] for l in lines.values()))
-
-    placed = {}
-    for key, mat, own_bb in (("small", mat_small, job["small"]), ("big", mat_big, job["big"])):
-        mask, xo, yo, (nx0, ny0, nx1, ny1) = lines[key]
-        hh, ww = mask.shape
-        yy, xx = np.mgrid[0:hh, 0:ww]
-        gx, gy = xx + xo, yy + yo
-        if job["mode"] == "block":
-            # ONE field: the field of the old YOU is stretched over the new block's box (both lines), so the gradient runs across both lines as one field
-            # (the old «be original.» region is not used: its thin strokes carry too little colour to define a field)
-            ox0, oy0, ox1, oy1 = job["big"]
-            u = (gx - nb[0]) / max(nb[2] - nb[0], 1)
-            v = (gy - nb[1]) / max(nb[3] - nb[1], 1)
-            fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - mat_big.off[0]).astype(int), 0, mat_big.field.shape[1] - 1)
-            fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - mat_big.off[1]).astype(int), 0, mat_big.field.shape[0] - 1)
-            base_rgb = mat_big.field_wide[fy, fx]
-        else:
-            # "you": both lines take the field of the old YOU, each mapped over its own ink box. "lines": each line takes the field of its own old line.
-            fmat, (ox0, oy0, ox1, oy1) = (mat_big, job["big"]) if job["mode"] == "you" else (mat, own_bb)
-            u = (gx - nx0) / max(nx1 - nx0, 1)
-            v = (gy - ny0) / max(ny1 - ny0, 1)
-            fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - fmat.off[0]).astype(int), 0, fmat.field.shape[1] - 1)
-            fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - fmat.off[1]).astype(int), 0, fmat.field.shape[0] - 1)
-            base_rgb = fmat.field[fy, fx]
-        col = np.clip(base_rgb + mat.bevel(mask), 0, 255)
-        paste_line(out, mask, xo, yo, col)
-        placed[key] = (nx0, ny0, nx1, ny1)
-
-    # re-centre the WHOLE lockup (mark + text) on its canvas, by whole pixels
-    cols = np.nonzero((out[..., 3] > INK_A).any(axis=0))[0]
-    ink_l, ink_r = int(cols.min()), int(cols.max())
-    dx = int(round(W / 2.0 - (ink_l + ink_r + 1) / 2.0))
-    out = shift_x(out, dx)
-    rows = np.nonzero((out[..., 3] > INK_A).any(axis=1))[0]
-    cols = np.nonzero((out[..., 3] > INK_A).any(axis=0))[0]
-    margins = dict(left=int(cols.min()), right=int(W - 1 - cols.max()), top=int(rows.min()), bottom=int(H - 1 - rows.max()))
-
-    new_top, new_bot = min(placed["small"][1], placed["big"][1]), max(placed["small"][3], placed["big"][3]) + 1
-    info = dict(
-        w_me=w_big, w_orig=w_small, me_px=big_px, orig_px=small_px, track_me=track_big, track_orig=track_small,
-        old_box=old["box"], shift=dx, margins=margins, mark_cy=cy, win=(win_top, win_bot), block=(new_top, new_bot),
-        block_fits=bool(new_top >= win_top - 0.5 and new_bot <= win_bot + 0.5), block_cy=(new_top + new_bot) / 2.0,
-        mark_to_text_old=float(job["big"][0] - mark_right_old), mark_to_text_new=float(placed["big"][0] - mark_right_old),
-        scale=scale, block_cx=cx, me_cx=(placed["big"][0] + placed["big"][2] + 1) / 2.0, orig_cx=(placed["small"][0] + placed["small"][2] + 1) / 2.0,
-        gap_old=old["gap"], gap_new=(placed["big"][1] - (placed["small"][3] + 1)) if ORDER == "small_top" else (placed["small"][1] - (placed["big"][3] + 1)), cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
-        me_h=placed["big"][3] + 1 - placed["big"][1], orig_h=placed["small"][3] + 1 - placed["small"][1], old_small_h=old["small_h"],
-        you_iou=iou_you, you=you_ev, old_box_orig=old_box_orig, canvas_scale=canvas_scale, margins_any=margins_of(out, 0),
-        me_w=placed["big"][2] - placed["big"][0] + 1, orig_w=placed["small"][2] - placed["small"][0] + 1, old_big_w=old["big_w"], old_small_w=old["small_w"],
-    )
-    return out, info
-
-
 def ink_ratios(txt, wght):
     """Ink extent of txt per px of font size: (above the baseline, below the baseline)."""
     b = font_at(250.0, wght).getbbox(txt, anchor="ls")
     return -b[1] / SS / 250.0, b[3] / SS / 250.0
 
 
-def build_line(job):
-    """EN «as I am» (Sasha, 2026-12-09 18:08 CST; it replaces the three stacked lines): ONE line, no stacking. «as» and «am» are lowercase, Inter 400, tracking 0.08 em, one size for both
-    (the size of the old «be original.» letters, taken from its round «o»). «I» is the emphasis word, Inter 425, tracking 0.03 em, cap height = the ink height of the old YOU
-    (rule 1), the role «Я» has in the RU logo (RU: the big word at the old YOU's height, small word at the old «be original.» size). «I» stands on the baseline; «as» and «am» are centred on the middle of «I»'s cap height (their ink middle at its middle), not on the baseline.
-    Vertical: the line (top of «I» to the baseline) is centred on the emblem and fits the height of the mark. Horizontal: «as» starts where the old YOU's left edge was (bar to text
-    distance as before), the words are separated by WORD_GAP em of the small size (ink to ink); then the whole lockup is re-centred on its canvas (nothing touches the edge).
-    ONE colour field (the old YOU's) over the whole line."""
+def build_word(job):
+    """ONE word, nothing else (Sasha, 2026-12-09 18:38 CST: EN «I», ES «YO», RU «Я»; it replaced every earlier tagline, small words included). Inter wght 425, opsz 32, tracking 0.03 em,
+    the same font size rule in every language: cap height = the ink height of the old YOU (as before: 104 px on main), reduced only as far as the ink must fit the height of the mark
+    (emblem / bar) with 1 px of air. Vertical: the ink of the word is centred on the emblem. Horizontal: the left ink edge of the word is the old YOU's left ink edge (so bar to text
+    distance is the old one), then the WHOLE lockup (emblem + bar + word) is re-centred on its canvas by whole pixels. ONE gradient: the colour field of the old YOU is mapped over the
+    ink box of the word (gold lockups: the field itself; holographic lockups: its smoothed version, as before). Nothing touches the canvas edge (fit_old_to_canvas)."""
     iou_you, you_ev, old_box_orig = font_evidence(job)   # evidence for the font only (compare/you-overlay-*.png), on the unscaled raster
     rgba, job, canvas_scale = fit_old_to_canvas(job)
     H, W = rgba.shape[:2]
     old = measure_old(rgba, job["big"], job["small"])
     a_old = rgba[..., 3].astype(np.float64) / 255.0
-    w_big, w_small = W_BIG, W_SMALL
+    w_big = W_BIG
 
     cy = mark_centre_y(a_old, job["clear_x"])
     m_rows = np.nonzero((a_old[:, :job["clear_x"]] > 0.5).any(axis=1))[0]
     win_top, win_bot = float(m_rows.min()), float(m_rows.max() + 1)
-    room = (win_bot - win_top) - 2.0   # 1 px of air at top and bottom: the round «a», «s», «m» overshoot the baseline, and their antialiased fringe must not reach the mark's rows
+    room = (win_bot - win_top) - 2.0   # 1 px of air at the top and the bottom of the mark's rows (the round O of «YO» overshoots the baseline)
 
-    ow_r, oh_r = o_ratios(w_small)
-    small_px = 0.5 * (old["o_w"] / ow_r + old["o_h"] / oh_r)
-    track_small = TRACK_SMALL * small_px
     cap_r, _, _ = metric_ratios(w_big)
-    i_target = old["big_ink_h"]                                  # rule 1: cap height = the ink height of the old YOU
-    i_h = min(i_target, room)
-    big_px = i_h / cap_r
-    t_s, b_s = ink_ratios("asm", w_small)                        # the small words: ink above / below the baseline per px (round letters overshoot a little)
+    bt_r, bb_r = ink_ratios(BIG_TXT, w_big)                    # ink above / below the baseline per px of font size (flat «I», «Я»: cap, 0)
+    cap_target = old["big_ink_h"]                              # rule: cap height = the ink height of the old YOU
+    big_px = cap_target / cap_r
+    scale = 1.0
+    if (bt_r + bb_r) * big_px > room:
+        scale = room / ((bt_r + bb_r) * big_px)
+        big_px *= scale
+    track_big = TRACK_BIG * big_px
+    ink_h = (bt_r + bb_r) * big_px
+    base = cy + (bt_r - bb_r) * big_px / 2.0                   # the ink of the word is centred on the emblem
 
-    base = cy + i_h / 2.0                                        # baseline: the cap-height «I» is centred on the emblem
-    word_gap = WORD_GAP * small_px
-    spec = [("as", THREE[0], small_px, w_small, track_small), ("I", THREE[1], big_px, w_big, TRACK_BIG * big_px), ("am", THREE[2], small_px, w_small, track_small)]
-
-    def ink_cols(m, xo):
-        xs = np.nonzero((m > 0.5).any(axis=0))[0]
-        return int(xs.min()) + xo, int(xs.max()) + xo
-
-    # place the words left to right: the left ink pixel of «as» = the old YOU's left ink pixel, then each next word's left ink pixel = the previous right ink pixel + 1 + word_gap
-    left_target = float(job["big"][0])
-    placed_cx, lines = {}, {}
-    for key, txt, px, wg, tr in spec:
-        w = ink_width(txt, px, wg, tr)
-        cx = left_target + w / 2.0
-        # the small words are centred on the middle of «I»'s cap height (Sasha, 2026-12-09 18:17 CST): their optical middle (the middle of their ink, they have no ascenders or
-        # descenders: the x-height band) sits at the middle of «I», so their baseline is lower than «I»'s by (ink middle above the small baseline) - (half the cap height)
-        wbase = base if key == "I" else base - i_h / 2.0 + 0.5 * (t_s - b_s) * small_px
-        for _ in range(8):
-            m0, xo0, _y = typeset(txt, px, wg, tr, cx, wbase)
-            lx = ink_cols(m0, xo0)[0]
-            if lx == int(round(left_target)):
-                break
-            cx += (int(round(left_target)) - lx) * 0.5
-        mask, xo, yo = typeset(txt, px, wg, tr, cx, wbase)
-        ys, xs = np.nonzero(mask > 0.5)
-        bb = (int(xs.min()) + xo, int(ys.min()) + yo, int(xs.max()) + xo, int(ys.max()) + yo)
-        lines[key] = (mask, xo, yo, bb)
-        left_target = bb[2] + 1 + word_gap
-        if key == "I":   # the space right of «I» is exactly the space left of «I» (ink to ink, whole pixels)
-            left_target = bb[2] + 1 + (bb[0] - lines["as"][3][2] - 1)
-    nb = (lines["as"][3][0], min(l[3][1] for l in lines.values()), lines["am"][3][2], max(l[3][3] for l in lines.values()))
+    # the left ink pixel of the word = the old YOU's left ink pixel (a diagonal first letter, ES «Y», can land a pixel off the centred position: nudge by sub-pixels)
+    left = job["big"][0]
+    w_ink = ink_width(BIG_TXT, big_px, w_big, track_big)
+    cx = left + w_ink / 2.0
+    for _ in range(8):
+        m0, xo0, _y = typeset(BIG_TXT, big_px, w_big, track_big, cx, base)
+        lx = int(np.nonzero((m0 > 0.5).any(axis=0))[0].min()) + xo0
+        if lx == left:
+            break
+        cx += (left - lx) * 0.5
+    mask, xo, yo = typeset(BIG_TXT, big_px, w_big, track_big, cx, base)
+    ys, xs = np.nonzero(mask > 0.5)
+    nx0, ny0, nx1, ny1 = int(xs.min()) + xo, int(ys.min()) + yo, int(xs.max()) + xo, int(ys.max()) + yo
     mark_right_old = int(np.nonzero((a_old[:, :job["big"][0]] > 0.5).any(axis=0))[0].max()) + 1
 
     out = rgba.copy()
     out[:, job["clear_x"]:, :] = 0
-    mat_big, mat_small = Material(rgba, job["big"]), Material(rgba, job["small"])
-    placed = {}
-    for key in ("as", "I", "am"):
-        mask, xo, yo, (nx0, ny0, nx1, ny1) = lines[key]
-        mat = mat_big if key == "I" else mat_small
-        hh, ww = mask.shape
-        yy, xx = np.mgrid[0:hh, 0:ww]
-        gx, gy = xx + xo, yy + yo
-        ox0, oy0, ox1, oy1 = job["big"]
-        # ONE field over the whole line: the old YOU's field is stretched over the line's box (x: «as» left to «am» right, y: top of «I» to the lowest ink)
-        u = (gx - nb[0]) / max(nb[2] - nb[0], 1)
-        v = (gy - nb[1]) / max(nb[3] - nb[1], 1)
-        fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - mat_big.off[0]).astype(int), 0, mat_big.field.shape[1] - 1)
-        fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - mat_big.off[1]).astype(int), 0, mat_big.field.shape[0] - 1)
-        base_rgb = (mat_big.field_wide if job["mode"] == "block" else mat_big.field)[fy, fx]
-        paste_line(out, mask, xo, yo, np.clip(base_rgb + mat.bevel(mask), 0, 255))
-        placed[key] = (nx0, ny0, nx1, ny1)
+    mat_big = Material(rgba, job["big"])
+    hh, ww = mask.shape
+    yy, xx = np.mgrid[0:hh, 0:ww]
+    gx, gy = xx + xo, yy + yo
+    ox0, oy0, ox1, oy1 = job["big"]
+    # ONE gradient: the old YOU's field over the ink box of the word
+    u = (gx - nx0) / max(nx1 - nx0, 1)
+    v = (gy - ny0) / max(ny1 - ny0, 1)
+    fx = np.clip(np.round(ox0 + u * (ox1 - ox0) - mat_big.off[0]).astype(int), 0, mat_big.field.shape[1] - 1)
+    fy = np.clip(np.round(oy0 + v * (oy1 - oy0) - mat_big.off[1]).astype(int), 0, mat_big.field.shape[0] - 1)
+    base_rgb = (mat_big.field_wide if job["mode"] == "block" else mat_big.field)[fy, fx]
+    paste_line(out, mask, xo, yo, np.clip(base_rgb + mat_big.bevel(mask), 0, 255))
 
+    # re-centre the WHOLE lockup (mark + word) on its canvas, by whole pixels
     cols = np.nonzero((out[..., 3] > INK_A).any(axis=0))[0]
     dx = int(round(W / 2.0 - (int(cols.min()) + int(cols.max()) + 1) / 2.0))
     out = shift_x(out, dx)
     rows = np.nonzero((out[..., 3] > INK_A).any(axis=1))[0]
     cols = np.nonzero((out[..., 3] > INK_A).any(axis=0))[0]
     margins = dict(left=int(cols.min()), right=int(W - 1 - cols.max()), top=int(rows.min()), bottom=int(H - 1 - rows.max()))
-    new_top, new_bot = min(v[1] for v in placed.values()), max(v[3] for v in placed.values()) + 1
-    base_lines = {k: placed[k][3] + 1 for k in placed}           # lowest ink row + 1 (round letters overshoot the baseline by up to ~1 px)
-    old_w = job["big"][2] - job["big"][0] + 1
+    new_top, new_bot = ny0, ny1 + 1
     info = dict(
-        w_me=w_big, w_orig=w_small, me_px=big_px, orig_px=small_px, track_me=TRACK_BIG * big_px, track_orig=track_small,
-        old_box=old["box"], shift=dx, margins=margins, mark_cy=cy, win=(win_top, win_bot), block=(new_top, new_bot),
-        block_fits=bool(new_top >= win_top - 0.5 and new_bot <= win_bot + 0.5), block_cy=(new_top + new_bot) / 2.0, base=base, base_lines=base_lines,
-        mark_to_text_old=float(job["big"][0] - mark_right_old), mark_to_text_new=float(placed["as"][0] - mark_right_old),
-        scale=i_h / i_target, gap_old=old["gap"], cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"],
-        me_h=placed["I"][3] + 1 - placed["I"][1], orig_h=placed["as"][3] + 1 - placed["as"][1], old_small_h=old["small_h"],
-        you_iou=iou_you, you=you_ev, old_box_orig=old_box_orig, canvas_scale=canvas_scale, margins_any=margins_of(out, 0),
-        me_w=placed["I"][2] - placed["I"][0] + 1, orig_w=placed["as"][2] - placed["as"][0] + 1, am_w=placed["am"][2] - placed["am"][0] + 1,
-        word_gap_px=[placed["I"][0] - placed["as"][2] - 1, placed["am"][0] - placed["I"][2] - 1], line_w=nb[2] - nb[0] + 1, old_big_w=old_w, old_small_w=old["small_w"],
-        small_mid_row=0.5 * (min(placed["as"][1], placed["am"][1]) + max(placed["as"][3], placed["am"][3]) + 1), big_mid_row=0.5 * (placed["I"][1] + placed["I"][3] + 1),
-        i_target=i_target, old_o=(old["o_w"], old["o_h"]), field_mode="block", block_cx=(nb[0] + nb[2] + 1) / 2.0,
+        w_big=w_big, big_px=big_px, track_big=track_big, old_box=old["box"], shift=dx, margins=margins, mark_cy=cy, win=(win_top, win_bot), block=(new_top, new_bot),
+        block_fits=bool(new_top >= win_top - 0.5 and new_bot <= win_bot + 0.5), block_cy=(new_top + new_bot) / 2.0, base=base,
+        mark_to_text_old=float(job["big"][0] - mark_right_old), mark_to_text_new=float(nx0 - mark_right_old), scale=scale,
+        cap_h=old["cap_h"], old_big_ink_h=old["big_ink_h"], big_h=new_bot - new_top, cap_target=cap_target, big_w=nx1 - nx0 + 1, old_big_w=job["big"][2] - job["big"][0] + 1,
+        you_iou=iou_you, you=you_ev, old_box_orig=old_box_orig, canvas_scale=canvas_scale, margins_any=margins_of(out, 0), word_cx=(nx0 + nx1 + 1) / 2.0 + dx,
+        field_mode=("block" if job["mode"] == "block" else "you"),
     )
     return out, info
 
@@ -822,7 +596,7 @@ def compare_sheets(results, outdir, lang="en"):
             a = panel(old_arr, bg, info["old_box_orig"], scale, f"{name}{tag} · BEFORE «YOU / be original.»")
             ob = info["old_box"]
             sb = (ob[0] + info["shift"], ob[1], ob[2] + info["shift"], ob[3])   # the new lockup is re-centred on its canvas: the old frame moves with it
-            b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{' / '.join((" ".join(THREE),) if ORDER == 'one_line' else (SMALL_TXT, BIG_TXT) if ORDER == 'small_top' else (BIG_TXT, SMALL_TXT))}»")
+            b = panel(new_arr, bg, sb, scale, f"{name}{tag} · AFTER «{BIG_TXT}»")
             row = Image.new("RGBA", (a.width + b.width + 12, a.height), (200, 200, 200, 255))
             row.paste(a, (0, 0))
             row.paste(b, (a.width + 12, 0))
@@ -886,46 +660,29 @@ def you_overlay(results, outdir):
 
 
 def main():
-    global SMALL_TXT, BIG_TXT, ORDER
+    global BIG_TXT
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", choices=sorted(TAGLINES), default="en", help="tagline language (default en); es and ru are written to --preview / --compare only")
     ap.add_argument("--preview", type=Path, help="write previews only (assets untouched)")
     ap.add_argument("--compare", type=Path, help="also write the before/after PNGs here")
     args = ap.parse_args()
-    SMALL_TXT, BIG_TXT = TAGLINES[args.lang]
-    if args.lang == "ru":
-        assert SMALL_TXT == SMALL_TXT.lower() == "вот", "RU small word is lowercase «вот» (Sasha)"
-    ORDER = ORDERS[args.lang]
+    BIG_TXT = TAGLINES[args.lang]
     es_only = args.lang != "en"   # only the English lockups are the shipped assets; other languages are pictures for review (no image of them is wired in the app)
     if es_only and not (args.preview or args.compare):
         ap.error("--lang es / ru write review pictures only: pass --compare DIR or --preview DIR")
     results = {}
     metrics = {}
     for name, job in JOBS.items():
-        arr, info = (build_line if ORDER == "one_line" else build)(job)
+        arr, info = build_word(job)
         results[name] = (arr, job, info)
         print(name, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in info.items()})
-        if ORDER == "one_line":
-            metrics[name] = dict(
-                small=THREE[0], big=THREE[1], small2=THREE[2], order=ORDER, small_w=int(info["orig_w"]), small2_w=int(info["am_w"]), big_w=int(info["me_w"]), line_w=int(info["line_w"]), old_big_w=int(info["old_big_w"]),
-                small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4), big_px=round(info["me_px"], 2), big_tracking_em=round(info["track_me"] / info["me_px"], 4),
-                big_h_px=int(info["me_h"]), big_target_h_px=int(info["i_target"]), big_wght=info["w_me"], small_wght=info["w_orig"], word_gap_px=info["word_gap_px"], word_gap_em=WORD_GAP,
-                baseline=round(info["base"], 2), ink_bottom_rows=info["base_lines"], small_mid_row=round(info["small_mid_row"], 2), big_mid_row=round(info["big_mid_row"], 2),
-                mark_to_text_px=round(info["mark_to_text_new"], 1), mark_to_text_old_px=round(info["mark_to_text_old"], 1),
-                block_fits_mark=info["block_fits"], block_rows=[round(float(v), 1) for v in info["block"]], mark_rows=[round(float(v), 1) for v in info["win"]],
-                block_cy=round(info["block_cy"], 1), mark_cy=round(info["mark_cy"], 1), margins=info["margins"], margins_any=info["margins_any"], canvas_scale=round(info["canvas_scale"], 4), shift_px=info["shift"], field=info["field_mode"],
-                block_cx=round(info["block_cx"], 2),
-            )
-        else:
-          metrics[name] = dict(
-            small=SMALL_TXT, big=BIG_TXT, order=ORDER, small_w=int(info["orig_w"]), big_w=int(info["me_w"]),
-            small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4),
-            big_px=round(info["me_px"], 2), big_tracking_em=round(info["track_me"] / info["me_px"], 4),
-            big_wght=info["w_me"], small_wght=info["w_orig"], gap_px=int(info["gap_new"]), gap_old_px=int(info["gap_old"]),
+        metrics[name] = dict(
+            word=BIG_TXT, order="single", big_w=int(info["big_w"]), old_big_w=int(info["old_big_w"]), big_h_px=int(info["big_h"]), big_target_h_px=int(round(info["cap_target"])),
+            big_px=round(info["big_px"], 2), big_tracking_em=round(info["track_big"] / info["big_px"], 4), big_wght=info["w_big"], size_scale=round(info["scale"], 4),
             mark_to_text_px=round(info["mark_to_text_new"], 1), mark_to_text_old_px=round(info["mark_to_text_old"], 1),
             block_fits_mark=info["block_fits"], block_rows=[round(float(v), 1) for v in info["block"]], mark_rows=[round(float(v), 1) for v in info["win"]],
-            margins=info["margins"], margins_any=info["margins_any"], canvas_scale=round(info["canvas_scale"], 4), small_ink_h_px=int(info["orig_h"]), small_px_for_h=round(info["orig_px"], 2), shift_px=info["shift"], block_scale=round(info["scale"], 4),
-            small_cx=round(float(info["orig_cx"]), 2), big_cx=round(float(info["me_cx"]), 2), block_cx=round(info["block_cx"], 2),
+            block_cy=round(info["block_cy"], 1), mark_cy=round(info["mark_cy"], 1), margins=info["margins"], margins_any=info["margins_any"],
+            canvas_scale=round(info["canvas_scale"], 4), shift_px=info["shift"], field=info["field_mode"], word_cx=round(float(info["word_cx"]), 1),
         )
         if args.preview:
             args.preview.mkdir(parents=True, exist_ok=True)

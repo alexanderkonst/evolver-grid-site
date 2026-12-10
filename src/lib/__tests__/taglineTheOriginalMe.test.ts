@@ -5,7 +5,7 @@ import en from "@/locales/en/common.json";
 import es from "@/locales/es/common.json";
 
 /**
- * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the EN tagline is «as I am» (Sasha, 2026-12-09; it replaced «original ME», which had replaced «YOU / be original.»).
+ * Issue #678 (docs/specs/tagline-the-original-me/spec.md): the tagline is ONE word: EN «I», ES «YO», RU «Я» (Sasha, 2026-12-09 18:38 CST; it replaced «as I am», «original ME» and «YOU / be original.»).
  * Most of it is pixels (the lockup images), so these tests pin the places where it is TEXT:
  * the alt of every lockup <img>, the /you page strings, and the share-image references.
  * RU strings are on hold (Sasha, 2026-12-08): they are deliberately not asserted here.
@@ -111,36 +111,8 @@ describe("tagline «as I am» / ES / RU · lockup files keep their names and siz
   });
 });
 
-/**
- * Rule from Sasha (2026-12-09): the small line is exactly as wide as the big word below it, in every lockup and every language
- * (EN «original» over «ME»; ES «YO» over «original», order confirmed by Sasha 2026-12-09 14:32 MST). scripts/tagline-lockups/build.py measures the ink of the two lines it
- * places and writes the numbers next to the before/after pictures; these tests read them (±1 px: antialiased edges).
- */
-describe("tagline «as I am» / ES / RU · the small line is as wide as the big word (ES, RU)", () => {
-  const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
-  const metrics = (lang: string) =>
-    JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<
-      string,
-      { small: string; big: string; small_w: number; big_w: number; small_cx: number; big_cx: number; small_tracking_em: number }
-    >;
-
-  for (const [lang, small, big] of [["es", "original", "YO"], ["ru", "вот", "Я"]] as const) {
-    for (const name of LOCKUPS) {
-      it(`${lang} · ${name}: «${small}» spans the width of «${big}», both centred on the same axis`, () => {
-        const m = metrics(lang)[name];
-        expect([m.small, m.big]).toEqual([small, big]);
-        expect(Math.abs(m.small_w - m.big_w)).toBeLessThanOrEqual(1);
-        expect(Math.abs(m.small_cx - m.big_cx)).toBeLessThanOrEqual(1);
-      });
-    }
-  }
-
-  it("the four lockups share one tracking for the small line", () => {
-    const tr = LOCKUPS.map((n) => metrics("es")[n].small_tracking_em);
-    expect(Math.max(...tr) - Math.min(...tr)).toBeLessThan(0.005);
-  });
-
-  it("the lockup canvases keep their sizes (the text block is re-set inside them)", () => {
+describe("tagline · the lockup canvases keep their sizes (the word is re-set inside them)", () => {
+  it("the WebP canvases are 856×641, 640×198, 640×229", () => {
     const webp = (name: string) => {
       const b = readFileSync(resolve(process.cwd(), `src/assets/you-be-original-${name}.webp`));
       // VP8L (lossless): 14-bit width-1 and height-1 packed after the 0x2f signature byte at offset 21
@@ -202,155 +174,81 @@ describe("tagline «as I am» / ES / RU · ME is set in the font of the old YOU"
 });
 
 /**
- * Rules v4 (Sasha approved the sketch docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp, 2026-12-09 14:23 MST), EN and ES (ES order: YO on
- * top, «original» below, Sasha 2026-12-09 14:32 MST). build.py writes the measurements next to the pictures (metrics-en.json, metrics-es.json).
+ * ONE word (Sasha, 2026-12-09 18:38 CST): EN «I», ES «YO», RU «Я». No small words, no second line. Inter wght 425, opsz 32, tracking 0.03 em; the word is centred vertically on
+ * the emblem; ONE gradient over it; nothing cropped. build.py writes the measurements next to the pictures (metrics-en.json, metrics-es.json, metrics-ru.json).
  */
-describe("tagline «as I am» / ES / RU · rules v4 (EN, ES)", () => {
+describe("tagline · ONE word (EN «I», ES «YO», RU «Я»)", () => {
   const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
-  type M = {
-    big_wght: number; small_wght: number; big_tracking_em: number; small_tracking_em: number; gap_px: number; gap_old_px: number;
-    mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_scale: number; margins: { left: number; right: number };
-    order: string;
+  const WORDS = { en: "I", es: "YO", ru: "Я" } as const;
+  type W = {
+    word: string; order: string; big_w: number; big_h_px: number; big_target_h_px: number; big_px: number; big_tracking_em: number; big_wght: number;
+    mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_rows: number[]; mark_rows: number[]; block_cy: number; mark_cy: number;
+    margins: { left: number; right: number; top: number; bottom: number }; field: string;
   };
-  const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, M>;
+  const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, W>;
 
-  for (const [lang, order] of [["en", "one_line"], ["es", "big_top"], ["ru", "small_top"]] as const) {
+  for (const [lang, word] of Object.entries(WORDS)) {
     for (const name of LOCKUPS) {
-      it(`${lang} · ${name}: ${lang === "es" ? "YO above «original»" : lang === "ru" ? "«вот» above «Я»" : "«as I am», one line"}`, () => {
-        expect(metricsOf(lang)[name].order).toBe(order);
+      it(`${lang} · ${name}: the lockup carries «${word}» and nothing else`, () => {
+        const x = metricsOf(lang)[name];
+        expect([x.word, x.order]).toEqual([word, "single"]);
+        // no second line, no small words: the metrics hold no small-line keys
+        expect(Object.keys(x).filter((k) => /^small/.test(k))).toEqual([]);
+      });
+
+      it(`${lang} · ${name}: Inter 425 at 0.03 em, the ink centred on the emblem, inside the mark's rows`, () => {
+        const x = metricsOf(lang)[name];
+        expect(x.big_wght).toBe(425);
+        expect(Math.abs(x.big_tracking_em - 0.03)).toBeLessThanOrEqual(0.002);
+        expect(x.block_fits_mark).toBe(true);
+        expect(x.block_rows[0]).toBeGreaterThanOrEqual(x.mark_rows[0]);
+        expect(x.block_rows[1]).toBeLessThanOrEqual(x.mark_rows[1]);
+        expect(Math.abs(x.block_cy - x.mark_cy)).toBeLessThanOrEqual(1);
+      });
+
+      it(`${lang} · ${name}: cap height of the old YOU, bar-to-word distance as before, ONE gradient field`, () => {
+        const x = metricsOf(lang)[name];
+        expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
+        // the ink is the old YOU's height (the round O of «YO» overshoots by a few px); it is never taller than the target + overshoot
+        expect(x.big_h_px).toBeGreaterThanOrEqual(x.big_target_h_px - 2);
+        expect(x.big_h_px).toBeLessThanOrEqual(x.big_target_h_px + 6);
+        expect(x.field).toBe(name.startsWith("holo") ? "block" : "you");
+      });
+
+      it(`${lang} · ${name}: the whole lockup is centred on its canvas, nothing touches the edge`, () => {
+        const { left, right, top, bottom } = metricsOf(lang)[name].margins;
+        expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+        expect(Math.min(left, right, top, bottom)).toBeGreaterThanOrEqual(6);
       });
     }
   }
 
-  it("the ES lockup files are built next to the review pictures (same names with -es; not wired in the app)", () => {
-    for (const f of ["main-lockup-es.webp", "lockup-es.webp", "holo-es.webp", "holo-transparent-es.png"]) {
-      expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/es/you-be-original-${f}`))).toBe(true);
+  it("the same font size rule everywhere: the size of the word is the same on EN, ES and RU in each lockup", () => {
+    for (const name of LOCKUPS) {
+      const px = ["en", "es", "ru"].map((l) => metricsOf(l)[name].big_px);
+      expect(Math.max(...px) - Math.min(...px)).toBeLessThan(0.5);
     }
   });
 
-  it("the RU lockup files («вот Я», Sasha 2026-12-09) are built next to the review pictures (same names with -ru; not wired in the app)", () => {
-    for (const f of ["main-lockup-ru.webp", "lockup-ru.webp", "holo-ru.webp", "holo-transparent-ru.png"]) {
-      expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/ru/you-be-original-${f}`))).toBe(true);
+  it("the build script has the three words and no small-word code left", () => {
+    const code = source("scripts/tagline-lockups/build.py");
+    expect(code).toContain('TAGLINES = {"en": "I", "es": "YO", "ru": "Я"}');
+    for (const gone of [/\bTHREE\b/, /\bWORD_GAP\b/, /\bTRACK_SMALL\b/, /\bW_SMALL\b/, /def build_line/, /(?<![A-Z_])SMALL_TXT\b/]) expect(code).not.toMatch(gone);
+  });
+
+  it("the ES and RU lockup files are built next to the review pictures (same names with -es / -ru; not wired in the app)", () => {
+    for (const [lang, ext] of [["es", ""], ["ru", ""]] as const) {
+      for (const f of [`main-lockup-${lang}.webp`, `lockup-${lang}.webp`, `holo-${lang}.webp`, `holo-transparent-${lang}.png`]) {
+        expect(existsSync(resolve(process.cwd(), `docs/specs/tagline-the-original-me/compare/${lang}/you-be-original-${f}${ext}`))).toBe(true);
+      }
     }
-    expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/all-four-ru-before-after.png"))).toBe(true);
   });
 
-  for (const [lang, mm] of [["es", () => metricsOf("es")], ["ru", () => metricsOf("ru")]] as const) {
-  for (const name of LOCKUPS) {
-    it(`${lang} · ${name}: big word Inter 425 at 0.03 em, «original» Inter 400 at 0.08 em`, () => {
-      const x = mm()[name];
-      expect(x.big_wght).toBe(425);
-      expect(x.small_wght).toBe(400);
-      expect(Math.abs(x.big_tracking_em - 0.03)).toBeLessThanOrEqual(0.002);
-      expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
-    });
-
-    it(`${lang} · ${name}: mark-to-text distance and gap are the old ones; the block fits the mark`, () => {
-      const x = mm()[name];
-      expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
-      expect(Math.abs(x.gap_px - x.gap_old_px * x.block_scale)).toBeLessThanOrEqual(1.5);
-      expect(x.block_fits_mark).toBe(true);
-    });
-
-    it(`${lang} · ${name}: the whole lockup is centred on its canvas, nothing touches the edge`, () => {
-      const { left, right } = mm()[name].margins;
-      expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
-      expect(Math.min(left, right)).toBeGreaterThanOrEqual(8);
-    });
-  }
-  }
-
-  it("the ES block keeps the old sizes on main, holo and holo-transparent, and is scaled down on the 198 px «lockup» to fit its emblem", () => {
-    const all = metricsOf("es");
-    expect(all.main.block_scale).toBe(1);
-    expect(all.lockup.block_scale).toBeGreaterThanOrEqual(0.9);
-    expect(all.lockup.block_scale).toBeLessThan(1);
-  });
-
-  it("the approved sketch and its script are committed as the reference", () => {
-    expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/hark-v4-approved-sketch.webp"))).toBe(true);
-    expect(existsSync(resolve(process.cwd(), "docs/specs/tagline-the-original-me/compare/hark-v4-sketch.py"))).toBe(true);
-  });
-});
-
-/**
- * EN «as I am» (Sasha, 2026-12-09 18:08 CST; it replaced the three-line layout): ONE line, no stacking. «as» and «am» are small (Inter 400, 0.08 em, one size for both),
- * «I» is the emphasis word (Inter 425, 0.03 em, the old YOU's height, the role «Я» has in RU). «I» stands on the baseline and «as» / «am» are centred on the middle of «I» (Sasha, 2026-12-09 18:17 CST); the line fits the mark, is centred on the
- * emblem, and one colour field runs over it. build.py writes the numbers to compare/metrics-en.json.
- */
-describe("tagline «as I am» · EN one-line lockups", () => {
-  const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
-  type E = {
-    small: string; big: string; small2: string; order: string; small_w: number; small2_w: number; big_w: number; line_w: number; old_big_w: number;
-    small_px: number; small_tracking_em: number; big_px: number; big_tracking_em: number;
-    big_h_px: number; big_target_h_px: number; big_wght: number; small_wght: number; word_gap_px: number[]; baseline: number; ink_bottom_rows: Record<string, number>; small_mid_row: number; big_mid_row: number;
-    mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_rows: number[]; mark_rows: number[]; block_cy: number; mark_cy: number;
-    margins: { left: number; right: number; top: number; bottom: number }; field: string;
-  };
-  const metrics = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-en.json")) as Record<string, E>;
-
-  for (const name of LOCKUPS) {
-    it(`${name}: «as I am» in ONE line, in that order (no stacking)`, () => {
-      const x = metrics()[name];
-      expect([x.small, x.big, x.small2, x.order]).toEqual(["as", "I", "am", "one_line"]);
-      expect(Object.values(x.ink_bottom_rows)).toHaveLength(3);
-      // one line: the line is not taller than «I» plus the overshoot
-      expect(x.block_rows[1] - x.block_rows[0]).toBeLessThanOrEqual(x.big_h_px + 1.5);
-    });
-
-    it(`${name}: «as» and «am» are centred on the middle of «I», not on its baseline`, () => {
-      const x = metrics()[name];
-      // the middle of the small words' ink = the middle of I's cap height (within 0.5 px)
-      expect(Math.abs(x.small_mid_row - x.big_mid_row)).toBeLessThanOrEqual(0.5);
-      // and they do not sit on I's baseline: their lowest ink row is well above it
-      const smallBottom = Math.min(x.ink_bottom_rows["as"], x.ink_bottom_rows["am"]);
-      expect(x.ink_bottom_rows["I"] - smallBottom).toBeGreaterThan(x.big_h_px * 0.2);
-    });
-
-    it(`${name}: «as» and «am» are one size, Inter 400 at 0.08 em; «I» is Inter 425 at 0.03 em and larger`, () => {
-      const x = metrics()[name];
-      expect(x.small_wght).toBe(400);
-      expect(x.big_wght).toBe(425);
-      expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
-      expect(Math.abs(x.big_tracking_em - 0.03)).toBeLessThanOrEqual(0.002);
-      expect(x.big_px).toBeGreaterThan(2 * x.small_px);
-    });
-
-    it(`${name}: «I» has the height of the old YOU, the line fits the mark and is centred on the emblem`, () => {
-      const x = metrics()[name];
-      expect(Math.abs(x.big_h_px - x.big_target_h_px)).toBeLessThanOrEqual(2);
-      expect(x.block_fits_mark).toBe(true);
-      expect(x.block_rows[0]).toBeGreaterThanOrEqual(x.mark_rows[0]);
-      expect(x.block_rows[1]).toBeLessThanOrEqual(x.mark_rows[1]);
-      expect(Math.abs(x.block_cy - x.mark_cy)).toBeLessThanOrEqual(1);
-    });
-
-    it(`${name}: bar-to-text distance is the old one; the line is not wider than the old YOU block; words are evenly spaced`, () => {
-      const x = metrics()[name];
-      expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
-      expect(x.line_w).toBeLessThanOrEqual(x.old_big_w);
-      expect(x.word_gap_px[0]).toBe(x.word_gap_px[1]);   // equal space left and right of «I»
-    });
-
-    it(`${name}: one colour field over the line; the lockup is centred on its canvas, nothing touches the edge`, () => {
-      const x = metrics()[name];
-      expect(x.field).toBe("block");
-      expect(Math.abs(x.margins.left - x.margins.right)).toBeLessThanOrEqual(1);
-      expect(Math.min(x.margins.left, x.margins.right, x.margins.top, x.margins.bottom)).toBeGreaterThanOrEqual(6);
-    });
-  }
-
-  it("the small words keep the same ratio to «I» in all four lockups (no lockup has a different look)", () => {
-    const all = metrics();
-    const ratio = LOCKUPS.map((n) => all[n].small_px / all[n].big_px);
-    expect(Math.max(...ratio) - Math.min(...ratio)).toBeLessThan(0.05);
-  });
-
-  it("the before/after sheets are committed (white and dark, all four)", () => {
+  it("the before/after sheets are committed (white and dark, all four, EN / ES / RU)", () => {
     const dir = "docs/specs/tagline-the-original-me/compare";
-    expect(existsSync(resolve(process.cwd(), `${dir}/all-four-before-after.png`))).toBe(true);
-    for (const n of ["main", "lockup", "holo", "holo-transparent"]) {
-      for (const bg of ["white", "dark"]) expect(existsSync(resolve(process.cwd(), `${dir}/${n}-on-${bg}-before-after.png`))).toBe(true);
+    for (const sfx of ["", "-es", "-ru"]) {
+      expect(existsSync(resolve(process.cwd(), `${dir}/all-four${sfx}-before-after.png`))).toBe(true);
+      for (const n of LOCKUPS) for (const bg of ["white", "dark"]) expect(existsSync(resolve(process.cwd(), `${dir}/${n}-on-${bg}${sfx}-before-after.png`))).toBe(true);
     }
   });
 });
@@ -382,37 +280,6 @@ describe("tagline «as I am» / ES / RU · no ink touches the canvas edge (4 log
   it("the metrics describe the saved files (file_margins is written for every lockup and language)", () => {
     for (const lang of ["en", "es", "ru"]) {
       for (const name of LOCKUPS) expect(metricsOf(lang)[name].file_margins).toBeDefined();
-    }
-  });
-});
-
-/** RU small word (Sasha 2026-12-09): lowercase «вот», Inter 400, 0.08 em, as wide as «Я». Cyrillic в, о, т are x-height letters shaped like small capitals; the checks below pin that the string and the ink height are lowercase. */
-describe("tagline «as I am» / ES / RU · RU small word is lowercase «вот»", () => {
-  const ru = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-ru.json")) as Record<string, { small: string; big: string; small_w: number; big_w: number; small_wght: number; small_tracking_em: number; small_ink_h_px: number; small_px_for_h: number }>;
-
-  it("the build string is U+0432 U+043E U+0442, never the capitals", () => {
-    for (const name of ["main", "lockup", "holo", "holo-transparent"]) {
-      const x = ru()[name];
-      expect(x.small).toBe("вот");
-      expect([...x.small].map((c) => c.codePointAt(0))).toEqual([0x432, 0x43e, 0x442]);
-      expect(x.small).not.toBe("ВОТ");
-    }
-    expect(source("scripts/tagline-lockups/build.py")).toContain('"ru": ("вот", "Я")');
-  });
-
-  it("the ink is lowercase height: x-height (about 0.53 em in Inter), not cap height (0.73 em)", () => {
-    for (const name of ["main", "lockup", "holo", "holo-transparent"]) {
-      const x = ru()[name];
-      expect(x.small_ink_h_px / x.small_px_for_h).toBeLessThan(0.6);
-    }
-  });
-
-  it("Inter 400 at 0.08 em, width equal to «Я»", () => {
-    for (const name of ["main", "lockup", "holo", "holo-transparent"]) {
-      const x = ru()[name];
-      expect(x.small_wght).toBe(400);
-      expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
-      expect(Math.abs(x.small_w - x.big_w)).toBeLessThanOrEqual(1);
     }
   });
 });
