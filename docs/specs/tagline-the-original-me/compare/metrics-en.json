@@ -24,10 +24,12 @@
     "word_gap_em": 0.32,
     "baseline": 367.5,
     "ink_bottom_rows": {
-      "as": 368,
+      "as": 327,
       "I": 368,
-      "am": 368
+      "am": 327
     },
+    "small_mid_row": 315.5,
+    "big_mid_row": 315.5,
     "mark_to_text_px": 43.0,
     "mark_to_text_old_px": 43.0,
     "block_fits_mark": true,
@@ -70,9 +72,9 @@
     "small2": "am",
     "order": "one_line",
     "small_w": 48,
-    "small2_w": 65,
+    "small2_w": 64,
     "big_w": 16,
-    "line_w": 159,
+    "line_w": 158,
     "old_big_w": 394,
     "small_px": 48.26,
     "small_tracking_em": 0.08,
@@ -89,10 +91,12 @@
     "word_gap_em": 0.32,
     "baseline": 157.5,
     "ink_bottom_rows": {
-      "as": 158,
+      "as": 110,
       "I": 158,
-      "am": 158
+      "am": 110
     },
+    "small_mid_row": 97.5,
+    "big_mid_row": 97.5,
     "mark_to_text_px": 35.0,
     "mark_to_text_old_px": 35.0,
     "block_fits_mark": true,
@@ -121,7 +125,7 @@
     "canvas_scale": 0.9495,
     "shift_px": 116,
     "field": "block",
-    "block_cx": 308.5,
+    "block_cx": 308.0,
     "file_margins": {
       "left": 132,
       "right": 136,
@@ -135,9 +139,9 @@
     "small2": "am",
     "order": "one_line",
     "small_w": 58,
-    "small2_w": 77,
+    "small2_w": 78,
     "big_w": 16,
-    "line_w": 189,
+    "line_w": 190,
     "old_big_w": 349,
     "small_px": 57.99,
     "small_tracking_em": 0.08,
@@ -154,22 +158,24 @@
     "word_gap_em": 0.32,
     "baseline": 177.0,
     "ink_bottom_rows": {
-      "as": 178,
+      "as": 130,
       "I": 177,
-      "am": 177
+      "am": 130
     },
+    "small_mid_row": 114.5,
+    "big_mid_row": 114.5,
     "mark_to_text_px": 47.0,
     "mark_to_text_old_px": 47.0,
     "block_fits_mark": true,
     "block_rows": [
       52.0,
-      178.0
+      177.0
     ],
     "mark_rows": [
       8.0,
       221.0
     ],
-    "block_cy": 115.0,
+    "block_cy": 114.5,
     "mark_cy": 114.5,
     "margins": {
       "left": 99,
@@ -186,7 +192,7 @@
     "canvas_scale": 0.9476,
     "shift_px": 81,
     "field": "block",
-    "block_cx": 364.5,
+    "block_cx": 365.0,
     "file_margins": {
       "left": 98,
       "right": 99,
@@ -219,10 +225,12 @@
     "word_gap_em": 0.32,
     "baseline": 238.5,
     "ink_bottom_rows": {
-      "as": 239,
+      "as": 175,
       "I": 239,
-      "am": 239
+      "am": 174
     },
+    "small_mid_row": 154.0,
+    "big_mid_row": 154.0,
     "mark_to_text_px": 65.0,
     "mark_to_text_old_px": 65.0,
     "block_fits_mark": true,

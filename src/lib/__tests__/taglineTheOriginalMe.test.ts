@@ -275,7 +275,7 @@ describe("tagline «as I am» / ES / RU · rules v4 (EN, ES)", () => {
 
 /**
  * EN «as I am» (Sasha, 2026-12-09 18:08 CST; it replaced the three-line layout): ONE line, no stacking. «as» and «am» are small (Inter 400, 0.08 em, one size for both),
- * «I» is the emphasis word (Inter 425, 0.03 em, the old YOU's height, the role «Я» has in RU). The three words share one baseline; the line fits the mark, is centred on the
+ * «I» is the emphasis word (Inter 425, 0.03 em, the old YOU's height, the role «Я» has in RU). «I» stands on the baseline and «as» / «am» are centred on the middle of «I» (Sasha, 2026-12-09 18:17 CST); the line fits the mark, is centred on the
  * emblem, and one colour field runs over it. build.py writes the numbers to compare/metrics-en.json.
  */
 describe("tagline «as I am» · EN one-line lockups", () => {
@@ -283,22 +283,28 @@ describe("tagline «as I am» · EN one-line lockups", () => {
   type E = {
     small: string; big: string; small2: string; order: string; small_w: number; small2_w: number; big_w: number; line_w: number; old_big_w: number;
     small_px: number; small_tracking_em: number; big_px: number; big_tracking_em: number;
-    big_h_px: number; big_target_h_px: number; big_wght: number; small_wght: number; word_gap_px: number[]; baseline: number; ink_bottom_rows: Record<string, number>;
+    big_h_px: number; big_target_h_px: number; big_wght: number; small_wght: number; word_gap_px: number[]; baseline: number; ink_bottom_rows: Record<string, number>; small_mid_row: number; big_mid_row: number;
     mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_rows: number[]; mark_rows: number[]; block_cy: number; mark_cy: number;
     margins: { left: number; right: number; top: number; bottom: number }; field: string;
   };
   const metrics = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-en.json")) as Record<string, E>;
 
   for (const name of LOCKUPS) {
-    it(`${name}: «as I am» in ONE line, in that order, on one baseline (no stacking)`, () => {
+    it(`${name}: «as I am» in ONE line, in that order (no stacking)`, () => {
       const x = metrics()[name];
       expect([x.small, x.big, x.small2, x.order]).toEqual(["as", "I", "am", "one_line"]);
-      // the lowest ink row of the three words is the same within the round letters' overshoot (1 px)
-      const rows = Object.values(x.ink_bottom_rows);
-      expect(rows).toHaveLength(3);
-      expect(Math.max(...rows) - Math.min(...rows)).toBeLessThanOrEqual(1);
+      expect(Object.values(x.ink_bottom_rows)).toHaveLength(3);
       // one line: the line is not taller than «I» plus the overshoot
       expect(x.block_rows[1] - x.block_rows[0]).toBeLessThanOrEqual(x.big_h_px + 1.5);
+    });
+
+    it(`${name}: «as» and «am» are centred on the middle of «I», not on its baseline`, () => {
+      const x = metrics()[name];
+      // the middle of the small words' ink = the middle of I's cap height (within 0.5 px)
+      expect(Math.abs(x.small_mid_row - x.big_mid_row)).toBeLessThanOrEqual(0.5);
+      // and they do not sit on I's baseline: their lowest ink row is well above it
+      const smallBottom = Math.min(x.ink_bottom_rows["as"], x.ink_bottom_rows["am"]);
+      expect(x.ink_bottom_rows["I"] - smallBottom).toBeGreaterThan(x.big_h_px * 0.2);
     });
 
     it(`${name}: «as» and «am» are one size, Inter 400 at 0.08 em; «I» is Inter 425 at 0.03 em and larger`, () => {
@@ -323,7 +329,7 @@ describe("tagline «as I am» · EN one-line lockups", () => {
       const x = metrics()[name];
       expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
       expect(x.line_w).toBeLessThanOrEqual(x.old_big_w);
-      expect(Math.abs(x.word_gap_px[0] - x.word_gap_px[1])).toBeLessThanOrEqual(1);
+      expect(x.word_gap_px[0]).toBe(x.word_gap_px[1]);   // equal space left and right of «I»
     });
 
     it(`${name}: one colour field over the line; the lockup is centred on its canvas, nothing touches the edge`, () => {

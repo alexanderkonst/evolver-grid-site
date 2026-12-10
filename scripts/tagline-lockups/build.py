@@ -663,7 +663,7 @@ def ink_ratios(txt, wght):
 def build_line(job):
     """EN «as I am» (Sasha, 2026-12-09 18:08 CST; it replaces the three stacked lines): ONE line, no stacking. «as» and «am» are lowercase, Inter 400, tracking 0.08 em, one size for both
     (the size of the old «be original.» letters, taken from its round «o»). «I» is the emphasis word, Inter 425, tracking 0.03 em, cap height = the ink height of the old YOU
-    (rule 1), the role «Я» has in the RU logo (RU: the big word at the old YOU's height, small word at the old «be original.» size). The three words stand on ONE baseline.
+    (rule 1), the role «Я» has in the RU logo (RU: the big word at the old YOU's height, small word at the old «be original.» size). «I» stands on the baseline; «as» and «am» are centred on the middle of «I»'s cap height (their ink middle at its middle), not on the baseline.
     Vertical: the line (top of «I» to the baseline) is centred on the emblem and fits the height of the mark. Horizontal: «as» starts where the old YOU's left edge was (bar to text
     distance as before), the words are separated by WORD_GAP em of the small size (ink to ink); then the whole lockup is re-centred on its canvas (nothing touches the edge).
     ONE colour field (the old YOU's) over the whole line."""
@@ -702,17 +702,22 @@ def build_line(job):
     for key, txt, px, wg, tr in spec:
         w = ink_width(txt, px, wg, tr)
         cx = left_target + w / 2.0
+        # the small words are centred on the middle of «I»'s cap height (Sasha, 2026-12-09 18:17 CST): their optical middle (the middle of their ink, they have no ascenders or
+        # descenders: the x-height band) sits at the middle of «I», so their baseline is lower than «I»'s by (ink middle above the small baseline) - (half the cap height)
+        wbase = base if key == "I" else base - i_h / 2.0 + 0.5 * (t_s - b_s) * small_px
         for _ in range(8):
-            m0, xo0, _y = typeset(txt, px, wg, tr, cx, base)
+            m0, xo0, _y = typeset(txt, px, wg, tr, cx, wbase)
             lx = ink_cols(m0, xo0)[0]
             if lx == int(round(left_target)):
                 break
             cx += (int(round(left_target)) - lx) * 0.5
-        mask, xo, yo = typeset(txt, px, wg, tr, cx, base)
+        mask, xo, yo = typeset(txt, px, wg, tr, cx, wbase)
         ys, xs = np.nonzero(mask > 0.5)
         bb = (int(xs.min()) + xo, int(ys.min()) + yo, int(xs.max()) + xo, int(ys.max()) + yo)
         lines[key] = (mask, xo, yo, bb)
         left_target = bb[2] + 1 + word_gap
+        if key == "I":   # the space right of «I» is exactly the space left of «I» (ink to ink, whole pixels)
+            left_target = bb[2] + 1 + (bb[0] - lines["as"][3][2] - 1)
     nb = (lines["as"][3][0], min(l[3][1] for l in lines.values()), lines["am"][3][2], max(l[3][3] for l in lines.values()))
     mark_right_old = int(np.nonzero((a_old[:, :job["big"][0]] > 0.5).any(axis=0))[0].max()) + 1
 
@@ -755,6 +760,7 @@ def build_line(job):
         you_iou=iou_you, you=you_ev, old_box_orig=old_box_orig, canvas_scale=canvas_scale, margins_any=margins_of(out, 0),
         me_w=placed["I"][2] - placed["I"][0] + 1, orig_w=placed["as"][2] - placed["as"][0] + 1, am_w=placed["am"][2] - placed["am"][0] + 1,
         word_gap_px=[placed["I"][0] - placed["as"][2] - 1, placed["am"][0] - placed["I"][2] - 1], line_w=nb[2] - nb[0] + 1, old_big_w=old_w, old_small_w=old["small_w"],
+        small_mid_row=0.5 * (min(placed["as"][1], placed["am"][1]) + max(placed["as"][3], placed["am"][3]) + 1), big_mid_row=0.5 * (placed["I"][1] + placed["I"][3] + 1),
         i_target=i_target, old_o=(old["o_w"], old["o_h"]), field_mode="block", block_cx=(nb[0] + nb[2] + 1) / 2.0,
     )
     return out, info
@@ -904,7 +910,7 @@ def main():
                 small=THREE[0], big=THREE[1], small2=THREE[2], order=ORDER, small_w=int(info["orig_w"]), small2_w=int(info["am_w"]), big_w=int(info["me_w"]), line_w=int(info["line_w"]), old_big_w=int(info["old_big_w"]),
                 small_px=round(info["orig_px"], 2), small_tracking_em=round(info["track_orig"] / info["orig_px"], 4), big_px=round(info["me_px"], 2), big_tracking_em=round(info["track_me"] / info["me_px"], 4),
                 big_h_px=int(info["me_h"]), big_target_h_px=int(info["i_target"]), big_wght=info["w_me"], small_wght=info["w_orig"], word_gap_px=info["word_gap_px"], word_gap_em=WORD_GAP,
-                baseline=round(info["base"], 2), ink_bottom_rows=info["base_lines"],
+                baseline=round(info["base"], 2), ink_bottom_rows=info["base_lines"], small_mid_row=round(info["small_mid_row"], 2), big_mid_row=round(info["big_mid_row"], 2),
                 mark_to_text_px=round(info["mark_to_text_new"], 1), mark_to_text_old_px=round(info["mark_to_text_old"], 1),
                 block_fits_mark=info["block_fits"], block_rows=[round(float(v), 1) for v in info["block"]], mark_rows=[round(float(v), 1) for v in info["win"]],
                 block_cy=round(info["block_cy"], 1), mark_cy=round(info["mark_cy"], 1), margins=info["margins"], margins_any=info["margins_any"], canvas_scale=round(info["canvas_scale"], 4), shift_px=info["shift"], field=info["field_mode"],
