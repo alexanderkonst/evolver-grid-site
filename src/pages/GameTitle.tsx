@@ -19,6 +19,20 @@ import "./GameTitle.css";
  */
 
 const HERO_SRC = "/game/hero_forest.webp";
+/** Title door etalon (Sasha, 2026-12-09, «4-ая – ОНО»): his hand Я inside the crystal at the exact screen centre,
+ *  rays as the 3D axes. RU first; EN/ES keep the old title until their hand names arrive. */
+const DOOR_HERO = "/game/door/hero_door.webp";
+const DOOR_SIGN: Record<string, string> = { ru: "/game/door/ya_ru.png" };
+const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = {
+  ru: {
+    start: "СТАРТ",
+    items: [
+      ["Новая игра", "Открой свою Уникальность"],
+      ["Загрузить игру", "Продолжи свой путь"],
+      ["Об игре", "История · Комната инвестора"],
+    ],
+  },
+};
 // The Telegram contact CTA now lives inside the room itself (InvestorRoom.tsx).
 const INVESTOR_HREF = "/investor";
 /** New Game · Load Game · About (the cursor wraps over these). Multiplayer removed (Sasha, 2026-12-09). */
@@ -255,7 +269,10 @@ const PlatonicSolid = ({
 };
 
 const TitleScreen = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const doorLang = (i18n.language || "").slice(0, 2);
+  const door = DOOR_SIGN[doorLang] ? doorLang : null;
+  const openedByStart = useRef(false);
   const reduceMotion = usePrefersReducedMotion();
   const heroSrc = useSceneSrc(HERO_SRC);
   const [active, setActive] = useState(0);
@@ -275,7 +292,7 @@ const TitleScreen = () => {
     { key: "load", label: "Load Game", hint: "Continue your journey", to: loadTo },
     // Sasha, 2026-11-02: ABOUT opens the Investor Room; TUTORIAL is gone from the menu.
     { key: "about", label: "About", hint: "The story · Investor Room", to: INVESTOR_HREF },
-  ];
+  ].map((item, i) => (door ? { ...item, label: DOOR_MENU[door].items[i][0], hint: DOOR_MENU[door].items[i][1] } : item));
 
   // Fonts + tab title, scoped to this page so index.html (and every other
   // page) stays untouched.
@@ -336,6 +353,14 @@ const TitleScreen = () => {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (window.scrollY > window.innerHeight * 0.6) return;
+      if (door && !started && (e.key === "Enter" || e.key === " ")) {
+        const el = document.activeElement;
+        if (el && el !== document.body && !el.closest(".gt-start")) return;
+        e.preventDefault();
+        openedByStart.current = true;
+        setStarted(true);
+        return;
+      }
       if (talent) {
         // One choice: Enter continues, nothing to move between.
         if (e.key === "Enter" && !document.activeElement?.closest(".gt-menu")) {
@@ -383,20 +408,32 @@ const TitleScreen = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", onPointer);
     };
-  }, [active, select, talent]);
+  }, [active, select, talent, door, started]);
+
+  // The door: once START opens the menu, the cursor lands on its first item.
+  useEffect(() => {
+    if (!door || !started || !openedByStart.current) return;
+    openedByStart.current = false;
+    const id = window.setTimeout(() => (talent ? continueRef.current : linkRefs.current[0])?.focus({ preventScroll: true }), 60);
+    return () => window.clearTimeout(id);
+  }, [door, started, talent]);
 
   return (
     <div className="gt-root">
       <div className="gt-grain" aria-hidden="true" />
       <main>
-        <section className="gt-screen" aria-label="Title screen">
+        <section
+          className={`gt-screen${door ? " gt-door" : ""}${door && started ? " is-open" : ""}`}
+          aria-label="Title screen"
+        >
           <img
             className="gt-screen__img"
-            src={heroSrc}
+            src={door ? DOOR_HERO : heroSrc}
             alt="A vertical beam of light descends through a crystal dodecahedron over a moonlit mountain lake; four small crystal solids (tetrahedron, icosahedron, cube, octahedron) rest on the misty horizon, catching its spectrum"
             decoding="async"
             style={reduceMotion ? { animation: "none" } : undefined}
           />
+          {door && <img className="gt-door__sign" src={DOOR_SIGN[door]} alt="" aria-hidden="true" decoding="async" />}
           {/* Lunar: an iridescent shimmer in the crystal's own light rays (lunar-world.css). */}
           <div
             className="gt-iris"
@@ -479,11 +516,16 @@ const TitleScreen = () => {
             tabIndex={started ? -1 : 0}
             aria-hidden={started || undefined}
             onClick={() => {
+              if (door) {
+                openedByStart.current = true;
+                setStarted(true);
+                return;
+              }
               setStarted(true);
               (talent ? continueRef.current : linkRefs.current[0])?.click();
             }}
           >
-            PRESS START
+            {door ? DOOR_MENU[door].start : "PRESS START"}
           </button>
         </section>
 

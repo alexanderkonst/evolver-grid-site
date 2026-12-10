@@ -251,3 +251,40 @@
 /* Intro v2: the quiet replay link under the copyright. */
 .gt-foot .gt-replay { display: inline-block; margin-top: 14px; color: inherit; opacity: 0.55; text-decoration: none; }
 .gt-foot .gt-replay:hover, .gt-foot .gt-replay:focus-visible { opacity: 0.9; }
+
+/* ---------- The door (Sasha, 2026-12-09): RU title etalon ----------
+   The crystal sits at the exact centre of the art (2752×1536) and `cover` keeps it at the centre of the screen.
+   His hand Я lies in the crystal as its own layer (screen blend), so no skin filter greys it.
+   START stands on the horizon line (art y 1063 of 1536); START opens the menu on the water. */
+.gt-door .gt-screen__img { object-position: 50% 50%; transform-origin: 50% 50%; }
+[data-skin] .gt-door .gt-screen__img { filter: none; }
+.gt-door .gt-iris { display: none !important; }
+.gt-door::after { background: linear-gradient(to bottom, rgba(var(--scene-bg-rgb), 0) 86%, var(--gt-bg) 100%); }
+.gt-door__sign {
+  position: absolute; left: 50%; top: 50%; z-index: 0; pointer-events: none;
+  width: max(18.605vw, 33.333svh); height: auto; aspect-ratio: 1;
+  mix-blend-mode: screen; transform: translate(-50%, -50%);
+  animation: gt-door-in 2.8s ease-out both, gt-door-burns 30s ease-in-out infinite alternate;
+}
+@keyframes gt-door-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gt-door-burns { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.06); } }
+.gt-door .gt-screen__head {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.gt-door .gt-start {
+  bottom: auto; top: calc(50% + max(10.719vw, 19.206svh)); transform: translate(-50%, -50%);
+  letter-spacing: 0.32em; padding: 0 28px 0 calc(28px - 0.32em);
+}
+.gt-door .gt-screen__copy { position: absolute; inset: 0; max-width: none; padding: 0; pointer-events: none; }
+.gt-door .gt-menu-wrap {
+  position: absolute; left: 50%; top: calc(50% + max(10.719vw, 19.206svh)); transform: translate(-50%, -22px);
+  width: min(560px, 92vw); padding: 18px 24px 22px; border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(6, 8, 12, 0.72), rgba(6, 8, 12, 0) 72%);
+  opacity: 0; visibility: hidden; animation: none; transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+}
+.gt-door.is-open .gt-menu-wrap { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.9s ease 0.2s, visibility 0s; }
+.gt-door .gt-rule, .gt-door .gt-tagline:not(.gt-back) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gt-door__sign { animation: none; }
+  .gt-door .gt-menu-wrap { transition: none; }
+}
