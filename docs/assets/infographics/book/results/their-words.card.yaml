@@ -11,7 +11,7 @@ text:
   center: "THEIR WORDS"
   steps:
     - {title: "Request", sub: "as they say it"}
-    - {title: "Offer", sub: "said back in their words"}
+    - {title: "Offer", sub: "in their words"}
     - {title: "Unpacking", sub: "their request opened"}
     - {title: "Progress", sub: "measured by their words"}
     - {title: "Result", sub: "named by them"}

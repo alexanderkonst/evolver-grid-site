@@ -203,7 +203,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     claim: "Seen change gets paid fairly.",
     claimStatus: "draft",
     cards: [
-      { id: "their-words", title: "You sell results when every step speaks the client's words", caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats.", image: "/infographics/book/results/their-words.png", status: "draft v1" },
+      { id: "their-language", title: "The client sees less. Out of love, speak their language", caption: "You see more than your client. They hear only their own words. So you meet them there.", image: "/infographics/book/results/their-language.png", status: "draft v1" },
+      { id: "their-words", title: "You sell results when every step speaks the client's words", caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats.", image: "/infographics/book/results/their-words.png", status: "draft v3" },
       { id: "VI.01", title: "The client rates each of their goals on their own 0–10 scale", caption: "Rated at the start, the middle and the end.", image: "/infographics/book/laws/VI.01.png", status: "draft v6" },
       { id: "VI.02", title: "Each goal is compared to what you expected", caption: "At the end, one question for each goal: \"How far did it come true?\"", image: "/infographics/book/laws/VI.02.png", status: "draft v6" },
       { id: "VI.03", title: "Seen Change Gets Paid Fairly", caption: "Show clients what moved, in their own words. Never ask them to price it.", image: "/infographics/book/laws/VI.03.png", status: "draft v6" },

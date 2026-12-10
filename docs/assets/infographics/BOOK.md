@@ -19,7 +19,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
 3. Branch A, default: Unique Business
    - 3.1 Business from first principles (20 cards)
    - 3.2 Choosing your client (11 cards)
-   - 3.3 Results and fair exchange (4 cards)
+   - 3.3 Results and fair exchange (5 cards)
    - 3.4 Founder-Market Fit Discovery (19 cards)
    - 3.5 From Excalibur to Build (12 cards)
    - 3.6 After the sword: walking the path (7 cards)
