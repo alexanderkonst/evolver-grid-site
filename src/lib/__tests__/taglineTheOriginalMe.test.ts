@@ -29,8 +29,8 @@ const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/pages/YouBeOriginal.tsx": 2,
 };
 
-/** Left as they were on purpose (Sasha 2026-12-10: do not change reveal, intro, themes or login): they still import the EN files directly. */
-const NOT_TOUCHED = ["src/components/game/RevelatoryHero.tsx", "src/components/game/WordlessIntro.tsx"];
+/** Reveal and intro (Sasha 2026-12-10): only the lockup file and its alt come from the helper; behaviour, timing and animation are as they were. */
+const REVEAL_AND_INTRO = ["src/components/game/RevelatoryHero.tsx", "src/components/game/WordlessIntro.tsx"];
 
 describe("tagline «I» / «YO» / «Я» · the lockup images are chosen by language and carry the word as alt text", () => {
   for (const [path, count] of Object.entries(LOCKUP_COMPONENTS)) {
@@ -55,12 +55,28 @@ describe("tagline «I» / «YO» / «Я» · the lockup images are chosen by lan
     for (const lng of ["en", "es", "ru"] as const) expect((catalogs[lng] as unknown as { brandLockup: { alt: string } }).brandLockup.alt).toBe(WORD[lng]);
   });
 
-  it("the intro lockup stays decorative (the promise line carries the words)", () => {
-    expect(source("src/components/game/WordlessIntro.tsx")).toMatch(/className="wi-brand__logo"[^>]*alt=""|alt=""[^>]*className="wi-brand__logo"/s);
+  it("the intro lockup is hidden from screen readers by its wrapper and takes its alt from the helper", () => {
+    const code = source("src/components/game/WordlessIntro.tsx");
+    expect(code).toMatch(/<div className="wi-brand" aria-hidden="true">/);
+    expect(code).toMatch(/className="wi-brand__logo" src=\{brandLogo\} alt=\{brandAlt\}/);
+    expect(code).toMatch(/const \{ main: brandLogo, alt: brandAlt \} = useTaglineLockups\(\)/);
   });
 
-  it("reveal and intro are not part of this change: they do not use the helper", () => {
-    for (const path of NOT_TOUCHED) expect(source(path)).not.toContain("taglineLockups");
+  it("the reveal lockup takes its file and alt from the helper (no stale «as I am»)", () => {
+    const code = source("src/components/game/RevelatoryHero.tsx");
+    expect(code).toMatch(/const taglineLockups = useTaglineLockups\(\)/);
+    expect(code).toContain("src={taglineLockups.lockup}");
+    expect(code).toContain("alt={taglineLockups.alt}");
+  });
+
+  it("reveal and intro use the helper and import no lockup file directly", () => {
+    for (const path of REVEAL_AND_INTRO) {
+      const code = source(path);
+      expect(code, path).toContain('from "@/lib/taglineLockups"');
+      expect(code, path).toMatch(/useTaglineLockups\(\)/);
+      expect(code, path).not.toMatch(/@\/assets\/you-be-original-/);
+      expect(code, path).not.toMatch(/alt="(as I am|I|YO|Я|the original ME|original ME)"/);
+    }
   });
 });
 

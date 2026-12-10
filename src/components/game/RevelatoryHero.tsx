@@ -21,7 +21,9 @@ import { useRevealSeen } from "@/hooks/useReturnMetric";
 // Day 119 (Sasha 2026-07-09): YOU · be original lockup — the inside-layer
 // brand (FYTT = door, YOU = inside). Signs the live post-reveal view;
 // excluded from the captured PNG. 640w webp, ~59KB.
-import youLockup from "@/assets/you-be-original-lockup.webp";
+// Issue #678: the lockup carries the one-word tagline (EN «I», ES «YO», RU «Я»), so its file
+// and alt come from useTaglineLockups() by language.
+import { useTaglineLockups } from "@/lib/taglineLockups";
 
 interface RevelatoryHeroProps {
     type: "appleseed" | "excalibur";
@@ -164,6 +166,7 @@ const RevelatoryHero = ({
     subtitle,
 }: RevelatoryHeroProps) => {
     const { t } = useTranslation();
+    const taglineLockups = useTaglineLockups();
     useRevealSeen(stripDecorativeGlyphs(title)); // return metric (#287): reveal_seen, once per device
     const isAppleseed = type === "appleseed";
 
@@ -529,8 +532,8 @@ const RevelatoryHero = ({
                     data-html2canvas-ignore="true"
                 >
                     <img
-                        src={youLockup}
-                        alt="as I am"
+                        src={taglineLockups.lockup}
+                        alt={taglineLockups.alt}
                         className="h-12 w-auto object-contain opacity-90 select-none"
                         draggable={false}
                         style={{
