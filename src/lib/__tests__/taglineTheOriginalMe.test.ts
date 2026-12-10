@@ -214,9 +214,9 @@ describe("tagline «as I am» / ES / RU · rules v4 (EN, ES)", () => {
   };
   const metricsOf = (lang: string) => JSON.parse(source(`docs/specs/tagline-the-original-me/compare/metrics-${lang}.json`)) as Record<string, M>;
 
-  for (const [lang, order] of [["en", "three_line"], ["es", "big_top"], ["ru", "small_top"]] as const) {
+  for (const [lang, order] of [["en", "one_line"], ["es", "big_top"], ["ru", "small_top"]] as const) {
     for (const name of LOCKUPS) {
-      it(`${lang} · ${name}: ${lang === "es" ? "YO above «original»" : lang === "ru" ? "«вот» above «Я»" : "«as» / «I» / «am», three lines"}`, () => {
+      it(`${lang} · ${name}: ${lang === "es" ? "YO above «original»" : lang === "ru" ? "«вот» above «Я»" : "«as I am», one line"}`, () => {
         expect(metricsOf(lang)[name].order).toBe(order);
       });
     }
@@ -274,67 +274,70 @@ describe("tagline «as I am» / ES / RU · rules v4 (EN, ES)", () => {
 });
 
 /**
- * EN «as I am» (Sasha, 2026-12-09): three stacked lines on one axis, «as» (small), «I» (big), «am» (small). Small words: Inter 400, tracking 0.08 em, one size for both.
- * «I»: Inter 425, as large as the block allows (target: the ink height of the old YOU). The block fits the height of the mark, is centred on the emblem, and one colour
- * field runs over all three lines. build.py writes the numbers to compare/metrics-en.json.
+ * EN «as I am» (Sasha, 2026-12-09 18:08 CST; it replaced the three-line layout): ONE line, no stacking. «as» and «am» are small (Inter 400, 0.08 em, one size for both),
+ * «I» is the emphasis word (Inter 425, 0.03 em, the old YOU's height, the role «Я» has in RU). The three words share one baseline; the line fits the mark, is centred on the
+ * emblem, and one colour field runs over it. build.py writes the numbers to compare/metrics-en.json.
  */
-describe("tagline «as I am» · EN three-line lockups", () => {
+describe("tagline «as I am» · EN one-line lockups", () => {
   const LOCKUPS = ["main", "lockup", "holo", "holo-transparent"];
   type E = {
-    small: string; big: string; small2: string; order: string; small_w: number; small2_w: number; big_w: number; small_px: number; small_tracking_em: number;
-    big_h_px: number; big_target_h_px: number; big_wght: number; small_wght: number; gap_top_px: number; gap_bottom_px: number; gap_old_px: number;
+    small: string; big: string; small2: string; order: string; small_w: number; small2_w: number; big_w: number; line_w: number; old_big_w: number;
+    small_px: number; small_tracking_em: number; big_px: number; big_tracking_em: number;
+    big_h_px: number; big_target_h_px: number; big_wght: number; small_wght: number; word_gap_px: number[]; baseline: number; ink_bottom_rows: Record<string, number>;
     mark_to_text_px: number; mark_to_text_old_px: number; block_fits_mark: boolean; block_rows: number[]; mark_rows: number[]; block_cy: number; mark_cy: number;
-    margins: { left: number; right: number; top: number; bottom: number }; field: string; small_cx: number; small2_cx: number; big_cx: number;
+    margins: { left: number; right: number; top: number; bottom: number }; field: string;
   };
   const metrics = () => JSON.parse(source("docs/specs/tagline-the-original-me/compare/metrics-en.json")) as Record<string, E>;
 
   for (const name of LOCKUPS) {
-    it(`${name}: «as» above «I» above «am», one axis`, () => {
+    it(`${name}: «as I am» in ONE line, in that order, on one baseline (no stacking)`, () => {
       const x = metrics()[name];
-      expect([x.small, x.big, x.small2, x.order]).toEqual(["as", "I", "am", "three_line"]);
-      expect(Math.abs(x.small_cx - x.big_cx)).toBeLessThanOrEqual(1);
-      expect(Math.abs(x.small2_cx - x.big_cx)).toBeLessThanOrEqual(1);
+      expect([x.small, x.big, x.small2, x.order]).toEqual(["as", "I", "am", "one_line"]);
+      // the lowest ink row of the three words is the same within the round letters' overshoot (1 px)
+      const rows = Object.values(x.ink_bottom_rows);
+      expect(rows).toHaveLength(3);
+      expect(Math.max(...rows) - Math.min(...rows)).toBeLessThanOrEqual(1);
+      // one line: the line is not taller than «I» plus the overshoot
+      expect(x.block_rows[1] - x.block_rows[0]).toBeLessThanOrEqual(x.big_h_px + 1.5);
     });
 
-    it(`${name}: small words Inter 400 at 0.08 em, «I» Inter 425`, () => {
+    it(`${name}: «as» and «am» are one size, Inter 400 at 0.08 em; «I» is Inter 425 at 0.03 em and larger`, () => {
       const x = metrics()[name];
       expect(x.small_wght).toBe(400);
       expect(x.big_wght).toBe(425);
       expect(Math.abs(x.small_tracking_em - 0.08)).toBeLessThanOrEqual(0.002);
+      expect(Math.abs(x.big_tracking_em - 0.03)).toBeLessThanOrEqual(0.002);
+      expect(x.big_px).toBeGreaterThan(2 * x.small_px);
     });
 
-    it(`${name}: «I» is as large as the block allows (at most the old YOU height), the block fits the mark and is centred on the emblem`, () => {
+    it(`${name}: «I» has the height of the old YOU, the line fits the mark and is centred on the emblem`, () => {
       const x = metrics()[name];
-      expect(x.big_h_px).toBeLessThanOrEqual(x.big_target_h_px);
-      expect(x.big_h_px).toBeGreaterThanOrEqual(0.75 * x.big_target_h_px);
+      expect(Math.abs(x.big_h_px - x.big_target_h_px)).toBeLessThanOrEqual(2);
       expect(x.block_fits_mark).toBe(true);
-      expect(x.block_rows[0]).toBeGreaterThanOrEqual(x.mark_rows[0] - 0.5);
-      expect(x.block_rows[1]).toBeLessThanOrEqual(x.mark_rows[1] + 0.5);
+      expect(x.block_rows[0]).toBeGreaterThanOrEqual(x.mark_rows[0]);
+      expect(x.block_rows[1]).toBeLessThanOrEqual(x.mark_rows[1]);
       expect(Math.abs(x.block_cy - x.mark_cy)).toBeLessThanOrEqual(1);
-      // "as" and "am" fill what is left: any more room would have gone to «I» (up to its target)
-      const left = x.mark_rows[1] - x.mark_rows[0] - (x.block_rows[1] - x.block_rows[0]);
-      expect(x.big_h_px >= x.big_target_h_px - 1 || left <= 4).toBe(true);
     });
 
-    it(`${name}: both gaps are the old gap between YOU and «be original.»; mark-to-text distance is the old one`, () => {
+    it(`${name}: bar-to-text distance is the old one; the line is not wider than the old YOU block; words are evenly spaced`, () => {
       const x = metrics()[name];
-      expect(Math.abs(x.gap_top_px - x.gap_old_px)).toBeLessThanOrEqual(1.5);
-      expect(Math.abs(x.gap_bottom_px - x.gap_old_px)).toBeLessThanOrEqual(1.5);
       expect(Math.abs(x.mark_to_text_px - x.mark_to_text_old_px)).toBeLessThanOrEqual(1);
+      expect(x.line_w).toBeLessThanOrEqual(x.old_big_w);
+      expect(Math.abs(x.word_gap_px[0] - x.word_gap_px[1])).toBeLessThanOrEqual(1);
     });
 
-    it(`${name}: one colour field over all three lines; the lockup is centred on its canvas, nothing touches the edge`, () => {
+    it(`${name}: one colour field over the line; the lockup is centred on its canvas, nothing touches the edge`, () => {
       const x = metrics()[name];
       expect(x.field).toBe("block");
       expect(Math.abs(x.margins.left - x.margins.right)).toBeLessThanOrEqual(1);
-      expect(Math.min(x.margins.left, x.margins.right, x.margins.top, x.margins.bottom)).toBeGreaterThanOrEqual(1);
+      expect(Math.min(x.margins.left, x.margins.right, x.margins.top, x.margins.bottom)).toBeGreaterThanOrEqual(6);
     });
   }
 
-  it("the small words are one size and the same across the four lockups' ratio to «I» (no lockup has a different look)", () => {
+  it("the small words keep the same ratio to «I» in all four lockups (no lockup has a different look)", () => {
     const all = metrics();
-    const ratio = LOCKUPS.map((n) => all[n].small_px / all[n].big_h_px);
-    expect(Math.max(...ratio) - Math.min(...ratio)).toBeLessThan(0.25);
+    const ratio = LOCKUPS.map((n) => all[n].small_px / all[n].big_px);
+    expect(Math.max(...ratio) - Math.min(...ratio)).toBeLessThan(0.05);
   });
 
   it("the before/after sheets are committed (white and dark, all four)", () => {

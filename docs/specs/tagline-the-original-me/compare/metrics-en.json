@@ -3,55 +3,63 @@
     "small": "as",
     "big": "I",
     "small2": "am",
-    "order": "three_line",
+    "order": "one_line",
     "small_w": 44,
     "small2_w": 59,
-    "big_w": 13,
+    "big_w": 14,
+    "line_w": 145,
+    "old_big_w": 288,
     "small_px": 44.21,
     "small_tracking_em": 0.08,
-    "big_px": 135.63,
-    "big_h_px": 99,
+    "big_px": 143.05,
+    "big_tracking_em": 0.03,
+    "big_h_px": 105,
     "big_target_h_px": 104,
     "big_wght": 425.0,
     "small_wght": 400.0,
-    "gap_top_px": 25,
-    "gap_bottom_px": 25,
-    "gap_old_px": 25,
+    "word_gap_px": [
+      14,
+      14
+    ],
+    "word_gap_em": 0.32,
+    "baseline": 367.5,
+    "ink_bottom_rows": {
+      "as": 368,
+      "I": 368,
+      "am": 368
+    },
     "mark_to_text_px": 43.0,
     "mark_to_text_old_px": 43.0,
     "block_fits_mark": true,
     "block_rows": [
-      217.0,
-      413.0
+      263.0,
+      368.0
     ],
     "mark_rows": [
       217.0,
       414.0
     ],
-    "block_cy": 315.0,
+    "block_cy": 315.5,
     "mark_cy": 315.5,
     "margins": {
-      "left": 256,
-      "right": 256,
+      "left": 213,
+      "right": 213,
       "top": 217,
       "bottom": 226
     },
     "margins_any": {
-      "left": 163,
-      "right": 256,
+      "left": 120,
+      "right": 213,
       "top": 48,
       "bottom": 48
     },
     "canvas_scale": 1.0,
-    "shift_px": 135,
+    "shift_px": 92,
     "field": "block",
-    "small_cx": 435.0,
-    "small2_cx": 434.5,
-    "big_cx": 434.5,
-    "block_cx": 434.75,
+    "block_cx": 477.5,
     "file_margins": {
-      "left": 163,
-      "right": 256,
+      "left": 120,
+      "right": 213,
       "top": 48,
       "bottom": 48
     }
@@ -60,26 +68,37 @@
     "small": "as",
     "big": "I",
     "small2": "am",
-    "order": "three_line",
+    "order": "one_line",
     "small_w": 48,
-    "small2_w": 64,
-    "big_w": 13,
+    "small2_w": 65,
+    "big_w": 16,
+    "line_w": 159,
+    "old_big_w": 394,
     "small_px": 48.26,
     "small_tracking_em": 0.08,
-    "big_px": 137.91,
-    "big_h_px": 101,
+    "big_px": 165.06,
+    "big_tracking_em": 0.03,
+    "big_h_px": 121,
     "big_target_h_px": 120,
     "big_wght": 425.0,
     "small_wght": 400.0,
-    "gap_top_px": 14,
-    "gap_bottom_px": 14,
-    "gap_old_px": 14,
+    "word_gap_px": [
+      15,
+      15
+    ],
+    "word_gap_em": 0.32,
+    "baseline": 157.5,
+    "ink_bottom_rows": {
+      "as": 158,
+      "I": 158,
+      "am": 158
+    },
     "mark_to_text_px": 35.0,
     "mark_to_text_old_px": 35.0,
     "block_fits_mark": true,
     "block_rows": [
-      8.0,
-      187.0
+      37.0,
+      158.0
     ],
     "mark_rows": [
       7.0,
@@ -88,27 +107,24 @@
     "block_cy": 97.5,
     "mark_cy": 97.5,
     "margins": {
-      "left": 183,
-      "right": 182,
+      "left": 135,
+      "right": 136,
       "top": 7,
       "bottom": 10
     },
     "margins_any": {
-      "left": 180,
-      "right": 182,
+      "left": 132,
+      "right": 136,
       "top": 6,
       "bottom": 7
     },
     "canvas_scale": 0.9495,
-    "shift_px": 164,
+    "shift_px": 116,
     "field": "block",
-    "small_cx": 261.0,
-    "small2_cx": 261.0,
-    "big_cx": 261.5,
-    "block_cx": 261.14,
+    "block_cx": 308.5,
     "file_margins": {
-      "left": 180,
-      "right": 182,
+      "left": 132,
+      "right": 136,
       "top": 6,
       "bottom": 7
     }
@@ -117,55 +133,63 @@
     "small": "as",
     "big": "I",
     "small2": "am",
-    "order": "three_line",
+    "order": "one_line",
     "small_w": 58,
-    "small2_w": 78,
-    "big_w": 12,
+    "small2_w": 77,
+    "big_w": 16,
+    "line_w": 189,
+    "old_big_w": 349,
     "small_px": 57.99,
     "small_tracking_em": 0.08,
-    "big_px": 134.58,
-    "big_h_px": 99,
+    "big_px": 171.94,
+    "big_tracking_em": 0.03,
+    "big_h_px": 125,
     "big_target_h_px": 125,
     "big_wght": 425.0,
     "small_wght": 400.0,
-    "gap_top_px": 25,
-    "gap_bottom_px": 26,
-    "gap_old_px": 26,
+    "word_gap_px": [
+      19,
+      19
+    ],
+    "word_gap_em": 0.32,
+    "baseline": 177.0,
+    "ink_bottom_rows": {
+      "as": 178,
+      "I": 177,
+      "am": 177
+    },
     "mark_to_text_px": 47.0,
     "mark_to_text_old_px": 47.0,
     "block_fits_mark": true,
     "block_rows": [
-      9.0,
-      220.0
+      52.0,
+      178.0
     ],
     "mark_rows": [
       8.0,
       221.0
     ],
-    "block_cy": 114.5,
+    "block_cy": 115.0,
     "mark_cy": 114.5,
     "margins": {
-      "left": 155,
-      "right": 155,
+      "left": 99,
+      "right": 99,
       "top": 8,
       "bottom": 8
     },
     "margins_any": {
-      "left": 154,
-      "right": 155,
+      "left": 98,
+      "right": 99,
       "top": 6,
       "bottom": 6
     },
     "canvas_scale": 0.9476,
-    "shift_px": 137,
+    "shift_px": 81,
     "field": "block",
-    "small_cx": 309.0,
-    "small2_cx": 309.0,
-    "big_cx": 309.0,
-    "block_cx": 309.0,
+    "block_cx": 364.5,
     "file_margins": {
-      "left": 154,
-      "right": 155,
+      "left": 98,
+      "right": 99,
       "top": 6,
       "bottom": 6
     }
@@ -174,55 +198,63 @@
     "small": "as",
     "big": "I",
     "small2": "am",
-    "order": "three_line",
+    "order": "one_line",
     "small_w": 77,
     "small2_w": 104,
-    "big_w": 18,
+    "big_w": 22,
+    "line_w": 253,
+    "old_big_w": 475,
     "small_px": 77.55,
     "small_tracking_em": 0.08,
-    "big_px": 184.14,
-    "big_h_px": 134,
+    "big_px": 232.46,
+    "big_tracking_em": 0.03,
+    "big_h_px": 170,
     "big_target_h_px": 169,
     "big_wght": 425.0,
     "small_wght": 400.0,
-    "gap_top_px": 36,
-    "gap_bottom_px": 36,
-    "gap_old_px": 36,
+    "word_gap_px": [
+      25,
+      25
+    ],
+    "word_gap_em": 0.32,
+    "baseline": 238.5,
+    "ink_bottom_rows": {
+      "as": 239,
+      "I": 239,
+      "am": 239
+    },
     "mark_to_text_px": 65.0,
     "mark_to_text_old_px": 65.0,
     "block_fits_mark": true,
     "block_rows": [
-      9.0,
-      298.0
+      69.0,
+      239.0
     ],
     "mark_rows": [
       9.0,
       299.0
     ],
-    "block_cy": 153.5,
+    "block_cy": 154.0,
     "mark_cy": 154.0,
     "margins": {
-      "left": 206,
-      "right": 206,
+      "left": 132,
+      "right": 131,
       "top": 8,
       "bottom": 8
     },
     "margins_any": {
-      "left": 204,
-      "right": 206,
+      "left": 130,
+      "right": 131,
       "top": 6,
       "bottom": 6
     },
     "canvas_scale": 0.961,
-    "shift_px": 188,
+    "shift_px": 114,
     "field": "block",
-    "small_cx": 413.5,
-    "small2_cx": 413.0,
-    "big_cx": 413.0,
-    "block_cx": 413.0,
+    "block_cx": 487.5,
     "file_margins": {
-      "left": 204,
-      "right": 206,
+      "left": 130,
+      "right": 131,
       "top": 6,
       "bottom": 6
     }
