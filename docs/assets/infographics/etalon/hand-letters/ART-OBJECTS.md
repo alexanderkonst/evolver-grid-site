@@ -1,5 +1,9 @@
 # Hand letters as art objects
 
+## Why three (Sasha, 2026-12-10 00:00)
+RU: «Каждый мой арт-объект из этих трех получился как мое считывание цивилизационных кодов за этими тремя языками. И это очень красиво!»
+EN: Each of the three art objects came out as my reading of the civilizational codes behind its language: Я (Russian), I (English), YO (Spanish).
+
 Sasha's own words; these texts go under the letters when shown as art objects. RU original first, EN for the artifact.
 
 ## YO (Sasha, 2026-12-09 23:39)

@@ -11,3 +11,6 @@ Sasha's hand-drawn letters (black paper, gold paint, electrum white, soft UV neo
 - `refs/uv-neon/`: Sasha's 4 reference photos of how the neon glows (UV-reactive ink under blacklight: pale mint/cyan-green, soft, bleeding into violet ambient). Not saturated lime.
 - Materials: gold = real gold; white = electrum (natural gold-silver alloy); black = ink; neon = UV fluorescence per refs. Code-drawn materials v0.1 rejected 2026-12-09 («клипарт из 90х»): materials are made photoreal from real references.
 - `refs/electrum/electrum-crystal-on-black.jpg`: natural electrum crystal on black (source: le-comptoir-geologique.com electrum encyclopedia), pale silver-gold, the white metal of I.
+
+## Etalon rule (Sasha, 2026-12-10)
+A hand word for a language is a reading of that language's civilizational code, not a translation. Я, I and YO are three readings of three civilizations; each door word in a new language is drawn by Sasha by hand as such a reading (see ART-OBJECTS.md, «Why three»).
