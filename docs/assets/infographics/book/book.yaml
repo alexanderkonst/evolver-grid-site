@@ -105,7 +105,7 @@ chapters:
         relates:
           - {to: "2.1", kind: supports}
         cards:
-          - {id: find-clients, spec: ideal-client/find-clients.card.yaml, status: draft v1}
+          - {id: find-clients, spec: ideal-client/find-clients.card.yaml, status: approved v1}   # Sasha 2026-12-09 22:49
           - {id: ideal-client-01, spec: ideal-client/ideal-client-01.card.yaml, status: draft v1}
           - {id: ideal-client-02, spec: ideal-client/ideal-client-02.card.yaml, status: draft v1}
           - {id: ideal-client-03, spec: ideal-client/ideal-client-03.card.yaml, status: draft v1}
@@ -123,7 +123,7 @@ chapters:
         claim_status: draft
         cards:
           - {id: their-language, spec: results/their-language.card.yaml, status: approved v1}   # Sasha 2026-12-09 21:29 «великолепно!!! В книгу»
-          - {id: their-words, spec: results/their-words.card.yaml, status: draft v3}
+          - {id: their-words, spec: results/their-words.card.yaml, status: approved v1}   # Sasha 2026-12-09 22:49 «По всему - да. принимаем.»
           - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
           - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
           - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}
