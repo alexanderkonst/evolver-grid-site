@@ -1,0 +1,27 @@
+# Book section 3.8 (Antenna and Laser). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named) and his chat ask 2026-12-10 12:30 MST; book-ready series asked 2026-12-10 16:02 CST.
+id: clients-laser
+chapter: '3.8'
+number: 6
+of: 7
+title: Focused light reaches the stranger who is yours
+caption: 'Light scatters. One frequency, one direction: a cold reach-out without the hunt.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Finding clients · Laser
+  photo: clients-laser.jpg
+  parts:
+  - title: Pump
+    sub: your desire
+  - title: Gain medium
+    sub: your talent
+  - title: Back mirror
+    sub: know yourself
+  - title: Front mirror
+    sub: your offer
+  - title: Beam
+    sub: one person
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-laser.jpg (Hark, generate_image 2026-12-10)

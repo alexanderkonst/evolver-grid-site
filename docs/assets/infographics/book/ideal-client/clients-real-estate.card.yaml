@@ -1,0 +1,20 @@
+# Book section 3.8 (Antenna and Laser). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named) and his chat ask 2026-12-10 12:30 MST; book-ready series asked 2026-12-10 16:02 CST.
+id: clients-real-estate
+chapter: '3.8'
+number: 4
+of: 7
+title: Your profiles are real estate that pulls
+caption: Write your business in one precise sentence; plant it on every surface you own.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Finding clients · Real estate
+  photo: clients-real-estate.jpg
+  sign: One sentence
+  signs: written once
+  wall: Every surface
+  walls: bio, profile, signature
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-real-estate.jpg (Hark, generate_image 2026-12-10)

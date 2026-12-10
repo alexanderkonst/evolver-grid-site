@@ -1,0 +1,20 @@
+# Book section 3.8 (Antenna and Laser). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named) and his chat ask 2026-12-10 12:30 MST; book-ready series asked 2026-12-10 16:02 CST.
+id: clients-sequence
+chapter: '3.8'
+number: 7
+of: 7
+title: One way, done fully, is enough to start
+caption: Some thrive on clarity alone. Add a way once the first runs itself.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Finding clients · Start
+  photo: clients-sequence.jpg
+  first: Start here
+  firsts: one way
+  next: Then the next
+  nexts: when it runs
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-sequence.jpg (Hark, generate_image 2026-12-10)

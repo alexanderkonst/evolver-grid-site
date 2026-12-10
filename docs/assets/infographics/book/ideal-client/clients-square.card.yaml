@@ -1,0 +1,24 @@
+# Book section 3.8 (Antenna and Laser). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named) and his chat ask 2026-12-10 12:30 MST; book-ready series asked 2026-12-10 16:02 CST.
+id: clients-square
+chapter: '3.8'
+number: 2
+of: 7
+title: Four ways bring your people to you
+caption: The antenna draws them in; the laser reaches out. Each has yin and yang.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Finding clients · Four ways
+  photo: clients-square.jpg
+  q1: Specificity
+  q1s: antenna · yin
+  q2: Real estate
+  q2s: antenna · yang
+  q3: Warm reach-out
+  q3s: laser · yin
+  q4: Cold reach-out
+  q4s: laser · yang
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-square.jpg (Hark, generate_image 2026-12-10)

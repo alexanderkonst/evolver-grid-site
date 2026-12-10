@@ -1,4 +1,4 @@
-# Template · Infographic card · v2.5 (2026-12-07)
+# Template · Infographic card · v2.6 (2026-12-10)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -132,7 +132,7 @@ Registered as an etalon in [docs/core/etalon.md](../core/etalon.md#registered-et
 |---|---|---|---|
 | S1 | Read the transcript; list the key moments in session order, in Sasha's words | a numbered list of moments | every moment has a timestamp from the transcript |
 | S2 | For each moment, grep the BOOK.md claims; where a card already says it, reuse that card | a reuse map (moment → card id or "new") | no new card repeats a Book claim |
-| S3 | Make each new card by W1–W6 in generic words: no client name, no client data | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` | lint PASS; a stranger reading the card cannot tell who the client is |
+| S3 | Make each new card by W1–W6 in generic words: no client name, no client data; book-ready from the first draft, one idea per card, in logical order (rule 10) | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` | lint PASS; a stranger reading the card cannot tell who the client is |
 | S4 | Place the series as one new section of chapter 3 after the newest one, so no existing numbering moves; `git pull` first, another chat may have added a section | book.yaml entries, `status: draft` | `book_build.py --check` PASS; `approved` only on Sasha's yes (W6) |
 | S5 | Session PDF for the client: a cover + all cards (new and reused) in session order; private, never in the repo; Sasha sends it himself | `<Client>_Session_<date>_in_Pictures.pdf` | every page opened and looked at; nothing sent by Hark |
 | S6 | Feed back: write what this batch taught into the lessons below (or into the module it changes, M1–M7), dated; bump this section's version and add a changelog line | a dated lesson line, or "no new lesson" in the trace | the next batch starts from the updated text |
@@ -152,7 +152,7 @@ A card gets its place in BOOK.md first, then it is drawn. One card = one entry. 
 ### Title = the shift (first principle, Sasha, 2026-11-27 16:25 MST)
 > «мне кажется лучше название, собственно весь инсайт в одной мысли, это же лучший исход от инфографики. Результат сдвига назван самыми крупными буквами!!!»
 
-The best outcome of an infographic is the whole insight in one thought, and the result of the shift named in the biggest letters. This is the one source (points 1–9, including format and figure below); the kit README, BOOK.md and course-update link here and do not restate it.
+The best outcome of an infographic is the whole insight in one thought, and the result of the shift named in the biggest letters. This is the one source (points 1–10, including format, figure and series below); the kit README, BOOK.md and course-update link here and do not restate it.
 
 1. **The title is the whole insight as one complete thought** (a claim with a verb), the state AFTER the shift. "Life energy is received, not only generated", "You are a river, not a battery", "Excitement is your body's compass". Not a topic or a name ("The Bashar Formula", "Energy").
 2. **The title is the largest type on the card.** Nothing else competes with it.
@@ -163,6 +163,7 @@ The best outcome of an infographic is the whole insight in one thought, and the 
 7. **Icons (iconography): the same rule in picture form.** The "after" side is the shift; the icon's spec names that shift in one phrase (`shift:` field, [kit README → App icons](../assets/infographics/kit/README.md#app-icons)).
 8. **Format is fixed** (Sasha, 2026-11-27 16:37 MST: «не отходим от него НИ В ЧЕМ»). Every card uses the kit's standard format: the engine-v4 skin, `K.card(spec)`, with its eyebrow, neon title, caption, footer, fonts, sizes and margins. No deviation in anything. A card that seems to need another format is not drawn that way; the format is changed for all cards first, on Sasha's yes.
 9. **Figures are full-colour images** (Sasha, 2026-11-27 16:37 MST: «используем теперь внутри цветное изображение впредь»), not plain geometric shapes. Photoreal nature forms; the structure of the idea maps onto the form: five steps at the five rays of a five-ribbed flower, a cycle as a circle, "You" at the centre. Lighting may carry mood (moonlight on ADP Body). The photo is not recoloured or tinted; a soft fade of its edges into the card background is fine. Photos live next to the cards in a `photos/` folder (ADP: `docs/assets/infographics/book/adp/photos/`). Rule 8 still holds: the photo fills the figure area of the standard card and nothing else on the card changes.
+10. **A series is book-ready from the first draft, one idea per card, in logical order** (Sasha, 2026-12-10 16:02 CST: «Сделай инфографику сразу коммерческого уровня (готовые для книги)… Столько карточек сколько нужно будет чтобы передать по одной идее за раз, в логичной последовательности»). When a topic needs several cards, no rough version comes first: every card passes W1–W6 and the etalon check before Sasha sees it. The number of cards follows the ideas, not a target: map → each part → where to start. The order is the reader's path (the whole first, then each part, then the first step), and every card's `number / of` matches it. Worked example: section 3.8 Antenna and Laser (clients-two-ways … clients-sequence, 7 cards).
 
 Worked example, ADP Body (2026-11-27): B01 "Excitement is your body's compass" (moonlit five-ribbed flower, the five steps at the five ribs, "You" at the centre); B02 "Life energy is received, not only generated"; B03 "You are a river, not a battery" (split out of B02 on Sasha's word). Re-rendered with photo figures in #569.
 
@@ -198,6 +199,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.6 (2026-12-10): rule 10, a series is book-ready from the first draft, one idea per card, in logical order; S3 points to it (Sasha 16:02 CST). No module or card changed.
 - v2.5 (2026-12-07): Session series registered as an etalon; shift + check, gate column, S6 feed-back step, privacy of the PDF (Sasha 19:36 MST: «сделай как рекомендуешь и улучши»).
 - v2.4 (2026-12-07): Session series S1–S5 and lessons from two client-session batches (Sasha 19:06 MST).
 - v2.3 (2026-11-29): link to [book-change.md](./book-change.md) v1.0 (the change engine, issue #580 W2) in the meta-description and in "Changing a module" step 5. No rule, module or card changed.

@@ -182,7 +182,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     claimStatus: "draft",
     relates: [{ to: "2.1", kind: "supports" }],
     cards: [
-      { id: "find-clients", title: "To find clients, find yourself", caption: "Your ideal client is you, a few steps back. Know yourself, and you know whom to look for, where they are and what to say.", image: "/infographics/book/ideal-client/find-clients.png", status: "draft v1" },
+      { id: "find-clients", title: "To find clients, find yourself", caption: "Your ideal client is you, a few steps back. Know yourself, and you know whom to look for, where they are and what to say.", image: "/infographics/book/ideal-client/find-clients.png", status: "approved v1" },
       { id: "ideal-client-01", title: "Your Ideal Client Is You", caption: "No one else is you. So measure everyone by how close they are to you.", image: "/infographics/book/ideal-client/ideal-client-01.png", status: "draft v1" },
       { id: "ideal-client-02", title: "Two corners make them like you, one corner makes them want to buy", caption: "Identity and myth are similar. Threshold is the difference.", image: "/infographics/book/ideal-client/ideal-client-02.png", status: "draft v1" },
       { id: "ideal-client-03", title: "Marketing speaks to identity, myth and threshold", caption: "Speak to who they are, what they believe, and where they are crossing.", image: "/infographics/book/ideal-client/ideal-client-03.png", status: "draft v1" },
@@ -205,7 +205,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     claimStatus: "draft",
     cards: [
       { id: "their-language", title: "The client sees less. Out of love, speak their language", caption: "You see more than your client. They hear only their own words. So you meet them there.", image: "/infographics/book/results/their-language.png", status: "approved v1" },
-      { id: "their-words", title: "You sell results when every step speaks the client's words", caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats.", image: "/infographics/book/results/their-words.png", status: "draft v3" },
+      { id: "their-words", title: "You sell results when every step speaks the client's words", caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats.", image: "/infographics/book/results/their-words.png", status: "approved v1" },
       { id: "VI.01", title: "The client rates each of their goals on their own 0–10 scale", caption: "Rated at the start, the middle and the end.", image: "/infographics/book/laws/VI.01.png", status: "draft v6" },
       { id: "VI.02", title: "Each goal is compared to what you expected", caption: "At the end, one question for each goal: \"How far did it come true?\"", image: "/infographics/book/laws/VI.02.png", status: "draft v6" },
       { id: "VI.03", title: "Seen Change Gets Paid Fairly", caption: "Show clients what moved, in their own words. Never ask them to price it.", image: "/infographics/book/laws/VI.03.png", status: "draft v6" },
@@ -300,6 +300,24 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "D07", title: "Life initiates them; you guide the crossing", caption: "People arrive at the precipice of a big life change. The ready ones cross.", image: "/infographics/book/doors/D07.png", status: "draft v1" },
       { id: "D08", title: "Finishing the foundation stops the energy leak", caption: "Small on paper, major in energy. Set it, and everything starts working.", image: "/infographics/book/doors/D08.png", status: "draft v1" },
       { id: "D09", title: "You already have the content; structure is the launch", caption: "Years of practice fill every room. Give them walls and doors.", image: "/infographics/book/doors/D09.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "3.8",
+    title: "Antenna and Laser",
+    depth: 2,
+    coming: false,
+    claim: "Your uniqueness works both ways.",
+    claimStatus: "draft",
+    relates: [{ to: "3.2", kind: "supports" }, { to: "3.7", kind: "supports" }],
+    cards: [
+      { id: "clients-two-ways", title: "Your uniqueness works both ways", caption: "As an antenna, your people find you. As a laser, you find them.", image: "/infographics/book/ideal-client/clients-two-ways.png", status: "draft v1" },
+      { id: "clients-square", title: "Four ways bring your people to you", caption: "The antenna draws them in; the laser reaches out. Each has yin and yang.", image: "/infographics/book/ideal-client/clients-square.png", status: "draft v1" },
+      { id: "clients-antenna", title: "Clarity about your client is magnetism", caption: "The field sees what you see. Name who you serve, sharper each time.", image: "/infographics/book/ideal-client/clients-antenna.png", status: "draft v1" },
+      { id: "clients-real-estate", title: "Your profiles are real estate that pulls", caption: "Write your business in one precise sentence; plant it on every surface you own.", image: "/infographics/book/ideal-client/clients-real-estate.png", status: "draft v1" },
+      { id: "clients-warm", title: "Write to the one who comes to mind", caption: "Not everyone. One unedited message now, then wait for the next name.", image: "/infographics/book/ideal-client/clients-warm.png", status: "draft v1" },
+      { id: "clients-laser", title: "Focused light reaches the stranger who is yours", caption: "Light scatters. One frequency, one direction: a cold reach-out without the hunt.", image: "/infographics/book/ideal-client/clients-laser.png", status: "draft v1" },
+      { id: "clients-sequence", title: "One way, done fully, is enough to start", caption: "Some thrive on clarity alone. Add a way once the first runs itself.", image: "/infographics/book/ideal-client/clients-sequence.png", status: "draft v1" },
     ],
   },
   {
