@@ -1,0 +1,10 @@
+# Hand letters Я / I / YO: restoration corpus
+
+Sasha's hand-drawn letters (black paper, gold paint, electrum white, soft UV neon), restored to photoreal without losing his hand.
+
+- `sources/IMG_4342-ya-i-yo.jpg`: the original photo (2026-12-09). Never edited.
+- `RESTORATION.md`: the architecture (stages 0–5, «да» at each stage).
+- `DECISIONS.md`: DNA of each letter in Sasha's words + verdicts, newest last.
+- `dna-yo-v0.2.jpg`: DNA sheet YO.
+- `refs/uv-neon/`: Sasha's 4 reference photos of how the neon glows (UV-reactive ink under blacklight: pale mint/cyan-green, soft, bleeding into violet ambient). Not saturated lime.
+- Materials: gold = real gold; white = electrum (natural gold-silver alloy); black = ink; neon = UV fluorescence per refs. Code-drawn materials v0.1 rejected 2026-12-09 («клипарт из 90х»): materials are made photoreal from real references.

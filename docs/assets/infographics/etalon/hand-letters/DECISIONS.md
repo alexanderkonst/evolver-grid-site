@@ -1,0 +1,32 @@
+# Restoration Etalon v0.1 (architecture approved by Sasha 2026-12-09 23:33: «ДА ПО ВСЕМУ»)
+Goal: Sasha's hand sketches (Я, I, YO) become a new quality: every design idea kept, execution restored digitally. Very cool art design, no longer rough.
+
+## Principle
+The sketch is a score, not pixels to filter. Split INTENT (what he meant) from EXECUTION (how the marker landed). Keep intent exactly, re-execute it in real materials. Hand stays visible; accidents go.
+
+## Stages (each shown to Sasha: да / правка)
+0. Design DNA. Per letter, a named list of elements and meanings: skeleton, black outline, body fill, inlays, halo, symbols. YO: Y = grail, O = vesica piscis. I: gold vine winding the stem, electrum bands. Я: electrum and gold lines running inside the black outline. Sasha confirms or corrects the list.
+1. Materials (his words): halo = soft tonal neon (not bright, emissive, pale); gold paint = gold (metal, warm, specular, fine glitter); white = white metallic, electrum (cool-warm silver, bright highlights); outline = deep black ink; body colours sampled from his photo.
+2. Geometry restored. Centre lines and contours traced from his photo. Low-frequency shape kept (his proportions, curves, asymmetry, symbols); high-frequency jitter removed (wobble, gaps, smudges, uneven widths he did not mean). Tolerance set so overlay with the original still matches.
+3. Material render. Each element on its own layer: height from the stroke, light on metals, glow on neon. Done in code (2.5D), real, not flat vector. Geometry locked, so no AI redraw can change a shape.
+4. Fidelity check. Overlay on his original; all DNA elements present; symbols intact; materials read right; still his hand. Fails go back one stage.
+5. In the door. Screen layer in the crystal; checked at hero, menu and icon size.
+
+## Order
+One letter first (YO, richest), through all stages; the method then runs on Я and I. Result goes into the Door Sign etalon.
+
+## Decisions log (grows with each stage)
+- 2026-12-09: architecture approved. Materials: halo soft tonal neon, gold = gold, white = electrum.
+- Stage 0 YO: DNA sheet letters/dna-yo-v0.1.jpg (8 elements; open: O body material, halo glow vs depth, rim intent).
+- Stage 0 YO v0.2 (Sasha 23:39): Y gold inside, O silver inside; shadows cast opposite per letter (Y right, O left); grail angles/proportions exact, hidden graph (easter egg) → geometry stage must lock angles, no smoothing there; neon = UV-fluorescent yellow-green (highlighter under blacklight) — the target colour. Rim = accident (my call, unanswered).
+- Stage 1 materials v0.1 (Sasha «делай» 23:41): code-rendered swatches gold/silver/black ink/UV neon #CCFF30 + Y and O combos: letters/materials-v0.1.jpg (materials.py).
+
+## Letter I DNA v0.1 (Sasha 2026-12-09 23:44 MST, his words)
+- Neon (the soft green-grey strokes on the black body) = energy movements in the torus. KEEP and IMPROVE, never erase.
+- White bands = electrum metal (gold-silver alloy, pale warm white). Refs: real close-ups (mineral specimen, Urwerk UR-100 Electrum).
+- Gold = gold. Reads as realistic sinusoids running up-down and left-right over the whole figure.
+- Soft neon glow around the centre (the pale disc at mid-stem), quiet, not loud.
+
+## Stage 1 verdict (Sasha 23:49): materials v0.1 REJECTED, «клипарт из 90х». Formula shading has no real texture.
+- Neon ref = his 4 UV photos (files/uploads/image-fc0c512d7aaa.png, Screenshot 2026-12-09 at 23.47.23 / 23.48.35 / 23.49.51): UV-reactive ink on skin under blacklight: pale mint/cyan-green to yellow-green fluorescence, soft, bleeding into violet-blue ambient. NOT saturated lime.
+- Proposed: photoreal macro samples via generate_image from real refs (his UV photos; gold leaf; electrum close-ups), then transfer onto his strokes. Awaiting his word.
