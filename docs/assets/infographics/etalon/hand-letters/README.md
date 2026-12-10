@@ -8,3 +8,4 @@ Sasha's hand-drawn letters (black paper, gold paint, electrum white, soft UV neo
 - `dna-yo-v0.2.jpg`: DNA sheet YO.
 - `refs/uv-neon/`: Sasha's 4 reference photos of how the neon glows (UV-reactive ink under blacklight: pale mint/cyan-green, soft, bleeding into violet ambient). Not saturated lime.
 - Materials: gold = real gold; white = electrum (natural gold-silver alloy); black = ink; neon = UV fluorescence per refs. Code-drawn materials v0.1 rejected 2026-12-09 («клипарт из 90х»): materials are made photoreal from real references.
+- `refs/electrum/electrum-crystal-on-black.jpg`: natural electrum crystal on black (source: le-comptoir-geologique.com electrum encyclopedia), pale silver-gold, the white metal of I.
