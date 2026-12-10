@@ -321,6 +321,21 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     ],
   },
   {
+    number: "3.9",
+    title: "Requests and closes",
+    depth: 2,
+    coming: false,
+    claim: "Work that starts from a clear request ends in a result you can name.",
+    claimStatus: "draft",
+    relates: [{ to: "3.3", kind: "supports" }, { to: "3.8", kind: "supports" }],
+    cards: [
+      { id: "R01", title: "Uniqueness unfolds in levels, one step at a time", caption: "Meet each person at their level. One step up is the whole session.", image: "/infographics/book/containers/R01.png", status: "draft v1" },
+      { id: "R02", title: "Take the requests your gift answers directly", caption: "Outside your forte you still help, just not with what they asked.", image: "/infographics/book/containers/R02.png", status: "draft v1" },
+      { id: "R03", title: "No clear request, no session", caption: "Without a question, both of you hunt for value. Clarify the request first.", image: "/infographics/book/containers/R03.png", status: "draft v1" },
+      { id: "R04", title: "Close each container with the shift named and measured", caption: "One sentence, one number, and the next request, already ripe inside.", image: "/infographics/book/containers/R04.png", status: "draft v1" },
+    ],
+  },
+  {
     number: "4",
     title: "Branch B: Grow",
     depth: 1,

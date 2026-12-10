@@ -145,6 +145,7 @@ Short form: **one session → moments → reuse or new card → one Book section
 - Keep labels above the footer zone (the bottom ~170 px): the photo's fade there swallows text.
 - Photo prompt that matches the Book: photoreal natural form, night, full-moon light from upper right, iridescent teal-violet highlights, edges fading to black, no text; pass an existing Book photo as the style reference. The reference can leak an object (a geode, a stone) into the new photo, so look at every photo before placing labels.
 - Shared photo-card helper: `book/excalibur/xfig.py` (one photo + leader-line labels, points in photo px); copy it into the new series folder.
+- 2026-12-10 (section 3.9, Requests and closes): generated photos come back with the reference's full moon in the upper right; the card already has its own Moon (M4), so paint the photo's moon out before placing labels. And S2 is a real filter: of about fourteen key moments, ten were already Book claims (X09, VI.01–03, primitives-17, their-language, 3.8, I01, I02, ideal-client-07) and became reuse lines in BOOK.md; only four new cards. A near-repeat ("profiles don't fail, vague words do" next to 3.8's real-estate card) stays a reuse, not a card.
 
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.

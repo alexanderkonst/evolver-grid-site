@@ -221,6 +221,18 @@ chapters:
           - {id: clients-warm, spec: ideal-client/clients-warm.card.yaml, status: draft v1}
           - {id: clients-laser, spec: ideal-client/clients-laser.card.yaml, status: draft v1}
           - {id: clients-sequence, spec: ideal-client/clients-sequence.card.yaml, status: draft v1}
+      - number: "3.9"
+        title: Requests and closes
+        claim: "Work that starts from a clear request ends in a result you can name."   # Sasha's Unique Business session 2026-12-10 (generic, client not named); Session series S4
+        claim_status: draft
+        relates:
+          - {to: "3.3", kind: supports}
+          - {to: "3.8", kind: supports}
+        cards:
+          - {id: R01, spec: containers/R01.card.yaml, status: draft v1}
+          - {id: R02, spec: containers/R02.card.yaml, status: draft v1}
+          - {id: R03, spec: containers/R03.card.yaml, status: draft v1}
+          - {id: R04, spec: containers/R04.card.yaml, status: draft v1}
   - number: "4"
     title: "Branch B: Grow"
     claim: "Grow: further learning and activation of potential."   # book.yaml note of the chapter

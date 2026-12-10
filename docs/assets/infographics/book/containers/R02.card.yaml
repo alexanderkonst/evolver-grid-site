@@ -1,0 +1,19 @@
+# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft, Session series S3.
+id: R02
+chapter: '3.9'
+number: 2
+of: 4
+title: Take the requests your gift answers directly
+caption: Outside your forte you still help, just not with what they asked.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Containers · Your forte
+  photo: s1210-forte.jpg
+  gift: Your gift
+  gifts: one exact shape
+  ask: Their request
+  asks: fits it exactly
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): a guide accepts her strength with its limits; a request outside it still gets value, but not the value asked for upfront'
+- photos/s1210-forte.jpg (Hark, generate_image 2026-12-10; moon glow painted out)
