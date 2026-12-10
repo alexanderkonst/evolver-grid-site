@@ -1,6 +1,6 @@
 # Interface ETALON, worked example: the education store as one tree
 
-> **DRAFT v0.2 (2026-12-10).** First live test of `interface-etalon.md` v0.2 on a real store (Sasha, 22:08: «чешутся руки взяться за реальную таксономию ... образовательного»; 22:49: «Из примера и увидим»). Two open questions are answered by looking at this example: (1) roots by spheres of life; (2) the image of the whole, tree or pine cone. Mapping of trainings to paths marked *(check)* is Hark's reading, not Sasha's.
+> **DRAFT v0.3 (2026-12-10).** First live test of `interface-etalon.md` v0.2 on a real store (Sasha, 22:08: «чешутся руки взяться за реальную таксономию ... образовательного»; 22:49: «Из примера и увидим»). Two open questions are answered by looking at this example: (1) roots by spheres of life; (2) the image of the whole, tree or pine cone. Mapping of trainings to paths marked *(check)* is Hark's reading, not Sasha's.
 
 ## 1. Where it sits
 Crown door: **«I want: grow a skill»** → the education store (Training Center / Library, `course-as-app.md` store 1). Inside it, two spaces: Academy of Human Development and Mystery School (which app lives where: open).
@@ -13,15 +13,17 @@ Crown door: **«I want: grow a skill»** → the education store (Training Cente
 ```
 I want: grow a skill
 └─ Education store (Training Center)
-   ├─ Wealth          · (check)
+   ├─ Wealth          · the whole Uniqueness path (Find your top talent → unique business); PST Library materials on wealth; planned: a collection of money meditations (Sasha records), Sasha's art on how money came to him
    ├─ Health          · Nature; ADP Body: B02, B03 Michio Kushi Formula   (check)
    ├─ Happiness       · The Crossing   (check)
-   ├─ Love & relationships · (check)
+   ├─ Love & relationships · Karime's apps (sex and intimacy live here too)
    ├─ Social ties     · (check)
    ├─ Home            · (check)
    ├─ Growth          · Consciousness Meets Science; Activation of Inner Vision   (check)
    └─ Impact          · Find your top talent (required first step); ADP Uniqueness: B01 Bashar Formula   (check)
 ```
+
+**The taxonomy (Sasha, 2026-12-10 11:55):** nothing to invent. Outer development = the 8 areas of quality of life; inner development = the five elements, five paths (vectors, trajectories). Finer topics nest inside an area (sex inside Love, and so on). The skill tree was already built years ago; we only recognised it.
 
 **Layer 2, opened in growth: the five paths = the five elements** (Body = earth, Emotions = water, Mind = air, Spirit = fire, Uniqueness = the essence). They are not shown at the door. They open once the person has lived a few trainings: the skill tree then shows which paths those trainings grew. A training belongs to one area (where it is found) and feeds one or more paths (what it grows).
 
