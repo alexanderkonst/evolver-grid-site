@@ -207,6 +207,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     cards: [
       { id: "their-language", title: "The client sees less. Out of love, speak their language", caption: "You see more than your client. They hear only their own words. So you meet them there.", image: "/infographics/book/results/their-language.png", status: "approved v1" },
       { id: "their-words", title: "You sell results when every step speaks the client's words", caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats.", image: "/infographics/book/results/their-words.png", status: "approved v1" },
+      { id: "their-shift", title: "Measure the shift, not the person", caption: "Each wish in the client's own words, scored twice from 0 to 10: when we started, and now. Their number leads.", image: "/infographics/book/results/their-shift.png", status: "draft v1" },
       { id: "VI.01", title: "The client rates each of their goals on their own 0–10 scale", caption: "Rated at the start, the middle and the end.", image: "/infographics/book/laws/VI.01.png", status: "draft v6" },
       { id: "VI.02", title: "Each goal is compared to what you expected", caption: "At the end, one question for each goal: \"How far did it come true?\"", image: "/infographics/book/laws/VI.02.png", status: "draft v6" },
       { id: "VI.03", title: "Seen Change Gets Paid Fairly", caption: "Show clients what moved, in their own words. Never ask them to price it.", image: "/infographics/book/laws/VI.03.png", status: "draft v6" },
@@ -263,6 +264,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "X10", title: "Your landing page is alive: one sentence changes it", caption: "Your tagline becomes the page. Tell AI what to move, and it moves.", image: "/infographics/book/excalibur/X10.png", status: "draft v1" },
       { id: "X11", title: "The build ends in first sales you can repeat", caption: "Product, page, channel, funnel. Pick only ripe fruit: calls closing 30 to 60%.", image: "/infographics/book/excalibur/X11.png", status: "draft v1" },
       { id: "X12", title: "Clear edges keep the work deep and life rested", caption: "Start and end on time. Between sessions, a journal. Direct access is extra.", image: "/infographics/book/excalibur/X12.png", status: "draft v1" },
+      { id: "unique-style", title: "Style is born from uniqueness", caption: "The colours, type and images your soul resonates with become the core of a style and its first artifacts.", image: "/infographics/book/excalibur/unique-style.png", status: "draft v1" },
     ],
   },
   {
@@ -318,7 +320,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "clients-antenna", title: "When you see yourself clearly, life sees too", caption: "People simply arrive: a referral, a neighbour, a small miracle.", image: "/infographics/book/ideal-client/clients-antenna.png", status: "approved v2" },
       { id: "clients-real-estate", title: "Your profiles are real estate that pulls", caption: "Write your business precisely on every profile. Set it once, then forget it.", image: "/infographics/book/ideal-client/clients-real-estate.png", status: "approved v2" },
       { id: "clients-warm", title: "Write to the one who comes to mind", caption: "You can't write to a hundred at once. Write to one.", image: "/infographics/book/ideal-client/clients-warm.png", status: "approved v2" },
-      { id: "clients-laser", title: "Your laser lights one stranger who is yours", caption: "AI finds your ideal clients one by one. You knock and simply talk.", image: "/infographics/book/ideal-client/clients-laser.png", status: "approved v2" },
+      { id: "clients-laser", title: "Your “ideal client laser” points at online profiles that look most similar to your ideal clients", caption: "You knock and simply talk.", image: "/infographics/book/ideal-client/clients-laser.png", status: "approved v2" },
       { id: "clients-sequence", title: "One way, done fully, is enough to start", caption: "If it feels hard, you've lost the way. Add more once it runs.", image: "/infographics/book/ideal-client/clients-sequence.png", status: "approved v2" },
     ],
   },
@@ -393,6 +395,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     cards: [
       { id: "I01", title: "What you truly see in yourself can't be unseen", caption: "Insights are planted like seeds. They grow in days or weeks.", image: "/infographics/book/integration/I01.png", status: "draft v1" },
       { id: "I02", title: "Flow and structure are being and doing; balance both", caption: "Being is feminine, doing masculine. You need both.", image: "/infographics/book/integration/I02.png", status: "draft v1" },
+      { id: "spectrum", title: "Freedom is a spectrum, not a switch", caption: "Not free or unfree. Each day you stand somewhere on the line, and you can see it move.", image: "/infographics/book/integration/spectrum.png", status: "draft v1" },
+      { id: "old-os", title: "Old beliefs run like an outdated system", caption: "Rules installed long ago still run in the background. See them, and you can install a new version.", image: "/infographics/book/integration/old-os.png", status: "draft v1" },
       { id: "I03", title: "Ride today's spark; the morning glow comes by itself", caption: "Follow the moment's excitement. Steady glow is a side effect of your path.", image: "/infographics/book/integration/I03.png", status: "draft v1" },
       { id: "I04", title: "There is no fully expressed you, only the next step", caption: "Waiting for a finish line means waiting forever.", image: "/infographics/book/integration/I04.png", status: "draft v1" },
       { id: "I05", title: "Grow roots into everyday life; the crown stays and gets fed", caption: "Business is grounded: people, promises, delivery. Spirit doesn't leave.", image: "/infographics/book/integration/I05.png", status: "draft v1" },

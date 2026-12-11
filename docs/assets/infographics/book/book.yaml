@@ -125,6 +125,7 @@ chapters:
         cards:
           - {id: their-language, spec: results/their-language.card.yaml, status: approved v1}   # Sasha 2026-12-09 21:29 «великолепно!!! В книгу»
           - {id: their-words, spec: results/their-words.card.yaml, status: approved v1}   # Sasha 2026-12-09 22:49 «По всему - да. принимаем.»
+          - {id: their-shift, spec: results/their-shift.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva); photo version on his ask 21:28 MST
           - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
           - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
           - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}
@@ -175,6 +176,7 @@ chapters:
           - {id: X10, spec: excalibur/X10.card.yaml, status: draft v1}
           - {id: X11, spec: excalibur/X11.card.yaml, status: draft v1}
           - {id: X12, spec: excalibur/X12.card.yaml, status: draft v1}
+          - {id: unique-style, spec: excalibur/unique-style.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva): style from uniqueness → first artifacts
       - number: "3.6"
         title: "After the sword: walking the path"
         claim: "Pulling the sword means stepping onto your path."   # P04 title; Sasha's Unique Business sessions 2026-12-03 and 2026-12-07, added on his ask 2026-12-07
@@ -276,6 +278,8 @@ chapters:
         cards:
           - {id: I01, spec: integration/I01.card.yaml, status: draft v1}
           - {id: I02, spec: integration/I02.card.yaml, status: draft v1}
+          - {id: spectrum, spec: integration/spectrum.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva), beside I02 flow/structure
+          - {id: old-os, spec: integration/old-os.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva)
           - {id: I03, spec: integration/I03.card.yaml, status: draft v1}
           - {id: I04, spec: integration/I04.card.yaml, status: draft v1}
           - {id: I05, spec: integration/I05.card.yaml, status: draft v1}
