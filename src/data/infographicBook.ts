@@ -99,6 +99,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     claimStatus: "draft",
     cards: [
       { id: "S01", title: "You're not lost. You're unnamed.", caption: "The problem isn't a lack of genius. Most people have never had it named.", image: "/infographics/book/see-yourself/S01.png", status: "draft v1" },
+      { id: "uniqueness-outgrown", title: "An old name stops fitting because you've grown", caption: "Nobody resonates at zero. You walked a path; the old sentence just expired.", image: "/infographics/book/see-yourself/uniqueness-outgrown.png", status: "draft v1" },
     ],
   },
   {
@@ -277,6 +278,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "P02", title: "Waiting has a price; naming it is an act of love", caption: "Say plainly what staying stuck costs. Tough love, not pressure.", image: "/infographics/book/path/P02.png", status: "draft v1" },
       { id: "P03", title: "A business needs a product, marketing and distribution, all three", caption: "Marketing makes it make sense. Distribution puts it in front of them.", image: "/infographics/book/path/P03.png", status: "draft v1" },
       { id: "P04", title: "Pulling the sword means stepping onto your path", caption: "Each next step needs a bigger you, so new shadows rise.", image: "/infographics/book/path/P04.png", status: "draft v1" },
+      { id: "P08", title: "Tend today's business while you build the next", caption: "Today's clients keep you touching reality. New ideas get tested there at once.", image: "/infographics/book/path/P08.png", status: "draft v1" },
       { id: "P05", title: "A wall of resistance hides an easy way around it", caption: "When the shadow lets go, the edge shows.", image: "/infographics/book/path/P05.png", status: "draft v1" },
       { id: "P06", title: "Give people what they can take in, not everything you have", caption: "Overfeeding pushes them away and drains you. Each repeat trains your eye.", image: "/infographics/book/path/P06.png", status: "draft v1" },
       { id: "P07", title: "Read what AI gave back, and the next insight ripens", caption: "Raw insight, AI organizes, you polish, you read.", image: "/infographics/book/path/P07.png", status: "draft v1" },
@@ -332,6 +334,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "R01", title: "Everyone climbs uniqueness one step at a time", caption: "See which step your client stands on. Help them take the next one.", image: "/infographics/book/containers/R01.png", status: "draft v2" },
       { id: "R02", title: "Say yes only to requests that match your strength", caption: "Others you can still help, just not with the result they came for.", image: "/infographics/book/containers/R02.png", status: "draft v2" },
       { id: "R03", title: "No clear request, no session", caption: "First ask: what do you want from this? If they can't say, come back later.", image: "/infographics/book/containers/R03.png", status: "draft v2" },
+      { id: "R05", title: "Mirror their request back until they rate it ten", caption: "Let them speak, say it back, ask: how well did I capture it?", image: "/infographics/book/containers/R05.png", status: "draft v1" },
+      { id: "R06", title: "Compact your work into a method; stop carrying clients", caption: "A few signature sessions toward what they want. No endless containers.", image: "/infographics/book/containers/R06.png", status: "draft v1" },
       { id: "R04", title: "End every program with the change named and measured", caption: "One sentence, one number. Then their next request often shows up by itself.", image: "/infographics/book/containers/R04.png", status: "draft v2" },
     ],
   },

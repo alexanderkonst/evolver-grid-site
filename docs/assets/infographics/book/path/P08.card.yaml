@@ -1,0 +1,19 @@
+# Book section 3.6 (After the sword: walking the path). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft v1, Session series S3; extends the 3.6 claim (W1 default). No RU variant yet.
+id: P08
+chapter: '3.6'
+number: 5
+of: 8
+title: Tend today's business while you build the next
+caption: "Today's clients keep you touching reality. New ideas get tested there at once."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Path · Two octaves
+  photo: s1210-strawberry.jpg
+  today: Today's business
+  todays: the real touch
+  next: The next octave
+  nexts: growing now
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger, 44:56-45:39 and 1:55:16): "You have a business that you''re tending to, and we''re working towards the next octave of your business, and we must tend to both. And the business that you currently have provides you the realness, you touch reality all the time, so these things we talk about apply right away in your business"; "working with clients is how my business grows. I''m touching reality like this."'
+- photos/s1210-strawberry.jpg (Hark, generate_image 2026-12-10)

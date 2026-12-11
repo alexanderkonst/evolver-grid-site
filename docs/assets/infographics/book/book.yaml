@@ -50,6 +50,7 @@ chapters:
         claim_status: draft
         cards:
           - {id: S01, spec: see-yourself/S01.card.yaml, status: draft v1}
+          - {id: uniqueness-outgrown, spec: see-yourself/uniqueness-outgrown.card.yaml, status: draft v1}   # Sasha's session 2026-12-10, extends the 2.1 claim (W1 default)
       - number: "2.2"
         title: Mission
         claim: "Your genius points toward a mission."   # S02 title; zone-of-genius landing §1.4
@@ -186,6 +187,7 @@ chapters:
           - {id: P02, spec: path/P02.card.yaml, status: draft v1}
           - {id: P03, spec: path/P03.card.yaml, status: draft v1}
           - {id: P04, spec: path/P04.card.yaml, status: draft v1}
+          - {id: P08, spec: path/P08.card.yaml, status: draft v1}   # Sasha's session 2026-12-10, extends the 3.6 claim (W1 default)
           - {id: P05, spec: path/P05.card.yaml, status: draft v1}
           - {id: P06, spec: path/P06.card.yaml, status: draft v1}
           - {id: P07, spec: path/P07.card.yaml, status: draft v1}
@@ -232,6 +234,8 @@ chapters:
           - {id: R01, spec: containers/R01.card.yaml, status: draft v2}
           - {id: R02, spec: containers/R02.card.yaml, status: draft v2}
           - {id: R03, spec: containers/R03.card.yaml, status: draft v2}
+          - {id: R05, spec: containers/R05.card.yaml, status: draft v1}   # Step-1 card from the same session, 2026-12-10
+          - {id: R06, spec: containers/R06.card.yaml, status: draft v1}   # Step-1 card from the same session, 2026-12-10
           - {id: R04, spec: containers/R04.card.yaml, status: draft v2}
   - number: "4"
     title: "Branch B: Grow"

@@ -1,0 +1,19 @@
+# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft v1, Session series S3; extends the 3.9 claim (W1 default).
+id: R05
+chapter: '3.9'
+number: 4
+of: 6
+title: Mirror their request back until they rate it ten
+caption: 'Let them speak, say it back, ask: how well did I capture it?'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Requests · Unpacking
+  photo: s1210-dewdrop.jpg
+  w: Their words
+  ws: in their language
+  m: Your mirror
+  ms: scored 1–10
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger, 10:01 and 54:18-55:44): "in that free conversation we look into the request, we unpack the request"; "I mirror it back at them what I heard them say and I say like did I capture... how well did I capture your situation and what you want from one to ten. And I mostly get 10 these days."'
+- photos/s1210-dewdrop.jpg (Hark, generate_image 2026-12-10; moon glow painted out)
