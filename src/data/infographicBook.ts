@@ -312,12 +312,12 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     relates: [{ to: "3.2", kind: "supports" }, { to: "3.7", kind: "supports" }],
     cards: [
       { id: "clients-two-ways", title: "Your uniqueness works both ways", caption: "As an antenna, your people find you. As a laser, you find them.", image: "/infographics/book/ideal-client/clients-two-ways.png", status: "draft v1" },
-      { id: "clients-square", title: "Four ways bring your people to you", caption: "The antenna draws them in; the laser reaches out. Each has yin and yang.", image: "/infographics/book/ideal-client/clients-square.png", status: "draft v1" },
-      { id: "clients-antenna", title: "Clarity about your client is magnetism", caption: "The field sees what you see. Name who you serve, sharper each time.", image: "/infographics/book/ideal-client/clients-antenna.png", status: "draft v1" },
-      { id: "clients-real-estate", title: "Your profiles are real estate that pulls", caption: "Write your business in one precise sentence; plant it on every surface you own.", image: "/infographics/book/ideal-client/clients-real-estate.png", status: "draft v1" },
-      { id: "clients-warm", title: "Write to the one who comes to mind", caption: "Not everyone. One unedited message now, then wait for the next name.", image: "/infographics/book/ideal-client/clients-warm.png", status: "draft v1" },
-      { id: "clients-laser", title: "Focused light reaches the stranger who is yours", caption: "Light scatters. One frequency, one direction: a cold reach-out without the hunt.", image: "/infographics/book/ideal-client/clients-laser.png", status: "draft v1" },
-      { id: "clients-sequence", title: "One way, done fully, is enough to start", caption: "Some thrive on clarity alone. Add a way once the first runs itself.", image: "/infographics/book/ideal-client/clients-sequence.png", status: "draft v1" },
+      { id: "clients-square", title: "Four ways bring your people to you", caption: "The antenna draws them in; the laser reaches out. Your clarity feeds all four.", image: "/infographics/book/ideal-client/clients-square.png", status: "draft v1" },
+      { id: "clients-antenna", title: "When you see yourself clearly, life sees too", caption: "People simply arrive: a referral, a neighbour, a small miracle.", image: "/infographics/book/ideal-client/clients-antenna.png", status: "draft v1" },
+      { id: "clients-real-estate", title: "Your profiles are real estate that pulls", caption: "Write your business precisely on every profile. Set it once, then forget it.", image: "/infographics/book/ideal-client/clients-real-estate.png", status: "draft v1" },
+      { id: "clients-warm", title: "Write to the one who comes to mind", caption: "You can't write to a hundred at once. Write to one.", image: "/infographics/book/ideal-client/clients-warm.png", status: "draft v1" },
+      { id: "clients-laser", title: "Your laser lights one stranger who is yours", caption: "AI finds your ideal clients one by one. You knock and simply talk.", image: "/infographics/book/ideal-client/clients-laser.png", status: "draft v1" },
+      { id: "clients-sequence", title: "One way, done fully, is enough to start", caption: "If it feels hard, you've lost the way. Add more once it runs.", image: "/infographics/book/ideal-client/clients-sequence.png", status: "draft v1" },
     ],
   },
   {

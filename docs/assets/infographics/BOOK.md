@@ -167,12 +167,12 @@ From Sasha's mentoring call, 2026-11-23; generic, no client data. Numbered 01/09
 - [The Key Is Inside](book/ideal-client/ideal-client-08.png) · People look only at the doors available to them, not inward. · status: draft v1
 - [Your business grows as you grow](book/ideal-client/ideal-client-09.png) · Inner work and business work become one. · status: draft v1
 - [Your uniqueness works both ways](book/ideal-client/clients-two-ways.png) · As an antenna, your people find you. As a laser, you find them. · status: draft v1
-- [Four ways bring your people to you](book/ideal-client/clients-square.png) · The antenna draws them in; the laser reaches out. Each has yin and yang. · status: draft v1
-- [Clarity about your client is magnetism](book/ideal-client/clients-antenna.png) · The field sees what you see. Name who you serve, sharper each time. · status: draft v1
-- [Your profiles are real estate that pulls](book/ideal-client/clients-real-estate.png) · Write your business in one precise sentence; plant it on every surface you own. · status: draft v1
-- [Write to the one who comes to mind](book/ideal-client/clients-warm.png) · Not everyone. One unedited message now, then wait for the next name. · status: draft v1
-- [Focused light reaches the stranger who is yours](book/ideal-client/clients-laser.png) · Light scatters. One frequency, one direction: a cold reach-out without the hunt. · status: draft v1
-- [One way, done fully, is enough to start](book/ideal-client/clients-sequence.png) · Some thrive on clarity alone. Add a way once the first runs itself. · status: draft v1
+- [Four ways bring your people to you](book/ideal-client/clients-square.png) · The antenna draws them in; the laser reaches out. Your clarity feeds all four. · status: draft v1
+- [When you see yourself clearly, life sees too](book/ideal-client/clients-antenna.png) · People simply arrive: a referral, a neighbour, a small miracle. · status: draft v1
+- [Your profiles are real estate that pulls](book/ideal-client/clients-real-estate.png) · Write your business precisely on every profile. Set it once, then forget it. · status: draft v1
+- [Write to the one who comes to mind](book/ideal-client/clients-warm.png) · You can't write to a hundred at once. Write to one. · status: draft v1
+- [Your laser lights one stranger who is yours](book/ideal-client/clients-laser.png) · AI finds your ideal clients one by one. You knock and simply talk. · status: draft v1
+- [One way, done fully, is enough to start](book/ideal-client/clients-sequence.png) · If it feels hard, you've lost the way. Add more once it runs. · status: draft v1
 <!-- book:end cards-ideal-client -->
 
 Requests and closes (4, chapter 3.9):

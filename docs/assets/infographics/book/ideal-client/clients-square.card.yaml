@@ -4,13 +4,13 @@ chapter: '3.8'
 number: 2
 of: 7
 title: Four ways bring your people to you
-caption: The antenna draws them in; the laser reaches out. Each has yin and yang.
+caption: The antenna draws them in; the laser reaches out. Your clarity feeds all four.
 skin: v4
 caption_size: 28
 text:
   eyebrow: Finding clients · Four ways
   photo: clients-square.jpg
-  q1: Specificity
+  q1: Attraction
   q1s: antenna · yin
   q2: Real estate
   q2s: antenna · yang
@@ -20,5 +20,6 @@ text:
   q4s: laser · yang
 sources:
 - 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, Eva session 2026-12-10 (Fathom 211899834, 01:33–01:45), plain-words explanation of antenna and laser'
 - 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
 - photos/clients-square.jpg (Hark, generate_image 2026-12-10)
