@@ -146,6 +146,37 @@ Name & surfaces · tribe (9+) · top talent (9+) · **Master Tuning Forks** (pri
 
 **Check.** The person reads page 1 and can say where their business stands, artifact by artifact, in under a minute; every line traces to a version in the working canvas.
 
+## 11. Showcase edition: the unique business in pictures · etalon v0.1 (2026-12-10, candidate)
+
+*Born 2026-12-10 on roadmap task [D14](../tasks/D14.md), Sasha: «артефакт уникального бизнеса, чтобы можно было людям показывать, что вот такой мы хотим получить на выходе вещь… Искусственный интеллект тогда сможет лучше создавать такие бизнесы для людей просто по эталону.» First applied: Sasha's own business. Example: [Aleksandr_Unique_Business_2026-12-10.pdf](../assets/canvas/showcase/aleksandr/Aleksandr_Unique_Business_2026-12-10.pdf) ([contact sheet](../assets/canvas/showcase/aleksandr/sheet.jpg)). Status: candidate until Sasha says it is the one.*
+
+**What it is.** The finished unique business as a short deck of cards a person can hold, show and be shown before they start: «this is what you get». A view rendered from the working canvas (via the §10 clean edition), never a second source.
+
+**Shape: 14 cards, 1080×1350, Book of Psychoactive Infographics style** (night sky, crescent, neon Cormorant titles, Manrope body, gold eyebrows; [infographic.md](./infographic.md)).
+0. Cover: «Unique Business», the person's name, «what you hold at the end», versions + date, site.
+1. The business in one sentence (the USP, verbatim) + the whole road in one paragraph.
+2. At a glance: every artifact on one line: name · version · current line · resonance (the person's number, «locked», or «—»; never invented).
+3. Uniqueness: name + formula as a quote; lineages of mastery as three boxes; deepest layer.
+4. Signature: quality, sound, words, core thesis.
+5. Shadow: name + the inversion as a quote; each lineage → its inversion; the door outward; the calibration question.
+6. Myth: the locked myth as the title; its beats as boxes; the teenager form.
+7. Mission and role.
+8. Ideal client: identity, life stance, point A (metamorphosis, condensed).
+9. Promise: point A → point B as three verbs.
+10. Value ladder: every step with its price, as a path.
+11. Method: the principle + each technology as a box.
+12. Path to market: channel, hook, filter, qualifiers, funnel as chips.
+13. Reality check: dated facts only, big numbers; allies.
+
+**Rules.**
+- English for the showcase (Sasha, 2026-12-10); a person's own wording is translated faithfully and condensed only where a card cannot hold it; no new claims.
+- Every line traces to a current version in the working canvas; an artifact missing from the canvas is taken only from a version the person locked (Sasha's Myth v5.0, locked 2026-10-21), otherwise left out.
+- One idea per card; no text cut off; title at most three lines.
+- No facilitator notes, other clients, fees from the client, or private names. Private clients' decks stay out of this repo.
+- Output: PDF (one card per page) + contact sheet. Renderer: [build_showcase.py](../assets/canvas/showcase/build_showcase.py) (uses the card kit from the session decks; moving the kit into the engine is open).
+
+**Check.** A stranger flips the 14 cards in two minutes and can say what this person does, for whom, how, and what it costs; the person reads it and says «это я».
+
 ## Genealogy
 | Source | Date | Provenance | What it contributed |
 |---|---|---|---|
