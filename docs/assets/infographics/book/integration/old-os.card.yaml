@@ -1,0 +1,19 @@
+id: old-os
+chapter: '4.3'
+number: 2
+of: 2
+title: Old beliefs run like an outdated system
+caption: Rules installed long ago still run in the background. See them, and you can install a new version.
+skin: v4
+max_words: 95
+text:
+  eyebrow: Integration · Inner system
+  photo: old-os.jpg
+  old: Old system
+  olds: "«business is hard»"
+  you: You
+  yous: notice, then update
+  quote: You can't update a program you don't see.
+sources:
+- Sasha's Unique Business session 2026-12-10 (generic, client not named)
+- photos/old-os.jpg (Hark, generate_image 2026-12-10; photo version on Sasha's ask 21:28 MST)

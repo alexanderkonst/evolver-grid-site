@@ -1,0 +1,23 @@
+id: unique-style
+chapter: '3.5'
+number: 1
+of: 1
+title: Style is born from uniqueness
+caption: The colours, type and images your soul resonates with become the core of a style and its first artifacts.
+skin: v4
+max_words: 95
+text:
+  eyebrow: From sword to build · Unique style
+  photo: unique-style.jpg
+  colours: Colours
+  colourss: what resonates
+  type: Type
+  types: your voice, seen
+  images: Images
+  imagess: your world
+  you: You
+  yous: the style's core
+  quote: When the style is yours, people know you before they read.
+sources:
+- Sasha's Unique Business session 2026-12-10 (generic, client not named)
+- photos/unique-style.jpg (Hark, generate_image 2026-12-10; photo version on Sasha's ask 21:28 MST)
