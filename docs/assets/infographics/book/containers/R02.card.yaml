@@ -1,19 +1,19 @@
-# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft, Session series S3.
+# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft v2 (roast 2026-12-10: plain words, one idea, figure and words agree), Session series S3.
 id: R02
 chapter: '3.9'
 number: 2
 of: 4
-title: Take the requests your gift answers directly
-caption: Outside your forte you still help, just not with what they asked.
+title: Say yes only to requests that match your strength
+caption: Others you can still help, just not with the result they came for.
 skin: v4
 caption_size: 28
 text:
-  eyebrow: Containers · Your forte
+  eyebrow: Requests · Your strength
   photo: s1210-forte.jpg
-  gift: Your gift
+  gift: Your strength
   gifts: one exact shape
   ask: Their request
   asks: fits it exactly
 sources:
-- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): a guide accepts her strength with its limits; a request outside it still gets value, but not the value asked for upfront'
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger, 25:15-27:37): "that''s not my forte"; "I just cannot say yes to that type of request anymore. Because I will nevertheless give value... it''s not the value the person is asking upfront"'
 - photos/s1210-forte.jpg (Hark, generate_image 2026-12-10; moon glow painted out)

@@ -329,10 +329,10 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     claimStatus: "draft",
     relates: [{ to: "3.3", kind: "supports" }, { to: "3.8", kind: "supports" }],
     cards: [
-      { id: "R01", title: "Uniqueness unfolds in levels, one step at a time", caption: "Meet each person at their level. One step up is the whole session.", image: "/infographics/book/containers/R01.png", status: "draft v1" },
-      { id: "R02", title: "Take the requests your gift answers directly", caption: "Outside your forte you still help, just not with what they asked.", image: "/infographics/book/containers/R02.png", status: "draft v1" },
-      { id: "R03", title: "No clear request, no session", caption: "Without a question, both of you hunt for value. Clarify the request first.", image: "/infographics/book/containers/R03.png", status: "draft v1" },
-      { id: "R04", title: "Close each container with the shift named and measured", caption: "One sentence, one number, and the next request, already ripe inside.", image: "/infographics/book/containers/R04.png", status: "draft v1" },
+      { id: "R01", title: "Everyone climbs uniqueness one step at a time", caption: "See which step your client stands on. Help them take the next one.", image: "/infographics/book/containers/R01.png", status: "draft v2" },
+      { id: "R02", title: "Say yes only to requests that match your strength", caption: "Others you can still help, just not with the result they came for.", image: "/infographics/book/containers/R02.png", status: "draft v2" },
+      { id: "R03", title: "No clear request, no session", caption: "First ask: what do you want from this? If they can't say, come back later.", image: "/infographics/book/containers/R03.png", status: "draft v2" },
+      { id: "R04", title: "End every program with the change named and measured", caption: "One sentence, one number. Then their next request often shows up by itself.", image: "/infographics/book/containers/R04.png", status: "draft v2" },
     ],
   },
   {

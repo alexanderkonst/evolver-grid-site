@@ -1,21 +1,20 @@
-# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft, Session series S3.
+# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft v2 (roast 2026-12-10: plain words, one idea, figure and words agree), Session series S3.
 id: R03
 chapter: '3.9'
 number: 3
 of: 4
 title: No clear request, no session
-caption: Without a question, both of you hunt for value. Clarify the request first.
+caption: 'First ask: what do you want from this? If they can''t say, come back later.'
 skin: v4
 caption_size: 28
 text:
-  eyebrow: Containers · After Joe Hudson
+  eyebrow: Requests · After Joe Hudson
   photo: s1210-request.jpg
   attribution: After Joe Hudson
   q: Their question
-  qs: dropped first
+  qs: comes first
   s: The session
-  ss: ripples from it
+  ss: grows from it
 sources:
-- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): "I do not coach a person without a question" (Joe Hudson, quoted in session); people must come with a request (Leonid Kozlov,
-  quoted by Sasha); no more "what''s up today?"'
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger, 30:41-1:00:46): "I do not coach a person without a question" (Joe Hudson); "people must come with a request" (Leonid Kozlov); "if the request is not clear, come back later"; "You told me how you''re feeling... what''s your question?"'
 - photos/s1210-request.jpg (Hark, generate_image 2026-12-10; moon glow painted out)
