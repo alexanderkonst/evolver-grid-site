@@ -54,7 +54,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L02E02",
                 title: "Your Hundred Points",
-                youtubeId: "lw5RlGAdPOM",
+                youtubeId: "TBD-L02E02",
                 askPrompt: "My 100 points: directive __, relational __, visionary __, collaborative __. Name my growth driver, then 2 ways I already use my lowest style without noticing. Up to 5 lines.",
             },
             {
