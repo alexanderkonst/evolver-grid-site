@@ -138,8 +138,8 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 *Idea by Aleksandr Konstantinov, 2026-12-11 21:01 MST («Это очень круто!»). Status: captured; mechanics and prices open.*
 
 - At the end of a course, the person who finished it is offered to **buy the course for a random person**, for as many people as they like.
-- The recipient is chosen at random among those waiting for the course; the giver does not choose who.
-- Why at the end: the giver has just felt the course's shift, so the gift carries the shift forward.
+- [added] The recipient is chosen at random among those waiting for the course; the giver does not choose who.
+- [added] Why at the end: the giver has just felt the course's shift, so the gift carries the shift forward.
 - Open: who counts as «waiting» (a waitlist, people who opened the course page), whether the giver may stay anonymous, whether the recipient is told who gave. Price follows each course's shift (roadmap, Training Center 2026-12-11).
 
 ---
