@@ -10485,6 +10485,13 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 - Satya Nadella: «Tokens per watt plus dollar is the best way to think about the new currency of performance» (2024-11).
 - Sasha's own step beyond them: the rate can be read from company value, and tokens are what the person gives as a gift (Technology 199).
 
+### The shadow, and why not to publish it yet — in Sasha's words
+> «если это опубликовать как тезис слишком рано, деньги сосредоточатся у группы людей которые построили эти компании. решения в них тоже приниматься могут недемократично. токены становятся все дешевле и дешевле на долю произведенной устойчивой энергии в цифровом пространстве, физическом, и фиджитал. потому что токен - он просто токен, разница довольно небольшая между компаниями, за исключением того фактора, что иногда небольшие временные прорывы могут создавать ассиметрию в том, у кого вдруг появляется доступ к ним раньше других. Особенно если модели перестают выкатываться, и начинают прятать, давай доступ только к инсайдерам. Но это негативные маятники и постепенно они станут не комильфо по мере осознавания этих фактов все большим числом людей.» — *translated:* "If this is published as a thesis too early, money will concentrate with the group of people who built these companies. Decisions in them may also be made undemocratically. Tokens keep getting cheaper and cheaper, toward a share of sustainable energy produced, in the digital, physical and phygital space. Because a token is just a token; the difference between companies is fairly small, except that small temporary breakthroughs can create an asymmetry in who suddenly gets access to them earlier than others. Especially if models stop being released and start being hidden, with access only for insiders. But these are negative pendulums, and gradually they will become not comme il faut as more and more people become aware of these facts." *(2026-12-11 21:17 MST)*
+
+**Status:** internal. Not published as a thesis until Sasha says so.
+
+**Reading (AI draft, for you to rewrite).** When intelligence becomes a commodity priced near energy, it stops being where lasting value sits. What stays scarce is what cannot be copied: the unique human and the unique business. That is why Technology 200 puts revenue share in unique businesses first.
+
 ### Cross-references — Connects to
 - Technology 199 (pricing and gifting), Technology 200 (where to invest); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).
 
