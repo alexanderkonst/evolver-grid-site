@@ -25,5 +25,6 @@ Standard dictionaries derive the two words from different PIE roots: дух < Pr
 - Which other codes split along the seam.
 
 ## Related
+- [Evolutionary holonic linguistics, theory v0.2](theory-v0.2.md): sound as a technology; §5 is the seed of this text.
 - [Word Energetics](../../01-vision/word_energetics.md): PIE etymology as civilizational cheat codes.
 - [Integral social science](../integral-social-science/insights.md): the Hanse, federation, the Nevsky fault line.
