@@ -274,7 +274,7 @@ Status: captured. Does not change the December focus D2–D11.
 - For now this is a roadmap entry only: no pages, prices or build yet.
 - **Upload all of Sasha's educational courses** (Sasha, 2026-12-11 20:58 MST): digitize his past structured courses onto the platform («они мощнейшие»). First one: **Inspirited Leadership** (IMS Level 2, Training 2), built from source by the course templates.
 - **Two learning steps** (Sasha, 2026-12-11, direction, «посмотрим, как сделаем»): one learning space (Learning), step 1 **Academy**, step 2 **Mystery School teachings** (deep meanings that need preparation). Entry to step 2: complete step 1, or simply via skill 3.
-- **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»).
+- **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»). His criterion: it becomes clear once the shift each course gives is clear («когда будут ясны сдвиги, которые каждый курс даёт»). So each course states its shift first.
 
 ### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
 
