@@ -276,6 +276,15 @@ Status: captured. Does not change the December focus D2–D11.
 - **Two learning steps** (Sasha, 2026-12-11, direction, «посмотрим, как сделаем»): one learning space (Learning), step 1 **Academy**, step 2 **Mystery School teachings** (deep meanings that need preparation). Entry to step 2: complete step 1, or simply via skill 3.
 - **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»). His criterion: it becomes clear once the shift each course gives is clear («когда будут ясны сдвиги, которые каждый курс даёт»). So each course states its shift first.
 
+### 2026-12-11 — Sasha grooms the console and the learning app store (Sasha, 21:48 MST)
+
+Status: captured. Sasha's own review items.
+
+- **Sasha reviews and grooms the My AI console** (buttons, bundles, how each one is unlocked).
+- **Sasha reviews and grooms our educational app store** (courses as apps; Inspirited Leadership is the first one built from source).
+- **Pricing direction** (open, details in monetization_strategies §9): one-time prices on a Fibonacci ladder; console buttons unlocked one by one or in bundles, each with a short course on how to use it.
+- **Naming, open:** Sasha's thought: not a library, not an academy, not a training center, but an «App Store of Change» («Аппстор Изменений»). Decision is his.
+
 ### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
 
 Status: captured. Does not change the December focus D2–D11.

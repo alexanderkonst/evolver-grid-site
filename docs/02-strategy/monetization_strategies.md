@@ -753,3 +753,11 @@ This is **Big Idea #1 (master holon prototypes everything before the network) an
 ---
 
 *v2.3 · May 19, 2026 (Day 76) · Single canonical doc for the dynamic, sequenced six-play monetization strategy. Six plays. One foundation. Four phases. Sixteen open decisions tracked. The plays compound; they don't compete. The 10% revenue share is now explicitly trajectoried into a governed purpose entity at Phase 2 threshold (~25 distributors) — see companion doc [`commons_treasury_evolution.md`](./commons_treasury_evolution.md). Sovereignty primitive consistent at every scale: consent token (user) → fork (distributor) → CC BY-NC-SA (methodology) → steward-ownership (network treasury). **Soft brand for marketing moments: the Sovereign Network.** Otherwise the model travels by what it IS.*
+
+### 9. One-time app prices on a Fibonacci ladder (Sasha, 2026-12-11 21:48 MST; open)
+
+- Sasha's idea: what an app (course, console button) costs once follows the Fibonacci sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233… The step is set by the depth of the shift the app gives (roadmap, Training Center 2026-12-11).
+- Everything is one-time: you buy an app and keep it. Recurring only where we carry a running cost: tokens for My AI (§8), paid by use, not by subscription.
+- Console buttons (Hark's recommendation): no subscriptions; unlock one button or a bundle once, each button comes with a short course on how to use it. Running cost goes through tokens.
+- Status: direction, Sasha decides the ladder steps per app.
+
