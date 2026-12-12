@@ -24,19 +24,19 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L01E01",
                 title: "We All Lead",
-                youtubeId: "TBD-L01E01",
+                youtubeId: "TAwaPdM8THA",
                 askPrompt: "Ask me 2 short questions about the last month, then name 3 moments where I led without calling it leadership. Up to 5 lines.",
             },
             {
                 code: "L01E02",
                 title: "Dukh and Dux",
-                youtubeId: "TBD-L01E02",
+                youtubeId: "GjSOvoyuZBM",
                 askPrompt: "In 5 lines: what links the words spirit, breath, inspiration and leader in the languages you know? Say where the link is established and where it is only suggested.",
             },
             {
                 code: "L01E03",
                 title: "Two Imbalances",
-                youtubeId: "TBD-L01E03",
+                youtubeId: "YV6bHqvq_GA",
                 askPrompt: "My mission: {mission}. Ask me 1 question, then tell me honestly which imbalance shows in my work now, spirit without leadership or leadership without spirit, and one move to rebalance. Up to 5 lines.",
             },
         ],
@@ -54,7 +54,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L02E02",
                 title: "Your Hundred Points",
-                youtubeId: "TBD-L02E02",
+                youtubeId: "lw5RlGAdPOM",
                 askPrompt: "My 100 points: directive __, relational __, visionary __, collaborative __. Name my growth driver, then 2 ways I already use my lowest style without noticing. Up to 5 lines.",
             },
             {
