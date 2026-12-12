@@ -10594,6 +10594,12 @@ Who knows the four answers and can show them is awakened.
 | Examples | other people's results | what they have already done | cases |
 | Place | in the console, in a bundle | in a team, on a mission | in a pillar of the planetary map |
 
+**Why it is strong.** The output of one becomes the input of another. The button's result feeds the person, the person's genius feeds the team, the team's product feeds the planet. So the parts fold into the whole by themselves.
+
+**In one line:** an awakened holon = I know what I take, what I give, what has already come out, and where my place is.
+
+*Sasha on this formula (2026-12-11 22:23 MST): «что-то невероятное…»*
+
 ### What follows
 - **Guides itself.** The person never gets lost on the first step.
 - **Shows itself.** The same examples appear in four places: inside the etalon, on the landing, in the Top Talent reveal, in the Shift Shop. Marketing grows from real results.
