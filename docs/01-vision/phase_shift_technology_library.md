@@ -10524,6 +10524,12 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 ### 🫀 Essence — in Sasha's words
 > «Значит что становится самой лучшей инвестицией? Две! 1) revenue share в уникальных бизнесах 2) инвестиции в компании которые дают топовый ИИ за токены. Frontier моделей ИИ разница стирается, развитие ИИ по сути уже общепланетарное. Этим все сказано в принципе.» — *translated:* "So what becomes the best investment? Two! 1) revenue share in unique businesses 2) investment in companies that give top AI for tokens. The difference between frontier AI models is wearing away; AI development is in effect already planetary. That says it all." *(2026-12-11 21:06 MST)*
 
+### Open correction (Hark, 2026-12-11; Sasha: «бинго! Я сделал ключевую ошибку!», 21:27 MST)
+- Investment 2 contradicts the thesis itself: if frontier models converge, model labs become the commodity middle, and margin flows to the scarce ends: the physical bottleneck (energy, chips, data centers) and the unique layer (owners of the relationship, unique businesses). Historical pattern: PCs, where Intel and Microsoft kept the margin and the assemblers did not.
+- Labs keep an edge only through temporary breakthroughs and distribution; that is the asymmetry Sasha himself named as a negative pendulum.
+- A token is a unit of account and a medium (pay, gifts), but not a store of value: the price of the same capability falls many times a year. Spend it, don't save it.
+- Proposal v2: (1) revenue share in unique businesses, unchanged; (2) the physical base of tokens, sustainable energy, consistent with «токены дешевеют до доли произведённой устойчивой энергии». Status: open, Sasha decides.
+
 ### Cross-references — Connects to
 - Technology 198; funding instruments: capped revenue share or debt, no equity (Sasha, 2026-11-04); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).
 
