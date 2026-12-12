@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { InfoPopover } from "./components/InfoPopover";
 import { BirthdayPrompt } from "./components/BirthdayPrompt";
@@ -53,6 +54,7 @@ import {
 import { SECTION_IDS } from "./types";
 import { EQ_INFO_COPY } from "./equilibriumCopy";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
+import { phaseVerbText } from "@/lib/phaseVerbs";
 import { elongationFromProgress } from "@/lib/moonRing";
 
 /**
@@ -123,6 +125,7 @@ export const EquilibriumV2Page = () => {
 
   const eq = useEquilibriumV2({ onLayerSaved: handleLayerSaved });
   const { cycles, nowMs } = useCycles(eq.birthday ?? undefined);
+  const { t } = useTranslation();
   const [mode, setMode] = useWatchMode();
   const [exportingPdf, setExportingPdf] = useState(false);
   const [birthdayDismissed, setBirthdayDismissed] = useState(false);
@@ -368,6 +371,10 @@ export const EquilibriumV2Page = () => {
                 prevLabel={cycles.lunar.prevLabel}
                 currentLabel={cycles.lunar.currentLabel}
                 nextLabel={cycles.lunar.nextLabel}
+                // K-ENG-9: the phase verb beside each one-word energy (lunar bar only), same engine index as the labels
+                prevVerb={phaseVerbText((cycles.lunar.segmentIndex + 7) % 8, t)}
+                currentVerb={phaseVerbText(cycles.lunar.segmentIndex, t)}
+                nextVerb={phaseVerbText((cycles.lunar.segmentIndex + 1) % 8, t)}
                 // Element emoji moves INTO the active pill, preceding
                 // the text (Sasha 2026-05-19). Pass it as `activePillEmoji`
                 // — the eyebrow umbrella is retired since the element

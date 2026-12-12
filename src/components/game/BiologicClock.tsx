@@ -15,6 +15,7 @@ import {
 import { elongationFromProgress, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn, moonSegmentLight } from "@/lib/moonRing";
 import { useEquilibriumV2 } from "@/modules/equilibrium/hooks/useEquilibriumV2";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
+import { phaseVerbText } from "@/lib/phaseVerbs";
 import MoonOrb from "@/modules/equilibrium/components/MoonOrb";
 import BirthdayPrompt from "@/modules/equilibrium/components/BirthdayPrompt";
 import "./BiologicClock.css";
@@ -117,6 +118,9 @@ const SUN_DISC = 0.88; // the Sun PNG: the disc is ~88% of the square image, bla
 export const CENTRE_LINES = [-0.155, -0.1, 0.1, 0.155] as const;
 const CENTRE_FONT_RATIO = 0.05; // 5% of the dial diameter …
 const CENTRE_FONT_MIN_PX = 12; // … never under 12 px
+/** K-ENG-9: the phase verb beside the moon energy: 80% of the energy's size, but never under 12 px on screen (K-ONE-2b), softer ink. */
+const VERB_FONT_RATIO = 0.8;
+const VERB_OPACITY = 0.72;
 /** The widest a centre line may run, in viewBox units, per line: the chord inside the Week ring (r 56 − 5) less a margin. */
 const CENTRE_CLEAR_R = 50;
 /** The emblem is 26/200 of the dial size. */
@@ -1195,8 +1199,12 @@ const CENTRE_SQUEEZE_MIN = 0.74;
  * it inside the dial's accessible name (#460).
  */
 const CentreText = ({
-  y, text, colour, fontSize, maxWidth, line, bold = false,
-}: { y: number; text: string; colour: string; fontSize: number; maxWidth: number; line: string; bold?: boolean }) => {
+  y, text, colour, fontSize, maxWidth, line, bold = false, verb, verbFontSize,
+}: {
+  y: number; text: string; colour: string; fontSize: number; maxWidth: number; line: string; bold?: boolean;
+  /** K-ENG-9: the phase verb, a small secondary run on the same line (regular weight, lower opacity); the squeeze fits both. */
+  verb?: string; verbFontSize?: number;
+}) => {
   const ref = useRef<SVGTextElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -1215,7 +1223,7 @@ const CentreText = ({
     void fonts?.ready.then(fit);
     fonts?.addEventListener?.("loadingdone", fit);
     return () => fonts?.removeEventListener?.("loadingdone", fit);
-  }, [text, fontSize, maxWidth, bold]);
+  }, [text, verb, fontSize, verbFontSize, maxWidth, bold]);
   return (
     <text
       ref={ref}
@@ -1227,7 +1235,14 @@ const CentreText = ({
       textAnchor="middle"
       style={{ fontSize: `${f(fontSize)}px`, fill: colour }}
     >
-      {`${text} `}
+      {verb ? (
+        <>
+          {`${text} `}
+          <tspan className="bio-clock__verb" data-centre-verb={line} style={{ fontSize: `${f(verbFontSize ?? fontSize)}px`, fontWeight: 400, opacity: VERB_OPACITY }}>
+            {verb}
+          </tspan>{" "}
+        </>
+      ) : `${text} `}
     </text>
   );
 };
@@ -1288,6 +1303,9 @@ export const BiologicClockFace = ({
   const dayWordAt = (i: number) => String(t(`village.clock.dayWord.${mod(i, 7)}`, { defaultValue: phaseWord(weekDay(i).energy) }));
   const dayWord = dayWordAt(dayOfWeek.segmentIndex);
   const moonName = moonPhaseName(lunar.phase.name, t);
+  // K-ENG-9 (phase_verbs.md): the phase verb, `village.clock.moonVerb.<i>`, the same engine index as the moon word
+  const moonVerb = phaseVerbText(lunar.segmentIndex, t);
+  const verbFont = Math.min(centreFont, Math.max(centreFont * VERB_FONT_RATIO, (CENTRE_FONT_MIN_PX * 200) / dialPx));
 
   // ── Centre words v8: the name regular and the energy bold, four lines, the size of 5% of the dial and never under 12 px ──
   const weekColour = WEEK_COLOURS[weekNow]; // tracks and glows: the pure chakra colour
@@ -1297,8 +1315,8 @@ export const BiologicClockFace = ({
   const hour = new Date(nowMs).getHours() + new Date(nowMs).getMinutes() / 60;
   const light = moonlight(moonIllumination(moonP), moonIsUp(moonP, hour), style.dim);
 
-  // «Almost Full, Prepping, Saturday, Structure»: commas, so a screen reader pauses between the four words
-  const summary = [moonName, moonWord, dayName, dayWord].join(", ");
+  // «Almost Full, Prepping, equip, Saturday, Structure»: commas, so a screen reader pauses between the four words
+  const summary = [moonName, moonWord, moonVerb, dayName, dayWord].join(", ");
   const yearName = hasBirthday ? season(seasonNow).name : "";
   const yearInvite = fmt("village.clock.yearEmpty", "Add your birthday to see your year");
   const yearAddress = fmt("village.clock.yearFrom", "Your year, from your birthday");
@@ -1587,7 +1605,7 @@ export const BiologicClockFace = ({
         {/* ── Centre v8 (Philosopher): moon name (regular), moon energy (bold), [emblem], day name (regular), day energy (bold) ── */}
         <g data-ring="centre" className="bio-clock__centre" aria-hidden="true">
           <CentreText y={C + CENTRE_LINES[0] * 200} text={moonName} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[0])} line="moon-name" />
-          <CentreText y={C + CENTRE_LINES[1] * 200} text={moonWord} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[1])} line="moon-word" bold />
+          <CentreText y={C + CENTRE_LINES[1] * 200} text={moonWord} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[1])} line="moon-word" bold verb={moonVerb} verbFontSize={verbFont} />
           <CentreText y={C + CENTRE_LINES[2] * 200} text={dayName} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[2])} line="day-name" />
           <CentreText y={C + CENTRE_LINES[3] * 200} text={dayWord} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[3])} line="day-word" bold />
         </g>

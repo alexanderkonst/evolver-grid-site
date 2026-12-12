@@ -97,6 +97,13 @@ export interface CycleEnergyBarProps {
   currentLabel: string;
   nextLabel: string;
   /**
+   * Optional phase verbs (K-ENG-9, docs/specs/equilibrium/clock/phase_verbs.md), lunar bar only: each is shown as a small
+   * secondary word beside the one-word name in its pill. Solar / zodiac / day bars pass none and look as before.
+   */
+  prevVerb?: string;
+  currentVerb?: string;
+  nextVerb?: string;
+  /**
    * Optional emoji rendered INSIDE the active pill, preceding the title
    * (Sasha 2026-05-19: element emoji belongs IN the middle pill so it
    * reads with the active state, not as a detached eyebrow).
@@ -126,6 +133,9 @@ const CycleEnergyBarBase = ({
   prevLabel,
   currentLabel,
   nextLabel,
+  prevVerb,
+  currentVerb,
+  nextVerb,
   activePillEmoji,
   activePillEmojiTooltip,
   activePillSubLabel,
@@ -266,10 +276,11 @@ const CycleEnergyBarBase = ({
           owns the visual hierarchy. Active pill carries emoji + name +
           description in one place (no separate guidance line beneath). */}
       <div className="mt-6 flex w-full max-w-sm flex-col items-stretch gap-2">
-        <DimPill phasePosition="PREVIOUS">{prevLabel}</DimPill>
+        <DimPill phasePosition="PREVIOUS" verb={prevVerb}>{prevLabel}</DimPill>
         <ActivePill
           emoji={activePillEmoji}
           emojiTooltip={activePillEmojiTooltip}
+          verb={currentVerb}
         >
           {currentLabel}
         </ActivePill>
@@ -281,7 +292,7 @@ const CycleEnergyBarBase = ({
           </div>
         )}
 
-        <DimPill phasePosition="UPCOMING">{nextLabel}</DimPill>
+        <DimPill phasePosition="UPCOMING" verb={nextVerb}>{nextLabel}</DimPill>
       </div>
     </div>
   );
@@ -295,18 +306,41 @@ const CycleEnergyBarBase = ({
 const DimPill = ({
   children,
   phasePosition,
+  verb,
 }: {
   children: ReactNode;
   phasePosition?: "PREVIOUS" | "UPCOMING";
-}) => (
-  <div className="rounded-md border border-foreground/15 px-6 py-1.5 text-center text-xs text-muted-foreground">
-    {phasePosition && (
-      <span className="mr-1.5 font-mono text-[9px] font-light uppercase tracking-[0.2em] text-muted-foreground">
-        {phasePosition}:
-      </span>
-    )}
+  verb?: string;
+}) => {
+  // The label is «Energy · description…»: the verb goes right after the one-word energy (K-ENG-9).
+  const text = typeof children === "string" ? children : null;
+  const sep = text ? text.indexOf(" · ") : -1;
+  const hasVerb = !!verb && text !== null;
+  return (
+    <div className="rounded-md border border-foreground/15 px-6 py-1.5 text-center text-xs text-muted-foreground">
+      {phasePosition && (
+        <span className="mr-1.5 font-mono text-[9px] font-light uppercase tracking-[0.2em] text-muted-foreground">
+          {phasePosition}:
+        </span>
+      )}
+      {hasVerb ? (
+        <>
+          {sep === -1 ? text : text!.slice(0, sep)}
+          <PhaseVerb>{verb}</PhaseVerb>
+          {sep === -1 ? null : text!.slice(sep)}
+        </>
+      ) : (
+        children
+      )}
+    </div>
+  );
+};
+
+/** The phase verb (K-ENG-9): a small, regular-weight, softer word beside the one-word energy. Moon bar only. */
+const PhaseVerb = ({ children }: { children: ReactNode }) => (
+  <span data-phase-verb="" className="ml-1.5 text-[0.8em] font-normal normal-case not-italic tracking-normal opacity-70">
     {children}
-  </div>
+  </span>
 );
 
 /**
@@ -325,10 +359,12 @@ const ActivePill = ({
   children,
   emoji,
   emojiTooltip,
+  verb,
 }: {
   children: ReactNode;
   emoji?: string;
   emojiTooltip?: string;
+  verb?: string;
 }) => {
   // Split label into name + description when a " · " separator exists.
   let name: ReactNode = children;
@@ -355,6 +391,7 @@ const ActivePill = ({
         <span className="font-serif text-lg font-medium uppercase tracking-[0.14em] sm:text-xl">
           {name}
         </span>
+        {verb && <PhaseVerb>{verb}</PhaseVerb>}
       </div>
       {description && (
         <div className="mt-1 text-sm font-normal text-muted-foreground">
