@@ -10656,7 +10656,7 @@ Both stores share the same two mechanics: **categories** and **upvotes**.
 4. **One order: helped N of M.** Each item shows how many of those who finished it upvoted it («helped 37 of 52»). A category is ordered by that share (for builders: the lower bound of the 95% Wilson interval). Under 5 finishers an item shows «New» instead of a number and stands first.
 5. **Next to the number, the real result:** the anonymous examples from Technology 202. The number says how many it helped, the example shows how.
 
-**Open for Sasha:** D1 one category list for both stores (recommended yes); D2 drop «Rising» (recommended); D3 button label «Upvote» or «Helped» (recommended «Upvote»).
+**Decided by Sasha (2026-12-11 23:09 MST, «да»):** D1 one category list for both stores; D2 «Rising» dropped; D3 the button says «Upvote».
 
 ### Why it is strong
 - **The field ranks itself.** The order is set by the people who passed through, not by us and not by money.
