@@ -305,6 +305,19 @@ Status: approved direction. Idea: Technology 202 «The Awakened Holon». Form: M
 - **Chains and bundles:** the output of one etalon is the input of another.
 - **Next:** fill the four fields for existing etalons and console buttons; then wire examples into landings, the reveal and the Shift Shop (reveal = core flow: Sasha's yes on the exact change).
 
+### 2026-12-11 — Etalon combos for every task, then an etalon for agent specs (Sasha, 23:19 MST; start week of 2026-12-14)
+
+Status: approved direction, starts Monday 2026-12-14. Why: the Etalon system works only if every task, theory included, starts at [the router](../templates/template-router.md) (Rule 1a) and finds its **combo** of etalons, not one etalon or none. On 2026-12-11 Technology 203 was designed without it.
+
+Order (each step uses the result of the one before; an agent does not skip ahead):
+
+0. **List the tasks and confirm their meaning with Sasha first.** Write out the kinds of tasks we actually do (from the router table, `docs/tasks/`, this roadmap's Focus and Backlog). One line each: what the task is for, in plain words. Bring the list to Sasha; only tasks he confirms go on. No combos before his yes on the list.
+1. **Find the combo of etalons for each confirmed task.** For each task: which etalons, in which order, what each one's Output feeds into the next one's Input (the four fields, Meta-Template §6a). Write it as a router row (`Template: a → b → c`). Where no combo covers a task, note «gap» and do not invent an etalon yet. Router rows are L1: Sasha's yes before merge (Meta-Template §7.6).
+2. **Build a new etalon for writing specs for agents, using step 1 as its module.** Method: deep integral synthesis ([integral-synthesis.md](../templates/integral-synthesis.md), full mode, many exemplars of agent specs and handoffs). The new etalon's first move: look up the task's combo from step 1 and put it in the spec, so the agent receiving it knows which etalons to run. Parent to compare with: [spec-handoff.md](../templates/spec-handoff.md); the synthesis decides whether this is its new version or a new etalon next to it.
+3. **Update the etalon of creating etalons** ([template-creation.md](../templates/template-creation.md)) with what steps 0–2 teach. First update done 2026-12-11 (draft v0.2, §2a «Combo before a new etalon»).
+
+Done when: Sasha has confirmed the task list; every confirmed task has a combo or a named gap in the router; the spec etalon exists, is roasted, and is used once on a real @claude issue; template-creation carries the lessons. Also planned that week: categorize the etalons together with Sasha.
+
 ### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
 
 Status: captured. Does not change the December focus D2–D11.

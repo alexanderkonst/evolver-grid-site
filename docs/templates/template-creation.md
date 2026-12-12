@@ -11,7 +11,7 @@
 - **What emerges:** new etalons, and new versions of existing ones, each in the image of the whole
 - **As a part of the whole:** the growth of the organism: how a new part is born in the image of the whole (§1). Meta-template §7 (self-extension protocol), the cycle of Core v3 and §9, read as one movement
 - **Siblings / repeats:** [meta-template.md](./meta-template.md) (**the same rules live there today**, §10), [template-router.md](./template-router.md) (step 2), [linguistic-etalon.md](./linguistic-etalon.md) (step 2a), [name-vibration.md](./name-vibration.md), [roasting.md](./roasting.md) (step 4), [holonavigation.md](./holonavigation.md) (the path), [calibration.md](./calibration.md)
-- **Version:** draft v0.1 · last changed 2026-12-09 · change log: draft v0.1 = rebuilt on Sasha's skeleton of 2026-12-08 22:30 MST (cone, four steps, six-line form, five questions, fractal)
+- **Version:** draft v0.2 · last changed 2026-12-11 · change log: draft v0.2 = §2a combo before a new etalon, router first for every task incl. theory, four fields at birth, §8c live example (Sasha, 2026-12-11); draft v0.1 = rebuilt on Sasha's skeleton of 2026-12-08 22:30 MST (cone, four steps, six-line form, five questions, fractal)
 - **Status · applied in · last reviewed:** **DRAFT** (written by an agent; not run cold, not approved by Sasha) · live examples §8: game rename (#675 / #676), tagline change (#678) · 2026-12-09
 
 ## 1. Growth mechanism of an Etalon: grows like a cone
@@ -56,6 +56,15 @@ Source of each step in the repo (so nothing here is a second telling):
 | 2 Find its place | Core v3 cycle step 2, Router: «does a template already cover it? If yes, use it. If a near one exists, extend it. A new template only when none fits»; §7.1 «find its place in the levels; extend an existing one if it fits (never multiply docs)»; the name check is step 2a, [linguistic-etalon.md](./linguistic-etalon.md) `[MT Core v3]` `[MT §7.1]` |
 | 3 Write it in the image of the whole | §7.2 «Write the meta-description first, then the Wizard (§9), then the body»; §9 Wizard + Template; §6 the meta-description form `[MT §6, §7.2, §9]` |
 | 4 Live it | Core v3 cycle steps 3–5: Apply, Roast ([roasting.md](./roasting.md)), «Edit the template, new version»; §7.4 «the check, not the finished file, says whether the template works» `[MT Core v3]` `[MT §7.4]` |
+
+### 2a. Combo before a new etalon (v0.2, Sasha, 2026-12-11)
+Learned on 2026-12-11, when Technology 203 was designed without opening the router (Sasha, 23:00 MST: «а ты смотришь в роутер эталонов чтобы посмотреть нет ли подходящего или комбо подходящих эталонов? кажется для системы Эталон это императив»). Now [template-router.md](./template-router.md) Rule 1a (v1.7); here only what it changes in the four steps:
+
+1. **Step 2 starts at the router, for every task, theory included** (a new library technology, a synthesis, a name, a mechanic). Not «is there one etalon?» but «is there a **combo**?»
+2. **A combo is often the answer, not a new etalon.** If existing etalons in sequence cover the task (e.g. integral-synthesis → subtraction-loop → holonic-prism → conceptual-architecture), the new part is a **router row naming the combo**, not a new file. A new etalon is born only when no combo covers it.
+3. **A missing row is a finding.** Write it as «Template change: router row …» in the work's debrief; a router change is L1, so it goes to Sasha first (§6, rule 7.6), then into the router.
+4. **Every new etalon is born awake:** it carries the four fields of [meta-template.md](./meta-template.md) §6a (Input, Output, Examples, Place), so it can be chained and found.
+5. **Name the combo in the trace line** (`Template: a + b + c`), router Rule 2.
 
 ## 3. The template: the form of any etalon, six lines
 Sasha, 2026-12-08 22:30 MST: **Name · Place (parent, neighbours) · Shift (was → now) · Steps · Check · Version and trace.**
@@ -139,6 +148,9 @@ Not claims that the cycle was followed; each shows where its steps appear. From 
 - **What happened.** Issue #678 (Sasha, 2026-12-08 21:28 MST): replace the tagline `YOU` / `be original.` with `the original` / `ME`. Phase 1 only (audit + spec) plus a **process etalon draft** `docs/templates/brand-element-change.md`, in the form of [holonavigation.md](./holonavigation.md), with this tagline as the worked example and an empty «Extensions» section.
 - **Where the steps show.** The shape came back (the rename, then the tagline), so step 2 answers «No: new etalon next to its parent» and door 2 of §5 fires. Step 3: the recipe is recorded as the work happens. The «Proposed terms (draft)» rule used in §9 comes from this issue.
 - **State on 2026-12-09.** The issue is open; `docs/templates/brand-element-change.md` is **not on `main`** and has no router row, so it is not live (router Rule 4). Re-read this section when it lands.
+
+### 8c. Technology 203 «The Vote After the Path» → router v1.7 (2026-12-11)
+Designed ad hoc, router skipped. The deep synthesis (`research/votes/`) found its own gaps: no row for «new Phase Shift Technology», no row for «community mechanic». Sasha said yes (23:10 MST); both became router rows, the community one as a combo (commit `ef5d32d`). The lesson became §2a.
 
 ## 9. Proposed terms (draft)
 Nothing below is canon or used as canon outside this file. Each waits for Sasha and the Linguistic ETALON check.
