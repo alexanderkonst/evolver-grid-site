@@ -143,6 +143,9 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 - Open: who counts as «waiting» (a waitlist, people who opened the course page), whether the giver may stay anonymous, whether the recipient is told who gave. Price follows each course's shift (roadmap, Training Center 2026-12-11).
 
 
+- **Who gets it (Sasha, 2026-12-11 21:09 MST): first come, first served** from the waiting queue. Names: EN pay it forward; ES cadena de favores; RU «заплати другому», «передай добро дальше».
+- Automation (proposal, not decided): a gifted seat is a code in a queue; it goes to the next person waiting, bound to one signed-in account (Google sign-in), one free seat per account ever, not transferable; unclaimed in 7 days it returns to the queue. No wallets, no proof of human for now; add phone check only if abuse shows up.
+
 ### 8. My AI is paid in tokens (Sasha, 2026-12-11)
 
 *Direction by Aleksandr Konstantinov, 2026-12-11 21:06 MST. Status: captured.*
