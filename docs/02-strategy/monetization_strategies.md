@@ -148,6 +148,29 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 
 - **Course money (Sasha, 2026-12-11 21:21 MST):** at first Sasha manages the money himself and settles his accumulated obligations gradually; then we set up a treasury and decide together. «Проявится как и когда.» See [commons_treasury_evolution.md](./commons_treasury_evolution.md).
 
+#### 7.1 Pay it forward on every paid product (Sasha, 2026-12-11 21:24 MST; roast v1 by Hark, for his decision)
+
+Sasha: «Это мы пожалуй на все платные продукты поставим. И возьмем небольшую комиссию с этих инвестиций в других людей, в планету. Что-то вроде 0.5%?»
+
+What the gift is, per product:
+- **Course:** a seat. FCFS from the queue, as decided.
+- **My AI:** tokens (Technology 199). A token gift is an amount, not a seat; it can be split among several people.
+- **Sasha's time (sessions, mentorship):** conflicts with Technology 194 «I choose my clients». Proposal: the gift goes to a pool; Sasha picks from the queue, not FCFS.
+
+Roast, what breaks and the fix:
+1. Empty queue at launch: gifts wait in a pool with a public counter «N мест ждут человека»; never refunded.
+2. Many Google accounts to farm free seats: value is low; one free gift per account; SMS code only if abuse shows up.
+3. Claimed and abandoned: 7 days to claim; untouched 30 days after claim, the seat returns to the pool. (Proposal.)
+4. Recipient gives one line: why they want it. Does not change FCFS order; filters bots and gives the donor a human voice back.
+5. Donor sees the result: «your gift reached a person, they finished module 3». The feedback loop is what makes people give again.
+6. Payments: gift = a normal purchase with quantity N «for someone». No wallets, no crypto. (Stripe untouched until Sasha lifts it.)
+
+The 0.5% fee:
+- On our own products the gift is already a sale at full price; a fee on top charges the giver twice. Proposal: 0% on our products.
+- Card processing costs ~3% plus a fixed fee per payment, so 0.5% does not cover it; it is a signal, not income. Benchmarks: GoFundMe 0% platform fee plus processing; Kickstarter 5%.
+- Where 0.5% fits: gifts into other people's products and planet projects on the platform, straight to the treasury, shown openly. Optional checkbox «cover the fees».
+- Status: open, Sasha decides.
+
 ### 8. My AI is paid in tokens (Sasha, 2026-12-11)
 
 *Direction by Aleksandr Konstantinov, 2026-12-11 21:06 MST. Status: captured.*
