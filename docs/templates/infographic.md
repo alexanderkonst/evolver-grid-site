@@ -13,6 +13,12 @@ Source of v2.0: Sasha, 2026-11-28 11:12 CST, first signal, verbatim: «Мы мо
 - **Siblings:** [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md) (the series and teaser), [holonic-prism.md](./holonic-prism.md) (the prism behind M5), [spec-handoff.md](./spec-handoff.md) (the issue that asks for a card), [book-change.md](./book-change.md) (a change to existing cards, claims, terms or places: plan, apply, versions, history; a change to a *module* stays here)
 - **Status · last reviewed:** v2.0 · 2026-11-28
 
+### Awakened holon: four fields (§6a)
+- **Input:** one insight in Sasha's words; [BOOK.md](../assets/infographics/BOOK.md) contents and idea flow; the choice of modules (skin, figure, prism if relevant, language), default v4, photo, no prism, en. At most two questions, each with a default (which section; photo or geometry).
+- **Output:** one card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS, and the trace line.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); the module layer of the Book (cards are its instances, the kit is its code). Siblings: [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md), [holonic-prism.md](./holonic-prism.md) (M5), [spec-handoff.md](./spec-handoff.md), [book-change.md](./book-change.md) (changes to existing cards).
+
 ## 0 · Wizard (make a card)
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|

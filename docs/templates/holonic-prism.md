@@ -2,6 +2,12 @@
 
 > Button on the My AI console (AI OS Clarify): **🔺 The whole thing in one sentence**. Infographic: [RU](../assets/infographics/prism/holonic-prism-ru.png) · [EN](../assets/infographics/prism/holonic-prism-en.png). Routed by [template-router.md](./template-router.md). Source: Sasha, 2026-11-19 («ПРОДУКТ // МОДУЛЬ // ПРОМПТ — треугольная призма тектонической глубиной суть-значимость-следствия, упакованная в одно предложение»). Template: meta-template.
 
+### Awakened holon: four fields (§6a)
+- **Input:** the thing the user gives: a product, a module, a prompt, a page or a decision.
+- **Output:** one block: Layer (serves / carried by), Essence, Significance, Consequences, One sentence, and the sentence Passed down to the layer below.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** button **🔺 The whole thing in one sentence** on the My AI console (AI OS Clarify); works across the layers PRODUCT, MODULE, PROMPT; routed by [template-router.md](./template-router.md); template: [meta-template.md](./meta-template.md).
+
 ## When to use
 Before building, naming, selling or shipping anything: a product, a module, a prompt, a page, a decision.
 

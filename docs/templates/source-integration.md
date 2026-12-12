@@ -11,6 +11,12 @@
 - Siblings / repeats: [course-from-source.md](./course-from-source.md) (a source turned outward into a course), [session-reflection.md](./session-reflection.md) (Sasha's own sessions), [roasting.md](./roasting.md) (critique of what we hold), `knowledgegraph/CLAUDE.md` (note format), Hark specialties `graph-curator` and `scout-grounded-ingest` (Hark's working rules for the graph, defer to this file for intake).
 - Status · applied in · last reviewed: canonical · private conversation 2026-11-08 · 2026-11-21
 
+### Awakened holon: four fields (§6a)
+- **Input:** Any source (link, essay, paper, book, post, repo, dataset, file, pasted text, voice note) plus depth (A deep, B standard, C skim), privacy (public or private) and an optional why-now line (§0, §0a). Sasha's message is the intake; Hark fills the three lines.
+- **Output:** Credited, deduplicated notes in the knowledge graph, dated corpus extensions, a Use Map (what we take, where it goes, done or waiting for a yes), and one short reflection to Sasha (§5 to §7).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default). §10 records runs, but they name people and private sources, so none is linked here.
+- **Place:** L2 Ops & Agents (knowledge), part of [meta-template.md](./meta-template.md): the metabolism by which the organism eats outside knowledge without losing whose it was. Related: [course-from-source.md](./course-from-source.md) (a source turned outward into a course), [session-reflection.md](./session-reflection.md), [roasting.md](./roasting.md); graph note format in `knowledgegraph/CLAUDE.md`.
+
 **Why it exists.** Hark tokens are scarce; a dense 10-hour course must not pass through Hark's context. This template is the meta-move: Hark (or Sasha) only writes the one-line intake; any capable agent (Claude Code, Codex, GPT, Gemini, a Hark subagent) executes it end to end; Sasha reads only the reflection.
 
 ---

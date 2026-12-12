@@ -11,6 +11,12 @@
 - Siblings / repeats: course-from-source (transmission going out; this is it coming back); game blueprint §15 Miyazaki ("leave a particle of yourself", a new kind of testimonial) and §14.4 Outro; the transmission-repurposing gap in the README inventory.
 - Status · applied in · last reviewed: in use · first batch 2026-10-27 (private until consent) · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** Recorded calls (Fathom transcript and video, Zoom or other recordings, text-only transcripts that give a quote card only) and each speaker's recorded yes (§1, §6).
+- **Output:** Verbatim clips of 4 to 20 s with burned-in English subtitles in 16:9 and 9:16, one 30 to 45 s compilation, and a quote bank with consent recorded; embedded as notes after a module's Outro in the game (§7).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default). The first batch (2026-10-27) is private and consent-gated, so nothing is linked.
+- **Place:** L2 Content & Transmission (proposed L1, awaiting Sasha's confirmation), part of [meta-template.md](./meta-template.md): emergence reflected back by others. Related: [course-from-source.md](./course-from-source.md) (transmission going out; this is it coming back), [session-script.md](./session-script.md) §5 (asks for the moment on record), game blueprint §14.4 Outro and §15.
+
 **Hard rules**
 1. **Verbatim only.** Never paraphrase, merge two sentences from different moments, or "clean up" meaning. Subtitles carry the transcript words; the only edit allowed is cutting at sentence boundaries.
 2. **Consent before any public use.** Each person sees their clip and says yes (Sasha asks them himself, in his own channel). No consent → the clip stays private. Record the yes (date, channel) in the quote bank.

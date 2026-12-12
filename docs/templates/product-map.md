@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [shift-offer.md](./shift-offer.md) (one cell), [unique-business-canvas.md](./unique-business-canvas.md) (the business on half a page; the map is its offer side), [module-form.md](./module-form.md) (the game-module path), [session-script.md](./session-script.md) (the session path), [course-from-source.md](./course-from-source.md) (the video path), `docs/02-strategy/product_formats_taxonomy.md` (the catalogue of possible formats), `docs/02-strategy/monetization_evolution_ladder.md` (the ladder of offers)
 - **Status · applied in · last reviewed:** draft · worked example from `docs/02-strategy/game_of_being_you.md` §17 (§6 below) · 2026-10-28
 
+### Awakened holon: four fields (§6a)
+- **Input:** a business (founder-led or any unique business), its niche of shifts named first, and the shifts and paths it has; each lit cell is one Shift Offer ([shift-offer.md](./shift-offer.md)).
+- **Output:** one product map per business, kept as a table (shifts × paths), and from it the next product to build, the next path to simplify and the next shift to deepen.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Business development, parent [meta-template.md](./meta-template.md); domain parent `docs/03-playbooks/unique_business_playbook.md`. Siblings: [shift-offer.md](./shift-offer.md) (one cell), [unique-business-canvas.md](./unique-business-canvas.md), [module-form.md](./module-form.md), [session-script.md](./session-script.md), [course-from-source.md](./course-from-source.md).
+
 ---
 
 ## 1. Essence

@@ -5,6 +5,12 @@
 - **Status · applied in · last reviewed:** v1 · AI OS library buttons (`🔺 The whole thing in one sentence`, `📐 Structure and content`), Phoenix chain spec (`specs/my-ai/console-v1.md`) · 2026-12-06
 - **Shift carried:** 188 Holonic App Store. Before: a method lives in a document and needs its author. After: anyone presses one button with one input and gets the result. Check: a stranger reads only the label and says what they will get.
 
+### Awakened holon: four fields (§6a)
+- **Input:** A template file that already has a Wizard + Template, and the input of the button as a thing (artifact, link, file, image, or another button's result) (Wizard W1, W2).
+- **Output:** One console button written as a data record (label = the result, icon, input line, category, prompt), with the template header, the router row and the register line all carrying the same label.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** Parent [meta-template.md](./meta-template.md) §9 (replaces its «Console buttons» addendum); buttons live in two consoles (the AI OS library at `/ai-os`, the My AI console in `src/lib/console/`); register in §5 below; four-fields table for the console buttons: [console-buttons-four-fields.md](./console-buttons-four-fields.md).
+
 ## 0. Wizard
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|

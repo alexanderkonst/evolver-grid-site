@@ -14,6 +14,12 @@
 - **Version:** draft v0.1 · last changed 2026-12-09 · change log: draft v0.1 = rebuilt on Sasha's skeleton of 2026-12-08 22:30 MST (cone, four steps, six-line form, five questions, fractal)
 - **Status · applied in · last reviewed:** **DRAFT** (written by an agent; not run cold, not approved by Sasha) · live examples §8: game rename (#675 / #676), tagline change (#678) · 2026-12-09
 
+### Awakened holon: four fields (§6a)
+- **Input:** A moment where something came out better than usual (a job, a PR, a chat line), in Sasha's words verbatim and dated; then the router and README to check whether the etalon already exists (Wizard W1, W2).
+- **Output:** A new etalon, or a new version of an existing one, in the image of the whole: Shift line, name, meta-description, Wizard, router and README rows, a first real use as its worked example, and a trace line (W1 to W5).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L1 Ops & Agents (proposed; a level call is Sasha's), part of [meta-template.md](./meta-template.md). The Growth side of Form (meta-template) · Growth (this file) · Path ([holonavigation.md](./holonavigation.md)). Related: [template-router.md](./template-router.md) (step 2), [linguistic-etalon.md](./linguistic-etalon.md) (step 2a), [name-vibration.md](./name-vibration.md), [roasting.md](./roasting.md) (step 4), [calibration.md](./calibration.md).
+
 ## 1. Growth mechanism of an Etalon: grows like a cone
 Sasha, 2026-12-08 22:30 MST (issue #680, approved as the frame): **Growth mechanism of an Etalon: grows like a cone. Every new scale grows by the same law as the whole cone.**
 

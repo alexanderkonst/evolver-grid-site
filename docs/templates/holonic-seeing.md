@@ -11,6 +11,12 @@
 - **Siblings / repeats:** roasting (uses this as its engine; synthesis pending, see README), holomap builder (draws the result), Unique Business Canvas (each artifact can be opened 12+1, §6), knowledge-graph link perspectives (§7)
 - **Status · applied in · last reviewed:** in use · the corpus synthesis layers (e.g. Universal Ontology Executive Summary), artifact roasts, Hark specialty `holonic-seeing`, public page `/27` · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** one thing to read: an artifact, a decision, a design or a strategy.
+- **Output:** one unified reading seen from every position (27 positions, 4 quadrants × 3 depths, the centre, the seeing of the seeing) that ends in one concrete, irreversible act.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Consciousness development, parent [meta-template.md](./meta-template.md) (its own eye). Engine of roasting; the holomap builder draws its result; each Unique Business Canvas artifact can be opened 12+1 (§6); knowledge-graph link perspectives (§7).
+
 ---
 
 ## 1. Essence in one line

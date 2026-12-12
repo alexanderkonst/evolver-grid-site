@@ -12,6 +12,12 @@
 - Siblings / repeats: [infographic.md](./infographic.md) (the cards), [course-from-source.md](./course-from-source.md) (building the course), PST 8 One Acorn, Every Magnification
 - Status · applied in · last reviewed: v0.1 (one button) · Potential, Crossing, Vision (courses exist), Nature, My AI (to create) · 2026-11-25
 
+### Awakened holon: four fields (§6a)
+- **Input:** The course the author already has: its data file `src/data/courses/<course>.ts`, or the folder of materials; nothing else (§Run it with AI).
+- **Output:** An app with one result: a tile (icon before → after, bold name, tagline), an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); extends [course-from-source.md](./course-from-source.md) (steps 9 and 10); sibling [infographic.md](./infographic.md); its tile opens [course-landing.md](./course-landing.md); in the store a Power sits inside a training, a training inside an app, an app inside the game (§The stores).
+
 ## Invariant (PST 187)
 **One unit: a packaged shift, before → after.** It can be shown (an icon, a teaser, a closing card), walked (a course) or pressed (a button). The end of one person's shift, condensed into one image, is the door for the next person.
 

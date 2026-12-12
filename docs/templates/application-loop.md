@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [roasting.md](./roasting.md) (the roast steps); Hark specialty `application-blueprint` (field-level method); [docs/02-strategy/non_equity_programs.md](../02-strategy/non_equity_programs.md) (the queue this loop runs on)
 - **Status · applied in · last reviewed:** in use · MIT Solve 2027 (from 2026-11-03) · 2026-11-03
 
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's signal (why he applies, what must come through) and the program's own questions and limits (§0); the corpus and memory for Hark's draft; later, Sasha's corrections on each version.
+- **Output:** A submission-ready application, plus a sharper positioning and project description that carry into the next application.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Business development (Investor), parent [meta-template.md](./meta-template.md); the roast steps run on [roasting.md](./roasting.md); fed by the queue in [non_equity_programs.md](../02-strategy/non_equity_programs.md); Hark specialty `application-blueprint` holds the field-level method.
+
 ---
 
 ## 0. Authorship principle: Signal Authorship (Sasha, 2026-11-03 15:34 MST)

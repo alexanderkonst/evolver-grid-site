@@ -11,6 +11,12 @@
 - Siblings / repeats: session-script.md §same-day reflection (reflection *to the client*; this one is *to the practitioner*), holonic-seeing.md (the full 27-position instrument; §7 below is its light version), Pulse Protocol v1 (CRM write), testimonial-clips.md (verbatim quotes).
 - Status · applied in · last reviewed: v1 · 1 session · 2026-11-04
 
+### Awakened holon: four fields (§6a)
+- **Input:** The full transcript (read whole, never a summary), the client's CRM row and earlier session notes, the container's terms, the practitioner's stated goal for the container (section «Inputs»).
+- **Output:** A support-first, evidence-based reflection (snapshot, what was strong, what landed in the client's words, blind spots, and the rest of the sections in order), an infographic queue of frameworks born live, and a CRM pulse.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Business development (client work), sibling of [session-script.md](./session-script.md): the script runs the session, this mirrors it afterwards to the practitioner. The reflective turn of the Hexagon Cycle (PST 161). Related: [holonic-seeing.md](./holonic-seeing.md) (its §7 is the light version), [testimonial-clips.md](./testimonial-clips.md) (verbatim quotes), Pulse Protocol v1 (the CRM write).
+
 ## Inputs
 Full transcript (read it whole, never only a summary), the client's CRM row and earlier session notes, the container's terms, the practitioner's stated goal for the container.
 

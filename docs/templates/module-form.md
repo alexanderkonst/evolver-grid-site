@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [spec-handoff.md](./spec-handoff.md) (the before/after screen pair and the build gates); [session-script.md](./session-script.md) (the same arc live: promise → work → recognition); [testimonial-clips.md](./testimonial-clips.md) (voices in Outro notes); the stall auto-assembly (blueprint §14.12)
 - **Status · applied in · last reviewed:** in use · Journey modules J1–J12 (blueprint §14.5, WP-5, WP-19, WP-20) · 2026-11-03 (§12 Landing and Final screen copy law)
 
+### Awakened holon: four fields (§6a)
+- **Input:** a place, room or module with one real transformational result and one button; the passage itself stays unchanged inside.
+- **Output:** a place a player can enter, do one real thing in, see what is now true about their life in their own words, and leave with the village brighter: Intro, one button, result, Outro.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · The Game & the Village (proposed L1), parent the game blueprint (the Blueprint lens, [meta-template.md](./meta-template.md) §2a). Siblings: [spec-handoff.md](./spec-handoff.md), [session-script.md](./session-script.md), [testimonial-clips.md](./testimonial-clips.md); applied in Journey modules J1 to J12.
+
 ---
 
 ## 1. Essence

@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [session-script.md](./session-script.md) (the live session fills a first draft); [holonic-seeing.md](./holonic-seeing.md) (each artifact can be opened 12 + 1; the roast engine in §6 is the same rounds); `supabase/functions/_shared/ubb-prompts.ts` (the canvas made executable, code is the spec); Excalibur; roasting (synthesis pending)
 - **Status · applied in · last reviewed:** in use · 9 canvases in `docs/02-strategy/unique-businesses/` (Sasha's own at 9.9+), the Unique Business Builder, `deepen-icp` / `deepen-tp` / `deepen-pain` · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** The founder's own words for each of the six artifacts (Uniqueness, Shadow, Myth, Tribe, Transition, Transformational Promise, §3), their body score of 1 to 10 and the recognition line after each score (§2, law 2); run on yourself first (law 11).
+- **Output:** A founder's whole business on half a page, each artifact in two forms (their language and a teenager's), versioned, dated and body-scored, ready for a page, a session and a first message.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Business development (Workshop: UBB / Forge), part of [meta-template.md](./meta-template.md); domain parent `docs/03-playbooks/unique_business_playbook.md`. The live session in [session-script.md](./session-script.md) fills its first draft; [roasting.md](./roasting.md) is its deepening engine (§6); [holonic-seeing.md](./holonic-seeing.md) opens each artifact; it is the prerequisite of [signal-everywhere.md](./signal-everywhere.md).
+
 ---
 
 ## 1. Essence in two sentences

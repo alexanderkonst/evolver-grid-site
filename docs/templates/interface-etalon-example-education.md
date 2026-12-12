@@ -2,6 +2,12 @@
 
 > **DRAFT v0.3 (2026-12-10).** First live test of `interface-etalon.md` v0.2 on a real store (Sasha, 22:08: «чешутся руки взяться за реальную таксономию ... образовательного»; 22:49: «Из примера и увидим»). Two open questions are answered by looking at this example: (1) roots by spheres of life; (2) the image of the whole, tree or pine cone. Mapping of trainings to paths marked *(check)* is Hark's reading, not Sasha's.
 
+### Awakened holon: four fields (§6a)
+- **Input:** a store to place as one tree: here the education store (Training Center), with its trainings and the 8 areas of quality of life.
+- **Output:** the store drawn as one tree (area, training, module, Power), three ways to the next step, and one node card.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default); this file is itself a worked example on a store, not a person's result, so it is not counted
+- **Place:** a worked example, not a template: the first live test of [interface-etalon.md](./interface-etalon.md) v0.2. Sits under the crown door «I want: grow a skill», in the education store (`course-as-app.md` store 1).
+
 ## 1. Where it sits
 Crown door: **«I want: grow a skill»** → the education store (Training Center / Library, `course-as-app.md` store 1). Inside it, two spaces: Academy of Human Development and Mystery School (which app lives where: open).
 

@@ -11,6 +11,12 @@
 - **Siblings:** [README.md](./README.md) (full inventory, source of truth for what exists), [holonic-prism.md](./holonic-prism.md) (the prism every template stands on), `CLAUDE.md` §Templates first, Hark specialty `templates-first` (points to this file)
 - **Status · last reviewed:** v1.6 · 2026-12-09 (template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
 
+### Awakened holon: four fields (§6a)
+- **Input:** A task, as the agent or Sasha states it, before the first word of work (Rule 1).
+- **Output:** The right template for the task, opened from `main` and named in the report, PR or issue in one line («Template: …»), with the button label as its Result (Rules 1, 2 and 5).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L1 Ops & Agents, part of [meta-template.md](./meta-template.md): the `//` that connects any task to its module. Related: [README.md](./README.md) (the full inventory), [holonic-prism.md](./holonic-prism.md), `CLAUDE.md` §Templates first, Hark specialty `templates-first`. Every live template has a row here (Rule 4).
+
 ## Through the prism
 - **Essence:** a switch between "what is asked" and "the form that already knows how to do it".
 - **Significance:** Sasha's method stops living in his head and in chat; it lives in forms any agent picks up by itself.

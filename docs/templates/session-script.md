@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [holonic-seeing.md](./holonic-seeing.md) (the seeing underneath the mirror); Unique Business Canvas (what the session fills); Outreach Ops §4a (the reflection message); Mirror Selling laws (Distribution Playbook, Sales); `scout-call-mirror` (feedback on a recorded call); [testimonial-clips.md](./testimonial-clips.md) (what a good session leaves behind)
 - **Status · applied in · last reviewed:** in use · Ogi (Mar 5–6, 2026), Sandra, Sergey (ignition pages), Direction Calls Jul–Oct 2026, `/ignite` · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** A person who booked the free Direction Call (§4.2), their two pre-call answers and any lead sheet (§4.1), a declared container before the call starts, and for the paid session money paid plus human presence (§4.4). No Wizard in this template.
+- **Output:** A person who walks out holding their one-sentence business in their own words, recognized rather than learned, and a clean yes or no to the next container.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Business development (Market: Sasha's stall, `/ignite`), part of [meta-template.md](./meta-template.md); domain parent `docs/03-playbooks/unique_business_playbook.md`. The live session fills a first draft of [unique-business-canvas.md](./unique-business-canvas.md); it stands on [holonic-seeing.md](./holonic-seeing.md); [session-reflection.md](./session-reflection.md) mirrors it afterwards and [testimonial-clips.md](./testimonial-clips.md) keeps what a good session leaves behind (§5).
+
 ---
 
 ## 1. Essence

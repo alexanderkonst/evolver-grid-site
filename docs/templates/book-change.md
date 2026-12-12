@@ -13,6 +13,12 @@ Source: Sasha, 2026-11-28 11:05 CST, dictated (paraphrased in issue #580): a Wiz
 - **Siblings:** [infographic.md](./infographic.md) (the card constructor; a change to a *module* follows its runbook "Changing a module", not this one), [course-update.md](./course-update.md) (a source in → new cards; the cards it adds are not changes of existing ones), [spec-handoff.md](./spec-handoff.md) (the issue that asks an agent for a change)
 - **Status · last reviewed:** v1.1 · 2026-12-02
 
+### Awakened holon: four fields (§6a)
+- **Input:** The ask, verbatim, from Sasha's words or the issue: a claim, a card (title, caption), a term, or the place of a card; written as a change file `book/changes/YYYY-MM-DD-<slug>.yaml` with `who`, `why`, `ask` (Wizard W1).
+- **Output:** The change replayed across every card, language and surface that uses it, in new versions; `book/changes/*.yaml` in date order is the replayable history of the Book.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); the change layer of the holonic Book (ideas above, cards below, languages beside); siblings [infographic.md](./infographic.md), [course-update.md](./course-update.md), [spec-handoff.md](./spec-handoff.md).
+
 ## 0 · Wizard (change the Book)
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|

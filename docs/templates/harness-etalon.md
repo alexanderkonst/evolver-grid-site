@@ -14,6 +14,12 @@ Template: meta-template v3.2 · Version: v0.1 · Shift check: unknown
 - **Siblings / repeats:** [PISP](../03-playbooks/personal_intelligence_setup_playbook.md) (install path, routines; this etalon links to it), [AIF §20.2](../specs/my-ai/ai-familiar_tracker.md) (the *player* harness inside the game: card, retrieval, write-back, routing, evals, privacy), [landscape §3](../ai/landscape_2026-10.md) (harness types in the market), [ai-company-holomap.md](../ai/ai-company-holomap.md).
 - **Status · applied in · last reviewed:** v0.1 · Instance 1 (Sasha) · 2026-12-10
 
+### Awakened holon: four fields (§6a)
+- **Input:** What the AI should take off the person's plate this month, the accounts and machine to connect, the person's own yes-list of rules, and their corpus and identity (§3 steps 1 to 5).
+- **Output:** A harness that works without the person thinking about it, and a recorded instance (§7) of exactly how it is built, so it can be rebuilt or copied.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · AI (My AI suite, [founders_ai_suite_spec_v0.1.md](../02-strategy/ai-suite/founders_ai_suite_spec_v0.1.md) rows 6, 9, 16), parent meta-template; the body My AI lives in; install details stay in [PISP Part 0](../03-playbooks/personal_intelligence_setup_playbook.md#part-0-install-path-step-by-step); the player harness inside the game is [AIF §20.2](../specs/my-ai/ai-familiar_tracker.md).
+
 ## 1. What a harness is (one line)
 Everything around the model that makes it one person's AI: what it can reach, what it knows, how it thinks, what it may do, and what keeps it running.
 

@@ -5,6 +5,12 @@ Template: meta-template v3.1 · Children: [digital-initiation.md](./digital-init
 
 **Shift carried:** a person comes out of a passage as someone new, and it holds. **Check:** the new status is recognized by someone who matters and is still lived a moon later.
 
+### Awakened holon: four fields (§6a)
+- **Input:** the thing to design or examine: a transition (who goes in, who comes out, at what level), plus its three roles (initiand, initiator, witnesses).
+- **Output:** the seven-component table filled, the design of what is missing or weak, the ethics check (five yes/no), the return plan, and the trace line.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** template under [meta-template.md](./meta-template.md) (v3.1); its child is [digital-initiation.md](./digital-initiation.md) (the same primitive in the language of screens). Research: [primitive.md](../02-strategy/research/initiation/primitive.md), [synthesis.md](../02-strategy/research/initiation/synthesis.md). Level in the L1 domain tree: open.
+
 ## 0. Wizard
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|

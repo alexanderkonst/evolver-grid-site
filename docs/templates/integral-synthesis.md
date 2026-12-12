@@ -15,6 +15,12 @@
 - **Siblings / repeats:** [`../02-strategy/research/iconic-mechanics/template.md`](../02-strategy/research/iconic-mechanics/template.md) (Mechanic Transplant: one exemplar, many mechanics, bottom-up; this template is one domain, many exemplars, top-down by invariant; the evidence grades are shared and live there) and its [`synthesis.md`](../02-strategy/research/iconic-mechanics/synthesis.md) (precedent: survivors grouped into packages, each landing on one spec row); [source-integration.md](./source-integration.md) (how a single source is woven in; dossiers here may cite integrated sources); [name-vibration.md](./name-vibration.md) (the common-denominator move in miniature, across languages); [module-form.md](./module-form.md) and [spec-handoff.md](./spec-handoff.md) (downstream: where the synthesis lands and how it is built); [improvement-loop.md](./improvement-loop.md) (the retro)
 - **Status · applied in · last reviewed:** draft v0 · first application: game navigation for The Game of Being Me (in progress, project «Навигация по игре») · 2026-11-24
 
+### Awakened holon: four fields (§6a)
+- **Input:** a domain (a function of a product) or a set of exemplars, plus the target it must serve and its owner.
+- **Output:** one synthesis document (the reassembled whole, its levels, elements with evidence, cut list, deltas against today, a short list of decisions for the owner) and a reusable invariant set for the domain.
+- **Examples:** one real completed run in the repo (a domain, no personal data): game navigation, [synthesis.md](../02-strategy/research/navigation/synthesis.md); the second is pending (anonymous by default)
+- **Place:** L2 · Consciousness development, parent [meta-template.md](./meta-template.md). Engines: [holonic-seeing.md](./holonic-seeing.md) (seeing), [roasting.md](./roasting.md) (critique), [holonic-prism.md](./holonic-prism.md) (compression). Siblings: Mechanic Transplant in `docs/02-strategy/research/iconic-mechanics/`, [source-integration.md](./source-integration.md), [name-vibration.md](./name-vibration.md).
+
 ## Through the prism
 - **Layer:** MODULE (a methodology). Serves: any PRODUCT whose part has to be designed well (navigation, onboarding, a session, a village). Carried by: the PROMPT layer (research agents with one dossier schema, Hark as keeper).
 - **Essence:** many good answers to the same need are projections of one form; find the need, keep the best proven answer to each, rebuild them as one.

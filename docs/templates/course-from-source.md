@@ -12,6 +12,12 @@
 - Siblings / repeats: testimonial-clips (the same transmission returning as others' words); the NotebookLM video production cluster (synthesized in below, 2026-10-27: Production line, Genealogy) and the micro-module format (still to merge, see README inventory); Hark specialty `course-from-source` is a mirror of this file.
 - Status · applied in · last reviewed: in use · Activate Your Dormant Potential; Consciousness Meets Science (draft) · 2026-11-22 (v2: 11 steps, words mini-training and wizard)
 
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's materials (training recordings, slides, articles, infographics) and the structure he sets himself, plus the one-line result of the mini-training (steps 1 to 3).
+- **Output:** A mini-training: modules of micro-modules (one idea each, a 90 s video, an infographic, an «Ask AI» button), a wizard path to one result, signed by Sasha under every word.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); ships as an app via [course-as-app.md](./course-as-app.md), gets its page via [course-landing.md](./course-landing.md) (step 10), stays alive via [course-update.md](./course-update.md) (step 11); sibling [testimonial-clips.md](./testimonial-clips.md).
+
 > **Added:** 2026-10-27, in Sasha's words, as the reusable way to turn any body of his work (workshops, an article, infographics) into a mini-course. A living course: it keeps improving after release.
 
 ### Words (Sasha, 2026-11-22)

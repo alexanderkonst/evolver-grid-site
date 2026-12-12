@@ -14,6 +14,12 @@
 - **Version:** v2 · last changed 2026-11-27 · change log: v2 = Iteration Suite folded in (27 perspectives, watchdog, crash-test with stress signals, meta-crash-test, 10x, full cycle, tone anti-virus); Wizard added; v1 = 2026-10-27 synthesis
 - **Status · applied in · last reviewed:** in use · Appleseed, ICP / TP / Pain deepening, daily-loop roast gates (2026-01-27), UBB deep-context SoWs, the live roast of the game (2026-10-27) · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** The thing itself (text, file, screen or URL) with its level named (artifact, strategy, build phase, live product, a template), and the creator's wish for critique now, not comfort and not a fix (Wizard W1, W2).
+- **Output:** The next version of the artifact, spec or strategy, carrying everything the critique saw, with the one seed that survived; the 27th (one irreversible move) and the trace line (W5, W6).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Consciousness development (seeing instruments), part of [meta-template.md](./meta-template.md); engine: [holonic-seeing.md](./holonic-seeing.md). Its modes (Roast, Another round, Crash-test, Full cycle, Build gate and others, §3) are its parts. Used as the deepening engine of [unique-business-canvas.md](./unique-business-canvas.md) §6 and as roast gates inside [spec-handoff.md](./spec-handoff.md) and [module-form.md](./module-form.md). Console button: «увидеть потенциал для роста!» (any artifact), see [console-button.md](./console-button.md) §5.
+
 ---
 
 ## 0. Wizard (run this; the rest is the template it fills)

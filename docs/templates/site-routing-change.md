@@ -9,6 +9,12 @@
 - **Siblings:** [module-form.md](./module-form.md) (copy of the place), [qa-pass.md](./qa-pass.md) (checking it), [spec-handoff.md](./spec-handoff.md) (the issue)
 - **Status · last reviewed:** v0.1 · 2026-11-25
 
+### Awakened holon: four fields (§6a)
+- **Input:** The place being renamed, moved or added (old name and key, new name), the `grep` list of every occurrence in `src`, `e2e` and `public` (Steps, step 1), and Sasha's yes to the exact change where a hard line is touched (Rules, item 3).
+- **Output:** A place renamed or moved in one pass with nothing left pointing at the old one: one issue and one diff over the files in the «Where a place lives» table, a redirect from any old route, and a live check of the map, the place, each room and the old route.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Ops & Agents, child of [spec-handoff.md](./spec-handoff.md) (the issue it is written with). Related: [module-form.md](./module-form.md) (the copy of the place), [qa-pass.md](./qa-pass.md) (checking it). First applied: Workshop to Collective (#512).
+
 ## Rules
 1. **Rename the label, keep the key.** A place key (`workshop`), pane id (`build`), room id and route are internal ids used by state, tests, the tour and saved progress. A rename changes `name`, `line`, copy, image and i18n strings only. Change a key only when Sasha asks for it explicitly.
 2. **A route that moves keeps a redirect** from the old path (App.tsx `<Navigate replace>`), so links in mail, videos and docs still work.

@@ -189,6 +189,7 @@ The same examples appear inside the etalon, on its landing, in the Top Talent re
 - [ ] T10 Make the self-extension protocol runnable: an agent specialty that adds and evolves templates by §7.
 - [ ] T11 Review rhythm: revisit this Meta-Template after each wave of template work, improving the structure itself.
 - [ ] T12 «Shift carried» on every template (Sasha approved 2026-10-27). Line made required, principle added (§2b, §6). Pilot (2026-10-27): session-script ↔ PST 125, unique-business-canvas ↔ PST 158, course-from-source ↔ PST 57, written in plain words. Other templates keep their earlier technology, relabelled «Shift carried»; rewrite each in the same plain before / after / check form when next touched.
+- [x] T: four fields added to all existing templates and console buttons (2026-12-11)
 
 ## 9. Wizard + Template (v3.1, 2026-11-27)
 *Sasha, 2026-11-27 13:37 MST: «шаблон написания шаблонов (если там нет wizard + template, начни первым делом с его написания в шаблон шаблонов)».*

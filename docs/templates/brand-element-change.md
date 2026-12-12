@@ -16,6 +16,12 @@
 - **Version:** v0.1 · last changed 2026-12-09 · change log: v0.1 = first draft, written while phase 1 of issue #678 ran (audit and spec: [docs/specs/tagline-the-original-me/](../specs/tagline-the-original-me/)); second worked example reconstructed from PR #676
 - **Status · applied in · last reviewed:** DRAFT v0.1 · worked examples: tagline (#678, phase 1 and phase 2 built; images await Sasha's yes) and game title (#675 → PR #676, merged) · 2026-12-09
 
+### Awakened holon: four fields (§6a)
+- **Input:** The issue and Sasha's quoted decision: the element (tagline, title, name, mark, share image), its old and new exact text, the languages, and whether it sits on a core flow (Wizard W1); at most two questions, each with a default.
+- **Output:** An audit table (every occurrence, pixels included), a spec with scope and per-package DoD, small PRs that each prove themselves, and a verified publish.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Ops & Agents, parent [spec-handoff.md](./spec-handoff.md); sibling of [site-routing-change.md](./site-routing-change.md); reuses [qa-pass.md](./qa-pass.md), [linguistic-etalon.md](./linguistic-etalon.md), [name-vibration.md](./name-vibration.md), [infographic.md](./infographic.md), [book-change.md](./book-change.md) and [calibration.md](./calibration.md) (§1 reuse map).
+
 ## What it is, in one sentence
 A brand element (a tagline, a title, a name, a mark) is changed in one pass: find every place it lives, including the ones made of pixels; fix the scope and the Definition of Done before touching a file; rebuild images from their existing sources; verify; publish; search again for the old one.
 

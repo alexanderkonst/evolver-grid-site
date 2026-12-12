@@ -12,6 +12,12 @@
 - **Version:** v1.1 · last changed 2026-12-07 (click-through instrument rules §10, two §11 lines) · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
 - **Status · applied in:** draft v1 · first run: issue #562 (roast fixes)
 
+### Awakened holon: four fields (§6a)
+- **Input:** The thing to calibrate and its level (a change, a feature, a release, a practice): a PR, spec, URL or file, plus the repo docs and approvals that hold its etalon lines (Wizard W1, W2).
+- **Output:** Work that reaches players true to every etalon above it, and instruments we can trust: findings that each name their etalon line, and corrections made at the level where the deviation lives.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Craft, parent [meta-template.md](./meta-template.md); children [qa-pass.md](./qa-pass.md) (E3 machine measure, one PR) and [roasting.md](./roasting.md) (outsider measure); replaces [qa-testing.md](./qa-testing.md).
+
 ---
 
 ## 0. Wizard
