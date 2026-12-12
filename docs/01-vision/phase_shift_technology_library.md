@@ -10511,6 +10511,15 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 ### Cross-references — Connects to
 - Technology 198; scholarships (a course gifted to a random person, [monetization_strategies.md §7](../02-strategy/monetization_strategies.md)); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).
 
+### Spent, not saved: why that is good news (Sasha «Задокументируй!», 2026-12-11 21:56 MST; Hark's reasoning)
+A currency has three roles: measure, exchange, store of value. A token holds two: it measures work, and it is given and paid. It is not a store: the same capability gets many times cheaper each year, so a token is spent, not saved.
+- **No hoarding, no bubble.** Nobody gets rich by holding tokens, so the asset does not pull power to holders (the shadow in Technology 198 stays weaker here).
+- **It wants to move.** Money that loses value circulates faster. Old echo: Silvio Gesell's «free money» with a holding fee, and the Wörgl experiment 1932–33 [memory, not checked].
+- **The gift grows.** Hold a gift in money and turn it into tokens only when used: as tokens get cheaper, the recipient gets more capability than the giver paid for.
+- **Honest price.** Selling «just tokens» at cost plus a margin passes the falling price on to people, instead of locking them into a plan.
+- Design rule that follows: price and gift in a capability or in money, convert to tokens at the moment of use.
+
+
 ---
 
 ## Technology 200: The Two Best Investments (две лучшие инвестиции) (oral, Dec 11, 2026)
