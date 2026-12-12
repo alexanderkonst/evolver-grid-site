@@ -149,7 +149,7 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 - **Why no equity (Sasha, 2026-12-11 21:35 MST):** the core is a commons; the project belongs to humanity, so it cannot be owned, and selling equity would be its full opposite («как Empire & Foundation у Азимова… айкидо галактическое»). So it was funded by non-equity means: the founder's and his family's personal funds and credit. Those obligations are the project's founding investment and are repaid first from revenue.
 - **Course money (Sasha, 2026-12-11 21:21 MST):** at first Sasha manages the money himself and settles his accumulated obligations gradually; then we set up a treasury and decide together. «Проявится как и когда.» See [commons_treasury_evolution.md](./commons_treasury_evolution.md).
 
-#### 7.1 Pay it forward on every paid product (Sasha, 2026-12-11 21:24 MST; roast v1 by Hark, for his decision)
+#### 7.1 Pay it forward on every paid product (Sasha, 2026-12-11 21:24 MST; roast v1 by Hark; accepted in full 21:43 MST: «ОЧЕНЬ КРУТО!!! ВСЕ БЕРЕМ В РАБОТУ»)
 
 Sasha: «Это мы пожалуй на все платные продукты поставим. И возьмем небольшую комиссию с этих инвестиций в других людей, в планету. Что-то вроде 0.5%?»
 
@@ -170,7 +170,9 @@ The 0.5% fee:
 - On our own products the gift is already a sale at full price; a fee on top charges the giver twice. Proposal: 0% on our products.
 - Card processing costs ~3% plus a fixed fee per payment, so 0.5% does not cover it; it is a signal, not income. Benchmarks: GoFundMe 0% platform fee plus processing; Kickstarter 5%.
 - Where 0.5% fits: gifts into other people's products and planet projects on the platform, straight to the treasury, shown openly. Optional checkbox «cover the fees».
-- Status: open, Sasha decides.
+- Wefunder for comparison (wefunder.com/pricing, help.wefunder.com, Dec 2026): Reg CF 7.9% of the raise plus $1K/yr from the company; investors pay 2% by bank (min $8, max $150) or 5.5% + $2 by card. That price carries securities regulation (FINRA portal, Form C), which gifts do not.
+- Hark's recommendation: 0% on our products; on gifts to others' products and planet projects, card processing passed through at cost, shown as its own line, plus 1% to the treasury. 1% is round, readable, still far below everyone. Status: Sasha decides 0.5% or 1%.
+- Build note: the payment flow waits on the Stripe hold.
 
 ### 8. My AI is paid in tokens (Sasha, 2026-12-11)
 
