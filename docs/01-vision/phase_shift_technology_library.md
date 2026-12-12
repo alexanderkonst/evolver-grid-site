@@ -10526,3 +10526,26 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - Technology 198; funding instruments: capped revenue share or debt, no equity (Sasha, 2026-11-04); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).
+
+---
+
+## Technology 201: The Shadow Check (проверка тени до публикации) (oral, Dec 11, 2026)
+
+> **Facet: Path.** *Reach for it when* an insight lands hard and you want to say it out loud.
+
+> *Oral · December 11, 2026 · named by Hark from what Sasha did with Technology 198; Sasha: «давай» (2026-12-11 21:26 MST).*
+
+**What it is.** Before an insight goes public, ask where power flows if it is said out loud: who gets richer, who decides, who gets access first. If the answer concentrates power, the insight stays internal until the moment is right. Some truths are levers: saying them moves capital.
+
+### 🫀 Essence — in Sasha's words
+> «если это опубликовать как тезис слишком рано, деньги сосредоточатся у группы людей которые построили эти компании… Но это негативные маятники и постепенно они станут не комильфо по мере осознавания этих фактов все большим числом людей.» *(2026-12-11 21:17 MST)* Full quote in Technology 198.
+
+### The steps (AI draft, for you to rewrite)
+1. Insight first, at full strength (Technology 198).
+2. Ask: if many people act on this, where does money and power go?
+3. Ask: who decides there, and who gets access first?
+4. Name the pendulum: is the shadow temporary, and what makes it «не комильфо»?
+5. Decide the timing: internal, to a few, or public.
+
+### Cross-references — Connects to
+- Technology 198 (the first case); Technology 200.
