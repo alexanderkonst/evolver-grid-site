@@ -9,7 +9,7 @@
 - **What emerges:** artifacts of one shape across all agents; every lesson lands in one template and reaches every future use
 - **As a part of the whole:** the load-bearing joint of the architecture. Templates are the MODULE layer (methodology); the router is the `//` that connects any task to its module, so the methodology reaches the PROMPT layer (agents) without Sasha in the loop
 - **Siblings:** [README.md](./README.md) (full inventory, source of truth for what exists), [holonic-prism.md](./holonic-prism.md) (the prism every template stands on), `CLAUDE.md` §Templates first, Hark specialty `templates-first` (points to this file)
-- **Status · last reviewed:** v1.6 · 2026-12-09 (template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
+- **Status · last reviewed:** v1.7 · 2026-12-11 (Rule 1a router and combo first, imperative; rows: new Phase Shift Technology, community mechanic; before: v1.6 · 2026-12-09: template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
 
 ## Through the prism
 - **Essence:** a switch between "what is asked" and "the form that already knows how to do it".
@@ -19,7 +19,8 @@
 
 ## Rule
 1. Before producing anything, find the task in the table below and open that template from `main`. Do not ask Sasha which one.
-2. Follow it. In the report, PR or issue, name it in one line ("Template: shift-offer").
+1a. **Router and combo first, for every task (imperative; Sasha, 2026-12-11 23:00 MST: «а ты смотришь в роутер эталонов чтобы посмотреть нет ли подходящего или комбо подходящих эталонов? кажется для системы Эталон это императив»; «да» to putting it here 23:10).** Every task, including theory work (a new library technology, a synthesis, a name, a roadmap entry), starts here. Look for a **combo** of etalons, not only one row: e.g. integral-synthesis + subtraction-loop + holonic-prism + linguistic-etalon. If you skipped the router, say so in the report.
+2. Follow it. In the report, PR or issue, name the template **or combo** in one line ("Template: shift-offer" or "Template: integral-synthesis + subtraction-loop + holonic-prism").
 3. No row fits: do the work; if the shape repeats, propose a new template (extend an existing one first, never multiply docs) via [meta-template.md](./meta-template.md).
 4. A new template is not live until it has a row here (with its Result) and in [README.md](./README.md).
 5. The Result column follows the button law: a button's label IS the transformational result it delivers. The same line is that template's button on the Controller (AI OS).
@@ -69,6 +70,8 @@
 | Design or examine any initiation (a rite, a passage, a change of status): the seven components, three roles, ethics, return | [initiation.md](./initiation.md) | A passage that changes who you are, and holds | candidate (not yet in the library) |
 | Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns | [digital-initiation.md](./digital-initiation.md) | A product that changes who you are, and shows it | candidate (not yet in the library) |
 | How a new etalon is born and grows: notice what came out better, find its place (does one exist? new version or new etalon next to its parent), check the name, write it in the image of the whole, live it, roast, release a version with parent and trace; rules for an agent adding one alone (L0 / L1 to Sasha first) | [template-creation.md](./template-creation.md) (**DRAFT v0.1**, awaiting Sasha; the same rules still live in meta-template.md) | A new part, born in the image of the whole (candidate label) | Craft (nearest 115) |
+| Write or revise a Phase Shift Technology from Sasha's insight (Facet, Essence in his words, formula, why strong, in one line, cross-references) | [meta-template.md](./meta-template.md) (entry shape as in Technology 202) + [holonic-prism.md](./holonic-prism.md) + [linguistic-etalon.md](./linguistic-etalon.md) for the name | Your insight as a technology | candidate 115 Articulation Is the Mechanism of Growth |
+| Design a community or platform mechanic (voting, ranking, reputation, invitations, sharing) | combo: [integral-synthesis.md](./integral-synthesis.md) (compact mode) → [subtraction-loop.md](./subtraction-loop.md) (on paper) → [holonic-prism.md](./holonic-prism.md) → [conceptual-architecture.md](./conceptual-architecture.md) before any UI | A mechanic the field runs by itself | candidate 203 The Vote After the Path |
 | Anything else / a new template | [meta-template.md](./meta-template.md), then [README.md](./README.md) | A new form for a new kind of work | Craft (nearest 115) |
 
 **Trace line (Meta-Template v3, 2026-11-26):** every artifact made by a template carries `Template: <name> vN · Version: vX.Y · Shift check: yes / no / unknown`, and every finished work ends with «Template change: …» or «none» ([meta-template.md](./meta-template.md) Core v3).
