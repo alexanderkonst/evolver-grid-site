@@ -10631,26 +10631,32 @@ Examples come from real completed wizards and are **anonymous by default** (Sash
 
 Both stores share the same two mechanics: **categories** and **upvotes**.
 
-### The rule (simplified synthesis, v2)
+### The rule (simplified synthesis, v3)
 *Sasha, 2026-12-11 22:58 MST: «ну не как на реддит, а давай упрощенную систему сделаем сделав интегрльный глубокий синтез выигрышных решений».*
+*v3 from an Integral Holonic Deep Synthesis run (etalons: integral-synthesis + subtraction-loop + holonic-prism + linguistic-etalon + roasting), 11 exemplars, 2026-12-11. Full run: research/votes (synthesis.md).*
+
+**One principle:** count only testimony of a walked path. Every number mirrors a real finished act.
 
 **What works where (the winning solutions):**
 | System | What wins | What we take |
 |---|---|---|
-| Reddit | categories (subreddits); one vote per account; "hot" view where fresh items can rise | categories; one vote per account; a fresh view |
-| Hacker News | votes divided by age, so new good things surface and old ones settle | the "Rising" view |
-| Product Hunt | upvote only, no downvotes; makers visible | upvote only; no downvotes (they breed brigading and hurt creators) |
-| Steam, Amazon | only people who own or bought it can review; "verified purchase" | vote only after use |
-| Stack Overflow | reputation grows from being useful | later phase only, not now |
-| App Store | star ratings plus written reviews | not taken: stars are noisy; the real result (Technology 202 examples) speaks instead |
+| Reddit, Steam, Udemy | categories (subreddits, tags, course categories) | one category per item, one list for both stores |
+| Steam, Amazon, Udemy | only people who played, bought or watched count; asked right after use | vote only after the path; asked once, at the result |
+| Hacker News, Product Hunt | the maker's own vote removed; asking for upvotes is banned | no self-vote; we never ask, pay or reward for votes |
+| Steam, Udemy, statistics (Wilson) | share of positive among users, guarded at small numbers | order by the share of walkers who were helped; "New" under 5 |
+| Science 2013 (Muchnik, Aral, Taylor) | a visible positive number herds (+25%) | a real result next to the number; the count is hidden while you vote |
+| Hacker News, Reddit | votes divided by age | not taken: built for a news stream, not a small catalogue |
+| Stack Overflow, Product Hunt | reputation-weighted votes | not taken: hidden rules, power users (Digg) |
+| App Store, Amazon | stars | not taken: had to be replaced by weighting models |
 
-**Our simplified system: six rules.**
-1. **Categories** in both stores (Shift Shop and the Console).
-2. **Upvote only.** No downvotes, no stars.
-3. **One account, one vote** per item. It can be taken back.
-4. **Vote after the path.** Only an account that has actually run the button or passed the course can vote. The creator cannot vote for their own item.
-5. **Two views per category:** «Best» (all votes) and «Rising» (votes divided by age, so new good items surface).
-6. **Next to the count, the real result:** the anonymous examples from Technology 202. The number says how many it helped, the example shows how.
+**Our simplified system: five rules.**
+1. **Categories.** One category per item, the same list in Shift Shop and the Console, so a course and a button for the same need stand side by side.
+2. **Upvote only.** One account, one upvote per item, and it can be taken back. No downvotes, no stars.
+3. **Vote after the path.** Only an account that got its result from the button or finished the course can vote. We ask once, right at that moment, without showing the current count. The creator cannot vote for their own item, and nobody may ask, pay or reward for votes.
+4. **One order: helped N of M.** Each item shows how many of those who finished it upvoted it («helped 37 of 52»). A category is ordered by that share (for builders: the lower bound of the 95% Wilson interval). Under 5 finishers an item shows «New» instead of a number and stands first.
+5. **Next to the number, the real result:** the anonymous examples from Technology 202. The number says how many it helped, the example shows how.
+
+**Open for Sasha:** D1 one category list for both stores (recommended yes); D2 drop «Rising» (recommended); D3 button label «Upvote» or «Helped» (recommended «Upvote»).
 
 ### Why it is strong
 - **The field ranks itself.** The order is set by the people who passed through, not by us and not by money.
@@ -10658,7 +10664,7 @@ Both stores share the same two mechanics: **categories** and **upvotes**.
 - **Trust grows from use.** A new person sees what helped others like them, so the first step is easy.
 - **Signal for us.** What rises shows what to build next; what sinks shows what to fix.
 
-**In one line:** two stores, one law: categories sort, people who walked the path lift, one account gives one voice.
+**In one line:** two stores, one law: categories sort, people who walked the path lift, and each item shows how many walkers it helped and what it gave one of them.
 
 *Sasha on this technology (2026-12-11 22:57 MST): «вообще - ОГОНЬ!»*
 

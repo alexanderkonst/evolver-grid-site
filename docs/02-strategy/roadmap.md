@@ -298,7 +298,7 @@ Status: captured. Sasha's own review items.
 Status: approved direction. Idea: Technology 202 «The Awakened Holon». Form: Meta-Template §6a.
 
 - **Three layers of one system:** Shift Shop (where a person chooses a shift: courses, buttons, bundles) → the My AI console (where what was opened lives and works) → the etalon (what a button launches).
-- **Two stores** (Sasha, 22:48 MST): Shift Shop = the educational app store (courses, shifts); the Console = the app store of AI skills (buttons). Both get **categories** and **upvotes** by a simplified synthesis of Reddit, Hacker News, Product Hunt and Steam (Technology 203 «The Vote After the Path»): upvote only, one account = one vote, vote only after use, views Best and Rising, real examples next to the count.
+- **Two stores** (Sasha, 22:48 MST): Shift Shop = the educational app store (courses, shifts); the Console = the app store of AI skills (buttons). Both get **categories** and **upvotes** by a simplified synthesis of Reddit, Hacker News, Product Hunt and Steam (Technology 203 «The Vote After the Path»): upvote only, one account = one vote, vote only after use, one order «helped N of M» (Wilson), «New» under 5 finishers, real examples next to the count (v3, etalon run).
 - **Every etalon gets four fields:** Input, Output, Examples, Place. The Wizard asks for the Input at the start and shows two Examples to orient the person.
 - **Examples from real completed wizards, anonymous by default.** Named examples are a later phase, on Sasha's word.
 - **The same examples appear in four places:** inside the etalon, on its landing, in the Top Talent reveal, in the Shift Shop.
