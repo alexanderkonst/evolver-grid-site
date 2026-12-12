@@ -69,6 +69,7 @@ import ActivateYourDormantPotential from "./pages/ActivateYourDormantPotential";
 import ConsciousnessMeetsScience from "./pages/ConsciousnessMeetsScience";
 import Nature from "./pages/Nature";
 import ActivationOfInnerVision from "./pages/ActivationOfInnerVision";
+import InspiritedLeadership from "./pages/InspiritedLeadership";
 import ModuleDetail from "./pages/ModuleDetail";
 import ModuleLandingPage from "./pages/ModuleLandingPage";
 import AIUpgrade from "./pages/AIUpgrade";
@@ -773,6 +774,8 @@ const App = () => (
                   <Route path="/grow/nature" element={<Nature />} />
                   {/* Advanced micro-course built on /27; unlocks after Integral Mystery School (label only). Sasha 2026-10-30. */}
                   <Route path="/grow/activation-of-inner-vision" element={<ActivationOfInnerVision />} />
+                  {/* Mini-training of Integral Mystery School L2 (Training 2), from Sasha's workshop. 2026-12-11. */}
+                  <Route path="/grow/inspirited-leadership" element={<InspiritedLeadership />} />
                   {/* Course sales pages, one shared template (src/components/CourseSalesPage.tsx). Sasha 2026-10-30. */}
                   <Route path="/academy/:slug" element={<CourseSales />} />
                   <Route path="/contact" element={<RequireAuth><ContactNew /></RequireAuth>} />

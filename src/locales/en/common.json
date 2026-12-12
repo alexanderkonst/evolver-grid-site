@@ -2021,6 +2021,15 @@
     "notifyHint": "One email when the first video is live. No payment.",
     "paperPrefix": "Built on the paper"
   },
+  "courseIl": {
+    "eyebrow": "Mini-training · Integral Mystery School, Level 2",
+    "tagline": "Unites spirit and leadership in you.",
+    "lead": "Thirteen short episodes from Aleksandr's Inspirited Leadership training: why spirit, breath and leader were once one word, the four archetypes of integral leadership, the map of what humanity is up to, and an activation on what you are here to lead. Each episode ends with one question for your AI.",
+    "inProduction": "Videos in production",
+    "notifyCta": "Notify me when ready",
+    "notifyHint": "One email when the first video is live. No payment.",
+    "partOfPrefix": "Training 2 of"
+  },
   "courseCms": {
     "tagline": "How inner experience and modern science co-reveal the nature of reality.",
     "lead": "Stop choosing between your head and your heart. In 15 short videos, see how what you feel inside and what science finds outside tell one story.",

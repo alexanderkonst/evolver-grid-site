@@ -90,6 +90,7 @@
 - 3. **Activation of Inner Vision** (advanced micro-course from the /27 paper, unlocks after Integral Mystery School; 3 modules, 9 episodes, draft): [activation_of_inner_vision_course.md](../08-content/activation_of_inner_vision_course.md).
 - 4. **Micro-courses on Uniqueness and Professional Development** (backlog, 13 candidates of 1–3 episodes, each a power-up for one Gift Path boss; pricing note inside): [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md) → Application 4.
 - 5. **Nature · Aligns You With Natural Rhythms** (from the Equilibrium manual and holonic_cycles; 6 parts, 12 micro-modules; live v1.0, signed by Sasha, 12 videos + 12 cards on /grow/nature): [nature_mini_training.md](../08-content/nature_mini_training.md).
+- 6. **Inspirited Leadership · Unites Spirit and Leadership in You** (mini-training of Integral Mystery School L2, Training 2, from Sasha's workshop transcript; 4 modules, 13 micro-modules; v1.0 texts, videos TBD; 2026-12-11): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md).
 
 ---
 
