@@ -266,12 +266,15 @@ Status: captured (draft). Does not change the December focus D2–D11.
 - **Quest with a bounty (to design).** If nothing is found, the person opens a quest with a bounty. Quest creation needs its own design pass.
 - **Technology question.** Holonic app store + modern marketplace + authorship and licensing, applied to art, then to every domain and its subdomains: a forming Golden Age taxonomy. Candidate for the technology library next to 188 (awaits Sasha's yes).
 
-### 2026-12-11 — Training Center: Sasha's own trainings (Sasha; roadmap only)
+### 2026-12-11 — Training Center: Sasha's own trainings and courses (Sasha)
 
 Status: captured. Does not change the December focus D2–D11.
 
 - **Founder Academy** and **Integral Mystery School** go into the Training Center as Sasha's trainings. Recordings exist (two 5-session workshops on YouTube @IntegralEvolution; transcripts in knowledgegraph `30 Sources/youtube/integral-mystery-school/`).
 - For now this is a roadmap entry only: no pages, prices or build yet.
+- **Upload all of Sasha's educational courses** (Sasha, 2026-12-11 20:58 MST): digitize his past structured courses onto the platform («они мощнейшие»). First one: **Inspirited Leadership** (IMS Level 2, Training 2), built from source by the course templates.
+- **Two learning steps** (Sasha, 2026-12-11, direction, «посмотрим, как сделаем»): one learning space (Learning), step 1 **Academy**, step 2 **Mystery School teachings** (deep meanings that need preparation). Entry to step 2: complete step 1, or simply via skill 3.
+- **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»).
 
 ### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
 
