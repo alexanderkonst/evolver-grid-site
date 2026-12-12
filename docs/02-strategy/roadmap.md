@@ -273,6 +273,14 @@ Status: captured. Does not change the December focus D2–D11.
 - **Founder Academy** and **Integral Mystery School** go into the Training Center as Sasha's trainings. Recordings exist (two 5-session workshops on YouTube @IntegralEvolution; transcripts in knowledgegraph `30 Sources/youtube/integral-mystery-school/`).
 - For now this is a roadmap entry only: no pages, prices or build yet.
 
+### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
+
+Status: captured. Does not change the December focus D2–D11.
+
+- Start something like a holonic council: **veche**, with its analogs in every language (віче, wiec, thing / Alþingi, cabildo abierto, kurultai, loya jirga).
+- First case: a «Russian-Ukrainian» council of scholars and ведуны that resolves historical disputes on the facts and prepares a joint plan for developing the territories.
+- For now this is a roadmap entry only: no format, members or build yet.
+
 ### Day 130 — Practitioner Node follow-ons
 
 | # | Item | Priority | Notes |
