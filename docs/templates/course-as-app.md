@@ -44,7 +44,7 @@ The Training Center splits into the **Academy of Human Development** and the **M
 5. **Course.** Built by [course-from-source.md](./course-from-source.md).
 6. **Closing infographic.** The course ends with the infographic: an integration accelerator.
 7. **Invite into the game.** Every course is an entry into the game; the ending explicitly invites the person in. (How: Sasha, pending.)
-8. **Price.** The first course is free; every course after it is paid (amounts: Sasha).
+8. **Price.** The first course is free; every course after it is paid (amounts: Sasha). At the end, offer to buy the course for a random person (scholarships: [monetization_strategies.md §7](../02-strategy/monetization_strategies.md#7-scholarships-pay-a-course-forward-sasha-2026-12-11)).
 9. **Update this template** after each app.
 
 ## Where the store lives

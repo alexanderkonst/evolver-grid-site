@@ -133,6 +133,15 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 
 **Retro pool distribution: opt-in claimants first.** The retro pool (the share of revenue that pays back retroactively for proven traces, see the Planet row in [`evolutionary_avantgarde_taxonomy.md`](./evolutionary_avantgarde_taxonomy.md)) is distributed at first **only among those who come to claim their share**. Why: split across ~8 billion people from day one, each share is below one cent and the transfer costs more than the payout. As the pool grows, the circle of recipients widens toward everyone. The size of the pool is still open.
 
+### 7. Scholarships: pay a course forward (Sasha, 2026-12-11)
+
+*Idea by Aleksandr Konstantinov, 2026-12-11 21:01 MST («Это очень круто!»). Status: captured; mechanics and prices open.*
+
+- At the end of a course, the person who finished it is offered to **buy the course for a random person**, for as many people as they like.
+- The recipient is chosen at random among those waiting for the course; the giver does not choose who.
+- Why at the end: the giver has just felt the course's shift, so the gift carries the shift forward.
+- Open: who counts as «waiting» (a waitlist, people who opened the course page), whether the giver may stay anonymous, whether the recipient is told who gave. Price follows each course's shift (roadmap, Training Center 2026-12-11).
+
 ---
 
 ## Strategic Crystallization (Day 76–77, May 19–20, 2026)
