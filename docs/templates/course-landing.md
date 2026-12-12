@@ -12,6 +12,12 @@
 - Siblings / repeats: [course-as-app.md](./course-as-app.md) (the tile that links here; the teaser this page may show), [course-from-source.md](./course-from-source.md) (building the course; Versioning rule), `course-update.md` (the update loop; issue #525, not on `main` at the time of writing), [module-form.md](./module-form.md) §12 (Landing copy law), [shift-offer.md](./shift-offer.md) (the offer line under PST 173), [infographic.md](./infographic.md) (the series and teaser cards), [qa-pass.md](./qa-pass.md) (the browser checks)
 - Status · applied in · last reviewed: v1.0 · Activate Your Dormant Potential (#523, 2026-11-26); Consciousness Meets Science, Founder Academy, Integral Mystery School, Activation of Inner Vision and the Live group already use the same component · 2026-11-26
 
+### Awakened holon: four fields (§6a)
+- **Input:** The run line (§0): the course slug, the CTA label (Sasha's words, or the default) and the teaser path (or none); the course data file and its source doc.
+- **Output:** One landing at `/academy/<slug>`, drawn by one component from one data file (`src/data/courseSales.ts`), one click from the course at `/grow/<slug>`.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [course-as-app.md](./course-as-app.md) (the shelf whose tiles open this page); sibling of [course-from-source.md](./course-from-source.md) (step 10, the sales page), [course-update.md](./course-update.md), [module-form.md](./module-form.md) §12, [shift-offer.md](./shift-offer.md), [infographic.md](./infographic.md), [qa-pass.md](./qa-pass.md).
+
 **Why it exists.** Courses keep changing: [course-from-source.md](./course-from-source.md) says a mini-training keeps improving after release, and the update loop adds episodes every few weeks. A landing written by hand goes stale with the first new episode. This template makes the landing a view of the course data. One component draws it, every word lives in one file, and only Sasha signs the copy. An agent with no context can give any course its landing, or check an existing one, by following the steps below.
 
 ---

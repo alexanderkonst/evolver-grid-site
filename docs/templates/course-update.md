@@ -11,6 +11,12 @@
 - Siblings / repeats: [source-integration.md](./source-integration.md) (steps 1–2: card, authorship, Use Map target 6), [infographic.md](./infographic.md) + kit (step 4), [course-from-source.md](./course-from-source.md) (episode format, Ask-AI button, signature, Versioning), [docs/04-workflows/notebooklm_video_production.md](../04-workflows/notebooklm_video_production.md) → [Runbook: 8 actions per module](../04-workflows/notebooklm_video_production.md#runbook-8-actions-per-module) (step 5, click level), [course-as-app.md](./course-as-app.md) (the app tile, step 8), [spec-handoff.md](./spec-handoff.md) (the step 6 issue), [improvement-loop.md](./improvement-loop.md) (report and retro, step 10). `course-landing.md` (issue #523) joins as a sibling when it lands.
 - Version · last changed · last verified · applied in: v2.0 · 2026-11-26 · not yet (no run has finished) · ADP Body update, 2026-11-26 (in flight). Change log: §8. Versioning of this file and of its runbooks: step 10.
 
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's link (a source URL or path) and the name of the mini-training and its module id (§0 run line); Sasha's да / нет / правка on each candidate insight (step 3).
+- **Output:** New signed micro-modules in the live mini-training under a new version; each changelog line names the source and the originator.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); the update half of [course-from-source.md](./course-from-source.md) (its step 11); steps hand to [source-integration.md](./source-integration.md), [infographic.md](./infographic.md), [spec-handoff.md](./spec-handoff.md), [course-as-app.md](./course-as-app.md) and [improvement-loop.md](./improvement-loop.md).
+
 **Why it exists.** A mini-training is never finished (course-from-source, Words: a wizard that leads to one result, kept alive). Without one loop, each update is improvised: an episode goes in without Sasha's signature, a version string is typed into one page and not the other, the originator of an idea is lost between the transcript and the video. This file holds only the order, who acts, Sasha's gates and the exact places. Every *how* stays in the linked template (single source of truth).
 
 **The rule.** Nothing unsigned enters the mini-training. Sasha signs every insight (step 3) before any card, video or code is made for it. Agents prepare, Sasha gates.

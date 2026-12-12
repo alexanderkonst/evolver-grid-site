@@ -11,6 +11,12 @@
 - **Siblings:** [spec-handoff.md](./spec-handoff.md) (the DoD rows this checks), [module-form.md](./module-form.md) §9 (the module audit), [subtraction-loop.md](./subtraction-loop.md) (the 3-second test), `e2e/` (the code), `.claude/skills/` (the vendored verification, TDD, debugging, review and browser skills, §15)
 - **Status · applied in · last reviewed:** draft v1 · #460 (navigation, `/village`) · 2026-11-25
 
+### Awakened holon: four fields (§6a)
+- **Input:** a PR or preview, and the spec with the DoD rows it covers (issue or PR, section, rows); guest view only.
+- **Output:** a pass/fail table on the PR at three fixed widths (plus reduced motion), one verdict per DoD row, findings in one fixed shape, re-runnable with one command.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Ops & Agents, parent [meta-template.md](./meta-template.md); the closing half of [spec-handoff.md](./spec-handoff.md). Siblings: [module-form.md](./module-form.md) §9, [subtraction-loop.md](./subtraction-loop.md); code in `e2e/`, skills in `.claude/skills/`.
+
 ---
 
 ## 1. Essence

@@ -11,6 +11,12 @@
 - Siblings / repeats: unique-business-canvas.md (Uniqueness, Myth), holonic-seeing.md (convergence of many readings into one).
 - Status · applied in · last reviewed: v1 · first run 2026-11-11 (private chat; the names stay private) · 2026-11-11
 
+### Awakened holon: four fields (§6a)
+- **Input:** one name or a list (given names and surnames, any language, any script).
+- **Output:** per name: the stem by sound, the meaning across ancient languages with the common denominator, the closest PIE root by sound, the original energy in one line, and a one or two sentence essence.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Consciousness development (uniqueness); child of [holonic-seeing.md](./holonic-seeing.md) in spirit, sibling of [unique-business-canvas.md](./unique-business-canvas.md) (Uniqueness, Myth).
+
 ## Inputs
 One name or a list (given names and surnames, any language, any script). If a list, run each name through all five steps on its own, then optionally look for the common thread across the list at the end.
 

@@ -8,6 +8,12 @@
 - Naming rule (Sasha, 2026-11-28 15:37 MST): the system's own word is **ETALON**, untranslated, on the site and in the corpus. Gloss (Sasha, 2026-11-28 15:43 MST): ETALON = RU **мерило** · EN **reference** · ES **referente**.
 - Applies to: every template, wizard, product, module and canon term (Meta-Template v3.2, cycle step 2a).
 
+### Awakened holon: four fields (§6a)
+- **Input:** a word as Sasha said it (a canon term, product name, template name or tagline), its function in use (canon, site, his words), and Wiktionary or dictionary etymology pages.
+- **Output:** the word's function in one line, its chain of forms with a source per step, held/lost marks, a status per claim, a verdict per language (RU, EN, ES), and Sasha's three-second test.
+- **Examples:** one real completed run in the repo (words only, no personal data): Run 1, [linguistic-etalon-run-1.md](../02-strategy/research/linguistics/linguistic-etalon-run-1.md) (5 words, passed 5 of 5); the second is pending (anonymous by default)
+- **Place:** applies to every template, wizard, product, module and canon term (Meta-Template v3.2, cycle step 2a); rule of [evolutionary-holonic-linguistics.md](../core/evolutionary-holonic-linguistics.md) §4. The word ETALON itself is untranslated (RU мерило, EN reference, ES referente).
+
 ## 0. Wizard
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|

@@ -7,6 +7,12 @@
 - Shift carried: before: profiles written one by one, years apart, saying different things · after: one kernel, many surfaces, all on the same version · check: every surface in the registry shows the current kernel version.
 - Applies to: Sasha first (pilot), then every founder after their Unique Business canvas.
 
+### Awakened holon: four fields (§6a)
+- **Input:** A current unique business canvas ([unique-business-canvas.md](./unique-business-canvas.md)), the surface registry [digital_surface_holomap.csv](../02-strategy/digital_surface_holomap.csv), and the founder's one yes to the kernel (Wizard S1 to S3).
+- **Output:** One approved kernel (one line, whom I serve, the shift, the door, four length variants), renderings that fit each surface's limits, stale surfaces updated and the kernel version recorded per surface, plus the trace line (S2 to S6).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** The antenna of Technology 195 «The Laser and the Antenna». Prerequisite: [unique-business-canvas.md](./unique-business-canvas.md). Its registry is the [Digital Surface Holomap](../02-strategy/digital_surface_holomap.md) (Technology 50). Applies to Sasha first (pilot), then every founder after their canvas. Level and parent in the template tree: open (the meta-description names none).
+
 ## Design principles (think orders ahead)
 1. **One source of truth.** The signal lives once, in the kernel. Every profile is a rendering of it. Change the kernel, the renderings follow. Never edit a profile by hand without changing the kernel first.
 2. **Approve once, render many.** The founder approves the kernel (one decision). Renderings to each surface's limits are mechanical and need no new decision.

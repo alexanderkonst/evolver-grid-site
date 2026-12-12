@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [module-form.md](./module-form.md) (the Intro headline = the offer line; the Outro = the check), [session-script.md](./session-script.md) (the live guarantee on the $555 session), [unique-business-canvas.md](./unique-business-canvas.md) (Point A → Point B, the transformational promise), Excalibur (one sharp offer from the Appleseed), Distribution Playbook §Mirror Selling
 - **Status · applied in · last reviewed:** draft · applied to the game modules in `docs/02-strategy/game_of_being_you.md` §17 (2026-10-27) · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** A template, module or product with its «Shift carried» line (§2, principle 2), and Point A in the buyer's own words from calls, reviews or the free assessment (§4, step 2).
+- **Output:** One offer sheet per product, module or session, and the one line «Ты увидишь… и сделаешь…» / "You will see… and you will…" used everywhere that product is sold (Intro screen, page headline, call close, post).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Business development (Market: every stall, page and door that asks for money), part of [meta-template.md](./meta-template.md). Feeds the Intro headline and Outro check of [module-form.md](./module-form.md), the live guarantee of [session-script.md](./session-script.md), and reads Point A to Point B from [unique-business-canvas.md](./unique-business-canvas.md).
+
 ---
 
 ## 1. Essence

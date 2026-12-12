@@ -8,6 +8,12 @@
 - Shift carried: PST 185 The Visible Shift: Measure in Their Words · before: the client's change is felt but unnamed, so it can't be shown or fairly paid · after: the change is named in their words, scored 0–10 at start/mid/end and judged against their own expectation · check: the client says in their words whether it came true, less / as / more than expected.
 - Why: transformation can only be judged by the person who lives it. A simple scale lets them see what they received, and a person who sees the value they got calibrates the exchange by themselves (money, a gift, a referral, gratitude). Unseen value distorts the exchange.
 
+### Awakened holon: four fields (§6a)
+- **Input:** The client's goals in their own words, their explanation of each (session 1), the 0 to 10 baseline (session 2), the desired change in their words, and the mid and end re-measures (Steps 1 to 4).
+- **Output:** One page per client in the private ledger: goals, desired change, then, mid and now scores, growth per goal and on average, the one-sentence result, and the client's own verdict against what they expected (Output form).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default). Client pages live in the private ledger and are not linked here.
+- **Place:** Level and parent in the template tree: open (the meta-description names none). Used in The Crossing, The Vector and BUILD (guarantee); product map in [product_brief §0](../04-products/product_brief.md).
+
 ## Never
 - Never ask the client to price the shift in money. It is awkward, anchors the price and makes the client a judge. Value shows in the verdict and in whether they continue.
 - Never rewrite their goal into our words. Their wording is the measure.

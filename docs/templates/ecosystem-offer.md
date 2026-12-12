@@ -4,6 +4,12 @@
 
 Produces: one short, concrete business proposal from a sovereign founder to an existing community or ecosystem, built on proof, in their language.
 
+### Awakened holon: four fields (§6a)
+- **Input:** Proof of one real circle done (members, offers made, first money, matches accepted, and 1 to 3 quotes with consent), three chosen ecosystems each with a named person, their pain in one sentence, the pilot terms, a demo link and one line about the founder (§1 gates).
+- **Output:** One short proposal (under 90 words) from a sovereign founder to an existing community or ecosystem, built on proof, in their language.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** Carries «all seven in every scale»; worked example in [alexanders_unique_business.md](../02-strategy/unique-businesses/alexanders_unique_business.md) (Product Map §9); method in [unique_business_playbook.md](../03-playbooks/unique_business_playbook.md); level and parent template: open (the file has no meta-description block).
+
 ## 1. Gates (all yes before writing the message)
 1. **Proof:** one real circle done, with four numbers: members, offers made, first money for the gift (30 days), matches accepted; plus 1–3 quotes with consent.
 2. **Who:** three ecosystems chosen on the who × what map (current, flavor, concrete ecosystem), each with a named person to write to.

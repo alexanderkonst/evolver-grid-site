@@ -5,6 +5,12 @@
 - **Status · applied in · last reviewed:** v1 · default page design (`docs/specs/default-design/architecture.md`), earlier by hand: prism landings (`docs/02-strategy/prism_landings.md`), My AI page (`docs/02-strategy/my_ai_page_architecture.md`) · 2026-12-06
 - **Shift carried:** candidate 115 Articulation Is the Mechanism of Growth. Before: a thing is built from its look or its feature list, and slop fills the gaps. After: one sentence of the whole, one person, one shift, and every section has one job. Check: a stranger reads the architecture and can say who it is for, what changes in them, and what each section does.
 
+### Awakened holon: four fields (§6a)
+- **Input:** The brief (text, link, file or an existing page) naming what is being architected and what it is part of; sources are read from the repo, memory and the page itself, with at most two questions to the person, each with a default (Wizard W1, W2).
+- **Output:** An architecture file: the whole in one sentence, sources, person and shift, skeleton or layers, laws, content, and the decisions left for the owner.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** Button 📐 «The structure and content of anything, before its look», first button of the AI OS Design suite (`/ai-os/design`); routed by [template-router.md](./template-router.md); W4 uses [holonic-prism.md](./holonic-prism.md); level and parent template: open (the header names none).
+
 ## 0. Wizard
 | Step | Ask / do | Input | Output | Gate |
 |---|---|---|---|---|

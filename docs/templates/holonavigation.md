@@ -16,6 +16,12 @@
 - **Version:** v1.0 · last changed 2026-12-09 · change log: v1.0 = first etalon, from the whole holomap / holonavigation corpus (§12); the method before this lived in `docs/04-products/morphogenetic_navigation.md` §Holonavigation (2026-10-30) and in Technology 182
 - **Status · applied in · last reviewed:** draft v1 (written by an agent from the corpus; not yet run cold, not yet approved by Sasha) · worked examples inherited from [NAV L587–618] (solo founder, FindYourTopTalent platform, Evolver partnership) · 2026-12-09
 
+### Awakened holon: four fields (§6a)
+- **Input:** a system (its name, scale, owner) and its material (docs, notes, transcripts, numbers); an existing holomap as the stage grid where one exists. At most two questions to the person (W1), each with a default.
+- **Output:** maps 0 to 8, the one shift with its proof signal (step 9), the technology, first step, trace and date of the next See (step 10), and a five-line summary.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Consciousness development, used in Business development; parent [meta-template.md](./meta-template.md) (the Path facet of its cycle). Uses [holonic-seeing.md](./holonic-seeing.md), [holonic-prism.md](./holonic-prism.md) (W1, W6) and [roasting.md](./roasting.md) (check before Aim); siblings [integral-synthesis.md](./integral-synthesis.md), [product-map.md](./product-map.md), [calibration.md](./calibration.md).
+
 ## What it is, in one sentence
 Holonavigation sees one system whole (steps 0–8), names the weakest load-bearing module and the one shift that moves it (step 9), carries the shift with one library technology and a small first step that leaves a trace (step 10), then sees again on that trace. `[NAV L461–463, L465]` `[PST 182 L9563, L9567]`
 

@@ -11,6 +11,12 @@
 - **Siblings / repeats:** [improvement-loop.md](./improvement-loop.md) (the loop specs run inside); module form (synthesis pending: the before/after screen pair below is its Intro/Outro); Hark specialties `sasha-spec-writing`, `scout-frontend-design` (UI), `graph-curator` (graph imports); Session Protocol (`.agent/session-protocol.md`)
 - **Status · applied in · last reviewed:** in use · issues #39 → PR #40 onward, the Game blueprint work packages, SoWs in `docs/specs/` · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's intent for something to build, the product chain behind it (ICP, transformation, pain of A, dream outcome, the user's action, §2), the roadmap row, the 2 to 5 files a worker reads first and the source commit SHA (§3).
+- **Output:** An issue a worker can finish cold (task, scope in and out, a Definition of Done with evidence, files, verification, decisions, exit line), a PR that proves itself row by row, and a merge Hark can stand behind.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Ops & Agents, part of [meta-template.md](./meta-template.md): the Causal lens turned on the Meta-Template itself. Parent of [site-routing-change.md](./site-routing-change.md) and [brand-element-change.md](./brand-element-change.md). Related: [improvement-loop.md](./improvement-loop.md) (the loop specs run inside), module form (its before/after screen pair), Hark specialties `sasha-spec-writing` and `scout-frontend-design`.
+
 ---
 
 ## 1. Essence

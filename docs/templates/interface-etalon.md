@@ -16,6 +16,12 @@ Template: meta-template v3.2 · Version: v0.2 · Shift check: unknown
 - **Siblings / repeats:** `conceptual-architecture.md` (input), `module-form.md` (one node, molecule), `console-button.md` (one node, atom), `course-as-app.md` (store of result-apps), `product-map.md` (cells to place), interface-primitive.md (atom/molecule/organism), navigation synthesis (I1 to I8), Bloom (`new_ui_paradigm_vision.md`, the look). Older overlaps to synthesize later, not discard: `03-playbooks/design_framework.md` (page/section/component taxonomy), `05-reference/brandbook.md` (Bio-Light), IPB workflow (before/after screens)
 - **Status · applied in · last reviewed:** DRAFT v0.2 · not yet run cold · 2026-12-09
 
+### Awakened holon: four fields (§6a)
+- **Input:** a conceptual architecture (or the brief), the [product-map.md](./product-map.md) cell and [template-router.md](./template-router.md); questions 1 and 3 may go to Sasha or the owner, each with a default.
+- **Output:** one interface spec per product or module (§5), placed in the one tree: node card, touch table, state table.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Design (proposed; AI OS Design suite `/ai-os/design`, the step after 📐), parent `conceptual-architecture.md`, above it [meta-template.md](./meta-template.md). Siblings: `module-form.md` (one node, molecule), `console-button.md` (one node, atom), `course-as-app.md`, `product-map.md`. First worked example: [interface-etalon-example-education.md](./interface-etalon-example-education.md) (a store, not a person's result).
+
 ## The whole in one sentence
 The interface is one tree of possibilities, and every node of it, from the App store down to one etalon, is the same thing: **a button that names a result, opens onto one lit next move, keeps its proof, and shows where it sits in the whole.**
 

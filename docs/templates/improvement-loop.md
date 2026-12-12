@@ -13,6 +13,12 @@ A standing instruction for any long-running build (first applied to The Game of 
 - Siblings / repeats: Meta-Template §7 self-extension protocol and T11 review rhythm (this loop at the level of templates); Equilibrium daily loop and the Hexagon Cycle (PST Technology 161) as the same cycle in a person and a product; Spec & handoff to Claude Code (its build step).
 - Status · applied in · last reviewed: in use · The Game of Being Me (from 2026-10-27) · 2026-10-27
 
+### Awakened holon: four fields (§6a)
+- **Input:** the plan of a long build as the source of truth (for the game: `docs/02-strategy/game_of_being_you.md` §14.8 Scope of Work and the §15 queue), and its next item.
+- **Output:** a landed item with a report in meaning (what the player now experiences, why it matters, what is next, with the result one click away), an updated plan, and a new line in the Planning retro.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Ops & Agents (proposed L1, awaiting Sasha's confirmation, Meta-Template T3), parent [meta-template.md](./meta-template.md). Siblings: Meta-Template §7 and T11 (this loop at the level of templates), Spec & handoff (its build step); applied in The Game of Being Me.
+
 ## The loop
 1. **Take the next item from the plan.** The plan is the source of truth (for the game: `docs/02-strategy/game_of_being_you.md` §14.8 Scope of Work and the §15 queue). Work in the plan's order; don't invent side quests.
 2. **Build and ship it.** Delegate where it fits (Claude Code issue → PR → review → merge once checks pass), publish through Lovable (free), then check the live site yourself.

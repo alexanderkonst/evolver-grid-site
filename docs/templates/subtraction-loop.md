@@ -11,6 +11,12 @@
 - **Siblings:** [improvement-loop.md](./improvement-loop.md) (the loop for long builds; this one is its UI form), [module-form.md](./module-form.md) §9, [roasting.md](./roasting.md)
 - **Status · applied in · last reviewed:** draft v0 · first application: game navigation · 2026-11-24
 
+### Awakened holon: four fields (§6a)
+- **Input:** An interface (a screen or flow) to put in front of 3 to 5 real first-timers per round, and one sentence naming the one model the player should hold after 3 seconds (steps 1 and 2).
+- **Output:** An interface a first-timer uses in seconds, with fewer parts each round, and a Log of elements before and after and first-timers passing the 3-second test before and after (step 6 and the Log).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Product & UI, part of [meta-template.md](./meta-template.md). The UI form of [improvement-loop.md](./improvement-loop.md); the working loop behind the 3-second test ([GoBY §25.12](../02-strategy/game_of_being_you.md#25-navigation-sasha-2026-11-24)) and [ui_playbook](../03-playbooks/ui_playbook.md). Related: [module-form.md](./module-form.md) §9, [roasting.md](./roasting.md). First application: game navigation.
+
 ## Honesty note
 Wright never published a method. This loop is reconstructed from what he and his team said, each step traced to a source (dossier `docs/02-strategy/research/navigation/exemplars/rts-sims.md`):
 - 11 iterations, each removing buttons (Wright, «Design Plunder»).
