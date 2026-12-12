@@ -10465,3 +10465,57 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ### Cross-references — Connects to
 - *Technology 193: The Relationship Is a Third Whole* (the source pattern); the [Meta-Etalon core](../core/etalon.md#the-being-a-third-whole-sasha-2026-12-09); the page /etalon.
+
+---
+
+## Technology 198: Tokens Are the New Currency (токены — новая валюта) (oral, Dec 11, 2026)
+
+> **Facet: Form.** *Reach for it when* you price anything AI does, or ask what value is measured in now.
+
+> *Oral · December 11, 2026 · Sasha: «ВООООООУУУУУУ ЭТО МЕГА-ИНСАЙТИЩЕ… ЗАПИСЫВАЕМ!!!!!» (2026-12-11 21:06 MST).*
+
+**What it is.** The AI token is already a currency, de facto the most valuable on the planet. It already has a rate: it can be counted through the value of the companies that produce tokens. Very few people see it yet.
+
+### 🫀 Essence — in Sasha's words
+> «Кажется вот она валюта новая сейчас которая де факто самая ценная на планете… Это же in your face, даже так называется уже, и через стоимость компаний можно ее просто напросто подсчитать, у нее уже есть по сути курс. ПРОСТО ЭТОГО ПОКА ОЧЕНЬ МАЛО КТО ВИДИТ.» — *translated:* "It seems this is the new currency now, de facto the most valuable on the planet… It's in your face, it is even already called that, and you can simply count it through the value of companies; it already has a rate, in effect. VERY FEW PEOPLE SEE THIS YET." *(2026-12-11 21:06 MST)*
+
+### Who else says it (sources)
+- Sam Altman: «I think compute is going to be the currency of the future. I think it'll be maybe the most precious commodity in the world» (Lex Fridman Podcast #419, 2024-03-18). «Universal basic compute… they can use it, they can resell it, they can donate it» (All-In, May 2024). «Our business… is going to look like selling tokens… intelligence is a utility like electricity or water» (Business Insider, 2026-03-13).
+- Jensen Huang: «Tokens are the new commodity» (GTC, 2026-03-17); proposes a token budget on top of engineers' pay (Fortune, 2026-03-17).
+- Satya Nadella: «Tokens per watt plus dollar is the best way to think about the new currency of performance» (2024-11).
+- Sasha's own step beyond them: the rate can be read from company value, and tokens are what the person gives as a gift (Technology 199).
+
+### Cross-references — Connects to
+- Technology 199 (pricing and gifting), Technology 200 (where to invest); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).
+
+---
+
+## Technology 199: Just Tokens (просто токены: без лимитов, без планов, можно подарить) (oral, Dec 11, 2026)
+
+> **Facet: Growth.** *Reach for it when* you design how people pay for their AI.
+
+> *Oral · December 11, 2026 · Sasha (2026-12-11 21:06 MST).*
+
+**What it is.** Payment for My AI is by tokens. Just tokens: no limits, no plans. Tokens can be given to someone as a gift.
+
+### 🫀 Essence — in Sasha's words
+> «Кстати, оплата за МОЙ ИИ будет думаю по токенам, так? Просто токены. Без лимитов, без планов, просто токены… И можно подарить токенов кому-то.» — *translated:* "By the way, payment for MY AI will be by tokens, I think, right? Just tokens. No limits, no plans, just tokens… And you can gift tokens to someone." *(2026-12-11 21:06 MST)*
+
+### Cross-references — Connects to
+- Technology 198; scholarships (a course gifted to a random person, [monetization_strategies.md §7](../02-strategy/monetization_strategies.md)); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).
+
+---
+
+## Technology 200: The Two Best Investments (две лучшие инвестиции) (oral, Dec 11, 2026)
+
+> **Facet: Path.** *Reach for it when* you decide where money works best now.
+
+> *Oral · December 11, 2026 · Sasha (2026-12-11 21:06 MST).*
+
+**What it is.** If tokens are the new currency, the best investments are two: (1) revenue share in unique businesses; (2) investment in the companies that give top AI for tokens. The difference between frontier models is wearing away; AI development is in effect already planetary.
+
+### 🫀 Essence — in Sasha's words
+> «Значит что становится самой лучшей инвестицией? Две! 1) revenue share в уникальных бизнесах 2) инвестиции в компании которые дают топовый ИИ за токены. Frontier моделей ИИ разница стирается, развитие ИИ по сути уже общепланетарное. Этим все сказано в принципе.» — *translated:* "So what becomes the best investment? Two! 1) revenue share in unique businesses 2) investment in companies that give top AI for tokens. The difference between frontier AI models is wearing away; AI development is in effect already planetary. That says it all." *(2026-12-11 21:06 MST)*
+
+### Cross-references — Connects to
+- Technology 198; funding instruments: capped revenue share or debt, no equity (Sasha, 2026-11-04); [monetization_strategies.md §8](../02-strategy/monetization_strategies.md).

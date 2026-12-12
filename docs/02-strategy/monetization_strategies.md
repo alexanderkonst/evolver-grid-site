@@ -142,6 +142,15 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 - [added] Why at the end: the giver has just felt the course's shift, so the gift carries the shift forward.
 - Open: who counts as «waiting» (a waitlist, people who opened the course page), whether the giver may stay anonymous, whether the recipient is told who gave. Price follows each course's shift (roadmap, Training Center 2026-12-11).
 
+
+### 8. My AI is paid in tokens (Sasha, 2026-12-11)
+
+*Direction by Aleksandr Konstantinov, 2026-12-11 21:06 MST. Status: captured.*
+
+- **Payment for My AI: just tokens.** No limits, no plans, just tokens.
+- **Tokens can be gifted** to someone (same spirit as §7 scholarships).
+- Why: tokens are the new currency, with a rate readable from the value of the companies that make them ([Technology 198](../01-vision/phase_shift_technology_library.md)). Pricing and gifting: [Technology 199](../01-vision/phase_shift_technology_library.md). Where to invest: [Technology 200](../01-vision/phase_shift_technology_library.md).
+- Open: price per token for the person (pass-through plus margin), how a gift is sent.
 ---
 
 ## Strategic Crystallization (Day 76–77, May 19–20, 2026)
