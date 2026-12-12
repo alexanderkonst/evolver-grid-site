@@ -10613,7 +10613,7 @@ Examples come from real completed wizards and are **anonymous by default** (Sash
 ### Cross-references — Connects to
 - Meta-Template §6a (the four fields in every etalon); console-button template; roadmap entry «Shift Shop and awakened etalons» (2026-12-11).
 
-## Technology 203: One Account, One Upvote (апвоуты в двух магазинах) (oral, Dec 11, 2026)
+## Technology 203: The Vote After the Path (голос после пути: апвоуты в двух магазинах) (oral, Dec 11, 2026)
 
 > **Facet: Field.** *Reach for it when* a catalogue grows and people need to see what really helps, without ads or paid ranking.
 
@@ -10631,18 +10631,34 @@ Examples come from real completed wizards and are **anonymous by default** (Sash
 
 Both stores share the same two mechanics: **categories** and **upvotes**.
 
-### The rule
-- **Categories** sort the catalogue.
-- **Upvotes, like on Reddit:** inside each category the items people found useful rise to the top.
-- **One account, one upvote** per item. The vote cannot be bought or multiplied.
+### The rule (simplified synthesis, v2)
+*Sasha, 2026-12-11 22:58 MST: «ну не как на реддит, а давай упрощенную систему сделаем сделав интегрльный глубокий синтез выигрышных решений».*
+
+**What works where (the winning solutions):**
+| System | What wins | What we take |
+|---|---|---|
+| Reddit | categories (subreddits); one vote per account; "hot" view where fresh items can rise | categories; one vote per account; a fresh view |
+| Hacker News | votes divided by age, so new good things surface and old ones settle | the "Rising" view |
+| Product Hunt | upvote only, no downvotes; makers visible | upvote only; no downvotes (they breed brigading and hurt creators) |
+| Steam, Amazon | only people who own or bought it can review; "verified purchase" | vote only after use |
+| Stack Overflow | reputation grows from being useful | later phase only, not now |
+| App Store | star ratings plus written reviews | not taken: stars are noisy; the real result (Technology 202 examples) speaks instead |
+
+**Our simplified system: six rules.**
+1. **Categories** in both stores (Shift Shop and the Console).
+2. **Upvote only.** No downvotes, no stars.
+3. **One account, one vote** per item. It can be taken back.
+4. **Vote after the path.** Only an account that has actually run the button or passed the course can vote. The creator cannot vote for their own item.
+5. **Two views per category:** «Best» (all votes) and «Rising» (votes divided by age, so new good items surface).
+6. **Next to the count, the real result:** the anonymous examples from Technology 202. The number says how many it helped, the example shows how.
 
 ### Why it is strong
 - **The field ranks itself.** The order is set by the people who passed through, not by us and not by money.
-- **It awakens the catalogue.** With Technology 202 every etalon already knows what it takes and gives and shows real examples. Upvotes add the fifth answer: how many people it has already helped.
+- **It awakens the catalogue.** With Technology 202 every etalon already knows what it takes and gives and shows real examples. Upvotes add the fifth answer: how many people it has already helped, counted only among those who walked the path.
 - **Trust grows from use.** A new person sees what helped others like them, so the first step is easy.
 - **Signal for us.** What rises shows what to build next; what sinks shows what to fix.
 
-**In one line:** two stores, one law: categories sort, people lift, one account gives one voice.
+**In one line:** two stores, one law: categories sort, people who walked the path lift, one account gives one voice.
 
 *Sasha on this technology (2026-12-11 22:57 MST): «вообще - ОГОНЬ!»*
 
