@@ -10644,5 +10644,7 @@ Both stores share the same two mechanics: **categories** and **upvotes**.
 
 **In one line:** two stores, one law: categories sort, people lift, one account gives one voice.
 
+*Sasha on this technology (2026-12-11 22:57 MST): «вообще - ОГОНЬ!»*
+
 ### Cross-references — Connects to
 - Technology 202 (The Awakened Holon: examples on every etalon); roadmap blocks «Shift Shop and awakened etalons» and «Upvotes in both stores» (2026-12-11).
