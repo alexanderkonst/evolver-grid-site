@@ -146,6 +146,7 @@ Why: the platform is paid for what it actually did, bringing the buyer. No flat 
 - **Who gets it (Sasha, 2026-12-11 21:09 MST): first come, first served** from the waiting queue. Names: EN pay it forward; ES cadena de favores; RU «заплати другому», «передай добро дальше».
 - Automation (decided, Sasha 2026-12-11 21:21 MST: «Так и сделаем… Это решение хорошо сидит»): a gifted seat is a code in a queue; it goes to the next person waiting, bound to one signed-in account (Google sign-in), one free seat per account ever, not transferable; unclaimed in 7 days it returns to the queue. No wallets, no proof of human for now; add phone check only if abuse shows up.
 
+- **Why no equity (Sasha, 2026-12-11 21:35 MST):** the core is a commons; the project belongs to humanity, so it cannot be owned, and selling equity would be its full opposite («как Empire & Foundation у Азимова… айкидо галактическое»). So it was funded by non-equity means: the founder's and his family's personal funds and credit. Those obligations are the project's founding investment and are repaid first from revenue.
 - **Course money (Sasha, 2026-12-11 21:21 MST):** at first Sasha manages the money himself and settles his accumulated obligations gradually; then we set up a treasury and decide together. «Проявится как и когда.» See [commons_treasury_evolution.md](./commons_treasury_evolution.md).
 
 #### 7.1 Pay it forward on every paid product (Sasha, 2026-12-11 21:24 MST; roast v1 by Hark, for his decision)
