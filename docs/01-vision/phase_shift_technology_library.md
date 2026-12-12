@@ -10564,3 +10564,45 @@ A currency has three roles: measure, exchange, store of value. A token holds two
 
 ### Cross-references — Connects to
 - Technology 198 (the first case); Technology 200.
+
+
+## Technology 202: The Awakened Holon (пробуждённый холон: эталон, который знает себя) (oral, Dec 11, 2026)
+
+> **Facet: Form.** *Reach for it when* you build a button, a course, a team or a life, and want it to guide, show and assemble itself.
+
+> *Oral · December 11, 2026 · Sasha's insight (22:10 MST), unpacked by Hark; Sasha: «ОГРОМНОЕ ДА НА ВСЕ» and «да» to Technology 202 (22:20–22:21 MST).*
+
+**What it is.** A holon is a whole and a part at once. A sleeping holon acts without knowing itself. An awakened holon knows itself and can show itself. An etalon is an awakened holon.
+
+### 🫀 Essence — in Sasha's words
+> «человек кликает на кнопку, запускается эталон. На входе нужно что-то от человека, файлы, изображения, ответы на конкретные вопросы. Это эталон же знает как правило, да? Из шаблона! И может показать пару примеров чтобы сориентировать человека.» *(2026-12-11 22:10 MST)*
+> «примеры конкретных шаблонов (уникальные результаты пройденных визардов) это МОЩНО!» · «ЭТО ЧТО-ТО ПРО САМИ ЭТАЛОНЫ, НА ЭТОМ УРОВНЕ!» · «эталон получается это пробужденный к себе холон?»
+
+### The formula: four questions
+1. **Input.** What do I need? (files, images, answers)
+2. **Output.** What do I give? (the person's unique result)
+3. **Examples.** What has already come out? (real results of completed wizards)
+4. **Place.** Whose part am I, and what is part of me?
+
+Who knows the four answers and can show them is awakened.
+
+### One formula on every floor
+| | Button (etalon) | Person | Team |
+|---|---|---|---|
+| Input | your answers and files | food, love, a task they love | people, money, a mission |
+| Output | your unique result | their genius (Zone of Genius) | a product |
+| Examples | other people's results | what they have already done | cases |
+| Place | in the console, in a bundle | in a team, on a mission | in a pillar of the planetary map |
+
+### What follows
+- **Guides itself.** The person never gets lost on the first step.
+- **Shows itself.** The same examples appear in four places: inside the etalon, on the landing, in the Top Talent reveal, in the Shift Shop. Marketing grows from real results.
+- **Assembles itself.** The output of one is the input of another, so chains and bundles form by themselves.
+- **The Etalon** (Meta) is the holon that knows all holons.
+- **One awakening template** for a cell, a person, a team and the planet. Etalons awaken people by being awake themselves.
+
+### Rule for examples
+Examples come from real completed wizards and are **anonymous by default** (Sasha, 2026-12-11 22:20 MST: «анонимно по дифолту делай, потом скажу когда следующую фазу сделаем»). Named examples only in a later phase, on Sasha's word.
+
+### Cross-references — Connects to
+- Meta-Template §6a (the four fields in every etalon); console-button template; roadmap entry «Shift Shop and awakened etalons» (2026-12-11).

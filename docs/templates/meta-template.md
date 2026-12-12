@@ -1,6 +1,6 @@
 # The Meta-Template: the template of templates
 
-## Core v3 (one screen) · Version: v3.2 · 2026-11-28 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a)
+## Core v3 (one screen) · Version: v3.3 · 2026-12-11 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
 > **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
@@ -143,11 +143,25 @@ Everything we build is assembled from five primitives. They are the central chai
 - Level / parent: L2 · <L1 domain> · <parent template>
 - Lens(es): Blueprint | Causal | Ideal Forms | Unity (form·quality·colour·sound·taste·light)
 - Shift carried: PST N <name> · before: <how it was> · after: <how it is now> · check: <an observable sign: the person's own words, a choice made, or victory + rating 1–10 in the game> · also: <other PSTs it touches> | Craft: <the skill it is> (when it carries no shift)
+- Input: <what the etalon needs from the person: files, images, answers to specific questions> (v3.3)
 - What emerges: <what the template brings into being>
+- Examples: <two real results of completed wizards, anonymous by default> (v3.3)
 - As a part of the whole: <one sentence: how the Meta-Template sees this template as a sub-part of itself>
 - Siblings / repeats: <related templates, duplicates>
 - Status · applied in · last reviewed
 ```
+
+
+## 6a. The awakened holon: four fields (v3.3, 2026-12-11)
+*Sasha, 2026-12-11 22:20 MST: «ОГРОМНОЕ ДА НА ВСЕ». Full idea: Technology 202 «The Awakened Holon».*
+
+An etalon is an awakened holon: it knows itself and can show itself. Every etalon carries four fields in its meta-description:
+1. **Input**: what it needs from the person (files, images, answers to specific questions). The Wizard asks for exactly this at the start.
+2. **Output** (= «What emerges»): what it gives, the person's unique result.
+3. **Examples**: two real results of completed wizards, shown at the start to orient the person. **Anonymous by default**; named examples only in a later phase, on Sasha's word.
+4. **Place** (= «As a part of the whole»): whose part it is and what is part of it (console, bundle, path).
+
+The same examples appear inside the etalon, on its landing, in the Top Talent reveal and in the Shift Shop. The output of one etalon can be the input of another: this is how chains and bundles form.
 
 ## 7. Self-extension protocol (for AI agents)
 1. Before creating a template, find its place in the levels; extend an existing one if it fits (never multiply docs).

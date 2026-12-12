@@ -283,7 +283,18 @@ Status: captured. Sasha's own review items.
 - **Sasha reviews and grooms the My AI console** (buttons, bundles, how each one is unlocked).
 - **Sasha reviews and grooms our educational app store** (courses as apps; Inspirited Leadership is the first one built from source).
 - **Pricing direction** (open, details in monetization_strategies §9): one-time prices on a Fibonacci ladder; console buttons unlocked one by one or in bundles, each with a short course on how to use it.
-- **Naming, open:** Sasha's thought: not a library, not an academy, not a training center, but an «App Store of Change» («Аппстор Изменений»). Decision is his.
+- **Name, decided** (Sasha, 2026-12-11 22:10 MST): **Магазин Изменений = Shift Shop = Tienda de Cambios.** Replaces «Аппстор Изменений» (App Store is Apple's mark).
+
+### 2026-12-11 — Shift Shop and awakened etalons (Sasha, 22:10–22:20 MST: «ОГРОМНОЕ ДА НА ВСЕ»)
+
+Status: approved direction. Idea: Technology 202 «The Awakened Holon». Form: Meta-Template §6a.
+
+- **Three layers of one system:** Shift Shop (where a person chooses a shift: courses, buttons, bundles) → the My AI console (where what was opened lives and works) → the etalon (what a button launches).
+- **Every etalon gets four fields:** Input, Output, Examples, Place. The Wizard asks for the Input at the start and shows two Examples to orient the person.
+- **Examples from real completed wizards, anonymous by default.** Named examples are a later phase, on Sasha's word.
+- **The same examples appear in four places:** inside the etalon, on its landing, in the Top Talent reveal, in the Shift Shop.
+- **Chains and bundles:** the output of one etalon is the input of another.
+- **Next:** fill the four fields for existing etalons and console buttons; then wire examples into landings, the reveal and the Shift Shop (reveal = core flow: Sasha's yes on the exact change).
 
 ### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
 
