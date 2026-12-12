@@ -190,6 +190,8 @@ Each step: **input → output · who acts · Sasha's gate.** "Agent" means Claud
 
 What this taught the template: the landing must never hold episode words. Every count and title is read from the course data, which is why §2 has a data-field column and §6 has the "no landing word outside courseSales.ts" row.
 
+**Run 2026-12-11, Inspirited Leadership** (IMS L2 mini-training, before any video): registry `Coming Soon` with no price (Sasha's); landing with `status: "Videos in production"` lists the TBD episodes; CTA `waitlist` «Notify me when ready» (no payment); L1 via `NEXT_COURSES` under Integral Mystery School; icon via `appIconForCourse`. Lesson: a course with no price and no video takes the waitlist CTA, not Telegram.
+
 ## 9. Open
 
 1. **CTA label vs. §12.2.** [module-form.md](./module-form.md) §12.2 says a module's main button names the result in the player's voice and never says «Start». The issue fixed «Start the mini-training» for the ADP landing. A course landing is a shop window, not a module's Landing screen, so this template follows the issue. Sasha decides whether landings take a result-voiced label (e.g. «Unfold my potential») instead.

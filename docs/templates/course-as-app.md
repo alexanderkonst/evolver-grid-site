@@ -80,6 +80,7 @@ Spec only. Building the button is a separate @claude issue; the learner's **Ente
 | Vision | Activates Your Inner Vision | Activation of Inner Vision | icon #506 |
 | Nature | Aligns You With Natural Rhythms | draft v0.2 (texts, awaiting signature): [nature_mini_training.md](../08-content/nature_mini_training.md) | icon #533 |
 | My AI | Sets Up My AI | to create | icon #506 |
+| Leadership | Unites Spirit and Leadership in You | Inspirited Leadership (IMS L2): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md) | icon v6 code-drawn (`apps/v6/render-leadership.py`), 2026-12-11; teaser + closing card specced, not rendered |
 
 ## Open
 - How the invitation into the game works.

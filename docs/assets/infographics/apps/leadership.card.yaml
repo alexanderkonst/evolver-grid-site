@@ -1,0 +1,33 @@
+id: leadership
+kind: icon
+icon_version: 6
+chapter: apps
+number: 11
+of: 11
+title: Leadership
+caption: Unites Spirit and Leadership in You
+skin: v4
+shift: "breath and direction, split, become one line of light"
+# v6: one raster icon per theme (1024 + @128), paths relative to this file. The site picks by the active skin,
+# fallback lunar (src/components/AppIcon.tsx; copies in public/apps/icons/).
+themes:
+  lunar:
+    png: v6/leadership-lunar.png
+    png128: v6/leadership-lunar@128.png
+  lapis:
+    png: v6/leadership-lapis.png
+    png128: v6/leadership-lapis@128.png
+  aurum:
+    png: v6/leadership-aurum.png
+    png128: v6/leadership-aurum@128.png
+  grayscale:
+    png: v6/leadership-grayscale.png
+    png128: v6/leadership-grayscale@128.png
+text:
+  shape: "a soft breath helix winding around a straight golden ray and narrowing into it, one line of light past the meeting point (code-drawn, v6/render-leadership.py)"
+  three_words: "breath becomes direction"
+  reading: "Dukh (spirit, breath) and dux (leader) were one word (Sasha, IMS L2 Training 2, 2026; docs/r-and-d/evolutionary-holonic-linguistics/dukh-dux.md)"
+sources:
+  - Sasha, 2026-12-11 20:57 MST («Сделай лого для него, для этого есть эталон уже»): Icons v6 family (issue #559), same primitives and themes as render6.py
+  - docs/08-content/inspirited_leadership_course.md
+  - docs/assets/infographics/kit/README.md (Icons v6)
