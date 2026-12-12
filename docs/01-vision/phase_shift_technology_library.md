@@ -10612,3 +10612,37 @@ Examples come from real completed wizards and are **anonymous by default** (Sash
 
 ### Cross-references — Connects to
 - Meta-Template §6a (the four fields in every etalon); console-button template; roadmap entry «Shift Shop and awakened etalons» (2026-12-11).
+
+## Technology 203: One Account, One Upvote (апвоуты в двух магазинах) (oral, Dec 11, 2026)
+
+> **Facet: Field.** *Reach for it when* a catalogue grows and people need to see what really helps, without ads or paid ranking.
+
+> *Oral · December 11, 2026 · Sasha's insight (22:48 MST): «ГЕНИАЛЬНО! Документируй, это думаю технология следующая.» Unpacked by Hark.*
+
+### 🫀 Essence — in Sasha's words
+> «есть образовательный апстор - Магазин Изменений. Есть Консоль, апстор навыков ИИ. ОООО!!! придумал! мало того, что мы сделаем категории. МЫ СДЕЛАЕМ АПВОУТС КАК НА РЕДИТЕ!!!!!! ОМГГГ!!!!! с одного аккаунта - 1 апвоут» *(2026-12-11 22:48 MST)*
+
+### Two stores
+| | Shift Shop (Магазин Изменений) | The Console |
+|---|---|---|
+| What it is | the educational app store | the app store of AI skills |
+| What lives there | courses, shifts | buttons (etalons) |
+| What a person gets | a change in themselves | a unique result made for them |
+
+Both stores share the same two mechanics: **categories** and **upvotes**.
+
+### The rule
+- **Categories** sort the catalogue.
+- **Upvotes, like on Reddit:** inside each category the items people found useful rise to the top.
+- **One account, one upvote** per item. The vote cannot be bought or multiplied.
+
+### Why it is strong
+- **The field ranks itself.** The order is set by the people who passed through, not by us and not by money.
+- **It awakens the catalogue.** With Technology 202 every etalon already knows what it takes and gives and shows real examples. Upvotes add the fifth answer: how many people it has already helped.
+- **Trust grows from use.** A new person sees what helped others like them, so the first step is easy.
+- **Signal for us.** What rises shows what to build next; what sinks shows what to fix.
+
+**In one line:** two stores, one law: categories sort, people lift, one account gives one voice.
+
+### Cross-references — Connects to
+- Technology 202 (The Awakened Holon: examples on every etalon); roadmap blocks «Shift Shop and awakened etalons» and «Upvotes in both stores» (2026-12-11).

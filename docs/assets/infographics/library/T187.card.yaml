@@ -1,0 +1,26 @@
+id: T187
+chapter: library
+number: 1
+of: 1
+title: One person's shift becomes the door for the next
+caption: 'Condense it into one image: shown, walked, pressed as a button.'
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 187 · Packaged shift
+  chain:
+  - title: Before
+    sub: one person
+  - title: After
+    sub: one image
+  - title: Next person
+    sub: enters here
+  forms:
+  - title: Shown
+    sub: icon, teaser
+  - title: Walked
+    sub: a course
+  - title: Pressed
+    sub: one button
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 187, line 10118; oral, 2026-11-25, 17:49 and 18:12 MST)

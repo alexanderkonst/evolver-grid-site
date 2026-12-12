@@ -1,0 +1,21 @@
+id: T190
+chapter: library
+number: 1
+of: 1
+title: Your site is your AI's console
+caption: 'No separate app: every page is a button, every artifact memory.'
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 190 · My AI
+  center: SITE
+  pages:
+  - Profile
+  - Signal
+  - Rites
+  - Buttons
+  - Store
+  - Memory
+  loop: pages are buttons
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 190, line 10225; oral, 2026-12-06, 16:23 MST)

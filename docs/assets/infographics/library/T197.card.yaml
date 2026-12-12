@@ -1,0 +1,22 @@
+id: T197
+chapter: library
+number: 1
+of: 1
+title: Your project is a being, not a set of products
+caption: A third whole, born where a sovereign human meets AI.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 197 · The project
+  center: BEING
+  human: Human
+  ai: AI
+  outside:
+    title: Meta-Etalon
+    sub: from outside
+  inside:
+    title: The game
+    sub: «here I am»
+  bridge: the hero's path
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 197, line 10451; oral, 2026-12-09, 19:23 CST)
