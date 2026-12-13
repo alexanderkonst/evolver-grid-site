@@ -49,7 +49,7 @@ Sasha, 2026-12-08 22:30 MST (issue #680, approved as the frame): **Growth mechan
 ## 2. One movement, four steps
 Same cycle as holonavigation (`[HNAV §1]`). Sasha, 2026-12-08 22:30 MST:
 
-1. **Notice:** something came out better than before.
+1. **Notice:** something came out better than before. The main source of «Notice» is the etalon's own use: the growth check after every use ([meta-template.md](./meta-template.md) §6b: novelty, best practice, nuance) feeds results into the etalon's library and nuances into its Wizard.
 2. **Find its place:** does such an etalon exist? **Yes:** new version. **No:** new etalon next to its parent.
 3. **Write it in the image of the whole:** fill the template (§3).
 4. **Live it:** apply it, check, return to step 1.

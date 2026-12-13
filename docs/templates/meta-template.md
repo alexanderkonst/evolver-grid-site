@@ -1,6 +1,6 @@
 # The Meta-Template: the template of templates
 
-## Core v3 (one screen) · Version: v3.3 · 2026-12-11 (v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
+## Core v3 (one screen) · Version: v3.4 · 2026-12-12 (v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
 > **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
@@ -24,7 +24,7 @@
 2a. **Linguistic ETALON** (v3.2, Sasha 2026-11-28 15:38 MST: «это наши шаблоны в лингвистический функционально-эволюционный эталон (Визард визардов + шаблон шаблонов)»). The name of every template, wizard, product and canon term passes [linguistic-etalon.md](./linguistic-etalon.md): its function, traced through its forms, still lives in the chosen word in RU, EN and ES. The system's own word is ETALON, untranslated.
 3. **Apply.** Do the work by the template.
 4. **Roast the result.** After real use: what worked, what broke, what was missing ([roasting.md](./roasting.md)).
-5. **Edit the template, new version.** Every finished piece of work ends with one line «Template change: …» (or «none»). If there is a change, the template gets it and its version goes up.
+5. **Edit the template, new version.** Every finished piece of work ends with one line «Template change: …» (or «none»). If there is a change, the template gets it and its version goes up. **Growth check (v3.4, §6b):** before writing that line, ask three questions of the result: is it new, is it better than the etalon's examples, did it reveal a nuance the Wizard lacks? Each yes feeds the etalon back (§6b).
 
 ### The trace line (in every artifact made by a template)
 `Template: <name> vN · Version: vX.Y · Shift check: yes / no / unknown`
@@ -163,6 +163,32 @@ An etalon is an awakened holon: it knows itself and can show itself. Every etalo
 
 The same examples appear inside the etalon, on its landing, in the Top Talent reveal and in the Shift Shop. The output of one etalon can be the input of another: this is how chains and bundles form.
 
+## 6b. The etalon grows by its own use (v3.4, 2026-12-12)
+*Sasha, 2026-12-12 18:21 CST: «когда мы используем эталон у нас появляется шаблон по сути новый… следует добавить этот шаблон в библиотеку шаблонов данного эталона и обновить Wizard… эталон как холон растёт… механизм роста в том как эталон при своей жизни, при своём применении сам себя улучшает… это по сути архитектура самоулучшающегося программного обеспечения… вот в чём наш вклад».*
+
+**The law.** Every use of an etalon produces a new filled template: a result. An etalon is a holon, and it grows from inside its own life: each use can feed it back. This is the architecture of self-improving software and self-improving AI, written as a working rule.
+
+**Every etalon has a library of results.** Its **Examples** field (§6a) is the visible face of this library: the best real results made with it (anonymous by default). The library lives with the etalon: a section «Library of results» at the end of the file, or a folder next to it when it grows.
+
+**The growth check, after every use** (cycle step 5; the last Wizard step runs it):
+
+| Question | If yes | Where it goes |
+|---|---|---|
+| 1. **Novelty:** did this use meet a case, a context or a form the etalon has not seen? (growth in breadth) | add the result to the library as a new kind | Library of results |
+| 2. **Best practice:** is this result better than the etalon's current examples? | add it to the library; if it is the best, it becomes one of the two Examples | Examples (§6a) |
+| 3. **Nuance:** did the work reveal a step, a question, a gate or a pitfall the Wizard lacks? | update the Wizard (and the Template part if the form itself changed) | Wizard (§9), version up |
+
+All three no: «Template change: none». Any yes: «Template change: …» names what entered, and the etalon's version goes up (minor for a library entry, minor or major for the Wizard).
+
+**Rules.**
+1. **A result enters the library only after it was checked** (roast, Shift check, or the person's own word), never on the agent's first impression.
+2. **Anonymous by default**, as in §6a; a person's own words enter only with consent.
+3. **A change of the Wizard of an L0 / L1 etalon goes to Sasha first** (§7.6); library entries and L2+ Wizard changes the agent makes alone (§7.4).
+4. **Single source:** the nuance is written once, in the Wizard; the library holds results, not a second telling of the rules.
+5. **The growth is visible:** the change log of the etalon (meta-description «Version») names which use grew it.
+
+**Where this law lives.** Here (the law, single source); the cycle step 5 (Core v3); §9 Wizard rule 4 (the last step runs the check); [template-creation.md](./template-creation.md) §2 step 1 (where «Notice» comes from); [improvement-loop.md](./improvement-loop.md) retro and [roasting.md](./roasting.md) feed it. Candidate technology for the library: Sasha's call (§7.8).
+
 ## 7. Self-extension protocol (for AI agents)
 1. Before creating a template, find its place in the levels; extend an existing one if it fits (never multiply docs).
 2. Write the meta-description first, then the Wizard (§9), then the body; start with the «Shift carried» line (§2b): if you cannot name the shift and its check, you do not yet know what the template is for, or it is Craft.
@@ -205,7 +231,7 @@ Rules:
 1. **3–7 steps.** More means two templates or a missing child template; link the child instead.
 2. **Self-serve first.** A step asks the person only what no source holds (memory, repo, connected accounts, the page itself). At most two questions to the person in the whole run, each with a default they can accept in one word.
 3. **Every step has a gate.** A gate is observable (a file exists, a test is green, the person said yes), never «looks fine».
-4. **The first step names the object and its level; the last step writes the trace line** (Core v3) and «Template change: …».
+4. **The first step names the object and its level; the last step runs the growth check (§6b) and writes the trace line** (Core v3) and «Template change: …».
 5. **Branches are named, not nested:** «small change → W2, W6 only».
 6. **Approval lines are steps.** Where a rule needs Sasha's yes (core flows, money, outbound), the Wizard has a step for it; it is never implied.
 7. **Short form for a button:** one line under the table: `<result in his words> = W1 → … → Wn`.
