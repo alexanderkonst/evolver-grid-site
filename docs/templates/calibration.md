@@ -151,3 +151,10 @@ Roast of the live game, two sessions ([roast-2026-11-27.md](../02-strategy/resea
 | [synthesis v1](../02-strategy/research/qa/synthesis.md), 7 clusters / 42 exemplars | 2026-11-27 | etalon chain, traceability, instrument check, damped etalon change, recall, adaptive intervals (metrology); layers, adversary, close the loop (6 other clusters) |
 | Sasha, «инвариант всей системы» | 2026-11-27 13:18 MST | the frame: return to the etalon of selfhood of anything |
 | skill `scout-playtest-review` patterns log | 2026-10-28 → 2026-11-27 | agent rules, recurring deviations |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

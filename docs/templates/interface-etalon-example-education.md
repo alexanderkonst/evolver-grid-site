@@ -55,3 +55,10 @@ Order: required steps (Find your top talent) → a few recommended steps → fre
 ## 6. Open for Sasha
 1. Mapping of each training to its area (the *(check)* lines); empty areas show where the store has no training yet.
 2. Where The Crossing lives: mini-training in this store, or its own app.
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

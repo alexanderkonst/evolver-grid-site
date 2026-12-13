@@ -43,3 +43,10 @@ Wright never published a method. This loop is reconstructed from what he and his
 ## Log
 | Round | Screen | Elements before → after | 3-second test before → after | What was cut / moved into the world |
 |---|---|---|---|---|
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

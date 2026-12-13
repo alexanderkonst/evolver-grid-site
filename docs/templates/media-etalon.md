@@ -64,3 +64,10 @@ Not categories: **Processed** (59) is a state (already worked into the knowledge
 |---|---|---|
 | 0.1 | 2026-12-12 | First etalon; taxonomy v1 = Sasha's Drive folders; medium as second axis (proposed). |
 | 0.2 | 2026-12-12 | Applied to batch 1 (6 photos). Added Drive folder ids, chat-photo date rule, series suffix, design-inspiration naming, no-fit rule, edge-of-frame rule. |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

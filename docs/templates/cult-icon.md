@@ -64,3 +64,10 @@ Every new icon is compared with these, side by side. Sheet: `etalon/cult-icons/e
 ## 5 · Version and trace
 v0.1 draft (2026-12-10), parent: meta-template. Trace line on every icon: `Template: cult-icon v0.1 · Way: A|B · Shift check: yes / no / unknown`.
 Open: the first real job (Sasha to name it; default: one Skill Tree node); the A/B blind test; the place of the current game icons (redo all, or only on edit).
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

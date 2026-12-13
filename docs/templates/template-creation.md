@@ -196,3 +196,10 @@ Today the same rules live in [meta-template.md](./meta-template.md) (Core v3 cyc
 | [linguistic-etalon.md](./linguistic-etalon.md), [name-vibration.md](./name-vibration.md), [roasting.md](./roasting.md) | repo | W3 and W5 tools |
 | [docs/canon/glossary.md](../canon/glossary.md) | 2026-12-07 | «Эталон / ETALON» definition (untranslated) |
 | Issues #675, #676, #678 | 2026-12-08 | live examples §8 |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

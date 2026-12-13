@@ -173,3 +173,10 @@ Landing: result named · one button in the player's voice · at most one small a
 | Game blueprint §15.5, §15.8 *Real choice*, *Koster facet check* | 2026-10-27 | Evolver, from game-design lineages, accepted into the blueprint | the real life choice at every Outro; the seven-question check before any new place |
 | PST 81 *The Specificity Loop* | 2026-04-25 | Sasha's funnel discovery, AI-codified | the recognition form after a rating (joined to the Outro in this synthesis) |
 | Sasha's dictation, Landing and Final screen | 2026-11-03 | Sasha (chat) | §12: every module = a transformational result; Landing names the result, one button in the player's voice, one small alternative line, an image, nothing else; Final names the essence again + one compact line of significance, «first time in your life»; Entry Portal worked example |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

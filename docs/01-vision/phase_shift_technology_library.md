@@ -10670,3 +10670,28 @@ Both stores share the same two mechanics: **categories** and **upvotes**.
 
 ### Cross-references — Connects to
 - Technology 202 (The Awakened Holon: examples on every etalon); roadmap blocks «Shift Shop and awakened etalons» and «Upvotes in both stores» (2026-12-11).
+
+## Technology 204: The Etalon Grows by Its Own Use (рост через применение: самоулучшающийся эталон) (oral, Dec 12, 2026)
+
+> **Facet: Craft.** *Reach for it when* any method, template or AI skill is used again and again, and you want each use to make it better instead of only using it up.
+
+> *Oral · December 12, 2026 · Sasha's insight (18:21 CST); 18:33: «Да! Это краеугольный камень эталона - рост через применение.» Written as Meta-Template §6b (v3.4).*
+
+### 🫀 Essence — in Sasha's words
+> «когда мы используем эталон у нас появляется шаблон по сути новый… в случаях когда он обогащает весь эталон за счёт своей новизны или за счёт хорошо получившегося результата… следует добавить этот шаблон в библиотеку шаблонов данного эталона и обновить Wizard… эталон как холон растёт… механизм роста в том как эталон при своей жизни, при своём применении сам себя улучшает… это по сути архитектура самоулучшающегося программного обеспечения или самоулучшения искусственного интеллекта… вот в чём наш вклад».
+
+### The formula
+**Use → result → growth check → the etalon itself grows.** Three questions after every use:
+1. **Novelty:** a case it has not seen? → the result enters its library (growth in breadth).
+2. **Best practice:** better than its examples? → it becomes an example.
+3. **Nuance:** a step, question or pitfall the Wizard lacked? → the Wizard is updated, version up.
+
+### Why it is strong
+A tool is used up; a living holon grows by living. Most software and most AI skills stay as they were written until someone rewrites them. Here every use carries a built-in question «what did this use teach the etalon?», so the system improves itself from its own life, in breadth (new cases) and in depth (better steps), with a check before anything enters.
+
+### In one line
+Every use of the etalon is also a lesson for it.
+
+### Cross-references — Connects to
+- Technology 202 (The Awakened Holon: the Examples field is the face of the library); Technology 203 (votes after the path: one more signal of best practice).
+- Meta-Template §6b; template-creation §2 step 1 (Notice); every etalon's «Library of results» section.

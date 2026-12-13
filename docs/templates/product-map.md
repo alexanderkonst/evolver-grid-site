@@ -148,3 +148,10 @@ Not on the map because §17 gives them no shift yet: J3 Spectrum Reading, J13 To
 | [shift-offer.md](./shift-offer.md) | 2026-10-27 | template (PST 173) | each cell = one Shift Offer; price by depth; Craft honesty |
 | [meta-template.md](./meta-template.md) §2b | 2026-10-27 | root template | technology = shift (BE), template = path (DO); «Shift carried» |
 | `docs/02-strategy/game_of_being_you.md` §17 | 2026-10-27 | Evolver, from the game blueprint and code | the worked example |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

@@ -101,3 +101,10 @@ Codex lane vs RULES (retired, then back); canon-lock registry empty (only CLAUDE
 | `docs/specs/ubb-deep-context/` planning / implementation / debugging SoWs | 2026-05-21 | "Sasha + AI lane", decisions signed off by Sasha | the three-gate triad in practice; locked decisions; roast amendments; lift-gated smoke tests; telemetry; rollback; user-felt validation; "self-reported scores are not evidence" |
 | SoW + DoD files: `docs/specs/{commercial-os,proactive-matchmaker,i18n,corpus-sync,products-page}/scope_of_work.md`, `{layout-route-refactor,profile-space}/sow_and_dods.md` | 2026-06-13 → 2026-09-10 | AI-written specs with Sasha's decisions | header shape (module, built on, surface owner); "what already exists: reuse, do not respec"; ground truth verified in code; honest effort after an adversarial roast; waves |
 | `output/hark_spec_handover.md` (= Hark reference `how-we-write-specs.md`) + Hark specialty `sasha-spec-writing` (+ `spec-ui-taste`) | 2026-10-13; sample rule 2026-10-20 | Sasha's own handover to Hark (canonical); specialty is Hark's digest | the canonical issue order; DoD rules; what a worker needs; mistakes table; splitting and PR rules; review checklist; parallel-worker rules; open contradictions; examples → sample → work |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

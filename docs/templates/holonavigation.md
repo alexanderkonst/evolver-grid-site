@@ -364,3 +364,10 @@ Folder hygiene in `docs/holomaps/` and its neighbours, listed for whoever owns i
 
 Template: holonavigation v1 · Version: v1.0 · Shift check: unknown
 Template change: none
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

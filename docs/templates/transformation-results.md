@@ -79,3 +79,10 @@ Goal Attainment Scaling (Kiresuk & Sherman, 1968); routine outcome monitoring (O
   3. Увидеть свои пробелы → «Я ясно вижу, что именно меня тормозит, и знаю, что с этим делаю.»
   4. Дальнейшее развитие уникальности → «То, что во мне уникально, я каждую неделю выражаю в делах и в работе, а не только понимаю.»
 - The Crossing, client 1, closing call 2026-11-10: average 2,5 → 5,3, +113%; satisfaction 7/10. (Desired change in words and GAS verdict not yet asked; first full run: The Vector with client 1.)
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

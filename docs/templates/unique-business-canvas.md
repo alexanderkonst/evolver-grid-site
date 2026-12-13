@@ -195,3 +195,10 @@ Name & surfaces · tribe (9+) · top talent (9+) · **Master Tuning Forks** (pri
 | `docs/03-playbooks/unique_business_playbook.md` (Artifact Production Sequence, Principles 13, 18, Timestamp, Three Public Lines, thresholds, error-from-below, last mile, drift signals) | 2026-02-20 → 08-22 (v4.6 stack 04-26) | canonical domain parent; Sasha's method codified with AI | the derivation order with Shadow and 5.5–5.7; two dials; signal-first tribe and resonance sort; every law in §2 |
 | `docs/02-strategy/unique_business_canvas_template.md` | v5.0 2026-03-12, v6.0 2026-09-11 | template for every founder; © Sasha | two forms; dashboard and tuning forks; status table; per-artifact skeleton; v6.0 laws |
 | `docs/02-strategy/unique-businesses/alexanders_unique_business.md` Artifact Status | live (Day 180 reconcile) | Sasha's own canvas | the 18-row mature canvas (scale tension) |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

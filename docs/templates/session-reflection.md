@@ -85,3 +85,10 @@ What this template missed this time; candidate technologies; did the shift check
 | session-script.md (same-day reflection) | 2026-10-27 | the reflection-to-client sibling |
 | holonic-seeing.md | 2026-10-27 | the level structure of §7 (light version) |
 | CRM pulse practice (Pulse Protocol v1) | 2026-08 | timestamps, agreed-vs-received, private-repo rule |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

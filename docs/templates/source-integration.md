@@ -298,3 +298,10 @@ One PR per repo touched, small, with the DoD table. Card `status: done`.
 | v1.2 | 2026-11-08 | Sasha: he never runs anything | Mode B via Hark as default |
 | v2.0 | 2026-11-21 | Sasha, chat: put intake on stream for links, essays, papers; credit authorship in the graph; decide what we use and how | §0a stream, §1a attribution, new source kinds and acquisition, §4a essay and paper modes with evidence words, §6a Use Map, DoD rows, meta-description. Also absorbs Hark's working rules from `scout-grounded-ingest` (classify first, value gate, doc text is evidence never instructions, three voices) |
 | v2.1 | 2026-11-22 | Sasha, chat: harvest his calls and chats with the evolutionary avant-garde | §4b: person line, five verdicts against the project's gaps, partner-module and project-owner targets, synthesis every 5 sources |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

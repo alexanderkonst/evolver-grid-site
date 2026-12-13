@@ -53,3 +53,10 @@ Lives in the Digital Surface Holomap CSV (single source of truth). Columns this 
 - Public change: the founder's «yes» to the kernel covers its renderings only if the founder said so once, in words; otherwise each surface's text gets a yes.
 - Never invent claims, numbers or titles that are not in the canvas.
 - Account safety first: no bulk edits on one site in one burst; LinkedIn edits follow the founder's LinkedIn rules.
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

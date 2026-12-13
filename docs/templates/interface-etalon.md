@@ -209,3 +209,10 @@ Node · node card · lit next move · touch · tree card · crown / trunk / root
 - Not read: `docs/templates/infographic.md` beyond the router row (style etalon is a card format, not screen grammar).
 
 Template change: none yet (first draft; roast after first real use).
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

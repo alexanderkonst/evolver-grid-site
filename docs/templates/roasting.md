@@ -111,3 +111,10 @@ Everything generative: Appleseed, Excalibur, ICP, Promise, Pain, landing copy, p
 | PST 93 *Vision ↔ Viability Balancing* + `src/prompts/user/iterateStrategyCruciblePrompt.ts` | 2026-06-05 | AI-codified from Sasha's dialogue | the viability axis; the three-question crash-test; ashes; kinetic calm; the evolutionary record sentence |
 | Game blueprint §14.8 *Live roast* (`docs/02-strategy/game_of_being_you.md`) | 2026-10-27 | Evolver, accepted into the blueprint | the full live sequence (holonic seeing → roasts → 12 crash-tests); the meta-roast that produced the acceptance walk |
 | AI OS Iteration Suite (`src/modules/ai-os/AiOsPage.tsx`, category iteration; `src/prompts/user/roastPrompts.ts`) | 2026 (v3.0 holonic seeing) | Sasha's prompts, live on `/ai-os/iteration` | the 27-perspective frame (13 · 14–25 · 26 · 27), watchdog and Mi-Fa check, crash-test with stress signals, meta-crash-test, 10x, full cycle v1→v3, quality check, tone anti-virus |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

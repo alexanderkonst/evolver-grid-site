@@ -638,3 +638,10 @@ Already open with Sasha (2026-11-24): Q1 where-am-I = place or path step; Q2 the
 | [name-vibration.md](./name-vibration.md) | 2026-11-11 | Sasha's five steps | the common-denominator move (meaning that repeats across many sources, weighted by influence) |
 | `SCHEMA.md` (nav research) | 2026-11-24 | Evolver for the navigation run | the worked example of the fixed dossier schema |
 | PST 98, 82, 96, 164 (`docs/01-vision/phase_shift_technology_library.md`) | 2026-04 → 2026-10 | library | find the invariant, derive the rest; simple not simplistic; one organizing principle; the invariant that grows |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

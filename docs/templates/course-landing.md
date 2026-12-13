@@ -218,3 +218,10 @@ What this taught the template: the landing must never hold episode words. Every 
 | Issue #522 | 2026-11-26 | Sasha via Hark | version line, «What's new», level and category chips (row 2 of §2) |
 | Issue #524 | 2026-11-26 | Sasha, chat: «образовательный апстор» | the store tile → landing link (L3) |
 | Issue #523 + Sasha's quality bar | 2026-11-26 | Sasha via Hark; comment 11:48 «очень важны шаблоны, сделай их качественно» | this file: sections in order, links checklist, steps runnable cold, DoD, ADP worked example; the Related row, the teaser slot, the course page's «About this mini-training» link |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

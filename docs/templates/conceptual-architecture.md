@@ -64,3 +64,10 @@ An architecture file has these parts, in this order:
 | My AI page architecture | 2026-12-06 16:23 | Sasha (three circles) + Hark | layers, variants by segment |
 | Presentation standard | 2026-12-06 16:48 | Sasha | the etalon of ordering and aiming |
 | This template | 2026-12-06 17:10 | Hark on Sasha's request | Wizard W1–W7 + Template |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

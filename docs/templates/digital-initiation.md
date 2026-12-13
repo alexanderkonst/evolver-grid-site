@@ -138,3 +138,10 @@ Rule: every run adds one row; the Template (the worked example) is extracted onl
 
 ## Genealogy
 Parent: initiation.md v1. Digital dossier: Malory (sword drawn five times before witnesses), Journey (Chen), Breath of the Wild, Vohs et al. 2013, the five-week iPhone study (pleasure early, meaning and daily ritual for lasting use), online rituals that keep their form, dark-pattern studies. Our corpus: Holonic App Store (PST 188), course-as-app (icon before → after), GoBY §23.2 artifacts, §25 navigation, Apple Seed v2 (the felt etalon).
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

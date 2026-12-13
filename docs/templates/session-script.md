@@ -140,3 +140,10 @@ Built ONLY from their own words: (1) their invariant quoted back ("you said X, t
 | `docs/02-strategy/outreach_ops.md` §4a *Reflection Proposal* | 2026-07-22 | Sasha's practice (lineage: Karime's personalized proposals) | the same-day reflection structure; give/sell law |
 | `alexanders_unique_business.md` §Funnel v5 *Reading-first* | 2026-10-19 | Sasha's own words in chat (filed) | the 20-minute front door; FMF session $555 only after the call; group build as the next step |
 | `/ignite` (`src/pages/IgniteSession.tsx`, `src/locales/en/common.json` `ignite.*`) | live, 2026-10-27 | public page, Sasha-approved copy | canonical promise, deliverables, 2 hours, $555, guarantee, the 45-min Direction Call still offered |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

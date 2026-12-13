@@ -144,3 +144,10 @@ Read at W3: one card, no language variant, the course names the image and holds 
 ---
 Template: book-change v1.1 · Version: docs v1.1 · Shift check: the plan names every card, language and surface before a file is written
 Template change: book-change v1.1 (the Wizard screen's propose path and languages, issue #648 W4; v1.0 was new: issue #580 W2 (restart of #600 on main, issue #628): engine `kit/book_change.py`, history `book/changes/`, linked from infographic.md and kit/README.md)
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

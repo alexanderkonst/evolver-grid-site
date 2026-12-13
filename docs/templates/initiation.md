@@ -61,3 +61,10 @@ Wedding: single → spouse · threshold the ceremony · gap the vow moment · co
 
 ## Genealogy
 van Gennep 1909, Turner 1967/1969, Eliade 1958, Campbell 1949, Whitehouse (modes of religiosity), Bremmer (Eleusis), Norton & Gino 2014, Vohs 2013, Cimino 2022, Gilbert 2007 «How a Spiritual Initiation Works»; Sasha's integration arc and devaluation insight (2026-11-27).
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

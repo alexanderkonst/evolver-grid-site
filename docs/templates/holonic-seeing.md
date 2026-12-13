@@ -137,3 +137,10 @@ Universal Ontology Executive Summary (2026-08-16) and other synthesis layers; `d
 | `.agent/skills/holonic-seeing/SKILL.md` = `public/skills/holonic-seeing.md` (identical but for the licence footer) | undated (post-April 3; Implications naming) | the downloadable AI skill, AI-written from the above, offered publicly at /27 | the run modes (evaluation, creation, multi-round with a synthesis round), decision tree, blind-spot table, quality gate |
 | `/27` *Person-Perspectives as Dimensions of Reality* (`src/pages/IntegralTheoryUpgrade1.tsx`) | 2026 (newest; © Aleksandr Konstantinov & Synthetic Intelligence) | public, under Sasha's name: the Sasha-confirmed canon | the canonical axes and names (Consequences, Cube/Tetrahedron, dantians); the octave as published; the Stella Octangula / Cube note; the lower synthesis 2–5 for knowledge-graph links; evidence strata; the descent octave |
 | Hark specialty `holonic-seeing` | 2026-10-11 ("as Alexander taught it") | Hark's digest of /27 (outside the repo) | the 4-round run order with the 26th as "expose the shadow"; voice rules |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

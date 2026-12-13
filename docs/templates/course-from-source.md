@@ -109,3 +109,10 @@
 | `docs/04-workflows/video_regeneration_project_plan.md` | 2026-02-11 | AI-written plan, reviewed with Sasha before execution | the duration gate before download; rolling batches; sub-agent allocation; description template; risk list |
 | `scripts/README_REGENERATION.md` | 2026-02-11 | AI-written, documents `scripts/regenerate_videos.js` | the line as a Playwright script: continue on failure, ❌ in tracker, screenshot per error |
 | this file's 6 steps and Look & feel | 2026-10-27 | Sasha's words (6 steps, authorship check, 90–120 s) | the canonical method; course look + episode scene |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

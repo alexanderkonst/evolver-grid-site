@@ -141,3 +141,10 @@ A mixed reading (A everywhere, B only on paid doors) is possible; that is also S
 | [meta-template.md](./meta-template.md) §2b | 2026-10-27 | Sasha-approved | technology/template as BE/DO; «Shift carried» required; Craft |
 | [session-script.md](./session-script.md) §4.4 | live `/ignite`, 2026-10-27 | Sasha's page | the existing money-back guarantee as precedent for fork B |
 | Two guarantee laws (inner vs business), measurement never a refund trigger | 2026-11-18 ~15:45 MST | Sasha, chat (Vector/BUILT for Gleb) | replaces the 2026-10-28 "no guarantee" decision |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |
