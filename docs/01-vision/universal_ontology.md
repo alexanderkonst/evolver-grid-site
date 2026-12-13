@@ -100,6 +100,44 @@ Everything is a holon. This is its deepest nature.
 
 ---
 
+## 19. THE DECEMBER 13 RECOGNITION: The Cosmogony in Steps 0–4
+
+> *December 13, 2026, ~13:50–14:29 CST. Sasha's own words, recorded verbatim at his request («Запиши»). Recorded as a dated addendum; existing sections stand untouched. Analysis and reconciliation with the formalization live in the private record (knowledgegraph, «15 Universal Ontology/notes/2026-12-13_cosmogony_steps_0-4.md»), not here.*
+
+### 19.1 The steps
+
+> «То есть что-то в ничем.
+> Шаг 1 - самоотнеслось, ум.
+> Шаг 2 - что-то вроде пульса, какое-то прото-движение - движение и пространство.
+> Шаг 3: пульс превращается в луч который режет сферу ровно пополам, свет.
+> Шаг 4: появляется крутящий момент через тот факт что пульс не полностью однороден так как в бесконечно малом не может быть движения, но есть прото-движение и это разрешается входом внутрь себя и выходом с поворотом на 90 градусов. Отношение с самим собой при фрактальной зеркальности. Любовь.
+> Дальше у нас выведено вроде.»
+
+Plain English: something in nothing. Step 1: it related to itself: mind. Step 2: something like a pulse, a proto-motion: motion and space. Step 3: the pulse becomes a ray that cuts the sphere exactly in half: light. Step 4: a torque appears, because the pulse is not fully uniform (in the infinitely small there can be no motion, only proto-motion), and this resolves by going inside oneself and coming out turned by 90 degrees. Relation with oneself under fractal mirroring. Love.
+
+### 19.2 The question of mind and the dreams of the source
+
+> «И мы упираемся в вопрос ума тогда (самоосознавания нет, и вдруг оно есть). Это что? Вопрос о «сне бога»? Есть ли какие-то подходы которые смотрят внутрь?
+> Мне приходит… Ответ в том, что источник всего видит бесконечное количество снов. Богатое воображение :)) И константы - это просто устойчивый вариант. То есть параллельно бесконечное множество устойчивых вариантов в океане всех, и неустойчивых. То есть наша реальность - одно вселенское квантовое вычисление, а реальность вселенной - бесконечное холоническое квантовое вычисление, следующая матрешка.»
+
+Plain English: then we hit the question of mind (there is no self-awareness, and suddenly there is). The answer that comes: the source of everything sees infinitely many dreams. Constants are simply a stable variant: infinitely many stable variants in parallel in the ocean of all, and unstable ones. Our reality is one universal quantum computation; the reality of the universe is an infinite holonic quantum computation, the next nesting doll.
+
+### 19.3 Constants as a system; re-entry gives oscillation
+
+> «"С устойчивыми константами" или "с устойчивыми константами как холоническая система констант"? … взгляд в шаг, в который мы ещё не смотрели, показал целое направление упрощения и формализации: через устойчивость физических констант как системы. Я бы даже сказал, это можно назвать сутью физики, так? То есть каждая такая вселенная это просто устойчивая физика?»
+
+> «Возврат в себя дает колебание! Как красиво!!!»
+
+### 19.4 Light also appears, and both are true
+
+> «Нет. Есть концепт света но он тоже появляется. Что-то вроде да будет свет. Первый пульс, колебание, которые прото-геометрически луч который в беск малой точке. Наверное имеет смысл тогда ввести концепции прото-геометрии, пространства, колебаний.»
+
+> «Запиши, и нужно все сопоставить. И прошлое, и это верно.»
+
+Plain English: light is a concept, but it too appears, something like «let there be light»: the first pulse, an oscillation, which proto-geometrically is a ray in an infinitely small point. Concepts of proto-geometry, space and oscillation should be introduced. Both the earlier statement (§15.6, light = self-relation) and this one are true.
+
+---
+
 ## 18. THE NOVEMBER 27 RECOGNITION: The Invariant Is Return to the Etalon
 
 > *November 27, 2026, 13:18 MST. Sasha's own words, recorded verbatim. Recorded as a dated addendum; existing sections stand untouched. The working document for this idea is [docs/core/etalon.md](../core/etalon.md); formal readings live in the formalization record, not here.*
@@ -1459,6 +1497,7 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 ---
 
 *Universal Ontology v3.0*
+*Updated: December 13, 2026, 14:35 CST (§19 The December 13 Recognition: the cosmogony in steps 0–4, something in nothing, mind, pulse, light, love; the dreams of the source and constants as stable variants; re-entry gives oscillation; light also appears, and both readings are true; recorded verbatim)*
 *Updated: November 27, 2026, 14:35 MST (§18 The November 27 Recognition: the invariant of the whole system is return to the etalon of selfhood; self-relation is the movement toward one's own etalon, in the image of the universal etalon; recorded verbatim, linked to docs/core/etalon.md)*
 *Updated: November 25, 2026, 00:52 MST (§17.5 The Instant Cut, the Uneven Winding, the First Events: the cut is instantaneous, no time yet; the first action almost fully discrete, creating the first space and dimension; the pulse goes out and comes back in one instant; winding uneven, with a proto-gradient along the ray; yin-yang as its settled trace, hence the torus; the path is laid in the very first events; recorded verbatim with dates)*
 *Updated: November 25, 2026 (§17.4 The Limit Point Is a Ball: outgoing and incoming simultaneous in the limit; the ray goes around the ball and cuts it in half; ray = vector = radius = axis = dimension = proto-distance; proto-difference of potential, the system winds; yin-yang as dual division and first proto-winding; recorded verbatim with dates)*
