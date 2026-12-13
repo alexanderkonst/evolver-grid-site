@@ -332,6 +332,16 @@ Loop, five pieces (each uses the one before):
 
 Size: one migration, three @claude issues (save + opt-in; check; growth-check agent), one small console change. Depends on: the console actually running etalons for players; combos steps 0–1 above.
 
+### 2026-12-13 — The word «Round» in the game (Sasha, 13:42 CST; roadmap only)
+
+Status: captured. Find the place for the word **Round** in the game.
+
+What a Round is: the holonic primitive from the [life as a game and a school synthesis](research/life-as-game-and-school/synthesis.md): Entry into a frame → Goal → Move → Return → Integration → Rise. Each Round is whole and is itself a move in a larger Round. In substance it is our holonic cycle (Will to New Impulse) plus an explicit frame.
+
+Sasha's readings of the Round by number of steps: on 4, the elements and the seasons; on 5, the seasons turning around the 5th element at the center; on 7, the days of the week; on 8, the phases of the moon.
+
+Task: find where «Round» names something a player does or lives through in the game (a session, a quest cycle, a lunar cycle, a level), so the same word holds at every scale. Any change to core flows (reveal, start screen and intro, themes, entry into the game) needs Sasha's yes on the exact change.
+
 ### 2026-12-12 — Growth loop in three phases; onboarding into Sasha's AI (Sasha, 19:23 CST; roadmap only)
 
 Status: captured. Refines the loop above: who feeds the etalons, in what order.
