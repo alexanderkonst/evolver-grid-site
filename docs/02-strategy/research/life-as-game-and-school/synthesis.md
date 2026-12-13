@@ -70,3 +70,18 @@ Points and badges as feedback (rejected, invariants.md) · fixed counts of level
 
 ## 7. Evidence and gaps
 Core invariant resting on B*/C only: **I8 Mirror** (sources for its best approaches not re-opened this run). Pages opened as primary text this run: Carse, Shinn, Watts, Huizinga, Suits, Carter-Scott, Newton (mirror site), Gurdjieff/Ouspensky, ACIM, My Big TOE, Kolb, gamification studies. Dossiers marked B* (McGonigal, Berne, Axelrod, Zander, Steiner, Bailey, Buddhism, Kabbalah, Stoics, Kegan, Integral, Millman, Dweck, J. Campbell, critiques) rest on reference knowledge with a reference URL and need a fetch before any public use. Counts in invariants.md are readings of the dossiers, not a coded dataset.
+
+## Extension to 16 metaphors (2026-12-13)
+Full analysis and matrix: [metaphors-16.md](./metaphors-16.md). Tested the Round on 14 more root metaphors: path, story, stage, dream, battle, garden, gift, dance, art, machine, pleasure, suffering, trial, mastery (grade B*: sources resolved, content not reopened).
+
+**Revised conclusion.** The Round holds across 14 of 16 metaphors (10 as is, 4 once a variant is named); pleasure holds only in its Epicurean and tantric forms (Bentham's calculus is the Round without Integrate and Rise, the treadmill); the machine fails, as the principle predicts: a loop with no subject has no Enter and no Rise. All 8 remove-one tests still produce a documented failure, so no invariant is added, merged or dropped. Return (16/16) and Resistance (16/16) are the most universal; Enter and Rise are the most stressed; Mirror is strengthened (absent only in the machine), which partly closes the gap in §7.
+
+**Proposed revisions** (not yet written into invariants.md):
+- I1 Enter reworded as *taking up* the frame: by choice before, acceptance during (Epictetus, Frankl, islam as submission), or waking after (dream). This answers the open roast in §5.
+- I7 Rise has two forms: ascent into a larger frame, or release from frames (moksha, nirvana, waking).
+- New variants: V5 immanent aim (dance, gift, pleasure), V6 Rise as release, V7 Return by grace (gift), V8 deferred Return (trial).
+- New child of I6, the **stuck Round**: Return without Integrate (samsara, Schopenhauer's pendulum, the hedonic treadmill, repetition compulsion G8). Dose (child of I3) gains its strongest texts: Quran 2:286 and the flow channel.
+
+**Families by emphasized step:** Frame (stage, gift) · Move (game, battle, dance, art, pleasure) · Return/Integrate (school, trial, suffering) · Rise (dream, garden, mastery) · Whole Round (path, story) · Mechanism (machine, the boundary case). Directions: forward, backward, now, from the end, and both (story).
+
+**Decisions for Sasha.** (1) Write the I1 and I7 rewordings and V5 to V8 into invariants.md? Recommendation: yes; confidence medium-high. (2) Keep the machine outside the primitive as its boundary ("a loop lived by a subject"), or test second-order cybernetics as a machine reading that reaches Rise? Recommendation: keep it outside.
