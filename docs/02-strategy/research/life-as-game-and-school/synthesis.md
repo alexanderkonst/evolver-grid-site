@@ -85,3 +85,16 @@ Full analysis and matrix: [metaphors-16.md](./metaphors-16.md). Tested the Round
 **Families by emphasized step:** Frame (stage, gift) · Move (game, battle, dance, art, pleasure) · Return/Integrate (school, trial, suffering) · Rise (dream, garden, mastery) · Whole Round (path, story) · Mechanism (machine, the boundary case). Directions: forward, backward, now, from the end, and both (story).
 
 **Decisions for Sasha.** (1) Write the I1 and I7 rewordings and V5 to V8 into invariants.md? Recommendation: yes; confidence medium-high. (2) Keep the machine outside the primitive as its boundary ("a loop lived by a subject"), or test second-order cybernetics as a machine reading that reaches Rise? Recommendation: keep it outside.
+
+## Extension to 27 lenses and nested taxonomy (2026-12-13)
+Full analysis, matrix and diagram: [lenses-27-taxonomy.md](./lenses-27-taxonomy.md). Tested the Round on 8 more lenses (karma, inner effort, calling, love, service, experiment, eternal return, evolution) and 3 deeper ones (integral metaphysics, uniqueness / fifth element, beauty / harmony / лад). Grade B* (sources resolved, content not reopened); Sasha's own definitions quoted from the repo (grade A).
+
+**Result.** Of 24 life lenses the Round holds in 21 (14 as is, 7 with a named variant), is partial in 2 (pleasure, eternal return: each fails bare and holds when lived) and fails in 1 (machine). Integral metaphysics is isomorphic: the Round is the holonic cycle Will → Emanation → Materialization → Digestion → Enrichment → New Impulse lived by a subject in the first person (partly built in via frame.md; Whitehead and Kolb support it independently). So 22 of 27. Uniqueness and beauty are not Rounds by kind: uniqueness is the subject who plays, beauty is the measure of fit.
+
+**What a lens is.** A conceptual metaphor (Lakoff and Johnson) with target "a life": its source brings a frame of roles and rules, highlights some Round steps and hides others, and rests on a world hypothesis (Pepper). The machine is Pepper's mechanism, which explains its failure: no subject.
+
+**Nested taxonomy.** L0 Ground (metaphysics, world hypothesis) › L1 Subject (uniqueness) › L2 Frame (14 root metaphors) › L3 Trajectory (line: path; circle: eternal return; spiral: evolution) › L4 Round › L5 Step-lenses (calling, inner effort, karma, trial, pleasure, suffering, mastery). Q Quality runs across all levels: beauty / лад as fit and internal consistency, tuned per subject. The Round lives at L4 and recurs fractally at L0 and L3. Calling = Enter + Aim (summons); mastery = Integrate + Rise; they open and close one Round.
+
+**Proposed revisions** (not yet in invariants.md): no invariant added or dropped; I1 gains the vow and the summons; V9 aim in the other (service); I3 child locus (outer, inner); I5 child valence (pleasure, suffering); I7 third form, affirmation in place (amor fati); I8 Mirror no longer weak, center of a new Mirror / Relation family; V3 widens to teaching or service.
+
+**Decisions for Sasha.** (1) Adopt the L0 to L5 + Q taxonomy? Recommendation: yes, confidence medium. (2) Write the revisions into invariants.md? Yes, medium-high. (3) Cross-link the Round to the holonic cycle in canon? Your call; recommendation yes.
