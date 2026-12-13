@@ -343,7 +343,7 @@ Status: captured. Refines the loop above: who feeds the etalons, in what order.
 **Phase 3. All players, opt-in.** Every player can opt in; a mechanism reviews the results at scale and picks what can serve as an etalon (or feed one). Pilot first on one surface, not the whole site: the **Top Talent Reveal**. Show on the reveal page the top-talent phrases other players got, each with the player's photo, or initials when there is no photo, not clickable. Purpose: people see it works, for very many people, and each phrase is truly unique; the page becomes a magnet, hard to leave without doing one's own reveal. Reveal is a core flow: Sasha's yes on the exact change before build.
 
 **Separate task: onboarding people into Sasha's AI («wooing»).** People switching to a new AI need a reason. Show at once that this AI already knows them: hyper-personalization + a frontier model + activation = results they have never seen from an AI. Ingredients:
-- the interview (Sasha's word «Dita интервью» from voice; name to confirm) goes here;
+- the **Deep Talent Reveal** interview goes here;
 - buttons that show the person many interesting things about themselves through Sasha's AI;
 - in activation, point them to their Unique Business: take the outline of their business with the Unique Product Build and show it to them, so they see the AI really gets it.
 
