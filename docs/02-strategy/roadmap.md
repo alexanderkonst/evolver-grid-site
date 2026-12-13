@@ -340,7 +340,9 @@ What a Round is: the holonic primitive from the [life as a game and a school syn
 
 Sasha's readings of the Round by number of steps: on 4, the elements and the seasons; on 5, the seasons turning around the 5th element at the center; on 7, the days of the week; on 8, the phases of the moon.
 
-Task: find where «Round» names something a player does or lives through in the game (a session, a quest cycle, a lunar cycle, a level), so the same word holds at every scale. Any change to core flows (reveal, start screen and intro, themes, entry into the game) needs Sasha's yes on the exact change.
+Sasha, 14:26 CST: «в том то и прикол что это циклы в циклах, одновременно». The point is not to pick one reading: the 4, 5, 7 and 8 rounds run at once, nested (a day inside a week inside a lunar month inside a season), and a player lives in all of them simultaneously.
+
+Task: find where «Round» names the cycles a player lives through in the game, nested and running at once (a session inside a quest cycle inside a lunar cycle inside a season), so the same word holds at every scale. Any change to core flows (reveal, start screen and intro, themes, entry into the game) needs Sasha's yes on the exact change.
 
 ### 2026-12-12 — Growth loop in three phases; onboarding into Sasha's AI (Sasha, 19:23 CST; roadmap only)
 
