@@ -24,7 +24,7 @@ Status: **draft v1.0, 2026-12-12**. *(Sasha)* = his picks; *(Hark)* = proposals 
 | 2 | Planning | lemon balm (toronjil), rosemary *(Hark)*: a calm, awake mind for writing | green tea or matcha *(Hark)*: steady focus for shaping paths |
 | 3 | Clearing | lavender, chamomile, honey *(Sasha)* (release fear) | mint, eucalyptus *(Sasha)* (clear sight); copal smoke for the space *(Hark)* |
 | 4 | Resourcing | white tea, oolong *(Hark)*: quiet receiving | **hospitality drinks** *(Hark)*: yerba mate passed in a circle (the archetype of a shared drink), tea served to a guest, café de olla, hot chocolate |
-| 5 | Clarifying | mint, white tea *(Hark)* | rosemary, green tea *(Hark)* |
+| 5 | Clarifying | mint, white tea *(Hark; Sasha ok 2026-12-12)* | rosemary, green tea *(Hark; Sasha ok 2026-12-12)* |
 | 6 | Prepping | green tea, matcha *(Hark)* | ginger, black tea *(Hark)*: warming up for the harvest |
 | 7 | Harvesting | coffee, yerba mate, strong black tea *(Sasha)* | same |
 | 8 | Celebrating | coffee, black tea, mate; buckwheat tea, blackcurrant-leaf tea *(Sasha; the last two hard to find in Mexico)* | Friday plants: rose, cacao, elderflower, gin, wine *(Sasha)*; hibiscus, damiana *(Hark)* |
