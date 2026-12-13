@@ -318,6 +318,20 @@ Order (each step uses the result of the one before; an agent does not skip ahead
 
 Done when: Sasha has confirmed the task list; every confirmed task has a combo or a named gap in the router; the spec etalon exists, is roasted, and is used once on a real @claude issue; template-creation carries the lessons. Also planned that week: categorize the etalons together with Sasha.
 
+### 2026-12-12 — Etalons grow from players' use (Sasha, 18:41 CST; after combos steps 0–1)
+
+Status: approved direction. Why: [Technology 204](../01-vision/phase_shift_technology_library.md) and Meta-Template §6b say an etalon grows by its own use; today only agents run the growth check. This loop lets every player's use in the console feed it. The Meta-Etalon is an etalon too, so it grows by the same loop.
+
+Loop, five pieces (each uses the one before):
+
+1. **Save.** When a player runs an etalon from the console, keep the result (etalon, version, input kind, output), anonymous by default, with the player's opt-in. Needs a database table: Lovable migration = credits, Sasha's yes.
+2. **Check.** Only checked results go on: upvotes by Technology 203 rules, or the person's own word, or a roast.
+3. **Growth check.** An agent runs §6b on the checked results of each etalon: novelty → a new kind in its Library of results; best practice → the Library, the best two become Examples; nuance → the Wizard, version up. Output is a PR to the etalon file.
+4. **Approve.** Level by Meta-Template §7.6: Library rows go in on green; Wizard and version changes wait for Sasha's yes.
+5. **Show.** The player sees that their result fed the etalon («your result is now an example»).
+
+Size: one migration, three @claude issues (save + opt-in; check; growth-check agent), one small console change. Depends on: the console actually running etalons for players; combos steps 0–1 above.
+
 ### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
 
 Status: captured. Does not change the December focus D2–D11.
