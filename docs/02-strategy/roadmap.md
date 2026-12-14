@@ -276,6 +276,13 @@ Status: captured. Does not change the December focus D2–D11.
 - **Two learning steps** (Sasha, 2026-12-11, direction, «посмотрим, как сделаем»): one learning space (Learning), step 1 **Academy**, step 2 **Mystery School teachings** (deep meanings that need preparation). Entry to step 2: complete step 1, or simply via skill 3.
 - **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»). His criterion: it becomes clear once the shift each course gives is clear («когда будут ясны сдвиги, которые каждый курс даёт»). So each course states its shift first.
 
+### 2026-12-14 — Translate the Book of Psychoactive Infographics (Sasha, 08:35 MST)
+
+Status: captured. Not started.
+
+- **For now the Book is mixed-language** (Sasha: «пока можно делать микс из русского и англ и испанского в одном месте /book, а потом переведем»). Russian and Spanish cards sit in `docs/assets/infographics/book/` beside their English originals as language variants (`<id>.ru`, `<id>.es`).
+- **Later: translate the whole Book** into English, Russian and Spanish, so each language reads as a complete Book. First Russian batch: the session cards from the call of 2026-12-14 (18 cards).
+
 ### 2026-12-11 — Article «Дух и Dux, или Греко-римская борьба»: publish and build a course (Sasha, 22:43 MST)
 
 Status: captured. Draft v2 lives in Hark project «Россия и Украина» (docs/dukh-dux-statya-draft-v2.md); the theory lives in [`docs/r-and-d/evolutionary-holonic-linguistics/dukh-dux.md`](../r-and-d/evolutionary-holonic-linguistics/dukh-dux.md).
