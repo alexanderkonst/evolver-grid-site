@@ -348,6 +348,15 @@ Loop, five pieces (each uses the one before):
 
 Size: one migration, three @claude issues (save + opt-in; check; growth-check agent), one small console change. Depends on: the console actually running etalons for players; combos steps 0–1 above.
 
+### 2026-12-14 — Items from the project map (Sasha, 13:53 MST; roadmap only)
+
+Status: captured. Source: [project map](../core/project-map.md).
+- **Yellow pages of people and shops** (map 2.13; new).
+- **Messenger**, something like Twitter? Needs a deep integral synthesis of what works for us (map 2.14).
+- **Bulletin board.** Needs a deep integral synthesis of what works for us (map 2.15).
+- **Unique Business Canvas.** Important for us, we need to move forward here (map 5.2).
+- **Simple bounty system.** To be assembled; something already exists, inventory it first (map 5.7).
+
 ### 2026-12-14 — Week of the Great Synthesis; graphics bundle; style «Life under moonlight» (Sasha, 12:18 MST; roadmap only)
 
 Status: captured. Order is Sasha's.
