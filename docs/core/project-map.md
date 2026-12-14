@@ -77,4 +77,4 @@
 6.6 Эквилибриум - улучшения (это я наговорю в нужный момент, знай что я уже знаю какие улучшения)
 
 ---
-*Hark note on 3.2:* in the repo, holonavigation is recorded as **See · Aim · Act** (Увидеть · Направить · Действовать), Technology 182 in `docs/01-vision/phase_shift_technology_library.md`. ПУТЬ · РОСТ · ФОРМА appears on the drawn map, not yet in the repo. Open for Sasha.
+*Hark note on 3.2 (2026-12-14):* confirmed. The trinity **Форма · Рост · Путь** (Form · Growth · Path) was chosen by Sasha 2026-12-08 22:25 MST: Meta-Etalon / etalon of the holon = Form, etalon of building etalons = Growth, holonavigation = Path (its cycle See · Aim · Act, Technology 182). Sasha 2026-12-09: together they give aliveness. On the map the three are listed Form→Growth→Path and named in reverse order.
