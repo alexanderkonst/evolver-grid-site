@@ -348,6 +348,21 @@ Loop, five pieces (each uses the one before):
 
 Size: one migration, three @claude issues (save + opt-in; check; growth-check agent), one small console change. Depends on: the console actually running etalons for players; combos steps 0–1 above.
 
+### 2026-12-14 — Week of the Great Synthesis; graphics bundle; style «Life under moonlight» (Sasha, 12:18 MST; roadmap only)
+
+Status: captured. Order is Sasha's.
+
+**The week (Sasha's sequence):** (1) Sasha gives the project map he received; (2) we walk the roadmap item by item, Sasha gives his understanding, inputs and inspiration for each; (3) we make the work roadmap; (4) core infrastructure first: how we work, how Hark sets tasks for agents, how we work economically; (5) the first meta-accelerating infrastructure (which and in what order to be decided first): likely catalog, router, other etalon-related artifacts, the knowledge graph, all mapping of the project, so we take an excellent snapshot. Mode: synthesis, summing up, the most whole and simultaneous vision of the project.
+
+**Graphics, done as one bundle by Sasha** (Hark organizes the week's graphics work so Sasha makes it all in one pass):
+- Digits 1 to 9.
+- Icons, all in one style.
+- The style itself is already there in fact; its name: **«Life under moonlight»** («Жизнь под лунным светом»). Write it up as a style on the **Etalon** page.
+
+**Etalon page, first version.** Includes the style «Life under moonlight».
+
+**Update the design of the 1st, 2nd and 3rd panels.** At the right moment (Sasha: «наверное это надо в правильный момент сделать будет»); timing to be set within the work roadmap.
+
 ### 2026-12-13 — The word «Round» in the game (Sasha, 13:42 CST; roadmap only)
 
 Status: captured. Find the place for the word **Round** in the game.
