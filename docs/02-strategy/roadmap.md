@@ -276,6 +276,15 @@ Status: captured. Does not change the December focus D2–D11.
 - **Two learning steps** (Sasha, 2026-12-11, direction, «посмотрим, как сделаем»): one learning space (Learning), step 1 **Academy**, step 2 **Mystery School teachings** (deep meanings that need preparation). Entry to step 2: complete step 1, or simply via skill 3.
 - **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»). His criterion: it becomes clear once the shift each course gives is clear («когда будут ясны сдвиги, которые каждый курс даёт»). So each course states its shift first.
 
+### 2026-12-14 — Hand-drawn game logos Я / I / YO (Sasha, 08:36 MST): current task
+
+Status: in progress. Not on the site yet.
+
+- **What:** the game's title logo becomes one word per language, **Я** (Russian), **I** (English), **YO** (Spanish), from Sasha's own paper drawings. He reads each letter as the civilizational code behind its language (recorded in the etalon, corpus 6e14adb).
+- **Done so far:** the one-word logo is decided (2026-12-09, replaces «as I am» / «original ME»); his three drawings digitized with locked geometry and photoreal materials (v1, corpus 1dabb64); v2 keeps his painted surface (Sasha: «much warmer»), v3 adds his ceremony words per letter (2026-12-10).
+- **Rule for the next passes** (Sasha, 2026-12-10): a high-fidelity digital transfer of his paper drawing; add artistry without losing the hand's aliveness.
+- **Goal** (Sasha: «до трех букв в стадии готовности на сайте»): all three letters ready and live in the title: RU layer swapped in GameTitle, EN/ES door mode on `/` and `/es`. Goes live on his «да».
+
 ### 2026-12-14 — Translate the Book of Psychoactive Infographics (Sasha, 08:35 MST)
 
 Status: captured. Not started.
