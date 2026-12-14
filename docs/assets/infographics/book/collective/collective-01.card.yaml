@@ -1,9 +1,9 @@
-# NEW card (2026-12-14), English base of collective-01.ru (Hark translation of Sasha's words; the Book is mixed-language until the translation pass on the roadmap). Not listed in book.yaml.
+# NEW card (2026-12-14), English base of collective-01.ru (Hark translation of Sasha words). In book.yaml 3.8 as card 8 (Sasha 2026-12-14 «Ок»).
 # Words: Sasha, call with Анатолий Д. 2026-12-14, 00:47:00-00:48:09 (collective of founders, revenue-share collaborations: one has a product, another a community; no investment needed).
 id: collective-01
 chapter: '3.8'
-number: 1
-of: 1
+number: 8
+of: 8
 title: "Together, unique businesses need no investment"
 caption: "One has a product, another a community. They collaborate and share the revenue."
 skin: v4

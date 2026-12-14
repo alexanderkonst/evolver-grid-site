@@ -1,10 +1,10 @@
-# NEW card (brand new, RU only) for the 2026-12-14 call PDF. Corpus variant (Sasha 2026-12-14 08:35); not listed in book.yaml.
+# NEW card from the 2026-12-14 call. In book.yaml 3.8 as card 8 (Sasha 2026-12-14 «Ок»).
 # Words: Sasha, call with Анатолий Д. 2026-12-14, 00:47:00-00:48:09 (collective of founders, revenue-share collaborations: one has a product, another a community; no investment needed).
 id: collective-01.ru
 lang: ru
 chapter: '3.8'
-number: 1
-of: 1
+number: 8
+of: 8
 title: Вместе уникальным бизнесам не нужны инвестиции
 caption: У одного продукт, у другого сообщество. Они коллаборируют и делят выручку.
 skin: v4

@@ -322,6 +322,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "clients-warm", title: "Write to the one who comes to mind", caption: "You can't write to a hundred at once. Write to one.", image: "/infographics/book/ideal-client/clients-warm.png", status: "approved v2" },
       { id: "clients-laser", title: "Your “ideal client laser” points at online profiles that look most similar to your ideal clients", caption: "You knock and simply talk.", image: "/infographics/book/ideal-client/clients-laser.png", status: "approved v2" },
       { id: "clients-sequence", title: "One way, done fully, is enough to start", caption: "If it feels hard, you've lost the way. Add more once it runs.", image: "/infographics/book/ideal-client/clients-sequence.png", status: "approved v2" },
+      { id: "collective-01", title: "Together, unique businesses need no investment", caption: "One has a product, another a community. They collaborate and share the revenue.", image: "/infographics/book/collective/collective-01.png", status: "draft v1" },
     ],
   },
   {

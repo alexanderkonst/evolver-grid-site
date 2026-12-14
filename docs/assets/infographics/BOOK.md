@@ -24,7 +24,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 3.5 From Excalibur to Build (13 cards)
    - 3.6 After the sword: walking the path (8 cards)
    - 3.7 One Business, Many Doors (9 cards)
-   - 3.8 Antenna and Laser (7 cards)
+   - 3.8 Antenna and Laser (8 cards)
    - 3.9 Requests and closes (6 cards)
 4. Branch B: Grow (further learning and activation of potential)
    - 4.1 Consciousness Meets Science (5 cards)

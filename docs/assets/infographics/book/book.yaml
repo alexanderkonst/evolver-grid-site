@@ -225,6 +225,7 @@ chapters:
           - {id: clients-warm, spec: ideal-client/clients-warm.card.yaml, status: approved v2}
           - {id: clients-laser, spec: ideal-client/clients-laser.card.yaml, status: approved v2}
           - {id: clients-sequence, spec: ideal-client/clients-sequence.card.yaml, status: approved v2}
+          - {id: collective-01, spec: collective/collective-01.card.yaml, status: draft v1}   # Sasha 2026-12-14 «Ок» to placing it in 3.8
       - number: "3.9"
         title: Requests and closes
         claim: "Work that starts from a clear request ends in a result you can name."   # Sasha's Unique Business session 2026-12-10 (generic, client not named); Session series S4
