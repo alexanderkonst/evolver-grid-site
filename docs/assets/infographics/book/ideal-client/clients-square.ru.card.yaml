@@ -1,0 +1,27 @@
+# Russian variant of clients-square for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: clients-square.ru
+lang: ru
+chapter: '3.8'
+number: 2
+of: 7
+title: Четыре пути приводят к тебе твоих людей
+caption: Антенна притягивает, лазер дотягивается. Твоя ясность питает все четыре.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Поиск клиентов · Четыре пути
+  photo: clients-square.jpg
+  q1: Притяжение
+  q1s: антенна · инь
+  q2: Профили
+  q2s: антенна · ян
+  q3: Тёплые
+  q3s: лазер · инь
+  q4: Холодные
+  q4s: лазер · ян
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- Sasha, Eva session 2026-12-10 (Fathom 211899834, 01:33–01:45), plain-words explanation of antenna and laser
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-square.jpg (Hark, generate_image 2026-12-10)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

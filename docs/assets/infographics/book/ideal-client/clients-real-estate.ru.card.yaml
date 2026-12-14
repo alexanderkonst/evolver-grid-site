@@ -1,0 +1,23 @@
+# Russian variant of clients-real-estate for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: clients-real-estate.ru
+lang: ru
+chapter: '3.8'
+number: 4
+of: 7
+title: Твои профили притягивают твоих людей
+caption: Точно напиши свой бизнес в каждом профиле. Сделай один раз и забудь.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Поиск клиентов · Профили
+  photo: clients-real-estate.jpg
+  sign: Одно предложение
+  signs: один раз и забыть
+  wall: Везде
+  walls: био, профиль, подпись
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- Sasha, Eva session 2026-12-10 (Fathom 211899834, 01:33–01:45), plain-words explanation of antenna and laser
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-real-estate.jpg (Hark, generate_image 2026-12-10)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

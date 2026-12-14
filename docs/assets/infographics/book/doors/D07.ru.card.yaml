@@ -1,0 +1,19 @@
+# Russian variant of D07 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: D07.ru
+lang: ru
+chapter: '3.7'
+number: 7
+of: 9
+title: Жизнь их посвящает, ты ведёшь через переход
+caption: Люди подходят к краю большой перемены в жизни. Готовые переходят.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Порог · Посвящение
+  photo: D07-precipice-bridge.jpg
+  edge: Край
+  cross: Переход
+sources:
+- Sasha, Unique Business session 2026-12-07 (transcript in project uploads)
+- photos/D07-precipice-bridge.jpg (Hark, generate_image 2026-12-07)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

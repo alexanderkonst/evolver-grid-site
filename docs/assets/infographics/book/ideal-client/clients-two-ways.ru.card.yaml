@@ -1,0 +1,26 @@
+# Russian variant of clients-two-ways for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: clients-two-ways.ru
+lang: ru
+chapter: '3.8'
+number: 1
+of: 7
+title: Твоя уникальность работает в обе стороны
+caption: 'Как антенна: твои люди находят тебя. Как лазер: ты находишь их.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Поиск клиентов · Два пути
+  photo: clients-prism-dodeca.jpg
+  center: Твоя уникальность
+  left:
+    title: Антенна
+    sub: находят тебя
+  right:
+    title: Лазер
+    sub: ты находишь их
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-prism.jpg (Hark, generate_image 2026-12-10)
+- RU variant for the 2026-12-14 call PDF (Hark, local)
+- 'photos/clients-prism-dodeca.jpg (uniqueness crystal redrawn as a dodecahedron, Hark generate_image edit of clients-prism.jpg + composite, 2026-12-14)'
