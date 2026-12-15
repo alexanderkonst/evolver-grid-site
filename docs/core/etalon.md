@@ -42,6 +42,8 @@ The two trinities are one movement, not two levels. They interlock like two tria
 
 **Level 4. Modules:** each map layer is a module with its own etalon, calibration and attunement; links per module come from the inventory (#695). Inventory: [synthesis/inventory-2026-12.md](synthesis/inventory-2026-12.md). Roadmap through the map (13 steps, critical step: Calibration gets a home): [synthesis/roadmap-through-map-2026-12.md](synthesis/roadmap-through-map-2026-12.md).
 
+**Across levels. Bearing instructions:** Sasha's load-bearing instructions hold the architecture itself and stand above every module; a module's etalon may not contradict them. One register: [bearing-instructions.md](bearing-instructions.md) (Sasha, 2026-12-15).
+
 **Known conflicts for Sasha (to confirm with the inventory):**
 1. Four faces + ring «My AI» (canon, holon-core) vs six sectors with «My AI» as a sector (map).
 2. Meta-Etalon as a sector of the map vs «not a face» in earlier texts.

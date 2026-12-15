@@ -1,6 +1,6 @@
 # The Meta-Template: the template of templates
 
-## Core v3 (one screen) · Version: v3.5 · 2026-12-15 (v3.5: the door and its rabbit hole, §9a; v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
+## Core v3 (one screen) · Version: v3.6 · 2026-12-15 (v3.6: prisms and contradictions, §9b; v3.5: the door and its rabbit hole, §9a; v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
 > **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
@@ -247,6 +247,18 @@ Rules:
 **Rollout.** New templates are born with a Wizard. Existing ones get theirs when next touched (first: roasting v2, calibration v1, 2026-11-27).
 
 **Etalon creation (2026-12-09, DRAFT v0.1):** the cycle of Core v3, §6, §7 and §9 are read as one movement in [template-creation.md](./template-creation.md), awaiting Sasha's yes. Nothing is moved from here; this file stays the source until he says yes.
+
+## 9b. Prisms and contradictions (v3.6, 2026-12-15)
+*Bearing instruction BI-01, Sasha 2026-12-15 16:07 MST; the one home is [bearing-instructions.md](../core/bearing-instructions.md#bi-01--prisms-and-contradictions-sasha-2026-12-15-1607-mst). Here only how an etalon uses it.*
+
+Every etalon that merges sources, versions or views (a synthesis, an inventory, a graph ingest, the growth check of §6b) runs this check on each pair that disagrees:
+1. Same object? (place both in the architecture)
+2. Prism (both true, each a facet; label the prism) or contradiction?
+3. Contradiction → the latest is current; add the earlier versions' important non-contradicting findings.
+4. Switch: an earlier version clearly deeper, truer, more whole, more mature → it is the base, the others add.
+5. Record the step that closed it, the dates, what was carried over.
+
+**Wizard rule:** a Wizard that merges anything has this as a step with its gate (every disagreeing pair is labelled prism / timestamp / switch / open-to-Sasha).
 
 ## 9a. The door and its rabbit hole (v3.5, 2026-12-15)
 *Sasha, 2026-12-15 15:31 MST: «на каждой входной двери будет анимированное изображение … Кроличья нора открывает … Это мы добавим в эталон приложений (=кнопок=продуктов=эталонов И так далее), чтобы прилагалось к любому модулю.»*

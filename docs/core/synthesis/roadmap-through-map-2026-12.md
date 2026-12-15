@@ -459,6 +459,14 @@ Each line: conflict → what is now settled → whose words settle it.
 
 Hygiene edits in the owner files (canon L210, meta-template L126, context.md rows, etc.) follow as one batch after the forks.
 
+## 7c. Closed by bearing instruction BI-01 (Hark, 2026-12-15, first application)
+*Rule: [bearing-instructions.md BI-01](../bearing-instructions.md). Revertible: if Sasha sees it otherwise, the fork reopens.*
+- **C7 canvas artifacts → timestamp.** The registered canvas etalon (`unique-business-canvas.md`, last changed 2026-12-13) lists six; «7-artifact canvas» in CLAUDE.md is older. Six is current. Switch: no sign the seven was deeper. The extended builder chain keeps its own count (different object).
+- **C12 the «4×3×3+3» lattice (39) → prism.** Another numerical cut of the perspectives, not a rival to 27 × 7. Kept as a facet; what it counts is named when it next surfaces. Not a blocker.
+- **C13 (a) depth labels → timestamp.** Holomap v2.0 deliberately swapped Heart and Mind: Essence = Heart, Significance = Mind, Consequences = Gut; older tables follow it. Head / Heart / Gut = See / Aim / Act in holonavigation is a **prism** on a different object (the three holo layers), so both stay.
+- **C15 «Planetary OS» → timestamp + carry-over.** The being was named the Etalon on 2026-12-09; «Planetary OS» is older and goes to genealogy. Its non-contradicting finding (an operating system at planetary scale) is already carried by etalon.md's horizon, «a living planetary nervous system». Wording edits go into the owner-file batch.
+- **Still Sasha's: C8, the 10%.** The four relations are different objects (no contradiction), but which survive is money.
+
 ## 8. Open for Sasha (the order matters)
 
 1. Step 1: the word for meta-template's five building blocks; yes or no on the Universe as reference.
