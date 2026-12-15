@@ -16,6 +16,7 @@ The two trinities are one movement, not two levels. They interlock like two tria
 
 - Form · Growth · Path is the aliveness of the whole; Etalon · Calibration · Attunement is its act of return. Each link of one opens the next link of the other.
 - **Hypercube of integrated sacred geometry** (Sasha, same message): the whole project is a hypercube, with many trinities, merkabas, dualities, fours, fives and more inside. A hypercube is a cube in four dimensions: a cube within a cube, corners joined, eight cubes in one. A cube seen from its corner is a hexagon with a centre: the six sectors of the [project map](project-map.md) around the Meta-Etalon. Every module is again such a cube: a whole of wholes. Sasha: «это как будто вибрация самого существа, которое видно как эталон».
+- **Ontological level** (Sasha, 2026-12-14 19:51 and 19:54): this is the level of the universal ontology. The six-step cycle = merkaba = hexagon = cube = octahedron = 3D space = light. Formalization lives in the Theory of Everything (project «Модуль 1: Формализация Теории Всего»); this file keeps only the link.
 
 ## Architecture of the whole project (skeleton v0.1, 2026-12-14)
 > Single source (Sasha, 2026-12-14 18:43–19:32 MST). Skeleton written from the project map and this file; the full inventory of all sources (issue #695, Claude Opus) will place every source in its node with links and mark duplicates and conflicts (the aim is placement, not hunting noise; Sasha 2026-12-14 19:42). Older files keep one pointer line to here.
