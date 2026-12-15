@@ -1,0 +1,19 @@
+# Book section 3.8 (Antenna and Laser). Words: Sasha's Unique Business session 2026-12-12 (generic, client not named; transcript private). Draft v1, Session series S3; extends the 3.8 claim (W1 default).
+id: clients-shelf
+chapter: '3.8'
+number: 4
+of: 9
+title: People put you on a shelf they already know
+caption: '“Oh, so you''re a coach.” Adapt the words, never the volume.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Being seen · Categories
+  photo: clients-shelf.jpg
+  w: Their shelf
+  ws: coach, therapist
+  m: Your light
+  ms: full volume
+sources:
+- 'Sasha, Unique Business session 2026-12-12 (transcript in private ledger, 29:19-33:35): "category is a mental shelf… those are therapists, those types are coaches"; "it has nothing to do even with your articulation"; client: "of course adapt language, but not turn the volume down, the power of the thing we do"'
+- photos/clients-shelf.jpg (Hark, generate_image 2026-12-14, no style reference)

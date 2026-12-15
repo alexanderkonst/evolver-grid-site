@@ -221,6 +221,7 @@ chapters:
           - {id: clients-two-ways, spec: ideal-client/clients-two-ways.card.yaml, status: approved v2}
           - {id: clients-square, spec: ideal-client/clients-square.card.yaml, status: approved v2}
           - {id: clients-antenna, spec: ideal-client/clients-antenna.card.yaml, status: approved v2}
+          - {id: clients-shelf, spec: ideal-client/clients-shelf.card.yaml, status: draft v1}   # Session series S3, 2026-12-12
           - {id: clients-real-estate, spec: ideal-client/clients-real-estate.card.yaml, status: approved v2}
           - {id: clients-warm, spec: ideal-client/clients-warm.card.yaml, status: approved v2}
           - {id: clients-laser, spec: ideal-client/clients-laser.card.yaml, status: approved v2}

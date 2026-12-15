@@ -1,4 +1,4 @@
-# Template · Infographic card · v2.6 (2026-12-10)
+# Template · Infographic card · v2.7 (2026-12-14)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -140,10 +140,10 @@ Registered as an etalon in [docs/core/etalon.md](../core/etalon.md#registered-et
 | S2 | For each moment, grep the BOOK.md claims; where a card already says it, reuse that card | a reuse map (moment → card id or "new") | no new card repeats a Book claim |
 | S3 | Make each new card by W1–W6 in generic words: no client name, no client data; book-ready from the first draft, one idea per card, in logical order (rule 10) | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` | lint PASS; a stranger reading the card cannot tell who the client is |
 | S4 | Place the series as one new section of chapter 3 after the newest one, so no existing numbering moves; `git pull` first, another chat may have added a section | book.yaml entries, `status: draft` | `book_build.py --check` PASS; `approved` only on Sasha's yes (W6) |
-| S5 | Session PDF for the client: a cover + all cards (new and reused) in session order; private, never in the repo; Sasha sends it himself | `<Client>_Session_<date>_in_Pictures.pdf` | every page opened and looked at; nothing sent by Hark |
+| S5 | Session PDF for the client, **in the client's own theme** (her palette, fonts, photos; not the Book's moon world): a cover + one page per key moment in session order, her and Sasha's exact words as quotes, artifact scores on the pages that moved them; private, never in the repo. Sent by Sasha, or by Hark when Sasha asks (e.g. WhatsApp), the file only | `<Client>_Session_<date>_in_Pictures.pdf` | every page opened and looked at; sent only on Sasha's ask |
 | S6 | Feed back: write what this batch taught into the lessons below (or into the module it changes, M1–M7), dated; bump this section's version and add a changelog line | a dated lesson line, or "no new lesson" in the trace | the next batch starts from the updated text |
 
-Short form: **one session → moments → reuse or new card → one Book section (draft) → client PDF → one lesson back into this etalon.** Source of S6: Sasha, 2026-12-07 19:06 MST: «Используй (и обновляй) эталон соответствующий».
+Short form: **one session → moments → client PDF in her theme → reuse or new card in Sasha's style → Book (draft) → one lesson back into this etalon.** Order as practised since 2026-12-10: the client PDF comes first (it holds every moment, private ones too); the Book gets only the moments that are universal and not yet a Book claim. Source of S6: Sasha, 2026-12-07 19:06 MST: «Используй (и обновляй) эталон соответствующий».
 
 **Lessons from the two batches:**
 - The 25-word limit counts eyebrow + title + caption together: budget about 3 + 9 + 12. Every label line, a tag's sub-line too, is a label: at most 3 words.
@@ -153,6 +153,8 @@ Short form: **one session → moments → reuse or new card → one Book section
 - Shared photo-card helper: `book/excalibur/xfig.py` (one photo + leader-line labels, points in photo px); copy it into the new series folder.
 - 2026-12-10 (section 3.9, Requests and closes): generated photos come back with the reference's full moon in the upper right; the card already has its own Moon (M4), so paint the photo's moon out before placing labels. And S2 is a real filter: of about fourteen key moments, ten were already Book claims (X09, VI.01–03, primitives-17, their-language, 3.8, I01, I02, ideal-client-07) and became reuse lines in BOOK.md; only four new cards. A near-repeat ("profiles don't fail, vague words do" next to 3.8's real-estate card) stays a reuse, not a card.
 - 2026-12-10 (four cards from the session's pictures, Sasha 20:44 MST): of fifteen picture cards, eleven were already Book cards (3.8, 3.9, X09, VI.01, VI.03, primitives-17, their-language, I01, clients-laser); four ideas were new. A single card that extends an existing section's claim goes into that section (W1 default: 2.1, 3.6, 3.9), renumbering that section; S4's new section is for a whole series. The style reference leaked its water ripples into two photos: for a dry subject, generate without the reference and describe the moonlight instead. A title starting with "W" overhangs the 80 px margin in Cormorant (lint `margins`): reword the opening.
+
+- 2026-12-12 (Sasha 2026-12-14 19:24 MST: «Create the infographics for it for Karime, in her style… send via WhatsApp… if any is worthy of The Book, change it to my style»): an artifacts session gives mostly client-only pages (uniqueness, shadow, myth, ideal client with scores); of ~13 moments one idea was new to the Book (categories: «a shelf they already know», 3.8 clients-shelf); the rest were reuse (filter → D06, focus and grace → clients-antenna, Excalibur → X02, method → R06). S5 now names the client's theme and lets Hark send on Sasha's ask.
 
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
@@ -207,6 +209,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.7 (2026-12-14): S5 = client PDF in the client's own theme, Hark may send it on Sasha's ask; short form reordered to the practised order; lesson from the 2026-12-12 session.
 - v2.6 (2026-12-10): rule 10, a series is book-ready from the first draft, one idea per card, in logical order; S3 points to it (Sasha 16:02 CST). No module or card changed.
 - v2.5 (2026-12-07): Session series registered as an etalon; shift + check, gate column, S6 feed-back step, privacy of the PDF (Sasha 19:36 MST: «сделай как рекомендуешь и улучши»).
 - v2.4 (2026-12-07): Session series S1–S5 and lessons from two client-session batches (Sasha 19:06 MST).
