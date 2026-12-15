@@ -3,6 +3,7 @@
 > **We help any whole, from a person to a planet, see its etalon, measure how far it has drifted, and take a step back to itself.**
 > Short: **Everything we build helps a whole return to itself.**
 > *(Sasha, 2026-12-14 19:18 MST: «да». RU: «Мы помогаем любому целому, от человека до планеты, увидеть свой эталон, измерить, насколько отклонилось, и сделать шаг назад к себе». Primitive: a whole returning to its etalon; Technology 205.)*
+> **Module grammar: Etalon · Mirror · Shift** (эталон · зеркало · сдвиг). Mirror = the honest view of the gap between a whole and its etalon, seen by the whole itself (Sasha, 2026-12-14 19:20 MST: «возьмем зеркало»).
 
 Template: meta-template v3 · Version: v0.1 · 2026-11-27 · Shift check: unknown
 
