@@ -3,8 +3,7 @@
 > **We help any whole, from a person to a planet, see its etalon, measure how far it has drifted, and take a step back to itself.**
 > Short: **Everything we build helps a whole return to itself.**
 > *(Sasha, 2026-12-14 19:18 MST: «да». RU: «Мы помогаем любому целому, от человека до планеты, увидеть свой эталон, измерить, насколько отклонилось, и сделать шаг назад к себе». Primitive: a whole returning to its etalon; Technology 205.)*
-> **Module grammar: Etalon · Mirror · Shift** (эталон · зеркало · сдвиг). Mirror = the honest view of the gap between a whole and its etalon, seen by the whole itself (Sasha, 2026-12-14 19:20 MST: «возьмем зеркало»).
-> For objects (a text, a product, a template) the same step is **Calibration** (сверка): comparing a thing with its etalon (Sasha, 2026-12-14 19:21 MST: «калибрация - огонь!»).
+> **Module grammar, one triad for every whole and every object: Etalon · Calibration · Attunement** (эталон · калибровка · настройка). Etalon = the original; Calibration = seeing the gap between the thing and its etalon; Attunement = one step of return (a shift). (Sasha, 2026-12-14 19:26 MST: «надо 1 слово… etalon calibration attunement»; replaces Mirror/Shift set at 19:20.)
 
 Template: meta-template v3 · Version: v0.1 · 2026-11-27 · Shift check: unknown
 
