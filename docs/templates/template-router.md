@@ -58,6 +58,7 @@
 | Building a whole product from a proven session (product → architecture → UI → code) | `docs/03-playbooks/integrated_product_building_workflow.md` (IPB) | A proven session turned into a product | 83 The Integrated Founder Stack (candidate) |
 | Audit of modules against the form | [module-form.md](./module-form.md) §9 + §12.6 | Every module checked against the form | 81 The Specificity Loop |
 | Reflection after a client session | [session-reflection.md](./session-reflection.md) | What the session really showed | Craft (candidate shift in template) |
+| Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor) | [after-session.md](./after-session.md) draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips) | The session becomes its products by itself | Craft (nearest 125) |
 | Measuring a client's transformation | [transformation-results.md](./transformation-results.md) | Your change, measured in your own words | 185 The Visible Shift |
 | Critique / next version of anything | [roasting.md](./roasting.md) | «увидеть потенциал для роста!» (see the potential for growth) | 93 Vision ↔ Viability Balancing |
 | Long build: plan → ship → report → retro | [improvement-loop.md](./improvement-loop.md) | Shipped, reported, learned from | 161 The Hexagon Cycle |
