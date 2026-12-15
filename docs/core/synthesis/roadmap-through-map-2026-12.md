@@ -426,6 +426,37 @@ Effect on the roadmap: Step 6 is done on paper; Step 7 (one path) is unblocked. 
 
 Confidence: high on keeping sectors and on Calibration-per-module (it is our own Level 4 rule); medium on the name «the Measure» (a working word, Sasha may rename).
 
+## 7b. Closed by Sasha's own decisions (Hark, 2026-12-15, on his «да» to «я сам закрываю всё, что уже решено твоими словами»)
+
+Each line: conflict → what is now settled → whose words settle it.
+
+- **C0** → one primitive, «a whole returning to its etalon». The five building blocks of the meta-template stay under that working name. Sasha, 2026-12-14 19:12.
+- **C21** → «from a person to a planet» stays; the Universe is the reference, not a returning whole. Sasha's own formalization L10434 «the Universe does not return to its etalon, it is its etalon».
+- **C5** → (a) the whole owns the reading, anyone may hold the instrument; (b) etalon of a whole = measure, etalon of a piece of work = artifact; (c) Attunement = step back, Growth = what it gives; (d) every module gets a calibration beat. Sasha 2026-12-15: Calibration is one phenomenon, inside every module (etalon.md Level 4).
+- **C6** → no XP, no levels, no comparing people; a number only as a whole's own reading. Map 2.9 (Sasha, 2026-12-14).
+- **C10** → the loop is called See · Aim · Act. Technology 182 and map note 3.2. Read as Calibration · Path · Attunement (reading, not a new rule).
+- **C1, C22** → six sectors are the structure (map header: «Single source for the map; elsewhere link here»; Sasha's single-source rule). Four faces = a lens. My AI = sector 4 and a ring through all. PST library → 6.1, Equilibrium → 6.6, meta-template → 3.2.
+- **C2** → Meta-Etalon = the centre (etalon.md is its text) + sector 3 on the rim. Map top line + sector 3.
+- **C9** → size axis = map 3.1 up to the planet; kind of whole is a second axis. Map 3.1 + the one phrase «from a person to a planet».
+- **C3** → map 2.2's seven steps are the spine of the player path; other series are views of it. Map 2.2 is Sasha's dictation.
+- **C11** → map 4.6 governs: tokens + commission on frontier models, free via non-frontier. Sasha, 2026-12-14.
+- **C19** → fund parked, «keep, but later»; «never pool anyone else's investment money» stays law. Sasha's recorded answer.
+- **C20** → CC BY-NC-SA 4.0 (CLAUDE.md licence boundary + file headers); context.md row is the outlier.
+- **C14** → Prime Radiant is a metaphor. Sasha, PST L9929.
+- **C12 (part)** → 27 is current; 26 = 27 − 1; 12 is historical.
+- **C13 (c, d)** → the holomap reads the present; «PREDICTS» → «shows the likely next stage»; six-row tables historical. Holonavigation's later line.
+- **C16, C17, C18** → hygiene: AI taxonomy = market snapshot at 1.4; holomap protocol follows CLAUDE.md; technology count never hard-coded.
+
+**Still Sasha's (real forks, brought one at a time):**
+1. C4 · which entries are the doors («ВХОДЫ»).
+2. C15 · where «Planetary OS» goes: genealogy, or name of the planetary scale.
+3. C7 · the canvas: six artifacts or seven.
+4. C8 · the 10%: which of four relations survive (money).
+5. C12 · what the «4×3×3+3 lattice» (39) counts.
+6. C13 (a) · depth labels: which essence is Heart, Mind, Head.
+
+Hygiene edits in the owner files (canon L210, meta-template L126, context.md rows, etc.) follow as one batch after the forks.
+
 ## 8. Open for Sasha (the order matters)
 
 1. Step 1: the word for meta-template's five building blocks; yes or no on the Universe as reference.
