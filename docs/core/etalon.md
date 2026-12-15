@@ -8,9 +8,9 @@
 Template: meta-template v3 · Version: v0.1 · 2026-11-27 · Shift check: unknown
 
 ## Architecture of the whole project (skeleton v0.1, 2026-12-14)
-> Single source (Sasha, 2026-12-14 18:43–19:32 MST). Skeleton written from the project map and this file; the full inventory of all sources (issue #695, Claude Opus) will fill each node with links and mark orphans, duplicates and conflicts. Older files keep one pointer line to here.
+> Single source (Sasha, 2026-12-14 18:43–19:32 MST). Skeleton written from the project map and this file; the full inventory of all sources (issue #695, Claude Opus) will place every source in its node with links and mark duplicates and conflicts (the aim is placement, not hunting noise; Sasha 2026-12-14 19:42). Older files keep one pointer line to here.
 
-**Level 0. Primitive:** a whole returning to its etalon (Technology 205). Every part of the project shows an etalon, calibrates the gap, or makes a step of attunement; otherwise it is noise.
+**Level 0. Primitive:** a whole returning to its etalon (Technology 205). Every part of the project shows an etalon, calibrates the gap, or makes a step of attunement.
 
 **Level 1. Module grammar:** Etalon · Calibration · Attunement (see the top of this file). Every module, at every scale, is these three.
 
