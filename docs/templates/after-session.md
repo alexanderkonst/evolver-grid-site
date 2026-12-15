@@ -7,7 +7,7 @@
 - Lens(es): Causal (session → trace → products → client) + Ideal Forms (one package, one «да»)
 - Shift carried: **was:** after a session Sasha forwards the recording and the chats by hand, and the reflection, cards, canvas and client PDF come late, partly, or not at all · **now:** the session ends, and its whole trace arrives ready for one «да», with nothing forwarded by him · **check:** for a session recorded in Fathom, the package (A2–A6) is in Sasha's chat with no file or link sent by him, and nothing reached the client before his «да»
 - What emerges: every session leaves five things at once: a mirror for Sasha, cards in the Book, an updated canvas, a private package for the client, and candidate testimony.
-- As a part of the whole: one shift (the session) and its trace. In the primitive of the system (a whole returning to its etalon, [etalon.md](../core/etalon.md#three-words)), the session is a step of return; this etalon makes the step visible, kept and given back.
+- As a part of the whole: client work feeding itself: one session leaves its mirror, its cards, its canvas and its gift to the client in one movement.
 - Siblings / repeats: [session-reflection.md](./session-reflection.md), [infographic.md → Session series](./infographic.md#session-series-client-work--the-book--v25-2026-12-07), [unique-business-canvas.md](./unique-business-canvas.md), [testimonial-clips.md](./testimonial-clips.md), session-script same-day reflection. This file adds only the intake (A1), the order of the chain, and the release (A7); every product step lives in its own etalon.
 - Status · applied in · last reviewed: draft v0.1 · 0 sessions · 2026-12-14
 
