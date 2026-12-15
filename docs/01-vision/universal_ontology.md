@@ -100,6 +100,20 @@ Everything is a holon. This is its deepest nature.
 
 ---
 
+## 20. THE DECEMBER 14 RECOGNITION: The Sacred Mechanics of the Holon
+
+> *December 14, 2026, 19:48–19:51 MST. Sasha's own words, recorded verbatim at his request («запиши это в документацию»). Recorded as a dated addendum; existing sections stand untouched. The working text for the etalon side is [docs/core/etalon.md, «Sacred mechanics of the holon»](../core/etalon.md#sacred-mechanics-of-the-holon-sasha-2026-12-14-1948-mst); geometry checks and formal readings live in the private formalization record (knowledgegraph, «15 Universal Ontology/notes/2026-12-14_sacred_mechanics_hexagon.md»), not here.*
+
+> «В форме видно эталон, значит есть с чем калибровать то, что есть, значит виден путь, значит возможна, видна, и происходит настройка, происходит рост. ВОТ ЭТО ОНО…… СВЯЩЕННАЯ МЕХАНИКА ХОЛОНА. Это получается еще один гиперкуб. Весь этот проект - гиперкуб… внутри него много троицы, меркаб, двойственностей, 4-х, 5-и… это как будто вибрация самого существа которое видно как эталон.. Гиперкуб интегрированной священной геометрии.»
+
+> «мне кажется это уровень универсальной онтологии. Это меркаба, два треугольника. Цикл из 6 шагов. Цикл из 6 шагов это меркаба. И это гексагон, и это куб. И это октаэдр. И это 3Д пространство, то есть пространство в целом, то есть свет.»
+
+Plain English: in the form the etalon is visible, so there is something to calibrate what is against, so the path is visible, so tuning becomes possible, visible, and happens: growth happens. This is the sacred mechanics of the holon. The whole project is a hypercube with many trinities, merkabas, dualities, fours and fives inside, like the vibration of the being itself, seen as the etalon. It is the level of universal ontology: a merkaba, two triangles, a cycle of six steps; it is the hexagon, the cube, the octahedron, three-dimensional space, space as such, that is, light.
+
+Structure as recorded (two trinities interlocked into one motion): Form (etalon visible) → Calibration → Path → Tuning → Growth → Form again. The trinity of life Form · Growth · Path (Sasha, 2026-12-08) and the trinity of the module Etalon · Calibration · Tuning (Sasha, 2026-12-14).
+
+---
+
 ## 19. THE DECEMBER 13 RECOGNITION: The Cosmogony in Steps 0–4
 
 > *December 13, 2026, ~13:50–14:29 CST. Sasha's own words, recorded verbatim at his request («Запиши»). Recorded as a dated addendum; existing sections stand untouched. Analysis and reconciliation with the formalization live in the private record (knowledgegraph, «15 Universal Ontology/notes/2026-12-13_cosmogony_steps_0-4.md»), not here.*
@@ -1497,6 +1511,7 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 ---
 
 *Universal Ontology v3.0*
+*Updated: December 14, 2026, 21:00 CST (§20 The December 14 Recognition: the sacred mechanics of the holon, Form → Calibration → Path → Tuning → Growth as a six-step cycle of two interlocked trinities; merkaba, hexagon, cube, octahedron, 3D space, light; recorded verbatim, linked to docs/core/etalon.md)*
 *Updated: December 13, 2026, 14:35 CST (§19 The December 13 Recognition: the cosmogony in steps 0–4, something in nothing, mind, pulse, light, love; the dreams of the source and constants as stable variants; re-entry gives oscillation; light also appears, and both readings are true; recorded verbatim)*
 *Updated: November 27, 2026, 14:35 MST (§18 The November 27 Recognition: the invariant of the whole system is return to the etalon of selfhood; self-relation is the movement toward one's own etalon, in the image of the universal etalon; recorded verbatim, linked to docs/core/etalon.md)*
 *Updated: November 25, 2026, 00:52 MST (§17.5 The Instant Cut, the Uneven Winding, the First Events: the cut is instantaneous, no time yet; the first action almost fully discrete, creating the first space and dimension; the pulse goes out and comes back in one instant; winding uneven, with a proto-gradient along the ray; yin-yang as its settled trace, hence the torus; the path is laid in the very first events; recorded verbatim with dates)*
