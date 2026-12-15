@@ -7,14 +7,24 @@
 
 Template: meta-template v3 · Version: v0.1 · 2026-11-27 · Shift check: unknown
 
+## Sacred mechanics of the holon (Sasha, 2026-12-14 19:48 MST)
+> Verbatim: «В форме видно эталон, значит есть с чем калибровать то, что есть, значит виден путь, значит возможна, видна, и происходит настройка, происходит рост. ВОТ ЭТО ОНО… СВЯЩЕННАЯ МЕХАНИКА ХОЛОНА.»
+
+The two trinities are one movement, not two levels. They interlock like two triangles of a hexagram (merkaba):
+
+**Form** (the etalon is visible) → **Calibration** (what is, measured against it) → **Path** (the way back becomes visible) → **Attunement** (the step happens) → **Growth** (the whole, and its etalon, grow) → Form again.
+
+- Form · Growth · Path is the aliveness of the whole; Etalon · Calibration · Attunement is its act of return. Each link of one opens the next link of the other.
+- **Hypercube of integrated sacred geometry** (Sasha, same message): the whole project is a hypercube, with many trinities, merkabas, dualities, fours, fives and more inside. A hypercube is a cube in four dimensions: a cube within a cube, corners joined, eight cubes in one. A cube seen from its corner is a hexagon with a centre: the six sectors of the [project map](project-map.md) around the Meta-Etalon. Every module is again such a cube: a whole of wholes. Sasha: «это как будто вибрация самого существа, которое видно как эталон».
+
 ## Architecture of the whole project (skeleton v0.1, 2026-12-14)
 > Single source (Sasha, 2026-12-14 18:43–19:32 MST). Skeleton written from the project map and this file; the full inventory of all sources (issue #695, Claude Opus) will place every source in its node with links and mark duplicates and conflicts (the aim is placement, not hunting noise; Sasha 2026-12-14 19:42). Older files keep one pointer line to here.
 
 **Level 0. Primitive:** a whole returning to its etalon (Technology 205). Every part of the project shows an etalon, calibrates the gap, or makes a step of attunement.
 
-**Level 1. Module grammar:** Etalon · Calibration · Attunement (see the top of this file). Every module, at every scale, is these three.
+**Level 1. Sacred mechanics of the holon** (section above): Form → Calibration → Path → Attunement → Growth, one movement of two interlocked trinities. Every module, at every scale, runs it.
 
-**Level 2. The trinity of aliveness:** Form · Growth · Path (map 3.2; Sasha 2026-12-08).
+**Level 2. The trinity of aliveness, read alone:** Form · Growth · Path (map 3.2; Sasha 2026-12-08).
 - **Form** = the etalon of the holon, this Meta-Etalon: what a whole is when it is itself.
 - **Growth** = the etalon of building etalons (Meta-Template, `docs/templates/`; Technology 204): how new etalons are born and improve by use.
 - **Path** = holonavigation (See · Aim · Act, Technology 182): how a whole moves back to its etalon.
