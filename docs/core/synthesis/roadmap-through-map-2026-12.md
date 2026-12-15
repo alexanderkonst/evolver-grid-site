@@ -408,6 +408,21 @@ The inventory listed concepts that «do NOT express through the primitive», in 
 
 Families 2 (outside ladders), 4 (commerce and plumbing), 5 (theory below the primitive) and 6 (presence and communication) stay as they are. Step 6 answers family 2 (outside ladders are fine for objects and the AI's altitude, never for ranking people). Families 4 and 6 serve the cycle without being a step of it. Family 5 is C21.
 
+## 7a. Step 6 worked through (Hark, 2026-12-14, on Sasha's «разберись сам»)
+
+**Decision: neither (a) nor (b) as written. Calibration is not a sector; it is a beat inside every module, with one shared instrument in sector 3.**
+
+Why:
+- etalon.md Level 4 already says it: «each map layer is a module with its own etalon, calibration and attunement». So every module already has a place for Calibration. The gap the inventory saw is not a missing sector but a missing *shared measure*: the 16 orphans are scattered readings with no common scale.
+- (a) would bend sector 5 (uniqueness, business, collective) into something it is not, and lose its identity. Rejected.
+- The six sectors stay as they are (Sasha's map). Nothing moves.
+- Sector 3 (Meta-Etalon) gets one thing: **the Measure**, the common rule every module calibrates by. Its content already exists: the E0 rule (own goals, own words, own scale), the asymptotic scale, `docs/templates/calibration.md` («Сверить с эталоном»), and C6: a number only as a reading of one whole against its own etalon, never a rank between people.
+- Each module then shows its Calibration as «where am I against my etalon, on the Measure». The Step-6 orphans (rows 1, 3, 5, 12, 13, 19, 22, 24, 30, 31, 41) become readings in their own modules, all using the Measure.
+
+Effect on the roadmap: Step 6 is done on paper; Step 7 (one path) is unblocked. Next concrete work: write the Measure as one short page in sector 3 and point each module's Calibration line to it.
+
+Confidence: high on keeping sectors and on Calibration-per-module (it is our own Level 4 rule); medium on the name «the Measure» (a working word, Sasha may rename).
+
 ## 8. Open for Sasha (the order matters)
 
 1. Step 1: the word for meta-template's five building blocks; yes or no on the Universe as reference.
