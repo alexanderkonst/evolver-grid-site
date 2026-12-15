@@ -410,6 +410,9 @@ Families 2 (outside ladders), 4 (commerce and plumbing), 5 (theory below the pri
 
 ## 7a. Step 6 worked through (Hark, 2026-12-14, on Sasha's «разберись сам»)
 
+> **Correction (Sasha, 2026-12-15):** «the Measure» and Calibration are one phenomenon, not two. There is no separate entity. Calibration = the act of checking a whole against its own etalon on its own scale; the scale belongs to the etalon itself. What sector 3 holds is simply the general description of Calibration (one page, written once), which every module's Calibration beat points to. Read «the Measure» below as «Calibration, described once in sector 3».
+
+
 **Decision: neither (a) nor (b) as written. Calibration is not a sector; it is a beat inside every module, with one shared instrument in sector 3.**
 
 Why:
