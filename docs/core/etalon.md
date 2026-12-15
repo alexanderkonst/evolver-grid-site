@@ -7,6 +7,35 @@
 
 Template: meta-template v3 · Version: v0.1 · 2026-11-27 · Shift check: unknown
 
+## Architecture of the whole project (skeleton v0.1, 2026-12-14)
+> Single source (Sasha, 2026-12-14 18:43–19:32 MST). Skeleton written from the project map and this file; the full inventory of all sources (issue #695, Claude Opus) will fill each node with links and mark orphans, duplicates and conflicts. Older files keep one pointer line to here.
+
+**Level 0. Primitive:** a whole returning to its etalon (Technology 205). Every part of the project shows an etalon, calibrates the gap, or makes a step of attunement; otherwise it is noise.
+
+**Level 1. Module grammar:** Etalon · Calibration · Attunement (see the top of this file). Every module, at every scale, is these three.
+
+**Level 2. The trinity of aliveness:** Form · Growth · Path (map 3.2; Sasha 2026-12-08).
+- **Form** = the etalon of the holon, this Meta-Etalon: what a whole is when it is itself.
+- **Growth** = the etalon of building etalons (Meta-Template, `docs/templates/`; Technology 204): how new etalons are born and improve by use.
+- **Path** = holonavigation (See · Aim · Act, Technology 182): how a whole moves back to its etalon.
+
+**Level 3. Six sectors of the map** ([project-map.md](project-map.md)), each read through the primitive:
+| Sector | Whose return | Etalon | Calibration | Attunement | Map layers |
+|---|---|---|---|---|---|
+| 1. Theory of everything | the universe, knowledge | the universal etalon (self-relation) | formalization, taxonomies, the knowledge graph | modular applied theories, research collaboration | 1.1–1.8 |
+| 2. I (the game) | the person | uniqueness / top talent | the scanner, the hero's-journey map, navigation | rites, skill tree of shifts, own village and creation | 2.1–2.15 |
+| 3. Meta-Etalon | any whole, any scale | this file | the catalogue and router | the Shift Shop: shift = etalon = product = button | 3.1–3.7 |
+| 4. My AI | the person with their AI | the person's deep self (hyper-personalization) | the console of etalons | activation of potential (buttons, combos, holonavigation maps) | 4.1–4.6 |
+| 5. Uniqueness, business, collective | the founder, the business, the collective | the unique business canvas, Excalibur | PMF / BUILT measures | containers, modular collaboration, founders' collective, bounties | 5.1–5.7 |
+| 6. Etalons, technologies, products | each piece of work | living fractal etalons (wizard + template) | the library of phase-shift technologies, infographics | insight → shift → product → app → button (self-improvement by use) | 6.1–6.6 |
+
+**Level 4. Modules:** each map layer is a module with its own etalon, calibration and attunement; links per module come from the inventory (#695).
+
+**Known conflicts for Sasha (to confirm with the inventory):**
+1. Four faces + ring «My AI» (canon, holon-core) vs six sectors with «My AI» as a sector (map).
+2. Meta-Etalon as a sector of the map vs «not a face» in earlier texts.
+3. Hero's path: 3 steps (holon-core) vs 7 steps (map 2.2).
+
 ## The invariant (Sasha, 2026-11-27 13:18 MST, verbatim)
 > «Инвариант всей системы: возвращение к эталону самости чего бы то ни было.»
 > «Самоотношение - это то, как человек (как частный случай систем) двигается к эталону. Своему эталону, который по образу и подобию всеобщего эталона Вселенной.»
