@@ -428,6 +428,8 @@ Confidence: high on keeping sectors and on Calibration-per-module (it is our own
 
 ## 7b. Closed by Sasha's own decisions (Hark, 2026-12-15, on his «да» to «я сам закрываю всё, что уже решено твоими словами»)
 
+**C4 closed (Sasha, 2026-12-15 15:10 MST):** «Дверей много, но начнем с 6 ... Главная идея: это первичные грани гиперкуба. И мы знаем какие.» Many doors; first build six, one per primary face, which are the six sectors of the map. Existing pages: 1 Theory of Everything (no page yet), 2 Я / game `/` (+ `/you`), 3 Meta-Etalon `/etalon`, 4 My AI `/ai`, 5 Uniqueness, business, collective `/business` (+ `/collective`), 6 Etalons, technologies, products (`/products` and `/library`, not one door yet). Second circle, community doors: `/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/web3`. «The title screen is the only door in» (Game of Being You) now reads as the door of face 2 only.
+
 Each line: conflict → what is now settled → whose words settle it.
 
 - **C0** → one primitive, «a whole returning to its etalon». The five building blocks of the meta-template stay under that working name. Sasha, 2026-12-14 19:12.
