@@ -10695,3 +10695,31 @@ Every use of the etalon is also a lesson for it.
 ### Cross-references — Connects to
 - Technology 202 (The Awakened Holon: the Examples field is the face of the library); Technology 203 (votes after the path: one more signal of best practice).
 - Meta-Template §6b; template-creation §2 step 1 (Notice); every etalon's «Library of results» section.
+
+## Technology 205: The Primitive of the Whole Project (примитив всего проекта: целое, возвращающееся к своему эталону) (oral, Dec 14, 2026)
+
+> **Facet: Form.** *Reach for it when* a project, a roadmap or a pile of descriptions has grown many parts and you need the one unit everything is built from, to test, cut and connect them.
+
+> *Oral · December 14, 2026 · Hark's hypothesis on Sasha's question «В чем общий знаменатель всего проекта? На чем мы стоим?» (18:43 MST); Sasha 19:12–19:13: «а, да, 100%», «попадает»; on its being a technology, 19:15: «ДА!!!!». Heir of Technology 76.*
+
+### 🫀 Essence
+**A whole returning to its etalon.** Three words: **etalon** (the true measure of a thing's own selfhood), **deviation** (how far it drifted), **return** (moving back); a **shift** is one step of return (`docs/core/etalon.md` «Three words»).
+
+### The formula
+Every part of the project is one of three things for some whole, at some scale (person, pair, business, collective, planet):
+1. it **shows the etalon**, or
+2. it **measures the deviation**, or
+3. it **makes a step of return**.
+A part that does none of the three is noise.
+
+Read through it: uniqueness is a person's etalon; a business is a return that sells; the game is a return played; My AI is a return on a button; the library is the catalogue of steps; the theory of everything explains why everything has an etalon.
+
+### Why it is strong
+Technology 76 named the motion (return to center, not inversion). This names the **unit**: the whole project is assembled from one movement repeated at every scale. That gives one test for every roadmap item, one grammar for every module (etalon + measure + step), fractal scaling without new rules, and agents that can build without Sasha, because every new part is a new etalon born by the same form.
+
+### In one line
+Everything we build helps some whole return to itself, or it does not belong.
+
+### Cross-references — Connects to
+- Technology 76 (The Return to Center: the motion); Technology 182 (holonavigation: See · Direct · Act, the Path of return); Technology 202 (The Awakened Holon); Technology 204 (The Etalon Grows by Its Own Use).
+- `docs/core/etalon.md` (the Meta-Etalon, single source of the architecture); synthesis inventory, issue #695.
