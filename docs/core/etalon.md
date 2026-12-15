@@ -40,7 +40,7 @@ The two trinities are one movement, not two levels. They interlock like two tria
 | 5. Uniqueness, business, collective | the founder, the business, the collective | the unique business canvas, Excalibur | PMF / BUILT measures | containers, modular collaboration, founders' collective, bounties | 5.1–5.7 |
 | 6. Etalons, technologies, products | each piece of work | living fractal etalons (wizard + template) | the library of phase-shift technologies, infographics | insight → shift → product → app → button (self-improvement by use) | 6.1–6.6 |
 
-**Level 4. Modules:** each map layer is a module with its own etalon, calibration and attunement; links per module come from the inventory (#695).
+**Level 4. Modules:** each map layer is a module with its own etalon, calibration and attunement; links per module come from the inventory (#695). Inventory: [synthesis/inventory-2026-12.md](synthesis/inventory-2026-12.md). Roadmap through the map (13 steps, critical step: Calibration gets a home): [synthesis/roadmap-through-map-2026-12.md](synthesis/roadmap-through-map-2026-12.md).
 
 **Known conflicts for Sasha (to confirm with the inventory):**
 1. Four faces + ring «My AI» (canon, holon-core) vs six sectors with «My AI» as a sector (map).
