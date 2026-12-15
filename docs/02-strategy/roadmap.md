@@ -357,6 +357,16 @@ Status: captured. Source: [project map](../core/project-map.md).
 - **Unique Business Canvas.** Important for us, we need to move forward here (map 5.2).
 - **Simple bounty system.** To be assembled; something already exists, inventory it first (map 5.7).
 
+### 2026-12-15 — Six doors first; the door and its rabbit hole (Sasha, 15:10 and 15:31 MST)
+
+Status: captured; door pattern written into the etalon of etalons ([meta-template §9a](../templates/meta-template.md)).
+- **Six doors first** = the six primary faces of the hypercube = the six sectors of the map: Theory of Everything (no page yet), Я / game `/`, Meta-Etalon `/etalon`, My AI `/ai`, uniqueness · business · collective `/business`, etalons · technologies · products (`/products` + `/library`, not one door yet). Community doors (`/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/web3`) are the second circle. Synthesis C4 closed.
+- **Every door:** an animated image; hero = one-word name, its function, one action button that names the transformational shift, an arrow inviting down into the rabbit hole.
+- **The rabbit hole:** infographics «Hero's Journey to <the shift>», the primary infographics of how that result comes about. Few, and not the same number per door (likely 2–7, maybe 2, 3, 5, 7); the geometry is decided case by case.
+- **Shown as Hark shows cards:** a stack hung on the screen, contents heavily blurred (only the layout reads: a picture in the middle, a title, faint lines), label «tap to open», four cards visible in the stack; only the first opens on tap, the rest stay blurred so the person sees they can click through.
+- **Nesting (important):** cards nest; depth = how far we go into detail and embodiment.
+- **Applies to every module:** part of the etalon of apps = buttons = products = etalons.
+
 ### 2026-12-14 — Week of the Great Synthesis; graphics bundle; style «Life under moonlight» (Sasha, 12:18 MST; roadmap only)
 
 Status: captured. Order is Sasha's.

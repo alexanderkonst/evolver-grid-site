@@ -1,6 +1,6 @@
 # The Meta-Template: the template of templates
 
-## Core v3 (one screen) · Version: v3.4 · 2026-12-12 (v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
+## Core v3 (one screen) · Version: v3.5 · 2026-12-15 (v3.5: the door and its rabbit hole, §9a; v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
 > **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
@@ -247,6 +247,29 @@ Rules:
 **Rollout.** New templates are born with a Wizard. Existing ones get theirs when next touched (first: roasting v2, calibration v1, 2026-11-27).
 
 **Etalon creation (2026-12-09, DRAFT v0.1):** the cycle of Core v3, §6, §7 and §9 are read as one movement in [template-creation.md](./template-creation.md), awaiting Sasha's yes. Nothing is moved from here; this file stays the source until he says yes.
+
+## 9a. The door and its rabbit hole (v3.5, 2026-12-15)
+*Sasha, 2026-12-15 15:31 MST: «на каждой входной двери будет анимированное изображение … Кроличья нора открывает … Это мы добавим в эталон приложений (=кнопок=продуктов=эталонов И так далее), чтобы прилагалось к любому модулю.»*
+
+Every etalon that becomes a button, product or module also gets a **door**: the face a person meets first. The door is the Template's shape for presenting the result; the rabbit hole is its Wizard shown as pictures.
+
+**The door (hero, one screen)**
+| Part | Rule | Check |
+|---|---|---|
+| Image | animated, one image | moves; loads |
+| Name | one word | one word |
+| Function | what it does, one line | a stranger can say it back |
+| Action button | one button, its words name the transformational shift | the shift, not «Start» or «Learn more» |
+| Arrow | invites down into the rabbit hole | opens the first card level |
+
+**The rabbit hole: «Hero's Journey to <the shift>»**
+1. **Primary infographics** of how the shift's result comes about. Few; the number follows the case, not a rule (likely 2 to 7, maybe 2, 3, 5, 7). The geometry is chosen per case and recorded in the module's own etalon.
+2. **Shown as a stack of cards hung on the screen.** All contents heavily blurred: only the layout reads (a picture in the middle, a title, faint lines). The top card carries «tap to open». Up to four cards show in the stack. Tap opens the top card only; the rest stay blurred, so the person sees there is more to click through. Each next tap opens the next card.
+3. **Nesting = depth.** A card can open into its own stack. Depth is how far we go into detail and embodiment: level 1 the journey, level 2 how each step is done, level 3 doing it (the button, the wizard step). Depth is never a score or a level of the person (map 2.9).
+
+**Check:** the door passes the table above; the hole opens one card at a time; every card at depth n links to its stack at depth n+1 or to the button that does it.
+**Reference rendering:** [docs/specs/door-rabbit-hole/demo.html](../specs/door-rabbit-hole/demo.html) (card stack as Hark shows it).
+**Approval:** changing a live entry door (`/`, `/etalon`, `/ai`, `/business` and the rest) is a core flow: Sasha's yes to that exact change (Wizard rule 6).
 
 ## Holostrategy — meta-template (v0, 2026-10-30)
 *Transmission from Sasha, 2026-10-30 (voice, recorded close to his words), after the "invisible players" scan. Library entry: Phase Shift Technology Library, Technology 181 ([`docs/01-vision/phase_shift_technology_library.md`](../01-vision/phase_shift_technology_library.md)). Holomap background in the same library: §2 Navigating Systems as Living Wholes (Holomaps), §25 Navigation, Not Dashboard (Morphogenetic Holomap), Technology 78 The Planetary Holomap. Holonic levels of this file: §5.*
