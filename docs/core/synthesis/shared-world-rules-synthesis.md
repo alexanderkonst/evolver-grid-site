@@ -1,6 +1,6 @@
-# Rules of the Shared World: roast and integral synthesis, module by module · v0.1
+# Rules of the Shared World: roast and integral synthesis, module by module · v1.0
 
-*2026-12-15 22:00 MST, Evolver, at Sasha's request («прожарь свой ответ … на каждый модуль интегральный глубокий синтез»). Input: the Minecraft-like shared-world proposal of the same evening (three rings, catalog, slots, stewards, one-liner, invitation page). Leans on [resilient-ecosystems-etalon.md](./resilient-ecosystems-etalon.md). Concept stage: nothing here is decided until Sasha says yes. Precedents from general knowledge, not re-verified by search on this date.*
+*2026-12-15 22:00 MST, Evolver, at Sasha's request («прожарь свой ответ … на каждый модуль интегральный глубокий синтез»). Input: the Minecraft-like shared-world proposal of the same evening (three rings, catalog, slots, stewards, one-liner, invitation page). Leans on [resilient-ecosystems-etalon.md](./resilient-ecosystems-etalon.md). **Approved by Sasha 2026-12-15 22:56 MST («НА ВСЕ - ДА!»).** Execution (invitation page, license cleanup) follows his answers to his own clarifying questions. Precedents from general knowledge, not re-verified by search on this date.*
 
 ## 0. The whole first: the shared world as an organism
 Roast of the whole: three rings answer only "who may change what". A living world also needs to feed itself, defend itself, settle conflicts, renew its people and reproduce. Design check: every organ below must exist.
@@ -37,13 +37,14 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 ## 4. Slots, replacement, defaults
 - **Roast.** Override-by-filename is brittle; slots fixed by designers limit emergence; "defaults chosen by stewards" is the taste of a few.
 - **Precedents.** Interfaces and open standards (USB): anything that fits the shape plugs in. Biology: receptors fit by shape. Debian popularity contest + release team.
-- **More whole.** A slot is an **interface by shape** (what it receives, what it gives back), not a filename. New slots are proposed through ring 2. **Defaults emerge from use and body scores; stewards confirm.** And the deepest move: **the player's own AI picks the set that fits them** from what the shared library offers. MY AI chooses for you, PRO AI holds the library: hyperpersonal defaults.
+- **More whole.** A slot is an **interface by shape** (what it receives, what it gives back), not a filename. New slots are proposed through ring 2. **Defaults emerge from use and body scores; stewards confirm.** And the deepest move: **the player's own AI picks the set that fits them** from what the shared library offers. MY AI chooses for you, PRO AI holds the library: hyperpersonal defaults. (*The set* = which modules fill a player's slots: theme, course, technology, session version. Today stewards set one default for everyone; here each player's own AI picks from the library what fits them.)
 - **Recommend.** Sure this is the strongest upgrade in the set: likely.
 
 ## 5. Money (the metabolism)
 - **Roast.** A gift with no rhythm and no visibility decays; a big partner may push toward hard commerce (the core-values split).
 - **Precedents.** The tithe: 10% for about three thousand years, in the longest-lived communities. AA Seventh Tradition: self-supporting, declining outside money, caps on individual gifts. Porto Alegre participatory budgeting for later treasury use.
 - **More whole.** 10% as a **tithe to the shared world**, given on a rhythm (the moon cycle the products already follow), with a live public list of gratitude. **No outside money that could buy the core** (AA). Treasury and participatory budgeting later. Tax and legal form: with an accountant before first money.
+- **Decision (Sasha, 2026-12-15 22:56 MST):** «десятина общему миру, 10% … пока так поставим. На все модули». The path of money, in his words: pay off the debt first, then a foundation for Sasha and Karime, who decide on what they earned; after that money becomes the community's matter, and the world decentralizes. For now all money flows through one legal entity (the Delaware C Corp), to be changed when sums grow.
 
 ## 6. One-liner
 - **Roast.** "Законы физики хранит команда" sounds like a closed elite, and laws of physics are not "kept" by people.
@@ -67,7 +68,7 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 - **When:** now the owner accepts every shared change; add trust levels when the first outside contributors arrive.
 
 ## Open
-- Sasha's yes to the concept, then the invitation page.
+- ~~Sasha's yes to the concept~~ (yes, 2026-12-15 22:56). Next: the invitation page.
 - When the core moves from the owner to stewards: Sasha's timing.
 
 ## Genealogy
