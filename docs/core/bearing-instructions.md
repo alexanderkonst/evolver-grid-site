@@ -24,7 +24,7 @@
 1. **Same object?** Locate both in the architecture. Different objects sharing a word or a number → not a conflict; give each its own name.
 2. **Prism or contradiction?** Same object, different numbers or cuts, each showing something important, neither contradicting what stands above → **prism**: both stay, each labelled with its prism and its place. Otherwise → **contradiction**.
 3. **Contradiction → timestamp.** The latest version is current. Read the earlier ones for important findings that do not contradict it, and add them into the update.
-4. **The switch.** Before closing, ask: was an earlier version *clearly* deeper, truer, more whole and more mature? If yes, it is the base, and the others add their non-contradicting findings. «Clearly» is the bar; when unsure, the latest stands and the doubt goes to Sasha.
+4. **The switch.** Before closing, ask: was an earlier version *clearly* deeper, truer, more whole and more mature? If yes, it is the base, and the others add their non-contradicting findings. «Clearly» is the bar; when unsure, the latest stands and the doubt goes to the stewards: the team of people deliberately and consciously working on the project's development (Sasha, 2026-12-15 19:42 MST: «вопрос идет к команде людей намеренно и осознанно работающей над развитием проекта, не “ко мне”»). The same holds for every fork in the corpus.
 5. **Record.** Write which step closed it (prism / timestamp / switch), the dates compared, and what was carried over.
 
 **Scope:** every synthesis, inventory, merge of versions, graph ingest, and every etalon's growth check.

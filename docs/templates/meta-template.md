@@ -258,7 +258,7 @@ Every etalon that merges sources, versions or views (a synthesis, an inventory, 
 4. Switch: an earlier version clearly deeper, truer, more whole, more mature → it is the base, the others add.
 5. Record the step that closed it, the dates, what was carried over.
 
-**Wizard rule:** a Wizard that merges anything has this as a step with its gate (every disagreeing pair is labelled prism / timestamp / switch / open-to-Sasha).
+**Wizard rule:** a Wizard that merges anything has this as a step with its gate (every disagreeing pair is labelled prism / timestamp / switch / open to the stewards, the team consciously developing the project, per BI-01).
 
 ## 9a. The door and its rabbit hole (v3.5, 2026-12-15)
 *Sasha, 2026-12-15 15:31 MST: «на каждой входной двери будет анимированное изображение … Кроличья нора открывает … Это мы добавим в эталон приложений (=кнопок=продуктов=эталонов И так далее), чтобы прилагалось к любому модулю.»*
