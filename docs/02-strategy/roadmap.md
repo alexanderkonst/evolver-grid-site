@@ -730,6 +730,12 @@ A unique face of eternity.
 
 ## 🔮 Parked / Future
 
+### Parked (2026-12-15) — Trust and vandalism in the shared world (Sasha, 22:02 and 23:01 MST)
+- Trust on the Couchsurfing model: vouches strongest (a voucher loses trust if their person vandalizes), then accepted contributions, then real photos and a filled profile. No identity check. Levels unlock more rights step by step.
+- Offer the same model to players for their own communities.
+- Shop & Village: your shop is yours and cannot be vandalized; shared things are only proposed and accepted. One real place = one village = one channel.
+- When: now Sasha accepts every shared change; switch on when the first outside contributors arrive. Details: [shared world rules §9–§11](../core/synthesis/shared-world-rules-synthesis.md).
+
 ### Parked (2026-12-07) — Equilibrium Task Flow, phases 2–4 (ex C0)
 Backend + ops and the 3×3 caps shipped Oct 19–20, 2026 (PR #87, #88). App UI (#72), Hark panels and lunar integration are not in the December focus. Spec: [`equilibrium_task_flow_spec.md`](../04-products/equilibrium_task_flow_spec.md).
 
