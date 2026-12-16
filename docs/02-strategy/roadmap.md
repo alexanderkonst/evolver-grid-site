@@ -240,6 +240,13 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-15 — «A shared compass, not a shared brain» on the Meta-Etalon page `/etalon` (Sasha, 23:40 MST: «это надо будет записать на страницу мета эталона»)
+
+Status: captured; page copy goes live only with Sasha's yes.
+- **The point:** our novelty is not the return loop but the Etalon. Elsewhere knowledge piles up in a shared store; here there is also a compass: every contribution is checked against the Etalon, and the AI returns to it. Novelty estimate: «probably».
+- **Words for the page:** not «a shared brain», but «a shared compass».
+- **Related hypothesis (same evening):** subjecthood = degree of match with one's own Etalon, one law for people and AI; technology: measuring an AI's match with its Etalon + a self-observation log (no feelings language) + a return loop, like Equilibrium for a person. Handed to the Theory of Everything module as nodes; future heart of My AI.
+
 ### 2026-12-15 — January: Sasha invites and curates (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
 
 Status: captured, January 2027. His words: «я могу приглашать людей проходить процесс по уникальности, а могу приглашать людей с уникальными бизнесами … добавить кнопки, модули, магазины свои, подключиться. И я могу их курировать! Отсматривать! … И вовлекать других! И продавать им поток клиентов, и просить что-то, или делать предложение. И видимо нужно будет сделать какую-то мега рассылку.. Или как.. ну это придет.»
