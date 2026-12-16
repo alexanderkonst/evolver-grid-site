@@ -31,7 +31,7 @@ Everything around the model that makes it one person's AI: what it can reach, wh
 | Outer | **Hands** | The person's machine on demand: files, apps, screen; never the server | PISP Stage 9 |
 | Outer | **Receivers** | Local tools for what no cloud connector reaches (own Telegram, WhatsApp), behind one gate and one tunnel | PISP Stage 8 |
 | Outer | **Keep-alive** | Autostart, watchdog, health check | §4 here |
-| Outer | **Workers** | Coding agents fed by issues | PISP Stage 10 |
+| Outer | **Workers** | Coding agents fed by issues. Two kinds: **cloud workers** (run on the code host's machines, e.g. GitHub Actions; free for public repos) and a **local runner** (wakes on the person's own computer on a timer, takes one labelled issue per run, works on the person's own AI subscription; for private repos and heavy batches; the computer must stay awake) | PISP Stage 10; §7 Instance 1 |
 | Inner | **Rules** | What needs a yes, what is free, what is forbidden | §5 here; the person's own list |
 | Inner | **Context** | The main system prompt and memory the brain wakes up in | PISP Stage 7, `system-prompts/v6.0/` |
 | Inner | **Identity of the person** | Who it serves: uniqueness, stage, values | PISP Stage 6, AIF §20.2a |
@@ -87,6 +87,7 @@ Law: **one step at a time · one paste-command per machine · verify after each 
 | Receivers | live, **read-only** | Mac receiver `~/evolver-messengers`: Telegram MCP on port 8765 as the user account @integralevolution; WhatsApp MCP on 8766 as a linked device; no auto-send |
 | Gate + tunnel | live | Gateway on 8790 with a bearer key; ngrok static address (address and key kept out of the corpus) |
 | Keep-alive | live | LaunchAgent `com.evolver.messengers` + watchdog every 5 min. Installed 2026-12-10 21:40 MST; verified: both MCPs answer, test message sent to the Telegram channel My Sacred Space |
+| Workers | live | Cloud: `@claude` via GitHub Actions in the public repo evolver-grid-site. Local runner `claude-local` on Sasha's Mac since 2026-10-22: launchd every 30 min, one labelled issue per run, his Claude subscription, Sonnet by default and Opus on the `opus` label, labels in evolver-grid-site, knowledgegraph, evolver-private-ledger. Needs the Mac awake, not the Claude app open. The person never runs commands; the brain reads the runner's state from issues and PRs |
 | Rules | in force | Sends only with a yes per message; one brain; OpenClaw later, only under §5.6 |
 | Not yet online | planned | Karime's Fathom (swap-on-demand, with her consent); Mac files (Tailscale); OpenClaw |
 
@@ -96,9 +97,10 @@ What Instance 1 taught (feeds v0.2): PISP Stage 8 step 7 ("after reboot run `sta
 1. Name of the button (linguistic-etalon check).
 2. Router line in [template-router.md](./template-router.md) (not added in v0.1).
 3. A founder version: what of Instance 1 becomes the default package (founders_ai_suite row 16), and a non-Mac path for receivers.
-4. Cloud receivers (24/7) vs laptop receivers: decide when the laptop's sleep starts to cost.
+4. Cloud receivers and runner (24/7) vs laptop ones: decide when the laptop's sleep starts to cost (the local runner pauses while the Mac sleeps).
 
 ## Changelog
+- v0.2 (2026-12-15): Workers split into cloud workers and a local runner; Instance 1 gains its Workers row (Sasha: «давай это добавим в эталоны соответствующие, это что-то вроде ИИ обвязки»).
 - v0.1 (2026-12-10): first form from PISP, AIF §20.2, workspace drafts, and Sasha's live setup as Instance 1.
 
 ## Library of results
