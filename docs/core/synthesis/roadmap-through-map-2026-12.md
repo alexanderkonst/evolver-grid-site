@@ -2,7 +2,7 @@
 
 > **Status:** v0.1 · 2026-12-15 · docs only · a proposal for Sasha, not canon. Every «resolution» below is a proposal until Sasha says yes. Every hypothesis is tagged **[H]** and collected in the register (§6).
 > **Request:** issue #697 (Sasha). Layer 1 is the inventory: issue #695, PR #696, [`inventory-2026-12.md`](inventory-2026-12.md) ([permalink on its branch, commit `57b4eba`](https://github.com/alexanderkonst/evolver-grid-site/blob/57b4ebacb37f4aa8eb42f58cd038b9f3548b0337/docs/core/synthesis/inventory-2026-12.md)).
-> **Template:** integral-synthesis (the reassembly step after the inventory) + holonavigation (See · Aim · Act: see the whole, find the weakest load-bearing module, choose the one shift) + holonic-prism (one sentence) + conceptual-architecture (structure before look). Router: `docs/templates/template-router.md`, Rule 1a. No task card exists for this work; the issue is the brief.
+> **Template:** integral-synthesis (the reassembly step after the inventory) + holonavigation (See · Focus · Act: see the whole, find the weakest load-bearing module, choose the one shift) + holonic-prism (one sentence) + conceptual-architecture (structure before look). Router: `docs/templates/template-router.md`, Rule 1a. No task card exists for this work; the issue is the brief.
 > **Basis:** the inventory at `57b4eba`; [`etalon.md`](../etalon.md), [`project-map.md`](../project-map.md) and the roadmap at `ce30d0d`. No existing file was edited.
 > **Not repeated here:** the quotes and permalinks for each conflict. They are in the inventory's [Conflicts](https://github.com/alexanderkonst/evolver-grid-site/blob/57b4ebacb37f4aa8eb42f58cd038b9f3548b0337/docs/core/synthesis/inventory-2026-12.md#conflicts) section; this file points to them by number (C0–C22) and does not re-compress them.
 
@@ -78,7 +78,7 @@ graph TD
 | Step | Settles | Waits on | Done when |
 |---|---|---|---|
 | 1 | C0, C21 | none | Sasha's yes: one primitive; the other «primitives» keep their own words; the Universe is the reference, not a returning whole |
-| 2 | C5, C10 | 1 | Sasha's yes: Etalon · Calibration · Attunement everywhere; See · Aim · Act read inside the cycle |
+| 2 | C5, C10 | 1 | Sasha's yes: Etalon · Calibration · Attunement everywhere; See · Focus · Act read inside the cycle |
 | 3 | C1, C22, C2 | 2 | Sasha's yes: six sectors are the structure; four faces are a lens; Meta-Etalon = centre + sector 3 |
 | 4 | C15 | 3 | Sasha's yes on what «Planetary OS» names now |
 | 5 | C9 | 1, 3 | Sasha's yes on one ladder of wholes |
@@ -129,14 +129,14 @@ Format for each: **Level · Map node · Cycle step**, then the proposed resoluti
 
 **C10 · The name of the Path loop**
 - **Level · node · step:** L1 · map 4.4 (holonavigation maps), 3.2 (Path) · Calibration → Path → Attunement.
-- **Resolution:** the name is See · Aim · Act (Technology 182, the holonavigation template, the map's Hark note on 3.2). «SEE → DECIDE → ACT» (canon L210, cited to a file that never says DECIDE) and «See · Direct · Act» (PST L10724) are drift. Read inside the cycle **[H]**:
+- **Resolution:** the name is See · Focus · Act (Technology 182, the holonavigation template, the map's Hark note on 3.2). «SEE → DECIDE → ACT» (canon L210, cited to a file that never says DECIDE) and «See · Direct · Act» (PST L10724) are drift. Read inside the cycle **[H]**:
   - See = Calibration
   - Aim = Path (the way back becomes visible; Rumelt's one choice)
   - Act = Attunement
   - trace = Growth
   - «See again» = Form shown anew, then Calibration again
 
-  This answers the inventory's «the Etalon has no step of its own»: in See · Aim · Act the Etalon is the Form the loop starts from. It is held, not stepped. FMF's MAP → MATCH → MOVE is the same three at the matchmaking scale.
+  This answers the inventory's «the Etalon has no step of its own»: in See · Focus · Act the Etalon is the Form the loop starts from. It is held, not stepped. FMF's MAP → MATCH → MOVE is the same three at the matchmaking scale.
 - **Unblocks:** holonavigation's next version; canon L210 corrected; Step 9.
 - **Decides:** Sasha on the cycle reading. Hygiene: canon L210, PST L10724.
 
@@ -395,7 +395,7 @@ Nothing here is decided. Each line names its test.
 | H3 | **The 8-step cycle.** The hypercube passage invites it, but no source states an 8-step holon cycle; Sasha's recorded word is «Цикл из 6 шагов». Candidate readings: (a) **the cube:** a hexagon is a cube seen from its corner; its 6 rim vertices are the six steps, and the 2 corners on the axis both project into the centre. Those two corners could be the two faces of the being, Meta-Etalon (outside) and Я (inside) (etalon.md: «two faces of one core»), so the map's top line «МЕТА-ЭТАЛОН · ВХОДЫ (дверь) · Я» would be the cube's axis and the door the passage along it. A cycle through all 8 vertices of a cube exists. (b) **The octave:** seven notes + the Do of return (Sasha's funnel: «Eight steps: an octave with its return»), with the two shocks Mi–Fa and Si–Do as the two added points. (c) **The hypercube:** «eight cubes in one», and every module is a cube. (d) Other eights in the corpus: the lunar 8-phase Seeing Phase (HM37), the Equilibrium clock's eight verbs «notice → note → release → receive → see → equip → reap → thank» (`docs/specs/equilibrium/clock/phase_verbs.md` L30), the 8 design primitives (HM49). | issue #697; etalon.md L18; universal_ontology §20; `alexanders_unique_business.md` L1820 | Walk three live modules through the six steps. If they need a step the six lack (an entry from outside, a rest or consolidation, an exit back to Я), the 8-reading earns a place, and which reading (a–d) fits is decided by which step was missing. Until then: six. |
 | H4 | **Map 2.2's seven steps climb the ladder of wholes 3.1:** ① self-knowledge, ② learning, ③ rites = Я; ④ personal business = Я as a business; ⑤ finding one's own = pair and circle; ⑥ self-organization = village and region; ⑦ leadership in real life = network. | project-map L22, L39 | Sasha, during D2. |
 | H5 | **Shock rule:** on any stage axis Mi–Fa falls after the third note and Si–Do before the return; perspective-axis shocks are a separate octave. | C13(b); CLAUDE.md «Mi–Fa = Love between Growth and Maturation» | Check every holomap's shock positions against its own axis. |
-| H6 | **See · Aim · Act sits inside the cycle** (See = Calibration, Aim = Path, Act = Attunement, trace = Growth, See again = Form). | C10; holonavigation §1 | Sasha; then holonavigation's next version. |
+| H6 | **See · Focus · Act sits inside the cycle** (See = Calibration, Aim = Path, Act = Attunement, trace = Growth, See again = Form). | C10; holonavigation §1 | Sasha; then holonavigation's next version. |
 | H7 | **Smaller readings in §4–§5:** five building blocks inside the cycle (C0), «birth of a whole» as a Growth event (C0), seven notes = 2.2 (C3), the vacant cell (U06), Destiny vs Fate (S07), «the search for the key is the lock» (S31), «scale runs opposite to the turn» (A07). | as cited in place | Sasha, each when its step comes up. |
 
 ## 7. What the mechanics changes in the inventory's own tests
@@ -436,7 +436,7 @@ Each line: conflict → what is now settled → whose words settle it.
 - **C21** → «from a person to a planet» stays; the Universe is the reference, not a returning whole. Sasha's own formalization L10434 «the Universe does not return to its etalon, it is its etalon».
 - **C5** → (a) the whole owns the reading, anyone may hold the instrument; (b) etalon of a whole = measure, etalon of a piece of work = artifact; (c) Attunement = step back, Growth = what it gives; (d) every module gets a calibration beat. Sasha 2026-12-15: Calibration is one phenomenon, inside every module (etalon.md Level 4).
 - **C6** → no XP, no levels, no comparing people; a number only as a whole's own reading. Map 2.9 (Sasha, 2026-12-14).
-- **C10** → the loop is called See · Aim · Act. Technology 182 and map note 3.2. Read as Calibration · Path · Attunement (reading, not a new rule).
+- **C10** → the loop is called See · Focus · Act. Technology 182 and map note 3.2. Read as Calibration · Path · Attunement (reading, not a new rule).
 - **C1, C22** → six sectors are the structure (map header: «Single source for the map; elsewhere link here»; Sasha's single-source rule). Four faces = a lens. My AI = sector 4 and a ring through all. PST library → 6.1, Equilibrium → 6.6, meta-template → 3.2.
 - **C2** → Meta-Etalon = the centre (etalon.md is its text) + sector 3 on the rim. Map top line + sector 3.
 - **C9** → size axis = map 3.1 up to the planet; kind of whole is a second axis. Map 3.1 + the one phrase «from a person to a planet».
@@ -476,7 +476,7 @@ Hygiene edits in the owner files (canon L210, meta-template L126, context.md row
 ## 8. Open for Sasha (the order matters)
 
 1. Step 1: the word for meta-template's five building blocks; yes or no on the Universe as reference.
-2. Step 2: the calibration beat in module-form (C5 d); the cycle reading of See · Aim · Act (H6).
+2. Step 2: the calibration beat in module-form (C5 d); the cycle reading of See · Focus · Act (H6).
 3. Step 3: six sectors as the structure, four faces as a lens, My AI as sector + ring, Meta-Etalon as centre + sector 3.
 4. Step 6: where Calibration lives, (a) or (b) in §2. **This is the one shift** (holonavigation): the step after which the path becomes visible.
 5. H1 and H3: the sixth node; whether the cycle has eight steps.

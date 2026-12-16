@@ -28,7 +28,7 @@ The two trinities are one movement, not two levels. They interlock like two tria
 **Level 2. The trinity of aliveness, read alone:** Form · Growth · Path (map 3.2; Sasha 2026-12-08).
 - **Form** = the etalon of the holon, this Meta-Etalon: what a whole is when it is itself.
 - **Growth** = the etalon of building etalons (Meta-Template, `docs/templates/`; Technology 204): how new etalons are born and improve by use.
-- **Path** = holonavigation (See · Aim · Act, Technology 182): how a whole moves back to its etalon.
+- **Path** = holonavigation (See · Focus · Act, Technology 182): how a whole moves back to its etalon.
 
 **Level 3. Six sectors of the map** ([project-map.md](project-map.md)), each read through the primitive:
 | Sector | Whose return | Etalon | Calibration | Attunement | Map layers |

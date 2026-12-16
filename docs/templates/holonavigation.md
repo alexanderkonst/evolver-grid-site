@@ -8,11 +8,11 @@
 
 ## Meta-description
 - **Level / parent:** L2 · Consciousness development (seeing instruments; same open question as [holonic-seeing.md](./holonic-seeing.md): do seeing instruments sit directly under L0?), used in Business development · parent: [meta-template.md](./meta-template.md)
-- **Lens(es):** Blueprint (a system as modules × stages on one map) with Causal (the loop See → Aim → Act → trace → See again)
-- **Shift carried:** PST 182 The Holo-Trinity: See · Aim · Act · also PST 181 Holomethodology of Phase Shifts, PST 84 The Holomap Instrument, PST 2 Navigating Systems as Living Wholes · **before:** a system is read by its strongest part, or by two separate lists (here: platform work and business work) that nobody ranks against each other · **after:** one map of the whole, one weakest load-bearing module, one shift with a proof signal, one first step this week, one trace, a dated next reading · **check:** from the five-line summary (§3) the owner can say the module, the phase, the shift, the technology and the first step, and on the date of the next See the trace is a number or an event, not a feeling
+- **Lens(es):** Blueprint (a system as modules × stages on one map) with Causal (the loop See → Focus → Act → trace → See again)
+- **Shift carried:** PST 182 The Holo-Trinity: See · Focus · Act · also PST 181 Holomethodology of Phase Shifts, PST 84 The Holomap Instrument, PST 2 Navigating Systems as Living Wholes · **before:** a system is read by its strongest part, or by two separate lists (here: platform work and business work) that nobody ranks against each other · **after:** one map of the whole, one weakest load-bearing module, one shift with a proof signal, one first step this week, one trace, a dated next reading · **check:** from the five-line summary (§3) the owner can say the module, the phase, the shift, the technology and the first step, and on the date of the next See the trace is a number or an event, not a feeling
 - **What emerges:** for any system, the set of maps (steps 0–8), the one shift (step 9), the technology, first step and trace (step 10), and a standing loop that re-reads on the trace
-- **As a part of the whole:** the Meta-Template's own navigation: the whole seeing a part (See), choosing where the next phase shift is (Aim), and making it (Act). Holostrategy (meta-template §Holostrategy) is the same cycle written as mechanics 0–9; this file is the one place where the method lives
-- **Siblings / repeats:** [holonic-seeing.md](./holonic-seeing.md) (27 positions on one object, one reading; this file runs it per module and adds Aim and Act), [holonic-prism.md](./holonic-prism.md) (one sentence of anything; used in W1 and W6), [integral-synthesis.md](./integral-synthesis.md) (one domain across many exemplars; a different job), [product-map.md](./product-map.md) (the offer side of step 6), [calibration.md](./calibration.md) (return a thing to its etalon; the See of QA), [roasting.md](./roasting.md) (the check before Aim is final). **Not this:** `docs/02-strategy/research/navigation/` is *game navigation* (how a player finds the next screen in The Game of Being Me), a different thing that shares only the word [NAVR synthesis L3]
+- **As a part of the whole:** the Meta-Template's own navigation: the whole seeing a part (See), choosing where the next phase shift is (Focus), and making it (Act). Holostrategy (meta-template §Holostrategy) is the same cycle written as mechanics 0–9; this file is the one place where the method lives
+- **Siblings / repeats:** [holonic-seeing.md](./holonic-seeing.md) (27 positions on one object, one reading; this file runs it per module and adds Focus and Act), [holonic-prism.md](./holonic-prism.md) (one sentence of anything; used in W1 and W6), [integral-synthesis.md](./integral-synthesis.md) (one domain across many exemplars; a different job), [product-map.md](./product-map.md) (the offer side of step 6), [calibration.md](./calibration.md) (return a thing to its etalon; the See of QA), [roasting.md](./roasting.md) (the check before Focus is final). **Not this:** `docs/02-strategy/research/navigation/` is *game navigation* (how a player finds the next screen in The Game of Being Me), a different thing that shares only the word [NAVR synthesis L3]
 - **Version:** v1.0 · last changed 2026-12-09 · change log: v1.0 = first etalon, from the whole holomap / holonavigation corpus (§12); the method before this lived in `docs/04-products/morphogenetic_navigation.md` §Holonavigation (2026-10-30) and in Technology 182
 - **Status · applied in · last reviewed:** draft v1 (written by an agent from the corpus; not yet run cold, not yet approved by Sasha) · worked examples inherited from [NAV L587–618] (solo founder, FindYourTopTalent platform, Evolver partnership) · 2026-12-09
 
@@ -20,7 +20,7 @@
 - **Input:** a system (its name, scale, owner) and its material (docs, notes, transcripts, numbers); an existing holomap as the stage grid where one exists. At most two questions to the person (W1), each with a default.
 - **Output:** maps 0 to 8, the one shift with its proof signal (step 9), the technology, first step, trace and date of the next See (step 10), and a five-line summary.
 - **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
-- **Place:** L2 · Consciousness development, used in Business development; parent [meta-template.md](./meta-template.md) (the Path facet of its cycle). Uses [holonic-seeing.md](./holonic-seeing.md), [holonic-prism.md](./holonic-prism.md) (W1, W6) and [roasting.md](./roasting.md) (check before Aim); siblings [integral-synthesis.md](./integral-synthesis.md), [product-map.md](./product-map.md), [calibration.md](./calibration.md).
+- **Place:** L2 · Consciousness development, used in Business development; parent [meta-template.md](./meta-template.md) (the Path facet of its cycle). Uses [holonic-seeing.md](./holonic-seeing.md), [holonic-prism.md](./holonic-prism.md) (W1, W6) and [roasting.md](./roasting.md) (check before Focus); siblings [integral-synthesis.md](./integral-synthesis.md), [product-map.md](./product-map.md), [calibration.md](./calibration.md).
 
 ## What it is, in one sentence
 Holonavigation sees one system whole (steps 0–8), names the weakest load-bearing module and the one shift that moves it (step 9), carries the shift with one library technology and a small first step that leaves a trace (step 10), then sees again on that trace. `[NAV L461–463, L465]` `[PST 182 L9563, L9567]`
@@ -43,7 +43,9 @@ Run it cold on any system. At most two questions to the person (W1), each with a
 Short form for the button: `A system seen whole, with its one next shift = W1 → W2 → W3 → W4 → W5 → W6 → W7`.
 Branches: a small system or a re-read → W1, W3 (only the cells the trace touched), W4, W5, W7. A system with a holomap already built → W3 reads it instead of rebuilding it.
 
-## 1. The holo-trinity: See · Aim · Act
+## 1. The holo-trinity: See · Focus · Act
+
+*Name (Sasha, 2026-12-15 21:53 MST): the middle step is **Focus**, formerly Aim (clean, no weapon, rhymes with the laser focus of the Etalon).*
 Sasha, 2026-10-30, 19:34 CST, chat with Hark `[PST 182 L9559, L9571–9579]`:
 
 > «Вау, получается троица head/heart/gut:
@@ -66,7 +68,7 @@ Sasha, 2026-10-30, 19:34 CST, chat with Hark `[PST 182 L9559, L9571–9579]`:
 
 `[PST 182 L9584–9588]` for the table; the "Steps here" column is from `[NAV L463]` `[PST 182 L9567]`.
 
-**The cycle.** See → Aim → Act → trace → See again. The trace of every step feeds the next seeing. Seven phases are seven notes of one octave; after the seventh the system becomes one note of a larger octave and the trinity runs again there `[PST 182 L9590]` `[NAV L463]` `[MT L226]`.
+**The cycle.** See → Focus → Act → trace → See again. The trace of every step feeds the next seeing. Seven phases are seven notes of one octave; after the seventh the system becomes one note of a larger octave and the trinity runs again there `[PST 182 L9590]` `[NAV L463]` `[MT L226]`.
 
 **What it is not.** A framework, not a product and not the $555 session. Asimov's Prime Radiant is its energetic essence as a metaphor, not a name: Sasha dropped "Prime Radiant" as a name on 2026-10-30, 20:28 CST `[PST 182 L9561, L9563, L9565, L9618]` `[NAV L461]`. See §10 C4 for the other uses of the name.
 
@@ -81,7 +83,7 @@ Sasha, 2026-10-30, 19:34 CST, chat with Hark `[PST 182 L9559, L9571–9579]`:
 One prompt, one system, eleven steps, one output. Paste it into any capable AI with whatever material exists about the system. Verbatim from `[NAV L471–499]`:
 
 ```text
-You are running Holonavigation (See · Aim · Act) on one system.
+You are running Holonavigation (See · Focus · Act) on one system.
 SYSTEM: <name it in one line>
 MATERIAL: <paste or attach everything you have>
 

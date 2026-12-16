@@ -3,6 +3,8 @@
 ## Core v3 (one screen) · Version: v3.6 · 2026-12-15 (v3.6: prisms and contradictions, §9b; v3.5: the door and its rabbit hole, §9a; v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
 
+> **One primitive** (Sasha, 2026-12-15): all etalons stand on one primitive: a whole that returns to its own etalon. See [etalon.md](../core/etalon.md).
+
 > **Aim of the Etalon System** (Sasha, 2026-12-08 22:29 MST): «Я хочу чтобы эта система дала плоды благосостояния максимуму холонов на максимум глубины и ширины.» *EN (Hark's translation): that this system bear fruits of well-being for the maximum of holons, to the maximum depth and breadth.*
 
 > **The living cycle of the Etalon System** (draft Hark, approved by Sasha 2026-12-08 23:32 MST: «да! ставь в документы»). The aim says *where to*; the cycle says *how the whole lives*. One simple movement, the same at every level, from one etalon to the whole system:

@@ -35,7 +35,7 @@ Sasha, 2026-12-08 22:30 MST (issue #680, approved as the frame): **Growth mechan
 
 **Triad in working words (Sasha, 2026-12-08 22:30 MST; working, not canon): Form · Growth · Path.** This file is the Growth side; meta-template = Form, holonavigation = Path. The two naming schemes (body · growth · path, and form · growth · path) are both Sasha's; which one stays is his call (§11, Q2).
 
-**Hypothesis (not confirmed; the check has not been run): one engine, two sides.** Etalon creation (this file) and holonavigation run one cycle. Sasha: «same cycle as holonavigation» (22:30 MST). AI reading of how the four steps of §2 might line up with `[HNAV §1]` See → Aim → Act → trace → See again:
+**Hypothesis (not confirmed; the check has not been run): one engine, two sides.** Etalon creation (this file) and holonavigation run one cycle. Sasha: «same cycle as holonavigation» (22:30 MST). AI reading of how the four steps of §2 might line up with `[HNAV §1]` See → Focus → Act → trace → See again:
 
 | This file (§2) | Holonavigation | Why the pairing is suggested |
 |---|---|---|
@@ -192,7 +192,7 @@ Today the same rules live in [meta-template.md](./meta-template.md) (Core v3 cyc
 | Issue #680, comment | 2026-12-08 22:30 MST | the skeleton: cone, four steps, six-line form, five questions, fractal, triad, rules |
 | [meta-template.md](./meta-template.md) v3.2 | 2026-11-28 | Core v3 cycle, §5, §6, §7 (incl. §7.6), §9, trace line, lifecycle |
 | [template-router.md](./template-router.md) v1.5 | 2026-11-26 | Rules 1–6; table; step 2 |
-| [holonavigation.md](./holonavigation.md) v1.0 draft | 2026-12-09 | the cycle See · Aim · Act · trace; the form followed here |
+| [holonavigation.md](./holonavigation.md) v1.0 draft | 2026-12-09 | the cycle See · Focus · Act · trace; the form followed here |
 | [linguistic-etalon.md](./linguistic-etalon.md), [name-vibration.md](./name-vibration.md), [roasting.md](./roasting.md) | repo | W3 and W5 tools |
 | [docs/canon/glossary.md](../canon/glossary.md) | 2026-12-07 | «Эталон / ETALON» definition (untranslated) |
 | Issues #675, #676, #678 | 2026-12-08 | live examples §8 |
