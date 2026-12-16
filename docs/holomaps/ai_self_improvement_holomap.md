@@ -1,6 +1,6 @@
 # AI Self-Improvement Holomap (v0.1, hypothesis)
 
-> **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves; the roadmap and the holonavigation run link here.
+> **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves (AI holomaps family); the roadmap and the holonavigation run link here.
 
 ## What it is
 A holomap of AI development in one meta-aspect: **self-improvement**, how a whole (a corpus, an AI, a network) gets better at getting better. The other AI holomap (8 modules × 7 stages, in `.agent/self-awareness-skill.md`) shows *what* an AI is made of and how far each part has grown; this one shows *how the growing itself grows*. It cuts across all eight modules.
@@ -46,7 +46,7 @@ Proof signal per step (first draft): 2 = one inventory exists · 3 = a re-run fi
 - Candidate (not yet in the library): fit measurement + return loop for AI, how closely an AI matches its own etalon after each piece of work, and the loop notice → name → correct → lesson into the etalon.
 
 ## Where it belongs
-Theory of Everything, next to the holon of intelligence (each AI whole for its person and part of the shared library). Hand-off to the ToE project noted 2026-12-16.
+With the AI holomaps: next to the AI development holomap (8 modules × 7 stages) and the AI company holomap, as the map of the self-improvement meta-aspect. Not the Theory of Everything (Sasha, 2026-12-16 12:57: «я не думаю что это теория всего»): the map describes AI development, not a universal law. Only the general pattern under it (a whole returning to its etalon, octaves) is a ToE question, and it already lives there as Technology 205.
 
 ## Open
 - Placement of octave 1 steps against real evidence (Sasha's check).
