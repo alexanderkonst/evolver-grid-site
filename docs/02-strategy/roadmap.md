@@ -240,6 +240,21 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — Night session 00:13–01:01 MST: everything still open, kept so nothing is lost (Sasha, 01:01: «давай все поставим в роадмэп, не растеряв ничего важного в процессе»)
+
+Status: captured. Each item waits on Sasha's word where marked; none is started.
+
+1. **The essence of Etalon in Sasha's words (00:47, his draft):** «Это интеллект, который держит общий ориентир на развитие Планеты и Человека, который люди совместно оттачивают. Он оцифровывает живое мастерство людей в кнопки на ИИ консоли. Каждый индивидуальный ИИ уникален, и особенно заточен на быстрое и простое построение личного бизнеса. В целом, подсоединение ИИ со знанием личных бизнесов в одну сеть создает модульную самоулучшающуюся систему. Поэтому он следствие симбиоза людей и ИИ: люди создают эталоны мастерства, а ИИ делает их доступными каждому.» Plain reading: a network of personal business AIs with a shared library of mastery that improves itself. Open: is «Etalon» the product name; does this text go on `/etalon`.
+2. **First live test of the four steps: Eva and Karime** (Sasha, 00:51: «совсем близко»). Eva is closest (essence, her offer «Рождение Солнца», first sale); missing step: packaging her mastery into a module others run. Karime right after. Next: map each against the four steps from their records (offered, waits on his yes). Sessions stay his.
+3. **Fit measurement on Evolver (00:28 «остальное — да»):** a month of live daily measurements on Evolver; in January the measurement goes into each founder's personal AI; the product goes out only with numbers. Risk: I grade myself; Sasha checks the number weekly. Writing into January: waits on his yes.
+4. **Feedback loop technology (00:30, hypothesis):** an AI running someone else's etalon logs deviations; the author sees the module's weak spots, the player sees how true the AI is to the author's mastery; together they give octave 2 steps 5–6. Technology = fit measurement + return loop; the self-observation journal is the raw material. A possible library etalon, «Equilibrium for AI».
+5. **Three lessons from seven similar projects (00:32 review; Quorumz, Rizom Brain, Sapience, Mozilla cq, Open Cognitive Commons, Folklore, Noosphere; none pays contributors):** (a) a ladder personal → draft → etalon, confirmed by different players and checked by the master, revocable until accepted; (b) a signed lesson tied to an etalon version with «worked / didn't» reports, share by contribution weight that decays as the text is rewritten; (c) trust by levels anchored in masters, no checking your own lessons. Risk: a distilled lesson can leak something private: the player approves, plus a filter at each step. Goes next to octave 2: waits on his yes.
+6. **The console for a person (00:35):** «Pro AI has a console»; it matures with the business, gains new abilities and combos, helps with skill upleveling.
+7. **Name check (00:33, not legal advice):** «MY AI» is a Snap Inc. trademark (USPTO reg. 8394635, 2026-08-11, classes 9 and 42; Snap opposes look-alikes). «PRO-AI» has a pending application (Prolook Corp, filed 2026-12-01, class 42). Use «your AI / Pro AI» in explanations, never as product name or logo; lawyer check before any logo. Product name: open («Etalon» / «Уникальный Интеллект» / «Холонический ИИ» / other).
+8. **AI development holomap → Theory of Everything** (00:18): the self-improvement octaves as a holomap next to the intelligence holon and as the roadmap's yardstick. Hand-off to the ToE project: waits on his yes.
+9. **License: in whose name** (00:54, Sasha: «пока не знаю как решить»): Sasha personally or Integral Transformation Inc. Decided together with the license, after the business model. Hark leans toward the company (hypothesis, before a lawyer). Draft: [`license-revision-draft.md`](./license-revision-draft.md), not in force.
+10. **Set assembly, first version:** see the item below; to be revisited together.
+
 ### 2026-12-16 — Self-improvement octaves 1 and 2: January (Sasha, 00:20 MST: «запиши ее в роадмэп на январь, и 1 и 2 октавы»; «я вижу как вторую можно довольно быстро организовать»)
 
 Status: captured, January 2027. A holomap of AI development in one meta-aspect, self-improvement (Sasha 00:18: «очень вероятно что так … Это будущее которое я строю»). Probable, not yet tested on a live case.
@@ -271,6 +286,7 @@ Status: captured, January 2027. A holomap of AI development in one meta-aspect, 
 - Each module: free, or low price with the AI, or higher price in a container with its real author. The author sets and changes prices freely.
 - Tips to any helpful author, whatever the price («стопудово внедряем»); the author can reply and message personally, as on Etsy.
 - Full vision and the Marina example: [`set-assembly.md`](./set-assembly.md).
+- **First version: not settled** (Sasha, 2026-12-16 01:01 MST: «Первая версия твоя пока пустышка, давай вернемся к этому»). Hark's draft («after the reveal the AI suggests the next step from existing modules; tips later») is rejected as too thin; we return to it together. Touches the reveal = core flow, his yes on the exact change.
 
 ### 2026-12-15 — «A shared compass, not a shared brain» on the Meta-Etalon page `/etalon` (Sasha, 23:40 MST: «это надо будет записать на страницу мета эталона»)
 
