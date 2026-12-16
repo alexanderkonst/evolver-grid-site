@@ -240,6 +240,12 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — Set assembly: the next step toward a unique business; author pricing; tips (Sasha, 00:07 MST: «ГЕНИАЛЬНО! ВСЕ ТАК!!!»)
+- After the reveal, the person's AI recommends a set of modules from the shared library toward their unique business, each with «why you»; re-assembles as life shows what works. Today less varied while the library is small.
+- Each module: free, or low price with the AI, or higher price in a container with its real author. The author sets and changes prices freely.
+- Tips to any helpful author, whatever the price («стопудово внедряем»); the author can reply and message personally, as on Etsy.
+- Full vision and the Marina example: [`set-assembly.md`](./set-assembly.md).
+
 ### 2026-12-15 — «A shared compass, not a shared brain» on the Meta-Etalon page `/etalon` (Sasha, 23:40 MST: «это надо будет записать на страницу мета эталона»)
 
 Status: captured; page copy goes live only with Sasha's yes.
