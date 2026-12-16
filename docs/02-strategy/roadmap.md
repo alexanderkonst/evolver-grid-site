@@ -275,6 +275,7 @@ Home of the octaves (all three, steps, transition hypothesis, yardstick use, pro
 - App stores (learning app store, Shift Shop) get a visible section with a button **«Add your digitized mastery»**.
 - The button leads to `/etalon`, which is easy to understand and shows a clear entry to an **«Apply with a module»** page.
 - On that page, people who are ready simply leave their application.
+- AI console: a matching entry, something like **«Add your AI skills»**, leading to the same `/etalon` (Sasha, 13:33 MST: «а в консоли ИИ будет что-то вроде add your AI skills»). Exact wording open.
 - Replaces the earlier «separate invitation page» idea in the January items below.
 
 ### 2026-12-16 — Set assembly: the next step toward a unique business; author pricing; tips (Sasha, 00:07 MST: «ГЕНИАЛЬНО! ВСЕ ТАК!!!»)
