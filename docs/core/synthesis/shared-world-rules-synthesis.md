@@ -67,6 +67,13 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 - **Real photo and name:** helps a little with accountability, but is cheap to fake now; reputation from contribution holds better. KYC not needed.
 - **When:** now the owner accepts every shared change; add trust levels when the first outside contributors arrive.
 
+## 10. One village per real place (Sasha 2026-12-15 23:00 MST; roadmap)
+- **His words:** «физические деревни пусть тогда будут только одна, не множество … чтобы был ОДИН канал коммуникации». The problem it solves: communities split energy across too many chats; nobody knows how many there are or which fits; some run on an irreplaceable leader, without whose energy little moves.
+- **What a village is in fact (today):** a real place (San Pancho first) shown in the game from real photos and its iconic buildings; places in it are modules (Café, Market, Academy, Workshop...); its people are the players who chose it as their current location. Their business travels with them; the store lives online.
+- **Rule:** one real place = one village = one channel. Not many groups per place.
+- **Against the irreplaceable leader:** village stewards rotate on terms (AIESEC) with one seat by lot (Athens), as in §2. The village lives on its people, not on one person's energy.
+- **Open (Evolver's proposal, needs Sasha's yes):** the word «деревня» now means two things: the shared real place and «build your own village» (a founder's own space, §1, §6). Proposal: the village is only the shared place; what a founder builds inside it is their own house/workshop. Then the one-liner becomes «Строй свой дом. Деревню строим вместе…».
+
 ## Open
 - ~~Sasha's yes to the concept~~ (yes, 2026-12-15 22:56). Next: the invitation page.
 - When the core moves from the owner to stewards: Sasha's timing.
