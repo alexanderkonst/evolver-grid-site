@@ -34,6 +34,9 @@ Status: **evidence exists, incomplete.** Nobody has passed all four in a row.
 **Gaps:** (1) Equilibrium is not measured for anyone but Sasha: no shared sign of "came into balance with life". (2) Etalon: no one's product yet runs for a stranger without its author.
 **Furthest along:** Eva (only one with a sold offer and a product candidate). Taking her through to the end is the first full run; Sasha chooses.
 
+## Related
+- `one_step_two_harvests.md`: the mechanism of healthy service (hypothesis).
+
 ## Open
 - Does a person see their etalon before equilibrium or after (Sasha, 17:29: «тут пока чуть-чуть плаваю»).
 - The function of the four E as a whole: Sasha sees it coming; not yet one sentence.
