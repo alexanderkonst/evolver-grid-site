@@ -240,6 +240,13 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — The invitation page IS the Meta-Etalon page; «Add your digitized mastery» in the app stores (Sasha, 00:11 MST: «задокументируй!!!»)
+- No separate invitation page: builders enter the shared world through the Meta-Etalon page `/etalon`.
+- App stores (learning app store, Shift Shop) get a visible section with a button **«Add your digitized mastery»**.
+- The button leads to `/etalon`, which is easy to understand and shows a clear entry to an **«Apply with a module»** page.
+- On that page, people who are ready simply leave their application.
+- Replaces the earlier «separate invitation page» idea in the January items below.
+
 ### 2026-12-16 — Set assembly: the next step toward a unique business; author pricing; tips (Sasha, 00:07 MST: «ГЕНИАЛЬНО! ВСЕ ТАК!!!»)
 - After the reveal, the person's AI recommends a set of modules from the shared library toward their unique business, each with «why you»; re-assembles as life shows what works. Today less varied while the library is small.
 - Each module: free, or low price with the AI, or higher price in a container with its real author. The author sets and changes prices freely.
