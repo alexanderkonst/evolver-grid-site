@@ -240,6 +240,15 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-15 — January: Sasha invites and curates (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
+
+Status: captured, January 2027. His words: «я могу приглашать людей проходить процесс по уникальности, а могу приглашать людей с уникальными бизнесами … добавить кнопки, модули, магазины свои, подключиться. И я могу их курировать! Отсматривать! … И вовлекать других! И продавать им поток клиентов, и просить что-то, или делать предложение. И видимо нужно будет сделать какую-то мега рассылку.. Или как.. ну это придет.»
+- **Two invitations:** (1) people → the uniqueness process (players); (2) people with unique businesses → add their buttons, modules, shops, connect to the world (builders).
+- **Sasha's role:** curator: reviews what comes in, invites others in.
+- **Money:** sell builders a flow of clients; ask for something or make an offer (terms open; see the shared-world rules: tithe 10%).
+- **Reach:** some mass mailing or another way; form not chosen («это придет»).
+- Links: [shared world rules](../core/synthesis/shared-world-rules-synthesis.md); the cycle of mastery digitization (Essence → Equilibrium → Excalibur → Etalon, hypothesis) is how a builder's mastery becomes a button.
+
 ### 2026-12-08 — Holonic image of the Etalon System on `/etalon` (Sasha; draft)
 
 Status: captured (draft). Does not change the December focus D2–D11; sits next to D12 (page designs).
