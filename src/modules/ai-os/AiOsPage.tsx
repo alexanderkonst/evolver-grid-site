@@ -16,7 +16,6 @@ import { ITERATE_STRATEGY_CRUCIBLE_V2_PROMPT } from "@/prompts";
 import { ANOTHER_ROUND_PROMPT, ROAST_THE_RESULT_PROMPT } from "@/prompts/user/roastPrompts";
 import { AI_OS_PROMPT } from "@/modules/familiar/aiOsSource";
 import { tr } from "@/lib/villageCopy";
-import OtherDoors from "@/components/doors/OtherDoors";
 // Day 120 (Sasha 2026-07-10): YOU · be original — holographic variant.
 // The inside-layer brand's second temperature: gold signs the human/warm
 // surfaces (reveal, saved profile), holo signs the AI-native layer.
@@ -3430,9 +3429,6 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
                 style={{ opacity: 0.88, filter: 'drop-shadow(0 0 18px rgba(140, 120, 255, 0.22))' }}
               />
             </div>
-
-            {/* Issue #699: quiet links to the other doors, near the end, low weight. */}
-            <OtherDoors current="ai" />
 
             <footer className="text-center space-y-5 pt-10" style={{ borderTop: '1px solid hsl(0 0% 100% / 0.05)' }}>
               <button

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";
-import OtherDoors from "@/components/doors/OtherDoors";
 import { formatCurrency } from "@/i18n/format";
 import { REVENUE_TIMELINE } from "@/data/ventureTimeline";
 import "./CollectiveLanding.css";
@@ -231,9 +230,6 @@ export default function CollectiveLanding() {
           <p className="cl-motto" data-reveal>{t("collective.terms.motto")}</p>
         </div>
       </section>
-
-      {/* Issue #699: quiet links to the other doors, near the end, low weight. */}
-      <OtherDoors current="business" />
 
       {/* 8. Closing */}
       <section className="cl-sec cl-close">

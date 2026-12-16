@@ -7,7 +7,6 @@ import { hasSeenCinematicIntro, readGuestTalentName, shouldShowWelcomeBack } fro
 import { tr } from "@/lib/villageCopy";
 import { journeyStepRows } from "@/lib/journeyLabels";
 import { useSceneSrc } from "@/lib/sceneSrc";
-import OtherDoors from "@/components/doors/OtherDoors";
 import "./GameTitle.css";
 
 /**
@@ -595,9 +594,6 @@ const TitleScreen = () => {
             <p className="gt-mono gt-folio">— 1 —</p>
           </div>
         </section>
-
-        {/* Issue #699: quiet links to the other doors, below the first screen, low weight. */}
-        <OtherDoors current="game" />
 
         <section className="gt-sec" id="about" aria-labelledby="gt-about-h">
           <div className="gt-about">

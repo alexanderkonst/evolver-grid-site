@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-import OtherDoors from "@/components/doors/OtherDoors";
 import "./EtalonPage.css";
 
 /**
@@ -203,9 +202,6 @@ export default function EtalonPage() {
           </ol>
         </div>
       </section>
-
-      {/* Issue #699: quiet links to the other doors, near the end, low weight. */}
-      <OtherDoors current="etalon" />
 
       {/* Closing */}
       <section className="et-sec et-close">
