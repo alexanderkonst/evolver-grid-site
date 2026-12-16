@@ -240,6 +240,15 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — License revision: WIP (Sasha, 13:31 MST: «давай пока да документировать и отмечать что это WIP в роудмэпе»)
+
+Status: **WIP**. We keep documenting; nothing is in force. `LICENSE.md` stays as is until the business model is decided.
+
+- Draft: [`license-revision-draft.md`](./license-revision-draft.md) («DRAFT, NOT IN FORCE»).
+- Direction in the draft: no commission on authors, a voluntary tithe instead; the «Shop & Village» principle; etalons as the author's own products; «the client pays before, a community member gifts after»; a gift to authors of modules that worked.
+- Open: in whose name (Sasha personally or Integral Transformation Inc.), see item 9 of the night session below.
+- Order: business model first, then the license text, then a lawyer, then Sasha's yes to publish.
+
 ### 2026-12-16 — Night session 00:13–01:01 MST: everything still open, kept so nothing is lost (Sasha, 01:01: «давай все поставим в роадмэп, не растеряв ничего важного в процессе»)
 
 Status: captured. Each item waits on Sasha's word where marked; none is started.
@@ -252,7 +261,7 @@ Status: captured. Each item waits on Sasha's word where marked; none is started.
 6. **The console for a person (00:35):** «Pro AI has a console»; it matures with the business, gains new abilities and combos, helps with skill upleveling.
 7. **Name check (00:33, not legal advice):** «MY AI» is a Snap Inc. trademark (USPTO reg. 8394635, 2026-08-11, classes 9 and 42; Snap opposes look-alikes). «PRO-AI» has a pending application (Prolook Corp, filed 2026-12-01, class 42). Use «your AI / Pro AI» in explanations, never as product name or logo; lawyer check before any logo. Product name: open («Etalon» / «Уникальный Интеллект» / «Холонический ИИ» / other).
 8. **AI development holomap** (00:18; documented 12:55 on Sasha's «Задокументируй!»): home [AI Self-Improvement Holomap](../holomaps/ai_self_improvement_holomap.md), placed with the AI holomaps, not the ToE (Sasha 12:57). Next: updates to the AI company holomap and holonavigation, proposed to Sasha.
-9. **License: in whose name** (00:54, Sasha: «пока не знаю как решить»): Sasha personally or Integral Transformation Inc. Decided together with the license, after the business model. Hark leans toward the company (hypothesis, before a lawyer). Draft: [`license-revision-draft.md`](./license-revision-draft.md), not in force.
+9. **License: in whose name** (00:54, Sasha: «пока не знаю как решить»): Sasha personally or Integral Transformation Inc. Decided together with the license, after the business model. Hark leans toward the company (hypothesis, before a lawyer). Draft: [`license-revision-draft.md`](./license-revision-draft.md), not in force. Status: WIP (see «License revision: WIP» above).
 10. **Set assembly, first version:** see the item below; to be revisited together.
 
 ### 2026-12-16 — Self-improvement octaves 1 and 2: January (Sasha, 00:20 MST: «запиши ее в роадмэп на январь, и 1 и 2 октавы»; «я вижу как вторую можно довольно быстро организовать»)
