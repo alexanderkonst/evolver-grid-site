@@ -240,6 +240,25 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — Self-improvement octaves 1 and 2: January (Sasha, 00:20 MST: «запиши ее в роадмэп на январь, и 1 и 2 октавы»; «я вижу как вторую можно довольно быстро организовать»)
+
+Status: captured, January 2027. A holomap of AI development in one meta-aspect, self-improvement (Sasha 00:18: «очень вероятно что так … Это будущее которое я строю»). Probable, not yet tested on a live case.
+
+**Octave 1 (one corpus, ours):** scattered → sees itself → one voice → remembers as a graph → grows from use → checks itself → proposes its own next level. Today: between «one voice» and «graph».
+
+**Octave 2 (many corpora: founders, clients, villages):**
+1. Many wholes, each on its own: every founder has their own notes and own AI.
+2. Seen together: all corpora on one map; where people share and where they disagree is visible.
+3. One voice between wholes: shared etalons live in one place, each person's facts stay theirs, linked, not copied.
+4. Graph of graphs: personal graphs joined through the shared library.
+5. Grows from everyone: any player's run improves the shared etalon; the author sees where the module worked.
+6. The network checks itself: divergence and drift visible without a manual session.
+7. The network proposes its own next level: finds gaps and new etalons; people decide the forks.
+
+**Transition hypothesis:** between «one voice» and «graph», and after step 7, an outside push is needed. Octave 1: the team's direction. Octave 2: other people's corpora, i.e. the January builder invitations (item below).
+
+**Octave 3 (later, not January):** the planet: many networks (villages, platforms, other AIs) as one commons of humans and AI, same seven steps one level up.
+
 ### 2026-12-16 — The invitation page IS the Meta-Etalon page; «Add your digitized mastery» in the app stores (Sasha, 00:11 MST: «задокументируй!!!»)
 - No separate invitation page: builders enter the shared world through the Meta-Etalon page `/etalon`.
 - App stores (learning app store, Shift Shop) get a visible section with a button **«Add your digitized mastery»**.
