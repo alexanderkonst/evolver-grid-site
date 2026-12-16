@@ -19,6 +19,12 @@ const render = () =>
     </MemoryRouter>,
   );
 
+// Issue #699 (Sasha, approved 2026-12-15 18:19 CST): every one of the six doors carries one quiet
+// «Other doors» block. The page's own copy and links are asserted below on the page WITHOUT that
+// block, unchanged; the block itself is asserted in its own test.
+const QUIET_LINKS = /<nav class="other-doors"[\s\S]*?<\/nav>/;
+const withoutQuietLinks = (html: string) => html.replace(QUIET_LINKS, "");
+
 // renderToStaticMarkup escapes apostrophes; compare on decoded text.
 const text = (html: string) =>
   html
@@ -28,7 +34,8 @@ const text = (html: string) =>
     .replace(/\s+/g, " ");
 
 describe("/etalon page", () => {
-  const html = render();
+  const fullHtml = render();
+  const html = withoutQuietLinks(fullHtml);
   const plain = text(html);
 
   it("sets the document title and a meta description from the thesis line", () => {
@@ -125,5 +132,13 @@ describe("/etalon page", () => {
     expect(plain).toContain("Find your signal today.");
     expect(plain).not.toMatch(/competitor/i);
     expect(plain).not.toMatch(/formulat/i);
+  });
+
+  it("carries the quiet links to the other five doors, after the steps and not itself (issue #699)", () => {
+    const nav = fullHtml.match(QUIET_LINKS)?.[0] ?? "";
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs.sort()).toEqual(["/", "/ai-os", "/collective", "/products", "/theory"].sort());
+    expect(fullHtml.indexOf('class="other-doors"')).toBeGreaterThan(fullHtml.indexOf("January 2027 launch"));
+    expect(fullHtml.indexOf('class="other-doors"')).toBeGreaterThan(fullHtml.indexOf("</h1>"));
   });
 });

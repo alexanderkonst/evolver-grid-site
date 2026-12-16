@@ -1,0 +1,114 @@
+/* Entry door + rabbit hole (meta-template §9a). Reference: docs/specs/door-rabbit-hole/demo.html.
+   Themable through CSS variables set on the page root; defaults are the night register of the demo. */
+.door, .hole {
+  --door-ink: #eef1ff;
+  --door-dim: #aab2d2;
+  --door-accent: #e8c873;
+  --door-cta-bg: transparent;
+  --door-cta-ink: #eef1ff;
+  --door-cta-line: rgba(232, 200, 115, 0.75);
+  --door-card: #f6f4ef;
+  --door-card-ink: #1b1d29;
+  --door-card-dim: #5e6378;
+  --door-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --door-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  box-sizing: border-box;
+  color: var(--door-ink);
+}
+.door *, .door *::before, .door *::after,
+.hole *, .hole *::before, .hole *::after { box-sizing: border-box; }
+
+/* ── Door: one screen ───────────────────────────────────────────── */
+.door {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 18px; padding: 48px clamp(20px, 5vw, 48px) 32px;
+}
+.door__name {
+  margin: 0; font-family: var(--door-serif); font-weight: 500;
+  font-size: clamp(40px, 11vw, 72px); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.door__fn { margin: 0; max-width: 460px; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.45; color: var(--door-dim); }
+.door__cta {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 48px; padding: 12px 28px; margin-top: 6px; border-radius: 2px;
+  background: var(--door-cta-bg); color: var(--door-cta-ink); text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--door-cta-line);
+  font-family: var(--door-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.door__cta:hover { box-shadow: inset 0 0 0 1px var(--door-accent); background: rgba(232, 200, 115, 0.1); }
+.door__cta:focus-visible, .door__arrow:focus-visible, .hole__tap:focus-visible,
+.hole__crumb:focus-visible, .hole__deeper:focus-visible, .hole__act:focus-visible { outline: 2px solid var(--door-accent); outline-offset: 3px; }
+.door__arrow {
+  margin-top: 14px; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+  background: none; border: 0; cursor: pointer; font-size: 28px; color: var(--door-dim);
+  animation: door-bob 1.8s ease-in-out infinite;
+}
+@keyframes door-bob { 50% { transform: translateY(8px); } }
+
+/* Door image */
+.door-art { width: clamp(150px, 34vw, 190px); height: clamp(150px, 34vw, 190px); color: var(--door-accent); }
+.door-art--orb {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(143, 162, 255, 0.33) 40%, transparent 70%),
+    conic-gradient(from 0deg, #e8c873, #8fa2ff, #c39bff, #e8c873);
+  animation: door-spin 14s linear infinite, door-breathe 5s ease-in-out infinite;
+}
+.door-art--hexagram { overflow: visible; }
+.door-art__ring { opacity: 0.45; transform-origin: 100px 100px; animation: door-breathe-svg 6s ease-in-out infinite; }
+.door-art__tri { transform-origin: 100px 100px; }
+.door-art__tri--a { animation: door-spin 40s linear infinite; }
+.door-art__tri--b { animation: door-spin 40s linear infinite reverse; }
+.door-art__core { transform-origin: 100px 100px; animation: door-breathe-svg 4s ease-in-out infinite; }
+@keyframes door-spin { to { transform: rotate(360deg); } }
+@keyframes door-breathe { 50% { scale: 1.06; } }
+@keyframes door-breathe-svg { 50% { transform: scale(1.06); } }
+
+/* ── Rabbit hole ────────────────────────────────────────────────── */
+.hole {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  padding: 40px 16px 80px; gap: 16px; text-align: center;
+}
+.hole__title {
+  margin: 0; max-width: 560px; font-family: var(--door-serif); font-weight: 500;
+  font-size: clamp(24px, 4.4vw, 34px); line-height: 1.25; letter-spacing: 0.04em;
+}
+.hole__crumbs { min-height: 22px; font-size: 14px; color: var(--door-dim); }
+.hole__crumb { background: none; border: 0; padding: 4px 2px; color: var(--door-ink); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.hole__stack { position: relative; width: min(340px, 86vw); height: 470px; margin-top: 8px; }
+.hole__card {
+  position: absolute; inset: 0; border-radius: 22px; background: var(--door-card); color: var(--door-card-ink);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden; text-align: left; transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s;
+}
+.hole__c { height: 100%; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+/* The contents are blurred until the card is opened: only the layout reads. */
+.hole__c > :not(.hole__deeper):not(.hole__act) { filter: blur(9px); transition: filter 0.45s; }
+.hole__card.is-open .hole__c > * { filter: none; }
+.hole__c h3 { margin: 0; font-family: var(--door-serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.hole__tag { font-size: 12px; color: var(--door-card-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+.hole__img { flex: 1; min-height: 70px; border-radius: 14px; background: linear-gradient(135deg, #c9d3ff, #f3d9a6); }
+.hole__ln { height: 10px; border-radius: 5px; background: rgba(27, 29, 41, 0.2); }
+.hole__ln--s { width: 60%; }
+.hole__body { margin: 0; font-size: 15px; line-height: 1.5; color: var(--door-card-ink); }
+.hole__deeper, .hole__act {
+  position: relative; z-index: 3; align-self: flex-start; min-height: 40px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid rgba(27, 29, 41, 0.35); background: none; color: var(--door-card-ink);
+  font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+}
+.hole__tap { position: absolute; inset: 0; z-index: 2; background: transparent; border: 0; cursor: pointer; }
+.hole__pill {
+  position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: rgba(11, 14, 26, 0.82); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; white-space: nowrap;
+}
+.hole__count { margin: 0; font-size: 14px; color: var(--door-dim); min-height: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .door-art--orb, .door-art__ring, .door-art__tri, .door-art__core, .door__arrow { animation: none; }
+  .hole__card, .hole__c > * { transition: none; }
+  .door__cta { transition: none; }
+}

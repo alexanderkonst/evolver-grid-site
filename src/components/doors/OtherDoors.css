@@ -1,0 +1,50 @@
+/* Quiet links between the six doors (issue #699). Low weight on purpose: small text, no fill,
+   no button, colour inherited from the page, whole block dimmed. */
+.other-doors {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 56px) clamp(20px, 5vw, 48px);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  opacity: 0.62;
+}
+.other-doors__h {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.other-doors__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px 28px;
+}
+@media (min-width: 640px) {
+  .other-doors__list { grid-template-columns: 1fr 1fr; }
+}
+.other-doors__a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 7px 0;
+  min-height: 32px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.other-doors__name { font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.other-doors__line { opacity: 0.8; }
+.other-doors__a:hover .other-doors__name,
+.other-doors__a:focus-visible .other-doors__name { text-decoration-color: currentColor; }
+.other-doors__a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .other-doors__name { transition: none; }
+}

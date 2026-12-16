@@ -1,10 +1,21 @@
-/** /products — public offer catalogue, using Ignite's editorial design grammar. */
+/**
+ * /products: door 6 of the six (issue #699): etalons, phase-shift technologies and products as one
+ * story (insight → shift → etalon → product → button), in the shape of meta-template §9a:
+ * door (hero) → rabbit hole → the catalogue. /library is reached from inside the door; every old
+ * route and product subroute is untouched. Catalogue below the hole: Ignite's editorial grammar.
+ */
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { marketDoor } from "@/data/marketDoorCopy";
 import { ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-import { ProductCta, ProductEyebrow, ProductHero, ProductLanding } from "@/components/products/ProductLanding";
+import Door from "@/components/doors/Door";
+import RabbitHole, { type HoleNode } from "@/components/doors/RabbitHole";
+import OtherDoors from "@/components/doors/OtherDoors";
+import { useHoleLabels } from "@/components/doors/useHoleLabels";
+import "@/components/doors/doors.css";
+import { ProductCta, ProductEyebrow, ProductLanding } from "@/components/products/ProductLanding";
 import { Ornament } from "@/lib/landingDesign";
 import { cn } from "@/lib/utils";
 
@@ -95,16 +106,63 @@ const ProductCard = ({ def, muted = false }: { def: ProductCardDef; muted?: bool
   );
 };
 
+const CATALOGUE_ID = "products-catalogue";
+
 const ProductsPage = () => {
   const { t } = useTranslation();
+  const holeLabels = useHoleLabels();
+
+  const hole: HoleNode = {
+    title: t("productsDoor.holeTitle"),
+    cards: [
+      {
+        title: t("productsDoor.cards.insight.title"),
+        body: t("productsDoor.cards.insight.body"),
+        action: { label: t("productsDoor.cards.insight.action"), href: "/library" },
+      },
+      {
+        title: t("productsDoor.cards.shift.title"),
+        body: t("productsDoor.cards.shift.body"),
+        action: { label: t("productsDoor.cards.shift.action"), href: "/library" },
+      },
+      {
+        title: t("productsDoor.cards.etalon.title"),
+        body: t("productsDoor.cards.etalon.body"),
+        action: { label: t("productsDoor.cards.etalon.action"), href: `#${CATALOGUE_ID}` },
+      },
+      {
+        title: t("productsDoor.cards.product.title"),
+        body: t("productsDoor.cards.product.body"),
+        action: { label: t("productsDoor.cards.product.action"), href: `#${CATALOGUE_ID}` },
+      },
+    ],
+  };
 
   return (
     <>
       <SEO title={t("products.title")} description={t("products.seoDescription")} path="/products" />
-      <ProductLanding>
-        <ProductHero eyebrow={t("products.eyebrow")} title={t("products.title")} subtitle={t("products.intro")}>
+      <ProductLanding
+        className="door6-page"
+        before={
+          <div className="door6">
+            <Door
+              name={t("productsDoor.name")}
+              fn={t("productsDoor.fn")}
+              action={{ label: t("productsDoor.cta"), href: `#${CATALOGUE_ID}` }}
+              holeId="products-hole"
+              arrowLabel={t("productsDoor.arrow")}
+              image="orb"
+            />
+            <RabbitHole id="products-hole" root={hole} labels={holeLabels} />
+          </div>
+        }
+      >
+        <header id={CATALOGUE_ID} className="text-center space-y-4 pt-4 scroll-mt-6">
+          <ProductEyebrow>{t("products.eyebrow")}</ProductEyebrow>
+          <h2 className="product-title text-3xl sm:text-4xl">{t("products.title")}</h2>
+          <p className="product-body text-base sm:text-lg italic max-w-md mx-auto">{t("products.intro")}</p>
           <Ornament />
-        </ProductHero>
+        </header>
 
         <section className="text-center space-y-4 max-w-lg mx-auto" aria-labelledby="products-summary">
           <ProductEyebrow>{t("products.summaryEyebrow")}</ProductEyebrow>
@@ -142,6 +200,17 @@ const ProductsPage = () => {
           </div>
           {RD_CARDS.map(def => <ProductCard key={def.key} def={def} muted />)}
         </section>
+
+        <section className="text-center space-y-4" aria-labelledby="products-library">
+          <ProductEyebrow>{t("library.growthSequence")}</ProductEyebrow>
+          <h2 id="products-library" className="product-title text-2xl">{t("productsDoor.library.heading")}</h2>
+          <p className="product-body text-base italic max-w-md mx-auto">{t("library.indexIntro")}</p>
+          <div>
+            <Link to="/library" className="product-quiet-link text-sm">{t("productsDoor.library.link")}</Link>
+          </div>
+        </section>
+
+        <OtherDoors current="shifts" />
 
         <footer className="text-center space-y-6 pb-8">
           <Ornament />

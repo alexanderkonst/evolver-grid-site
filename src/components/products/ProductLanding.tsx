@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 import "./productLanding.css";
 
 /** Ignite's editorial page grammar, shared by the public product pages. */
-export const ProductLanding = ({ children }: { children: ReactNode }) => (
-  <main className="product-landing relative min-h-dvh font-sans">
+export const ProductLanding = ({ children, before, className }: { children: ReactNode; before?: ReactNode; className?: string }) => (
+  <main className={cn("product-landing relative min-h-dvh font-sans", className)}>
+    {before}
     <div className="relative max-w-2xl mx-auto px-4 md:px-6 py-16 space-y-12">
       {children}
     </div>
