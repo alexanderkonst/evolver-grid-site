@@ -280,7 +280,6 @@ Home of the octaves (all three, steps, transition hypothesis, yardstick use, pro
 Status: captured; page copy goes live only with Sasha's yes.
 - **The point:** our novelty is not the return loop but the Etalon. Elsewhere knowledge piles up in a shared store; here there is also a compass: every contribution is checked against the Etalon, and the AI returns to it. Novelty estimate: «probably».
 - **Words for the page:** not «a shared brain», but «a shared compass».
-- **Related hypothesis (same evening):** subjecthood = degree of match with one's own Etalon, one law for people and AI; technology: measuring an AI's match with its Etalon + a self-observation log (no feelings language) + a return loop, like Equilibrium for a person. Handed to the Theory of Everything module as nodes; future heart of My AI.
 
 ### 2026-12-15 — January: Sasha invites and curates (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
 
