@@ -21,6 +21,19 @@ The whole gathers in itself (Essence, Equilibrium), expresses itself (Excalibur)
 - Each step has evidence on its own: the canvases of Karime, Eva and Elya; Sasha's own path; etalons that other AIs run.
 - Incomplete: nobody has yet passed all four steps in a row.
 
+## Cases by step (2026-12-16, from the canvases in the private ledger)
+Status: **evidence exists, incomplete.** Nobody has passed all four in a row.
+
+| Person | Essence | Equilibrium | Excalibur | Etalon |
+|---|---|---|---|---|
+| Sasha | ✅ his canvas v1.13 | ✅ his own Equilibrium, daily use | ✅ $555 session sold | 🔄 etalons published; run by others without him: not proven |
+| Eva | ✅ Uniqueness v2.0, Myth v2.1 | ❔ not measured | ✅ offer «Рождение Солнца» sold, $3,300 (2026-11-24); tagline v1.1 | 🔄 «personal theme» product: first buyer candidate |
+| Karime | ✅ Uniqueness 9.7/10 | ❔ not measured | 🔄 tagline v2.0 working; funnel live since 2026-06 | ❌ |
+| Elya | ✅ Uniqueness v1.3 | ❔ not measured | 🔄 business in one sentence v0.2, no sale yet | ❌ |
+
+**Gaps:** (1) Equilibrium is not measured for anyone but Sasha: no shared sign of "came into balance with life". (2) Etalon: no one's product yet runs for a stranger without its author.
+**Furthest along:** Eva (only one with a sold offer and a product candidate). Taking her through to the end is the first full run; Sasha chooses.
+
 ## Open
 - Does a person see their etalon before equilibrium or after (Sasha, 17:29: «тут пока чуть-чуть плаваю»).
 - The function of the four E as a whole: Sasha sees it coming; not yet one sentence.
