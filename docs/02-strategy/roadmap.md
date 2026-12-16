@@ -800,7 +800,7 @@ A unique face of eternity.
 ## 🔮 Parked / Future
 
 ### Parked (2026-12-15) — Trust and vandalism in the shared world (Sasha, 22:02 and 23:01 MST)
-- Trust on the Couchsurfing model: vouches strongest (a voucher loses trust if their person vandalizes), then accepted contributions, then real photos and a filled profile. No identity check. Levels unlock more rights step by step.
+- Trust as an integrated model (no single namesake; draws on Couchsurfing vouches and Discourse trust levels, among others): vouches strongest (a voucher loses trust if their person vandalizes), then accepted contributions, then real photos and a filled profile. No identity check. Levels unlock more rights step by step.
 - Offer the same model to players for their own communities.
 - Shop & Village: your shop is yours and cannot be vandalized; shared things are only proposed and accepted. One real place = one village = one channel.
 - When: now Sasha accepts every shared change; switch on when the first outside contributors arrive. Details: [shared world rules §9–§11](../core/synthesis/shared-world-rules-synthesis.md).
