@@ -17,11 +17,9 @@
 ## Interpretation *(Evolver, interpretation)*
 The whole gathers in itself (Essence, Equilibrium), expresses itself (Excalibur), becomes part of something bigger (Etalon). A cycle because someone's etalon becomes a seed of another's essence.
 
-## Evidence by step (partial)
-- Essence: the top-talent reveal and uniqueness canvases (many live cases).
-- Equilibrium: Equilibrium calibration (live, few cases).
-- Excalibur: Unique Offer, sixth canvas artifact (Sasha's own; others in progress).
-- Etalon: first etalon-products by authors (Eva as first case of someone else's etalon working without the author: not yet tested).
+## Evidence (agreed with Sasha, 2026-12-16 17:31 MST «Ок!»)
+- Each step has evidence on its own: the canvases of Karime, Eva and Elya; Sasha's own path; etalons that other AIs run.
+- Incomplete: nobody has yet passed all four steps in a row.
 
 ## Open
 - Does a person see their etalon before equilibrium or after (Sasha, 17:29: «тут пока чуть-чуть плаваю»).
