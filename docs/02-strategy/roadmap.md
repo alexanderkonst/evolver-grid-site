@@ -240,6 +240,18 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — The Console: one AI that knows you, a shared layer with living authors (Sasha, 16:08 MST: «ДА!!!!!! ЭТО НЕВЕРОЯТНО! Создай из этого задачи пожалуйста.»)
+
+**Why (Sasha's words, 16:08):** without this, humanity heads into a dead end: current models pour humanity's potential into one brain with no authorship and with room for misuse. Two problems only this split solves: **trust** (only your own AI knows you; what goes into the shared layer is masters' etalons, never your data; like a family doctor and medical science) and **authorship** (the shared layer has living authors who get recognition, tips and clients). Sasha: «моя ответственность — максимально дать знать об этом».
+**Name:** the player meets one AI, the Console (Пульт / El Control). Not two names on one screen; the risk of two names is solved by the name Console (Sasha, 16:08). «My AI» is not used (Sasha, 15:50).
+
+- [ ] **C1 Words.** Replace My AI / Pro AI with the Console in the glossary and across the repo; the two layers live only in explanations and on the builder page, never in the player's menu.
+- [ ] **C2 Authorship mark.** In the player's Console a step from a shared etalon shows its author: «this step is from Marina's etalon», name, face, thanks and tip. No switches.
+- [ ] **C3 My set.** The set user sees which modules are in their Console and can add or remove them; the only place the shared layer shows as a list.
+- [ ] **C4 Builder console** (for founders with a shop): turn one's mastery into a clean module for other people's Consoles and see where it worked. The builder stays a player with their own Console.
+- [ ] **C5 Trust rule, in writing.** Personal data never enters the shared layer; only etalons do. Hypothesis until checked by a lawyer; then it goes into the terms and onto /ai.
+- [ ] **C6 Let it be known.** One piece in Sasha's voice: why one shared brain without authors is a dead end, and what the Console changes (trust + authorship). Draft first; publishing only on Sasha's yes.
+
 ### 2026-12-16 — Open the shops in the Village (Sasha, 14:33 MST: «Магазины откроем, да. Поставь эту задачу в roadmap.»)
 
 - **Formula, used wherever relevant** (Sasha, decree 01:08 MST): **«Открой Магазин в Деревне.»** EN/ES wording: not set yet, decided with Sasha (three-language glossary).
