@@ -19,7 +19,7 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 ## 1. Three rings
 - **Roast.** Rings read as ranks (who is higher), not as speeds. Risk of a frozen core (no way for the core to learn). The ring 2 / ring 3 border is fuzzy.
 - **Precedents.** Pace layering (Stewart Brand): nature, culture, governance, infrastructure, commerce, fashion; slow layers stabilize, fast layers innovate, each at its own speed. Constitutions: the core changes, but slowly and by wide consent. Biology: DNA changes by rare mutation tested in living bodies.
-- **More whole.** Rings are **tempos of change**, not ranks: villages change daily, frames by season, the core by year and wide consent. **The core changes only through practice:** a proposed core change first lives in one or more villages and shows its fruit, then is ratified. **Fractal:** every village has its own three rings inside (its own core, its own roads, its own houses): a holon in the holon.
+- **More whole.** Rings are **tempos of change**, not ranks: villages change daily, frames by season, the core by year and wide consent. **The core changes only through practice:** a proposed core change first lives in one or more villages and shows its fruit, then is ratified. **Fractal:** every village has its own three rings inside (its own core, its own roads, its own shops): a holon in the holon.
 - **Recommend:** keep the three rings as the public picture; define them by tempo; add "ratified by practice" for the core; make it fractal. Sure the tempo framing is cleaner: very likely.
 
 ## 2. Stewards (who holds the core and frames)
@@ -48,7 +48,7 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 
 ## 6. One-liner
 - **Roast.** "Законы физики хранит команда" sounds like a closed elite, and laws of physics are not "kept" by people.
-- **More whole (AA rule, adapted):** «Каждая деревня свободна во всём, кроме того, что касается других деревень и мира целиком». Short variant: «Строй свою деревню. Дороги прокладываем вместе. Законы мира меняем медленно и только вместе».
+- **More whole (AA rule, adapted):** «Каждая деревня свободна во всём, кроме того, что касается других деревень и мира целиком». Short variant: «Строй свой шоп. Деревню строим вместе. Законы мира меняем медленно и только вместе». Frame: **Shop & Village** (Sasha, 2026-12-15 23:28 MST).
 
 ## 7. Invitation page
 - **Roast.** A page that opens with rules does not invite. People come for the call, then stay for the rules.
@@ -61,7 +61,7 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 - Use of the name without the seal: the seal is the only defence that works at a distance.
 
 ## 9. Vandalism and trust (Sasha's question 2026-12-15 22:02; parked in the roadmap)
-- **Architecture first:** your village is yours, so nobody can vandalize it; nothing shared (core, frames, graph, defaults) is written directly, only proposed and accepted (as in git and Wikipedia pending changes). Vandalism then costs a rejected proposal, not damage.
+- **Architecture first:** your shop is yours, so nobody can vandalize it; nothing shared (core, frames, graph, defaults) is written directly, only proposed and accepted (as in git and Wikipedia pending changes). Vandalism then costs a rejected proposal, not damage.
 - **Progressive trust, not ID:** levels earned by accepted contributions and time (Discourse trust levels 0–4); higher levels unlock more (publish to testing, review others).
 - **Vouching:** a newcomer can be invited by a member, and the invite tree is visible (Lobsters); a vandal costs their voucher some trust.
 - **Real photo and name:** helps a little with accountability, but is cheap to fake now; reputation from contribution holds better. KYC not needed.
@@ -72,7 +72,7 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 - **What a village is in fact (today):** a real place (San Pancho first) shown in the game from real photos and its iconic buildings; places in it are modules (Café, Market, Academy, Workshop...); its people are the players who chose it as their current location. Their business travels with them; the store lives online.
 - **Rule:** one real place = one village = one channel. Not many groups per place.
 - **Against the irreplaceable leader:** village stewards rotate on terms (AIESEC) with one seat by lot (Athens), as in §2. The village lives on its people, not on one person's energy.
-- **Open (Evolver's proposal, needs Sasha's yes):** the word «деревня» now means two things: the shared real place and «build your own village» (a founder's own space, §1, §6). Proposal: the village is only the shared place; what a founder builds inside it is their own house/workshop. Then the one-liner becomes «Строй свой дом. Деревню строим вместе…».
+- **Decided (Sasha «Да! SHOP & VILLAGE», 2026-12-15 23:28 MST):** «village» means only the shared real place; what a founder builds is their own **shop**. Pair: **Shop & Village**. One-liner: «Строй свой шоп. Деревню строим вместе…».
 
 ## 11. Trust levels on the Couchsurfing model (Sasha 2026-12-15 23:01 MST; roadmap, parked until outside contributors)
 - **His words:** «По системе каучсерфинга! ваучи, кто заваучился. Там это блестяще работало. Ваучи были самым мощным источником доверия, плюс настоящие фото, плюс профиль заполненный.»
