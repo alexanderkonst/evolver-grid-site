@@ -1,0 +1,57 @@
+# AI Self-Improvement Holomap (v0.1, hypothesis)
+
+> **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves; the roadmap and the holonavigation run link here.
+
+## What it is
+A holomap of AI development in one meta-aspect: **self-improvement**, how a whole (a corpus, an AI, a network) gets better at getting better. The other AI holomap (8 modules × 7 stages, in `.agent/self-awareness-skill.md`) shows *what* an AI is made of and how far each part has grown; this one shows *how the growing itself grows*. It cuts across all eight modules.
+
+**Primitive underneath:** the whole returning to its own etalon, a little faster each turn (Technology 205).
+
+## Octave 1: one corpus (ours)
+1. Scattered: each doc written from its own moment.
+2. Sees itself: one inventory of all concepts with their sources.
+3. One voice: each fact has one home, everything else links to it.
+4. Remembers as a graph: concepts as nodes, relations as edges.
+5. Grows from use: every run of an etalon leaves the etalon better (Technology 204).
+6. Checks itself: every change to the core triggers the check, not a session.
+7. Proposes its own next level: names its own gaps and phase transitions; people decide the forks.
+
+**Where we are (2026-12-16):** between 3 «one voice» and 4 «graph». Evidence: the inventory of the four core docs is nearly done; the graph import waits on it.
+
+## Octave 2: many corpora (founders, clients, villages)
+1. Many wholes, each on its own: every founder has their own notes and own AI.
+2. Seen together: all corpora on one map; shared ground and disagreements visible.
+3. One voice between wholes: shared etalons in one place, each person's facts stay theirs, linked, not copied.
+4. Graph of graphs: personal graphs joined through the shared library.
+5. Grows from everyone: any player's run improves the shared etalon; the author sees where the module worked.
+6. The network checks itself: divergence and drift visible without a manual session.
+7. The network proposes its own next level: finds gaps and new etalons; people decide the forks.
+
+## Octave 3: the planet (later)
+Many networks (villages, platforms, other AIs) as one commons of humans and AI. The same seven steps, one level up.
+
+## Transition hypothesis
+Between «one voice» and «graph», and after step 7, an outside push is needed. Octave 1: the team's direction. Octave 2: other people's corpora (the January builder invitations).
+
+## Use as a yardstick
+A yardstick is an etalon used to measure: a fixed reference a piece of work is held against to say where it stands and whether it moved. Every work item on the roadmap is placed on one step of this map; progress of the system = a step reached and proven, not a task closed.
+
+Proof signal per step (first draft): 2 = one inventory exists · 3 = a re-run finds no contradictions outside the owner's open forks · 4 = concepts live in the graph and a query answers from it · 5 = a run left a recorded improvement in its etalon · 6 = a core change triggered the check without a human · 7 = the system proposed a next step the owner accepted.
+
+## Technologies it stands on (library)
+- Technology 3, AI That Knows Itself (metacognition measurably raised by one document).
+- Technology 154, The Mirror Must Not Lag (a stale self-model is a confident lie).
+- Technology 204, The Etalon Grows by Its Own Use.
+- Technology 205, The Primitive of the Whole Project.
+- Candidate (not yet in the library): fit measurement + return loop for AI, how closely an AI matches its own etalon after each piece of work, and the loop notice → name → correct → lesson into the etalon.
+
+## Where it belongs
+Theory of Everything, next to the holon of intelligence (each AI whole for its person and part of the shared library). Hand-off to the ToE project noted 2026-12-16.
+
+## Open
+- Placement of octave 1 steps against real evidence (Sasha's check).
+- Whether the other meta-aspects of AI (e.g. values, ecology between AIs) each get their own holomap.
+- Updates this implies for the AI company holomap and the holonavigation template (proposed, not applied).
+
+## Changelog
+- v0.1 (2026-12-16): first home for the octaves, from the night session 2026-12-15/16.
