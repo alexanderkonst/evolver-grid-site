@@ -81,6 +81,8 @@
 ## 🌕 Focus — December 2026: Etalon to the January launch
 
 > **Goal (Sasha, 2026-12-06 13:57 MST):** prepare Etalon for launch in January 2027. Order is Sasha's. The roadmap is updated when we update it (Sasha, 2026-12-06 14:10: this file is the single source for platform insights).
+
+**▶ Order of work now (Sasha, 2026-12-15 21:17 MST; first in this roadmap):** (1) the four inventory docs land (PR #701, graph untouched); (2) **Theory of Everything written in full**, done when Sasha says «записано»; (3) shift the corpus to «one voice» (Equilibrium step); (4) import the 495 concepts into the graph ([inventory](../core/synthesis/inventory-2026-12.md)); (5) the remaining ~660 docs in batches ([§7d](../core/synthesis/roadmap-through-map-2026-12.md)). The graph is not groomed before step 4.
 >
 > *Etalon in seven steps (the system description): [`docs/core/etalon.md`](../core/etalon.md#the-system-in-seven-steps-sasha-2026-12-06). Invitation rules: [`outreach_strategy_2026-07.md`](outreach_strategy_2026-07.md#v41--december-6-2026--selective-invitation-to-the-founders-collective).*
 
