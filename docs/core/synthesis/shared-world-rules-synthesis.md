@@ -48,7 +48,7 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 
 ## 6. One-liner
 - **Roast.** "Законы физики хранит команда" sounds like a closed elite, and laws of physics are not "kept" by people.
-- **More whole (AA rule, adapted):** «Каждая деревня свободна во всём, кроме того, что касается других деревень и мира целиком». Short variant: «Строй свой шоп. Деревню строим вместе. Законы мира меняем медленно и только вместе». Frame: **Shop & Village** (Sasha, 2026-12-15 23:28 MST).
+- **More whole (AA rule, adapted):** «Каждая деревня свободна во всём, кроме того, что касается других деревень и мира целиком». Short variant: «Строй свой магазин. Деревню строим вместе. Законы мира меняем медленно и только вместе». Frame: **Shop & Village** (Sasha, 2026-12-15 23:28 MST). Translations (Sasha, 2026-12-16 00:13 MST): shop = «магазин» in Russian, «tienda» in Spanish; Russian short variant: «Строй свой магазин. Деревню строим вместе».
 
 ## 7. Invitation page
 - **Roast.** A page that opens with rules does not invite. People come for the call, then stay for the rules.
