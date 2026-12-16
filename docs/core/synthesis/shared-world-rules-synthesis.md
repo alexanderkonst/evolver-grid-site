@@ -74,6 +74,11 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 - **Against the irreplaceable leader:** village stewards rotate on terms (AIESEC) with one seat by lot (Athens), as in §2. The village lives on its people, not on one person's energy.
 - **Open (Evolver's proposal, needs Sasha's yes):** the word «деревня» now means two things: the shared real place and «build your own village» (a founder's own space, §1, §6). Proposal: the village is only the shared place; what a founder builds inside it is their own house/workshop. Then the one-liner becomes «Строй свой дом. Деревню строим вместе…».
 
+## 11. Trust levels on the Couchsurfing model (Sasha 2026-12-15 23:01 MST; roadmap, parked until outside contributors)
+- **His words:** «По системе каучсерфинга! ваучи, кто заваучился. Там это блестяще работало. Ваучи были самым мощным источником доверия, плюс настоящие фото, плюс профиль заполненный.»
+- **Sources of trust, strongest first:** (1) vouches: a member stakes their own trust on someone; who vouched for a vandal loses trust too; (2) accepted contributions; (3) real photos and a filled profile (help a little, easy to fake). No identity check.
+- **Also an offer:** players can use the same trust model in their own communities (Sasha: «Это мы можем кстати людям тоже предлагать»).
+
 ## Open
 - ~~Sasha's yes to the concept~~ (yes, 2026-12-15 22:56). Next: the invitation page.
 - When the core moves from the owner to stewards: Sasha's timing.
