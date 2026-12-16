@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useTaglineLockups } from "@/lib/taglineLockups";
 import aleksandrPhoto from "@/assets/aleksandr-photo.jpeg";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import OtherDoors from "@/components/doors/OtherDoors";
 import { buildLocalePath, initialLocaleScope, LOCALE_STORAGE_KEY } from "@/i18n/localeScope";
 import "./YouBeOriginal.css";
 
@@ -105,6 +106,9 @@ export default function YouBeOriginal() {
           ))}
         </div>
       </section>
+
+      {/* Issue #699: quiet links to the other doors, mid-page, low weight. */}
+      <OtherDoors current="game" />
 
       <aside className="you-neural">
         <blockquote className="you-neural-note">{t("youpage.neuralNote")}</blockquote>
