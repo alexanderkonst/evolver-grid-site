@@ -240,6 +240,12 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — Open the shops in the Village (Sasha, 14:33 MST: «Магазины откроем, да. Поставь эту задачу в roadmap.»)
+
+- **Formula, used wherever relevant** (Sasha, decree 01:08 MST): **«Открой Магазин в Деревне.»** EN/ES wording: not set yet, decided with Sasha (three-language glossary).
+- **Task:** open authors' shops in the Village. A shop = a filter of the one catalog by author (see «Art Gallery and one catalog», 2026-12-08), with the «Shop & Village» principle from the license draft.
+- **Open:** whose shop opens first (Sasha's, with his modules and the $555 session, or Evolver's as the first resident); «open» = a live page on the platform or first a description of what is inside. Decided with Sasha.
+
 ### 2026-12-16 — License revision: WIP (Sasha, 13:31 MST: «давай пока да документировать и отмечать что это WIP в роудмэпе»)
 
 Status: **WIP**. We keep documenting; nothing is in force. `LICENSE.md` stays as is until the business model is decided.
