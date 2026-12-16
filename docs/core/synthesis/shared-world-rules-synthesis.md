@@ -59,6 +59,13 @@ Missing in v0 and added below: immune system (sanctions), conflict resolution, r
 - Conflict: first between the two villages, then a steward circle, then the right of appeal (AA Concept V).
 - Use of the name without the seal: the seal is the only defence that works at a distance.
 
+## 9. Vandalism and trust (Sasha's question 2026-12-15 22:02; parked in the roadmap)
+- **Architecture first:** your village is yours, so nobody can vandalize it; nothing shared (core, frames, graph, defaults) is written directly, only proposed and accepted (as in git and Wikipedia pending changes). Vandalism then costs a rejected proposal, not damage.
+- **Progressive trust, not ID:** levels earned by accepted contributions and time (Discourse trust levels 0–4); higher levels unlock more (publish to testing, review others).
+- **Vouching:** a newcomer can be invited by a member, and the invite tree is visible (Lobsters); a vandal costs their voucher some trust.
+- **Real photo and name:** helps a little with accountability, but is cheap to fake now; reputation from contribution holds better. KYC not needed.
+- **When:** now the owner accepts every shared change; add trust levels when the first outside contributors arrive.
+
 ## Open
 - Sasha's yes to the concept, then the invitation page.
 - When the core moves from the owner to stewards: Sasha's timing.
