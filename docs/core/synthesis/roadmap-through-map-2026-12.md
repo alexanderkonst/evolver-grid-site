@@ -467,6 +467,12 @@ Hygiene edits in the owner files (canon L210, meta-template L126, context.md row
 - **C15 «Planetary OS» → timestamp + carry-over.** The being was named the Etalon on 2026-12-09; «Planetary OS» is older and goes to genealogy. Its non-contradicting finding (an operating system at planetary scale) is already carried by etalon.md's horizon, «a living planetary nervous system». Wording edits go into the owner-file batch.
 - **Still Sasha's: C8, the 10%.** The four relations are different objects (no contradiction), but which survive is money.
 
+## 7d. Next piece: the rest of the corpus (Sasha, 2026-12-15 20:23 MST: «важно иметь в виду следующий кусок, и поставить в роадмэп»)
+- **What we have:** the inventory holds 495 load-bearing concepts of the core, each linked to its line, drawn from 17 key docs.
+- **What is not yet covered:** the repo holds 677 docs. The other ~660 are not inventoried.
+- **The piece:** run the same inventory over them in batches (by folder, highest-load first), with the BI-01 check on every disagreeing pair; new concepts join the graph after the 495.
+- **Order:** after the shift to «one voice» and the import of the 495; it is the first large job for the button of buttons, sized to available compute.
+
 ## 8. Open for Sasha (the order matters)
 
 1. Step 1: the word for meta-template's five building blocks; yes or no on the Universe as reference.
