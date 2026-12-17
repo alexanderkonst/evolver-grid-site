@@ -23,7 +23,7 @@ Nothing here is new content to invent. It is assembly.
 | 1 | **Definition** | The canonical public definition of founder-market fit | [`docs/02-strategy/founder_market_fit.md`](../02-strategy/founder_market_fit.md) |
 | 2 | **Theory** | Why a business is the outer form of a person, and how fit forms | Unique Business theory in [`unique_business_playbook.md`](../03-playbooks/unique_business_playbook.md) Parts 0 and I |
 | 3 | **Instrument** | The reads that measure fit: uniqueness, ripeness, transition | Technology 123 (Ripeness Vector); `docs/holomaps/transition_holomap.md`; `docs/holomaps/uniqueness_holomap.md`; the existing quiz |
-| 4 | **Method** | The repeatable process that produces fit, and the canvas it outputs | `unique_business_playbook.md` Parts II-IV; the UB canvas (artifact list: [canvas §3](../templates/unique-business-canvas.md#3-the-six-artifacts-and-the-derivation-order-underneath); Sasha, 2026-12-15 21:23 MST) |
+| 4 | **Method** | The repeatable process that produces fit, and the canvas it outputs | `unique_business_playbook.md` Parts II-IV; the UB canvas (7 artifacts) |
 | 5 | **Proof** | Named unit-level cases where fit was produced | `docs/02-strategy/unique-businesses/*.md` — **consent required per person before any public use** |
 
 **Also carry:** Technology 142 (Only You Should Be Able to Build It), which supplies the founder-facing principle and the four-degree decision tree. That table is the most immediately useful thing on the page for a visitor.

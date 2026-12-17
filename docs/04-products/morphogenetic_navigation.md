@@ -244,7 +244,7 @@ Since then, the [Morphogenetic Holomap](../02-strategy/morphogenetic_holomap.md)
 | **Holo Maps** (Phase Shift Technology 2) | Morphogenetic Navigation IS the upgrade Holo Maps were waiting for. Same concept — now with 27-perspective framework + timing layer |
 | **27-Perspective Framework** (Phase Shift Technologies 15, 42, 63, 66) | The structural backbone. 12 base + 13th center + second octave + 27th crystallization |
 | **Holonic Seeing Skill** | The operational protocol for applying 27 perspectives. The AI modus operandi |
-| **Unique Business Canvas** | A morphogenetic map of one founder's business emergence. The artifacts = partial perspectives (list and count: [canvas §3](../templates/unique-business-canvas.md#3-the-six-artifacts-and-the-derivation-order-underneath); Sasha, 2026-12-15 21:23 MST) |
+| **Unique Business Canvas** | A morphogenetic map of one founder's business emergence. 7 artifacts = partial perspectives |
 | **Zone of Genius** | Maps ONE perspective (UL-Essence — the individual's irreducible gift). The morphogenetic map holds all 27 |
 | **The Two Shocks** (Phase Shift Technology 66) | Mi-Fa = love (holding all perspectives). Si-Do = crystallization (landing in material form). These are the transition physics of the octave |
 | **Planetary OS** | The morphogenetic map AT CIVILIZATIONAL SCALE. Population of holo maps = the OS |
@@ -303,7 +303,7 @@ The holomap methodology is fractal. Every unique business IS a holon, and every 
 
 | Dimension | What's mapped |
 |-----------|--------------|
-| Artifact precision | Where each canvas artifact sits on the precision scale (list: [canvas §3](../templates/unique-business-canvas.md#3-the-six-artifacts-and-the-derivation-order-underneath)) |
+| Artifact precision | Where each of the 7 artifacts sits on the precision scale |
 | Shadow status | Which shadow is active, which is integrated |
 | Revenue vs. development | Financial milestones plotted against developmental stages |
 | Inner-outer tension | Gap between founder clarity and market traction |
