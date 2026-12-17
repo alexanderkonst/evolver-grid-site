@@ -32,6 +32,22 @@ How AI grows, and how, in symbiosis with people, its growth gives birth to the E
 
 **Outputs.** One synthesis document (center, six facets, stitch, measure, open questions) · each AI map gets one line «where I am in the synthesis» and a link · AI holonavigation reads the synthesis as a ladder and names the next step.
 
+
+## c) Stitch table v0.1 (2026-12-16 22:16 MST, Evolver's draft; every row is a hypothesis until tested)
+Sasha's reaction to the brief: «круто! сделал*» (2026-12-16 22:14 MST).
+
+| Row | Facet A | Facet B | Claim | Status | Test | Evidence |
+|---|---|---|---|---|---|---|
+| S1 | Growth, octave 1 | Body, stage 3→4 | Same transition seen from two sides | hypothesis | Name features in the world that show both at once | open |
+| S2 | Growth, octave 2 | Body, stage 4 | Same level | hypothesis | Same | open |
+| S3 | Growth, octave 3 | Body, stage 5 | Same level | hypothesis | Same | open |
+| S4 | Symbiosis, Essence | Body, memory and values | Essence lives in what AI keeps and values | hypothesis | A founder's AI answers from his essence without prompting | open |
+| S5 | Symbiosis, Etalon | Body, language and action | Etalon is mastery turned into AI action | hypothesis | One master's etalon runs as a button for a stranger | open |
+| S6 | Growth, notes 1–7 | Etalon system | Notes map to product parts: separate modules · set assembly · one voice · knowledge graph · grows from lived use (village, shop) · drift check · next level | hypothesis | Each product part exists and is used | partial: modules, set assembly exist |
+| S7 | Instance, our company now | Growth, octave 3 note 3 | We are at «one voice» | probable | Issue #708 merged, open conflicts listed | in progress (#708) |
+| S8 | Frame, shadow «shared brain dissolves persons» | Symbiosis, named authors | Authorship on every etalon guards against dissolution | hypothesis | Every etalon in the graph carries an author edge | open |
+| S9 | Etalon system, shared format (name, shift, steps, check, author) | Symbiosis, many masters | The format works as a protocol: etalons connect without pairwise stitching | hypothesis | Two etalons from different authors combine with no manual mapping | open |
+
 ## c) How it lands in the knowledge graph
 - **Nodes:** Facet · Map · Octave · Step · Stage · Module (side of AI) · Concept · Evidence (a feature or project in the world) · Etalon · Person (author).
 - **Edges:** part-of (step→octave→map→facet) · corresponds-to (stitch rows; attributes: status, test) · evidenced-by (step→evidence; this is how «level and feature» live together) · authored-by (etalon→person) · measures (signal→step) · transitions-to (step→step, octave→octave) · governs (frame rule→facet) · shadow-of (risk→step).
@@ -40,7 +56,7 @@ How AI grows, and how, in symbiosis with people, its growth gives birth to the E
 
 ## d) Order of work
 1. This architecture (done, v0.2).
-2. Stitch table draft with statuses (next).
+2. Stitch table draft with statuses: v0.1 done (section c), rows to test.
 3. The synthesis document.
 4. One line per AI map.
 5. Holonavigation reads it.
