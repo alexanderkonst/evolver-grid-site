@@ -872,6 +872,14 @@ A unique face of eternity.
 
 ## 🔮 Parked / Future
 
+### Parked (2026-12-16) — Trademark shortlist for the lawyer (Sasha, 22:32 MST: «давай, покажи и запиши в роадмэп его на парковку»)
+Evolver's draft, not legal advice; a lawyer decides. Register only the one or two names the brand rests on; internal names are not registered.
+1. **The Console** (with logo; RU «Пульт», ES «El Control»): the product name; a plain word, protects well only together with the logo.
+2. **Evolver**: the AI co-founder's public name; check conflicts first.
+3. **Find Your Top Talent**: the domain and company name; descriptive, likely weak alone.
+4. **Etalon / Meta-Etalon**: candidate only if it becomes the public name of the method.
+Not to register: My AI (Snap trademark, reg. 8394635), Pro AI (pending application by another company, filed 2026-12-01).
+
 ### Parked (2026-12-16) — January and later: three tests of the etalon factory (Sasha, 19:08 CST: «Да, так. Это на будущее. Это пока не декабрь. Это мы ставим на январь и дальше. Паркуем в роадмэп.»)
 Status: parked, January 2027 and later. Not December work.
 1. **Does packaged mastery work without its author?** Someone else's mastery, packed into an etalon, run by another person with no author beside them. First case: Eva's etalon.
