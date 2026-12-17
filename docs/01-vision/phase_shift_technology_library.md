@@ -10850,3 +10850,33 @@ A bad measure gives false freedom. The measure itself needs a check by someone o
 
 ### Cross-references — Connects to
 Technology 208 (The Match and the Return Loop: the measure); Technology 205 (the primitive: return to the etalon); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md` (people's place, quality filter 4); `docs/core/etalon_birth_and_bloodstream.md` (automated birth: keepers step in only on drift).
+
+## Technology 211: One Breath for Cell and Whole (одно дыхание для клетки и целого: система дышит нажатиями своих модулей) (oral, Dec 16, 2026)
+
+> **Facet: Growth.** *Reach for it when* you ask how a whole system grows, or which part of it is alive.
+
+> *Oral · December 16, 2026 · Sasha 20:53 MST named the kind: «да, это технология». Written by technology.md v0.1. Status: probable (Sasha: «оно уже видно, на каком деле»).*
+
+### 🫀 Essence — in Sasha's words
+> «каждый из модулей трогает реальный мир, и через это растет / то есть дышит / никто если не нажимает на кнопку, то и не дышит / не вижу противоречий / а вот в чем синергия того, что и целое и клетки дышат через один цикл, одно дыхание?» (2026-12-16 20:53 MST)
+
+### The formula
+1. A module breathes when it is pressed: it touches the real world (inhale) and returns to its etalon better (exhale).
+2. The whole has no breath of its own: its breath is the sum of its modules' presses, in one and the same cycle.
+3. A module nobody presses does not breathe.
+
+### Why it is strong: the synergy *(Evolver, interpretation)*
+- **Zero cost for the whole:** one press feeds the cell and the body at once; the whole needs no separate step to grow.
+- **No lag:** the whole learns in the same moment as the cell, so its self-picture never falls behind (Technology 154).
+- **No conflict between part and whole:** both are measured by the same breath, so what helps the module helps the whole.
+- **A health map for free:** a module that does not breathe is visible at once, without an audit.
+- **Growth follows use:** the more presses, the deeper the whole breathes; nobody has to plan its growth.
+
+### In one line
+One press is one breath for the button and for the whole system at once.
+
+### How it is proven
+Already visible in our work (Sasha): each run of an etalon improves it and the corpus in the same commit. Next proof: a module from outside does the same in the Console.
+
+### Cross-references — Connects to
+Technology 206 (The Breath of the Holon); Technology 204 (The Etalon Grows by Its Own Use); Technology 205 (the primitive); Technology 154 (The Mirror Must Not Lag); Technology 210 (Agency by Proof); `docs/holomaps/ai_self_improvement_holomap.md`.
