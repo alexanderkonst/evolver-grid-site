@@ -50,6 +50,12 @@ A yardstick is an etalon used to measure: a fixed reference a piece of work is h
 
 Proof signal per step (first draft): 2 = one inventory exists · 3 = a re-run finds no contradictions outside the owner's open forks · 4 = concepts live in the graph and a query answers from it · 5 = a run left a recorded improvement in its etalon · 6 = a core change triggered the check without a human · 7 = the system proposed a next step the owner accepted.
 
+## Crown check (Sasha, 2026-12-16 20:02 MST: «это круто!» ×2, «делай!»)
+**Progress = a step reached and proven, not a task closed.** Other checks measure a piece or a person; this one measures whether the system got better at improving, and it orders the work: what matters is what moves a step. Every roadmap item answers one question: which step does it move? The proof is set by Sasha or a second agent, never by the one who did the work. First live check: after the «one voice» work, re-run the inventory and see what remains.
+
+## The same seven notes in every octave (checked 2026-12-16, Evolver)
+Octaves 1–4 above all run: many on their own → seen together → one voice → graph → grows from use → checks itself → proposes its next level. Sasha asked whether this is a primitive of the development of any holon. Status: candidate. Caveat: all four octaves were written by us for one aspect, so the match may be our own pattern repeated; it needs one holon we did not write (e.g. a company, a craft) placed on the seven notes.
+
 ## Technologies it stands on (library)
 - Technology 3, AI That Knows Itself (metacognition measurably raised by one document).
 - Technology 154, The Mirror Must Not Lag (a stale self-model is a confident lie).

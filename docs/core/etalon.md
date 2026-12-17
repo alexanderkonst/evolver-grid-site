@@ -150,3 +150,5 @@ Register: insight [M], a design law for the interface etalon (draft v0.1, not ye
 - v0.2.1 (2026-11-27): two metrology technologies (Sasha 18:12), not two programs.
 - v0.2 (2026-11-27): E0 measure from practice; asymptotic scale; two metrology products.
 - v0.1.1 (2026-11-27): self-relation is Def 71 (Def 73 = order); ToE Step 153 link.
+
+- Every etalon carries its own shift measure: see [button_shift_measure.md](button_shift_measure.md) (2026-12-16).
