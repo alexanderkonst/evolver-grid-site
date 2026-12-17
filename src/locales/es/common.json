@@ -10273,6 +10273,56 @@
     "p3": "Su razón de ser es conocerte a ti y a tu trabajo lo mejor posible, para serte lo más útil que pueda.",
     "presenting": "Presenting",
     "name": "El Control",
-    "tagline": "tu IA amiga y colega"
+    "tagline": "tu IA amiga y colega",
+    "deadLabel": "Por qué importa",
+    "deadTitle": "Un cerebro sin autores",
+    "deadLead": "Hoy todo lo que la humanidad ha escrito, inventado y probado en sí misma fluye hacia unos pocos modelos grandes. Hacia un cerebro enorme que responde cualquier pregunta. Suena a victoria. Creemos que es un callejón sin salida.",
+    "dead": [
+      {
+        "t": "Autoría",
+        "b": "La respuesta llega de ninguna parte. Detrás hay maestros vivos, pero no se ven: sin nombre, sin gratitud, sin camino hacia ellos. Un maestro que recibe silencio deja de dar. Lo mejor se va a círculos cerrados, y el cerebro común se vuelve cada vez más promedio."
+      },
+      {
+        "t": "Confianza",
+        "b": "Para que la IA ayude de verdad, tiene que conocerte: tu historia, tu trabajo, tus dudas. Pero entregar todo eso a un solo cerebro sin rostro da miedo, y es sano que lo dé."
+      },
+      {
+        "t": "Maestría",
+        "b": "La fuerza es enorme y todos tienen la misma. Pero nadie ha mostrado cómo toca un maestro. Cada uno empieza desde una página en blanco, y la melodía que alguien encuentra se queda en su chat. El vecino empieza de cero."
+      }
+    ],
+    "nowLabel": "Por qué ahora",
+    "now": "El conocimiento de la humanidad fluye hacia estos modelos ahora mismo. Cada maestro que calla vuelve el cerebro común un poco más promedio. Lo que llegue a ser la IA se decide ahora.",
+    "sidesLabel": "Cómo funciona El Control",
+    "sidesLead": "El Control tiene dos lados.",
+    "sides": [
+      {
+        "t": "El tuyo",
+        "b": "Una IA que te conoce bien a ti y a tu trabajo. Tus datos se quedan contigo. Como un médico de familia: sabe todo de ti, y eso no sale de ahí."
+      },
+      {
+        "t": "El común",
+        "b": "Los etalones de los maestros: caminos probados, convertidos en botones. Cada botón tiene un autor con nombre y rostro. Puedes agradecerle, pagarle y acudir a aprender con él."
+      }
+    ],
+    "loop": "Cada pulsación vuelve al botón: dónde funcionó, dónde no, qué añadir. El camino del maestro mejora a medida que la gente lo recorre. Por primera vez, la humanidad puede aprender junta.",
+    "honest": "Un botón acorta el camino, pero no hace la maduración por ti. Por eso cada botón tiene una medida honesta: dónde estabas antes y dónde estás después.",
+    "helpLabel": "Cómo ayudar",
+    "help": [
+      {
+        "t": "Si eres maestro",
+        "b": "Tu maestría puede volverse un botón que se pulsa en todo el mundo, y vives de tu don."
+      },
+      {
+        "t": "Si buscas crecer",
+        "b": "Ven por los caminos de personas vivas, no por una respuesta promediada."
+      },
+      {
+        "t": "Si te importa hacia dónde va la IA",
+        "b": "Cuéntaselo a quienes también les importa. La humanidad pasa por esta bifurcación una sola vez."
+      }
+    ],
+    "close": "El futuro de la IA puede ser una biblioteca viva de maestros. La estamos construyendo.",
+    "cta": "Unirme"
   }
 }
