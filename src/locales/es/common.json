@@ -10324,5 +10324,20 @@
     ],
     "close": "El futuro de la IA puede ser una biblioteca viva de maestros. La estamos construyendo.",
     "cta": "Unirme"
+  },
+  "etalonWhy": {
+    "label": "Por qué etalones",
+    "title": "Cada botón tiene un autor",
+    "lead": "Hoy el conocimiento de la humanidad fluye hacia un solo cerebro sin autores. Los maestros reciben silencio, dejan de dar, y las respuestas se vuelven promedio. Un etalon mantiene al maestro a la vista.",
+    "items": [
+      {
+        "t": "Autoría",
+        "b": "Detrás de cada botón hay un autor vivo, con nombre y rostro. Puedes agradecerle, pagarle y acudir a aprender con él."
+      },
+      {
+        "t": "Confianza",
+        "b": "Al lado común solo llegan los etalones de los maestros. Tus datos nunca. Se quedan en tu Control."
+      }
+    ]
   }
 }

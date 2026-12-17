@@ -117,6 +117,9 @@ export default function EtalonPage() {
     };
   }, []);
 
+  const whyRaw = t("etalonWhy.items", { returnObjects: true }) as unknown;
+  const whyItems = Array.isArray(whyRaw) ? (whyRaw as { t: string; b: string }[]) : [];
+
   return (
     <main ref={rootRef} className="et">
       <SEO title={TITLE} description={THESIS} path="/etalon" />
@@ -151,6 +154,23 @@ export default function EtalonPage() {
             <li>{t("etalonHero.s3")}</li>
           </ol>
           <p className="et-horizon" data-reveal style={delay(160)}>{t("etalonHero.horizon")}</p>
+        </div>
+      </section>
+
+      {/* Why etalons: synthesis of Sasha's article «Один мозг без авторов» (2026-12-17), the etalon-side conclusions.
+          The "dead end" argument in full lives on /ai (no link: this page links only to Play now); loop and honest measure reuse aiLanding.* keys. EN/RU/ES. */}
+      <section className="et-sec et-why" aria-labelledby="et-why-title">
+        <div className="et-wrap et-narrow">
+          <p className="et-built-label" data-reveal>{t("etalonWhy.label")}</p>
+          <h2 id="et-why-title" data-reveal style={delay(40)}>{t("etalonWhy.title")}</h2>
+          <p className="et-lede et-sub" data-reveal style={delay(80)}>{t("etalonWhy.lead")}</p>
+          <ol className="et-why-list" data-reveal style={delay(120)}>
+            {whyItems.map((it) => (
+              <li key={it.t}><h3>{it.t}</h3><p>{it.b}</p></li>
+            ))}
+          </ol>
+          <p className="et-lede et-sub" data-reveal>{t("aiLanding.loop")}</p>
+          <p className="et-why-honest" data-reveal>{t("aiLanding.honest")}</p>
         </div>
       </section>
 

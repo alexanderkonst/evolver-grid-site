@@ -19,7 +19,10 @@ const JOIN = "/";
 
 const AiPage = () => {
   const { t } = useTranslation();
-  const list = (key: string) => t(key, { returnObjects: true }) as Item[];
+  const list = (key: string): Item[] => {
+    const v = t(key, { returnObjects: true }) as unknown;
+    return Array.isArray(v) ? (v as Item[]) : [];
+  };
   const Items = ({ k }: { k: string }) => (
     <ol className="ai-items">
       {list(k).map((it) => (

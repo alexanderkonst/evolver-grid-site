@@ -10379,5 +10379,20 @@
     ],
     "close": "The future of AI can be a living library of masters. We are building it.",
     "cta": "Join"
+  },
+  "etalonWhy": {
+    "label": "Why etalons",
+    "title": "Every button has an author",
+    "lead": "Today humanity's knowledge flows into one brain with no authors. Masters get silence, stop giving, and the answers grow average. An etalon keeps the master in the picture.",
+    "items": [
+      {
+        "t": "Authorship",
+        "b": "Every button carries a living author with a name and a face. You can thank them, pay them, and come to learn from them."
+      },
+      {
+        "t": "Trust",
+        "b": "Only masters' etalons go into the shared layer. Your own data never does. It stays with your Console."
+      }
+    ]
   }
 }
