@@ -240,6 +240,8 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — Multi-agent etalon v0.1 (Sasha 19:26 CST «Да!!!»): [docs/core/multi_agent_etalon.md](../core/multi_agent_etalon.md). Check 1 on #701 done; next run: Jules or Codex take the parallel piece from the start, checker named before launch.
+
 ### 2026-12-16 — The map of tests is the map of the game (Sasha, 19:10 CST: «Ага!!!!! БИНГО! Как еще мне писать путь героя так не по собственному опыту. Вау. Вот это задачка! Это наверное либо сегодня либо уже завтра.»)
 Status: idea confirmed by Sasha; task for 2026-12-16 or 2026-12-17, start on his word. Kind *(Evolver guess)*: a design principle for the hero's path.
 - **The idea** (Evolver's line, 19:0x CST, Sasha «БИНГО»): every test Sasha has passed in building his own unique business becomes a step of the main quest. The hero's path is written from his lived experience, not invented.
