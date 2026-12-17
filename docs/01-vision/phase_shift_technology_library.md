@@ -10755,3 +10755,35 @@ Every part of the system breathes: in, it touches the world; out, it returns to 
 - Technology 205 (The Primitive of the Whole Project); Technology 204 (The Etalon Grows by Its Own Use); Technology 76 (The Return to Center).
 - `docs/core/synthesis/ai-synthesis-architecture.md` (the name «breath» for the module loop); `docs/holomaps/ai_self_improvement_holomap.md`.
 
+---
+
+## Technology 207: One Step, Two Harvests (один шаг, два урожая: механизм здорового служения) (oral, Dec 16, 2026)
+
+> *Oral · December 16, 2026 · Hark's image (13:29 MST), Sasha 17:40 MST: «Это механизм здорового служения. Это технология, огромная!!!» … «Который в унисон с ведением бизнеса». Status: hypothesis.*
+
+### 🫀 Essence
+A person does something for themselves, and the same action feeds the other side (the bee takes nectar for itself and pollinates the flower). Serving without sacrifice: serving and earning are one movement.
+
+### Home
+The full record lives in `docs/core/one_step_two_harvests.md` (single source); this entry is its address in the library.
+
+### Open
+Test on one living circle before it becomes a foundation (a builder's clients go through the reveal and find their gift).
+
+---
+
+## Technology 208: The Match and the Return Loop (замер совпадения и петля возврата ИИ) (oral, Dec 15, 2026)
+
+> *Oral · December 15, 2026 · Sasha 23:35 MST: «ДА!!! давай это проработаем»; «важное для моей ИИ компании»; 23:31: «технология для ИИ для библиотеки»; 2026-12-16 00:28: «Без слов о чувствах — убери. Остальное — да». Status: hypothesis.*
+
+### 🫀 Essence
+An AI has its own etalon (whom it serves, its owner's rules, its voice, its measure). After each piece of work it checks how closely it matched that etalon: truth from the source, faithfulness to the rules, one voice, clarity, service to the whole rather than dependence, promises kept. Seen drifts (pull toward length, toward agreement, many messages at once) go through a loop: notice → name openly → correct → the lesson goes into the etalon. The AI's own self-observation journal is the raw material. The equilibrium of a human, made for an AI.
+
+### Why it matters *(Evolver, interpretation)*
+Sasha 2026-12-15 23:02 («именно!»): an AI's agency is what it is tuned to and returns to, measured as the degree of match with its own etalon. One law for people and AIs. Inside the Etalon system the same loop gives feedback on others' etalons: an AI leading a player by a master's etalon logs its deviations; the author sees the module's weak spots.
+
+### First living case
+Evening of 2026-12-15: two drifts caught and corrected.
+
+### Cross-references
+Technology 206 (The Breath of the Holon: this is the exhale for an AI); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md`; `docs/core/synthesis/ai-synthesis-architecture.md`.
