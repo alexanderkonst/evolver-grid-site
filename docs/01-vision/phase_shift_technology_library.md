@@ -10759,16 +10759,39 @@ Every part of the system breathes: in, it touches the world; out, it returns to 
 
 ## Technology 207: One Step, Two Harvests (один шаг, два урожая: механизм здорового служения) (oral, Dec 16, 2026)
 
-> *Oral · December 16, 2026 · Hark's image (13:29 MST), Sasha 17:40 MST: «Это механизм здорового служения. Это технология, огромная!!!» … «Который в унисон с ведением бизнеса». Status: hypothesis.*
+> **Facet: Path.** *Reach for it when* you design any part of the platform, a product, an offer or a partnership and want serving others and running the business to be one movement, not a trade-off.
 
-### 🫀 Essence
-A person does something for themselves, and the same action feeds the other side (the bee takes nectar for itself and pollinates the flower). Serving without sacrifice: serving and earning are one movement.
+> *Oral · December 16, 2026 · Hark's image of the bee (13:29 MST); Sasha 17:40 MST named the kind: «Это технология, огромная!!!». Written by `docs/templates/technology.md` v0.1 and `docs/core/documentation_etalon.md` v0.4. Status: hypothesis (no full live circle yet).*
 
-### Home
-The full record lives in `docs/core/one_step_two_harvests.md` (single source); this entry is its address in the library.
+### 🫀 Essence — in Sasha's words
+> «Это механизм здорового служения. Это технология, огромная!!!» (2026-12-16 17:40 MST)
+>
+> «Который в унисон с ведением бизнеса». (2026-12-16 17:40 MST)
 
-### Open
-Test on one living circle before it becomes a foundation (a builder's clients go through the reveal and find their gift).
+### The formula
+Every action a participant takes for themselves creates value for the other side by itself. One task, two fruits. Like the bee: nectar for itself, pollination for the flower.
+1. **Player** goes through the gift reveal. For self: sees their gift and path. For builders: a warm client nobody had to look for.
+2. **Builder** puts up an etalon. For self: a product that works without their hours. For the game: they bring their clients through the reveal, because the etalon works better that way.
+3. Some of those players reach their own etalon and become builders. The circle closes.
+4. **Sasha** stands at the junction: a share for the meeting, not for his hour. *(Money: hypothesis until accountant and lawyer.)*
+
+**Test for any new part:** who else does this serve, besides the one doing it? If only one, it is a cost or a support, not an engine.
+
+### Why it is strong *(Evolver, interpretation)*
+Service usually costs the server (time, energy, sacrifice), so it burns out; business usually takes from the client, so it loses trust. Here the same step feeds both sides, so the more each one acts for itself, the stronger the whole. It is Technology 206 between two holons: one's inhale is the other's exhale.
+
+### In one line
+Serve by doing what is good for you: one step, two harvests.
+
+### How it is proven
+One live circle: one builder's clients go through the reveal, and at least one finds their gift and interest in their own etalon.
+
+### Risk
+If one side is empty (no builders or no players), the other gets nothing. Start from the side where people already are.
+
+### Cross-references — Connects to
+- Technology 206 (The Breath of the Holon); Technology 205 (The Primitive of the Whole Project); Technology 187 (The Packaged Shift).
+- `docs/core/mastery_digitization_cycle.md` (Four E: the circle each builder walks); `docs/core/etalon_birth_and_bloodstream.md` (how money flows back); `docs/02-strategy/set-assembly.md`.
 
 ---
 

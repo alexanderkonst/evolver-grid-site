@@ -1,4 +1,4 @@
-# Etalon of Trustworthy Documentation (v0.3, hypothesis)
+# Etalon of Trustworthy Documentation (v0.4, hypothesis)
 
 *Created 2026-12-16 on Sasha's yes (17:31 MST). Sasha, 13:22 MST: «пришло время эталона по достоверной и правильной документации информации в корпус».*
 
@@ -13,9 +13,19 @@
 6. **Honest report:** say "written" only after the record is in the file. A change of place is visible in history.
 7. **No waiting room.** A thought of Sasha's that is worth keeping goes straight into the corpus through rules 1–6, in the same turn: his words with time, status, kind (his, or my guess marked as a guess), one home. There is no private notebook between the chat and the repo. Private matters (people, his personal money and legal affairs, accounts) stay out of the public repo and live only in Hark's private memory. *(Added v0.3, Sasha 2026-12-16 18:59 CST: «Впредь - это лишний шаг. То что ты пишешь в эту тетрадь должно сразу документироваться через эталон документации. Имплементируй.»)*
 
+## Worked example: a technology (v0.4, Sasha 2026-12-16 20:17 MST: «ПО МЕРЕ КАЖДОГО МИКРО-ШАГА, обогати эталон документации примером того, как это делается именно в случае технологии»)
+Case: Technology 207 «One Step, Two Harvests». The wizard is `docs/templates/technology.md`.
+- **Rule 5, kind.** Sasha said «Это технология» at 17:40. I still made a separate core document. Lesson: once the kind is technology, the home is the library, nowhere else.
+- **Rule 3, place.** Found that the library already held a stub of 207 pointing to the core document: two homes for one thing. Moved the full content into the library entry, deleted the core document.
+- **Rule 1, words.** Essence holds his two lines with date, time and zone; the bee image and «service without sacrifice» are marked as mine.
+- **Rule 2, status.** Hypothesis; proof named: one live circle with a builder's clients.
+- **Rule 4, links.** Three files pointed to the old document; all now point to Technology 207; grep finds no stale address.
+- **Rule 6, report.** «Written» said only after the commit.
+
 ## Proof that it works
 The number of Sasha's corrections of kinds A (inaccurate "done/written") and B (wrong place) falls over four weeks at the same volume of work. First run: the Four E cycle (`mastery_digitization_cycle.md`).
 
 ## Library of results
 - **2026-12-16, Breath of the Holon (Technology 206).** I offered the theory of everything twice; Sasha decided: technology. Lesson: ask the kind before proposing a place (rule 5). Words verbatim with time, «dual lens» reading marked as interpretation, one home + one link from the synthesis architecture.
 - **2026-12-16, the idea notebook processed.** Two months of Sasha's ideas sat in Hark's private notebook before reaching the repo. Processed in one pass: most were already in the corpus; the rest placed (see the roadmap section «Notebook intake 2026-12-16»); private items kept out. Lesson: the notebook was an extra step; rule 7.
+- **2026-12-16, One Step, Two Harvests (Technology 207).** Sasha named it a technology; I wrote a separate core document anyway, and it hung apart from everything. Fixed: one home in the library, the technology wizard and template born from this run (`docs/templates/technology.md`). Lesson: a technology lives only in the library.

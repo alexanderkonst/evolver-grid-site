@@ -2,7 +2,7 @@
 
 *Created 2026-12-16 on Sasha's yes (18:54 CST). Kind: architecture of the Meta-Etalon as a living system (Evolver's guess at the kind; Sasha may re-file). Follows `documentation_etalon.md`.*
 
-**What it is for:** how the Etalon system reproduces itself (new etalons are born) and how value circulates back to authors (money flows by contribution). Neighbours: `mastery_digitization_cycle.md` (Four E, the heart), Technology 206 «The Breath of the Holon» in `docs/01-vision/phase_shift_technology_library.md` (the breath this closes), `one_step_two_harvests.md`.
+**What it is for:** how the Etalon system reproduces itself (new etalons are born) and how value circulates back to authors (money flows by contribution). Neighbours: `mastery_digitization_cycle.md` (Four E, the heart), Technology 206 «The Breath of the Holon» in `docs/01-vision/phase_shift_technology_library.md` (the breath this closes), Technology 207 «One Step, Two Harvests» (same library).
 
 ## Final formulation (Evolver, synthesis, 2026-12-16 18:51 CST; for the Meta-Etalon landing only on Sasha's yes)
 The Meta-Etalon is a living system where mastery reproduces and value returns to its authors.

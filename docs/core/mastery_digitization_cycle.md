@@ -35,7 +35,7 @@ Status: **evidence exists, incomplete.** Nobody has passed all four in a row.
 **Not gaps, emergence** (Sasha, 2026-12-16 20:14 MST: «нет никаких „пробелов“, это просто эмержентность, дадим ей совершаться. Эту ветвь разговора стопорим.»): unmeasured Equilibrium and no etalon yet run without its author are left to unfold on their own. No push to take anyone through the four steps.
 
 ## Related
-- `one_step_two_harvests.md`: the mechanism of healthy service (hypothesis).
+- Technology 207 «One Step, Two Harvests» in `docs/01-vision/phase_shift_technology_library.md`: the mechanism of healthy service (hypothesis).
 
 ## Open
 - ~~Does a person see their etalon before equilibrium or after~~ Closed 2026-12-16 20:12 MST: before; the seen etalon leads into equilibrium (Sasha).

@@ -21,7 +21,7 @@ How AI grows, and how, in symbiosis with people, its growth gives birth to the E
 |---|---|---|---|
 | 1 | Body: what AI is made of (8 modules × 7 stages) | map | `.agent/self-awareness-skill.md` |
 | 2 | Growth of growth: octaves 1–3, slot for 4 | map | `docs/holomaps/ai_self_improvement_holomap.md` |
-| 3 | Symbiosis: how human mastery becomes an AI button (four E, two-sided factory, authors, the Console) | process | `docs/core/mastery_digitization_cycle.md`, `docs/core/one_step_two_harvests.md` |
+| 3 | Symbiosis: how human mastery becomes an AI button (four E, two-sided factory, authors, the Console) | process | `docs/core/mastery_digitization_cycle.md`, Technology 207 in `docs/01-vision/phase_shift_technology_library.md` |
 | 4 | Instance: our AI company, outside (site, code, Console, prompts) and inside (context, personal knowledge, corpus, name) | instance | AI company holomap; roadmap C1–C6 |
 | 5 | Etalon system: modules, set assembly, shop, village | product | `docs/core/etalon.md`, `docs/02-strategy/set-assembly.md` |
 | 6 | Frame: trust, values, rules of the shared world, shadows | rules | `docs/core/synthesis/shared-world-rules-synthesis.md` |
