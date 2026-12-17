@@ -240,6 +240,14 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 22:53 MST — Mastery Shop: one shift, many formats; the shop arrived (Sasha, verbatim; status: his; «задокументируй пожалуйста, это пришел МАГАЗИН!!! УРААААА!!!!»)
+- **Verbatim:** «да, это так / где еще туман - это сдвиги / ключи / кнопки / навыки / мастерство / открытие следующего / мне продолжает казаться что ответ в мастерстве. / Погоди, а что это вообще за процесс в настоящей жизни? / рост мастерства, эволюция, рост, прокачка, пробуждение, развитие, приобретение навыков, покупка товаров / в чем игра? в чем ее азарт, ее увлекательность, фан? / Да, красивый мир, и станет еще красивее, потом в 3Д И так далее / но это не то почему в нее хочется играть / может потому что игра прокачивает персонажа в реальной жизни??? / если у нас все кнопки - сдвиги в мастерстве, / кстати пришло важное!! / каждый сдвиг может существовать в разных форматах!!!! / ООООО ЭТО СОЧНО / то есть цена стоит на самый дешевый формат ТОГО ЖЕ СДВИГА / И можно его сделать лично, через тренинг, вебинар, ретрит, групповой контейнер, записанный курс - как человек решит сам. / И цена в апсторе будет (Магазин Мастерства, Mastery Shop, Tienda de Maestria - задокументируй смену! в роадмэп) / То есть Магазин Мастерства - авторский магазин с вывеской описанием продавцом и витриной - продукты=эталоны=сдвиги=кнопки - описания их / ВСЕ!»
+- **Name change, decided (Sasha):** **Магазин Мастерства = Mastery Shop = Tienda de Maestría.** Replaces «Магазин Изменений = Shift Shop = Tienda de Cambios» (2026-12-11). Older mentions keep their text; this line is the current name.
+- **One shift, many formats (Sasha):** the same shift can be taken in person, as a training, webinar, retreat, group container, or recorded course; the person chooses. The shop shows the price of the cheapest format of that shift.
+- **The shop (Sasha):** an author's shop with a sign, a description, the seller and a showcase; products = etalons = shifts = buttons, each with its description.
+- **Open question (Sasha):** what makes the game fun to play; his guess: «может потому что игра прокачивает персонажа в реальной жизни???». Fog still on: shifts / keys / buttons / skills / mastery / opening the next; his lean: «ответ в мастерстве».
+- [ ] Rename Shift Shop → Mastery Shop in the glossary, project map and site copy (site: with the next publish, on his yes).
+
 ### 2026-12-16 22:15 MST — Mastery travels across any AI, the author is paid wherever pressed (Evolver's guess; Sasha: «это вроде-ка супернова какая-то»; status: open hypothesis)
 Reading *(guess)*: like a song played on any radio or service while a royalty society pays the author, an etalon in the shared format can run in any AI; Etalon is the format plus the authorship and payment layer, the Console is one player among many. Unsolved: a mechanism that makes outside AIs report presses and pay (licence, tracking, their incentive). Money and legal parts are hypotheses until lawyer and accountant.
 
@@ -463,7 +471,7 @@ Status: captured. Sasha's own review items.
 - **Sasha reviews and grooms the My AI console** (buttons, bundles, how each one is unlocked).
 - **Sasha reviews and grooms our educational app store** (courses as apps; Inspirited Leadership is the first one built from source).
 - **Pricing direction** (open, details in monetization_strategies §9): one-time prices on a Fibonacci ladder; console buttons unlocked one by one or in bundles, each with a short course on how to use it.
-- **Name, decided** (Sasha, 2026-12-11 22:10 MST): **Магазин Изменений = Shift Shop = Tienda de Cambios.** Replaces «Аппстор Изменений» (App Store is Apple's mark).
+- **Name, decided** (Sasha, 2026-12-11 22:10 MST; superseded 2026-12-16 22:53 MST by **Магазин Мастерства = Mastery Shop = Tienda de Maestría**): **Магазин Изменений = Shift Shop = Tienda de Cambios.** Replaces «Аппстор Изменений» (App Store is Apple's mark).
 
 ### 2026-12-11 — Shift Shop and awakened etalons (Sasha, 22:10–22:20 MST: «ОГРОМНОЕ ДА НА ВСЕ»)
 
