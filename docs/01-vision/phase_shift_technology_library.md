@@ -10723,3 +10723,35 @@ Everything we build helps some whole return to itself, or it does not belong.
 ### Cross-references — Connects to
 - Technology 76 (The Return to Center: the motion); Technology 182 (holonavigation: See · Direct · Act, the Path of return); Technology 202 (The Awakened Holon); Technology 204 (The Etalon Grows by Its Own Use).
 - `docs/core/etalon.md` (the Meta-Etalon, single source of the architecture); synthesis inventory, issue #695.
+
+## Technology 206: The Breath of the Holon (дыхание холона: вдох в мир, выдох к эталону) (oral, Dec 16, 2026)
+
+> **Facet: Growth.** *Reach for it when* you describe any module, shift, product or digitized mastery and want the one highest-level form that says how it lives and grows, close to the primitive of the etalon itself.
+
+> *Oral · December 16, 2026 · Sasha's question (14:45 CST), Hark's naming, Sasha 18:30 CST: «Да, назовем»; 18:35 CST: not a law for the theory of everything («там уже на тему циклов достаточно»), «Это наверное технология». Status: hypothesis.*
+
+### 🫀 Essence — in Sasha's words
+> «то есть некий акт, или пульс который делает вся система постоянно на саму себя? то есть что-то вроде дыхания, где дышит каждый модуль. Касается окружающего мира, и обновляется внутри (растет). И так всю свою жизнь.» (2026-12-16 14:45 CST)
+>
+> «Двойственная линза примененная к модулю / холону системы, в процессе роста к своему эталону используя полезные эталоны… То есть очень верхнеуровневый (предельно близкий к главному примитиву эталона) описание любого модуля системы, любого сдвига, любого продукта, любой оцифровки мастерства.» (2026-12-16 18:35 CST)
+
+### The formula
+Every holon of the system (a module, a shift, a product, a digitized mastery) lives by one two-phase rhythm, seen through a dual lens:
+1. **Inhale (outward):** it touches the world: leads a living person, meets a case, takes in useful etalons of others.
+2. **Exhale (inward):** it checks itself against its own etalon and writes in the lesson; it grows.
+Repeat for its whole life. The breaths of the parts add up to the breath of the whole system.
+
+### Why it is strong
+Technology 205 gives the unit (a whole returning to its etalon) and Technology 204 gives the growth (each use teaches the etalon). The breath joins them into one living rhythm and makes it a single description for any part: ask of anything we build «what does it inhale, and what does it exhale?». A part that only inhales wears out; a part that only exhales is theory.
+
+### In one line
+Every part of the system breathes: in, it touches the world; out, it returns to its etalon and grows.
+
+### Open *(Evolver, interpretation)*
+- «Dual lens» read as the pair inhale / exhale, outer / inner; to be confirmed by Sasha.
+- The claim «the system's breath is the sum of its modules' breaths» is untested; first test: one module with a living player (e.g. Eva's etalon run by someone else).
+
+### Cross-references — Connects to
+- Technology 205 (The Primitive of the Whole Project); Technology 204 (The Etalon Grows by Its Own Use); Technology 76 (The Return to Center).
+- `docs/core/synthesis/ai-synthesis-architecture.md` (the name «breath» for the module loop); `docs/holomaps/ai_self_improvement_holomap.md`.
+

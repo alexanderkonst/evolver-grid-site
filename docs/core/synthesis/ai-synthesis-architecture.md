@@ -48,3 +48,5 @@ How AI grows, and how, in symbiosis with people, its growth gives birth to the E
 ## Open
 - Octave 4: is it ours (AI) or the Theory of Everything's? (Sasha)
 - Whether integration across networks is a must-have skill at octave 3 or becomes a protocol (the etalon language) after step 4.
+
+**Breath (2026-12-16, Sasha 18:30 CST «Да, назовем»).** The loop of each module (inhale: touches the world, leads a living player; exhale: checks against its etalon and writes in the lesson) is called **breath**. Single home: Technology 206 in `docs/01-vision/phase_shift_technology_library.md`.
