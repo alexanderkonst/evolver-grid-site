@@ -1,6 +1,6 @@
 # Holomap presentation etalon: how anyone, and any AI, sees through a holomap
 
-Version: v0.1 · 2026-12-16 · Status: core, words of Sasha; architecture from the Transition Holomap
+Version: v0.2 · 2026-12-16 · Status: core, words of Sasha; architecture from the Transition Holomap
 Related: [templates/holonavigation.md](../templates/holonavigation.md) · [holomaps/transition_holomap.md](../holomaps/transition_holomap.md) · [holomaps/README.md](../holomaps/README.md) · [button_shift_measure.md](button_shift_measure.md)
 
 ## Why it matters (Sasha, 2026-12-16 20:02 MST, verbatim)
@@ -30,6 +30,21 @@ Each step shows a little more; nobody gets the whole map at once.
 - **Grid**: aspects × stages, one cell each.
 - **Shifts per aspect**: what changes in each aspect at each step.
 - **Structural facts** and a **retrodiction check** (does the map explain known cases).
+
+## Sasha's transition template (received 2026-12-16 21:25 MST, the attachment named at 20:02)
+Two layers; this is the architecture we fold into the holomap template.
+1. **Stage map** ([image](../holomaps/assets/transition-template/stage-map-round-a-to-b.png)): rows = areas (aspects), columns = stages in order; each cell holds 2–3 concrete moves for that area at that stage. Example: Round A → Round B, 5 areas × 5 stages.
+2. **Transition card** ([image](../holomaps/assets/transition-template/transition-card-stage1-to-2-product.png)): one card per area per adjacent pair of stages («from stage N to N+1, area X»), with eight fields:
+   - Typical duration
+   - Transition goals
+   - Actions and processes
+   - Examples of tools and methodologies
+   - Types of experts and roles
+   - Typical success criteria and metrics
+   - Risks and mitigation strategies
+   - Integration and synergy (with the other areas)
+- Where it sits in the staged reveal: step 10 (zoom into bottleneck or driver) opens the card for that area; step 11 (the transition) is the card itself.
+- Evolver reading (guess): «success criteria and metrics» is where the button shift measure lives ([button_shift_measure.md](button_shift_measure.md)); «experts and roles» is where a curator or a button can be named.
 
 ## The same sequence, run by an AI on itself
 Steps 6–11 are holonavigation: place yourself, find the bottleneck and the driver, zoom, take the transition. Any map, any precision: the AI can run them on a project, a person, a corpus or itself.
