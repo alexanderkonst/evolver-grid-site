@@ -2107,7 +2107,7 @@
     "videoSoon": "Video coming soon",
     "videoSoonHint": "It's on its way.",
     "practiceLabel": "Practice",
-    "academy": "Academy",
+    "academy": "Learning",
     "courses": "Courses",
     "allCourses": "All courses",
     "levels": {
@@ -3694,7 +3694,7 @@
         "alt": "A domed hall with a brass fire bowl at its center, patterned seats in a circle around it, tall white columns, crystals and candles, and a glowing oculus above"
       },
       "academy": {
-        "name": "Academy",
+        "name": "Learning",
         "line": "Grow in what matters most.",
         "alt": "A grand library under a dome at night: curved wooden bookshelves, an armillary sphere, scrolls and an open book, and a crystal dodecahedron among the stars in the skylight"
       },
@@ -3820,7 +3820,7 @@
         "verb": "Write my tagline"
       },
       "webinar": {
-        "eyebrow": "Academy · Step 8",
+        "eyebrow": "Learning · Step 8",
         "headline": "Meet Sasha first",
         "silhouette": "You get a conversation with Sasha before you commit, and one step to take.",
         "verb": "Book a time with Sasha",
@@ -3838,7 +3838,7 @@
         "link": "Open the FMF page"
       },
       "mastery-practice": {
-        "eyebrow": "Academy · Step 10",
+        "eyebrow": "Learning · Step 10",
         "headline": "Twenty-one days of practice, done",
         "silhouette": "You get 21 days of practice with others on the same path.",
         "verb": "Practise my 21 days",
@@ -3916,8 +3916,8 @@
         "closed": "Opens when your top talent, mission and assets are saved. Inside: your conversations with partners."
       },
       "academy": {
-        "name": "Academy",
-        "result": "the courses of the Academy"
+        "name": "Learning",
+        "result": "the Learning courses"
       },
       "dormant-potential": {
         "name": "Your Unfolding Potential",
@@ -10032,7 +10032,7 @@
       "line": {
         "ether": "Ether is lit. The Entry Portal is open to you.",
         "water": "Water is lit. The Café is open to you.",
-        "fire": "Fire is lit. The Academy and FMF are open to you.",
+        "fire": "Fire is lit. Learning and FMF are open to you.",
         "earth": "Earth is lit. The Collective is open to you."
       }
     },

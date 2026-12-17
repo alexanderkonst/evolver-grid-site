@@ -182,7 +182,7 @@
         "alt": "Una sala con cúpula y un cuenco de fuego de latón en el centro, asientos estampados en círculo a su alrededor, altas columnas blancas, cristales y velas, y un óculo luminoso arriba"
       },
       "academy": {
-        "name": "Academia",
+        "name": "Aprendizaje",
         "line": "Crece en lo que más importa.",
         "alt": "Una gran biblioteca bajo una cúpula de noche: estantes de madera curvos, una esfera armilar, pergaminos y un libro abierto, y un dodecaedro de cristal entre las estrellas del tragaluz"
       },
@@ -308,7 +308,7 @@
         "verb": "Escribir mi eslogan"
       },
       "webinar": {
-        "eyebrow": "Academia · Paso 8",
+        "eyebrow": "Aprendizaje · Paso 8",
         "headline": "Conoce primero a Sasha",
         "silhouette": "Obtienes una conversación con Sasha antes de comprometerte, y un paso por dar.",
         "verb": "Reservar un horario con Sasha",
@@ -326,7 +326,7 @@
         "link": "Abrir la página de FMF"
       },
       "mastery-practice": {
-        "eyebrow": "Academia · Paso 10",
+        "eyebrow": "Aprendizaje · Paso 10",
         "headline": "Veintiún días de práctica, hechos",
         "silhouette": "Obtienes 21 días de práctica con otras personas en el mismo camino.",
         "verb": "Practicar mis 21 días",
@@ -407,8 +407,8 @@
         "closed": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tus conversaciones con socios."
       },
       "academy": {
-        "name": "Academia",
-        "result": "los cursos de la Academia"
+        "name": "Aprendizaje",
+        "result": "los cursos de Aprendizaje"
       },
       "dormant-potential": {
         "name": "Tu Potencial que se Despliega",
@@ -9671,7 +9671,7 @@
     "videoSoon": "Video próximamente",
     "videoSoonHint": "Ya viene en camino.",
     "practiceLabel": "Práctica",
-    "academy": "Academia",
+    "academy": "Aprendizaje",
     "courses": "Cursos",
     "allCourses": "Todos los cursos",
     "levels": {
@@ -9997,7 +9997,7 @@
       "line": {
         "ether": "El Éter se enciende. El Portal de entrada está abierto para ti.",
         "water": "El Agua se enciende. El Café está abierto para ti.",
-        "fire": "El Fuego se enciende. La Academia y FMF están abiertos para ti.",
+        "fire": "El Fuego se enciende. Aprendizaje y FMF están abiertos para ti.",
         "earth": "La Tierra se enciende. El Colectivo está abierto para ti."
       }
     },
