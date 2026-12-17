@@ -240,6 +240,8 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 21:55 MST — /etalon main line (Sasha, verbatim): «Твоё мастерство оцифровывается в кнопки. Их нажимают по всему миру, и тебе приходит оплата.» In `etalonHero.fn` RU/EN/ES; EN/ES are Evolver's translations. Not published; goes with the next publish on his yes.
+
 ### 2026-12-16 21:41 MST — Sasha's words (status: his)
 - **Console line (Sasha, to implement):** «Мастер нашёл путь, ты нажал кнопку, прошёл его, повысил своё мастерство, и сделал путь чуть лучше для всех.» Goes on the Console page; publish with the next batch on his yes.
 - **Prism (Sasha):** «мы все покажем через призму роста мастерства. Что может быть заманчивее чем быстро повысить свое мастерство в чем-то.»
