@@ -10715,7 +10715,7 @@ A part that does none of the three is noise.
 Read through it: uniqueness is a person's etalon; a business is a return that sells; the game is a return played; My AI is a return on a button; the library is the catalogue of steps; the theory of everything explains why everything has an etalon.
 
 ### Why it is strong
-Technology 76 named the motion (return to center, not inversion). This names the **unit**: the whole project is assembled from one movement repeated at every scale. That gives one test for every roadmap item, one grammar for every module (etalon + measure + step), fractal scaling without new rules, and agents that can build without Sasha, because every new part is a new etalon born by the same form.
+Technology 76 named the motion (return to center, not inversion). This names the **unit**: the whole project is assembled from one movement repeated at every scale. That gives one test for every roadmap item, one grammar for every module (etalon + measure + step), fractal scaling without new rules, and agents that can build without Sasha, because every new part is a new etalon born by the same form. *(Update, Sasha 2026-12-14 19:26 MST: «надо 1 слово… etalon calibration attunement». The grammar's words are now Etalon · Calibration · Attunement; home: [`docs/core/etalon.md`](../core/etalon.md). Above, «measure» = Calibration, «step» = Attunement.)*
 
 ### In one line
 Everything we build helps some whole return to itself, or it does not belong.
