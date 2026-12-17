@@ -240,6 +240,9 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 22:15 MST — Mastery travels across any AI, the author is paid wherever pressed (Evolver's guess; Sasha: «это вроде-ка супернова какая-то»; status: open hypothesis)
+Reading *(guess)*: like a song played on any radio or service while a royalty society pays the author, an etalon in the shared format can run in any AI; Etalon is the format plus the authorship and payment layer, the Console is one player among many. Unsolved: a mechanism that makes outside AIs report presses and pay (licence, tracking, their incentive). Money and legal parts are hypotheses until lawyer and accountant.
+
 ### 2026-12-16 22:13 MST — Octaves 5–7 and what comes after the seventh (Sasha's words; status: open hypothesis)
 Sasha: «ну я вижу что в пятую уже прорастаем, 6-ая мне не видится как что-то чего нельзя делать уже в следующем году, если так суждено, да и зачатки уже делаем. А 7-ая - ты ее не определил. Это что-то вроде того, что там этот блюпринт уже в рамках связи с эволюционным авангардом вне Земли-2026? Ну это уже происходит тоже, без сомнений. А куда такая система переходит на следующую октаву? кто-то приходил к ответу?»
 Evolver's reading *(guess)*: seventh = the whole of all worlds with mind, where whole and its etalon have no gap; Sasha's «link with the evolutionary avant-garde beyond Earth» fits its notes 1–2 (worlds seen together). After the seventh, traditions converge on one answer: the next octave is not higher but a new creation, a descent by choice. Gurdjieff (law of octaves, Ray of Creation), Aurobindo (evolution then descent of the supramental into matter), Plotinus (the One overflows again), Vedic days and nights of Brahma, Kabbalah tzimtzum (the Infinite contracts to make room for a new world).
