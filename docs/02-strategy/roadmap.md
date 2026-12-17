@@ -278,6 +278,7 @@ Rule from now: no notebook; ideas go straight into the corpus (`docs/core/docume
 - [ ] **C6 Let it be known.** One piece in Sasha's voice: why one shared brain without authors is a dead end, and what the Console changes (trust + authorship). Draft first; publishing only on Sasha's yes.
 
 ### 2026-12-16 — Open the shops in the Village (Sasha, 14:33 MST: «Магазины откроем, да. Поставь эту задачу в roadmap.»)
+Timing (Sasha, 2026-12-16 19:36 CST: «Ок, вернемся к этому. Предполагаю что к концу четверга - пятнице.»): return by end of Thu 2026-12-17 or Fri 2026-12-18.
 
 - **Formula, used wherever relevant** (Sasha, decree 01:08 MST): **«Открой Магазин в Деревне.»** EN/ES wording: not set yet, decided with Sasha (three-language glossary).
 - **Task:** open authors' shops in the Village. A shop = a filter of the one catalog by author (see «Art Gallery and one catalog», 2026-12-08), with the «Shop & Village» principle from the license draft.
