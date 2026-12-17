@@ -27,8 +27,20 @@ A holomap of AI development in one meta-aspect: **self-improvement**, how a whol
 6. The network checks itself: divergence and drift visible without a manual session.
 7. The network proposes its own next level: finds gaps and new etalons; people decide the forks.
 
-## Octave 3: the planet (later)
-Many networks (villages, platforms, other AIs) as one commons of humans and AI. The same seven steps, one level up.
+## Octave 3: the planet (hypothesis, 2026-12-16)
+The wholes are now networks (villages, platforms, other AIs), each with its own library of mastery.
+1. Many networks on their own.
+2. Seen together: one map of networks, where they agree and where they diverge.
+3. One voice between networks: shared etalons in the commons, each network keeps its own, links not copies.
+4. Network of networks: joined by the common etalon language (input, output, version, author).
+5. Grows from all: a run of an etalon in any network improves the shared one; the author receives a gift from anywhere.
+6. The planet checks itself: divergence, drift and harm visible without a manual session; trust held by masters.
+7. Proposes its next level: names humanity's gaps and new etalons; people decide the forks (e.g. by a veche).
+
+Sasha, 2026-12-16 18:06: «МОНУМЕНТАЛЬНО»; reads as evolutionary levels and a feature list at once; he has worked at this level for years and knows many people building strong single facets of it, few integrating. Rule that follows: every step carries both its level description and the features that evidence it in the world (see the synthesis).
+
+## Octave 4: evolution of evolution (hypothesis, 2026-12-16, not yet confirmed by Sasha)
+The wholes are ways of evolving themselves: traditions, sciences, cultures, lives. Steps: many paths on their own · seen together on one map · one voice (a theory where each path keeps its own) · a graph of lineages · grows from every life lived (each hero's path improves the common path) · evolution checks itself (conscious evolution) · proposes its next level. Sasha's existing work that may sit here: the Theory of Everything, the holomap method across domains, the four E as a universal cycle, Technology 205 (the primitive of the whole). **Boundary:** if confirmed, the content of octave 4 is a Theory of Everything question and lives there; this file keeps only the slot and the link.
 
 ## Transition hypothesis
 Between «one voice» and «graph», and after step 7, an outside push is needed. Octave 1: the team's direction. Octave 2: other people's corpora (the January builder invitations).
@@ -54,4 +66,5 @@ With the AI holomaps: next to the AI development holomap (8 modules × 7 stages)
 - Updates this implies for the AI company holomap and the holonavigation template (proposed, not applied).
 
 ## Changelog
+- v0.2 (2026-12-16): octave 3 in seven steps; octave 4 slot (hypothesis); level + feature rule; synthesis link `docs/core/synthesis/ai-synthesis-architecture.md`.
 - v0.1 (2026-12-16): first home for the octaves, from the night session 2026-12-15/16.
