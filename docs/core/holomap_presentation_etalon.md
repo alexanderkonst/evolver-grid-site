@@ -54,3 +54,9 @@ Steps 6–11 are holonavigation: place yourself, find the bottleneck and the dri
 ## Next
 - [x] Conceptual architecture v0.1: [console_ai_holomaps_section_architecture.md](../02-strategy/console_ai_holomaps_section_architecture.md). Was: conceptual architecture of visualization and navigation for the family of AI holomaps on the Console landing (Sasha: «сразу ставь на страницу, тут нечего ждать, карты все есть»), then the build.
 - [ ] Add this sequence to the holomap template once it runs on one live map.
+
+## What Sasha wants built (2026-12-16 23:02 MST, verbatim; status: his, decided to build, access decided later)
+«Я хочу 1) крутую навигацию в коде чтобы рабоать с холокартами, ровно так как я описал 2) может быть отдельный инструмент для просмотра, создания карт, и для холонавигации своего проекта. Что-то типа холо-микроскопа-телескопа для системного взгляда и предсказаний будущего развития систем. И сначала пусть он будет, а потом уже решим как давать доступ.»
+1. Holonavigation in code, exactly the sequence of this etalon (staged reveal + transition card).
+2. A separate instrument (working name: holo-microscope-telescope): view maps, create maps, holonavigate one's own project; systemic view and forecasting of how systems develop. Build first; access model later.
+Same message: «да на все» to the 2026-12-16 brief (master line on the site with the next publish; octaves 5–7 into the Theory of Everything; seven notes stay a candidate until one external holon checks it). The «quiet volume» recommendation is withdrawn: Sasha chose open (22:57).
