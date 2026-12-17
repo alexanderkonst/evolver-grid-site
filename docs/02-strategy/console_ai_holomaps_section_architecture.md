@@ -1,4 +1,4 @@
-# Console landing: the family of AI holomaps (conceptual architecture v0.1)
+# Console landing: the family of AI holomaps (conceptual architecture v0.2, decisions in W8)
 
 Status: draft by Evolver, 2026-12-16 21:30 MST, on Sasha's 20:02 MST: «ставь сразу на страницу, тут нечего ждать, карты все есть. Надо просто придумать сначала конц. архитектуру визуализации и навигации по ним. И порционную подачу». Built by [templates/conceptual-architecture.md](../templates/conceptual-architecture.md) W1–W7. Build and publish only on Sasha's yes.
 Related: [core/holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md) (staged reveal + transition card) · [core/synthesis/ai-synthesis-architecture.md](../core/synthesis/ai-synthesis-architecture.md) · [holomaps/ai_self_improvement_holomap.md](../holomaps/ai_self_improvement_holomap.md)
@@ -49,3 +49,9 @@ Navigation: next / back between portions; any portion can be skipped to; family 
 1. Volume of holonavigation (already open): show the sequence openly, or show the experience («sees the whole, finds the bottleneck and the driver, takes the next step») with the sequence inside. Evolver recommends the second.
 2. Live example: our own AI (recommended, it is real and ours) or a neutral one.
 3. Order of the three maps in the entrance: Body → Growth of growth → Instance (recommended: from what it is, to how it grows, to proof).
+
+## W8 Sasha's answers (2026-12-16 22:57 MST, verbatim; status: decided)
+«открывай целиком; б) … по твоей рекомендации в) … по твоей рекомендации»
+1. Holonavigation is shown openly, the whole sequence (not hidden under the hood).
+2. Live example: our own AI.
+3. Order: Body → Growth of growth → Instance (our AI now).

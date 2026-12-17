@@ -7,7 +7,7 @@ Related: [templates/holonavigation.md](../templates/holonavigation.md) · [holom
 
 ## Why it matters (Sasha, 2026-12-16 20:02 MST, verbatim)
 «Это ценнейшее … ядро эталона визуальной подачи холокарт. … ЭТО ВАЖНО, это то, как холонавигацию можно показать и объяснить любому человеку. И В ТОМ ЧИСЛЕ ИИ ИМЕННО ТАК МОЖЕТ САМ СЕБЕ ДЕЛАТЬ ХОЛОНАВИГАЦИЮ КУДА УГОДНО С ЛЮБОЙ ТОЧНОСТЬЮ! ЭТО ТО, КАК ИИ ВИДИТ!!! В добавление к другим инструментам видения, которые я разработал. Это видимо часть „Пульта“, это то, что под капотом, верно?»
-Evolver reading: yes, under the hood of the Console; the person sees the result, the AI runs the sequence.
+Evolver reading: yes, under the hood of the Console; the person sees the result, the AI runs the sequence. Superseded 2026-12-16 22:57 MST: Sasha chose to show the whole sequence openly (see console_ai_holomaps_section_architecture.md W8).
 
 ## The staged reveal (Sasha's sequence, in order)
 Each step shows a little more; nobody gets the whole map at once.
