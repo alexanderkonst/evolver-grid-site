@@ -1,0 +1,19 @@
+# The Four E series (book ch.5), draft until Sasha's yes. RU corpus variant, not listed in book.yaml.
+id: E04.ru
+lang: ru
+chapter: '5'
+number: 4
+of: 6
+title: Эталон себя и есть эссенция
+caption: Эталон показывает путь к эссенции и её форму.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Четыре Э · Эссенция
+  photo: E04-nautilus.jpg
+  essence: Эссенция
+  etalon: 'Эталон: путь'
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-16 17:29 MST «Эталон себя — это и есть эссенция»'
+- photos/E04-nautilus.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

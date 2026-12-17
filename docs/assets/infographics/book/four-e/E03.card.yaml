@@ -1,0 +1,19 @@
+# The Four E series (book ch.5), draft until Sasha's yes.
+id: E03
+chapter: '5'
+number: 3
+of: 6
+title: Without your etalon, no way back to balance
+caption: The thread to a truer you; your body answers it, strong or weak.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: The Four E · Equilibrium
+  photo: E03-thread.jpg
+  truer: Truer you
+  you: You
+  thread: The thread
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-16 17:29 MST (without the etalon a return to equilibrium is impossible; the thread; the body responds)'
+- photos/E03-thread.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

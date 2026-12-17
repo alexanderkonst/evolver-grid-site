@@ -1,0 +1,18 @@
+# The Four E series (book ch.5), draft until Sasha's yes.
+id: E05
+chapter: '5'
+number: 5
+of: 6
+title: 'Excalibur: you step onto your own original path'
+caption: Your offer in one sharp, clear expression that sells.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: The Four E · Excalibur
+  photo: E05-footprints.jpg
+  quo: Status quo
+  path: Your own path
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-15 23:54 MST (Excalibur = one sharp, clear expression that sells); 2026-12-16 13:22 MST (steps onto their OWN original path)'
+- photos/E05-footprints.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»
