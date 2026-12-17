@@ -39,8 +39,19 @@ The wholes are now networks (villages, platforms, other AIs), each with its own 
 
 Sasha, 2026-12-16 18:06: «МОНУМЕНТАЛЬНО»; reads as evolutionary levels and a feature list at once; he has worked at this level for years and knows many people building strong single facets of it, few integrating. Rule that follows: every step carries both its level description and the features that evidence it in the world (see the synthesis).
 
-## Octave 4: evolution of evolution (hypothesis, 2026-12-16, not yet confirmed by Sasha)
+## Octave 4: evolution of evolution (probable; Sasha 2026-12-16 20:28 MST: «ну да, все так и есть»)
 The wholes are ways of evolving themselves: traditions, sciences, cultures, lives. Steps: many paths on their own · seen together on one map · one voice (a theory where each path keeps its own) · a graph of lineages · grows from every life lived (each hero's path improves the common path) · evolution checks itself (conscious evolution) · proposes its next level. Sasha's existing work that may sit here: the Theory of Everything, the holomap method across domains, the four E as a universal cycle, Technology 205 (the primitive of the whole). **Boundary:** if confirmed, the content of octave 4 is a Theory of Everything question and lives there; this file keeps only the slot and the link.
+
+## Octaves 5–7 (hypothesis, Evolver, 2026-12-16 20:30 MST, on Sasha's «Давай тогда покажи пятую, шестую, и седьмую октавы»)
+Same seven notes each. Confidence: low on content, medium that the series closes at 7 into the Universe as reference (C21: «the Universe does not return to its etalon, it is its etalon»).
+
+**Octave 5: kinds of mind (human, AI, living systems).** The wholes are kinds of intelligence. 1 each grows apart · 2 seen together (one map of minds) · 3 one voice: one law for people and AIs (Technology 208: an AI's equilibrium = a human's) · 4 graph of minds: authors, AIs and their etalons linked · 5 grows from each pairing (each human-AI project teaches the rest) · 6 checks itself: drift of any mind visible to all, no rule over others · 7 proposes its next level. *Seeds in Sasha's work: Technology 208, Technology 197 (the project is a being), the Etalon as one being.*
+
+**Octave 6: the planet as one being.** The wholes are civilizations and the biosphere. 1 cultures and ecosystems apart · 2 seen together (a planetary holomap) · 3 one voice: a planetary etalon each culture keeps its own in · 4 graph: a living planetary nervous system (etalon.md horizon) · 5 grows from every culture's lived path · 6 the planet checks itself (drift from its etalon seen early) · 7 proposes its next level. *Seeds: etalon.md horizon line; scale «from a person to a planet».*
+
+**Octave 7: the Universe knows itself.** The wholes are worlds beyond one planet. 1–6 as above, at cosmic scale · 7 the returning whole and its etalon coincide: nothing to return to, the octave closes into the reference. *Seeds: Theory of Everything, the Universe as reference (C21).*
+
+**Boundary:** octaves 5–7 are content of the Theory of Everything; here only the slot and this sketch. Moving them into the Theory of Everything needs Sasha's yes.
 
 ## Transition hypothesis
 Between «one voice» and «graph», and after step 7, an outside push is needed. Octave 1: the team's direction. Octave 2: other people's corpora (the January builder invitations).
