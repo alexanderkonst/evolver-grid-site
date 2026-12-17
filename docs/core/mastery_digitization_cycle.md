@@ -46,6 +46,11 @@ Three holes into the synthesis of the hero's path *(Evolver's wording, Sasha's v
 
 **Open (Sasha's question, 20:22 MST):** «пройдя через четыре Э человек заходит на новый цикл?» *Evolver's guess:* yes, one turn higher: having returned with the elixir, the person sees a deeper gift (a new Essence) and their etalon starts its own breath (Technology 206). Not confirmed.
 
+## The master's cycle: one gift from inside a person to a button others press (Evolver, 2026-12-16 20:12 MST; Sasha 21:45 MST: «круто!»)
+- One gift travels from inside the person to a button others press. Presses and feedback return it to its essence, deeper each turn: a cycle, not a line.
+- It is the master's cycle (Evolver's reading): **uniqueness at the input, mastery at the output.**
+- Answer offered to Sasha's open question «uniqueness or mastery?»: both, in one cycle. Sasha 21:41 MST on the related reading: «Я еще поварю это.» Status: hypothesis; the question stays his.
+
 ## Related
 - Technology 207 «One Step, Two Harvests» in `docs/01-vision/phase_shift_technology_library.md`: the mechanism of healthy service (hypothesis).
 
