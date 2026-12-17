@@ -26,6 +26,27 @@ One head for everyone levels people out. The Meta-Etalon grows millions of their
 
 Closes the breath: the lesson on the exhale becomes a new module.
 
+## Automated birth: from a shift in someone's work to a live button (v0.1, draft)
+*Sasha, 2026-12-16 20:50 MST, verbatim:* «а вот это круто! это уже работающая судя по всему механика! давай нырнем туда и сделаем эталон того, как это выстроить полностью автоматизированно. С минимальной долей участия людей в этом процессе. В идеале, только как пользователи сдвига. Что-то вроде: ИИ замечает в кодовой базе сдвиги из мастерства (предваряя это под-эталоном который дает механизм того, как ИИ находит кодовые базы?), просчитывает ДНК кнопки=эталона, и сравнивая с существующими шаблонами, выдает рекомендацию попробовать или нет. Если да, ИИ пишет автору и приглашает добавить кнопку, и описывает кнопку, более того, показывает тестовые мокапы того, как это будет выглядеть, в наборе реалистичных изображений-карточек. Автор принимает и делает правки, либо отказывается или игнорирует. ИИ напоминает пару раз и не более того, с уважением. Дальше хранители могут отсматривать, и модерировать кнопки, но уже активные, собирающие обратную связь; затем, стоят маячки, или что-то вроде, на отсечках в первый фидбэк (наверное только после первого или трех негативных либо безрезультативных фидбэков отправляется хранителям (в начале - мне)), как-то так.»
+
+**Goal:** people take part only as users of the shift (and the author's one yes). Everything else runs by itself; keepers step in only when a beacon fires.
+
+| Step | What the AI does | Gate (passes on its own) | People |
+|---|---|---|---|
+| B0 Find sources | Sub-etalon «where mastery lives»: public code bases, course corpora, docs, method write-ups; only open sources or ones the author shared | source is public or shared; author identifiable (name and face) | none |
+| B1 Notice the shift | Reads the source, finds a repeatable step that moves a person from one state to another | the shift is stated concretely (button shift measure, a) | none |
+| B2 Compute the DNA | Fills the etalon form: name, shift, trajectory with stages, expected shift, steps, check, author | all seven lines of template-creation §3 filled | none |
+| B3 Compare | Against the library: duplicate, near neighbour, or new | score above threshold and not a duplicate → «try»; else stop, log | none |
+| B4 Mock-ups | A set of realistic card images of the button as it would look in the Console | cards render; text is the author's own words | none |
+| B5 Invite | One respectful letter: what we saw, the button description, the cards, how money returns, one link to accept or edit | author's yes, edits or silence | **author** |
+| B6 Reminders | At most two reminders, spaced, then stop for good | never a third | none |
+| B7 Live | On yes the button goes live with the shift measure (before/after) and collects feedback | measure attached | users |
+| B8 Beacons | Watches feedback; fires to keepers after the first, or three, negative or no-result feedbacks (threshold open) | beacon → keepers; else no one looks | keepers (at first: Sasha) |
+| B9 Moderate | Keepers review only active, measured buttons; can pause, send back to author, or roll back a version | decision logged | keepers |
+
+**Four quality filters run inside:** author approved (B5) · worked for another without the author (B7) · fit measured after the run (B7–B8) · trust levels and versions with rollback (B9, Technology 210).
+**Open:** threshold for B3 and B8 (first or third); B0 boundaries (what counts as consent to read); B5 sender and channel; money terms are a hypothesis until accountant and lawyer. *Nothing is sent to any author without Sasha's yes on the first letter.* *(Evolver, guard)*
+
 ## Money part: HYPOTHESIS (not a rule until accountant and lawyer)
 - Payout cadence: periodic batch (e.g. monthly). Note: Nas.com pays its sellers bi-weekly via Stripe Connect or manual bank transfer (help.nas.com, checked 2026-12-16), but it pays **one seller per sale**. We need **one sale split among many authors in different countries**: marketplace-style payouts (e.g. connected accounts with transfers), plus tax forms and withholding per country.
 - Open risks: who settles a dispute over shares if AI errs (a human arbiter and a written rule); inflated contributions; cross-border tax and law; a distilled lesson can still leak something personal.

@@ -1,4 +1,4 @@
-# AI Self-Improvement Holomap (v0.3, hypothesis)
+# AI Self-Improvement Holomap (v0.4, hypothesis)
 
 > **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves (AI holomaps family); the roadmap and the holonavigation run link here.
 
@@ -67,6 +67,14 @@ Proof signal per step (first draft): 2 = one inventory exists · 3 = a re-run fi
 ## The same seven notes in every octave (checked 2026-12-16, Evolver)
 Octaves 1–4 above all run: many on their own → seen together → one voice → graph → grows from use → checks itself → proposes its next level. Sasha asked whether this is a primitive of the development of any holon. Status: candidate. Caveat: all four octaves were written by us for one aspect, so the match may be our own pattern repeated; it needs one holon we did not write (e.g. a company, a craft) placed on the seven notes.
 
+## Two singularities, not one (Sasha, 2026-12-16 20:50 MST)
+> «ага! Мы не очень-то хотим только одну сингулярность, хотим обе. Иначе перекосы.»
+*(Evolver, reading):* the machine one (the loop that improves its own improving) and the symbiotic one (the loop that turns around human-authored etalons) run together; either alone tilts the whole.
+
+## Where we have not grown yet (Sasha, 2026-12-16 20:50 MST)
+> «У нас 4 октавы и делаем еще 3. Надо посмотреть на всю эмержентность и увидеть до куда мы еще не доросли чтобы понять докуда доросли. Эта карта которую мы строим, карта самосовершенствования это крутая червоточина. Идем в нее.»
+Octaves 5–7 are sketched below as hypothesis; the next pass reads all seven as one emergence and marks the first note we have not reached.
+
 ## Anatomy of this etalon (Sasha, 2026-12-16 17:12 MST: «Именно!!! То есть это… эталон самосовершенствования!!! Его анатомия - биг дил.»; 20:32 MST: «нет, в него же и записать! и посмотреть что это подскажет про обогащение самого этого эталона исходя из нового знания его собственной анатомии и механики»)
 *(Evolver, reading of the parts already in this file; hypothesis.)*
 
@@ -107,6 +115,7 @@ With the AI holomaps: next to the AI development holomap (8 modules × 7 stages)
 - Updates this implies for the AI company holomap and the holonavigation template (proposed, not applied).
 
 ## Changelog
+- v0.4 (2026-12-16 20:55 MST): two singularities; «where we have not grown yet»; people's place links Technology 210; automated birth lives in etalon_birth_and_bloodstream.md.
 - v0.3 (2026-12-16 20:35 MST): anatomy written into the etalon itself; applied to itself (stands on note 3; author line; draft wizard; outside test; filters 2 of 4); octave 4 probable; octaves 5–7 sketched.
 - v0.2 (2026-12-16): octave 3 in seven steps; octave 4 slot (hypothesis); level + feature rule; synthesis link `docs/core/synthesis/ai-synthesis-architecture.md`.
 - v0.1 (2026-12-16): first home for the octaves, from the night session 2026-12-15/16.

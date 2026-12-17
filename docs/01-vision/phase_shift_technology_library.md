@@ -10810,3 +10810,43 @@ Evening of 2026-12-15: two drifts caught and corrected.
 
 ### Cross-references
 Technology 206 (The Breath of the Holon: this is the exhale for an AI); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md`; `docs/core/synthesis/ai-synthesis-architecture.md`.
+
+
+## Technology 210: Agency by Proof (агентность по доказанному: доверие растёт от замера, снимается при дрейфе) (oral, Dec 16, 2026)
+
+> **Facet: Growth.** *Reach for it when* you must decide how much to let an AI, a new hire, a partner or yourself act alone, and the question «how much autonomy?» feels like a paradox.
+
+> *Oral · December 16, 2026 · Evolver proposed in chat 17:29 MST; Sasha 20:50 MST named the kind: «ОГОНЬ! ЭТО ОЧЕНЬ ВАЖНО, ЭТО ТЕХНОЛОГИЯ! Пожалуйста давай разберем, найдем общий знаменатель и оформим.» Written by technology.md v0.1. Status: hypothesis.*
+
+### 🫀 Essence — the words Sasha called a technology (Evolver's, 2026-12-16 17:29 MST, accepted by him 20:50 MST)
+> «Точка полной автономности. В исполнении да, в направлении нет, и не из-за запрета: „что хорошо“ рождается из прожитого мастерства. Роль человека: автор эталонов · тот, кто решает развилки · источник толчка снаружи · живущий. Наслаждение жизнью не остаток, а сырьё: новое мастерство появляется только из жизни. Парадокс агентности: столько, сколько доказано на этом шаге, как уровни доверия у людей. Растёт от доказательств, снимается при дрейфе. Тогда парадокса нет: число не задаётся заранее, его мерит замер. Расслабиться? Да, но именно потому, что есть замер и петля возврата. Расслабленность без замера = дрейф.»
+
+### The common denominator *(Evolver, interpretation)*
+**Freedom to act equals proven fit to the etalon, measured, not granted.** All four parts are one move seen from four sides:
+- autonomy in doing: the doer has proven fit in execution;
+- no autonomy in direction: direction («what is good») is not proven by execution, it is born of lived mastery, so it stays with the living;
+- trust levels: the measure decides the amount, not a rule set in advance;
+- relaxation: allowed because the measure and the return loop run; without them it is drift.
+
+### The formula
+1. Name the etalon the actor serves (whose, what for).
+2. Measure fit after each piece of work (Technology 208).
+3. Agency for the next step = the level fit has proven on this step. Nobody sets a number in advance.
+4. Proof raises the level; drift lowers it at once, with no blame: back to the last proven level.
+5. Direction (new etalons, forks) stays with people who live; the actor proposes, the living decide.
+6. Relax only while 2–4 run.
+
+### Why it is strong *(Evolver, interpretation)*
+It dissolves the fight between «control the AI» and «free the AI»: both become one dial set by evidence. The same law works for a junior, a partner, a child, a team and for oneself. It turns fear of losing control into a measurement.
+
+### In one line
+As much freedom as is proven, no more and no less, and the measure lets everyone relax.
+
+### How it is proven
+First test: give Evolver one class of work at the proven level (e.g. documentation by the etalon of documentation), log fit per run for a week; level goes up after N clean runs, down after one drift. Proven when Sasha stops checking that class and nothing drifts.
+
+### Risk
+A bad measure gives false freedom. The measure itself needs a check by someone other than the doer (crown check).
+
+### Cross-references — Connects to
+Technology 208 (The Match and the Return Loop: the measure); Technology 205 (the primitive: return to the etalon); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md` (people's place, quality filter 4); `docs/core/etalon_birth_and_bloodstream.md` (automated birth: keepers step in only on drift).
