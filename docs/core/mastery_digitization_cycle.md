@@ -34,6 +34,18 @@ Status: **evidence exists, incomplete.** Nobody has passed all four in a row.
 
 **Not gaps, emergence** (Sasha, 2026-12-16 20:14 MST: «нет никаких „пробелов“, это просто эмержентность, дадим ей совершаться. Эту ветвь разговора стопорим.»): unmeasured Equilibrium and no etalon yet run without its author are left to unfold on their own. No push to take anyone through the four steps.
 
+## The Four E on the hero's path (hypothesis, Sasha 2026-12-16 20:22 MST)
+*Sasha, verbatim:* «да, четыре Э ложатся на путь героя. Это какие то важные вехи в нем. Потому что путь героя многослойный, не линейный.»
+
+Three holes into the synthesis of the hero's path *(Evolver's wording, Sasha's verdicts)*:
+1. **Excalibur is literally the hero's sword.** Call (Essence: saw their gift) → trial and return to self (Equilibrium) → drew the sword from the stone (Excalibur: one cutting sentence) → return with the elixir (Etalon). Sasha: «да. Шаги игры будут новые, не привязывайся к текущим 7. Это пока НЕ цикл.» So: the Four E are milestones on a multi-layered path, not a cycle, and not tied to the current seven game steps.
+2. **Mentors are etalon authors.** In Campbell a mentor gives the hero a gift at each threshold; here it is the author of an etalon, with a name and a face in the Console. Return with the elixir = the hero becomes an author and a mentor for the next one. Here the hero's path, the Console and Technology 207 «One Step, Two Harvests» meet. Sasha: «да!!!! Именно! Имя, и лицо!» → written into `docs/templates/template-creation.md` §3 (line 7, Author).
+3. **The path is recorded, not invented.** Sasha is player number one: every check he passes becomes a step of the main quest for others. The hero's path is the living record of passed tests with evidence, and it grows by itself when someone passes something new. Sasha: «именно!» Same thought as the roadmap line «the map of tests is the map of the game» (`docs/core/synthesis/roadmap-through-map-2026-12.md`).
+
+**How to use the lens** *(Evolver)*: when the new game steps are designed, lay them on the four milestones and see which milestone has no step; at every threshold name the mentor (an author with a name and a face).
+
+**Open (Sasha's question, 20:22 MST):** «пройдя через четыре Э человек заходит на новый цикл?» *Evolver's guess:* yes, one turn higher: having returned with the elixir, the person sees a deeper gift (a new Essence) and their etalon starts its own breath (Technology 206). Not confirmed.
+
 ## Related
 - Technology 207 «One Step, Two Harvests» in `docs/01-vision/phase_shift_technology_library.md`: the mechanism of healthy service (hypothesis).
 

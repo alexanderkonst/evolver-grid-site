@@ -73,7 +73,7 @@ Learned on 2026-12-11, when Technology 203 was designed without opening the rout
 5. **Name the combo in the trace line** (`Template: a + b + c`), router Rule 2.
 
 ## 3. The template: the form of any etalon, six lines
-Sasha, 2026-12-08 22:30 MST: **Name · Place (parent, neighbours) · Shift (was → now) · Steps · Check · Version and trace.**
+Sasha, 2026-12-08 22:30 MST: **Name · Place (parent, neighbours) · Shift (was → now) · Steps · Check · Version and trace.** Seventh line since 2026-12-16 (Sasha 20:22 MST): **Author: name and face.**
 
 | # | Line | What goes in it | Where the long form lives (AI reading) |
 |---|---|---|---|
@@ -83,6 +83,7 @@ Sasha, 2026-12-08 22:30 MST: **Name · Place (parent, neighbours) · Shift (was 
 | 4 | **Steps** | the Wizard: the same way next time, step by step | `[MT §9]` Wizard (3–7 steps, each with a gate) |
 | 5 | **Check** | the observable sign that it worked | `[MT §6]` check inside «Shift carried»; `[MT §9]` Check |
 | 6 | **Version and trace** | version, parent version, the trace line | `[MT Core v3]` lifecycle and trace line `Template: <name> vN · Version: vX.Y · Shift check: yes / no / unknown` |
+| 7 | **Author: name and face** | who the etalon's author is, by name and with a face (photo), shown in the Console on every button of this etalon. The author is the mentor at this threshold of the player's hero's path | Sasha, 2026-12-16 20:22 MST: «да!!!! Именно! Имя, и лицо! Пожалуйста добавь это в эталон создания эталона / модуля.» See `docs/core/mastery_digitization_cycle.md`, hero's path, hole 2 |
 
 The six lines are the short form. The full etalon keeps the §6 meta-description at its top and the §9 Wizard right after it; the six lines must be readable from them without a question. A new etalon is not live until it has a row in the router (with its Result) and in [README.md](./README.md) `[ROUTER Rule 4]` `[MT §7.3]`.
 
