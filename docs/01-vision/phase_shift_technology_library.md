@@ -10791,7 +10791,7 @@ If one side is empty (no builders or no players), the other gets nothing. Start 
 
 ### Cross-references — Connects to
 - Technology 206 (The Breath of the Holon); Technology 205 (The Primitive of the Whole Project); Technology 187 (The Packaged Shift).
-- `docs/core/mastery_digitization_cycle.md` (Four E: the circle each builder walks); `docs/core/etalon_birth_and_bloodstream.md` (how money flows back); `docs/02-strategy/set-assembly.md`.
+- `docs/core/mastery_digitization_cycle.md` (Four E: the circle each builder walks); `docs/core/etalon_birth_and_money_flow.md` (how money flows back); `docs/02-strategy/set-assembly.md`.
 
 ---
 
@@ -10849,7 +10849,7 @@ First test: give Evolver one class of work at the proven level (e.g. documentati
 A bad measure gives false freedom. The measure itself needs a check by someone other than the doer (crown check).
 
 ### Cross-references — Connects to
-Technology 208 (The Match and the Return Loop: the measure); Technology 205 (the primitive: return to the etalon); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md` (people's place, quality filter 4); `docs/core/etalon_birth_and_bloodstream.md` (automated birth: keepers step in only on drift).
+Technology 208 (The Match and the Return Loop: the measure); Technology 205 (the primitive: return to the etalon); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md` (people's place, quality filter 4); `docs/core/etalon_birth_and_money_flow.md` (automated birth: keepers step in only on drift).
 
 ## Technology 211: One Breath for Cell and Whole (одно дыхание для клетки и целого: система дышит нажатиями своих модулей) (oral, Dec 16, 2026)
 

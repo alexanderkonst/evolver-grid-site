@@ -839,7 +839,7 @@ Status: parked, January 2027 and later. Not December work.
 1. **Does packaged mastery work without its author?** Someone else's mastery, packed into an etalon, run by another person with no author beside them. First case: Eva's etalon.
 2. **Does the button get better from its runs?** Each run returns a lesson and the etalon improves (Technologies 204, 206).
 3. **Does anyone pay for someone else's etalon?** First paid run of an etalon by a person who is not its author.
-Links: `docs/core/etalon_birth_and_bloodstream.md`; `docs/core/mastery_digitization_cycle.md`.
+Links: `docs/core/etalon_birth_and_money_flow.md`; `docs/core/mastery_digitization_cycle.md`.
 
 ### Parked (2026-12-15) — Trust and vandalism in the shared world (Sasha, 22:02 and 23:01 MST)
 - Trust as an integrated model (no single namesake; draws on Couchsurfing vouches and Discourse trust levels, among others): vouches strongest (a voucher loses trust if their person vandalizes), then accepted contributions, then real photos and a filled profile. No identity check. Levels unlock more rights step by step.

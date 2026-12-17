@@ -115,7 +115,7 @@ With the AI holomaps: next to the AI development holomap (8 modules × 7 stages)
 - Updates this implies for the AI company holomap and the holonavigation template (proposed, not applied).
 
 ## Changelog
-- v0.4 (2026-12-16 20:55 MST): two singularities; «where we have not grown yet»; people's place links Technology 210; automated birth lives in etalon_birth_and_bloodstream.md.
+- v0.4 (2026-12-16 20:55 MST): two singularities; «where we have not grown yet»; people's place links Technology 210; automated birth lives in etalon_birth_and_money_flow.md.
 - v0.3 (2026-12-16 20:35 MST): anatomy written into the etalon itself; applied to itself (stands on note 3; author line; draft wizard; outside test; filters 2 of 4); octave 4 probable; octaves 5–7 sketched.
 - v0.2 (2026-12-16): octave 3 in seven steps; octave 4 slot (hypothesis); level + feature rule; synthesis link `docs/core/synthesis/ai-synthesis-architecture.md`.
 - v0.1 (2026-12-16): first home for the octaves, from the night session 2026-12-15/16.

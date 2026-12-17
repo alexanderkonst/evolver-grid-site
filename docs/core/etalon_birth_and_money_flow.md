@@ -1,15 +1,17 @@
-# Etalon Birth and Bloodstream (v0.1, hypothesis)
+# Etalon Birth and Money Flow (v0.1, hypothesis)
 
 *Created 2026-12-16 on Sasha's yes (18:54 CST). Kind: architecture of the Meta-Etalon as a living system (Evolver's guess at the kind; Sasha may re-file). Follows `documentation_etalon.md`.*
 
 **What it is for:** how the Etalon system reproduces itself (new etalons are born) and how value circulates back to authors (money flows by contribution). Neighbours: `mastery_digitization_cycle.md` (Four E, the heart), Technology 206 «The Breath of the Holon» in `docs/01-vision/phase_shift_technology_library.md` (the breath this closes), Technology 207 «One Step, Two Harvests» (same library).
 
+> *Naming (Sasha, 2026-12-16 21:08 MST): «слова я не утверждал. Словь кровь - с ним аккуратно будем. Убери из репо. Рождение - норм. Сердце - ядро. Кровоток - господи не кровоток, а денежный поток». Parts are Core, Birth, Money flow; other words in this file are not approved by him.*
+
 ## Final formulation v0.2 (Evolver, roasted on Sasha's «так… в целом да, но сыро. Прожарь.», 2026-12-16 21:05 MST; lands in the Meta-Etalon only on his yes)
 The Meta-Etalon is a living system where people's mastery becomes buttons, buttons breathe by being pressed, and value returns to the authors.
-- **Heart (the check):** a person checks against their own etalon, the image of their best self, and takes a step toward it; before/after shows whether a shift happened (`button_shift_measure.md`).
+- **Core (the check):** a person checks against their own etalon, the image of their best self, and takes a step toward it; before/after shows whether a shift happened (`button_shift_measure.md`).
 - **Birth:** the AI notices a shift in someone's work, assembles a button and offers it to the author; the button lives only after the author's yes, with name and face (Automated birth, below).
 - **Breath:** each press is an inhale into the world and an exhale back to the etalon; one press grows the button and the whole at once; a button nobody presses is visible at once (Technologies 206, 211).
-- **Bloodstream:** money splits openly by contribution, wherever the button was pressed; any finished module from outside enters on the same terms (hypothesis until accountant and lawyer).
+- **Money flow:** money splits openly by contribution, wherever the button was pressed; any finished module from outside enters on the same terms (hypothesis until accountant and lawyer).
 - **Immunity:** four filters (author approved · worked without the author · fit measured · versions with rollback); the AI has as much freedom as it has proven, and steps back on drift; keepers look only where a beacon fired (Technology 210).
 - **Direction:** what is good is decided by the living. Two loops together: the machine improves its own improving, people set the etalons (two singularities, `ai_self_improvement_holomap.md`).
 **One line:** a common language, not a common head: any AI reads the button and pays its author.
@@ -17,9 +19,9 @@ The Meta-Etalon is a living system where people's mastery becomes buttons, butto
 
 ## Final formulation v0.1 (Evolver, synthesis, 2026-12-16 18:51 CST; for the Meta-Etalon landing only on Sasha's yes)
 The Meta-Etalon is a living system where mastery reproduces and value returns to its authors.
-- **Heart:** each person calibrates against their own etalon and becomes a truer version of themselves.
+- **Core:** each person calibrates against their own etalon and becomes a truer version of themselves.
 - **Birth:** a step a person has walked becomes an etalon for others, once the author has finished it and released it themselves.
-- **Bloodstream:** money is split openly by contribution, and any finished module from outside enters on the same terms.
+- **Money flow:** money is split openly by contribution, and any finished module from outside enters on the same terms.
 
 One head for everyone levels people out. The Meta-Etalon grows millions of their own heads with a shared north.
 
@@ -33,7 +35,7 @@ One head for everyone levels people out. The Meta-Etalon grows millions of their
 
 ## Two organs *(Evolver, interpretation)*
 1. **Birth (reproduction).** Conversation → noticed shift → draft → author's edit → author's own submission. Consent at every step up (personal → draft → master etalon). Signed by the author.
-2. **Bloodstream (circulation).** One sale is split among contributors by weight of contribution, in an open ledger. Outside modules enter on equal terms.
+2. **Money flow.** One sale is split among contributors by weight of contribution, in an open ledger. Outside modules enter on equal terms.
 
 Closes the breath: the lesson on the exhale becomes a new module.
 
