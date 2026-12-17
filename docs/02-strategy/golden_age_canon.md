@@ -194,7 +194,7 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 | | Lunar effort levels · creative lunar hours | spec, partial | [lunar_wisdom_map.md](../specs/equilibrium/lunar_wisdom_map.md) · B1-02..06, B2-14 | 8 phases → LOW / MED / HIGH effort. |
 | | ATTUNE / ACT (ACT opens on business work) · biological clock | spec | equilibrium_v2_spec §11 · B1-55, B1-56 | Effort follows rhythm and real work. |
 | 3.6 Financial terms (B1-57) | Licence · collective · steps of our funnel | spec + live page | PB 0.1 #6, #8; UB "The Three Terms"; `/license` | The money terms of joining. |
-| 3.7 Fund (B1-58) | Investment thesis · self-governance · decentralization | spec, partial | [uniqueness_economy_thesis.md](./uniqueness_economy_thesis.md); `/investor` | **In conflict with SFC, see §6.** |
+| 3.7 Fund (B1-58) | Investment thesis · self-governance · decentralization | spec, partial | [uniqueness_economy_thesis.md](./uniqueness_economy_thesis.md); `/investor` | **Sasha's answer: keep, but later (§6a, 2026-11-20 15:53).** The SFC rule on pooling money is not changed by it. |
 | 3.8 Self-organization (B1-59) | Templates library · facilitation · holonic circles · Sovereign Founder Collective | spec / live, partial | [docs/templates/](../templates/README.md); [session-script.md](../templates/session-script.md); `/build/mastermind`; SFC | Founders organize themselves as peers. |
 | 3.9 Meta-template and meta-building (B1-60) | Meta-template · self-improvement loops · product incubator · living organism, meta-awareness, self-healing | spec / notebook | [meta-template.md](../templates/meta-template.md); [improvement-loop.md](../templates/improvement-loop.md); MT | The system builds and heals itself. |
 
@@ -272,7 +272,7 @@ Working folder: [modular_collaboration/](./modular_collaboration/README.md) (pla
 - **Game steps after the reveal (Activation and on):** decided later. Polishing, assembling and testing the steps happens once the picture of the whole game and platform has formed; step by step (Sasha, 2026-11-20 16:04). Unified look (lunar theme, module form, #322, glyphs) is also end-stage polish.
 
 ## 6. Open forks for Sasha (not resolved here)
-1. **Fund vs "no fund".** Notebook branch 3.7 "фонд: инвестиционный тезис · самоуправление · децентрализация" (B1-58) vs [sovereign_founder_collective.md](./sovereign_founder_collective.md) "No fund, no pooling… Never hold or pool anyone else's investment money." Keep, rename (e.g. treasury, or direct deals only), or drop?
+1. **Settled, see §6a** (Sasha, 2026-11-20 15:53, zone not recorded: «Fund: keep, but later (not this moon)»). Kept here as the question that was asked. **Fund vs "no fund".** Notebook branch 3.7 "фонд: инвестиционный тезис · самоуправление · децентрализация" (B1-58) vs [sovereign_founder_collective.md](./sovereign_founder_collective.md) "No fund, no pooling… Never hold or pool anyone else's investment money." Keep, rename (e.g. treasury, or direct deals only), or drop?
 2. **Four faces vs five.** This canon: Game · Sasha's business · Collective · Theory, with My AI as a ring. [holon-core.md](../01-vision/holon-core.md): Game · AI · Science · Economy · Way of living. Which tree is the root, or how do they map?
 3. **Moon strategy 3** (B2-50, the playable game): a grey mark over the line; struck out or highlighted?
 4. **Rings placement** (B1-66): which face each ring belongs to (academia / university / school; white-label village / digital twin / infrastructure; insight → application), and the brown star (B1-67).
