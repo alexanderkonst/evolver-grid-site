@@ -26,3 +26,7 @@ Question (Sasha, 2026-12-16 19:25 CST, ВАЖНО): «Интересно как 
 - https://www.boristhebrave.com/2021/02/27/lock-and-key-dungeons
 - https://blog.runevision.com/2024/10/procedural-game-progression-dependency.html
 - https://dreamnoid.com/articles/how-to-create-your-own-metroidvania
+
+## Sasha's reading (2026-12-16 21:19 MST, verbatim)
+«у нас походу квесты, пространства (с подпространствами, магазинами, кнопками, еще что-то?) и навыки. Да, и навыки и кнопки любые это сдвиги… Три разных карты получаются? Или они схлопываются в одну вещь?»
+Evolver's answer *(guess, for his verdict)*: one map, three layers. Spaces = where (ground). Quests = what to do and in what order (route). Shifts = what you can now do (keys); a skill is a shift a person carries, a button is a shift packed so others can press it. Each quest is done in a space and gives a shift; a shift opens the next quest or space.
