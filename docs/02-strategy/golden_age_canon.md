@@ -119,7 +119,7 @@ Abbreviations: GoBY = [game_of_being_you.md](./game_of_being_you.md) · PB = [pr
 | AI OS (system prompt v6.0) | live | `/ai-os/*`; [ai_os_v6_plan.md](./ai_os_v6_plan.md) · B1-26 | The installable prompt ("current template"). |
 | Controller (remote with lens buttons) | spec | AIF §20.3; [template-router.md](../templates/template-router.md) · B1-28, B1-38, B1-85 | One button = one lens on any situation. |
 | Template router | spec | [template-router.md](../templates/template-router.md) · B1-42 | The right template, every time, unasked. |
-| AI credits / pricing | spec | PB §6 · B1-39 | Free tier, then credit packs (pricing via Hark API: notebook). |
+| AI credits / pricing | spec | PB §6 · B1-39 | Free tier, then credit packs (pricing via Hark API: notebook). *Superseded: My AI is paid by tokens, no limits, no plans (Sasha, 2026-12-11 21:06 MST; home: [Technology 199](../01-vision/phase_shift_technology_library.md), map 4.6 in [project-map](../core/project-map.md)).* |
 | Next-interface features (one chat + projects) | spec | AIF §17; [interface_almanac.md](../ai/interface_almanac.md) · B1-32 | One chat with projects; windows per workstream. |
 | Deep AI training (The Nature of AI, mental-garbage clearings on AI) | spec, partial | PB 0.2 · B1-34, B1-35 | Understand AI for years ahead. |
 | AI training (workshops Sasha has run) | live, partial (taught live, not yet a course) | Module 3 project wizard-pilot/ (private); YouTube NZeUR7-OMSk | Becomes a mini-course through the course constructor; lives in the Academy. |
