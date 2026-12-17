@@ -10812,6 +10812,41 @@ Evening of 2026-12-15: two drifts caught and corrected.
 Technology 206 (The Breath of the Holon: this is the exhale for an AI); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md`; `docs/core/synthesis/ai-synthesis-architecture.md`.
 
 
+## Technology 209: The Road Shortens, Not the Ripening (сокращается дорога, не созревание: цена как фильтр готовности) (oral, Dec 16, 2026)
+
+> **Facet: Growth.** *Reach for it when* a button, course or module «did not work» for someone, or you are tempted to gate who may use it.
+
+> *Oral · December 16, 2026 · Evolver proposed in chat 15:23 MST; Sasha 20:02 MST: «именно! ОООО! Это хорошо, это технология чувствую, про тень»; 21:41 MST: «да!!», «ЭТО МОЩНО! это технология я так понимаю!!! И это упрощает нам задачу сильно». Written by technology.md v0.1. Status: hypothesis.*
+
+### 🫀 Essence — Sasha's words
+> «Сработало или нет — случился сдвиг или нет.» (20:02 MST)
+> «В игре кнопки перед их глазами. Думаю что те что стоят денег они поэтому и не будут просто так кликать. Именно поэтому кнопки должны стоить денег. Несозревшие пользователи не заплатят за advanced курсы — это наша ставка. А если заплатят, ну просто смогут получить только сравнительно небольшой сдвиг.» (21:41 MST)
+
+### The common denominator *(Evolver, interpretation)*
+A button hands over the master's path at once; how much of it a person takes depends on where they stand on the trajectory of that mastery. Delivery is instant, ripening is not.
+
+### The formula
+1. Every button is visible to everyone; nobody is gated.
+2. A price stands on the advanced buttons. The price is the readiness filter: the unready mostly do not pay (Sasha's bet).
+3. If an unready person pays, they get a smaller shift, measured honestly before and after on the trajectory ([button_shift_measure.md](../core/button_shift_measure.md)).
+4. «It did not work for me» = a reading of where the person stands on the trajectory of this mastery, not a verdict on the button and not shame for the person.
+5. The library never drops a working button because of unready users.
+
+### Why it simplifies the work *(Evolver, interpretation)*
+No readiness checks, no admission screening, no protecting buttons from the wrong people: the price selects, the shift measure tells the truth, the trajectory says what to take first.
+
+### In one line
+The button shortens the road; ripening is yours, and the price lets you choose honestly.
+
+### How it is proven
+Before/after shift on the trajectory for paid buttons, split by where buyers stood before. Proven if buyers who stood further along show larger shifts, and few clearly unready people buy advanced buttons.
+
+### Risk
+A price can also stop the ready who have no money. Watch for it; the answer is not to remove the filter but to name another way in (Sasha's call).
+
+### Cross-references — Connects to
+Technology 208 (the measure); Technology 210 (Agency by Proof); `docs/core/button_shift_measure.md`; `docs/core/etalon_birth_and_money_flow.md`.
+
 ## Technology 210: Agency by Proof (агентность по доказанному: доверие растёт от замера, снимается при дрейфе) (oral, Dec 16, 2026)
 
 > **Facet: Growth.** *Reach for it when* you must decide how much to let an AI, a new hire, a partner or yourself act alone, and the question «how much autonomy?» feels like a paradox.

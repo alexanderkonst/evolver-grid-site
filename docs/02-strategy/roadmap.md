@@ -240,13 +240,19 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 21:41 MST — Sasha's words (status: his)
+- **Console line (Sasha, to implement):** «Мастер нашёл путь, ты нажал кнопку, прошёл его, повысил своё мастерство, и сделал путь чуть лучше для всех.» Goes on the Console page; publish with the next batch on his yes.
+- **Prism (Sasha):** «мы все покажем через призму роста мастерства. Что может быть заманчивее чем быстро повысить свое мастерство в чем-то.»
+- **Button names (Sasha, idea):** «The Secrets of …» as names for buttons, «как кнопки на консоли, каждый тип что-то делает».
+- **Mastery or uniqueness:** Sasha: «Я еще поварю это.» Open.
+
 ### 2026-12-16 — Buttons for all, the ladder and the gem (Sasha 20:02 MST)
 - Cores documented: [holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md), [button_shift_measure.md](../core/button_shift_measure.md); crown check and seven-notes candidate in [ai_self_improvement_holomap.md](../holomaps/ai_self_improvement_holomap.md).
 - **Rule:** every roadmap item answers «which step does it move?»; «task» is not a system word, the system says «shift» and «step»; player return metric removed; the single project-stage mark is replaced by octave steps.
 - [ ] Copy: «same buttons for all humanity, the same day» → Console page and /etalon. «How it was: mastery reaches a person over years…» → uniqueness page. Wording to ground in plain, deep words first (Sasha).
 - [ ] Family of AI holomaps as a section on the Console landing: concept architecture v0.1 done ([console_ai_holomaps_section_architecture.md](console_ai_holomaps_section_architecture.md), 2026-12-16), build after Sasha's three decisions (Sasha: «сразу ставь»).
 - [ ] Holonavigation in the AI page description: how loudly to show it is Sasha's call (he named the fear of showing it).
-- [ ] Technology candidate: «The road shortens, not the ripening» (delivery is instant, readiness is not; a «did not work» is a reading on the trajectory). Library entry on Sasha's yes.
+- [x] Technology 209 «The Road Shortens, Not the Ripening» in the library (Sasha «да», 2026-12-16 21:41 MST), with his price-as-readiness-filter.
 - Open question (Sasha): is the focus mastery rather than uniqueness, are his clients first of all people with built mastery, and what obscured seeing it?
 
 ### 2026-12-16 — Multi-agent etalon v0.1 (Sasha 19:26 CST «Да!!!»): [docs/core/multi_agent_etalon.md](../core/multi_agent_etalon.md). Check 1 on #701 done; next run: Jules or Codex take the parallel piece from the start, checker named before launch.

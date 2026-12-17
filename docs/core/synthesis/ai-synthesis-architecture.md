@@ -55,3 +55,7 @@ How AI grows, and how, in symbiosis with people, its growth gives birth to the E
 - Whether integration across networks is a must-have skill at octave 3 or becomes a protocol (the etalon language) after step 4.
 
 **Breath (2026-12-16, Sasha 18:30 CST «Да, назовем»).** The loop of each module (inhale: touches the world, leads a living player; exhale: checks against its etalon and writes in the lesson) is called **breath**. Single home: Technology 206 in `docs/01-vision/phase_shift_technology_library.md`.
+
+
+## The Console engine: five ingredients (hypothesis, Evolver, 2026-12-16 20:08 MST; Sasha 21:41 MST: «ок!»)
+How the AI sees and grows: 1 holomaps (where you stand) · 2 holonavigation (where the step is) · 3 theory of system change (how a transition happens; transition card) · 4 self-improvement etalon with the crown (is the step proven) · 5 button shift measure (did a shift happen, and how far). First test: run all five on our own AI as the live example of the Console maps section (`docs/02-strategy/console_ai_holomaps_section_architecture.md`, steps 6–11).
