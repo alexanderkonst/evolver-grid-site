@@ -10260,11 +10260,19 @@
   },
   "etalonHero": {
     "label": "ETALON",
-    "fn": "Tu maestría se digitaliza en botones. Los pulsan en todo el mundo y te llega el pago.",
+    "fn": "Tu maestría se digitaliza en botones. La gente los pulsa y a ti te pagan.",
     "s1": "Un maestro convierte su oficio en un ETALON.",
     "s2": "Tu Control encuentra los botones que tu negocio necesita y los activa.",
     "s3": "Cada uso devuelve una lección, y el botón mejora.",
     "horizon": "Un norte común para el crecimiento del Planeta y del Ser Humano, afinado entre todos.",
     "stepsLabel": "Cómo funciona"
+  },
+  "aiLanding": {
+    "p1": "La IA del futuro ayuda a las personas a entenderse y a desplegar su creatividad.",
+    "p2": "Por eso creamos El Control, una IA que de verdad se vuelve tuya.",
+    "p3": "Su razón de ser es conocerte a ti y a tu trabajo lo mejor posible, para serte lo más útil que pueda.",
+    "presenting": "Presenting",
+    "name": "El Control",
+    "tagline": "tu IA amiga y colega"
   }
 }

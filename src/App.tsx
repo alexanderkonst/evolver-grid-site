@@ -27,6 +27,7 @@ import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
 import CockpitLanding from "./pages/CockpitLanding";
 import CollectiveLanding from "./pages/CollectiveLanding";
 import EtalonPage from "./pages/EtalonPage";
+import AiPage from "./pages/AiPage";
 import CockpitDashboard from "./pages/CockpitDashboard";
 import CockpitOffersBoard from "./pages/CockpitOffersBoard";
 import PreviewBanner from "@/components/skin/PreviewBanner";
@@ -592,6 +593,7 @@ const App = () => (
                   <Route path="/collective" element={<CollectiveLanding />} />
                   {/* Issue #663: public static Etalon page, English only, no auth/DB/AI, no shell. */}
                   <Route path="/etalon" element={<EtalonPage />} />
+                  <Route path="/ai" element={<AiPage />} />
                   {/* Sasha 2026-12-09: /metaetalon is an alias of /etalon. */}
                   <Route path="/metaetalon" element={<Navigate to="/etalon" replace />} />
                   <Route path="/meta-etalon" element={<Navigate to="/etalon" replace />} />

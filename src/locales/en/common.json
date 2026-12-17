@@ -10315,11 +10315,19 @@
   },
   "etalonHero": {
     "label": "ETALON",
-    "fn": "Your mastery is digitized into buttons. People press them all over the world, and payment comes to you.",
+    "fn": "Your mastery is digitized into buttons. People press them, and you get paid.",
     "s1": "A master turns their craft into an ETALON.",
     "s2": "Your Console finds the buttons your business needs and runs them.",
     "s3": "Every run sends a lesson back, and the button gets better.",
     "horizon": "A shared north for the growth of Planet and Human, sharpened together.",
     "stepsLabel": "How it works"
+  },
+  "aiLanding": {
+    "p1": "The AI of the future helps people understand themselves and unlock their creativity.",
+    "p2": "That's why we built the Console, an AI that truly becomes yours.",
+    "p3": "Its whole purpose is to know you and your work as well as it can, so it can be as useful as possible.",
+    "presenting": "Presenting",
+    "name": "Console",
+    "tagline": "your AI friend and colleague"
   }
 }
