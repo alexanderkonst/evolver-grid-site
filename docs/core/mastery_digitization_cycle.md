@@ -32,8 +32,7 @@ Status: **evidence exists, incomplete.** Nobody has passed all four in a row.
 | Karime | ✅ Uniqueness 9.7/10 | ❔ not measured | 🔄 tagline v2.0 working; funnel live since 2026-06 | ❌ |
 | Elya | ✅ Uniqueness v1.3 | ❔ not measured | 🔄 business in one sentence v0.2, no sale yet | ❌ |
 
-**Gaps:** (1) Equilibrium is not measured for anyone but Sasha: no shared sign of "came into balance with life". (2) Etalon: no one's product yet runs for a stranger without its author.
-**Furthest along:** Eva (only one with a sold offer and a product candidate). Taking her through to the end is the first full run; Sasha chooses.
+**Not gaps, emergence** (Sasha, 2026-12-16 20:14 MST: «нет никаких „пробелов“, это просто эмержентность, дадим ей совершаться. Эту ветвь разговора стопорим.»): unmeasured Equilibrium and no etalon yet run without its author are left to unfold on their own. No push to take anyone through the four steps.
 
 ## Related
 - `one_step_two_harvests.md`: the mechanism of healthy service (hypothesis).
