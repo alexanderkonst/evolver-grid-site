@@ -240,6 +240,10 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 22:07 MST — Meta-Etalon as a protocol (Sasha's question, status: open; reading is Evolver's guess)
+Sasha: «ага! то есть это что-то вроде протокола? что такое протокол? что видно если смотреть на мета-эталон через призму протокола? что это за призма? web3?»
+Evolver's reading *(guess)*: a protocol is a shared agreement on form that lets strangers work together without a middleman (mail address format, HTTP). Through it, the Meta-Etalon is a standard, not a document: any etalon in the format (name, shift, steps, check, author) plugs into any other and into any Console; each new etalon makes the whole network more useful; the author's name travels with it. The prism is «open standards»; web3 is one case of it (protocol plus ownership records), not required.
+
 ### 2026-12-16 22:01 MST — Console landing hero (Sasha, verbatim, status: his, final copy EN)
 
 ```
