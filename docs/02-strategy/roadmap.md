@@ -244,7 +244,7 @@
 - Cores documented: [holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md), [button_shift_measure.md](../core/button_shift_measure.md); crown check and seven-notes candidate in [ai_self_improvement_holomap.md](../holomaps/ai_self_improvement_holomap.md).
 - **Rule:** every roadmap item answers «which step does it move?»; «task» is not a system word, the system says «shift» and «step»; player return metric removed; the single project-stage mark is replaced by octave steps.
 - [ ] Copy: «same buttons for all humanity, the same day» → Console page and /etalon. «How it was: mastery reaches a person over years…» → uniqueness page. Wording to ground in plain, deep words first (Sasha).
-- [ ] Family of AI holomaps as a section on the Console landing: concept architecture of visualization and navigation first, then build (Sasha: «сразу ставь»).
+- [ ] Family of AI holomaps as a section on the Console landing: concept architecture v0.1 done ([console_ai_holomaps_section_architecture.md](console_ai_holomaps_section_architecture.md), 2026-12-16), build after Sasha's three decisions (Sasha: «сразу ставь»).
 - [ ] Holonavigation in the AI page description: how loudly to show it is Sasha's call (he named the fear of showing it).
 - [ ] Technology candidate: «The road shortens, not the ripening» (delivery is instant, readiness is not; a «did not work» is a reading on the trajectory). Library entry on Sasha's yes.
 - Open question (Sasha): is the focus mastery rather than uniqueness, are his clients first of all people with built mastery, and what obscured seeing it?

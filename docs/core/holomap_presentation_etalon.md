@@ -50,5 +50,5 @@ Two layers; this is the architecture we fold into the holomap template.
 Steps 6–11 are holonavigation: place yourself, find the bottleneck and the driver, zoom, take the transition. Any map, any precision: the AI can run them on a project, a person, a corpus or itself.
 
 ## Next
-- [ ] Conceptual architecture of visualization and navigation for the family of AI holomaps on the Console landing (Sasha: «сразу ставь на страницу, тут нечего ждать, карты все есть»), then the build.
+- [x] Conceptual architecture v0.1: [console_ai_holomaps_section_architecture.md](../02-strategy/console_ai_holomaps_section_architecture.md). Was: conceptual architecture of visualization and navigation for the family of AI holomaps on the Console landing (Sasha: «сразу ставь на страницу, тут нечего ждать, карты все есть»), then the build.
 - [ ] Add this sequence to the holomap template once it runs on one live map.
