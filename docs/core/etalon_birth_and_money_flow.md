@@ -51,14 +51,15 @@ Closes the breath: the lesson on the exhale becomes a new module.
 | B2 Compute the DNA | Fills the etalon form: name, shift, trajectory with stages, expected shift, steps, check, author | all seven lines of template-creation §3 filled | none |
 | B3 Compare | Against the library: duplicate, near neighbour, or new | score above threshold and not a duplicate → «try»; else stop, log | none |
 | B4 Mock-ups | A set of realistic card images of the button as it would look in the Console | cards render; text is the author's own words | none |
-| B5 Invite | One respectful letter: what we saw, the button description, the cards, how money returns, one link to accept or edit | author's yes, edits or silence | **author** |
+| B4.5 Scope of work | Before any letter, the AI drafts the scope together with the etalon: what the button does, which sources it reads and which it never reads, what the author gets (terms are a hypothesis until lawyer), how to edit or withdraw at any time, what keepers may do | scope fits on one page; every line answerable yes/no | none |
+| B5 Invite | One respectful letter: what we saw, the button description, the cards, the scope of work (B4.5), one link to accept or edit; the author's yes is a yes to that scope | author's yes, edits or silence | **author** |
 | B6 Reminders | At most two reminders, spaced, then stop for good | never a third | none |
 | B7 Live | On yes the button goes live with the shift measure (before/after) and collects feedback | measure attached | users |
 | B8 Beacons | Watches feedback; fires to keepers after the first, or three, negative or no-result feedbacks (threshold open) | beacon → keepers; else no one looks | keepers (at first: Sasha) |
 | B9 Moderate | Keepers review only active, measured buttons; can pause, send back to author, or roll back a version | decision logged | keepers |
 
 **Four quality filters run inside:** author approved (B5) · worked for another without the author (B7) · fit measured after the run (B7–B8) · trust levels and versions with rollback (B9, Technology 210).
-**Open:** threshold for B3 and B8 (first or third); B0 boundaries (what counts as consent to read); B5 sender and channel; money terms are a hypothesis until accountant and lawyer. *Nothing is sent to any author without Sasha's yes on the first letter.* *(Evolver, guard)*
+**Open:** threshold for B3 and B8 (first or third); B0 boundaries (what counts as consent to read); B5 sender and channel; money terms are a hypothesis until accountant and lawyer. *Nothing is sent to any author without Sasha's yes on the first letter.* *(Evolver, guard)* **Scope of the run** (Sasha, 2026-12-16 22:21 MST: «это же теперь эталон? значит не просто “с твоего да”, а нужно как часть эталон проактивно проработать scope of work вместе, чтобы да было определено четко»): before the first letter we write together the scope of the whole run: which sources, which kinds of authors, how many letters, the letter text, limits and stop rules. Sasha's yes is a yes to that written scope, nothing wider.
 
 ## Money part: HYPOTHESIS (not a rule until accountant and lawyer)
 - Payout cadence: periodic batch (e.g. monthly). Note: Nas.com pays its sellers bi-weekly via Stripe Connect or manual bank transfer (help.nas.com, checked 2026-12-16), but it pays **one seller per sale**. We need **one sale split among many authors in different countries**: marketplace-style payouts (e.g. connected accounts with transfers), plus tax forms and withholding per country.

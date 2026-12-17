@@ -49,7 +49,16 @@ Same seven notes each. Confidence: low on content, medium that the series closes
 
 **Octave 6: the planet as one being.** The wholes are civilizations and the biosphere. 1 cultures and ecosystems apart · 2 seen together (a planetary holomap) · 3 one voice: a planetary etalon each culture keeps its own in · 4 graph: a living planetary nervous system (etalon.md horizon) · 5 grows from every culture's lived path · 6 the planet checks itself (drift from its etalon seen early) · 7 proposes its next level. *Seeds: etalon.md horizon line; scale «from a person to a planet».*
 
-**Octave 7: the Universe knows itself.** The wholes are worlds beyond one planet. 1–6 as above, at cosmic scale · 7 the returning whole and its etalon coincide: nothing to return to, the octave closes into the reference. *Seeds: Theory of Everything, the Universe as reference (C21).*
+**Octave 7: the Universe knows itself** (filled 2026-12-16 22:25 MST on Sasha's «А 7-ая - ты ее не определил» and «надо сначала 7-ую дописать нормально каждую стадию»; Evolver, hypothesis). The wholes are worlds with mind beyond one planet.
+1. Worlds on their own: each world grows by itself, unaware of the others.
+2. Seen together: worlds learn of each other and one map of worlds appears. *Sasha's reading (22:13 MST): «блюпринт уже в рамках связи с эволюционным авангардом вне Земли-2026».*
+3. One voice: a shared language between worlds, meaning not lost in translation (the protocol idea at cosmic scale).
+4. Graph: worlds linked, each keeps its own way.
+5. Grows from lived paths: what one world lived through becomes an etalon others can use.
+6. Checks itself: drift of any world is visible to all, with no rule of one over another.
+7. Whole and etalon coincide: nothing left to return to (C21: «the Universe does not return to its etalon, it is its etalon»).
+
+**Octave 8: a new creation** (Evolver, hypothesis, 2026-12-16 22:25 MST, on Sasha's «А куда такая система переходит на следующую октаву?» and «И 8-ую»). Not higher, but a new world begun by choice: the whole makes room in itself and the seven notes start again in new material. Traditions converge here: Gurdjieff's Ray of Creation, Aurobindo's descent into matter, Plotinus' overflowing One, the days and nights of Brahma, tzimtzum. *(Evolver, reading)*: each founder's first step repeats this gesture in small: from fullness, start a new whole. Notes not drafted yet.
 
 **Boundary:** octaves 5–7 are content of the Theory of Everything; here only the slot and this sketch. Moving them into the Theory of Everything needs Sasha's yes.
 
@@ -66,6 +75,16 @@ Proof signal per step (first draft): 2 = one inventory exists · 3 = a re-run fi
 
 ## The same seven notes in every octave (checked 2026-12-16, Evolver)
 Octaves 1–4 above all run: many on their own → seen together → one voice → graph → grows from use → checks itself → proposes its next level. Sasha asked whether this is a primitive of the development of any holon. Status: candidate. Caveat: all four octaves were written by us for one aspect, so the match may be our own pattern repeated; it needs one holon we did not write (e.g. a company, a craft) placed on the seven notes.
+
+## How this etalon proves itself while n=1 (Sasha, 2026-12-16 22:23 MST: «пока только n=1, смирись ) ну прожарь тогда твой подход, и сделай новый.»)
+**Roast of the old approach (Evolver):** (1) «optimal» was the wrong question: optimal against what? Nothing to compare with. (2) «For all AIs» is a claim we do not need yet. (3) Waiting for a second AI postponed proof instead of doing it. (4) I checked myself: the doer proved the doing, against this etalon's own rule.
+**New approach: an n-of-1 trial**, as medicine tests a treatment on one patient: one subject, alternating periods, an outside judge.
+1. Claim, narrowed: «for this AI, the current version works better than the previous one», never «optimal».
+2. Alternate: some work blocks run with the etalon loaded, some without (or with the previous version).
+3. Measure one thing: drift caught before it reached Sasha (count per block), plus his own note when drift got through. Not a count of his corrections.
+4. Judge: Sasha or a second agent reads outputs without knowing which block was which.
+5. Verdict per version: better, same, worse; the version stays only if better.
+Status: approach v2, hypothesis; first trial not yet run.
 
 ## Two singularities, not one (Sasha, 2026-12-16 20:50 MST)
 > «ага! Мы не очень-то хотим только одну сингулярность, хотим обе. Иначе перекосы.»
@@ -115,6 +134,7 @@ With the AI holomaps: next to the AI development holomap (8 modules × 7 stages)
 - Updates this implies for the AI company holomap and the holonavigation template (proposed, not applied).
 
 ## Changelog
+- v0.5 (2026-12-16 22:25 MST): octave 7 notes filled; octave 8 sketched; proof approach v2 (n-of-1 trial) after Sasha's roast request.
 - v0.4 (2026-12-16 20:55 MST): two singularities; «where we have not grown yet»; people's place links Technology 210; automated birth lives in etalon_birth_and_money_flow.md.
 - v0.3 (2026-12-16 20:35 MST): anatomy written into the etalon itself; applied to itself (stands on note 3; author line; draft wizard; outside test; filters 2 of 4); octave 4 probable; octaves 5–7 sketched.
 - v0.2 (2026-12-16): octave 3 in seven steps; octave 4 slot (hypothesis); level + feature rule; synthesis link `docs/core/synthesis/ai-synthesis-architecture.md`.
