@@ -240,6 +240,11 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 — The map of tests is the map of the game (Sasha, 19:10 CST: «Ага!!!!! БИНГО! Как еще мне писать путь героя так не по собственному опыту. Вау. Вот это задачка! Это наверное либо сегодня либо уже завтра.»)
+Status: idea confirmed by Sasha; task for 2026-12-16 or 2026-12-17, start on his word. Kind *(Evolver guess)*: a design principle for the hero's path.
+- **The idea** (Evolver's line, 19:0x CST, Sasha «БИНГО»): every test Sasha has passed in building his own unique business becomes a step of the main quest. The hero's path is written from his lived experience, not invented.
+- [ ] **Task:** list the tests already passed (each becomes a step) and the tests still ahead (queue), in order.
+
 ### 2026-12-16 — Notebook intake: Sasha's ideas moved from Hark's private notebook (Sasha, 18:59 CST: «Давай прямо сейчас обработаем эту тетрадь… Имплементируй.»)
 Rule from now: no notebook; ideas go straight into the corpus (`docs/core/documentation_etalon.md`, rule 7). Of 39 notebook entries (2026-10-14 to 2026-12-16), most were already in the corpus. Placed now: Technology 207 (One Step, Two Harvests), Technology 208 (The Match and the Return Loop), holon of intelligence and agency in `docs/core/synthesis/ai-synthesis-architecture.md`. Private items (accounts, people, Sasha's personal money and legal matters) stay out of the repo. Ideas with no other home, kind not yet decided by Sasha (my guess in brackets):
 - [ ] **Choose Your Village** (Sasha 2026-11-25 18:50 MST; idea): a «CHOOSE YOUR VILLAGE» screen right after New Game: not a dropdown but a map of real villages; at start only San Pancho. Core flow: build only on his yes to the exact change.
