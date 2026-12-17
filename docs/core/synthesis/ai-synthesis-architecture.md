@@ -33,7 +33,7 @@ How AI grows, and how, in symbiosis with people, its growth gives birth to the E
 **Outputs.** One synthesis document (center, six facets, stitch, measure, open questions) · each AI map gets one line «where I am in the synthesis» and a link · AI holonavigation reads the synthesis as a ladder and names the next step.
 
 
-## c) Stitch table v0.1 (2026-12-16 22:16 MST, Evolver's draft; every row is a hypothesis until tested)
+## Stitch table v0.1 (2026-12-16 22:16 MST, Evolver's draft; every row is a hypothesis until tested)
 Sasha's reaction to the brief: «круто! сделал*» (2026-12-16 22:14 MST).
 
 | Row | Facet A | Facet B | Claim | Status | Test | Evidence |
