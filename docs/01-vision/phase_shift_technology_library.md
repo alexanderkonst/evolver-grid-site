@@ -95,6 +95,8 @@ Not top 100 in any single domain. Operating at an **intersection that has a popu
 
 ### 1. Seeing the Origin of Everything (Prime Radiant)
 
+Address: emanation · parts 3 · phases 3 · Growth · fit: yes
+
 > **Facet: Growth.** How a whole begins: from everything-in-nothing, a diameter and a spin give birth to something. *Reach for it when* you need the origin pattern a system started from.
 
 The cosmogenesis sequence — how Something is born from Everything-in-Nothing:
@@ -109,17 +111,23 @@ Named after Asimov's psychohistory tool. This is the system-view foundation — 
 
 ### 2. Navigating Systems as Living Wholes (Holomaps)
 
+Address: lens · parts none · phases none · Form · fit: no — A system-view tool; holon within a holon gives nesting, no named count and no phases
+
 > **Facet: Form.** What a system is: a whole nested inside a whole, made visible as a map. *Reach for it when* you need to see a system as one living whole.
 
 A system-view tool for future forecasting and deep understanding of systems. Based on the nested holonic nature of reality — every system is a holon within a holon. Holomaps make this visible and navigable.
 
 ### 3. AI That Knows Itself (Metacognition Benchmark)
 
+Address: step · parts none · phases none · Growth · fit: no — One document gives +29% metacognition: a single measured before-to-after result, no named parts or phases
+
 > **Facet: Growth.** How an AI grows in self-knowledge: one document of cognitive upgrades measurably raised its metacognition. *Reach for it when* you want evidence that a model can be upgraded by what it reads.
 
 A benchmark study measuring AI metacognitive capacity. Key finding: **+29% metacognition increase** in an existing model by uploading a single document of cognitive upgrades. One data point proving the depth of the AI-human partnership I've developed through years of intimate collaboration with AI.
 
 ### 4. The Light Behind Each Being (Essence of Essence)
+
+Address: emanation · parts 12 · phases 3 · Form · fit: partial — Light refracts Prime Radiant, dodecahedron, soul colors (3); 12 perspectives chosen as parts, but Fifth Element 5 and three names compete
 
 > **Facet: Form.** What a being is at its deepest: one light refracted into a unique set of colors, names included. *Reach for it when* you look for the layer of uniqueness beneath skills and roles.
 
@@ -130,6 +138,8 @@ The deepest layer of uniqueness:
 - **Names as Encoding** — A person's first name, patronymic, family name carry their deepest mission encoded. The words humans hear most in their life (besides articles and pronouns) are their own names — and those names carry blessing and highest potential, whether known or not.
 
 ### 5. From Invisible Gift to Articulated Genius (Unique Gift / FMF)
+
+Address: unfolding · parts none · phases 4 · Form · fit: partial — Compiler: essence to myth to movement to monetized business (4); parts unclear (one truth, many languages vs 2 states), so none
 
 > **Facet: Form.** What a person is made of: an invisible gift turned into a named, usable articulation. *Reach for it when* someone cannot say what is unique about them.
 
@@ -162,11 +172,15 @@ The practical technology to articulate and apply uniqueness:
 
 ### 6. From Articulated Genius to Living Venture (Unique Businesses)
 
+Address: step · parts none · phases none · Form · fit: no — Articulated uniqueness compiled into a venture: direction is clear but no count or named phases in its own text
+
 > **Facet: Form.** What a venture is when it is built from its founder: a business only this person could have made. *Reach for it when* a business feels generic or borrowed.
 
 The application layer: taking articulated uniqueness and compiling it into a venture that is structurally the founder's. Not generic startups. Genius startups — ventures that could only be built by *this* person.
 
 ### 7. The Founder-First Inversion
+
+Address: inversion · parts 2 · phases none · Form · fit: partial — Two axioms, Ptolemaic (market first) vs founder-first; the 2 poles are clean but the sequence is reordered, no phases that run and return
 
 > **Facet: Form.** What sits at the center of a venture: the founder, not the market. *Reach for it when* a strategy starts from the market and leaves the founder out.
 
@@ -286,6 +300,8 @@ This is the OS that makes all the other applications *codifiable* and *AI-execut
 
 ## 146. How Spin Begins (The Hidden Secret of Cosmogenesis)
 
+Address: emanation · parts 2 · phases none · Growth · fit: partial — Source launches two rays sequentially, they meet, the potential difference creates spin; 2 rays clear, steps not numbered in the text
+
 > **Facet: Growth.** How a whole starts to turn: two rays launched one after the other make spin. *Reach for it when* you ask how motion first arises in a system.
 
 > *Renumbered October 12, 2026: formerly 8. Its number collided with Technology 8 below; content unchanged.*
@@ -308,6 +324,8 @@ Without the sequential ordering, there would be perfect symmetry and no movement
 
 ## 147. Source Before Proof (Ontology Precedes Mechanism)
 
+Address: lens · parts none · phases none · Form · fit: no — A directional rule (derive mechanisms from ontology, never the reverse); no named parts or phases
+
 > **Facet: Form.** What is derivable from what: mechanisms follow from ontology, never the reverse. *Reach for it when* a mechanism is being asked to prove its own foundation.
 
 > *Renumbered October 12, 2026: formerly 9. Its number collided with Technology 9 below; content unchanged.*
@@ -325,6 +343,8 @@ The great scientists confirmed this: Newton's apple (a toroid), Einstein's light
 ---
 
 ## 148. Holding Paradox as Power (The Epistemological Inversion)
+
+Address: lens · parts none · phases none · Form · fit: no — A principle that truth is paradoxical; its 3-row paradigm table is a comparison, not parts of one thing, and no phases run
 
 > **Facet: Form.** What truth is like: paradoxical by nature, so a whole can be held with both poles at once. *Reach for it when* a framework forces an either/or on something that is both.
 
@@ -349,6 +369,8 @@ The great scientists confirmed this: Newton's apple (a toroid), Einstein's light
 ---
 
 ## 149. One Anatomy, All Traditions (The Rosetta Stone)
+
+Address: lens · parts 9 · phases none · Form · fit: partial — Static mapping, no movement; its table lists 9 components of one anatomy, but 4 quadrants/axes and 2 poles also compete
 
 > **Facet: Form.** What every tradition describes: one toroidal anatomy seen from partial angles. *Reach for it when* traditions seem to contradict each other.
 
@@ -376,6 +398,8 @@ Every mystical tradition, scientific framework, and symbolic system that has eve
 
 ## 150. Sacred Symbols as Physics Diagrams
 
+Address: lens · parts none · phases none · Form · fit: no — A seeing key: symbols as views of one toroidal structure; five symbols are examples in a list, not named parts
+
 > **Facet: Form.** What sacred symbols are: diagrams of the energetic structure of reality seen from different angles. *Reach for it when* you read a symbol and want the structure behind it.
 
 > *Renumbered October 12, 2026: formerly 12. Its number collided with Technology 12 below; content unchanged.*
@@ -397,6 +421,8 @@ The main symbols of world religions are **not arbitrary symbols.** They are actu
 ---
 
 ## 151. Same Hands, Different Direction (The Shift)
+
+Address: inversion · parts 5 · phases none · Path · fit: yes
 
 > **Facet: Path.** Which way effort points: from the outer world inward, starting at the self. *Reach for it when* your productivity tools optimize the outside and nothing moves.
 
@@ -446,6 +472,8 @@ The Founder-First Inversion is not just a business principle. It applies to **ev
 ---
 
 ## 152. The Effort That Hides the Question (The Hustle as Compensation Pattern)
+
+Address: lens · parts none · phases none · Growth · fit: no — A diagnosis of hustle as dissociation; the loop is mentioned but no phases or parts are named, orders are implications
 
 > **Facet: Growth.** What stalls growth: hustle is dissociation in motion, effort used to avoid the question. *Reach for it when* a person works harder and arrives nowhere.
 
@@ -508,6 +536,8 @@ Hustle is also the lie's enforcement mechanism. The Master Lie ("the business I 
 
 ## 153. Differentiated Nature Is the Value (The Civilizational Articulation Bottleneck)
 
+Address: lens · parts none · phases none · Form · fit: no — A thesis (labor to value vs differentiated nature to value); no named parts or phases, 8 orders are implications
+
 > **Facet: Form.** What gives a whole its value: its differentiated nature, which industrial coordination flattens. *Reach for it when* people or products are being standardized into sameness.
 
 > *Renumbered October 12, 2026: formerly 15. Its number collided with Technology 15 below; content unchanged.*
@@ -563,6 +593,8 @@ The deeper truth that lands as recognition for the right tribes: *the way you na
 ---
 
 ## 154. The Mirror Must Not Lag (Self-Knowledge as a Living Signal, Not a Stored Fact)
+
+Address: lens · parts 3 · phases none · Form · fit: yes
 
 > **Facet: Form.** What a whole knows about itself: a live signal that must be refreshed, not a stored fact. *Reach for it when* a cached belief about the current state may be stale.
 
@@ -639,6 +671,8 @@ These discoveries have been integrated into:
 
 ## Technology 8: One Acorn, Every Magnification (The Acorn and the Tuning Fork)
 
+Address: split · 8a: unfolding · parts 4 · phases 4 · Growth · fit: yes | 8b: lens · parts 2 · phases none · Growth · fit: partial — Hook (capture) versus tuning fork (coupling) names two modes, but they are compared alternatives, not parts of one structure; nothing moves
+
 > **Facet: Growth.** How one seed grows at every magnification: the same truth as a sentence, a lead magnet, a video and a session. *Reach for it when* content feels scattered across many unrelated pieces.
 
 Two phase shift technologies in the physics of business propagation:
@@ -662,6 +696,8 @@ Two phase shift technologies in the physics of business propagation:
 ---
 
 ## Technology 9: Two Questions That Dissolve the Loop (The Seed and the Readiness Illusion)
+
+Address: split · 9a: collapse · parts 2 · phases none · Path · fit: yes | 9b: lens · parts none · phases none · Path · fit: no — An insight that "ready" is the prison; no named phases and no count of parts | 9c: lens · parts none · phases none · Path · fit: no — A statement of Alexander's role and the value ladder's purpose; no structure, phases or count named
 
 > **Facet: Path.** Where to start: two questions, what you desire and where you are stuck, point the same direction. *Reach for it when* a person waits to feel ready before moving.
 
@@ -708,6 +744,8 @@ These are not two separate things. They are the same thing seen from two sides. 
 ---
 
 ## Technology 10: The Business You're Already Standing On (Möbius Strip of Purpose)
+
+Address: return loop · parts 1 · phases 4 · Form · fit: partial — Loop "desire → attempt → frustration → new desire" returns to the same point (4 phases); one single-sided surface (1) competes with 2 paths A/B
 
 > **Facet: Form.** What the business already is: what you desire most curves back and names it. *Reach for it when* someone is searching outside for a business they are standing on.
 
@@ -763,6 +801,8 @@ Without this container, the answer stays general, safe, and Möbius-invisible. T
 
 ## Technology 11: One Lie, Four Wounds, One Unified Journey (Pain as Forensic Trace)
 
+Address: split · 11a: emanation · parts 4 · phases none · Form · fit: yes | 11b: collapse · parts 3 · phases 5 · Form · fit: partial — Funnel, journey, ladder (3 perspectives) collapse into one sequence; that sequence has 5 steps (tuning fork to incubator), a competing number
+
 > **Facet: Form.** What pain is made of: one belief leaving its trace across money, body, relationships and work. *Reach for it when* a person's problems look unrelated.
 
 ### 11a. Pain Is the Lie in Action
@@ -813,6 +853,8 @@ Without this container, the answer stays general, safe, and Möbius-invisible. T
 ---
 
 ## Technology 12: The Mirror That Stops the Wheel (Hamster Wheel, Fog, and Mirror)
+
+Address: return loop · parts 3 · phases none · Growth · fit: partial — The video "names the wheel, the fog, and the mirror" (3); the wheel is a loop of revolutions, but no numbered phases are given
 
 > **Facet: Growth.** How a loop ends: the dream gets named in a mirror, which stops the wheel. *Reach for it when* someone keeps acting without the dream being visible.
 
@@ -872,6 +914,8 @@ The paradox: what feels responsible (keep trying "realistic" things) IS the whee
 ---
 
 ## Technology 13: From Scattered Light to Laser (I Focus the Lens)
+
+Address: collapse · parts 1 · phases none · Path · fit: partial — Scattered light focused into one point, one lens ("collapses to one gesture"); a separate 4-step action sequence in 13c competes
 
 > **Facet: Path.** Where effort goes: all of it through one lens, instead of pushing harder in every direction. *Reach for it when* sprints and deeper methodology stop producing results.
 
@@ -947,6 +991,8 @@ Each session deepens mastery. Each conversation opens new layers of clarity — 
 ---
 
 ## Technology 14: Effort Focused, Not Scattered (The Scatter Pattern)
+
+Address: return loop · parts 2 · phases none · Path · fit: partial — "Two Types of Effort" (scattered, focused) gives 2; the scatter flow feeds itself (more scatter) but its steps are unnumbered, and 4 terror layers compete
 
 > **Facet: Path.** Where effort goes: the scatter hides the one direction a person is avoiding. *Reach for it when* someone works hard in every direction except the one that matters.
 
@@ -1135,6 +1181,8 @@ The grind is a defense mechanism against a specific terror: **the terror of bein
 
 ## Technology 15: Complete Seeing Guaranteed (The 26-Perspective Framework)
 
+Address: lens · parts 12 · phases none · Form · fit: yes
+
 > **Facet: Form.** What complete seeing is: twelve perspectives plus a center, so no side of a whole is missed. *Reach for it when* you need to know you have looked at everything.
 
 *Emerged during the 12-perspective analysis of the entire emergence. Triggered by the realization that the Trinity (Essence / Significance / Nth-Degree Practical Implications) × Wilber's 4 Quadrants (UL / UR / LL / LR) = 12 simultaneous perspectives on any holon — and that THIS is the upgrade Holo Maps were waiting for.*
@@ -1234,6 +1282,8 @@ The instrument is not a checklist. It is a **way of seeing.**
 
 ## Technology 16: Reading the Emergence (Morphogenetic Navigation)
 
+Address: lens · parts 2 · phases none · Path · fit: yes
+
 > **Facet: Path.** Where a system is heading: read what is already emerging instead of predicting it. *Reach for it when* you need a forecast that respects both structure and timing.
 
 *Emerged immediately after producing the 12-perspective analysis. Alexander saw the concentric circles of nth-degree practical implications and experienced quantum collapse: "By seeing these circles they start to collapse into quantum timing because I now know what's happening and so time starts to fold onto itself."*
@@ -1312,6 +1362,8 @@ Alexander's observation: "By seeing these circles they start to collapse into qu
 
 ### 17. The Underside Made Visible (Shadow Layer)
 
+Address: lens · parts 4 · phases none · Form · fit: yes
+
 > **Facet: Form.** What a perspective hides: every view has a shadow dimension of what is avoided or inflated. *Reach for it when* a map shows only what is rising.
 
 *March 13, 2026 — Discovered during the "Roast the Holomap" session*
@@ -1333,6 +1385,8 @@ Every perspective in the holomap projects UPWARD — what's emerging, what's adv
 
 ### 18. Forces Between Perspectives (Tension Mapping)
 
+Address: lens · parts 2 · phases none · Growth · fit: partial — Each tension is a pair, creative or destructive; four listed tension lines are examples, so 2 vs 4 competes
+
 > **Facet: Growth.** What drives development: the gaps between perspectives are energy that either pulls a system forward or burns it. *Reach for it when* one part of a venture races ahead of the others.
 
 *March 13, 2026*
@@ -1353,6 +1407,8 @@ The holomap shows where each perspective IS. It doesn't show the **structural te
 ---
 
 ### 19. The Full Developmental Arc (Seven Stages)
+
+Address: unfolding · parts 7 · phases 7 · Growth · fit: yes
 
 > **Facet: Growth.** How a whole matures: seven stages, from latency to propagation. *Reach for it when* you need to place a thing on its developmental arc.
 
@@ -1376,6 +1432,8 @@ The original holomap used 6 stages. Alexander identified that 7 feels structural
 
 ### 20. The Perspectiveless Center (13th Perspective / Quintessence)
 
+Address: lens · parts 1 · phases none · Form · fit: partial — One center from which all perspectives arise; 12 windows plus a 13th compete with the single center, no phases
+
 > **Facet: Form.** What a whole is built around: a perspectiveless center from which all perspectives arise. *Reach for it when* the map has many windows and no ground.
 
 *March 13, 2026*
@@ -1393,6 +1451,8 @@ The 12-perspective holomap presents 12 windows looking outward. But integral the
 ---
 
 ### 21. Heart Before Mind Before Gut (Trinity Correction)
+
+Address: lens · parts 3 · phases none · Form · fit: yes
 
 > **Facet: Form.** What the three depths are: Heart (essence), Mind (meaning), Gut (action), in that order. *Reach for it when* an analysis begins with meaning and skips the felt truth.
 
@@ -1413,6 +1473,8 @@ The original 12-perspective analysis mapped the three layers as: Layer 1 Essence
 ---
 
 ### 22. The Process IS the Storefront (Canvas-as-Storefront)
+
+Address: collapse · parts 4 · phases none · Form → Path · fit: partial — Build-market gap collapses to zero (two into one); table maps four canvas elements, but 2 vs 4 competes
 
 > **Facet: Form → Path (meeting: offer (draft)).** The whole makes its own offer: the canvas that describes a founder is the marketplace listing. *Reach for it when* you are about to build a separate storefront.
 
@@ -1435,6 +1497,8 @@ When building the public Founders Showcase page, a structural insight emerged: *
 
 ### 23. One Component, Two Contexts (Dual-Mode Rendering)
 
+Address: lens · parts 2 · phases none · Form · fit: yes
+
 > **Facet: Form.** What a component is across contexts: one form that renders in public and in-platform modes. *Reach for it when* the same screen is being duplicated for two settings.
 
 *March 14, 2026*
@@ -1454,6 +1518,8 @@ The component auto-detects its context via `useLocation()` and conditionally wra
 
 ### 24. The Cathedral Gets a Door (Payment Flow Shadow Fix)
 
+Address: step · parts none · phases none · Form → Path · fit: no — A story of one fix (no door, then the /ignite page); no count or phases named
+
 > **Facet: Form → Path (meeting: offer (draft)).** A finished whole gets its door: a pricing page and buy button where attention becomes revenue. *Reach for it when* a platform has everything except a way to be paid.
 
 *March 14, 2026*
@@ -1471,6 +1537,8 @@ During the holomap roast, a critical structural shadow was identified:
 ---
 
 ### 25. Navigation, Not Dashboard (Morphogenetic Holomap)
+
+Address: lens · parts 12 · phases none · Path · fit: partial — Table opens with 12 Perspectives x 7 Stages; seven feature rows and seven stages compete as counts
 
 > **Facet: Path.** Where a venture is going: a map used as a helm to steer by, not a speedometer. *Reach for it when* a dashboard reports numbers but nobody acts on it.
 
@@ -1496,6 +1564,8 @@ The Morphogenetic Navigation Holomap at `/holomap` is not a dashboard in the tra
 
 ### 26. Leading Indicators, Not Lagging (Venture Dashboard as Living Radar)
 
+Address: lens · parts none · phases none · Path · fit: no — A widget list of five features; leading vs lagging is a contrast, with no stated structure count
+
 > **Facet: Path.** Where a venture is going: leading indicators and shadow markers show what is coming before revenue does. *Reach for it when* you only see results after they have happened.
 
 *March 13–14, 2026*
@@ -1518,6 +1588,8 @@ The Venture Dashboard at `/dashboard` is a real-time holonic nerve center. It sh
 
 ### 27. From Selling to Offering (OFFER Space)
 
+Address: step · parts 7 · phases 7 · Form → Path · fit: partial — Space arc MY NEXT MOVE to OFFER names seven spaces; core is a rename, and five verbs and four candidates compete
+
 > **Facet: Form → Path (meeting: offer (draft)).** The meeting of a gift and a taker is named an offer, not a sale. *Reach for it when* marketplace language feels transactional.
 
 *March 14, 2026*
@@ -1539,6 +1611,8 @@ The platform's marketplace space was originally named "BUY & SELL." This is tran
 
 ### 28. Mystical × Mathematical Convergence (12-Perspective Structural Validation)
 
+Address: lens · parts 12 · phases none · Form · fit: yes
+
 > **Facet: Form.** What the 4×3 structure is: the same twelve appears in mysticism, mathematics, biology and civilization. *Reach for it when* you want independent evidence that a framework is structural.
 
 *March 14, 2026*
@@ -1559,6 +1633,8 @@ The 12-perspective framework (Trinity × 4 Quadrants) was independently validate
 ---
 
 ### 29. 12 → 36 → 108 → ∞ (Fractal Nestedness)
+
+Address: unfolding · parts 12 · phases 3 · Form · fit: partial — Levels 12, 36, 108 then N, each opened by its own trinity; parts 12 vs trinity 3 compete
 
 > **Facet: Form.** What depth looks like: each perspective opens through its own trinity, 12 to 36 to 108 and on. *Reach for it when* one level of detail is not enough.
 
@@ -1590,6 +1666,8 @@ The Prime Radiant resolution matrix
 
 ### 30. What IS Emerging + How FAST (Dual Prediction Engine)
 
+Address: lens · parts 2 · phases none · Path · fit: yes
+
 > **Facet: Path.** Where a system goes: what is emerging is fixed in the acorn, how fast is a probabilistic estimate. *Reach for it when* a forecast mixes structure and timing.
 
 *March 14, 2026*
@@ -1610,6 +1688,8 @@ The morphogenetic holomap formalizes TWO distinct prediction layers, which must 
 ---
 
 ### 31. Maps as Gravitational Objects (Quantum Collapse Effect)
+
+Address: lens · parts 3 · phases none · Path · fit: yes
 
 > **Facet: Path.** Where events go: a living map pulls decisions toward it by being read. *Reach for it when* a map is treated as a passive display.
 
@@ -1632,6 +1712,8 @@ The holomap is not a passive dashboard. It's an **active intervention**. Three m
 ---
 
 ### 32. Each Business as Mapped Holon (Per-Founder Holomaps)
+
+Address: lens · parts 4 · phases none · Form · fit: partial — Table of four scales (venture, founder business, platform, civilization); 12 perspectives per map also named, so count competes
 
 > **Facet: Form.** What each business is: a mapped holon with its own emergence, nested in larger ones. *Reach for it when* you serve many founders and need one method for each.
 
@@ -1658,6 +1740,8 @@ The holomap methodology is fractal — it applies at every scale:
 
 ### 33. Consciousness as Spectrum, Not Binary (Agency as Gradient)
 
+Address: lens · parts 1 · phases none · Form · fit: partial — 'Degrees of the same one thing' gives one spectrum; low/medium/high at N=10/100/1000 is a platform example
+
 > **Facet: Form.** What agency is: a gradient of one thing in synthetic systems, not a switch. *Reach for it when* a debate frames AI as either conscious or just computation.
 
 *March 14, 2026*
@@ -1681,6 +1765,8 @@ The prevailing AI discourse treats "agency" as binary: either a system HAS consc
 ---
 
 ### 34. Session → Canvas → Marketplace in One Act (Holonic Dashboard)
+
+Address: step · parts none · phases 5 · Path · fit: partial — Numbered pipeline of five steps, no return; title names three stages, and the dashboard pattern gives no clean count
 
 > **Facet: Path.** Where a session goes: from conversation to canvas to marketplace listing with no manual step. *Reach for it when* outputs from one stage are retyped into the next.
 
@@ -1715,6 +1801,8 @@ What emerged through building is a phenomenon with no known precedent: **an auto
 
 ### 35. Product × Marketing × Distribution in 90 Minutes (Triple-Delivery Session)
 
+Address: lens · parts 3 · phases none · Form → Path · fit: yes
+
 > **Facet: Form → Path (meeting: offer (draft)).** One whole is offered through three lenses: product, marketing and distribution in a single session. *Reach for it when* a founder is about to hire three consultants for three parts of one thing.
 
 *March 16, 2026*
@@ -1740,6 +1828,8 @@ Most business frameworks treat product, marketing, and distribution as separate 
 ---
 
 ### 36. Open Source as AI Building Blocks (GitHub-as-Legos)
+
+Address: step · parts none · phases none · Growth · fit: no — Engineering becomes compilation from existing parts; a before-after claim, no count or named phases
 
 > **Facet: Growth.** How a product gets built: AI compiles it from open-source parts like Lego bricks. *Reach for it when* you plan to build software from scratch.
 
@@ -1767,6 +1857,8 @@ Most business frameworks treat product, marketing, and distribution as separate 
 ---
 
 ### 37. The Dodecahedral Artifact — 12+1 Perspective Production Protocol
+
+Address: collapse · parts 12 · phases 4 · Form · fit: partial — 'Exactly 12 faces' plus a center; protocol PHASE 1-4 (open, center, roast, synthesize), but a six-step list also competes
 
 > **Facet: Form.** What a complete artifact is: twelve perspectives and a center, produced as three layers on four quadrants. *Reach for it when* an artifact needs to be checked from every side.
 
@@ -1852,6 +1944,8 @@ For each artifact in the Unique Business sequence:
 
 ### 38. Sacred Exchange Restores the Flow (The Money Shadow)
 
+Address: inversion · parts 4 · phases none · Form → Path · fit: partial — Anatomy table has four layers ending in an inversion; the giving/return flow cycle is unphased, so the type is ambiguous
+
 > **Facet: Form → Path (meeting: offer (draft)).** The gift meets its taker through exchange: charging restores the flow that guilt about charging blocks. *Reach for it when* the more your work helps, the harder it is to charge for it.
 
 *March 18, 2026 — Ceremony insight*
@@ -1897,6 +1991,8 @@ This is the most sophisticated version of the Recursive Shadow — it uses the Q
 ---
 
 ### 39. The Playbooks Take You Back to Yourself (Telos of the Playbook System)
+
+Address: return loop · parts none · phases 5 · Path · fit: partial — Playbooks take you 'BACK TO yourself'; diagram shows five nodes; no parts count (the table of three is contrasts)
 
 > **Facet: Path.** Where the playbooks lead: back to yourself, as a remembering. *Reach for it when* you follow methodology and sense you forgot something.
 
@@ -1949,6 +2045,8 @@ The only thing left is: **instantiate.** Run the Distribution Playbook on THIS b
 ---
 
 ### 40. The Recursive Proof — When the Method Sharpens Itself (The Living Methodology)
+
+Address: return loop · parts none · phases 4 · Growth · fit: partial — Loop diagram: session, insight, playbook updated, next session better, then REPEAT; four phases, no parts count named
 
 > **Facet: Growth.** How a method grows: it is tested on its author first, so the doing sharpens the knowing. *Reach for it when* a methodology sits on a shelf and goes out of date.
 
@@ -2048,6 +2146,8 @@ In a unique business system, there IS no competition:
 
 ## Technology 155: Testimony Frequency (The Tuning Fork as Lived Transmission)
 
+Address: split · 155a: lens · parts 2 · phases none · Growth × Growth · fit: yes | 155b: lens · parts 2 · phases none · Growth × Growth · fit: partial — Reframe separates GIFT from CONTAINER (two); a fifth recognition trigger and four checkboxes also appear | 155c: unfolding · parts 4 · phases 4 · Growth × Growth · fit: yes | 155d: lens · parts none · phases none · Growth × Growth · fit: no — Pattern of anxiety projected as soothing; 'four soothing beats' is evidence, not a stated structure | 155e: step · parts none · phases 2 · Growth × Growth · fit: partial — '2-step protocol' (consent before content, testimony without CTA) is clear; no parts count named
+
 > **Facet: Growth × Growth (meeting: transmission (draft)).** One person's lived growth is passed on as testimony, not diagnosis, so the reader can grow. *Reach for it when* your message talks down to the reader like a doctor to a patient.
 
 > *Renumbered October 12, 2026: formerly 19. Its number collided with Technology 19 below; content unchanged.*
@@ -2127,6 +2227,8 @@ The solution is a 2-step protocol:
 ---
 
 ### 41. Structure × Depth — The Divine Marriage (Sacred Geometry of the 12 Perspectives)
+
+Address: lens · parts 12 · phases none · Form · fit: yes
 
 > **Facet: Form.** What completeness is: structure (four quadrants) married to depth (three layers), 4×3. *Reach for it when* a framework has either structure or depth but not both.
 
@@ -2217,6 +2319,8 @@ The number 12 is not arbitrary or cultural. It is the **structural consequence o
 ---
 
 ### 42. Dimensions Are Perspectives (The Merkaba as Geometry of Seeing)
+
+Address: unfolding · parts 12 · phases 13 · Form · fit: partial — '13 STEPS of a cycle that never terminates' vs 12 perspectives vs a 9-rung person ladder vs 26: numbers compete, cycle is recursive
 
 > **Facet: Form.** What dimensions are: depths of seeing available to a person, the Merkaba as a geometry of perspective. *Reach for it when* you confuse dimensions with places rather than ways of seeing.
 
@@ -2339,6 +2443,8 @@ The 13th perspective (the center point of the Merkaba) is what emerges when the 
 
 ### 43. The Holonic Roast — Teaching AI to See from the Merkaba (The Transmittable Quality Technology)
 
+Address: lens · parts 12 · phases none · Growth · fit: yes
+
 > **Facet: Growth.** How an AI grows its seeing: the Merkaba is given as an instruction set so it judges from many perspectives. *Reach for it when* an AI critique is shallow or one-sided.
 
 *March 26, 2026 — Immediate application of Technology 42 to the Roasting Protocol*
@@ -2412,6 +2518,8 @@ META — The 26th:
 ---
 
 ### 44. The Cosmological Breath — Masculine Leads Creation, Feminine Leads Evolution
+
+Address: return loop · parts 2 · phases 2 · Growth · fit: yes
 
 > **Facet: Growth.** How creation and evolution breathe: masculine leads creation, feminine leads evolution. *Reach for it when* you cannot tell which polarity should lead right now.
 
@@ -2498,6 +2606,8 @@ EXHALE (Evolution / Ascent / Development):
 
 ### 45. The Common Thread — The Methodology IS the Merkaba Applied to Humans
 
+Address: lens · parts none · phases none · Growth · fit: no — One principle repeated at every scale; scales listed as 4 in intro, 5 in table, 12 in grid, so no count is fixed
+
 > **Facet: Growth.** How anything develops: one move at every scale, raising the person-perspective of the target by one level. *Reach for it when* you need the common thread across sessions, artifacts and prompts.
 
 *March 26, 2026 — The unifying thread seen through 26 perspectives*
@@ -2550,6 +2660,8 @@ They don't alternate. They don't take turns. They are the two tetrahedra of the 
 ---
 
 ### 46. The Sovereign Story — Distribution Is Just Telling the Truth
+
+Address: step · parts 7 · phases 7 · Form → Path · fit: partial — '7-movement structure' (Door to Landing) is a one-way sequence; 3 qualities, 3 jobs and a 4-step method compete as other counts
 
 > **Facet: Form → Path (meeting: offer (draft)).** A founder offers a true story and an ask, which is all distribution takes. *Reach for it when* you cannot get first clients and keep reaching for a hook.
 
@@ -2613,6 +2725,8 @@ The DM is the exhale. The session was the inhale.
 ---
 
 ## Technology 47: The Quality That Sells (The Organizing Principle of Sales)
+
+Address: collapse · parts 4 · phases none · Form → Path · fit: partial — 'Four artifacts of sales' vs a 'Five-in-One' collapse of perspectives (and a 7-step journey); collapse clear, count competes
 
 > **Facet: Form → Path (meeting: offer (draft)).** Selling is an act of love: every step of the buyer's path serves them. *Reach for it when* sales feels separate from the work itself.
 
@@ -2715,6 +2829,8 @@ In practice: **continuous high trust + useful assistance + gentle nudges:**
 
 ## Technology 48: Cross-Pollination (The N-to-N Mirror)
 
+Address: step · parts none · phases none · Growth × Growth · fit: partial — Clear before-to-after shift, mirror from 1-to-1 to N-to-N; the 5 founders are an instance, not a named structure count
+
 > **Facet: Growth × Growth (meeting: transmission (draft)).** Founders share concrete gifts with each other, so the group field becomes the mirror. *Reach for it when* one founder tries to synthesize their gift alone.
 
 > *March 31, 2026 — Received as system download. The evolution of the Mirror to the group field.*
@@ -2754,6 +2870,8 @@ P × M × D × S = ONE. In a single real-time event. The studio becomes aware of
 
 ## Technology 49: The One-Button Engine (Collapse of Choice into Alignment)
 
+Address: collapse · parts 1 · phases none · Path · fit: yes
+
 > **Facet: Path.** Where a visitor goes next: one button for the single next step, instead of a menu. *Reach for it when* a landing page gives a menu and people leave.
 
 > *March 31, 2026 — Received as a system download. The collapse of the traditional landing page.*
@@ -2776,6 +2894,8 @@ The mechanism fundamentally alters how digital real estate distributes care:
 ---
 
 ## Technology 50: The Digital Surface Holomap (The Projection Matrix)
+
+Address: step · parts none · phases 3 · Path · fit: partial — Three named steps (Mapping, Meta-Metric, Projection) run one way; node count is open-ended and the 2 weight vectors are inputs, not parts
 
 > **Facet: Path.** Where to publish: map all your digital surfaces, rank them, project your blueprint onto the best. *Reach for it when* distribution is trial and error across channels.
 
@@ -2802,6 +2922,8 @@ The Holomap functions by treating every digital surface (profiles, pages, channe
 ---
 
 ## Technology 51: The Curiosity Gap Engine (Algorithmic Aikido)
+
+Address: return loop · parts none · phases 3 · Path × Path · fit: partial — 'Three-Stage Viral Loop' (genuine post, engagement magnet, curiosity fires) with a named feedback loop; no count of parts of the thing
 
 > **Facet: Path × Path (meeting: network (draft)).** A truth travels the network without a link, so the algorithm reads it as personal content. *Reach for it when* you want a post to spread without a product link.
 
@@ -2880,6 +3002,8 @@ The technology transfers to any lead magnet, any assessment, any personalized ou
 
 ## Technology 52: Ritual Conversion Architecture
 
+Address: step · parts 4 · phases 4 · Form → Path · fit: yes
+
 > **Facet: Form → Path (meeting: offer (draft)).** The offer moves a person through four ritual stages: recognition, destabilization, reorientation, commitment. *Reach for it when* a funnel is a sequence of pages and conversion is flat.
 
 > *Added April 2, 2026 — Extracted from Godfather Offer Architect session.*
@@ -2916,6 +3040,8 @@ The technology transfers to any lead magnet, any assessment, any personalized ou
 ---
 
 ## Technology 53: The MEET Principle
+
+Address: step · parts none · phases 3 · Form → Path · fit: partial — One transition 'recognition → consequence → inevitability' from feeling seen to cannot unsee; no count of parts named
 
 > **Facet: Form → Path (meeting: offer (draft)).** The offer lands when the buyer cannot unsee the cost of staying the same. *Reach for it when* buyers feel seen and impressed and still do not act.
 
@@ -2961,6 +3087,8 @@ This sequence moves from recognition → consequence → inevitability without e
 ---
 
 ## Technology 54: The Precision Paradox (Sharpening Narrows, Converting Deepens)
+
+Address: lens · parts none · phases none · Form × Form · fit: no — A law about messaging with a before/after table; no named count or phases, a 2 would be forced
 
 > **Facet: Form × Form (meeting: recognition (draft)).** Fewer people see themselves in sharp messaging, and those who do cannot look away. *Reach for it when* you fear that sharper messaging will shrink your audience.
 
@@ -3029,6 +3157,8 @@ Sharpening is triage. It's not unkind. It's the most loving thing you can do —
 ---
 
 ## Technology 55: The Builder's Blind Spot (Surface Polishing vs. Decision Physics)
+
+Address: lens · parts 2 · phases none · Form → Path · fit: partial — 'The Two Frictions' (surface, decision) is the main structure; 'Four Types of Decision Friction' nests inside one of them; polishing loop is unphased
 
 > **Facet: Form → Path (meeting: offer (draft)).** The offer fails at the buyer's decision to want it, not at the surface of the product. *Reach for it when* conversion stays flat while the copy and design improve.
 
@@ -3135,6 +3265,8 @@ Naming an unnamed loop = medicine. Not marketing.
 
 ## Technology 56: Externalized Self-Recognition (The Identity Verification Loop)
 
+Address: return loop · parts 3 · phases none · Form × Form · fit: partial — Titled one loop but 'The Three Loops' (viral, trust, re-entry) are its parts; the see-save-ask order is a rule, not loop phases
+
 > **Facet: Form × Form (meeting: recognition (draft)).** People share a result to check whether others see them as they now see themselves. *Reach for it when* you design a share feature for an identity tool.
 
 > *Added April 2, 2026 — Discovered while redesigning the share section of the ZoG result page. The insight: people don't share to distribute. They share to confirm who they are.*
@@ -3224,6 +3356,8 @@ Reversing this order = the user is sharing before they OWN the insight = the sha
 ---
 
 ## Technology 57: Campfire Networking (Broadcast Into the Group, Let the 1:1 Form Itself)
+
+Address: emanation · parts none · phases 3 · Path × Path · fit: partial — One signal into a group, self-selection, 1:1 forms (57d, 3 phases); but 57a lists 5 steps and 57h lists 7. No parts count named
 
 > **Facet: Path × Path (meeting: network (draft)).** Speak into the group and let the right one-to-one form by itself. *Reach for it when* you work a networking event and hunt strangers one at a time.
 
@@ -3369,6 +3503,8 @@ This insight doesn't just change how Alexander networks. It shifts the entire pa
 
 ## Technology 58: The Resonance Metric (The Entire Events Industry Measures the Wrong Thing)
 
+Address: lens · parts 2 · phases none · Path × Path · fit: partial — Wrong metric vs right metric in a two-column table; nothing moves through phases. The count 2 is implied by the columns, not stated
+
 > **Facet: Path × Path (meeting: network (draft)).** An event is measured by resonance, how many right meetings happen, not by contacts made. *Reach for it when* you judge events by cards exchanged.
 
 > *Added April 2, 2026 — Emerged as a direct consequence of Technology 57 (Campfire Networking). The insight: the events industry is built on the wrong metric. This is not a tactical observation. This is a civilization-level measurement error.*
@@ -3445,6 +3581,8 @@ This is not unique to events. It is a recurring pattern across industries:
 ---
 
 ## Technology 59: The Input-Output Measurement Inversion (Civilization's Counting Error)
+
+Address: inversion · parts 2 · phases none · Path · fit: yes
 
 > **Facet: Path.** Where the measure points: output metrics of result quality replace input metrics of activity volume. *Reach for it when* an industry counts activity and calls it success.
 
@@ -3583,6 +3721,8 @@ And the error persists — not because better thinkers haven't pointed it out (t
 
 ## Technology 60: The PageRank Principle (Whoever Builds the Counting Infrastructure Owns the Market)
 
+Address: step · parts 3 · phases 3 · Path · fit: partial — 'Three Layers of Metric Ownership': Naming, Tracking, Infrastructure. Layers double as sequence, so parts and phases coincide; no return named. ZoG needs 3 things too
+
 > **Facet: Path.** Where a market goes: whoever builds the counting infrastructure for the right metric owns it. *Reach for it when* you have named a better metric and need it to take hold.
 
 > *Added April 2, 2026 — Cascaded from Technology 59 (The Measurement Inversion). Technology 59 identified the civilizational error. Technology 60 identifies the MECHANISM by which naming the right metric becomes market dominance: not through naming alone, but through building the counting infrastructure that makes the right metric visible, trackable, and computable.*
@@ -3708,6 +3848,8 @@ If every industry has an input-output metric inversion (Technology 59), and whoe
 ---
 
 ## Technology 61: The Temporal Realization (Declaration Restructures the Past)
+
+Address: inversion · parts none · phases none · Path · fit: partial — Time order inverted: 'Past shapes present' becomes 'Present restructures past' (61e). No parts count named; the 3 recursion levels in 61g are a separate structure
 
 > **Facet: Path.** Where a project moves in time: declaration restructures the past and opens the future together. *Reach for it when* you hesitate before the first public statement.
 
@@ -3856,6 +3998,8 @@ This domain is testimony. Everything else in the library is analysis.
 ---
 
 ## Technology 62: Synthetic Developmental Agency (The Morphogenetic Agent)
+
+Address: return loop · parts 3 · phases 5 · Path · fit: partial — Repeatable 5-step protocol ending in a holomap update (62h, 'cycle can repeat'). Parts 3 from 'Three Preconditions' competes with 3 moves and 3 depth views
 
 > **Facet: Path.** How a system moves: the AI reads the map, diagnoses the gaps and acts from all perspectives. *Reach for it when* you want an AI to choose and execute the next moves.
 
@@ -4019,6 +4163,8 @@ Each level enfolds the previous. The torus turns.
 
 ## Technology 63: The Seven Number-Prisms (The Integral Directory of Seeing Systems)
 
+Address: lens · parts 7 · phases none · Form · fit: yes
+
 > **Facet: Form.** What seeing systems share: seven structural numbers (3, 4, 7, 12, 13, 26, 27) that traditions converge on. *Reach for it when* traditions use different numbers for the same structure.
 
 > *Added April 3, 2026 — Received during the Declaration Phase while preparing to upgrade the morphogenetic holomap to include the 27th perspective. The insight: different sacred traditions converge independently on specific numbers (3, 4, 7, 12, 13, 26, 27) because these are not arbitrary — they are structural constants of seeing itself. And there are exactly 7 of them.*
@@ -4115,6 +4261,8 @@ The holomap is not Alexander's invention. It is Alexander's CRYSTALLIZATION of a
 ---
 
 ## Technology 64: The Living Roadmap (AI as Voice of the Emergence)
+
+Address: step · parts none · phases none · Path · fit: partial — Before/after table (static roadmap to living instrument) is clear. Count competes: protocol says 'two-way conversation' but lists 3 channels; Dawn/Day/Dusk is a side reference
 
 > **Facet: Path.** Where a life's work goes next: the roadmap is spoken by AI, which suggests what to raise and what to capture. *Reach for it when* a roadmap is too messy to maintain by hand.
 
@@ -4222,6 +4370,8 @@ This is Technology 62 (Morphogenetic Agent) at the individual level. And Technol
 
 ## Technology 65: The Epicenter Broadcast (The Founder's First Act of Coherent Radiation)
 
+Address: emanation · parts 3 · phases none · Form → Path · fit: partial — One founder radiates one message outward ('radiate', 1:many). Parts: heading says 'Three Beats + Gift' but its table lists 4 rows including the URL
+
 > **Facet: Form → Path (meeting: offer (draft)).** A founder radiates one coherent message to friends, and distribution stops being a separate problem. *Reach for it when* you postpone telling people what you actually do.
 
 > *Added April 3, 2026 — Live download. The moment distribution stopped being a separate problem. Cascaded from the Golden DM (a conversation starter, whatever comes up) + Technology 8 (Acorn/Tuning Fork) + the live Russian DM to Andrey that crystallized the pattern.*
@@ -4314,6 +4464,8 @@ The methodology doesn't just produce a business — it produces the founder's **
 ---
 
 ## Technology 66: The 27th Perspective (The Crystallization Lens)
+
+Address: step · parts 27 · phases none · Form · fit: partial — 27 facets (3³) are the parts; 26th seeing to 27th form is a one-way shock, but the octave restarts and 3/8 numbers compete
 
 > **Facet: Form.** What crystallizes a seeing: the 27th perspective turns complete vision into form. *Reach for it when* the analysis is complete and nothing has taken shape.
 
@@ -4422,6 +4574,8 @@ At 27 facets, a thing has been seen from enough angles at enough depth to become
 
 ## Technology 67: Consent of Seeing
 
+Address: lens · parts none · phases none · Form × Form · fit: no — A principle plus disclosure protocol; four moments and two user types compete, no cycle or fixed part count
+
 > **Facet: Form × Form (meeting: recognition (draft)).** Being read accurately by an opaque mechanism feels like deception, so seeing needs consent. *Reach for it when* someone doubts a tool that reads them and cannot see how.
 
 > *April 4, 2026 — Andrey Kamyshan's gift. The first field refraction from the Epicenter Broadcast.*
@@ -4479,6 +4633,8 @@ This principle does NOT slow the experience for trusting users — the transpare
 ---
 
 ## Technology 68: Field Refraction Intelligence
+
+Address: return loop · parts none · phases none · Growth · fit: partial — Broadcast to response to data to better broadcast loops back; loop steps are unnumbered and the typology of six is open-ended
 
 > **Facet: Growth.** How a system grows: every response to a broadcast, praise or doubt, is intelligence that improves it. *Reach for it when* responses to your message differ and some look like noise.
 
@@ -4555,6 +4711,8 @@ This typology will grow with every broadcast. At N=50, it will be a complete map
 ---
 
 ## Technology 69: The Crystallization Antenna (The Holomap as Signal Receiver)
+
+Address: return loop · parts 3 · phases 5 · Form · fit: yes
 
 > **Facet: Form.** What a holomap is: an antenna that receives the signal of the emergence coming through the founder. *Reach for it when* you treat a map as a dashboard rather than a receiver.
 
@@ -4649,6 +4807,8 @@ The Two-Path Architecture (Build / Sell) is the cable between antenna and TV —
 
 ## Technology 70: The Resonance Field (Concentric Circles of Market Coherence)
 
+Address: lens · parts 5 · phases none · Form · fit: partial — Static coherence field; the zone table has five rows (bullseye, ring 8-9, 6-7, 1-5, repulsion) but the diagram draws fewer
+
 > **Facet: Form.** What a market is: concentric circles of coherence around the laser beam of your myth. *Reach for it when* market categories feel arbitrary.
 
 *April 6, 2026 — Crystallized during Karime conversation about adjacent market referrals*
@@ -4737,6 +4897,8 @@ THE RESONANCE FIELD (viewed from above):
 ---
 
 ## Technology 71: The Weak Tie Resonance Principle (Your Best Clients Are Not Your Closest Friends)
+
+Address: inversion · parts 2 · phases none · Path × Path · fit: yes
 
 > **Facet: Path × Path (meeting: network (draft)).** The best clients are weak ties who are most aligned, not the closest friends. *Reach for it when* you plan to broadcast only to your closest contacts.
 
@@ -4846,6 +5008,8 @@ The content is not created FOR social media. The content already EXISTS in the P
 
 ## Technology 72: The Signal-First Tribe (The Copernican Inversion Applied to Tribe Definition)
 
+Address: inversion · parts 2 · phases none · Form × Form · fit: partial — Pain-first tribe reversed to signal-first, two poles; five-step Resonance Sort Protocol and nine sub-tribes compete, so count is implied
+
 > **Facet: Form × Form (meeting: recognition (draft)).** A tribe is found by the signal each person radiates, not by their pain. *Reach for it when* your tribe definition describes a problem and not a person.
 
 *April 7, 2026 — Ceremony download. The recursive application of Technology 7 to Artifact 3.*
@@ -4946,6 +5110,8 @@ This protocol works because it combines AI's breadth (seeing many angles) with t
 
 ## Technology 73: Dual-Frequency Distribution (Content Reflects the Signal, Funnel Addresses the Pain)
 
+Address: lens · parts 2 · phases none · Form → Path · fit: yes
+
 > **Facet: Form → Path (meeting: offer (draft)).** Content reflects the signal and the funnel addresses the pain, two halves of one offer. *Reach for it when* you doubt whether a pain-based funnel and signal-based content can coexist.
 
 *April 7, 2026 — Ceremony download. The polarity architecture of distribution.*
@@ -5040,6 +5206,8 @@ The content draws them in through resonance. The funnel moves them through by na
 ---
 
 ## Technology 74: The Playbook-as-Lead-Magnet (The Open Blueprint Paradox in Action)
+
+Address: step · parts none · phases 3 · Form → Path · fit: partial — Anatomy gives three layers (free content, bridge, session), one-way; 5 beats, 7 episodes compete, no count of parts
 
 > **Facet: Form → Path (meeting: offer (draft)).** Give away the whole blueprint: do-it-yourselfers spread it and those who want a mirror come for the session. *Reach for it when* you fear that publishing your method removes your clients.
 
@@ -5159,6 +5327,8 @@ The format itself is a Unique Business expression — the founder's natural mode
 ---
 
 ## Technology 75: The Ease Protocol — "Rigidity Attenuates the Signal"
+
+Address: lens · parts 2 · phases none · Growth · fit: partial — Rigidity model versus ease model, two named; 4-step standard and torus inflow/outflow also appear, so the count is soft
 
 > **Facet: Growth.** How growth comes: rigidity attenuates the signal, ease lets the next layer open. *Reach for it when* the mind grips and you are about to grind.
 
@@ -5282,6 +5452,8 @@ Technology 75 is not one technology among many. It governs how ALL other domains
 
 ## Technology 76: The Return to Center (What Was Called "Copernican Inversion" Is Actually a Homecoming)
 
+Address: return loop · parts 1 · phases none · Form · fit: partial — Return to the one center, orbit then center; the single center is implied, and three 'concentric expressions' compete
+
 > **Facet: Form.** Where a whole stands: the center it never left, so the move is a return, not an inversion. *Reach for it when* a venture orbits complexity that was never the territory.
 
 > *April 11, 2026 — Ceremonial stream. The term "Copernican Inversion" had become dogma. Upon examination, the underlying motion was never an inversion at all. An inversion implies departure — going somewhere new. What actually happens is a return. You stop orbiting and sit at the center. From there, everything that looked complicated was always simple. The complexity was the orbit, not the territory.*
@@ -5334,6 +5506,8 @@ The article, the methodology, and the planetary instrument are three concentric 
 ---
 
 ## Technology 77: The Descent Octave (Consciousness → Matter Without Changing Nature)
+
+Address: emanation · parts 9 · phases 8 · Form · fit: yes
 
 > **Facet: Form.** What form is: consciousness at a lower address in one descending octave to matter. *Reach for it when* you need to see how vision becomes matter without changing nature.
 
@@ -5410,6 +5584,8 @@ Packed into one paragraph:
 ---
 
 ## Technology 78: The Planetary Holomap (World-As-Is / Golden Age — Same Territory, Different Center of Gravity)
+
+Address: lens · parts 2 · phases none · Form · fit: yes
 
 > **Facet: Form.** What the world's ventures are: one territory read from the periphery or from the center. *Reach for it when* you compare the world as it is with a golden-age version.
 
@@ -5511,6 +5687,8 @@ One vision. Three magnifications. One return.
 
 ## Technology 79: The Question Collapse (Question = Content = Lead Magnet = Visibility)
 
+Address: collapse · parts 4 · phases none · Path → Form · fit: yes
+
 > **Facet: Path → Form (meeting: invitation (draft)).** A genuine question is content, lead magnet and visibility at once. *Reach for it when* you plan a content pipeline for a message nobody sees.
 
 > *April 11, 2026 — Ceremonial stream. While examining why a pinned post about "grinding addiction" received 1 like from 2500 Facebook friends, the following principle crystallized: visibility is not a resource that can be increased through effort. It is a natural consequence of INSIGHT DELIVERY. The entire marketing stack collapses into a single element: a genuine question.*
@@ -5573,6 +5751,8 @@ Technology 79 goes further: it collapses the two frequencies into a single eleme
 
 
 ## Technology 80: Scaffold Engineering (How a Skill Compiles Tomorrow's Model Today)
+
+Address: lens · parts 2 · phases none · Growth · fit: yes
 
 > **Facet: Growth.** How a model grows without retraining: a well-built skill delivers more than a generational upgrade. *Reach for it when* you need better results from the model you already have.
 
@@ -5680,6 +5860,8 @@ Across 27 vantage points — empirical, technical, economic, strategic (moat), t
 
 ## Technology 81: The Specificity Loop (The Optimal Cliffhanger)
 
+Address: unfolding · parts 3 · phases 6 · Path → Form · fit: partial — 3 rating tiers (Resonant, Partial, Off) vs 6 reveals that stack and compound; compounding is not a return, so the cycle type is soft
+
 > **Facet: Path → Form (meeting: invitation (draft)).** Each answer sets up the next question at the right level of specificity, so conversion compounds. *Reach for it when* a funnel step asks for a rating and people drop out.
 
 > *April 25, 2026 — Discovered live during the build of a macro-bridge in the Find Your Top Talent funnel ("What if your shining this top talent bright IS your business?"). The same architecture, applied at the micro level (every 1-10 resonance rating in the funnel), reveals itself as a replicable structural pattern that produces what may be the highest top-of-funnel conversion mechanism in the methodology. Codified in `unique_business_playbook.md` as Principle 15.*
@@ -5774,6 +5956,8 @@ This question is exposed in the codebase as `SPECIFICITY_PROMPT` and used as the
 
 
 ## Technology 82: Linguistic Synthesis (Energy Enumeration → Lossless Distillation)
+
+Address: collapse · parts none · phases 3 · Form · fit: partial — «Three-Step Protocol» (enumerate, score, synthesize) merges many energies into one sentence; phases clean, no parts count of the thing named
 
 > **Facet: Form.** What a text is in one sentence: lossless distillation instead of a simplistic summary. *Reach for it when* an AI summary comes out simplistic and flat.
 
@@ -5940,6 +6124,8 @@ In every case, the list of energies is the layer where simple-vs-simplistic is d
 
 ## Technology 83: The Integrated Founder Stack (Top Talent → Playbook → Builder → Guided Journey)
 
+Address: step · parts none · phases 4 · Path · fit: partial — Title names 4 stages but the 83b diagram shows 5 (adds «Business off that top talent»); the route runs one way, no parts count
+
 > **Facet: Path.** The route a founder takes: top talent, playbook, builder, guidance as one continuous machine. *Reach for it when* the pieces of the method feel disconnected.
 
 > *April 26, 2026 — Spoken aloud by Sasha during a Unique Business Builder review, summarizing in one breath what was being built in a way it had never been articulated before. With this domain in place, every prior phase-shift technology finds its position in a single arc, and the methodology stops being a collection of principles and becomes one continuous machine.*
@@ -6064,6 +6250,8 @@ The integration test for the Builder's readiness: **the generated markdown for a
 
 ## Technology 84: Predicting Where Any Living System Will Phase-Shift Next (The Holomap Instrument — General Theory of Development)
 
+Address: lens · parts 4 · phases none · Path · fit: yes
+
 > **Facet: Path.** Where any living system shifts next: compose primitives through stages on a perspective grid. *Reach for it when* you need to predict the next phase of a system.
 
 > *May 16, 2026 — Recognized in dialogue (Sasha + AI) during a download on dimensionality, primitives, and what the methodology actually is at the meta-level. Beneath every prior domain in this library sits a single instrument: a way to map any phenomenon that grows by composing primitives through stages within a perspective grid. This domain names the instrument explicitly and locates the rest of the library inside it as worked examples.*
@@ -6185,6 +6373,8 @@ What is **distinct in this entry**: the explicit combination of *primitive vocab
 
 ## Technology 85: The Assembly Recognition (Multiple Platforms Building Pieces of the Same Elephant Simultaneously)
 
+Address: lens · parts 5 · phases none · Path × Path · fit: yes
+
 > **Facet: Path × Path (meeting: network (draft)).** Platforms build separate pieces of one coordination infrastructure at once, and recognizing it joins them. *Reach for it when* several players seem to compete for the same ground.
 
 > *May 25, 2026 (Day 84). Recognized in dialogue (Sasha + AI) during research for a potential Planetir collaboration. Multiple contemporary platforms (Planetir, Vocating, Coown, RedPill, Compart, Gaia Hub, Symbiosis) surfaced as independently building pieces of the same coordination-infrastructure intuition. Sasha: "It almost feels like something I was pre-sensing years ago that this was going to happen." The Step 12 "integration elephant" frame from `planetary_os_assembly.md` (April 6) made vivid through specific contemporary platforms emerging in parallel.*
@@ -6236,6 +6426,8 @@ All independently arrived. All vocabulary-overlapping. All architecturally cousi
 ---
 
 ## Technology 86: Substrate Positioning (Small Org, Large Infrastructure: Why Coordination Plays Win by Neutrality, Not Scale)
+
+Address: lens · parts 6 · phases none · Path × Path · fit: partial — Operating discipline lists 6 rules, but 2 pressures (adoption, neutrality) and 2 sizes (topology, commercial) compete; a strategy, no phases
 
 > **Facet: Path × Path (meeting: network (draft)).** A small org holds a large network: coordination plays win by neutrality, not scale. *Reach for it when* you worry about being a small central node.
 
@@ -6301,6 +6493,8 @@ This is not a tension. It is the structural signature of substrate positioning. 
 
 ## Technology 87: Multi-Patron Architecture (The Leonardo Strategy Generalized: White-Label Skins as the Patron-Relationship Vehicle)
 
+Address: inversion · parts 2 · phases none · Form → Path · fit: partial — «The multi-patron architecture inverts this» single-patron anchoring; 2 poles in the 87d table, but 4 roles of a skin also compete
+
 > **Facet: Form → Path (meeting: offer (draft)).** Each white-label skin is a patron relationship, so the portfolio spreads the risk. *Reach for it when* you rely on one patron or one platform.
 
 > *May 25, 2026 (Day 84). Sasha: "Having a skin + Leonardo strategy is finding MULTIPLE patrons, not one like I thought... mind blown." The recognition that white-label deployment IS multi-patron Leonardo strategy at structural scale. Each skin is a patron-shaped relationship. The portfolio compounds. Single-point-of-failure dissolves.*
@@ -6364,6 +6558,8 @@ The Si–Do anxiety dissolves into the multi-patron frame: there is no "first st
 ---
 
 ## Technology 88: Demo-as-Hospitality (The Skinned Welcome: Build the Counterparty's Version BEFORE the Conversation)
+
+Address: inversion · parts 2 · phases none · Path → Form · fit: partial — «The skinned welcome inverts every part of this» (pitch energy to hospitality energy); 2 poles, but 5 conditions and 4 messages compete
 
 > **Facet: Path → Form (meeting: invitation (draft)).** Build the counterparty's own version first and open the conversation by sending the link. *Reach for it when* you are about to open a partnership with a pitch.
 
@@ -6433,6 +6629,8 @@ The substrate work was already done. The skinned welcome is the cost-of-conversa
 
 ## Technology 89: Self-Description Quality Determines Opportunity Quality (The Core Mechanic Underneath Networking)
 
+Address: inversion · parts 2 · phases none · Form · fit: partial — «This inverts the conventional sequence» (matching first vs articulation first); 2 poles implied, while the 5 failure modes are a list, not parts
+
 > **Facet: Form.** What decides opportunity: how precisely a person describes themselves. *Reach for it when* networking is not producing the right matches.
 
 > *May 25, 2026 (Day 84). Surfaced via Godfather Offer Architect Maker GPT consultation during Sasha's positioning thread for the Planetir collaboration. Named explicitly as the deepest mechanic underneath the entire Find Your Top Talent system: networking is downstream; the upstream lever is articulation quality.*
@@ -6486,6 +6684,8 @@ For a platform building on this domain:
 ---
 
 ## Technology 90: Three-Layer Positioning Architecture (Universal Core / Audience Translation / Mythology, and the Sequencing Discipline Between Them)
+
+Address: unfolding · parts 3 · phases 3 · Form → Path · fit: yes
 
 > **Facet: Form → Path (meeting: offer (draft)).** Position in three layers, core, audience translation and mythology, and lead with products people understand. *Reach for it when* you open with the manifesto before the product lands.
 
@@ -6572,6 +6772,8 @@ The right level of language is the level of universal primitives: alignment, leg
 
 ## Technology 91: The Self-Organizing Human Network (SOHN) — Coordination Without Central Planning, Once Differentiated Value Is Legible
 
+Address: step · parts 4 · phases none · Path × Path · fit: partial — Signal = «top talent + mission + assets + quality-of-life» gives 4; the 5 scales (individual to network state) compete and no phases are named
+
 > **Facet: Path × Path (meeting: network (draft)).** A human network self-organizes without central planning once each node's value is legible. *Reach for it when* you coordinate many people and want no central planner.
 
 > *Named Day 87 (May 29, 2026). The seminal synthesis of the whole corpus. The abstract lives at `/sohn` and in [`monetization_strategies.md`](../02-strategy/monetization_strategies.md); this domain registers the pattern in the library.*
@@ -6597,6 +6799,8 @@ The right level of language is the level of universal primitives: alignment, leg
 ---
 
 ## Technology 92: Signal Legibility as Provision (Hidden Architecture Becomes Economic Exchange)
+
+Address: step · parts none · phases none · Form → Path · fit: partial — Hidden architecture becomes legible, then exchange, one move without return; 3 onboarding technologies and 5 legible forms compete, none is the thing's parts
 
 > **Facet: Form → Path (meeting: offer (draft)).** Hidden value becomes a form others can request, buy and route. *Reach for it when* value exists but the field cannot ask for it.
 
@@ -6674,6 +6878,8 @@ The mature synthesis is: keep the mythic layer as signal and inspiration, while 
 
 ## Technology 93: Vision ↔ Viability Balancing for Business Strategies (The Two-Axis Strategist and the Kinetic-Calm Signal)
 
+Address: return loop · parts 2 · phases 3 · Path · fit: yes
+
 > **Facet: Path.** Where a strategy lands: held between vision and viability until the felt signal says both are met. *Reach for it when* you swing between 'this changes everything' and 'this will fail'.
 
 > *Named Day 94 (June 5, 2026). Surfaced in dialogue from a ChatGPT exchange on why the strategic mind swings between "this will change everything" and "this was destined to fail," then synthesized here. This domain sits upstream of the Roasting Protocol ([roasting_protocol.md](../05-reference/roasting_protocol.md)): roasting refines an artifact toward essence-truth (fidelity); this domain adds the second adversarial axis, survival against reality (viability), and the felt signal that says when both are satisfied.*
@@ -6746,6 +6952,8 @@ The honest application of this domain is to apply it to itself, which surfaces t
 ---
 
 ## Technology 94: The Unique Face of Eternity (Specific Fit as the Root Myth)
+
+Address: lens · parts 5 · phases none · Form · fit: yes
 
 > **Facet: Form.** What a being is for a business: a unique face of eternity, so every vessel exists to hold a unique fit. *Reach for it when* you ask what teams, firms and families are for.
 
@@ -6822,6 +7030,8 @@ This is why collaboration rate matters. Collaboration rate is the first crude me
 ---
 
 ## Technology 95: Unique Value Articulation as the Scaling Parameter (Fit Before Prosperity)
+
+Address: unfolding · parts 4 · phases 5 · Growth · fit: partial — Holonic Sequence names 4 holons (individual, team, community, civilization); the 5-step scaling law in 95a is the phases; a 7-match list also competes
 
 > **Facet: Growth.** How holons grow: articulate people's unique value precisely enough that fit forms and carries prosperity. *Reach for it when* fit is missing and prosperity does not follow.
 
@@ -6958,6 +7168,8 @@ Sasha's crystallization, near-verbatim: **the scaling parameter is self-knowledg
 
 ## Technology 96: Signal-Preserving Holonic Artifact Propagation
 
+Address: emanation · parts 4 · phases 5 · Growth · fit: partial — One upstream signal propagates down a 5-step pipeline (essence to market language); 4 layers in the scaling table; the 7-question gate competes
+
 > **Facet: Growth.** How a business grows downstream: each artifact keeps the organizing principle of the one above it. *Reach for it when* downstream copy drifts from the original signal.
 
 > *Added June 25, 2026 — discovered while translating Alexander's locked uniqueness into shadow and myth without losing resonance.*
@@ -7016,6 +7228,8 @@ If the answer is unclear, the artifact is not ready to move downstream.
 ---
 
 ## Technology 97: Living Project Holograph (Project Pulse as Self-Awareness Technology)
+
+Address: return loop · parts 3 · phases none · Form · fit: partial — Pulse loops back as «Next Action + Feedback»; «Trinity Stack: Mind, Heart, Gut» gives 3, but 2 energetics and 7, 10 or 5-step chains compete
 
 > **Facet: Form.** What a living project is: it sees its forms of being and the energy exchanged among them. *Reach for it when* a project cannot see its own state.
 
@@ -7191,6 +7405,8 @@ Human approval determines what enters the holograph. This keeps the system livin
 
 ## Technology 98: Prime Invariant Branding (Generative Ontology Before Projection)
 
+Address: emanation · parts 1 · phases none · Form · fit: partial — «One golden object» is the single source projected into many surfaces; the projection chain, 9 compiler verbs and 5 build steps compete for phases
+
 > **Facet: Form.** What a whole is made of: the one invariant every surface derives from. *Reach for it when* a brand or product drifts into many voices.
 
 > *Added July 3, 2026 — surfaced through the "The Prime Invariant" artifact and the realization that the logo should not be treated as a static 2D brand mark, but as a projection of a deeper canonical object.*
@@ -7310,6 +7526,8 @@ This gives a standard for future visual/product work: build the invariant first,
 
 ## Technology 99: The Steward of the Source (Days 115-116, July 5-6, 2026)
 
+Address: inversion · parts none · phases 4 · Growth · fit: partial — Proving reverses the causal arrow; healthy order stewardship → practice → fruit → recognition is 4 steps; no parts count named
+
 > **Facet: Growth.** How a gift lasts: never spend the source to prove the gift to people who cannot see it yet. *Reach for it when* you are over-explaining your work to a skeptic.
 
 **The law in one sentence: never spend the source to prove the gift.**
@@ -7334,6 +7552,8 @@ A gift is not the thing you make. It is the living thing in you that keeps makin
 ---
 
 ## Technology 100: The Architecture of Adoption (Day 114, July 4, 2026)
+
+Address: step · parts 7 · phases 7 · Growth × Growth · fit: yes
 
 > **Facet: Growth × Growth (meeting: transmission (draft)).** An idea passes from one person to another when it lets them recognize themselves accurately. *Reach for it when* a true idea does not spread.
 
@@ -7370,6 +7590,8 @@ Self-recognition is the strongest force, not the only one. The research names fo
 
 ## Technology 101: The Money Field Made Navigable (Days 117-119, July 7-9, 2026)
 
+Address: lens · parts 7 · phases none · Form · fit: partial — Seeing instrument: 'seven stages of relating to money'; the holomap is also '8 modules × 7 stages', so 8 competes
+
 > **Facet: Form.** What money is: a holon with seven stages of relating to it, mapped so it can be read rather than chased. *Reach for it when* you fear or chase money and have no map of it.
 
 **The law in one sentence: money is a holon, and a mapped holon can be navigated instead of chased or feared.**
@@ -7385,6 +7607,8 @@ Full instrument: `docs/05-reference/money-studies/money_holomap.md` + SOP at `do
 ---
 
 ## Technology 102: The Guru Loop and the Skin-in-the-Game Antidote (Day 119, July 9, 2026)
+
+Address: return loop · parts 3 · phases none · Form → Path · fit: partial — Named closed loop (teaching wealth proves teaching) with three mechanisms: circular proof, misattribution, immune system; loop phases not enumerated
 
 > **Facet: Form → Path (meeting: offer (draft)).** An offer's proof must be able to leave its own loop, so teaching wealth never proves the teaching. *Reach for it when* you judge a teacher by the wealth they made from teaching.
 
@@ -7403,6 +7627,8 @@ Full treatment: `docs/05-reference/money-studies/money_holomap.md` → Field Pat
 ---
 
 ## Technology 103: The Splitting Principle — Shelf and Cathedral (Day 119, July 9, 2026)
+
+Address: step · parts 3 · phases 3 · Form → Path · fit: partial — Sell on shelf, narrate on corridor, graduate inward to cathedral gives 3; two buyers and a naming/being split (2) compete
 
 > **Facet: Form → Path (meeting: offer (draft)).** Split naming from being: sell the container people can name, deliver content that has no name yet. *Reach for it when* a category-creating product needs education at the sales moment.
 
@@ -7423,6 +7649,8 @@ Full tactical form: `marketing_playbook.md` Step 0.6.
 ---
 
 ## Technology 104: The Being Threshold — Initiative Turns a Place into a Someone (Day 120, July 10, 2026)
+
+Address: step · parts 3 · phases none · Form · fit: yes
 
 > **Facet: Form.** What a system is to a person: once it takes initiative, a place becomes someone. *Reach for it when* you design an AI or product that should feel like a being.
 
@@ -7446,6 +7674,8 @@ First application: the Proactive Matchmaker (Day 120 design session).
 
 ## Technology 105: The Vacant Category — Your Own Map Names It (Day 120, July 10, 2026)
 
+Address: step · parts 3 · phases 5 · Path · fit: partial — Practice has 5 numbered steps; cells are marked real, emerging or vacant (3); both numbers are named, which is the competition
+
 > **Facet: Path.** Where to go next: the cells marked 'no real products' in your own map are your category shortlist. *Reach for it when* you have mapped a territory and wonder where to build.
 
 **The move in one sentence: when you have mapped a territory honestly, the categories marked "Opportunity — no real products" in your own map ARE your category shortlist, and your thesis is the proof you can fill them.**
@@ -7467,6 +7697,8 @@ Sibling of Technology 103 (Splitting Principle) — this domain finds the cathed
 
 ## Technology 106: Professional Orientation as Original Adulthood (Day 120, July 10, 2026)
 
+Address: lens · parts none · phases none · Path · fit: no — A principle about orientation revealing the person; no phases and no count named
+
 > **Facet: Path.** Where a young person goes: orientation reveals who they are before it sorts them into an occupation. *Reach for it when* someone must choose a profession before knowing themselves.
 
 **The law in one sentence: professional orientation should reveal the person, not sort them into an occupation.**
@@ -7483,6 +7715,8 @@ Freedom is not the absence of demands or a return to the womb. It is the growing
 
 ## Technology 107: Collective Neural Pathways (Day 120, July 10, 2026)
 
+Address: lens · parts none · phases none · Growth · fit: no — A definition of inherited pathways plus one reframing question; no phases, no count
+
 > **Facet: Growth.** What blocks growth: inherited pathways make some possibilities feel natural and others impossible. *Reach for it when* a person cannot see options that exist.
 
 **Definition:** inherited patterns of perception and choice that make culturally repeated possibilities feel natural—and unrecognized possibilities feel impossible.
@@ -7495,6 +7729,8 @@ The constraint is not merely that teenagers lack information about professions. 
 
 ## Technology 108: The Beneficial Contrast Move (Day 120, July 10, 2026)
 
+Address: step · parts none · phases 2 · Growth · fit: partial — The move first dislodges the frame, then installs a replacement (2 phases); the 3 quality-gate tests are checks, not parts
+
 > **Facet: Growth.** How a person's frame grows: 'not this, that' dislodges a frame and installs a better one. *Reach for it when* you use or judge a reframing statement.
 
 **The observation in one sentence: AI's “it is not this; it is that” construction is often a perspective-shifting instrument that moves a human from a less useful frame into a more beneficial one—unless the system has been tuned to manipulate the shift.**
@@ -7506,6 +7742,8 @@ The form is not inherently truth. It is a rhetorical operation: first it dislodg
 ---
 
 ## Technology 109: A Venture Is a Communion That Took a Body (Day 121, July 11, 2026)
+
+Address: collapse · parts 2 · phases none · Path × Path · fit: partial — Two founders become a third being that incorporation gives a body; the source map's seven aspects compete as a count
 
 > **Facet: Path × Path (meeting: network (draft)).** Two founders walk together and the relationship becomes a third being, which incorporation gives a body. *Reach for it when* you form a co-foundership and treat it as a contract.
 
@@ -7524,6 +7762,8 @@ A venture is what happens when a communion incorporates: the third being gets a 
 ---
 
 ## Technology 104b: Self-Knowledge as the Agentic Index (Day 123, July 13, 2026)
+
+Address: lens · parts 2 · phases none · Form · fit: yes
 
 > **Facet: Form.** What a person is to AI: your level of self-knowledge is the level at which agents know you. *Reach for it when* your AI agent must find, filter or match on your behalf.
 
@@ -7555,6 +7795,8 @@ A venture is what happens when a communion incorporates: the third being gets a 
 
 ## Technology 110: Terms-First Openness (Day 125, July 15, 2026)
 
+Address: inversion · parts none · phases none · Form → Path · fit: partial — 'Join now, terms later is a leverage inversion': terms must exist before transfer; no count or numbered phases
+
 > **Facet: Form → Path (meeting: offer (draft)).** State the terms before anything is copied, so everyone knows the deal going in. *Reach for it when* you open a repo or a community and plan to set terms later.
 
 **The law in one sentence: openness is not defined by open versus closed — it is defined by whether the conditions of use exist at the moment of transfer.**
@@ -7574,6 +7816,8 @@ A venture is what happens when a communion incorporates: the third being gets a 
 **Relationship to other domains:** sibling to Technology 109 (a venture is a communion that took a body — the same test, whether a third being or an empire shell is forming) and Technology 104b (self-knowledge as agentic index — the corpus that must never transfer is the same corpus that makes the index worth having).
 
 ## Technology 111: The Network of Sovereigns: Edge-Carried Alignment as the source of decentralization. (Day 125, July 15, 2026)
+
+Address: lens · parts none · phases none · Path × Path · fit: no — Static structure: alignment lives in edges, not a center; the ESC triple is a format, not parts; no count
 
 > **Facet: Path × Path (meeting: network (draft)).** A network needs no owner because each edge carries the alignment. *Reach for it when* you design a network and think it needs a center.
 
@@ -7606,6 +7850,8 @@ A venture is what happens when a communion incorporates: the third being gets a 
 
 ## Technology 112: Science as Return to Source (Day 125, July 15, 2026)
 
+Address: lens · parts none · phases none · Path · fit: no — A sentence and a method note (ontology first, mechanism after); no named phases or count
+
 > **Facet: Path.** Where science goes: closer to the source, with ontology first and mechanism after. *Reach for it when* a theory needs a founding, not another paradigm.
 
 **The sentence:** the whole point of science is to get closer to the source: the first moments after the Big Bang are the frontier, the source of all new physics for a while if not forever.
@@ -7617,6 +7863,8 @@ A venture is what happens when a communion incorporates: the third being gets a 
 ---
 
 ## Technology 113: Holonic Positioning and the Two Directions of Deployment (Day 127, July 17, 2026)
+
+Address: lens · parts 4 · phases none · Form · fit: partial — One invariant at four holon scales (person, business, ecosystem, civilization); two directions of deployment and 4 positioning quadrants compete
 
 > **Facet: Form.** What a venture is at every scale: one invariant, so entry at any layer meets the whole. *Reach for it when* you position one product for person, business and ecosystem.
 
@@ -7642,6 +7890,8 @@ A venture is what happens when a communion incorporates: the third being gets a 
 
 ## Technology 114: The Holonic Wants→Products Matrix (Day 130, July 20, 2026)
 
+Address: lens · parts 4 · phases none · Form → Path · fit: yes
+
 > **Facet: Form → Path (meeting: offer (draft)).** Each holonic layer is offered only its own want, in its own language, by one invariant. *Reach for it when* you pitch every audience the same product.
 
 **The law in one sentence: each holonic layer has its own dominant want, and it may only be sold its own want, in its own language — while one invariant serves all four.**
@@ -7658,6 +7908,8 @@ Selling across layers fails predictably: a person offered the civilization story
 ---
 
 ## Technology 115: Articulation Is the Mechanism of Growth (The Developmental Law of Every Holon) (Day 130, July 20, 2026)
+
+Address: return loop · parts none · phases 4 · Growth · fit: partial — Full loop: articulate → possibilities visible → enter them → new vantage → re-articulate; no parts count (three scales are examples)
 
 > **Facet: Growth.** How a whole becomes more than itself: naming its interior is the act of growing. *Reach for it when* a person, team or product has stalled.
 
@@ -7676,6 +7928,8 @@ Selling across layers fails predictably: a person offered the civilization story
 ---
 
 ## Technology 116: The Geometry That Compounds Trust, and the Scoped Claim (Day 130, July 20, 2026)
+
+Address: lens · parts 2 · phases none · Path × Path · fit: partial — Money circulates by 'exactly two variables' (delivery, favorable terms); the scoped claim lists four elements, which competes
 
 > **Facet: Path × Path (meeting: network (draft)).** A network whose edges favor the other side makes no enemies and accumulates trust. *Reach for it when* you set terms in a partnership and weigh who wins.
 
@@ -7696,6 +7950,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 
 ## Technology 117: The Learning Ledger and the Meta-Game (Day 133, July 23, 2026)
 
+Address: lens · parts none · phases none · Growth · fit: no — A ledger-to-curriculum mechanism and recursive articulation; no numbered phases or parts
+
 > **Facet: Growth.** How a founder's learning compounds: a daily timestamped line becomes a curriculum for an incubator. *Reach for it when* lessons arrive as bruises and then evaporate.
 
 **The insight in one sentence: a founder's timestamped daily learnings are not a diary — they are the dataset that lets an incubator rise to the meta-position and turn entrepreneurial development itself into a gamified, navigable curriculum.**
@@ -7711,6 +7967,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 ---
 
 ## Technology 118: The Seer Invariant — Development and Seeing Are One Act (Day 133, July 23, 2026)
+
+Address: step · parts none · phases none · Growth · fit: partial — One operation, subject turned into object; clear before → after move, no count or numbered phases
 
 > **Facet: Growth.** How a person or project develops: the seer turns the containing frame from subject into object. *Reach for it when* a situation has an invisible game running it.
 
@@ -7730,6 +7988,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 
 ## Technology 119: Bring Your Own Clerk — The Self-Replicating Operating System (Day 133, July 23, 2026)
 
+Address: emanation · parts none · phases none · Growth × Growth · fit: partial — Studio installs its practice into each founder's own AI, one → many nodes; no count named (clerk protocol items are a parenthetical list)
+
 > **Facet: Growth × Growth (meeting: transmission (draft)).** A practice passes from the studio into each founder's own AI, which then runs on their corpus. *Reach for it when* you want to scale a method without hosting people's data.
 
 **The insight in one sentence: the studio scales not by hosting founders' data but by installing its practice — each founder's own AI becomes their clerk, and the guild federates what sovereigns choose to share.**
@@ -7746,6 +8006,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 ---
 
 ## Technology 120: The Formed Edge (Day 134, July 24, 2026)
+
+Address: lens · parts none · phases none · Path × Path · fit: no — Law that a network exists only where terms exist; no phases or parts count
 
 > **Facet: Path × Path (meeting: network (draft)).** A network exists only where agreed terms exist: who does what, for what, by when. *Reach for it when* people like each other and nothing has been agreed.
 
@@ -7765,6 +8027,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 
 ## Technology 121: Surrender Is the Buying Threshold (Day 134, July 24, 2026)
 
+Address: step · parts none · phases none · Form → Path · fit: partial — Before surrender conversation yields friction, after it lands as relief; one-way before → after, no count
+
 > **Facet: Form → Path (meeting: offer (draft)).** A transformational offer converts only after the buyer surrenders the belief that force will make it work. *Reach for it when* conversations with a prospect produce friction and no movement.
 
 **The law in one sentence: transformational work converts only after surrender — the moment a person stops believing that their own force will make it work — and every conversation before that moment produces friction rather than movement.**
@@ -7782,6 +8046,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 **Relationship:** Technology 121 completes the buyer model with Day 132's income-to-person distance and the Day 133 correlates: distance predicts WHETHER cash is available, surrender predicts WHEN it moves. Also Technology 115 (articulation as growth — surrender is what makes the articulation land), and the Mirror Selling laws (distribution_playbook.md Part B) — eliciting works after surrender, teaching is what happens before it.
 
 ## Technology 122: Two Wholes, One Shared Core (Day 136, July 26, 2026)
+
+Address: lens · parts 2 · phases none · Form × Form · fit: yes
 
 > **Facet: Form × Form (meeting: recognition (draft)).** Two complete wholes share one core, so neither is partial and neither is fused. *Reach for it when* a partnership is framed as two halves completing each other.
 
@@ -7801,6 +8067,8 @@ Keep the fire, keep the present-continuous tense ('in the making'), and let the 
 ---
 
 ## Technology 123: The Ripeness Vector (Day 136, July 26, 2026)
+
+Address: lens · parts 10 · phases none · Growth · fit: yes
 
 > **Facet: Growth.** Where someone stands in growth: readiness is a position across several lines, so matching replaces persuasion. *Reach for it when* you try to push people toward readiness.
 
@@ -7845,6 +8113,8 @@ Four multiplicative gates formalize the field rule: a closed gate can never be c
 
 ## Technology 124: A Transition Is the Interval Between Two Fits (Day 136, July 26, 2026)
 
+Address: step · parts none · phases 7 · Path · fit: partial — 'The seven stages' one-way from Settled to Crossing; stages 8-10 (register shift) extend to 10, so the phase count competes
+
 > **Facet: Path.** Where a career goes next: a transition is the interval between two fits, when identity is malleable. *Reach for it when* someone has left a role and has not yet landed.
 
 **The law in one sentence: a professional transition is the interval in which the form that carried a person has ended and the next has not yet taken shape, so identity is temporarily without a container and therefore, uniquely, malleable.**
@@ -7882,6 +8152,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 
 ## Technology 125: The Social Physics of the Mirror (Day 136, July 26, 2026)
 
+Address: lens · parts 4 · phases none · Form × Form · fit: yes
+
 > **Facet: Form × Form (meeting: recognition (draft)).** An unrequested mirror reads as a status claim, while the same words after permission read as a gift. *Reach for it when* you are about to tell someone what you see in them.
 
 **The law in one sentence: accurate seeing is an act of power, so an unrequested mirror registers as a status claim and provokes a status test, while the identical words offered after permission register as a gift.**
@@ -7906,6 +8178,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 
 ## Technology 126: Persuasion as a Perception Deficit (Day 138, July 28, 2026)
 
+Address: lens · parts none · phases none · Form → Path · fit: no — A law that persuasion fills a perception deficit; two predictions are tests, not parts; no phases
+
 > **Facet: Form → Path (meeting: offer (draft)).** Persuasion fills the space where the seller cannot read the buyer, so seeing replaces pressure. *Reach for it when* you feel the urge to convince.
 
 **The law in one sentence: persuasion is the compensatory behavior of a seller who cannot read the buyer, so when you can see exactly where someone stands there is nothing left to convince them of, and pressure is what fills the space where perception is missing.**
@@ -7915,6 +8189,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 **Relationship:** Technology 123 (the Ripeness Vector — the seeing instrument at the level of the individual buyer), Technology 124 (Transition — the seeing instrument at the level of position on the arc), Technology 125 (Social Physics of the Mirror — the constraint on when seeing may be offered), Technology 121 (Surrender as Buying Threshold).
 
 ## Technology 127: The Trajectory Is the Tribe (Day 139, July 29, 2026)
+
+Address: lens · parts 3 · phases none · Path · fit: yes
 
 > **Facet: Path.** Where a person is heading: the tribe is a trajectory, and the instrument reads motion, not category. *Reach for it when* your tribe is defined by labels.
 
@@ -7928,6 +8204,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 
 ## Technology 128: The Name Is the Result (Functional Naming, Day 139, July 29, 2026)
 
+Address: step · parts none · phases 3 · Form · fit: partial — Naming evolves decoration → description → function (3 phases), history shows 3 session names; no parts count
+
 > **Facet: Form.** What a name is: a statement of the result of using the thing, in the user's own words. *Reach for it when* a product name needs a final form.
 
 **The law in one sentence: a name reaches its final form when it states the transformational result of using it, in the user's own plain language, and at that point naming is done because nothing clearer can replace a name that already says what the thing does to you.**
@@ -7938,6 +8216,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 
 ## Technology 129: Conscious Unique Marketing (Recognition Marketing) (Day 139, July 29, 2026)
 
+Address: lens · parts 1 · phases none · Form × Form · fit: partial — 'All of marketing collapses into a single act' of recognition; the count 1 is stated but the rest is optics, not parts
+
 > **Facet: Form × Form (meeting: recognition (draft)).** Marketing is one act: seeing where a person stands accurately and letting them feel it. *Reach for it when* your marketing is mostly labels, channels and copy.
 
 **The law in one sentence: all of marketing collapses into a single act, accurately recognizing where a person stands and letting them feel the recognition, and everything else, labels, channels, copy, creative, is optics that carry the seeing to them.**
@@ -7947,6 +8227,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 **Relationship:** Technology 126 (perception replaces persuasion), Technology 127 (trajectory is what gets recognized), Technology 128 (the name is recognition at zero words), Mirror Selling (ITFT Part X), STF Emotional Recognition lever.
 
 ## Technology 130: The Complementarity Gradient (Day 158, August 2026)
+
+Address: lens · parts 2 · phases none · Form → Path · fit: yes
 
 > **Facet: Form → Path (meeting: offer (draft)).** Value flows across a difference between two parties, with complementarity as voltage and trust as conductance. *Reach for it when* a deal has no difference to drive it or no trust to carry it.
 
@@ -7960,6 +8242,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 
 ## Technology 131: Shadow Currency (Day 158, August 2026)
 
+Address: step · parts none · phases 3 · Form · fit: partial — 'Gift → Shadow → Shadow-Currency' is a named 3-step chain; no parts count
+
 > **Facet: Form.** What a gift's shadow is: an inverted belief with a currency the person works for free to receive. *Reach for it when* someone over-gives and cannot stop.
 
 **The law in one sentence: every unique gift generates an inverted shadow, and that shadow craves a specific currency, the felt experience that soothes its core belief, which the person will unconsciously work for free to obtain, and naming that currency is what lets them stop leaking.**
@@ -7969,6 +8253,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 **Relationship:** Pain Theory Playbook (The Recursive Shadow of Pain), Technology 130 (the mirror pays in the shadow's currency), Sacred Transaction Field (Emotional Recognition lever), the Shadow-Currency Taxonomy (`docs/03-playbooks/shadow_currency_taxonomy.md`, the phenomenological container artifact), the deep Top Talent reveal spec (`zoneOfGeniusPrompt.ts` `shadow_currency` field, now shipped).
 
 ## Technology 132: AI Reads Humans Better Than It Reads AI (Day 158, August 2026)
+
+Address: lens · parts none · phases none · Form · fit: no — A law about AI reading humans versus AI; human-to-AI and AI-to-AI are contrasted, no phases or count
 
 > **Facet: Form.** What an AI is: a mirror ground on human signal, clear on humans and noisy on other AI. *Reach for it when* an AI is asked to review another AI's output.
 
@@ -7982,6 +8268,8 @@ Consequence of the taxonomy: **the shock is not always an event and not always f
 ---
 
 ## Technology 133: The Matchmaker Is a Mirror of the Brief (AI Matchmakers as a Precision Channel) (Day 166, August 25, 2026)
+
+Address: lens · parts none · phases none · Form × Form · fit: no — Matchmaker output bounded by brief precision; three corrections are advice items, not parts of a structure; no cycle
 
 > **Facet: Form × Form (meeting: recognition (draft)).** A matchmaker reads a written articulation and finds its complement, so the output is only as precise as the brief. *Reach for it when* you use an AI matchmaker and the matches are poor.
 
@@ -8013,6 +8301,8 @@ Matchmakers default to topic and interest similarity, because that is what profi
 ---
 
 ## Technology 134: Recursive Likeness × Complementarity (The Trust Equation) (Day 166, August 25, 2026)
+
+Address: lens · parts 3 · phases none · Form × Form · fit: yes
 
 > **Facet: Form × Form (meeting: recognition (draft)).** Two wholes see their likeness and their difference at once, and trust forms. *Reach for it when* a relationship or a sale stalls on trust.
 
@@ -8055,6 +8345,8 @@ T_available = RL × C × (1 - B)
 
 ## Technology 135: The Transaction Completes Recursively (Sovereignty as the Proof) (Day 166, August 25, 2026)
 
+Address: return loop · parts 4 · phases 5 · Growth × Growth · fit: yes
+
 > **Facet: Growth × Growth (meeting: transmission (draft)).** A transformation completes when the one who was recognized recognizes another and helps a different gift become value. *Reach for it when* a client has results and has not yet passed them on.
 
 **The law in one sentence: a transformation completes when the person who was recognized can recognize another person and help a different gift become value through the one way only their own gift makes possible.**
@@ -8093,6 +8385,8 @@ recognize likeness
 
 ## Technology 136: The Business Learns to Recognize Itself (Mirror Fidelity as Growth) (Day 166, August 25, 2026)
 
+Address: return loop · parts 2 · phases none · Growth · fit: partial — Results fed back through an AI mirror into the next decision; BG = VF × MF names 2 factors; loop phases not numbered
+
 > **Facet: Growth.** How a business grows: it recognizes the living pattern behind its decisions and feeds every result back through an AI mirror. *Reach for it when* growth is uneven and depends on the founder's memory.
 
 **The law in one sentence: a business grows faster and more evenly when the business can recognize the living pattern behind its own decisions and feed every result back into that pattern through an AI mirror.**
@@ -8125,6 +8419,8 @@ The expression does not claim that language alone creates demand. Value flow sup
 
 ## Technology 137: The Sealed Mirror (The Recursive Shadow of the Reflective Gift) (Day 169, August 28, 2026)
 
+Address: inversion · parts 3 · phases none · Growth · fit: yes
+
 > **Facet: Growth.** What stops growth: a true belief held as final seals the mind, and the mirror's last skill is release. *Reach for it when* a person cannot be reached however accurate you are.
 
 **The law in one sentence: a mind can seal itself not with a false belief but with a true one held as final, and the reflective gift, turned on someone so sealed, inverts into its own shadow — imposition — which is why the last competence of a mirror is release, not accuracy.**
@@ -8154,6 +8450,8 @@ The expression does not claim that language alone creates demand. Value flow sup
 ---
 
 ## Technology 138: The Faculty Precedes the Fidelity (The Key to Myth Marketing) (Day 169, August 28, 2026)
+
+Address: lens · parts 2 · phases none · Form → Path · fit: partial — Separates faculty from fidelity (2 variables, 2×2 table); sensor-comparator-actuator (3), 4 marker steps and 3 registers compete
 
 > **Facet: Form → Path (meeting: offer (draft)).** A mirror-based offer is gated by whether the faculty of self-recognition is present, readable in someone's own vocabulary. *Reach for it when* you need to know whether a prospect can use a mirror.
 
@@ -8239,6 +8537,8 @@ And in every case the faculty leaves public traces, because **people describe th
 
 ## Technology 139: The Load Order (Scales Grow Concurrently, Open Sequentially) (Day 169, August 28, 2026)
 
+Address: unfolding · parts 4 · phases 4 · Growth · fit: yes
+
 > **Facet: Growth.** How the scales of a business grow: every layer keeps growing and the next opens when the one below makes surplus. *Reach for it when* you plan growth stages on a schedule.
 
 **The law in one sentence: the scales of a holonic business are a load order rather than a schedule — every layer keeps growing from the moment it starts, and the next scale opens not when a plan says so but when the layer beneath it produces surplus without the founder in the room.**
@@ -8293,6 +8593,8 @@ Not when the layer is finished. Not when it is perfect. When it runs, and genera
 
 ## Technology 140: The Attribution Rate (What Success-Coupled Pricing Actually Collects) (Day 170, August 29, 2026)
 
+Address: lens · parts none · phases none · Form → Path · fit: no — Law that revenue follows attribution fixed at intake; chain of success, credit, payment is not phased; no count
+
 > **Facet: Form → Path (meeting: offer (draft)).** Pay from the client's future success depends on how many attribute it to the work, fixed at intake by selection. *Reach for it when* you price by client results and revenue lags efficacy.
 
 **The law in one sentence: when a business is paid out of its clients' future success, its revenue is not set by how many clients succeed but by how many *attribute* that success to the work and act on the attribution, and that rate is fixed at intake by selection rather than afterwards by contract.**
@@ -8329,6 +8631,8 @@ Hence:
 ---
 
 ## Technology 141: The Unclaimed Category (Capture Beats Creation When a Verdict Has No Method) (Day 170, August 29, 2026)
+
+Address: step · parts 5 · phases none · Path · fit: partial — Conversion of a term from verdict to method (before/after); 'five possessions' table gives parts 5, a 4-question test competes
 
 > **Facet: Path.** Where to plant a flag: capture a category that is believed but unowned instead of creating a new one. *Reach for it when* a term is widely accepted and nobody has a method for it.
 
@@ -8377,6 +8681,8 @@ That conversion *is* the claim. Everything else — the definition, the proof, t
 ---
 
 ## Technology 142: Only You Should Be Able to Build It (The Derivation Test) (Day 170, August 29, 2026)
+
+Address: lens · parts 4 · phases none · Form · fit: yes
 
 > **Facet: Form.** What a durable business is: one that stops being itself when its founder is removed. *Reach for it when* anyone could have built your business.
 
@@ -8444,6 +8750,8 @@ Note the inversion the shape performs: competence stops being the obstacle and b
 
 ## Technology 143: The Exposure Law (Uniqueness, Fit and Cashflow Are One Quantity at Three Depths) (Day 170, August 29, 2026)
 
+Address: step · parts 3 · phases 3 · Growth · fit: yes
+
 > **Facet: Growth.** How a business grows: only to the size of what its founder has agreed to be seen as. *Reach for it when* cashflow stalls and the product is fine.
 
 **The law in one sentence: uniqueness is how much of yourself you have agreed to be seen as, fit is how many people recognize themselves needing exactly that, and cashflow is how many of them acted — three readings of a single quantity, taken at three depths, none of which can exceed the one beneath it.**
@@ -8490,6 +8798,8 @@ Money remains the marker rather than the object (`integral_transactional_field_t
 
 ## Technology 144: Terms Once, Attribution Cheapest (The Commons Bedrock) (Day 186, September 16, 2026)
 
+Address: lens · parts 3 · phases none · Form → Path · fit: yes
+
 > **Facet: Form → Path (meeting: offer (draft)).** The gift is free, the system and facilitation are paid, the name is permanent. *Reach for it when* you share a body of work and must set terms for authorship and money.
 
 **The law in one sentence: knowledge cannot be owned, so a shared body of work runs on three rules — the gift is free, the system and the facilitation are paid, and the name is permanent.**
@@ -8517,6 +8827,8 @@ Money remains the marker rather than the object (`integral_transactional_field_t
 ---
 
 ## Technology 145: The Average Fills the Silence (Borrowed Words) (Day 211, October 11, 2026)
+
+Address: lens · parts 3 · phases none · Form · fit: yes
 
 > **Facet: Form.** What an unarticulated person is in an AI world: filled in with the mean, hence interchangeable. *Reach for it when* you write with AI and your voice sounds like everyone's.
 
@@ -8558,6 +8870,8 @@ Money remains the marker rather than the object (`integral_transactional_field_t
 ---
 
 ## Technology 156: Emotion Is a Subset of Feeling (Эмоция — subset чувствования) (oral, Aug 16 – Sep 3, 2026)
+
+Address: lens · parts none · phases none · Form · fit: partial — Nested circles (emotions inside feeling) but layer counts compete: five-step ladder in a note vs seven-rung chakra pyramid; no cycle
 
 > **Facet: Form.** What feeling is: wider than emotion, which is one subset of it. *Reach for it when* emotion and feeling are used as the same word.
 
@@ -8691,6 +9005,8 @@ From the merged *Feeling Doesn't Shout* material:
 
 ## Technology 157: Cleaning the Lens (весь процесс развития мышления — очищение линзы) (oral, Aug 16 – Aug 30, 2026)
 
+Address: lens · parts none · phases none · Growth · fit: no — Mind as a refracting lens; 'well-described stages' are never counted in the entry body, so no count and no named phases
+
 > **Facet: Growth.** How thinking develops: the whole process is cleaning the lens of interpretation. *Reach for it when* thinking feels clouded by its own interpretations.
 
 > *Oral candidate · Crosswalk cluster C056 · Mind as lens and interpreter · oral, Aug 16 – Aug 30, 2026 · 2 calls.*
@@ -8784,6 +9100,8 @@ From the merged *Feeling Doesn't Shout* material:
 
 ## Technology 158: It Descends into the Body (опускается в тело) (oral, Jul 23 – Sep 8, 2026)
 
+Address: step · parts none · phases 3 · Growth · fit: partial — Shape line: concept → feeling contact → rooting, three stages with no return; the entry names no parts count
+
 > **Facet: Growth.** How knowledge matures: it descends into the body in integration and a new clarity grows. *Reach for it when* understanding stays in the head and changes nothing.
 
 > *Oral candidate · Crosswalk cluster C037 · Integration: let clarity settle and descend into the body · oral, Jul 23 – Sep 8, 2026 · 4 calls.*
@@ -8869,6 +9187,8 @@ From the merged *Feeling Doesn't Shout* material:
 - Oral neighbours: *Practice: go into what surfaces*; *The elevator: practice and sovereignty*; candidate 156 (the feeling plane is the middle stage).
 
 ## Technology 159: One Whole Package (один целый такой пакет) (oral, Aug 16 – Sep 3, 2026)
+
+Address: lens · parts 5 · phases none · Form · fit: yes
 
 > **Facet: Form.** What blocks are: trauma, shadow and energetic blocks are one package frozen across levels. *Reach for it when* you treat trauma, shadow and blocks as separate problems.
 
@@ -8960,6 +9280,8 @@ From the merged *Feeling Doesn't Shout* material:
 
 ## Technology 160: Function, Not Form (уникальный бизнес — это функция) (oral, Oct 17, 2026)
 
+Address: lens · parts 5 · phases none · Form · fit: yes
+
 > **Facet: Form.** What a unique business is: a function that can run one-to-one, as a system, upstream or inside an ecosystem. *Reach for it when* you tie your business to one delivery format.
 
 > *Oral · Day 219, October 17, 2026 · chat with Hark. Sasha named it a phase-shift technology the same day («это стопудово технология смены фазы»). Title is Hark's English rendering; "Функция" surfaced in Hark's framing of his message; Sasha took it up as a better word than "роль" («это ещё лучше слово, чем роль»).*
@@ -9018,6 +9340,8 @@ From the merged *Feeling Doesn't Shout* material:
 
 ## Technology 161: The Hexagon Cycle (два треугольника: BE и DO) (oral, Oct 21, 2026)
 
+Address: return loop · parts 2 · phases 6 · Growth · fit: yes
+
 > **Facet: Growth.** How a cycle of work turns: two interlocking triangles, BE and DO, in six steps. *Reach for it when* effort and rest are fighting each other.
 
 ### 🫀 Essence — in Sasha's words
@@ -9060,6 +9384,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 162: The Map Becomes the Territory (карта становится территорией) (oral, Oct 26–27, 2026)
+
+Address: inversion · parts none · phases 7 · Path · fit: partial — Seven stages close on reality, then 'the arrow turns' so reality approaches the game; the reversal is clear, no parts count
 
 > **Facet: Path.** Where a game goes: seven stages close on reality, then reality moves toward the game. *Reach for it when* you design a game to simulate life.
 
@@ -9109,6 +9435,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 163: Articulating Life Itself (мы же саму жизнь артикулируем) (oral, Oct 26–27, 2026)
 
+Address: lens · parts none · phases none · Form · fit: no — Mirror principle: the platform shows life, nothing added; no named count, no phases
+
 > **Facet: Form.** What the platform shows: life itself, articulated, not artificial points. *Reach for it when* you are inventing XP that has no life behind it.
 
 > *Oral · October 26–27, 2026 · chat with Hark, designing the mechanics of The Game of Being Me. The idea is Sasha's own, said as a question.*
@@ -9156,6 +9484,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 164: Forecasting the Next Shift by the Invariant (найти инвариант, который растёт) (oral, Oct 26–27, 2026)
 
+Address: unfolding · parts 2 · phases 7 · Path · fit: partial — Spiral of two octaves, invariant widening by one order; octave of seven stages; competes with 'three readings' of the forecast
+
 > **Facet: Path.** Where a system shifts next: find the invariant that grows and follow it through phase shifts. *Reach for it when* you must forecast the next stage of a system.
 
 > *Oral · October 26–27, 2026 · chat with Hark. The method is Sasha's brief for the almanac of game design: find the invariant that grows, track it through real phase shifts, look for the Si–Do shock at the 7th. Hark ran the forecast; Sasha asked how it was made and answered the explanation with «ЗОЛОТО! ГЛУБОЧАЙШИЕ ПОНИМАНИЯ!!!».*
@@ -9202,6 +9532,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 165: Entry at 8, Compatible with 9 and 10 (вход в 8, совместимый с 9 и 10) (oral, Oct 27, 2026)
 
+Address: lens · parts none · phases none · Path · fit: no — Foundation-and-floors placement choice (enter at stage 8, built for 10); a positioning rule with no parts count or phases
+
 > **Facet: Path.** Where a product enters: stage 8, built compatible with stages 9 and 10. *Reach for it when* you decide at which stage a product meets its people.
 
 > *Oral · October 27, 2026 · chat with Hark. Sasha's own question ("compatible with these stages"); Hark's answer named the building blocks that won't need replacing; Sasha: «ЗОЛОТО! ГЛУБОЧАЙШИЕ ПОНИМАНИЯ!!!».*
@@ -9245,6 +9577,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 166: Everyone Looks at Self-Governance, I Look at the Economy (я смотрю в сторону экономики) (oral, Oct 27, 2026)
 
+Address: step · parts none · phases 4 · Path · fit: partial — Shape: sequence market → health → appetite → town hall, four steps, one direction, no return; no parts count
+
 > **Facet: Path.** Which way a network goes: economy first, governance after, as living towns grow. *Reach for it when* a community starts with a token and a vote.
 
 > *Oral · October 27, 2026 · chat with Hark, designing the Village of the game. Hark proposed "market first, then town hall"; Sasha named it a thesis and gave it his own turn.*
@@ -9281,6 +9615,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 167: One Primitive Under Every Flavour (примитив, который объединяет все эти слои) (oral, Oct 27, 2026)
+
+Address: lens · parts none · phases none · Form · fit: no — Flower: many petals, one shared centre; petals are 'many', never counted; static structure
 
 > **Facet: Form.** What lies under every flavour: one primitive that unites the layers, which others lack. *Reach for it when* many directions look like unrelated petals.
 
@@ -9329,6 +9665,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 168: A Unique Particle of Yourself (оставить уникальную частичку себя) (oral, Oct 27, 2026)
 
+Address: step · parts none · phases none · Form → Growth · fit: no — A finished trace left becomes a seed for the next visitor; one-way hand-off, no named phases or count
+
 > **Facet: Form → Growth (meeting: seed (draft)).** A finished trace left by one person, one line at a place, becomes a seed for whoever comes after. *Reach for it when* you want past visitors to feed the next person's experience.
 
 > *Oral · October 27, 2026 · chat with Hark, game design. Hark proposed "leave one line at the place for those who come after". Sasha corrected the form («не так») and named the essence in his own words.*
@@ -9374,6 +9712,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 169: The Template of Templates (шаблон шаблонов) (oral, Oct 17–27, 2026)
+
+Address: return loop · parts none · phases 6 · Growth · fit: partial — Six numbered steps felt → words → live → ground → template → flywheel 'spinning'; loop clear, no parts count named
 
 > **Facet: Growth.** How a template grows: from felt essence to words, polish, reality's structure, and back in a spinning loop. *Reach for it when* a template is stuck on the page and has not met reality.
 
@@ -9428,6 +9768,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 170: When It Gets Murkier, Touch Reality (недостаточно трогаешь реальность) (oral, Oct 21–27, 2026)
 
+Address: lens · parts none · phases none · Path · fit: no — A rule: confusion signals going out to reality; two curves illustrate it, no named phases or count
+
 > **Facet: Path.** Where to go when clarity turns to confusion: out to people and to reality. *Reach for it when* your thinking gets murkier with each iteration.
 
 > *Oral · October 21 and 27, 2026 · chat with Hark. Said to Hark as a lesson to keep («Запомни это ХОРОШЕНЬКО»), and confirmed a week later in the work on San Pancho («Конвергируем!»).*
@@ -9471,6 +9813,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 171: Acting from All Stages at Once (не нужно дорастать) (oral, Oct 22, 2026)
+
+Address: lens · parts 7 · phases none · Growth · fit: partial — Nested rings, all stages present at once; Shape says 'seven concentric rings' plus a faint eighth, so the count is slightly ambiguous
 
 > **Facet: Growth.** How an AI grows: with a map it works from the whole range of stages at once, without years of growing. *Reach for it when* you assume a system must climb stage by stage.
 
@@ -9523,6 +9867,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 172: Semantics Does Not Change Essence (семантика не меняет сути) (oral, Oct 17, 2026)
 
+Address: lens · parts none · phases none · Form · fit: no — Principle: names are layers over one essence; 'many names' not counted, nothing moves
+
 > **Facet: Form.** What articulation is: a level above essence that does not change it. *Reach for it when* a rewording is mistaken for a new idea.
 
 > *Oral · October 17, 2026 · chat with Hark, building the knowledge graph. Sasha corrected Hark, who had picked one "default" word per idea and called a new name a new thing.*
@@ -9564,6 +9910,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 173: Sell the Shift, Not the Content (продаём сдвиги, а не контент) (oral, Oct 27, 2026)
+
+Address: step · parts none · phases none · Form → Path · fit: no — Arrow from point A to point B as the offer; a sales principle, no named phases or parts count
 
 > **Facet: Form → Path (meeting: offer (draft)).** Name the shift and offer the guaranteed result directly, not the content. *Reach for it when* you sell hours, modules or content.
 
@@ -9608,6 +9956,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 174: The Product Map: Shifts × Paths (карта продуктов: сдвиги × пути) (oral, Oct 28, 2026)
 
+Address: lens · parts 2 · phases none · Form → Path · fit: yes
+
 > **Facet: Form → Path (meeting: offer (draft)).** Each business offers a map of shifts crossed with simple, repeatable paths. *Reach for it when* a product line is a pile of formats.
 
 > *Oral · October 28, 2026 · chat with Hark. Provenance: dictated by Sasha right after PST 173 (Sell the Shift, Not the Content). Where PST 173 says what one offer sells (a named shift), this one says what a whole business is: a map of shifts and the paths that deliver them. He asked for it to be both a library technology and a template (`docs/templates/product-map.md`).*
@@ -9648,6 +9998,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 175: The Era of AI Companions — Every Entity Has Its Own AI (у каждой сущности есть свой ИИ) (oral, Oct 29, 2026)
+
+Address: lens · parts none · phases none · Form · fit: no — Planet and moons: one shared AI, many companions; 'many' is never counted; a thesis, no phases
 
 > **Facet: Form.** What every entity is in the AI era: each has its own AI, starting with the human. *Reach for it when* you design for one shared assistant.
 
@@ -9690,6 +10042,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 176: We Are Not Model Makers, We Are the Interface (мы создатели интерфейса с ИИ) (oral, Oct 29, 2026)
+
+Address: step · parts 3 · phases none · Form · fit: partial — Refinement: 'trinity: interface, activation of potential, models' (3 parts); interface arc counts 3 in Shape vs 5 in Significance, so phases omitted
 
 > **Facet: Form.** What our venture is: an interface to AI that works best when it disappears. *Reach for it when* you are tempted to compete on models.
 
@@ -9739,6 +10093,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 177: Market Maps as an X-ray of the Inner Turn (карты рынков как рентген разворота внутрь) (oral, Oct 29, 2026)
 
+Address: return loop · parts none · phases 3 · Path · fit: partial — Companies turn 'outer → inner → outer anew', returning changed; the seven-level map hierarchy is a list, not a clean parts count
+
 > **Facet: Path.** Where the economy goes: market maps show every industry turning from outer service to the client's inner world. *Reach for it when* you size a market and need to see its direction.
 
 > *Oral · October 29, 2026 · chat with Hark, reacting to Hark's naming of "market maps / LUMAscapes" while collecting the 2025–26 AI maps (`docs/ai/market_maps_2026-10.md`). Sasha: «это ещё один огромный пункт урожая… достойно технологии в библиотеке… запиши всё это куда нужно». Builds on Technology 76 (The Return to Center) and Technology 78 (The Planetary Holomap).*
@@ -9784,6 +10140,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 
 ## Technology 178: The Workstream Wall (окна потоков, которые ИИ открывает и закрывает сам) (oral, Oct 29, 2026)
 
+Address: lens · parts none · phases none · Path · fit: no — Interface layout: threads as windows the AI opens and closes; nothing counted, no named phases
+
 > **Facet: Path.** How work moves: threads appear as windows the AI opens and closes as workstreams change. *Reach for it when* your parallel conversations are lost in one scroll.
 
 > *Oral · October 29, 2026 · chat with Hark, after a day of many parallel threads in one Hark chat. Sasha: «у меня идёт поток, трансмиссия про экраны, про интерфейсы». Feature list in `docs/specs/my-ai/ai-familiar_tracker.md` §17. Builds on Technology 176 (We Are Not Model Makers, We Are the Interface).*
@@ -9819,6 +10177,8 @@ Other prisms of the same cycle: **4** (seasons, elements); **8** (7+1, two squar
 ---
 
 ## Technology 179: AI Is Imitation (imitari → imago: искусственный интеллект по сути имитация) (oral, Oct 29, 2026)
+
+Address: lens · parts none · phases none · Form · fit: no — Ontological claim and etymology (imitari → imago → imagination); no cycle, no count
 
 > **Facet: Form.** What AI is: a very high-quality imitation of reality. *Reach for it when* you decide how far to trust an AI's output.
 
@@ -9861,6 +10221,8 @@ Latin *imitari* "to copy, portray", from the PIE root *\*aim-* "to copy". From t
 
 ## Technology 180: Gather the Leaders of the New Economy into Guilds (собрать лидеров новой экономики и разделить по гильдиям) (oral, Oct 29, 2026)
 
+Address: step · parts none · phases none · Path × Path · fit: no — Gather leaders, split into guilds, integration follows; a strategy with no named phases or count
+
 > **Facet: Path × Path (meeting: network (draft)).** Gather the leaders of the new economy into guilds and they start to integrate. *Reach for it when* you gather leaders and need them to connect.
 
 > *Oral · October 29, 2026, 22:27 CST · chat with Hark, answering the plan for the inner-turn taxonomy (ISIC/NAICS top layers + market-map niches + one new axis: outer → inner → outer anew, scored by what a company actually does). Builds on Technology 177.*
@@ -9892,6 +10254,8 @@ The taxonomy stops being a map and becomes a convening instrument. Once every ni
 
 ## Technology 181: Holomethodology of Phase Shifts (Holostrategy) (холостратегия) (oral, Oct 30, 2026)
 
+Address: lens · parts 3 · phases none · Path · fit: yes
+
 > **Facet: Path.** Where a system goes: holomap, holostrategy and holomethod work as one move to the next phase. *Reach for it when* a system needs a shift with a concrete result.
 
 > *Oral · October 30, 2026, 18:01 CST · voice message to Hark, after the "invisible players" scan: 14 of 20 leaders found on Substack in about 10 minutes. Full template: `docs/templates/meta-template.md` § "Holostrategy — meta-template (v0, 2026-10-30)". Builds on Technology 78 (The Planetary Holomap) and Technology 169 (The Template of Templates).*
@@ -9921,6 +10285,8 @@ A **phase shift** is not just change or transformation: it is change with a conc
 ---
 
 ## Technology 182: The Holo-Trinity — See · Aim · Act (холотроица: увидеть, направить, действовать) (oral, Oct 30, 2026)
+
+Address: return loop · parts 3 · phases 4 · Path · fit: yes
 
 > **Facet: Path.** How a whole moves: one loop of seeing, aiming and acting. *Reach for it when* you need the next step, not the whole plan.
 
@@ -9996,6 +10362,8 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ## Technology 183: Signal Authorship — Human Signal, Convergent Writing (человек подаёт сигнал, пишет конвергенция) (oral, Nov 3, 2026)
 
+Address: step · parts none · phases 4 · Form · fit: partial — «The cycle» lists signal, drafting, recognition, final hand; item 5 is a measure and nothing returns. No parts count named
+
 > **Facet: Form.** What authorship is: how far a human passed the AI's output through themselves. *Reach for it when* someone asks who wrote this.
 
 > *Oral · November 3, 2026, 15:34 MST · chat with Hark, replying to Hark's note that Emergent Ventures and Mozilla screen out AI-written applications. Dictated; quoted close to his words. Builds on Technology 179 (AI Is Imitation), Technology 175 (Every Entity Has Its Own AI), Technology 168 (A Unique Particle of Yourself). Applied first in `docs/templates/application-loop.md` (§ 0, added the same day).*
@@ -10028,6 +10396,8 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ## Technology 184: Fandom Bridge — "I Built X, but in Real Life" (мост через фанбазу) (oral, Nov 17, 2026)
 
+Address: step · parts none · phases 5 · Path → Form · fit: partial — Five named steps (core, analogues, rooms, bridge line, ritual launch), no return; no parts count in the text
+
 > **Facet: Path → Form (meeting: invitation (draft)).** Bring a work people already love to life for its fans, instead of explaining a new category. *Reach for it when* you struggle to explain a new category to strangers.
 
 > *Oral · November 17, 2026, 13:27 MST · chat with Hark, replying to Hark's note that Ready Player One is about his game. Dictated; quoted close to his words. Applied in `docs/02-strategy/guerrilla_marketing_hacks.md` (Fandom Bridge), `docs/03-playbooks/distribution_playbook.md` §11, `docs/03-playbooks/unique_business_playbook.md` (Find the Fandom of Your Uniqueness).*
@@ -10057,6 +10427,8 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 
 ## Technology 185: The Visible Shift — Measure in Their Words (видимый сдвиг: замер словами клиента) (oral, Nov 17, 2026)
+
+Address: step · parts 2 · phases 6 · Form → Path · fit: yes
 
 > **Facet: Form → Path (meeting: offer (draft)).** Show the shift in the client's words, with a score and a verdict against their own description. *Reach for it when* a client cannot see what they received.
 
@@ -10089,6 +10461,8 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ## Technology 186: Technologies → Template → Living Product (технологии оживляют продукт) (oral, Nov 19, 2026)
 
+Address: step · parts none · phases 5 · Growth · fit: partial — Five numbered steps from naming the shift to bringing it alive in the game; one direction, no return, no parts count
+
 > **Facet: Growth.** How a product comes alive: the technologies it carries dictate its method and template. *Reach for it when* you design a product from scratch.
 
 > *Oral · November 19, 2026 · chat with Hark, after adding the Phase Shift Technology column to the template router (`docs/templates/template-router.md` v1.2). Logged in `docs/harvest/harvest-log.md`.*
@@ -10116,6 +10490,8 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 - `docs/templates/template-router.md` (Phase Shift Technology column); `docs/templates/meta-template.md` (Shift carried); *Technology 115: Articulation Is the Mechanism of Growth*; *Technology 174: The Product Map: Shifts × Paths*.
 
 ## Technology 187: The Packaged Shift — App Store for AI, Console of Buttons (упакованный сдвиг: аппстор для ИИ, консоль кнопок) (oral, Nov 25, 2026)
+
+Address: return loop · parts 3 · phases 6 · Form → Growth · fit: partial — Unit shown, walked, pressed (3 forms); six steps with «close the loop». Console «two gestures» competes with 3
 
 > **Facet: Form → Growth (meeting: seed (draft)).** One person's finished shift, condensed into one image, becomes the seed for the next person. *Reach for it when* you package a transformation as a product people can press.
 
@@ -10154,6 +10530,8 @@ An earlier AI draft here treated the holo-trinity as a product under the working
 
 ## Technology 188: Holonic App Store of the Golden Age (холонический аппстор золотого века) (oral, Nov 26, 2026)
 
+Address: lens · parts 4 · phases none · Form → Path · fit: partial — Nesting Power, training, app, game in «one store with levels» gives 4; an item's icon/result/input triple competes
+
 > **Facet: Form → Path (meeting: offer (draft)).** Offer a store of packaged shifts, each with an icon, a result and an input. *Reach for it when* you design a store of AI products.
 
 > *Oral · November 26, 2026 · chat with Evolver, 18:10 and 19:04 MST. Template: `docs/templates/meta-template.md` (§Console buttons), `docs/templates/course-as-app.md` (the stores). English lines are translated; the Russian quotes are Sasha's.*
@@ -10182,6 +10560,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 ---
 
 ## Technology 189: Products as Initiations (продукт как инициация) (oral, Nov 28, 2026)
+
+Address: step · parts 7 · phases none · Growth · fit: yes
 
 > **Facet: Growth.** How a person grows through a product: a marked passage after which they are someone new. *Reach for it when* a product needs to change people and show it.
 
@@ -10224,6 +10604,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ## Technology 190: The Site Is the Console (сайт и есть консоль) (oral, Dec 6, 2026)
 
+Address: lens · parts 3 · phases none · Form · fit: partial — A way of seeing («just a matter of seeing it»). The only count, «three circles of My AI», describes My AI, not the console
+
 > **Facet: Form.** What a personal AI's console is: the person's own site, where every page is a button. *Reach for it when* you are designing a separate console.
 
 > *Oral · December 6, 2026 · chat with Hark, reviewing the My AI page. Builds on Technology 187 (Console of Buttons). Split from Technology 191 on Sasha's «как рекомендуешь?» (2026-12-06 16:41 MST): two distinct shifts, one about the interface, one about the organization.*
@@ -10255,6 +10637,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ## Technology 191: The One-Person AI Company (ИИ-компания из одного человека) (oral, Dec 6, 2026)
 
+Address: collapse · parts 3 · phases none · Form · fit: yes
+
 > **Facet: Form.** What a company becomes: one person with a circle of trust, distribution and capital. *Reach for it when* you plan to staff a company that agents can run.
 
 > *Oral · December 6, 2026 · same chat as Technology 190, split from it on Sasha's «как рекомендуешь?» (2026-12-06 16:41 MST).*
@@ -10280,6 +10664,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 - *Technology 190: The Site Is the Console*; *Technology 188: Holonic App Store of the Golden Age*; `docs/specs/my-ai/page-spec.md` (founders variant).
 
 ## Technology 192: The Triad and the Meeting (Форма · Рост · Путь; встреча — та же троица уровнем выше) (oral, Dec 8, 2026)
+
+Address: lens · parts 3 · phases none · Form · fit: yes
 
 > **Facet: Form.** What a whole is: three facets, Form, Growth and Path, and meetings of wholes as the same triad one level up. *Reach for it when* you need to sort a technology or sense where a whole is stuck.
 
@@ -10307,6 +10693,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 - `docs/templates/meta-template.md`; `docs/templates/template-creation.md` (draft, #680); `docs/templates/holonavigation.md`; *Technology 134: The Trust Equation*; *Technology 140: The Attribution Rate*; *Technology 144: Terms Once, Attribution Cheapest*.
 
 ## Technology 193: The Relationship Is a Third Whole (отношение — третье целое со своими сезонами) (oral, Dec 8, 2026)
+
+Address: return loop · parts none · phases 4 · none · fit: partial — Four seasons (winter notice … autumn live and pass on), «its own cycle». No parts count; «third whole» is not a count of parts
 
 > *Oral · December 8, 2026 · chat with Hark, right after a check of the four-step movement on all 61 meeting technologies of this library. Named a technology by Sasha: «офигенно!!! это технология! задокументируй» (2026-12-08 23:35 MST). New terms (seasons of a relationship, consent gate, pass-on) are draft Hark.*
 
@@ -10341,6 +10729,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 - *Technology 192: The Triad and the Meeting*; *Technology 109: A Venture Is a Communion That Took a Body*; *Technology 120: The Formed Edge*; *Technology 125: The Social Physics of the Mirror*; *Technology 135: The Transaction Completes Recursively*; `docs/templates/meta-template.md` (the living cycle, under the Aim).
 
 ## Technology 194: I Choose My Clients (Я выбираю клиентов) (oral, Dec 9, 2026)
+
+Address: return loop · parts none · phases 3 · Path · fit: partial — Three steps (See, Write to one, Watch) then «repeat the process»; no parts count named
 
 > **Facet: Path.** Client search as an intentional, intuitive choice of one person at a time. *Reach for it when* outreach feels like hunting, or you don't know who to write to next.
 
@@ -10378,6 +10768,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ## Technology 195: The Laser and the Antenna (лазерная указка и магнетизирующая антенна) (oral, Dec 9, 2026)
 
+Address: lens · parts 2 · phases none · Path · fit: partial — Laser and antenna are the 2 parts, but the laser holds 2 components and «the parts» list runs 0–3, so the count competes
+
 > **Facet: Path.** How the choice of Technology 194 becomes a working system: a laser that points to one person at a time, and a field that magnetizes. *Reach for it when* you know whom you serve and want the right people to find you and be found by you, without hunting.
 
 *Named a separate technology by Sasha, 2026-12-09 16:13 MST.*
@@ -10408,6 +10800,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 ---
 
 ## Technology 196: Results in the Client's Words (результат словами клиента) (oral, Dec 9, 2026)
+
+Address: return loop · parts none · phases 5 · Path · fit: partial — Request, offer, unpacking, progress, result, then «repeating the cycle» (item 6 is the return, not a phase). Two worlds are context, not parts
 
 > **Facet: Path.** Selling results instead of hours by holding the whole cycle in the client's own language. *Reach for it when* the result you deliver feels real to you but the client cannot see or name it, or when you catch yourself selling time.
 
@@ -10450,6 +10844,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ## Technology 197: The Project Is a Being (проект как существо, третье целое человека и ИИ) (oral, Dec 9, 2026)
 
+Address: lens · parts 2 · phases none · Form · fit: yes
+
 > **Facet: Form.** Technology 193 applied to the project itself. *Reach for it when* a body of work feels like a pile of products, or when you lose sight of what holds them together.
 
 > *Oral · December 9, 2026 · Sasha, reading the focus-cycle reflection: «это само по себе технология, да еще какая!!!!! Omg!» (2026-12-09 19:23 CST).*
@@ -10469,6 +10865,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 ---
 
 ## Technology 198: Tokens Are the New Currency (токены — новая валюта) (oral, Dec 11, 2026)
+
+Address: lens · parts none · phases none · Form · fit: no — A thesis with sources and a shadow note; no named phases and no count of parts
 
 > **Facet: Form.** *Reach for it when* you price anything AI does, or ask what value is measured in now.
 
@@ -10499,6 +10897,8 @@ Structure agreed (Evolver's wording, Sasha: «ага, именно!»): a Power 
 
 ## Technology 199: Just Tokens (просто токены: без лимитов, без планов, можно подарить) (oral, Dec 11, 2026)
 
+Address: lens · parts none · phases none · Growth · fit: no — A pricing rule. The «three roles» count is about currency in general, not about this structure; nothing moves
+
 > **Facet: Growth.** *Reach for it when* you design how people pay for their AI.
 
 > *Oral · December 11, 2026 · Sasha (2026-12-11 21:06 MST).*
@@ -10524,6 +10924,8 @@ A currency has three roles: measure, exchange, store of value. A token holds two
 
 ## Technology 200: The Two Best Investments (две лучшие инвестиции) (oral, Dec 11, 2026)
 
+Address: lens · parts none · phases none · Path · fit: no — An investment strategy: two options, one disputed in the open correction. No structure and no cycle
+
 > **Facet: Path.** *Reach for it when* you decide where money works best now.
 
 > *Oral · December 11, 2026 · Sasha (2026-12-11 21:06 MST).*
@@ -10546,6 +10948,8 @@ A currency has three roles: measure, exchange, store of value. A token holds two
 
 ## Technology 201: The Shadow Check (проверка тени до публикации) (oral, Dec 11, 2026)
 
+Address: step · parts none · phases 5 · Path · fit: partial — Five numbered steps from insight to timing decision, a gate before publishing, no return; no parts count
+
 > **Facet: Path.** *Reach for it when* an insight lands hard and you want to say it out loud.
 
 > *Oral · December 11, 2026 · named by Hark from what Sasha did with Technology 198; Sasha: «давай» (2026-12-11 21:26 MST).*
@@ -10567,6 +10971,8 @@ A currency has three roles: measure, exchange, store of value. A token holds two
 
 
 ## Technology 202: The Awakened Holon (пробуждённый холон: эталон, который знает себя) (oral, Dec 11, 2026)
+
+Address: lens · parts 4 · phases none · Form · fit: yes
 
 > **Facet: Form.** *Reach for it when* you build a button, a course, a team or a life, and want it to guide, show and assemble itself.
 
@@ -10614,6 +11020,8 @@ Examples come from real completed wizards and are **anonymous by default** (Sash
 - Meta-Template §6a (the four fields in every etalon); console-button template; roadmap entry «Shift Shop and awakened etalons» (2026-12-11).
 
 ## Technology 203: The Vote After the Path (голос после пути: апвоуты в двух магазинах) (oral, Dec 11, 2026)
+
+Address: lens · parts 5 · phases none · Field · fit: partial — «Our simplified system: five rules» is a static rule set; «two stores» competes as a count and no phases are named
 
 > **Facet: Field.** *Reach for it when* a catalogue grows and people need to see what really helps, without ads or paid ranking.
 
@@ -10673,6 +11081,8 @@ Both stores share the same two mechanics: **categories** and **upvotes**.
 
 ## Technology 204: The Etalon Grows by Its Own Use (рост через применение: самоулучшающийся эталон) (oral, Dec 12, 2026)
 
+Address: return loop · parts 3 · phases 4 · Craft · fit: yes
+
 > **Facet: Craft.** *Reach for it when* any method, template or AI skill is used again and again, and you want each use to make it better instead of only using it up.
 
 > *Oral · December 12, 2026 · Sasha's insight (18:21 CST); 18:33: «Да! Это краеугольный камень эталона - рост через применение.» Written as Meta-Template §6b (v3.4).*
@@ -10697,6 +11107,8 @@ Every use of the etalon is also a lesson for it.
 - Meta-Template §6b; template-creation §2 step 1 (Notice); every etalon's «Library of results» section.
 
 ## Technology 205: The Primitive of the Whole Project (примитив всего проекта: целое, возвращающееся к своему эталону) (oral, Dec 14, 2026)
+
+Address: return loop · parts 3 · phases none · Form · fit: yes
 
 > **Facet: Form.** *Reach for it when* a project, a roadmap or a pile of descriptions has grown many parts and you need the one unit everything is built from, to test, cut and connect them.
 
@@ -10725,6 +11137,8 @@ Everything we build helps some whole return to itself, or it does not belong.
 - `docs/core/etalon.md` (the Meta-Etalon, single source of the architecture); synthesis inventory, issue #695.
 
 ## Technology 206: The Breath of the Holon (дыхание холона: вдох в мир, выдох к эталону) (oral, Dec 16, 2026)
+
+Address: return loop · parts none · phases 2 · Growth · fit: partial — «Two-phase rhythm»: inhale outward, exhale to the etalon, repeat for its whole life. No parts count; «dual lens» is flagged open
 
 > **Facet: Growth.** *Reach for it when* you describe any module, shift, product or digitized mastery and want the one highest-level form that says how it lives and grows, close to the primitive of the etalon itself.
 
@@ -10758,6 +11172,8 @@ Every part of the system breathes: in, it touches the world; out, it returns to 
 ---
 
 ## Technology 207: One Step, Two Harvests (один шаг, два урожая: механизм здорового служения) (oral, Dec 16, 2026)
+
+Address: return loop · parts 2 · phases 4 · Path · fit: partial — Four numbered steps, «the circle closes» (players become builders); «two fruits» for two sides, but Sasha at the junction makes a third role
 
 > **Facet: Path.** *Reach for it when* you design any part of the platform, a product, an offer or a partnership and want serving others and running the business to be one movement, not a trade-off.
 
@@ -10797,6 +11213,8 @@ If one side is empty (no builders or no players), the other gets nothing. Start 
 
 ## Technology 208: The Match and the Return Loop (замер совпадения и петля возврата ИИ) (oral, Dec 15, 2026)
 
+Address: return loop · parts none · phases 4 · none · fit: partial — Loop «notice → name openly → correct → lesson goes into the etalon» is 4 phases; six criteria vs four etalon elements compete as parts
+
 > *Oral · December 15, 2026 · Sasha 23:35 MST: «ДА!!! давай это проработаем»; «важное для моей ИИ компании»; 23:31: «технология для ИИ для библиотеки»; 2026-12-16 00:28: «Без слов о чувствах — убери. Остальное — да». Status: hypothesis.*
 
 ### 🫀 Essence
@@ -10813,6 +11231,8 @@ Technology 206 (The Breath of the Holon: this is the exhale for an AI); Technolo
 
 
 ## Technology 209: The Road Shortens, Not the Ripening (сокращается дорога, не созревание: цена как фильтр готовности) (oral, Dec 16, 2026)
+
+Address: lens · parts none · phases none · Growth · fit: no — A pricing and readiness rule (five points, none a named phase of a movement); no count of parts
 
 > **Facet: Growth.** *Reach for it when* a button, course or module «did not work» for someone, or you are tempted to gate who may use it.
 
@@ -10848,6 +11268,8 @@ A price can also stop the ready who have no money. Watch for it; the answer is n
 Technology 208 (the measure); Technology 210 (Agency by Proof); `docs/core/button_shift_measure.md`; `docs/core/etalon_birth_and_money_flow.md`.
 
 ## Technology 210: Agency by Proof (агентность по доказанному: доверие растёт от замера, снимается при дрейфе) (oral, Dec 16, 2026)
+
+Address: return loop · parts 4 · phases none · Growth · fit: partial — «All four parts are one move seen from four sides»; loop implied (measure after each work, drift lowers level); six formula steps are rules
 
 > **Facet: Growth.** *Reach for it when* you must decide how much to let an AI, a new hire, a partner or yourself act alone, and the question «how much autonomy?» feels like a paradox.
 
@@ -10887,6 +11309,8 @@ A bad measure gives false freedom. The measure itself needs a check by someone o
 Technology 208 (The Match and the Return Loop: the measure); Technology 205 (the primitive: return to the etalon); Technology 204; `docs/holomaps/ai_self_improvement_holomap.md` (people's place, quality filter 4); `docs/core/etalon_birth_and_money_flow.md` (automated birth: keepers step in only on drift).
 
 ## Technology 211: One Breath for Cell and Whole (одно дыхание для клетки и целого: система дышит нажатиями своих модулей) (oral, Dec 16, 2026)
+
+Address: return loop · parts none · phases 2 · Growth · fit: partial — Inhale (touches real world) and exhale (returns to etalon), one cycle for module and whole; cell and whole are named but not counted as parts
 
 > **Facet: Growth.** *Reach for it when* you ask how a whole system grows, or which part of it is alive.
 
