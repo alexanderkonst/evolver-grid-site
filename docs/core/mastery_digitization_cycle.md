@@ -12,6 +12,7 @@
 - 2026-12-15 23:54 MST: Essence = catch the living core of what the master really does and bring it to simple words and meanings. Equilibrium = the inseparable effect: coming into balance with life (not an editing step). Excalibur = the essence of the unique business offer in one sharp, clear expression that sells. Etalon = package the offered shifts in mastery into digital etalon-products that other people and AIs run for themselves.
 - 2026-12-16 13:22 MST: Equilibrium, through calibration, shows the path to oneself from the status quo; holocartography and holonavigation give the roadmap on that path; Excalibur = the person steps onto this path, their OWN original path.
 - 2026-12-16 17:29 MST: the four E are a view of the Meta-Etalon through the prism of four, and they show its deep essence. A wheel of four spokes that keeps turning: the person goes ever deeper into connection with their essence, ever closer to equilibrium, ever more becomes an etalon and produces etalons of mastery. «Эталон себя — это и есть эссенция»: the etalon shows the path to the essence and its form. Without the etalon a return to equilibrium is impossible: it is the thread to a truer version of oneself, which one can always tune into (the body responds strongly or weakly to statements about oneself).
+- 2026-12-16 20:12 MST: «человек видит свой эталон (высшее я, потенциал, мечта, миссия, предназначение) и он его ведет неминуемо в эквилибриум, равновесие.» Answers the open question: the etalon is seen first and pulls the person into equilibrium.
 - 2026-12-16 17:31 MST: everything in the proposal «ведёт нас к сути того, что эти четыре Э есть и какая у них функция».
 
 ## Interpretation *(Evolver, interpretation)*
@@ -38,5 +39,6 @@ Status: **evidence exists, incomplete.** Nobody has passed all four in a row.
 - `one_step_two_harvests.md`: the mechanism of healthy service (hypothesis).
 
 ## Open
-- Does a person see their etalon before equilibrium or after (Sasha, 17:29: «тут пока чуть-чуть плаваю»).
-- The function of the four E as a whole: Sasha sees it coming; not yet one sentence.
+- ~~Does a person see their etalon before equilibrium or after~~ Closed 2026-12-16 20:12 MST: before; the seen etalon leads into equilibrium (Sasha).
+- The function of the four E as a whole: Sasha sees it coming; not yet one sentence. Evolver draft (2026-12-16 20:13, not confirmed): «Четыре Э — это то, как образ себя лучшего становится жизнью и делом человека, а затем мерилом для других.»
+- Infographic series on the four E: requested by Sasha 2026-12-16 20:12 MST («Давай сделай серию инфографики по этому»), made in the infographics project by docs/templates/infographic.md; draft until his yes.
