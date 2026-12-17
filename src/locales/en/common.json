@@ -3570,11 +3570,21 @@
       }
     },
     "quarter": {
-      "ether": { "name": "Ether quarter" },
-      "air": { "name": "Air quarter" },
-      "water": { "name": "Water quarter" },
-      "fire": { "name": "Fire quarter" },
-      "earth": { "name": "Earth quarter" }
+      "ether": {
+        "name": "Ether quarter"
+      },
+      "air": {
+        "name": "Air quarter"
+      },
+      "water": {
+        "name": "Water quarter"
+      },
+      "fire": {
+        "name": "Fire quarter"
+      },
+      "earth": {
+        "name": "Earth quarter"
+      }
     },
     "title": "The Digital Village",
     "tabTitle": "The Digital Village · FindYourTopTalent",
@@ -10241,7 +10251,11 @@
       "title": "Our business of businesses",
       "sub": "While Aleksandr is at the center, this is how it actually went for him. New milestones appear here as they happen.",
       "viewsLabel": "Choose a view",
-      "views": { "short": "Short", "key": "Key milestones", "full": "Full timeline" },
+      "views": {
+        "short": "Short",
+        "key": "Key milestones",
+        "full": "Full timeline"
+      },
       "short": "Day {{days}} · {{total}} earned so far.",
       "latest": "Latest milestone",
       "day": "Day {{day}}",
@@ -10298,5 +10312,14 @@
     "ownWordsSaved": "Saved",
     "ownWordsError": "Couldn't save. Please try again.",
     "continue": "Continue"
+  },
+  "etalonHero": {
+    "label": "ETALON",
+    "fn": "People's living mastery becomes buttons on your Console. Every button grows with each person who presses it.",
+    "s1": "A master turns their craft into an ETALON.",
+    "s2": "Your Console finds the buttons your business needs and runs them.",
+    "s3": "Every run sends a lesson back, and the button gets better.",
+    "horizon": "A shared north for the growth of Planet and Human, sharpened together.",
+    "stepsLabel": "How it works"
   }
 }

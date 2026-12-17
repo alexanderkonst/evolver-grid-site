@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";
 import "./EtalonPage.css";
 
@@ -7,7 +8,7 @@ import "./EtalonPage.css";
  * EtalonPage: public static page for Meta-Etalon.
  *
  * Route: /etalon (public, no auth, no DB, no AI calls, no game shell).
- * English only. Copy is verbatim from issue #663 plus Sasha's overrides of
+ * English only, except the ETALON hero block (etalonHero.* keys, EN/RU/ES, 2026-12-16). Copy is verbatim from issue #663 plus Sasha's overrides of
  * 2026-12-06 (14:29 MST: no Traction section, three-item "Built on" list;
  * 14:36 MST: new line under "Seven steps"; 15:48 MST: hero tagline under the title). Do not add copy, numbers or
  * claims here that are not in the issue.
@@ -88,6 +89,7 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function EtalonPage() {
   const rootRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation();
 
   // Scroll reveal. Content is visible without JS; the hiding class is only
   // added once the observer is ready, and never under reduced motion.
@@ -134,6 +136,21 @@ export default function EtalonPage() {
           <h1>Meta-Etalon</h1>
           <p className="et-tagline">Kernel Module for the Golden Age Infrastructure</p>
           <p className="et-subtitle">Infrastructure of the Golden Age</p>
+        </div>
+      </section>
+
+      {/* ETALON hero: function, mechanism, horizon (Sasha 2026-12-16 19:04 CST: «Делай сразу, на лендинг мета-эталона поставим»). EN/RU/ES via i18n keys etalonHero.* */}
+      <section className="et-sec et-function" aria-labelledby="et-function-title">
+        <div className="et-wrap et-narrow">
+          <p className="et-built-label" data-reveal>{t("etalonHero.label")}</p>
+          <p id="et-function-title" className="et-lede et-function-line" data-reveal style={delay(40)}>{t("etalonHero.fn")}</p>
+          <p className="et-built-label" data-reveal style={delay(80)}>{t("etalonHero.stepsLabel")}</p>
+          <ol className="et-mech" data-reveal style={delay(120)}>
+            <li>{t("etalonHero.s1")}</li>
+            <li>{t("etalonHero.s2")}</li>
+            <li>{t("etalonHero.s3")}</li>
+          </ol>
+          <p className="et-horizon" data-reveal style={delay(160)}>{t("etalonHero.horizon")}</p>
         </div>
       </section>
 

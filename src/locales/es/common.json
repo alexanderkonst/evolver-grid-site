@@ -61,11 +61,21 @@
       }
     },
     "quarter": {
-      "ether": { "name": "Barrio del éter" },
-      "air": { "name": "Barrio del aire" },
-      "water": { "name": "Barrio del agua" },
-      "fire": { "name": "Barrio del fuego" },
-      "earth": { "name": "Barrio de la tierra" }
+      "ether": {
+        "name": "Barrio del éter"
+      },
+      "air": {
+        "name": "Barrio del aire"
+      },
+      "water": {
+        "name": "Barrio del agua"
+      },
+      "fire": {
+        "name": "Barrio del fuego"
+      },
+      "earth": {
+        "name": "Barrio de la tierra"
+      }
     },
     "backTitleAria": "Volver al título",
     "enterPlace": "Entrar a {{place}}",
@@ -10206,7 +10216,11 @@
       "title": "Nuestro negocio de negocios",
       "sub": "Mientras Aleksandr está en el centro, así es como le fue de verdad. Los nuevos hitos aparecen aquí a medida que ocurren.",
       "viewsLabel": "Elige una vista",
-      "views": { "short": "Breve", "key": "Hitos clave", "full": "Cronología completa" },
+      "views": {
+        "short": "Breve",
+        "key": "Hitos clave",
+        "full": "Cronología completa"
+      },
       "short": "Día {{days}} · {{total}} ganados hasta ahora.",
       "latest": "Último hito",
       "day": "Día {{day}}",
@@ -10243,5 +10257,14 @@
     "fullscreen": "Pantalla completa",
     "exitFullscreen": "Salir de pantalla completa",
     "addToHome": "Para verlo sin barras del navegador: Compartir, luego Añadir a pantalla de inicio."
+  },
+  "etalonHero": {
+    "label": "ETALON",
+    "fn": "La maestría viva de las personas se vuelve botones en tu Control. Cada botón crece con cada persona que lo pulsa.",
+    "s1": "Un maestro convierte su oficio en un ETALON.",
+    "s2": "Tu Control encuentra los botones que tu negocio necesita y los activa.",
+    "s3": "Cada uso devuelve una lección, y el botón mejora.",
+    "horizon": "Un norte común para el crecimiento del Planeta y del Ser Humano, afinado entre todos.",
+    "stepsLabel": "Cómo funciona"
   }
 }
