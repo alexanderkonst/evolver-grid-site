@@ -45,3 +45,18 @@
 - Allow a **lens row**: a number with no cycle (Technology 2), so seeing instruments have a place without forcing a movement on them.
 - Split multi-technology entries before addressing them.
 - Next test, if Sasha wants it: Technologies 11–30 with the three-coordinate address and the cycle-type list above, counting collisions again.
+
+## Next: address every technology (Sasha, 2026-12-16 22:26 MST)
+> «давай разложим все технологии так, и запишем в сами технологии, а также в граф знаний как серию параметров каждой технологии или что-то вроде. … Мы можем сгруппировать по циклам, да? И увидев все технологии по одному и тому же циклу, что мы получим? в чем здесь практическая ценность? … мы все равно это сделаем, чувствую зов, но вдруг видишь.»
+
+Status: Sasha's idea; value reading is Evolver's guess.
+
+**Schema v0.2 for each technology** (from the test above): `cycle_type` (emanation · unfolding · return loop · collapse · inversion · step · lens = no cycle; list may grow, each new type named and justified) · `parts` (number of parts of the thing, not steps; with its source phrase) · `phases` (optional, number of steps of the cycle) · `facet` (Form · Growth · Path) · `fit` (yes · partial · no, with one-line reason; never forced) · `split` (if the entry holds several technologies, list them, one address each).
+
+**What grouping by cycle may give** *(Evolver, guess)*:
+1. Empty cells: a cycle type × number with no technology is a place to look for a missing one (as Mendeleev's table predicted elements).
+2. Duplicates: two technologies at one full address are likely one technology, to merge.
+3. Choice by situation: name the cycle a person or a system is stuck in, and the group gives every technology that works there.
+4. Chains: the end of one cycle type feeds the start of another, so technologies can be composed into routes.
+5. Teaching and AI reading: learn one cycle, understand its whole group; a new technology gets read by its address.
+Risk: forcing. Only 3 of 10 fit strictly; the `fit` field must stay honest or the table lies.
