@@ -240,6 +240,22 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 22:01 MST — Console landing hero (Sasha, verbatim, status: his, final copy EN)
+
+```
+THE CONSOLE
+
+AI was always meant to help us understand ourselves, and let us focus on creative work.
+
+So it gets to know you and your work deeply.
+
+It truly becomes your AI.
+
+[START HERE]
+```
+
+Replaces the earlier /ai essence drafts. RU/ES renderings to be made from this and shown to Sasha. Not on the site until his yes to publish.
+
 ### 2026-12-16 21:55 MST — /etalon main line (Sasha, verbatim): «Твоё мастерство оцифровывается в кнопки. Их нажимают по всему миру, и тебе приходит оплата.» In `etalonHero.fn` RU/EN/ES; EN/ES are Evolver's translations. Not published; goes with the next publish on his yes.
 
 ### 2026-12-16 21:41 MST — Sasha's words (status: his)
