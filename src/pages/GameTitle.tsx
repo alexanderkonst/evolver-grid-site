@@ -30,13 +30,16 @@ const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = 
       ["Новая игра", "Открой свою Уникальность"],
       ["Загрузить игру", "Продолжи свой путь"],
       ["Об игре", "История · Комната инвестора"],
+      ["Code", ""],
     ],
   },
 };
 // The Telegram contact CTA now lives inside the room itself (InvestorRoom.tsx).
 const INVESTOR_HREF = "/investor";
-/** New Game · Load Game · About (the cursor wraps over these). Multiplayer removed (Sasha, 2026-12-09). */
-const MENU_COUNT = 3;
+// Sasha, 2026-12-16 20:25 MST: «просто саму ссылку на гитхаб поставь на слово Code».
+const CODE_HREF = "https://github.com/alexanderkonst/evolver-grid-site";
+/** New Game · Load Game · About · Code (the cursor wraps over these). Multiplayer removed (Sasha, 2026-12-09); Code added (Sasha, 2026-12-16). */
+const MENU_COUNT = 4;
 
 type MenuItem = {
   key: string;
@@ -292,6 +295,7 @@ const TitleScreen = () => {
     { key: "load", label: "Load Game", hint: "Continue your journey", to: loadTo },
     // Sasha, 2026-11-02: ABOUT opens the Investor Room; TUTORIAL is gone from the menu.
     { key: "about", label: "About", hint: "The story · Investor Room", to: INVESTOR_HREF },
+    { key: "code", label: "Code", hint: "", to: CODE_HREF },
   ].map((item, i) => (door ? { ...item, label: DOOR_MENU[door].items[i][0], hint: DOOR_MENU[door].items[i][1] } : item));
 
   // Fonts + tab title, scoped to this page so index.html (and every other
@@ -482,7 +486,11 @@ const TitleScreen = () => {
                   };
                   return (
                     <li key={item.key} className={i === active ? "is-active" : undefined}>
-                      {item.to.startsWith("#") ? (
+                      {item.to.startsWith("http") ? (
+                        <a {...common} href={item.to} target="_blank" rel="noopener noreferrer">
+                          {inner}
+                        </a>
+                      ) : item.to.startsWith("#") ? (
                         <a
                           {...common}
                           href={item.to}
