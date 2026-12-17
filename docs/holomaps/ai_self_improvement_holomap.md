@@ -93,7 +93,7 @@ Octaves 5–7 are sketched below as hypothesis; the next pass reads all seven as
 ### What the anatomy says about this etalon itself (applied to itself)
 1. **Where it stands on its own notes:** note 3, one voice (one file, one home). It has no graph of its parts yet (note 4) and has never been checked by anyone but its writers (note 6 missing). Next note for it: its parts as nodes in the knowledge graph, with the 495 concepts.
 2. **It lacks an author line.** By its own «people's place», and by the etalon of creating etalons line 7, it needs Author: name and face. → Author: Aleksandr Konstantinov (Sasha); co-written with Evolver.
-3. **It lacks a Wizard.** It describes but cannot be pressed. Minimal wizard: W1 name the whole and its octave · W2 place it on a note with evidence · W3 name the push it needs · W4 name the proof of the next note and who checks it · W5 write the trace. *(Draft; becomes real after one run on a whole we did not write.)*
+3. **Wizard: built** (2026-12-16 22:20 MST, Sasha «сделай визард»): `docs/templates/seven-notes-wizard.md`, W1–W7, first run on this etalon. Real after one run on a whole we did not write.
 4. **Its own crown is unproven.** The seven notes may be our own pattern repeated. The push it needs from outside: one holon we did not write (a company, a craft, a tradition) placed on the notes by someone else.
 5. **The quality filters apply to it too:** approved by the author (yes, octaves 1–4), worked without the author (no), fit measured (no), versions (yes, changelog). Two of four.
 
