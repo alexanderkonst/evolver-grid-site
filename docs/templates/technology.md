@@ -1,6 +1,6 @@
-# Phase Shift Technology: Template + Wizard (v0.1, draft)
+# Phase Shift Technology: Template + Wizard (v0.2, working)
 
-*Created 2026-12-16 on Sasha's request (20:17 MST: «Давай сделаем технологию! Задокументируй, используй эталон документации… Ожидаю что ты обновишь как визард, так и шаблон новый получишь»). First run: Technology 207 «One Step, Two Harvests». Status: draft until a second technology is written by it cold.*
+*Created 2026-12-16 on Sasha's request (20:17 MST: «Давай сделаем технологию! Задокументируй, используй эталон документации… Ожидаю что ты обновишь как визард, так и шаблон новый получишь»). First run: Technology 207 «One Step, Two Harvests». Status: working; four runs (207, 209, 210, 211). v0.2 coherence pass 2026-12-16 22:05 MST after Sasha: «посмотри что у тебя по факту получилось. как там с когерентностью?»*
 
 **Shift carried:** an insight said once in conversation becomes a named, reusable seeing instrument in the library, with one home. Candidate Technology 115 (Articulation Is the Mechanism of Growth).
 
@@ -17,6 +17,7 @@
 ### 🫀 Essence — in Sasha's words
 > «verbatim» (YYYY-MM-DD HH:MM zone)
 
+### The common denominator   (optional, Evolver, interpretation: when several sayings or cases feed one technology)
 ### The formula
 ### Why it is strong   (Evolver, interpretation, if not his words)
 ### In one line
@@ -38,3 +39,6 @@ Gates: no section empty; every quote has date, time and zone; every sentence not
 | W7 Status and report | Status + what would prove it; commit; report «written» only after the commit; add the case to the etalon's library. | 2, 6 | Commit hash in the report |
 
 Template change line after each run: «Template change: …» (meta-template §5).
+
+## Template changes
+- v0.2 (2026-12-16 22:05 MST): runs 209, 210, 211 used a "Common denominator" section the template lacked (210 on Sasha's words «найдем общий знаменатель»); added as optional. Status moved from draft to working. Lesson: W7 was skipped three times; the template did not learn while it was used. From now on every run ends with a line here, even «no change».
