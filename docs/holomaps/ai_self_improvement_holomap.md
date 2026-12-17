@@ -1,4 +1,4 @@
-# AI Self-Improvement Holomap (v0.1, hypothesis)
+# AI Self-Improvement Holomap (v0.3, hypothesis)
 
 > **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves (AI holomaps family); the roadmap and the holonavigation run link here.
 
@@ -67,6 +67,30 @@ Proof signal per step (first draft): 2 = one inventory exists · 3 = a re-run fi
 ## The same seven notes in every octave (checked 2026-12-16, Evolver)
 Octaves 1–4 above all run: many on their own → seen together → one voice → graph → grows from use → checks itself → proposes its next level. Sasha asked whether this is a primitive of the development of any holon. Status: candidate. Caveat: all four octaves were written by us for one aspect, so the match may be our own pattern repeated; it needs one holon we did not write (e.g. a company, a craft) placed on the seven notes.
 
+## Anatomy of this etalon (Sasha, 2026-12-16 17:12 MST: «Именно!!! То есть это… эталон самосовершенствования!!! Его анатомия - биг дил.»; 20:32 MST: «нет, в него же и записать! и посмотреть что это подскажет про обогащение самого этого эталона исходя из нового знания его собственной анатомии и механики»)
+*(Evolver, reading of the parts already in this file; hypothesis.)*
+
+| Part | What it is | Where in this file |
+|---|---|---|
+| Primitive | a whole returning to its etalon, a little faster each turn | What it is |
+| Seven notes | the steps every octave runs: many apart → seen together → one voice → graph → grows from use → checks itself → proposes its next level | Octaves 1–7; Same seven notes |
+| Octaves | the same seven notes at a larger whole each time: one corpus → many corpora → planet → ways of evolving → kinds of mind → the planet as one being → the Universe | Octaves 1–7 |
+| Push from outside | between «one voice» and «graph», and after note 7, the system cannot move by itself; a person or another whole gives the push | Transition hypothesis |
+| Measure | the crown: a step reached and proven, not a task closed; proved by someone other than the doer | Yardstick; Crown check |
+| Evidence | each step is a level and the features in the world that prove it | Octave 3 note |
+| Quality filters | author approved · worked for another without the author · fit measured after the run · trust levels and versions with rollback | from the chat of 2026-12-16 17:29 MST |
+| People's place | authors of etalons, deciders of forks, the push from outside, the living. Autonomy in doing, not in direction: «what is good» comes from lived mastery | from the chat of 2026-12-16 17:29 MST |
+| Mechanics | symbiotic loop: it improves its own improving, but turns around etalons that people author, not away from people | Technologies it stands on |
+
+### What the anatomy says about this etalon itself (applied to itself)
+1. **Where it stands on its own notes:** note 3, one voice (one file, one home). It has no graph of its parts yet (note 4) and has never been checked by anyone but its writers (note 6 missing). Next note for it: its parts as nodes in the knowledge graph, with the 495 concepts.
+2. **It lacks an author line.** By its own «people's place», and by the etalon of creating etalons line 7, it needs Author: name and face. → Author: Aleksandr Konstantinov (Sasha); co-written with Evolver.
+3. **It lacks a Wizard.** It describes but cannot be pressed. Minimal wizard: W1 name the whole and its octave · W2 place it on a note with evidence · W3 name the push it needs · W4 name the proof of the next note and who checks it · W5 write the trace. *(Draft; becomes real after one run on a whole we did not write.)*
+4. **Its own crown is unproven.** The seven notes may be our own pattern repeated. The push it needs from outside: one holon we did not write (a company, a craft, a tradition) placed on the notes by someone else.
+5. **The quality filters apply to it too:** approved by the author (yes, octaves 1–4), worked without the author (no), fit measured (no), versions (yes, changelog). Two of four.
+
+**Author:** Aleksandr Konstantinov (Sasha), name and face in the Console; co-written with Evolver.
+
 ## Technologies it stands on (library)
 - Technology 3, AI That Knows Itself (metacognition measurably raised by one document).
 - Technology 154, The Mirror Must Not Lag (a stale self-model is a confident lie).
@@ -83,5 +107,6 @@ With the AI holomaps: next to the AI development holomap (8 modules × 7 stages)
 - Updates this implies for the AI company holomap and the holonavigation template (proposed, not applied).
 
 ## Changelog
+- v0.3 (2026-12-16 20:35 MST): anatomy written into the etalon itself; applied to itself (stands on note 3; author line; draft wizard; outside test; filters 2 of 4); octave 4 probable; octaves 5–7 sketched.
 - v0.2 (2026-12-16): octave 3 in seven steps; octave 4 slot (hypothesis); level + feature rule; synthesis link `docs/core/synthesis/ai-synthesis-architecture.md`.
 - v0.1 (2026-12-16): first home for the octaves, from the night session 2026-12-15/16.
