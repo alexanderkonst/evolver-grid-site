@@ -10914,4 +10914,4 @@ One press is one breath for the button and for the whole system at once.
 Already visible in our work (Sasha): each run of an etalon improves it and the corpus in the same commit. Next proof: a module from outside does the same in the Console.
 
 ### Cross-references — Connects to
-Technology 206 (The Breath of the Holon); Technology 204 (The Etalon Grows by Its Own Use); Technology 205 (the primitive); Technology 154 (The Mirror Must Not Lag); Technology 210 (Agency by Proof); `docs/holomaps/ai_self_improvement_holomap.md`.
+Technology 206 (The Breath of the Holon); Technology 204 (The Etalon Grows by Its Own Use); Technology 205 (the primitive); Technology 154 (The Mirror Must Not Lag); Technology 210 (Agency by Proof); `docs/holomaps/ai_self_improvement_holomap.md`. Law behind it: `universal_ontology.md` §21 «The Whole Breathes Through Its Cells» (Sasha «да!», 2026-12-16 22:22 MST).
