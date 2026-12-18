@@ -22,6 +22,8 @@ const TITLE = "Meta-Etalon — Infrastructure of the Golden Age";
 const THESIS =
   "Entrepreneurship becomes radically simpler when you build directly from your own signal of uniqueness.";
 const PLAY_NOW = "/";
+/** Second door (launch plan L5; Sasha 2026-12-17: «YES!»): the Etalon Protocol's front door for makers. */
+const BRING_MODULE = "/bring-your-module";
 
 type Marker = { kind: "solid" | "outlined"; text: string };
 
@@ -179,6 +181,7 @@ export default function EtalonPage() {
           <p className="et-lede">{THESIS}</p>
           <div className="et-cta">
             <Link className="et-btn" to={PLAY_NOW}>Play now</Link>
+            <Link className="et-btn" to={BRING_MODULE}>Bring your module</Link>
           </div>
         </div>
       </section>
@@ -246,6 +249,7 @@ export default function EtalonPage() {
           <p className="et-lede et-close-lede" data-reveal>Find your signal today.</p>
           <div className="et-cta" data-reveal style={delay(80)}>
             <Link className="et-btn" to={PLAY_NOW}>Play now</Link>
+            <Link className="et-btn" to={BRING_MODULE}>Bring your module</Link>
           </div>
         </div>
       </section>

@@ -61,7 +61,7 @@ status: "…"                     # optional: in use / draft, with where it was 
 | **L1 · card** | A valid card is present | front matter with `protocol: etalon/v0` or `etalon/v1` and every required key filled |
 | **L2 · linked** | The card is valid and its `parent` and `feeds` resolve to existing ids | all ids found |
 
-Commands: `npm run etalons:check` (report) · `npm run etalons:emit` (registry + feed). `prebuild` runs both with `--strict`, so a broken card stops the build.
+**Nobody runs anything by hand** (Sasha 2026-12-17: «I wont run it. If we want this run, you need to then operationalize it»). The GitHub Action `.github/workflows/etalons.yml` runs on every push to main that touches an etalon or a holomap: it checks the cards, regenerates the router table, the README inventory, registry.md, `/etalons.json` and `/holomaps.json`, and commits them back. `prebuild` also runs the check, so a broken card stops a deploy. The npm commands (`etalons:check`, `etalons:emit`, `holomaps:emit`) are only for agents working locally.
 
 ## 5. For a module author (outside the core)
 1. Copy any etalon in `docs/templates/` as your starting shape; [calibration.md](../templates/calibration.md) is a good one.
@@ -82,6 +82,11 @@ Commands: `npm run etalons:check` (report) · `npm run etalons:emit` (registry +
 > Sasha, 2026-12-17: «wait WHAT? This sounds major. Please help me grok it.»
 
 *(Evolver, interpretation)* A **craft** lives in a master: it works as well as the master reads, judges and connects, and it grows only as fast as the master's attention. An **infrastructure** lives in a form: the form does the reading, judging and connecting, so it grows as fast as people use it. Until 2026-12-16 the etalons were a craft with one interpreter, Sasha (and AIs rereading the prose). Since 2026-12-17 a machine can read every etalon, check it, list it and chain it. Mail, roads and the internet crossed the same line: from «someone who knows the way» to «a shape anyone can follow». The master stops being the bottleneck and becomes the keeper of the form.
+
+### Network effects: who comes first
+> Sasha, 2026-12-17: «So there is network effects then? They will want to see players on it first?»
+
+*(Evolver, interpretation)* Yes, two-sided: authors come where players are, and players come where the shifts are. The usual trap is that each side waits for the other. Ours is softer for three reasons: **we are already the first side** (49 etalons and the game's players exist before any outside author); **the first wave is curated and personal**, so nobody arrives at an empty room; and **the card is useful alone** (it sharpens an author's offer even with zero traffic). The third effect, unique to a protocol: each new etalon makes the others more useful through chains, so value grows faster than the count.
 
 ## 8. The test (decides v2, or a step back)
 v1 **earns v2** (a public spec page and an import path from other repos) if, by **2027-01-15**, one of these happens:

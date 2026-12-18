@@ -4,7 +4,7 @@
  *
  * Card form v1 (2026-12-17): the module is asked as an Etalon Protocol card (docs/core/etalon-protocol.md
  * v1.2 §5); «connects» is picked from /etalons.json. Field copy is a draft for Sasha.
- * Not linked from any screen: it becomes reachable when the public page goes live (Sasha's yes).
+ * Linked from /etalon as the second door (launch plan L5; Sasha's yes 2026-12-17).
  * Submit inserts one row into `partner_submissions`, then pings the `notify-partner-submission`
  * edge function (fire-and-forget) so Sasha is emailed at once. If the insert fails, the form
  * falls back to a prefilled email so it never dead-ends.
@@ -224,8 +224,8 @@ const BringYourModule = () => {
           game's village and go to your own site to buy. You keep your site, your prices and your clients.
         </p>
         <p className="text-base sm:text-lg" style={body}>
-          Leave three things. We read your site, draft one card per offer and email them to you to confirm.
-          Nothing goes live without your yes.
+          Describe your module as one card below, or leave the card empty and we will draft it with you from
+          your site. Nothing goes live without your yes.
         </p>
       </header>
 

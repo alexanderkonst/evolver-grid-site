@@ -67,6 +67,16 @@ Sasha's five traits: gift; optional, no enforcement, no consequence; a request o
 - Stage 1: our AI checks each card, then one human review before it goes live.
 - We may decline or remove a module that misleads players or breaks the game's tone (inform and inspire, no pressure selling).
 
+## Why a maker says yes (first wave, 2026-12-17)
+> Sasha on this list: «stunning!!! make sure to document! So that we actually do this!!!»
+Kind: part of the **offer** (this file), not an etalon or a technology. Once it has run twice, it becomes an etalon (shift-offer).
+1. **Players come to their own site.** The 10% line above; no work on their side.
+2. **Their name inside the protocol, forever.** Founding authors of the first etalons from outside the core, credited on the card and in the registry.
+3. **An exclusive story.** The first time a method became a plug-in shift in a holonic app store; their shift, their card, the chain it joined, told by Sasha with their yes.
+4. **Chains earn.** Their module gains value from what it feeds (`docs/core/etalon_birth_and_money_flow.md` § The protocol opens an economy of authors).
+5. **Value before any player** (Evolver): the card itself sharpens their offer: one result, one input, one check. Useful on day one, even with no traffic yet.
+To do in January: roadmap § «January: Sasha invites and curates».
+
 ## Open for Sasha
 
 1. Wallet and network: Sasha already has them (14:16); the address goes into the public text when it is approved. Fiat as a rare exception or never: open.

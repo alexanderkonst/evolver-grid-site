@@ -116,11 +116,13 @@ describe("/etalon page", () => {
     expect(plain).toContain("January 2027 launch");
   });
 
-  it("has two 'Play now' buttons to / and no other links, and never says competitor", () => {
+  it("has two doors twice (Play now, Bring your module; launch plan L5, Sasha 2026-12-17) and no other links, and never says competitor", () => {
     const links = [...html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)];
     expect(links.map((m) => [m[1], m[2]])).toEqual([
       ["/", "Play now"],
+      ["/bring-your-module", "Bring your module"],
       ["/", "Play now"],
+      ["/bring-your-module", "Bring your module"],
     ]);
     expect(plain).toContain("Find your signal today.");
     expect(plain).not.toMatch(/competitor/i);

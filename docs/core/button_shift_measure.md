@@ -34,3 +34,8 @@ A first, rudimentary **quality control** for the whole library (Sasha).
 
 ## The telling is the proof (2026-12-17)
 After the before/after mark, the person also says what it was like. That telling, checked against their own earlier tellings, is the proof that the shift happened: Technology 213 «Phenomenology as Proof» (`docs/01-vision/phase_shift_technology_library.md`).
+
+## Every shift asks one question (Sasha, 2026-12-17)
+> «Just leave a comment how the shift was for you for each shift (except for individual infographics perhaps? or maybe even for them)»
+
+Every shift a person walks ends with one question: **how was the shift for you?** Their answer, in their own words, is the telling that Technology 213 reads as proof. Open: whether a single infographic asks it too (Sasha leans yes; decide on the first run).

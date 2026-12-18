@@ -264,7 +264,7 @@ Reading *(guess)*: like a song played on any radio or service while a royalty so
 Sasha: «ну я вижу что в пятую уже прорастаем, 6-ая мне не видится как что-то чего нельзя делать уже в следующем году, если так суждено, да и зачатки уже делаем. А 7-ая - ты ее не определил. Это что-то вроде того, что там этот блюпринт уже в рамках связи с эволюционным авангардом вне Земли-2026? Ну это уже происходит тоже, без сомнений. А куда такая система переходит на следующую октаву? кто-то приходил к ответу?»
 Evolver's reading *(guess)*: seventh = the whole of all worlds with mind, where whole and its etalon have no gap; Sasha's «link with the evolutionary avant-garde beyond Earth» fits its notes 1–2 (worlds seen together). After the seventh, traditions converge on one answer: the next octave is not higher but a new creation, a descent by choice. Gurdjieff (law of octaves, Ray of Creation), Aurobindo (evolution then descent of the supramental into matter), Plotinus (the One overflows again), Vedic days and nights of Brahma, Kabbalah tzimtzum (the Infinite contracts to make room for a new world).
 
-### 2026-12-16 22:07 MST — Meta-Etalon as a protocol (Sasha's question, status: open; reading is Evolver's guess)
+### 2026-12-16 22:07 MST — Meta-Etalon as a protocol (answered and built 2026-12-17: [etalon-protocol.md](../core/etalon-protocol.md) v1.3, 49 etalons carded, router generated; holomaps carded)
 Sasha: «ага! то есть это что-то вроде протокола? что такое протокол? что видно если смотреть на мета-эталон через призму протокола? что это за призма? web3?»
 Evolver's reading *(guess)*: a protocol is a shared agreement on form that lets strangers work together without a middleman (mail address format, HTTP). Through it, the Meta-Etalon is a standard, not a document: any etalon in the format (name, shift, steps, check, author) plugs into any other and into any Console; each new etalon makes the whole network more useful; the author's name travels with it. The prism is «open standards»; web3 is one case of it (protocol plus ownership records), not required.
 
@@ -409,6 +409,7 @@ Status: captured, January 2027. His words: «я могу приглашать л
 - **Sasha's role:** curator: reviews what comes in, invites others in.
 - **Money:** sell builders a flow of clients; ask for something or make an offer (terms open; see the shared-world rules: tithe 10%).
 - **Reach:** some mass mailing or another way; form not chosen («это придет»).
+- **How builders come in (2026-12-17, Sasha: «This is key, and is already for Jan»):** chat first → we suggest draft cards (buttons, etalons, shift products, modules) → they confirm in `/bring-your-module` → Sasha's one click → live and chained. Full flow: [partner_intake.md § Card flow v2](./modular_collaboration/partner_intake.md). Why they say yes: [partner_offer.md § Why a maker says yes](./modular_collaboration/partner_offer.md). Who and how (curated 10–15 via connectors): [launch_plan.md § First wave](./modular_collaboration/launch_plan.md).
 - Links: [shared world rules](../core/synthesis/shared-world-rules-synthesis.md); the cycle of mastery digitization (Essence → Equilibrium → Excalibur → Etalon, hypothesis) is how a builder's mastery becomes a button.
 
 ### 2026-12-08 — Holonic image of the Etalon System on `/etalon` (Sasha; draft)

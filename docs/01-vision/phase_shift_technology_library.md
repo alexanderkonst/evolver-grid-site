@@ -10974,6 +10974,11 @@ Known from research on first-person reports (micro-phenomenology, Petitmengin; t
 ### Risk (Evolver, honest edge)
 **The asymmetry is weaker than in cryptography.** A capable writer, or a model, can produce plausible phenomenology. The fix: verify each report against **the person's own history** (their earlier reports, their baseline in their words, what they did after), the way a signature is checked against one person's key, not against «what experience sounds like». One telling alone is weak evidence; a consistent trajectory of tellings plus a change in action is strong. *(Hypothesis.)*
 
+### A living blockchain of evolution
+> Sasha, 2026-12-17, verbatim: «THIS IS AMAZING! It's almost like a living blockchain of evolution... Which can't be fully faked, only partially and only for a short time until it becomes obvious. PLEASE DOCUMENT.»
+
+*(Evolver, interpretation)* Each telling is a block, and it links to the person's earlier tellings: their baseline in their own words, what they said after the last shift, what they did since. A forged telling can fit one block, but it has to keep fitting every block before it and every action after it. So a fake survives a short while and then shows itself, the way a forged entry breaks a chain. **Short-term fakes are possible; long-term ones are not.** The longer someone walks, the stronger their proof becomes, and the record is theirs.
+
 ### In one line
 A shift is proven when the person tells what it was like, and the telling fits them and no one else.
 
