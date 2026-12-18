@@ -38,3 +38,46 @@ export function transitionOf(m: Holomap, aspect: string, k: number) {
   const shift = m.shifts?.[aspect]?.[k] ?? "";
   return { from, to, shift };
 }
+
+export type Shock = { between: [number, number]; name: string; meaning: string };
+
+/** Index (0-based) of the boundary after which a shock sits, for stage numbers given 1-based. */
+export function shockBoundaries(shocks: Shock[] | undefined): { after: number; shock: Shock }[] {
+  return (shocks ?? []).map((s) => ({ after: s.between[0] - 1, shock: s }));
+}
+
+/** Children of a map: other maps whose parent is this id. */
+export function childrenOf<T extends { id: string; parent?: string }>(all: T[], id: string): T[] {
+  return all.filter((m) => m.parent === id);
+}
+
+/** The 11 steps of the staged reveal (holomap presentation etalon). */
+export const REVEAL_STEPS = [
+  "Name",
+  "Whole map",
+  "The stages",
+  "The aspects",
+  "How to use it",
+  "Your center of gravity",
+  "Where you grow from, where you grow to",
+  "Your phase, every aspect",
+  "Bottleneck and driver",
+  "Zoom in on both",
+  "The transition",
+] as const;
+
+const ADDR_KEY = "holomap-address-v1";
+export type Address = { stage: number; lag?: string; lead?: string };
+export function readAddresses(store: Pick<Storage, "getItem"> | null): Record<string, Address> {
+  try {
+    return JSON.parse(store?.getItem(ADDR_KEY) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+export function writeAddress(store: Pick<Storage, "getItem" | "setItem"> | null, id: string, a: Address) {
+  const all = readAddresses(store);
+  all[id] = a;
+  store?.setItem(ADDR_KEY, JSON.stringify(all));
+  return all;
+}

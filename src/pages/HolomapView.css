@@ -22,3 +22,37 @@
 .hm-voice { font-style: italic; color: #c9c6bb; }
 .hm-shift { display: block; color: #d8d2b8; margin-top: 4px; }
 @media (max-width: 560px) { .hm-panel dl > div { grid-template-columns: 1fr; gap: 2px; } }
+/* v1: shocks, groups, address, walk, dive */
+.hm-shock line { stroke: #f1c27a; stroke-width: 2.5; stroke-dasharray: 4 3; }
+.hm-shock text { fill: #f1c27a; font-family: ui-monospace, monospace; font-size: 11px; }
+.hm-shock-note { border-left: 2px solid #f1c27a; padding-left: 10px; color: #f3dcb2; }
+.hm-seg.is-here path { fill: rgba(241, 194, 122, 0.22); stroke: #f1c27a; }
+.hm-here-dot { fill: #f1c27a; }
+.hm-seg { animation: hm-in 0.5s ease both; }
+.hm-dive { animation: hm-dive 0.45s ease both; }
+@keyframes hm-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes hm-dive { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hm-seg, .hm-dive { animation: none; } }
+.hm-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px auto; }
+.hm-group { border: 1px solid rgba(216, 210, 184, 0.25); padding: 10px 12px; }
+.hm-group strong { display: block; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; font-family: ui-monospace, monospace; color: #d8d2b8; }
+.hm-group em { display: block; font-style: normal; color: #c9c6bb; }
+.hm-group em.is-on, .hm-panel .is-on dt { color: #f1c27a; }
+.hm-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px auto; }
+.hm-row button, .hm-pick button, .hm-kids button, .hm-mark { background: transparent; color: #e8e6df; border: 1px solid rgba(216, 210, 184, 0.5); padding: 8px 14px; font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; cursor: pointer; }
+.hm-row button.is-on, .hm-pick button.is-on { background: rgba(241, 194, 122, 0.18); border-color: #f1c27a; }
+.hm-row button:disabled { opacity: 0.35; cursor: default; }
+.hm-pick button { display: block; width: 100%; text-align: left; margin: 6px 0; }
+.hm-pick button span { display: block; color: #9a978d; font-family: Georgia, serif; font-size: 13px; letter-spacing: 0; margin-top: 2px; }
+.hm-kids { margin: 8px auto; }
+.hm-kids button { margin: 4px 8px 4px 0; }
+.hm-mark { margin-top: 14px; }
+.hm-tag { font-weight: 400; color: #f1c27a; }
+.hm-big { font-size: 28px; }
+li.is-here { color: #f1c27a; }
+.hm-essay article { max-width: 680px; margin: 0 auto; font-size: 19px; line-height: 1.65; }
+.hm-essay h1 { font-size: 40px; font-weight: 400; line-height: 1.15; margin: 24px 0 8px; }
+.hm-essay h2 { font-size: 24px; font-weight: 400; margin: 40px 0 8px; color: #f1ead0; }
+.hm-essay em { color: #c9c6bb; }
+.hm-essay strong { color: #f1c27a; font-weight: 400; }
+.hm-essay li { margin: 8px 0; }

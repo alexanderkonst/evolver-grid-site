@@ -134,7 +134,7 @@ Same message: «да на все» to the 2026-12-16 brief (master line on the s
 
 **What we saw** *(Evolver)*: the data layer works for 11 maps with zero hand-copying. The drawing is a skeleton: equal flat wedges, text labels, no groups, no shocks, no parent-child zoom, no sense of depth or beauty.
 
-**Next rungs, in order** (each builds on the last; data already exists for 1–4):
+**Next rungs, in order** (each builds on the last; data already exists for 1–4). **Rungs 1–4 built 2026-12-17 (v1):** shocks as dashed marked boundaries, aspect groups as cards, parent ↔ children with a dive animation (only transition → morphogenetic is linked today; more `parent` fields = more depth), «Walk it» runs the 11 steps, «This is where I am» stores the address in the browser only (no account, no DB).
 1. **Groups and shocks drawn:** the 3×3 groups as rings or color bands; Mi–Fa and Si–Do as marked gaps between segments.
 2. **Maps within maps:** `parent` links become real zoom: a segment opens its child map in place, with an animated dive.
 3. **The staged reveal** (steps 1–11 above) inside the table view.

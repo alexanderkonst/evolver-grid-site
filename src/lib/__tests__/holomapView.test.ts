@@ -18,3 +18,20 @@ describe("holomapView", () => {
     expect(transitionOf(m, "A", 1)).toEqual({ from: "two", to: "three", shift: "two→three" });
   });
 });
+
+import { childrenOf, readAddresses, REVEAL_STEPS, shockBoundaries, writeAddress } from "../holomapView";
+describe("holomapView rungs 1-4", () => {
+  it("places a 3-4 shock after the third segment", () => {
+    expect(shockBoundaries([{ between: [3, 4], name: "Mi-Fa", meaning: "" }])[0].after).toBe(2);
+  });
+  it("finds children by parent", () => {
+    expect(childrenOf([{ id: "a" }, { id: "b", parent: "a" }], "a").map((x) => x.id)).toEqual(["b"]);
+  });
+  it("has the 11 reveal steps", () => expect(REVEAL_STEPS).toHaveLength(11));
+  it("stores and reads an address", () => {
+    const mem: Record<string, string> = {};
+    const s = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => void (mem[k] = v) };
+    writeAddress(s, "transition", { stage: 2, lag: "Energy" });
+    expect(readAddresses(s).transition).toEqual({ stage: 2, lag: "Energy" });
+  });
+});

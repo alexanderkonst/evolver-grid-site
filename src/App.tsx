@@ -28,6 +28,7 @@ import CockpitLanding from "./pages/CockpitLanding";
 import CollectiveLanding from "./pages/CollectiveLanding";
 import EtalonPage from "./pages/EtalonPage";
 import HolomapView from "./pages/HolomapView";
+import EssayLivingBlockchain from "./pages/EssayLivingBlockchain";
 import AiPage from "./pages/AiPage";
 import CockpitDashboard from "./pages/CockpitDashboard";
 import CockpitOffersBoard from "./pages/CockpitOffersBoard";
@@ -596,6 +597,7 @@ const App = () => (
                   <Route path="/etalon" element={<EtalonPage />} />
                   {/* Sasha 2026-12-17: mandala navigation v0, reads /holomaps.json. Unlisted. */}
                   <Route path="/holomaps" element={<HolomapView />} />
+                  <Route path="/essays/living-blockchain" element={<EssayLivingBlockchain />} />
                   <Route path="/ai" element={<AiPage />} />
                   {/* Sasha 2026-12-09: /metaetalon is an alias of /etalon. */}
                   <Route path="/metaetalon" element={<Navigate to="/etalon" replace />} />
