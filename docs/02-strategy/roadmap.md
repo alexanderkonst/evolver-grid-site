@@ -404,6 +404,24 @@ Status: captured; page copy goes live only with Sasha's yes.
 
 ### 2026-12-15 — January: Sasha invites and curates · **INDEX of the protocol launch** (Sasha 2026-12-17: «great do it»)
 **Everything for the launch, one place:** protocol spec [etalon-protocol.md](../core/etalon-protocol.md) (cards, network effects, open cards / closed running, enrichment rule) · console skill `.claude/skills/holonic-console/SKILL.md` · open feeds `/etalons.json`, `/holomaps.json` · holomap view `/holomaps` + its next rungs [holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md) § Built and seen · maker door `/etalon` → `/bring-your-module` · onboarding [partner_intake.md § Card flow v2](./modular_collaboration/partner_intake.md) · [Partner offer](./modular_collaboration/partner_offer.md) · first wave [launch_plan.md](./modular_collaboration/launch_plan.md) · author money [etalon_birth_and_money_flow.md](../core/etalon_birth_and_money_flow.md) · matchmaking shift [matchmaking_strategy.md](./matchmaking_strategy.md) · proof of shifts: Technology 213 (living blockchain) in [phase_shift_technology_library.md](../01-vision/phase_shift_technology_library.md).
+**Launch sequence, in order (Evolver, 2026-12-17; status checked against production that day):**
+| # | Step | Status | Who |
+|---|---|---|---|
+| 1 | Protocol: 49 etalons carded, router and feeds generated, CI rebuilds on push | ✅ live | done |
+| 2 | Open cards, closed running (public `/etalons.json`, `/holomaps.json`) | ✅ decided + live | done |
+| 3 | Maker door: `/etalon` → «Bring your module» → card form | ✅ live | done |
+| 4 | Holomap view v1 at `/holomaps` (shocks, nesting, 11-step walk, your stage) | ✅ live | done |
+| 5 | Essay «A living blockchain of evolution», `/essays/living-blockchain`, dated | ✅ live; Sasha reads once | Sasha |
+| 6 | Holonic Console skill v0 + enrichment rule | ✅ in repo | done |
+| 7 | **«How was the shift for you?» asked after every shift, answers stored per person** | ❌ **not built: the one gap that blocks the January proof** (needs a table → one Lovable prompt) | Evolver drafts, Sasha runs the prompt |
+| 8 | Prior-art check on the living blockchain | ❌ open (one research pass) | Evolver |
+| 9 | First-wave list: 10–15 makers, by name ([launch_plan.md § First wave](./modular_collaboration/launch_plan.md)) | ❌ open | Sasha |
+| 10 | Draft cards for each first-wave maker (Card flow v2, step 2) | waits on 9 | Evolver |
+| 11 | Invites go out (Sasha's words, his yes per message) | waits on 9–10 | Sasha |
+| 12 | Database Tiny → Mini before invites land | parked until 11 | Sasha |
+| 13 | First chain report (essay's promise) | end of January | both |
+**Critical path:** 7 and 9. Everything else is built or follows from them.
+
 **Living blockchain, next steps (Evolver's recommendation, 2026-12-17):** (1) a real prior-art check before any public claim; (2) prove it on ourselves first: collect «how was the shift for you?» tellings from January players and see if the chain holds; (3) public essay **published 2026-12-17** at `/essays/living-blockchain` (source `docs/08-content/essays/living_blockchain_of_evolution.md`), flag planted with the date; it promises a January report on what the chains show.
  (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
 
