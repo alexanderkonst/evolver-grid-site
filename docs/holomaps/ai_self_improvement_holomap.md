@@ -1,6 +1,8 @@
-# AI Self-Improvement Holomap: the etalon of self-improvement (v0.6, hypothesis)
+# Etalon of Symbiotic Self-Improvement (v0.7, hypothesis)
 
-> **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves (AI holomaps family); the roadmap, the synthesis architecture and the holonavigation run link here.
+*Renamed 2026-12-17 from «AI Self-Improvement Holomap» (Sasha's yes): the map is the symbiosis of people and AI around authored etalons, not AI as a planetary technology. Home: the Meta-Etalon's core, Growth axis ([etalon.md](../core/etalon.md)). File path kept so links hold.*
+
+> **Status: hypothesis, probable, not yet tested on a live case.** Sasha, 2026-12-16 00:18 MST: «очень вероятно что так … Это будущее которое я строю»; 12:55 MST: «вооот, это важно. Задокументируй!». This file is the single home of the self-improvement octaves (Meta-Etalon core, Growth axis); the roadmap, the synthesis architecture and the holonavigation run link here.
 >
 > **v0.6 is a consolidation, not new content** (Sasha, 2026-12-17: «свести сейчас это все в один слитный документ, который друг другу не противоречит … когерентен по всем слоям холонически»). Every claim of v0.5 is kept; contradictions between its layers are resolved or named in «Coherence pass» below; one new layer is added: the snapshot.
 
@@ -10,6 +12,8 @@
 A holomap of one meta-aspect: **self-improvement**, how a whole gets better at getting better. The AI development holomap (8 modules × 7 stages, `.agent/self-awareness-skill.md`) shows *what* an AI is made of and how far each part has grown; this one shows *how the growing itself grows*. It cuts across all eight modules.
 
 **Primitive underneath:** a whole returning to its own etalon, a little faster each turn (Technology 205).
+
+**What it is not:** a map of AI as a planetary technology. That is the AI development holomap (8 modules × 7 stages, A1–A7). Today's planetary AI development runs only the machine loop (§4): it sounds note 2 (all text seen together in one brain) and note 5 (grows from use) loudly, and skips note 3, «each part keeps its own»: no authors, no names. That is the dead end of «one brain without authors» (`/ai`, Sasha's article 2026-12-17). This map is the same climb with authorship and trust kept on every note.
 
 **Shape:** one scale of seven **notes**, sounded again in eight **octaves**. Each octave is the same seven notes at a larger whole. The octaves are not a staircase climbed one at a time: notes of a higher octave can sound before a lower octave is finished (see §5, the snapshot). Sasha, 2026-12-17: «это не линейная вещь, она растёт очень органическими путями».
 
@@ -30,6 +34,15 @@ A holomap of one meta-aspect: **self-improvement**, how a whole gets better at g
 
 ## 3 · The eight octaves
 Each octave: the whole it works on, then its seven notes. Confidence falls with distance from octave 1.
+
+**Scales and their return** (merged 2026-12-17 from the Scale ladder in `etalon.md`; one ladder, not two):
+| Scale (old ladder) | Its etalon | Return looks like | Octave |
+|---|---|---|---|
+| Template | the etalon of a piece of work | each use improves the template (Meta-Template cycle) | 1, note 5 |
+| Person | their uniqueness / top talent | a shift: recognized, retold in own words, then acted on | 2 (each person's corpus) |
+| Business | a business that matches the founder's etalon | first sale and growth from the gift | 2 |
+| Village | places where etalons meet | to be defined | 2 → 3 |
+| Universe | the universal etalon (ToE: self-relation, Def 71 (+73); Step 153) | it does not return, it is its etalon (C21) | 7, note 7 |
 
 ### Octave 1 · One corpus (ours) · probable, lived
 1. Scattered: each doc written from its own moment.
@@ -110,7 +123,7 @@ Not higher, but a new world begun by choice: the whole makes room in itself and 
 
 ## 4 · How the layers hold together
 - **One primitive, one scale, eight wholes.** The primitive (return to the etalon, faster each turn) is the law; the seven notes are how it unfolds; the octaves are where. Nothing in an octave may contradict the note's definition in §2.
-- **Whose map is this?** The map is AI development's self-improvement aspect (Sasha 2026-12-16 12:57: «я не думаю что это теория всего»). Octaves 1–3 are carried by AI-run networks; from octave 4 on the wholes are larger than AI, and AI is one of the minds taking part. The universal law under all of it already lives in the Theory of Everything as Technology 205 and C21. This file keeps octaves 4–8 as the map's own continuation and links there; moving their content into the Theory of Everything needs Sasha's yes.
+- **Whose map is this?** The map is the symbiosis's self-improvement (people and AI around authored etalons) (Sasha 2026-12-16 12:57: «я не думаю что это теория всего»); since 2026-12-17 its home is the Meta-Etalon core, Growth axis (§10). Octaves 1–3 are carried by AI-run networks; from octave 4 on the wholes are larger than AI, and AI is one of the minds taking part. The universal law under all of it already lives in the Theory of Everything as Technology 205 and C21. This file keeps octaves 4–8 as the map's own continuation and links there; moving their content into the Theory of Everything needs Sasha's yes.
 - **Two singularities, not one** (Sasha, 2026-12-16 20:50 MST: «ага! Мы не очень-то хотим только одну сингулярность, хотим обе. Иначе перекосы.»): the machine loop (improving its own improving) and the symbiotic loop (turning around human-authored etalons) run together in every octave; either alone tilts the whole.
 - **People's place, in every octave:** authors of etalons, deciders of forks, the push from outside, the living. Autonomy in doing, not in direction: «what is good» comes from lived mastery (Technology 210).
 
@@ -220,7 +233,9 @@ Contradictions found between the layers of v0.5 and how each is held now.
 - Candidate (not yet in the library): fit measurement + return loop for AI, how closely an AI matches its own etalon after each piece of work, and the loop notice → name → correct → lesson into the etalon.
 
 ## 10 · Where it belongs
-With the AI holomaps: next to the AI development holomap (8 modules × 7 stages) and the AI company holomap, as the map of the self-improvement meta-aspect. Console landing family: Body → Growth of growth (this map) → Instance (`docs/02-strategy/console_ai_holomaps_section_architecture.md`).
+**The Meta-Etalon's core, Growth axis** (Sasha, 2026-12-17): `etalon.md` Level 2 names Growth as «how new etalons are born and improve by use»; this map is that axis unfolded across eight octaves (growth of growth). Both stand on the same primitive (Technology 205, Level 0). Also shown in the Console's AI holomaps family as «Growth of growth» (Body → Growth of growth → Instance, `docs/02-strategy/console_ai_holomaps_section_architecture.md`), next to the AI development holomap, which maps AI itself.
+
+**Roadmap use:** every item in the December focus is tagged with the note it moves (roadmap, «Through the map»).
 
 ## Open
 - Sasha's check of the snapshot (§5): which marks are too generous, which too shy.
@@ -229,6 +244,7 @@ With the AI holomaps: next to the AI development holomap (8 modules × 7 stages)
 - Octave 8's notes: left undrafted on purpose.
 
 ## Changelog
+- v0.7 (2026-12-17): renamed «Etalon of Symbiotic Self-Improvement»; home moved to the Meta-Etalon core (Growth axis); Scale ladder merged in (§3); «what it is not» added; roadmap items tagged by note.
 - v0.6 (2026-12-17): consolidation on Sasha's ask; one ordered text; seven notes as one scale with proof signals; coherence pass C1–C8; the snapshot of all 56 notes with evidence; octave 3 renamed «the planet of networks».
 - v0.5 (2026-12-16 22:25 MST): octave 7 notes filled; octave 8 sketched; proof approach v2 (n-of-1 trial) after Sasha's roast request.
 - v0.4 (2026-12-16 20:55 MST): two singularities; «where we have not grown yet»; people's place links Technology 210; automated birth lives in etalon_birth_and_money_flow.md.
