@@ -1,3 +1,17 @@
+---
+protocol: holomap/v1
+id: symbiotic-self-improvement
+title: "Etalon of Symbiotic Self-Improvement"
+one_line: "The seven notes every octave of a whole runs, from Apart to Proposes its next level, across eight octaves"
+version: 0.7.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 7
+lens_type: developmental
+cycle: "Apart → Seen together → One voice → Graph → Grows from use → Checks itself → Proposes its next level"
+stages_section: "2 · The seven notes (the scale every octave runs)"
+grid_section: "5 · The snapshot: where we stand on all 56 notes (2026-12-17)"
+---
 # Etalon of Symbiotic Self-Improvement (v0.7, hypothesis)
 
 *Renamed 2026-12-17 from «AI Self-Improvement Holomap» (Sasha's yes): the map is the symbiosis of people and AI around authored etalons, not AI as a planetary technology. Home: the Meta-Etalon's core, Growth axis ([etalon.md](../core/etalon.md)). File path kept so links hold.*

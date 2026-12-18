@@ -892,6 +892,12 @@ A unique face of eternity.
 
 ## 🔮 Parked / Future
 
+### Parked (2026-12-17) — February 2027: the 3D fractal holon, «see your exact address» (Sasha: «For the 3D fractal, we can make a stunning 3D animation so that the person sees their exact address there. I guess that's for later, maybe Feb. Please put into the roadmap for Feb.»)
+- **What:** the «explain truthfully» view of the nested Console and holomaps: a 3D growing fractal (pine cone → romanesco broccoli → 4D-like growth), each module a scale, and the person's own position lit as **their exact address** in it. Spec home: `docs/core/holomap_presentation_etalon.md` § Mandala navigation (v0.3).
+- **Build:** WebGL animation, slower to make than the 2D mandala; the 2D mandala and the holomap cards come first (they feed it the data).
+- **Depends on:** holomap cards (2026-12-17, `docs/holomaps/`), the person's placement (holonavigation), the 2D mandala.
+- **When:** February 2027. Not before the 2D navigation runs.
+
 ### Parked (2026-12-16) — Trademark shortlist for the lawyer (Sasha, 22:32 MST: «давай, покажи и запиши в роадмэп его на парковку»)
 Evolver's draft, not legal advice; a lawyer decides. Register only the one or two names the brand rests on; internal names are not registered.
 1. **The Console** (with logo; RU «Пульт», ES «El Control»): the product name; a plain word, protects well only together with the logo.
