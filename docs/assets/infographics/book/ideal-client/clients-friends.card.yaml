@@ -1,0 +1,19 @@
+# Book section 3.2 (Choosing your client). Words: Sasha's Unique Business session 2026-12-17 (generic, client not named; transcript private). Draft v1 (Sasha «да» to build, 2026-12-18 15:43 MST), Session series S3; extends the 3.2 claim (W1 default).
+id: clients-friends
+chapter: '3.2'
+number: 1
+of: 1
+title: Your most aligned clients may be friends you never charged
+caption: 'The deepest work often goes free to friends. They were clients in disguise.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Choosing · Friends
+  photo: clients-friends.jpg
+  w: Free help
+  ws: to a friend
+  m: Your client
+  ms: in disguise
+sources:
+- 'Sasha, Unique Business session 2026-12-17 (transcript in private ledger, 1:02:40-1:05:54 and part 2 36:18): client: "my most aligned clients were not my clients, were my friends that I helped"; Sasha: "giving free work to friends because they''re clients in disguise"; "that reshuffles the entire panorama of friendship and work."'
+- photos/clients-friends.jpg (Hark, generate_image 2026-12-18, no style reference)

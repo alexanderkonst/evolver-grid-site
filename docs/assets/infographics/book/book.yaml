@@ -116,6 +116,7 @@ chapters:
           - {id: ideal-client-07, spec: ideal-client/ideal-client-07.card.yaml, status: draft v1}
           - {id: ideal-client-08, spec: ideal-client/ideal-client-08.card.yaml, status: draft v1}
           - {id: ideal-client-09, spec: ideal-client/ideal-client-09.card.yaml, status: draft v1}
+          - {id: clients-friends, spec: ideal-client/clients-friends.card.yaml, status: draft v1}   # Session series S3, 2026-12-17
           - {id: III.01, spec: laws/III.01.card.yaml, status: draft v6}
           - {id: III.02, spec: laws/III.02.card.yaml, status: draft v6}
       - number: "3.3"
@@ -224,7 +225,7 @@ chapters:
           - {id: clients-two-ways, spec: ideal-client/clients-two-ways.card.yaml, status: approved v2}
           - {id: clients-square, spec: ideal-client/clients-square.card.yaml, status: approved v2}
           - {id: clients-antenna, spec: ideal-client/clients-antenna.card.yaml, status: approved v2}
-          - {id: clients-shelf, spec: ideal-client/clients-shelf.card.yaml, status: draft v2}   # Session series S3, 2026-12-12
+          - {id: clients-shelf, spec: ideal-client/clients-shelf.card.yaml, status: approved v2}   # Session series S3, 2026-12-12
           - {id: clients-real-estate, spec: ideal-client/clients-real-estate.card.yaml, status: approved v2}
           - {id: clients-warm, spec: ideal-client/clients-warm.card.yaml, status: approved v2}
           - {id: clients-laser, spec: ideal-client/clients-laser.card.yaml, status: approved v2}
@@ -242,7 +243,7 @@ chapters:
           - {id: R02, spec: containers/R02.card.yaml, status: approved v2}
           - {id: R03, spec: containers/R03.card.yaml, status: approved v2}
           - {id: R05, spec: containers/R05.card.yaml, status: approved v1}   # Step-1 card from the same session, 2026-12-10
-          - {id: R07, spec: containers/R07.card.yaml, status: draft v1}   # Session series S3, 2026-12-17
+          - {id: R07, spec: containers/R07.card.yaml, status: approved v1}   # Session series S3, 2026-12-17
           - {id: R06, spec: containers/R06.card.yaml, status: approved v1}   # Step-1 card from the same session, 2026-12-10
           - {id: R04, spec: containers/R04.card.yaml, status: approved v2}
   - number: "4"

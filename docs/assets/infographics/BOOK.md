@@ -18,7 +18,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 2.4 Quality of life (1 cards)
 3. Branch A, default: Unique Business
    - 3.1 Business from first principles (20 cards)
-   - 3.2 Choosing your client (12 cards)
+   - 3.2 Choosing your client (13 cards)
    - 3.3 Results and fair exchange (6 cards)
    - 3.4 Founder-Market Fit Discovery (19 cards)
    - 3.5 From Excalibur to Build (13 cards)
@@ -167,10 +167,11 @@ From Sasha's mentoring call, 2026-11-23; generic, no client data. Numbered 01/09
 - [Your Method Already Exists](book/ideal-client/ideal-client-07.png) · You've delivered results. A structure was there, even if no one saw it. · status: draft v1
 - [The Key Is Inside](book/ideal-client/ideal-client-08.png) · People look only at the doors available to them, not inward. · status: draft v1
 - [Your business grows as you grow](book/ideal-client/ideal-client-09.png) · Inner work and business work become one. · status: draft v1
+- [Your most aligned clients may be friends you never charged](book/ideal-client/clients-friends.png) · The deepest work often goes free to friends. They were clients in disguise. · status: draft v1
 - [Your uniqueness works both ways](book/ideal-client/clients-two-ways.png) · As an antenna, your people find you. As a laser, you find them. · status: approved v2
 - [Four ways bring your people to you](book/ideal-client/clients-square.png) · The antenna draws them in; the laser reaches out. Your clarity feeds all four. · status: approved v2
 - [When you see yourself clearly, life sees too](book/ideal-client/clients-antenna.png) · People simply arrive: a referral, a neighbour, a small miracle. · status: approved v2
-- [Keep your essence, change the shelf for each listener](book/ideal-client/clients-shelf.png) · “Oh, so you're a coach.” Start where they shop. Keep the full power. · status: draft v2
+- [Keep your essence, change the shelf for each listener](book/ideal-client/clients-shelf.png) · “Oh, so you're a coach.” Start where they shop. Keep the full power. · status: approved v2
 - [Your profiles are real estate that pulls](book/ideal-client/clients-real-estate.png) · Write your business precisely on every profile. Set it once, then forget it. · status: approved v2
 - [Write to the one who comes to mind](book/ideal-client/clients-warm.png) · You can't write to a hundred at once. Write to one. · status: approved v2
 - [Your “ideal client laser” points at online profiles that look most similar to your ideal clients](book/ideal-client/clients-laser.png) · You knock and simply talk. · status: approved v2
@@ -184,7 +185,7 @@ From Sasha's Unique Business session with a client on 2026-12-10, generic, clien
 - [Say yes only to requests that match your strength](book/containers/R02.png) · Others you can still help, just not with the result they came for. · status: approved v2
 - [No clear request, no session](book/containers/R03.png) · First ask: what do you want from this? If they can't say, come back later. · status: approved v2
 - [Mirror their request back until they rate it ten](book/containers/R05.png) · Let them speak, say it back, ask: how well did I capture it? · status: approved v1
-- [Name the cost of waiting, and they see a choice](book/containers/R07.png) · People look away from what waiting costs them. Naming it is tough love. · status: draft v1
+- [Name the cost of waiting, and they see a choice](book/containers/R07.png) · People look away from what waiting costs them. Naming it is tough love. · status: approved v1
 - [Compact your work into a method; stop carrying clients](book/containers/R06.png) · A few signature sessions toward what they want. No endless containers. · status: approved v1
 - [End every program with the change named and measured](book/containers/R04.png) · One sentence, one number. Then their next request often shows up by itself. · status: approved v2
 <!-- book:end cards-containers -->
