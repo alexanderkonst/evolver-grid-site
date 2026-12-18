@@ -380,7 +380,7 @@
       "feeds": [],
       "when": [
         {
-          "task": "Design an icon for the game, a course or a product at cult level, starting from the thing's code"
+          "task": "Design an icon for the game, a course or a product at iconic level, starting from the thing's code"
         }
       ],
       "file": "docs/templates/cult-icon.md",

@@ -1,0 +1,40 @@
+/** Pure helpers for the holomap mandala view (holomap presentation etalon v0.4). */
+export type HmStage = { n: number; name: string; center?: string; voice?: string };
+export type Holomap = {
+  id: string;
+  title: string;
+  one_line: string;
+  number: number;
+  lens_type: string;
+  cycle: string;
+  parent?: string;
+  stages: HmStage[];
+  aspects: string[];
+  cells: Record<string, string[]>;
+  shifts?: Record<string, string[]>;
+  groups?: { name: string; aspects: string[] }[];
+};
+
+/** Point on a circle, segment i of n, starting at 12 o'clock, clockwise. */
+export function segmentPoint(i: number, n: number, r: number, cx = 0, cy = 0) {
+  const a = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(n, 1);
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+
+/** SVG path for wedge i of n between radii r0 and r1. */
+export function wedgePath(i: number, n: number, r0: number, r1: number) {
+  if (n <= 1) return `M ${-r1} 0 A ${r1} ${r1} 0 1 0 ${r1} 0 A ${r1} ${r1} 0 1 0 ${-r1} 0 Z`;
+  const a0 = -Math.PI / 2 + (2 * Math.PI * i) / n;
+  const a1 = -Math.PI / 2 + (2 * Math.PI * (i + 1)) / n;
+  const p = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return `M ${p(r0, a0)} L ${p(r1, a0)} A ${r1} ${r1} 0 ${large} 1 ${p(r1, a1)} L ${p(r0, a1)} A ${r0} ${r0} 0 ${large} 0 ${p(r0, a0)} Z`;
+}
+
+/** The transition from stage k to k+1 for one aspect: the shift text if the map has it, else the two cells. */
+export function transitionOf(m: Holomap, aspect: string, k: number) {
+  const from = m.cells[aspect]?.[k] ?? "";
+  const to = m.cells[aspect]?.[k + 1] ?? "";
+  const shift = m.shifts?.[aspect]?.[k] ?? "";
+  return { from, to, shift };
+}

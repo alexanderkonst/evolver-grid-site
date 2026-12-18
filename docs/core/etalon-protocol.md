@@ -93,6 +93,10 @@ status: "…"                     # optional: in use / draft, with where it was 
 
 *(Evolver)* Yes, with one guard. This is note 5 of the Etalon of Symbiotic Self-Improvement («Grows from use»: every run leaves its etalon better, Technology 204) turned from a hope into a standing instruction. The CI already closes the loop: a changed card rebuilds the router and the feed on push. **Guard:** an agent may add (a sharper example, a new check, a `feeds` link it actually used, a calibration line); a change that removes or changes meaning is a major version and waits for the author's yes (§6). Each enrichment is logged in the card's changes line, so the self-improvement leaves a trail. Lives in the Holonic Console skill (`.claude/skills/holonic-console/SKILL.md`), step 4.
 
+**Architecture, resolved (Sasha asked: an etalon for updating etalons in each etalon, or the etalon of etalons?):** one rule, one home. The rule lives here (the protocol, which every card already declares through `protocol: etalon/v1`); the procedure lives in the console skill. **No etalon repeats it.** A card saying `protocol: etalon/v1` is the mention: it means «I can be enriched under §6». The Meta-Template (the etalon for making etalons) births new ones; enrichment improves existing ones; both obey §6. Same pattern as HTTP: a page does not restate HTTP.
+
+**When the architecture itself changes** (e.g. skill trees restructure): cards hold pointers, not copies, and every table is regenerated from cards on push. So a structural change is: change the spec (major version), migrate the cards with one script, push; CI recalculates everything. Cost is one migration script, not a hand rewrite.
+
 ## 8. The test (decides v2, or a step back)
 v1 **earns v2** (a public spec page and an import path from other repos) if, by **2027-01-15**, one of these happens:
 1. **S9 test (Hark):** two etalons from different authors combine through `feeds` with no manual mapping.

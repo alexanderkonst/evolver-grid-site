@@ -14,7 +14,7 @@ output: "One icon per thing (RGBA 1024 and 128, per theme) with its DNA card, in
 examples: []
 feeds: []
 when:
-  - task: "Design an icon for the game, a course or a product at cult level, starting from the thing's code"
+  - task: "Design an icon for the game, a course or a product at iconic level, starting from the thing's code"
 ---
 # Template · Cult icon · draft v0.1 (2026-12-10)
 

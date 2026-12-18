@@ -67,7 +67,7 @@ status: "v1 (2026-11-19)"
 | Mini-course from a body of work | [course-from-source.md](./course-from-source.md) | A mini-course from your body of work | 57 Campfire Networking |
 | Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it | [course-landing.md](./course-landing.md) | A course page that names the promise and opens the course in one click | 173 Sell the Shift, Not the Content (candidate) |
 | Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump | [course-update.md](./course-update.md) | A mini-training that grows with every source, nothing unsigned | 40 The Recursive Proof (proposed) · also 117, 187, 154 |
-| Design an icon for the game, a course or a product at cult level, starting from the thing's code | [cult-icon.md](./cult-icon.md) | An icon that is a small art object |  |
+| Design an icon for the game, a course or a product at iconic level, starting from the thing's code | [cult-icon.md](./cult-icon.md) | An icon that is a small art object |  |
 | Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns | [digital-initiation.md](./digital-initiation.md) | A product that changes who you are, and shows it | candidate (not yet in the library) |
 | Proposal to an existing ecosystem | [ecosystem-offer.md](./ecosystem-offer.md) | A proposal that fits their mission | 122 Two Wholes, One Shared Core (candidate) |
 | Set up or heal a person's AI harness (accounts, machine, rules, corpus), one step at a time | [harness-etalon.md](./harness-etalon.md) | Your AI, wired and alive |  |
