@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: holonic-prism
+kind: lens
+button: "The whole thing in one sentence"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A thing is read through one prism from essence to significance to consequences and ends in one sentence"
+calibration: "Does the block name its layer, essence, significance, consequences and one sentence, and pass one down to the layer below?"
+attunement: "Run the prism on the thing and pass its one sentence to the layer below"
+input: "The thing the user gives: a product, a module, a prompt, a page or a decision"
+output: "One block: Layer, Essence, Significance, Consequences, One sentence, and the sentence passed down to the layer below"
+examples: []
+feeds: [conceptual-architecture, holonavigation, infographic]
+shift: "115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate)"
+summary: "Product // Module // Prompt: any layer seen at bedrock as Essence / Significance / Consequences, packed into one sentence and passed down; button «🔺 The whole thing in one sentence» in AI OS Clarify"
+status: "v1 (2026-11-19)"
+when:
+  - task: "See anything at depth and say it in one sentence; any product / module / prompt"
+---
 # Holonic Prism — prompt (v1)
 
 > Button on the My AI console (AI OS Clarify): **🔺 The whole thing in one sentence**. Infographic: [RU](../assets/infographics/prism/holonic-prism-ru.png) · [EN](../assets/infographics/prism/holonic-prism-en.png). Routed by [template-router.md](./template-router.md). Source: Sasha, 2026-11-19 («ПРОДУКТ // МОДУЛЬ // ПРОМПТ — треугольная призма тектонической глубиной суть-значимость-следствия, упакованная в одно предложение»). Template: meta-template.

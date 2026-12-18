@@ -868,6 +868,7 @@ The Morphogenetic Holomap (P1–P12) is a Lens 4 (12-system). With the 13th pers
 **Open edges.**
 - Which other types exist (geometric? archetypal? developmental?), and do they hold for every number in §4e?
 - Is the type list itself a number-prism (a meta-prism of prisms)?
+- **Applied (2026-12-17):** number (§4e) × type (§4f) × cycle are the three coordinates of every mandala in the nested Console navigation; see `docs/core/holomap_presentation_etalon.md` § Mandala navigation and Technology 212 (The Holonic Console). Each prism here is a **lens** a person can call by name.
 - Name of the field: *evolutionary edge of integral / universal metaphysics* (working name).
 
 **Status.** Recognition for the ontology only. Not adopted into the product (Sasha, Oct 29: don't implement frameworks not yet fully lived; the talent reveal already rests on deep frameworks).

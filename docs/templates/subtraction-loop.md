@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: subtraction-loop
+button: "An interface a first-timer gets in seconds"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "An interface a first-timer uses in seconds, with fewer parts each round"
+calibration: "First-timers pass the 3-second test, logged before and after each round"
+attunement: "Show the interface to 3 to 5 first-timers, watch, cut what is not needed, and show it again"
+input: "An interface (a screen or flow) for 3 to 5 real first-timers per round, and one sentence naming the model the player should hold after 3 seconds"
+output: "An interface with fewer parts each round and a Log of elements before and after and first-timers passing the 3-second test"
+examples: []
+feeds: []
+shift: "115 Articulation Is the Mechanism of Growth (candidate)"
+summary: "Iterate an interface by removing, Will Wright style: show to first-timers, cut what does not build the model, repeat until 4 of 5 pass the 3-second test"
+status: "draft v0 (2026-11-24, first application: game navigation)"
+when:
+  - task: "Simplify a screen or interface by testing and cutting until it gets out of the way"
+---
 # Subtraction loop (iterate an interface until it gets out of the way)
 
 *Sasha, 2026-11-24: «Сделай под это шаблон который он де-факто использовал», on Will Wright: «We iterated the Sims interface like 11 times and every iteration we got rid of a few buttons.»*

@@ -1,3 +1,33 @@
+---
+protocol: holomap/v1
+id: uniqueness
+title: "The Uniqueness Holomap"
+one_line: "How a gift becomes a voice: 7 stages of a person's relationship with their own pattern of creating value, read on Pattern, Direction and Assets"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 7
+lens_type: developmental
+cycle: "Unawareness → Exploration → Initiation → Recognition → Integration → Embodiment → Transmission"
+stages_section: "The seven stages"
+grid_section: "The 63-cell grid"
+shifts_section: "The 54 shifts"
+groups:
+  - name: Pattern
+    aspects: ["Talents", "Archetype", "Shadow"]
+  - name: Direction
+    aspects: ["Myth", "Mission", "Focus"]
+  - name: Assets
+    aspects: ["Proof", "Vehicle", "Reach"]
+shocks:
+  - between: [3, 4]
+    name: Mi-Fa
+    meaning: "An outside force is required: a mirror session, a mentor or a blunt friend names the pattern you cannot read from inside"
+  - between: [6, 7]
+    name: Si-Do
+    meaning: "From having the gift to transmitting it: a stranger can pick the pattern up and use it without the originator in the room"
+beyond: ["8 Instrumentation", "9 Propagation", "10 Symbiosis"]
+---
 # The Uniqueness Holomap — how a gift becomes a voice
 
 > *© 2026 Alexander Konstantinov · CC BY-NC-SA 4.0 · v2.0, July 28, 2026 (Day 138). Built with the holomap-builder method (`.agent/skills/holomap-builder/`). Sibling instrument to the Transition Holomap (`docs/holomaps/transition_holomap.md`, v1.0, Day 136). Theory: Phase Shift Technology 123 (Ripeness Vector — Uniqueness is one of its ten axes) and Technology 124 (Transition — names the ratchet mechanism this map is the ratchet FOR).*

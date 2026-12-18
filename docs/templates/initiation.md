@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: initiation
+button: "A passage that changes who you are, and holds"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A person comes out of a passage as someone new, and it holds"
+calibration: "The new status is recognized by someone who matters and is still lived a moon later"
+attunement: "Fill the seven components for the transition and add what is missing, with an ethics check and a return plan"
+input: "A transition (who goes in, who comes out, at what level) and its three roles: initiand, initiator, witnesses"
+output: "The seven-component table filled, the design of what is missing or weak, the ethics check, the return plan, and the trace line"
+examples: []
+feeds: [digital-initiation]
+shift: "candidate (not yet in the library)"
+summary: "The primitive of any initiation: one sentence, three phases, seven components (each with its «without it…» test), three roles, ethics, where it breaks; Wizard W1–W7"
+status: "v1 (2026-11-28; from the initiation synthesis, docs/02-strategy/research/initiation/)"
+when:
+  - task: "Design or examine any initiation (a rite, a passage, a change of status): the seven components, three roles, ethics, return"
+---
 # Initiation: the primitive of any initiation
 
 `Version: v1 · last changed: 2026-11-28 · change log: v1 2026-11-28 from the primitive (Sasha «Да, это хорошо! Запиши его как шаблон инициации», 10:55 CST)`

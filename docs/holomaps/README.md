@@ -11,6 +11,9 @@ A holomap is an integral taxonomy (x-axis) crossed with evolutionary stages or d
 - Existing holomaps stay where they live (the Morphogenetic Holomap remains in `02-strategy/`); they may be pointered from here, not duplicated (no parallel compressions).
 - Vacant categories in any honest holomap are category candidates — see Phase Shift Library Technology 105 (The Vacant Category).
 
+## Holomap cards (2026-12-17)
+Each map carries a **holomap card** at its top: coordinates (number of segments, lens type, cycle) and pointers to its own tables. `npm run holomaps:emit` reads the tables into `public/holomaps.json`, which the mandala navigation reads. Spec: `docs/core/holomap_presentation_etalon.md` § Holomap card. Carded: transition, uniqueness, collaboration-spectrum, worktools-evolution, professional-development, collabtech-layers, symbiotic-self-improvement, morphogenetic, digital-surface, venture-building, money. Not yet (no stage structure a card can point to): Collaboration Gift Taxonomy and Business Capital Taxonomy (menus, not ladders: they are lenses), AI Company Holomap (its grid lives in `.agent/self-awareness-skill.md`).
+
 ## Index
 
 | Map | One-liner | Source |

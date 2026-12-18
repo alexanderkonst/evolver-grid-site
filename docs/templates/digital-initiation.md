@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: digital-initiation
+button: "A product that changes who you are, and shows it"
+version: 0.4.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: initiation
+etalon: "Using the product changes who the user is, the product shows the new status, and the user comes back without being pushed"
+calibration: "The user can say what they became, the product shows that new status, and they return to it unprompted"
+attunement: "Map the journey as it is, design the missing touches with a dose and ethics check, and hand it on as an issue"
+input: "The live rite the product carries (testimonials, session notes, Sasha's method) and the product itself (data file, spec or live URL)"
+output: "An annotated journey map, one wireframe per new touch, a dose and degree plan, the seven-point ethics check, a signal plan with a tracker"
+examples: []
+feeds: [module-form, subtraction-loop, spec-handoff, calibration, course-as-app]
+shift: "candidate (not yet in the library)"
+summary: "Initiation Design Wizard for digital products: the same primitive in the language of screens: pattern library per component (carrier, patterns, anti-patterns, signal), holonic sizes Power → training → app → game, dark-pattern check, shift signals; Wizard W1–W7"
+status: "draft v0 (2026-11-28)"
+when:
+  - task: "Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns"
+---
 # Initiation Design Wizard for digital products
 
 *Name: Sasha 2026-11-28 11:25 CST («Визард дизайна Инициации для цифровых продуктов»). Was «Digital initiation». File name kept.*

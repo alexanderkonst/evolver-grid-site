@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: roasting
+button: "«увидеть потенциал для роста!» (see the potential for growth)"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "The next version of an artifact, spec or strategy that carries everything the critique saw, with the one seed that survived"
+calibration: "The creator feels challenged and supported, and the next version scores higher on their gut (artifacts) or arrives as kinetic calm (strategies)"
+attunement: "Critique in rounds without fixing, then one synthesis, ending with the one irreversible move and a trace line"
+input: "The thing itself (text, file, screen or URL) with its level named, and the creator's wish for critique now"
+output: "The next version of the artifact, spec or strategy, the one seed that survived, the 27th (one irreversible move) and the trace line"
+examples: []
+feeds: []
+shift: "93 Vision ↔ Viability Balancing"
+summary: "The next version of anything: critique rounds without fixing (fidelity), the crash-test (viability), roast gates in builds, the live roast after a publish; synthesized from 5 sources"
+status: "in use (Appleseed, `deepen-*`, roast gates, live roasts)"
+when:
+  - task: "Critique / next version of anything"
+---
 # Roasting: see everything wrong before fixing anything, then survive reality
 
 *Canonical template v2 (2026-11-27: rebuilt around the AI OS Iteration Suite, Wizard + Template form per [meta-template.md](./meta-template.md) §9). v1 synthesized 2026-10-27 by Evolver from three tellings of the roasting protocol, the roast-gate records, the strategy crash-test and the live roast of the game (Genealogy at the end). Newer Sasha-confirmed practice wins where tellings differ; older shapes stay as dated notes.*

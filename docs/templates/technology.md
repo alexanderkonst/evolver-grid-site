@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: technology
+button: "An insight, named and kept"
+version: 0.2.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "An insight said once in conversation becomes a named, reusable seeing instrument in the library, with one home"
+calibration: "Gates: no section empty, every quote has date, time and zone, every non-Sasha sentence is marked, and the entry is the one home"
+attunement: "Run W1 to W7: kind, home, words, formula, name and facet, links, status and report"
+input: "An insight Sasha said in conversation, with his words, date, time and zone"
+output: "One finished entry in the Phase Shift Technology library, with Sasha's words verbatim, the formula, status and cross-references"
+shift: "115 Articulation Is the Mechanism of Growth"
+examples: []
+feeds: []
+summary: "One insight of Sasha's as a Phase Shift Technology in the library: entry template (Facet, Essence verbatim, formula, why strong, one line, proof, links) + Wizard W1–W7, each step tied to a documentation-etalon rule; one home, the library"
+status: "draft v0.1 (2026-12-16; first run: Technology 207)"
+when:
+  - task: "Write or revise a Phase Shift Technology from Sasha's insight (Facet, Essence in his words, formula, why strong, in one line, cross-references)"
+---
 # Phase Shift Technology: Template + Wizard (v0.2, working)
 
 *Created 2026-12-16 on Sasha's request (20:17 MST: «Давай сделаем технологию! Задокументируй, используй эталон документации… Ожидаю что ты обновишь как визард, так и шаблон новый получишь»). First run: Technology 207 «One Step, Two Harvests». Status: working; four runs (207, 209, 210, 211). v0.2 coherence pass 2026-12-16 22:05 MST after Sasha: «посмотри что у тебя по факту получилось. как там с когерентностью?»*
@@ -42,3 +63,4 @@ Template change line after each run: «Template change: …» (meta-template §5
 
 ## Template changes
 - v0.2 (2026-12-16 22:05 MST): runs 209, 210, 211 used a "Common denominator" section the template lacked (210 on Sasha's words «найдем общий знаменатель»); added as optional. Status moved from draft to working. Lesson: W7 was skipped three times; the template did not learn while it was used. From now on every run ends with a line here, even «no change».
+- v0.2, run 213 (2026-12-17): «Risk» used to name the honest edge of Sasha's claim (the cryptography asymmetry is weaker than stated) with its fix. Kind marked as my guess (W1). Template change: none.

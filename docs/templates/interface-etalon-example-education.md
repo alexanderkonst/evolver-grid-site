@@ -1,3 +1,19 @@
+---
+protocol: etalon/v1
+id: interface-etalon-example-education
+button: "The education store as one tree"
+version: 0.3.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: interface-etalon
+etalon: "The education store drawn as one tree: area, training, module, Power, with three ways to the next step"
+calibration: "Does a node card answer what result the button gives, where it sits in the tree, and how to get home?"
+attunement: "Place each training on its path in the one tree and draw one node card"
+input: "A store to place as one tree: here the education store with its trainings and the 8 areas of quality of life"
+output: "The store drawn as one tree (area, training, module, Power), three ways to the next step, and one node card"
+examples: []
+feeds: []
+---
 # Interface ETALON, worked example: the education store as one tree
 
 > **DRAFT v0.3 (2026-12-10).** First live test of `interface-etalon.md` v0.2 on a real store (Sasha, 22:08: «чешутся руки взяться за реальную таксономию ... образовательного»; 22:49: «Из примера и увидим»). Two open questions are answered by looking at this example: (1) roots by spheres of life; (2) the image of the whole, tree or pine cone. Mapping of trainings to paths marked *(check)* is Hark's reading, not Sasha's.

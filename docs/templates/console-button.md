@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: console-button
+button: "🔘 Any method, one press away"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Anyone presses one button with one input and gets the result; a stranger reads only the label and says what they will get"
+calibration: "Does the label name the result? Does the prompt run cold on a sample input to a filled Template?"
+attunement: "Write one console button as a data record, linked both ways (template header, router row, register)"
+input: "A template file with Wizard + Template, and the button's input as a thing"
+output: "One console button record: label = the result, icon, input line, category, prompt"
+examples: []
+feeds: [console-buttons-four-fields]
+shift: "188 Holonic App Store"
+summary: "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7"
+status: "v1 (2026-12-06; replaces the meta-template addendum)"
+when:
+  - task: "Turn a template into a console button (AI OS or My AI console)"
+---
 # Console button (a template turned into one press)
 
 > Button (= the result): **🔘 Any method, one press away**. Source: PST 188 Holonic App Store of the Golden Age; Sasha 2026-11-19 (button law: the label IS the result), 2026-11-24 21:48 (Console = apps = buttons = results), 2026-11-26 18:10 and 19:04 MST (formula, three categories), 2026-12-06 16:23 (Technology 190: the site is the console), 2026-12-06 17:01 («сделай эталон … того, как создать кнопку в консоль … обнови и обогати его»). Template: meta-template §9. v1 replaces the «Console buttons» addendum of meta-template (2026-11-26), which now links here.

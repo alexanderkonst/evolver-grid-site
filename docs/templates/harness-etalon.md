@@ -1,3 +1,21 @@
+---
+protocol: etalon/v1
+id: harness-etalon
+button: "Your AI, wired and alive"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "An AI harness that works without the person thinking about it, recorded so it can be rebuilt or copied"
+calibration: "Does the harness run its monthly tasks without the person, and does the recorded instance rebuild it?"
+attunement: "Create or heal one piece of the harness at a time, then record the instance"
+input: "What the AI should take off the person's plate this month, the accounts and machine to connect, the person's yes-list of rules, their corpus and identity"
+output: "A harness that works without the person thinking about it, and a recorded instance of exactly how it is built"
+examples: []
+feeds: []
+when:
+  - task: "Set up or heal a person's AI harness (accounts, machine, rules, corpus), one step at a time"
+---
 # Harness etalon: create and heal a person's AI harness, one step at a time
 
 > **DRAFT v0.1 (2026-12-10).** Source: Sasha, 2026-12-10 22:04 MST: «Обвязка ИИ для фаундеров и вообще всех - это один из основных продуктов. И у нас он по кускам.» (*translated:* "The AI harness for founders, and for everyone, is one of our main products. And we have it in pieces.") This etalon gathers the pieces into one form; it does not replace them. Install details stay in [PISP Part 0](../03-playbooks/personal_intelligence_setup_playbook.md#part-0-install-path-step-by-step) (one source); this file holds the form, the gates and the instances.

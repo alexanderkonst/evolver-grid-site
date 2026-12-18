@@ -6,7 +6,17 @@
 
 > *Naming (Sasha, 2026-12-16 21:08 MST): «слова я не утверждал. Словь кровь - с ним аккуратно будем. Убери из репо. Рождение - норм. Сердце - ядро. Кровоток - господи не кровоток, а денежный поток». Parts are Core, Birth, Money flow; other words in this file are not approved by him.*
 
-## Final formulation v0.2 (Evolver, roasted on Sasha's «так… в целом да, но сыро. Прожарь.», 2026-12-16 21:05 MST; lands in the Meta-Etalon only on his yes)
+## Final formulation v0.3 (Evolver, from Sasha's own lines; on «много шума. Я ниже давал строчки почти без шума или без.», 2026-12-16 22:29 MST; lands in the Meta-Etalon only on his yes)
+Built only from his words of 2026-12-16 (20:50, 20:53, 21:08, 21:17 MST); nothing added.
+- **Core.** A person checks against their etalon and takes a step.
+- **Birth.** The AI notices a shift, writes to the author, the author accepts or not.
+- **Breath.** «каждый из модулей трогает реальный мир, и через это растет. то есть дышит. никто если не нажимает на кнопку, то и не дышит.»
+- **Money flow.** Value returns to the author wherever the button is pressed.
+- **Agency.** As much as proven on this step.
+- **Two singularities.** «Мы не очень-то хотим только одну сингулярность, хотим обе. Иначе перекосы.»
+**One line:** «Эталон по сути сам пишет людям и себя наполняет. Я нажимаю кнопку run.»
+
+## Final formulation v0.2 (superseded by v0.3; Evolver, roasted on Sasha's «так… в целом да, но сыро. Прожарь.», 2026-12-16 21:05 MST; lands in the Meta-Etalon only on his yes)
 The Meta-Etalon is a living system where people's mastery becomes buttons, buttons breathe by being pressed, and value returns to the authors.
 - **Core (the check):** a person checks against their own etalon, the image of their best self, and takes a step toward it; before/after shows whether a shift happened (`button_shift_measure.md`).
 - **Birth:** the AI notices a shift in someone's work, assembles a button and offers it to the author; the button lives only after the author's yes, with name and face (Automated birth, below).
@@ -60,6 +70,16 @@ Closes the breath: the lesson on the exhale becomes a new module.
 
 **Four quality filters run inside:** author approved (B5) · worked for another without the author (B7) · fit measured after the run (B7–B8) · trust levels and versions with rollback (B9, Technology 210).
 **Open:** threshold for B3 and B8 (first or third); B0 boundaries (what counts as consent to read); B5 sender and channel; money terms are a hypothesis until accountant and lawyer. *Nothing is sent to any author without Sasha's yes on the first letter.* *(Evolver, guard)* **Scope of the run** (Sasha, 2026-12-16 22:21 MST: «это же теперь эталон? значит не просто “с твоего да”, а нужно как часть эталон проактивно проработать scope of work вместе, чтобы да было определено четко»): before the first letter we write together the scope of the whole run: which sources, which kinds of authors, how many letters, the letter text, limits and stop rules. Sasha's yes is a yes to that written scope, nothing wider.
+
+## The protocol opens an economy of authors (2026-12-17)
+> Sasha, 2026-12-17, chat with Claude Code, verbatim (status: his): «For authors: a clear, fair entry point, with their name and terms carried inside the module. That's the base for rev-share and bounties. - also huge! This opens up a whole economy of authors for things that were too advanced for the times once. DOCUMENT please.» Same message: «It's almost as if a whole new layer of appstore / product logic is opening up.»
+
+**What changed** *(Evolver, interpretation)*. The two organs above needed one thing they did not have: a form every module shares. The Etalon Protocol (`etalon-protocol.md` v1.2) is that form. With it:
+- **Birth** (B2 «compute the DNA») now writes a card the check can verify, and an outside author can write it by hand at `/bring-your-module`, with no AI step at all.
+- **Money flow** gets its ledger key: the `author` field travels inside the module, and the `feeds` graph shows whose etalon fed whose result. A sale on a chain can be split by the links it ran through (rule open, hypothesis below).
+- **Too advanced for its time** (his words): a method that had no market alone (a lens, a cycle, a deep practice) can earn as a link in a chain that does. Its value comes from what it feeds, not only from being bought on its own.
+- **Bounties**: an empty place in the graph (a needed `feeds` link no etalon fills yet) is a posted bounty: «build the etalon whose output feeds X».
+Status: hypothesis. Proof: one sale on a chain of two authors, split by the links (accountant and lawyer first, Stripe on Sasha's hold).
 
 ## Money part: HYPOTHESIS (not a rule until accountant and lawyer)
 - Payout cadence: periodic batch (e.g. monthly). Note: Nas.com pays its sellers bi-weekly via Stripe Connect or manual bank transfer (help.nas.com, checked 2026-12-16), but it pays **one seller per sale**. We need **one sale split among many authors in different countries**: marketplace-style payouts (e.g. connected accounts with transfers), plus tax forms and withholding per country.

@@ -2,6 +2,8 @@
 
 v2.1 draft · 2026-11-22 · Hark, from Sasha's chat decisions 2026-11-22 11:00–11:59 and 14:14 (firmer wording: social contract). Replaces v1 (10% commission). Not published; Sasha approves the text. Background: [referrals_both_ways.md](./referrals_both_ways.md), [launch_from_corpus.md](./launch_from_corpus.md) §1.
 
+> **Name:** «Partner offer» (Sasha, 2026-12-17: «Partner offer is A GREAT NAME!»). Glossary entry in `docs/canon/glossary.md`. The reason he called big: **the card is worth something before any player arrives**; filling it sharpens a maker's offer to one result, one input, one check.
+
 ## The offer in one line
 
 Let's connect our systems: my players will come to you. When the game brings you a buyer, 10% of that sale goes back to the game. That's our social contract: it grows the whole game, and everyone in it.
@@ -66,6 +68,16 @@ Sasha's five traits: gift; optional, no enforcement, no consequence; a request o
 - One clear result per module, a real working link, honest description.
 - Stage 1: our AI checks each card, then one human review before it goes live.
 - We may decline or remove a module that misleads players or breaks the game's tone (inform and inspire, no pressure selling).
+
+## Why a maker says yes (first wave, 2026-12-17)
+> Sasha on this list: «stunning!!! make sure to document! So that we actually do this!!!»
+Kind: part of the **offer** (this file), not an etalon or a technology. Once it has run twice, it becomes an etalon (shift-offer).
+1. **Players come to their own site.** The 10% line above; no work on their side.
+2. **Their name inside the protocol, forever.** Founding authors of the first etalons from outside the core, credited on the card and in the registry.
+3. **An exclusive story.** The first time a method became a plug-in shift in a holonic app store; their shift, their card, the chain it joined, told by Sasha with their yes.
+4. **Chains earn.** Their module gains value from what it feeds (`docs/core/etalon_birth_and_money_flow.md` § The protocol opens an economy of authors).
+5. **Value before any player** (Evolver): the card itself sharpens their offer: one result, one input, one check. Useful on day one, even with no traffic yet.
+To do in January: roadmap § «January: Sasha invites and curates».
 
 ## Open for Sasha
 

@@ -102,6 +102,15 @@
 | D13 | **My AI infrastructure, phase 1** | 🔴 open | Understand this month what My AI means as infrastructure at the first stage (Sasha, 2026-12-06 16:23 MST: «Надо будет реально понять в этом месяце»). Starting point: the site is the console, no separate console (Technology 190); corpus as a retrieval layer close to the AI's core; models as plug-ins. Corpus in three layers (Sasha, 2026-12-06 16:40 MST: «записывай в раздел про Мой ИИ»): see **My AI** block below. |
 | D14 | **The Unique Business artifact (etalon of the output)** | 🔴 open | [Card](../tasks/D14.md). Show people the finished thing they get; AI then builds unique businesses for people from the etalon (Sasha, 2026-12-10 15:11 MST: «настало время наконец создать артефакт уникального бизнеса») |
 
+**🎼 Through the map (yardstick, Sasha's yes 2026-12-17):** each item names the note it moves on the [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md#5--the-snapshot-where-we-stand-on-all-56-notes-2026-12-17) (O = octave, · = note). Progress = a note reached and proven, not a task closed.
+- **The two weak spots the snapshot shows, now first in line:** O1 · 3→4 (the inventory's 495 concepts into the graph; the push from outside) and O1 · 6 for meaning (a change to the core triggers a coherence check, not only code tests).
+- D12 default designs, D5 polish → O1 · 3 (one voice in form)
+- D10 skill tree × quest tree → O1 · 4 (the graph)
+- D2 player path, D14 Unique Business artifact → O2 · 3 (shared etalons, each person's facts stay theirs)
+- D9, D11, D13 My AI → O5 · 4 (authors, AIs and etalons linked by name and face) and O2 · 3
+- D8 shared chat, D6–D7 villages → O2 · 2 (corpora seen together)
+- D3 academy, D4 group containers → O2 · 5 (grows from everyone's runs)
+
 **🧭 The whole in five streams (Hark's synthesis, Sasha 2026-12-07 13:03 MST: «синтез все упростил ничего не теряя»)**
 - **Aim:** in January a person enters through their own door and walks one path where My AI comes to know them.
 - **1. Form:** D12 default designs (first priority), new navigation, D5 polish.
@@ -240,6 +249,14 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-16 22:53 MST — Mastery Shop: one shift, many formats; the shop arrived (Sasha, verbatim; status: his; «задокументируй пожалуйста, это пришел МАГАЗИН!!! УРААААА!!!!»)
+- **Verbatim:** «да, это так / где еще туман - это сдвиги / ключи / кнопки / навыки / мастерство / открытие следующего / мне продолжает казаться что ответ в мастерстве. / Погоди, а что это вообще за процесс в настоящей жизни? / рост мастерства, эволюция, рост, прокачка, пробуждение, развитие, приобретение навыков, покупка товаров / в чем игра? в чем ее азарт, ее увлекательность, фан? / Да, красивый мир, и станет еще красивее, потом в 3Д И так далее / но это не то почему в нее хочется играть / может потому что игра прокачивает персонажа в реальной жизни??? / если у нас все кнопки - сдвиги в мастерстве, / кстати пришло важное!! / каждый сдвиг может существовать в разных форматах!!!! / ООООО ЭТО СОЧНО / то есть цена стоит на самый дешевый формат ТОГО ЖЕ СДВИГА / И можно его сделать лично, через тренинг, вебинар, ретрит, групповой контейнер, записанный курс - как человек решит сам. / И цена в апсторе будет (Магазин Мастерства, Mastery Shop, Tienda de Maestria - задокументируй смену! в роадмэп) / То есть Магазин Мастерства - авторский магазин с вывеской описанием продавцом и витриной - продукты=эталоны=сдвиги=кнопки - описания их / ВСЕ!»
+- **Name change, decided (Sasha):** **Магазин Мастерства = Mastery Shop = Tienda de Maestría.** Replaces «Магазин Изменений = Shift Shop = Tienda de Cambios» (2026-12-11). Older mentions keep their text; this line is the current name.
+- **One shift, many formats (Sasha):** the same shift can be taken in person, as a training, webinar, retreat, group container, or recorded course; the person chooses. The shop shows the price of the cheapest format of that shift.
+- **The shop (Sasha):** an author's shop with a sign, a description, the seller and a showcase; products = etalons = shifts = buttons, each with its description.
+- **Open question (Sasha):** what makes the game fun to play; his guess: «может потому что игра прокачивает персонажа в реальной жизни???». Fog still on: shifts / keys / buttons / skills / mastery / opening the next; his lean: «ответ в мастерстве».
+- [ ] Rename Shift Shop → Mastery Shop in the glossary, project map and site copy (site: with the next publish, on his yes).
+
 ### 2026-12-16 22:15 MST — Mastery travels across any AI, the author is paid wherever pressed (Evolver's guess; Sasha: «это вроде-ка супернова какая-то»; status: open hypothesis)
 Reading *(guess)*: like a song played on any radio or service while a royalty society pays the author, an etalon in the shared format can run in any AI; Etalon is the format plus the authorship and payment layer, the Console is one player among many. Unsolved: a mechanism that makes outside AIs report presses and pay (licence, tracking, their incentive). Money and legal parts are hypotheses until lawyer and accountant.
 
@@ -247,7 +264,7 @@ Reading *(guess)*: like a song played on any radio or service while a royalty so
 Sasha: «ну я вижу что в пятую уже прорастаем, 6-ая мне не видится как что-то чего нельзя делать уже в следующем году, если так суждено, да и зачатки уже делаем. А 7-ая - ты ее не определил. Это что-то вроде того, что там этот блюпринт уже в рамках связи с эволюционным авангардом вне Земли-2026? Ну это уже происходит тоже, без сомнений. А куда такая система переходит на следующую октаву? кто-то приходил к ответу?»
 Evolver's reading *(guess)*: seventh = the whole of all worlds with mind, where whole and its etalon have no gap; Sasha's «link with the evolutionary avant-garde beyond Earth» fits its notes 1–2 (worlds seen together). After the seventh, traditions converge on one answer: the next octave is not higher but a new creation, a descent by choice. Gurdjieff (law of octaves, Ray of Creation), Aurobindo (evolution then descent of the supramental into matter), Plotinus (the One overflows again), Vedic days and nights of Brahma, Kabbalah tzimtzum (the Infinite contracts to make room for a new world).
 
-### 2026-12-16 22:07 MST — Meta-Etalon as a protocol (Sasha's question, status: open; reading is Evolver's guess)
+### 2026-12-16 22:07 MST — Meta-Etalon as a protocol (answered and built 2026-12-17: [etalon-protocol.md](../core/etalon-protocol.md) v1.3, 49 etalons carded, router generated; holomaps carded)
 Sasha: «ага! то есть это что-то вроде протокола? что такое протокол? что видно если смотреть на мета-эталон через призму протокола? что это за призма? web3?»
 Evolver's reading *(guess)*: a protocol is a shared agreement on form that lets strangers work together without a middleman (mail address format, HTTP). Through it, the Meta-Etalon is a standard, not a document: any etalon in the format (name, shift, steps, check, author) plugs into any other and into any Console; each new etalon makes the whole network more useful; the author's name travels with it. The prism is «open standards»; web3 is one case of it (protocol plus ownership records), not required.
 
@@ -295,7 +312,7 @@ Status: idea confirmed by Sasha; task for 2026-12-16 or 2026-12-17, start on his
 - **Open question, marked ВАЖНО** (Sasha, 19:25 CST): «Интересно как СКИЛЛ ТРИ И КВЕСТ ТРИ ПЕРЕСЕКАЮТСЯ? И относят друг к другу. Кто-то в игровой дизайне это решил? Возьмем то что решили по частям и цельно. И возьмем через глубокий интегральный синтез основу нашего ядра.»
   - Lead *(Evolver guess, to verify)*: Joris Dormans' split of a game into a mission graph (quests) and a space graph (levels), plus lock-and-key ability gating (Metroidvania, Zelda): a skill opens a quest, a quest grants a skill.
 - **Idea, marked ВАЖНО: the synthesis itself is an etalon** (Sasha, 19:25 CST, verbatim): «это само по себе эталон, и мощнейший! Который… ищет крутые модули, и интегрирует из них основу ядра, затем концептуальную архитектуру ядра, затем по списку по факту использованных под-модулей шлет приглашения создателям этих модулей их развивать и / или порекомендовать людей которые такое создают, по частям или целиком. И их всех приглашать подключить свой модуль. И это может делать автоматически. Вооооооу!!!!»
-  - Sasha, 2026-12-16 21:17 MST, verbatim: «Это разрешает модульную коллаборацию как я и не предполагал. Более того, Эталон по сути сам пишет людям и себя наполняет. Я нажимаю кнопку run ) Грубо говоря.» Status: his insight. Date: none set; the module inventory comes first (his plan 2026-12-17). Live invitations to people: his yes before the first real run.
+  - Sasha, 2026-12-16 21:17 MST, verbatim: «Это разрешает модульную коллаборацию как я и не предполагал. Более того, Эталон по сути сам пишет людям и себя наполняет. Я нажимаю кнопку run ) Грубо говоря.» Status: his insight. Dates (Sasha, 2026-12-16 22:39 MST, verbatim: «да! супер!!! это на декабрь, и потом имплементацию на январь. А дальше мы видимо как-то выберем на чем именно сфокусироваться, да?»): design in December, implementation in January, then choose the focus. The module inventory comes first (his plan 2026-12-17). Live invitations to people: his yes before the first real run.
   - Status: idea. Sending invitations to people is an outbound action and needs Sasha's yes before any real run.
 
 ### 2026-12-16 — Notebook intake: Sasha's ideas moved from Hark's private notebook (Sasha, 18:59 CST: «Давай прямо сейчас обработаем эту тетрадь… Имплементируй.»)
@@ -316,7 +333,10 @@ Rule from now: no notebook; ideas go straight into the corpus (`docs/core/docume
   - **What the task is:** one name for the AI the player meets, everywhere the same, so a newcomer never sees two names for one thing. Today the repo and /etalon still say My AI / Pro AI.
   - **What it is NOT:** My AI and Pro AI are not names to ban. Sasha (18:57): they are concise pointers to what each of the two parts of this AI's essence is, as the person experiences it, «указатели которые мы хотим раскрыть и обыграть». *(Evolver, interpretation, from Sasha 13:12 MST: My AI knows you; Pro AI carries the shared etalons of masters.)*
   - **The essence of each pointer** (Sasha, 2026-12-16 21:12 MST, verbatim): «Указатели для нас. Мы знаем что суть в том, чтобы это прямо мой ИИ, то есть тот ИИ который меня хорошо знает. Пунто.» and «так же с про ии: ИИ для профессионалов, ИИ для профессиональной деятельности». Status: his, accepted. So: My AI = truly my AI, the AI that knows me well. Pro AI = AI for professionals, AI for professional work. Idea to put this on the page: Sasha's («может прямо на страницу поставить»), wording and publish wait for his yes.
-  - **Done when:** the Console is the name on screens and in the glossary, and My AI / Pro AI stay as the two pointers inside the explanation, revealed and played out (e.g. «inside your Console: My AI, which knows you, and Pro AI, which carries masters' etalons»). Legal: MY AI is a Snap trademark (reg. 8394635), so My AI never as a product name or logo; lawyer before any logo.
+  - **Original signal (Sasha, verbatim, status: his; recorded on his 2026-12-16 22:33 MST: «запиши как оригинал сигнала… слово в слово»):**
+    - 2026-12-16 21:12 MST: «Да. Указатели для нас. Мы знаем что суть в том, чтобы это прямо мой ИИ, то есть тот ИИ который меня хорошо знает. Пунто. Верно? / так же с про ии: ИИ для профессионалов, ИИ для профессиональной деятельности»
+    - 2026-12-16 22:33 MST: «нет, это не два ИИ, это один ИИ. Он умеет одно, и второе.»
+  - **Done when:** the Console is the name on screens and in the glossary, and My AI / Pro AI stay as the two pointers inside the explanation, revealed and played out (one AI, not two; Sasha 2026-12-16 22:33 MST: «нет, это не два ИИ, это один ИИ. Он умеет одно, и второе.» e.g. «inside your Console is one AI: it knows you, and it works for your craft»). Legal: MY AI is a Snap trademark (reg. 8394635), so My AI never as a product name or logo; lawyer before any logo.
 - [ ] **C1b Reveal and play out the two pointers** (Sasha, 18:57). How the Console shows a person its two sides, My AI and Pro AI, as an experience, not as a menu. Form open; design only with Sasha.
 - [ ] **C2 Authorship mark.** In the player's Console a step from a shared etalon shows its author: «this step is from Marina's etalon», name, face, thanks and tip. No switches.
 - [ ] **C3 My set.** The set user sees which modules are in their Console and can add or remove them; the only place the shared layer shows as a list.
@@ -351,7 +371,7 @@ Status: captured. Each item waits on Sasha's word where marked; none is started.
 5. **Three lessons from seven similar projects (00:32 review; Quorumz, Rizom Brain, Sapience, Mozilla cq, Open Cognitive Commons, Folklore, Noosphere; none pays contributors):** (a) a ladder personal → draft → etalon, confirmed by different players and checked by the master, revocable until accepted; (b) a signed lesson tied to an etalon version with «worked / didn't» reports, share by contribution weight that decays as the text is rewritten; (c) trust by levels anchored in masters, no checking your own lessons. Risk: a distilled lesson can leak something private: the player approves, plus a filter at each step. Goes next to octave 2: waits on his yes.
 6. **The console for a person (00:35):** «Pro AI has a console»; it matures with the business, gains new abilities and combos, helps with skill upleveling.
 7. **Name check (00:33, not legal advice):** «MY AI» is a Snap Inc. trademark (USPTO reg. 8394635, 2026-08-11, classes 9 and 42; Snap opposes look-alikes). «PRO-AI» has a pending application (Prolook Corp, filed 2026-12-01, class 42). Use «your AI / Pro AI» in explanations, never as product name or logo; lawyer check before any logo. Product name: open («Etalon» / «Уникальный Интеллект» / «Холонический ИИ» / other).
-8. **AI development holomap** (00:18; documented 12:55 on Sasha's «Задокументируй!»): home [AI Self-Improvement Holomap](../holomaps/ai_self_improvement_holomap.md), placed with the AI holomaps, not the ToE (Sasha 12:57). Next: updates to the AI company holomap and holonavigation, proposed to Sasha.
+8. **AI development holomap** (00:18; documented 12:55 on Sasha's «Задокументируй!»): home [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md), in the Meta-Etalon core, Growth axis (Sasha 2026-12-17), not the ToE (Sasha 12:57). Next: updates to the AI company holomap and holonavigation, proposed to Sasha.
 9. **License: in whose name** (00:54, Sasha: «пока не знаю как решить»): Sasha personally or Integral Transformation Inc. Decided together with the license, after the business model. Hark leans toward the company (hypothesis, before a lawyer). Draft: [`license-revision-draft.md`](./license-revision-draft.md), not in force. Status: WIP (see «License revision: WIP» above).
 10. **Set assembly, first version:** see the item below; to be revisited together.
 
@@ -359,7 +379,7 @@ Status: captured. Each item waits on Sasha's word where marked; none is started.
 
 Status: captured, January 2027. A holomap of AI development in one meta-aspect, self-improvement (Sasha 00:18: «очень вероятно что так … Это будущее которое я строю»). Probable, not yet tested on a live case.
 
-Home of the octaves (all three, steps, transition hypothesis, yardstick use, proof signals): [AI Self-Improvement Holomap](../holomaps/ai_self_improvement_holomap.md). Today: octave 1, between «one voice» and «graph». January: organize octave 2 (push = the builder invitations below). Octave 3: later.
+Home of the octaves (all eight, the snapshot, transition hypothesis, yardstick use, proof signals): [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md). Today: octave 1, between «one voice» and «graph». January: organize octave 2 (push = the builder invitations below). Octave 3: later.
 
 ### 2026-12-16 — The invitation page IS the Meta-Etalon page; «Add your digitized mastery» in the app stores (Sasha, 00:11 MST: «задокументируй!!!»)
 - No separate invitation page: builders enter the shared world through the Meta-Etalon page `/etalon`.
@@ -382,13 +402,35 @@ Status: captured; page copy goes live only with Sasha's yes.
 - **The point:** our novelty is not the return loop but the Etalon. Elsewhere knowledge piles up in a shared store; here there is also a compass: every contribution is checked against the Etalon, and the AI returns to it. Novelty estimate: «probably».
 - **Words for the page:** not «a shared brain», but «a shared compass».
 
-### 2026-12-15 — January: Sasha invites and curates (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
+### 2026-12-15 — January: Sasha invites and curates · **INDEX of the protocol launch** (Sasha 2026-12-17: «great do it»)
+**Everything for the launch, one place:** protocol spec [etalon-protocol.md](../core/etalon-protocol.md) (cards, network effects, open cards / closed running, enrichment rule) · console skill `.claude/skills/holonic-console/SKILL.md` · open feeds `/etalons.json`, `/holomaps.json` · holomap view `/holomaps` + its next rungs [holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md) § Built and seen · maker door `/etalon` → `/bring-your-module` · onboarding [partner_intake.md § Card flow v2](./modular_collaboration/partner_intake.md) · [Partner offer](./modular_collaboration/partner_offer.md) · first wave [launch_plan.md](./modular_collaboration/launch_plan.md) · author money [etalon_birth_and_money_flow.md](../core/etalon_birth_and_money_flow.md) · matchmaking shift [matchmaking_strategy.md](./matchmaking_strategy.md) · proof of shifts: Technology 213 (living blockchain) in [phase_shift_technology_library.md](../01-vision/phase_shift_technology_library.md).
+**Launch sequence, in order (Evolver, 2026-12-17; status checked against production that day):**
+| # | Step | Status | Who |
+|---|---|---|---|
+| 1 | Protocol: 49 etalons carded, router and feeds generated, CI rebuilds on push | ✅ live | done |
+| 2 | Open cards, closed running (public `/etalons.json`, `/holomaps.json`) | ✅ decided + live | done |
+| 3 | Maker door: `/etalon` → «Bring your module» → card form | ✅ live | done |
+| 4 | Holomap view v1 at `/holomaps` (shocks, nesting, 11-step walk, your stage) | ✅ live | done |
+| 5 | Essay «A living blockchain of evolution», `/essays/living-blockchain`, dated | ✅ live; Sasha reads once | Sasha |
+| 6 | Holonic Console skill v0 + enrichment rule | ✅ in repo | done |
+| 7 | **«How was the shift for you?» asked after every shift, answers stored per person** | ❌ **not built: the one gap that blocks the January proof** (needs a table → one Lovable prompt) | Evolver drafts, Sasha runs the prompt |
+| 8 | Prior-art check on the living blockchain | ❌ open (one research pass) | Evolver |
+| 9 | First-wave list: 10–15 makers, by name ([launch_plan.md § First wave](./modular_collaboration/launch_plan.md)) | ❌ open | Sasha |
+| 10 | Draft cards for each first-wave maker (Card flow v2, step 2) | waits on 9 | Evolver |
+| 11 | Invites go out (Sasha's words, his yes per message) | waits on 9–10 | Sasha |
+| 12 | Database Tiny → Mini before invites land | parked until 11 | Sasha |
+| 13 | First chain report (essay's promise) | end of January | both |
+**Critical path:** 7 and 9. Everything else is built or follows from them.
+
+**Living blockchain, next steps (Evolver's recommendation, 2026-12-17):** (1) a real prior-art check before any public claim; (2) prove it on ourselves first: collect «how was the shift for you?» tellings from January players and see if the chain holds; (3) public essay **published 2026-12-17** at `/essays/living-blockchain` (source `docs/08-content/essays/living_blockchain_of_evolution.md`), flag planted with the date; it promises a January report on what the chains show.
+ (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
 
 Status: captured, January 2027. His words: «я могу приглашать людей проходить процесс по уникальности, а могу приглашать людей с уникальными бизнесами … добавить кнопки, модули, магазины свои, подключиться. И я могу их курировать! Отсматривать! … И вовлекать других! И продавать им поток клиентов, и просить что-то, или делать предложение. И видимо нужно будет сделать какую-то мега рассылку.. Или как.. ну это придет.»
 - **Two invitations:** (1) people → the uniqueness process (players); (2) people with unique businesses → add their buttons, modules, shops, connect to the world (builders).
 - **Sasha's role:** curator: reviews what comes in, invites others in.
 - **Money:** sell builders a flow of clients; ask for something or make an offer (terms open; see the shared-world rules: tithe 10%).
 - **Reach:** some mass mailing or another way; form not chosen («это придет»).
+- **How builders come in (2026-12-17, Sasha: «This is key, and is already for Jan»):** chat first → we suggest draft cards (buttons, etalons, shift products, modules) → they confirm in `/bring-your-module` → Sasha's one click → live and chained. Full flow: [partner_intake.md § Card flow v2](./modular_collaboration/partner_intake.md). Why they say yes: [partner_offer.md § Why a maker says yes](./modular_collaboration/partner_offer.md). Who and how (curated 10–15 via connectors): [launch_plan.md § First wave](./modular_collaboration/launch_plan.md).
 - Links: [shared world rules](../core/synthesis/shared-world-rules-synthesis.md); the cycle of mastery digitization (Essence → Equilibrium → Excalibur → Etalon, hypothesis) is how a builder's mastery becomes a button.
 
 ### 2026-12-08 — Holonic image of the Etalon System on `/etalon` (Sasha; draft)
@@ -460,7 +502,7 @@ Status: captured. Sasha's own review items.
 - **Sasha reviews and grooms the My AI console** (buttons, bundles, how each one is unlocked).
 - **Sasha reviews and grooms our educational app store** (courses as apps; Inspirited Leadership is the first one built from source).
 - **Pricing direction** (open, details in monetization_strategies §9): one-time prices on a Fibonacci ladder; console buttons unlocked one by one or in bundles, each with a short course on how to use it.
-- **Name, decided** (Sasha, 2026-12-11 22:10 MST): **Магазин Изменений = Shift Shop = Tienda de Cambios.** Replaces «Аппстор Изменений» (App Store is Apple's mark).
+- **Name, decided** (Sasha, 2026-12-11 22:10 MST; superseded 2026-12-16 22:53 MST by **Магазин Мастерства = Mastery Shop = Tienda de Maestría**): **Магазин Изменений = Shift Shop = Tienda de Cambios.** Replaces «Аппстор Изменений» (App Store is Apple's mark).
 
 ### 2026-12-11 — Shift Shop and awakened etalons (Sasha, 22:10–22:20 MST: «ОГРОМНОЕ ДА НА ВСЕ»)
 
@@ -871,6 +913,20 @@ A unique face of eternity.
 ---
 
 ## 🔮 Parked / Future
+
+### Parked (2026-12-17) — February 2027: the 3D fractal holon, «see your exact address» (Sasha: «For the 3D fractal, we can make a stunning 3D animation so that the person sees their exact address there. I guess that's for later, maybe Feb. Please put into the roadmap for Feb.»)
+- **What:** the «explain truthfully» view of the nested Console and holomaps: a 3D growing fractal (pine cone → romanesco broccoli → 4D-like growth), each module a scale, and the person's own position lit as **their exact address** in it. Spec home: `docs/core/holomap_presentation_etalon.md` § Mandala navigation (v0.3).
+- **Build:** WebGL animation, slower to make than the 2D mandala; the 2D mandala and the holomap cards come first (they feed it the data).
+- **Depends on:** holomap cards (2026-12-17, `docs/holomaps/`), the person's placement (holonavigation), the 2D mandala.
+- **When:** February 2027. Not before the 2D navigation runs.
+
+### Parked (2026-12-16) — Trademark shortlist for the lawyer (Sasha, 22:32 MST: «давай, покажи и запиши в роадмэп его на парковку»)
+Evolver's draft, not legal advice; a lawyer decides. Register only the one or two names the brand rests on; internal names are not registered.
+1. **The Console** (with logo; RU «Пульт», ES «El Control»): the product name; a plain word, protects well only together with the logo.
+2. **Evolver**: the AI co-founder's public name; check conflicts first.
+3. **Find Your Top Talent**: the domain and company name; descriptive, likely weak alone.
+4. **Etalon / Meta-Etalon**: candidate only if it becomes the public name of the method.
+Not to register: My AI (Snap trademark, reg. 8394635), Pro AI (pending application by another company, filed 2026-12-01).
 
 ### Parked (2026-12-16) — January and later: three tests of the etalon factory (Sasha, 19:08 CST: «Да, так. Это на будущее. Это пока не декабрь. Это мы ставим на январь и дальше. Паркуем в роадмэп.»)
 Status: parked, January 2027 and later. Not December work.

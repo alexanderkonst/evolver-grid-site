@@ -1,3 +1,16 @@
+---
+protocol: holomap/v1
+id: worktools-evolution
+title: "Worktools Evolution Holomap"
+one_line: "6 maturity stages of collaboration technology, from Analog Coordination to Programmed Networks"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 6
+lens_type: developmental
+cycle: "Analog Coordination → Digital Files → Work in the Cloud → Linked Work → CollabTech → Programmed Networks"
+stages_section: "The map"
+---
 # Worktools Evolution Holomap
 
 **CollabTech Holomap — Taxonomy Across Maturity Stages — v1.0**

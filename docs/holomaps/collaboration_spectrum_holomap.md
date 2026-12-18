@@ -1,3 +1,16 @@
+---
+protocol: holomap/v1
+id: collaboration-spectrum
+title: "Collaboration Spectrum Holomap"
+one_line: "10 stages of collaboration readiness, from Holding Fortress to Mycelium-like Collective Symbiosis"
+version: 2.6.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 10
+lens_type: developmental
+cycle: "Holding Fortress → Random Conversations → Exchanges → Collabs → Partnerships → Gigs → Teams → Swarms → Holonic Ecosystems → Mycelium-like Collective Symbiosis"
+stages_section: "The map"
+---
 # Collaboration Spectrum Holomap
 
 **Spectrum of Holonic Collaboration Readiness / Evolution — v2.6**

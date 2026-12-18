@@ -1,3 +1,23 @@
+---
+protocol: etalon/v1
+id: media-etalon
+button: "Every object in its place, one name, one catalog row"
+version: 0.2.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A living media library in two homes, Drive for originals and the corpus for web copies and the catalog, sorted by one taxonomy"
+calibration: "Every object has one category, one name and one catalog row, and can be found and used again"
+attunement: "Sort each sent object into its category, in Drive and in the corpus, and add one catalog row"
+input: "One or many objects Sasha sends (photo, screenshot, audio, video, PDF, other), with any words he adds"
+output: "Each object in its category in Drive and in the corpus with one catalog row, and one short reply saying where each went"
+examples: []
+feeds: []
+summary: "Every photo, audio, video or other digital object Sasha sends: sorted by his taxonomy v1 (his Drive folders), named, original in Drive, web copy and one catalog row in `docs/media/`"
+status: "draft v0.1 (2026-12-12)"
+when:
+  - task: "Any photo, screenshot, audio, video or file Sasha sends: sort it, name it, catalog it"
+---
 # Media etalon: organize photos, audio, video and other digital objects
 
 > **DRAFT v0.2 (2026-12-12, updated while applying, on Sasha's «Обнови эталон по ходу его применения»).** Source: Sasha, 2026-12-12 18:07 CST: «Хочу тебе фоток кидать чтобы ты их организовывал. Сделай эталон. Таксономия уже в гугл драйв папке нашей… включи в эталон как первую таксономию для аудио, изображений, видео, и других цифровых объектов. Пусть они будут в корпусе тоже.» (*translated:* "I want to send you photos for you to organize. Make an etalon. The taxonomy is already in our Google Drive folder… include it as the first taxonomy for audio, images, video and other digital objects. Let them be in the corpus too.")

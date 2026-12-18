@@ -27,7 +27,7 @@ The two trinities are one movement, not two levels. They interlock like two tria
 
 **Level 2. The trinity of aliveness, read alone:** Form · Growth · Path (map 3.2; Sasha 2026-12-08).
 - **Form** = the etalon of the holon, this Meta-Etalon: what a whole is when it is itself.
-- **Growth** = the etalon of building etalons (Meta-Template, `docs/templates/`; Technology 204): how new etalons are born and improve by use.
+- **Growth** = the etalon of building etalons (Meta-Template, `docs/templates/`; Technology 204): how new etalons are born and improve by use. **Growth of growth**, the same axis unfolded across eight octaves of scale, with a snapshot of where we stand: [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md) (Sasha, 2026-12-17: placed in the Meta-Etalon's core).
 - **Path** = holonavigation (See · Focus · Act, Technology 182): how a whole moves back to its etalon.
 
 **Level 3. Six sectors of the map** ([project-map.md](project-map.md)), each read through the primitive:
@@ -82,14 +82,8 @@ Lessons we adopt (source: `docs/02-strategy/research/qa/exemplars/metrology.md`,
 4. Etalons change rarely, on evidence, in versions, only through Sasha.
 5. The kilogram stopped being a bar in a vault and was tied to a constant of nature (2019). Same move here: the etalon of selfhood is made in the image of the universal etalon.
 
-## Scale ladder
-| Scale | Its etalon | Return looks like |
-|---|---|---|
-| Universe | the universal etalon (ToE: self-relation, Def 71 (+73); Step 153) | to be formalized (step 3) |
-| Person | their uniqueness / top talent | a shift: recognized, retold in own words, then acted on |
-| Business | a business that matches the founder's etalon | first sale and growth from the gift |
-| Village | places where etalons meet | to be defined (step 4) |
-| Template | the etalon of a piece of work | each use improves the template (Meta-Template cycle) |
+## Scale ladder → the octaves
+Merged 2026-12-17 (Sasha's yes) into the eight octaves of the [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md#3--the-eight-octaves): one ladder, not two. The old rows (universe · person · business · village · template) live there with their «return looks like» lines; this also resolves inventory conflict E08/C9 (the universe does not return, it *is* its etalon: octave 7, note 7).
 
 ## E0 measure: return, measured (Sasha, 2026-11-27)
 Found in practice, not designed: Sasha's client programs already measure return to the person's own etalon.

@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: course-update
+button: "A mini-training that grows with every source, nothing unsigned"
+version: 2.0.3
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A published mini-training stays alive: any source becomes signed, credited micro-modules under a new version"
+calibration: "For any version, its changelog line names the source and the originator"
+attunement: "Run the loop from Sasha's link to candidate insights, signature message, new micro-modules and a new version"
+input: "Sasha's link (a source URL or path), the mini-training name and module id, and his yes, no or edit on each candidate insight"
+output: "New signed micro-modules in the live mini-training under a new version, each changelog line naming the source and the originator"
+examples: []
+feeds: [improvement-loop, infographic, spec-handoff, course-as-app, source-integration]
+shift: "40 The Recursive Proof (proposed) · also 117, 187, 154"
+summary: "The update loop of a living mini-training: a source in → candidate insights with authorship → Sasha signs each (да / нет / правка) → infographic → 90 s NotebookLM micro-module → code → semver bump → surfaces read the new version → announce only with his yes"
+status: "v2.0 (2026-11-26; first run in flight: ADP Body update, Bashar + Michio Kushi)"
+when:
+  - task: "Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump"
+---
 # Course Update: a new source → signed insights → new micro-modules → a new version
 
 *Version: v2.0.3 · last changed: 2026-11-28 · last verified: not yet (first run in flight, §5) · change log: §8. Status: canonical. Lens: Causal.*

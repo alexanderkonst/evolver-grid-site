@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: shift-offer
+button: "An offer that names the shift and its price"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One offer sheet per product, module or session, naming point A in the buyer's words, what they will see and do at B, and a check they can run themselves"
+calibration: "The buyer repeats the promise back in their own words before paying, and after delivery confirms B by the named check"
+attunement: "Turn the shift a template carries into one line used everywhere that product is sold"
+input: "A template, module or product with its Shift carried line, and Point A in the buyer's own words"
+output: "One offer sheet and the one line «You will see… and you will…» used on the Intro screen, page headline, call close and posts"
+examples: []
+feeds: [product-map]
+shift: "173 Sell the Shift, Not the Content"
+summary: "One offer sheet per template, module or product: Point A in their words, what they will see and do at B, the line «Ты увидишь… и сделаешь…» / \"You will see… and you will…\", a self-checkable promise, price by depth of shift; carries PST 173"
+status: "draft (applied to the game modules, `game_of_being_you.md` §17, 2026-10-27); guarantee fork open for Sasha"
+when:
+  - task: "Offer for a module / product / template"
+---
 # Shift offer: from any template, module or product to an offer that names the result
 
 *Template created 2026-10-27 by Evolver from PST 173 (Sasha, 2026-10-27: «Зная какой шаблон мы используем, это идеальный способ продать что-то — напрямую назвать (и предложить!) гарантированный результат!»). Written for a founder-led transformation business like ours: a library of technologies, templates as products, a game with modules, paid sessions and a Mastermind. Guarantee laws decided 2026-11-18, §6.*

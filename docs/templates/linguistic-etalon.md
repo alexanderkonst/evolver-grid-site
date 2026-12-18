@@ -1,3 +1,22 @@
+---
+protocol: etalon/v1
+id: linguistic-etalon
+button: "The word whose function still lives"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A word is chosen by the work it does that survived every change of its form, held in RU, EN and ES"
+calibration: "Sasha's three-second test on the card: the word resonates or not, threshold 4 of 5"
+attunement: "Trace the word's chain of forms and keep the forms that still carry its work"
+input: "A word as Sasha said it, its function in use, and dictionary or etymology pages"
+output: "The word's function in one line, its chain of forms with sources, a verdict per language (RU, EN, ES) and the three-second test"
+examples: []
+feeds: []
+shift: "Craft (nearest 115)"
+when:
+  - task: "Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES"
+---
 # Linguistic ETALON: the functional-evolutionary etalon of a word
 
 ## Meta-description
