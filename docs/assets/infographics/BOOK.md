@@ -22,10 +22,10 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 3.3 Results and fair exchange (6 cards)
    - 3.4 Founder-Market Fit Discovery (19 cards)
    - 3.5 From Excalibur to Build (13 cards)
-   - 3.6 After the sword: walking the path (8 cards)
+   - 3.6 After the sword: walking the path (11 cards)
    - 3.7 One Business, Many Doors (9 cards)
    - 3.8 Antenna and Laser (9 cards)
-   - 3.9 Requests and closes (6 cards)
+   - 3.9 Requests and closes (7 cards)
 4. Branch B: Grow (further learning and activation of potential)
    - 4.1 Consciousness Meets Science (5 cards)
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
@@ -184,6 +184,7 @@ From Sasha's Unique Business session with a client on 2026-12-10, generic, clien
 - [Say yes only to requests that match your strength](book/containers/R02.png) · Others you can still help, just not with the result they came for. · status: approved v2
 - [No clear request, no session](book/containers/R03.png) · First ask: what do you want from this? If they can't say, come back later. · status: approved v2
 - [Mirror their request back until they rate it ten](book/containers/R05.png) · Let them speak, say it back, ask: how well did I capture it? · status: approved v1
+- [Name the cost of waiting, and they see a choice](book/containers/R07.png) · People look away from what waiting costs them. Naming it is tough love. · status: draft v1
 - [Compact your work into a method; stop carrying clients](book/containers/R06.png) · A few signature sessions toward what they want. No endless containers. · status: approved v1
 - [End every program with the change named and measured](book/containers/R04.png) · One sentence, one number. Then their next request often shows up by itself. · status: approved v2
 <!-- book:end cards-containers -->
@@ -237,6 +238,9 @@ From Sasha's Unique Business sessions with a mentorship client on 2026-12-03 and
 - [Waiting has a price; naming it is an act of love](book/path/P02.png) · Say plainly what staying stuck costs. Tough love, not pressure. · status: draft v1
 - [A business needs a product, marketing and distribution, all three](book/path/P03.png) · Marketing makes it make sense. Distribution puts it in front of them. · status: draft v1
 - [Pulling the sword means stepping onto your path](book/path/P04.png) · Each next step needs a bigger you, so new shadows rise. · status: draft v1
+- [Take the next step from the flow, not the head](book/path/P09.png) · The head is loud. The heart already knows, quietly. · status: draft v1
+- [The monster is a shadow; the step in front of you is small](book/path/P10.png) · Fear lives before the step. A gift waits behind. · status: draft v1
+- [Doing something for the first time is growth itself](book/path/P11.png) · A little tingle, a little scary. Never boring. · status: draft v1
 - [Tend today's business while you build the next](book/path/P08.png) · Today's clients keep you touching reality. New ideas get tested there at once. · status: approved v1
 - [A wall of resistance hides an easy way around it](book/path/P05.png) · When the shadow lets go, the edge shows. · status: draft v1
 - [Give people what they can take in, not everything you have](book/path/P06.png) · Overfeeding pushes them away and drains you. Each repeat trains your eye. · status: draft v1
