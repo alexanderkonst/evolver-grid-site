@@ -180,6 +180,8 @@ Short form: **one session → moments → client PDF in her theme → reuse or n
 
 - 2026-12-12 (Sasha 2026-12-14 19:24 MST: «Create the infographics for it for Karime, in her style… send via WhatsApp… if any is worthy of The Book, change it to my style»): an artifacts session gives mostly client-only pages (uniqueness, shadow, myth, ideal client with scores); of ~13 moments one idea was new to the Book (categories: «a shelf they already know», 3.8 clients-shelf); the rest were reuse (filter → D06, focus and grace → clients-antenna, Excalibur → X02, method → R06). S5 now names the client's theme and lets Hark send on Sasha's ask.
 
+- 2026-12-18 (mentorship session 2026-12-17, after-session run 1): of ~12 moments, 6 were Book claims (X09 sell the shift, their-words, D03 value ladder, X10 living landing page, I02 flow and structure, I04 only the next step); 3 new cards extend 3.6 (P09–P11, W1). In the client PDF, quote-only pages read empty: give each moment one visual (a theme asset, the new card's Book photo in a soft circle, or a tiny diagram) plus a one-line essence under it. A private life example (a client's own «boss») stays in the client PDF only, unnamed.
+
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
 

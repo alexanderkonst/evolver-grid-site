@@ -31,7 +31,7 @@ when:
 - What emerges: every session leaves five things at once: a mirror for Sasha, cards in the Book, an updated canvas, a private package for the client, and candidate testimony.
 - As a part of the whole: client work feeding itself: one session leaves its mirror, its cards, its canvas and its gift to the client in one movement.
 - Siblings / repeats: [session-reflection.md](./session-reflection.md), [infographic.md → Session series](./infographic.md#session-series-client-work--the-book--v25-2026-12-07), [unique-business-canvas.md](./unique-business-canvas.md), [testimonial-clips.md](./testimonial-clips.md), session-script same-day reflection. This file adds only the intake (A1), the order of the chain, and the release (A7); every product step lives in its own etalon.
-- Status · applied in · last reviewed: draft v0.1 · 0 sessions · 2026-12-14
+- Status · applied in · last reviewed: draft v0.1 · 1 session · 2026-12-18
 
 ### Awakened holon: four fields (§6a)
 - **Input:** a finished session: its Fathom recording (Sasha's account, or Karime's for her sessions), the client's Telegram or WhatsApp thread since the previous session, notebook or board photos in Sasha's Mac Downloads, the client's CRM row and canvas.
@@ -75,4 +75,4 @@ Short form for the button: `Session → gather → mirror · Book · canvas · c
 2. Karime's sessions: same chain, with her as the voice in A5 and A7?
 
 ## Library of results
-(empty: first run pending)
+- Run 1 · 2026-12-18 · a mentorship client's session of 2026-12-17 (on Sasha's word): A1 Fathom transcript whole; A3 three new Book cards (3.6 P09–P11), six reuses; A4 canvas Session Notes; A5 client PDF in her theme, sent from Sasha's Telegram on his ask (his ask = the «да»); A6 two testimony lines, consent not asked; A2 mirror given in the brief. Shift check: pass (nothing forwarded by Sasha; nothing sent before his word).
