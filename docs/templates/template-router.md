@@ -105,6 +105,7 @@ status: "v1 (2026-11-19)"
 | Founder's business on half a page | [unique-business-canvas.md](./unique-business-canvas.md) | Your business on half a page | 158 It Descends into the Body |
 | A person's canvas written out clean: current versions only, state table first, one section per artifact, md + PDF (the working canvas stays the source) | [unique-business-canvas.md](./unique-business-canvas.md#10-clean-edition-the-canvas-written-out-чистовик--etalon-v10-2026-12-09) , registered etalon | Your business on half a page | 158 It Descends into the Body |
 | A person's unique business as a showable deck: «this is what you get» (14 cards, cover → one sentence → at a glance → one card per artifact → reality check, PDF + sheet) | [unique-business-canvas.md](./unique-business-canvas.md#11-showcase-edition-the-unique-business-in-pictures--etalon-v01-2026-12-10-candidate) , candidate etalon (D14) | Your business on half a page | 158 It Descends into the Body |
+| After a session, bring a person's working canvas up to date (current state on the six, new versions with scores and timestamps, previous states kept) | [unique-business-canvas.md §12](./unique-business-canvas.md#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-draft-v01-2026-12-18) draft v0.1 | Where the business stands, in a minute | 158 It Descends into the Body |
 <!-- etalons:end -->
 
 **Routes that are not one etalon** (a combo, a playbook, another repository). Kept by hand; a combo becomes a `kind: console` card once it is used twice.

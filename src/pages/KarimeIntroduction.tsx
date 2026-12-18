@@ -1,3 +1,5 @@
+// v1.0 (2026-12-18): upgraded from the Unique Business sessions of 2026-12-12 and 2026-12-17
+// (myth v3.0, ideal client v3.0, the threshold). Previous version frozen at /karima/v0.9.
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -20,10 +22,17 @@ const BIOGRAPHY = [
 ];
 
 const AUDIENCE = [
-  "I am currently guided to serve accomplished individuals facing heartbreak or illness. People who carry a great deal of responsibility, yet feel alone in what they are living through.",
+  "I work with highly educated, international, spiritually oriented people who carry significant responsibility and have already done inner work. They suspect there is something big to heal or discover in what they are going through, but don’t know how to find it on their own.",
   "Individuals who recognize that vulnerable experiences can become rites of passage, and seek to turn difficulty into a fuller expression of who they are. As leaders, they see the same possibility in the collective: rupture can open a path to evolution.",
   "A heartbreak is not only a breakup. Some of the deepest ones happen inside a relationship that is still standing, through a project ending, a life chapter closing, or a cherished dream falling away.",
   "I am also available to serve individuals navigating other life circumstances, as well as couples and groups.",
+];
+
+// The threshold, in the words of the people who arrive at it (sessions 2026-12-12, 2026-12-17).
+const THRESHOLD = [
+  "It feels like a birth canal: tight, dark, narrow. You can’t go back to how you used to feel, and you don’t yet know how to birth yourself.",
+  "You’ve seen this pattern before. The same story returns in another shape: the same kind of partner, the same illness, the next blow.",
+  "You don’t want someone to put out this fire. You want someone to cross it with you, so it can change you.",
 ];
 
 const KarimeIntroduction = () => {
@@ -55,6 +64,7 @@ const KarimeIntroduction = () => {
               </a>
             </div>
             <nav className="ki-nav" aria-label="Karima’s introduction">
+              <a href="#ki-threshold">Is this you?</a>
               <a href="#ki-about">Meet Karima</a>
               <a href="#ki-work">The work</a>
             </nav>
@@ -66,10 +76,10 @@ const KarimeIntroduction = () => {
           <div className="ki-hero-content ki-container">
             {referrer && <p className="ki-eyebrow ki-referrer">An introduction, by way of {referrer}</p>}
             <h1 id="ki-title">
-              <span className="ki-title-first">A heartbreak or an illness is not a problem to fix</span>{" "}
-              <span>It is an <em>initiation into a spiritually connected and heart-centered life</em></span>
+              <span className="ki-title-first">A heartbreak, an illness, a loss is not only a problem to fix</span>{" "}
+              <span>It is a <em>rite of passage in disguise</em></span>
             </h1>
-            <p className="ki-hero-support">How we meet our own most difficult life moments shapes how we lead, love and hold the field for others.</p>
+            <p className="ki-hero-support">Crossed as one, it yields real spiritual evolution. I walk through the fire with you, so you come out changed, not only relieved.</p>
             <a className="ki-button" href="#ki-contact">
               Book a free chemistry call <ArrowDown size={17} aria-hidden="true" />
             </a>
@@ -94,10 +104,25 @@ const KarimeIntroduction = () => {
               </ul>
             </div>
           </div>
+          <section id="ki-threshold" className="ki-about ki-section" aria-labelledby="ki-threshold-heading">
+            <div className="ki-container">
+              <div className="ki-section-heading">
+                <p className="ki-eyebrow">01 / Is this you?</p>
+                <h2 id="ki-threshold-heading">There is no way <em>but through it</em></h2>
+              </div>
+              <div className="ki-prose">
+                {THRESHOLD.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+              <div className="ki-conviction">
+                <p>Waiting has a cost. Each time the passage is postponed, it comes back heavier, and you hold everything together for everyone else one more time.</p>
+              </div>
+            </div>
+          </section>
+
           <section id="ki-for-you" className="ki-for-you ki-section" aria-labelledby="ki-for-you-heading">
             <div className="ki-container ki-audience-layout">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">01 / Who I serve</p>
+                <p className="ki-eyebrow">02 / Who I serve</p>
                 <h2 id="ki-for-you-heading">Who I{" "}<br /><em>work with</em></h2>
               </div>
               <figure className="ki-audience-portrait">
@@ -118,7 +143,7 @@ const KarimeIntroduction = () => {
               )}
 
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">02 / Meet Karima</p>
+                <p className="ki-eyebrow">03 / Meet Karima</p>
                 <h2 id="ki-about-heading">A curandera &amp; <em>a ceremonialist</em></h2>
                 <p className="ki-heading-support">Also a former Global Leadership Fellow at the World Economic Forum and an Oxford alum</p>
               </div>
@@ -135,6 +160,8 @@ const KarimeIntroduction = () => {
                 </div>
               </div>
               <div className="ki-conviction">
+                <blockquote>“A healer is awakened through experience.”</blockquote>
+                <p>Not through courses, but through the passages I have crossed myself.</p>
                 <blockquote>“The way we lead ourselves through pain and confusion is the way we will lead others through chaos and uncertainty.”</blockquote>
                 <p>My work is to assist people through life’s difficult passages: tending to the deeper layers of the hurt, shedding false identities that block connection to Spirit, and making room for a more loving way of living and leading.</p>
               </div>
@@ -144,7 +171,7 @@ const KarimeIntroduction = () => {
           <section id="ki-work" className="ki-work ki-section" aria-labelledby="ki-work-heading">
             <div className="ki-container">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">03 / The components of this work</p>
+                <p className="ki-eyebrow">04 / The components of this work</p>
                 <h2 id="ki-work-heading">Shamanic <em>healing arts</em></h2>
               </div>
               <div className="ki-healing-components">
@@ -163,7 +190,7 @@ const KarimeIntroduction = () => {
           <section id="ki-expectations" className="ki-expectations ki-section" aria-labelledby="ki-expectations-heading">
             <div className="ki-container">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">04 / Ways of working together</p>
+                <p className="ki-eyebrow">05 / Ways of working together</p>
                 <h2 id="ki-expectations-heading">Individuals, couples <em>and groups</em></h2>
               </div>
               <p className="ki-journeys-intro">Personalized journeys and containers, blending ceremonial work, healing sessions and transpersonal coaching.</p>
@@ -177,8 +204,8 @@ const KarimeIntroduction = () => {
 
           <section id="ki-contact" className="ki-contact ki-section" aria-labelledby="ki-contact-heading">
             <div className="ki-container ki-contact-inner">
-              <p className="ki-eyebrow">05 / An invitation</p>
-              <p className="ki-manifesto-close">Every venom can be turned into medicine<br />Every rupture can become a spiritual initiation</p>
+              <p className="ki-eyebrow">06 / An invitation</p>
+              <p className="ki-manifesto-close">I turn venom into medicine<br />For those ready to cross the fire, not put it out</p>
               <h2 id="ki-contact-heading">Book a free 30-min <em>chemistry call</em></h2>
               <a className="ki-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 Arrange my free chemistry call <ArrowUpRight size={18} aria-hidden="true" />

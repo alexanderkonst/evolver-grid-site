@@ -157,6 +157,7 @@ const TestimonialsPreview = lazy(() => import("./pages/TestimonialsPreview"));
 import KarimeOffer from "./pages/KarimeOffer";
 import ClockStagePage from "./pages/ClockStagePage";
 import KarimeIntroduction from "./pages/KarimeIntroduction";
+import KarimeIntroductionV09 from "./pages/KarimeIntroductionV09";
 // Day 81 (Sasha 2026-05-23): Karime's preparatory page — Sasha sends
 // this URL manually on WhatsApp after the initial inbound from the
 // landing's CTA. Not in sidebar; reachable only by URL.
@@ -514,7 +515,7 @@ const GlobalChrome = () => {
     location.pathname === "/alexander" ||
     location.pathname === "/aleksandr";
   // This personal introduction is intentionally English-only and owns its header.
-  const isKarimeIntroduction = location.pathname === "/karima";
+  const isKarimeIntroduction = location.pathname === "/karima" || location.pathname.startsWith("/karima/v");
   // Day 137: the quiz corridor is fully localized (EN/RU/ES), so cold traffic
   // needs the switcher there — it is the entry point, not a sub-page.
   // Day 150: show it on the quiz for signed-in visitors too (`always`), not just
@@ -1151,6 +1152,7 @@ const App = () => (
                       renders the referrer line. /build/karime stays the cold
                       funnel front door; this is the high-trust introduction. */}
                   <Route path="/karima" element={<KarimeIntroduction />} />
+                  <Route path="/karima/v0.9" element={<KarimeIntroductionV09 />} />
                   <Route path="/meet-karima" element={<Navigate to={`/karima${location.search}${location.hash}`} replace />} />
                   <Route path="/meet-karime" element={<Navigate to={`/karima${location.search}${location.hash}`} replace />} />
                   {/* Day 102 (Sasha): clean URL -> static Blue Lotus microsite (public/karime/bluelotus) */}
