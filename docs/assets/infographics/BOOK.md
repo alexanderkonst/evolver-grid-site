@@ -170,7 +170,7 @@ From Sasha's mentoring call, 2026-11-23; generic, no client data. Numbered 01/09
 - [Your uniqueness works both ways](book/ideal-client/clients-two-ways.png) · As an antenna, your people find you. As a laser, you find them. · status: approved v2
 - [Four ways bring your people to you](book/ideal-client/clients-square.png) · The antenna draws them in; the laser reaches out. Your clarity feeds all four. · status: approved v2
 - [When you see yourself clearly, life sees too](book/ideal-client/clients-antenna.png) · People simply arrive: a referral, a neighbour, a small miracle. · status: approved v2
-- [People put you on a shelf they already know](book/ideal-client/clients-shelf.png) · “Oh, so you're a coach.” Adapt the words, never the volume. · status: draft v1
+- [Keep your essence, change the shelf for each listener](book/ideal-client/clients-shelf.png) · “Oh, so you're a coach.” Start where they shop. Keep the full power. · status: draft v2
 - [Your profiles are real estate that pulls](book/ideal-client/clients-real-estate.png) · Write your business precisely on every profile. Set it once, then forget it. · status: approved v2
 - [Write to the one who comes to mind](book/ideal-client/clients-warm.png) · You can't write to a hundred at once. Write to one. · status: approved v2
 - [Your “ideal client laser” points at online profiles that look most similar to your ideal clients](book/ideal-client/clients-laser.png) · You knock and simply talk. · status: approved v2

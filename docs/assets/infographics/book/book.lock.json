@@ -79,7 +79,7 @@
   "clients-laser": "6263dd82f8147ec3eb356cd9723660ac76a009b918cf336191bcf3b4f2ce4a93",
   "clients-real-estate": "b85fe308a10633f4d7b201b7b8b03c906e580adb7b54e9b81f477c6ec56dbdda",
   "clients-sequence": "b6ccccb351e7c14ddee209ea2d6592fac75b742759e85b51594e0c5761bfc1a8",
-  "clients-shelf": "5331f6629e1986b1bd98b100dfd3039116db83eef4c3bdd7fba29d85e11d9c84",
+  "clients-shelf": "9a6f827a01818db22a1f356ce9f325db5aff0e96e488ee8994a82b466d4b088b",
   "clients-square": "36619d84f6e86cfc20bd2f0c6bafdae6b3b3da00cdc2a67ef5a3137667daf723",
   "clients-two-ways": "a10bc2f387bd26f62c9be37f71f0c69a43a8293cc3aeead6f111db24c6dbb977",
   "clients-warm": "ea4e4eeaaa70a9f1c6757821282605b5a227e506e0ad395af28f03cbadfaeb31",
@@ -145,5 +145,5 @@
   "uniqueness-outgrown": "e28bc85a2a198eabde23b911878a9d0f44dc00be2e23569b1399944aefc5e202"
  },
  "renderer": "da1311d00b14173d3f88e579a127950b004a8a136d3a1735eb43af26f82e5118",
- "sheet": "af1c21aa238638ecbadad619cb6f94fdc22ede6cea6d0b4847d17493e33a6fca"
+ "sheet": "0b8537d4c356ab794551c0649ec433ab3aece13d042dbcd21adce65f16a6d08f"
 }
