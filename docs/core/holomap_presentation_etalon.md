@@ -123,3 +123,21 @@ Steps 6–11 are holonavigation: place yourself, find the bottleneck and the dri
 1. Holonavigation in code, exactly the sequence of this etalon (staged reveal + transition card).
 2. A separate instrument (working name: holo-microscope-telescope): view maps, create maps, holonavigate one's own project; systemic view and forecasting of how systems develop. Build first; access model later.
 Same message: «да на все» to the 2026-12-16 brief (master line on the site with the next publish; octaves 5–7 into the Theory of Everything; seven notes stay a candidate until one external holon checks it). The «quiet volume» recommendation is withdrawn: Sasha chose open (22:57).
+
+## Built and seen: mandala v0 (2026-12-17)
+> Sasha, after seeing it live: «that works and that's great but it's extremely basic. Shall we document this very logic we built, and then saw? I feel it can be very beneficial to then develop this system even further.»
+
+**The logic, as built** (`/holomaps`, `src/pages/HolomapView.tsx`, data `/holomaps.json`):
+1. **Prose is the source.** Each map keeps its own markdown tables. A holomap card at its top points at them; nothing is copied.
+2. **The emitter reads the tables** (`scripts/emit-holomaps.mjs`) into stages, aspects, cells and shifts, and checks them (stage count = `number`, grid columns = stages). CI rebuilds on push.
+3. **The view is three levels of one gesture.** All maps as one mandala → one map, its stages as segments → a stage's column (click), an aspect's row (click the aspect), the move into the next stage (double-click).
+
+**What we saw** *(Evolver)*: the data layer works for 11 maps with zero hand-copying. The drawing is a skeleton: equal flat wedges, text labels, no groups, no shocks, no parent-child zoom, no sense of depth or beauty.
+
+**Next rungs, in order** (each builds on the last; data already exists for 1–4):
+1. **Groups and shocks drawn:** the 3×3 groups as rings or color bands; Mi–Fa and Si–Do as marked gaps between segments.
+2. **Maps within maps:** `parent` links become real zoom: a segment opens its child map in place, with an animated dive.
+3. **The staged reveal** (steps 1–11 above) inside the table view.
+4. **The person's address:** their stage on each map lit up (from their tellings, Technology 213).
+5. **Design pass** to the house register (Stage 8 primitives: material, depth, light, motion).
+6. **3D fractal holon** (February 2027, roadmap).
