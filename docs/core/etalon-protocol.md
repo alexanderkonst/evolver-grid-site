@@ -88,6 +88,9 @@ status: "…"                     # optional: in use / draft, with where it was 
 
 *(Evolver, interpretation)* Yes, two-sided: authors come where players are, and players come where the shifts are. The usual trap is that each side waits for the other. Ours is softer for three reasons: **we are already the first side** (49 etalons and the game's players exist before any outside author); **the first wave is curated and personal**, so nobody arrives at an empty room; and **the card is useful alone** (it sharpens an author's offer even with zero traffic). The third effect, unique to a protocol: each new etalon makes the others more useful through chains, so value grows faster than the count.
 
+### Open cards, closed running (Sasha's decision, 2026-12-17: «Keep cards public»)
+The cards and feeds (`/etalons.json`, `/holomaps.json`) stay public: seeing is the shop window, so makers and players can discover chains. Running an etalon with calibration, enrichment and author payouts happens inside our console. Same split as open blueprint, paid container.
+
 ### The enrichment rule: every run leaves the etalon better (Sasha, 2026-12-17)
 > «what if we ran this with every prompt Meta-Etalon runs: ...and as you do this, update whatever etalon you touch wherever you see an enrichment potential. … Is this what I think it is? a launch sequence for Meta-Etalon's recursive self-improvement?»
 
