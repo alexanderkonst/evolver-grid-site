@@ -1359,7 +1359,7 @@
       "protocol": "etalon/v1",
       "id": "unique-business-canvas",
       "button": "Your business on half a page",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -1384,6 +1384,10 @@
         {
           "task": "A person's unique business as a showable deck: «this is what you get» (14 cards, cover → one sentence → at a glance → one card per artifact → reality check, PDF + sheet)",
           "at": "#11-showcase-edition-the-unique-business-in-pictures--etalon-v01-2026-12-10-candidate , candidate etalon (D14)"
+        },
+        {
+          "task": "After a session, bring a person's working canvas up to date: one current state on the six artifacts, new versions with scores and transcript timestamps, previous states kept below",
+          "at": "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-draft-v01-2026-12-18 , draft"
         }
       ],
       "file": "docs/templates/unique-business-canvas.md",
