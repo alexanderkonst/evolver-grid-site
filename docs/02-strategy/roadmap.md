@@ -249,6 +249,12 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-18 16:32 MST — Make the Planetary OS pitch deck from the blueprint (Sasha, verbatim; status: his)
+- **Verbatim:** «Yes, we will use this template! … So please put a task to the roadmap to make a pitch deck for the project. And a link to this pitch deck blueprint.»
+- **Blueprint (the template):** [Pitch deck blueprint](https://claude.ai/artifact/PQkyXTGELLGNbLZ8jD9kGx), extracted 2026-12-18 from a reference investor deck: story architecture, navigation, layout, type and header system, motion, slide archetypes, and the persuasion moves behind each element. Private Claude doc; Sasha shares it when needed.
+- **Continues** CK1 (investor pitch deck assembly from the product evolution table, started 2026-07-08): CK1's spine is the content, the blueprint is the form.
+- [ ] Draft the headline spine first (one sentence per slide, read in order = the whole pitch), then build the deck on the blueprint.
+
 ### 2026-12-16 22:53 MST — Mastery Shop: one shift, many formats; the shop arrived (Sasha, verbatim; status: his; «задокументируй пожалуйста, это пришел МАГАЗИН!!! УРААААА!!!!»)
 - **Verbatim:** «да, это так / где еще туман - это сдвиги / ключи / кнопки / навыки / мастерство / открытие следующего / мне продолжает казаться что ответ в мастерстве. / Погоди, а что это вообще за процесс в настоящей жизни? / рост мастерства, эволюция, рост, прокачка, пробуждение, развитие, приобретение навыков, покупка товаров / в чем игра? в чем ее азарт, ее увлекательность, фан? / Да, красивый мир, и станет еще красивее, потом в 3Д И так далее / но это не то почему в нее хочется играть / может потому что игра прокачивает персонажа в реальной жизни??? / если у нас все кнопки - сдвиги в мастерстве, / кстати пришло важное!! / каждый сдвиг может существовать в разных форматах!!!! / ООООО ЭТО СОЧНО / то есть цена стоит на самый дешевый формат ТОГО ЖЕ СДВИГА / И можно его сделать лично, через тренинг, вебинар, ретрит, групповой контейнер, записанный курс - как человек решит сам. / И цена в апсторе будет (Магазин Мастерства, Mastery Shop, Tienda de Maestria - задокументируй смену! в роадмэп) / То есть Магазин Мастерства - авторский магазин с вывеской описанием продавцом и витриной - продукты=эталоны=сдвиги=кнопки - описания их / ВСЕ!»
 - **Name change, decided (Sasha):** **Магазин Мастерства = Mastery Shop = Tienda de Maestría.** Replaces «Магазин Изменений = Shift Shop = Tienda de Cambios» (2026-12-11). Older mentions keep their text; this line is the current name.
@@ -676,7 +682,7 @@ Status: captured. Does not change the December focus D2–D11.
 
 | # | Item | Priority | Notes |
 |---|------|----------|-------|
-| CK1 | **Investor pitch deck assembly from the product evolution table** | 🟡 started 2026-07-08 | Spine pre-written: shelf-today = market-we-enter slide · category lines = product slides · evolution column = vision slide · "seven doors one room" = thesis slide. Table: `alexanders_unique_business.md`. Sasha has prior deck work to bring in. Casebook: `marketing_playbook.md` Part III-B/"Category King Casebook" |
+| CK1 | **Investor pitch deck assembly from the product evolution table** | 🟡 started 2026-07-08 | Form: [Pitch deck blueprint](https://claude.ai/artifact/PQkyXTGELLGNbLZ8jD9kGx) (Sasha, 2026-12-18: «we will use this template»; backlog entry 2026-12-18). Spine pre-written: shelf-today = market-we-enter slide · category lines = product slides · evolution column = vision slide · "seven doors one room" = thesis slide. Table: `alexanders_unique_business.md`. Sasha has prior deck work to bring in. Casebook: `marketing_playbook.md` Part III-B/"Category King Casebook" |
 | CK2 | **Threshold Language Harvest → 5-7 stable archetypes** | 🟡 started 2026-07-07 | 4 of ~12 voices done (Nia, Roman, Catalina, Denis). Kinetic-metaphor + vector-not-self + curve-position discoveries logged in session log Day 118 |
 | CK3 | **Personalytics deck → 2015-2026 lineage mapping** | 🟡 [brief] | Sasha found the deck; book-grade lineage evidence (category creation without category language, 2018) |
 | CK4 | **Sergey live demo of the collaboration form** | 🔴 | 9-step demo drafted (see session log); record it → pitch-deck proof + landing demo |
