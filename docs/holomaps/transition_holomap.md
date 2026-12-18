@@ -1,3 +1,34 @@
+---
+protocol: holomap/v1
+id: transition
+title: "The Transition Holomap"
+one_line: "The interval between two fits: 7 stages of a professional transition, read on Identity, Economy and Fit"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: morphogenetic
+number: 7
+lens_type: developmental
+cycle: "Settled → Itch → Tremors → Rupture → Liminality → Reorientation → Crossing, then 8–10"
+stages_section: "The seven stages"
+grid_section: "The 63-cell grid"
+shifts_section: "The 54 shifts"
+groups:
+  - name: Identity
+    aspects: [Self-concept, Energy, Legitimacy]
+  - name: Economy
+    aspects: [How money arrives, The clock, What I sell]
+  - name: Fit
+    aspects: [Belonging, Recognition, Closest people]
+shocks:
+  - between: [3, 4]
+    name: Mi-Fa
+    meaning: "Something that was carrying you stops carrying you; usually needs a force from outside"
+  - between: [6, 7]
+    name: Si-Do
+    meaning: "The first real exchange: someone pays or says yes"
+beyond: ["8 Fluency", "9 Volition", "10 Hosting"]
+---
 # The Transition Holomap — the interval between two fits
 
 > *© 2026 Alexander Konstantinov · CC BY-NC-SA 4.0 · v1.0, July 26, 2026 (Day 136). Built with the holomap-builder method (.agent/skills/holomap-builder/). Theory: Phase Shift Technology 124. Feeds the Ripeness Vector (Technology 123) as its Transition axis.*

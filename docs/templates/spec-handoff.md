@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: spec-handoff
+button: "A spec any agent builds right the first time"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "An issue a worker can finish cold, a PR that proves itself row by row, and a merge Hark can stand behind"
+calibration: "Every DoD row of the issue has evidence in the PR, and the worker needed no follow-up question"
+attunement: "Write the issue from the product chain and the Definition of Done, then review the PR against it"
+input: "Sasha's intent, the product chain behind it, the roadmap row, the 2 to 5 files a worker reads first and the source commit SHA"
+output: "An issue with task, scope, Definition of Done with evidence, files, verification, decisions and exit line, and a PR that proves itself"
+examples: []
+feeds: [infographic]
+shift: "Craft (nearest 115)"
+summary: "An issue an agent can finish cold, three build gates, evidence that counts, PR rules and the review before merge; synthesized from 6 tellings"
+status: "in use (Hark → Claude Code / Codex)"
+when:
+  - task: "@claude issue, agent spec, bug-fix PR or PR comment"
+---
 # Spec & handoff: intent turned into work an agent can finish without a follow-up question
 
 *Canonical template, synthesized 2026-10-27 by Evolver from six tellings (Genealogy at the end). Sasha's own handover to Hark (2026-10-13, `output/hark_spec_handover.md`) is the newest Sasha-confirmed telling and wins where tellings differ; older shapes stay as dated notes. This is how Hark writes an issue for Claude Code / Codex / Jules and reviews the PR that comes back.*

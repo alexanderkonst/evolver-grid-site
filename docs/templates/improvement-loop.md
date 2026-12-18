@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: improvement-loop
+button: "Shipped, reported, learned from"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Building as a cycle of doing and being that turns again, with the plan itself improved on every turn"
+calibration: "The planning retro names one change to how we plan, and the next plan visibly carries it"
+attunement: "Land the next item, report it in meaning, update the plan, and add one line to the planning retro"
+input: "The plan of a long build as the source of truth, and its next item"
+output: "A landed item with a report in meaning, an updated plan, and a new line in the planning retro"
+examples: []
+feeds: []
+shift: "161 The Hexagon Cycle"
+summary: "The standing loop for long builds: work by plan, ship, report in meaning, review the plan, improve the planning itself (with a planning retro)"
+status: "in use (The Game of Being Me, from 2026-10-27)"
+when:
+  - task: "Long build: plan → ship → report → retro"
+---
 # Improvement loop (work by plan, report, improve the planning itself)
 
 *Sasha, 2026-10-27: «Продолжай привносить улучшения в игру по плану. Отчитывайся, пересматривай план в сторону улучшения самого планирования работ.»*

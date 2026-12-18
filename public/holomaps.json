@@ -1,0 +1,1250 @@
+{
+  "protocol": "holomap/v1",
+  "spec": "docs/core/holomap_presentation_etalon.md",
+  "count": 11,
+  "holomaps": [
+    {
+      "protocol": "holomap/v1",
+      "id": "symbiotic-self-improvement",
+      "title": "Etalon of Symbiotic Self-Improvement",
+      "one_line": "The seven notes every octave of a whole runs, from Apart to Proposes its next level, across eight octaves",
+      "version": "0.7.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 7,
+      "lens_type": "developmental",
+      "cycle": "Apart → Seen together → One voice → Graph → Grows from use → Checks itself → Proposes its next level",
+      "file": "docs/holomaps/ai_self_improvement_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Apart",
+          "center": "its parts grow each on their own",
+          "voice": "— (the starting state)"
+        },
+        {
+          "n": 2,
+          "name": "Seen together",
+          "center": "one map or inventory of all parts appears",
+          "voice": "one inventory exists"
+        },
+        {
+          "n": 3,
+          "name": "One voice",
+          "center": "each fact has one home; the rest link to it; each part keeps its own",
+          "voice": "a re-run finds no contradictions outside the owner's open forks"
+        },
+        {
+          "n": 4,
+          "name": "Graph",
+          "center": "parts live as nodes with relations, not only as text",
+          "voice": "a query answers from the graph"
+        },
+        {
+          "n": 5,
+          "name": "Grows from use",
+          "center": "every run of an etalon leaves it better (Technology 204)",
+          "voice": "a run left a recorded improvement in its etalon"
+        },
+        {
+          "n": 6,
+          "name": "Checks itself",
+          "center": "drift is caught by the whole on change, without a session; no part rules another",
+          "voice": "a change triggered the check without a human"
+        },
+        {
+          "n": 7,
+          "name": "Proposes its next level",
+          "center": "the whole names its own gaps and next shift; people decide the forks",
+          "voice": "the owner accepted a step the system proposed"
+        }
+      ],
+      "aspects": [
+        "1 · our corpus",
+        "2 · many corpora",
+        "3 · networks",
+        "4 · ways of evolving",
+        "5 · kinds of mind",
+        "6 · planet as being",
+        "7 · worlds",
+        "8 · new creation"
+      ],
+      "cells": {
+        "1 · our corpus": [
+          "●",
+          "●",
+          "◐",
+          "○",
+          "◐",
+          "◐",
+          "◐"
+        ],
+        "2 · many corpora": [
+          "●",
+          "◐",
+          "○",
+          "·",
+          "○",
+          "·",
+          "·"
+        ],
+        "3 · networks": [
+          "●",
+          "○",
+          "○",
+          "·",
+          "·",
+          "·",
+          "·"
+        ],
+        "4 · ways of evolving": [
+          "●",
+          "◐",
+          "○",
+          "·",
+          "○",
+          "·",
+          "·"
+        ],
+        "5 · kinds of mind": [
+          "●",
+          "○",
+          "○",
+          "○",
+          "◐",
+          "·",
+          "·"
+        ],
+        "6 · planet as being": [
+          "●",
+          "○",
+          "·",
+          "·",
+          "·",
+          "·",
+          "·"
+        ],
+        "7 · worlds": [
+          "●",
+          "○ ‡",
+          "·",
+          "·",
+          "·",
+          "·",
+          "·"
+        ],
+        "8 · new creation": [
+          "○ ‡",
+          "·",
+          "·",
+          "·",
+          "·",
+          "·",
+          "·"
+        ]
+      },
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "collaboration-spectrum",
+      "title": "Collaboration Spectrum Holomap",
+      "one_line": "10 stages of collaboration readiness, from Holding Fortress to Mycelium-like Collective Symbiosis",
+      "version": "2.6.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 10,
+      "lens_type": "developmental",
+      "cycle": "Holding Fortress → Random Conversations → Exchanges → Collabs → Partnerships → Gigs → Teams → Swarms → Holonic Ecosystems → Mycelium-like Collective Symbiosis",
+      "file": "docs/holomaps/collaboration_spectrum_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Holding Fortress",
+          "center": "Operating in isolation, guarding knowledge, avoiding \"competitors.\"",
+          "voice": ""
+        },
+        {
+          "n": 2,
+          "name": "Random Conversations",
+          "center": "Casual conversations begin, trust starts to glimmer.",
+          "voice": ""
+        },
+        {
+          "n": 3,
+          "name": "Exchanges",
+          "center": "Swapping tools, ideas, and best practices — an open-source curiosity.",
+          "voice": ""
+        },
+        {
+          "n": 4,
+          "name": "Collabs",
+          "center": "One-off shared projects with aligned allies; revenue-shared but still compartmental.",
+          "voice": ""
+        },
+        {
+          "n": 5,
+          "name": "Partnerships",
+          "center": "Ongoing duo collaborations with shared vision and operational rhythm.",
+          "voice": ""
+        },
+        {
+          "n": 6,
+          "name": "Gigs",
+          "center": "Multi-party one-off gatherings: curated summits, hackathons, gigs.",
+          "voice": ""
+        },
+        {
+          "n": 7,
+          "name": "Teams",
+          "center": "Recurring co-creation among diverse players: a rhythm of trust, roles, and ritual.",
+          "voice": ""
+        },
+        {
+          "n": 8,
+          "name": "Swarms",
+          "center": "A living ecosystem of teams, flexibly interwoven like a DAO, studio, or hive.",
+          "voice": ""
+        },
+        {
+          "n": 9,
+          "name": "Holonic Ecosystems",
+          "center": "Holonic teams that plug into a planetary lattice — fluid, sovereign, synergistic.",
+          "voice": ""
+        },
+        {
+          "n": 10,
+          "name": "Mycelium-like Collective Symbiosis",
+          "center": "Silent symphony of all layers connected, real-time weaving, and co-evolving in conscious collaboration with AI, Earth, and Source.",
+          "voice": ""
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "collabtech-layers",
+      "title": "CollabTech Layered Taxonomy Holomap",
+      "one_line": "8 infrastructure layers of collaboration, each with its primitives, app types and real products or vacancies",
+      "version": "1.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 8,
+      "lens_type": "layered",
+      "cycle": "Identity & Access → Teaming → Work Map → Agreements & Money → Decisions & Rules → AI Helpers → Insights → Interfaces & Bridges",
+      "file": "docs/holomaps/collabtech_layered_taxonomy_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Identity & Access",
+          "center": "who are we? can we trust?",
+          "voice": "Unified work ID"
+        },
+        {
+          "n": 2,
+          "name": "Teaming",
+          "center": "whom and how do we team up?",
+          "voice": "Small-squad router"
+        },
+        {
+          "n": 3,
+          "name": "Work Map",
+          "center": "what are we doing?",
+          "voice": "Linked task board"
+        },
+        {
+          "n": 4,
+          "name": "Agreements & Money",
+          "center": "how do we pay?",
+          "voice": "In-task agreement"
+        },
+        {
+          "n": 5,
+          "name": "Decisions & Rules",
+          "center": "how do we decide?",
+          "voice": "One-tap greenlight"
+        },
+        {
+          "n": 6,
+          "name": "AI Helpers",
+          "center": "how do agents help?",
+          "voice": "\"Do this step\" agent"
+        },
+        {
+          "n": 7,
+          "name": "Insights",
+          "center": "what did we learn?",
+          "voice": "Velocity dashboard"
+        },
+        {
+          "n": 8,
+          "name": "Interfaces & Bridges",
+          "center": "how do we see/connect?",
+          "voice": "Work inbox"
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "professional-development",
+      "title": "Professional Development Map",
+      "one_line": "16 stages of professional altitude in four tiers: Employee, Entrepreneur, Founder, Investor and Mentor",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 16,
+      "lens_type": "developmental",
+      "cycle": "Dependent Contributor → … → Legacy Builder and Philanthropist (Employee 1-5 · Entrepreneur 6-8 · Founder 9-12 · Investor/Mentor 13-16)",
+      "file": "docs/holomaps/professional_development_map.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Dependent Contributor",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 2,
+          "name": "Emerging Self-Starter",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 3,
+          "name": "Proactive Problem Solver",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 4,
+          "name": "Autonomous Operator",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 5,
+          "name": "Intrapreneurial Leader",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 6,
+          "name": "Aspiring Entrepreneur",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 7,
+          "name": "Emerging Entrepreneur",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 8,
+          "name": "Scaling Entrepreneur",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 9,
+          "name": "Innovative Founder",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 10,
+          "name": "Growth-Oriented Founder",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 11,
+          "name": "Visionary Leader",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 12,
+          "name": "Serial Founder and Mentor",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 13,
+          "name": "Strategic Advisor",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 14,
+          "name": "Angel Investor",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 15,
+          "name": "Venture Capitalist / Impact Investor",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 16,
+          "name": "Legacy Builder and Philanthropist",
+          "center": "",
+          "voice": ""
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "transition",
+      "title": "The Transition Holomap",
+      "one_line": "The interval between two fits: 7 stages of a professional transition, read on Identity, Economy and Fit",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "morphogenetic",
+      "number": 7,
+      "lens_type": "developmental",
+      "cycle": "Settled → Itch → Tremors → Rupture → Liminality → Reorientation → Crossing, then 8–10",
+      "groups": [
+        {
+          "name": "Identity",
+          "aspects": [
+            "Self-concept",
+            "Energy",
+            "Legitimacy"
+          ]
+        },
+        {
+          "name": "Economy",
+          "aspects": [
+            "How money arrives",
+            "The clock",
+            "What I sell"
+          ]
+        },
+        {
+          "name": "Fit",
+          "aspects": [
+            "Belonging",
+            "Recognition",
+            "Closest people"
+          ]
+        }
+      ],
+      "shocks": [
+        {
+          "between": [
+            3,
+            4
+          ],
+          "name": "Mi-Fa",
+          "meaning": "Something that was carrying you stops carrying you; usually needs a force from outside"
+        },
+        {
+          "between": [
+            6,
+            7
+          ],
+          "name": "Si-Do",
+          "meaning": "The first real exchange: someone pays or says yes"
+        }
+      ],
+      "beyond": [
+        "8 Fluency",
+        "9 Volition",
+        "10 Hosting"
+      ],
+      "file": "docs/holomaps/transition_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Settled",
+          "center": "routine",
+          "voice": "\"This is what I do.\" No narration at all; it is just Tuesday."
+        },
+        {
+          "n": 2,
+          "name": "The Itch",
+          "center": "dissonance",
+          "voice": "\"I'm fine. ...I don't know, something's just off.\" Tabs left open, side interests multiplying."
+        },
+        {
+          "n": 3,
+          "name": "Tremors",
+          "center": "symptoms",
+          "voice": "\"I just need to push through, or fix this one thing.\" Patching the old form from inside: new niche, new funnel, harder work."
+        },
+        {
+          "n": 4,
+          "name": "Rupture",
+          "center": "the break",
+          "voice": "\"It's over.\" Shock, relief, shame and freedom in the same hour."
+        },
+        {
+          "n": 5,
+          "name": "Liminality",
+          "center": "the void",
+          "voice": "\"I don't know who I am professionally.\" Consuming maps, tests, teachers, templates."
+        },
+        {
+          "n": 6,
+          "name": "Reorientation",
+          "center": "recognition",
+          "voice": "\"I think I see it.\" Energy in bursts; the first true sentence, tested on people."
+        },
+        {
+          "n": 7,
+          "name": "Crossing",
+          "center": "commitment",
+          "voice": "\"This is what I do now.\" Said to a stranger without flinching."
+        }
+      ],
+      "aspects": [
+        "Self-concept",
+        "Energy",
+        "Legitimacy",
+        "How money arrives",
+        "The clock",
+        "What I sell",
+        "Belonging",
+        "Recognition",
+        "Closest people"
+      ],
+      "cells": {
+        "Self-concept": [
+          "\"I'm a [title]\"",
+          "the title feels borrowed",
+          "says it louder, believes it less",
+          "no answer to \"what do you do\"",
+          "who am I without it",
+          "a truer name shows up",
+          "says the new name without flinching"
+        ],
+        "Energy": [
+          "fully available for the work",
+          "leaks toward other things",
+          "runs on caffeine and will",
+          "flatline, numbness",
+          "flickers, unpredictable",
+          "comes back in bursts near the true thing",
+          "steady, renews itself"
+        ],
+        "Legitimacy": [
+          "the role grants it",
+          "\"am I still good at this?\"",
+          "proves harder to fewer people",
+          "nothing left to hide behind",
+          "full impostor",
+          "small proofs start standing in",
+          "grants it to himself, with receipts"
+        ],
+        "How money arrives": [
+          "reliable, tied to the role",
+          "reliable, joyless",
+          "more effort, same money",
+          "stopped or cut off",
+          "savings, odd jobs, patchwork",
+          "first money from the new thing",
+          "the new way holds"
+        ],
+        "The clock": [
+          "invisible",
+          "starts being counted",
+          "enters every decision",
+          "starts ticking out loud",
+          "rules everything, or is deliberately silenced",
+          "now measures a build instead of a decline",
+          "planned, ordinary"
+        ],
+        "What I sell": [
+          "whatever the role includes",
+          "\"a bit of everything\"",
+          "adds services to fix results",
+          "nothing to sell",
+          "many pieces, no offer",
+          "one offer, named",
+          "sells it again and again"
+        ],
+        "Belonging": [
+          "at home in the old room",
+          "shows up, isn't there",
+          "works harder at fitting in",
+          "out, by choice or not",
+          "between tribes, no room",
+          "finds the first new room",
+          "belongs where he actually is"
+        ],
+        "Recognition": [
+          "named close enough",
+          "\"people don't get what I do\"",
+          "correcting them constantly",
+          "invisible; introductions hurt",
+          "\"I'm figuring things out\"",
+          "others repeat my sentence back to me",
+          "strangers refer me correctly"
+        ],
+        "Closest people": [
+          "supportive by default",
+          "quiet worry",
+          "\"how long is this going to take?\"",
+          "crisis, or bracing for one",
+          "the real cost gets said out loud",
+          "a new agreement",
+          "they're allies of the new form"
+        ]
+      },
+      "shifts": {
+        "Self-concept": [
+          "the title stops answering the question",
+          "defends the title to convince himself",
+          "the title is taken away",
+          "no answer, and no substitute available",
+          "a truer name arrives unbidden",
+          "the name is said to a stranger without flinching"
+        ],
+        "Energy": [
+          "attention starts leaking sideways",
+          "willpower replaces desire",
+          "the tank hits empty",
+          "numbness replaces exhaustion",
+          "a flicker returns near one specific thing",
+          "energy becomes self-renewing around the work"
+        ],
+        "Legitimacy": [
+          "the first private doubt about being good at this",
+          "proving becomes performance",
+          "the credential stops covering",
+          "full nakedness, nothing to hide behind",
+          "one small proof stands where the credential was",
+          "legitimacy becomes self-issued, backed by evidence"
+        ],
+        "How money arrives": [
+          "the money still comes but stops feeling alive",
+          "the same money requires more effort",
+          "the flow stops or is cut",
+          "income becomes patchwork and improvised",
+          "the first dollar from the true thing",
+          "the new mechanism repeats"
+        ],
+        "The clock": [
+          "time starts being noticed",
+          "anxiety enters the calculation",
+          "the countdown becomes explicit",
+          "the clock either rules everything or is deliberately silenced",
+          "the clock changes what it measures, from decline to build",
+          "the clock becomes ordinary planning again"
+        ],
+        "What I sell": [
+          "the offer stops describing what I actually do",
+          "services get added to fix results",
+          "there is nothing left to sell",
+          "fragments multiply, no offer",
+          "fragments collapse into one thing",
+          "the one thing gets sold repeatedly"
+        ],
+        "Belonging": [
+          "present in body, absent in spirit",
+          "over-performing belonging",
+          "the room closes, left or exiled",
+          "no room at all, between tribes",
+          "the first new room is found",
+          "belonging without performing"
+        ],
+        "Recognition": [
+          "\"they don't quite get what I do\"",
+          "constant correcting",
+          "invisible, introductions become painful",
+          "self-description collapses to \"figuring things out\"",
+          "someone repeats my sentence back to me",
+          "strangers refer me correctly"
+        ],
+        "Closest people": [
+          "quiet worry starts",
+          "\"how long will this take?\"",
+          "crisis or bracing",
+          "the real cost gets named out loud",
+          "a new agreement forms, or the relationship ends",
+          "they become allies of the new form"
+        ]
+      }
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "uniqueness",
+      "title": "The Uniqueness Holomap",
+      "one_line": "How a gift becomes a voice: 7 stages of a person's relationship with their own pattern of creating value, read on Pattern, Direction and Assets",
+      "version": "2.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 7,
+      "lens_type": "developmental",
+      "cycle": "Unawareness → Exploration → Initiation → Recognition → Integration → Embodiment → Transmission",
+      "groups": [
+        {
+          "name": "Pattern",
+          "aspects": [
+            "Talents",
+            "Archetype",
+            "Shadow"
+          ]
+        },
+        {
+          "name": "Direction",
+          "aspects": [
+            "Myth",
+            "Mission",
+            "Focus"
+          ]
+        },
+        {
+          "name": "Assets",
+          "aspects": [
+            "Proof",
+            "Vehicle",
+            "Reach"
+          ]
+        }
+      ],
+      "shocks": [
+        {
+          "between": [
+            3,
+            4
+          ],
+          "name": "Mi-Fa",
+          "meaning": "An outside force is required: a mirror session, a mentor or a blunt friend names the pattern you cannot read from inside"
+        },
+        {
+          "between": [
+            6,
+            7
+          ],
+          "name": "Si-Do",
+          "meaning": "From having the gift to transmitting it: a stranger can pick the pattern up and use it without the originator in the room"
+        }
+      ],
+      "beyond": [
+        "8 Instrumentation",
+        "9 Propagation",
+        "10 Symbiosis"
+      ],
+      "file": "docs/holomaps/uniqueness_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Unawareness",
+          "center": "fog",
+          "voice": "\"I've never really asked what I'm good at. This is just what I do.\" No reflective distance from the role at all."
+        },
+        {
+          "n": 2,
+          "name": "Exploration",
+          "center": "sampling",
+          "voice": "\"I'm trying things — jobs, hobbies, side projects — collecting what lights me up.\" Signal is present but uncorrelated."
+        },
+        {
+          "n": 3,
+          "name": "Initiation",
+          "center": "drafting",
+          "voice": "\"I can list some talents, but the words don't hold. It sounds like guessing, or bragging.\" Sees the pattern in everyone except self."
+        },
+        {
+          "n": 4,
+          "name": "Recognition",
+          "center": "the naming lands",
+          "voice": "\"Someone said it back to me and it landed in my body. ...That's actually true.\" The pattern is seen, not yet owned."
+        },
+        {
+          "n": 5,
+          "name": "Integration",
+          "center": "it holds",
+          "voice": "\"I can say it the same way twice, to two different people, and it still fits.\" Tested past the one flattering moment."
+        },
+        {
+          "n": 6,
+          "name": "Embodiment",
+          "center": "it's just how I move",
+          "voice": "\"I don't perform this anymore. I don't describe it before I do it — I just do it.\" Lived, not recited."
+        },
+        {
+          "n": 7,
+          "name": "Transmission",
+          "center": "it leaves the room",
+          "voice": "\"Someone I've never met used my words to find their own thing.\" The pattern now works without me present."
+        }
+      ],
+      "aspects": [
+        "Talents",
+        "Archetype",
+        "Shadow",
+        "Myth",
+        "Mission",
+        "Focus",
+        "Proof",
+        "Vehicle",
+        "Reach"
+      ],
+      "cells": {
+        "Talents": [
+          "invisible, fused with \"just being me\"",
+          "sampled across contexts, noticed but not correlated",
+          "listed, unranked, feels like guessing",
+          "named back by someone else and it lands in the body",
+          "link into one shape across more than one context",
+          "enacted without deliberation, under real stakes",
+          "named precisely enough that a stranger finds the same thing in themselves"
+        ],
+        "Archetype": [
+          "none; borrows whatever title is nearby",
+          "tries on labels, changes monthly",
+          "a draft sentence exists, rewritten weekly",
+          "\"that's it\" — said once, about someone else's reflection",
+          "repeated in the person's own words, holds under mild pressure",
+          "worn like handwriting, no longer described before it's used",
+          "quoted back by a stranger, unprompted"
+        ],
+        "Shadow": [
+          "not yet visible; nothing has been named to invert",
+          "comparing self to every new model, a fraud in each one",
+          "sees the pattern in everyone except self — the cobbler's shoes",
+          "named for the first time too, still raw",
+          "named calmly, not yet defended against",
+          "integrated enough to joke about, in public",
+          "named for others before it traps them too"
+        ],
+        "Myth": [
+          "unformed, whatever the surrounding culture supplied",
+          "borrowed from whoever is inspiring this month",
+          "a first felt truth, untested outside the journal",
+          "recognized rather than invented — \"I didn't make this up\"",
+          "tested against a second and third situation, still true",
+          "lived, not recited",
+          "repeated by someone who never heard the founder say it first"
+        ],
+        "Mission": [
+          "absent; days organized by obligation, not orientation",
+          "a rotating cast of causes, none sticky",
+          "a working hypothesis, stated tentatively",
+          "becomes sayable in one sentence for the first time",
+          "stated the same way twice, to two different people",
+          "the operating logic of the week, not a slogan on a wall",
+          "becomes someone else's compass, not just the founder's"
+        ],
+        "Focus": [
+          "none needed — there is only one road, so no choosing",
+          "scattered, says yes to every interesting thread",
+          "starting to say no to some threads, still hedges",
+          "the other roads visibly dim next to this one",
+          "one road chosen, the others set down (not just ignored)",
+          "the closed roads no longer tempt",
+          "sharp enough a stranger self-selects in or out in seconds"
+        ],
+        "Proof": [
+          "raw, unlabeled results — \"things work out, somehow\"",
+          "a folder of half-finished projects",
+          "a few real results, discounted as luck",
+          "one witnessed moment, not yet repeated",
+          "repeats across more than one context",
+          "a track record accumulating quietly",
+          "the first exchange that required no presence at all"
+        ],
+        "Vehicle": [
+          "none",
+          "none, or copied wholesale from someone else",
+          "a rough draft offer, embarrassed to price it",
+          "still the mirror's words, not fully owned yet",
+          "a real draft, priced, still unsent",
+          "shipped, in active use, imperfect",
+          "works with the founder absent from the room"
+        ],
+        "Reach": [
+          "whatever came with the role, not built",
+          "growing, undifferentiated — known distinctly by no one",
+          "a handful of people have heard the draft, unconvinced",
+          "one person (the mirror) has seen it; no one else yet",
+          "a small circle has heard the sentence more than once",
+          "known personally by a real, if small, group",
+          "a stranger arrives already knowing what this is"
+        ]
+      },
+      "shifts": {
+        "Talents": [
+          "one talent is noticed as strange rather than normal",
+          "repeats across contexts start insisting on a name",
+          "an outside mirror names the throughline the person couldn't see alone",
+          "the naming is tested against a second and third situation",
+          "the talent stops being described and starts being used without thinking",
+          "the naming becomes exact enough for a stranger to recognize the same talent in themselves"
+        ],
+        "Archetype": [
+          "the first private hunch that a title doesn't quite fit",
+          "labels get tried on faster than they're discarded",
+          "someone else's sentence lands and stops the search, at least for a moment",
+          "the sentence survives being said twice, in different rooms",
+          "the sentence is worn, not recited",
+          "the sentence is quoted back, verbatim, by someone who heard it secondhand"
+        ],
+        "Shadow": [
+          "not yet applicable — nothing named to invert yet",
+          "the pattern is spotted in others long before it's spotted in self",
+          "the shadow is named in the same breath as the gift",
+          "the shadow is named without flinching, more than once",
+          "the shadow becomes something to joke about, out loud, with others present",
+          "the shadow gets named for other people before it traps them the way it trapped the founder"
+        ],
+        "Myth": [
+          "a felt \"off\" note that has no story attached yet",
+          "a myth is borrowed from whoever is closest and loudest",
+          "a truth arrives that feels remembered, not invented, from outside",
+          "the myth holds against a second and third real test",
+          "the myth is lived rather than stated",
+          "the myth gets repeated by someone who was never told it directly"
+        ],
+        "Mission": [
+          "the current obligations stop feeling like enough of a reason",
+          "causes rotate without settling",
+          "the central question becomes sayable in a single sentence for the first time",
+          "the sentence is said the same way to two different people",
+          "the mission becomes the operating logic of an ordinary week",
+          "the mission becomes someone else's compass"
+        ],
+        "Focus": [
+          "the first thread starts crowding out the others without permission",
+          "every interesting thread still gets a yes",
+          "the competing roads visibly dim next to the named one",
+          "one road is chosen and the others are set down on purpose",
+          "the closed roads stop tempting at all",
+          "the focus becomes legible to a stranger inside seconds, not a conversation"
+        ],
+        "Proof": [
+          "the first result that can't be explained by luck alone",
+          "a folder of attempts accumulates, none finished",
+          "one witnessed moment of the pattern working, once",
+          "the result repeats in a second, unrelated context",
+          "a track record accumulates without anyone tracking it on purpose",
+          "a result happens with the founder not present to cause it"
+        ],
+        "Vehicle": [
+          "not yet applicable — nothing built to carry it",
+          "a copied or generic offer stands in for a real one",
+          "the draft still wears the mirror's words, not the founder's own",
+          "a priced draft exists, even if still unsent",
+          "the vehicle ships, imperfect, and gets used anyway",
+          "the vehicle works for someone who never met the founder"
+        ],
+        "Reach": [
+          "the role's built-in network is all there is",
+          "an undifferentiated audience grows, known distinctly by no one",
+          "one person — the mirror — has seen the pattern named",
+          "a small circle hears the sentence more than once",
+          "a real, if small, group knows the person by the named pattern",
+          "a stranger shows up already knowing what this is, before any conversation happens"
+        ]
+      }
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "worktools-evolution",
+      "title": "Worktools Evolution Holomap",
+      "one_line": "6 maturity stages of collaboration technology, from Analog Coordination to Programmed Networks",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 6,
+      "lens_type": "developmental",
+      "cycle": "Analog Coordination → Digital Files → Work in the Cloud → Linked Work → CollabTech → Programmed Networks",
+      "file": "docs/holomaps/worktools_evolution_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Analog Coordination",
+          "center": "We coordinate by talking and paper; sharing is manual and slow.",
+          "voice": "Most work units live offline or in people's heads."
+        },
+        {
+          "n": 2,
+          "name": "Digital Files",
+          "center": "Work is in docs and email; online but disconnected.",
+          "voice": "Most work units are docs/emails with no consistent link to owners or tasks."
+        },
+        {
+          "n": 3,
+          "name": "Work in the Cloud",
+          "center": "We co-edit in cloud docs/boards/chat, but work is scattered across tools.",
+          "voice": "Most work units are co-edited online; tasks/files/conversations are not consistently linked."
+        },
+        {
+          "n": 4,
+          "name": "Linked Work",
+          "center": "Tasks, files, people, and decisions connect on one work map; dependencies and status are clear.",
+          "voice": "Most tasks show owner + linked files + last decision in one place; cycle time clearly improves."
+        },
+        {
+          "n": 5,
+          "name": "CollabTech",
+          "center": "Small, flexible teams (people + AI) add externals fast, agree with one click, do the work on the same map, and get auto-settled with fair splits.",
+          "voice": "An external collaborator can be added in <15 min, click-agree inside the integrated tool, and payments auto-split on delivery (24-48h)."
+        },
+        {
+          "n": 6,
+          "name": "Programmed Networks",
+          "center": "Work routes by clear rules, money streams as progress happens, teams spin up on demand.",
+          "voice": "Policies (not meetings) trigger most hand-offs and payouts; progress-based streaming payouts are live; disputes close fast by a standard process."
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "digital-surface",
+      "title": "The Digital Surface Holomap",
+      "one_line": "A projection matrix: every digital, physical and hybrid surface through which the unique business can project its signal, scored by yield",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 6,
+      "lens_type": "layered",
+      "cycle": "Push → Publish → Presence → Physical → Paid → Hidden",
+      "file": "docs/02-strategy/digital_surface_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Push",
+          "center": "Warm DMs, email broadcasts, partner outreach, community messages",
+          "voice": "22"
+        },
+        {
+          "n": 2,
+          "name": "Publish",
+          "center": "Content across LinkedIn, Telegram, YouTube, IG, FB, X, long-form, podcasts, communities",
+          "voice": "38"
+        },
+        {
+          "n": 3,
+          "name": "Presence",
+          "center": "Profile bios, signatures, website, directories, tech presence",
+          "voice": "34"
+        },
+        {
+          "n": 4,
+          "name": "Physical",
+          "center": "Body, spaces, events, word of mouth, printed artifacts",
+          "voice": "24"
+        },
+        {
+          "n": 5,
+          "name": "Paid",
+          "center": "Social ads, search ads, sponsorships, boosted content",
+          "voice": "9"
+        },
+        {
+          "n": 6,
+          "name": "Hidden",
+          "center": "Communication metadata, device surfaces, document footers, payment descriptions",
+          "voice": "24"
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "morphogenetic",
+      "title": "Morphogenetic Navigation Holo Map",
+      "one_line": "The navigation instrument: 27 perspectives of a venture, each read through 7 evolutionary stages",
+      "version": "2.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 7,
+      "lens_type": "developmental",
+      "cycle": "Seed → Sprout → Growth → Maturation → Fruition → Transmission → Propagation",
+      "shocks": [
+        {
+          "between": [
+            3,
+            4
+          ],
+          "name": "Mi-Fa",
+          "meaning": "Love: the holding that lets the form stabilize; the willingness to receive care from outside itself"
+        },
+        {
+          "between": [
+            6,
+            7
+          ],
+          "name": "Si-Do",
+          "meaning": "Crystallization: the moment seeing becomes form"
+        }
+      ],
+      "file": "docs/02-strategy/morphogenetic_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Seed",
+          "center": "Do",
+          "voice": "🌰"
+        },
+        {
+          "n": 2,
+          "name": "Sprout",
+          "center": "Re",
+          "voice": "🌱"
+        },
+        {
+          "n": 3,
+          "name": "Growth",
+          "center": "Mi",
+          "voice": "🌿"
+        },
+        {
+          "n": 4,
+          "name": "Maturation",
+          "center": "Fa",
+          "voice": "🌳"
+        },
+        {
+          "n": 5,
+          "name": "Fruition",
+          "center": "Sol",
+          "voice": "🍎"
+        },
+        {
+          "n": 6,
+          "name": "Transmission",
+          "center": "La",
+          "voice": "📡"
+        },
+        {
+          "n": 7,
+          "name": "Propagation",
+          "center": "Si→Do'",
+          "voice": "🌍"
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "venture-building",
+      "title": "Venture-Building Holomap",
+      "one_line": "Round A to Round B: 5 stages of venture development read on 5 dimensions",
+      "version": "2.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 5,
+      "lens_type": "developmental",
+      "cycle": "Foundation → Optimization → Scaling → Expansion → Series B Prep",
+      "file": "docs/02-strategy/venture_building_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Foundation",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 2,
+          "name": "Optimization",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 3,
+          "name": "Scaling",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 4,
+          "name": "Expansion",
+          "center": "",
+          "voice": ""
+        },
+        {
+          "n": 5,
+          "name": "Series B Prep",
+          "center": "",
+          "voice": ""
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    },
+    {
+      "protocol": "holomap/v1",
+      "id": "money",
+      "title": "The Money Holomap",
+      "one_line": "Money as a holon: 8 modules read across 7 stages, from Survival to Money-as-Love",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "number": 7,
+      "lens_type": "developmental",
+      "cycle": "Survival → Transactional → Accumulative → Strategic → Generative → Stewardship → Money-as-Love",
+      "file": "docs/05-reference/money-studies/money_holomap.md",
+      "stages": [
+        {
+          "n": 1,
+          "name": "Survival",
+          "center": "Money as life-or-death scarcity",
+          "voice": ""
+        },
+        {
+          "n": 2,
+          "name": "Transactional",
+          "center": "Money as tit-for-tat exchange",
+          "voice": ""
+        },
+        {
+          "n": 3,
+          "name": "Accumulative",
+          "center": "Money as security pile; hoarding logic",
+          "voice": ""
+        },
+        {
+          "n": 4,
+          "name": "Strategic",
+          "center": "Money as instrument; leverage, systems, investment",
+          "voice": ""
+        },
+        {
+          "n": 5,
+          "name": "Generative",
+          "center": "Money as energy directed through service; being sought rather than seeking",
+          "voice": ""
+        },
+        {
+          "n": 6,
+          "name": "Stewardship",
+          "center": "Money as trust held for the whole; circulation design",
+          "voice": ""
+        },
+        {
+          "n": 7,
+          "name": "Money-as-Love",
+          "center": "Money indistinguishable from usefulness and love; pure flow",
+          "voice": ""
+        }
+      ],
+      "aspects": [],
+      "cells": {},
+      "shifts": {}
+    }
+  ]
+}

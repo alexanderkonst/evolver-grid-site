@@ -10315,11 +10315,84 @@
   },
   "etalonHero": {
     "label": "ETALON",
-    "fn": "Your mastery is digitized into buttons. People press them all over the world, and payment comes to you.",
+    "fn": "Your mastery is digitized into buttons. People press them, and you get paid.",
     "s1": "A master turns their craft into an ETALON.",
     "s2": "Your Console finds the buttons your business needs and runs them.",
     "s3": "Every run sends a lesson back, and the button gets better.",
     "horizon": "A shared north for the growth of Planet and Human, sharpened together.",
     "stepsLabel": "How it works"
+  },
+  "aiLanding": {
+    "p1": "The AI of the future helps people understand themselves and unlock their creativity.",
+    "p2": "That's why we built the Console, an AI that truly becomes yours.",
+    "p3": "Its whole purpose is to know you and your work as well as it can, so it can be as useful as possible.",
+    "presenting": "Presenting",
+    "name": "Console",
+    "tagline": "your AI friend and colleague",
+    "deadLabel": "Why it matters",
+    "deadTitle": "One brain, no authors",
+    "deadLead": "Today everything humanity has written, invented and tested on itself flows into a few large models. Into one huge brain that answers any question. It sounds like a win. We think it is a dead end.",
+    "dead": [
+      {
+        "t": "Authorship",
+        "b": "The answer comes from nowhere. Living masters stand behind it, but you can't see them: no name, no thanks, no way to reach them. A master who gets silence stops giving. The best moves into closed circles, and the shared brain gets more and more average."
+      },
+      {
+        "t": "Trust",
+        "b": "For AI to really help, it has to know you: your story, your work, your doubts. But handing all of that to one faceless brain is scary, and it is right to be scared."
+      },
+      {
+        "t": "Mastery",
+        "b": "The power is huge, and everyone has the same one. But nobody has shown how a master plays. Everyone starts from a blank page, and a good melody someone finds stays in their own chat. The next person starts from zero."
+      }
+    ],
+    "nowLabel": "Why now",
+    "now": "Humanity's knowledge is flowing into these models right now. Every master who goes quiet makes the shared brain a little more average. What AI becomes is being decided now.",
+    "sidesLabel": "How the Console works",
+    "sidesLead": "The Console has two sides.",
+    "sides": [
+      {
+        "t": "Yours",
+        "b": "An AI that knows you and your work well. Your data stays with you. Like a family doctor: they know everything about you, and it goes nowhere."
+      },
+      {
+        "t": "Shared",
+        "b": "Masters' etalons: proven paths, packed into buttons. Every button has an author with a name and a face. You can thank them, pay them, and come to learn from them."
+      }
+    ],
+    "loop": "Every press feeds back to the button: where it worked, where it didn't, what to add. A master's path gets better as people walk it. For the first time, humanity can learn together.",
+    "honest": "A button shortens the road, but it can't do the ripening for you. So every button has an honest measure: where you were before and where you are after.",
+    "helpLabel": "How to help",
+    "help": [
+      {
+        "t": "If you are a master",
+        "b": "Your mastery can become a button people press all over the world, and you live from your gift."
+      },
+      {
+        "t": "If you want to grow",
+        "b": "Come for the paths of living people, not for an averaged answer."
+      },
+      {
+        "t": "If you care where AI is going",
+        "b": "Tell the people who care about it too. Humanity reaches this fork only once."
+      }
+    ],
+    "close": "The future of AI can be a living library of masters. We are building it.",
+    "cta": "Join"
+  },
+  "etalonWhy": {
+    "label": "Why etalons",
+    "title": "Every button has an author",
+    "lead": "Today humanity's knowledge flows into one brain with no authors. Masters get silence, stop giving, and the answers grow average. An etalon keeps the master in the picture.",
+    "items": [
+      {
+        "t": "Authorship",
+        "b": "Every button carries a living author with a name and a face. You can thank them, pay them, and come to learn from them."
+      },
+      {
+        "t": "Trust",
+        "b": "Only masters' etalons go into the shared layer. Your own data never does. It stays with your Console."
+      }
+    ]
   }
 }

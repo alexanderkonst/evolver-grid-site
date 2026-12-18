@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: after-session
+button: "The session becomes its products by itself"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: session-script
+etalon: "After a session its whole trace arrives ready for one yes, with nothing forwarded by hand"
+calibration: "For a Fathom-recorded session, the package is in Sasha's chat with no file sent by him, and nothing reached the client before his yes"
+attunement: "Run the chain from the finished session: mirror, Book cards, canvas, client PDF and message draft, testimony candidates"
+input: "A finished session: Fathom recording, client chat thread, notebook or board photos, the client's CRM row and canvas"
+output: "One package in Sasha's chat: mirror, Book cards, updated canvas, client PDF with message draft, testimony candidates"
+examples: []
+feeds: [session-reflection, infographic, unique-business-canvas, testimonial-clips]
+shift: "Craft (nearest 125)"
+summary: "After the Session: everything that follows a client session, gathered and chained (reflection, Book cards, canvas, client PDF and message, testimony), released on one «да»"
+status: "draft v0.1 · 2026-12-14"
+when:
+  - task: "Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor)"
+    at: "draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips)"
+---
 # After the Session: the session becomes its products by itself
 
 *Born 2026-12-14 19:01 MST from Sasha's word (chat): «И правда мы можешь сделать значит эталон того, что происходит после моей сессии - делается и рассылается инфографика, и так далее… да, ну это эталон просто новый, так? можно прямо сейчас сделать. Используй эталон создания эталонов.» Written by [template-creation.md](./template-creation.md) W1–W5, combo first (§2a).*

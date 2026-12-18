@@ -1,3 +1,22 @@
+---
+protocol: etalon/v1
+id: interface-etalon
+button: "Any product as one tree you can touch"
+version: 0.2.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: conceptual-architecture
+etalon: "Every screen is a node of one tree built with one grammar, so any new product drops into its place and looks like the whole"
+calibration: "A stranger shown any one screen says in 3 seconds what its button gives, where it sits in the tree, and how to get home"
+attunement: "Place the product as a node in the one tree and write its node card, touch table and state table"
+input: "A conceptual architecture (or the brief), the product-map cell and the template-router"
+output: "One interface spec per product or module: node card, touch table and state table, placed in the one tree"
+examples: []
+feeds: []
+shift: "188 Holonic App Store"
+when:
+  - task: "Turn a product's conceptual architecture into one tree a person can touch"
+---
 # Interface ETALON: one tree of possibilities, the same grammar at every level
 
 > **DRAFT v0.2: Sasha said «так и сделаем» (2026-12-09 22:01 MST); name still open.** Button (= the result), candidate, awaits Sasha and the `docs/templates/linguistic-etalon.md` check: **🌳 Any product as one tree you can touch**.

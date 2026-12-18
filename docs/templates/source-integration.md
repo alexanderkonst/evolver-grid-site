@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: source-integration
+button: "Any source woven into what you know"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A stream of outside knowledge that compounds: credited, deduplicated, wired into the frameworks we have, and turned into concrete moves"
+calibration: "For any source, anyone can open its card and see who said what, where it now lives in the project, and which use was shipped or parked"
+attunement: "Take the source through intake, extract, match and integrate, and end with one short reflection to Sasha"
+input: "Any source (link, essay, paper, book, post, repo, dataset, file, pasted text, voice note) plus depth, privacy and an optional why-now line"
+output: "Credited, deduplicated notes in the knowledge graph, dated corpus extensions, a Use Map and one short reflection to Sasha"
+examples: []
+feeds: []
+shift: "117 The Learning Ledger and the Meta-Game (candidate)"
+summary: "Any source (a link, essay, paper, book, post, repo, a long course, a conversation) → verbatim text → credited graph notes and maps (authorship on every line) → dated corpus extensions → a Use Map (what we take, where, done or waiting for a yes) → a ≤400-word reflection to Sasha. Runs as a stream: Sasha drops a link, agents do the rest"
+status: "v2.0 (2026-11-21)"
+when:
+  - task: "Integrate a source on the stream (link, essay, paper, book, course, conversation): graph with authorship, use decided"
+---
 # Source Integration: any source → graph → corpus → use → reflection
 
 *v2.0, 2026-11-21: put on stream (Sasha, chat, 2026-11-21: «я буду на входе тебе давать какие-то ссылки, или эссе, или научные работы… рассматривали, понимали, что из этого мы будем использовать и как, и обогащали наш проект… включать эти знания в граф знаний с пометками об авторстве… поставить на поток»). v2.0 adds: source kinds beyond video (link, essay, paper, book, post, repo, dataset), an authorship and attribution standard (§1a), essay and paper modes (§4a), the Use Map: what we take and where it goes (§6a), the stream rules (§0a), a meta-description and a genealogy. v1.2, 2026-11-08 (intake: Sasha never runs anything); v1.1 same day after the first test run. Status: canonical. Lens (see [meta-template.md](./meta-template.md)): Causal.*

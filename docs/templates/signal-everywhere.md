@@ -1,3 +1,21 @@
+---
+protocol: etalon/v1
+id: signal-everywhere
+button: "One signal, every profile"
+version: 0.2.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Wherever a person can find you, the same living signal says who you are and whom you serve, so people like your ideal client recognise themselves"
+calibration: "Every surface in the registry shows the current kernel version"
+attunement: "Approve one kernel, render it to each stale surface within its limits, and record the kernel version per surface"
+input: "A current unique business canvas, the surface registry (Digital Surface Holomap) and the founder's one yes to the kernel"
+output: "One approved kernel with four length variants, renderings fitted to each surface, stale surfaces updated and the kernel version recorded per surface"
+examples: []
+feeds: []
+when:
+  - task: "Carry a founder's signal from the canvas to every profile and surface"
+---
 # Signal Everywhere ETALON: one signal, every profile
 
 ## Meta-description

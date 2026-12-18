@@ -1,3 +1,23 @@
+---
+protocol: etalon/v1
+id: console-buttons-four-fields
+button: "Four fields for every console button"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: console-button
+etalon: "Every console button carries what a template carries: Input, Output, Examples and Place"
+calibration: "Where the registry or the spec does not say, the field reads open, and Examples stay pending until the repo holds a real anonymized run"
+attunement: "Read the registry and the chain spec, and write the four fields per button without changing src/"
+input: "The registry CONSOLE_BUTTONS and INPUT_CARDS, the one-press decision in runStep.ts and the chain spec console-v1.md"
+output: "A table of the five Phoenix chain buttons, each with Input, Output, Examples and Place"
+examples: []
+feeds: []
+summary: "The four fields of the awakened holon (Input, Output, Examples, Place; meta-template §6a) for every button of the My AI console registry (the five Phoenix chain buttons): what each needs, what each gives, which button feeds which"
+status: "v1 (2026-12-12; issue #693)"
+when:
+  - task: "Fill or check the four fields (Input, Output, Examples, Place) of a console button"
+---
 # Console buttons: four fields of the awakened holon
 
 > Source: Meta-Template §6a ([meta-template.md](./meta-template.md)), Technology 202 «The Awakened Holon» (`docs/01-vision/phase_shift_technology_library.md`). Sasha's yes: 2026-12-11 22:48 MST. Issue #693. Button template: [console-button.md](./console-button.md).

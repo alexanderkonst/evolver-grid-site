@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: transformation-results
+button: "Your change, measured in your own words"
+version: 1.3.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One page per client with goals in their words, 0 to 10 scores at start, mid and end, growth per goal, and the client's own verdict against what they expected"
+calibration: "The client says in their own words whether it came true: less, as or more than expected"
+attunement: "Score each goal in the client's own statement at start, mid and end, and ask for their verdict"
+input: "The client's goals in their own words, their explanation of each, the 0 to 10 baseline, the desired change and the mid and end re-measures"
+output: "One page per client in the private ledger: goals, scores then, mid and now, growth per goal and on average, a one-sentence result and the client's verdict"
+examples: []
+feeds: []
+shift: "185 The Visible Shift"
+summary: "One page per client: their goals in their words, 0–10 at start / mid / end, growth, one-phrase result, and their verdict against what they expected (Goal Attainment Scaling, −2…+2)"
+status: "v1 (2026-11-17; The Crossing, The Vector, BUILD)"
+when:
+  - task: "Measuring a client's transformation"
+---
 # Transformation results (measure a shift in the client's own words)
 
 *v1.3, 2026-11-18 (statements come from the client's own explanation in session 1, baseline in session 2: Sasha). v1.2 same day (score statements, not topics; retrospective «then»; promise the measurement, not a number: Sasha). v1.1, 2026-11-17 (expected level in words, not a number: Sasha). v1 same day. Sasha: «это я буду дальше всем клиентам давать». First applied: The Crossing, client 1 (+113%). Used in: The Crossing, The Vector, BUILD (guarantee). Product map: [product_brief §0](../04-products/product_brief.md).*

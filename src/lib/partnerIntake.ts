@@ -1,6 +1,8 @@
 /**
  * Partner intake («Bring your module», /bring-your-module): pure helpers.
  * Short form v2 (issue #404): name, email, project link, optional note, social contract.
+ * Card form v1 (2026-12-17): the module is described as an Etalon Protocol card
+ * (docs/core/etalon-protocol.md v1.2), so it arrives ready to join the registry.
  * No React, no Supabase, so the row mapping and the referral id are testable on their own.
  *
  * The table `partner_submissions` is unchanged: the short form maps onto it
@@ -19,7 +21,48 @@ export const SOCIAL_CONTRACT_TEXT =
 export const THANK_YOU_TEXT =
   "Thank you. Aleksandr sees your note right away. We'll read your site, draft your cards and email them to you to confirm. Nothing goes live without your yes.";
 
-export const MODULE_SOURCE = "short-form-v2";
+export const MODULE_SOURCE = "card-form-v1";
+
+/** Etalon Protocol card fields a partner fills (docs/core/etalon-protocol.md §2, §5). Copy is a draft for Sasha. */
+export type CardKey = "button" | "input" | "output" | "etalon" | "calibration" | "attunement" | "connects";
+export type ModuleCard = Record<CardKey, string>;
+
+export const CARD_FIELDS: { key: CardKey; label: string; hint: string; required: boolean; multiline: boolean }[] = [
+  { key: "button", label: "What a person gets, in a few words", hint: "The result, not the method. Example: «Your first paying client».", required: true, multiline: false },
+  { key: "input", label: "What they bring", hint: "What they need to start: a question, a draft, a photo, an hour.", required: true, multiline: true },
+  { key: "output", label: "What they leave with", hint: "Something they can hold or use the same day.", required: true, multiline: true },
+  { key: "etalon", label: "When it works fully, what does it look like?", hint: "The best result you have seen, in one or two sentences.", required: true, multiline: true },
+  { key: "calibration", label: "How you both see it worked", hint: "Optional. What they say or do that shows the change.", required: false, multiline: true },
+  { key: "attunement", label: "The one step they take with you", hint: "Optional. The single move your module makes happen.", required: false, multiline: true },
+  { key: "connects", label: "Does it build on, or feed, one of ours?", hint: "Optional. Pick from the list, or leave empty.", required: false, multiline: false },
+];
+
+export const CARD_FIELD_MAX = 400;
+
+export const emptyCard = (): ModuleCard => ({ button: "", input: "", output: "", etalon: "", calibration: "", attunement: "", connects: "" });
+
+/** empty = nothing filled · partial = some required missing · core = required filled · full = the triad too (connects stays optional). */
+export function cardCompleteness(card: ModuleCard): "empty" | "partial" | "core" | "full" {
+  const filled = (k: CardKey) => card[k].trim().length > 0;
+  if (CARD_FIELDS.every((f) => !filled(f.key))) return "empty";
+  if (!CARD_FIELDS.filter((f) => f.required).every((f) => filled(f.key))) return "partial";
+  return filled("calibration") && filled("attunement") ? "full" : "core";
+}
+
+const CARD_NOTE_LABELS: Record<CardKey, string> = {
+  button: "Button", input: "Input", output: "Output", etalon: "Etalon",
+  calibration: "Calibration", attunement: "Attunement", connects: "Connects to",
+};
+
+/** The card as plain text for the email and the edge function's `note` (same 2000-char limit). */
+export function cardToNote(card: ModuleCard, note: string): string {
+  const lines = CARD_FIELDS.filter((f) => card[f.key].trim()).map((f) => `${CARD_NOTE_LABELS[f.key]}: ${card[f.key].trim()}`);
+  const text = [...lines, ...(note.trim() ? ["", note.trim()] : [])].join("\n");
+  return text.length > PARTNER_LIMITS.note ? `${text.slice(0, PARTNER_LIMITS.note - 1)}…` : text;
+}
+
+/** The stored card: protocol fields, the author's name travels with it (§5). */
+export type StoredCard = Partial<ModuleCard> & { protocol: "etalon/v1"; author: string; license: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -67,6 +110,8 @@ export type PartnerFormInput = {
   projectUrl: string;
   /** Optional free text; may be empty. */
   note: string;
+  /** The module as an Etalon Protocol card; all empty = the partner left it to us. */
+  card: ModuleCard;
   acceptedSocialContract: boolean;
   /** Hidden honeypot field; a human leaves it empty. */
   honeypot: string;
@@ -79,10 +124,11 @@ export type PartnerSubmissionRow = {
   project_name: string;
   project_url: string;
   modules: {
-    kind: "unread";
+    kind: "unread" | "card";
     note: string;
     source: typeof MODULE_SOURCE;
     referral_id: string;
+    card: StoredCard | null;
   }[];
   accepted_social_contract: boolean;
 };
@@ -102,6 +148,15 @@ export function isHoneypotTripped(input: Pick<PartnerFormInput, "honeypot">): bo
 export function toSubmissionRow(input: PartnerFormInput): PartnerSubmissionRow {
   const projectUrl = input.projectUrl.trim();
   const host = hostnameOf(projectUrl);
+  const hasCard = cardCompleteness(input.card) !== "empty";
+  const card: StoredCard | null = hasCard
+    ? {
+        protocol: "etalon/v1",
+        ...Object.fromEntries(CARD_FIELDS.filter((f) => input.card[f.key].trim()).map((f) => [f.key, input.card[f.key].trim()])),
+        author: input.name.trim(),
+        license: "CC BY-NC-SA 4.0",
+      }
+    : null;
   return {
     name: input.name.trim(),
     email: input.email.trim(),
@@ -109,10 +164,11 @@ export function toSubmissionRow(input: PartnerFormInput): PartnerSubmissionRow {
     project_url: projectUrl,
     modules: [
       {
-        kind: "unread",
-        note: input.note.trim(),
+        kind: hasCard ? "card" : "unread",
+        note: hasCard ? cardToNote(input.card, input.note) : input.note.trim(),
         source: MODULE_SOURCE,
         referral_id: referralId(host),
+        card,
       },
     ],
     accepted_social_contract: input.acceptedSocialContract,

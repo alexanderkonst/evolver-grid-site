@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: ecosystem-offer
+button: "A proposal that fits their mission"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A sovereign founder's proposal to an existing community, built on proof of one real circle and written in their language"
+calibration: "Do the gates hold: proof of one real circle done, three named ecosystems, pain in one sentence, pilot terms, a demo link?"
+attunement: "Write one proposal of under 90 words to a named person in one ecosystem, from the proof"
+input: "Proof of one real circle done, three chosen ecosystems each with a named person, their pain, pilot terms, a demo link, one line on the founder"
+output: "One short proposal (under 90 words) from a sovereign founder to an existing community or ecosystem, built on proof, in their language"
+examples: []
+feeds: []
+shift: "122 Two Wholes, One Shared Core (candidate)"
+summary: "One short proposal from a sovereign founder to an existing ecosystem: six gates (proof, who, their pain, pilot, demo, one line), the circle offer shape, a message skeleton under 90 words, what comes after a yes; carries \"all seven in every scale\""
+status: "draft (FYTT, 2026-10-30; waits for Mastermind proof)"
+when:
+  - task: "Proposal to an existing ecosystem"
+---
 # Ecosystem Offer
 
 *Template, created 2026-10-30 from Sasha's insight "all seven in every scale" and the Founder-Market Fit Circle offer. Worked example: [alexanders_unique_business.md](../02-strategy/unique-businesses/alexanders_unique_business.md), Product Map §9. Method: [unique_business_playbook.md](../03-playbooks/unique_business_playbook.md), "The Ecosystem Offer: seven in every scale".*

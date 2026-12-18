@@ -10914,4 +10914,76 @@ One press is one breath for the button and for the whole system at once.
 Already visible in our work (Sasha): each run of an etalon improves it and the corpus in the same commit. Next proof: a module from outside does the same in the Console.
 
 ### Cross-references — Connects to
-Technology 206 (The Breath of the Holon); Technology 204 (The Etalon Grows by Its Own Use); Technology 205 (the primitive); Technology 154 (The Mirror Must Not Lag); Technology 210 (Agency by Proof); `docs/holomaps/ai_self_improvement_holomap.md`.
+Technology 206 (The Breath of the Holon); Technology 204 (The Etalon Grows by Its Own Use); Technology 205 (the primitive); Technology 154 (The Mirror Must Not Lag); Technology 210 (Agency by Proof); `docs/holomaps/ai_self_improvement_holomap.md`. Law behind it: `universal_ontology.md` §21 «The Whole Breathes Through Its Cells» (Sasha «да!», 2026-12-16 22:22 MST).
+
+## Technology 212: The Holonic Console (пульт внутри пульта: эталоны и линзы как надстройки ИИ) (oral, Dec 17, 2026)
+
+> **Facet: Path.** *Reach for it when* you ask how a person (or an AI) works with the whole system at once: which etalon, through which lens, and where to go next.
+
+> *Oral · December 17, 2026 · Kind: technology is **Evolver's guess** (documentation etalon rule 5); Sasha decides. Written by technology.md. Status: probable (the pattern is already in daily use, see «How it is proven»).*
+
+### 🫀 Essence — in Sasha's words
+> «I am understanding here that I use etalons A LOT myself, and I type the reference to them, and an instruction to also update the etalon as Hark is using it. I also very often ask to look at something using a specific lens! WOW! We can have a set of lens with which to look at. So these are AI add-ons, not skills anymore. Like a select consoles within a console! Wow, the console is HOLONIC!!!» (2026-12-17, chat with Claude Code)
+> «I guess this one line is the launch sequence, isn't it? Added to each prompt.» (same message)
+
+### The formula
+1. **Two kinds of add-on.** An **etalon** does a job (input → output). A **lens** sets how to see (a number, a type of prism, a cycle). Both plug into the AI the same way: by name.
+2. **The launch line.** Every serious prompt carries one line: *which etalon · through which lens · and update the etalon after the run.* That line is the launch sequence.
+3. **Consoles within consoles.** A set of etalons and lenses chosen for one area is itself a console, and it sits as one button in a larger console. The Console is a holon: a whole made of wholes, at any depth.
+4. **One form for all.** Because every etalon carries the same card ([etalon-protocol.md](../core/etalon-protocol.md)), any console can hold any etalon from any author, and chains (A's output → B's input) need no hand wiring.
+
+### Why it is strong *(Evolver, interpretation)*
+- **Skills were flat; add-ons are nested.** A skill is one tool in a drawer. An add-on knows its parent, its feeds and its lens, so it can sit inside a larger whole and be zoomed into.
+- **The person's own habit becomes the interface.** Sasha already types «etalon X, through lens Y, update it after» by hand. The Console only makes that line a press.
+- **Every press grows the system** (Technology 211): the «update the etalon» part of the launch line is the exhale.
+
+### In one line
+The Console is a holon: etalons do, lenses see, and any set of them is itself one button in a larger Console.
+
+### How it is proven
+Already in use by hand: Sasha's prompts name an etalon, a lens and the update instruction; Hark runs them. Next proof: one console-within-a-console (a set of etalons + lenses for one area) runs as a single button, and an outside author's etalon drops into it with no wiring (S9 in `docs/core/synthesis/ai-synthesis-architecture.md`).
+
+### Cross-references — Connects to
+Technology 188 (Holonic App Store); Technology 190 (the site is the console); Technology 204 (The Etalon Grows by Its Own Use); Technology 211 (One Breath for Cell and Whole); `docs/core/etalon-protocol.md` (the form that makes nesting possible); `docs/core/holomap_presentation_etalon.md` § Mandala navigation (how a person moves through the nested Console); `universal_ontology.md` §4e–§4f (the lens catalogue: numbers × types of prism).
+
+## Technology 213: Phenomenology as Proof (феноменология как доказательство: пережитое не подделать, но можно проверить) (oral, Dec 17, 2026)
+
+> **Facet: Path.** *Reach for it when* you need to know whether a person really went through a shift, at scale and without an examiner: the proof of learning.
+
+> *Oral · December 17, 2026 · chat with Claude Code, after the Etalon Protocol v1.2. Kind: technology is **Evolver's guess** (documentation etalon rule 5); Sasha decides. Written by technology.md v0.2. Status: hypothesis (not yet run on real reports).*
+
+### 🫀 Essence — in Sasha's words
+> «AI OS Suite buttons, lens of seeing (seeing instruments), phase shift technologies, cycles, number prisms, and btw infographics! WHICH EACH IS A SHIFT, HENCE A BUTTON!!! And together, they make bundles of shifts, so bigger shifts. Right? So all our shifts then will be made into a graph of kinds where the different chains / combos of them lead to bigger results! So then a human that takes on a particular path continuously experiences shifts, and reports on them back.» (2026-12-17)
+> «They will have to leave a comment about "what they felt" - the phenomenology of it. And AI will be able to easily tell if it's true or not because phenomenology is the ultimate cryptography - it cannot be felt how another person experiences the event but it can be told from their recount of how it was for them. One way it works, the other it doesn't. Just like cryptography. … And this is how we solve for the proof of learning.» (same message)
+> «Also feels to me like an array of phase shift technologies.» (same message)
+
+### The formula
+1. **Every unit is a shift, so every unit is a button:** an AI OS button, a seeing lens, a Phase Shift Technology, a cycle, a number prism, an infographic. All carry the same card (`docs/core/etalon-protocol.md`).
+2. **Shifts chain into bigger shifts.** The cards' `feeds` links make a graph; a path through it is a bundle, and a bundle gives a bigger result than its parts. The library of technologies read this way is an array, not a list.
+3. **A person walks a path and reports each shift** in two parts: the measure (before → after, Technology 185, `docs/core/button_shift_measure.md`) and **the phenomenology**: what it was like, in their own words.
+4. **The report is the proof.** Living through it is easy one way and impossible the other: only the one who lived it can tell it from inside; anyone can check whether a telling carries the marks of a lived event. Like a signature: hard to make, easy to verify.
+
+### Why it is strong *(Evolver, interpretation)*
+- **It measures the change, not the completion.** Certificates and badges prove someone finished; this proves something happened in them.
+- **It scales with AI.** Reading a thousand reports for the marks of lived experience is exactly what a model does cheaply.
+- **The report is also the exhale** (Technology 211): each telling enriches the button it came from (button_shift_measure, «Feedback makes the button better»).
+
+### The common denominator: what makes a telling «signed» *(Evolver, interpretation; to test)*
+Known from research on first-person reports (micro-phenomenology, Petitmengin; the explicitation interview, Vermersch): lived accounts carry **specific moments, the body, a sequence in time, surprise, and the person's own words**; made-up or generic accounts carry generalities, the method's vocabulary, and the expected result.
+
+### Risk (Evolver, honest edge)
+**The asymmetry is weaker than in cryptography.** A capable writer, or a model, can produce plausible phenomenology. The fix: verify each report against **the person's own history** (their earlier reports, their baseline in their words, what they did after), the way a signature is checked against one person's key, not against «what experience sounds like». One telling alone is weak evidence; a consistent trajectory of tellings plus a change in action is strong. *(Hypothesis.)*
+
+### A living blockchain of evolution
+> Sasha, 2026-12-17, verbatim: «THIS IS AMAZING! It's almost like a living blockchain of evolution... Which can't be fully faked, only partially and only for a short time until it becomes obvious. PLEASE DOCUMENT.»
+
+*(Evolver, interpretation)* Each telling is a block, and it links to the person's earlier tellings: their baseline in their own words, what they said after the last shift, what they did since. A forged telling can fit one block, but it has to keep fitting every block before it and every action after it. So a fake survives a short while and then shows itself, the way a forged entry breaks a chain. **Short-term fakes are possible; long-term ones are not.** The longer someone walks, the stronger their proof becomes, and the record is theirs.
+
+### In one line
+A shift is proven when the person tells what it was like, and the telling fits them and no one else.
+
+### How it is proven
+Next proof: run the check on real reports from the first path (Gleb's Crossing or the next container): a blind reader (AI) separates true tellings from written-to-order ones, and the result matches the person's own verdict and later action. Prior art as far as Evolver knows (as of 2026-06 training, to verify): micro-phenomenology and explicitation interviews show the marks of lived reports; automated reflective-writing analytics grade reflection depth. No known source frames the lived report as a one-way proof of learning at scale. Not verified by a search.
+
+### Cross-references — Connects to
+Technology 185 (The Visible Shift — Measure in Their Words); Technology 204 (The Etalon Grows by Its Own Use); Technology 211 (One Breath for Cell and Whole); Technology 212 (The Holonic Console); `docs/core/button_shift_measure.md` (the measure this proof completes); `docs/core/etalon-protocol.md` § Graph of shifts; `docs/core/synthesis/ai-synthesis-architecture.md` (stitch row S9).
