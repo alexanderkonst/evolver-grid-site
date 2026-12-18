@@ -51,6 +51,26 @@ L1 and L2 start together (about 1–2 days). Then L3 and L4 in parallel (about 3
 ## Later: coordinated media burst (Sasha, 2026-11-22)
 Idea: at launch, invite every partner to a coordinated media burst for the game, all at once, so a large wave of players enters. Every module gains: players walk through the game and reach each partner's profile. To design: the social dynamic (why each partner joins and posts on the same day) and the economic mechanic (who earns what; ties to [referrals_both_ways.md](./referrals_both_ways.md)). Possible only because of the ecosystem approach. Timing: not at first launch; around late Q1 – mid 2027, Sasha to decide.
 
+## First wave on the Etalon Protocol (brief, Evolver, 2026-12-17; nothing sent)
+> Sasha, 2026-12-17: «Once this protocol is serious test ready, like for a first wave of invites to module creators we identify (how btw? please think through, give me a brief), than what will it mean, so I grok it? … And we will curate the modules, and send invites through a network of connectors, and somehow incentivize them? Give them an exclusive story? What else?»
+
+**What changed since plan v3.** L3 (self-serve intake) now exists as the card form at `/bring-your-module` (2026-12-17): the partner fills an Etalon Protocol card, and «connects to» is picked from the live registry (`/etalons.json`). L5 (public page, two doors) is where it goes live: `/etalon` gets the second door next to «Play now», on Sasha's yes.
+
+**What it means for the author.** One link → the form → their module arrives as a card with their name → Sasha's one review click (B9 of `etalon_birth_and_money_flow.md`) → it shows in the registry and the Console, chained to the etalons it feeds. Nothing goes live automatically before that click.
+
+**Who (curated, 10–15 people, not a list blast).** People whose work is already a shift with a visible result, and whose method plugs into one of our 49 etalons. Sources, in order: (1) Sasha's own warm base of practitioners and course-makers; (2) the people inside sources we already integrated (the B0 step, open sources only); (3) connectors (Boardy matches, community hosts) who each name two or three makers. Filter: can they fill the four starred fields in their own words? If not, they are a later wave.
+
+**How (through connectors, one link).** A connector introduces; Sasha writes the one message (sending is his); the link is `/bring-your-module`. No cold blast in wave one: the test is whether strangers can do §5 of the protocol alone.
+
+**Why they would (the incentive, in order of strength).**
+1. **Players** come to their own site (the 10% line, plan v3), with no work on their side.
+2. **Their name inside the protocol**: founding authors of the first etalons from outside the core, credited on the card and in the registry forever.
+3. **The story**: they are part of the first time a method became a plug-in shift in a holonic app store. An exclusive first-person story (their shift, their card, the chain it joined) told by Sasha, with their yes.
+4. **Chains earn**: their module gains value from what it feeds (`etalon_birth_and_money_flow.md` § The protocol opens an economy of authors).
+
+**Done when (the S9 test).** At least one wave-one author reaches L2 alone, and their etalon chains with one of ours through `feeds` with no hand mapping.
+Gate: Sasha picks the names and sends; Evolver drafts the shortlist only on his yes.
+
 ## Open for Sasha
 
 1. «Да» to start L1 + L2 now.

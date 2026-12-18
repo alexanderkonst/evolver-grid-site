@@ -12,7 +12,7 @@ attunement: "Wrap the existing course in the loop: tile, infographic series, tea
 input: "The course the author already has: its data file or the folder of materials, nothing else"
 output: "An app with one result: a tile, an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game"
 examples: []
-feeds: [course-landing, infographic]
+feeds: [course-landing]
 shift: "187 The Packaged Shift"
 summary: "A mini-training as an app with one result: tile (before/after icon, bold name, tagline), teaser infographic as lead magnet, closing infographic as integration, entry and invitation into the game"
 status: "v0 (2026-11-25)"

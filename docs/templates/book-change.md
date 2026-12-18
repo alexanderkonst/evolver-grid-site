@@ -12,7 +12,7 @@ attunement: "Plan the change as a dry run, then apply only what the plan said an
 input: "The ask verbatim, from Sasha's words or the issue, written as a change file with who, why and ask"
 output: "The change replayed across every card, language and surface that uses it, in new versions, with a replayable history"
 examples: []
-feeds: [infographic]
+feeds: []
 shift: "Craft (nearest 115)"
 summary: "One change to the Book of Psychoactive Infographics recomputed across its cards, languages and surfaces: a change file (`book/changes/`), `--plan` (the impact set, writes nothing), `--apply` (edit, re-render only what changed, bump versions, log), Wizard W1–W6"
 status: "v1.0 (2026-11-28; issue #580 L2)"

@@ -12,7 +12,7 @@ attunement: "Run the arc from the free call through reflection to the paid sessi
 input: "A person who booked the free Direction Call with two pre-call answers, a declared container, and for the paid session money paid plus human presence"
 output: "A person holding their one-sentence business in their own words and a clean yes or no to the next container"
 examples: []
-feeds: [session-reflection]
+feeds: [session-reflection, after-session]
 shift: "125 The Social Physics of the Mirror"
 summary: "The recognition ritual end to end: pre-call, the free call, the same-day reflection, the $555 2-hour session and its close; synthesized from 6 tellings"
 status: "in use (`/ignite`, Direction Calls, Founder-Market Fit Discovery Mastermind; entry door: 45-min Direction Call + webinar, Sasha 2026-10-27)"

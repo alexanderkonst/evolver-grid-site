@@ -5,7 +5,7 @@
 > **The finding behind v1:** the protocol already existed. 45 of 49 templates carried the same four fields in prose (meta-template §6a). v1 makes that hidden protocol explicit and machine-readable, and adds nothing on top of it.
 > Stitch row: **S9** in [ai-synthesis-architecture.md](synthesis/ai-synthesis-architecture.md) (Hark): «the format works as a protocol: etalons connect without pairwise stitching». §6 below is its test.
 
-Template: meta-template v3.6 · Version: v1.2 (when, summary, status: router and README generated) · Shift check: unknown
+Template: meta-template v3.6 · Version: v1.3 (§6 how it changes, §7 why it matters) · Shift check: unknown
 
 ## 1. What the protocol is (three things, nothing more)
 1. **Form:** one card for each etalon, written as YAML front matter at the top of its file (§2).
@@ -70,7 +70,20 @@ Commands: `npm run etalons:check` (report) · `npm run etalons:emit` (registry +
 4. Run `npm run etalons:check` until your file reads **L2**, then `npm run etalons:emit`.
 5. Open a pull request. Your etalon shows up in the registry and the feed with your name on it.
 
-## 6. The test (decides v2, or a step back)
+## 6. How the protocol changes: transcend and include
+> Sasha, 2026-12-17: «Since all parts are driven by universal ontology, they only evolve and thus include the previous version, don't overwrite it architecturally. Is that enough argument to be able to edit the protocol non-stop?»
+
+**Answer (Evolver, decided rule):** yes, for every change that **adds**, which is how growth works in the ontology: the new includes the old. So:
+- **Free, any time (minor version):** add a field, add a `kind`, add an optional rule, widen what is allowed. Every old card stays valid. v1.0 → v1.1 → v1.2 today were all of this kind.
+- **Never quietly (major version, with a path):** rename a field, remove one, make an optional field required, change what a field means. Each of these breaks cards that already exist. That is the one case transcend-and-include forbids, so it needs v2 plus a script that upgrades the old cards.
+- The check enforces it: `protocol: etalon/v0` and `etalon/v1` both stay valid. A new version must accept the old cards.
+
+## 7. Why it matters: from craft to infrastructure
+> Sasha, 2026-12-17: «wait WHAT? This sounds major. Please help me grok it.»
+
+*(Evolver, interpretation)* A **craft** lives in a master: it works as well as the master reads, judges and connects, and it grows only as fast as the master's attention. An **infrastructure** lives in a form: the form does the reading, judging and connecting, so it grows as fast as people use it. Until 2026-12-16 the etalons were a craft with one interpreter, Sasha (and AIs rereading the prose). Since 2026-12-17 a machine can read every etalon, check it, list it and chain it. Mail, roads and the internet crossed the same line: from «someone who knows the way» to «a shape anyone can follow». The master stops being the bottleneck and becomes the keeper of the form.
+
+## 8. The test (decides v2, or a step back)
 v1 **earns v2** (a public spec page and an import path from other repos) if, by **2027-01-15**, one of these happens:
 1. **S9 test (Hark):** two etalons from different authors combine through `feeds` with no manual mapping.
 2. **Author test:** one module author outside the core goes through §5 alone and reaches L2.

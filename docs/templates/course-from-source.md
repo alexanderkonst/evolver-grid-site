@@ -12,7 +12,7 @@ attunement: "Follow the 11 steps from the materials and the one-line result to a
 input: "Sasha's materials (recordings, slides, articles, infographics), the structure he sets, and the one-line result of the mini-training"
 output: "A mini-training: modules of micro-modules with a 90 s video, an infographic and an Ask AI button, plus a wizard path to one result"
 examples: []
-feeds: [course-as-app, course-landing, course-update, testimonial-clips]
+feeds: [course-as-app, course-landing, course-update]
 shift: "57 Campfire Networking"
 summary: "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overviews) from a body of work: workshops, an article, infographics"
 status: "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27"

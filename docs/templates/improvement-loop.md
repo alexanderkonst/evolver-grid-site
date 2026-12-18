@@ -12,7 +12,7 @@ attunement: "Land the next item, report it in meaning, update the plan, and add 
 input: "The plan of a long build as the source of truth, and its next item"
 output: "A landed item with a report in meaning, an updated plan, and a new line in the planning retro"
 examples: []
-feeds: [spec-handoff]
+feeds: []
 shift: "161 The Hexagon Cycle"
 summary: "The standing loop for long builds: work by plan, ship, report in meaning, review the plan, improve the planning itself (with a planning retro)"
 status: "in use (The Game of Being Me, from 2026-10-27)"

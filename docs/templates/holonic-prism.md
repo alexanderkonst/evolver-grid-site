@@ -13,7 +13,7 @@ attunement: "Run the prism on the thing and pass its one sentence to the layer b
 input: "The thing the user gives: a product, a module, a prompt, a page or a decision"
 output: "One block: Layer, Essence, Significance, Consequences, One sentence, and the sentence passed down to the layer below"
 examples: []
-feeds: []
+feeds: [conceptual-architecture, holonavigation, infographic]
 shift: "115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate)"
 summary: "Product // Module // Prompt: any layer seen at bedrock as Essence / Significance / Consequences, packed into one sentence and passed down; button «🔺 The whole thing in one sentence» in AI OS Clarify"
 status: "v1 (2026-11-19)"

@@ -13,7 +13,7 @@ attunement: "Read the thing from all 27 positions and land the reading in one ir
 input: "One thing to read: an artifact, a decision, a design or a strategy"
 output: "One unified reading seen from every position (27 positions) that ends in one concrete, irreversible act"
 examples: []
-feeds: [roasting, integral-synthesis]
+feeds: [roasting, holonavigation]
 shift: "15 Complete Seeing Guaranteed · 66 The 27th Perspective"
 summary: "One unified reading of anything from 27 positions (4 quadrants × 3 depths, the centre, the seeing of the seeing, then the one act); synthesized from 5 tellings"
 status: "in use (synthesis layers, roasts, `/27`, Hark specialty)"

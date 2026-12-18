@@ -12,7 +12,7 @@ attunement: "Read the whole transcript and mirror the session back to the practi
 input: "The full transcript, the client's CRM row and earlier session notes, the container's terms and the practitioner's goal"
 output: "A support-first reflection with snapshot, strengths, client words and blind spots, an infographic queue and a CRM pulse"
 examples: []
-feeds: []
+feeds: [infographic]
 shift: "Craft (candidate shift in template)"
 summary: "The mirror after a live session: support first, blind spots with timestamps, frameworks born live → infographic queue, energy read, holonic read (session → container → product class → unique business → field), one move"
 status: "v1 (first applied 2026-11-04)"

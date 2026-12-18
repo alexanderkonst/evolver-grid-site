@@ -12,7 +12,7 @@ attunement: "Write the issue from the product chain and the Definition of Done, 
 input: "Sasha's intent, the product chain behind it, the roadmap row, the 2 to 5 files a worker reads first and the source commit SHA"
 output: "An issue with task, scope, Definition of Done with evidence, files, verification, decisions and exit line, and a PR that proves itself"
 examples: []
-feeds: [site-routing-change, brand-element-change]
+feeds: [infographic]
 shift: "Craft (nearest 115)"
 summary: "An issue an agent can finish cold, three build gates, evidence that counts, PR rules and the review before merge; synthesized from 6 tellings"
 status: "in use (Hark → Claude Code / Codex)"

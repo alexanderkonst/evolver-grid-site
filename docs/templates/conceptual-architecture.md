@@ -12,7 +12,7 @@ attunement: "Write the whole in one sentence, then the person and shift, then gi
 input: "The brief (text, link, file or an existing page) naming what is being architected and what it is part of"
 output: "An architecture file: the whole in one sentence, sources, person and shift, skeleton or layers, laws, content, decisions left for the owner"
 examples: []
-feeds: [interface-etalon, holonic-prism]
+feeds: [interface-etalon]
 shift: "candidate 115 Articulation Is the Mechanism of Growth"
 summary: "The structure and content of anything before its look: Wizard W1–W7 (object → sources → one person, one shift → one sentence → structure → content → close) and the architecture file it fills; button 📐 in AI OS Design"
 status: "v1 (2026-12-06; first application: default page design, D12)"

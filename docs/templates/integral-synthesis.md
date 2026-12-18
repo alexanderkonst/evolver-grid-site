@@ -12,7 +12,7 @@ attunement: "Take the domain apart across its best exemplars and put it back as 
 input: "A domain (a function of a product) or a set of exemplars, plus the target it must serve and its owner"
 output: "One synthesis document (the reassembled whole, levels, elements with evidence, cut list, deltas, decisions) and a reusable invariant set"
 examples: []
-feeds: [holonic-seeing, roasting, holonic-prism, source-integration]
+feeds: [holonic-seeing, roasting, holonic-prism]
 shift: "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)"
 summary: "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner"
 status: "draft v0 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/)"

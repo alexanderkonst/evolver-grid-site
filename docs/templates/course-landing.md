@@ -12,7 +12,7 @@ attunement: "Draw the landing from the one data file with one component and link
 input: "The run line: the course slug, the CTA label and the teaser path (or none), plus the course data file and its source doc"
 output: "One landing at /academy/slug, drawn by one component from one data file, one click from the course"
 examples: []
-feeds: [infographic]
+feeds: []
 shift: "173 Sell the Shift, Not the Content (candidate)"
 summary: "The one landing of every mini-training at `/academy/<slug>`: one component (`CourseSalesPage.tsx`) fed by one data file (`courseSales.ts`), sections in one order (title, promise, level + category, version, what you get from course data, series or teaser once published, start CTA, related courses), gift-first voice, a links checklist (Academy, course page header, catalogue → landing; landing → course, related) with tests"
 status: "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)"

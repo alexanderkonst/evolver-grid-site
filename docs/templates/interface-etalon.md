@@ -12,7 +12,7 @@ attunement: "Place the product as a node in the one tree and write its node card
 input: "A conceptual architecture (or the brief), the product-map cell and the template-router"
 output: "One interface spec per product or module: node card, touch table and state table, placed in the one tree"
 examples: []
-feeds: [interface-etalon-example-education]
+feeds: []
 shift: "188 Holonic App Store"
 when:
   - task: "Turn a product's conceptual architecture into one tree a person can touch"

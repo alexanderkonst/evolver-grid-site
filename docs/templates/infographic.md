@@ -12,7 +12,7 @@ attunement: "Build the card from modules and run lint until it reads PASS"
 input: "One insight in Sasha's words, the Book contents and idea flow, and the choice of modules (skin, figure, prism, language)"
 output: "One card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS and the trace line"
 examples: []
-feeds: [book-change, holonic-prism, course-update, course-as-app, spec-handoff]
+feeds: [course-as-app, course-landing]
 shift: "Craft (nearest 115)"
 summary: "One insight as one card of the Book of Psychoactive Infographics, built from seven modules (Style, Title, Visual harmony, Invariants, Numeric prism, Languages, Lint and DoD), each with its own version, code and lint rules (`docs/assets/infographics/kit/modules.yaml`); Wizard W1–W6; the first principle Title = the shift"
 status: "v2.0 (2026-11-28; issue #580 L0)"

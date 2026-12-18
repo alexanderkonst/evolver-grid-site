@@ -12,7 +12,7 @@ attunement: "Run the five-step cycle: transmission, router, apply, roast, edit t
 input: "Sasha names a vision, a formula or a workflow in chat"
 output: "A new or improved template, recorded close to his words, with a version and a Template change line"
 examples: []
-feeds: [template-router, linguistic-etalon, roasting]
+feeds: [linguistic-etalon, roasting]
 when:
   - task: "Anything else / a new template"
 ---

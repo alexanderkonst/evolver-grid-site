@@ -33,7 +33,9 @@
         }
       ],
       "file": "docs/templates/after-session.md",
-      "fed_by": []
+      "fed_by": [
+        "session-script"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -77,9 +79,7 @@
       "input": "The ask verbatim, from Sasha's words or the issue, written as a change file with who, why and ask",
       "output": "The change replayed across every card, language and surface that uses it, in new versions, with a replayable history",
       "examples": [],
-      "feeds": [
-        "infographic"
-      ],
+      "feeds": [],
       "shift": "Craft (nearest 115)",
       "summary": "One change to the Book of Psychoactive Infographics recomputed across its cards, languages and surfaces: a change file (`book/changes/`), `--plan` (the impact set, writes nothing), `--apply` (edit, re-render only what changed, bump versions, log), Wizard W1–W6",
       "status": "v1.0 (2026-11-28; issue #580 L2)",
@@ -90,9 +90,7 @@
         }
       ],
       "file": "docs/templates/book-change.md",
-      "fed_by": [
-        "infographic"
-      ]
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -119,9 +117,7 @@
         }
       ],
       "file": "docs/templates/brand-element-change.md",
-      "fed_by": [
-        "spec-handoff"
-      ]
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -170,8 +166,7 @@
       "output": "An architecture file: the whole in one sentence, sources, person and shift, skeleton or layers, laws, content, decisions left for the owner",
       "examples": [],
       "feeds": [
-        "interface-etalon",
-        "holonic-prism"
+        "interface-etalon"
       ],
       "shift": "candidate 115 Articulation Is the Mechanism of Growth",
       "summary": "The structure and content of anything before its look: Wizard W1–W7 (object → sources → one person, one shift → one sentence → structure → content → close) and the architecture file it fills; button 📐 in AI OS Design",
@@ -182,7 +177,9 @@
         }
       ],
       "file": "docs/templates/conceptual-architecture.md",
-      "fed_by": []
+      "fed_by": [
+        "holonic-prism"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -254,8 +251,7 @@
       "output": "An app with one result: a tile, an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game",
       "examples": [],
       "feeds": [
-        "course-landing",
-        "infographic"
+        "course-landing"
       ],
       "shift": "187 The Packaged Shift",
       "summary": "A mini-training as an app with one result: tile (before/after icon, bold name, tagline), teaser infographic as lead magnet, closing infographic as integration, entry and invitation into the game",
@@ -269,7 +265,6 @@
       "fed_by": [
         "course-from-source",
         "course-update",
-        "cult-icon",
         "digital-initiation",
         "infographic"
       ]
@@ -291,8 +286,7 @@
       "feeds": [
         "course-as-app",
         "course-landing",
-        "course-update",
-        "testimonial-clips"
+        "course-update"
       ],
       "shift": "57 Campfire Networking",
       "summary": "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overviews) from a body of work: workshops, an article, infographics",
@@ -319,9 +313,7 @@
       "input": "The run line: the course slug, the CTA label and the teaser path (or none), plus the course data file and its source doc",
       "output": "One landing at /academy/slug, drawn by one component from one data file, one click from the course",
       "examples": [],
-      "feeds": [
-        "infographic"
-      ],
+      "feeds": [],
       "shift": "173 Sell the Shift, Not the Content (candidate)",
       "summary": "The one landing of every mini-training at `/academy/<slug>`: one component (`CourseSalesPage.tsx`) fed by one data file (`courseSales.ts`), sections in one order (title, promise, level + category, version, what you get from course data, series or teaser once published, start CTA, related courses), gift-first voice, a links checklist (Academy, course page header, catalogue → landing; landing → course, related) with tests",
       "status": "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)",
@@ -333,7 +325,8 @@
       "file": "docs/templates/course-landing.md",
       "fed_by": [
         "course-as-app",
-        "course-from-source"
+        "course-from-source",
+        "infographic"
       ]
     },
     {
@@ -367,8 +360,7 @@
       ],
       "file": "docs/templates/course-update.md",
       "fed_by": [
-        "course-from-source",
-        "infographic"
+        "course-from-source"
       ]
     },
     {
@@ -385,11 +377,7 @@
       "input": "Sasha's reading of the thing's code in his words, and his hand sketch or his pick among three AI sketches",
       "output": "One icon per thing (RGBA 1024 and 128, per theme) with its DNA card, in one visual language across the game and the site",
       "examples": [],
-      "feeds": [
-        "infographic",
-        "digital-initiation",
-        "course-as-app"
-      ],
+      "feeds": [],
       "when": [
         {
           "task": "Design an icon for the game, a course or a product at cult level, starting from the thing's code"
@@ -429,7 +417,6 @@
       ],
       "file": "docs/templates/digital-initiation.md",
       "fed_by": [
-        "cult-icon",
         "initiation"
       ]
     },
@@ -497,8 +484,6 @@
       "output": "Maps 0 to 8, the one shift with its proof signal, the technology, first step, trace and date of the next See, and a five-line summary",
       "examples": [],
       "feeds": [
-        "holonic-seeing",
-        "holonic-prism",
         "roasting"
       ],
       "shift": "182 The Holo-Trinity: See · Focus · Act · 181 Holomethodology of Phase Shifts",
@@ -510,7 +495,10 @@
         }
       ],
       "file": "docs/templates/holonavigation.md",
-      "fed_by": []
+      "fed_by": [
+        "holonic-prism",
+        "holonic-seeing"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -527,7 +515,11 @@
       "input": "The thing the user gives: a product, a module, a prompt, a page or a decision",
       "output": "One block: Layer, Essence, Significance, Consequences, One sentence, and the sentence passed down to the layer below",
       "examples": [],
-      "feeds": [],
+      "feeds": [
+        "conceptual-architecture",
+        "holonavigation",
+        "infographic"
+      ],
       "shift": "115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate)",
       "summary": "Product // Module // Prompt: any layer seen at bedrock as Essence / Significance / Consequences, packed into one sentence and passed down; button «🔺 The whole thing in one sentence» in AI OS Clarify",
       "status": "v1 (2026-11-19)",
@@ -538,9 +530,6 @@
       ],
       "file": "docs/templates/holonic-prism.md",
       "fed_by": [
-        "conceptual-architecture",
-        "holonavigation",
-        "infographic",
         "integral-synthesis"
       ]
     },
@@ -561,7 +550,7 @@
       "examples": [],
       "feeds": [
         "roasting",
-        "integral-synthesis"
+        "holonavigation"
       ],
       "shift": "15 Complete Seeing Guaranteed · 66 The 27th Perspective",
       "summary": "One unified reading of anything from 27 positions (4 quadrants × 3 depths, the centre, the seeing of the seeing, then the one act); synthesized from 5 tellings",
@@ -573,7 +562,6 @@
       ],
       "file": "docs/templates/holonic-seeing.md",
       "fed_by": [
-        "holonavigation",
         "integral-synthesis"
       ]
     },
@@ -591,9 +579,7 @@
       "input": "The plan of a long build as the source of truth, and its next item",
       "output": "A landed item with a report in meaning, an updated plan, and a new line in the planning retro",
       "examples": [],
-      "feeds": [
-        "spec-handoff"
-      ],
+      "feeds": [],
       "shift": "161 The Hexagon Cycle",
       "summary": "The standing loop for long builds: work by plan, ship, report in meaning, review the plan, improve the planning itself (with a planning retro)",
       "status": "in use (The Game of Being Me, from 2026-10-27)",
@@ -622,11 +608,8 @@
       "output": "One card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS and the trace line",
       "examples": [],
       "feeds": [
-        "book-change",
-        "holonic-prism",
-        "course-update",
         "course-as-app",
-        "spec-handoff"
+        "course-landing"
       ],
       "shift": "Craft (nearest 115)",
       "summary": "One insight as one card of the Book of Psychoactive Infographics, built from seven modules (Style, Title, Visual harmony, Invariants, Numeric prism, Languages, Lint and DoD), each with its own version, code and lint rules (`docs/assets/infographics/kit/modules.yaml`); Wizard W1–W6; the first principle Title = the shift",
@@ -644,11 +627,10 @@
       "file": "docs/templates/infographic.md",
       "fed_by": [
         "after-session",
-        "book-change",
-        "course-as-app",
-        "course-landing",
         "course-update",
-        "cult-icon"
+        "holonic-prism",
+        "session-reflection",
+        "spec-handoff"
       ]
     },
     {
@@ -696,8 +678,7 @@
       "feeds": [
         "holonic-seeing",
         "roasting",
-        "holonic-prism",
-        "source-integration"
+        "holonic-prism"
       ],
       "shift": "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)",
       "summary": "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner",
@@ -708,9 +689,7 @@
         }
       ],
       "file": "docs/templates/integral-synthesis.md",
-      "fed_by": [
-        "holonic-seeing"
-      ]
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -728,9 +707,7 @@
       "examples": [],
       "feeds": [],
       "file": "docs/templates/interface-etalon-example-education.md",
-      "fed_by": [
-        "interface-etalon"
-      ]
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -746,9 +723,7 @@
       "input": "A conceptual architecture (or the brief), the product-map cell and the template-router",
       "output": "One interface spec per product or module: node card, touch table and state table, placed in the one tree",
       "examples": [],
-      "feeds": [
-        "interface-etalon-example-education"
-      ],
+      "feeds": [],
       "shift": "188 Holonic App Store",
       "when": [
         {
@@ -826,7 +801,6 @@
       "output": "A new or improved template, recorded close to his words, with a version and a Template change line",
       "examples": [],
       "feeds": [
-        "template-router",
         "linguistic-etalon",
         "roasting"
       ],
@@ -1019,7 +993,9 @@
       "input": "The full transcript, the client's CRM row and earlier session notes, the container's terms and the practitioner's goal",
       "output": "A support-first reflection with snapshot, strengths, client words and blind spots, an infographic queue and a CRM pulse",
       "examples": [],
-      "feeds": [],
+      "feeds": [
+        "infographic"
+      ],
       "shift": "Craft (candidate shift in template)",
       "summary": "The mirror after a live session: support first, blind spots with timestamps, frameworks born live → infographic queue, energy read, holonic read (session → container → product class → unique business → field), one move",
       "status": "v1 (first applied 2026-11-04)",
@@ -1049,7 +1025,8 @@
       "output": "A person holding their one-sentence business in their own words and a clean yes or no to the next container",
       "examples": [],
       "feeds": [
-        "session-reflection"
+        "session-reflection",
+        "after-session"
       ],
       "shift": "125 The Social Physics of the Mirror",
       "summary": "The recognition ritual end to end: pre-call, the free call, the same-day reflection, the $555 2-hour session and its close; synthesized from 6 tellings",
@@ -1164,9 +1141,7 @@
         }
       ],
       "file": "docs/templates/site-routing-change.md",
-      "fed_by": [
-        "spec-handoff"
-      ]
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -1193,8 +1168,7 @@
       ],
       "file": "docs/templates/source-integration.md",
       "fed_by": [
-        "course-update",
-        "integral-synthesis"
+        "course-update"
       ]
     },
     {
@@ -1212,8 +1186,7 @@
       "output": "An issue with task, scope, Definition of Done with evidence, files, verification, decisions and exit line, and a PR that proves itself",
       "examples": [],
       "feeds": [
-        "site-routing-change",
-        "brand-element-change"
+        "infographic"
       ],
       "shift": "Craft (nearest 115)",
       "summary": "An issue an agent can finish cold, three build gates, evidence that counts, PR rules and the review before merge; synthesized from 6 tellings",
@@ -1226,9 +1199,7 @@
       "file": "docs/templates/spec-handoff.md",
       "fed_by": [
         "course-update",
-        "digital-initiation",
-        "improvement-loop",
-        "infographic"
+        "digital-initiation"
       ]
     },
     {
@@ -1328,9 +1299,7 @@
       "summary": "Task → template map every agent (Hark, Claude Code, Codex) runs before producing anything; the load-bearing `//` between Sasha's method and the agents",
       "status": "v1 (2026-11-19)",
       "file": "docs/templates/template-router.md",
-      "fed_by": [
-        "meta-template"
-      ]
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -1357,8 +1326,7 @@
       ],
       "file": "docs/templates/testimonial-clips.md",
       "fed_by": [
-        "after-session",
-        "course-from-source"
+        "after-session"
       ]
     },
     {
