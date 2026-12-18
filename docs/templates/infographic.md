@@ -1,3 +1,27 @@
+---
+protocol: etalon/v1
+id: infographic
+button: "One insight, one card, in the Book"
+version: 2.7.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One card of the Book where the title is the shift and a reader of the title alone says the insight back"
+calibration: "A reader of the title alone says the insight back, and the card's lint line reads PASS"
+attunement: "Build the card from modules and run lint until it reads PASS"
+input: "One insight in Sasha's words, the Book contents and idea flow, and the choice of modules (skin, figure, prism, language)"
+output: "One card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS and the trace line"
+examples: []
+feeds: [book-change, holonic-prism, course-update, course-as-app, spec-handoff]
+shift: "Craft (nearest 115)"
+summary: "One insight as one card of the Book of Psychoactive Infographics, built from seven modules (Style, Title, Visual harmony, Invariants, Numeric prism, Languages, Lint and DoD), each with its own version, code and lint rules (`docs/assets/infographics/kit/modules.yaml`); Wizard W1–W6; the first principle Title = the shift"
+status: "v2.0 (2026-11-28; issue #580 L0)"
+when:
+  - task: "One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor"
+    at: "v2.5 (modules M1–M7; code in `docs/assets/infographics/kit/`)"
+  - task: "A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back)"
+    at: "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
+---
 # Template · Infographic card · v2.7 (2026-12-14)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.

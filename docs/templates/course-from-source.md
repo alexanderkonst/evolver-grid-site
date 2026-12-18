@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: course-from-source
+button: "A mini-course from your body of work"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A mini-training of micro-modules with one idea each and a wizard path to one result, signed by Sasha under every word"
+calibration: "Someone who watched the episodes writes or books on their own, with no outreach first, and names the idea that pulled them in"
+attunement: "Follow the 11 steps from the materials and the one-line result to a live, signed mini-training"
+input: "Sasha's materials (recordings, slides, articles, infographics), the structure he sets, and the one-line result of the mini-training"
+output: "A mini-training: modules of micro-modules with a 90 s video, an infographic and an Ask AI button, plus a wizard path to one result"
+examples: []
+feeds: [course-as-app, course-landing, course-update, testimonial-clips]
+shift: "57 Campfire Networking"
+summary: "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overviews) from a body of work: workshops, an article, infographics"
+status: "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27"
+when:
+  - task: "Mini-course from a body of work"
+---
 # Mini-Training Constructor (Course-from-Source Template)
 
 > How *Activate Your Dormant Potential* was built; the reusable way to turn any body of Sasha's work (workshops, an article, infographics) into a mini-course.

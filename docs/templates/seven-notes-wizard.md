@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: seven-notes-wizard
+button: "Where your whole stands on its growth path"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A person or an AI looks at any whole and in minutes knows which note it stands on, what blocks the next one and how the next step will be proven"
+calibration: "Each step passes quality filters F1 to F4: the author approved it, it worked for another, the fit was measured, and it can roll back"
+attunement: "Run W1 to W7 and name the one next action that moves the whole toward the proof"
+input: "Any whole (a business, a craft, a team, a corpus, an AI) and its author"
+output: "The whole's note number with evidence, the block, the proof signal and checker, the filter score, one next action and a trace line"
+examples: []
+feeds: []
+shift: "self-improvement etalon on itself"
+summary: "Places any whole on the seven notes of growth: note with evidence, block (work or outside push), proof and checker, quality filters F1–F4, next step, trace"
+status: "working draft v0.1 (2026-12-16; first run: self-improvement etalon)"
+when:
+  - task: "Place any whole (business, craft, team, corpus, AI) on its seven notes: which note, what blocks, how the next is proven"
+    at: "(W1–W7, quality filters F1–F4)"
+---
 # Seven Notes Wizard: place any whole on its growth path (v0.1, working draft)
 
 *Created 2026-12-16 22:20 MST on Sasha's request («сделай визард», 22:16 MST). Makes the self-improvement etalon (`docs/holomaps/ai_self_improvement_holomap.md`) pressable: it described the seven notes but could not be run. First run: the etalon on itself (below). Status: working draft until one run on a whole we did not write, done by someone else.*

@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: session-reflection
+button: "What the session really showed"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A support-first, evidence-based reflection of a live session, an infographic queue of frameworks born live, and a CRM pulse"
+calibration: "Every claim carries a timestamp or verbatim quote, support is at least as long as the critique, and Sasha names one thing he will do differently or draws one framework"
+attunement: "Read the whole transcript and mirror the session back to the practitioner: what was strong, what landed, the blind spots"
+input: "The full transcript, the client's CRM row and earlier session notes, the container's terms and the practitioner's goal"
+output: "A support-first reflection with snapshot, strengths, client words and blind spots, an infographic queue and a CRM pulse"
+examples: []
+feeds: []
+shift: "Craft (candidate shift in template)"
+summary: "The mirror after a live session: support first, blind spots with timestamps, frameworks born live → infographic queue, energy read, holonic read (session → container → product class → unique business → field), one move"
+status: "v1 (first applied 2026-11-04)"
+when:
+  - task: "Reflection after a client session"
+---
 # Session Reflection: the mirror after a live session
 
 *Created 2026-11-04 by Evolver at Sasha's request (chat, dictated): «придумай шаблон, как ты мне будешь давать… рефлексию, поддержку в том числе, то есть не только искать какие-то негативные моменты, дырки, но… слепые пятна… что было очень круто… ловить фреймворки и делать из них инфографику… рефлексировать не только в рамках этой одной сессии… но и в рамках контейнера… подобных контейнеров… всего моего уникального бизнеса… каждого холонического уровня». First applied to a mentorship session the same day (private client file).*

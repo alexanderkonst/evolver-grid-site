@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: session-script
+button: "A session that ends in clear direction"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A person walks out holding their one-sentence business in their own words, recognized rather than learned, and a clean yes or no to the next container"
+calibration: "In the session the person says the gap in their own words (that's exactly it), and nothing at the door needed persuading"
+attunement: "Run the arc from the free call through reflection to the paid session: promise, work, recognition"
+input: "A person who booked the free Direction Call with two pre-call answers, a declared container, and for the paid session money paid plus human presence"
+output: "A person holding their one-sentence business in their own words and a clean yes or no to the next container"
+examples: []
+feeds: [session-reflection]
+shift: "125 The Social Physics of the Mirror"
+summary: "The recognition ritual end to end: pre-call, the free call, the same-day reflection, the $555 2-hour session and its close; synthesized from 6 tellings"
+status: "in use (`/ignite`, Direction Calls, Founder-Market Fit Discovery Mastermind; entry door: 45-min Direction Call + webinar, Sasha 2026-10-27)"
+when:
+  - task: "Direction call / $555 session / recognition ritual"
+---
 # Session script: the recognition ritual (free call → reflection → the $555 2-hour session)
 
 *Canonical template, synthesized 2026-10-27 by Evolver from six tellings (Genealogy at the end). It holds the whole path one person walks with Sasha, from the first booked call to the paid 2-hour session and its close. Where tellings differ, the newest Sasha-confirmed one wins (Sasha's decisions of 2026-10-27 on the entry door and the name; before them Funnel v5, 2026-10-19, and the live `/ignite` page); older claims stay as dated notes. The minute plan in §5 is a composition of the sources, marked as such, for Sasha to confirm on the next session.*

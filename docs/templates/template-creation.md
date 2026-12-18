@@ -1,3 +1,23 @@
+---
+protocol: etalon/v1
+id: template-creation
+button: "A new part, born in the image of the whole (candidate label)"
+version: 0.2.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "New etalons, and new versions of existing ones, each in the image of the whole: a place, a name that holds, a step list, a check, a version and a trace"
+calibration: "A fresh agent can write a new etalon from this file alone, and it passes the router, the linguistic etalon and a roast"
+attunement: "Move through four steps (notice, place, write, live) and give the new etalon one form of six lines"
+input: "A noticed gap or a method Sasha names, with the router and README checked for duplicates"
+output: "A new etalon file or a new version of one, with its place, name, steps, check, version and trace"
+examples: []
+feeds: []
+shift: "Craft (nearest 115)"
+when:
+  - task: "How a new etalon is born and grows: notice what came out better, find its place (does one exist? new version or new etalon next to its parent), check the name, write it in the image of the whole, live it, roast, release a version with parent and trace; rules for an agent adding one alone (L0 / L1 to Sasha first)"
+    at: "(**DRAFT v0.1**, awaiting Sasha; the same rules still live in meta-template.md)"
+---
 # Template creation: how an etalon grows, like a cone
 
 > **DRAFT v0.1: awaiting Sasha's approval.** Button (= the result), candidate, awaits Sasha and the [linguistic-etalon.md](./linguistic-etalon.md) check: **A new part, born in the image of the whole**. Source: Sasha, 2026-12-08 21:49 MST, issue #680 (approved assembling the etalon of etalon creation into one file; «the cornerstone: everything starts and ends with it»); Sasha, 2026-12-08 22:30 MST, issue #680 comment (approved the skeleton below as the frame; HOLD lifted). Built by [meta-template.md](./meta-template.md) itself (§6 meta-description, §9 Wizard + Template). Routed by [template-router.md](./template-router.md) (its step 2).

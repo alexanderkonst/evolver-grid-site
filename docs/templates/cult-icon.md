@@ -1,3 +1,21 @@
+---
+protocol: etalon/v1
+id: cult-icon
+button: "An icon that is a small art object"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Every icon is a small art object: the reading of the thing's code, carried in layers, in real materials, with a living hand"
+calibration: "Sasha, seeing the icon cold, says it is cult, and a stranger can name one layer of meaning without being told"
+attunement: "Read the thing's code in Sasha's words, sketch by hand or pick one of three sketches, and measure it against the frozen exemplars"
+input: "Sasha's reading of the thing's code in his words, and his hand sketch or his pick among three AI sketches"
+output: "One icon per thing (RGBA 1024 and 128, per theme) with its DNA card, in one visual language across the game and the site"
+examples: []
+feeds: [infographic, digital-initiation, course-as-app]
+when:
+  - task: "Design an icon for the game, a course or a product at cult level, starting from the thing's code"
+---
 # Template · Cult icon · draft v0.1 (2026-12-10)
 
 > **DRAFT v0.1, awaiting Sasha's yes.** Source: Sasha, 2026-12-10 12:03 CST (voice, chat of the design project): the game's current icons fit «a mid-quality RPG», far from cult; the cult level already exists where he invented the sign himself: the hand symbols, the 3D title frame and elements, and the Holonic App Store course icons. «Нам нужно будет произвести эталон создание культовых иконок… начни делать такой эталон и оттолкнись от тех эталонов, которые у нас уже существуют». Open question in his words: will the first input be a human's (his) or can AI reach cult from the existing exemplars alone? «можно делать и так и так». Nothing below is new doctrine: every rule is read from an exemplar that he already approved; the source is named on each line.

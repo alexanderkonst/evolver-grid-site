@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: book-change
+button: "One change, the whole Book recomputed, in a version"
+version: 1.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A Book where a change is a file: every card, language and page that uses it is recomputed in a new version"
+calibration: "After a change, book_build --check prints in sync, lint PASS, and the change file holds the plan and the result"
+attunement: "Plan the change as a dry run, then apply only what the plan said and rebuild"
+input: "The ask verbatim, from Sasha's words or the issue, written as a change file with who, why and ask"
+output: "The change replayed across every card, language and surface that uses it, in new versions, with a replayable history"
+examples: []
+feeds: [infographic]
+shift: "Craft (nearest 115)"
+summary: "One change to the Book of Psychoactive Infographics recomputed across its cards, languages and surfaces: a change file (`book/changes/`), `--plan` (the impact set, writes nothing), `--apply` (edit, re-render only what changed, bump versions, log), Wizard W1–W6"
+status: "v1.0 (2026-11-28; issue #580 L2)"
+when:
+  - task: "A change to the Book that reaches several cards, languages or surfaces: a wording, a term, a claim, a card moved to another section (plan, apply, versions, history in `book/changes/`)"
+    at: "v1.0 (engine `docs/assets/infographics/kit/book_change.py`)"
+---
 # Template · Book change · v1.1 (2026-12-02)
 
 How one change to the *Book of Psychoactive Infographics* (a better wording, a card in a better place, a new term, a sharper claim) reaches every card, every language and every surface that uses it, fast, checked and in a version. The Book's contents stay in one place, [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md); the change engine only edits what that page's manifest [book.yaml](../assets/infographics/book/book.yaml) and the card specs say, and then runs the build. Code and commands: [kit/README.md → Change engine](../assets/infographics/kit/README.md#change-engine-issue-580-w2); the card format it edits: [infographic.md](./infographic.md).

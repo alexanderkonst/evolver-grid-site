@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: holonic-seeing
+kind: lens
+button: "One reading from every position"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A reading seen from every position that names something no single position caught and ends in one concrete act"
+calibration: "The reading names something no single position caught, and ends in one concrete action"
+attunement: "Read the thing from all 27 positions and land the reading in one irreversible act"
+input: "One thing to read: an artifact, a decision, a design or a strategy"
+output: "One unified reading seen from every position (27 positions) that ends in one concrete, irreversible act"
+examples: []
+feeds: [roasting, integral-synthesis]
+shift: "15 Complete Seeing Guaranteed · 66 The 27th Perspective"
+summary: "One unified reading of anything from 27 positions (4 quadrants × 3 depths, the centre, the seeing of the seeing, then the one act); synthesized from 5 tellings"
+status: "in use (synthesis layers, roasts, `/27`, Hark specialty)"
+when:
+  - task: "One unified reading from all positions"
+---
 # Holonic Seeing: the 27-position instrument
 
 *Canonical template, synthesized 2026-10-27 by Evolver from five tellings of the same instrument (Genealogy at the end). Sasha's public paper at [findyourtoptalent.com/27](https://findyourtoptalent.com/27) (`src/pages/IntegralTheoryUpgrade1.tsx`) is the newest Sasha-signed telling and wins where tellings differ; older claims stay as dated notes. Nothing here is new doctrine: every line traces to a source.*

@@ -1,3 +1,21 @@
+---
+protocol: etalon/v1
+id: meta-template
+button: "The template of templates"
+version: 3.6.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A template is how a shift Sasha sees becomes repeatable without him: one cycle and one line, every part in the image of the whole"
+calibration: "Every finished piece of work ends with one line, Template change: … (or none), and the growth check of §6b"
+attunement: "Run the five-step cycle: transmission, router, apply, roast, edit the template with a new version"
+input: "Sasha names a vision, a formula or a workflow in chat"
+output: "A new or improved template, recorded close to his words, with a version and a Template change line"
+examples: []
+feeds: [template-router, linguistic-etalon, roasting]
+when:
+  - task: "Anything else / a new template"
+---
 # The Meta-Template: the template of templates
 
 ## Core v3 (one screen) · Version: v3.6 · 2026-12-15 (v3.6: prisms and contradictions, §9b; v3.5: the door and its rabbit hole, §9a; v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)

@@ -31,3 +31,6 @@ After the before/after mark the person leaves feedback that enriches the button:
 
 ## Also
 A first, rudimentary **quality control** for the whole library (Sasha).
+
+## The telling is the proof (2026-12-17)
+After the before/after mark, the person also says what it was like. That telling, checked against their own earlier tellings, is the proof that the shift happened: Technology 213 «Phenomenology as Proof» (`docs/01-vision/phase_shift_technology_library.md`).

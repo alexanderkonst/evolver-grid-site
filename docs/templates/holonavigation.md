@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: holonavigation
+button: "A system seen whole, with its one next shift (candidate label)"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One map of the whole, one weakest load-bearing module, one shift with a proof signal, one first step this week, one trace"
+calibration: "From the five-line summary the owner can say the module, the phase, the shift and the first step"
+attunement: "See the system whole, focus on its one shift, act with a first step, trace it, and set a dated next reading"
+input: "A system (its name, scale, owner) and its material (docs, notes, transcripts, numbers), and an existing holomap where one exists"
+output: "Maps 0 to 8, the one shift with its proof signal, the technology, first step, trace and date of the next See, and a five-line summary"
+examples: []
+feeds: [holonic-seeing, holonic-prism, roasting]
+shift: "182 The Holo-Trinity: See · Focus · Act · 181 Holomethodology of Phase Shifts"
+summary: "A system seen whole and moved: See (steps 0–8: boundary, primitives, who, what for, where now, how it moves, what is exchanged, how it is built, where it leads) → Aim (step 9: the weakest load-bearing module, the system's phase, one shift, its proof signal) → Act (step 10: one library technology, the first small step, the trace, the date of the next See) → See again. Holomaps as the See layer (the 27 × 7 backbone and the family of maps), the self-refreshing loop, scales from person to planet, platform and business read as one system, boost from Scharmer, Rumelt and Wardley as checks; Wizard W1–W7, DoD, contradictions between tellings listed; synthesized from the holomap / holonavigation corpus"
+status: "draft v1 (2026-12-09; issue #673; not yet run cold)"
+when:
+  - task: "See any system whole (person, venture, platform, partnership, planet; platform work and business work on one map), find its weakest load-bearing module, choose the one shift and its first step, trace, See again; build or read a holomap"
+---
 # Holonavigation: see a system whole, find its one shift, act, trace, see again
 
 > Button (= the result), candidate, awaits Sasha and the [linguistic-etalon.md](./linguistic-etalon.md) check: **A system seen whole, with its one next shift**. Source: Sasha, 2026-10-30 (Holo-Trinity, Technology 182; approach named **Holonavigation**, approved the same day); Sasha, 2026-12-08, issue #673 («Найди все и прочитай прежде чем делать этот эталон» / *translated:* "Find everything and read it before making this etalon"). Template: [meta-template.md](./meta-template.md) §9 (Wizard + Template). Routed by [template-router.md](./template-router.md).

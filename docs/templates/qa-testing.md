@@ -1,3 +1,19 @@
+---
+protocol: etalon/v1
+id: qa-testing
+button: "Superseded: see calibration"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Superseded stub; its content is folded into calibration v1"
+calibration: "Superseded; use calibration for any check against the etalon"
+attunement: "Open calibration.md and run it instead"
+input: "Open (superseded stub; nothing derivable)"
+output: "Open (superseded stub; nothing derivable)"
+examples: []
+feeds: []
+---
 # QA and testing (v0, superseded)
 
 *Superseded 2026-11-27 by [calibration.md](./calibration.md) v1 («Сверка с эталоном»). v0 content is preserved in git history (commit 91296e9) and folded into calibration v1; see its Genealogy.*

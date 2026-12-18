@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: integral-synthesis
+button: "Wholeness («Цельность»)"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A domain seen as a small set of invariant tasks, each answered once, reassembled as one whole from its best exemplars"
+calibration: "Does every element carry evidence, and does the document end in a cut list and a short list of decisions for the owner?"
+attunement: "Take the domain apart across its best exemplars and put it back as one whole"
+input: "A domain (a function of a product) or a set of exemplars, plus the target it must serve and its owner"
+output: "One synthesis document (the reassembled whole, levels, elements with evidence, cut list, deltas, decisions) and a reusable invariant set"
+examples: []
+feeds: [holonic-seeing, roasting, holonic-prism, source-integration]
+shift: "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)"
+summary: "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner"
+status: "draft v0 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/)"
+when:
+  - task: "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
+---
 # Integral Holonic Deep Synthesis: take a domain apart across its best exemplars, put it back together as one whole
 
 > Button (= the result): **Wholeness** («Цельность»), the common denominator of the best solutions; input: a domain or a set of exemplars ([meta-template.md](./meta-template.md) §Console buttons, Sasha 2026-11-26). Earlier long form: *One whole, built from what works everywhere.* Repo file name: `docs/templates/integral-synthesis.md`. Routed by [template-router.md](./template-router.md). Template: meta-template. Draft v0, 2026-11-24, written by Evolver (Hark) in parallel with its first application, game navigation.

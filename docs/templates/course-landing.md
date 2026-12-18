@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: course-landing
+button: "A course page that names the promise and opens the course in one click"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: course-as-app
+etalon: "Every course has the same landing: the promise in one line, the course as a gift with one button, filled from the course data"
+calibration: "A visitor who opened the landing presses the one button and starts the course"
+attunement: "Draw the landing from the one data file with one component and link it both ways to the course"
+input: "The run line: the course slug, the CTA label and the teaser path (or none), plus the course data file and its source doc"
+output: "One landing at /academy/slug, drawn by one component from one data file, one click from the course"
+examples: []
+feeds: [infographic]
+shift: "173 Sell the Shift, Not the Content (candidate)"
+summary: "The one landing of every mini-training at `/academy/<slug>`: one component (`CourseSalesPage.tsx`) fed by one data file (`courseSales.ts`), sections in one order (title, promise, level + category, version, what you get from course data, series or teaser once published, start CTA, related courses), gift-first voice, a links checklist (Academy, course page header, catalogue → landing; landing → course, related) with tests"
+status: "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)"
+when:
+  - task: "Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it"
+---
 # Course Landing: one page per mini-training, one form for all
 
 > Every mini-training has one landing at `/academy/<slug>`. It is drawn by one component from one data file, it names the promise first, offers the course as a gift with one button, and links both ways: in from the Academy, the course page and the catalogue, and out to the course and its related courses.

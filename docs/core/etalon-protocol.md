@@ -1,0 +1,79 @@
+# Etalon Protocol v1
+
+> **One line:** a shared form for an etalon, so that people who don't know each other can build modules that plug into each other and into any Console without a middleman.
+> Born 2026-12-17 from Sasha's question (with Hark, then Claude Code): «если всю нашу систему Мета-эталон рассмотреть как протокол, какой вид открывается?» v0 the same day; v1 on his word: «Work on v1. This is important! … we have been de facto using a protocol without even realizing it.»
+> **The finding behind v1:** the protocol already existed. 45 of 49 templates carried the same four fields in prose (meta-template §6a). v1 makes that hidden protocol explicit and machine-readable, and adds nothing on top of it.
+> Stitch row: **S9** in [ai-synthesis-architecture.md](synthesis/ai-synthesis-architecture.md) (Hark): «the format works as a protocol: etalons connect without pairwise stitching». §6 below is its test.
+
+Template: meta-template v3.6 · Version: v1.2 (when, summary, status: router and README generated) · Shift check: unknown
+
+## 1. What the protocol is (three things, nothing more)
+1. **Form:** one card for each etalon, written as YAML front matter at the top of its file (§2).
+2. **Interface:** any Console or agent reads the open feed `/etalons.json` and calls any etalon the same way. It sends the `input`, gets back the `output`, and shows the `button` as the label (§3).
+3. **Check:** `npm run etalons:check` tells you whether a file conforms, with no person needed. The build refuses a broken card (§4).
+
+Nothing here is new doctrine. The card turns rules that already exist into something a script can read: the four fields (meta-template §6a), the trace line and versions (meta-template core), Etalon · Calibration · Attunement ([etalon.md](etalon.md)), the button law ([console-button.md](../templates/console-button.md)), and the licence ([LICENSE.md](../../LICENSE.md)).
+
+## 2. The card
+```yaml
+---
+protocol: etalon/v1             # v0 cards stay valid
+id: calibration                 # file name without .md; unique
+kind: etalon                    # optional: etalon (does a job, default) · lens · console · technology · cycle · prism · infographic
+button: "…"                     # the result in a few words (the label IS the result)
+version: 1.1.0                  # major = new form · minor = new part · patch = fix
+author: Aleksandr Konstantinov  # the author's name travels with the module
+license: CC BY-NC-SA 4.0        # text and method; code follows LICENSE
+parent: meta-template           # the id of the whole this etalon is a part of
+shift: "…"                      # optional: the Phase Shift Technology it carries
+etalon: "…"                     # what the result is when it is itself
+calibration: "…"                # how the gap between what is and the etalon is seen
+attunement: "…"                 # the one step of return
+input: "…"                      # what it needs (a thing, not only text)
+output: "…"                     # what the person gets
+examples: []                    # links to real, anonymised runs; empty = not proven yet
+feeds: []                       # ids of etalons that take this one's output as input
+when:                           # the tasks it is for; each becomes a row of the router
+  - task: "…"
+    at: "§10"                   # optional: a section or #anchor inside the file
+summary: "…"                    # optional: the longer «what it produces» for the README
+status: "…"                     # optional: in use / draft, with where it was applied
+---
+```
+**Required:** everything except `kind`, `shift`, `examples`, `feeds`, `when`, `summary` and `status`. An etalon with no `when` does not appear in the router (an example or a superseded stub). The prose body stays as it is: the card holds the short values, and the body explains them and carries the Wizard (the steps). When the two disagree, the card wins and the body gets fixed.
+
+**Hark's S9 fields map one to one:** name → `button` · shift → `shift` · steps → the Wizard in the body · check → `calibration` · author → `author`.
+
+## 3. Interface: how etalons connect
+- **One source, zero hand lists** (Sasha 2026-12-17: «OMG YES!»). The router's table ([template-router.md](../templates/template-router.md)) and the README's inventory are generated from the cards between `etalons:begin` and `etalons:end` markers. The router file keeps only its rules and a short hand table for routes that are not one etalon (a combo, a playbook, another repository). A new etalon shows up in the router the moment its card passes the check. The first run found **7 etalons the router had never listed** (console-buttons-four-fields, course-as-app, cult-icon, harness-etalon, interface-etalon, media-etalon, signal-everywhere) and **9 missing from the README**: the drift this ends.
+- **Graph of shifts** (Sasha 2026-12-17: «WHICH EACH IS A SHIFT, HENCE A BUTTON!!!»; Technology 213). Not only templates: an AI OS button, a seeing lens, a Phase Shift Technology, a cycle, a number prism and an infographic are each a shift, so each can carry a card. `feeds` then links shifts of every kind into one graph; a path is a bundle, a bigger shift. A person walking a path reports each step (the measure plus what it was like), and the report is the proof of learning. Today the graph holds the 49 templates; the other kinds get cards next.
+- **The feed.** `public/etalons.json` (served at `/etalons.json`) lists every card plus `fed_by`, the reverse of `feeds`. It is generated, never edited. People read the same data as [registry.md](../templates/registry.md).
+- **Composition.** A Combo (console-button §1) is a path through `feeds`: A's `output` becomes B's `input`. The card declares the link once, so two etalons combine without a person mapping them pair by pair.
+- **Parts and wholes.** `parent` makes the registry a tree under the root, `meta-template`. Any etalon can be found by walking it from the top.
+- **Consoles within consoles** (Technology 212, Sasha 2026-12-17: «the console is HOLONIC!!!»). A `kind: console` card names a set of etalons and lenses in `feeds`, and it shows as one button in its `parent` console. Nesting has no depth limit. A `kind: lens` card's `input` is the thing to see, and its `output` is the same thing seen through that lens. The lens catalogue to draw from is `universal_ontology.md` §4e–§4f.
+- **The launch line.** One line in a prompt calls the protocol by hand: *etalon X · through lens Y · update the etalon after.* A Console button is that line, pressed.
+- **Calling one.** A Console button sends `input` and shows `button`. The prompt comes from the Wizard in the body ([console-button.md](../templates/console-button.md) W4). The card doesn't carry it.
+
+## 4. Conformance and the gate
+| Level | Meaning | How the script sees it |
+|---|---|---|
+| **L0 · prose** | The four fields exist in the body, but only a person can read them | a heading «Awakened holon: four fields» |
+| **L1 · card** | A valid card is present | front matter with `protocol: etalon/v0` or `etalon/v1` and every required key filled |
+| **L2 · linked** | The card is valid and its `parent` and `feeds` resolve to existing ids | all ids found |
+
+Commands: `npm run etalons:check` (report) · `npm run etalons:emit` (registry + feed). `prebuild` runs both with `--strict`, so a broken card stops the build.
+
+## 5. For a module author (outside the core)
+1. Copy any etalon in `docs/templates/` as your starting shape; [calibration.md](../templates/calibration.md) is a good one.
+2. Write the body: what it is, the Wizard (steps), the Template (what a finished result looks like).
+3. Fill the card (§2). Set `parent` to the whole your etalon belongs to, and `feeds` to the etalons that use your output. Put your own name in `author`.
+4. Run `npm run etalons:check` until your file reads **L2**, then `npm run etalons:emit`.
+5. Open a pull request. Your etalon shows up in the registry and the feed with your name on it.
+
+## 6. The test (decides v2, or a step back)
+v1 **earns v2** (a public spec page and an import path from other repos) if, by **2027-01-15**, one of these happens:
+1. **S9 test (Hark):** two etalons from different authors combine through `feeds` with no manual mapping.
+2. **Author test:** one module author outside the core goes through §5 alone and reaches L2.
+
+Already passed on day one: the router's list of templates is generated from the cards (registry.md), so agents now read one source instead of keeping a table by hand.
+If neither 1 nor 2 happens, freeze at v1: the cards stay as cheap structure, and no spec site gets built. Ownership records (Hark's web3 reading) stay a hypothesis until test 1 passes.

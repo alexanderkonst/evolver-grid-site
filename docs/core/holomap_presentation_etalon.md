@@ -2,7 +2,7 @@
 
 > Sasha, 2026-12-16 22:55 MST, verbatim (status: his): «это важно все, холокарты это мощь невероятная, это вроде прайм рэдианта Азимова, это МОЩЬ»
 
-Version: v0.2 · 2026-12-16 · Status: core, words of Sasha; architecture from the Transition Holomap
+Version: v0.3 · 2026-12-17 (v0.3: mandala navigation, 2D and 3D) · Status: core, words of Sasha; architecture from the Transition Holomap
 Related: [templates/holonavigation.md](../templates/holonavigation.md) · [holomaps/transition_holomap.md](../holomaps/transition_holomap.md) · [holomaps/README.md](../holomaps/README.md) · [button_shift_measure.md](button_shift_measure.md)
 
 ## Why it matters (Sasha, 2026-12-16 20:02 MST, verbatim)
@@ -48,12 +48,45 @@ Two layers; this is the architecture we fold into the holomap template.
 - Where it sits in the staged reveal: step 10 (zoom into bottleneck or driver) opens the card for that area; step 11 (the transition) is the card itself.
 - Evolver reading (guess): «success criteria and metrics» is where the button shift measure lives ([button_shift_measure.md](button_shift_measure.md)); «experts and roles» is where a curator or a button can be named.
 
+## Mandala navigation: maps within maps (v0.3)
+> Sasha, 2026-12-17, chat with Claude Code, verbatim (status: his; «IMPORTANT!»):
+> «the console is HOLONIC!!! Which means we draw it as a holon in 2D and maybe in 3D (smth like a pine cone of modules but we can make the pine cone hyper like broccoli and those 4D types of fractal plant growths.). That would do to explain truthfully. And 2D for just easy map-like navigation would be just maps within maps. And each map is
+> 1) it's an image with radial symmetry, a mandala
+> 2) the segmentation depends on the used number of divisions and can be anywhere from 2 to any integer number
+> 3) each number contains a number of lens of seeing, with more lens added.
+> 4) so each shown map shows a phenomenon and / or system through a number prism, a specific essential lens, and a cycle.
+> 5) the contents of that layer of nestedness is shown, as a 2D table (holomap)
+> 6) holomap's presentation and abilities we already described in our corpus
+> 7) then the user / gamer / founder can double click into a transition, see prior octave, next octave, zoom in on any aspect of each holomap in any way. This I feel is the navigation of the user.»
+
+**The three coordinates of one map** *(Evolver, interpretation)*. Each mandala is set by three choices, all already catalogued in the corpus:
+- **Number** = how many segments (2 … N): [universal_ontology.md](../01-vision/universal_ontology.md) §4e, the number-prisms.
+- **Lens type** = what kind of distinction the segments make (numerical, perspectival, elemental, cyclical, and more): §4f, the meta-prisms.
+- **Cycle** = the order the segments are walked in, which is the stage axis of the holomap behind it.
+
+**How the two views split the work.**
+| View | Shows | Job |
+|---|---|---|
+| **2D mandala** | one layer: N segments around a center; the center is the whole, each segment a part | navigation: click a segment to open its own mandala (a map within a map) |
+| **2D table (holomap)** | the same layer as aspects × stages | reading: the staged reveal above (steps 1–11) runs here |
+| **Transition** (double-click) | the card between two stages; prior octave and next octave | movement: the transition card above |
+| **3D fractal holon** (pine cone → romanesco broccoli → 4D growth) | all layers at once, each module a scale | truth-telling: shows that it is wholes within wholes, at every depth |
+
+**Can we build it?** *(Evolver, assessment)* Yes, and most of it is cheap:
+- 2D mandala with N segments: one component, easy. Zoom into a segment: routing and state, easy.
+- Holomap table and staged reveal: designed above; the build is already decided (Sasha 2026-12-16 23:02).
+- 3D fractal holon: possible with WebGL; slower, best kept as the «explain truthfully» view, not the daily navigation.
+- **The real gap is data, not drawing.** Holomaps live as prose in `docs/holomaps/`. For the interface to zoom through them, each map needs a card the machine can read (number, lens type, stages, aspects, cells, parent map), the same move [etalon-protocol.md](etalon-protocol.md) made for etalons. First step: a holomap card for the Transition Holomap, then the mandala reads it.
+
+**Where it sits.** This is the person-facing side of the Holonic Console (Technology 212): the Console is nested, so its map is nested too.
+
 ## The same sequence, run by an AI on itself
 Steps 6–11 are holonavigation: place yourself, find the bottleneck and the driver, zoom, take the transition. Any map, any precision: the AI can run them on a project, a person, a corpus or itself.
 
 ## Next
 - [x] Conceptual architecture v0.1: [console_ai_holomaps_section_architecture.md](../02-strategy/console_ai_holomaps_section_architecture.md). Was: conceptual architecture of visualization and navigation for the family of AI holomaps on the Console landing (Sasha: «сразу ставь на страницу, тут нечего ждать, карты все есть»), then the build.
 - [ ] Add this sequence to the holomap template once it runs on one live map.
+- [ ] Holomap card (machine-readable map: number, lens type, stages, aspects, cells, parent), first on the Transition Holomap; then the 2D mandala reads it (v0.3).
 
 ## What Sasha wants built (2026-12-16 23:02 MST, verbatim; status: his, decided to build, access decided later)
 «Я хочу 1) крутую навигацию в коде чтобы рабоать с холокартами, ровно так как я описал 2) может быть отдельный инструмент для просмотра, создания карт, и для холонавигации своего проекта. Что-то типа холо-микроскопа-телескопа для системного взгляда и предсказаний будущего развития систем. И сначала пусть он будет, а потом уже решим как давать доступ.»
