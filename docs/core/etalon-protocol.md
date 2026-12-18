@@ -88,6 +88,11 @@ status: "…"                     # optional: in use / draft, with where it was 
 
 *(Evolver, interpretation)* Yes, two-sided: authors come where players are, and players come where the shifts are. The usual trap is that each side waits for the other. Ours is softer for three reasons: **we are already the first side** (49 etalons and the game's players exist before any outside author); **the first wave is curated and personal**, so nobody arrives at an empty room; and **the card is useful alone** (it sharpens an author's offer even with zero traffic). The third effect, unique to a protocol: each new etalon makes the others more useful through chains, so value grows faster than the count.
 
+### The enrichment rule: every run leaves the etalon better (Sasha, 2026-12-17)
+> «what if we ran this with every prompt Meta-Etalon runs: ...and as you do this, update whatever etalon you touch wherever you see an enrichment potential. … Is this what I think it is? a launch sequence for Meta-Etalon's recursive self-improvement?»
+
+*(Evolver)* Yes, with one guard. This is note 5 of the Etalon of Symbiotic Self-Improvement («Grows from use»: every run leaves its etalon better, Technology 204) turned from a hope into a standing instruction. The CI already closes the loop: a changed card rebuilds the router and the feed on push. **Guard:** an agent may add (a sharper example, a new check, a `feeds` link it actually used, a calibration line); a change that removes or changes meaning is a major version and waits for the author's yes (§6). Each enrichment is logged in the card's changes line, so the self-improvement leaves a trail. Lives in the Holonic Console skill (`.claude/skills/holonic-console/SKILL.md`), step 4.
+
 ## 8. The test (decides v2, or a step back)
 v1 **earns v2** (a public spec page and an import path from other repos) if, by **2027-01-15**, one of these happens:
 1. **S9 test (Hark):** two etalons from different authors combine through `feeds` with no manual mapping.

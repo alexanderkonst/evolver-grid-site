@@ -2,6 +2,8 @@
 
 v2.1 draft · 2026-11-22 · Hark, from Sasha's chat decisions 2026-11-22 11:00–11:59 and 14:14 (firmer wording: social contract). Replaces v1 (10% commission). Not published; Sasha approves the text. Background: [referrals_both_ways.md](./referrals_both_ways.md), [launch_from_corpus.md](./launch_from_corpus.md) §1.
 
+> **Name:** «Partner offer» (Sasha, 2026-12-17: «Partner offer is A GREAT NAME!»). Glossary entry in `docs/canon/glossary.md`. The reason he called big: **the card is worth something before any player arrives**; filling it sharpens a maker's offer to one result, one input, one check.
+
 ## The offer in one line
 
 Let's connect our systems: my players will come to you. When the game brings you a buyer, 10% of that sale goes back to the game. That's our social contract: it grows the whole game, and everyone in it.
