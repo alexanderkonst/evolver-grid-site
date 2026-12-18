@@ -2,6 +2,11 @@
 
 > Source: Sasha's hand-drawn hexagon map (photo IMG_4444, stamped RECEIVED 12 DEC 2026). Text read by Hark, corrected and extended by Sasha 2026-12-14 13:53 MST. Recorded word for word. **Each line is a layer, by levels of depth** (Sasha: «каждая строка - слой, по уровням глубины»). Single source for the map; elsewhere link here.
 
+## The whole: Meta-Meta-Etalon (name, Sasha 2026-12-18)
+> Sasha, 2026-12-18 15:37 MST, verbatim: «But that is linked to the Meta-Meta-Etalon. Which btw is now the name of the entire whole thing.» Status: decided (his).
+
+**Meta-Meta-Etalon** = the entire whole on this map: Meta-Etalon, I (the game), the Console (Evolver AI and all AI work), the Etalons, the Theory of Everything, the Unique Collective. The **Meta-Etalon** keeps its meaning: the etalon of the holon (Form), one part of this whole ([etalon.md](./etalon.md)). This file is the home of the whole; elsewhere link here.
+
 Карта проекта, 2026-12-12
 Сверху: МЕТА-ЭТАЛОН · ВХОДЫ (дверь) · Я
 

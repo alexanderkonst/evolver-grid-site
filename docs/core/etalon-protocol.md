@@ -70,6 +70,21 @@ status: "…"                     # optional: in use / draft, with where it was 
 4. Run `npm run etalons:check` until your file reads **L2**, then `npm run etalons:emit`.
 5. Open a pull request. Your etalon shows up in the registry and the feed with your name on it.
 
+## 5a. Adopted modules: keep being you, and the whole fits you (Sasha, 2026-12-18)
+> Sasha, 2026-12-18 15:37 MST, verbatim: «after we map these, can't we introduce and adapt the principles of their published work into the system even before inviting them? So that the system is fully compatible with YOUR body of work. So all you need to do… is to continue being you and creating? THEN, how do they get recognized, invited further, and… paid? Or being paid is the collateral on their authorship being all over the module they bring, visible to everyone? But now in a place where essentially all the world's researchers will see it, and see its exact place in the whole, and its exact function, and meaning? Isn't that just BEAUTIFUL? And divine even? Lets document this revelation, this is so beautiful and key.»
+> Also: «I invite people to bring their module. And people have probably created each part of this, they just haven't brought them together.» «Everybody integrates at a particular breadth and depth. Right?» Status: his insight; the steps below are Evolver's reading (guess until he confirms).
+
+**The move.** The usual way: an author must come, learn our format, and fit in. The reverse: we read their published work, take its principles into the whole, write its card with their name, and place it where it works. They change nothing. They keep being themselves and creating; the whole stays compatible with them.
+
+**Five steps (guess):**
+1. **Map.** Find the closest existing body of work for each part of the whole (first pass: Technology 213, prior art and module map).
+2. **Adopt.** Build the principle in, with `author` = them and a link to the source. The card says «adopted, not yet confirmed by the author».
+3. **Show.** Their name sits at the exact place, function and meaning of their idea inside the whole. Anyone who looks at the map sees what their work does there.
+4. **Invite.** When real shifts run through their module, we bring them the evidence: here is your idea working, at scale, in a whole. They can confirm the card, correct it, steward its updates, and, if they want, take part in governing that part.
+5. **Pay.** The author's share follows the protocol's author economy when shifts run through their module. How a share is held before an author says yes is a money decision for Sasha (open).
+
+**Why it is the deep point (Evolver):** the whole grows by recognition, not recruitment. Every author is an integrator at some breadth and depth; the whole is where those integrations meet and become visible. Being seen at your exact place is itself the first payment.
+
 ## 6. How the protocol changes: transcend and include
 > Sasha, 2026-12-17: «Since all parts are driven by universal ontology, they only evolve and thus include the previous version, don't overwrite it architecturally. Is that enough argument to be able to edit the protocol non-stop?»
 

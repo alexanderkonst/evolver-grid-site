@@ -11003,6 +11003,8 @@ Next proof: run the check on real reports from the first path (Gleb's Crossing o
 
 **How Hurst fits** *(interpretation)*: purpose is not beneath the shift. It sits on another axis. Hurst's three levels say where a shift lands: in the self, in a relationship, or in society. This could become a field on every telling: the level of purpose this shift served.
 
+**Synthesis of this moment** (2026-12-18): uniqueness as the axis, the trigger, soulbound and retro funding grounded, Hurst's levels as a field «where did this shift land» on our holonic ladder: [integration-moment-2026-12-18.md](../core/synthesis/integration-moment-2026-12-18.md). Adopted modules: [etalon-protocol §5a](../core/etalon-protocol.md).
+
 **What «bring your module» means here:** each row is an invitation. The author keeps the module; we give it a card, a place in the chain, and a share of the value when shifts run through it.
 
 Sources: [Experience economy (Wikipedia)](https://www.wikipedia.org/wiki/Experience_economy) · [Fortune on *The Transformation Economy*, 2026](https://fortune.com/2026/02/03/how-economy-evolved-from-agrarian-industrial-service-experience-transformation/) · [Learning economy (Wikipedia)](https://en.wikipedia.org/wiki/Learning_economy) · [Lifelong Learning Passport launch](https://www.edtechinnovationhub.com/news/lifelong-learning-passport-launches-offering-a-universal-portable-record-of-skills-and-achievements) · [LEF + Credential Engine](https://credentialengine.org/resources/learning-economy-foundation-and-credential-engine-joint-services-scaling-ler-ecosystems-with-linked-open-data-and-learncard/) · [Hurst in Fast Company](https://www.fastcompany.com/3028410/welcome-to-the-purpose-economy)
