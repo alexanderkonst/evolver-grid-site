@@ -1,5 +1,5 @@
 const crmSnapshot = {
-  "generated_at": "2026-12-18T02:01:21.341Z",
+  "generated_at": "2026-12-18T04:02:23.349Z",
   "version": "v6.0",
   "contactsCount": 62,
   "stageDistribution": {
