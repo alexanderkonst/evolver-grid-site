@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: product-map
+button: "Your whole business on one map"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One product map per business, shifts down the side and replicable paths across the top, every product a cell and every empty cell a visible choice"
+calibration: "The founder points to any product and names its row and column, and from the map alone names the next cell worth building and why"
+attunement: "Lay the business out as shifts by paths and read the next product, path or shift to deepen from the empty cells"
+input: "A business with its niche of shifts named first, and the shifts and paths it has"
+output: "One product map kept as a table, and the next product to build, the next path to simplify and the next shift to deepen"
+examples: []
+feeds: []
+shift: "174 The Product Map: Shifts × Paths"
+summary: "A whole business as one map: its niche of shifts (consciousness / physical reality) down the side, replicable and simplified paths by depth across the top (video, game module, session, mastermind), each cell one Shift Offer, with four checks; carries PST 174"
+status: "draft (worked example from `game_of_being_you.md` §17, 2026-10-28)"
+when:
+  - task: "Whole business map of shifts × paths"
+---
 # Product map: a business as shifts × paths
 
 *Template created 2026-10-28 by Evolver from PST 174 (Sasha, 2026-10-28: «Карта продуктов - это фазовые сдвиги × реплицируемые и упрощенные пути их реализации»). Builds on [shift-offer.md](./shift-offer.md): each lit cell of the map is one Shift Offer. Written for a founder-led transformation business like ours, and usable for any unique business, whether its niche is shifts of consciousness or of physical reality.*

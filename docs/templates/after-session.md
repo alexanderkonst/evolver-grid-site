@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: after-session
+button: "The session becomes its products by itself"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: session-script
+etalon: "After a session its whole trace arrives ready for one yes, with nothing forwarded by hand"
+calibration: "For a Fathom-recorded session, the package is in Sasha's chat with no file sent by him, and nothing reached the client before his yes"
+attunement: "Run the chain from the finished session: mirror, Book cards, canvas, client PDF and message draft, testimony candidates"
+input: "A finished session: Fathom recording, client chat thread, notebook or board photos, the client's CRM row and canvas"
+output: "One package in Sasha's chat: mirror, Book cards, updated canvas, client PDF with message draft, testimony candidates"
+examples: []
+feeds: [session-reflection, infographic, unique-business-canvas, testimonial-clips]
+shift: "Craft (nearest 125)"
+summary: "After the Session: everything that follows a client session, gathered and chained (reflection, Book cards, canvas, client PDF and message, testimony), released on one «да»"
+status: "draft v0.1 · 2026-12-14"
+when:
+  - task: "Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor)"
+    at: "draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips)"
+---
 # After the Session: the session becomes its products by itself
 
 *Born 2026-12-14 19:01 MST from Sasha's word (chat): «И правда мы можешь сделать значит эталон того, что происходит после моей сессии - делается и рассылается инфографика, и так далее… да, ну это эталон просто новый, так? можно прямо сейчас сделать. Используй эталон создания эталонов.» Written by [template-creation.md](./template-creation.md) W1–W5, combo first (§2a).*
@@ -9,7 +31,7 @@
 - What emerges: every session leaves five things at once: a mirror for Sasha, cards in the Book, an updated canvas, a private package for the client, and candidate testimony.
 - As a part of the whole: client work feeding itself: one session leaves its mirror, its cards, its canvas and its gift to the client in one movement.
 - Siblings / repeats: [session-reflection.md](./session-reflection.md), [infographic.md → Session series](./infographic.md#session-series-client-work--the-book--v25-2026-12-07), [unique-business-canvas.md](./unique-business-canvas.md), [testimonial-clips.md](./testimonial-clips.md), session-script same-day reflection. This file adds only the intake (A1), the order of the chain, and the release (A7); every product step lives in its own etalon.
-- Status · applied in · last reviewed: draft v0.1 · 0 sessions · 2026-12-14
+- Status · applied in · last reviewed: draft v0.1 · 1 session · 2026-12-18
 
 ### Awakened holon: four fields (§6a)
 - **Input:** a finished session: its Fathom recording (Sasha's account, or Karime's for her sessions), the client's Telegram or WhatsApp thread since the previous session, notebook or board photos in Sasha's Mac Downloads, the client's CRM row and canvas.
@@ -53,4 +75,4 @@ Short form for the button: `Session → gather → mirror · Book · canvas · c
 2. Karime's sessions: same chain, with her as the voice in A5 and A7?
 
 ## Library of results
-(empty: first run pending)
+- Run 1 · 2026-12-18 · a mentorship client's session of 2026-12-17 (on Sasha's word): A1 Fathom transcript whole; A3 three new Book cards (3.6 P09–P11), six reuses; A4 canvas Session Notes; A5 client PDF in her theme, sent from Sasha's Telegram on his ask (his ask = the «да»); A6 two testimony lines, consent not asked; A2 mirror given in the brief. Shift check: pass (nothing forwarded by Sasha; nothing sent before his word).

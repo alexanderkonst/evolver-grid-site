@@ -71,6 +71,16 @@ Closes the breath: the lesson on the exhale becomes a new module.
 **Four quality filters run inside:** author approved (B5) · worked for another without the author (B7) · fit measured after the run (B7–B8) · trust levels and versions with rollback (B9, Technology 210).
 **Open:** threshold for B3 and B8 (first or third); B0 boundaries (what counts as consent to read); B5 sender and channel; money terms are a hypothesis until accountant and lawyer. *Nothing is sent to any author without Sasha's yes on the first letter.* *(Evolver, guard)* **Scope of the run** (Sasha, 2026-12-16 22:21 MST: «это же теперь эталон? значит не просто “с твоего да”, а нужно как часть эталон проактивно проработать scope of work вместе, чтобы да было определено четко»): before the first letter we write together the scope of the whole run: which sources, which kinds of authors, how many letters, the letter text, limits and stop rules. Sasha's yes is a yes to that written scope, nothing wider.
 
+## The protocol opens an economy of authors (2026-12-17)
+> Sasha, 2026-12-17, chat with Claude Code, verbatim (status: his): «For authors: a clear, fair entry point, with their name and terms carried inside the module. That's the base for rev-share and bounties. - also huge! This opens up a whole economy of authors for things that were too advanced for the times once. DOCUMENT please.» Same message: «It's almost as if a whole new layer of appstore / product logic is opening up.»
+
+**What changed** *(Evolver, interpretation)*. The two organs above needed one thing they did not have: a form every module shares. The Etalon Protocol (`etalon-protocol.md` v1.2) is that form. With it:
+- **Birth** (B2 «compute the DNA») now writes a card the check can verify, and an outside author can write it by hand at `/bring-your-module`, with no AI step at all.
+- **Money flow** gets its ledger key: the `author` field travels inside the module, and the `feeds` graph shows whose etalon fed whose result. A sale on a chain can be split by the links it ran through (rule open, hypothesis below).
+- **Too advanced for its time** (his words): a method that had no market alone (a lens, a cycle, a deep practice) can earn as a link in a chain that does. Its value comes from what it feeds, not only from being bought on its own.
+- **Bounties**: an empty place in the graph (a needed `feeds` link no etalon fills yet) is a posted bounty: «build the etalon whose output feeds X».
+Status: hypothesis. Proof: one sale on a chain of two authors, split by the links (accountant and lawyer first, Stripe on Sasha's hold).
+
 ## Money part: HYPOTHESIS (not a rule until accountant and lawyer)
 - Payout cadence: periodic batch (e.g. monthly). Note: Nas.com pays its sellers bi-weekly via Stripe Connect or manual bank transfer (help.nas.com, checked 2026-12-16), but it pays **one seller per sale**. We need **one sale split among many authors in different countries**: marketplace-style payouts (e.g. connected accounts with transfers), plus tax forms and withholding per country.
 - Open risks: who settles a dispute over shares if AI errs (a human arbiter and a written rule); inflated contributions; cross-border tax and law; a distilled lesson can still leak something personal.

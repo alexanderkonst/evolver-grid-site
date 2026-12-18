@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: brand-element-change
+button: "One element changed, everywhere it lives, nothing left behind (candidate label)"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: spec-handoff
+etalon: "One modular brand element is changed across the whole site and a search for the old one finds only rows marked history"
+calibration: "After the last package, searching for the old element returns only history rows, and a fresh agent can run W1 to W7 from the file"
+attunement: "Audit every occurrence, spec the scope, change it in small packages that each prove themselves, then verify the publish"
+input: "The issue and Sasha's quoted decision: the element, its old and new exact text, the languages, whether it sits on a core flow"
+output: "An audit table of every occurrence, a spec with scope and per-package DoD, small PRs that each prove themselves, a verified publish"
+examples: []
+feeds: []
+shift: "Craft (nearest 115)"
+summary: "One modular brand element (tagline, game title, name, lockup, share image) changed across the whole site: audit by string and by pixels, scope, DoD, images rebuilt from their sources in the same formats and sizes, verify, publish, search again; Wizard W1–W7; reuses spec-handoff, qa-pass, site-routing-change, linguistic-etalon, name-vibration, infographic / book-change"
+status: "**DRAFT — awaiting Sasha's approval** (v0.1, 2026-12-09; worked examples: game title #675 → PR #676, tagline #678)"
+when:
+  - task: "Change one modular brand element across the whole site (a tagline, the game title, a name, a lockup, a share image): audit every place incl. images → scope → DoD → rebuild images from their sources → verify → publish. **DRAFT, awaiting Sasha's approval**"
+    at: "(DRAFT v0.1; first runs: game title #675 → PR #676, tagline #678)"
+---
 # Brand element change: one modular element, changed across the whole site
 
 **Status: DRAFT — awaiting Sasha's approval.** Not yet run cold by a second agent, not yet confirmed by Sasha. Registered as DRAFT in [template-router.md](./template-router.md) and [README.md](./README.md) (meta-template §7.3).

@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: site-routing-change
+button: "A place renamed or moved in one pass, nothing left pointing at the old one"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: spec-handoff
+etalon: "A place renamed, moved or added in one pass with nothing left pointing at the old one"
+calibration: "A live check of the map, the place, each room and the old route, all resolving"
+attunement: "Change every row of the «Where a place lives» table in one issue and one diff, with a redirect from any old route"
+input: "The place being renamed, moved or added, the grep list of every occurrence, and Sasha's yes where a hard line is touched"
+output: "One issue and one diff over the files in the table, a redirect from any old route, and a live check of the map, place, rooms and old route"
+examples: []
+feeds: []
+shift: "Craft (nearest 115)"
+summary: "Rename, move or add a village place, room or route: rename the label and keep the key, redirect old routes, the file map of where a place lives, steps and DoD"
+status: "draft v0.1 (2026-11-25, first application: Workshop → Collective, #512)"
+when:
+  - task: "Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page)"
+---
 # Site routing change: rename, move or add a place, a room or a route
 
 > Button (= the result): **A place renamed or moved in one pass, nothing left pointing at the old one.** Source: Sasha, 2026-11-25 18:38 MST («сделай шаблон по изменению раутинга сайта для ИИ агентов которые будут брать эту задачу в будущем (и добавь в наш раутер)»), first applied to Workshop → Collective (#512). Template: meta-template.

@@ -1,3 +1,16 @@
+---
+protocol: holomap/v1
+id: digital-surface
+title: "The Digital Surface Holomap"
+one_line: "A projection matrix: every digital, physical and hybrid surface through which the unique business can project its signal, scored by yield"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 6
+lens_type: layered
+cycle: "Push → Publish → Presence → Physical → Paid → Hidden"
+stages_section: "The 6 Tiers"
+---
 # The Digital Surface Holomap — The Projection Matrix
 
 > *© 2026 Alexander Konstantinov · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)*

@@ -1,3 +1,28 @@
+---
+protocol: etalon/v1
+id: unique-business-canvas
+button: "Your business on half a page"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A founder's whole business on half a page, each artifact in two forms (their language and a teenager's), versioned, dated and body-scored"
+calibration: "A few days later the founder's own body score on uniqueness is 9+ and they have taken one real step from it"
+attunement: "Derive the six artifacts in order from the founder's own words, scoring each by body and naming the recognition line"
+input: "The founder's own words for each of the six artifacts, their body score of 1 to 10 and the recognition line after each score"
+output: "A whole business on half a page, each artifact in two forms, versioned, dated and body-scored, ready for a page, a session and a first message"
+examples: []
+feeds: []
+shift: "158 It Descends into the Body"
+summary: "A founder's whole business on half a page (six parts, Sasha 2026-10-27: Uniqueness, Shadow, Myth, Tribe, Transition, Transformational Promise): the artifact sequence with gates, the pain slicer, the deepening engine, the PMF hypothesis loop; synthesized from 9 sources"
+status: "in use (9 canvases, UBB, `deepen-*`)"
+when:
+  - task: "Founder's business on half a page"
+  - task: "A person's canvas written out clean: current versions only, state table first, one section per artifact, md + PDF (the working canvas stays the source)"
+    at: "#10-clean-edition-the-canvas-written-out-чистовик--etalon-v10-2026-12-09 , registered etalon"
+  - task: "A person's unique business as a showable deck: «this is what you get» (14 cards, cover → one sentence → at a glance → one card per artifact → reality check, PDF + sheet)"
+    at: "#11-showcase-edition-the-unique-business-in-pictures--etalon-v01-2026-12-10-candidate , candidate etalon (D14)"
+---
 # Unique Business Canvas: one signal, refracted into a business
 
 *Canonical template, synthesized 2026-10-27 by Evolver from four tellings of the Unique Business method, the canvas template, and the three deepening templates (Genealogy at the end). The Integrated Unique Business Playbook stays the domain parent and the long-form source of truth; this file is the working method in one place. Where tellings differ, the newer Sasha-confirmed one wins; older claims stay as dated notes.*

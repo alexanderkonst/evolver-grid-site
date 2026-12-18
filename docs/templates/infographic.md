@@ -1,3 +1,27 @@
+---
+protocol: etalon/v1
+id: infographic
+button: "One insight, one card, in the Book"
+version: 2.7.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One card of the Book where the title is the shift and a reader of the title alone says the insight back"
+calibration: "A reader of the title alone says the insight back, and the card's lint line reads PASS"
+attunement: "Build the card from modules and run lint until it reads PASS"
+input: "One insight in Sasha's words, the Book contents and idea flow, and the choice of modules (skin, figure, prism, language)"
+output: "One card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS and the trace line"
+examples: []
+feeds: [course-as-app, course-landing]
+shift: "Craft (nearest 115)"
+summary: "One insight as one card of the Book of Psychoactive Infographics, built from seven modules (Style, Title, Visual harmony, Invariants, Numeric prism, Languages, Lint and DoD), each with its own version, code and lint rules (`docs/assets/infographics/kit/modules.yaml`); Wizard W1–W6; the first principle Title = the shift"
+status: "v2.0 (2026-11-28; issue #580 L0)"
+when:
+  - task: "One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor"
+    at: "v2.5 (modules M1–M7; code in `docs/assets/infographics/kit/`)"
+  - task: "A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back)"
+    at: "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
+---
 # Template · Infographic card · v2.7 (2026-12-14)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
@@ -155,6 +179,8 @@ Short form: **one session → moments → client PDF in her theme → reuse or n
 - 2026-12-10 (four cards from the session's pictures, Sasha 20:44 MST): of fifteen picture cards, eleven were already Book cards (3.8, 3.9, X09, VI.01, VI.03, primitives-17, their-language, I01, clients-laser); four ideas were new. A single card that extends an existing section's claim goes into that section (W1 default: 2.1, 3.6, 3.9), renumbering that section; S4's new section is for a whole series. The style reference leaked its water ripples into two photos: for a dry subject, generate without the reference and describe the moonlight instead. A title starting with "W" overhangs the 80 px margin in Cormorant (lint `margins`): reword the opening.
 
 - 2026-12-12 (Sasha 2026-12-14 19:24 MST: «Create the infographics for it for Karime, in her style… send via WhatsApp… if any is worthy of The Book, change it to my style»): an artifacts session gives mostly client-only pages (uniqueness, shadow, myth, ideal client with scores); of ~13 moments one idea was new to the Book (categories: «a shelf they already know», 3.8 clients-shelf); the rest were reuse (filter → D06, focus and grace → clients-antenna, Excalibur → X02, method → R06). S5 now names the client's theme and lets Hark send on Sasha's ask.
+
+- 2026-12-18 (mentorship session 2026-12-17, after-session run 1): of ~12 moments, 6 were Book claims (X09 sell the shift, their-words, D03 value ladder, X10 living landing page, I02 flow and structure, I04 only the next step); 3 new cards extend 3.6 (P09–P11, W1). In the client PDF, quote-only pages read empty: give each moment one visual (a theme asset, the new card's Book photo in a soft circle, or a tiny diagram) plus a one-line essence under it. A private life example (a client's own «boss») stays in the client PDF only, unnamed.
 
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.

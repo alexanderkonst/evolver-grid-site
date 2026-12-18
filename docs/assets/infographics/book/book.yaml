@@ -189,6 +189,9 @@ chapters:
           - {id: P02, spec: path/P02.card.yaml, status: draft v1}
           - {id: P03, spec: path/P03.card.yaml, status: draft v1}
           - {id: P04, spec: path/P04.card.yaml, status: draft v1}
+          - {id: P09, spec: path/P09.card.yaml, status: draft v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P10, spec: path/P10.card.yaml, status: draft v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P11, spec: path/P11.card.yaml, status: draft v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
           - {id: P08, spec: path/P08.card.yaml, status: approved v1}   # Sasha's session 2026-12-10, extends the 3.6 claim (W1 default)
           - {id: P05, spec: path/P05.card.yaml, status: draft v1}
           - {id: P06, spec: path/P06.card.yaml, status: draft v1}
@@ -221,7 +224,7 @@ chapters:
           - {id: clients-two-ways, spec: ideal-client/clients-two-ways.card.yaml, status: approved v2}
           - {id: clients-square, spec: ideal-client/clients-square.card.yaml, status: approved v2}
           - {id: clients-antenna, spec: ideal-client/clients-antenna.card.yaml, status: approved v2}
-          - {id: clients-shelf, spec: ideal-client/clients-shelf.card.yaml, status: draft v1}   # Session series S3, 2026-12-12
+          - {id: clients-shelf, spec: ideal-client/clients-shelf.card.yaml, status: draft v2}   # Session series S3, 2026-12-12
           - {id: clients-real-estate, spec: ideal-client/clients-real-estate.card.yaml, status: approved v2}
           - {id: clients-warm, spec: ideal-client/clients-warm.card.yaml, status: approved v2}
           - {id: clients-laser, spec: ideal-client/clients-laser.card.yaml, status: approved v2}
@@ -239,6 +242,7 @@ chapters:
           - {id: R02, spec: containers/R02.card.yaml, status: approved v2}
           - {id: R03, spec: containers/R03.card.yaml, status: approved v2}
           - {id: R05, spec: containers/R05.card.yaml, status: approved v1}   # Step-1 card from the same session, 2026-12-10
+          - {id: R07, spec: containers/R07.card.yaml, status: draft v1}   # Session series S3, 2026-12-17
           - {id: R06, spec: containers/R06.card.yaml, status: approved v1}   # Step-1 card from the same session, 2026-12-10
           - {id: R04, spec: containers/R04.card.yaml, status: approved v2}
   - number: "4"

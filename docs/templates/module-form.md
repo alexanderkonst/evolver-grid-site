@@ -1,3 +1,27 @@
+---
+protocol: etalon/v1
+id: module-form
+button: "A module a player gets in one screen"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A place a player enters, does one real thing in, sees what is now true about their life, and leaves with the village brighter"
+calibration: "On the Outro the player sees their own result in their own words, rates it, and the village visibly changes"
+attunement: "Shape every place as Intro, one button, result, Outro, with the result shown on a stable surface and never a toast"
+input: "A place, room or module with one real transformational result and one button"
+output: "A place with Intro, one button, the result in the player's own words, and an Outro that unlocks what is next"
+examples: []
+feeds: []
+shift: "81 The Specificity Loop"
+summary: "The one form of every place, room and module: Intro → one button → result → Outro, the victories ritual, the real choice, the lock rule, the Koster check, build and polish gates; synthesized from 9 sources"
+status: "in use (Journey J1–J12, WP-5); §11 Share card micro-template (2026-10-30); §12 Landing and Final screen copy law (Sasha, 2026-11-03; first applied: Entry Portal path screen)"
+when:
+  - task: "Game module, place, room, any screen; landing / intro copy; final / reveal headline"
+    at: "(§12 Landing and Final copy law)"
+  - task: "Audit of modules against the form"
+    at: "§9 + §12.6"
+---
 # Module form: Intro → one button → result → Outro
 
 *Canonical template, synthesized 2026-10-27 by Evolver from the game blueprint's module rules and the older module checklists (Genealogy at the end). The game blueprint (`docs/02-strategy/game_of_being_you.md`, Sasha's decisions of 2026-10-26/27) is the newest Sasha-confirmed telling and wins; the checklists stay as the build layer underneath. The blueprint keeps its sections; this file is the one form every place, room and module takes.*

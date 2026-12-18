@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: testimonial-clips
+button: "Clients saying it in their own words"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Real people's own words about what shifted for them, kept exactly as spoken and left in the game for those who come after"
+calibration: "A newcomer watches a clip and says that's me, and the speaker gave consent freely"
+attunement: "Cut verbatim clips from recorded calls, subtitle them, get each speaker's yes, and embed after a module's Outro"
+input: "Recorded calls (transcript and video, or text-only transcripts for a quote card) and each speaker's recorded yes"
+output: "Verbatim clips of 4 to 20 s with English subtitles in 16:9 and 9:16, one 30 to 45 s compilation and a quote bank with consent recorded"
+examples: []
+feeds: []
+shift: "155 Testimony Frequency"
+summary: "Short verbatim testimonial clips (4–20 s, subtitled, 16:9 + 9:16) cut from recorded calls, consent-gated, for the game's Outro notes"
+status: "in use (first batch 2026-10-27, private until consent)"
+when:
+  - task: "Testimonial clips from calls"
+---
 # Testimonial clips — template
 
 **Produces:** ultra-short video clips (4–20 s) of real people speaking about Sasha's work **in their own words**, cut from recorded calls, with burned-in English subtitles, in two framings (original 16:9 and vertical 9:16), plus one 30–45 s compilation. First use: notes after a module's Outro at each village place in *The Game of Being Me* (§14.4: Outro → back to the village).

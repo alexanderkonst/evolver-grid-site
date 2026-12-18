@@ -21,3 +21,5 @@ Five proven agent skills, copied in with their license and a source line at the 
 Skill text that says `superpowers:<name>` means the sibling folder of the same name here.
 
 Routing lives in `CLAUDE.md` → "Verify before claiming". How they plug into QA: `docs/templates/qa-pass.md` §13.
+
+- `holonic-console/`: ours, not vendored. The Holonic Console v0: find the etalon from `public/etalons.json`, run by it, enrich it (Etalon Protocol §3, the enrichment rule).

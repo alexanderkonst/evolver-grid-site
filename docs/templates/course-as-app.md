@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: course-as-app
+button: "Every mini-training becomes an app with one result"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A course is an app with one result, wrapped in a loop from teaser to closing infographic to entry into the game"
+calibration: "Someone who finished a course enters the game on their own, and someone who saw a teaser starts the course"
+attunement: "Wrap the existing course in the loop: tile, infographic series, teaser, closing infographic, invitation into the game"
+input: "The course the author already has: its data file or the folder of materials, nothing else"
+output: "An app with one result: a tile, an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game"
+examples: []
+feeds: [course-landing]
+shift: "187 The Packaged Shift"
+summary: "A mini-training as an app with one result: tile (before/after icon, bold name, tagline), teaser infographic as lead magnet, closing infographic as integration, entry and invitation into the game"
+status: "v0 (2026-11-25)"
+when:
+  - task: "Turn a mini-training into an app with one result, with a teaser and closing infographic and an entry into the game"
+---
 # Course as App (the shift loop)
 
 > Every mini-training becomes an app with one result, wrapped in a loop: teaser infographic → course → closing infographic → entry into the game.

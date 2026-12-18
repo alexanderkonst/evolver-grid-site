@@ -1,3 +1,24 @@
+---
+protocol: etalon/v1
+id: application-loop
+button: "An application in your true voice"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A submission-ready application that has survived two roasts and two passes through Sasha's own abstract"
+calibration: "Sasha edits the final text by hand and recognizes himself in it"
+attunement: "Hark drafts from Sasha's signal and the corpus, roasts it twice, and Sasha takes the last version into his own hands"
+input: "Sasha's signal, the program's own questions and limits, the corpus and memory, then Sasha's corrections on each version"
+output: "A submission-ready application, plus a sharper positioning and project description that carry into the next application"
+examples: []
+feeds: [roasting]
+shift: "93 Vision ↔ Viability Balancing"
+summary: "A grant, fellowship or accelerator application from first draft to submission: draft → roast → v2 → abstract to Sasha → his inputs → v3 + roast → abstract again → (one more layer) → Sasha edits by hand → submit on his yes"
+status: "in use (MIT Solve 2027, from 2026-11-03)"
+when:
+  - task: "Grant / fellowship / accelerator application"
+---
 # Application loop: from first draft to a submission in Sasha's hand
 
 *Template from Sasha, 2026-11-03 (chat, dictated; recorded close to his words; § 0 added 15:34 MST). Applies to every grant, fellowship, accelerator or prize application. First run: MIT Solve 2027 (Global Economic Prosperity Challenge).*
