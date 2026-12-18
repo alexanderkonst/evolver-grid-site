@@ -189,9 +189,9 @@ chapters:
           - {id: P02, spec: path/P02.card.yaml, status: draft v1}
           - {id: P03, spec: path/P03.card.yaml, status: draft v1}
           - {id: P04, spec: path/P04.card.yaml, status: draft v1}
-          - {id: P09, spec: path/P09.card.yaml, status: draft v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
-          - {id: P10, spec: path/P10.card.yaml, status: draft v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
-          - {id: P11, spec: path/P11.card.yaml, status: draft v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P09, spec: path/P09.card.yaml, status: approved v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P10, spec: path/P10.card.yaml, status: approved v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P11, spec: path/P11.card.yaml, status: approved v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
           - {id: P08, spec: path/P08.card.yaml, status: approved v1}   # Sasha's session 2026-12-10, extends the 3.6 claim (W1 default)
           - {id: P05, spec: path/P05.card.yaml, status: draft v1}
           - {id: P06, spec: path/P06.card.yaml, status: draft v1}

@@ -238,9 +238,9 @@ From Sasha's Unique Business sessions with a mentorship client on 2026-12-03 and
 - [Waiting has a price; naming it is an act of love](book/path/P02.png) · Say plainly what staying stuck costs. Tough love, not pressure. · status: draft v1
 - [A business needs a product, marketing and distribution, all three](book/path/P03.png) · Marketing makes it make sense. Distribution puts it in front of them. · status: draft v1
 - [Pulling the sword means stepping onto your path](book/path/P04.png) · Each next step needs a bigger you, so new shadows rise. · status: draft v1
-- [Take the next step from the flow, not the head](book/path/P09.png) · The head is loud. The heart already knows, quietly. · status: draft v1
-- [The monster is a shadow; the step in front of you is small](book/path/P10.png) · Fear lives before the step. A gift waits behind. · status: draft v1
-- [Doing something for the first time is growth itself](book/path/P11.png) · A little tingle, a little scary. Never boring. · status: draft v1
+- [Take the next step from the flow, not the head](book/path/P09.png) · The head is loud. The heart already knows, quietly. · status: approved v1
+- [The monster is a shadow; the step in front of you is small](book/path/P10.png) · Fear lives before the step. A gift waits behind. · status: approved v1
+- [Doing something for the first time is growth itself](book/path/P11.png) · A little tingle, a little scary. Never boring. · status: approved v1
 - [Tend today's business while you build the next](book/path/P08.png) · Today's clients keep you touching reality. New ideas get tested there at once. · status: approved v1
 - [A wall of resistance hides an easy way around it](book/path/P05.png) · When the shadow lets go, the edge shows. · status: draft v1
 - [Give people what they can take in, not everything you have](book/path/P06.png) · Overfeeding pushes them away and drains you. Each repeat trains your eye. · status: draft v1
