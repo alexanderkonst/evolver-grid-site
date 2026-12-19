@@ -236,6 +236,190 @@ Source: [`docs/modules/registry/`](../../modules/registry/README.md) (206 files:
 | `self-organize-octave-2` | not a growth node (doc) | The second-octave concept of self-organization; feeds ⑥ and ⑦ at the next scale | live (doc) |
 | `template-router` | not a growth node (infrastructure) | Agents map a task to its template | — |
 
-<!-- MAPPING-REST: facets 1, 4, 5, 6 and structure nodes, next batch -->
+### 3.3 Facet 1 · Theory of Everything (12 modules)
+
+| Module | Place | Shift (rule 11, short) | When |
+|---|---|---|---|
+| `holonic-seeing` | ⑨.1 | = node | Jan |
+| `holonic-prism` | ⑨.1 | Когда: нужно уложить вещь в одну фразу. Было: мог описывать её длинно. Стало: могу пройти её от сути к значению и следствиям и закончить одной фразой | Jan |
+| `integral-synthesis` | ⑨.1 | Когда: надо собрать целое из многих образцов. Было: мог копировать лучший из них. Стало: могу найти общие задачи, взять лучшие решения каждой и собрать одно целое | Jan |
+| `seven-notes-wizard` | ⑨.2 | = node (a person or an AI names the whole's note, its block and the proof signal in minutes) | Jan |
+| `source-integration` | ②.3 | = node | Jan |
+| `universal-ontology` | ⑨.3 | = node (a reading quest) | live (doc) |
+| `universal-ontology-formalization` | ⑨.3 | = node (a reading quest) | live (doc) |
+| `prime-radiant-spec` | ⑨.3 | = node (a reading quest) | live (doc) |
+| `skill-quest-primitive-2026-12` | not a growth node (doc) | The primitive under every node of this tree (§1) | live (doc) |
+| `worktools-evolution-holomap` | not a growth node (doc) | A holomap of the work tools' evolution, for builders | live (doc) |
+| `invitation-synthesis-2026-12` | not a growth node (doc) | The synthesis behind the invitation etalons (⑦.2) | live (doc) |
+| `theory-formalization` | not a growth node (infrastructure) | Sasha's process of writing the theory down | — |
+
+### 3.4 Facet 4 · My AI / Console (8 modules)
+
+My AI is not a place on the tree. It is the **instrument that walks the player along it** (§4), so most of its modules are infrastructure of the tree and not nodes.
+
+| Module | Place | Shift (rule 11, short) | When |
+|---|---|---|---|
+| `uniqueness-holomap` | ①.3 | Когда: дар назван, а голоса пока нет. Было: мог говорить о даре общими словами. Стало: могу найти на карте ступень, на которой мой дар становится голосом *(guess)* | live (doc) |
+| `tools-for-thought-matuschak-nielsen` | ⑧.4 | Когда: делаешь метод, который должен менять то, как человек думает. Было: мог строить инструмент отдельно от исследования. Стало: могу строить инструмент и исследовать, как он меняет мышление пользователя, вместе | Jan |
+| `harness-etalon` | not a growth node (infrastructure) | The player's AI harness: the guide of §4 | Jan |
+| `interface-etalon` | not a growth node (infrastructure) | One grammar for every screen; how the tree is drawn on screen | — |
+| `ai-synthesis-architecture` | not a growth node (doc) | AI and Etalon architecture | live (doc) |
+| `ai-self-improvement-holomap` | not a growth node (doc) | The AI's own growth map | live (doc) |
+| `reflection-proposal-automation` | not a growth node (infrastructure) | Post-call automation (seed, no code) | — |
+| `etalon-birth-and-money-flow` | not a growth node (doc) | How an author of a packed method (T9, ⑧) is paid | live (doc) |
+
+### 3.5 Facet 5 · Uniqueness, business, collective (48 modules)
+
+| Module | Place | Shift (rule 11, short) | When |
+|---|---|---|---|
+| `unique-gift` | T1 | = node (route `/zone-of-genius`) | live |
+| `resource-mapping` | T3 | Когда: не знаешь, чем ты располагаешь. Было: мог считать ресурсами только деньги. Стало: могу составить карту своих ресурсов и увидеть, что у меня уже есть для первого шага | live |
+| `mission-discovery` | T5 | = node | live |
+| `connections` | T8 | Когда: хочешь знать, кто рядом по пути. Было: мог искать по знакомым. Стало: могу увидеть связи с людьми, которые мне по пути | live |
+| `matchmaking` | T8 | = node (a person close in values and strong where I am weak) | live |
+| `personality-tests` | ①.1 | = node (upload tests, read what repeats) | live |
+| `quiz` | ①.1 | Когда: хочешь понять себя по короткому тесту. Было: мог читать описания типов. Стало: могу пройти тест и получить результат по семи главам *(specified, no code)* | Jan |
+| `name-vibration` | ①.2 | = node | Jan |
+| `unique-business` | ④.1 · carries T4 (the myth step) | Когда: идей много, целого дела не видно. Было: мог держать дело кусками в голове. Стало: могу пройти путь сборки дела по шагам и получить его записанным, в том числе миф *(guess for T4)* | live |
+| `unique-business-canvas` | ④.1 | = node | Jan |
+| `unique-business-canvas-module` | ④.1 | = node (the product form of the canvas, D14) | Dec |
+| `product-map` | ④.1 | Когда: у дела много продуктов и неясно, какой следующий. Было: мог делать то, что приходит в голову. Стало: могу увидеть дело картой «сдвиги × пути» и выбрать следующий продукт | Jan |
+| `fmf-session` | ④.2 · carries T5 and T7 in part | Когда: не знаешь, что строить. Было: мог ждать ясности. Стало: могу увидеть, где мой дар встречается с тем, что нужно людям, и записаться на разговор | live |
+| `session-script` | ④.2 | Когда: не можешь сказать, какое у тебя дело. Было: мог описывать идеи. Стало: могу выйти из сессии с делом в одном предложении своими словами и с ясным «да» или «нет» следующему шагу | Jan |
+| `excalibur-technology` | ④.2 | = node (the Test of Sharpness, four questions) | live (doc) |
+| `excalibur-examples` | ④.2 | = node (signal-to-offer examples) | live (doc) |
+| `signal-everywhere` | ④.3 | Когда: тебя находят в разных местах, и везде по-разному. Было: мог писать о себе каждый раз заново. Стало: могу сказать везде одно о том, кто я и кому служу, так что мой человек узнаёт себя | Jan |
+| `testimonial-clips` | ④.3 | Когда: нужно, чтобы люди услышали других. Было: мог пересказывать отзывы. Стало: могу показать дословные слова клиентов с их согласием | Jan |
+| `product-builder` | ④.4 | Когда: у дела есть обещание, боль и племя, а страницы нет. Было: мог описывать их словами. Стало: могу получить из них страницу и лид-магнит, которые видит мой человек | live |
+| `application-loop` | ④.4 | Когда: подаёшься в программу, и каждый раз текст слабее. Было: мог писать один вариант. Стало: могу довести заявку до сдачи после двух критик и двух проходов по своим словам | Jan |
+| `ecosystem-offer` | ④.4 | Когда: хочешь предложить своё готовое сообществу. Было: мог писать длинное письмо. Стало: могу написать предложение до 90 слов на их языке, опираясь на доказанный круг | Jan |
+| `pmf` | ④.5 | Когда: сделал предложение и не знаешь, берут ли его. Было: мог гадать. Стало: могу пройти контейнер до первого обмена и увидеть, берут ли *(guess)* | live |
+| `evolution-portal` | ④.5 | Когда: ты практик, а системы доставки нет. Было: мог вести клиентов в переписке. Стало: могу дать клиенту портал, где он идёт по пути, а я вижу, что с ним происходит | live |
+| `founder-cockpit` | ④.5 | Когда: отклики, предложения и обмены разбросаны. Было: мог держать их в нескольких местах. Стало: могу видеть на одной доске, что предложено, что откликнулось и что обменяно *(guess)* | live |
+| `founder-cockpit-dashboard` | ④.5 | = `founder-cockpit` | live |
+| `founder-cockpit-offers` | ④.5 | = `founder-cockpit` (the offers board is dataless in prod, per taxonomy) | live |
+| `community-webinar` | ⑤.1 | Когда: хочешь услышать сообщество и прийти без обязательств. Было: мог читать о нём. Стало: могу прийти на вебинар сообщества и увидеть людей и тему вживую | live |
+| `mens-circle` | ⑤.1 | Когда: хочешь круга мужчин, где говорят прямо. Было: мог обсуждать это в одиночку. Стало: могу прийти в круг и быть услышанным *(guess)* | live |
+| `collaboration-gift-taxonomy-holomap` | ⑥.4 | = node (a document) | live (doc) |
+| `collaboration-spectrum-holomap` | ⑥.4 | = node (a document) | live (doc) |
+| `collabtech-layered-taxonomy-holomap` | ⑥.4 | = node (a document) | live (doc) |
+| `collective-architecture-v0-1` | ⑦.1 | = node (the founders' collective architecture; a document) | live (doc) |
+| `invitation-to-a-respected-author` | ⑦.2 | = node | Jan |
+| `invitation-strategy` | ⑦.2 | Когда: приглашаешь многих и не знаешь, кого первым. Было: мог звать подряд. Стало: могу составить порядок: карта, оценка, волны, процесс | Jan |
+| `micro-phenomenology-petitmengin-vermersch` | ⑧.3 | Когда: рассказ о сдвиге размыт. Было: мог говорить «стало лучше». Стало: могу описать один конкретный момент сдвига точно и проверить рассказ на подлинность | Jan |
+| `most-significant-change` | ⑧.3 | Когда: хочешь знать, что изменилось на самом деле. Было: мог спрашивать «как вам». Стало: могу собрать рассказ о самом значимом изменении его словами и обсудить с людьми вокруг дела | Jan |
+| `outcome-rating-scale-fit` | ⑧.3 | Когда: сессии идут, а непонятно, помогают ли. Было: мог судить по ощущению. Стало: могу на каждой встрече просить оценку по областям жизни меньше чем за минуту и использовать её | Jan |
+| `hypercerts` | ⑧.3 | Когда: твою работу подтверждают, а подтверждения лежат не у тебя. Было: мог получать отзывы на чужих площадках. Стало: могу хранить запись об изменении у себя и позволять другим добавлять свидетельства | Jan |
+| `pine-gilmore-progression-of-economic-value` | ⑧.3 | Когда: берёшь деньги за время. Было: мог продавать часы. Стало: могу связать оплату с изменением, которое человек может показать | Jan |
+| `transformation-results` | ⑧.3 | Когда: хочешь показать результат клиента. Было: мог пересказывать впечатления. Стало: могу вести страницу клиента: цели его словами, оценки в начале, середине и конце, его вердикт | Jan |
+| `business-capital-taxonomy-map` | not a growth node (doc) | An integral map of business capital; reading for ④.1 | live (doc) |
+| `unique-gift-philosophy` | not a growth node (doc) | The source of T1 | live (doc) |
+| `unique-gift-technology` | not a growth node (doc) | The source of T1 | live (doc) |
+| `matchmaker-brief-v4-0` | not a growth node (doc) | The brief behind matchmaking (T8) | live (doc) |
+| `after-session` | not a growth node (craft) | The card says «Craft»: turns a finished session into its products | — |
+| `session-reflection` | not a growth node (craft) | The card says «Craft»: a support-first reflection of a live session | — |
+| `evolution-portal-karime` | not a growth node (infrastructure) | A private, noindex variant of `evolution-portal` | live |
+| `invitation-operations` | not a growth node (infrastructure) | The state file of one campaign: who owns the next move | — |
+
+### 3.6 Facet 6 · Etalons, technologies, products (32 modules)
+
+| Module | Place | Shift (rule 11, short) | When |
+|---|---|---|---|
+| `equilibrium-watch-v2` | T6 | Когда: живёшь без опоры на свой биологический ритм. Было: мог жить по часам офиса. Стало: могу видеть свой дневной ритм по часам и ставить дела по нему *(guess)* | live |
+| `equilibrium-clock-v1` | T6 | = `equilibrium-watch-v2` (web clock) | live |
+| `equilibrium-bot` | T6 | = `equilibrium-watch-v2` (Telegram) | live |
+| `clock` | T6 | = `equilibrium-watch-v2` (concept, specified only) | Jan |
+| `phase-shift-technology-library` | ②.1 | = node (213 technologies, each a button; placed on nodes by shift, §6) | live (doc) |
+| `interface-etalon-example-education` | ②.2 | Когда: тренингов много, и неясно, какой следующий. Было: мог листать список. Стало: могу увидеть образование деревом (область, тренинг, модуль) и три пути к следующему шагу | Dec |
+| `liberating-structures` | ⑥.2 | = node | Jan |
+| `infographic` | ⑧.1 | = node | Jan |
+| `technology` | ⑧.1 | Когда: сказал инсайт вслух, и он потерялся. Было: мог помнить его неделю. Стало: могу превратить его в именованный инструмент в библиотеке с моими словами дословно | Jan |
+| `course-from-source` | ⑧.1 | = node (a mini-training from the author's own material) | Jan |
+| `course-as-app` | ⑧.1 | Когда: курс есть, а результата в нём нет. Было: мог продавать содержание. Стало: могу превратить его в приложение с одним результатом и входом в игру | Jan |
+| `course-landing` | ⑧.1 | Когда: страница курса не называет, что человек получит. Было: мог писать описание. Стало: могу назвать обещание одной строкой и открыть курс одним щелчком | Jan |
+| `course-update` | ⑧.1 | Когда: курс устарел. Было: мог переписывать вручную. Стало: могу превратить любой источник в подписанные микромодули под новой версией | Jan |
+| `transcriber` | ⑧.1 | Когда: есть запись, а текста нет. Было: мог слушать её заново. Стало: могу получить текст записи и работать с ним | live |
+| `deming-pdsa` | ⑧.4 | = node | Jan |
+| `roasting` | ⑧.4 | Когда: вещь готова, и не видишь, чем она слаба. Было: мог просить мнение. Стало: могу получить следующую версию, где учтено всё, что увидела критика, и одно зерно, которое выжило | Jan |
+| `technology-buttons` | not a growth node (doc) | The inventory of all 213 technologies' shifts; each is a button that lands on a node by its shift (§6) | live (doc) |
+| `equilibrium-task-engine-manual` | not a growth node (doc) | Why the Equilibrium task engine works as it does | live (doc) |
+| `equilibrium-task-flow-spec` | not a growth node (doc) | Equilibrium task flow spec | live (doc) |
+| `module-form` | not a growth node (infrastructure) | The one-screen form every module follows | — |
+| `subtraction-loop` | not a growth node (infrastructure) | How an interface gets simpler each round | — |
+| `qa-pass` | not a growth node (infrastructure) | A pass/fail screen check on every PR | — |
+| `qa-testing` | not a growth node (infrastructure) | Superseded stub, folded into `calibration` | — |
+| `calibration` | not a growth node (infrastructure) | Checks that work reaches players true to every etalon | — |
+| `improvement-loop` | not a growth node (infrastructure) | How a long build improves its own plan | — |
+| `site-routing-change` | not a growth node (infrastructure) | A place renamed in one pass | — |
+| `brand-element-change` | not a growth node (infrastructure) | One brand element changed everywhere | — |
+| `book-change` | not a growth node (infrastructure) | One change, the whole Book recomputed | — |
+| `media-etalon` | not a growth node (infrastructure) | The media library's taxonomy | — |
+| `linguistic-etalon` | not a growth node (infrastructure) | How a word is chosen for the product | — |
+| `documentation-etalon` | not a growth node (infrastructure) | What trustworthy documentation is | — |
+| `etalon-protocol` | not a growth node (infrastructure) | The protocol every etalon card follows | — |
+
+### 3.7 The structure nodes (1 whole, 6 facets, 49 sub-facets)
+
+These carry no shift of their own; each is a place in the holarchy. The column says what the node feeds in the tree, or what it means that it is empty.
+
+| Node | Feeds in the tree |
+|---|---|
+| `meta-meta-etalon` (the whole) | the whole the tree is drawn inside; the tree is its player's view |
+| `f1-theory-of-everything` | branch ⑨ |
+| `f2-i-game` | trunk T1–T9, branches ①–⑦, and navigation (§4) |
+| `f3-meta-etalon` | T9, ④.2, ④.5, ⑧ and the shop of shifts |
+| `f4-my-ai` | the guide that walks the player along the tree (§4); few nodes of its own |
+| `f5-uniqueness-collective` | T1–T5, T8, ④, ⑤, ⑦, ⑧.3 |
+| `f6-etalons-technologies` | T6, ②.1, ⑧, and most of the infrastructure |
+| `f1-1-universal-ontology` | ⑨.1, ⑨.3 |
+| `f1-2-math-formalization` | ⑨.3 (docs); infrastructure (the process) |
+| `f1-3-physical-formalization` | empty: no module yet; no node waits for it |
+| `f1-4-holonic-taxonomy-of-knowledge` | ⑨.3 |
+| `f1-5-modular-applied-theories` | ⑨.2 |
+| `f1-6-primitives-maps` | the primitive under every node (§1); docs |
+| `f1-7-knowledge-graph` | ②.3 |
+| `f1-8-research-collaboration` | docs for ⑦.2 |
+| `f2-1-the-game` | doors (`onboarding`, `tour`), NAV (`dashboard`), law docs |
+| `f2-2-heros-path` | **the home of this tree:** the trunk and the seven fields ①–⑦; holds T6, ③.1, ③.2 |
+| `f2-3-cult-design` | infrastructure (design) |
+| `f2-4-cult-game-parts` | empty: a design source, no node |
+| `f2-5-game-navigation` | empty: read in §4; Sasha's own reading of «5 elements» is still awaited |
+| `f2-6-villages-spaces` | ⑤.1, ⑥.3 (the places where nodes are walked) |
+| `f2-7-build-your-own` | ④.1, ⑥.3 |
+| `f2-8-real-architecture` | empty: inspiration for the return of the trunk at village scale |
+| `f2-9-no-xp` | no modules: a **law of the tree**, §4 |
+| `f2-10-skill-tree` | **this tree is its first draft**; ②.1 |
+| `f2-11-growth-systems` | T3, ①.3 |
+| `f2-12-art-gallery` | ⑤.2 |
+| `f2-13-yellow-pages` | ⑤.2 |
+| `f2-14-messenger` | ⑥.1 |
+| `f2-15-bulletin-board` | empty: lives as boards of the `forum` (⑥.1) |
+| `f3-1-scale-ladder` | the return of the trunk at pair, village and region scale |
+| `f3-2-holon-path-growth-form` | ⑨.2, NAV |
+| `f3-3-catalog-router` | infrastructure; ⑧.2 (`agent-skills`) |
+| `f3-4-shift-shop` | T9, ④.5, ⑧.2 |
+| `f3-5-shift-product-button` | ④.2 |
+| `f3-6-app-etalon` | ⑧.2, ⑧.4 |
+| `f3-7-wizard-template` | ⑧.2 |
+| `f4-1-trinity` | infrastructure |
+| `f4-2-console-of-etalons` | ⑧.4; the console is where a player presses a node's button (§4) |
+| `f4-3-hyper-personalization` | ①.3 |
+| `f4-4-activation` | infrastructure |
+| `f4-5-harness` | the guide (§4); infrastructure |
+| `f4-6-token-payment` | infrastructure |
+| `f5-1-uniqueness-scanner` | T1, T3, T5, ①.1, ①.2, ④.2 |
+| `f5-2-unique-business-canvas` | ④.1, ④.3 |
+| `f5-3-excalibur-pmf` | ④.2 and the milestone of ④ |
+| `f5-4-pmf-built` | ④.2, ④.4, ④.5, ⑧.3 |
+| `f5-5-modular-collaboration` | ④.4, ⑥.4, ⑦.2 |
+| `f5-6-founders-collective` | T8, ⑤.1, ⑦.1, ④.5 |
+| `f5-7-bounty` | empty: ④.5 and ⑦ have no bounty module yet (§5) |
+| `f6-1-technology-library` | ②.1, ⑧.1; every technology is a button placed by its shift (§6) |
+| `f6-2-living-etalons` | infrastructure; ⑥.2, ⑧.4 |
+| `f6-3-infographics` | ⑧.1 |
+| `f6-4-interface-design` | infrastructure; ②.2 |
+| `f6-5-insight-to-catalog` | ⑧.1 |
+| `f6-6-equilibrium` | T6 |
 
 <!-- NAVIGATION-GAPS-OPEN: replaced in the last batch -->
+
