@@ -10485,5 +10485,20 @@
         "b": "Only masters' etalons go into the shared layer. Your own data never does. It stays with your Console."
       }
     ]
+  },
+  "oneNextThing": {
+    "heading": "One next thing",
+    "kind": {
+      "infographic": "Infographic",
+      "course": "Course",
+      "practice": "Practice",
+      "button": "Button",
+      "person": "Person"
+    },
+    "labelWhen": "When",
+    "labelWas": "Before",
+    "labelNow": "After",
+    "take": "Take",
+    "later": "Later"
   }
 }

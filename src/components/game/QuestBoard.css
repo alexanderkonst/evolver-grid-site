@@ -70,3 +70,8 @@ a.qb__name:hover, a.qb__name:focus-visible { color: var(--vl-accent); outline: n
   margin: var(--vl-space-4) 0 0; padding-top: var(--vl-space-3); border-top: 1px solid var(--vl-hair); text-align: center;
   font-family: var(--vl-mono); font-weight: 300; font-size: var(--vl-text-label); letter-spacing: 0.26em; text-transform: uppercase; color: var(--vl-ink-2);
 }
+
+/* one next thing (issue #739): My AI's single recommendation; the shift line is a short list, the two buttons sit apart */
+.qb__shift { margin: var(--vl-space-2) 0 0; display: grid; gap: var(--vl-space-1); }
+.qb__shift dd { margin: 0 0 var(--vl-space-1); }
+.qb__next-thing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vl-space-4); margin-top: var(--vl-space-3); }
