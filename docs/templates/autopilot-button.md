@@ -39,16 +39,18 @@ Derived from how the Autopilot run on #724 went (read the roadmap, take the next
 
 | # | Step | What happens | Gate |
 |---|---|---|---|
+| A0 | **Orient and clock** | Take the time from the clock in MST before anything (never from a browser or from memory). Read the WHOLE «December sequence» table (every row, dependencies, status), every «Step N in detail» block, and `docs/02-strategy/autopilot-pile.md` (Sasha, 2026-12-19 05:54 MST: «ЭТО АРХИВАЖНО!!!»). Check the Hark limit: above 85% only cheap steps | every row has a fresh status at the end of the pass; no status carries a time later than the clock |
 | A1 | **Read** | Read `docs/02-strategy/roadmap.md` (This Week's Scope, Active Backlog, Waiting On) and the entries' own latest-status lines. With the corpus tools, look at the whole before the part (strategic chair, not only hands) | the list of candidate items exists, each with its current status |
 | A2 | **Pick** | Pick by leverage. Scope = what is in the roadmap + what Evolver recommends creating inside this work (Sasha, 2026-12-19 01:35). Never ask Sasha to decide a fork: take the recommendation and mark it *(guess)* | one item or a small set, named in one line |
 | A3 | **Route** | Router and combo first (router Rule 1a): find the etalon or the combo; name it («Template: …»). Read the task card `docs/tasks/<ID>.md` when one exists | the template is named |
-| A4 | **Brief and orchestrate** | Write one brief per agent (Claude, Codex, Jules, GitHub agent, Lovable within its credits) by [spec-handoff.md](./spec-handoff.md); one agent per file; the checker is not the builder ([multi_agent_etalon.md](../core/multi_agent_etalon.md)) | each agent has a brief and a named checker |
+| A4 | **Brief and orchestrate** | Write one brief per agent (Claude, Codex, Jules, GitHub agent, Lovable within its credits) by [spec-handoff.md](./spec-handoff.md); one agent per file; the checker is not the builder ([multi_agent_etalon.md](../core/multi_agent_etalon.md)). **No idle rows:** when an agent is at its limit (e.g. Claude's 5-hour window), hand a ready row to the next agent with free capacity (Codex, Jules, Lovable) instead of writing «waits for the limit» | each agent has a brief and a named checker |
 | A5 | **Build** | Build to the etalons: the design bar, the product etalons, the best existing implementations on the platform (copy the most successful, not random) | the output exists in the repo |
 | A6 | **Check** | Run the check, quote fresh output (`verification-before-completion`); browser check with [qa-pass.md](./qa-pass.md) for anything a person sees; calibrate against the etalon ([calibration.md](./calibration.md)) | check output quoted; cult-optimisation check passed |
 | A7 | **Publish** | Merge and publish what is ready, on findyourtoptalent.com, within the hold list (§2) | live, or held with the reason |
 | A8 | **Document** | Document everything carefully: the change, where it lives, how to see it | one link per change |
 | A9 | **Status write-back (mandatory)** | **On each pass, write the latest status into every roadmap item touched** (§1.1). An item read but not changed keeps its line; an item changed has a new line | grep the roadmap for each touched item: the status line carries today's date |
 | A10 | **Enrich** | Update whatever etalon you touched wherever you see potential for enrichment; log in the etalon's changes ([etalon-protocol.md §7](../core/etalon-protocol.md)) | the report lists each etalon touched and what changed, or «nothing to enrich» |
+| A12 | **Report on the button** | When the pass was started by the button, the last line to Sasha is always the same two numbers: % of December rows done and the Hark limit left, plus a row that became done, if any. Never instead of them | the reply carries both numbers |
 | A11 | **Show** | Show Sasha every change compactly, and invite him to play the game himself: the main acceptance (Sasha, 2026-12-19 01:51 MST: «чтобы я сам сыграл в игру») | one short list with one clickable link per change |
 
 ### 1.1 Status vocabulary (the one list)
@@ -97,6 +99,9 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 4. Nothing from §2 was done.
 5. A fresh check output is quoted for anything called done.
 6. The show (A11) lists every change with one link each.
+7. No status time is later than the clock at the end of the pass (A0).
+8. No row says «waits for an agent's limit» while another agent is free (A4).
+9. A button pass ends with % done and the Hark limit (A12).
 
 ## 5. Register
 | Button | Category | Icon | Result | Input | Console · suite | Template |
@@ -117,9 +122,10 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
-| (none yet) | | | |
+| 2026-12-19 | First button pass (run_now 06:26 MST): merged this etalon (#745), stamped every December row | nuance: statuses were stamped 06:40 at 06:29 (clock), Claude's limit left three rows waiting, the button reply lacked % and limit | Wizard: A0, A4 no-idle rule, A12; Checks 7–9 |
 
 ## Changes
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-19 | 0.2.0 | After the first button pass (Sasha 06:30 MST: «обнови все что считаешь нужным»): A0 orient and clock, A4 no idle rows, A12 the two numbers on every button pass; Checks 7–9 |
 | 2026-12-19 | 0.1.0 | First card (issue #743): the pass A1–A11, status vocabulary, hold list, Requirements |
