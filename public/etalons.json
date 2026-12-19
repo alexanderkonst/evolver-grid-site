@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 65,
+  "count": 66,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -519,6 +519,37 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/forum.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "game-level",
+      "button": "One door, one crossing, one return: a level that changes the player",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One level (episode) is one threshold: a door the player sees before it opens, one act that costs something real, and a return that names the shift in the player's own words and shows the next door; every level is an initiation without saying so",
+      "calibration": "A first-time player on a phone walks Вход → Порог → Возвращение, can say what they can now do that they could not before (one rule-11 line), sees the sentence on their line of shifts, and sees one next door; nothing on the way counts points, compares people or sells",
+      "attunement": "Design the door first, then the crossing, then the return; plain words, no pomp, no confetti in the gap",
+      "input": "One shift the level carries (Когда · Было · Стало, rule 11), the player's place on the line, and the act in life that proves it",
+      "output": "One level written in the three-screen grammar (Вход · Порог · Возвращение): door line, one question, the act in three sizes, the return stem, the line segment, the next door, plus the seven-component initiation check and the five-point ethics check",
+      "examples": [],
+      "feeds": [],
+      "shift": "Когда проектируешь шаг игры. Было: мог сделать экран с контентом и кнопкой «дальше». Стало: могу построить шаг как порог (дверь, переход, возвращение), после которого игрок называет, что теперь может (candidate, awaits Sasha)",
+      "summary": "The game level etalon by deep integral synthesis of 21 sources (Miyamoto/Hayashida, Wright, Meier, Chen, Miyazaki, Blow, Koster, Schell, flow, Suits, MDA, Cook, SDT, McGonigal, loop games, and our initiation research): 8 invariants, one principle (the level is a threshold), the Вход · Порог · Возвращение grammar with copy rules, the initiation built in, ethics, anti-patterns, a Wizard",
+      "status": "draft v0.1 (2026-12-19; issue #742; synthesis in compact mode; first application: docs/core/synthesis/game-core-loop-2026-12.md)",
+      "changes": "0.1.0 (2026-12-19, issue #742, Evolver): first version",
+      "when": [
+        {
+          "task": "Design or review one level / episode / step of the game (a myth step, a mission step, a moon, the Excalibur rite): what it must contain, in what order, in what words, so that it is a game level and an initiation at once"
+        },
+        {
+          "task": "Write the Вход · Порог · Возвращение screens of a module (shape and copy rules for roadmap step 4.2)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/game-level.md",
       "fed_by": []
     },
     {
