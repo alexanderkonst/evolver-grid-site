@@ -1,0 +1,38 @@
+---
+protocol: etalon/v1
+id: theory-formalization
+button: "One more step of the theory, written, checked and plain"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+when: "Formalize a piece of the universal ontology (a recognition of Sasha's, a question he asks, a re-formalization pass) into mathematics and physics, step by step, in the public formalization record"
+etalon: "Every step of the theory carries Sasha's words verbatim, each claim with its register and its measured status, checked before it is stated, with a ledger line, in one plain answer with a link"
+calibration: "Sasha corrects no misread vision, no confused concept, no unchecked figure; every step ends with inputs, seams, contradictions and number"
+attunement: "Read the vision in full, then the physics, then write the step"
+input: "A recognition, question or instruction from Sasha about the theory"
+output: "His words in the vision (§, time, zone), a numbered step or addendum in docs/01-vision/universal_ontology_formalization.md, one commit, one plain answer with the commit link"
+examples: ["Step 154 with 154.1–154.15 (2026-12-18/19): triangle → hexagram → octahedron and 3D merkaba", "Step 155.6 (2026-12-19): oscillation ≠ turn, a correction recorded as a standing rule", "Step 156–157 (2026-12-19): the cascade top to bottom; matter as a knot held by breathing"]
+feeds: []
+summary: "How a step of the theory is made: words first, vision read in full, claims tagged and checked, prior art and measurement named, ledger, plain answer"
+status: "DRAFT v0.1 (2026-12-19), created on Sasha's request 01:11 MST from what worked this session; meaning awaits his yes"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
+# Theory formalization: one step, done right
+
+> Button (= the result): **One more step of the theory, written, checked and plain.** Source: Sasha, 2026-12-19 01:11 MST («настал момент твои действия успешные записать в эталон соотвествующий, и его успешно создать»). Template: meta-template. Router Rule 1a applies: look for a combo first (integral-synthesis, subtraction-loop, holonic-prism, linguistic-etalon).
+
+## The cycle (what worked, 2026-12-18/19)
+1. **Words first.** Sasha's words go verbatim into the vision (`docs/01-vision/universal_ontology.md`), with date, time and zone, a plain-English line, and a link to the formal step (documentation etalon, rule 7). Insights he calls mystical are kept word for word.
+2. **Read before asking.** Before naming a gap or questioning the vision, read the relevant vision sections in full and the physics. A gap the docs already answer is not a gap. (Lesson 2026-12-19 00:51: «разбирайся в физике сначала, потом ставь под вопрос».)
+3. **Keep standing distinctions.** Oscillation (consequence of self-relation) ≠ turn/spin (bending of the potential). Add every new distinction Sasha draws to this list.
+4. **Tag every claim.** [E] exact or measured, [M] mixed (his words + mathematics), [P] postulate, [O] open reading. Never upgrade [M] to [E]. Name prior art (author, year). State measurement status: measured, not found, contradicts, not tested. No «not physics» verdicts.
+5. **Check before stating.** Compute every geometric or numerical claim (a short script) before writing it. Draw a picture when Sasha says he does not see it.
+6. **One step, one home.** A numbered step or addendum in `docs/01-vision/universal_ontology_formalization.md`, its seam line under «Open seams», committed through the git blobs/trees API on the current head; verify the head moved.
+7. **Ledger.** Each step ends with the elegance-and-coherence test (T155): inputs count, seams closed or grounded, contradictions, own number. A failed sub-reading is recorded, not hidden.
+8. **Corrections.** When Sasha corrects: fix first, record the withdrawal in the record, turn the lesson into a standing rule (here and in the project brief), then answer.
+9. **Plain answer.** In chat: Russian, «ты», plain words, ≤50 words per bubble, the answer first, the commit link from the tool result. A brief (Hark Brief) when he asks for one.
+10. **Readings stay readings.** His yes adopts a reading as a working reading; it stays mixed until derived or measured. Anything public (sends, posts) needs his fresh yes.
+
+## Changes
+- v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.

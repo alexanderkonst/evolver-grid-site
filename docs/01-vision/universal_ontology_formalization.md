@@ -10589,6 +10589,23 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 - [E] Where a number could come from: dynamic holding works only when the oscillation is fast compared with the spreading (Kapitza condition), so the held size is set by the holding wave's length and strength. If the chain fixes the breathing's frequency, it fixes the knot's size. Not done; seam S_bind narrows to S_breath: what fixes the breathing's frequency and strength.
 - Status: mixed (his words + prior-art mechanism). Grade D. Inputs 13.
 
+## Step 157. Re-formalized through the breathing: matter = a knot held by breathing (Sasha 2026-12-19 01:11 MST: «ре-формализуй через это разрешение»)
+
+🔗 Source: vision §22.8 (the knot is held by continuing oscillation, the breathing of the universe, continuing self-relation), §21 (the whole breathes through its cells), §15.3 (static = no processes), Step 156.1.
+
+**157.1 The cascade with the binding in place.** L2 (oscillation, from self-relation) and L5 (turn, the bending of the potential) stay distinct (155.6). L10 now reads: the turn ties the knot; the oscillation holds it. Matter = a knot of light held by its own continuing self-relation. [M] mixed (his words + prior-art mechanism, 156.1).
+
+**157.2 Mass is a breathing frequency.** [E] de Broglie 1924: every massive particle carries an internal clock at the Compton frequency ν = mc²/h (from E = hν and E = mc²). Measured status: a direct «Compton clock» was reported with an atom interferometer (Lan et al., Science 2013); its interpretation is contested (comments by Wolf et al.). [E] Schrödinger 1930: a free relativistic electron trembles (Zitterbewegung) at frequency 2mc²/h over a distance of the order of ħ/mc; reproduced in a trapped-ion simulation (Gerritsma et al., Nature 2010), not seen for a free electron. [M] Reading R157mass: what physics calls mass is the knot's breathing frequency; a heavier knot breathes faster.
+
+**157.3 Size from the breathing, tested.** [M] If the breathing holds the knot, its size is of the order of the breathing wavelength, the reduced Compton length ħ/mc. Check against measurement:
+- Proton: ħ/(m_p c) = 0.2103 fm; measured charge radius 0.8409 fm; ratio 4.00. Same order: fits. Flag: the exact ratio 4 is a known near-coincidence used by Haramein; foil only, not support (standing rule). Not used.
+- Electron: ħ/(m_e c) = 386 fm; measured: no size found, point-like down to about 10⁻³ fm. Does not fit as a charge radius.
+- Result: R157size holds for composite knots (hadrons), fails for the electron as a radius. Kept as hadrons-only reading; the electron needs another reading (its breathing length may be a trembling range, not a radius, as in 157.2). Measurement status stated, no verdict beyond it.
+
+**157.4 Consequences.** [M] A universe with no process has no matter (fits §15.3: static at the start, no processes). [M] Matter's integers = knot counts (R156int) and matter's masses = breathing frequencies (R157mass): two different sources, matching the two motions.
+
+**157.5 Ledger (T155).** Inputs 13 → 13. Seams: S_bind narrowed to S_breath (what fixes each knot's frequency); none closed. Contradictions 0; one sub-reading failed against data (electron size) and is recorded. Own number: none: the Compton relation translates mass into frequency but leaves one free number per particle. The chain gives a number only if it fixes the breathing frequencies or their ratios. Grade D.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -10676,6 +10693,7 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 83. S_tri (Step 154): number of axes = number of terms in the first relation (154.4, exact); why the first relation has three terms (P154-tri: something, itself, the relating) is open; equal-kind links I154eq needed for orthogonality. Moves S_three.
 84. S_lift / S_turn (Step 155): the 90° turn read as one more self-relation (§22.4, [O]); discrete coinciding orientations (24) with smooth motion between, vision time line reads discrete then fluid; untested. S_three now rests on P154-tri (mixed), I111assoc unnecessary for the count.
 85. S_bind (Step 156): matter as a stable knot of light needs a nonlinear self-interaction; read as self-relation (R156bind); measured light-on-light is far too weak; what holds the knot is open. Integers of matter as knot counts (R156int), candidate.
+86. S_breath (Step 157): what fixes each knot's breathing frequency (mass = Compton frequency, R157mass); size ≈ ħ/mc fits the proton (ratio 4.00, Haramein coincidence flagged, foil only), fails for the electron as a radius.
 
 ## Sources
 
