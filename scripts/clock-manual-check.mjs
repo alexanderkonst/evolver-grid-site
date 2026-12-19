@@ -8,7 +8,7 @@
  * in step, and fails (exit 1) when:
  *   1. an ID of the manual is named by no test (a test title or a comment in a test file), or
  *   2. a test names a `K-…` ID that the manual does not have.
- * An ID whose status is «open» or «agreed concept» needs no test (§11 premium lines, K-GRM-1 while O-1 is open).
+ * An ID whose status is «open», «agreed concept», «draft» or «to build / not built» needs no test (§11 premium lines, K-GRM-1 while O-1 is open).
  * Sub-items such as `K-ONE-2b` belong to their line (`K-ONE-2`).
  *
  * Tests are the Vitest files (the `__tests__` folders and `*.test.ts(x)` files under `src`) and the Playwright specs (`e2e/tests/*.spec.ts`).
@@ -50,7 +50,8 @@ export const parseManual = (text) => {
     const found = agreedConcept ? [...new Set(line.match(ID) ?? [])] : [head[1]];
     // «open» (Sasha decides) and «agreed concept» lines need no test: the status closes the line, or `Open: O-n` names the decision
     const trimmed = line.trim();
-    const open = /Open: O-\d+\.?$/.test(trimmed) || /\bopen\.?$/i.test(trimmed) || /\bagreed concept\b[^.]*\.?$/i.test(trimmed);
+    const open = /Open: O-\d+\.?$/.test(trimmed) || /\bopen\.?$/i.test(trimmed) || /\bagreed concept\b[^.]*\.?$/i.test(trimmed) ||
+      /\b(draft|not built|to build)\b[^.]*\.?$/i.test(trimmed); // not built yet: K-ENG-9 (until its PR), K-ENG-10, K-ENG-11
     for (const id of found) ids.set(id, { line: line.slice(0, 90), required: !(agreedConcept || open) });
   }
   return ids;
