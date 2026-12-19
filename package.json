@@ -29,6 +29,8 @@
     "brief": "node scripts/sync-brief-to-tool.mjs",
     "etalons:check": "node scripts/check-etalons.mjs",
     "etalons:emit": "node scripts/emit-etalon-registry.mjs",
+    "modules:graph": "bunx tsx scripts/modules-graph.ts",
+    "modules:check": "bunx tsx scripts/modules-graph.ts --check",
     "holomaps:emit": "node scripts/emit-holomaps.mjs"
   },
   "dependencies": {
