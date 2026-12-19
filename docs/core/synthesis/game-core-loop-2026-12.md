@@ -202,6 +202,7 @@ Each row lands on a roadmap step; none is a new surface. (S = a day or less, M =
 | 11 | **The weekly recommendation** (the hypothesis loop) | S | 6; drop it if it does not earn a place | step 5 |
 | 12 | **The hand-drawn line** (design first: the cult-icon etalon, then the build) | M | 4 | 4.4, step 9 |
 | 13 | **Publishing a door in the shop** | later | the shop (step 8) | after January |
+The first round written out as quests (the moon call, the line and the closed hall played from the arrival call to the celebration): [player-path-v1-quests-2026-12.md](../../02-strategy/player-path-v1-quests-2026-12.md) (Evolver draft, roadmap row 4b).
 Not here (other roadmap rows): prices of modules, the console's visual design (step 9, its own deep synthesis first), the licence.
 
 **Acceptance for the whole file (Sasha can see it in his January walk):** a stranger on a phone opens the game, is given one door, answers one question, does one act in their life, comes back the next day, writes «Теперь я могу…», sees the sentence on their line, and is given one call built from it, without a number, a rank or a sale on any screen.
