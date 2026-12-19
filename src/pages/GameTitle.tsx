@@ -24,9 +24,9 @@ const HERO_SRC = "/game/hero_forest.webp";
  *  Я (ru), I (en), YO (es: Y as the grail, O as the vesica piscis). Layers are art objects with alpha, normal blend. */
 const DOOR_HERO = "/game/door/hero_door.webp";
 const DOOR_SIGN: Record<string, string> = {
-  ru: "/game/door/ya_ru.png",
-  en: "/game/door/i_en.png",
-  es: "/game/door/yo_es.png",
+  ru: "/game/door/ya_ru.png?v=5",
+  en: "/game/door/i_en.png?v=5",
+  es: "/game/door/yo_es.png?v=5",
 };
 const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = {
   ru: {
