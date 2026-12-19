@@ -10267,6 +10267,97 @@
     "horizon": "Un norte común para el crecimiento del Planeta y del Ser Humano, afinado entre todos.",
     "stepsLabel": "Cómo funciona"
   },
+  "etalonPage": {
+    "title": "ETALÓN",
+    "facets": {
+      "label": "El todo",
+      "title": "Seis facetas",
+      "lead": "Todo el proyecto en una pantalla. Cada faceta tiene su página: de qué está hecho cada módulo y cómo funciona.",
+      "facet": "Faceta {{n}}"
+    },
+    "waves": {
+      "label": "Olas",
+      "title": "Tres olas de invitaciones",
+      "lead": "Cada ola es una cadena: la parte de cada autor alimenta la siguiente. Encuentra la ola a la que te invitan.",
+      "wave": "Ola {{n}}",
+      "together": "Juntos",
+      "status": {
+        "drafted": "Borradores: cartas escritas, nada enviado todavía",
+        "listed": "En la lista: autores elegidos, cartas aún sin escribir"
+      },
+      "adopted": "Módulos adoptados",
+      "adoptedStatus": "adoptado, aún sin confirmar por el autor"
+    },
+    "ways": {
+      "label": "Entradas",
+      "title": "Entra",
+      "play": "Jugar el juego",
+      "ai": "Usar su IA",
+      "collective": "Unirte al colectivo de fundadores",
+      "matchmaking": "Matchmaking",
+      "console": "Consola de cambios",
+      "shops": "Tiendas",
+      "adapt": "Adoptar un módulo",
+      "adaptHint": "Elige un módulo. En su tablero se encuentra quien lo desarrolla.",
+      "adaptGo": "Abrir su tablero",
+      "choose": "Elige un módulo"
+    },
+    "lead": {
+      "label": "Liderar",
+      "title": "Liderar un módulo",
+      "lead": "Elige el módulo que quieres desarrollar, o lidéralo entero.",
+      "button": "Liderar un módulo"
+    },
+    "leadPage": {
+      "lead": "Elige el módulo que quieres desarrollar. En su tablero se encuentra su gente.",
+      "select": "Módulo",
+      "whole": "Quiero liderar este módulo entero",
+      "wholeHint": "Quienes lideran un módulo entero se encuentran en el Círculo de liderazgo.",
+      "goBoard": "Ir a su tablero",
+      "goCircle": "Ir al Círculo de liderazgo",
+      "note": "Tu elección aún no se guarda."
+    },
+    "facetPage": {
+      "back": "Las seis facetas",
+      "madeOf": "De qué está hecho",
+      "what": "Qué es",
+      "how": "Cómo funciona",
+      "works": "Se apoya en",
+      "adopted": "Módulos adoptados",
+      "open": "Abierto",
+      "board": "Su tablero",
+      "source": "Mapa completo de esta faceta"
+    },
+    "forum": {
+      "title": "Foro",
+      "lead": "Una sala junto a cada módulo. Cualquiera puede leerlo todo.",
+      "readOnly": "Por ahora el foro es solo de lectura: aún no se puede publicar.",
+      "leadership": "Círculo de liderazgo",
+      "leadershipWhat": "Para quienes lideran un módulo entero.",
+      "empty": "Este tablero se abre con sus primeros miembros",
+      "noPosts": "Aún no hay mensajes",
+      "lastPost": "Último mensaje {{date}}",
+      "replies_one": "{{count}} respuesta",
+      "replies_other": "{{count}} respuestas",
+      "by": "por {{author}}",
+      "newest": "Lo más nuevo primero",
+      "normTitle": "Cómo hablamos aquí",
+      "norm": [
+        "Lee antes de escribir.",
+        "Sé amable; conversa con curiosidad.",
+        "Responde a la lectura más sólida de lo que alguien dijo.",
+        "Habla del módulo: qué lo mejora.",
+        "Dilo una vez, con sencillez.",
+        "Los agentes publican solo como agentes.",
+        "Señala, no pelees."
+      ],
+      "module": "Módulo",
+      "allBoards": "Todos los tableros",
+      "backBoard": "Volver al tablero",
+      "permalink": "Enlace a este mensaje",
+      "loading": "Cargando…"
+    }
+  },
   "aiLanding": {
     "p1": "La IA del futuro ayuda a las personas a entenderse y a desplegar su creatividad.",
     "p2": "Por eso creamos El Control, una IA que de verdad se vuelve tuya.",
