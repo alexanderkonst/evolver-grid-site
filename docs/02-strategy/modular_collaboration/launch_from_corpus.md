@@ -16,7 +16,7 @@ v1 · 2026-11-21 · Hark. Read of the whole corpus on matchmaking, modules, asse
 | Need | Canon answer | Source |
 |---|---|---|
 | Terms, partner sells on own site | Commission-only, 10% per game-sourced client, «no clients, nothing to pay»; «ЭТО НАША СТРАТЕГИЯ» | briefs/matchmaker_brief_v5.1.md, «Build in the village», Sasha 2026-11-02 |
-| Terms, sold through our checkout | Author 66.6% / platform 33.3% when the game brought the buyer; 90/10 when the author did | monetization_strategies.md §6, 2026-10-30 |
+| Terms, sold through our checkout | Gift to the game (F2) or Collective share (F3) by status, see business-model.md. *Superseded 2026-12-19: author 66.6/33.3 and 90/10 (monetization_strategies.md §6, 2026-10-30).* | business-model.md, 2026-12-19 |
 | Spirit of terms | «The gift is free. The system is paid. The name is permanent.» No equity, no pooled funds; rev share «bounded in time and project» | 05-reference/the_three_terms.md, 2026-09-16 |
 | Self-serve acceptance | «Nothing to sign on day one — the act of going commercial is the act of accepting»; trust by default, audit by exception; Stripe Connect auto-split | Distributor Agreement v0.6 (see research/assembly.md) |
 | Why connection, not more pieces | «We're building the connection, not another piece»; «attribution and licensing per module» | planetary_os_assembly.md Step 12; insight 2026-04-06 |
