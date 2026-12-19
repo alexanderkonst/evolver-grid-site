@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 63,
+  "count": 64,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -1514,6 +1514,32 @@
       "fed_by": [
         "after-session"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "theory-formalization",
+      "button": "One more step of the theory, written, checked and plain",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "when": "Formalize a piece of the universal ontology (a recognition of Sasha's, a question he asks, a re-formalization pass) into mathematics and physics, step by step, in the public formalization record",
+      "etalon": "Every step of the theory carries Sasha's words verbatim, each claim with its register and its measured status, checked before it is stated, with a ledger line, in one plain answer with a link",
+      "calibration": "Sasha corrects no misread vision, no confused concept, no unchecked figure; every step ends with inputs, seams, contradictions and number",
+      "attunement": "Read the vision in full, then the physics, then write the step",
+      "input": "A recognition, question or instruction from Sasha about the theory",
+      "output": "His words in the vision (§, time, zone), a numbered step or addendum in docs/01-vision/universal_ontology_formalization.md, one commit, one plain answer with the commit link",
+      "examples": [
+        "Step 154 with 154.1–154.15 (2026-12-18/19): triangle → hexagram → octahedron and 3D merkaba",
+        "Step 155.6 (2026-12-19): oscillation ≠ turn, a correction recorded as a standing rule",
+        "Step 156–157 (2026-12-19): the cascade top to bottom; matter as a knot held by breathing"
+      ],
+      "feeds": [],
+      "summary": "How a step of the theory is made: words first, vision read in full, claims tagged and checked, prior art and measurement named, ledger, plain answer",
+      "status": "DRAFT v0.1 (2026-12-19), created on Sasha's request 01:11 MST from what worked this session; meaning awaits his yes",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/theory-formalization.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",

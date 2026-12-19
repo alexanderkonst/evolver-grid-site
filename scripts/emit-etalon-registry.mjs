@@ -58,7 +58,9 @@ const fill = (file, table) => {
   fs.writeFileSync(p, t.replace(re, `$1\n${table.join("\n")}\n$2`));
 };
 const link = (c, at) => `[${c.id}.md](${rel(c.id)}${at?.startsWith("#") ? at.split(" ")[0] : ""})${at ? " " + esc(at.startsWith("#") ? at.split(" ").slice(1).join(" ") : at) : ""}`.trim();
-const routes = cards.flatMap((c) => (c.when ?? []).map((w) => ({ c, w })));
+// `when` is a list of { task, at? }; a plain string is accepted as one task (a card written with the short form).
+const whens = (c) => (typeof c.when === "string" ? [{ task: c.when }] : c.when ?? []);
+const routes = cards.flatMap((c) => whens(c).map((w) => ({ c, w })));
 fill("template-router.md", [
   "| Task | Template | Result (= Controller button) | Phase Shift Technology |",
   "|---|---|---|---|",
