@@ -4,6 +4,11 @@
  * This function recommends practices from the library based on player intention.
  * It uses AI to select the best practice match.
  * 
+ * Second mode (`mode: "one-next-thing-why"`, issue #739, docs/specs/my-ai/one-next-thing.md §8):
+ * the one-next-thing recommender picks deterministically in the app; this mode only phrases ONE
+ * sentence that ties the player's known result to the already-chosen item's shift. It never
+ * chooses. The app falls back to the item's shift line alone if this fails.
+ *
  * NOTE: This is the "Side Quest" recommender, not the Main Quest state machine.
  * Main Quest progression is handled by suggest-main-quest function.
  * 
@@ -111,6 +116,67 @@ function normalizeDomainSlug(slug: string | undefined): CanonicalDomain | null {
   return null;
 }
 
+interface OneNextThingWhyRequest {
+  mode: 'one-next-thing-why';
+  item: { title: string; kind: string };
+  shift: { when: string; was: string; now: string };
+  /** Only what the sentence may mention: the player's own named results. */
+  known?: { topTalent?: string | null; missionTitle?: string | null };
+  target_language?: string;
+}
+
+const WHY_MAX_CHARS = 240;
+
+/** One plain sentence, no markdown, no quotes around it, bounded. */
+function cleanWhy(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const oneLine = raw.replace(/[\r\n]+/g, ' ').replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim();
+  const unquoted = oneLine.replace(/^["«“]+|["»”]+$/g, '').trim();
+  return unquoted.length > WHY_MAX_CHARS ? '' : unquoted;
+}
+
+async function handleOneNextThingWhy(body: OneNextThingWhyRequest, apiKey: string): Promise<Response> {
+  const json = { ...corsHeaders, 'Content-Type': 'application/json' };
+  const { item, shift, known } = body;
+  if (!item?.title || !shift?.now) {
+    return new Response(JSON.stringify({ error: 'Missing item or shift' }), { status: 400, headers: json });
+  }
+  const outputLanguage = resolveOutputLanguage(body.target_language);
+  const facts = [
+    known?.topTalent ? `- Their named gift: ${String(known.topTalent).slice(0, 80)}` : '',
+    known?.missionTitle ? `- Their mission: ${String(known.missionTitle).slice(0, 120)}` : '',
+  ].filter(Boolean).join('\n');
+
+  const systemPrompt = `You phrase one sentence for a card in a growth game.
+The next step is already chosen. Do NOT choose, rank, compare or promise anything.
+Write ONE sentence (max 30 words) that says why this ${String(item.kind).slice(0, 20)} fits the person now, using only the facts given.
+No points, no levels, no comparison to other people, no praise, no markdown. Grounded, kind, precise.
+Return only the sentence.`;
+  const userPrompt = `Item: "${String(item.title).slice(0, 160)}"
+The shift it carries — when: ${String(shift.when).slice(0, 200)}; before: ${String(shift.was).slice(0, 200)}; after: ${String(shift.now).slice(0, 300)}
+${facts ? `What the person has already named:\n${facts}` : 'Nothing else is known about the person.'}`;
+
+  const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'google/gemini-3.1-flash-lite',
+      messages: [
+        { role: 'system', content: systemPrompt + languageDirective(outputLanguage) },
+        { role: 'user', content: userPrompt },
+      ],
+    }),
+  });
+  if (!response.ok) {
+    // The app shows the shift line alone; a 429/402 here is not a user-facing error.
+    console.error('one-next-thing-why gateway error:', response.status);
+    return new Response(JSON.stringify({ why: '' }), { status: 200, headers: json });
+  }
+  const data = await response.json();
+  const why = cleanWhy(data.choices?.[0]?.message?.content);
+  return new Response(JSON.stringify({ why }), { status: 200, headers: json });
+}
+
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -137,7 +203,15 @@ const handler = async (req: Request): Promise<Response> => {
       console.log('Auth check - allowing anonymous access for guest users');
     }
 
-    const { intention, practices, context, target_language }: SuggestQuestRequest & { target_language?: string } = await req.json();
+    const body = await req.json();
+
+    if (body?.mode === 'one-next-thing-why') {
+      const key = Deno.env.get('LOVABLE_API_KEY');
+      if (!key) throw new Error('LOVABLE_API_KEY not configured');
+      return await handleOneNextThingWhy(body as OneNextThingWhyRequest, key);
+    }
+
+    const { intention, practices, context, target_language }: SuggestQuestRequest & { target_language?: string } = body;
     const outputLanguage = resolveOutputLanguage(target_language);
 
     if (!intention || !practices || practices.length === 0) {

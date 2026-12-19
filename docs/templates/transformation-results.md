@@ -18,6 +18,7 @@ summary: "One page per client: their goals in their words, 0–10 at start / mid
 status: "v1 (2026-11-17; The Crossing, The Vector, BUILD)"
 when:
   - task: "Measuring a client's transformation"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Transformation results (measure a shift in the client's own words)
 

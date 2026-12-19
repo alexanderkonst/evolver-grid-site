@@ -419,6 +419,31 @@ The two exclusion rows are kept deliberately: they show what a *claimed* categor
 
 ---
 
+### Step 0.7: The Listener's Shelf — one essence, a ladder of names
+
+> *Added December 18, 2026, from a Unique Business session (2026-12-12) and Sasha's dive on 2026-12-15. Extends Step 0.6: there the shelf was one per market; here the shelf belongs to each listener.*
+
+**The finding.** People think in categories: a category is a mental shelf. Whatever you say, the listener files it on a shelf they already have ("Oh, so you're a coach."). Which shelves a person has depends on how far they are in your field, how mature they are, how rich their language is. Someone who only knows a village shop gets lost in a hypermarket; someone who knows the hypermarket finds their way in any village shop.
+
+**Two scales, complementary, not competing:**
+
+| Scale | What it measures | How we treat it |
+|---|---|---|
+| **Precision** | How closely the words match the essence (you connect with the essence first, then say it) | Held at maximum, always. Adapt the words, never turn the volume down (the power of the work) |
+| **Shelf fit** | How well the words land on a shelf the listener already has | Varies per listener; chosen for them |
+
+**What we optimize:** how much true essence reaches the listener, measured in them: they can retell you to someone else without distorting it. In one line: the shortest truthful path from their shelf to your essence. The words are for the listener; simplicity is care for them, not a concession.
+
+**Consequences:**
+1. **A cascade of shelves per stage.** One essence, a ladder of names, one rung per stage of the listener's uniqueness trajectory (to parents: "business consultant"; to the ready: "uniqueness coach"; further: "guide"). This is the Adoption Ladder applied to the name.
+2. **Universal old words win as the default entry** (trainer, mentor, guide): anyone can file them. Universal is not vague.
+3. **Two kinds of shelves.** The profession shelf (coach, therapist) is where people who are not looking file you. The pain or transition shelf ("someone in grief looks for a grief coach, not a coach") is where a seeker shops. The ideal client stands at the second; this is the tagline's "[who] in [this transition]".
+4. **The bridge sentence.** The shelf is a door, not the destination. Without one sentence from the shelf to the essence the listener stays at "ah, a coach" (e.g. "like a trainer, only everyone's goal is different").
+5. **Find their shelf first, check the landing after.** Ask before you name; then ask them to say it back (the request mirror, rated to ten).
+6. **Priority inside the cascade:** the ideal client's shelf is the work; the other rungs are courtesy.
+
+**Relationship:** Step 0.6 (Shelf and Cathedral, Trojan Horse), Category Design adapted (derived, not invented), Situational Identity Principle (lived-experience language over labels), technology library: category capture and the inherited-frame risk (a borrowed word like "coach" brings its old associations).
+
 ## Phase 1: Packaging (Format + Sequence)
 
 ### Step 1.1: What Formats Will We Use?

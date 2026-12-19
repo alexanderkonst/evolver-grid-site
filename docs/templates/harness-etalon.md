@@ -15,6 +15,7 @@ examples: []
 feeds: []
 when:
   - task: "Set up or heal a person's AI harness (accounts, machine, rules, corpus), one step at a time"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Harness etalon: create and heal a person's AI harness, one step at a time
 

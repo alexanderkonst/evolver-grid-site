@@ -17,6 +17,7 @@ shift: "Craft (nearest 115)"
 when:
   - task: "How a new etalon is born and grows: notice what came out better, find its place (does one exist? new version or new etalon next to its parent), check the name, write it in the image of the whole, live it, roast, release a version with parent and trace; rules for an agent adding one alone (L0 / L1 to Sasha first)"
     at: "(**DRAFT v0.1**, awaiting Sasha; the same rules still live in meta-template.md)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Template creation: how an etalon grows, like a cone
 

@@ -57,7 +57,7 @@ Attribution at level 0 is simple: we know who clicked the link. Each partner lin
 
 Terms already exist in the canon (found 2026-11-21, see [launch_from_corpus.md](./launch_from_corpus.md)); no new menu is needed:
 - **Partner sells on their own site (levels 0–1):** commission-only, 10% of what each client who arrives through the game pays them; no clients, nothing to pay. Sasha, 2026-11-02: «ЭТО НАША СТРАТЕГИЯ» ([matchmaker_brief_v5.1.md](../briefs/matchmaker_brief_v5.1.md), «Build in the village»).
-- **Sold through our checkout (level 2+):** the hosted split, author 66.6% / platform 33.3% when the game brought the buyer, 90% / 10% when the author did ([monetization_strategies.md](../monetization_strategies.md) §6, decided 2026-10-30).
+- **Sold through our checkout (level 2+):** the Gift to the game (F2) or, for a founder inside the collective, the Collective share (F3), see [business-model.md](../business-model.md). *Superseded 2026-12-19: the hosted split 66.6/33.3 and 90/10 of 2026-10-30 ([monetization_strategies.md](../monetization_strategies.md) §6).*
 - Spirit: [the_three_terms.md](../../05-reference/the_three_terms.md): «The gift is free. The system is paid. The name is permanent.» No equity, no pooled funds.
 - Self-serve acceptance model: the Distributor Agreement's «nothing to sign on day one, the act of going commercial is the act of accepting».
 

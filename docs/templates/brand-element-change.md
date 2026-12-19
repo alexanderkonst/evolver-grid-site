@@ -19,6 +19,7 @@ status: "**DRAFT — awaiting Sasha's approval** (v0.1, 2026-12-09; worked examp
 when:
   - task: "Change one modular brand element across the whole site (a tagline, the game title, a name, a lockup, a share image): audit every place incl. images → scope → DoD → rebuild images from their sources → verify → publish. **DRAFT, awaiting Sasha's approval**"
     at: "(DRAFT v0.1; first runs: game title #675 → PR #676, tagline #678)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Brand element change: one modular element, changed across the whole site
 

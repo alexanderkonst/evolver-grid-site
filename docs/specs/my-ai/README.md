@@ -15,6 +15,8 @@ One entry point to everything about My AI (Мой ИИ / Tu IA). This file only 
 - [`my-ai/instrument-sow.md`](../my-ai/instrument-sow.md): My AI as a carried instrument, scope of work.
 - [`my-ai/console-v1.md`](../my-ai/console-v1.md): console v1, the Phoenix chain. Note: since 2026-12-06 the site is the console (Technology 190); read this spec through that lens.
 
+- [`my-ai/one-next-thing.md`](../my-ai/one-next-thing.md): the recommender, one next thing chosen by the growth tree (infographic, course, practice, button, person), waits until taken or dismissed.
+
 ## Page and positioning
 - [`my-ai/page-spec.md`](../my-ai/page-spec.md): page spec v1.0, route `/ai`, five segment variants.
 - [`my_ai_page_architecture.md`](../../02-strategy/my_ai_page_architecture.md): the architecture draft the spec came from.

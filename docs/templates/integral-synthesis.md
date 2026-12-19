@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: integral-synthesis
 button: "Wholeness («Цельность»)"
-version: 0.1.0
+version: 0.2.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -15,9 +15,11 @@ examples: []
 feeds: [holonic-seeing, roasting, holonic-prism]
 shift: "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)"
 summary: "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner"
-status: "draft v0 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/)"
+status: "draft v0.2 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/; second: invitations to respected authors, docs/core/synthesis/invitation-synthesis-2026-12.md)"
+changes: "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results · 0.2.0+ (2026-12-18, Evolver, add-only): third run (forum) logged in Library of results · 0.2.0+ (2026-12-19, Evolver, add-only, issue #742): fourth and fifth runs (game level, game action chain) logged in Library of results"
 when:
   - task: "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Integral Holonic Deep Synthesis: take a domain apart across its best exemplars, put it back together as one whole
 
@@ -49,6 +51,23 @@ when:
 - **Consequences:** the owner decides a domain once, from a short list, with evidence; the user meets something that feels obvious, because every part answers a need they really have and nothing else is there.
 - **One sentence:** Take a domain apart across its best exemplars, keep only the tasks every one of them must solve and the solutions proven to solve them, and put those back together around one principle so the whole works as one thing and carries nothing extra.
 - **Passed down (to the agents):** every element you propose must name its invariant, its evidence grade and its level; anything that cannot is cut.
+
+---
+
+## Three core questions (Sasha, 2026-12-18)
+> Sasha, 2026-12-18 16:59 MST, verbatim: «Значит надо использовать эталон глубокого синтеза чтобы определить какие грани написания приглашений уважаемым людям есть, что у них круто получается, какое ядро холонических примитивов выявляется, (кстати обнови этот эталон этими формулировками)»
+>
+> *Translation:* "So we need to use the deep synthesis etalon to determine which facets writing invitations to respected people has, what they do brilliantly, what core of holonic primitives emerges (by the way, update this etalon with these formulations)."
+
+Every run of this etalon answers three questions, in this order. They are the short form of the whole method; the phases below are how each is answered with evidence.
+
+| # | Question (Sasha's words) | In plain words | Answered in | Output |
+|---|---|---|---|---|
+| a | **Какие грани есть?** Which facets (грани) does the domain have? | The few faces every good exemplar has to deal with, whatever its style | Phase 1 (frame) seeds them; Phase 4 tests them as invariants by common denominator | the facets list = `invariants.md` |
+| b | **Что у них круто получается?** What does each school or practitioner do brilliantly? | For each exemplar, the one or two moves it does better than anyone, with evidence | Phase 3 dossier part 4; Phase 5 grading | a best-of table: exemplar → its brilliant move → which facet it serves → source |
+| c | **Какое ядро холонических примитивов выявляется?** What core of holonic primitives emerges? | The smallest set of moves that, combined, rebuild every best-of; each is a whole in itself and a part of the bigger whole | Phase 7 (one principle) and Phase 8 (reassembly level by level) | the primitive core, one line each, each naming the facets it covers and the best-of it comes from |
+
+**Check (add to the gate of Phase 8):** every best-of from (b) is either rebuilt from the core (c) or cut with a reason in Phase 9; every facet from (a) is covered by at least one primitive. *(Evolver, 2026-12-18, my reading of how the three questions sit on the phases; guess until Sasha confirms.)*
 
 ---
 
@@ -230,7 +249,7 @@ A dossier schema has six parts. Adapt the content to the domain, keep the shape.
 1. **Header:** exemplar, years, studio, lead designer; which titles it covers and why grouped.
 2. **Layers, outermost to innermost:** a table *layer | what the user sees | what task it solves | how you enter and leave it*. Outermost to innermost makes the nesting visible, which §11 needs.
 3. **Answers to the seed task questions:** one line each, or "not addressed". The seed list is the keeper's first hypothesis of the invariants, written from the frame. It **must end with an open question** ("anything else this exemplar solves that the list misses: add a new question"), so the schema can find tasks the keeper did not think of. "Not addressed" is data, not a gap.
-4. **The 1–3 most successful solutions:** exact mechanics; evidence it worked with grade A/B/C (definitions: [Mechanic Transplant, rule 1](../02-strategy/research/iconic-mechanics/template.md)); the driver (why it works, a named effect); source URL and date.
+4. **The 1–3 most successful solutions** (= *what they do brilliantly*, core question b): exact mechanics; evidence it worked with grade A/B/C (definitions: [Mechanic Transplant, rule 1](../02-strategy/research/iconic-mechanics/template.md)); the driver (why it works, a named effect); source URL and date.
 5. **Known failures and criticism**, with sources.
 6. **Designer intent quotes**, verbatim, with source.
 At the end of each cluster file: **cross-exemplar patterns in this cluster** (5–10 bullets: candidate invariants and recurring best solutions). This is the first, local common denominator.
@@ -387,7 +406,7 @@ Rows: candidate solutions (from §8, with score). Columns: core invariants (in t
 6. Choose one. Write it as one sentence a stranger understands, plus one line on what it rules out.
 7. If two principles survive equally, that is a real fork: it goes to the owner (§16) with both derivations.
 
-**Output.** §1 of `synthesis.md`: *Organizing principle* (one sentence) · *what it rules out* · *derivation table* (element → how it follows) · *what did not derive and why* (each such element is either cut in §12 or a sign the principle is incomplete).
+**Output.** §1 of `synthesis.md`: *Primitive core* (core question c: the smallest set of holonic primitives, one line each, with the facets each covers; added v0.2) · *Organizing principle* (one sentence) · *what it rules out* · *derivation table* (element → how it follows) · *what did not derive and why* (each such element is either cut in §12 or a sign the principle is incomplete).
 
 **Gate.** Every element that will be kept is derived from the principle, or explicitly marked as an exception with a reason.
 
@@ -665,4 +684,6 @@ Already open with Sasha (2026-11-24): Q1 where-am-I = place or path step; Q2 the
 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
-| (none yet) | | | |
+| 2026-12-18 | Invitations to respected authors: [invitation-synthesis-2026-12.md](../core/synthesis/invitation-synthesis-2026-12.md) → etalon [invitation-to-a-respected-author.md](./invitation-to-a-respected-author.md) | novelty: first run outside product design (a writing domain), first run driven by the three core questions | Wizard: §Three core questions; dossier part 4 renamed; Phase 7 output gains the primitive core |
+| 2026-12-18 | Forum for module rooms: [forum-integral-synthesis-2026-12.md](../core/synthesis/forum-integral-synthesis-2026-12.md) → etalon [forum.md](./forum.md) | best practice: a short run (12 exemplars, 4 opened) that ends in a buildable v1/v2 cut; the organizing principle («the room belongs to the thing») stated before the primitives made the Phase 8 coverage check one line | none (Wizard unchanged); a candidate for Examples once v1 ships |
+| 2026-12-19 | Game level and game action chain: [game-level.md](./game-level.md), [game-action-chain.md](./game-action-chain.md), applied in [game-core-loop-2026-12.md](../core/synthesis/game-core-loop-2026-12.md) | novelty: first run on a game-design domain driven by a research fan-out (four agents, ~21 opened sources) in compact mode; best practice: an honest evidence section that lists what could not be opened and refuses to invent evidence for the week and moon scales | Wizard: none yet; a candidate note for the next version: when sources are opened by agents, spot-check three quotes yourself |

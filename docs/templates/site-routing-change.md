@@ -18,6 +18,7 @@ summary: "Rename, move or add a village place, room or route: rename the label a
 status: "draft v0.1 (2026-11-25, first application: Workshop → Collective, #512)"
 when:
   - task: "Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Site routing change: rename, move or add a place, a room or a route
 
@@ -72,6 +73,15 @@ when:
 - Every room opens; the old route redirects; saved progress unchanged.
 - `grep` for the old visible name returns only history, docs and ids.
 - All tests green.
+
+## Freeze before rewrite: page versions (draft, 2026-12-18)
+*Sasha, 2026-12-18 16:18 MST: «Сохрани текущую версию страницы, как? может что-то вроде karima/v0.9? И применим это ко всем страницам?» First applied: /karima → /karima/v0.9.*
+
+1. Before a page's copy or architecture is rewritten, its current component is copied whole to `<Page>V<major><minor>.tsx` (e.g. `KarimeIntroductionV09.tsx`) and routed at `/<slug>/v<X.Y>` (e.g. `/karima/v0.9`). The copy is frozen: never edited again; its SEO carries `noIndex` and its own path.
+2. The live page stays at `/<slug>`; its header comment names its version and the frozen one before it.
+3. Every check of the slug's pathname (shell chrome, logo, language switcher, chat launcher) also matches `/<slug>/v…`.
+4. Version numbers: the page as it stood = the last v0.x; the first rewrite from a canvas = v1.0.
+5. Applies to every page from its next rewrite on; no back-fill of pages that are not being rewritten.
 
 ## Library of results
 *Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*

@@ -18,6 +18,7 @@ summary: "Short verbatim testimonial clips (4–20 s, subtitled, 16:9 + 9:16) cu
 status: "in use (first batch 2026-10-27, private until consent)"
 when:
   - task: "Testimonial clips from calls"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Testimonial clips — template
 

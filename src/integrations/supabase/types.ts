@@ -2491,6 +2491,43 @@ export type Database = {
         }
         Relationships: []
       }
+      next_thing_recommendations: {
+        Row: {
+          id: string
+          item_id: string
+          kind: string
+          node: string
+          offered_at: string
+          resolved_at: string | null
+          status: string
+          user_id: string
+          why_text: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          item_id: string
+          kind: string
+          node: string
+          offered_at?: string
+          resolved_at?: string | null
+          status?: string
+          user_id: string
+          why_text?: string | null
+        }
+        Update: {
+          id?: string
+          item_id?: string
+          kind?: string
+          node?: string
+          offered_at?: string
+          resolved_at?: string | null
+          status?: string
+          user_id?: string
+          why_text?: string | null
+        }
+        Relationships: []
+      }
       nurture_email_queue: {
         Row: {
           attempts: number

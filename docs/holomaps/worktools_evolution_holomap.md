@@ -10,6 +10,7 @@ number: 6
 lens_type: developmental
 cycle: "Analog Coordination → Digital Files → Work in the Cloud → Linked Work → CollabTech → Programmed Networks"
 stages_section: "The map"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Worktools Evolution Holomap
 

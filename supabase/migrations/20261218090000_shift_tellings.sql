@@ -3,7 +3,7 @@
 create table if not exists public.shift_tellings (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid not null, -- no FK to auth.users (Lovable rule); RLS ties rows to auth.uid()
   etalon_id text not null,          -- id from /etalons.json, e.g. "course-as-app"; "unknown" if none
   shift_ref text not null,          -- where it happened: route or module id, e.g. "/mini/clarity"
   telling text not null check (char_length(telling) between 1 and 4000),

@@ -1,0 +1,27 @@
+# Economy · T01, Progression of economic value. In the Book: 3.3 Results and fair exchange (Sasha 2026-12-18 16:59 MST «Да, ставим в книгу.»).
+id: T01
+chapter: "3.3"
+number: 1
+of: 1
+title: The highest-paid offer is the change in your customer
+caption: 'Pine & Gilmore, The Experience Economy (1999): each step up is worth more.'
+skin: v4
+caption_size: 30
+text:
+  eyebrow: Economy · Progression of value
+  photo: T01-steps.jpg
+  s1: Commodities
+  n1: market price
+  s2: Goods
+  n2: the product
+  s3: Services
+  n3: the activity
+  s4: Experiences
+  n4: the time spent
+  s5: Transformations
+  n5: the outcome
+sources:
+- 'B. Joseph Pine II & James H. Gilmore, "Welcome to the Experience Economy", Harvard Business Review, July–Aug 1998; The Experience Economy, HBS Press 1999 (progression of economic value; transformations: "the customer is the product")'
+- docs/01-vision/phase_shift_technology_library.md, Technology 213 prior-art table
+- photos/T01-steps.jpg (Hark, generate_image 2026-12-18)
+- Sasha 2026-12-18 15:37 MST «PLEASE CREATE AN INFOGRAPHIC ON THIS»
