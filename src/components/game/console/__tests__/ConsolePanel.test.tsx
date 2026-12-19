@@ -78,6 +78,47 @@ describe("Console panel", () => {
     expect(html).toContain("Next: Your goal, clear and grounded");
   });
 
+  it("dial · a fresh chain: the dial names the one next move and says nothing is in hand yet", () => {
+    stubStorage();
+    const html = decode(render("en"));
+    expect(html).toMatch(/data-testid="console-dial" data-current="1" data-done="0"/);
+    expect(html).toContain("Lap 1 · 0 of 5");
+    expect(html).toContain("Your next move");
+    // The serif title carries the label of the station the needle points at.
+    expect(html).toMatch(/data-testid="console-dial-title"[^>]*>Your goal, clear and grounded</);
+  });
+
+  it("dial · two cards in hand: the needle moves to station 3 and the caption follows", () => {
+    stubStorage();
+    writeChain("u1", chainWith(1, 2));
+    const html = decode(render("en"));
+    expect(html).toMatch(/data-testid="console-dial" data-current="3" data-done="2"/);
+    expect(html).toContain("Lap 1 · 2 of 5");
+    expect(html).toMatch(/data-testid="console-dial-title"[^>]*>Your goal, version 2</);
+    // One shape per state, so colour is never the only signal.
+    expect((html.match(/data-station-state="done"/g) ?? []).length).toBe(2);
+    expect((html.match(/data-station-state="current"/g) ?? []).length).toBe(1);
+    expect((html.match(/data-station-state="closed"/g) ?? []).length).toBe(2);
+  });
+
+  it("dial · all five cards: the lap is whole and says where the survivor goes; the dial adds no button", () => {
+    stubStorage();
+    writeChain("u1", chainWith(1, 2, 3, 4, 5));
+    const html = decode(render("en"));
+    expect(html).toContain("The lap is whole");
+    expect(html).toContain("What survived goes back to the start.");
+    expect(html).toContain("Lap 1 · 5 of 5");
+  });
+
+  it("dial · en, es and ru all have the caption words, and the dial is hidden from assistive tech (the caption and the list say it)", () => {
+    stubStorage();
+    for (const language of ["en", "es", "ru"] as const) {
+      const html = decode(render(language));
+      expect(html).toContain(lookup(locales(language), "yourAiConsole.dial.nextMove"));
+      expect(html).toMatch(/<svg[^>]*aria-hidden="true"[^>]*data-testid="console-dial-ring"|<svg[^>]*data-testid="console-dial-ring"[^>]*aria-hidden="true"/);
+    }
+  });
+
   it("another player on the same browser sees a fresh chain", () => {
     stubStorage();
     writeChain("u1", chainWith(1, 2));

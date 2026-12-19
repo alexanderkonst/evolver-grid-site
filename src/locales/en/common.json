@@ -10069,7 +10069,12 @@
     "tabConversation": "Conversation",
     "tab": "Console",
     "intro": "Five buttons. Each gives you one result and hands it to the next.",
-    "lap": "Lap {{n}}",
+    "dial": {
+      "eyebrow": "Lap {{n}} · {{done}} of 5",
+      "nextMove": "Your next move",
+      "whole": "The lap is whole",
+      "wholeLine": "What survived goes back to the start."
+    },
     "closed": "Closed",
     "locked": {
       "2": "Opens when you have your goal. Inside: the case for it, with its risks.",
