@@ -1,4 +1,4 @@
-"""A09 · Body. All text comes from A09.card.yaml (the labels are in spec.text; lint counts them apart)."""
+"""A09 · Your body knows before your mind does. All text comes from A09.card.yaml (the labels are in spec.text; lint counts them apart)."""
 import math
 
 from kit import vocab as K

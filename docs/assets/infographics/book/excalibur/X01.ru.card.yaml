@@ -1,0 +1,23 @@
+# Russian variant of X01 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: X01.ru
+lang: ru
+chapter: '3.5'
+number: 1
+of: 12
+title: Три шага от твоей уникальности к первым продажам
+caption: Твоя уникальность, затем твой бизнес, затем реальные деньги от твоих даров.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Уникальный бизнес · Путь
+  photo: X01-stepping-stones.jpg
+  s1: Уникальность
+  s1s: ты, названный
+  s2: Экскалибур
+  s2s: твой бизнес
+  s3: Билд
+  s3s: первые продажи
+sources:
+- Sasha, Unique Business session 2026-12-04 (transcript in private ledger)
+- photos/X01-stepping-stones.jpg (Hark, generate_image 2026-12-07)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

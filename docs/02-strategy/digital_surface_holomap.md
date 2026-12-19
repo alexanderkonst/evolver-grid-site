@@ -1,3 +1,17 @@
+---
+protocol: holomap/v1
+id: digital-surface
+title: "The Digital Surface Holomap"
+one_line: "A projection matrix: every digital, physical and hybrid surface through which the unique business can project its signal, scored by yield"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 6
+lens_type: layered
+cycle: "Push → Publish → Presence → Physical → Paid → Hidden"
+stages_section: "The 6 Tiers"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # The Digital Surface Holomap — The Projection Matrix
 
 > *© 2026 Alexander Konstantinov · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)*
@@ -15,6 +29,7 @@ A complete mapping and scoring of **every accessible digital, physical, and hybr
 **Raw data:** [digital_surface_holomap.csv](./digital_surface_holomap.csv)
 **Universal reference:** [universal_digital_surface_map.md](./universal_digital_surface_map.md) — the complete territory (every surface that EXISTS across all platforms)
 **Paid & hidden layers:** [paid_and_hidden_surfaces.md](./paid_and_hidden_surfaces.md) — buyable visibility + ambient always-on surfaces
+**Antenna of:** [Technology 195 «The Laser and the Antenna»](../01-vision/phase_shift_technology_library.md) · **kept current by:** [Signal Everywhere ETALON](../templates/signal-everywhere.md) (this CSV is its registry)
 
 ---
 

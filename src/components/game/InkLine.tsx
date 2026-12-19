@@ -2,16 +2,15 @@
  * InkLine — one ink line from the player to the glowing place, then it fades (docs/specs/navigation-instrument/
  * architecture.md §6, phase 3; Okami brush). A bearing, never a route.
  *
- * It never shows by default. Two things draw it: choosing the next move on the ether face (the host passes a
- * `request`), and accepting the quiet offer that appears on clear signs of being lost (`LostOffer`: 3 entries
- * without the next move changing, or 60 s idle; the numbers live in `src/lib/instrument/inkLine.ts`).
+ * It never shows by default. Only one thing draws it: choosing the next move on the ether face (the host passes a
+ * `request`). The «Lost? Show me the way» offer that used to appear on signs of being lost is gone (issue #653).
  *
  * The line is a fixed SVG over the screen with pointer-events off. It starts at the instrument glyph (where the
  * player's hand just was) and ends just short of the glowing place, found in the page as the one place that
  * reads `next` (the map pin, the rail's glow mark or the top bar). If no glow is on screen there is nothing
  * honest to point at, so nothing is drawn. Reduced motion: a static dotted line, no drawing, no fade.
  */
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -21,20 +20,12 @@ import {
   INK_FADE_MS,
   INK_HOLD_MS,
   INK_STATIC_MS,
-  LOST_IDLE_MS,
   clampToScreen,
   inkPath,
-  lostInitial,
-  lostReduce,
-  moveSignature,
-  placeKeyForPath,
   type Point,
 } from "@/lib/instrument/inkLine";
 
 const INK = "#e8eef2";
-const ACCENT = "#bcd7e6";
-const PANEL = "#0b0e13";
-const HAIRLINE = "rgba(188,215,230,0.18)";
 
 /** Where the glowing place can be on screen, best first: the map pin's dot, the rail's glow mark, any `next` place. */
 const GLOW_SELECTORS = ['.vl-pin[data-place-state="next"] .vl-dot', '[data-next-move="true"]', '[data-place-state="next"]'];
@@ -205,120 +196,22 @@ export const InkLayer = ({ request, reduced, placeName, onDrawn, onMiss }: Layer
   );
 };
 
-type OfferProps = { onAccept: () => void; onDismiss: () => void };
-
-/**
- * The quiet offer on signs of being lost: a small pill that sits just left of the instrument glyph, where
- * it covers nothing (the glyph itself lifts above the next-move card). Accepting draws the line.
- */
-export const LostOffer = ({ onAccept, onDismiss }: OfferProps) => {
-  const { t } = useTranslation();
-  const [anchor, setAnchor] = useState<{ right: number; bottom: number } | null>(null);
-
-  useEffect(() => {
-    const place = () => {
-      const glyph = document.querySelector('[data-testid="instrument-glyph"]');
-      const r = glyph?.getBoundingClientRect();
-      if (!r) return;
-      setAnchor({ right: Math.max(8, window.innerWidth - r.left + 6), bottom: Math.max(8, window.innerHeight - r.bottom + 6) });
-    };
-    place();
-    window.addEventListener("resize", place);
-    const timer = window.setInterval(place, 1000);
-    return () => {
-      window.removeEventListener("resize", place);
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  if (!anchor || typeof document === "undefined") return null;
-  return createPortal(
-    <div
-      role="group"
-      aria-label={t("inkLine.offerLabel")}
-      data-testid="ink-offer"
-      className="fixed z-[81] flex max-w-[calc(100vw-5.5rem)] items-center gap-1 rounded-full py-0.5 pl-3 pr-0.5"
-      style={{ right: anchor.right, bottom: anchor.bottom, backgroundColor: "rgba(11,14,19,0.94)", border: `1px solid ${HAIRLINE}`, color: INK }}
-    >
-      <button
-        type="button"
-        onClick={onAccept}
-        className="min-h-11 rounded-full pr-2 text-[13px] leading-tight outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]"
-        style={{ color: INK }}
-      >
-        {t("inkLine.offer")}
-      </button>
-      <button
-        type="button"
-        onClick={onDismiss}
-        aria-label={t("inkLine.dismiss")}
-        className="inline-flex h-11 w-9 items-center justify-center rounded-full text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]"
-        style={{ color: "#9fb2bd", backgroundColor: PANEL }}
-      >
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>,
-    document.body,
-  );
-};
-
 type GuideProps = {
-  /** The instrument is on screen (open or a face): no offer then, and the player is not idle. */
-  raised: boolean;
   reduced: boolean;
   /** A request from the ether face. */
   request: InkRequest | null;
 };
 
 /**
- * The host's one piece: the line, the lost signs and the offer. Renders nothing until the line is drawn or the
- * player shows a clear sign of being lost.
+ * The host's one piece: the line, drawn only on the ether face's request. Renders nothing until then. (The lost
+ * signs and their offer were removed in issue #653.)
  */
-export const InkGuide = ({ raised, reduced, request }: GuideProps) => {
-  const { t } = useTranslation();
+export const InkGuide = ({ reduced, request }: GuideProps) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { move, copy } = usePlayerNextMove();
-  const [lost, dispatch] = useReducer(lostReduce, lostInitial);
+  const { copy } = usePlayerNextMove();
   const [own, setOwn] = useState<InkRequest | null>(null);
-  const moveKey = move?.place.key ?? null;
   const latest = request && (!own || request.nonce > own.nonce) ? request : own;
-  const sig = moveSignature(move);
-
-  // The next move as it is now: a change is an advance and clears the count.
-  useEffect(() => {
-    dispatch({ type: "move", sig });
-  }, [sig]);
-
-  // A place entered that is not the next move's own place, without the move changing. The first route seen is
-  // where the player already was, not an entry.
-  const lastPath = useRef(pathname);
-  useEffect(() => {
-    if (lastPath.current === pathname) return;
-    lastPath.current = pathname;
-    const key = placeKeyForPath(pathname);
-    if (key && key !== moveKey) dispatch({ type: "entry" });
-  }, [pathname, moveKey]);
-
-  // 60 s with no input. Any input, or the instrument being up, starts the minute again.
-  useEffect(() => {
-    if (sig === null || raised || lost.settled || lost.offered) return;
-    let timer = 0;
-    const arm = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (!document.hidden) dispatch({ type: "idle" });
-        else arm();
-      }, LOST_IDLE_MS);
-    };
-    const events = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart", "wheel"] as const;
-    events.forEach((e) => window.addEventListener(e, arm, { passive: true, capture: true }));
-    arm();
-    return () => {
-      window.clearTimeout(timer);
-      events.forEach((e) => window.removeEventListener(e, arm, true));
-    };
-  }, [sig, raised, lost.settled, lost.offered]);
 
   // The glow lives on the map. From inside a place there is none on screen, so go back to the map once and look again.
   const pathRef = useRef(pathname);
@@ -336,25 +229,9 @@ export const InkGuide = ({ raised, reduced, request }: GuideProps) => {
   }, [navigate]);
   const onDrawn = useCallback(() => {
     mapTried.current = false;
-    dispatch({ type: "settle" });
   }, []);
 
-  const accept = useCallback(() => {
-    dispatch({ type: "settle" });
-    setOwn({ nonce: nextInkNonce() });
-  }, []);
-  const dismiss = useCallback(() => dispatch({ type: "settle" }), []);
-
-  return (
-    <>
-      <InkLayer request={latest} reduced={reduced} placeName={copy?.place ?? null} onDrawn={onDrawn} onMiss={onMiss} />
-      {lost.offered && !raised && <LostOffer onAccept={accept} onDismiss={dismiss} />}
-      {/* The offer is also said once, quietly, to screen readers. */}
-      <p role="status" className="sr-only" data-testid="ink-offer-announce">
-        {lost.offered && !raised ? t("inkLine.offerLabel") : ""}
-      </p>
-    </>
-  );
+  return <InkLayer request={latest} reduced={reduced} placeName={copy?.place ?? null} onDrawn={onDrawn} onMiss={onMiss} />;
 };
 
 export default InkGuide;

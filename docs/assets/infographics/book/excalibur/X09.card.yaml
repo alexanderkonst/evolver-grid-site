@@ -1,0 +1,17 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X09
+chapter: "3.5"
+number: 9
+of: 12
+title: "Sell the shift, not the hours"
+caption: "That makes it a product, not coaching. Transformation is where results matter most."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Exchange · Hours and results"
+  photo: X09-chrysalis-butterfly.jpg
+  hours: "Hours spent"
+  shift: "The shift"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X09-chrysalis-butterfly.jpg (Hark, generate_image 2026-12-07)"

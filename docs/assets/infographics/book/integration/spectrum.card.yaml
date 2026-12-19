@@ -1,0 +1,19 @@
+id: spectrum
+chapter: '4.3'
+number: 1
+of: 2
+title: Freedom is a spectrum, not a switch
+caption: Not free or unfree. Each day you stand somewhere on the line, and you can see it move.
+skin: v4
+max_words: 95
+text:
+  eyebrow: Integration · Spectrum
+  photo: spectrum.jpg
+  lo: Less free
+  hi: More free
+  now: Today
+  nows: here, moving
+  quote: Ask not whether, but how far you have moved.
+sources:
+- Sasha's Unique Business session 2026-12-10 (generic, client not named)
+- photos/spectrum.jpg (Hark, generate_image 2026-12-10; photo version on Sasha's ask 21:28 MST)

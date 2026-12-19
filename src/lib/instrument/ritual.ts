@@ -94,5 +94,5 @@ export const nextRitual = ({ lit, seen, calm, playing, playedThisVisit }: NextRi
   return unseenLit(lit, seen)[0] ?? null;
 };
 
-/** `instrument.ritual.line.<element>`: «Fire is lit. The Academy and FMF are open to you.» (en/es/ru). */
+/** `instrument.ritual.line.<element>`: «Fire is lit. Learning and FMF are open to you.» (en/es/ru). */
 export const ritualLineKey = (element: ElementKey): string => `instrument.ritual.line.${element}`;

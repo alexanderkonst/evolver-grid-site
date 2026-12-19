@@ -1,4 +1,4 @@
-"""noosphere-2 · The Founder, Replaced. All text comes from noosphere-2.card.yaml."""
+"""noosphere-2 · VC equity treats the founder as replaceable. All text comes from noosphere-2.card.yaml."""
 from kit import vocab as K
 
 

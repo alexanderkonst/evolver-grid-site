@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Category display names
 const categoryNames: Record<string, string> = {
+  "paintings": "PAINTINGS",
   "ceremonial-space-designs": "CEREMONIAL SPACE DESIGNS",
   "digital-illustrations-stickers": "DIGITAL ILLUSTRATIONS & STICKERS",
   "star-code-jewellery": "STAR CODES",
@@ -12,6 +13,10 @@ const categoryNames: Record<string, string> = {
 
 // Portfolio images
 const categoryImages: Record<string, { src: string; caption: string }[]> = {
+  // Sasha 2026-12-08: first painting in the Art department.
+  "paintings": [
+    { src: "/art/ya-vybirayu-klientov.jpg", caption: "Я выбираю клиентов · I Choose My Clients · © Aleksandr Konstantinov, 2026" },
+  ],
   "ceremonial-space-designs": [
     { src: "https://i.imgur.com/40cWWoe.jpg", caption: "" },
     { src: "https://i.imgur.com/mOcLWQa.png", caption: "" },

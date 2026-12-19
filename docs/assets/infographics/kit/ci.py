@@ -17,7 +17,9 @@ GLOBAL = ("docs/assets/infographics/kit/", "docs/assets/infographics/engine-v4/"
 NOT_GLOBAL = ("docs/assets/infographics/kit/proof/", "docs/assets/infographics/kit/fixtures/", "docs/assets/infographics/kit/out/",
               "docs/assets/infographics/kit/README.md", "docs/assets/infographics/kit/modules.py",
               "docs/assets/infographics/kit/modules.yaml", "docs/assets/infographics/kit/modules.lock.json",
-              "docs/assets/infographics/kit/test_modules.py")  # the module registry names the renderer, it does not draw
+              "docs/assets/infographics/kit/test_modules.py",
+              "docs/assets/infographics/kit/book_change.py", "docs/assets/infographics/kit/test_book_change.py",
+              "docs/assets/infographics/kit/book_build.py", "docs/assets/infographics/kit/ci.py")  # the module registry names the renderer, it does not draw
 
 
 def changed_files(base):

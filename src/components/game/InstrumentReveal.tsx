@@ -26,7 +26,7 @@ import { useTranslation } from "react-i18next";
 import { QUARTER_DRAWINGS } from "@/components/game/QuarterSign";
 import { getVillageElement } from "@/data/villagePlaces";
 import { getVillageSky } from "@/lib/villageSky";
-import { GLYPH_PX, SPHERE_RADIUS, moonLitPolygon } from "@/lib/instrument/glyph";
+import { CRYSTAL_RADIUS, GLYPH_PX, moonLitPolygon } from "@/lib/instrument/glyph";
 import {
   REVEAL_CONTINUE_KEY,
   REVEAL_OPENS_ON_PATH_KEY,
@@ -53,7 +53,7 @@ const SERIF = "'Cormorant Garamond', serif";
 const AIR = getVillageElement("air").color;
 const WATER = getVillageElement("water").color;
 
-/** The stage is one square drawing; the crystal's ring is as wide as the glyph's ring, scaled. */
+/** The stage is one square drawing; the crystal's ring is as wide as the circle through the glyph's octahedron, scaled. */
 const VIEW = 240;
 const CENTRE = VIEW / 2;
 /** Scale of the 24-unit QuarterSign board for the big octahedron (its span is 18 units). */
@@ -405,13 +405,13 @@ const glyphHome = (): { x: number; y: number; ring: number } => {
   const wide = window.innerWidth >= 640;
   const right = wide ? 20 : 8;
   const bottom = wide ? 88 : Math.max(16, safeAreaBottom()) + 60;
-  return { x: window.innerWidth - right - GLYPH_PX / 2, y: window.innerHeight - bottom - GLYPH_PX / 2, ring: SPHERE_RADIUS * 2 };
+  return { x: window.innerWidth - right - GLYPH_PX / 2, y: window.innerHeight - bottom - GLYPH_PX / 2, ring: CRYSTAL_RADIUS * 2 };
 };
 
 const measureFlight = (stage: HTMLElement): Fly => {
   const from = stage.getBoundingClientRect();
   const glyph = document.querySelector(GLYPH_SELECTOR)?.getBoundingClientRect();
-  const to = glyph && glyph.width > 0 ? { x: glyph.left + glyph.width / 2, y: glyph.top + glyph.height / 2, ring: (SPHERE_RADIUS * 2 * glyph.width) / GLYPH_PX } : glyphHome();
+  const to = glyph && glyph.width > 0 ? { x: glyph.left + glyph.width / 2, y: glyph.top + glyph.height / 2, ring: (CRYSTAL_RADIUS * 2 * glyph.width) / GLYPH_PX } : glyphHome();
   const ringNow = (RING_R * 2 * from.width) / VIEW;
   return { x: to.x - (from.left + from.width / 2), y: to.y - (from.top + from.height / 2), scale: to.ring / ringNow };
 };

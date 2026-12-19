@@ -40,6 +40,8 @@ function cyclesShallowEqual(a: AllCyclesV2, b: AllCyclesV2): boolean {
     a.lunar.segmentIndex === b.lunar.segmentIndex &&
     a.dayOfWeek.segmentIndex === b.dayOfWeek.segmentIndex &&
     round(a.lunar.daysRemainingInPhase) === round(b.lunar.daysRemainingInPhase) &&
+    // the picture of the current moon is drawn from this: refresh it every degree of elongation (~2 h), never hours stale
+    Math.floor(a.lunar.progress * 360) === Math.floor(b.lunar.progress * 360) &&
     round(a.solar.personalProgress * 100) === round(b.solar.personalProgress * 100)
   );
 }

@@ -1,0 +1,19 @@
+# Book section 3.8 (Antenna and Laser). Words: Sasha's Unique Business session 2026-12-12 (generic, client not named; transcript private). Draft v2 (2026-12-18: title A from Sasha's 2026-12-15 dive on shelves, «по твоей рекомендации»; see marketing_playbook Step 0.7), Session series S3; extends the 3.8 claim (W1 default).
+id: clients-shelf
+chapter: '3.8'
+number: 4
+of: 9
+title: Keep your essence, change the shelf for each listener
+caption: '“Oh, so you''re a coach.” Start where they shop. Keep the full power.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Being seen · Categories
+  photo: clients-shelf.jpg
+  w: Their shelf
+  ws: coach, therapist
+  m: Your light
+  ms: full power
+sources:
+- 'Sasha, Unique Business session 2026-12-12 (transcript in private ledger, 29:19-33:35): "category is a mental shelf… those are therapists, those types are coaches"; "it has nothing to do even with your articulation"; client: "of course adapt language, but not turn the volume down, the power of the thing we do"'
+- photos/clients-shelf.jpg (Hark, generate_image 2026-12-14, no style reference)

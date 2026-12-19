@@ -2420,7 +2420,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
             </div>
             <KeyboardShortcuts open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
             {/* The navigation instrument (docs/specs/navigation-instrument/architecture.md), with Your AI as its air
-                face (docs/specs/your-ai-instrument/sow.md): the existing AI OS gate (T+M+A complete, or the AI OS
+                face (docs/specs/my-ai/instrument-sow.md): the existing AI OS gate (T+M+A complete, or the AI OS
                 ever visited) decides who carries it. */}
             <YourAiInstrument
                 enabled={tmaComplete || aiOsEverVisited || isYourAiRoute}

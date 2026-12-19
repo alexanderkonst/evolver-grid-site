@@ -163,6 +163,6 @@ describe("body-lit ritual", () => {
         expect((line as string).length).toBeGreaterThan(10);
       }
     }
-    expect(get(en, ritualLineKey("fire"))).toBe("Fire is lit. The Academy and FMF are open to you.");
+    expect(get(en, ritualLineKey("fire"))).toBe("Fire is lit. Learning and FMF are open to you.");
   });
 });

@@ -47,6 +47,10 @@ Open for Sasha: final structure; who writes Module 1; episode count; RU, EN or b
 Source: Sasha's paper *27-Perspective Vision* (/27, `src/pages/IntegralTheoryUpgrade1.tsx`, v1.2). Season code **V** (Vision). 3 modules, 9 episodes, ~15–18 min. Structure follows the paper's own arc (Sasha, 2026-10-30): The Twelve (two axes, 12 dimensions, the 13th) → The Octave (14–25, the 26th, the 27th) → The Landing (descent octave, the instrument, the act). No price shown for now.
 Episode texts, prompts and word counts: `activation_of_inner_vision_course.md`. Course data: `src/data/courses/activationOfInnerVision.ts` (ids `TBD` until upload). Page: `/grow/activation-of-inner-vision`.
 
+## 🧭 Course-from-Source Application 6: "Inspirited Leadership" (mini-training of Integral Mystery School, Level 2, Training 2) — v1.0 texts, videos TBD
+Source: Sasha's live session *IMS L2 // Training 2 // Inspirited Leadership* (YouTube 1MnIPEEO6NA). Season code **L** (Leadership). 4 modules, 13 micro-modules, ~35–40 min. Structure = the session's own arc (2026-12-11): One Word (we all lead, dukh and dux, two imbalances) → Four Archetypes → On Mission (two tsunamis, the map, missions dance, find others, think big move light) → The Activation (what are you here to lead).
+Episode texts, NotebookLM prompts, focus lines and tracker: `inspirited_leadership_course.md`. Course data: `src/data/courses/inspiritedLeadership.ts` (ids `TBD` until upload). Page: `/grow/inspirited-leadership`; landing `/academy/inspirited-leadership`; icon `apps/leadership.card.yaml`.
+
 ## 🧭 Course-from-Source Application 4: Micro-courses on Uniqueness and Professional Development — backlog, awaiting Sasha
 **Sasha, 2026-10-30 22:11 (verbatim, excerpt; full message in [game_of_being_you.md §20](../02-strategy/game_of_being_you.md)):** «Кстати, давай сделаем микро-курсы по уникальности на основании карт которые у нас есть? И по профессиональному развитию? Мы можем сделать офигенные супер короткие микро-курсы. И вообще их стоит за доллар например продавать. Или криптой тоже чтобы было можно. Или валютой телеграмма к примеру.. Продумаем.»
 
@@ -112,6 +116,7 @@ F01E04 — Five Paths of Growth — Planetary OS v1.0
 | **B** | Body | B01E01 – B01E03 (3 episodes) |
 | **G** | Genius | G01E01 – G01E06 (6 episodes) |
 | **V** | Activation of Inner Vision (advanced micro-course) | V01E01 – V03E03 (9 episodes) |
+| **L** | Inspirited Leadership (IMS L2 mini-training) | L01E01 – L04E01 (13 episodes) |
 
 ### Examples
 - `F01E04 — Five Paths of Growth — Planetary OS v1.0`

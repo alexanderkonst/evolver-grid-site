@@ -1,0 +1,21 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+# Russian variant of I03 (not listed in book.yaml; used in the client's session PDF). Script I03.ru.py runs I03.py on this spec.
+id: I03.ru
+lang: ru
+chapter: '4.3'
+number: 3
+of: 6
+title: Седлай сегодняшнюю искру; утреннее сияние придёт само
+caption: Следуй воодушевлению момента. Ровное сияние — побочный эффект твоего пути.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Воодушевление · Два вида
+  photo: I03-spark-glow.jpg
+  spark: Искра
+  sparks: лови сейчас
+  glow: Сияние
+  glows: побочный эффект
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:16 to 00:20 (transcript in private ledger)
+- photos/I03-spark-glow.jpg (Hark, generate_image 2026-12-07)

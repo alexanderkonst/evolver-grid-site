@@ -1,0 +1,20 @@
+# Russian variant of X02 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: X02.ru
+lang: ru
+chapter: '3.5'
+number: 2
+of: 12
+title: Камень, который держит твой меч, это ощущение, что ты не готов
+caption: Вытащи меч, и увидишь свой уникальный бизнес.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Экскалибур · Личная сила
+  photo: X02-sword-stone.jpg
+  sword: Твоя сила
+  stone: Ещё не готов
+  stones: тень
+sources:
+- Sasha, Unique Business session 2026-12-04 (transcript in private ledger)
+- photos/X02-sword-stone.jpg (Hark, generate_image 2026-12-07)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

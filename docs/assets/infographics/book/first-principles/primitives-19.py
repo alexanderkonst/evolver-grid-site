@@ -1,4 +1,4 @@
-"""primitives-19 · Find the Primitive. All text comes from primitives-19.card.yaml."""
+"""primitives-19 · Find the primitive and the solution finds you. All text comes from primitives-19.card.yaml."""
 from kit import vocab as K
 
 

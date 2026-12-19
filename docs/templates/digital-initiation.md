@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: digital-initiation
+button: "A product that changes who you are, and shows it"
+version: 0.4.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: initiation
+etalon: "Using the product changes who the user is, the product shows the new status, and the user comes back without being pushed"
+calibration: "The user can say what they became, the product shows that new status, and they return to it unprompted"
+attunement: "Map the journey as it is, design the missing touches with a dose and ethics check, and hand it on as an issue"
+input: "The live rite the product carries (testimonials, session notes, Sasha's method) and the product itself (data file, spec or live URL)"
+output: "An annotated journey map, one wireframe per new touch, a dose and degree plan, the seven-point ethics check, a signal plan with a tracker"
+examples: []
+feeds: [module-form, subtraction-loop, spec-handoff, calibration, course-as-app]
+shift: "candidate (not yet in the library)"
+summary: "Initiation Design Wizard for digital products: the same primitive in the language of screens: pattern library per component (carrier, patterns, anti-patterns, signal), holonic sizes Power → training → app → game, dark-pattern check, shift signals; Wizard W1–W7"
+status: "draft v0 (2026-11-28)"
+when:
+  - task: "Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Initiation Design Wizard for digital products
 
 *Name: Sasha 2026-11-28 11:25 CST («Визард дизайна Инициации для цифровых продуктов»). Was «Digital initiation». File name kept.*
@@ -10,6 +32,12 @@ Template: meta-template v3.1 · Parent: [initiation.md](./initiation.md) (the pr
 **Phase Shift Technology:** 189 Products as Initiations.
 
 **Scope.** Any holon of the Holonic App Store (PST 188: a Power sits inside a training, a training inside an app, an app inside the game). The seven components are the same at every level; only the size of each changes (§3).
+
+### Awakened holon: four fields (§6a)
+- **Input:** The live rite the product carries (testimonials, session notes, Sasha's method) and the product itself (data file, spec or live URL) (Wizard W0, W1).
+- **Output:** An annotated journey map «To be», one wireframe per new touch, a dose and degree plan, the seven-point ethics check, and a signal plan with a tracker, handed on as an issue.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** Parent [initiation.md](./initiation.md) (the primitive stays as is); scope is any holon of the Holonic App Store (a Power, a training, an app, the game); hands to [module-form.md](./module-form.md), [subtraction-loop.md](./subtraction-loop.md), [spec-handoff.md](./spec-handoff.md), [calibration.md](./calibration.md) and [course-as-app.md](./course-as-app.md); level in the Meta-Template: open.
 
 ## 0. Wizard
 *v0.2: merged with the Integrated Product Building workflow (IPB, `docs/03-playbooks/integrated_product_building_workflow.md`) on Sasha's ask 2026-11-28 11:33 CST. IPB stays the build manual (phases 2–4); this wizard is its Phase 1 seen as an initiation. Mapping: §8.*
@@ -132,3 +160,10 @@ Rule: every run adds one row; the Template (the worked example) is extracted onl
 
 ## Genealogy
 Parent: initiation.md v1. Digital dossier: Malory (sword drawn five times before witnesses), Journey (Chen), Breath of the Wild, Vohs et al. 2013, the five-week iPhone study (pleasure early, meaning and daily ritual for lasting use), online rituals that keep their form, dark-pattern studies. Our corpus: Holonic App Store (PST 188), course-as-app (icon before → after), GoBY §23.2 artifacts, §25 navigation, Apple Seed v2 (the felt etalon).
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

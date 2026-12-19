@@ -1,6 +1,6 @@
 # Interface Almanac
 
-> Evolutionary map of the human–machine interface: one invariant parameter, tracked through phase shifts. Same method as [game_design_almanac.md](../02-strategy/game_design_almanac.md). Feeds `docs/specs/ai-familiar/ai-familiar_tracker.md` §17 (interface features F1–F5) and library *Technology 176, 178*.
+> Evolutionary map of the human–machine interface: one invariant parameter, tracked through phase shifts. Same method as [game_design_almanac.md](../02-strategy/game_design_almanac.md). Feeds `docs/specs/my-ai/ai-familiar_tracker.md` §17 (interface features F1–F5) and library *Technology 176, 178*.
 > *Started 2026-10-29 at Sasha's request («собирай эволюционную карту интерфейсов»). Owner: Aleksandr Konstantinov. Keeper: Evolver (Hark). v0: draft for Sasha's review; dates up to 2024 from the established record, Oct 2026 snapshot from our own use.*
 
 ## Invariant parameter: how much of the human the machine can read

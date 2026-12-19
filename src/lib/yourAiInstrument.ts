@@ -1,5 +1,5 @@
 /**
- * Your AI as a carried instrument: the pure parts (docs/specs/your-ai-instrument/sow.md, Phase 1).
+ * Your AI as a carried instrument: the pure parts (docs/specs/my-ai/instrument-sow.md, Phase 1).
  * The component lives in `src/components/game/YourAiInstrument.tsx`.
  */
 

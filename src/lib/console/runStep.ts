@@ -1,7 +1,7 @@
 /**
  * One Console button press, as a pure decision: what to do given the chain, the player and the model.
  * The panel calls this and renders the outcome; tests call it with a mocked `call`.
- * Spec: docs/specs/your-ai-console/console-v1.md (guards, order, laps).
+ * Spec: docs/specs/my-ai/console-v1.md (guards, order, laps).
  */
 import type { PlayerCard } from "@/modules/zone-of-genius/yourAiCard";
 import type { DialogueMessage } from "@/modules/zone-of-genius/yourAiTurn";

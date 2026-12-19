@@ -11,6 +11,11 @@ import {
   toNotifyBody,
   toSubmissionRow,
   type PartnerFormInput,
+  CARD_FIELDS,
+  cardCompleteness,
+  cardToNote,
+  emptyCard,
+  type ModuleCard,
 } from "@/lib/partnerIntake";
 
 const form = (over: Partial<PartnerFormInput> = {}): PartnerFormInput => ({
@@ -18,6 +23,7 @@ const form = (over: Partial<PartnerFormInput> = {}): PartnerFormInput => ({
   email: "ada@example.com",
   projectUrl: "https://www.ada-studio.com/courses",
   note: " Courses, $300. ",
+  card: emptyCard(),
   acceptedSocialContract: true,
   honeypot: "",
   ...over,
@@ -64,10 +70,10 @@ describe("submission row", () => {
       email: "ada@example.com",
       project_name: "ada-studio.com",
       project_url: "https://www.ada-studio.com/courses",
-      modules: [{ kind: "unread", note: "Courses, $300.", source: MODULE_SOURCE, referral_id: "fytt-ada-studio-com" }],
+      modules: [{ kind: "unread", note: "Courses, $300.", source: MODULE_SOURCE, referral_id: "fytt-ada-studio-com", card: null }],
       accepted_social_contract: true,
     });
-    expect(MODULE_SOURCE).toBe("short-form-v2");
+    expect(MODULE_SOURCE).toBe("card-form-v1");
   });
 
   it("an empty note stays an empty string", () => {
@@ -99,5 +105,46 @@ describe("fallback mailto", () => {
     for (const piece of ["Ada", "ada@example.com", "https://www.ada-studio.com/courses", "Courses, $300.", "Social contract accepted: yes"]) {
       expect(body).toContain(piece);
     }
+  });
+});
+
+const filled = (over: Partial<ModuleCard> = {}): ModuleCard => ({
+  ...emptyCard(),
+  button: " Your first paying client ",
+  input: "Your offer and one warm contact",
+  output: "A yes and a payment",
+  etalon: "A stranger pays because the offer names their shift",
+  ...over,
+});
+
+describe("module card (Etalon Protocol v1.2)", () => {
+  it("the form asks the card fields, required ones first", () => {
+    expect(CARD_FIELDS.map((f) => f.key)).toEqual(["button", "input", "output", "etalon", "calibration", "attunement", "connects"]);
+    expect(CARD_FIELDS.filter((f) => f.required).map((f) => f.key)).toEqual(["button", "input", "output", "etalon"]);
+  });
+
+  it("completeness: empty, core (required filled) or full", () => {
+    expect(cardCompleteness(emptyCard())).toBe("empty");
+    expect(cardCompleteness(filled({ output: " " }))).toBe("partial");
+    expect(cardCompleteness(filled())).toBe("core");
+    expect(cardCompleteness(filled({ calibration: "They say it in their words", attunement: "One call" }))).toBe("full");
+  });
+
+  it("a filled card travels in the row as kind card, trimmed, with author and licence", () => {
+    const row = toSubmissionRow(form({ card: filled() }));
+    const m = row.modules[0];
+    expect(m.kind).toBe("card");
+    expect(m.card).toMatchObject({ protocol: "etalon/v1", button: "Your first paying client", author: "Ada", license: "CC BY-NC-SA 4.0" });
+  });
+
+  it("the note for the email carries every filled card field and stays under the limit", () => {
+    const note = cardToNote(filled({ connects: "roasting" }), "Prices on the site");
+    for (const piece of ["Button: Your first paying client", "Input: Your offer", "Etalon: A stranger pays", "Connects to: roasting", "Prices on the site"]) {
+      expect(note).toContain(piece);
+    }
+    expect(note).not.toContain("Calibration:");
+    expect(cardToNote(filled({ etalon: "x".repeat(5000) }), "").length).toBeLessThanOrEqual(2000);
+    const row = toSubmissionRow(form({ card: filled() }));
+    expect(toNotifyBody(row).note).toContain("Button: Your first paying client");
   });
 });

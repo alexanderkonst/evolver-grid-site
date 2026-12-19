@@ -2,10 +2,10 @@ id: fmf-18
 chapter: '3.4'
 number: 18
 of: 19
-title: The Eight Phases
+title: "Every business moves through eight phases"
 caption: 'Camelot of the Golden Age: a kingdom of kings and queens, a queendom of queens and kings.'
 skin: v4
-max_words: 26
+max_words: 29   # title promoted to a full shift (Sasha, 2026-12-01, issue #580): prose is 29 words, over the 26 this card was drawn with
 text:
   eyebrow: Founder-market fit
   phases:

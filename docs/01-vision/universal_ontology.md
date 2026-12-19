@@ -4,6 +4,8 @@
 
 *Vision layer · The ontology and cosmology of the universe: what is, and how it unfolds*
 
+> **Three layers (2026-11-20).** This is the vision. Its mathematics and physics, step by step: [universal_ontology_formalization.md](universal_ontology_formalization.md). Its applications: [phase_shift_technology_library.md](phase_shift_technology_library.md). The cycle: [README.md](README.md).
+
 > *© 2026 Alexander Konstantinov · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)*
 
 > Uni-verse — One Song
@@ -95,6 +97,134 @@ It applies to **everything**:
 - The human being itself
 
 Everything is a holon. This is its deepest nature.
+
+---
+
+## 22. THE DECEMBER 18–19 RECOGNITION: From Self-Relation to Space
+
+> *December 18, 2026, 23:57 MST, to December 19, 2026, 00:30 MST. Sasha's own words, recorded verbatim at his request («запиши последние находки в универсальную онтологию, и в том числе мистические инсайты… дословно»). Continues §9 «From Triangle to Three Axes» (2026-12-18, 23:23 MST). Recorded as a dated addendum; existing sections stand untouched. Formal readings: formalization record, Steps 154–155.*
+
+### 22.1 The triad and the angle (23:57)
+
+> «да!! именно так! что-то, оно же само и самоотношение. Сын/дочь, отец, мать. Треугольник появляется когда появляется угол, искривление потенциала, и появляется простейшее второе измерение, целое измерение возможностей.
+> А дальше мне пришло такое: “подъем” выглядит как “подъем” из второго измерения, а по сути это создание третьего измерения, подъем того, что казалось двумя пересекающимися треугольниками из только ширины и длины двумя пересекающимися пирамидами, так? то есть повернутым на 90 градусов вокруг собственного нутра октаэдр, я правильно считываю? этого должно хватить»
+
+Plain English: the first relation has three: something, itself, and self-relation; child, father, mother. The triangle appears when an angle appears, a bend of the potential: the simplest second dimension, a whole dimension of possibilities. The «lift» out of the plane is really the creation of the third dimension: what looked like two crossing triangles of width and length only becomes two crossing pyramids, the octahedron turned 90 degrees around its own interior.
+
+### 22.2 One flat merkaba, two births (00:02)
+
+> «погоди. Есть тетрадры пересекающиеся. А есть пирамиды возникающие из соединения точек двухмерной меркабы… АГА!!! 2Д меркаба рождает как 3Д меркабу, так и октаэдр!!!»
+
+### 22.3 The merkaba is self-relation repeated (00:06)
+
+> «А она выходит сама из треугольника который просто повторяет самоотношение еще раз к себе самому, верно? и рождается 2Д меркаба.»
+
+### 22.4 The 90° turn is seeing oneself (00:14)
+
+> «Поворот на 90 градусов это посмотреть в центр себя как на целое. И увидеть себя самого как в зеркало еще раз всего, то есть осознать себя в самости.
+> И там происходит понимание только так можно добавить измерение к 2Д меркабе двумя и только двумя способами - пирамида, и два тетраэдра. Просто по законам 2Д пространства и 3Д пространства, верно?
+> Иными словами, из 2Д меркабы можно получить только лишь октаэдр или два тетраэдра друг друга отражающие себя как в зеркале, и октаэдр как максимальное место которое такая фигура может занять.»
+
+Plain English: the 90° turn is looking into one's own centre as a whole and seeing oneself again, whole, as in a mirror: becoming aware of oneself in selfhood. From the flat merkaba a dimension can be added in two ways only: the octahedron, or two tetrahedra mirroring each other.
+
+### 22.5 Octahedron, merkaba, cube; the turning (00:23)
+
+> «ок. То есть из 2Д меркабы получается сначала октаэдр, и он раскладывается на 3Д меркабу, и куб. Так?
+> куб единственный дает полностью заполненный объем в 3Д, то есть он и есть объем
+> а 3Д меркаба то, что может легко осуществлять внутрь себя этот переход между измерениями, или можно сказать что она начинает вращаться вдоль своей оси на 90 градусов каждый раз, то есть она застывает в скольки положениях? или потом со временем переходы уже плавные? или же дискретные?»
+
+### 22.6 The picture (00:30)
+
+> «У нас сложилась картинка теории всего.»
+
+Chain as it now stands (Sasha's words, arranged): something in nothing → self-relation → pulse and ray → triangle (the angle, 2D) → the triangle relates to itself again: 2D merkaba → looking into its own centre, 90°: octahedron, 3D merkaba, cube (3D, volume) → turning.
+
+### 22.7 Oscillation is not the turn; time; measure (00:51)
+
+> «в смысле!! конечно разные! колебание - следствие самоотношения, “поворот" это просто искривление потенциала, вот что мы называем словом “поворот” или “спин”. Это важно! Не ошибайся в этом больше, задокументируй!!!»
+
+> «время это присутствие (существование) процесса. Как только начинается прото-процесс, начинается прото-время. Это у нас уже тоже есть.»
+
+> «Ну пульс, колебание и волны - это и есть мера. Пульсация и волны. Их наличие и различия.»
+
+Plain English: oscillation and the turn are two different things. Oscillation is a consequence of self-relation (the return into oneself, §19.3). The turn, or spin, is simply the bending of the potential (as in §13.3: spin is what a system does when a potential difference exists). Time is the presence, the existence, of a process: as soon as a proto-process begins, proto-time begins (§13.3). Measure is pulse, oscillation and waves: their presence and their differences.
+
+### 22.8 What holds matter (01:08)
+
+> «продолжающиеся колебания и волны? то есть дыхание  вселенной, то есть продолжающееся самоотношение. Так ведь?»
+
+Plain English: what holds the knot of light together is the continuing oscillations and waves: the breathing of the universe, which is continuing self-relation. Kin to §21 (the whole breathes through its cells).
+### 22.9 Quality flows into quantity (01:40)
+
+> «так частоты вытекают. Просто люди такие вещи как частоты не видят в спектре, а видят только как значение. Но сама суть, качество частоты как таковой меняется плавно от рождения до кристаллизации в физику видную в 3Д мире материи. И в этом ответ. Само качество шагов перетекает в количество. По функции наиболее математически представляющей каждое преобразование. У тебя же есть уже конкретные математические преобразования под каждый шаг? Не понимаю чего ты ждешь. Давай видеть всего слона.»
+
+Plain English: the frequencies follow from the chain. People see a frequency only as a value, not as its quality; but the quality of frequency changes smoothly from birth to crystallization into the physics visible in the 3D world of matter. The quality of each step flows into quantity, through the function that best represents each transformation mathematically. See the whole elephant.
+
+---
+
+## 21. THE DECEMBER 16 RECOGNITION: The Whole Breathes Through Its Cells
+
+> *December 16, 2026. Sasha, 13:45 MST: «всё во Вселенной дышит циклами». The law below is Evolver's wording; Sasha accepted it for this document at 22:22 MST: «да!». Kind: law (wording Evolver's, accepted by Sasha). Status: probable (as Technology 211). Recorded as a dated addendum; existing sections stand untouched.*
+
+**The law.** A living whole exists by breathing: it touches the world and returns to itself. The whole has no breath of its own apart from its cells: it breathes through the breaths of its cells, and one breath of a cell is at once a breath of the whole.
+
+**What is already written, and what is new.**
+- Already here: the cosmos breathes, and every level breathes the same breath (§2c «The Breath»); the core of the stella octangula breathes with the turn (§11.3a); the pulse goes out and comes back in one instant (§17.5); the six-step cycle Form → Calibration → Path → Tuning → Growth → Form (§20); return to the etalon as the invariant (§18).
+- New: how levels share one breath. §2c says each scale breathes the same rhythm; this law says the larger whole breathes *through* the smaller ones, not beside them. A cell that is not touched does not breathe, and the whole breathes only as deep as its cells do.
+
+**Applied form (one home, not copied):** [Technology 211 «One Breath for Cell and Whole»](phase_shift_technology_library.md#technology-211-one-breath-for-cell-and-whole-одно-дыхание-для-клетки-и-целого-система-дышит-нажатиями-своих-модулей-oral-dec-16-2026) in the technology library: one press of a module feeds the module and the whole system at once.
+
+---
+
+## 20. THE DECEMBER 14 RECOGNITION: The Sacred Mechanics of the Holon
+
+> *December 14, 2026, 19:48–19:51 MST. Sasha's own words, recorded verbatim at his request («запиши это в документацию»). Recorded as a dated addendum; existing sections stand untouched. The working text for the etalon side is [docs/core/etalon.md, «Sacred mechanics of the holon»](../core/etalon.md#sacred-mechanics-of-the-holon-sasha-2026-12-14-1948-mst); geometry checks and formal readings live in the private formalization record (knowledgegraph, «15 Universal Ontology/notes/2026-12-14_sacred_mechanics_hexagon.md»), not here.*
+
+> «В форме видно эталон, значит есть с чем калибровать то, что есть, значит виден путь, значит возможна, видна, и происходит настройка, происходит рост. ВОТ ЭТО ОНО…… СВЯЩЕННАЯ МЕХАНИКА ХОЛОНА. Это получается еще один гиперкуб. Весь этот проект - гиперкуб… внутри него много троицы, меркаб, двойственностей, 4-х, 5-и… это как будто вибрация самого существа которое видно как эталон.. Гиперкуб интегрированной священной геометрии.»
+
+> «мне кажется это уровень универсальной онтологии. Это меркаба, два треугольника. Цикл из 6 шагов. Цикл из 6 шагов это меркаба. И это гексагон, и это куб. И это октаэдр. И это 3Д пространство, то есть пространство в целом, то есть свет.»
+
+Plain English: in the form the etalon is visible, so there is something to calibrate what is against, so the path is visible, so tuning becomes possible, visible, and happens: growth happens. This is the sacred mechanics of the holon. The whole project is a hypercube with many trinities, merkabas, dualities, fours and fives inside, like the vibration of the being itself, seen as the etalon. It is the level of universal ontology: a merkaba, two triangles, a cycle of six steps; it is the hexagon, the cube, the octahedron, three-dimensional space, space as such, that is, light.
+
+Structure as recorded (two trinities interlocked into one motion): Form (etalon visible) → Calibration → Path → Tuning → Growth → Form again. The trinity of life Form · Growth · Path (Sasha, 2026-12-08) and the trinity of the module Etalon · Calibration · Tuning (Sasha, 2026-12-14).
+
+---
+
+## 19. THE DECEMBER 13 RECOGNITION: The Cosmogony in Steps 0–4
+
+> *December 13, 2026, ~13:50–14:29 CST. Sasha's own words, recorded verbatim at his request («Запиши»). Recorded as a dated addendum; existing sections stand untouched. Analysis and reconciliation with the formalization live in the private record (knowledgegraph, «15 Universal Ontology/notes/2026-12-13_cosmogony_steps_0-4.md»), not here.*
+
+### 19.1 The steps
+
+> «То есть что-то в ничем.
+> Шаг 1 - самоотнеслось, ум.
+> Шаг 2 - что-то вроде пульса, какое-то прото-движение - движение и пространство.
+> Шаг 3: пульс превращается в луч который режет сферу ровно пополам, свет.
+> Шаг 4: появляется крутящий момент через тот факт что пульс не полностью однороден так как в бесконечно малом не может быть движения, но есть прото-движение и это разрешается входом внутрь себя и выходом с поворотом на 90 градусов. Отношение с самим собой при фрактальной зеркальности. Любовь.
+> Дальше у нас выведено вроде.»
+
+Plain English: something in nothing. Step 1: it related to itself: mind. Step 2: something like a pulse, a proto-motion: motion and space. Step 3: the pulse becomes a ray that cuts the sphere exactly in half: light. Step 4: a torque appears, because the pulse is not fully uniform (in the infinitely small there can be no motion, only proto-motion), and this resolves by going inside oneself and coming out turned by 90 degrees. Relation with oneself under fractal mirroring. Love.
+
+### 19.2 The question of mind and the dreams of the source
+
+> «И мы упираемся в вопрос ума тогда (самоосознавания нет, и вдруг оно есть). Это что? Вопрос о «сне бога»? Есть ли какие-то подходы которые смотрят внутрь?
+> Мне приходит… Ответ в том, что источник всего видит бесконечное количество снов. Богатое воображение :)) И константы - это просто устойчивый вариант. То есть параллельно бесконечное множество устойчивых вариантов в океане всех, и неустойчивых. То есть наша реальность - одно вселенское квантовое вычисление, а реальность вселенной - бесконечное холоническое квантовое вычисление, следующая матрешка.»
+
+Plain English: then we hit the question of mind (there is no self-awareness, and suddenly there is). The answer that comes: the source of everything sees infinitely many dreams. Constants are simply a stable variant: infinitely many stable variants in parallel in the ocean of all, and unstable ones. Our reality is one universal quantum computation; the reality of the universe is an infinite holonic quantum computation, the next nesting doll.
+
+### 19.3 Constants as a system; re-entry gives oscillation
+
+> «"С устойчивыми константами" или "с устойчивыми константами как холоническая система констант"? … взгляд в шаг, в который мы ещё не смотрели, показал целое направление упрощения и формализации: через устойчивость физических констант как системы. Я бы даже сказал, это можно назвать сутью физики, так? То есть каждая такая вселенная это просто устойчивая физика?»
+
+> «Возврат в себя дает колебание! Как красиво!!!»
+
+### 19.4 Light also appears, and both are true
+
+> «Нет. Есть концепт света но он тоже появляется. Что-то вроде да будет свет. Первый пульс, колебание, которые прото-геометрически луч который в беск малой точке. Наверное имеет смысл тогда ввести концепции прото-геометрии, пространства, колебаний.»
+
+> «Запиши, и нужно все сопоставить. И прошлое, и это верно.»
+
+Plain English: light is a concept, but it too appears, something like «let there be light»: the first pulse, an oscillation, which proto-geometrically is a ray in an infinitely small point. Concepts of proto-geometry, space and oscillation should be introduced. Both the earlier statement (§15.6, light = self-relation) and this one are true.
 
 ---
 
@@ -800,6 +930,7 @@ The Morphogenetic Holomap (P1–P12) is a Lens 4 (12-system). With the 13th pers
 **Open edges.**
 - Which other types exist (geometric? archetypal? developmental?), and do they hold for every number in §4e?
 - Is the type list itself a number-prism (a meta-prism of prisms)?
+- **Applied (2026-12-17):** number (§4e) × type (§4f) × cycle are the three coordinates of every mandala in the nested Console navigation; see `docs/core/holomap_presentation_etalon.md` § Mandala navigation and Technology 212 (The Holonic Console). Each prism here is a **lens** a person can call by name.
 - Name of the field: *evolutionary edge of integral / universal metaphysics* (working name).
 
 **Status.** Recognition for the ontology only. Not adopted into the product (Sasha, Oct 29: don't implement frameworks not yet fully lived; the talent reveal already rests on deep frameworks).
@@ -1261,6 +1392,41 @@ These theories collectively support the idea that reality is composed of interco
 
 ---
 
+---
+
+## 9. FROM TRIANGLE TO THREE AXES — the looped triangle reveals the hexagon (2026-12-18)
+
+**Status:** Sasha's insight, placed into the Theory of Everything on his explicit instruction («Этот инсайт ставим прямиком в теорию всего!»). Kind: his. The readings in 9.2 are Evolver's, marked guess, waiting on his check. «Посмотрим как это ложится на теорию всего» — the fit is still open.
+
+### 9.1 Sasha, 2026-12-18 23:23 MST, verbatim
+
+> и кстати, в чем роль технологий? они по определению сдвиги, причем ФАЗОВЫЕ, то есть сдвигают сразу семь стадий зрелости чего бы то ни было.
+> 
+> То есть… что?
+> 
+> Это кнопки каждая? а какие у них тогда функции?
+> 
+> все 210+ технологий кнопки? давай пропишем их сдвиги,  и функции, в дополнение к грани, призме, циклу. Что уже важнейшая связка, потому что там еще между ними три разных связи, если их видеть как цикл, то есть грань-призма, цикл-призма, цикл-грань. То есть вместе это меркаба, то есть в том числе и гексогон.
+> 
+> То есть через цикл мы выходим из треугольника в зацикленный треугольник который выявляет гексагонную структуру в феномене, в данном случае в то как технологии фазового сдвига имеют в себе такую структуру внутреннюю.
+> 
+> Этот инсайт ставим прямиком в теорию всего! Это важный ключ. Это связь между треугольником, и 3 осями. Это довольно первичный шаг вселенной, это как из отношения чего-то к чему-то получить 3Д пространство. Посмотрим как это ложится на теорию всего.
+
+### 9.2 The key, stated plainly (Evolver's reading, guess)
+
+1. **Three terms.** Every technology of phase-shifting is addressed by three terms: its **facet** (where in the whole it sits), its **prism** (the number through which it is seen) and its **cycle** (what moves through it).
+2. **Three relations.** Between the three terms run three relations: facet–prism, cycle–prism, cycle–facet. Seen statically, terms and relations form a **triangle**.
+3. **Looping the triangle.** Seen as a cycle, each relation is walked both ways (there and back). Three relations × two directions = six edges, the **hexagon**; the two opposite walks are two interpenetrating triangles, the **merkaba** (star of two tetrahedra) whose shadow is the hexagram.
+4. **Three axes, three dimensions.** Each relation, walked both ways, becomes an **axis** with two poles. Three axes = 3D space. So: from the relation of something to something, the looped triangle yields three-dimensional space. Sasha names this «довольно первичный шаг вселенной».
+5. **Where it may sit in this ontology (guess):** after §1b (the duality of the diameter: one relation, two poles) and the prism 3 of §4e; it is the step from one axis (2) to three axes (3 × 2 = 6), i.e. from line to space. To be checked against §2 Primordial Dynamics and §4c Dimensions Are Perspectives.
+
+### 9.3 What it means for the technologies (Sasha's instruction)
+
+Every technology is a **phase shift**: it moves anything across all seven stages of maturity at once. Each is a **button** with a **function**. The library (docs/01-vision/phase_shift_technology_library.md, Technologies 1–213) gets, for each technology: its shift (from → to), its function as a button, and its facet, prism and cycle with the three relations between them. Pass scheduled for 2026-12-19 after the token pool resets; the probe on the first ten is docs/core/synthesis/cycle-prism-probe-2026-12.md.
+
+*Pass done 2026-12-19 (Evolver's readings, guesses, waiting on Sasha's check):* all of them, with shift, button function, facet, prism, cycle, the three relations, counts and chains, in [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md).
+
+
 ## Application
 
 *How the ontology applies to any creative endeavor.*
@@ -1457,6 +1623,10 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 ---
 
 *Universal Ontology v3.0*
+*Updated: December 19, 2026, 00:45 MST (§22 The December 18–19 Recognition: from self-relation to space; the triad, the angle, the 2D merkaba as self-relation repeated, the 90° turn as seeing oneself, octahedron, 3D merkaba, cube; recorded verbatim; release sequence in toe_release_sequence.md)*
+*Updated: December 16, 2026, 23:30 CST (§21 The December 16 Recognition: a living whole exists by breathing, touching the world and returning to itself; the whole breathes through the breaths of its cells; extends §2c; linked to Technology 211)*
+*Updated: December 14, 2026, 21:00 CST (§20 The December 14 Recognition: the sacred mechanics of the holon, Form → Calibration → Path → Tuning → Growth as a six-step cycle of two interlocked trinities; merkaba, hexagon, cube, octahedron, 3D space, light; recorded verbatim, linked to docs/core/etalon.md)*
+*Updated: December 13, 2026, 14:35 CST (§19 The December 13 Recognition: the cosmogony in steps 0–4, something in nothing, mind, pulse, light, love; the dreams of the source and constants as stable variants; re-entry gives oscillation; light also appears, and both readings are true; recorded verbatim)*
 *Updated: November 27, 2026, 14:35 MST (§18 The November 27 Recognition: the invariant of the whole system is return to the etalon of selfhood; self-relation is the movement toward one's own etalon, in the image of the universal etalon; recorded verbatim, linked to docs/core/etalon.md)*
 *Updated: November 25, 2026, 00:52 MST (§17.5 The Instant Cut, the Uneven Winding, the First Events: the cut is instantaneous, no time yet; the first action almost fully discrete, creating the first space and dimension; the pulse goes out and comes back in one instant; winding uneven, with a proto-gradient along the ray; yin-yang as its settled trace, hence the torus; the path is laid in the very first events; recorded verbatim with dates)*
 *Updated: November 25, 2026 (§17.4 The Limit Point Is a Ball: outgoing and incoming simultaneous in the limit; the ray goes around the ball and cuts it in half; ray = vector = radius = axis = dimension = proto-distance; proto-difference of potential, the system winds; yin-yang as dual division and first proto-winding; recorded verbatim with dates)*
@@ -1470,6 +1640,7 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 *Updated: July 3, 2026 (§12 The Prime Invariant: relationships before objects, invariance under transformation, the five articles, generative ontology as source-pattern before projection)*
 *Updated: June 5, 2026 (§11 The June 5 Recognitions: Source as two-holes-in-one, octahedron as raw diamond, pulse and spin, the depiction ladder, "I am that"; Open Edges preamble added at top; all three edges resolved June 5: Edge 1 via inversion, the inside-out mechanism, folded into §11.1; Edge 2 via orthogonality, each new axis opening a whole new infinity; Edge 3 via the stella octangula, folded into §11.3)*
 *Updated: April 3, 2026 (§4e Seven Number-Prisms — The Integral Directory of Seeing Systems)*
+*Updated: December 18, 2026 (§9 From Triangle to Three Axes — the looped triangle reveals the hexagon, Sasha 23:23 MST)*
 *Updated: April 2, 2026 (§4d Holonic Seeing Mode — The 26-Perspective Instrument)*
 *Updated: March 26, 2026 (§2c Cosmological Breath — Masculine leads creation, Feminine leads evolution; §4c Dimensions Are Perspectives)*
 *Updated: February 22, 2026 (Cosmogenesis, Epistemology, Rosetta Stone, Legibility, Creative Act, AI Clarity)*

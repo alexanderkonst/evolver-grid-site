@@ -66,5 +66,20 @@ export default defineConfig({
       name: "reduced-motion",
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" },
     },
+    // #639: WebKit on an iPhone 15 for the Mission Discovery fixes (clipboard and layout differ there).
+    // Scoped to its own spec so the rest of the suite keeps its four Chromium viewports.
+    {
+      name: "iphone15-webkit",
+      testMatch: /mission-discovery-639\.spec\.ts/,
+      use: { ...devices["iPhone 15"] },
+    },
+    // #656 (redo of #652): the biologic clock on iPads, WebKit, both orientations. Scoped to its own spec. The iPad (gen 7) descriptor is the 810×1080
+    // screen of the iPad (gen 9) (this Playwright has no gen 9 descriptor).
+    // #688: the Nature course page (videos only) runs on the same iPads. Same projects, one more spec.
+    ...(["iPad Pro 11", "iPad Pro 11 landscape", "iPad (gen 7)", "iPad (gen 7) landscape"] as const).map((device) => ({
+      name: `ipad-webkit: ${device}`,
+      testMatch: /(clock-redo-656|nature-688)\.spec\.ts/,
+      use: { ...devices[device] },
+    })),
   ],
 });

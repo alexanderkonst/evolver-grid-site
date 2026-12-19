@@ -1,0 +1,20 @@
+# The Four E series (book ch.5), draft until Sasha's yes. RU corpus variant, not listed in book.yaml.
+id: E03.ru
+lang: ru
+chapter: '5'
+number: 3
+of: 6
+title: Без эталона в равновесие не вернуться
+caption: Это нить к более истинной версии себя; тело отвечает сильно или слабо.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Четыре Э · Эквилибриум
+  photo: E03-thread.jpg
+  truer: Истинный ты
+  you: Ты
+  thread: Нить
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-16 17:29 MST (without the etalon a return to equilibrium is impossible; the thread; the body responds)'
+- photos/E03-thread.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

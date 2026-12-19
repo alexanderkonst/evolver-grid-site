@@ -13,7 +13,7 @@ Enable any community to run their own instance of the platform with their brandi
 ### The offer in three lines
 1. **Your gift first, free.** We read your own top talent through Zone of Genius on findyourtoptalent.com, before we ask anything of your community.
 2. **A Mastermind inside your community.** We run the Founder-Market Fit Discovery Mastermind for your members, in your room, under your name.
-3. **50/50 and your own brand.** Revenue from your members is split 50/50, and the platform runs white-labelled as your community's own space.
+3. **66/33 and your own brand.** Revenue from your members is split 66% Sasha / 33% host (F4 in [`business-model.md`](./business-model.md); earlier written 50/50, superseded 2026-12-19), and the platform runs white-labelled as your community's own space.
 
 ### Who it is for
 Hosts and stewards (tribe 6 on the Whole Map): people who already hold a room of 30 to 3,000 members, online or on the land, and whose work is not counted as work ("I make the room for everyone, and nobody counts it as work"). Best fit: founder clubs, conscious-business circles, retreat and hub hosts, healer and coach collectives whose members have a lived gift and no one to make things with yet.
@@ -21,7 +21,7 @@ Not for: audiences without a host (newsletters, follower lists), or communities 
 
 ### What the host gets
 - Their own gift read and named: a one-sentence top talent they can say out loud (the Mirror note, for the person who mirrors everyone else).
-- Hosting that pays: half of every member's Mastermind seat and of the follow-on work members buy, without building a programme themselves.
+- Hosting that pays: a third (33%) of every member's Mastermind seat and of the follow-on work members buy, without building a programme themselves.
 - A deeper room: members leave with a Circle (something made with someone else), so the community holds together for more than content.
 - Their own branded space (logo, colours, naming, language) with the consent-based leader view from the white-label spec.
 - Zero delivery load: Sasha and Evolver run the sessions, the integration week and the follow-up.
@@ -50,7 +50,7 @@ Not for: audiences without a host (newsletters, follower lists), or communities 
 - No upfront fee, no ad spend, no delivery work.
 
 ### Terms to confirm (Sasha)
-- 50/50 base: Mastermind seats only, or seats plus follow-on 1:1 work (Founder-Market Fit session, Product-Market Fit month) bought by members within a set window.
+- 66/33 base (66% Sasha / 33% host; earlier 50/50, superseded 2026-12-19): Mastermind seats only, or seats plus follow-on 1:1 work (Founder-Market Fit session, Product-Market Fit month) bought by members within a set window.
 - White-label under this offer vs the standing white-label price ($1,500 setup + $75/mo): waived, deferred, or netted from the split.
 - Mastermind seat price inside a host's community.
 

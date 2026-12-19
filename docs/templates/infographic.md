@@ -1,4 +1,29 @@
-# Template · Infographic card · v2.2 (2026-11-28)
+---
+protocol: etalon/v1
+id: infographic
+button: "One insight, one card, in the Book"
+version: 2.7.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One card of the Book where the title is the shift and a reader of the title alone says the insight back"
+calibration: "A reader of the title alone says the insight back, and the card's lint line reads PASS"
+attunement: "Build the card from modules and run lint until it reads PASS"
+input: "One insight in Sasha's words, the Book contents and idea flow, and the choice of modules (skin, figure, prism, language)"
+output: "One card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS and the trace line"
+examples: []
+feeds: [course-as-app, course-landing]
+shift: "Craft (nearest 115)"
+summary: "One insight as one card of the Book of Psychoactive Infographics, built from seven modules (Style, Title, Visual harmony, Invariants, Numeric prism, Languages, Lint and DoD), each with its own version, code and lint rules (`docs/assets/infographics/kit/modules.yaml`); Wizard W1–W6; the first principle Title = the shift"
+status: "v2.0 (2026-11-28; issue #580 L0)"
+when:
+  - task: "One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor"
+    at: "v2.5 (modules M1–M7; code in `docs/assets/infographics/kit/`)"
+  - task: "A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back)"
+    at: "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
+# Template · Infographic card · v2.7 (2026-12-14)
 
 How every card of *The Book of Psychoactive Infographics* (RU «Книга психоактивной инфографики») is made, as **one constructor built from modules**. The book's contents live in one place only: [docs/assets/infographics/BOOK.md](../assets/infographics/BOOK.md). Look and type: [docs/assets/infographics/README.md](../assets/infographics/README.md). Code, spec fields and commands: [kit/README.md](../assets/infographics/kit/README.md). Changing something that already exists in the Book (a claim, a title, a module): `book-change.md` *(planned, issue #580 W2; until it lands, the steps under "Changing a module" below are the runbook for module changes)*.
 
@@ -10,8 +35,14 @@ Source of v2.0: Sasha, 2026-11-28 11:12 CST, first signal, verbatim: «Мы мо
 - **Shift carried:** Craft: the form that lets one insight reach a reader as one picture. Inside it lives the first principle of the Book, Title = the shift (below). **check:** a reader of the title alone says the insight back; a card's lint line reads PASS.
 - **What emerges:** a Book whose cards look like one hand made them, and whose rules can change in one place and reach every card.
 - **As a part of the whole:** the module layer of the Book; cards are its instances, the kit is its code, [BOOK.md](../assets/infographics/BOOK.md) is its contents.
-- **Siblings:** [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md) (the series and teaser), [holonic-prism.md](./holonic-prism.md) (the prism behind M5), [spec-handoff.md](./spec-handoff.md) (the issue that asks for a card)
+- **Siblings:** [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md) (the series and teaser), [holonic-prism.md](./holonic-prism.md) (the prism behind M5), [spec-handoff.md](./spec-handoff.md) (the issue that asks for a card), [book-change.md](./book-change.md) (a change to existing cards, claims, terms or places: plan, apply, versions, history; a change to a *module* stays here)
 - **Status · last reviewed:** v2.0 · 2026-11-28
+
+### Awakened holon: four fields (§6a)
+- **Input:** one insight in Sasha's words; [BOOK.md](../assets/infographics/BOOK.md) contents and idea flow; the choice of modules (skin, figure, prism if relevant, language), default v4, photo, no prism, en. At most two questions, each with a default (which section; photo or geometry).
+- **Output:** one card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS, and the trace line.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); the module layer of the Book (cards are its instances, the kit is its code). Siblings: [course-update.md](./course-update.md) (step 4 makes a card here), [course-as-app.md](./course-as-app.md), [holonic-prism.md](./holonic-prism.md) (M5), [spec-handoff.md](./spec-handoff.md), [book-change.md](./book-change.md) (changes to existing cards).
 
 ## 0 · Wizard (make a card)
 | Step | Ask / do | Input | Output | Gate |
@@ -47,6 +78,7 @@ A card spec = the modules it chooses + its content. The registry is [kit/modules
 ### M1 · Style
 Colours, type, sizes, margins, the layout grid, and the code that draws them. One skin renders: **v4** (engine-v4, lunar: night ground, moonlit ink, one neon accent in the title, Cormorant Garamond + Space Grotesk, 1080×1350, 80 px margin, 16 px minimum type, at most 25 words). `grayscale` and `moonworld` are token sets only. The vocabulary (`K.card`, `K.tag`, `K.name`, `K.note`, orbs, lines, arcs) is the only way to draw: lint reads what was drawn through it.
 - **Law:** rule 8 below, format is fixed. A card that seems to need another format is not drawn that way; the format changes for all cards first, on Sasha's yes.
+- **Owner themes:** cards for one person outside the Book take that person's theme, see [theme-layer.md](../05-reference/theme-layer.md); Book cards keep v4 (rule 8).
 - **Where it lives:** [kit/README.md → Skins](../assets/infographics/kit/README.md#skins). Tokens in `kit/skins.py`.
 - **Lint:** `palette`, `accent`, `margins`, `min-font`, `fit`.
 - **Done when:** a card renders on `v4` and passes those five rules without a waiver, or the waiver names why (ported legacy cards only).
@@ -97,7 +129,7 @@ The checks and the Definition of Done of a card. Every rule of the kit belongs t
 2. Bump its version in [kit/modules.yaml](../assets/infographics/kit/modules.yaml) and add a `log` line (newest last). Major when existing cards re-render, minor when nothing existing moves.
 3. `python3 kit/modules.py --affected M#` lists the cards that use it; put the list in the PR.
 4. `python3 kit/modules.py --lock` records the new code hash (it refuses while the code changed under the old version); `python3 kit/modules.py --write` refreshes the table above.
-5. `python3 kit/book_build.py`, then `--check`. Today the render fingerprint is global (a change to the kit's vocabulary, skins or engine-v4 marks every card stale), so the build re-renders all of them; the change engine of issue #580 (W2) will re-render only the listed ones. A change that moves no existing card must leave every PNG byte-identical: say so with the build's `same …` lines.
+5. `python3 kit/book_build.py`, then `--check`. Today the render fingerprint is global (a change to the kit's vocabulary, skins or engine-v4 marks every card stale), so the build re-renders all of them. The change engine ([book-change.md](./book-change.md), `kit/book_change.py`) does not take module changes: it re-renders only the cards whose own spec changed. A change that moves no existing card must leave every PNG byte-identical: say so with the build's `same …` lines.
 6. Write «Template change: infographic v2.0 → v2.x: M# …» and bump this page's version if the rules changed.
 
 ## Style etalon v1.0
@@ -122,13 +154,42 @@ All three are Sasha's own final files (`final3_B01.png`, `final3_B01.es.png`, se
 
 **Changing the etalon:** a new version (v1.1 for a small change, v2.0 for a new look) only on Sasha's yes; freeze the new copies in a new folder, keep the old one, add a changelog line here.
 
+## Session series (client work → the Book) · v2.5, 2026-12-07
+Source: Sasha, 2026-12-07 19:06 MST: «Наша задача — через работу с клиентами пополнять и обновлять Книгу Психоактивной Инфографики». Worked on Karime's sessions of 2026-12-04 (section 3.5, X01–X12) and 2026-12-07 (section 3.7, D01–D09).
+
+Registered as an etalon in [docs/core/etalon.md](../core/etalon.md#registered-etalons-e2). **Shift carried:** a client session leaves two things: a private PDF for the client and a stronger public Book. **check:** after each session the Book has a new or reused card for every key moment, and this section has at least one new lesson line or says "no new lesson".
+
+| Step | Do | Output | Gate |
+|---|---|---|---|
+| S1 | Read the transcript; list the key moments in session order, in Sasha's words | a numbered list of moments | every moment has a timestamp from the transcript |
+| S2 | For each moment, grep the BOOK.md claims; where a card already says it, reuse that card | a reuse map (moment → card id or "new") | no new card repeats a Book claim |
+| S3 | Make each new card by W1–W6 in generic words: no client name, no client data; book-ready from the first draft, one idea per card, in logical order (rule 10) | `book/<series>/<ID>.card.yaml`, `.py`, `photos/` | lint PASS; a stranger reading the card cannot tell who the client is |
+| S4 | Place the series as one new section of chapter 3 after the newest one, so no existing numbering moves; `git pull` first, another chat may have added a section | book.yaml entries, `status: draft` | `book_build.py --check` PASS; `approved` only on Sasha's yes (W6) |
+| S5 | Session PDF for the client, **in the client's own theme** (her palette, fonts, photos; not the Book's moon world): a cover + one page per key moment in session order, her and Sasha's exact words as quotes, artifact scores on the pages that moved them; private, never in the repo. Sent by Sasha, or by Hark when Sasha asks (e.g. WhatsApp), the file only | `<Client>_Session_<date>_in_Pictures.pdf` | every page opened and looked at; sent only on Sasha's ask |
+| S6 | Feed back: write what this batch taught into the lessons below (or into the module it changes, M1–M7), dated; bump this section's version and add a changelog line | a dated lesson line, or "no new lesson" in the trace | the next batch starts from the updated text |
+
+Short form: **one session → moments → client PDF in her theme → reuse or new card in Sasha's style → Book (draft) → one lesson back into this etalon.** Order as practised since 2026-12-10: the client PDF comes first (it holds every moment, private ones too); the Book gets only the moments that are universal and not yet a Book claim. Source of S6: Sasha, 2026-12-07 19:06 MST: «Используй (и обновляй) эталон соответствующий».
+
+**Lessons from the two batches:**
+- The 25-word limit counts eyebrow + title + caption together: budget about 3 + 9 + 12. Every label line, a tag's sub-line too, is a label: at most 3 words.
+- A title over about 9 words breaks the margin rule: shorten the title, never the margin.
+- Keep labels above the footer zone (the bottom ~170 px): the photo's fade there swallows text.
+- Photo prompt that matches the Book: photoreal natural form, night, full-moon light from upper right, iridescent teal-violet highlights, edges fading to black, no text; pass an existing Book photo as the style reference. The reference can leak an object (a geode, a stone) into the new photo, so look at every photo before placing labels.
+- Shared photo-card helper: `book/excalibur/xfig.py` (one photo + leader-line labels, points in photo px); copy it into the new series folder.
+- 2026-12-10 (section 3.9, Requests and closes): generated photos come back with the reference's full moon in the upper right; the card already has its own Moon (M4), so paint the photo's moon out before placing labels. And S2 is a real filter: of about fourteen key moments, ten were already Book claims (X09, VI.01–03, primitives-17, their-language, 3.8, I01, I02, ideal-client-07) and became reuse lines in BOOK.md; only four new cards. A near-repeat ("profiles don't fail, vague words do" next to 3.8's real-estate card) stays a reuse, not a card.
+- 2026-12-10 (four cards from the session's pictures, Sasha 20:44 MST): of fifteen picture cards, eleven were already Book cards (3.8, 3.9, X09, VI.01, VI.03, primitives-17, their-language, I01, clients-laser); four ideas were new. A single card that extends an existing section's claim goes into that section (W1 default: 2.1, 3.6, 3.9), renumbering that section; S4's new section is for a whole series. The style reference leaked its water ripples into two photos: for a dry subject, generate without the reference and describe the moonlight instead. A title starting with "W" overhangs the 80 px margin in Cormorant (lint `margins`): reword the opening.
+
+- 2026-12-12 (Sasha 2026-12-14 19:24 MST: «Create the infographics for it for Karime, in her style… send via WhatsApp… if any is worthy of The Book, change it to my style»): an artifacts session gives mostly client-only pages (uniqueness, shadow, myth, ideal client with scores); of ~13 moments one idea was new to the Book (categories: «a shelf they already know», 3.8 clients-shelf); the rest were reuse (filter → D06, focus and grace → clients-antenna, Excalibur → X02, method → R06). S5 now names the client's theme and lets Hark send on Sasha's ask.
+
+- 2026-12-18 (mentorship session 2026-12-17, after-session run 1): of ~12 moments, 6 were Book claims (X09 sell the shift, their-words, D03 value ladder, X10 living landing page, I02 flow and structure, I04 only the next step); 3 new cards extend 3.6 (P09–P11, W1). In the client PDF, quote-only pages read empty: give each moment one visual (a theme asset, the new card's Book photo in a soft circle, or a tiny diagram) plus a one-line essence under it. A private life example (a client's own «boss») stays in the client PDF only, unnamed.
+
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
 
 ### Title = the shift (first principle, Sasha, 2026-11-27 16:25 MST)
 > «мне кажется лучше название, собственно весь инсайт в одной мысли, это же лучший исход от инфографики. Результат сдвига назван самыми крупными буквами!!!»
 
-The best outcome of an infographic is the whole insight in one thought, and the result of the shift named in the biggest letters. This is the one source (points 1–9, including format and figure below); the kit README, BOOK.md and course-update link here and do not restate it.
+The best outcome of an infographic is the whole insight in one thought, and the result of the shift named in the biggest letters. This is the one source (points 1–10, including format, figure and series below); the kit README, BOOK.md and course-update link here and do not restate it.
 
 1. **The title is the whole insight as one complete thought** (a claim with a verb), the state AFTER the shift. "Life energy is received, not only generated", "You are a river, not a battery", "Excitement is your body's compass". Not a topic or a name ("The Bashar Formula", "Energy").
 2. **The title is the largest type on the card.** Nothing else competes with it.
@@ -139,6 +200,7 @@ The best outcome of an infographic is the whole insight in one thought, and the 
 7. **Icons (iconography): the same rule in picture form.** The "after" side is the shift; the icon's spec names that shift in one phrase (`shift:` field, [kit README → App icons](../assets/infographics/kit/README.md#app-icons)).
 8. **Format is fixed** (Sasha, 2026-11-27 16:37 MST: «не отходим от него НИ В ЧЕМ»). Every card uses the kit's standard format: the engine-v4 skin, `K.card(spec)`, with its eyebrow, neon title, caption, footer, fonts, sizes and margins. No deviation in anything. A card that seems to need another format is not drawn that way; the format is changed for all cards first, on Sasha's yes.
 9. **Figures are full-colour images** (Sasha, 2026-11-27 16:37 MST: «используем теперь внутри цветное изображение впредь»), not plain geometric shapes. Photoreal nature forms; the structure of the idea maps onto the form: five steps at the five rays of a five-ribbed flower, a cycle as a circle, "You" at the centre. Lighting may carry mood (moonlight on ADP Body). The photo is not recoloured or tinted; a soft fade of its edges into the card background is fine. Photos live next to the cards in a `photos/` folder (ADP: `docs/assets/infographics/book/adp/photos/`). Rule 8 still holds: the photo fills the figure area of the standard card and nothing else on the card changes.
+10. **A series is book-ready from the first draft, one idea per card, in logical order** (Sasha, 2026-12-10 16:02 CST: «Сделай инфографику сразу коммерческого уровня (готовые для книги)… Столько карточек сколько нужно будет чтобы передать по одной идее за раз, в логичной последовательности»). When a topic needs several cards, no rough version comes first: every card passes W1–W6 and the etalon check before Sasha sees it. The number of cards follows the ideas, not a target: map → each part → where to start. The order is the reader's path (the whole first, then each part, then the first step), and every card's `number / of` matches it. Worked example: section 3.8 Antenna and Laser (clients-two-ways … clients-sequence, 7 cards).
 
 Worked example, ADP Body (2026-11-27): B01 "Excitement is your body's compass" (moonlit five-ribbed flower, the five steps at the five ribs, "You" at the centre); B02 "Life energy is received, not only generated"; B03 "You are a river, not a battery" (split out of B02 on Sasha's word). Re-rendered with photo figures in #569.
 
@@ -174,6 +236,11 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.7 (2026-12-14): S5 = client PDF in the client's own theme, Hark may send it on Sasha's ask; short form reordered to the practised order; lesson from the 2026-12-12 session.
+- v2.6 (2026-12-10): rule 10, a series is book-ready from the first draft, one idea per card, in logical order; S3 points to it (Sasha 16:02 CST). No module or card changed.
+- v2.5 (2026-12-07): Session series registered as an etalon; shift + check, gate column, S6 feed-back step, privacy of the PDF (Sasha 19:36 MST: «сделай как рекомендуешь и улучши»).
+- v2.4 (2026-12-07): Session series S1–S5 and lessons from two client-session batches (Sasha 19:06 MST).
+- v2.3 (2026-11-29): link to [book-change.md](./book-change.md) v1.0 (the change engine, issue #580 W2) in the meta-description and in "Changing a module" step 5. No rule, module or card changed.
 - v2.2 (2026-11-28): M4 Invariants 2.0: the header and footer vertical-centre invariants (Moon on the eyebrow's capital-height centre; logo, site, credit and `NN / TT` on one footer centre line). Source: Sasha, 2026-11-28 14:35 MST; issue #595. Every v4 card re-rendered; ADP B01 caption lost its ":)" (EN, ES, RU).
 - v2.1 (2026-11-28): Style etalon v1.0 (ADP B01 in EN/ES/RU, Sasha's final files, frozen in `etalon/infographic-v1.0/`), its nine-line etalon check, and the etalon comparison in W5. Source: Sasha, 2026-11-28 14:05 MST. No card changed.
 - v2.0 (2026-11-28): one constructor from seven modules (M1 Style, M2 Title, M3 Visual harmony, M4 Invariants, M5 Numeric prism, M6 Languages, M7 Lint and DoD), each with its own version, its code and its lint rules, in [kit/modules.yaml](../assets/infographics/kit/modules.yaml); the module table is generated from it; Wizard (W1–W6) and meta-description added (Meta-Template v3.1 §9); "Changing a module" runbook; the rules, the taxonomy and the contents → content format of v1.1 kept word for word. Source: Sasha, 2026-11-28 11:12 CST; issue #580, L0 (W0). No card changed.
@@ -182,6 +249,15 @@ Holonic: BOOK.md has its own version; a card's version lives in its Status line;
 
 
 ---
-Template: infographic v2.2 · Version: docs v2.2 · Shift check: the title names the shift
-Template change: infographic v2.1 → v2.2: M4 header/footer vertical-centre invariant (Sasha, 2026-11-28 14:35 MST)
+Template: infographic v2.3 · Version: docs v2.3 · Shift check: the title names the shift
+Template change: infographic v2.2 → v2.3: link to book-change v1.0 (change engine, issue #580 W2); "Changing a module" step 5 says the engine re-renders by card spec, not by module
+Earlier: infographic v2.1 → v2.2: M4 header/footer vertical-centre invariant (Sasha, 2026-11-28 14:35 MST)
+Earlier: infographic v2.0 → v2.1: style etalon v1.0 + etalon check in W5 (Sasha, 2026-11-28 14:05 MST)
 Earlier: infographic v1.1 → v2.0: modular constructor (M1–M7 with versions, code and lint rules in kit/modules.yaml), Wizard W1–W6, "Changing a module" runbook, router and README rows (issue #580, L0)
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

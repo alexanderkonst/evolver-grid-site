@@ -1,0 +1,20 @@
+# Russian variant of P10 (not listed in book.yaml; used in the client's session PDF). Script P10.ru.py runs P10.py on this spec.
+id: P10.ru
+lang: ru
+chapter: '3.6'
+number: 6
+of: 11
+title: Монстр — это тень, а шаг перед тобой маленький
+caption: Страх живёт до шага. Подарок ждёт за ним.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Путь · Босс
+  photo: s1217-pebble-monster.jpg
+  step: Шаг
+  steps: маленький, конкретный
+  monster: Монстр
+  monsters: это тень
+sources:
+- 'Sasha, Unique Business session 2026-12-17 (transcript in private ledger, 41:31-43:00 and 27:39-28:00): "this does not oblige you to any next steps… there is one frightening picture, some beast, a monster, and there is a concrete step already open in front of you that you postpone… it is the boss"; "when you do these things they are not as hard as they seemed; the main fear was before the step."'
+- photos/s1217-pebble-monster.jpg (Hark, generate_image 2026-12-18)

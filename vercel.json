@@ -1,7 +1,43 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api|assets|commercial-os|karime|.*\\..*$).*)",
+      "source": "/ai",
+      "destination": "/ai/index.html"
+    },
+    {
+      "source": "/ai/",
+      "destination": "/ai/index.html"
+    },
+    {
+      "source": "/regeneration",
+      "destination": "/regeneration/index.html"
+    },
+    {
+      "source": "/network-states",
+      "destination": "/network-states/index.html"
+    },
+    {
+      "source": "/consciousness",
+      "destination": "/consciousness/index.html"
+    },
+    {
+      "source": "/metacrisis",
+      "destination": "/metacrisis/index.html"
+    },
+    {
+      "source": "/business",
+      "destination": "/business/index.html"
+    },
+    {
+      "source": "/theory",
+      "destination": "/theory/index.html"
+    },
+    {
+      "source": "/theory/",
+      "destination": "/theory/index.html"
+    },
+    {
+      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|business|theory|ai/?$|.*\\..*$).*)",
       "destination": "/index.html"
     }
   ],
@@ -32,6 +68,28 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/unique-business",
+      "destination": "/business",
+      "permanent": true
+    },
+    {
+      "source": "/unique-business/",
+      "destination": "/business",
+      "permanent": true
+    },
+    {
+      "source": "/myai",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/my-ai",
+      "destination": "/ai",
+      "permanent": true
     }
   ]
 }

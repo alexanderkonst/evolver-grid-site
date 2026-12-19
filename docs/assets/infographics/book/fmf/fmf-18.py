@@ -1,4 +1,4 @@
-"""fmf-18 · The Eight Phases. All text comes from fmf-18.card.yaml."""
+"""fmf-18 · Every business moves through eight phases. All text comes from fmf-18.card.yaml."""
 import math
 
 from kit import vocab as K

@@ -1,5 +1,7 @@
 # Biologic Clock (spec v1)
 
+> **Law now lives in [clock/README.md](clock/README.md) (the clock manual, v1.0, 2026-12-07).** This file is the decision log and history; where they differ, the manual wins.
+
 Sasha, 2026-11-21 16:35 MST: «чисто как часы персональные биологические, на основании движка эквилибриума, на основном игровом экране». Decided design: **mockup v5**, Sasha 2026-11-22 11:47 MST «А вот это уже хорошо! Делаем!».
 Mockup v5 (real engine values for Sasha, Sun 2026-11-22 ~11:15 MST: Waxing Gibbous, Full Moon Tue 2026-11-24 08:25 Mazatlán; Sunday): [village, desktop](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v5-village.jpg) · [phone 390 px](../../02-strategy/research/iconic-mechanics/mockups/bioclock-v5-mobile.jpg). Static, not in code.
 
@@ -253,7 +255,77 @@ Sasha's inputs: background makes the dial physical; light through stone; Excalib
 
 
 ### Year ring colour (Sasha, 2026-11-29 15:56 MST)
-«неон, причем золотой, это же солнечный год». The Year ring is gold neon (the solar year), replacing `SEASON_COLOURS` and the teal/green/amber/rust mockup palette. Open: how Year and Day (gold → amber) stay distinct; to be shown in a sketch before build.
+«неон, причем золотой, это же солнечный год». The Year ring is gold neon (the solar year), replacing `SEASON_COLOURS` and the teal/green/amber/rust mockup palette. Decided and built (Sasha 2026-11-29 16:01 / 16:04 MST, issue #629): Year = light sun gold on all four sections, core rgb 255, 214, 120 (`YEAR_GOLD`), glow rgb 255, 190, 80 (`YEAR_GOLD_GLOW`); lived part keeps the same thickness and dimness. Day = warm amber from rgb 245, 160, 70 (night end) to rgb 214, 120, 60 (evening end), so the two rings read apart. The «Day» line under the rings (its dot and the «Today» text) takes the Day ring's amber, so it still points at its ring. `SEASON_COLOURS` is gone; the four seasons are told apart by their names, not by colour.
+
+## Redo after revert (2026-12-05)
+
+Sasha 2026-12-05 09:03 CST: «Порекомендуй что сделать, сделай спеку, и выполни».
+
+**What happened.** #654 and #655 (2026-12-04) went live broken: the 7de0256 files `clay-{moonlit,dry,wheel}.webp` are whole 384 px mockup discs with ring channels and finish baked in, and #654 drew one under the live SVG. Result on live: a huge embossed wordmark, half the moon ring painted pale, wires in channels. Commit b0ae69a reverted main to the tree of f501fc2 (undoes b60ed4f, a911a38, #654, #655). Lesson: the 7de0256 files are mockup renders, never textures.
+
+### A. Redo now (approved 2026-12-04 16:24 and 16:30 CST; no new look)
+Clay stays exactly as live after b0ae69a: no file under `public/assets/equilibrium/clay/` changes, no dial background image is added.
+1. iPad: fallbacks so the stage always draws (`100vh` before `100dvh`; vmin/px size before the cq formula; container-type only inside `@supports`).
+2. Text panel removed. Dial tap toggles dial ↔ dial + Year/Day rings only.
+3. One pill under the dial, «Open Equilibrium →» → /build/equilibrium, ≥44 px, focusable; on /equilibrium, /village, /game/me/overview.
+4. Moon phase from one call `getLunarState(now)` on every surface; current moon picture shows real illumination and side.
+5. Moon ring display order starts at Fading Half at 12 o'clock, clockwise, as the Equilibrium instrument. Engine order unchanged.
+6. «Lost? Show me the way» removed.
+7. Your AI octahedron: no sphere, no tiny moon icon, ×0.75, hit area ≥44 px.
+
+Built (issue #656, 2026-12-05): items 1–7 as the approved parts of #654 / #655, re-applied on the tree of main with every clay line kept as live: no file under `public/assets/equilibrium/clay/` touched, no image behind the dial, SVG grooves, 512 px tile, brightness 0.55 … 1 as before. Item 1 is `e2e/tests/clock-redo-656.spec.ts` (WebKit iPad Pro 11 and iPad gen 9 screen, portrait and landscape, /equilibrium and /village); item 4 is `src/lib/__tests__/moonSurfaces.test.tsx` (2026-12-04T22:30Z, 2026-11-24, 2026-12-09); item 5 is `src/lib/moonRing.ts` (lived = ring positions before now). Screenshots: `e2e/screenshots/issue-redo-*` (script `e2e/scripts/shots-656.mjs`). Not built here: `/game/me/overview` is behind sign-in, so its door is covered by the shared `BiologicClock` unit tests, not a screenshot.
+
+Gate: before merge Hark compares PR screenshots (390×844, 1024×1366, 1440×900, all three finishes) against the live look; anything beyond items 1–7 visibly changed → not merged.
+
+### B. Premium direction (concept agreed 2026-12-05 09:03 «с этим продолжаю быть согласен»)
+Decided: three cycles always visible (Moon, Week, Year), no Day ring, no clicks between views; light only inside the inlay channel (no thin lines in channels); Moon and Week light what has passed (moonlight; neon metal in each day's planet colour); Year lights what remains in solar gold and starts at 12 o'clock on the birthday; all metal and lettering in electrum, one tonality; no sapphire glint; crown as on the sketch with three small lights at crown level; guilloché in the centre optional, later maybe three patterns; whole dial vector (SVG). Three clays stay as the disc material under the electrum (Sasha 2026-12-04 decision), restored only from real texture, never redrawn.
+Next: sketch v4 from the live screenshot, fixing the roast of premium-next-v3 (clay kept, carved v5 wordmark, moon glow inside the channel, week as lit metal not tubes, fewer rims, planet scale, no moiré) → Sasha's yes on the look → build issue. Part A ships first; no-clicks/no-Day ships with premium.
+
+
+### Year ring: solar burn-down, fuel gauge (Sasha 2026-12-05 18:50 CST «Да, делай спеку и отправляй»; colours and birthday glow refined 18:56 CST «Спеку, и делай»). Supersedes «Year ring colour» (2026-11-29, one gold colour) where they differ.
+
+Why: the Year ring is a fuel tank. What is lit is what is left of this solar year; its colour shows how far the fuel has burned.
+
+1. **Lit = what is left.** As today (unchanged): from today clockwise to the next birthday the arc is lit; the lived part from the birthday to today is dark.
+2. **Colour by position on the ring, not by today.** From the birthday (turn 0, top) clockwise to the next birthday (turn 1):
+   - 0 – 1/4: bright yellow
+   - 1/4 – 1/2: deep yellow
+   - 1/2 – 3/4: orange-tinted (orangish yellow)
+   - 3/4 – 7/8: amber
+   - 7/8 – 1: deep orange-amber
+   **Transitions are gradients, never steps.** Colour stops (core / glow), linear interpolation between them:
+   | turn | core | glow | name |
+   |---|---|---|---|
+   | 0 | `#fff07a` | `#ffe04a` | bright yellow |
+   | 0.25 | `#ffd23c` | `#ffc21e` | deep yellow |
+   | 0.5 | `#ffb53a` | `#ffa01e` | orangish |
+   | 0.75 | `#ff9a2a` | `#ff8418` | amber |
+   | 0.875 | `#f57a1c` | `#e86410` | deep orange-amber |
+   | 1 | `#e8661a` | `#d8540c` | deep orange-amber, end |
+   The band names hold across each quarter/eighth; the stops sit at the band starts so the gradient flows through every band with no edge.
+3. **Birthday glow.** On the birthday (local day of `birthday`) the whole lit ring gets an extra outer glow (halo ≈ 2× the normal Year glow radius, opacity +60%). On the 2 days after the birthday the same halo at about half that strength (radius ≈ 1.5×, opacity +30%). From day 3 the normal glow. Glow colour = the ring's glow colour at each position.
+4. **All four seasons keep their gaps**; the gradient runs through them as one line.
+5. **Plasma dot** at today takes the core colour of its position; Year label (`labelColour`) follows the dot.
+6. **No visible steps** at 390 px and 1280 px: short arcs (≤ 2°) or per-section `linearGradient` along the arc; result reads as one smooth gradient.
+7. **Constants:** replace `YEAR_GOLD` / `YEAR_GOLD_GLOW` with `YEAR_COLOUR_AT(turn)` / `YEAR_GLOW_AT(turn)` and `YEAR_BIRTHDAY_GLOW(daysSinceBirthday)` → `{ radius, opacity }` in one place. Tests: turn 0 → `#fff07a`, 0.25 → `#ffd23c`, 0.5 → `#ffb53a`, 0.75 → `#ff9a2a`, 0.875 → `#f57a1c`, 1 → `#e8661a`; 0.125 is strictly between the first two stops; birthday glow: day 0 strongest, days 1–2 weaker, day 3 none.
+8. **Nothing else changes.** Moon ring order stays as live (`src/lib/moonRing.ts`: Fading Half · Intending at 12, Past Full · Celebrating last); add a test that pins this order. Wordmark ring, crown, Day ring, layout untouched.
+
+Risks
+- **Year amber vs Day amber** (Day runs `rgb(245,160,70)` → `rgb(214,120,60)`): near the end of the year both rings may read as one colour in view 3. Mitigation: Year keeps its stronger neon glow and the gap; check side by side; if they merge, Sasha decides.
+- **Gold identity:** near the birthday the Year reads deep orange, not gold. Intended.
+- **Main screen = core flow:** PR held (label `hold`) until Sasha sees screenshots of /equilibrium and /village view 3 (guest, 390 and 1280) and says yes.
+
+### Ancient-futurist finish: guilloché, crown, rim seam (Sasha 2026-12-05 19:21 CST «Красиво!» to sketch v12, answering «Да на корону и шов? Тогда в спеку»)
+
+Sketch: [bioclock-premium-v12.png](../../02-strategy/research/iconic-mechanics/mockups/bioclock-premium-v12.png). Clays stay exactly as they are (Sasha: «материалы нет нужды менять, они уже крутые»). Nothing is removed; only finish is added.
+
+1. **Guilloché** on the centre plate: about 2× more visible than now (line contrast roughly doubled), still under the words; words stay fully readable.
+2. **Crown:** keep the live crown and its knurl at both ends. Middle third becomes a smooth electrum band with thin engraved edges and small carved marks (sun-ray ticks, ancient script feel, not mechanical). Along the band a thin **moonlight seam** (cool white-blue `#d6e4ff` core, soft glow `#5a78aa`). On the outer face a small **moonstone cabochon** (milky blue-white, one highlight, faint glow). The three small lights next to the crown are unchanged.
+3. **Rim seam:** the same moonlight seam runs as one thin ring just inside the outer electrum rim, all around the dial (≈ 2–3 px at 1280, ≥ 1 px at 390), with a soft glow; it visually flows into the crown seam. Cool light against the warm Year fuel; must not cross or tint the Year ring.
+4. **Static.** No animation, no sapphire glint, no clicks added.
+5. **Nothing else changes**: rings, words, wordmark ring, layout.
+
+Risk: on light backgrounds the rim seam can disappear; check the screenshot at 390 and 1280 and raise glow if needed. Main screen = core flow: PR held (`hold`) until Sasha sees screenshots and says yes.
 
 ## Done when
 A player opens the village map and, without a legend, sees in the dial alone the moon phase and the day of the week (symbols + two words); one tap opens meaning, previous, next and the time to the next moon phase; a second adds Year and day; a third closes back to the dial. Checked live on desktop and on a phone.
@@ -416,3 +488,60 @@ Tests: `BiologicClock.test.tsx` (4b, 4c) and `e2e/tests/clock-panel-623.spec.ts`
 
 Not changed (by decision): Moon / Week ring design, emblem, finishes, crown look. Left as is, for Sasha: the Moon block's «before …» line still reads the engine word (Resourcing) while the centre reads the locale word (Gathering) for the second phase.
 Tests: `BiologicClock.dayWords.test.tsx`, `BiologicClock.test.tsx` (4, 4c, 4d), `clockStage.test.ts`, `ClockStagePage.test.tsx`, `shellWave3.test.ts`, and `e2e/tests/clock-stage-626.spec.ts` (1280×800, 1440×900, 1920×1200, 1024×1366 with the menu open and folded; 390×844; guest).
+
+### Finish fixes after the live check (Sasha «Да делай», 2026-12-06 12:54 CST)
+
+Live check of #660 on /village (guest, 200 px dial) found three gaps. Fix only these; nothing else changes.
+
+1. **Guilloché must be visible.** At 200 px the centre plate reads as a smooth grey disc. Raise contrast until the engraved rose is clearly seen at 200 px and at 1280 (target: opacity about 0.45 on moonlit, stroke about 0.3 units, or whatever reaches that), while the centre words stay fully readable (no line crosses inside a word's box at full strength; dim under the words if needed).
+2. **Rim seam must read blue, not white.** Keep it thin and inside the rim. Shift the core toward a clear moon-blue (for example `#b8cdff`) and strengthen the `#5a78aa` glow so the blue tint is visible at 200 px. It must still not touch or tint the Year ring.
+3. **ЭКВИЛИБРИУМ must stay readable where the lit moon segment crosses it.** Position, size and letter shapes stay exactly as now. Draw the word ring above the lit segment and give the letters a soft dark under-edge (or local dimming of the segment under the letters) so they keep contrast on the cream light. Check its reading direction is unchanged.
+
+Crown: no change in this pass (its details are fine when zoomed; size is a separate decision).
+
+## Calibration against the approved concept (2026-12-07)
+
+Sasha 2026-12-07 11:01 CST: «посмотри на результат через призму утвержденного концепта… найди расхождения… что уже было реализовано и хорошо, но мы откатили случайно… составь спеку… архи скрупулезно». Template: [calibration.md](../../templates/calibration.md) v1.1 (W1 → W2 → W5 → W7). Object: the live clock after #661 (main `c83d363`), `/village` and `/equilibrium`, guest, local Chromium 390×844 (touch) and 1280×800 (mouse), en/es/ru, all three clays, all three backgrounds. Etalons, top down: **E1** Sasha's approvals quoted in this spec; **E1-concept** «B. Premium direction» (agreed 2026-12-05 09:03, look not yet approved) and sketch [premium-v12](../../02-strategy/research/iconic-mechanics/mockups/bioclock-premium-v12.png) (approved 2026-12-05 19:21 for guilloché, crown, rim seam only); **E2** the sections of this spec marked approved for build; **E4** live.
+Evidence: [v12 vs live, 1280](../../02-strategy/research/iconic-mechanics/mockups/bioclock-calib-1207-v12-vs-live.jpg) · [clay tiles #578 vs live](../../02-strategy/research/iconic-mechanics/mockups/bioclock-calib-1207-clay-tiles.jpg) · click-through log: 98 checks ([script](../../templates/tools/clickthrough_qa.py)).
+
+### 1. Lost after it was built and good (regressions)
+| # | What was live and approved | Lost in | Live now (evidence) | Fix |
+|---|---|---|---|---|
+| R1 | **Clay with a face.** Craft layer (approved 2026-11-26 13:47/13:48, v15/v17): wheel clay = faint concentric throwing lines and a thrown lip; dry clay = chalky grain, rare hairline cracks, sparkle. Built in #578 (`4829d9f`). | #614 (`1274922`, 2026-11-29): baked 384 px tiles replaced by plain seamless 1024 px tiles to remove baked grooves; the face of each clay went with the grooves. | Tiles are near-flat noise (grey stddev 2.7 moonlit, 3.7 dry, 4.3 wheel); **wheel and dry are almost indistinguishable** at 390 and 1280; no wheel lines, no lip, no cracks. | Ask Sasha first (he said 2026-12-05 «материалы… уже крутые», and premium B says «restored only from real texture, never redrawn»). If yes: wheel lines and lip as vector (SVG, centred on the dial, Crisp v1 rule), grain and cracks as a seamless texture cut from the #578 tiles' groove-free areas, never a whole-disc image (lesson of b0ae69a). |
+| R2 | **One grammar on all rings** (v6 2026-11-22; Rings v7 item 4: «same rule on the Week ring and on Year/Day»). | #656 (`64e31f0`, 2026-12-05): Moon switched to «lit = what has passed» (`litPassed`), Week left as «lit = what is ahead». Not in the approved list A.1–A.7; it is half of premium B. | Monday: Moon lights 12 o'clock → now, Week lights now → Sunday. The two rings read opposite. | Finish B for the Week (lit = passed incl. today, ahead = dark channel), so both rings speak one grammar again. Needs Sasha's yes (main screen); alternative: return the Moon to «lit ahead». |
+| R3 | **Moon Focus line** (v6 item, approved 2026-11-22; village card and profile). | #652 / #656 (A.2 «Text panel removed»): it lived in the panel. | Nowhere on /village, /equilibrium or the profile clock. | Ask: keep gone, or one line under the door («Moon Focus: …» / invite). |
+| R4 | **Time to the next moon phase, previous and next phase, meanings** («What it is», line 1 of this spec). | Same: the text panel (A.2, approved). | Only behind the door «Open Equilibrium →» (/build/equilibrium). | Decide where the promise lives now; then fix «What it is» and «Done when» (see D1). |
+| R5 | **Crown hit area ≥ 44×64 px on screen** (Crown v2; #623 kept the watch 20 px from the edge). | #658/#660 crown band and the hit rect growing outward. | /village: hit rect 44×64 but only **20 px of its width inside the viewport** at 390 and 1280 (x 1260–1304 / 370–414). Taps on the visible crown work. | Grow the hit rect inward (over the rim, still taking no dial taps) or move the watch so the full 44 px is on screen. |
+
+### 2. Deviations from sections approved for build (E2)
+| # | Etalon line | Live | Fix |
+|---|---|---|---|
+| A1 | Crisp v1: «wordmark… SVG paths (preferred) or 4×; edges as sharp as the Philosopher words». | `wordmark-*.webp` are 1000 px; on /equilibrium 1280 the dial is 716 CSS px = 1432 device px, so the word ring is upscaled and softer than the words. | Wordmark as SVG paths from `carve7.py` geometry (or a 2048 px source with srcset). |
+| A2 | Finish fixes 2026-12-06 item 1 «engraved rose clearly seen… words fully readable» + sketch v12 (fine rose under the words) + premium roast «no moiré». | Guilloché at 0.45 reads as a coarse grey net at 1280 (moiré), and three dark rounded plates sit behind the word lines (not in v12). | Finer, denser rose at lower contrast that scales with the dial (constant on-screen line pitch), the dimming under the words as a soft vignette, not plates. Compare with v12 at 390 and 1280. |
+| A3 | Ancient-futurist finish item 3: seam «just inside the outer electrum rim, ≈ 2–3 px at 1280, ≥ 1 px at 390». | At 1280 the blue reads as the outermost edge of the dial with a wide outward glow; no electrum rim outside it. | Seam inside a visible electrum rim; glow inward-weighted; measure 2–3 px at 1280. |
+| A4 | Labels: «Clock finish: {name}. Tap for next» (Bezel/Crown v2, a11y) and every player-facing line in en/es/ru (calibration §10). | Keys `village.clock.finish` and `village.clock.finishName.*` exist in **no** locale; es and ru read English. | Add the keys in en, ru, es. |
+| A5 | iPad stage: «logo hidden… nav collapsed… shows only the clock». | Phone /equilibrium: shell top bar with logo, menu and the section name **VILLAGE** («ДЕРЕВНЯ»); «Chat with us» launcher on the stage at 390 and 1280. | Section name «Equilibrium» (or none) on /equilibrium; hide the chat launcher on the stage (or fade it with the full-screen button). |
+| A6 | Year and Day v9: «one short label per ring near the now dot». | /equilibrium 390, view 3: «day / morning» sits below-right outside both rings, far from the Day dot, touching the Year track. | Place the label in the free corner nearest its dot with the same clearance rule as 1280; if none fits, hide it (as on the village). |
+| A7 | #614: the open dial never covers what is around it. | /village 390, view 3 (guest): the Year ring touches the sky-moon disc above the watch. | Sky moon steps aside in view 3, or the watch grows downward. |
+
+### 3. Deviations from the agreed concept (premium B; look still needs Sasha's yes, ship together)
+B1 three cycles always visible: live Year only after a tap. · B2 no Day ring: live Day ring in view 3. · B3 no clicks between views: live dial tap toggles. · B4 Moon and Week light what has passed: Moon yes, Week no (R2). · B5 no thin lines in channels: live silver wire in every unlit Moon and Week channel. · B6 Year starts at 12 o'clock on the birthday and lights what remains: built (#658); signed-in view not checked here. · B7 all metal and lettering in electrum, one tonality: crown brass-gold, gold sockets, gold emblem, dark wordmark. · B8 moon glow inside the channel; week as lit metal, not tubes: live week bands are tube-like with no electrum edge (v12 shows thin edges). · B9 clays from real texture: see R1. · B10 no sapphire glint: holds.
+
+### 4. Spec lines that contradict what was later approved (fix the text)
+- D1 «Done when» (main) still asks for «one tap opens meaning, previous, next and the time…; a second adds Year and day; a third closes» → after A.2 there are two views and no text. Rewrite with R3/R4's answer.
+- D2 «Default view» describes three views, the `+`/`−` control and the readout block. Mark superseded by A.2 and #652.
+- D3 «Finishes + side button» still describes the side button and «dial → + words card → + Year and Day». Mark superseded by Crown v2.
+- D4 «Where it lives»: «Views 2–3 open as a card dropping down» is gone; add /equilibrium and the profile door.
+- D5 Rings v7 item 4 vs #656 Moon `litPassed`: the spec never recorded the Moon flip. Record it here (R2) and choose.
+- D6 Crisp v1 «hide the + tap pill and the bottom handle after 3 s on /equilibrium»: the pill is now the door. Decide: does the door fade on the stage?
+- D7 Craft layer «lived = silver wire» vs premium B «no thin lines in channels»: B wins when premium ships; until then the wire stays.
+- D8 Crown v2 «pre-rendered WebP per finish» vs Crisp v1 «geometry is vector»: live crown is SVG. Keep SVG; strike the WebP line.
+
+### 5. Checked and holding (do not lose)
+Same component on both pages (same rings, words, crown, emblem, door); dial tap and Enter/Space toggle 1 ↔ 3 on both; /equilibrium background tap B → C → A → B and dial/crown taps never change it; crown cycles moonlit → wheel → dry by tap and keyboard; door 171×44 px, 8 px under the dial, not covered, → /build/equilibrium; clay and background remembered after reload, view resets by design on both (stage mounts `place="village"`); moon ring order Fading Half at 12; ru/es centre words and door; no horizontal overflow; reduced motion; wake lock, full-screen button, 2 px drift present in code; guilloché visible, seam blue, ЭКВИЛИБРИУМ readable over the lit segment (#661).
+Not checked: signed-in views (profile, Year from a real birthday, Year amber vs Day amber), real iPad Safari, 1920 stage.
+
+### 6. Order of work
+1. Without new look (bugs against approved text, point fixes): A4, A5, A6, A7, R5, A1, D1–D8 text. One @claude issue, label `hold` (main screen), screenshots at 390 and 1280 for Sasha.
+2. Look decisions for Sasha, one sheet: R1 (clay face back?), R2 (one grammar: Week lights the past like the Moon?), R3/R4 (where Moon Focus and «time to next phase» live), A2/A3 (guilloché and seam as v12).
+3. Premium B (B1–B10) as its own sketch → yes → issue.

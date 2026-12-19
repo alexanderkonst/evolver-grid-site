@@ -13,6 +13,7 @@ Needs `pip install pillow numpy pyyaml` (matplotlib + scipy only for the old `fy
 | `book_build.py` | the Book from one manifest: `book/book.yaml` → render, lint, PNGs, reader data, BOOK.md blocks, `book/sheet.png`; `--check` for CI (see Book below) |
 | `asis.py` | as-is cards (`kind: as_is`): the author's picture converted to PNG, never drawn or restyled; its two lint rules (see Recipe: add a card the author drew) |
 | `modules.py`, `modules.yaml`, `modules.lock.json` | the infographic constructor: the seven modules of [infographic.md](../../../templates/infographic.md) v2.0 (version, code, lint rules each), their lint and the card rules that belong to them (see Modules below) |
+| `book_change.py`, `test_book_change.py` | the change engine: a change file in `book/changes/` → `--plan` (impact set, writes nothing) / `--apply` (edit YAML, re-render only the changed cards, bump versions, log); see Change engine below and [book-change.md](../../../templates/book-change.md) |
 | `book_sync.py` | `--check`: spec title/caption equal `BOOK.md` and `src/data/infographicBook.ts` |
 | `sheet.py` | one contact sheet PNG per batch: grid, each card with id + title |
 | `compare.py` | mean abs pixel diff of a ported card against the engine-v4 render it came from |
@@ -177,7 +178,7 @@ What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*
 | `python3 kit/book_build.py --check` | write nothing; exit 1 if anything is out of sync: stale PNG, stale public copy, hand-edited generated file, card not in the manifest, lint FAIL, spec vs BOOK.md prose. Compares fingerprints (`book/book.lock.json`), not pixels, so it is machine-independent |
 | `python3 kit/book_build.py --list` | the Book in manifest order |
 
-Generated: `infographicBook.ts`, the `<!-- book:begin … -->` blocks of `BOOK.md` (contents, idea flow, card lists), `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
+Generated: `infographicBook.ts` (since #646 it also carries the idea layer: `BOOK_CLAIM`, each chapter's `claim`, `claimStatus`, `relates`, and a card's own `ideas`; the read-only navigator at `/book/wizard` reads them), the `<!-- book:begin … -->` blocks of `BOOK.md` (contents, idea flow, card lists), `book/sheet.png`, `book/book.lock.json`, and every PNG. Everything else in `BOOK.md` is hand-written prose.
 
 ### Idea layer (holon tree of claims, issue #580 W1)
 
@@ -199,6 +200,23 @@ A card's idea is its section's claim: a card spec gets `ideas: ["<claim>", ...]`
 5. two nodes (Book, chapter, section, card idea) carry the same claim, ignoring case, spacing and closing punctuation.
 
 The build writes the idea flow (the holon tree: Book > chapter > section > card idea, with relations and draft markers) into the `<!-- book:begin ideas … -->` block of `BOOK.md`; the prose around it is hand-written. A new chapter or section needs its `claim` and `claim_status` in the same edit as its title; quote BOOK.md prose or a card's own words, and mark the rest `draft`.
+
+### Change engine (issue #580, W2)
+
+One change to the Book, recomputed across its cards, languages and surfaces, in a version. Runbook (Wizard W1–W6, change-file format, worked example): [book-change.md](../../../templates/book-change.md). A change is a file `book/changes/YYYY-MM-DD-<slug>.yaml` (`who`, `why`, `ask` verbatim, `changes:`); `kit/book_change.py` reads it:
+
+| Command (from `docs/assets/infographics/`) | |
+|---|---|
+| `python3 kit/book_change.py --plan <file>` | the impact set, writes nothing: ideas touched, cards to re-render, sections whose order changes, courses and copies that use the cards, language variants that go stale, the versions. `--json` prints it as JSON. Exit 1 and a `BLOCKED` line where the change cannot be made |
+
+The same plan, as a preview, is computed in the browser by `src/lib/bookWizardPlan.ts` for the propose path of `/book/wizard` (issue #648, W4): **Change this** → plan → **Approve** opens a prefilled GitHub issue for `@claude` with the change file. Keep the two in step: a rule changed here changes there, and `src/lib/__tests__/bookWizardPlan.test.ts` pins the rules (including language variants listed as stale). The preview does not see a card's `text:` block or the Book's lint; the engine's `--plan` stays the authority.
+| `python3 kit/book_change.py --apply <file>` | the same simulation, then: write the YAML, `book_build.py` (only the cards whose spec changed re-render), `--check`, bump versions, one changelog line per change in BOOK.md and in each touched card's header comment, and `plan:` / `result:` appended to the file. Any failure puts every file back. The file must live in `book/changes/` and have no `result:` yet |
+| `python3 kit/book_change.py --history` | the changes in date order, applied or pending |
+| `python3 kit/book_change.py --check` | lint of `book/changes/` (name, fields, a `result:` carries its plan and a Book version); also run by `book_build.py --check` |
+
+Kinds: `edit-claim`, `edit-title`, `edit-caption`, `rename-term` (whole-word, in every card and every language variant), `move-card` (to another section or a new place in its own). Not yet: `split-idea`, `merge-ideas`, `add-idea`, `add-language`, `restructure`; the plan names them and stops. A wording change bumps the card's patch version (`draft v4` → `draft v4.0.1`); the Book gets a minor per change, a major when a card changes chapter. A changed claim becomes `draft` unless the request says `signed: true`.
+
+It edits lines, so the comments in `book.yaml` and the specs stay, and it reads every edit back before it writes. It never translates (an English change lists `B01.es` and `B01.ru` as stale), never copies into the course folders, never changes a card's script and never calls an AI. The render fingerprint is unchanged: no PNG depends on the engine, and `book_change.py` is not part of any fingerprint.
 
 ### Recipe: reorder
 1. Move the card's line (or a whole section) in `book/book.yaml`. Chapter numbers stay as written; a card moved into another section needs its spec's `chapter` changed to that number.
@@ -248,7 +266,7 @@ Every icon spec carries `shift:`, one phrase naming the shift the icon shows: th
 
 ### Icons v6 (issue #559, approved by Sasha 2026-11-27; the current icons)
 
-Five apps (`potential`, `crossing`, `vision`, `nature`, `my-ai`; the id `your-ai` became `my-ai`) x four themes (`lunar`, `lapis`, `aurum`, `grayscale`). The files are finished rasters in `apps/v6/`: `<app>-<theme>.png` (1024) and `<app>-<theme>@128.png`, plus `sheet-v6.png`. Vision and Nature are code-drawn by `apps/v6/render6.py`; the other three are art. The kit does not draw v6.
+Five apps (`potential`, `crossing`, `vision`, `nature`, `my-ai`; the id `your-ai` became `my-ai`) x four themes (`lunar`, `lapis`, `aurum`, `grayscale`). The files are finished rasters in `apps/v6/`: `<app>-<theme>.png` (1024) and `<app>-<theme>@128.png`, plus `sheet-v6.png`. Vision and Nature are code-drawn by `apps/v6/render6.py`; the other three are art. The kit does not draw v6. **Leadership** (Inspirited Leadership, 2026-12-11) is the sixth app, code-drawn by `apps/v6/render-leadership.py` with the same primitives (breath helix narrowing into one golden ray; grayscale = luminance of lunar).
 
 The spec carries `icon_version: 6` and a `themes:` map, `<theme>: {png: v6/<app>-<theme>.png, png128: v6/<app>-<theme>@128.png}`, paths relative to the spec; `caption` is the tagline, `text.shape` says the sign in words. `python3 kit/lint.py apps/<id>.card.yaml` runs `ICON_V6_RULES`:
 

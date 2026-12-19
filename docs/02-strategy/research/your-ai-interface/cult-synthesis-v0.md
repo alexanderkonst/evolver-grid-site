@@ -198,7 +198,7 @@ All deltas are CSS and SVG, plus the existing 2D canvas. No WebGL: the 2D canvas
 | Δ8 | Glass-over-dark surface | L2 | `#0b0e13` card, shadow | Panel at rgba(11,14,19,0.86) over the already blurred world, 1px hairline, one engraved arc at the top echoing the water ring; no shadow, no glow | §5 | no |
 | Δ9 | Close folds into the crystal | L5 | reverse of open | Same iris reversed into the crystal's position, then the crystal flies home (already). Deferred: a one-frame glint in the glyph when it lands | §25.10 | no (deferred) |
 
-Packages: **P1 Living crystal** (Δ1, Δ3, Δ4), **P2 Oracle surface** (Δ2, Δ7, Δ8), **P3 Rite** (Δ6, Δ9), **P4 Dial** (Δ5). Each lands as one @claude issue in `evolver-grid-site` under the My AI SoW (`docs/specs/your-ai-instrument/sow.md`); P1 and P2 first, they carry most of the shift.
+Packages: **P1 Living crystal** (Δ1, Δ3, Δ4), **P2 Oracle surface** (Δ2, Δ7, Δ8), **P3 Rite** (Δ6, Δ9), **P4 Dial** (Δ5). Each lands as one @claude issue in `evolver-grid-site` under the My AI SoW (`docs/specs/my-ai/instrument-sow.md`); P1 and P2 first, they carry most of the shift.
 
 Risk at 92%: a large panel invites more chrome and turns into a full-screen chat app. The crystal-on-top rule (Δ1) and the detail budget (§3) are what keep the large size an instrument.
 

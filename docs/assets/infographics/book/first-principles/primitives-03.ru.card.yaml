@@ -1,0 +1,35 @@
+# Russian variant of primitives-03 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: primitives-03.ru
+lang: ru
+chapter: '3.1'
+number: 3
+of: 19
+title: В каждом устойчивом бизнесе есть все шесть клеток
+caption: 'Единственный источник: уникальность фаундера.'
+skin: v4
+max_words: 46
+parity:
+  module: primitives_v4
+  fn: p03
+  index: 3
+waive:
+  fit: 'engine layout: cell tag wider than its maxw'
+  margins: 'engine layout: cell tag past the margin'
+  min-font: 'engine layout: cell numbers are 15px'
+  words: 'Title promoted to the card''s own claim and the caption says how or why (issue #604, Wizard W3): prose is 52 words, over the 46 this card was drawn with.'
+text:
+  eyebrow: ДНК бизнеса · Бизнес из первых принципов
+  source1: уникальность фаундера
+  source2: единственный источник
+  cells:
+  - Уникальность
+  - Миф
+  - Трайб
+  - Переход
+  - Обещание сдвига
+  - Слоган
+  quote: 'Шесть клеток: это ядро. Всё остальное вырастает поверх.'
+sources:
+- docs/assets/infographics/engine-v4/primitives_v4.py (p03)
+- docs/assets/infographics/BOOK.md (Business from first principles, card 03)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

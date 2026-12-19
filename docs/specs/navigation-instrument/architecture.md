@@ -26,7 +26,7 @@ The instrument reads; it never stores a copy.
 - Places and quarters: `src/data/villagePlaces.ts` (`element`, `VILLAGE_ELEMENTS`), `src/lib/quarters.ts` (`litQuarters`).
 - Open/closed and next move: `src/lib/placeState.ts` (`nextMove`, lock lines).
 - Lunar cycle and FMF: `src/data/fmfSession.ts`, lunar theme state (#452 area).
-- My AI content: My AI SoW `docs/specs/your-ai-instrument/sow.md`, PR #458 (`AirOctahedron`, `YourAiInstrument`).
+- My AI content: My AI SoW `docs/specs/my-ai/instrument-sow.md`, PR #458 (`AirOctahedron`, `YourAiInstrument`).
 - New, one file: `src/lib/instrument/state.ts` (state machine + the `litSeen` record in the save). Faces register in `src/lib/instrument/faces.ts`; one writer per face file.
 
 ## 4. Instrument states

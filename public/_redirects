@@ -3,5 +3,27 @@
 /karime/bluelotus            /karime/bluelotus/             301
 /karime/bluelotus/           /karime/bluelotus/index.html   200
 
+# Prism landings (static) — served before the SPA catch-all.
+/ai   /ai/index.html   200
+/ai/   /ai/index.html   200
+/myai   /ai   301
+/my-ai   /ai   301
+/regeneration   /regeneration/index.html   200
+/regeneration/   /regeneration/index.html   200
+/network-states   /network-states/index.html   200
+/network-states/   /network-states/index.html   200
+/consciousness   /consciousness/index.html   200
+/consciousness/   /consciousness/index.html   200
+/metacrisis   /metacrisis/index.html   200
+/metacrisis/   /metacrisis/index.html   200
+/business   /business/index.html   200
+/business/   /business/index.html   200
+/unique-business   /business   301
+/unique-business/   /business   301
+
+# Theory of Everything landing (static), Sasha 2026-12-19 04:07 MST.
+/theory   /theory/index.html   200
+/theory/   /theory/index.html   200
+
 # SPA fallback for the React app (everything else).
 /* /index.html 200

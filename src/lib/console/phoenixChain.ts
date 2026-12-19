@@ -1,6 +1,6 @@
 /**
  * Your AI Console v1, the Phoenix chain: buttons, chain state, request building, card parsing.
- * Spec: docs/specs/your-ai-console/console-v1.md
+ * Spec: docs/specs/my-ai/console-v1.md
  *
  * Pure and free of the network. Five buttons form one loop. Each label IS the result the button
  * gives (button law, 2026-11-19). Button N is live when card N-1 exists. Button 5 hands its

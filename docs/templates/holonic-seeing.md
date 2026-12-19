@@ -1,3 +1,26 @@
+---
+protocol: etalon/v1
+id: holonic-seeing
+kind: lens
+button: "One reading from every position"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A reading seen from every position that names something no single position caught and ends in one concrete act"
+calibration: "The reading names something no single position caught, and ends in one concrete action"
+attunement: "Read the thing from all 27 positions and land the reading in one irreversible act"
+input: "One thing to read: an artifact, a decision, a design or a strategy"
+output: "One unified reading seen from every position (27 positions) that ends in one concrete, irreversible act"
+examples: []
+feeds: [roasting, holonavigation]
+shift: "15 Complete Seeing Guaranteed · 66 The 27th Perspective"
+summary: "One unified reading of anything from 27 positions (4 quadrants × 3 depths, the centre, the seeing of the seeing, then the one act); synthesized from 5 tellings"
+status: "in use (synthesis layers, roasts, `/27`, Hark specialty)"
+when:
+  - task: "One unified reading from all positions"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Holonic Seeing: the 27-position instrument
 
 *Canonical template, synthesized 2026-10-27 by Evolver from five tellings of the same instrument (Genealogy at the end). Sasha's public paper at [findyourtoptalent.com/27](https://findyourtoptalent.com/27) (`src/pages/IntegralTheoryUpgrade1.tsx`) is the newest Sasha-signed telling and wins where tellings differ; older claims stay as dated notes. Nothing here is new doctrine: every line traces to a source.*
@@ -10,6 +33,12 @@
 - **As a part of the whole:** the Meta-Template's own eye: the way the whole sees any of its parts as a whole, then lets the seeing become form (the 27th is emergence itself, in miniature)
 - **Siblings / repeats:** roasting (uses this as its engine; synthesis pending, see README), holomap builder (draws the result), Unique Business Canvas (each artifact can be opened 12+1, §6), knowledge-graph link perspectives (§7)
 - **Status · applied in · last reviewed:** in use · the corpus synthesis layers (e.g. Universal Ontology Executive Summary), artifact roasts, Hark specialty `holonic-seeing`, public page `/27` · 2026-10-27
+
+### Awakened holon: four fields (§6a)
+- **Input:** one thing to read: an artifact, a decision, a design or a strategy.
+- **Output:** one unified reading seen from every position (27 positions, 4 quadrants × 3 depths, the centre, the seeing of the seeing) that ends in one concrete, irreversible act.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Consciousness development, parent [meta-template.md](./meta-template.md) (its own eye). Engine of roasting; the holomap builder draws its result; each Unique Business Canvas artifact can be opened 12+1 (§6); knowledge-graph link perspectives (§7).
 
 ---
 
@@ -131,3 +160,10 @@ Universal Ontology Executive Summary (2026-08-16) and other synthesis layers; `d
 | `.agent/skills/holonic-seeing/SKILL.md` = `public/skills/holonic-seeing.md` (identical but for the licence footer) | undated (post-April 3; Implications naming) | the downloadable AI skill, AI-written from the above, offered publicly at /27 | the run modes (evaluation, creation, multi-round with a synthesis round), decision tree, blind-spot table, quality gate |
 | `/27` *Person-Perspectives as Dimensions of Reality* (`src/pages/IntegralTheoryUpgrade1.tsx`) | 2026 (newest; © Aleksandr Konstantinov & Synthetic Intelligence) | public, under Sasha's name: the Sasha-confirmed canon | the canonical axes and names (Consequences, Cube/Tetrahedron, dantians); the octave as published; the Stella Octangula / Cube note; the lower synthesis 2–5 for knowledge-graph links; evidence strata; the descent octave |
 | Hark specialty `holonic-seeing` | 2026-10-11 ("as Alexander taught it") | Hark's digest of /27 (outside the repo) | the 4-round run order with the 26th as "expose the shadow"; voice rules |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

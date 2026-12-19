@@ -1,0 +1,21 @@
+# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft v2 (roast 2026-12-10: plain words, one idea, figure and words agree), Session series S3.
+id: R04
+chapter: '3.9'
+number: 7
+of: 7
+title: End every program with the change named and measured
+caption: One sentence, one number. Then their next request often shows up by itself.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Programs · The close
+  photo: s1210-stump.jpg
+  shift: What changed
+  shifts: in one sentence
+  num: How much
+  nums: in one number
+  seed: Next request
+  seeds: already sprouting
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger, 56:11-57:37): at the end of a container, "shift in one sentence", "quantification of the shift", and "their next request... towards the end of the container usually clarifies already"'
+- photos/s1210-stump.jpg (Hark, generate_image 2026-12-10; growth rings = the measure, sprout = next request; no moon in photo)

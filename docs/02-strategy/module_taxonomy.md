@@ -1,12 +1,14 @@
 # Module Taxonomy — Holonic Map by Spaces
 
-> **Version:** 3.3
+> **Version:** 3.4
 > **Created:** 2026-01-28
-> **Updated:** 2026-07-27
+> **Updated:** 2026-12-08
 > **Purpose:** Master reference for all modules organized by Spaces + Versioning + Divine Stack Architecture
 
 > **Refreshed July 27, 2026 (Day 137).** Audited against `src/App.tsx` route registrations; shipped vs specified vs seed now distinguished. This pass covers modules and routes shipped since v3.1 (2026-03-16) — Founder Cockpit, legal/trust pages, Communities, Evolution Portal (+ Karime variant), Build Container, `/destiny` unlocked from auth — plus three items that are documented but not yet code (Quiz spec, Originals Index v2, Reflection Proposal automation). See changelog v3.3 at the bottom for the full diff. Submodule-level detail below this pass is as of v3.1 and has not been individually re-verified line by line — treat top-level Version/Status/Route as current, submodule tables as directionally current.
 
+
+> **Registry (2026-12-19, issue #724):** the per-module inventory with parent holon, facet, stage and route now lives as one file per module in [docs/modules/registry/](../modules/registry/README.md) (built into `public/modules.json`). This matrix stays the source for versions and routes; the registry links here and does not replace it.
 ---
 
 ## ⟡ Executive Summary & 27-Perspective Synthesis
@@ -939,6 +941,15 @@ Concept  Prototype  PoC   Alpha   MVP  Commercial
 
 ## 🌱 SEEDS — Specified or Roadmapped, Not Yet Built
 
+### One catalog: product = author × module (Sasha, 2026-12-08)
+
+- **One catalog** across the platform. Every product has an author and a module; a person's store is a filter by author, not a separate shop. Browse by author (author → objects) or by module/department.
+- **Art** — its own module. Sells what you can do with the art (usage licenses), not access. Seed: АРХАЗМ ART (`/art`), departments incl. PAINTINGS. License ladder: high-res non-commercial personal use → commercial rights in three tiers: digital, physical, phygital; collabs = co-authorship shares in the license.
+- **Experiences («Проживания»)** — a category inside the Training Center for live activations, next to the online trainings category. Confirmed by Sasha 2026-12-08 («проживания стопудово»; «Проживания - это категория в тренинговом центре»).
+- **Goods types** on the market: physical, digital, phygital.
+- **Finding** — by the taxonomy, through a wizard that quickly brings a person to what they seek. If nothing fits, they open a **quest with a bounty** (quest creation to be designed; see roadmap).
+
+
 > Distinguished from the sections above: these have a spec or a roadmap entry but **no code in `src/`**. Included here so the map shows the full pipeline, not just what ships. Do not confuse with `Concept` version-stage modules elsewhere in this doc that already have some code (e.g. Clock) — these three have none.
 
 ### Seed: Quiz Module
@@ -1029,6 +1040,8 @@ Concept  Prototype  PoC   Alpha   MVP  Commercial
 ---
 
 ## 📝 CHANGELOG
+
+- **v3.4 (2026-12-08):** one catalog (author × module); Art as a module; Experiences («Проживания») as a Training Center category; goods types physical/digital/phygital; wizard + quest-with-bounty for finding. Sasha's yes.
 
 ### v3.3 (2026-07-27, Day 137)
 - **Refresh pass** — audited the Version Matrix and Standalone/System/BUILD/MEET sections against live `src/App.tsx` route registrations (last audit was v3.1, 2026-03-16 — ~4 months of drift).

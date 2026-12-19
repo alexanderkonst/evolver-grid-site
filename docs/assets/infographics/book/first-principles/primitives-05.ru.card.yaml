@@ -1,0 +1,36 @@
+# Russian variant of primitives-05 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: primitives-05.ru
+lang: ru
+chapter: '3.1'
+number: 5
+of: 19
+title: Миф зовёт людей, которые проходят через переход
+caption: Между A и B время стоит, и стоять на месте им дорого обходится.
+skin: v4
+max_words: 51
+parity:
+  module: primitives_v4
+  fn: p05
+  index: 5
+waive:
+  margins: 'engine layout: tribe rings reach the left edge'
+  words: 'Title promoted to the card''s own claim and the caption says how or why (issue #604, Wizard W3): prose is 63 words, over the 51 this card was drawn with.'
+text:
+  eyebrow: Трайб и переход · Бизнес из первых принципов
+  tribe:
+    title: Трайб
+    sub: люди, которых притягивает миф
+  a: A
+  b: B
+  transition:
+    title: Переход
+    sub: путь, на котором они сейчас
+  axis: время стоит
+  cost:
+    title: Цена бездействия
+    sub: во что им обходится стоять на месте
+  quote: Нет перехода, нет причины двигаться.
+sources:
+- docs/assets/infographics/engine-v4/primitives_v4.py (p05)
+- docs/assets/infographics/BOOK.md (Business from first principles, card 05)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

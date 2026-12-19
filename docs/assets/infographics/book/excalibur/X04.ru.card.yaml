@@ -1,0 +1,19 @@
+# Russian variant of X04 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: X04.ru
+lang: ru
+chapter: '3.5'
+number: 4
+of: 12
+title: Хороший слоган возвращается к тебе их словами
+caption: Я помогаю [кому] в [этом переходе] совершить [этот сдвиг] через [мой метод].
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Слоган · Проверка за столом
+  photo: X04-ripples-echo.jpg
+  say: Ты говоришь
+  back: Они повторяют
+sources:
+- Sasha, Unique Business session 2026-12-04 (transcript in private ledger)
+- photos/X04-ripples-echo.jpg (Hark, generate_image 2026-12-07)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

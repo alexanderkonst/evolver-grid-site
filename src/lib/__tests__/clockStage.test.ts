@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_STAGE_BG, DRIFT_EVERY_MS, DRIFT_MAX_PX, STAGE_BG_KEY, STAGE_CROWN_ROOM, STAGE_MARGIN_PX, STAGE_SIZE_CSS, STAGE_TICK_MS,
-  driftOffset, loadStageBg, nextStageBg, saveStageBg, type StageBg,
+  DEFAULT_STAGE_BG, DRIFT_EVERY_MS, DRIFT_MAX_PX, STAGE_BG_KEY, STAGE_CROWN_ROOM, STAGE_MARGIN_PX, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS, STAGE_TICK_MS,
+  driftOffset, loadStageBg, nextStageBg, saveStageBg, stageSizeRules, type StageBg,
 } from "../clockStage";
 
 const memory = (initial: Record<string, string> = {}) => {
@@ -70,6 +70,32 @@ describe("clock stage timing and size (spec items 3, 6, 8)", () => {
     expect(STAGE_SIZE_CSS).toContain(`2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`);
     expect(STAGE_SIZE_CSS).toContain("var(--stage-reserve");
     expect(STAGE_SIZE_CSS).toMatch(/\/ var\(--bc-grow, 1\)\)$/);
+  });
+
+  it("the same fit without container units draws on an iPad that has none (issue #652)", () => {
+    // vw / vh / calc / min only, from the stage's measured width and the visible height; the same margins, reserve, crown room and growth
+    expect(STAGE_SIZE_FALLBACK_CSS).toMatch(/^calc\(min\(/);
+    expect(STAGE_SIZE_FALLBACK_CSS).not.toMatch(/cq[wh]|dvh|svh|lvh|:has/);
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-w, 100vw)");
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-vh, 100vh)");
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-top, 0px)");
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain(`2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`);
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
+    expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-reserve");
+    expect(STAGE_SIZE_FALLBACK_CSS).toMatch(/\/ var\(--bc-grow, 1\)\)$/);
+    // the door (44 px) and the air above it are inside the reserve
+    expect(STAGE_RESERVE_PX).toBeGreaterThanOrEqual(44 + 8);
+  });
+
+  it("the size rules: the fallback applies everywhere, the container-unit fit replaces it only inside @supports", () => {
+    const rules = stageSizeRules();
+    const at = rules.indexOf("@supports (width: 1cqw)");
+    expect(at).toBeGreaterThan(0);
+    const before = rules.slice(0, at);
+    expect(before).toContain(`--bc-size:${STAGE_SIZE_FALLBACK_CSS}`);
+    expect(before).not.toMatch(/cq[wh]/);
+    expect(rules.slice(at)).toContain(`--bc-size:${STAGE_SIZE_CSS}`);
+    expect(rules).toContain(".clock-stage .bio-clock{"); // on the clock itself, where --bc-grow lives
   });
 
   it("the crown's room: the dial is centred, the crown (3.8% of the dial) sticks out on one side, so the width leaves 2 × that", () => {

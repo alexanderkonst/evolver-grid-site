@@ -7,7 +7,6 @@
  *
  * Once-per-primitive enforcement via sessionStorage:
  *   fytt:celebrated:talent       — set after Top Talent modal shown
- *   fytt:celebrated:mission      — set after Mission modal shown
  *   fytt:celebrated:assets       — set after Assets modal shown
  *   fytt:celebrated:graduation   — set after graduation modal shown
  *

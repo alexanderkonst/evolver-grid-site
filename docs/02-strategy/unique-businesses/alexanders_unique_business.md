@@ -11617,3 +11617,17 @@ The two assets are not competitors; they are two organs of one funnel, and the s
 **How the choice is made.** By the playbook's five questions, asked of the current season: resources needed, autonomy, speed to impact, income stability, fit with the season. The configurations are not rivals. The function can run in two at once, and each one feeds the other: an ecosystem role shows the function more founders and more rooms, and the own venture holds the method, the corpus, and the name.
 
 **Consequence for the canvas.** The canvas keeps working unchanged as the source of truth for the function. Where it says "venture," "business," or "startup" in describing how the function reaches people, read it as the configuration chosen for the season. The Identity-Distance Law (Day 132) still describes who pays cash for articulation. It says nothing against the function running inside an organisation.
+
+## Plan for January 2027: group containers by the moon (Sasha's voice memo, December 14, 2026)
+
+> *Source: Sasha's voice memo «Plan on my unique business for Dec 2026» (7:08, 2026-12-14 19:22 MST). Recorded on his «давай», 19:32 MST. A plan, not yet launched.*
+
+**Decision (his words):** «it's time for me to shift from individual to group, so essentially it's the same containers». Start with Excalibur (founder-market fit), then the next containers, now as groups. Back to the dream from the end-of-October vision: guiding a whole self-organization of founders and entrepreneurs building the Golden Age, starting in January, synchronized with the moon.
+
+**First move: partner conversations.** Before inviting widely, 2–5 conversations with peers «mature enough to understand my key thesis, which is uniqueness being the highest leverage», offering to do January together in partnership. They recommend 2–5 entrepreneurs each, and may be there themselves. «With them it's a win win».
+
+**Tension he named:** wanting income for the New Year vs «the most important thing is that you know you're covered».
+
+**Start date:** one-moon container. Debated new moon («for seeding») vs right after the full moon («after the celebration, that's where the intention grows»); the intention for what to seed grows two weeks before. Ended with: «I already know how I'm gonna do it». Exact date: his call.
+
+**Open:** inviting via LinkedIn by AI needs his explicit lift of the rule «I write LinkedIn messages myself» (2026-10-20); partner shortlist from the CRM, he chooses and writes.

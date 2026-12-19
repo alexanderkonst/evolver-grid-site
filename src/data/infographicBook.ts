@@ -21,6 +21,14 @@ export interface BookCard {
   image: string;
   /** Status as BOOK.md states it, e.g. "draft v4". */
   status: string;
+  /** The card's own ideas (its spec's `ideas:`), main idea first. Absent where the card says what its section says. */
+  ideas?: string[];
+}
+
+/** A relation between two nodes of the idea layer: `to` is a chapter or section number. */
+export interface BookRelation {
+  to: string;
+  kind: "supports" | "contrasts" | "precedes" | "example-of";
 }
 
 export interface BookChapter {
@@ -35,9 +43,22 @@ export interface BookChapter {
   coming: boolean;
   /** Cards in BOOK.md order. Empty for a coming chapter and for a part that only holds chapters. */
   cards: BookCard[];
+  /** The idea layer (book.yaml): the shift this node says, one complete thought. */
+  claim?: string;
+  /** `draft` = not yet signed by Sasha, `signed` = his. */
+  claimStatus?: "draft" | "signed";
+  relates?: BookRelation[];
+}
+
+/** The Book's own claim (top of book.yaml), the root of the idea layer. */
+export interface BookClaim {
+  claim: string;
+  claimStatus: "draft" | "signed";
 }
 
 export const BOOK_TITLE = "The Book of Psychoactive Infographics";
+
+export const BOOK_CLAIM: BookClaim = { claim: "The book is the game journey in pictures.", claimStatus: "draft" };
 
 export const BOOK_CHAPTERS: BookChapter[] = [
   {
@@ -45,6 +66,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Activate Your Dormant Potential",
     depth: 1,
     coming: false,
+    claim: "Your potential is dormant until you activate it.",
+    claimStatus: "draft",
     cards: [
       { id: "A01", title: "Growth is waking what is already inside you", caption: "Five paths, one cycle. Growth in one path fuels all the others.", image: "/infographics/book/adp/A01.png", status: "draft v4" },
       { id: "A02", title: "Growth is not building from scratch", caption: "It is a seed waiting for a clear signal. See what is possible and it wakes.", image: "/infographics/book/adp/A02.png", status: "draft v4" },
@@ -53,9 +76,9 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "A06", title: "Spirit is the core engine of all your development", caption: "Awareness of the mind, sensitivity of the heart, character of the gut.", image: "/infographics/book/adp/A06.png", status: "draft v4" },
       { id: "A07", title: "Disagreement is often about lenses, not facts", caption: "As we grow, our way of making sense upgrades.", image: "/infographics/book/adp/A07.png", status: "draft v4" },
       { id: "A08", title: "Numb the pain and you numb the joy", caption: "One slider, not separate dials. Listen first, then turn it back up.", image: "/infographics/book/adp/A08.png", status: "draft v4" },
-      { id: "B02", title: "Life energy is received, not only generated", caption: "Energy from the sky and from the earth meets in your belly. Breathe into the hara and let it in.", image: "/infographics/book/adp/B02.png", status: "approved v3" },
-      { id: "B03", title: "You are a river, not a battery", caption: "A battery runs out. A river stays full while it flows. Tired means blocked: remove before you add.", image: "/infographics/book/adp/B03.png", status: "approved v1" },
-      { id: "B01", title: "Excitement is the compass of your professional path", caption: "Follow it all the way, let go of the outcome, and enjoy the ride.", image: "/infographics/book/adp/B01.png", status: "approved v3.5" },
+      { id: "B02", title: "Life energy is received, not only generated", caption: "Energy from the sky and from the earth meets in your belly. Breathe into the hara and let it in.", image: "/infographics/book/adp/B02.png", status: "approved v3", ideas: ["Life energy is received, not only generated"] },
+      { id: "B03", title: "You are a river, not a battery", caption: "A battery runs out. A river stays full while it flows. Tired means blocked: remove before you add.", image: "/infographics/book/adp/B03.png", status: "approved v1", ideas: ["You are a river, not a battery"] },
+      { id: "B01", title: "Excitement is the compass of your professional path", caption: "Follow it all the way, let go of the outcome, and enjoy the ride.", image: "/infographics/book/adp/B01.png", status: "approved v3.5", ideas: ["Excitement is the compass of your professional path"] },
     ],
   },
   {
@@ -63,6 +86,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "See yourself",
     depth: 1,
     coming: false,
+    claim: "See yourself first: inner work and business are one path.",
+    claimStatus: "draft",
     cards: [],
   },
   {
@@ -70,8 +95,11 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Uniqueness (top talent)",
     depth: 2,
     coming: false,
+    claim: "You're not lost. You're unnamed.",
+    claimStatus: "draft",
     cards: [
       { id: "S01", title: "You're not lost. You're unnamed.", caption: "The problem isn't a lack of genius. Most people have never had it named.", image: "/infographics/book/see-yourself/S01.png", status: "draft v1" },
+      { id: "uniqueness-outgrown", title: "An old name stops fitting because you've grown", caption: "Nobody resonates at zero. You walked a path; the old sentence just expired.", image: "/infographics/book/see-yourself/uniqueness-outgrown.png", status: "approved v1" },
     ],
   },
   {
@@ -79,6 +107,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Mission",
     depth: 2,
     coming: false,
+    claim: "Your genius points toward a mission.",
+    claimStatus: "draft",
     cards: [
       { id: "S02", title: "Your genius points toward a mission", caption: "Find one sentence about what is yours to do in the world.", image: "/infographics/book/see-yourself/S02.png", status: "draft v1" },
     ],
@@ -88,6 +118,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Resources",
     depth: 2,
     coming: false,
+    claim: "Map everything you can build with.",
+    claimStatus: "draft",
     cards: [
       { id: "S03", title: "Map everything you can build with", caption: "One inventory of your skills, experience and network: the shelves of your stall.", image: "/infographics/book/see-yourself/S03.png", status: "draft v1" },
     ],
@@ -97,6 +129,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Quality of life",
     depth: 2,
     coming: false,
+    claim: "You can't improve what you can't see.",
+    claimStatus: "draft",
     cards: [
       { id: "S04", title: "Life doesn't fail all at once. It fails one area at a time, quietly.", caption: "You can't improve what you can't see. Clarity precedes change.", image: "/infographics/book/see-yourself/S04.png", status: "draft v1" },
     ],
@@ -106,6 +140,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Branch A, default: Unique Business",
     depth: 1,
     coming: false,
+    claim: "Every business, even deep tech, is a relationship between people.",
+    claimStatus: "draft",
     cards: [],
   },
   {
@@ -113,8 +149,10 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Business from first principles",
     depth: 2,
     coming: false,
+    claim: "Six cells. Every business that holds has all six.",
+    claimStatus: "draft",
     cards: [
-      { id: "integrated-marketing-01", title: "Integrated Marketing", caption: "Myth, Threshold, Identity: the path to business and client", image: "/infographics/book/integrated-marketing/integrated-marketing-01.png", status: "approved v1" },
+      { id: "integrated-marketing-01", title: "Marketing is one signal, not many channels", caption: "Myth, Threshold, Identity: the path to business and client", image: "/infographics/book/integrated-marketing/integrated-marketing-01.png", status: "approved v1" },
       { id: "primitives-01", title: "Every business, even deep tech, is a relationship between people", caption: "One gives. The other receives, and restores the balance.", image: "/infographics/book/first-principles/primitives-01.png", status: "draft v4" },
       { id: "primitives-02", title: "The receiver restores the balance: money, and not only money", caption: "Process is how the change is made. Change is the result the receiver gets.", image: "/infographics/book/first-principles/primitives-02.png", status: "draft v4" },
       { id: "primitives-03", title: "Every business that holds has all six cells", caption: "The founder’s uniqueness is the single source.", image: "/infographics/book/first-principles/primitives-03.png", status: "draft v4" },
@@ -133,7 +171,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "primitives-16", title: "The equity game sees the founder as replaceable", caption: "Anyone who ticks the same boxes will do.", image: "/infographics/book/first-principles/primitives-16.png", status: "draft v4" },
       { id: "primitives-17", title: "Sell What They Want", caption: "Give what they need inside it.", image: "/infographics/book/first-principles/primitives-17.png", status: "draft v4" },
       { id: "primitives-18", title: "Every tradition that asked this found the same four things", caption: "Hunger, emptiness, trust, capacity.", image: "/infographics/book/first-principles/primitives-18.png", status: "draft v4" },
-      { id: "primitives-19", title: "Find the Primitive", caption: "A session plan: from one question to one sentence.", image: "/infographics/book/first-principles/primitives-19.png", status: "draft v4" },
+      { id: "primitives-19", title: "Find the primitive and the solution finds you", caption: "A session plan: from one question to one sentence.", image: "/infographics/book/first-principles/primitives-19.png", status: "draft v4" },
     ],
   },
   {
@@ -141,7 +179,11 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Choosing your client",
     depth: 2,
     coming: false,
+    claim: "No one else is you. So measure everyone by how close they are to you.",
+    claimStatus: "draft",
+    relates: [{ to: "2.1", kind: "supports" }],
     cards: [
+      { id: "find-clients", title: "To find clients, find yourself", caption: "Your ideal client is you, a few steps back. Know yourself, and you know whom to look for, where they are and what to say.", image: "/infographics/book/ideal-client/find-clients.png", status: "approved v1" },
       { id: "ideal-client-01", title: "Your Ideal Client Is You", caption: "No one else is you. So measure everyone by how close they are to you.", image: "/infographics/book/ideal-client/ideal-client-01.png", status: "draft v1" },
       { id: "ideal-client-02", title: "Two corners make them like you, one corner makes them want to buy", caption: "Identity and myth are similar. Threshold is the difference.", image: "/infographics/book/ideal-client/ideal-client-02.png", status: "draft v1" },
       { id: "ideal-client-03", title: "Marketing speaks to identity, myth and threshold", caption: "Speak to who they are, what they believe, and where they are crossing.", image: "/infographics/book/ideal-client/ideal-client-03.png", status: "draft v1" },
@@ -151,6 +193,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "ideal-client-07", title: "Your Method Already Exists", caption: "You've delivered results. A structure was there, even if no one saw it.", image: "/infographics/book/ideal-client/ideal-client-07.png", status: "draft v1" },
       { id: "ideal-client-08", title: "The Key Is Inside", caption: "People look only at the doors available to them, not inward.", image: "/infographics/book/ideal-client/ideal-client-08.png", status: "draft v1" },
       { id: "ideal-client-09", title: "Your business grows as you grow", caption: "Inner work and business work become one.", image: "/infographics/book/ideal-client/ideal-client-09.png", status: "draft v1" },
+      { id: "clients-friends", title: "Your most aligned clients may be friends you never charged", caption: "The deepest work often goes free to friends. They were clients in disguise.", image: "/infographics/book/ideal-client/clients-friends.png", status: "draft v1" },
       { id: "III.01", title: "Three Readinesses Multiply", caption: "If any one is near zero, the whole is zero.", image: "/infographics/book/laws/III.01.png", status: "draft v6" },
       { id: "III.02", title: "Where the person is on their hero's journey picks the program", caption: "A micro-quiz: three questions, three programs.", image: "/infographics/book/laws/III.02.png", status: "draft v6" },
     ],
@@ -160,10 +203,16 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Results and fair exchange",
     depth: 2,
     coming: false,
+    claim: "Seen change gets paid fairly.",
+    claimStatus: "draft",
     cards: [
+      { id: "their-language", title: "The client sees less. Out of love, speak their language", caption: "You see more than your client. They hear only their own words. So you meet them there.", image: "/infographics/book/results/their-language.png", status: "approved v1" },
+      { id: "their-words", title: "You sell results when every step speaks the client's words", caption: "Their request, your offer, the unpacking, the progress and the result: all in their language. Then the cycle repeats.", image: "/infographics/book/results/their-words.png", status: "approved v1" },
+      { id: "their-shift", title: "Measure the shift, not the person", caption: "Each wish in the client's own words, scored twice from 0 to 10: when we started, and now. Their number leads.", image: "/infographics/book/results/their-shift.png", status: "draft v1" },
       { id: "VI.01", title: "The client rates each of their goals on their own 0–10 scale", caption: "Rated at the start, the middle and the end.", image: "/infographics/book/laws/VI.01.png", status: "draft v6" },
       { id: "VI.02", title: "Each goal is compared to what you expected", caption: "At the end, one question for each goal: \"How far did it come true?\"", image: "/infographics/book/laws/VI.02.png", status: "draft v6" },
       { id: "VI.03", title: "Seen Change Gets Paid Fairly", caption: "Show clients what moved, in their own words. Never ask them to price it.", image: "/infographics/book/laws/VI.03.png", status: "draft v6" },
+      { id: "T01", title: "The highest-paid offer is the change in your customer", caption: "Pine & Gilmore, The Experience Economy (1999): each step up is worth more.", image: "/infographics/book/economy/T01.png", status: "approved v1" },
     ],
   },
   {
@@ -171,6 +220,9 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Founder-Market Fit Discovery",
     depth: 2,
     coming: false,
+    claim: "Change the uniqueness, and everything downstream changes automatically.",
+    claimStatus: "draft",
+    relates: [{ to: "3.1", kind: "supports" }, { to: "3.2", kind: "supports" }],
     cards: [
       { id: "fmf-01", title: "Success comes from doing what you love", caption: "Multiplayer co-creation with others of the Golden Age.", image: "/infographics/book/fmf/fmf-01.png", status: "draft v1" },
       { id: "fmf-02", title: "A session makes an offer at the start and another at the end", caption: "An offer at the start: what they do. An offer at the end: through meditation.", image: "/infographics/book/fmf/fmf-02.png", status: "draft v1" },
@@ -188,9 +240,113 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "fmf-14", title: "Identity is self-discovery. Myth is the unique shadow. Threshold is ripeness.", caption: "Articulate, direct energy, feel alive.", image: "/infographics/book/fmf/fmf-14.png", status: "draft v1" },
       { id: "fmf-15", title: "Strategy is the riverbanks that focus the lens", caption: "Clarity, then strategy, then execution. The hero's journey is the business.", image: "/infographics/book/fmf/fmf-15.png", status: "draft v1" },
       { id: "fmf-16", title: "The next move feels simple and alive", caption: "Do and be, in turn.", image: "/infographics/book/fmf/fmf-16.png", status: "draft v1" },
-      { id: "fmf-17", title: "Metaphysical Basis: Elements and Centres", caption: "Thesis, antithesis, synthesis.", image: "/infographics/book/fmf/fmf-17.png", status: "draft v1" },
-      { id: "fmf-18", title: "The Eight Phases", caption: "Camelot of the Golden Age: a kingdom of kings and queens, a queendom of queens and kings.", image: "/infographics/book/fmf/fmf-18.png", status: "draft v1" },
+      { id: "fmf-17", title: "A business stands on the same elements as a body", caption: "Thesis, antithesis, synthesis.", image: "/infographics/book/fmf/fmf-17.png", status: "draft v1" },
+      { id: "fmf-18", title: "Every business moves through eight phases", caption: "Camelot of the Golden Age: a kingdom of kings and queens, a queendom of queens and kings.", image: "/infographics/book/fmf/fmf-18.png", status: "draft v1" },
       { id: "fmf-19", title: "AI needs your whole business in context", caption: "You must have that map.", image: "/infographics/book/fmf/fmf-19.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "3.5",
+    title: "From Excalibur to Build",
+    depth: 2,
+    coming: false,
+    claim: "Pull your sword, then build: three sentences take you from your name to your first sales.",
+    claimStatus: "draft",
+    relates: [{ to: "3.4", kind: "supports" }, { to: "3.2", kind: "supports" }],
+    cards: [
+      { id: "X01", title: "Three sentences lead from your name to your first sales", caption: "Your uniqueness, then your business, then real money from your gifts.", image: "/infographics/book/excalibur/X01.png", status: "draft v1" },
+      { id: "X02", title: "The stone that holds your sword is the feeling you're not ready", caption: "Pull the sword and you see your unique business.", image: "/infographics/book/excalibur/X02.png", status: "draft v1" },
+      { id: "X03", title: "Your myth grows between your master lie and your master belief", caption: "The lie a hidden part believes; the belief you quest to live.", image: "/infographics/book/excalibur/X03.png", status: "draft v1" },
+      { id: "X04", title: "A good tagline comes back in their own words", caption: "I help [who] in [this transition] make [this shift] with [my method].", image: "/infographics/book/excalibur/X04.png", status: "draft v1" },
+      { id: "X05", title: "Describe your client clearly, and they come from both sides", caption: "Tell AI who to reach; your eyes learn to spot them.", image: "/infographics/book/excalibur/X05.png", status: "draft v1" },
+      { id: "X06", title: "Serve people a few stages behind, not beginners and not peers", caption: "The threshold is where they get stuck inside a stage.", image: "/infographics/book/excalibur/X06.png", status: "draft v1" },
+      { id: "X07", title: "You don't need to be fully healed to guide the next step", caption: "The truth is how fast a low state passes.", image: "/infographics/book/excalibur/X07.png", status: "draft v1" },
+      { id: "X08", title: "To rise, cut the sandbags", caption: "Shadow work comes first in every session, and its share shrinks.", image: "/infographics/book/excalibur/X08.png", status: "draft v1" },
+      { id: "X09", title: "Sell the shift, not the hours", caption: "That makes it a product, not coaching. Transformation is where results matter most.", image: "/infographics/book/excalibur/X09.png", status: "draft v1" },
+      { id: "X10", title: "Your landing page is alive: one sentence changes it", caption: "Your tagline becomes the page. Tell AI what to move, and it moves.", image: "/infographics/book/excalibur/X10.png", status: "draft v1" },
+      { id: "X11", title: "The build ends in first sales you can repeat", caption: "Product, page, channel, funnel. Pick only ripe fruit: calls closing 30 to 60%.", image: "/infographics/book/excalibur/X11.png", status: "draft v1" },
+      { id: "X12", title: "Clear edges keep the work deep and life rested", caption: "Start and end on time. Between sessions, a journal. Direct access is extra.", image: "/infographics/book/excalibur/X12.png", status: "draft v1" },
+      { id: "unique-style", title: "Style is born from uniqueness", caption: "The colours, type and images your soul resonates with become the core of a style and its first artifacts.", image: "/infographics/book/excalibur/unique-style.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "3.6",
+    title: "After the sword: walking the path",
+    depth: 2,
+    coming: false,
+    claim: "Pulling the sword means stepping onto your path.",
+    claimStatus: "draft",
+    relates: [{ to: "3.5", kind: "supports" }, { to: "3.2", kind: "supports" }],
+    cards: [
+      { id: "P01", title: "You live across a few stages, not on one step", caption: "Most days near your center, some days thrown back.", image: "/infographics/book/path/P01.png", status: "draft v1" },
+      { id: "P02", title: "Waiting has a price; naming it is an act of love", caption: "Say plainly what staying stuck costs. Tough love, not pressure.", image: "/infographics/book/path/P02.png", status: "draft v1" },
+      { id: "P03", title: "A business needs a product, marketing and distribution, all three", caption: "Marketing makes it make sense. Distribution puts it in front of them.", image: "/infographics/book/path/P03.png", status: "draft v1" },
+      { id: "P04", title: "Pulling the sword means stepping onto your path", caption: "Each next step needs a bigger you, so new shadows rise.", image: "/infographics/book/path/P04.png", status: "draft v1" },
+      { id: "P09", title: "Take the next step from the flow, not the head", caption: "The head is loud. The heart already knows, quietly.", image: "/infographics/book/path/P09.png", status: "approved v1" },
+      { id: "P10", title: "The monster is a shadow; the step in front of you is small", caption: "Fear lives before the step. A gift waits behind.", image: "/infographics/book/path/P10.png", status: "approved v1" },
+      { id: "P11", title: "Doing something for the first time is growth itself", caption: "A little tingle, a little scary. Never boring.", image: "/infographics/book/path/P11.png", status: "approved v1" },
+      { id: "P08", title: "Tend today's business while you build the next", caption: "Today's clients keep you touching reality. New ideas get tested there at once.", image: "/infographics/book/path/P08.png", status: "approved v1" },
+      { id: "P05", title: "A wall of resistance hides an easy way around it", caption: "When the shadow lets go, the edge shows.", image: "/infographics/book/path/P05.png", status: "draft v1" },
+      { id: "P06", title: "Give people what they can take in, not everything you have", caption: "Overfeeding pushes them away and drains you. Each repeat trains your eye.", image: "/infographics/book/path/P06.png", status: "draft v1" },
+      { id: "P07", title: "Read what AI gave back, and the next insight ripens", caption: "Raw insight, AI organizes, you polish, you read.", image: "/infographics/book/path/P07.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "3.7",
+    title: "One Business, Many Doors",
+    depth: 2,
+    coming: false,
+    claim: "Many entry doors, one business.",
+    claimStatus: "draft",
+    relates: [{ to: "3.5", kind: "supports" }, { to: "3.2", kind: "supports" }],
+    cards: [
+      { id: "D01", title: "In a container, the direct route only looks slow", caption: "The mind wants a straight line. The path unfolds as it should.", image: "/infographics/book/doors/D01.png", status: "draft v1" },
+      { id: "D02", title: "A download becomes a product when you can hold it", caption: "Give it a name, a page, a price, a length, a method.", image: "/infographics/book/doors/D02.png", status: "draft v1" },
+      { id: "D03", title: "Your value ladder is a cone of products", caption: "Each module has its price, trust and length. New containers find their place.", image: "/infographics/book/doors/D03.png", status: "draft v1" },
+      { id: "D04", title: "Many entry doors, one business", caption: "Each door speaks its own language. Behind them runs one path.", image: "/infographics/book/doors/D04.png", status: "draft v1" },
+      { id: "D05", title: "Contradictions fall away as you see your business", caption: "Until a piece has its place, hold the tension. Don't choose too early.", image: "/infographics/book/doors/D05.png", status: "draft v1" },
+      { id: "D06", title: "Close the faucet only to kindergarten and peers", caption: "Everyone ready for the journey stays welcome. The diagnostic shows where they stand.", image: "/infographics/book/doors/D06.png", status: "draft v1" },
+      { id: "D07", title: "Life initiates them; you guide the crossing", caption: "People arrive at the precipice of a big life change. The ready ones cross.", image: "/infographics/book/doors/D07.png", status: "draft v1" },
+      { id: "D08", title: "Finishing the foundation stops the energy leak", caption: "Small on paper, major in energy. Set it, and everything starts working.", image: "/infographics/book/doors/D08.png", status: "draft v1" },
+      { id: "D09", title: "You already have the content; structure is the launch", caption: "Years of practice fill every room. Give them walls and doors.", image: "/infographics/book/doors/D09.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "3.8",
+    title: "Antenna and Laser",
+    depth: 2,
+    coming: false,
+    claim: "Your uniqueness works both ways.",
+    claimStatus: "draft",
+    relates: [{ to: "3.2", kind: "supports" }, { to: "3.7", kind: "supports" }],
+    cards: [
+      { id: "clients-two-ways", title: "Your uniqueness works both ways", caption: "As an antenna, your people find you. As a laser, you find them.", image: "/infographics/book/ideal-client/clients-two-ways.png", status: "approved v2" },
+      { id: "clients-square", title: "Four ways bring your people to you", caption: "The antenna draws them in; the laser reaches out. Your clarity feeds all four.", image: "/infographics/book/ideal-client/clients-square.png", status: "approved v2" },
+      { id: "clients-antenna", title: "When you see yourself clearly, life sees too", caption: "People simply arrive: a referral, a neighbour, a small miracle.", image: "/infographics/book/ideal-client/clients-antenna.png", status: "approved v2" },
+      { id: "clients-shelf", title: "Keep your essence, change the shelf for each listener", caption: "“Oh, so you're a coach.” Start where they shop. Keep the full power.", image: "/infographics/book/ideal-client/clients-shelf.png", status: "approved v2" },
+      { id: "clients-real-estate", title: "Your profiles are real estate that pulls", caption: "Write your business precisely on every profile. Set it once, then forget it.", image: "/infographics/book/ideal-client/clients-real-estate.png", status: "approved v2" },
+      { id: "clients-warm", title: "Write to the one who comes to mind", caption: "You can't write to a hundred at once. Write to one.", image: "/infographics/book/ideal-client/clients-warm.png", status: "approved v2" },
+      { id: "clients-laser", title: "Your “ideal client laser” points at online profiles that look most similar to your ideal clients", caption: "You knock and simply talk.", image: "/infographics/book/ideal-client/clients-laser.png", status: "approved v2" },
+      { id: "clients-sequence", title: "One way, done fully, is enough to start", caption: "If it feels hard, you've lost the way. Add more once it runs.", image: "/infographics/book/ideal-client/clients-sequence.png", status: "approved v2" },
+      { id: "collective-01", title: "Together, unique businesses need no investment", caption: "One has a product, another a community. They collaborate and share the revenue.", image: "/infographics/book/collective/collective-01.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "3.9",
+    title: "Requests and closes",
+    depth: 2,
+    coming: false,
+    claim: "Work that starts from a clear request ends in a result you can name.",
+    claimStatus: "draft",
+    relates: [{ to: "3.3", kind: "supports" }, { to: "3.8", kind: "supports" }],
+    cards: [
+      { id: "R01", title: "Everyone climbs uniqueness one step at a time", caption: "See which step your client stands on. Help them take the next one.", image: "/infographics/book/containers/R01.png", status: "approved v2" },
+      { id: "R02", title: "Say yes only to requests that match your strength", caption: "Others you can still help, just not with the result they came for.", image: "/infographics/book/containers/R02.png", status: "approved v2" },
+      { id: "R03", title: "No clear request, no session", caption: "First ask: what do you want from this? If they can't say, come back later.", image: "/infographics/book/containers/R03.png", status: "approved v2" },
+      { id: "R05", title: "Mirror their request back until they rate it ten", caption: "Let them speak, say it back, ask: how well did I capture it?", image: "/infographics/book/containers/R05.png", status: "approved v1" },
+      { id: "R07", title: "Name the cost of waiting, and they see a choice", caption: "People look away from what waiting costs them. Naming it is tough love.", image: "/infographics/book/containers/R07.png", status: "approved v1" },
+      { id: "R06", title: "Compact your work into a method; stop carrying clients", caption: "A few signature sessions toward what they want. No endless containers.", image: "/infographics/book/containers/R06.png", status: "approved v1" },
+      { id: "R04", title: "End every program with the change named and measured", caption: "One sentence, one number. Then their next request often shows up by itself.", image: "/infographics/book/containers/R04.png", status: "approved v2" },
     ],
   },
   {
@@ -199,6 +355,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     depth: 1,
     note: "further learning and activation of potential",
     coming: false,
+    claim: "Grow: further learning and activation of potential.",
+    claimStatus: "draft",
     cards: [],
   },
   {
@@ -206,6 +364,8 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     title: "Consciousness Meets Science",
     depth: 2,
     coming: false,
+    claim: "Inner experience and science are not rivals.",
+    claimStatus: "draft",
     cards: [
       { id: "C01", title: "Inner experience and science are not rivals", caption: "Together they reveal what reality is.", image: "/infographics/book/cms/C01.png", status: "draft v1" },
       { id: "C02", title: "Recognize your boundless moments, and know you're not strange", caption: "Some see the hidden order of reality; some dissolve into it and become it.", image: "/infographics/book/cms/C02.png", status: "draft v1" },
@@ -218,18 +378,51 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     number: "4.2",
     title: "Next Grow courses",
     depth: 2,
-    coming: true,
-    cards: [],
+    coming: false,
+    claim: "Hold all twelve at once.",
+    claimStatus: "draft",
+    cards: [
+      { id: "G01", title: "Hold all twelve at once", caption: "And the whole sees what no single position caught.", image: "/infographics/book/grow/G01.png", status: "draft v1" },
+      { id: "G02", title: "At twenty-seven, seeing becomes an act", caption: "Below twenty-seven is potential. At twenty-seven is crystallization.", image: "/infographics/book/grow/G02.png", status: "draft v1" },
+      { id: "G03", title: "Reading is the activation. The act is the landing.", caption: "Then a new octave begins.", image: "/infographics/book/grow/G03.png", status: "draft v1" },
+      { id: "G04", title: "Some days you can't push, and it isn't a flaw", caption: "Your energy rises and falls. Plan with it, not against it.", image: "/infographics/book/grow/G04.png", status: "draft v1" },
+      { id: "G05", title: "Your real new year is the day you were born", caption: "Your year inside, the Earth's year outside.", image: "/infographics/book/grow/G05.png", status: "draft v1" },
+      { id: "G06", title: "Every month is a small year", caption: "Clarity first, then the work, then the fruit. Gratitude is the fuel for what comes next.", image: "/infographics/book/grow/G06.png", status: "draft v1" },
+      { id: "G07", title: "Your weekdays are named after the sky", caption: "Seven lights, one week. A week with seven modes composes itself.", image: "/infographics/book/grow/G07.png", status: "draft v1" },
+      { id: "G08", title: "Mornings create, afternoons polish", caption: "Work in waves, not in a straight line.", image: "/infographics/book/grow/G08.png", status: "draft v1" },
+    ],
+  },
+  {
+    number: "4.3",
+    title: "Integration and balance",
+    depth: 2,
+    coming: false,
+    claim: "What you truly see in yourself can't be unseen.",
+    claimStatus: "draft",
+    relates: [{ to: "3.6", kind: "supports" }],
+    cards: [
+      { id: "I01", title: "What you truly see in yourself can't be unseen", caption: "Insights are planted like seeds. They grow in days or weeks.", image: "/infographics/book/integration/I01.png", status: "draft v1" },
+      { id: "I02", title: "Flow and structure are being and doing; balance both", caption: "Being is feminine, doing masculine. You need both.", image: "/infographics/book/integration/I02.png", status: "draft v1" },
+      { id: "spectrum", title: "Freedom is a spectrum, not a switch", caption: "Not free or unfree. Each day you stand somewhere on the line, and you can see it move.", image: "/infographics/book/integration/spectrum.png", status: "draft v1" },
+      { id: "old-os", title: "Old beliefs run like an outdated system", caption: "Rules installed long ago still run in the background. See them, and you can install a new version.", image: "/infographics/book/integration/old-os.png", status: "draft v1" },
+      { id: "I03", title: "Ride today's spark; the morning glow comes by itself", caption: "Follow the moment's excitement. Steady glow is a side effect of your path.", image: "/infographics/book/integration/I03.png", status: "draft v1" },
+      { id: "I04", title: "There is no fully expressed you, only the next step", caption: "Waiting for a finish line means waiting forever.", image: "/infographics/book/integration/I04.png", status: "draft v1" },
+      { id: "I05", title: "Grow roots into everyday life; the crown stays and gets fed", caption: "Business is grounded: people, promises, delivery. Spirit doesn't leave.", image: "/infographics/book/integration/I05.png", status: "draft v1" },
+      { id: "I06", title: "Understanding you lived, seen again as a picture, lands in the body", caption: "It settles deeper than notes or facts.", image: "/infographics/book/integration/I06.png", status: "draft v1" },
+    ],
   },
   {
     number: "5",
     title: "Closing: the system behind it",
     depth: 1,
     coming: false,
+    claim: "Each shift we deliver exists as a product, a game step and a software module.",
+    claimStatus: "draft",
+    relates: [{ to: "3.1", kind: "supports" }],
     cards: [
       { id: "VII.01", title: "Each shift exists as a product, a game step and a software module", caption: "You buy it, you live it, the code runs it.", image: "/infographics/book/laws/VII.01.png", status: "draft v6" },
       { id: "noosphere-1", title: "Every Cell Has a Neighbor", caption: "The world already knows each piece. Nobody holds all six from one source.", image: "/infographics/book/noosphere/noosphere-1.png", status: "draft v4" },
-      { id: "noosphere-2", title: "The Founder, Replaced", caption: "Year 3: 50% still CEO. Year 4: 40%. At IPO: 25% led it, at most.", image: "/infographics/book/noosphere/noosphere-2.png", status: "draft v4" },
+      { id: "noosphere-2", title: "VC equity treats the founder as replaceable", caption: "Year 3: 50% still CEO. Year 4: 40%. At IPO: 25% led it, at most.", image: "/infographics/book/noosphere/noosphere-2.png", status: "draft v4" },
       { id: "noosphere-3", title: "Most Venture Funds Lose to an Index Fund", image: "/infographics/book/noosphere/noosphere-3.png", status: "draft v4" },
     ],
   },

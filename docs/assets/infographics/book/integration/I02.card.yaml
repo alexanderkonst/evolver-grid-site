@@ -1,0 +1,19 @@
+# Book section 4.3 (Integration and balance). Words: Sasha's Unique Business sessions with a mentorship client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 asked for the session cards in the Book.
+id: I02
+chapter: '4.3'
+number: 2
+of: 6
+title: Flow and structure are being and doing; balance both
+caption: Being is feminine, doing masculine. You need both.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Balance · Being and doing
+  photo: I02-water-crystal.jpg
+  flow: Flow
+  flows: being
+  struct: Structure
+  structs: doing
+sources:
+- Sasha, Unique Business session 2026-12-07, 00:04 (transcript in private ledger)
+- photos/I02-water-crystal.jpg (Hark, generate_image 2026-12-07)

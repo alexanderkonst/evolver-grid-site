@@ -1,4 +1,4 @@
-"""D02 · Waves Inside the Day. Four sprints of about 90 minutes, a break between each, one sprint opened up. All text from D02.card.yaml."""
+"""D02 · Energy comes in waves, not a flat line. Four sprints of about 90 minutes, a break between each, one sprint opened up. All text from D02.card.yaml."""
 import math
 from kit import vocab as K
 

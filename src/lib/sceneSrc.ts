@@ -34,3 +34,9 @@ const readServerSkin = () => null;
 /** `sceneSrc` for the live `<html data-skin>`: the image swaps when the skin does, no reload. */
 export const useSceneSrc = (path: string): string =>
   sceneSrc(path, useSyncExternalStore(subscribe, readSkin, readServerSkin));
+
+/** The live `<html data-skin>` name (null until one is set), re-read when it changes. */
+export const useDocumentSkin = (): string | null => useSyncExternalStore(subscribe, readSkin, readServerSkin);
+
+/** Skins that already show a day render of the village (Lapis, The Dao): they keep it, the light of the day does not replace it. */
+export const isLightSkin = (skin: string | null | undefined): boolean => !!skin && LIGHT_SKINS.has(skin);

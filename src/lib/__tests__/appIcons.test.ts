@@ -11,6 +11,7 @@ import {
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL } from "@/data/courses/activateYourDormantPotential";
 import { CONSCIOUSNESS_MEETS_SCIENCE } from "@/data/courses/consciousnessMeetsScience";
 import { ACTIVATION_OF_INNER_VISION } from "@/data/courses/activationOfInnerVision";
+import { INSPIRITED_LEADERSHIP } from "@/data/courses/inspiritedLeadership";
 
 describe("app icons v6 (issue #559)", () => {
   it("picks the icon theme by skin, lunar for any skin without its own", () => {
@@ -43,6 +44,7 @@ describe("app icons v6 (issue #559)", () => {
     expect(appIconForCourse(ACTIVATE_YOUR_DORMANT_POTENTIAL.slug)).toBe("potential");
     expect(appIconForCourse(CONSCIOUSNESS_MEETS_SCIENCE.slug)).toBe("crossing");
     expect(appIconForCourse(ACTIVATION_OF_INNER_VISION.slug)).toBe("vision");
+    expect(appIconForCourse(INSPIRITED_LEADERSHIP.slug)).toBe("leadership");
     expect(appIconForCourse("founder-academy")).toBeUndefined();
     expect(appIconForCourse(undefined)).toBeUndefined();
   });

@@ -26,6 +26,8 @@ import {
   relatedCourses,
 } from "@/data/courseSales";
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
+import { INSPIRITED_LEADERSHIP, IL_COURSE_PATH } from "@/data/courses/inspiritedLeadership";
+import InspiritedLeadership from "@/pages/InspiritedLeadership";
 import { getPublishedModules } from "@/lib/coursePlayer";
 import en from "@/locales/en/common.json";
 
@@ -118,6 +120,44 @@ describe("course landing, ADP", () => {
     const order = [...withTeaser.matchAll(/data-landing-section="([^"]+)"/g)].map((m) => m[1]);
     expect(order.indexOf("teaser")).toBe(order.indexOf("inside") + 1);
     expect(withTeaser).toContain('src="/infographics/example.png"');
+  });
+});
+
+describe("course landing, Inspirited Leadership (Integral Mystery School L2)", () => {
+  const slug = INSPIRITED_LEADERSHIP.slug;
+  const il = getCourseSales(slug)!;
+  const html = wrap(<CourseSalesPage course={il} />, courseSalesPath(slug));
+
+  it("lives at /academy/inspirited-leadership and its course at /grow/inspirited-leadership", () => {
+    expect(il).toBeDefined();
+    expect(courseLandingPath(slug)).toBe("/academy/inspirited-leadership");
+    expect(IL_COURSE_PATH).toBe("/grow/inspirited-leadership");
+  });
+
+  it("renders the template sections in order", () => {
+    const order = [...html.matchAll(/data-landing-section="([^"]+)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["title", "promise", "start", "for-whom", "inside", "practice", "price", "related"]);
+  });
+
+  it("lists every module and episode from the course data while videos are in production", () => {
+    expect(il.status).toBe("Videos in production");
+    expect(html).toContain(escapeHtml(il.promise));
+    for (const m of INSPIRITED_LEADERSHIP.modules) {
+      expect(html).toContain(escapeHtml(m.title));
+      for (const e of m.episodes) expect(html).toContain(escapeHtml(e.title));
+    }
+  });
+
+  it("asks for no payment: a waitlist until the first video", () => {
+    expect(il.cta.kind).toBe("waitlist");
+  });
+
+  it("the course page shows the contents and the Leadership icon until the first video", () => {
+    expect(getPublishedModules(INSPIRITED_LEADERSHIP.modules)).toHaveLength(0);
+    const page = wrap(<InspiritedLeadership />, IL_COURSE_PATH);
+    expect(page).toContain('data-app-icon="leadership"');
+    expect(page).toContain(en.courseIl.inProduction);
+    for (const e of INSPIRITED_LEADERSHIP.modules.flatMap((m) => m.episodes)) expect(page).toContain(e.code);
   });
 });
 

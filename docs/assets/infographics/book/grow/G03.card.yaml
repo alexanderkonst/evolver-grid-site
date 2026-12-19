@@ -1,0 +1,17 @@
+# Book chapter 4.2 (Branch B: Grow · next courses: Activation of Inner Vision, Nature). Words: Sasha's course text. Sasha 2026-11-30 «Да!».
+id: G03
+chapter: '4.2'
+number: 3
+of: 8
+title: Reading is the activation. The act is the landing.
+caption: Then a new octave begins.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: Activation of Inner Vision · The landing
+  photo: V03-samara.jpg
+  land: The landing
+  oct: A new octave
+sources:
+- 'docs/08-content/activation_of_inner_vision_course.md: V03E03 Essence «Reading is the activation. The act is the landing. Then a new octave begins.»'
+- photos/V03-samara.jpg (Hark, generate_image 2026-11-30)

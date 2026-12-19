@@ -1,0 +1,18 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X02
+chapter: "3.5"
+number: 2
+of: 12
+title: "The stone that holds your sword is the feeling you're not ready"
+caption: "Pull the sword and you see your unique business."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Excalibur · Personal power"
+  photo: X02-sword-stone.jpg
+  sword: "Your power"
+  stone: "Not ready yet"
+  stones: "the shadow"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X02-sword-stone.jpg (Hark, generate_image 2026-12-07)"

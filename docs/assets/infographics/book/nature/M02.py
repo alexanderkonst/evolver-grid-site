@@ -1,4 +1,4 @@
-"""M02 · The Seed Half. Four phases of the first half, top to bottom. All text from M02.card.yaml."""
+"""M02 · The waxing moon is for planting. Four phases of the first half, top to bottom. All text from M02.card.yaml."""
 import math
 from kit import vocab as K
 

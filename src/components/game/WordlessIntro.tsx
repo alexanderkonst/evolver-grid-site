@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { FONTS_HREF } from "@/lib/gameFonts";
 import { markIntroSeen } from "@/lib/firstVisit";
 import { RECEPTION, VILLAGE_MAP } from "@/data/villagePlaces";
-import brandLogo from "@/assets/you-be-original-main-lockup.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 import "./WordlessIntro.css";
 
 /**
@@ -45,6 +45,7 @@ type Props = {
 };
 
 const WordlessIntro = ({ onSkip }: Props) => {
+  const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
   const [phase, setPhase] = useState<Phase>("dark");
   const [eager, setEager] = useState(false);
   const enterRef = useRef<HTMLAnchorElement>(null);
@@ -56,7 +57,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
     link.href = FONTS_HREF;
     document.head.appendChild(link);
     const prevTitle = document.title;
-    document.title = "The Game of Being You · FindYourTopTalent";
+    document.title = "The Game of Being Me · FindYourTopTalent";
     return () => {
       link.remove();
       document.title = prevTitle;
@@ -140,7 +141,7 @@ const WordlessIntro = ({ onSkip }: Props) => {
         {/* Screen readers get what the eyes get, in words. Visually hidden. */}
         {phase === "dark" && (
           <p className="wi-sr">
-            The Game of Being You. A village at night, every window dark. One faint light
+            The Game of Being Me. A village at night, every window dark. One faint light
             breathes at the Reception. Press any key or tap anywhere and it lights.
           </p>
         )}
@@ -174,8 +175,8 @@ const WordlessIntro = ({ onSkip }: Props) => {
             (the screen-reader line above says the same in words). Gone once lit. */}
         {phase === "dark" && (
           <div className="wi-brand" aria-hidden="true">
-            <img className="wi-brand__logo" src={brandLogo} alt="" decoding="async" />
-            <p className="wi-brand__promise">Find your top talent and play the game of being you.</p>
+            <img className="wi-brand__logo" src={brandLogo} alt={brandAlt} decoding="async" />
+            <p className="wi-brand__promise">Find your top talent and play The Game of Being Me.</p>
           </div>
         )}
         {phase === "dark" && (

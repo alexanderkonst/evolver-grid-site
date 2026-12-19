@@ -1,0 +1,17 @@
+# Book section 3.7 (One Business, Many Doors). Words: Sasha's Unique Business session with a client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 19:06 MST: «через работу с клиентами пополнять и обновлять Книгу».
+id: D07
+chapter: "3.7"
+number: 7
+of: 9
+title: "Life initiates them; you guide the crossing"
+caption: "People arrive at the precipice of a big life change. The ready ones cross."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Threshold · Initiation"
+  photo: D07-precipice-bridge.jpg
+  edge: "The precipice"
+  cross: "The crossing"
+sources:
+  - "Sasha, Unique Business session 2026-12-07 (transcript in project uploads)"
+  - "photos/D07-precipice-bridge.jpg (Hark, generate_image 2026-12-07)"

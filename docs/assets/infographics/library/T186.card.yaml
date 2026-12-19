@@ -1,0 +1,24 @@
+id: T186
+chapter: library
+number: 1
+of: 1
+title: A product comes alive from the technologies it carries
+caption: Together they dictate its method and its full template.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 186 · Living product
+  tech:
+    title: Its technologies
+    sub: a whole architecture
+  steps:
+  - title: Method
+    sub: what each requires
+  - title: Template
+    sub: run, sold, lived
+  center: ALIVE
+  end:
+    title: Living product
+    sub: in the game
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 186, line 10090; oral, 2026-11-19, 13:18 MST)

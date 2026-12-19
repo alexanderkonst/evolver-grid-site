@@ -93,3 +93,13 @@ Consent line at the threshold ✓ · stop anytime ✓ · cost is truth, not mone
 **Net:** 12 touches instead of 13; the four approved items (3, 5, 6, 9) stay the core, with 3 folded into the wait.
 
 Template change: digital-initiation §2 gets three patterns from this case: use an existing wait as the gap; the miss path («never argue with a miss»); own words after the normalizing line, not at the peak.
+
+
+## Pre-frame «the click» (Sasha 2026-11-29 19:45 CST: «ГЕНИАЛЬНО!!! Запиши!»)
+Said before the reveal starts. Recorded as Sasha's text; goes into the reveal screen only on his yes to that exact change (core flow).
+
+> «У вас произойдёт щелчок, как даблклик на мышке или трекпаде, и произойдёт узнавание себя. Чем лучше вы поймаете и запомните это ощущение, тем больше пользы вы получите от этой информации. Щелчок происходит только один раз (!). Сядьте поудобнее, поверните телефон вниз экраном или уберите, убедитесь что вы в спокойном состоянии, и что вас сейчас ничего не отвлекает. Процесс обычно занимает порядка 2 минут.»
+
+*Translated:* "You will feel a click, like a double-click on a mouse or trackpad, and you will recognize yourself. The better you catch and remember this feeling, the more you will get from this information. The click happens only once. Sit comfortably, turn your phone face down or put it away, make sure you are calm and nothing distracts you right now. The process usually takes about 2 minutes."
+
+Links: «Click» stage of the /quiz line «Vague Description → Precise Articulation»; felt recognition, Caught Recognition (`docs/07-technology/unique_gift_technology.md`).

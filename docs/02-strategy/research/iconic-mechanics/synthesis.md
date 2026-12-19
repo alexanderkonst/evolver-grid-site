@@ -1,4 +1,4 @@
-# Synthesis: what we take from 7 iconic games into The Game of Being You
+# Synthesis: what we take from 7 iconic games into The Game of Being Me
 
 Draft 2026-11-21 · Status: awaiting Sasha's verdict per package · Nothing changed in the repo.
 Games (Sasha's list): Heroes III (2 passes), Couchsurfing, Ready Player One, Duolingo, Pokemon GO / Ingress, LinkedIn, Facebook. Details per game in games/<name>.md, every mechanic in registry.md.

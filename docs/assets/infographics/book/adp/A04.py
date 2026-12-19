@@ -1,4 +1,4 @@
-"""A04 · The Five Paths of Growth. All text comes from A04.card.yaml (the labels are in spec.text; lint counts them apart)."""
+"""A04 · Growth runs on five paths at once. All text comes from A04.card.yaml (the labels are in spec.text; lint counts them apart)."""
 import math
 
 from kit import vocab as K

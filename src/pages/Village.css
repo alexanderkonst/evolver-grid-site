@@ -86,6 +86,19 @@
 .vl-drift { position: absolute; inset: 0; transform-origin: 50% 40%; animation: vl-burns 40s ease-in-out infinite alternate; }
 @keyframes vl-burns { from { transform: scale(1); } to { transform: scale(1.04); } }
 .vl-map-img { display: block; width: 100%; height: 100%; }
+/* Light of the day (§14.11a): one stacked render per light, same 1024×1024 frame as the night map so the pins align on all four.
+   The render that is on top fades in over the old one (1.5 s); reduced motion swaps at once. */
+.vl-light { position: absolute; inset: 0; display: block; }
+.vl-light-layer { position: absolute; inset: 0; display: block; z-index: 0; opacity: 1; transition: opacity 1.5s ease; }
+.vl-light-layer[data-top="true"] { z-index: 1; }
+.vl-light-layer[data-shown="false"] { opacity: 0; }
+/* The three day renders have no floating crystal: the Aether crystal is laid on at the night map's spot (centre 51.5% / 22.6%, ~5.8% wide). */
+.vl-map-crystal {
+  position: absolute; left: 51.5%; top: 22.6%; width: 5.8%; height: auto; aspect-ratio: 1;
+  transform: translate(-50%, -50%); pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(190, 225, 255, 0.55));
+}
+@media (prefers-reduced-motion: reduce) { .vl-light-layer { transition: none; } }
 .vl-vignette {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -112,9 +125,12 @@
  * Nothing here is shown as a number. */
 .vl-sky-veil {
   position: absolute; inset: 0; pointer-events: none;
-  background: rgba(var(--sky-dim-rgb), calc((1 - var(--sky-moon-illumination, 0.5)) * var(--sky-dim-max)));
-  transition: background-color var(--vl-fade) ease;
+  /* the real moon sets the night sky in 8 levels (--sky-veil-illumination = level / 7, src/lib/villageLight.ts) */
+  background: rgba(var(--sky-dim-rgb), calc((1 - var(--sky-veil-illumination, var(--sky-moon-illumination, 0.5))) * var(--sky-dim-max)));
+  transition: background-color var(--vl-fade) ease, opacity 1.5s ease;
 }
+/* the moon veil belongs to the night render only: by day the sky is the render's own */
+.vl-sky-veil[data-light]:not([data-light="night"]) { opacity: 0; }
 .vl-moon {
   --vl-moon-lit: rgb(var(--sky-moon-rgb));
   --vl-moon-dark: color-mix(in srgb, rgb(var(--sky-moon-rgb)) 9%, rgb(var(--sky-dim-rgb)));

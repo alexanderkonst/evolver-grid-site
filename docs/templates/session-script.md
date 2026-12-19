@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: session-script
+button: "A session that ends in clear direction"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A person walks out holding their one-sentence business in their own words, recognized rather than learned, and a clean yes or no to the next container"
+calibration: "In the session the person says the gap in their own words (that's exactly it), and nothing at the door needed persuading"
+attunement: "Run the arc from the free call through reflection to the paid session: promise, work, recognition"
+input: "A person who booked the free Direction Call with two pre-call answers, a declared container, and for the paid session money paid plus human presence"
+output: "A person holding their one-sentence business in their own words and a clean yes or no to the next container"
+examples: []
+feeds: [session-reflection, after-session]
+shift: "125 The Social Physics of the Mirror"
+summary: "The recognition ritual end to end: pre-call, the free call, the same-day reflection, the $555 2-hour session and its close; synthesized from 6 tellings"
+status: "in use (`/ignite`, Direction Calls, Founder-Market Fit Discovery Mastermind; entry door: 45-min Direction Call + webinar, Sasha 2026-10-27)"
+when:
+  - task: "Direction call / $555 session / recognition ritual"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Session script: the recognition ritual (free call → reflection → the $555 2-hour session)
 
 *Canonical template, synthesized 2026-10-27 by Evolver from six tellings (Genealogy at the end). It holds the whole path one person walks with Sasha, from the first booked call to the paid 2-hour session and its close. Where tellings differ, the newest Sasha-confirmed one wins (Sasha's decisions of 2026-10-27 on the entry door and the name; before them Funnel v5, 2026-10-19, and the live `/ignite` page); older claims stay as dated notes. The minute plan in §5 is a composition of the sources, marked as such, for Sasha to confirm on the next session.*
@@ -10,6 +32,12 @@
 - **As a part of the whole:** the moment of recognition run as a ritual: the Meta-Template's emergence in one person, in two hours, with money as the container that lets the truth land
 - **Siblings / repeats:** [holonic-seeing.md](./holonic-seeing.md) (the seeing underneath the mirror); Unique Business Canvas (what the session fills); Outreach Ops §4a (the reflection message); Mirror Selling laws (Distribution Playbook, Sales); `scout-call-mirror` (feedback on a recorded call); [testimonial-clips.md](./testimonial-clips.md) (what a good session leaves behind)
 - **Status · applied in · last reviewed:** in use · Ogi (Mar 5–6, 2026), Sandra, Sergey (ignition pages), Direction Calls Jul–Oct 2026, `/ignite` · 2026-10-27
+
+### Awakened holon: four fields (§6a)
+- **Input:** A person who booked the free Direction Call (§4.2), their two pre-call answers and any lead sheet (§4.1), a declared container before the call starts, and for the paid session money paid plus human presence (§4.4). No Wizard in this template.
+- **Output:** A person who walks out holding their one-sentence business in their own words, recognized rather than learned, and a clean yes or no to the next container.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Business development (Market: Sasha's stall, `/ignite`), part of [meta-template.md](./meta-template.md); domain parent `docs/03-playbooks/unique_business_playbook.md`. The live session fills a first draft of [unique-business-canvas.md](./unique-business-canvas.md); it stands on [holonic-seeing.md](./holonic-seeing.md); [session-reflection.md](./session-reflection.md) mirrors it afterwards and [testimonial-clips.md](./testimonial-clips.md) keeps what a good session leaves behind (§5).
 
 ---
 
@@ -134,3 +162,10 @@ Built ONLY from their own words: (1) their invariant quoted back ("you said X, t
 | `docs/02-strategy/outreach_ops.md` §4a *Reflection Proposal* | 2026-07-22 | Sasha's practice (lineage: Karime's personalized proposals) | the same-day reflection structure; give/sell law |
 | `alexanders_unique_business.md` §Funnel v5 *Reading-first* | 2026-10-19 | Sasha's own words in chat (filed) | the 20-minute front door; FMF session $555 only after the call; group build as the next step |
 | `/ignite` (`src/pages/IgniteSession.tsx`, `src/locales/en/common.json` `ignite.*`) | live, 2026-10-27 | public page, Sasha-approved copy | canonical promise, deliverables, 2 hours, $555, guarantee, the 45-min Direction Call still offered |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

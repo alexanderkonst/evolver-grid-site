@@ -1,0 +1,26 @@
+id: T192
+chapter: library
+number: 1
+of: 1
+title: Two wholes that meet become one whole, a level up
+caption: Each is Form, Growth, Path; so is their meeting.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 192 · The triad
+  meet:
+  - title: Recognition
+    sub: Form × Form
+  - title: Transmission
+    sub: Growth × Growth
+  - title: Network
+    sub: Path × Path
+  wholes:
+  - Whole A
+  - Whole B
+  facets:
+  - Form
+  - Growth
+  - Path
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 192, line 10282; oral, 2026-12-08, 22:25 and 22:33 MST)

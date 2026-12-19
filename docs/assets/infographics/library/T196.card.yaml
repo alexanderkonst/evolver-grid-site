@@ -1,0 +1,22 @@
+id: T196
+chapter: library
+number: 1
+of: 1
+title: Out of love, you speak in the client's words
+caption: They see less, so words from above don't land. Theirs do.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 196 · The client's words
+  guide:
+    title: Guide's world
+    sub: sees more
+  client: CLIENT
+  yours:
+    title: Your words
+    sub: don't land
+  theirs:
+    title: Their words
+    sub: land
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 196, line 10410; oral, 2026-12-09, 19:03 CST)

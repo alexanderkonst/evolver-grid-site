@@ -3,7 +3,7 @@ import { createInstance, type TFunction } from "i18next";
 import { beforeAll, describe, expect, it } from "vitest";
 import { ACADEMY_WELCOME_MODULE } from "@/data/academyModule";
 import { JOURNEY_MODULES, moduleText, type JourneyModuleDef } from "@/data/journeyModules";
-import { moduleOpens, moduleOpensText } from "@/data/moduleOpens";
+import { moduleOpens, moduleOpensDoor, moduleOpensText } from "@/data/moduleOpens";
 import { VILLAGE_PLACES } from "@/data/villagePlaces";
 import { placeName } from "@/lib/villageCopy";
 import en from "@/locales/en/common.json";
@@ -169,5 +169,26 @@ describe("the Intro shows both lines", () => {
     const rule = css.match(/\.mf__opens \{[^}]*\}/)?.[0] ?? "";
     expect(rule).not.toBe("");
     expect(rule).not.toMatch(/position\s*:\s*(absolute|fixed|sticky)/);
+  });
+});
+
+describe("moduleOpensDoor (#639)", () => {
+  it("the mission named as next on the path is a door to /mission-discovery, text unchanged, in en/es/ru", () => {
+    const top = MODULES.find((m) => m.id === "find-top-talent")!;
+    const door = moduleOpensDoor(top)!;
+    expect(door.to).toBe("/mission-discovery");
+    expect(door.label).toBe("Discover your mission");
+    expect(door.before + door.label + door.after).toBe(moduleOpensText(top));
+    for (const { lng, t } of langs()) {
+      const d = moduleOpensDoor(top, t)!;
+      expect(d.to, lng).toBe("/mission-discovery");
+      expect(d.label, lng).toBe(moduleText(JOURNEY_MODULES.find((m) => m.id === "discover-mission")!, "headline", t));
+      expect(d.before + d.label + d.after, lng).toBe(moduleOpensText(top, t));
+    }
+  });
+
+  it("no other next step gets a door", () => {
+    expect(moduleOpensDoor(MODULES.find((m) => m.id === "discover-mission")!)).toBeNull();
+    expect(moduleOpensDoor(MODULES.find((m) => m.id === "assess-qol")!)).toBeNull();
   });
 });

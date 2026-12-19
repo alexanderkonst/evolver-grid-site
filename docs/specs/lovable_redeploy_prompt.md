@@ -13,7 +13,20 @@ the session log) so the file only ever holds what's still pending.
 
 ## Pending
 
-Nothing pending. The quiz stack is fully deployed.
+### 8. Shift tellings table (2026-12-18) · launch sequence step 7
+Why: «how was the shift for you?» after every shift; each person's answers form their chain (Technology 213, essay /essays/living-blockchain). Critical path for the January proof.
+
+**Copy this into Lovable, verbatim:**
+
+Please apply this change from the repo, exactly as written. It is additive: one new table, nothing else touched, no edge functions, no changes to existing tables or code.
+1. Run migration supabase/migrations/20261218090000_shift_tellings.sql. It creates `public.shift_tellings` (user_id as plain uuid with no foreign key to auth.users, etalon_id, shift_ref, telling, optional before_note, did_after, share_with_author), two indexes, row level security with three policies (insert own, select own, update own), and a trigger that blocks rewriting a telling once written (only did_after and share_with_author may change).
+2. Regenerate the Supabase TypeScript types so `shift_tellings` appears in src/integrations/supabase/types.ts, and commit that file.
+3. Do not add any UI. The front end is built separately in the repo.
+
+**Verifying it worked:**
+- The table `shift_tellings` exists with RLS enabled and 3 policies.
+- `src/integrations/supabase/types.ts` on main contains `shift_tellings`.
+- Then Evolver wires the question into the end of mini-trainings (MicroModulePage) and checks a logged-in test telling lands as one row.
 
 ---
 

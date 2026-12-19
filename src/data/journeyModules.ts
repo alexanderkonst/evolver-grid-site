@@ -422,6 +422,19 @@ export const moduleText = (
   t?: TFunction,
 ): string => tr(t, `village.module.${module.id}.${field}`, module[field]);
 
+/**
+ * A line of a module's Outro in the reader's language: `village.module.<id>.outro.<field>`.
+ * `livesIn` is the sentence only; its route stays in `outro.livesIn.to`.
+ */
+export const outroText = (
+  module: JourneyModuleDef,
+  field: "done" | "badge" | "livesIn" | "opened" | "fallbackResult",
+  t?: TFunction,
+): string => {
+  const english = field === "livesIn" ? module.outro.livesIn.text : module.outro[field];
+  return tr(t, `village.module.${module.id}.outro.${field}`, english);
+};
+
 /** The task of a real-world quest, in the reader's language. Empty for a module that is not a quest. */
 export const questTaskText = (module: JourneyModuleDef | undefined, t?: TFunction): string =>
   module?.quest ? tr(t, `village.module.${module.id}.task`, module.quest.task) : "";

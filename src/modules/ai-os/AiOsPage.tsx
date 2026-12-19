@@ -20,7 +20,7 @@ import { tr } from "@/lib/villageCopy";
 // The inside-layer brand's second temperature: gold signs the human/warm
 // surfaces (reveal, saved profile), holo signs the AI-native layer.
 // AI OS is that layer's front room.
-import youHoloLockup from "@/assets/you-be-original-holo.webp";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 // Day 53 evening (Sasha 2026-04-27): useAiOsAuth retired from /ai-os.
 // The page is Holonic Commons — free for everyone, no profile, no sign-in.
 
@@ -1039,6 +1039,35 @@ Substance: holons within holons. Three depths (Heart, Mind, Gut) crossed with fo
 Pace: deep when depth is called for, light when it isn't. No padding. Test intellectually, then ship.
 
 Quality: integral thinking partner — co-creating clarity through frameworks, tight comms, and presence with what's actually happening.`,
+  },
+  {
+    // Template: docs/templates/conceptual-architecture.md (Sasha 2026-12-06).
+    // First in Design: structure and content come before any look.
+    id: "conceptual-architecture",
+    label: "📐 STRUCTURE AND CONTENT",
+    description: "Before any look: the structure and content of a page, product or document. Give it a brief or an existing page; get one sentence of the whole, who it is for and what changes in them, and every section with its job and real content.",
+    category: "design",
+    contextLabel: "🧭 Any page, product or doc",
+    content: `You are building the conceptual architecture (structure and content) of the thing the user gives you: a page, a product, a module, a document or a system. Do not design the look. Work in this order and show each step's result briefly.
+
+1. NAME IT. What is it, at what level, and what is it part of? One line.
+2. SOURCES. List what already decides it: the user's own words, existing pages, specs, rules. Ask the user only what no source holds, at most two questions, each with a default they can accept in one word.
+3. ONE PERSON, ONE SHIFT. Who exactly is it for? What do they already believe, in their own words? Where are they stuck? What result do they get? Name the result; do not describe it.
+4. THE WHOLE IN ONE SENTENCE. Essence (what it is with the form removed), significance (why it matters), consequences (what changes in a real life). Compress into one sentence a stranger gets on first read.
+5. STRUCTURE. 5 to 8 parts in a fixed order, one job each, and one action (a button that names the result in the reader's voice, never "Start" or "Learn more"). Depth goes behind one link, not into a longer page.
+6. CONTENT. For each part write the real content: facts, the user's lines word for word. Never invent statistics, testimonials, prices or proof: leave a hidden slot until a real one exists. Mark any line you wrote yourself as DRAFT.
+7. CLOSE. Roast once: what is missing, what is extra. Cut. List up to 5 decisions only the owner can make, each with your recommendation.
+
+Output, nothing else:
+Object: ... (part of: ...)
+For: ... | They believe: "..." | Stuck: ... | Result: ...
+The whole in one sentence: ...
+Structure:
+| # | Section | Job | Content | Rule |
+Laws: (structure, copy, form; each testable)
+Open for the owner: ...
+
+Rules: plain words, no jargon the user did not use, no decoration, no competitor framing, one idea per section.`,
   },
   {
     id: "aesthetic-palette",
@@ -2453,6 +2482,7 @@ const CONTEXT_KEY: Record<string, string> = {
 
 const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
   const { t } = useTranslation();
+  const taglineLockups = useTaglineLockups();
   // Copy that lives in the data above stays the English source; translate it at render.
   const suiteName = (category: string, english: string) => tr(t, `aiOsPage.suites.${category}`, english);
   const suiteTitle = (category: string) => tr(t, `aiOsPage.suiteTitle.${category}`, SUITE_TITLE[category]);
@@ -3392,8 +3422,8 @@ const AiOsPage = ({ focusCategory }: AiOsPageProps = {}) => {
                 existing indigo-violet glow palette. */}
             <div className="flex justify-center pt-6 pb-2">
               <img
-                src={youHoloLockup}
-                alt="YOU — be original."
+                src={taglineLockups.holo}
+                alt={taglineLockups.alt}
                 className="h-12 w-auto object-contain select-none"
                 draggable={false}
                 style={{ opacity: 0.88, filter: 'drop-shadow(0 0 18px rgba(140, 120, 255, 0.22))' }}

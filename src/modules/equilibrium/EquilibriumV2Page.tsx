@@ -53,6 +53,7 @@ import {
 import { SECTION_IDS } from "./types";
 import { EQ_INFO_COPY } from "./equilibriumCopy";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
+import { elongationFromProgress } from "@/lib/moonRing";
 
 /**
  * Equilibrium v2 — "Biologic Watch"
@@ -357,12 +358,13 @@ export const EquilibriumV2Page = () => {
             <div className="mt-4">
               <CycleEnergyBar
                 segments={LUNAR_SEGMENTS}
-                // Rotated display: Waning Gibbous = position 0 (Sasha
-                // 2026-05-18 round 2). Cycle math returns astronomical
-                // index from New Moon = 0; lunarDisplayIndex shifts by
-                // +3 mod 8.
+                // Rotated display: the Last Quarter (Fading Half, phase 1)
+                // = position 0, Celebrating last (Sasha 2026-12-04, #653).
+                // Cycle math returns astronomical index from New Moon = 0;
+                // lunarDisplayIndex shifts by +2 mod 8.
                 currentIndex={lunarDisplayIndex(cycles.lunar.segmentIndex)}
                 progress={cycles.lunar.progress}
+                currentMoonElongationDeg={elongationFromProgress(cycles.lunar.progress)}
                 prevLabel={cycles.lunar.prevLabel}
                 currentLabel={cycles.lunar.currentLabel}
                 nextLabel={cycles.lunar.nextLabel}

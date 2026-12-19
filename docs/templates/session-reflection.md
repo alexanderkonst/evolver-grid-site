@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: session-reflection
+button: "What the session really showed"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A support-first, evidence-based reflection of a live session, an infographic queue of frameworks born live, and a CRM pulse"
+calibration: "Every claim carries a timestamp or verbatim quote, support is at least as long as the critique, and Sasha names one thing he will do differently or draws one framework"
+attunement: "Read the whole transcript and mirror the session back to the practitioner: what was strong, what landed, the blind spots"
+input: "The full transcript, the client's CRM row and earlier session notes, the container's terms and the practitioner's goal"
+output: "A support-first reflection with snapshot, strengths, client words and blind spots, an infographic queue and a CRM pulse"
+examples: []
+feeds: [infographic]
+shift: "Craft (candidate shift in template)"
+summary: "The mirror after a live session: support first, blind spots with timestamps, frameworks born live → infographic queue, energy read, holonic read (session → container → product class → unique business → field), one move"
+status: "v1 (first applied 2026-11-04)"
+when:
+  - task: "Reflection after a client session"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Session Reflection: the mirror after a live session
 
 *Created 2026-11-04 by Evolver at Sasha's request (chat, dictated): «придумай шаблон, как ты мне будешь давать… рефлексию, поддержку в том числе, то есть не только искать какие-то негативные моменты, дырки, но… слепые пятна… что было очень круто… ловить фреймворки и делать из них инфографику… рефлексировать не только в рамках этой одной сессии… но и в рамках контейнера… подобных контейнеров… всего моего уникального бизнеса… каждого холонического уровня». First applied to a mentorship session the same day (private client file).*
@@ -10,6 +32,12 @@
 - As a part of the whole: the reflective turn of the Hexagon Cycle (PST 161) for client work: reality answered, the answer becomes compost for the next spark.
 - Siblings / repeats: session-script.md §same-day reflection (reflection *to the client*; this one is *to the practitioner*), holonic-seeing.md (the full 27-position instrument; §7 below is its light version), Pulse Protocol v1 (CRM write), testimonial-clips.md (verbatim quotes).
 - Status · applied in · last reviewed: v1 · 1 session · 2026-11-04
+
+### Awakened holon: four fields (§6a)
+- **Input:** The full transcript (read whole, never a summary), the client's CRM row and earlier session notes, the container's terms, the practitioner's stated goal for the container (section «Inputs»).
+- **Output:** A support-first, evidence-based reflection (snapshot, what was strong, what landed in the client's words, blind spots, and the rest of the sections in order), an infographic queue of frameworks born live, and a CRM pulse.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Business development (client work), sibling of [session-script.md](./session-script.md): the script runs the session, this mirrors it afterwards to the practitioner. The reflective turn of the Hexagon Cycle (PST 161). Related: [holonic-seeing.md](./holonic-seeing.md) (its §7 is the light version), [testimonial-clips.md](./testimonial-clips.md) (verbatim quotes), Pulse Protocol v1 (the CRM write).
 
 ## Inputs
 Full transcript (read it whole, never only a summary), the client's CRM row and earlier session notes, the container's terms, the practitioner's stated goal for the container.
@@ -79,3 +107,10 @@ What this template missed this time; candidate technologies; did the shift check
 | session-script.md (same-day reflection) | 2026-10-27 | the reflection-to-client sibling |
 | holonic-seeing.md | 2026-10-27 | the level structure of §7 (light version) |
 | CRM pulse practice (Pulse Protocol v1) | 2026-08 | timestamps, agreed-vs-received, private-repo rule |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

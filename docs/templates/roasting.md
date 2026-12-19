@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: roasting
+button: "«увидеть потенциал для роста!» (see the potential for growth)"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "The next version of an artifact, spec or strategy that carries everything the critique saw, with the one seed that survived"
+calibration: "The creator feels challenged and supported, and the next version scores higher on their gut (artifacts) or arrives as kinetic calm (strategies)"
+attunement: "Critique in rounds without fixing, then one synthesis, ending with the one irreversible move and a trace line"
+input: "The thing itself (text, file, screen or URL) with its level named, and the creator's wish for critique now"
+output: "The next version of the artifact, spec or strategy, the one seed that survived, the 27th (one irreversible move) and the trace line"
+examples: []
+feeds: []
+shift: "93 Vision ↔ Viability Balancing"
+summary: "The next version of anything: critique rounds without fixing (fidelity), the crash-test (viability), roast gates in builds, the live roast after a publish; synthesized from 5 sources"
+status: "in use (Appleseed, `deepen-*`, roast gates, live roasts)"
+when:
+  - task: "Critique / next version of anything"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Roasting: see everything wrong before fixing anything, then survive reality
 
 *Canonical template v2 (2026-11-27: rebuilt around the AI OS Iteration Suite, Wizard + Template form per [meta-template.md](./meta-template.md) §9). v1 synthesized 2026-10-27 by Evolver from three tellings of the roasting protocol, the roast-gate records, the strategy crash-test and the live roast of the game (Genealogy at the end). Newer Sasha-confirmed practice wins where tellings differ; older shapes stay as dated notes.*
@@ -13,6 +35,12 @@
 - **Siblings / repeats:** [holonic-seeing.md](./holonic-seeing.md) (the rounds are the same moves); [unique-business-canvas.md](./unique-business-canvas.md) §6 (the deepening engine is this protocol, productized); [spec-handoff.md](./spec-handoff.md) and [module-form.md](./module-form.md) (roast gates between build phases); `src/prompts/user/iterateStrategyCruciblePrompt.ts` (the crash-test in code)
 - **Version:** v2 · last changed 2026-11-27 · change log: v2 = Iteration Suite folded in (27 perspectives, watchdog, crash-test with stress signals, meta-crash-test, 10x, full cycle, tone anti-virus); Wizard added; v1 = 2026-10-27 synthesis
 - **Status · applied in · last reviewed:** in use · Appleseed, ICP / TP / Pain deepening, daily-loop roast gates (2026-01-27), UBB deep-context SoWs, the live roast of the game (2026-10-27) · 2026-10-27
+
+### Awakened holon: four fields (§6a)
+- **Input:** The thing itself (text, file, screen or URL) with its level named (artifact, strategy, build phase, live product, a template), and the creator's wish for critique now, not comfort and not a fix (Wizard W1, W2).
+- **Output:** The next version of the artifact, spec or strategy, carrying everything the critique saw, with the one seed that survived; the 27th (one irreversible move) and the trace line (W5, W6).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Consciousness development (seeing instruments), part of [meta-template.md](./meta-template.md); engine: [holonic-seeing.md](./holonic-seeing.md). Its modes (Roast, Another round, Crash-test, Full cycle, Build gate and others, §3) are its parts. Used as the deepening engine of [unique-business-canvas.md](./unique-business-canvas.md) §6 and as roast gates inside [spec-handoff.md](./spec-handoff.md) and [module-form.md](./module-form.md). Console button: «увидеть потенциал для роста!» (any artifact), see [console-button.md](./console-button.md) §5.
 
 ---
 
@@ -105,3 +133,10 @@ Everything generative: Appleseed, Excalibur, ICP, Promise, Pain, landing copy, p
 | PST 93 *Vision ↔ Viability Balancing* + `src/prompts/user/iterateStrategyCruciblePrompt.ts` | 2026-06-05 | AI-codified from Sasha's dialogue | the viability axis; the three-question crash-test; ashes; kinetic calm; the evolutionary record sentence |
 | Game blueprint §14.8 *Live roast* (`docs/02-strategy/game_of_being_you.md`) | 2026-10-27 | Evolver, accepted into the blueprint | the full live sequence (holonic seeing → roasts → 12 crash-tests); the meta-roast that produced the acceptance walk |
 | AI OS Iteration Suite (`src/modules/ai-os/AiOsPage.tsx`, category iteration; `src/prompts/user/roastPrompts.ts`) | 2026 (v3.0 holonic seeing) | Sasha's prompts, live on `/ai-os/iteration` | the 27-perspective frame (13 · 14–25 · 26 · 27), watchdog and Mi-Fa check, crash-test with stress signals, meta-crash-test, 10x, full cycle v1→v3, quality check, tone anti-virus |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

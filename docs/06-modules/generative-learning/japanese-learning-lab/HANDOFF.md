@@ -106,3 +106,15 @@ Latest November 20: session 028 complete, three noun-description tasks. Next: an
 
 
 November 20 explanation standard: language master v1.30 and skill master v1.10 now include the approved concrete noun-description explanation, plus three tutor-proposed examples. Use familiar before/after expressive possibilities, useful new meanings and why this key fits now. The keybook preserves the full approved Russian wording.
+
+
+Latest November 29: session 029 closed after three tasks. Read sessions/029/record.md. Next: familiar-word noun description with one role change at a time. Permission was initially recalled; role particles and desire needed cues. Russian aligned prompts, romaji feedback.
+
+
+Latest November 30: session 030 closed after three tasks. Read sessions/030/record.md. Sunde iru introduced before noun after sumu reminder; hanasu also reminded. Final described-friend recipient sentence built independently within the lesson. Next: another short action-before-noun use in a fresh context.
+
+
+Latest December 5: session 031 closed after three tasks. Read sessions/031/record.md. Select a distinct useful operation with familiar vocabulary; explanatory n desu is only a candidate requiring preparation. Keep Russian aligned prompts, romaji feedback and brief concrete key rationale.
+
+
+Latest December 7: session 032 complete. Explanatory n desu taught with iku, agetai, matte iru. See sessions/032/record.md. Next: new familiar explanatory context, possibly explanatory question after preparation. Three short aligned prompts.

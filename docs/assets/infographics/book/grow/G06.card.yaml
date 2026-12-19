@@ -1,0 +1,17 @@
+# Book chapter 4.2 (Branch B: Grow · next courses: Activation of Inner Vision, Nature). Words: Sasha's course text. Sasha 2026-11-30 «Да!».
+id: G06
+chapter: '4.2'
+number: 6
+of: 8
+title: Every month is a small year
+caption: Clarity first, then the work, then the fruit. Gratitude is the fuel for what comes next.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: Nature · Moon
+  photo: M01-halfmoon.jpg
+  seed: Seed half
+  harv: Harvest half
+sources:
+- 'src/locales/en/common.json courseNature (promises, lead) and docs/08-content/nature_mini_training.md: promises M01, M03, M04; module names The Seed Half, The Harvest Half'
+- photos/M01-halfmoon.jpg (Hark, generate_image 2026-11-30)

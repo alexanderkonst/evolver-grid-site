@@ -6,7 +6,7 @@
 - **Scope:** Module 3, branch 3.4 "AI setup" (notebook: «ИИ СЕТАП»)
 - **Status:** draft v0.1, prepared by Hark for Sasha (Aleksandr Konstantinov). Nothing here is decided until Sasha says so.
 - **Template:** spec-handoff (nearest; see [template-router.md](../../templates/template-router.md))
-- **Sources:** Sasha's notebook rows «ИИ СЕТАП» (Module 3 notes, 2026-11-20/21; transcribed rows B1-25…B1-42, B1-53, B1-85 in [golden_age_canon.md](../golden_age_canon.md) §3–4) · Module 3 map rows 22–36 (Hark working file, not in repo; same rows as canon "Ring · My AI") · [ai-familiar_tracker.md](../../specs/ai-familiar/ai-familiar_tracker.md) (AIF) §16–20 · [template-router.md](../../templates/template-router.md) · [holonic-prism.md](../../templates/holonic-prism.md) · [holon-core.md](../../01-vision/holon-core.md) §Controller · [ai_os_v6_plan.md](../ai_os_v6_plan.md) · [product_brief.md](../../04-products/product_brief.md) (PB) §0.2, §6 · [personal_intelligence_setup_playbook.md](../../03-playbooks/personal_intelligence_setup_playbook.md) (PISP) · [interface_almanac.md](../../ai/interface_almanac.md) · [ai_matchmaker_brief.md](../ai_matchmaker_brief.md) · `src/App.tsx` routes `/ai-os`, `/ai-os/{clarity,iteration,vibe-code,design}`, `/ai-os/work-with-us`, `/ai-os/benchmark`, `/game/your-ai`, `/license`.
+- **Sources:** Sasha's notebook rows «ИИ СЕТАП» (Module 3 notes, 2026-11-20/21; transcribed rows B1-25…B1-42, B1-53, B1-85 in [golden_age_canon.md](../golden_age_canon.md) §3–4) · Module 3 map rows 22–36 (Hark working file, not in repo; same rows as canon "Ring · My AI") · [ai-familiar_tracker.md](../../specs/my-ai/ai-familiar_tracker.md) (AIF) §16–20 · [template-router.md](../../templates/template-router.md) · [holonic-prism.md](../../templates/holonic-prism.md) · [holon-core.md](../../01-vision/holon-core.md) §Controller · [ai_os_v6_plan.md](../ai_os_v6_plan.md) · [product_brief.md](../../04-products/product_brief.md) (PB) §0.2, §6 · [personal_intelligence_setup_playbook.md](../../03-playbooks/personal_intelligence_setup_playbook.md) (PISP) · [interface_almanac.md](../../ai/interface_almanac.md) · [ai_matchmaker_brief.md](../ai_matchmaker_brief.md) · `src/App.tsx` routes `/ai-os`, `/ai-os/{clarity,iteration,vibe-code,design}`, `/ai-os/work-with-us`, `/ai-os/benchmark`, `/game/your-ai`, `/license`.
 - **Out of scope:** the Unique Business playbook, session method and `/playbook` copy (Sasha's zone). This spec links to them nowhere and changes nothing in them.
 - **Single source of truth:** this file holds only the 3.4 gap analysis, the fit between parts, and the open forks. Every existing fact stays in its own doc; here it is a link.
 
@@ -59,7 +59,7 @@ Related, outside 3.4 (link only): My AI as the connector between founder+AI pair
 
 The others then hold one thing each and link to the router for the list:
 - [holonic-prism.md](../../templates/holonic-prism.md): one template, the first button; its prompt only.
-- AIF §20.3 ([ai-familiar_tracker.md](../../specs/ai-familiar/ai-familiar_tracker.md)): how buttons render and behave in My AI (generative UI, 1–4 per turn, chat optional); no button list.
+- AIF §20.3 ([ai-familiar_tracker.md](../../specs/my-ai/ai-familiar_tracker.md)): how buttons render and behave in My AI (generative UI, 1–4 per turn, chat optional); no button list.
 - [holon-core.md](../../01-vision/holon-core.md) §Controller (H0.A): which holon each button serves (IDs); no button list.
 - [golden_age_canon.md](../golden_age_canon.md) Ring rows "Controller" and "Template router": status + link to the router.
 

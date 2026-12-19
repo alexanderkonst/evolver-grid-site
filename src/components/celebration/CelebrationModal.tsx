@@ -2,7 +2,7 @@
  * CelebrationModal — Day 80 Wave 2 (Sasha 2026-05-22), copy revised
  * Day 80 Wave 2.1 in Sasha's voice.
  *
- * Per-save celebration modal fired by Top Talent / Mission / Assets
+ * Per-save celebration modal fired by Top Talent / Assets
  * after the user crystallizes a primitive. Implements the
  * Transformative-Result Pattern from
  * docs/03-playbooks/integrated_product_building_workflow.md:
@@ -46,7 +46,11 @@ import { useEntryPath } from "@/contexts/EntryPathContext";
 import LeaveParticle from "@/components/game/LeaveParticle";
 import { markParticleInvite, useVillageParticles } from "@/hooks/useVillageParticles";
 
-export type CelebrationPrimitive = "talent" | "mission" | "assets";
+/**
+ * The primitives that still raise this modal. The mission is not one: Mission Discovery ends on
+ * its own Outro screen, and nothing has fired a `mission` celebration since WP-5 (#639).
+ */
+export type CelebrationPrimitive = "talent" | "assets";
 export type CelebrationVariant = "regular" | "graduation";
 
 export interface CelebrationPayload {
@@ -82,13 +86,6 @@ const REGULAR_COPY: Record<CelebrationPrimitive, CopyBlock> = {
         primaryLabelKey: "celebrationModal.discoverMyMission",
         primaryPath: "/mission-discovery",
     },
-    mission: {
-        headlineKey: "celebrationModal.missionHeadline",
-        statementKey: "celebrationModal.missionStatement",
-        psKey: "celebrationModal.missionPs",
-        primaryLabelKey: "celebrationModal.mapMyAssets",
-        primaryPath: "/asset-mapping",
-    },
     assets: {
         headlineKey: "celebrationModal.assetsHeadline",
         statementKey: "celebrationModal.assetsStatement",
@@ -101,7 +98,6 @@ const REGULAR_COPY: Record<CelebrationPrimitive, CopyBlock> = {
 /** Where each primitive lives in the Digital Village (WP-17: the place to leave a particle). */
 const PRIMITIVE_PLACE: Record<CelebrationPrimitive, string> = {
     talent: "reception",
-    mission: "house",
     assets: "house",
 };
 

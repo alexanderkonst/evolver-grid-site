@@ -59,7 +59,7 @@
 
 ## Contents
 
-1. [This Week's Scope](#-this-weeks-scope-april-7-13)
+1. [Focus — December 2026](#-focus--december-2026-etalon-to-the-january-launch)
 2. [Waiting On](#-waiting-on)
 3. [Current Status](#current-status)
 4. [Active Backlog](#-active-backlog)
@@ -78,105 +78,128 @@
 
 ---
 
-## 🌒 This Week's Scope (September 8 - 14, 2026)
+## 🌕 Focus — December 2026: Etalon to the January launch
 
-> **Energetic context:** the instrument is built; now it has to touch strangers. Gleb's The Crossing is in delivery (the first paid container). The three-stream outreach system and the Commercial OS tool are operational, and the first cold conversation has landed (Danil, Day 177). The week's real edge: convert cold signal, not only warm relationships. Running alongside: the corpus-sync pass (this SoW) to bring every mirror current.
+> **Goal (Sasha, 2026-12-06 13:57 MST):** prepare Etalon for launch in January 2027. Order is Sasha's. The roadmap is updated when we update it (Sasha, 2026-12-06 14:10: this file is the single source for platform insights).
+
+**▶ Order of work now (Sasha, 2026-12-15 21:17 MST; first in this roadmap):** (1) the four inventory docs land (PR #701, graph untouched); (2) **Theory of Everything written in full**, done when Sasha says «записано»; (3) shift the corpus to «one voice» (Equilibrium step); (4) import the 495 concepts into the graph ([inventory](../core/synthesis/inventory-2026-12.md)); (5) the remaining ~660 docs in batches ([§7d](../core/synthesis/roadmap-through-map-2026-12.md)). The graph is not groomed before step 4.
 >
-> *Prior scope (Aug 25-31: The Crossing delivery, Boardy follow-ups, Quiz, auth watch) is superseded and lives in git history + `session_log.md`. Items still live are carried below. The Tribe-1 "first $555 stranger from the funnel" note remains in Active Backlog.*
+> *Etalon in seven steps (the system description): [`docs/core/etalon.md`](../core/etalon.md#the-system-in-seven-steps-sasha-2026-12-06). Invitation rules: [`outreach_strategy_2026-07.md`](outreach_strategy_2026-07.md#v41--december-6-2026--selective-invitation-to-the-founders-collective).*
 
-| # | Item | Path | Status | Notes |
-|---|------|------|--------|-------|
-| C0 | **Equilibrium Task Flow — top priority (Sasha, 2026-10-16)** | Product / Founder OS | 🔴 top priority | Subtask level (unlimited) under Tasks; DO NOW split by owner (HUMAN = 1, AI = unlimited); caps 3 workstreams × 3 tasks; Equilibrium becomes the single source of truth for the Hark panels EQUILIBRIUM and AI WORK IN PROGRESS, promote to Do Now from the panel. Phases: 1 backend + ops, 2 app UI (`@claude`), 3 Hark panels (Hark), 4 lunar integration. Open decisions D1–D10 (incl. workstreams 4 → 3). Spec: [`equilibrium_task_flow_spec.md`](../04-products/equilibrium_task_flow_spec.md) |
-| C1 | **Run the three streams — convert first cold conversations** | GTM / Outreach | 🔴 the live edge | Streams A/B/C + "the cross." Commercial OS tool runs the searches (query rotation, watch-lane). First cold conversation: Danil (Day 177). Follow the first-session runbook; log outcomes to the CRM contract. Strategy: `outreach_strategy.md` v4.0, ops v2.0 |
-| C2 | **Gleb / The Crossing — continue delivery** | Delivery | 🟢 running | $2,000/2mo, $1,000 received, $1,000 due before session 5. Deliver at quality; keep the 5-vector framework co-development inside the container. Surface: `/products/crossing` |
-| C3 | **Corpus sync (this SoW) — WP3-WP6** | Corpus | 🟡 in progress | WP1 (owners) + WP2 (logs) done this pass. WP3 (method) gated on D2/D4. WP4-WP6 follow. Spec: `docs/specs/corpus-sync/scope_of_work.md` |
-| C4 | **Quiz Phase 2 → Phase 3** | Product | 🟡 in build | `/quiz2` build; `/quiz` legacy live. Phase 3 retrodiction against known clients not yet run |
-| C5 | **Boardy / warm strategic follow-ups** | GTM / Tribe 2 | 🟡 Sasha's move | Lola, Peter, Yulia; Marc Winn, Brenda Kuri. Decide the follow-up shape per contact; log to the CRM |
-| C6 | **Karime — full-blown program design** | Build (her holon) | 🟢 ongoing | Her practice is live. Design her full program (Victoria as certain buyer); pricing after the product exists. Sasha guides; her clients are hers |
-| C7 | **Fathom account separation** | Infra / hygiene | 🟡 Sasha's move | Split Karime's Fathom from Sasha's so client rosters and future reconciliations don't cross streams |
-| C8 | **UBB artifact-chain reconciliation** | Methodology / Product | 🟡 open | Canonical chain now includes Shadow and Proof; Specificity Test must precede Lead Magnet; Surface Inventory must feed Reach / Delivery / Spread / Tuning Fork / DM. Reconcile runtime only after reviewing current `/ubb` dependencies; do not create a parallel spec |
-| C9 | **UBB phenomenon-naming language guard** | Methodology / Product | 🟡 open | Add the Day 166 language law to generation + improve prompts: vague `this` / `it` / `thing` / `system` / `process` cannot conceal a load-bearing person, tension, action, object, or result |
+| # | Item | Status | Notes |
+|---|------|--------|-------|
+| D2 | **Player path** | 🔴 open | Sasha dictates the player path first, then the platform conformance pass against Etalon (design, usability, every screen, navigation), so nothing is fixed twice (Sasha, 2026-12-01) |
+| D3 | **Tidy the academy** | 🔴 open | [Card](../tasks/D3.md) |
+| D4 | **Prepare group containers** | 🔴 open | [Card](../tasks/D4.md) |
+| D5 | **Polish the site** | 🔴 open | [Card](../tasks/D5.md) |
+| D6 | **Prepare the digital village** | 🔴 open | [Card](../tasks/D6.md) |
+| D7 | **Let players add villages** | 🔴 open | [Card](../tasks/D7.md) |
+| D8 | **Shared text chat with AI moderation** | 🔴 open | [Card](../tasks/D8.md) |
+| D9 | **Design the AI console and My AI** | 🔴 open | [Card](../tasks/D9.md) |
+| D10 | **Skill tree, quest tree (synthesis)** | 🔴 open | [Card](../tasks/D10.md) |
+| D11 | **My AI through three prisms** | 🔴 open | Plus compute and payment done right (cheap model free, frontier model paid); take the core of the most advanced AIs (Orion, Hark, etc.); add self-knowledge to the console (sports, film recommendations, etc.). My AI is the first product, MVP by January; the engine is ready (Sasha, 2026-12-05 18:23). Why it wins (Sasha, 2026-12-05): belly = raw model power, head = narrow technique (prompts, agents), heart = precise understanding of the person, almost empty in the market; market personalization rests on clicks, not on the person's gift. MVP gap brief: not yet («рано», 2026-12-05) The site is the console, no separate console (Sasha, 2026-12-06 16:23 MST; Technology 190). Three intersecting circles: uniqueness of the AI (hyperpersonalization, console buttons), models (for everyone, companies included), activation (Sasha's original work grounding metaphysics). Page architecture by segment: my_ai_page_architecture.md. |
+| D12 | **Default page designs** | 🔴 open | **First priority, mandatory** (Sasha, 2026-12-06 15:19 MST: «это обязательно и в первую очередь»). AI slop crept into the pages; without defaults we redo a lot later. Conceptual architecture v0.1: [`specs/default-design/architecture.md`](../specs/default-design/architecture.md) (2026-12-06). |
+| D13 | **My AI infrastructure, phase 1** | 🔴 open | Understand this month what My AI means as infrastructure at the first stage (Sasha, 2026-12-06 16:23 MST: «Надо будет реально понять в этом месяце»). Starting point: the site is the console, no separate console (Technology 190); corpus as a retrieval layer close to the AI's core; models as plug-ins. Corpus in three layers (Sasha, 2026-12-06 16:40 MST: «записывай в раздел про Мой ИИ»): see **My AI** block below. |
+| D14 | **The Unique Business artifact (etalon of the output)** | 🔴 open | [Card](../tasks/D14.md). Show people the finished thing they get; AI then builds unique businesses for people from the etalon (Sasha, 2026-12-10 15:11 MST: «настало время наконец создать артефакт уникального бизнеса») |
 
----
+**🎼 Through the map (yardstick, Sasha's yes 2026-12-17):** each item names the note it moves on the [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md#5--the-snapshot-where-we-stand-on-all-56-notes-2026-12-17) (O = octave, · = note). Progress = a note reached and proven, not a task closed.
+- **The two weak spots the snapshot shows, now first in line:** O1 · 3→4 (the inventory's 495 concepts into the graph; the push from outside) and O1 · 6 for meaning (a change to the core triggers a coherence check, not only code tests).
+- D12 default designs, D5 polish → O1 · 3 (one voice in form)
+- D10 skill tree × quest tree → O1 · 4 (the graph)
+- D2 player path, D14 Unique Business artifact → O2 · 3 (shared etalons, each person's facts stay theirs)
+- D9, D11, D13 My AI → O5 · 4 (authors, AIs and etalons linked by name and face) and O2 · 3
+- D8 shared chat, D6–D7 villages → O2 · 2 (corpora seen together)
+- D3 academy, D4 group containers → O2 · 5 (grows from everyone's runs)
 
-## 🌑 Sprint Scope · April 14-20 (historical record)
+**🧭 The whole in five streams (Hark's synthesis, Sasha 2026-12-07 13:03 MST: «синтез все упростил ничего не теряя»)**
+- **Aim:** in January a person enters through their own door and walks one path where My AI comes to know them.
+- **1. Form:** D12 default designs (first priority), new navigation, D5 polish.
+- **2. Catalog = the holonic app store of etalons (Sasha, 2026-12-07 13:03 «Нравится идея каталога!»; meaning set 14:01, see block below):** module_taxonomy.md v3.3 is its starting list.
+- **3. Player path:** D2 (Sasha dictates), game path, deep reveal as self-initiation, Excalibur once per moon, UBB chain.
+- **4. My AI:** D9, D11, D13, commercial form, player harness.
+- **5. People and world:** prism landings, D3 courses, D4 circles, D6–D7 villages, D8 shared chat, profile → offer pairs, market quests, LinkedIn.
+- **Word feeds all five:** book v1, infographics, formalization.
+- **Dependencies, not dates:** Form → Catalog → Path → My AI on the path → doors.
+- **Nothing is deferred past January** (Sasha, 13:03: disagrees with deferring). **Reveal as My AI's first experience: decided later** (Sasha, 13:03); core flow, needs his yes.
 
-> **Energetic context:** Oyi Mexico intensive WRAPPED April 17 — 4-day collective-venture hacker-house delivered. Kirill joined the collective April 18 as the 7th founder. Karime proposed a collective call to reveal individual magic + exchange full sessions. Sasha invited Sergey/Karime/Sandra/Alexa to the NEXT hacker-house. The 7 originals are now co-identifying as a "we" — own vocabulary emerging (`#OperationTimeCapsule` · `#UniqueIsALifestyle` · `#WeGoodOvaHere` · "Earth Ship" · "the 7th note in the octave").
+**🧩 The holonic app store of etalons (Sasha, 2026-12-07 14:01 MST, his words in meaning)**
+- Everything in the system is a module. The whole system is a holonic, modular etalon, so **every module is itself an etalon**. Hence quality control matters so much.
+- Every module is a product at some stage of readiness, in perspective a commercial product; many are already productized that far.
+- Every product moves toward its packaged form: **a button with a transformational result**, what is meant by an app.
+- So **everything in the system is a holonic app store of etalons**: etalon = module = product = button = app.
+- Each one lives in three places at once: in the game, in My AI, and in its own meta-module. That is the holonicity.
+- **Meta-modules named so far:** Training Center; My AI console (grew out of the AI OS suites); skill tree = the player's development, in essence the Academy's interface; the game path.
+- **Game path, RPG-style:** main quests (EN "main quests", also "main story quests"; RU «основные / сюжетные квесты») and optional side quests (EN "side quests"; RU «побочные квесты»), taken in any order, wherever the player is drawn.
+- **Where this leads:** understanding what the game path will be, which quests are main and which optional, which modules exist, and how to organize all of it into the **navigation of the game**. Part of D2 and the navigation instrument.
+- **Rooms as a fourth pane: not accepted** (Sasha, 14:01: visually looks bad; a giant design decision that intuitively does not land; it duplicates pane 2). **Develop pane 2 instead** to show nesting.
 
-| # | Seed | Path | Priority | Notes |
-|---|------|------|----------|-------|
-| W1 | ~~Oyi Mexico Intensive (Mon-Sun)~~ → **DELIVERED Apr 14-17** | Build | ✅ | First in-person intensive at length wrapped Apr 17. 4 days of creativity, then a "lil alone time" prescription. Oyi: *"This may be the best view in town. I am thankful."* Licensing negotiation window used. See Completed for full summary |
-| W1b | **Next hacker-house — scale from 2 to more** | Build + Collective | 🟡 | *new Apr 18.* Sasha invited Sergey, Karime, Sandra, Alexa to the next iteration. Oaxaca or equivalent Pacific-coast venue. Format: freedom, fulfilment, joy, good vibes, fruits, scooters. Timing: TBD post-Mexico wrap, after the founder-collective call |
-| W1c | **Founder-Collective Call — orchestrate** | Collective | 🔴 | *new Apr 18.* Karime proposed: each founder reveals magic in a small window, then exchange full sessions from there onwards. Tribe: all 7 (Alexander · Oyi · Sergey · Alexa · Sandra · Karime · Kirill). Cadence: still open (seeded-spontaneity default from Decision 3 applies). Owner: Sasha to pick date once Karime back on-screen next week |
-| W1d | **Kirill onboarding — 7th founder entry** | Build | 🟡 | *new Apr 18.* Already in CRM as COLLABORATOR / licensee. Now in founder collective chat. Canvas not yet run. Path: ZoG → Ignition → Build cohort slot, same flow as the other six. His own projects (QWATRA, GrowFox) cross-link as co-venture candidates |
-| W2 | ~~Oluwa Adams Livestream (Wed 10:30am CDMX)~~ → **April 15 transmission landed impromptu** | Build + Distribution | ✅ | Happened April 15 as three-way Zoom (Sasha + Oyi + Oluwa), 80 min, Fathom recorded. 6 anchor formulations, 2 witness formulations, 3 decisions surfaced. Metabolized into 7 corpus artifacts |
-| W3 | **Patricia Reed ZoG follow-up** | Sales | 🔴 | Did she paste back the JSON? Get her distilled uniqueness score. Pipeline → quiz completion |
-| W4 | **José da Veiga ZoG quiz** | Sales | 🔴 | Guide to quiz. He watched video, articulated the exact pain. Ready |
-| W5 | **Karime: Score Myth + Tribe v1.2** | Build | 🔴 | Body-score only. Heartbreak rewrite awaiting validation. `[hold]` — canvas work on another founder; Sasha drives, pulse doesn't touch (see *Other Founders' Canvases* section) |
-| W6 | **Sandra agreement** | Business | 🔴 | Name the revenue share. She asked. Rec: 33% from first $10K |
-| W7 | **Taylor & Tracy checkpoint** | Business | 🔴 | Professional conversation. Are they in or out? $3K each pending |
-| W8 | **Infographic Episodes — visual production** | Content | 🟡 | **~60% complete.** Founder creating from inspiration |
-| W9 | **Content Pillars execution** | Content | 🟡 | Two pillars locked: (1) Talents → Business, (2) AI. First content from both |
-| W10 | **Terrina Cavendar** | Sales | 🟡 | In Mexico this weekend. Organic conversation |
-| **REPURPOSE TRACK** (new — from April 15 transmission) | | | | |
-| W11 | **Oyi licensing negotiation — v1 deal terms** | Business + Distribution | 🔴 | Sasha said yes. Use 11-row checklist in `open_questions_from_oyi_session.md`. Target: signed v1 by end of Oyi's Mexico week |
-| W12 | **`/playbook/discover` polish** (P0 unblock) | Infra | 🔴 | Brief written (`ai_tasks/PENDING_playbook_discover_polish.md`), assigned to Codex. Must be green before Oyi pushes to list |
-| W13 | **Long-form essay v1 — April 15 transmission** | Content | 🔴 | Outlined in `docs/08-content/april15_repurpose_plan.md`. Draft to be written. Freeze for 90-day Oyi window |
-| W14 | **Shorts bundle — 7 clips with timecodes** | Content | 🟡 | Queue exists in repurpose plan. Production pending. First 2-3 go public after v1 essay lands |
-| W15 | **Decision 3 — three-way call cadence** | Strategy | 🟡 | Still open. Recommended default: seeded spontaneity (2/month, 48h-out scheduling). Sasha to answer |
-| W16 | **Hero copy swap on `/`** — new line: *"Find your top talent. Productize it. Build it, Launch it, Scale it Alongside Other Purpose Entrepreneurs."* | Funnel | ✅ | Shipped 2026-04-18 in Cowork lane. `MethodologyLandingPage.tsx` h1 swapped; gradient span moved from "Monetize it." to "Productize it." Names the *holonic* offer in plain English and mirrors the value-ladder rungs. Git/deploy = Sasha's surface |
-| W17 | **Hero + playbook-circle rework on `/`** — above-fold guarantee, 7-step legibility, ME-inactive at fresh state | Funnel | 🔴 high/high, **med compute** | Composite. Tracked in Funnel Clarity Sprint as F1b. Five sub-items (see sprint section). One Claude Code brief covers all five |
-| W18 | **Profile Settings → Settings consolidation** | UX / Platform | 🟡 med/low, low compute | Profile Settings currently lives in ME as a separate surface. Should be a section *inside* the platform's main Settings. Remove the duplicate ME entry; redirect deep-links. Tracked in Active Backlog as Item 28 |
-| W19 | **Email gate → smooth, shell-native (kill `/auth?claim=true` full-screen view)** | Funnel UX | 🔴 high/high, med compute | Current claim-mode in `Auth.tsx` is a standalone light-gradient full-screen with 2-sentence explainer — reads like a third-party checkout. Replace with a thin inline/modal capture *inside* `GameShellV2`. One-line copy. Part 1 of brief `ai_tasks/PENDING_email_gate_and_zog_in_shell.md`. Cross-ref: F2a |
-| W20 | **`/zone-of-genius` and all sub-screens inside `GameShellV2`** | Funnel UX | 🔴 high/high, med compute | All ZoG routes (entry, landing, assessment, Step1-4, Appleseed, Excalibur) must render natively inside the platform shell with all existing in-built logic intact. Resolve the duplicate `/zone-of-genius` route in `App.tsx` (public + RequireAuth). Part 2 of brief `ai_tasks/PENDING_email_gate_and_zog_in_shell.md`. Cross-ref: F2b |
+**🌑 Next moon cycle: Sasha's list (handwritten, given 2026-12-07 12:46 MST; new moon ~2026-12-08). Order is Sasha's; arrows show where each item lives.**
 
----
+> **The whole, as Hark mirrored it and Sasha confirmed (2026-12-07 12:55 MST: «все откликается»):** a cycle of gathering into one and packaging, not new building. Four movements: (1) one whole: one roadmap, map of key documents, modules = products = buttons, holonic app store, Founder OS placed; (2) form: page design, navigation, polish, game path (D2, D5, D12); (3) word: book v1, infographics, courses from ready material, formalization; (4) people and money: circles, villages and places of power, profile → offer pairs, My AI in commercial form, LinkedIn. Liveliest item: the reveal as self-initiation, joining game path, My AI (heart) and courses.
 
-## 🎯 Funnel Clarity Sprint — Landing → Playbook (April 16-20)
+*Sheet 1, "Next moon cycle planning"*
+- New page design → D12
+- This planning task itself → this block
+- List of the most important documents and their functions → new; also the "Map" layer of the corpus (D13)
+- List of modules = products = buttons → new; console buttons (D9, D11)
+- Infographic from the conversation with Karime → send to her (Sasha sends)
+- Put the roadmap in order → this block + one roadmap (below)
+- New infographic → open (which one: Sasha)
+- Holonic app store: organize its understanding and terms → new; the "head" of the player harness
+- Gleb's infographic into the book → book
+- Bring My AI to a commercial form → D11, D13
+- First version of the book → reopens "Evolutionary Book of Life" (Parked, captured 2026-10-14)
+- Deep top talent reveal as a self-initiation: a hyper-personalized self-knowledge journey, a mini-training in ME → new; core flow, any change needs Sasha's yes
+- NEXT items into the one roadmap → done here
+- Place Founder OS where it belongs → open (where: Sasha)
+- New platform navigation → D2, D5 (navigation instrument)
+- Study Daniel Ospina's project and angle → new, research
 
-> **Intent:** close the loop between the landing page (7-step circle infographic = "the store") and the playbook pages, so a visitor can land → complete Step 1 (ZoG) → land back inside the logged-in shell with Step 2 visibly unlocked → buy any paid step via Stripe. Infographic treated as the store; every locked node previews price + inclusions + CTA; progressive reveal drives progression; emotional payoff on Step-1 completion.
->
-> **Lane split:** Cowork (this file) holds the spec and the small corpus/UI patches. Multi-file `src/` + `supabase/` work goes to Claude Code (parallel lane) — Codex is no longer in rotation as of 2026-04-17.
+*Sheet 2, "Next"*
+- New courses from ready material → D3
+- LinkedIn reach-outs → running (invites); messages are Sasha's
+- Village creator + cult places (San Pancho, Bali) → D6, D7
+- Game path → D2
+- Continue the formalization → formal work (theory)
+- Circles: men's circles (Nettle), my calls on the latest in the track, venture-studio calls → D4
+- Clean and polish the system and the game → D5
+- Profile → offer pairs → new; market and Founders Collective
+- Client session → infographic update → session delivery layer
 
-### Decisions landed
+**Live tails from earlier sprints (moved here 2026-12-07; history in [`docs/archive/roadmap_history_2026-04_and_09.md`](../archive/roadmap_history_2026-04_and_09.md))**
+- **F14 duplicates in the corpus:** waits on Sasha's call per pair since September ([`corpus-sync/scope_of_work.md`](../specs/corpus-sync/scope_of_work.md)); Karime canvases stay held.
+- **UBB artifact chain + phenomenon-naming guard (ex C8–C9):** part of D2, fixed in the same pass as the player path. Chain includes Shadow and Proof; Specificity Test precedes Lead Magnet; Surface Inventory feeds Reach / Delivery / Spread / Tuning Fork / DM; the Day 166 language law in generation + improve prompts. No parallel spec.
+- **Fathom split with Karime (ex C7):** status unconfirmed; Sasha's move.
 
-- **Q1: Step 2+3 and Step 4+5 commercial packaging? → Bundle both pairs.** Final call 2026-04-17 after the copy drop + reflection: **steps ≠ containers**. The 7 UI steps are methodological stages; commercial containers bundle the steps that belong together as one act of commitment. Two bundles: **Ignition ($555)** = Steps 2+3 (Sharpen ~60 min + Structure ~90 min, one Stripe checkout, "Bundled with Step N" eyebrow on the popover); **Build ($1,111 upfront + $2.5K capped rev share)** = Steps 4+5, cohort not 1:1 (Witnessing Effect + the 1:1 drain Sasha is currently carrying across 6 founders — cohort is an accelerant, not a compromise). Implementation: `PLAYBOOK_STEPS[1,2].price = "$555"` with `bundleWith: [3]`/`[2]`; `PLAYBOOK_STEPS[3,4].price = "$1,111 + rev share"` with `bundleWith: [5]`/`[4]`. `stageToStep()` maps `offer_complete`/`recipe_complete` → 4 (Ignition done → Build active). Canvas v3.0 mapping in `alexanders_unique_business.md`.
-- **Q2: Claude Code vs Cowork lane? → Parallelize.** Cowork (this chat) = real-time strategy, corpus editing, session metabolism, surgical patches. Claude Code = fire-and-forget multi-file passes (e.g. Stripe webhook + edge function + schema migration together) that run in parallel while Sasha works on copy or strategy in Cowork. Coordination via `roadmap.md` + `ai_tasks/` briefs when handoff is needed. No more Codex lane.
+**My AI: the section (hub: [`docs/specs/my-ai/README.md`](../specs/my-ai/README.md); D9, D11, D13)**
+- **Three circles:** Your AI (hyper-personal; the site is the console, Technology 190), Models (commodity, for everyone; cheap free, frontier paid, bring your own), Activation (the signal switches the AI on; the evolutionary core).
+- **Corpus in three layers (D13, Sasha 2026-12-06 16:40 MST):** (1) Core: Etalon, the player's signal and the glossary always sit in the AI's context; (2) Map: the corpus table of contents; (3) Search: the whole corpus as vectors in the site's Supabase, the AI finds quotes with their source itself. The original stays in the repo and syncs on every commit.
+- **Page:** spec [`docs/specs/my-ai/page-spec.md`](../specs/my-ai/page-spec.md), canonical URL `/ai` (`/myai`, `/my-ai` redirect), default segment advanced AI users, five segment variants.
+- **Shift technologies:** 190 The Site Is the Console; 191 The One-Person AI Company.
 
-### Tasks
+**Several prism landings for the January launch (Sasha, 2026-12-06 15:03 MST; corrects the 14:52 "My AI as the single hook" reading)**
+- **Live 2026-12-06:** `/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/unique-business`. Their way of presenting is the standard for audience pages and the base for D12 (Sasha, 16:48 MST): [`docs/specs/prism-landings/spec.md`](../specs/prism-landings/spec.md).
+- The whole is offered through several landings, each one the whole system seen through the prism of one aspect (positioning per prism).
+- Invitations go to each person under the aspect that interests them most.
+- Each entry (facet) gets its own landing, then its own splash screen (Sasha, 2026-12-06 15:22 MST). Today: game landing; system landing (Etalon, /etalon); AI landing (My AI, in progress).
+- Village entry: probably a separate entry, at least a landing; some villages are likely ready for it (Sasha, 15:22). Facets = facets of the evolutionary avant-garde (Sasha, 15:25): each tribe that sees the breakthrough through its own lens gets its entry. Hark's candidates beyond game, system and AI: regeneration and ecovillages; network states and decentralization; consciousness growth; metacrisis and integral thinkers; unique business and founders. Choice is Sasha's.
+- My AI (an AI that knows you, switched on through your signal of uniqueness; cheap model free, frontier paid) is one of these prisms, not the only hook. Its working minimum still rests on D9 and D11.
+- **The gadget entry (Sasha, 2026-12-06 14:52):** whoever wants a cool new gadget thinks they are entering My AI; the splash screen and video change with who they are in the game. From there the process itself unfolds: game, through AI, economic, and so on. This resolves the long-standing block "everything together, but none of it one thing": the whole enters through whichever face fits the person.
 
-| # | Item | Lane | Priority | Notes |
-|---|------|------|----------|-------|
-| **QUICK WINS (Cowork, shipped 2026-04-17)** | | | | |
-| F0a | Panel 3 background opacity → raised to `bg-[#0a0a1a]/60` | Cowork | ✅ | `GameShellV2.tsx` L471 — legibility restored over Mux loop |
-| F0b | ME rail flicker — gated `unlockStatus` on `profileLoaded` flag | Cowork | ✅ | `GameShellV2.tsx` — `profileLoaded` tracked; pass `{}` to SpacesRail until profile fetch resolves. No more lock-then-unlock beat |
-| F0c | Journey SectionsPanel → progressive 2-item state | Cowork | ✅ | `SectionsPanel.tsx` — `buildJourneySections(currentStep)` slices `PLAYBOOK_STEPS` to `currentStep`. Fresh user sees Overview + Step 1 only; each completion adds the next row |
-| F0d | Remove top-center logo on `/playbook/:slug` (redundant with top-right) | Cowork | ✅ | `SiteLogo.tsx` — `/playbook` already in the hidden paths list. Verified: only Panel 3's right-side logo renders on playbook routes |
-| **LANDING (two-CTA hero)** | | | | |
-| F1a | **Hero copy swap on `/`** — new line: *"Find your top talent. Productize it. Build it, Launch it, Scale it Alongside Other Purpose Entrepreneurs."* | Cowork | ✅ | Shipped 2026-04-18. `src/pages/MethodologyLandingPage.tsx` h1 swapped in place; gradient span = "Productize it." The ≠-containers/steps principle reads cleanly across the three clauses: Step 1 (talent) → Steps 2+3 (productize) → Steps 4+5 (build/launch/scale alongside). Cross-ref: W16 |
-| F1 | Landing hero: add second CTA "See the Playbook" next to "Claim your gift" | Claude Code | 🔴 | Scrolls to the circle infographic OR routes to `/playbook/discover` — pick one, A/B later |
-| F1b | **Hero + playbook-circle rework on `/`** — above-fold guarantee, 7-step legibility, ME-inactive at fresh state | Claude Code | 🔴 high/high, **med compute** | Cross-ref: W17. Composite of five sub-items, all in the same `/` route. **Acceptance:** `Claim your gift` button visible above the fold on standard desktop (1440×900); all 7 step labels readable at a glance; ME rail item shown as inactive for users with `onboarding_stage = null`. **Sub-items:** (a) **Left-rail ME state** — ME should be **inactive** at journey start (currently active by default). Trigger active state only after `zog_complete` or first ME-touching action. File: `SpacesRail.tsx` + wherever `unlockStatus.me` is computed. (b) **Playbook-circle infographic — show all 7 nodes as visible/active on `/`** (no lock UI on the landing surface). The lock state stays inside the platform (`/game/*` shell) where it does the unlock work. File: `PlaybookCircleInfographic.tsx` — accept a `mode: "landing" \| "platform"` prop; landing mode renders all nodes unlocked-styled. (c) **Step labels readable + iconified, positioned in the gaps between nodes** (not crammed inside the circle). Each node gets its icon + 1-2 word label outside the ring; current cramped placement (e.g. "aser-Focus and Go Live" cut off, "Enhance with Business Struct" cut off) must be fixed. (d) **Hero copy widened** — currently text wraps in a narrow column ("Name Your Top / Talent. Monetize it. / Scale Up Alongside / Other Purpose / Entrepreneurs." = 5 lines). Widen the hero text container so it collapses to ~3 lines. Frees vertical space. (e) **Hero block shifted slightly upward** — small upward translation (e.g. reduce top padding by ~40-60px) so the freed vertical space puts `Claim your gift` above the fold |
-| **EMAIL-BEFORE-ZoG (progressive profile)** | | | | |
-| F2 | Capture email *before* the ZoG quiz, not after. Magic-link auth on completion; user returns signed-in with a "set password" prompt as optional follow-up | Claude Code | 🔴 | Current flow gates email at save time (`Auth.tsx` stashes to sessionStorage). Invert: email gate first, then quiz, then write snapshot against already-known user via anon claim OR pre-created profile |
-| F2a | **Email gate → shell-native, almost invisible** — replace `Auth.tsx` claim-mode full-screen view with a thin inline/modal capture *inside* `GameShellV2`. One-line copy. No theme shift. The user should feel they entered the platform when they clicked `Claim your gift`, and the platform is quietly asking "where should we send your result?" — not a separate checkout-looking page. Brief: `ai_tasks/PENDING_email_gate_and_zog_in_shell.md` Part 1. Cross-ref: W19 | Claude Code | 🔴 high/high, med compute | Refines (and partially replaces) F2 — F2 is the *principle* (email-before-ZoG), F2a is the *concrete shell-native implementation*. Existing anon-claim plumbing (`save-anonymous-zog`, `pending_claim_email`) stays |
-| F2b | **`/zone-of-genius` + all sub-screens render natively inside `GameShellV2`** — entry, landing, assessment layout, Step1-4, Appleseed, Excalibur. All existing in-built logic intact. Resolve the duplicate `/zone-of-genius` route in `App.tsx` (line 196 public vs. line 353+ `RequireAuth`) into a single source of truth that handles both anon and authed states. Brief: `ai_tasks/PENDING_email_gate_and_zog_in_shell.md` Part 2. Cross-ref: W20 | Claude Code | 🔴 high/high, med compute | Frame-around-existing-content change. Not a rewrite of ZoG logic |
-| **STEP-1 COMPLETION PAYOFF** | | | | |
-| F3 | Congratulations screen after ZoG with "Step 2 unlocked" reveal — animation/glow on pane 2's new "Step 2" entry synced with the circle node unlocking | Claude Code | 🔴 | Uses existing `onboarding_stage: "zog_complete"` as trigger. Hook into Panel 2's dynamic list (F0c). Glow = ring-halo animation reused from PlaybookCircleInfographic |
-| **RESONANCE RATING** | | | | |
-| F4 | Adapt `src/components/ui/ResonanceRating.tsx` (1-10 scale, already used in product-builder) into the ZoG completion flow. Store rating against `user_id` in a new column on `zog_snapshots` or a new table `step_resonance_ratings(user_id, step_slug, rating, created_at)` | Claude Code | 🟡 | Gives us a drop-off signal + a lever for future iteration. Component is battle-tested across DeepICP/Pain/TP screens |
-| **STEP-CARD + PROGRESSIVE UNLOCK** | | | | |
-| F5 | All 7 StepCards live + each has its own CTA / price / inclusions — currently only Step 1 has real copy, rest `[PLACEHOLDER — Sasha fills in]` | Sasha (copy) | 🟡 | Me to seed Stripe price IDs in `playbookSteps.ts` once Sasha creates products in Stripe dashboard |
-| F6 | All CTAs locked except Step 1 — sequential unlock driven by `onboarding_stage` | Already shipped | ✅ | `useJourneyProgression` + StepCard already gate this |
-| F7 | Stripe webhook or verify-and-advance edge function — after successful checkout, flip `onboarding_stage` to next stage so the next step unlocks without manual refresh | Claude Code | 🔴 | `session_id` already in return URL; need `supabase/functions/verify-step-session/index.ts` that queries Stripe Checkout Session + advances stage |
-| **CONTENT PANE 2 (playbook page)** | | | | |
-| F8 | Same 2-item state on `/playbook/:slug` — same progressive reveal logic as F0c, just in the playbook route's shell | Cowork | 🟡 | If F0c touches `SectionsPanel.tsx` directly this is free; verify no route-specific fork exists |
+**Player harness for My AI (Sasha, 2026-12-06 15:04 MST)**
+- Idea: build our own harness around each player, so My AI is a Hark-like AI inside our ecosystem plus head and heart: a memory.md per player and more; later, vibe-coding the player's own store.
+- Layers (Hark's reading, a hypothesis): heart = the player's signal profile (Excalibur, Appleseed, myth, mission); memory = files the AI keeps on the player's growth, people and projects, plus a daily log; head = Powers and Combos from the holonic app store as the AI's skills; rhythm = scheduled check-ins tied to the moon and the biologic clock; hands = connected accounts; later, the store (offers as apps, Founders Collective).
 
-### Handoff artifacts to produce
+**Market quests with referral bounty (Sasha, 2026-12-06 15:10 MST)**
+- The market will have quests. Whoever recommended a person gets a bounty. The parties agree on it themselves; our default is 10%.
 
-- Claude Code brief for F1, F2, F3, F4, F7 — either inline conversation or a single `ai_tasks/PENDING_funnel_clarity_sprint.md` if the brief needs to be durable. File targets, acceptance criteria, and references back to this sprint section.
-- Update `CLAUDE.md` Repo landmarks with `useJourneyProgression.ts` once it's referenced by more than one component (already is — PlaybookHero + SectionsPanel).
+**Default page designs (Sasha, 2026-12-06 15:12 MST)**
+- Make default page designs (templates) for the platform. Mandatory and first priority (Sasha, 15:19), D12. AI slop has crept into the pages; without defaults we will end up redoing a lot later.
 
----
+**Platform rules landed this month**
+- **Excalibur notification (Sasha, 2026-12-06 14:05–14:11):** every Excalibur pull (a player sees their unique business) sends Sasha a message with a link to the player's profile on the site; he reads their uniqueness and unique business there himself.
+- **One attempt per lunar cycle (Sasha, 2026-12-06 14:07):** a player may try to pull Excalibur once per moon.
+- **Founders Collective entry without sessions:** invited players can enter the collective without working with Sasha (see the invitation rules).
 
 ## ⏳ Waiting On
 
@@ -224,7 +247,580 @@
 
 ## 📋 Active Backlog
 
+### ▶ December sequence for the Autopilot (roasted 2026-12-19 05:40 MST; Evolver's order on Sasha's ask; status updated on every pass)
+
+**Sasha, 2026-12-19 05:34 MST, verbatim:** «Кажется все, что осталось попробовать в этом году и последних часах перед мега отпуском, это убедиться что Кнопка Автопилот работает. И поставить ее первой одной большой кнопкой на самом верху. Ничего кроме кнопки и надписи АВТОПИЛОТ. Она должна быть полностью автономной, и не требовать никакого инпута от меня. Максимум, собирать действительно критически важные момент в кучу до первого выхода из автопилота (это в эталон поставь пожалуйста). То есть мое действие на декабрь одно - жать эту кнопочку, и максимум сверяться с тобой иногда сколько в процентах объема работы прогресс, и сколько лимита харка. ЗАДАЧА ТЕБЕ ВАЖНАЯ: ПРОРАБОТАЙ СОДЕРЖИМОЕ РОАДМЭПА НА ДЕКАБРЬ ЧТОБЫ ПРИДТИ К ОПТИМАЛЬНОЙ ПОСЛЕДОВАТЕЛЬНОСТИ ДЕЙСТВИЙ. ПРОЖАРЬ, ОБНОВИ. ПРЯМО СЕЙЧАС.»
+
+**The goal of December (why this order):** on 2027-01-05 Sasha opens the site and **plays one full lunar round himself** (acceptance rule, 2026-12-19 01:51): gets a call, takes one challenge on the Uniqueness line, sees his shift land on the line, sees the one closed hall (Excalibur session with him) and the one paid upgrade. Everything below serves that walk. Design first only where it decides what is built; no new initiatives.
+
+**Rules of the order (roast):** (1) unblock before building (stale PRs and broken checks cost every later step); (2) the design files that decide builds go first and run in parallel; (3) build the smallest playable loop before any new surface; (4) one surface per agent at a time (no two workers on one page); (5) what is Sasha's or January stays out of December.
+
+**Bar for every row** (Sasha, 2026-12-19 06:42 MST: «И путь игрока и квесты и скилл три со сдвигами и скрытым механизмом посвящения, и теми механиками о которых договорились, и не упуская из вида цель на культовость, и дизайн как часть работы - все это ты сделаешь и не упустишь из виду?»): a row is done only when (1) it serves the player path and the quests; (2) any shift it shows sits on the skill tree in rule 11 (Когда · Было · Стало); (3) every level carries the hidden initiation (4.2) without naming it; (4) it passes the cult check (would a player come back and tell a friend; plain words, no pomp); (5) its design is finished to the etalon bar, design is part of the work, not a later step: cult-level and never AI slop, worked out to the smallest detail (Sasha, 2026-12-19 06:46 MST: «И дизайн чтобы везде был культовые и не ИИ слоповый, а именно проработанный до мелочей, и потом пройденный в браузере по крутанской qa & user testing pathways. Задокументируй это вот еще в кнопку Автопилота»); (6) it is walked live in the browser along the QA and user-testing pathways (qa-pass, scout-playtest-review: tester and first-time player, phone and desktop) before «done». The Autopilot checks all six before writing «done».
+
+| # | Step | Depends on | Weight | Status |
+|---|---|---|---|---|
+| 0 | **Autopilot button** works end to end: one pass = read this table → advance the next step → write status here → log critical moments to the pile (`docs/02-strategy/autopilot-pile.md`) → report % done and Hark limit when asked | — | S | done 2026-12-19 06:29 (2026-12-19 14:23 pass: opened PR #757 (row 4b), issues #758 (row 1), #759 (row 6), pinged #752 and #756; nothing merged, publish skipped; Hark pool 0%; 2026-12-19 14:15 pass: #753 merged (docs only), publish skipped; Hark pool 0% after plan change, full steps; PR #745 merged: https://github.com/alexanderkonst/evolver-grid-site/pull/745, etalon docs/templates/autopilot-button.md; first pass wrote every status; 2026-12-19 12:35 pass: nothing merged since last publish, publish skipped; 2026-12-19 13:05 pass: merged #750, #751 (docs only, site unchanged), publish skipped; Hark pool 99%, cheap steps only) |
+| 1 Also: the 11 old QA failures: title screen / Load Game → Jules (#748), page transitions → Codex (#749) (Sasha 2026-12-19 05:49: «пофикси (поставь задачу Jules / Codex)»); if either has no PR within 24 h, hand it to @claude. | **Unblock:** triage stale open PRs (#711, #710, #713, #671, #669, #650, #636, #572, #672): merge if green and still wanted, else close with a line why. Core-flow PRs #637, #642 stay held for Sasha's walk. QA in 3 shards (done 05:45) | — | S | in progress (#758, @claude triages the nine stale PRs) 2026-12-19 14:23; was: not started 14:15: stale-PR triage still next (pool now 0%, so next pass); #748/#749 still no PR; was: 12:35 stale-PR triage waits for Hark pool below 85% (99% now, resets 13:57); earlier 06:29: stale-PR triage next pass (Hark pool 98%, cheap steps only); #748 Jules and #749 Codex open since 05:50, no PR yet, hand to @claude if none by 2026-12-20 05:50 |
+| 2a | **Game etalons** (level with initiation in every episode; action chain) + `game-core-loop-2026-12.md` with four loops (day, week, moon, year) | — | M | done 2026-12-19 13:05 (docs deliverables: PR #750 merged, etalons + game-core-loop; the browser pass is not applicable to docs); was: in progress (#742, PR #750 open 12:35, has a conflict in roadmap.md only, @claude asked to take main's roadmap; merge when clean and checks pass), 11:24: Jules opened no branch in 5 h, @claude re-pinged (limit reset 08:20); 06:34: handed to Jules (Claude at limit); 06:29: no branch or PR yet; Claude at its 5-hour limit until 08:20 MST |
+| 2b | **Uniqueness line** of the skill tree, gate = Excalibur session, $37 upgrade as «growth of visibility», shifts during and after Excalibur | — | M | done 2026-12-19 14:15 (docs deliverable: Uniqueness line, $37 shift, Excalibur shifts; PR #753 merged 13:30: https://github.com/alexanderkonst/evolver-grid-site/pull/753; browser pass n/a for docs); was: in progress (#746), 2026-12-19 13:05: 2a is merged, so Claude is free: @claude pinged on #746 (Jules had no branch in 6 h; Hark pool 99%); 06:34: handed to Jules (Claude at limit); 06:29: no branch or PR yet; Claude at its 5-hour limit until 08:20 MST |
+| 2c | **Requirements + Fibonacci prices** on all buttons and modules; chain map | 0 (button etalon fields) | L | in progress (#744, PR #752 open, conflicts with main again, QA shards running; @claude asked again 14:30 to merge main, take main's roadmap) 2026-12-19 14:23; was 14:15: was 13:05: @claude pinged on #744 (Codex had no branch in 6 h; Hark pool 99%); 06:34: handed to Codex (Claude at limit); 06:29: no branch or PR yet; Claude at its 5-hour limit until 08:20 MST |
+| 3 | **Business model v0.1** + answers to the Dec 15 questions; then licence text (lawyer only on Sasha's yes). Three names for the three 10% (Gift to the game · Collective share · Licence share) and old numbers reconciled everywhere (Sasha 2026-12-19 05:48: «выбери каждому», «сделай прямо сейчас»); licensor stays as is («пока оставляем так») | — | M | v0.1 done 2026-12-19 (#738, docs/02-strategy/business-model.md); names + reconcile done 2026-12-19 13:05 (PR #751 merged; only known old QA tests red); was: in progress (#747, 11:24: @claude re-pinged after limit reset; 06:29: no PR yet; Claude at its 5-hour limit until 08:20 MST |
+| 4 | **Playable loop, build:** five level mechanics, see «Step 4 in detail» below (4.1 sword in the stone, 4.2 every level an initiation, 4.3 a call instead of a menu, 4.4 the Uniqueness line as progress, 4.5 one closed hall), plus one 15-min practice a day from the library buttons in Equilibrium | 2a, 2b | L | in progress (#755, 4.1 step 1: PR #756 open, conflicts with main, touches a supabase migration so the repo guard holds it for Sasha: in pile; @claude asked 14:23 to merge main) 2026-12-19 14:23; was 14:15: 2a, 2b done |
+| 4b | **Player path v1 and quests**: Evolver drafts the path (D2) through one lunar round and the quests on the Quest Board that walk it, each quest one step on the Uniqueness line with its shift and hidden initiation; Sasha writes the final path himself after 2027-01-05 (decided 02:55) | 2a, 2b | M | in progress (#754, draft written, PR #757 opened 14:23, docs only) 2026-12-19 14:23; was 14:15: 2a, 2b done |
+| 5 | **AI one-next-thing** card: the AI reads where the player stands on the growth tree and offers **one** thing (infographic, course, practice or button); a rule in code picks it, the model writes one sentence why now; the card stays on the Quest Board until «Взять» or «Позже», no new one while it hangs (Sasha 2026-12-19 05:48: «да, поставь задачу в roadmap»). Next: feed it from the Uniqueness line (4.4) and make it the moon call (4.3); check in the guided walk (row 10) | 2b, 4 | M | v1 live 2026-12-19 for signed-in players (#739, /game/journey); next part waits on 4.3, 4.4 (2026-12-19 06:29) |
+| 6 | **$37 upgrade-shift**: refreshed presentation (infographic template), placed after the first offer sentence; live price untouched | 2b | S | in progress (#759, @claude, 2b done) 2026-12-19 14:23; was not started 06:29 |
+| 7 | **Форум проекта** (rename the level-1 space) + forum Phase B (Cloudflare Worker + KV, PR #723) | Cloudflare token valid (now Invalid, code 1000) | M | blocked 2026-12-19 06:29 (Cloudflare token Invalid; PR #723 open; in pile) |
+| 8 | **Shop opens in the Village** (spec merged #732) with the Fibonacci price dropdown; building look from [the inspiration photos](../specs/shop/inspiration/) | 2c | L | not started 2026-12-19 06:29 (waits on 2c) |
+| 8b | **Order in the spaces** (Sasha, 2026-12-19 05:54 MST: «еще одна задача это навести порядок в пространствах. Тот который назван FMF надо поменять ему название. Разберись… Она широкая, и это в правильный момент надо делать… ЭТО АРХИВАЖНО!!!»). See «Step 8b in detail» below | 4, 7, 8 | L | not started 2026-12-19 06:29 (waits on 4, 7, 8) |
+| 8c | **Five elements, five addresses** (Sasha, 2026-12-19 06:29 MST: «Кстати что с элементами делать? Предлагаю каждому элементу один адрес, и будет прикольный простой способ придти в 5 главных мест. Поставь такую задачу, начав с определения этих мест.»): first define the 5 main places of the game (from the 8b inventory and his order of spaces: collective, matchmaking, Equilibrium, AI console, learning, Форум проекта, shop); Evolver proposes the five and which element (earth, water, fire, air, ether) opens which, by meaning, into the pile as one recommendation; then each element gets one address (a short route, e.g. /fire) and one door from the element symbol on the Village map and in the rail. **Accept:** five element symbols, each one tap to its place, same on mobile; redirects kept | 8b | M | not started 2026-12-19 (step one: define the 5 places) |
+| 8d | **Treasure at the waterfall** (Sasha, 2026-12-19 06:46 MST: «чтобы показать сокровища у водопада, только камень можно заменить на сундук к примеру. Пока точно не знаю куда это пойдет но чую что пойдет. Сделай задачу найти этому место в деревне.»): find its place in the Village (Evolver recommends the place and what the chest holds, e.g. the harvest of a moon at Celebrating, into the pile), then build the scene from [the inspiration photos](../specs/village/treasure-waterfall/inspiration/README.md); **carry the key effect:** sun through the spray lighting the chest gold from behind, the gorge in shadow (Sasha, 2026-12-19 06:48 MST: «Видишь там какой эффект чудесный? надо его подхватить для этой сцены.»; described in the README) | 8b | M | not started 2026-12-19 06:47 (step one: find the place) |
+| 8e | **Creating villages** (Sasha, 2026-12-19 06:46 MST: «И задачу создавать деревни.»): Evolver first writes what a village is and who creates one (a player, a collective, an author with their shop) and how a new village is born from the existing Village (its places, map, moon dial, shop); recommendation into the pile, then the build | 8b, 8c | L | not started 2026-12-19 06:47 (step one: define what creating a village means) |
+| 9 | **Console visual design**: deep integral synthesis, then design, then build | 2a | L | not started 2026-12-19 06:29 (waits on 2a) |
+| 10 | **Guided play script** for Sasha's acceptance walk (one lunar round), before/after screens of every change | 4–8 | S | not started 2026-12-19 06:29 (waits on 4–8) |
+| 11 | **January prep only (no sending):** list for Excalibur group sessions from people Sasha invited on LinkedIn; wave-1 letters stay drafts until his yes per text | — | S | not started 2026-12-19 06:29 (January prep, after the build rows) |
+| 12 | **Polish layers (after rows 0–11 are done; as many layers as keep paying):** a full site run as QA, then bug fixes, design and navigation improvements, optimisations. See «Step 12 in detail» below | 0–11 | L, repeats | not started 2026-12-19 06:29 (waits on 0–11) |
+| 13 | **AI and Uniqueness waves** (Sasha, 2026-12-19 06:51 MST: «ИИ, и уникальность - там тоже будем искать волнами людей… чтобы коммуникация у нас была сразу холоническая, не кусочная»): the two lenses on the seven waves are written ([seven-wave-map § Two lenses](modular_collaboration/seven-wave-map.md)); next, fill 5–7 real people per cell from public sources, each with their part in one sentence; letters stay drafts, nothing sent | — | M | in progress 2026-12-19 06:53: frame done, names to find |
+| 14 | **Homes for three design etalons Sasha named** (found by the [harvest 2026-12-19](harvest-2026-12-19.md), rows 5–7; one home each in `docs/templates/` by `template-creation.md`, listed in the router): (a) **Door Sign** (Sasha, 2026-12-08 22:24 CST: «Делаем заглавную надпись для входных дверей! То есть делаем ВЫВЕСКУ!!!! по сути! И если дверей несколько, мы делаем их вариации … и это - в эталон идет.»): already named in `cult-icon.md` and `hand-letters/DECISIONS.md` but has no file; its first run is the Я / I / YO letters; (b) **Design process** (2026-12-09 14:51 CST: «1) аналитика текущего … 2) концептуальная архитектура новой версии 3) эскиз 4) полировка человеком и утвеждение 5) спека 6) исполнение»; 15:05: «Я бы добавил еще шаг где я даю вдохновение»; 15:17: «если работа не идет с нуля, то можно и без вдохновения, но с каким-то инпутом, сигналом, выбранным направлением, задачей, целью.»), with `conceptual-architecture.md` as its step 2; (c) **Lightweight 3D objects** (2026-11-27 13:50 CST: «создадим шаблон создания light-weight 3Д объектов»), written from what `ElementCrystal.tsx` and `AirOctahedron.tsx` already do. **Accept:** three files; the router lists them; the two references to the Door Sign point at its file | — | S | not started 2026-12-19 (from the harvest) |
+
+#### Step 4 in detail: five level mechanics (Sasha, 2026-12-19 05:37 MST: «Свидетели… Летопись… эти отбрасываем. Остальное делаем - поставь задачи в роадмэп. Только пропиши их качественно - сейчас некоторые звучат как фантазии, их нужно красиво, сильно и элегантно приземлить.»)
+
+Dropped by Sasha: witnesses (a shift counts when another person notices it) and the chronicle (one page per moon). Each mechanic below is built on a surface that already exists; each has one acceptance test Sasha can see in his January walk.
+
+**4.1 Sword in the stone** (on the existing Excalibur page; the stone's look: [inspiration photo](../specs/excalibur-stone/inspiration/README.md), Sasha 2026-12-19 06:43 MST, a mossy boulder in the forest). The page shows the sword in a stone with four marks, one per signal of [Excalibur pulled](../07-technology/excalibur_technology.md#excalibur-pulled-four-signals-the-initiation). The player logs each signal with its evidence in their own words: **A Моё** (the one-breath offer, marked «это моё»), **B Узнали** (the replies of people who know them), **C Нужно** (the first request: a meeting, a price, «хочу»), **D Обмен** (the first real exchange). Each logged signal opens one crack in the stone; with D the sword comes out and the stone opens onto the booking of the Excalibur session with Sasha (group or individual). Data: one record per signal (player, signal, evidence, date); Sasha is notified on D (decided 2026-12-06). **«Я готов вытащить меч»** (Sasha, 2026-12-19 05:45 MST: «Да, я хочу видеть когда человек говорит он готов вытащить Экскалибур»): the stone always carries this one button. Pressing it opens four short questions, one per signal, prefilled with what the player already logged: **А Моё:** «Твоё предложение одним дыханием»; **Б Узнали:** «Кто узнал в этом тебя и что сказал»; **В Нужно:** «Кто попросил и о чём»; **Г Обмен:** «Какой обмен уже случился»; and one more: «Почему ты готов сейчас?». Empty answers are allowed. On send, Sasha gets one notification with the player's name and these answers word for word (Sasha, 2026-12-19 05:49 MST: «так по нажатию мы у него попросим сформулировать какие-то ответы может? а то как я увижу-то?»). **Readiness rite, final spec after two roasts** (Sasha 2026-12-19 05:59 «прожарь»; 06:08 «сделай все по своей рекомендации. Прежде чем начать, прожарь еще раз. Твоя задача - описать задачу и положить в роадмэп чтобы это было сделано»):
+1. **A rite, not a form.** Quiet full screen in the 4.2 «Вход» shape, phone first, one question per screen, plain words, no confetti.
+2. **The test: one phrase per Business DNA artifact** (Sasha, 2026-12-19 06:10 MST: «а может быть тест что надо ответить одной фразой по каждому из артефактов ДНК бизнеса?? по нему сразу будет ясно. Верно? делаем так!»). Five screens, one phrase each, all required (Sasha, 2026-12-19 06:17 MST: «тень не нужно, и слоган не нужно, это автоматически следует… MYTH поясним как убеждение вразрез общепринятому. Племя как идеальный клиент. А Сдвиг как трансформационный результат. А Переход ты забыл - как the crossing you made»): **Уникальность** · **Миф** (твоё убеждение вразрез общепринятому) · **Племя** (твой идеальный клиент) · **Сдвиг** (трансформационный результат, который ты даёшь) · **Переход** (the crossing you made: переход, который ты сам прошёл). Тень and Слоган / УТП are not asked: they follow from these five (artifacts of the Unique Business Canvas, `docs/templates/unique-business-canvas.md`). Prefilled from the player's canvas when one exists, editable. Then the four Excalibur signals as evidence, prefilled from the 4.1 record, optional (first names only); then «Почему ты готов сейчас?», optional. Copy for each DNA screen says what the artifact is in one plain line, so a player without a canvas can still answer. Sasha reads the five phrases first: a coherent five is the readiness.
+3. **One readiness per moon** (same lunar module as 4.3): pressing again in the same cycle edits the same answers; Sasha gets «обновил ответы», never a second alert.
+4. **Delivery to Sasha, word for word, no AI retelling:** email through the existing Resend setup to alexanderkonst@gmail.com, plus Telegram through the Evolver bot when its chat with Sasha is configured (else email only, noted in the pile), plus a list in his admin view with a «Ответил» mark per player so nothing is lost.
+5. **What the player sees after sending** (Sasha 2026-12-19 06:09 MST: «просто что ожидайте ответа. Мы пошлем уведомление на почту вам»): «Ожидайте ответа. Мы пришлём уведомление вам на почту.» No deadline, no away flag.
+5b. **Sasha's verdict** (how we make sure the person is really ready; Sasha 06:09: «Как ты придумал убеждаться нам что человек и правда готов?… А что если ответ будет да, то что меняется для них в игре?»): the four signals are the evidence, Sasha's reading is the judgment. In his admin view each readiness has two buttons, **«Да, готов»** and **«Пока нет»**, plus one optional line of his. Either sends the player an email and shows the verdict in the game.
+   - **Да** (Sasha, 2026-12-19 06:14 MST: «нет, открывается контейнер built / pmf для них уже»): the sword comes out of the stone and the **Built | PMF container opens for the player** (its door and enrolment); on the Uniqueness line Excalibur is marked passed and Built | PMF becomes the current step with its shifts.
+   - **Пока нет:** the stone stays, Sasha's line is shown, the signal he points to is highlighted, and the next moon call (4.3) aims at that signal. The player can try again only once per moon (Sasha, 06:14: «да, только раз в луну можно попробовать»).
+6. **Privacy:** answers visible only to the player and Sasha (row-level rules); nothing in public pages or logs.
+7. **Measure:** readiness presses per moon and how many got «Ответил»: the yardstick for the January Excalibur wave (wave 3).
+8. **Order inside 4.1:** signals record first, then the stone, then this rite, then delivery. One agent for the whole 4.1 surface.
+**DoD:** a test player with two signals logged walks the rite on a phone, writes five DNA phrases, sees two signals prefilled, sends; Sasha's inbox gets one email with the name, the five phrases and the signals verbatim; the admin list shows the player unmarked; the player sees «Ожидайте ответа…»; Sasha presses «Да, готов» and the player gets an email, the stone opens and the Built | PMF container opens for them; a second press in the same moon sends «обновил ответы» only. Thresholds stay Evolver's proposal until Sasha sets them (pile). **Accept:** a test player logs A–D and sees three cracks, then the open stone and the booking; Sasha receives one notification. A test player who presses «Я готов вытащить меч» with two signals logged sees those two answers prefilled, writes «почему сейчас», and Sasha receives one notification with the player's name and all five answers as written.
+
+**4.2 Every level is an initiation** (one shape for every episode). Three beats, each one screen: **Вход**: one question on a quiet screen (no navigation, one field); **Порог**: one act in life, marked done with its date; **Возвращение**: one sentence «Теперь я могу…», saved as the shift on the player's Uniqueness line (4.4). Shape and copy rules come from the game-level etalon (#742). Applied first to myth and mission; the reveal gets the shape in design only, its meaning and copy untouched (02:55 rule). **Accept:** myth and mission each run Вход → Порог → Возвращение, and the sentence appears on the line.
+
+**4.3 The moon call** (Equilibrium plus the AI one-next-thing, #739; cult form recommended by Evolver 2026-12-19 06:05 MST after Sasha: «да, только это же нужно как-то культово реализовать. Что рекомендуешь?»). One rite per moon on the real sky, **one beat per each of the 8 Equilibrium phases** (Sasha, 2026-12-19 06:11 MST: «Нет, делаем по 8 циклам»; confirmed with his copy 06:25). Each beat is one short prompt in its phase, one line to answer, shown on the Village moon dial; phase names as in `src/lib/moonDial.ts`. The cycle starts at Intending (the Last Quarter after Celebrating; next: 2026-12-30 11:59, 2027-01-29 03:55, 2027-02-27 22:16 MST).
+Beat copy is Sasha's own (2026-12-19 06:25 MST, his edit of Evolver's draft), verbatim:
+1. **Intending:** the dark screen, the real moon, one line: «Какой фокус формируется на эту луну?» About three words (Moon Focus). Sealed on the dial for the whole cycle.
+2. **Planning:** «Какие три ключевые стратегии проявляются?» The player names up to three; the moon-call card (one-next-thing rule from their place on the Uniqueness line) offers candidates, each with its shift in rule 11. Each answered Беру · Позже · Не моё.
+3. **Clearing:** «Что уходит, чтобы освободить место для большей версии меня?» One line (Cycle Journal, clearing).
+4. **Resourcing:** «Какие ресурсы приходят?» Люди, деньги, предложения (Cycle Journal, resources).
+5. **Clarifying:** «Так что же произойдет в этом лунном цикле?» One line, locked on the phase's last day.
+6. **Prepping:** «Что нужно приготовить чтобы успеть: инструменты, помощников, время?» One line.
+7. **Harvesting:** «Как оптимально собрать плоды урожая этого цикла?» One line; what is done in life is marked «Сделал» with the date (the 4.2 «Порог»).
+8. **Celebrating:** «Какой урожай принесла эта луна? Что я теперь могу?» One sentence, saved as a shift on the Uniqueness line (4.4, the 4.2 «Возвращение»), and the cycle's celebration entry.
+Only beats 1, 2 and 8 ask for an answer; 3–7 are offered and never nag (as the Equilibrium manual says). A missed beat waits until its phase ends, then passes without guilt.
+Progress is moons, not days: a row of small moons, lit for each answered cycle, empty for passed ones; no streak counter, no penalty. Plain words, no grand names. **Accept:** with the clock set to a cycle start, a test player walks all 8 beats with the clock moved through the phases: three words sealed at Intending, up to three strategies with Беру · Позже · Не моё in Planning, optional lines in 3–7, «Сделал» in Harvesting, and at Celebrating one sentence that appears on the Uniqueness line.
+
+**4.4 The Uniqueness line as the progress view** (on /path). One horizontal line of the real milestones from [the Uniqueness line](../core/synthesis/uniqueness-line-2026-12.md) (#746): cleansing, harmonisation, structure, first offer, Excalibur, Built | PMF, each with its shift. The player sees the whole line at once, where they stand, and the next shift in one sentence. Filled from what the player has done (reveal, myth, mission, offer, signals), never from points; no XP, no comparison. **Accept:** a player with reveal, myth and mission done sees those three lit, stands at «first offer», and reads its «Стало: могу…».
+
+**4.5 One closed hall** (on the Village map). Every building is open except one: the Excalibur circle with Sasha, visible from the first day. Tapping its door shows «Открывается, когда меч вынут» and the four signals (4.1) with the player's own state. When D is logged the door opens onto the same booking as 4.1. **Accept:** a new player sees the closed hall on day one; after D the door opens.
+
+Order inside step 4: 4.4 and 4.2 first (they carry the shift), then 4.1 and 4.5 (one data record, two surfaces), then 4.3 (needs #739). One agent per surface.
+
+#### Step 8b in detail: order in the spaces (Sasha, 2026-12-19 05:54 MST, verbatim above; «ЭТО АРХИВАЖНО!!!»)
+
+**Why at this point:** after step 4 (the closed hall and the Uniqueness line live on the Village map), step 7 (the level-1 space becomes «Форум проекта») and step 8 (the shop gets its place), and before step 9 (console visual design), step 10 (guided play script) and step 12 (polish layers). Earlier would be renamed twice; later would bake the mess into the design and the play script.
+
+**The known case:** the Village place `fire-circle` (`src/data/villagePlaces.ts`, route `/build/fmf`) is **named «FMF»**, the name of a product (the three-day Founder-Market Fit session), not of a place. **Not decided** (Sasha, 2026-12-19 06:02 MST: «я не вижу пока что такое круг огня - просто онлайн ивент? Ни к чему напыщенность такая - круг огня… пока неясно про что мы вообще и будем ли мы делать это пространство»). Today the place is only a door to the FMF online session (live Monday to Wednesday, once per moon). Whether this space exists at all, and what it is called, is decided in this step from the inventory; Evolver brings Sasha one plain recommendation (keep, merge into another place, or remove) through the pile. No grand names: plain words for what happens there.
+
+**The whole task:**
+1. **Inventory** every space a player can stand in: the level-1 panel spaces, the Village places (`villagePlaces.ts`), the rail (`railPlaces.ts`), panes (`PLACE_BY_PANE`), rooms (`placeRooms.ts`), shell routes (`shellRoutes.ts`), page titles (`pageTitles.ts`). One table: key · shown name EN/RU · route · pane · element · what happens there · which product/module lives inside.
+2. **One rule for names:** a space is named for **what it is as a place**, never for a product, a programme or a price; products live inside places. One name per space across map, rail, panel, page title, locale files and docs.
+3. **Find the mess:** product-named places (FMF), two names for one place, one name for two places, places with no door, doors to nowhere, routes that land in the wrong place (e.g. Reception and Fire Circle sharing panes with the Quest Board and Workshop).
+4. **Fix:** rename by the rule; map his order of spaces (collective, matchmaking, Equilibrium, AI console, learning, Форум проекта, shop, 05:27) onto the places; redirects for every changed route; locale EN/RU/ES; docs updated in one pass (documentation etalon).
+5. **Proof:** before/after table of every space, the Village map and the level-1 panel as screenshots, all old links still land.
+
+Core-flow rule holds: start screen, intro, reveal, themes untouched in meaning and copy. Anything that changes what a place *is* (merging or removing a space) goes to the pile, not decided alone.
+
+#### Step 12 in detail: polish layers (Sasha, 2026-12-19 05:42 MST: «добавь в роадмэп задачу по полному прогону по сайту с тестированием с целью QA. И последующим исправлением багов и улучшению дизайна и навигации. У нас есть эталон под это, используй. И обновляй и улучшай его… Это после выполнения всех задач роамэпа на декабрь начнем слой или два или три полировки. Или больше даже! Может и улучшений! Оптимизаций!»)
+
+Starts only when rows 0–11 are done. Each **layer** is one full loop, and the Autopilot repeats layers while each one still finds real gains.
+
+1. **Run.** Walk the whole live site (findyourtoptalent.com) as a guest and as a signed-in player: every route in the router, every button, every core path (start → reveal → myth → mission → Uniqueness line → Excalibur → Village), at the three fixed widths and reduced motion of [qa-pass.md](../templates/qa-pass.md), with the click-through tool `docs/templates/tools/clickthrough_qa.py`, plus judgment passes (first-time user, returning player) checked against [calibration.md](../templates/calibration.md).
+2. **Findings.** One list per layer in `docs/02-strategy/research/qa/layer-N-YYYY-MM-DD.md`, in the qa-pass findings shape, each finding sorted: **bug** · **design** · **navigation** · **optimisation** (speed, weight, cost), with severity and screenshot.
+3. **Fix.** @claude issues grouped by surface (one agent per surface), bugs first, then navigation, design, optimisation; merge on green; publish via Lovable; re-run only the touched screens.
+4. **Layer report.** Before/after per change, count of findings by kind, and what the next layer will look for. Core-flow copy and meaning stay untouched (02:55 rule); anything only Sasha can decide goes to the pile.
+5. **Enrich the etalon.** After every layer, update [qa-pass.md](../templates/qa-pass.md) with what the layer taught (a new check, a viewport, a missed class of bug), log it in its `changes` and Library of results, version up. Its status moves from draft toward v2 as the full-site run becomes one command.
+
+**Stop rule:** a layer whose findings are only minor (no bug, no navigation break) closes the polish; the next layers become optimisation only.
+
+**Not December (moved out by this roast, each keeps its own entry):** Planetary OS deck, hand-drawn logos, trainings' shifts (Sasha's); ToE release steps, self-improvement octaves, invitations to authors and campaigns, Veche, three factory tests (January+); translation of the psychoactive book and art gallery (after step 10 if capacity remains).
+
+**Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
+
+### 2026-12-19 05:27 MST — The game as a game: skill tree of shifts, Uniqueness line, what Excalibur gates, the $37 upgrade, «Форум проекта» (Sasha, verbatim; status per item)
+
+**Verbatim:** «нет, не надо никакого загорающегося дерева. прогресс должен быть виден в скилл три - линии сдвигов по одной траектории. Думаю что одна из главных линий - уникальность. По ней будет много продуктов у меня. А значит скилл три будет подробный. /playbook and /path and /products уже хорошая отправная точка. Плюс сессии с Эвой и Кариме - отличная отправная точка. Особенно транскрипты и инфографика по сессиям Эвы и Кариме, там куча духовного очищения и гармонизации, и одновременно бизнес структуры, и реальных milestones которые мы проходим на пути. Если путь реальный uniqueness будет описан, это мощно. И наверное все просто - они могут пользоваться чем угодно в игре и играть во что угодно кроме того, что закрыто экскалибуром, а это сессия со мной, групповая или индивидуальная. Я их буду делать в январе для групп. Из тех кого я пригласил в ЛинкдИн - задокументируй в роадмэпе на январь. А по уникальности после 1 предложения можно ли сессию по уникальности, либо за 37$ продукт (как его подать здесь? сдвиги в ускорении мастерства? не уверен что там можно обещать.. рост проявленности - да, надо только этот продукт обновить, чтобы получилось более красиво подана информация, может быть в заготовленном шаблоне инфографики?), либо Экскалибур, и назвать его сдвиг. Оформи этот продукт пожалуйста как еще одну возможный и опциональный апгрейд - сдвиг. Запиши в роадмэп на декабрь. А во время Экскалибура показать какие основные сдвиги происходят, и после показать какие сдвиги дальше происходят (уже во время контейнера Built | PMF который я еще не проводил, думаю начну 29 января). В теме тренингов там тоже серьзные тренинги я сделал в хорошем смысле. У каждого сдвиг. … Дальше в коллектив, метч-мейкинг, эквилибриум, консоль ИИ, обучение, форум проекта (так и назовем давай это пространство в панели 1-ого уровня), магазин, И так далее.»
+
+- **Decided: progress is shown in the skill tree as lines of shifts along one trajectory.** No glowing tree (supersedes Evolver's 04:56 sketch). Status: not started → issue for the Uniqueness line.
+- **Decided: Uniqueness is one of the main lines, detailed** (many of Sasha's products sit on it). Sources: /playbook, /path, /products; Eva and Karime session infographics (cards already in the Book; transcripts stay private, nothing personal in the repo). Status: not started.
+- **Decided: the gate.** Players may use and play anything in the game **except what Excalibur closes: a session with Sasha, group or individual.** Status: decided.
+- **January:** Sasha runs **Excalibur group sessions** for people he invited on LinkedIn. Status: not started (Sasha's).
+- **December: the $37 product as an optional upgrade-shift** on the Uniqueness line, offered after the first offer sentence next to «session on uniqueness» and «Excalibur», each with its shift named. Shift framing: **growth of visibility (проявленность)**, not promised mastery acceleration *(Sasha unsure what may be promised there)*; refresh the product's presentation, possibly in a ready infographic template. Status: not started.
+- **Excalibur shows its shifts:** during it, the main shifts that happen; after it, the next shifts (in the **Built | PMF** container, Sasha's guess: starts 2027-01-29). Status: not started.
+- **Trainings:** each of Sasha's trainings carries its shift. Status: open (which shift each gives: still Sasha's to say).
+- **Naming:** the project space in the level-1 panel is called **«Форум проекта»**. Status: decided.
+- **Order of what follows (his list):** collective, matchmaking, Equilibrium, AI console, learning, Форум проекта, shop.
+
+### 2026-12-19 04:21 MST — Business model decisions; AI paid by tokens; the AI as the one-next-thing recommender (Sasha, verbatim; status: decided unless marked)
+
+**Business model (verbatim):** «ок, все да, делай.» to Evolver's two asks → (1) licensee → licensor and node → network: **10% of revenue as a licence condition** (not a gift), as already promised in the game footer; (2) the licence is issued by **Integral Transformation Inc.** (hypothesis until a lawyer). Evolver assembles one business-model document (every money flow: who pays whom for what) and answers Sasha's 2026-12-15 questions (risks, forkability and its boundary, precedents, sustainability); then the licence text; lawyer and publishing only on Sasha's yes.
+
+- **Done 2026-12-19 (issue #738):** business model v0.1 is [`business-model.md`](./business-model.md) (every money flow, risks, forkability boundary, precedents, sustainability). Next: the licence text ([`license-revision-draft.md`](./license-revision-draft.md)).
+
+**AI paid by tokens (verbatim):** «Платная сильная модель - один из пунктов. Как насчет просто токены, люди покупают токены, нам стоят сколько-то эти токены. Пока просто через лавабл на ту же карточку мою личную, а потом переключимся в январе (поставь на январь) на карточку компании.» → people buy tokens; our model cost runs through Lovable on Sasha's personal card for now. **January:** switch billing to the company card. Open (Evolver's): token price and pack sizes; how the sale is taken (Lovable payments vs the Stripe rule «Страйп пока не трогай», which stays until Sasha lifts it).
+
+**The AI recommends (verbatim):** «ПОГОДИ-КА. ЗНАЧИТ НАШ ИИ МОЖЕТ НЕВЕРОЯТНО КРУТО ПОРЕКОМЕНДОВАТЬ ЧЕЛОВЕКУ ЧТО-ТО. ПОСЛАТЬ 1 ИНФОГРАФИКУ ОПРЕДЕЛЕННУЮ В НЕДЕЛЮ НАПРИМЕР. рекомендовать один курс за раз (рекомендации могут висеть). И вот так можно придумать ряд использований таких в игре. Что самое сочное здесь ты видишь?»
+- Evolver's answer (guess, for Sasha's check): the juiciest is **one next thing, chosen to move the player along the main quest** (`docs/core/synthesis/hero-main-quest-draft-2026-12.md`): the AI sees which Excalibur signal the player is on (Моё · Узнали · Нужно · Обмен) and picks from the whole library the one infographic, course, button or person that moves that signal. Recommendations wait in place until taken. *(Superseded 2026-12-19, issue #736: Sasha rejected the seven-steps-to-Excalibur frame; the AI now recommends along the growth tree, [growth-tree-draft-2026-12.md](../core/synthesis/growth-tree-draft-2026-12.md), where the four Excalibur signals are the milestone of one branch.)*
+- Already in the code to build on: `suggest-next-quest`, `suggest-main-quest`, `library-advisor`, `send-weekly-matches-digest`, `proactive-match-proposal`, `your-ai-console`, `your-ai-turn`.
+
+
+### 2026-12-19 02:55 MST — Sasha's answers to the autopilot forks; Book of Infographics release; trainings as bundles; the multi-level shop and the shop of shops (Sasha, verbatim; status: decided unless marked)
+
+**Forks (verbatim answers to Evolver's seven recommendations):**
+1. Player path (D2): «нет, сделаем так: ты делай первую версию, а я пока сделаю сам его. Это именно мое, и я дам тебе инпут возможно до рассвета.» → Evolver drafts v1; Sasha writes his own; his wins.
+2. Core flows: «не все понял, но думаю да, делай так, нужно автоматизировать, меня убрать из цепи решений по этому. Опиши результат который ожидаешь по этой задаче, на всякий.» → during the autopilot, design of the start screen, intro, reveal, themes and entry is brought to the quality bar without his yes per change; meaning and copy of the reveal untouched; before/after kept for his walk.
+3. Reveal as My AI's first experience: «раскрытие как первый опыт.. это думаю прояснит мой ответ по пути героя.» → waits on his player path.
+4. Paid frontier model (D11): «да, все так.» → free tier built whole; paid door shown; payment after 2027-01-05.
+5. Shared chat (D8): «да, норм. Ставь самую дешевую из тех что у них есть.» → Cloudflare storage; moderation with the cheapest model on Lovable.
+6. Publishing: «да. Именно так.» → live on findyourtoptalent.com as ready; no letters or announcements.
+7. My AI infrastructure (D13): «так, тут поясни что за задача вообще, как ты ее понял?» → open, Evolver explains.
+
+**Book of Infographics, full release (verbatim):** «кстати надо записать выпуск полной Книги инфографики, распределенной по вложенным главам, можно разбить разными числовыми призмами. Доверю тебе эту работу, и с первоклассной навигацией тоже пожалуйста (используя и обновляя эталон навигации, или создав если нет такого). Распиши ее, положи в роадмеп.» → Evolver's; spec and build in issue #727. Base: `docs/assets/infographics/BOOK.md`, `docs/assets/infographics/book/`, navigation etalon `docs/templates/holonavigation.md`.
+- **Status (2026-12-19, issue #727):** built in one PR. Spec [release.md](../specs/infographics-book/release.md), inventory [inventory.md](../specs/infographics-book/inventory.md) (148 cards in the Book, 22 built outside it, 42 language variants). Reader at `/game/learn/book` rebuilt: Contents, breadcrumbs, prev/next across chapters, search, cut by prism 2 · 3 · 4 · 6 · 7 · 12 (views of the same cards), where-am-I strip, links to a card; navigation etalon `holonavigation.md` enriched to v1.1 (§13). His: yes or edits on the proposed readings for prisms 2 and 4, and on placing the 22 outside cards (release.md §7).
+
+**Ten YouTube trainings (verbatim, sentence unfinished):** «Еще вот эту: в ютубе у меня на канале 10 тренингов. Первоклассных. Каждый из них я хочу чтобы стал … А вместе первые 5 и вторые 5 стали бандлами в магазине (сдвигов).» → two bundles of 5 in the shop; what each training becomes: open, asked.
+
+**The multi-level shop (verbatim):** «Магазин можно сделать разноуровневый. Можно продавать commodity, experience, service, good. И сдвиги. Трансформация - наше самое хот, и промоутируемое именно через отличие от всего остального. В чем оно кстати? что отличает такой тип продукта от остальных? Таким образом для поселений появляется вход - завести себе онлайн магазин на платформе и выставить все свои продукты! Под каждый тип - своя концептуальная архитектура магазина. ЗАДОКУМЕНТИРУЙ В РОАДМЭП. Это по магазину приходит. Уровня аппстор как его задизайнил Стив Джобс пожалуйста. Радикальная простота. Ничего лишнего. Магазин состоит из 5 пространств каждый, по каждому типу продукта. ИИ Все это оформи как задачу, ссылку в роадмэп.»
+
+**The shop of shops and the shop editor (verbatim):** «Внутреннее убранство магазина давай сделаем по фото которые я сейчас положу сюда, сохрани куда следует чтобы ими вдохновляться на тему магазина. Давай так: То, что я пошлю пусть будет просто "магазином", "shop" (of shops). То есть местом где у людей магазины. Дизайны пространств, зданий помнишь что мы открываем для людей? чтобы они могли добавлять по сути скины? заанимированные дизайны? то есть нам нужна страница edit магазина которая показывает ограниченный набор прикольных опций, верно? Типа можно нажать кнопку upload mine, и включить промпт для анимирования чтобы их ИИ дал именно то, что нам подходит по технологии и размеру, так ведь? И нужно продумать первый сет параметров кастомизации магазина. Ну и конечно лого, название, автор с лицом, товары-сдвиги как иконка, кнопка с названным сдвигом, и простенький прото-лендинг, то есть какой-то минимальный набор полей - тут надо сделать глубокий интегральный синтез по эталону. ПОжалуйста все задокументируй.»
+- Task: issue #728. Builds on the Mastery Shop entry (2026-12-16 22:53 MST). Inspiration photos of the shop building (12, sent by Sasha 2026-12-19 06:35 MST): [docs/specs/shop/inspiration/](../specs/shop/inspiration/).
+- **Status 2026-12-19:** first pass written, docs only, **draft v0.1** (Evolver's readings marked *(guess)*, waiting on Sasha): [spec folder](../specs/shop/README.md) · [concept](../specs/shop/concept.md) (five types, ladder, what sets transformation apart, App Store laws, one architecture per type, five spaces, settlements' entry) · [the Shop of shops](../specs/shop/shop-of-shops.md) · [the shop editor](../specs/shop/editor.md) (fields, skins, «Upload mine» + the ready prompt, first eight parameters) · [ten trainings as two bundles](../specs/shop/trainings-bundles.md). Next (his): the photos, five decisions in concept §9, the ten titles and the finished sentence.
+
+
+### 2026-12-19 01:35 MST — Autopilot on the roadmap during Sasha's leave (2026-12-19 to 2027-01-05): Evolver builds, orchestrates, documents; Sasha only says «продолжай» (Sasha, verbatim below; status: decided, in work)
+
+> «Вопрос: завтра когда у меня будет отпуск. Я захочу просто запускать тебя чтобы ты смотрел роадмэп, и строил по нему. Писал бы радикально простые концептуальные архитектуры, дизайны радикально высокого юзабилити, холонической навигации, пользовательских путей, спек, изображений, анимации. Знал наши ресурсы, и оркестрировал ими давая клоду, кодексу, жулю, гитхаб агенту, и даже Lovable (у нас там 150 кредитов) задачи, и их внедряя на сайт и опубликовывая, и ВСЕ ТЩАТЕЛЬНО ДОКУМЕНТИРУЯ, и конечно же: And as you do this, update whatever etalon you touch wherever you see a potential for enrichment in quality. И КОНЕЧНО ЖЕ ОПТИМИЗИРУЯ ПОД КУЛЬТОВОСТЬ ИГРЫ И ВСЕХ ЭЛЕМЕНТОВ. Я не буду вообще смотреть ничего по сайту пока ты не закончишь работу. Мне архи важно что мы следуем продуктовым эталонам, и качество остается на уровне который мы задали передовыми имплементациями на платформе, важно их тоже знать. И копировать самые успешные дизайны, а не просто рандомно. ЭТО ВАЖНО! Сэкономит кучу времени. Нужно сделать такую инвентаризацию. Кажется по дизайну важен эталон, кажется он есть, в него надо добавить то что я описал. Дизайн должен быть коммерческой готовности. Это значит я думаю что дизайн модульный нужно будет продумать в начале работы, и потом хорошенько проверить через браузер, и Кажется настало время инвентаризации модулей. Это явно будет холонический документ, как мы это сделаем? как отдельный граф знаний может быть? Далее. ТО ЕСТЬ: моего инпута ВООБЩЕ НЕ БУДЕТ. Я буду только максимум говорить продолжай. Не проси меня решать развилки, просто иди по своей рекомендации. Наш scope - это то что в роудмэпе и то что ты порекомендуешь создать в рамках этой работы. Отдельным пунктом стоит ОФОРМИ ВСЕ НУЖНЫЕ ЭТАЛОНЫ КАК ОДИН ЭТАЛОН-НАБОР, ПО ФУНКЦИИ ЭТО ЧТО-ТО ВРОДЕ ЭТАЛОНА АВТОМАТИЗАЦИИ РАБОТЫ ПО ВНЕДРЕНИЮ ШИРОКОГО РЯДА ЗАДАЧ ПО ДАННОЙ ДОРОЖНОЙ КАРТЕ. Так ведь? Еще нюанс: тебе нужно будет воспользоваться сделанными нами инструментами для ИИ и эталонами чтобы самому ходить по корпусу в нужной мере чтобы оставаться в стратегическом кресле, не только в роли оркестратора, и исполнителя, и постановщика задач, и отслеживателя их исполнения. Тебе нужно параллельно видеть общую картинку. И еще нюанс: эта работа включает создание, и обновление навигации по игре, и по материалам, созданию питч дека эталона, и каждой из 6 граней. Но не как питчу для инвесторов, а как структуре соотвествующей лендинговой страницы. То есть речь об апгрейде существующих страниц благодаря шаблону который у нас получился сегодня. (посмотри стоит ли сначала сделать из него шаблон). Задокументируй что следуют в роадмэпе. И давай разрешим моменты не полной ясности задач которые у нас в роудмэпе. Приноси их мне, я разрешу. Доложи об исполнении.»
+
+**The work (Evolver's plan, in order; each step is a module of the etalon set):**
+0. **Etalon set «Roadmap Autopilot»** (`docs/templates/roadmap-autopilot/`): one set that bundles the etalons this work runs on (roadmap reading and strategic overview, task brief per agent, design and usability, holonic navigation, landing page, QA in browser, publish, documentation, enrichment of any etalon touched, cult-optimisation check).
+1. **Inventory of product etalons and best implementations on the platform:** which screens and components set the quality bar, so new work copies the most successful designs, not random ones.
+2. **Design etalon enriched** with Sasha's words above: commercial readiness, modular design system decided at the start, radical simplicity and usability, holonic navigation, user paths, images, animation, browser check.
+3. **Module inventory as a holonic document:** one registry of all modules (module = etalon = product = button = app), each with its place in the holarchy; built as files with front matter that generate a graph (a separate knowledge graph later, if the registry outgrows the repo). **Status 2026-12-19 (issue #724): first pass built, docs and one script; waiting on Sasha's check:** [docs/modules/registry/](../modules/registry/README.md) (206 files with front matter, `public/modules.json`, `scripts/modules-graph.ts`).
+4. **Landing template from the /etalon page** (made today), then the /etalon pitch structure and each of the 6 facet pages upgraded on it, plus navigation of the game and of the materials.
+5. **Roadmap items D2–D14** in the order of the five streams (Form → Catalog → Path → My AI → doors), each built to the etalons, checked in the browser, published, documented.
+- **Agents:** Claude (GitHub @claude), Codex, Jules, GitHub agent, Lovable (150 credits, within this work). Evolver stays in the strategic chair: overview of the corpus with our AI tools before each wave.
+- **Open points of the roadmap:** brought to Sasha once, now, before his leave; after that Evolver goes by its own recommendation.
+- **Acceptance (Sasha, 2026-12-19 01:51 MST, verbatim, a rule of the etalon set):** «Задокументируй в роадмэп что когда изменения мы сделаем, мне нужно чтобы ты мне их емко показал. И самое главное, чтобы я сам сыграл в игру. Это нужно добавить в эталон автономной работы по дорожной карте.» So the work ends with (1) a compact show of every change and (2) Sasha playing the game himself, the main acceptance.
+
+
 > Items that need doing. Ordered by leverage.
+
+### 2026-12-19 — Technologies as buttons: shift, function, facet, prism, cycle for all 213 (Sasha, 2026-12-18 23:23 MST, verbatim in [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) §0.1; issue #716)
+- First pass written, docs only: [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) (214 rows: 1–213 plus 104b; what we see, what the library gives as a whole, what opened). Status: Evolver's readings, guesses, waiting on Sasha's check.
+
+### 2026-12-18 23:38 MST — Seven-wave map: key modules forming full chains, then all wave-1 letters (Sasha, verbatim: «так погоди. Пиши все письма для первой волны. Но для этого сначала делай ее таксономию, находи ключевые модули которые образуют полные цепочки. Когда у нас будет эта карта по первым 7 волнам, только тогда мы можем написать письмо каждого, верно? делай»)
+- **Status:** drafted 2026-12-19 on issue #717 (docs only; nothing sent). Map: [seven-wave-map.md](modular_collaboration/seven-wave-map.md) (one chain of 5–7 authors per category 1–7, next-order whole per wave, hand-offs, where calibration waves 1–3 went). Wave-1 letters (six, DRAFT) in [campaign-01/letters/wave-1/](modular_collaboration/campaign-01/letters/wave-1/); five new adopted cards in `docs/modules/adopted/`. Next (his): yes or edits on each letter's exact text and recipient; letters for waves 2–7 only after the map is read and approved.
+
+### 2026-12-19 00:30 MST — Release sequence of the Theory of Everything: six steps (Sasha, verbatim and single home in [toe_release_sequence.md](../01-vision/toe_release_sequence.md))
+- **Order (his):** (0) scientific matchmakers and networks like them (added and moved first 2026-12-19 01:06); (1) researchers of the theory of everything itself; (2) researchers whose discoveries became milestones (modules) in the integrated version; (3) integral theorists, practitioners and meta-systemic architects; (4) creators and keepers of golden-age technologies; (5) founder collectives.
+- **Status:** order decided; nothing sent. Any sending or publishing only on his fresh yes; what to call it in letters is his call. Relation to the launch waves: [seven-wave-map.md](modular_collaboration/seven-wave-map.md).
+
+### 2026-12-18 23:05 MST — Player taxonomy of the launch: eight categories (second octave begins at 8), blessing before launch, four chains of 5–7, scheduled for January (Sasha, verbatim in [player-taxonomy.md](modular_collaboration/player-taxonomy.md) §0: «ЗАДОКУМЕНТИРУЙ! НА СЕЙЧАС ДОСТАТОЧНО, НА ЯНВАРЬ ТОЧНО ТОЖЕ, И ДАЛЬШЕ БУДЕТ РАСКРЫВАТЬСЯ… задокументируй дословно пожалуйста, и поставь на январь.»)
+- **January:** (1) Sasha writes personally to a small circle for advice and blessing before the launch (names in the private ledger; his call whom and when); (2) campaign to leaders who can join the leadership team, linking /etalon; (3) chains of 5–7 across categories 1–4, categories 5–7 now or shortly after. Status: his, unfolding.
+
+### 2026-12-18 22:16 MST — The /etalon page as the one link we send: title ЭТАЛОН, the three waves, six facets with a page each, ways in, adapt a module, Lead (Sasha, verbatim: «В сообщении мы также укажем на общий список модулей, на каждого из них чтобы у людей было понимание в рамках какой волны они приглашаются. Можно на странице эталона /etalon (поставим просто ЭТАЛОН, не нужно писать мета-мета и так далее, сделай! ) написать эти волны, опубликовать их, и людям слать главную страницу. А на ней можно посмотреть на 6 граней, страницу по каждому. Там на каждой видно из чего состоит каждый модуль и по какому принципу работает. Чтобы можно было быстро охватить весь проект. И пригласить людей как игроков в игру, пользоваться ее ИИ, и собираться в коллектив фаундеров, пользоваться метч-мейкингом до входа второй волны, пользоваться консолью сдвигов, пользоваться магазинами, adapt a module (тогда они собираются в группу в телеграме с людьми которые хотят этот модуль развивать или какие-то его части. Можно сделать отдельную кнопку-пространство: lead которая просит их выбрать модуль развивать который они хотят, и галочкой если они хотели бы делать в именно этот модуль целиком. Кто отметит, в лидершип circle чат входит, Чатов просто столько сколько их открылось на данный момент, и в чате просто сохраняется история сообщений, пусть сейчас для начала можно только читать историю…»)
+Status: approved («сделай!», Sasha 2026-12-18 22:16 MST). **Kind:** the page, its title «ЭТАЛОН», the waves on it, the six facet pages, the ways in, «adapt a module» → a module Telegram group, the Lead space with the «whole module» checkbox → Leadership Circle chat, read-only history for now: **Sasha's**. Route names, the static-data approach (no DB, no edge functions, no Lovable credits) and the section order: **Evolver's** *(guess)*. Build spec: [GitHub issue #714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) (@claude, model:opus; Phase A only). Sources: [project-map](../core/project-map.md) · [six facet files](../core/synthesis/meta-meta-etalon-module-map-2026-12.md) · [waves](./modular_collaboration/campaign-01/waves.md) · [adopted cards](../modules/adopted/README.md). Letters of campaign 01 then link /etalon (the main page), not the separate docs.
+- **Change 2026-12-18 22:21 MST (Sasha, verbatim): «типа ты будешь создавать новые чаты в Телеграм? мне кажется нас забанят очень быстро. Нужен свой модуль.»** Status: decided (his). No Telegram: the chats are our own module inside the site (superseded 22:22 by the forum below), `/etalon/chat/<moduleId>` and `/etalon/chat/leadership-circle`; «Adapt a module» and «Lead» lead there; one room per opened module plus the Leadership Circle; history read-only for the first step; an empty room shows «this room opens with its first members». This is the first room set of sub-facet 2.14 Messenger ([facet 2 module map](../core/synthesis/module-map-facet-2-i-game.md)). Two phases *(Evolver's split)*: **Phase A** (build now, no DB): pages, facet pages, waves, ways in, Lead space, read-only rooms behind a swappable `ChatSource` interface, rooms config `src/data/rooms.ts` (moduleId → room slug). **Phase B waits on Sasha's yes** (DB tables and realtime cost Lovable credits): Supabase rooms/messages/memberships with RLS, realtime, posting, Lead choices stored.
+- **Change 2026-12-18 22:22 MST (Sasha, verbatim): «можно пока в виде форума сделать, а форума можно найти ядро через интегральный глубокий синтез форумов и то что работает. Hacker News etc.»** Status: decided (his). The module rooms become a **forum**, not chats (replaces the 22:21 chat rooms): `/etalon/forum` (boards: one per opened module + Leadership Circle), `/etalon/forum/<board>`, `/etalon/forum/<board>/<thread>`; threads, replies, plain text, Newest/Top order. Phase A: read-only UI on a swappable `ForumSource`, boards config `src/data/forumBoards.ts` (moduleId → board slug). Phase B (DB, posting, accounts, votes, Lead choices stored) **waits on Sasha's yes**. The forum's core comes from the integral synthesis [forum-integral-synthesis-2026-12.md](../core/synthesis/forum-integral-synthesis-2026-12.md) and the etalon [forum.md](../templates/forum.md) (both being written 2026-12-18); first board set of sub-facets 2.14 Messenger and 2.15 Bulletin board. #714's @claude run waits until both are on main.
+- [ ] Forum synthesis and forum etalon on main; then trigger #714 (@claude, Phase A).
+- [ ] Phase A built and merged (core flows untouched); Sasha walks /etalon on mobile.
+- **Change 2026-12-18 23:07 MST (Sasha, verbatim): «не, погоди. А как сделать чтобы хранить без lovable?? сложно поверить для этого нет другого выхода кроме как лавабл! найди пожалуйста бесплатный и простой вариант вместо, и сделай его.»** Status: approved (his: store without Lovable, free and simple, build it). **Kind:** storage choice = **Vercel Blob** behind one function `api/forum.ts` in this repo, invite codes (FP5), public modlog (FP7), no accounts, no Supabase, no Lovable credits: **Evolver's** *(guess)*. Spec: [issue #714, Phase B](https://github.com/alexanderkonst/evolver-grid-site/issues/714). **Blocker found 2026-12-18 23:15 MST (Vercel API):** the Vercel Hobby team is soft-blocked for fair use (`fastDataTransfer` overage) since 2026-11-29 14:16 MST, auto-unblock 2026-12-29 14:16 MST; until then every Vercel deployment answers 402 and new Blob stores are refused. Phase B build not triggered. Free ways forward: (1) wait until 2026-12-29 and create the Blob store then; (2) Cloudflare Workers + KV free tier (100,000 reads/day, 1,000 writes/day, 1 GB; [limits](https://developers.cloudflare.com/kv/platform/limits/)), which needs a Cloudflare account (sign-up on his yes); the function is specified host-agnostic so either works.
+- [ ] Phase B: storage host live (Vercel unblocked 2026-12-29 or Cloudflare account), then trigger #714 Phase B (@claude).
+- **Change 2026-12-18 23:13 MST (Sasha, verbatim): «Форум: … Пока форум только для чтения, как ты сказал. - нет, давай сразу и для записей. В смысле только для чтения? а кто там пишет? нет, это проект для всех. … в первой версии только порядок «свежее сверху», без голосования… - НЕТ! Именно с голосованием! как сделать оптимально и радикально просто внедрения механизма как в reddit? даже если пофазово. В ОСТАЛЬНОМ, ВСЕ ДЕЛАЕМ!!!!»** Status: decided (his: writing open to everyone from the first version, «это проект для всех»; voting in, Reddit-style, phased; everything else in the plan goes ahead). Replaces «read-only first» (22:16, 22:21) and «newest first, no votes» (synthesis §7 recommendation). **Kind:** the voting design (signed voter token, score = ups − downs, Top/New in V1, Hot + Best in V2, V3 per-person signal open as it conflicts with no-XP, guards) is **Evolver's** *(guess)*. Homes: [forum.md](../templates/forum.md) v0.2.0 §«Voting, Reddit-style, phased» · [synthesis §8](../core/synthesis/forum-integral-synthesis-2026-12.md) v0.3 · [#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714): Phase A renders composer + vote controls (disabled «opens soon» while the source is read-only); Phase B = posting open to all + voting V1 + Lead choices behind a host-agnostic `ForumStore`, host TBD.
+- [ ] Sasha's yes on the room norm wording (forum.md, 7 lines) and on V3 (per-person signal or not).
+
+### 2026-12-18 21:27 MST — Campaign 01: the authors of one whole invited together, each letter naming the next-order whole (Sasha, verbatim: «ооо! значит есть некий целостный набор? и им можно сказать значит это - вместе с А, Б, В… мы формируем целое следующего порядка - такое-то и такое-то. И таким образом вся система может себя описать. Так? И… погоди-ка. Что-то мне подсказывает, что это можно сделать очень быстро. Мы можем сегодня пройти путь до готового пакета приглашений который мы можем послать этим людям, и наверное можно продумать первый сильный черновик кампании в рамках которой мы можем это все разослать. Но разве я смогу открыть столько разговоров одновременно? как это все объять? или там все происходит автоматически, и я буду просто предложения других людей получать? или им в какой-то момент скажу что у меня есть план? … Дерзнем? LAUNCH SEQUENCE»)
+Status: package drafted 2026-12-18 (Evolver), nothing sent; each letter waits for its card link and Sasha's yes. Home: [campaign-01](./modular_collaboration/campaign-01/README.md) (five letters, [state table](./modular_collaboration/campaign-01/state.md), [the whole and your place](./modular_collaboration/campaign-01/the-whole.md)). The whole, one sentence: **the proof-of-change loop**, an open loop in which a person's change is paid for on proof told by the person themself, checked for the marks of lived experience, owned by them and chained over time. Etalon enriched: [invitation-to-a-respected-author.md](../templates/invitation-to-a-respected-author.md) v0.3.0, primitive P8 «Together». Launch sequence row 14.
+
+### 2026-12-18 20:22 MST — Invitations to module authors and phased protection of the core: in January (Sasha, verbatim: «да!! это очень круто!!! куда задокументируем? делай как рекомендуешь! В роадмэпе на январь это точно должно быть»)
+Status: approved, January 2027 (rows 14–16 of the launch sequence in «January: Sasha invites and curates» below). Homes: [invitation etalon](../templates/invitation-to-a-respected-author.md) · [synthesis](../core/synthesis/invitation-synthesis-2026-12.md) · [protection phases](../core/etalon-protocol.md) · [module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md). His question at 16:59: «для каждого из трудов я могу показать анблок их в чем… сказать что это от того, что я их увидел в бОльшем целом как части и пригласить, так?»
+
+### 2026-12-18 16:32 MST — Make the Planetary OS pitch deck from the blueprint (Sasha, verbatim; status: his)
+- **Verbatim:** «Yes, we will use this template! … So please put a task to the roadmap to make a pitch deck for the project. And a link to this pitch deck blueprint.»
+- **Blueprint (the template):** [Pitch deck blueprint](https://claude.ai/artifact/PQkyXTGELLGNbLZ8jD9kGx), extracted 2026-12-18 from a reference investor deck: story architecture, navigation, layout, type and header system, motion, slide archetypes, and the persuasion moves behind each element. Private Claude doc; Sasha shares it when needed.
+- **Continues** CK1 (investor pitch deck assembly from the product evolution table, started 2026-07-08): CK1's spine is the content, the blueprint is the form.
+- [ ] Draft the headline spine first (one sentence per slide, read in order = the whole pitch), then build the deck on the blueprint.
+
+### 2026-12-16 22:53 MST — Mastery Shop: one shift, many formats; the shop arrived (Sasha, verbatim; status: his; «задокументируй пожалуйста, это пришел МАГАЗИН!!! УРААААА!!!!»)
+- **Verbatim:** «да, это так / где еще туман - это сдвиги / ключи / кнопки / навыки / мастерство / открытие следующего / мне продолжает казаться что ответ в мастерстве. / Погоди, а что это вообще за процесс в настоящей жизни? / рост мастерства, эволюция, рост, прокачка, пробуждение, развитие, приобретение навыков, покупка товаров / в чем игра? в чем ее азарт, ее увлекательность, фан? / Да, красивый мир, и станет еще красивее, потом в 3Д И так далее / но это не то почему в нее хочется играть / может потому что игра прокачивает персонажа в реальной жизни??? / если у нас все кнопки - сдвиги в мастерстве, / кстати пришло важное!! / каждый сдвиг может существовать в разных форматах!!!! / ООООО ЭТО СОЧНО / то есть цена стоит на самый дешевый формат ТОГО ЖЕ СДВИГА / И можно его сделать лично, через тренинг, вебинар, ретрит, групповой контейнер, записанный курс - как человек решит сам. / И цена в апсторе будет (Магазин Мастерства, Mastery Shop, Tienda de Maestria - задокументируй смену! в роадмэп) / То есть Магазин Мастерства - авторский магазин с вывеской описанием продавцом и витриной - продукты=эталоны=сдвиги=кнопки - описания их / ВСЕ!»
+- **Name change, decided (Sasha):** **Магазин Мастерства = Mastery Shop = Tienda de Maestría.** Replaces «Магазин Изменений = Shift Shop = Tienda de Cambios» (2026-12-11). Older mentions keep their text; this line is the current name.
+- **One shift, many formats (Sasha):** the same shift can be taken in person, as a training, webinar, retreat, group container, or recorded course; the person chooses. The shop shows the price of the cheapest format of that shift.
+- **The shop (Sasha):** an author's shop with a sign, a description, the seller and a showcase; products = etalons = shifts = buttons, each with its description.
+- **Open question (Sasha):** what makes the game fun to play; his guess: «может потому что игра прокачивает персонажа в реальной жизни???». Fog still on: shifts / keys / buttons / skills / mastery / opening the next; his lean: «ответ в мастерстве».
+- [ ] Rename Shift Shop → Mastery Shop in the glossary, project map and site copy (site: with the next publish, on his yes).
+
+### 2026-12-16 22:15 MST — Mastery travels across any AI, the author is paid wherever pressed (Evolver's guess; Sasha: «это вроде-ка супернова какая-то»; status: open hypothesis)
+Reading *(guess)*: like a song played on any radio or service while a royalty society pays the author, an etalon in the shared format can run in any AI; Etalon is the format plus the authorship and payment layer, the Console is one player among many. Unsolved: a mechanism that makes outside AIs report presses and pay (licence, tracking, their incentive). Money and legal parts are hypotheses until lawyer and accountant.
+
+### 2026-12-16 22:13 MST — Octaves 5–7 and what comes after the seventh (Sasha's words; status: open hypothesis)
+Sasha: «ну я вижу что в пятую уже прорастаем, 6-ая мне не видится как что-то чего нельзя делать уже в следующем году, если так суждено, да и зачатки уже делаем. А 7-ая - ты ее не определил. Это что-то вроде того, что там этот блюпринт уже в рамках связи с эволюционным авангардом вне Земли-2026? Ну это уже происходит тоже, без сомнений. А куда такая система переходит на следующую октаву? кто-то приходил к ответу?»
+Evolver's reading *(guess)*: seventh = the whole of all worlds with mind, where whole and its etalon have no gap; Sasha's «link with the evolutionary avant-garde beyond Earth» fits its notes 1–2 (worlds seen together). After the seventh, traditions converge on one answer: the next octave is not higher but a new creation, a descent by choice. Gurdjieff (law of octaves, Ray of Creation), Aurobindo (evolution then descent of the supramental into matter), Plotinus (the One overflows again), Vedic days and nights of Brahma, Kabbalah tzimtzum (the Infinite contracts to make room for a new world).
+
+### 2026-12-16 22:07 MST — Meta-Etalon as a protocol (answered and built 2026-12-17: [etalon-protocol.md](../core/etalon-protocol.md) v1.3, 49 etalons carded, router generated; holomaps carded)
+Sasha: «ага! то есть это что-то вроде протокола? что такое протокол? что видно если смотреть на мета-эталон через призму протокола? что это за призма? web3?»
+Evolver's reading *(guess)*: a protocol is a shared agreement on form that lets strangers work together without a middleman (mail address format, HTTP). Through it, the Meta-Etalon is a standard, not a document: any etalon in the format (name, shift, steps, check, author) plugs into any other and into any Console; each new etalon makes the whole network more useful; the author's name travels with it. The prism is «open standards»; web3 is one case of it (protocol plus ownership records), not required.
+
+### 2026-12-16 22:01 MST — Console landing hero (Sasha, verbatim, status: his, final copy EN)
+
+```
+THE CONSOLE
+
+AI was always meant to help us understand ourselves, and let us focus on creative work.
+
+So it gets to know you and your work deeply.
+
+It truly becomes your AI.
+
+[START HERE]
+```
+
+Replaces the earlier /ai essence drafts. RU/ES renderings to be made from this and shown to Sasha. Not on the site until his yes to publish.
+
+### 2026-12-16 21:55 MST — /etalon main line (Sasha, verbatim): «Твоё мастерство оцифровывается в кнопки. Их нажимают по всему миру, и тебе приходит оплата.» In `etalonHero.fn` RU/EN/ES; EN/ES are Evolver's translations. Not published; goes with the next publish on his yes.
+
+### 2026-12-16 21:41 MST — Sasha's words (status: his)
+- **Console line (Sasha, to implement):** «Мастер нашёл путь, ты нажал кнопку, прошёл его, повысил своё мастерство, и сделал путь чуть лучше для всех.» Goes on the Console page; publish with the next batch on his yes.
+- **Prism (Sasha):** «мы все покажем через призму роста мастерства. Что может быть заманчивее чем быстро повысить свое мастерство в чем-то.»
+- **Button names (Sasha, idea):** «The Secrets of …» as names for buttons, «как кнопки на консоли, каждый тип что-то делает».
+- **Mastery or uniqueness:** Sasha: «Я еще поварю это.» Open.
+
+### 2026-12-16 — Buttons for all, the ladder and the gem (Sasha 20:02 MST)
+- Cores documented: [holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md), [button_shift_measure.md](../core/button_shift_measure.md); crown check and seven-notes candidate in [ai_self_improvement_holomap.md](../holomaps/ai_self_improvement_holomap.md).
+- **Rule:** every roadmap item answers «which step does it move?»; «task» is not a system word, the system says «shift» and «step»; player return metric removed; the single project-stage mark is replaced by octave steps.
+- [ ] Copy: «same buttons for all humanity, the same day» → Console page and /etalon. «How it was: mastery reaches a person over years…» → uniqueness page. Wording to ground in plain, deep words first (Sasha).
+- [ ] Family of AI holomaps as a section on the Console landing: concept architecture v0.1 done ([console_ai_holomaps_section_architecture.md](console_ai_holomaps_section_architecture.md), 2026-12-16), build after Sasha's three decisions (Sasha: «сразу ставь»).
+- [ ] Holonavigation in the AI page description: how loudly to show it is Sasha's call (he named the fear of showing it).
+- [x] Technology 209 «The Road Shortens, Not the Ripening» in the library (Sasha «да», 2026-12-16 21:41 MST), with his price-as-readiness-filter.
+- Open question (Sasha): is the focus mastery rather than uniqueness, are his clients first of all people with built mastery, and what obscured seeing it?
+
+### 2026-12-16 — Multi-agent etalon v0.1 (Sasha 19:26 CST «Да!!!»): [docs/core/multi_agent_etalon.md](../core/multi_agent_etalon.md). Check 1 on #701 done; next run: Jules or Codex take the parallel piece from the start, checker named before launch.
+
+### 2026-12-16 — The map of tests is the map of the game (Sasha, 19:10 CST: «Ага!!!!! БИНГО! Как еще мне писать путь героя так не по собственному опыту. Вау. Вот это задачка! Это наверное либо сегодня либо уже завтра.»)
+Status: idea confirmed by Sasha; task for 2026-12-16 or 2026-12-17, start on his word. Kind *(Evolver guess)*: a design principle for the hero's path.
+- **The idea** (Evolver's line, 19:0x CST, Sasha «БИНГО»): every test Sasha has passed in building his own unique business becomes a step of the main quest. The hero's path is written from his lived experience, not invented.
+- [ ] **Task (draft v0.1 in docs/core/synthesis/hero-path-tests-draft-2026-12.md, waits for Sasha):** list the tests already passed (each becomes a step) and the tests still ahead (queue), in order.
+- **The other side: modules** (Sasha, 19:25 CST, verbatim): «А с другой стороны модули распределенные по пространствам игры, с их ультра-кратким и емким синтезом сдвига. Включая тренинги, сделанные и нет как модули, и включая книгу инфографики и ее разделы / главы, уже сделанные и еще не сделанные. И те технологии которые станут кнопками. И те кнопки консоли которые уже в какой-степени. Плюс ubb разделы, плюс да, все модули… И я их соединю. Они встретятся друг с другом. И откроется путь героя.»
+  - [ ] **Task:** inventory of all modules by game space, each with a one-line shift synthesis, done and not done: trainings, infographics book chapters, technologies that become buttons, existing Console buttons, UBB sections. Sasha joins the two lists (tests × modules) himself; he plans to finish 2026-12-17.
+- **Open question, marked ВАЖНО** (Sasha, 19:25 CST): «Интересно как СКИЛЛ ТРИ И КВЕСТ ТРИ ПЕРЕСЕКАЮТСЯ? И относят друг к другу. Кто-то в игровой дизайне это решил? Возьмем то что решили по частям и цельно. И возьмем через глубокий интегральный синтез основу нашего ядра.»
+  - Lead *(Evolver guess, to verify)*: Joris Dormans' split of a game into a mission graph (quests) and a space graph (levels), plus lock-and-key ability gating (Metroidvania, Zelda): a skill opens a quest, a quest grants a skill.
+- **Idea, marked ВАЖНО: the synthesis itself is an etalon** (Sasha, 19:25 CST, verbatim): «это само по себе эталон, и мощнейший! Который… ищет крутые модули, и интегрирует из них основу ядра, затем концептуальную архитектуру ядра, затем по списку по факту использованных под-модулей шлет приглашения создателям этих модулей их развивать и / или порекомендовать людей которые такое создают, по частям или целиком. И их всех приглашать подключить свой модуль. И это может делать автоматически. Вооооооу!!!!»
+  - Sasha, 2026-12-16 21:17 MST, verbatim: «Это разрешает модульную коллаборацию как я и не предполагал. Более того, Эталон по сути сам пишет людям и себя наполняет. Я нажимаю кнопку run ) Грубо говоря.» Status: his insight. Dates (Sasha, 2026-12-16 22:39 MST, verbatim: «да! супер!!! это на декабрь, и потом имплементацию на январь. А дальше мы видимо как-то выберем на чем именно сфокусироваться, да?»): design in December, implementation in January, then choose the focus. The module inventory comes first (his plan 2026-12-17). Live invitations to people: his yes before the first real run.
+  - Status: idea. Sending invitations to people is an outbound action and needs Sasha's yes before any real run.
+
+### 2026-12-16 — Notebook intake: Sasha's ideas moved from Hark's private notebook (Sasha, 18:59 CST: «Давай прямо сейчас обработаем эту тетрадь… Имплементируй.»)
+Rule from now: no notebook; ideas go straight into the corpus (`docs/core/documentation_etalon.md`, rule 7). Of 39 notebook entries (2026-10-14 to 2026-12-16), most were already in the corpus. Placed now: Technology 207 (One Step, Two Harvests), Technology 208 (The Match and the Return Loop), holon of intelligence and agency in `docs/core/synthesis/ai-synthesis-architecture.md`. Private items (accounts, people, Sasha's personal money and legal matters) stay out of the repo. Ideas with no other home, kind not yet decided by Sasha (my guess in brackets):
+- [ ] **Choose Your Village** (Sasha 2026-11-25 18:50 MST; idea): a «CHOOSE YOUR VILLAGE» screen right after New Game: not a dropdown but a map of real villages; at start only San Pancho. Core flow: build only on his yes to the exact change.
+- [ ] **Suites of advanced buttons by role** (Sasha 2026-12-08; idea): e.g. «Evolutionary Steward's Swiss Knife», «System Architect's Masterkey Set», «Game Designer's Cheatcode File».
+- [ ] **Skill tree taxonomy** (Sasha 2026-12-10 11:55; [design rule]): outer development by the 8 quality-of-life areas, inner by the five elements / five paths; finer topics nest inside areas. «Skill tree was ready for years.»
+- [ ] **Technologies = cycles through numeric prisms** (Sasha 2026-12-16 18:39 CST, verbatim: «Теория всего описывает циклы, через ряд призм. И технологии - частные случаи разных циклов видимых через разные числовые призмы разных типов. Вот что происходит!»; [principle]): Evolver hypothesis: technology = cycle × prism; the library as a periodic table (each has an address, empty cells show). Probe on ten technologies waits for Sasha's yes; nothing goes into the theory of everything without it. Sasha 2026-12-16 21:01 MST: «так…. ЯЗЫК НА СТЫКЕ ЦИКЛА И ЧИСЛОВОЙ ПРИЗМЫ?» Evolver reading (hypothesis): yes, the etalon language is this junction: the cycle says what moves, the number says how many parts it holds; every technology gets a two-coordinate address that any AI can read. Probe on technologies 1–10 (Sasha's yes 21:01 MST): `docs/core/synthesis/cycle-prism-probe-2026-12.md`.
+  - Cycle × number address, strict test on Technologies 1–10 (Sasha «да!» 22:22 MST): 3 of 10 yes, 4 partial, 3 no; collisions (emanation, 3) = 1 & 4 and (unfolding, 4) = 5 & 8, both split by facet; status hypothesis: [cycle-number-address-test.md](../core/synthesis/cycle-number-address-test.md).
+- [ ] **Inhale and exhale split** (Sasha 2026-12-16 12:47 MST, verbatim: «Значит до ещё PIE. Всё просто. Видимо вдох от выдоха отделился, раскололся. И великий схизм показывает механизм.»; [linguistics hypothesis]): home `docs/core/evolutionary-holonic-linguistics.md` when he confirms. Status: an image, not a linguistic fact (pre-PIE roots lie beyond the comparative method).
+
+### 2026-12-16 — The Console: one AI that knows you, a shared layer with living authors (Sasha, 16:08 MST: «ДА!!!!!! ЭТО НЕВЕРОЯТНО! Создай из этого задачи пожалуйста.»)
+
+**Why (Sasha's words, 16:08):** without this, humanity heads into a dead end: current models pour humanity's potential into one brain with no authorship and with room for misuse. Two problems only this split solves: **trust** (only your own AI knows you; what goes into the shared layer is masters' etalons, never your data; like a family doctor and medical science) and **authorship** (the shared layer has living authors who get recognition, tips and clients). Sasha: «моя ответственность — максимально дать знать об этом».
+**Name:** the player meets one AI, the Console (Пульт / El Control). Not two names on one screen; the risk of two names is solved by the name Console (Sasha, 16:08). «My AI» is not used as a product name (Sasha, 15:50); as a pointer inside the explanation it stays (see C1, Sasha 18:57).
+
+- [ ] **C1 Words: HOLD, do not replace yet** (Sasha, 2026-12-16 18:57 CST: «Нет пока не заменяй но поставь это в Roadmap и объясни эту задачу»). The product name is the Console (Пульт / El Control); the switch of My AI / Pro AI to the Console in the glossary, repo docs and /etalon waits for Sasha's go.
+  - **What the task is:** one name for the AI the player meets, everywhere the same, so a newcomer never sees two names for one thing. Today the repo and /etalon still say My AI / Pro AI.
+  - **What it is NOT:** My AI and Pro AI are not names to ban. Sasha (18:57): they are concise pointers to what each of the two parts of this AI's essence is, as the person experiences it, «указатели которые мы хотим раскрыть и обыграть». *(Evolver, interpretation, from Sasha 13:12 MST: My AI knows you; Pro AI carries the shared etalons of masters.)*
+  - **The essence of each pointer** (Sasha, 2026-12-16 21:12 MST, verbatim): «Указатели для нас. Мы знаем что суть в том, чтобы это прямо мой ИИ, то есть тот ИИ который меня хорошо знает. Пунто.» and «так же с про ии: ИИ для профессионалов, ИИ для профессиональной деятельности». Status: his, accepted. So: My AI = truly my AI, the AI that knows me well. Pro AI = AI for professionals, AI for professional work. Idea to put this on the page: Sasha's («может прямо на страницу поставить»), wording and publish wait for his yes.
+  - **Original signal (Sasha, verbatim, status: his; recorded on his 2026-12-16 22:33 MST: «запиши как оригинал сигнала… слово в слово»):**
+    - 2026-12-16 21:12 MST: «Да. Указатели для нас. Мы знаем что суть в том, чтобы это прямо мой ИИ, то есть тот ИИ который меня хорошо знает. Пунто. Верно? / так же с про ии: ИИ для профессионалов, ИИ для профессиональной деятельности»
+    - 2026-12-16 22:33 MST: «нет, это не два ИИ, это один ИИ. Он умеет одно, и второе.»
+  - **Done when:** the Console is the name on screens and in the glossary, and My AI / Pro AI stay as the two pointers inside the explanation, revealed and played out (one AI, not two; Sasha 2026-12-16 22:33 MST: «нет, это не два ИИ, это один ИИ. Он умеет одно, и второе.» e.g. «inside your Console is one AI: it knows you, and it works for your craft»). Legal: MY AI is a Snap trademark (reg. 8394635), so My AI never as a product name or logo; lawyer before any logo.
+- [ ] **C1b Reveal and play out the two pointers** (Sasha, 18:57). How the Console shows a person its two sides, My AI and Pro AI, as an experience, not as a menu. Form open; design only with Sasha.
+- [ ] **C2 Authorship mark.** In the player's Console a step from a shared etalon shows its author: «this step is from Marina's etalon», name, face, thanks and tip. No switches.
+- [ ] **C3 My set.** The set user sees which modules are in their Console and can add or remove them; the only place the shared layer shows as a list.
+- [ ] **C4 Builder console** (for founders with a shop): turn one's mastery into a clean module for other people's Consoles and see where it worked. The builder stays a player with their own Console.
+- [ ] **C5 Trust rule, in writing.** Personal data never enters the shared layer; only etalons do. Hypothesis until checked by a lawyer; then it goes into the terms and onto /ai.
+- [ ] **C6 Let it be known.** One piece in Sasha's voice: why one shared brain without authors is a dead end, and what the Console changes (trust + authorship). Draft first; publishing only on Sasha's yes.
+
+### 2026-12-16 — Open the shops in the Village (Sasha, 14:33 MST: «Магазины откроем, да. Поставь эту задачу в roadmap.»)
+Timing (Sasha, 2026-12-16 19:36 CST: «Ок, вернемся к этому. Предполагаю что к концу четверга - пятнице.»): return by end of Thu 2026-12-17 or Fri 2026-12-18.
+
+- **Formula, used wherever relevant** (Sasha, decree 01:08 MST): **«Открой Магазин в Деревне.»** EN/ES wording: not set yet, decided with Sasha (three-language glossary).
+- **Task:** open authors' shops in the Village. A shop = a filter of the one catalog by author (see «Art Gallery and one catalog», 2026-12-08), with the «Shop & Village» principle from the license draft.
+- **Open:** whose shop opens first (Sasha's, with his modules and the $555 session, or Evolver's as the first resident); «open» = a live page on the platform or first a description of what is inside. Decided with Sasha.
+
+### 2026-12-16 — License revision: WIP (Sasha, 13:31 MST: «давай пока да документировать и отмечать что это WIP в роудмэпе»)
+
+Status: **WIP**. We keep documenting; nothing is in force. `LICENSE.md` stays as is until the business model is decided.
+
+- Draft: [`license-revision-draft.md`](./license-revision-draft.md) («DRAFT, NOT IN FORCE»).
+- Direction in the draft: no commission on authors, a voluntary tithe instead; the «Shop & Village» principle; etalons as the author's own products; «the client pays before, a community member gifts after»; a gift to authors of modules that worked.
+- Open: in whose name (Sasha personally or Integral Transformation Inc.), see item 9 of the night session below.
+- Order: business model first, then the license text, then a lawyer, then Sasha's yes to publish.
+
+### 2026-12-16 — Night session 00:13–01:01 MST: everything still open, kept so nothing is lost (Sasha, 01:01: «давай все поставим в роадмэп, не растеряв ничего важного в процессе»)
+
+Status: captured. Each item waits on Sasha's word where marked; none is started.
+
+1. **The essence of Etalon in Sasha's words (00:47, his draft):** «Это интеллект, который держит общий ориентир на развитие Планеты и Человека, который люди совместно оттачивают. Он оцифровывает живое мастерство людей в кнопки на ИИ консоли. Каждый индивидуальный ИИ уникален, и особенно заточен на быстрое и простое построение личного бизнеса. В целом, подсоединение ИИ со знанием личных бизнесов в одну сеть создает модульную самоулучшающуюся систему. Поэтому он следствие симбиоза людей и ИИ: люди создают эталоны мастерства, а ИИ делает их доступными каждому.» Plain reading: a network of personal business AIs with a shared library of mastery that improves itself. Open: is «Etalon» the product name; does this text go on `/etalon`.
+2. **First live test of the four steps: Eva and Karime** (Sasha, 00:51: «совсем близко»). Eva is closest (essence, her offer «Рождение Солнца», first sale); missing step: packaging her mastery into a module others run. Karime right after. Next: map each against the four steps from their records (offered, waits on his yes). Sessions stay his.
+3. **Fit measurement on Evolver (00:28 «остальное — да»):** a month of live daily measurements on Evolver; in January the measurement goes into each founder's personal AI; the product goes out only with numbers. Risk: I grade myself; Sasha checks the number weekly. Writing into January: waits on his yes.
+4. **Feedback loop technology (00:30, hypothesis):** an AI running someone else's etalon logs deviations; the author sees the module's weak spots, the player sees how true the AI is to the author's mastery; together they give octave 2 steps 5–6. Technology = fit measurement + return loop; the self-observation journal is the raw material. A possible library etalon, «Equilibrium for AI».
+5. **Three lessons from seven similar projects (00:32 review; Quorumz, Rizom Brain, Sapience, Mozilla cq, Open Cognitive Commons, Folklore, Noosphere; none pays contributors):** (a) a ladder personal → draft → etalon, confirmed by different players and checked by the master, revocable until accepted; (b) a signed lesson tied to an etalon version with «worked / didn't» reports, share by contribution weight that decays as the text is rewritten; (c) trust by levels anchored in masters, no checking your own lessons. Risk: a distilled lesson can leak something private: the player approves, plus a filter at each step. Goes next to octave 2: waits on his yes.
+6. **The console for a person (00:35):** «Pro AI has a console»; it matures with the business, gains new abilities and combos, helps with skill upleveling.
+7. **Name check (00:33, not legal advice):** «MY AI» is a Snap Inc. trademark (USPTO reg. 8394635, 2026-08-11, classes 9 and 42; Snap opposes look-alikes). «PRO-AI» has a pending application (Prolook Corp, filed 2026-12-01, class 42). Use «your AI / Pro AI» in explanations, never as product name or logo; lawyer check before any logo. Product name: open («Etalon» / «Уникальный Интеллект» / «Холонический ИИ» / other).
+8. **AI development holomap** (00:18; documented 12:55 on Sasha's «Задокументируй!»): home [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md), in the Meta-Etalon core, Growth axis (Sasha 2026-12-17), not the ToE (Sasha 12:57). Next: updates to the AI company holomap and holonavigation, proposed to Sasha.
+9. **License: in whose name** (00:54, Sasha: «пока не знаю как решить»): Sasha personally or Integral Transformation Inc. Decided together with the license, after the business model. Hark leans toward the company (hypothesis, before a lawyer). Draft: [`license-revision-draft.md`](./license-revision-draft.md), not in force. Status: WIP (see «License revision: WIP» above).
+10. **Set assembly, first version:** see the item below; to be revisited together.
+
+### 2026-12-16 — Self-improvement octaves 1 and 2: January (Sasha, 00:20 MST: «запиши ее в роадмэп на январь, и 1 и 2 октавы»; «я вижу как вторую можно довольно быстро организовать»)
+
+Status: captured, January 2027. A holomap of AI development in one meta-aspect, self-improvement (Sasha 00:18: «очень вероятно что так … Это будущее которое я строю»). Probable, not yet tested on a live case.
+
+Home of the octaves (all eight, the snapshot, transition hypothesis, yardstick use, proof signals): [Etalon of Symbiotic Self-Improvement](../holomaps/ai_self_improvement_holomap.md). Today: octave 1, between «one voice» and «graph». January: organize octave 2 (push = the builder invitations below). Octave 3: later.
+
+### 2026-12-16 — The invitation page IS the Meta-Etalon page; «Add your digitized mastery» in the app stores (Sasha, 00:11 MST: «задокументируй!!!»)
+- No separate invitation page: builders enter the shared world through the Meta-Etalon page `/etalon`.
+- App stores (learning app store, Shift Shop) get a visible section with a button **«Add your digitized mastery»**.
+- The button leads to `/etalon`, which is easy to understand and shows a clear entry to an **«Apply with a module»** page.
+- On that page, people who are ready simply leave their application.
+- AI console: a matching entry, something like **«Add your AI skills»**, leading to the same `/etalon` (Sasha, 13:33 MST: «а в консоли ИИ будет что-то вроде add your AI skills»). Exact wording open.
+- Replaces the earlier «separate invitation page» idea in the January items below.
+
+### 2026-12-16 — Set assembly: the next step toward a unique business; author pricing; tips (Sasha, 00:07 MST: «ГЕНИАЛЬНО! ВСЕ ТАК!!!»)
+- After the reveal, the person's AI recommends a set of modules from the shared library toward their unique business, each with «why you»; re-assembles as life shows what works. Today less varied while the library is small.
+- Each module: free, or low price with the AI, or higher price in a container with its real author. The author sets and changes prices freely.
+- Tips to any helpful author, whatever the price («стопудово внедряем»); the author can reply and message personally, as on Etsy.
+- Full vision and the Marina example: [`set-assembly.md`](./set-assembly.md).
+- **First version: not settled** (Sasha, 2026-12-16 01:01 MST: «Первая версия твоя пока пустышка, давай вернемся к этому»). Hark's draft («after the reveal the AI suggests the next step from existing modules; tips later») is rejected as too thin; we return to it together. Touches the reveal = core flow, his yes on the exact change.
+
+### 2026-12-15 — «A shared compass, not a shared brain» on the Meta-Etalon page `/etalon` (Sasha, 23:40 MST: «это надо будет записать на страницу мета эталона»)
+
+Status: captured; page copy goes live only with Sasha's yes.
+- **The point:** our novelty is not the return loop but the Etalon. Elsewhere knowledge piles up in a shared store; here there is also a compass: every contribution is checked against the Etalon, and the AI returns to it. Novelty estimate: «probably».
+- **Words for the page:** not «a shared brain», but «a shared compass».
+
+### 2026-12-15 — January: Sasha invites and curates · **INDEX of the protocol launch** (Sasha 2026-12-17: «great do it»)
+**Everything for the launch, one place:** protocol spec [etalon-protocol.md](../core/etalon-protocol.md) (cards, network effects, open cards / closed running, enrichment rule) · console skill `.claude/skills/holonic-console/SKILL.md` · open feeds `/etalons.json`, `/holomaps.json` · holomap view `/holomaps` + its next rungs [holomap_presentation_etalon.md](../core/holomap_presentation_etalon.md) § Built and seen · maker door `/etalon` → `/bring-your-module` · onboarding [partner_intake.md § Card flow v2](./modular_collaboration/partner_intake.md) · [Partner offer](./modular_collaboration/partner_offer.md) · first wave [launch_plan.md](./modular_collaboration/launch_plan.md) · author money [etalon_birth_and_money_flow.md](../core/etalon_birth_and_money_flow.md) · matchmaking shift [matchmaking_strategy.md](./matchmaking_strategy.md) · proof of shifts: Technology 213 (living blockchain) in [phase_shift_technology_library.md](../01-vision/phase_shift_technology_library.md).
+**Launch sequence, in order (Evolver, 2026-12-17; status checked against production that day):**
+| # | Step | Status | Who |
+|---|---|---|---|
+| 1 | Protocol: 49 etalons carded, router and feeds generated, CI rebuilds on push | ✅ live | done |
+| 2 | Open cards, closed running (public `/etalons.json`, `/holomaps.json`) | ✅ decided + live | done |
+| 3 | Maker door: `/etalon` → «Bring your module» → card form | ✅ live | done |
+| 4 | Holomap view v1 at `/holomaps` (shocks, nesting, 11-step walk, your stage) | ✅ live | done |
+| 5 | Essay «A living blockchain of evolution», `/essays/living-blockchain`, dated | ✅ live; Sasha reads once | Sasha |
+| 6 | Holonic Console skill v0 + enrichment rule | ✅ in repo | done |
+| 7 | **«How was the shift for you?» asked after every shift, answers stored per person** | ❌ **not built: the one gap that blocks the January proof** (needs a table → one Lovable prompt) | Evolver drafts, Sasha runs the prompt |
+| 8 | Prior-art check on the living blockchain | ✅ done 2026-12-18: [Technology 213](../01-vision/phase_shift_technology_library.md) + [module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md) (45 works; none takes the person's own etalon as the yardstick; «not found», not «doesn't exist») | Evolver |
+| 9 | First-wave list: 10–15 makers, by name ([launch_plan.md § First wave](./modular_collaboration/launch_plan.md)) | ❌ open | Sasha |
+| 10 | Draft cards for each first-wave maker (Card flow v2, step 2) | waits on 9 | Evolver |
+| 11 | Invites go out (Sasha's words, his yes per message) | waits on 9–10 | Sasha |
+| 12 | Database Tiny → Mini before invites land | parked until 11 | Sasha |
+| 13 | First chain report (essay's promise) | end of January | both |
+| 14 | **Invite the authors of adopted modules** (Sasha 2026-12-18): for each work, the unlock + «I saw you as a part of a larger whole» + one free door. Etalon: [invitation-to-a-respected-author.md](../templates/invitation-to-a-respected-author.md) v0.3.0, from [invitation synthesis](../core/synthesis/invitation-synthesis-2026-12.md). Gift first: the author's credited card exists before the letter. Whom and in what order: [invitation-strategy.md](../templates/invitation-strategy.md); processing: [invitation-operations.md](../templates/invitation-operations.md). **Campaign: [campaign-01](./modular_collaboration/campaign-01/README.md)** (**3 calibration waves** of 5–7 authors each, Sasha 2026-12-18 22:01: [waves.md](./modular_collaboration/campaign-01/waves.md) · scored [list](./modular_collaboration/campaign-01/list.md); wave 1 = five letters, [state](./modular_collaboration/campaign-01/state.md)) | ❌ cards for top-5 authors first (Pine & Gilmore draft letter written, not sent) | Evolver drafts cards + letters, Sasha's yes per letter |
+| 15 | **Protection of the core, in phases** ([etalon-protocol.md](../core/etalon-protocol.md), «Protection of the core»): phase 0 live now; phase 1 switches on with the first outside author (owners rule on core files, meaning-diff shown to the author) | ✅ phase 0 · phase 1 waits on 14 | Evolver |
+| 16 | Infographic T01 «The highest-paid offer is the change in your customer» (Pine & Gilmore) in the Book, 3.3 | ✅ in the Book (not announced) | done |
+**Critical path:** 7 and 9. Everything else is built or follows from them.
+
+**Living blockchain, next steps (Evolver's recommendation, 2026-12-17):** (1) a real prior-art check before any public claim; (2) prove it on ourselves first: collect «how was the shift for you?» tellings from January players and see if the chain holds; (3) public essay **published 2026-12-17** at `/essays/living-blockchain` (source `docs/08-content/essays/living_blockchain_of_evolution.md`), flag planted with the date; it promises a January report on what the chains show.
+ (Sasha, 23:18 MST: «Это на январь, это то что я буду делать!!! урааааааа!»)
+
+Status: captured, January 2027. His words: «я могу приглашать людей проходить процесс по уникальности, а могу приглашать людей с уникальными бизнесами … добавить кнопки, модули, магазины свои, подключиться. И я могу их курировать! Отсматривать! … И вовлекать других! И продавать им поток клиентов, и просить что-то, или делать предложение. И видимо нужно будет сделать какую-то мега рассылку.. Или как.. ну это придет.»
+- **Two invitations:** (1) people → the uniqueness process (players); (2) people with unique businesses → add their buttons, modules, shops, connect to the world (builders).
+- **Sasha's role:** curator: reviews what comes in, invites others in.
+- **Money:** sell builders a flow of clients; ask for something or make an offer (terms open; see the shared-world rules: Gift to the game, ~10%, voluntary; renamed from «tithe» 2026-12-19).
+- **Reach:** some mass mailing or another way; form not chosen («это придет»).
+- **How builders come in (2026-12-17, Sasha: «This is key, and is already for Jan»):** chat first → we suggest draft cards (buttons, etalons, shift products, modules) → they confirm in `/bring-your-module` → Sasha's one click → live and chained. Full flow: [partner_intake.md § Card flow v2](./modular_collaboration/partner_intake.md). Why they say yes: [partner_offer.md § Why a maker says yes](./modular_collaboration/partner_offer.md). Who and how (curated 10–15 via connectors): [launch_plan.md § First wave](./modular_collaboration/launch_plan.md).
+- Links: [shared world rules](../core/synthesis/shared-world-rules-synthesis.md); the cycle of mastery digitization (Essence → Equilibrium → Excalibur → Etalon, hypothesis) is how a builder's mastery becomes a button.
+
+### 2026-12-08 — Holonic image of the Etalon System on `/etalon` (Sasha; draft)
+
+Status: captured (draft). Does not change the December focus D2–D11; sits next to D12 (page designs).
+
+- **Insight (Sasha + Hark, 2026-12-08 18:31–18:46 CST).** The Etalon System seen as one etalon *is* the Meta-Template (etalon of etalons). Its own cycle already is holonavigation: transmission = See, router = Aim, apply = Act, roast + edit = new seeing (Hark's hypothesis; folded into issue #673).
+- **Task: a clickable holonic image of the whole system on the `/etalon` landing**, by sections and taxonomy. How to sort what goes where: not decided. Hark proposed telling apart «faces» (the whole seen one way: game, My AI, hero's journey) and «places» (parts with an address: Village, Academy); the vocabulary is NOT approved by Sasha (2026-12-08 18:51 CST: «Ничего из этого мы не апрувили как язык»).
+- **Lead visual: 3D pine cone** you can turn and pick a module on (Sasha liked the cone of Book card D03, «Your value ladder is a cone of products»). Concept draft: scales grow on the Fibonacci spiral (nature's own etalon of growth); tip = entry, crown = the goal; a scale opens when its module is lived, and a fully open cone releases the seed (the player's unique business); the pineal gland («шишковидная железа») = the organ of seeing, the See face. Alternatives: Etalon star (circle + 15 chords), dodecahedron crystal, Prime Radiant, nested holarchy circles.
+- Next: Sasha's pick of the visual → sketch → 3D prototype through @claude.
+
+### 2026-12-08 — Review pass: roadmap items Hark may have misread (Sasha)
+
+Status: open, for Sasha. Some roadmap items are written from Hark's reading, not Sasha's words. Hark marks each such item with ❓ and one line «how I understood it»; Sasha goes through them one by one and comments; Hark rewrites or removes. (Sasha, 2026-12-08 18:43 CST.)
+
+### 2026-12-08 — Art Gallery and one catalog (Sasha; gallery target: before January)
+
+Status: captured (draft). Does not change the December focus D2–D11.
+
+- **One catalog.** Every product = author × module. A person's store is a filter by author, not a separate shop. Two lenses: browse by artist (artist → their objects) or by department (type of art → objects). Simpler than Amazon-style marketplaces.
+- **Art module** (what you can do with the art: usage licenses, not access). **Experiences / «Проживания»** = a category in the Training Center (live activations), next to online trainings.
+- **Art Gallery.** Departments by type of art; artists; objects. Seed: the existing АРХАЗМ ART section (`/art`, visible to signed-in users), now with a PAINTINGS department and its first object «Я выбираю клиентов» (2026-12-07, web version with © line). Next: load the objects Sasha keeps in folders.
+- **License ladder (Sasha's frame).** High-res for non-commercial personal use → right to use commercially, opening into three pricing tiers: digital, physical, phygital. Collabs: co-authorship written into the license with a revenue split.
+- **First music items.** Two Spotify playlists curated by Sasha («Divinely-Aligned Work Accompaniment», «Happy Dance Trance Energy»). Tracks belong to their artists, so these are curation (free entry / a base for Experiences), not licensed music.
+- **Experiences («Проживания»)** confirmed by Sasha 2026-12-08 as a Training Center category; online and live split. Taxonomy v3.4.
+- **Goods types:** physical, digital, phygital.
+- **Finding wizard.** People find products by the taxonomy, through a wizard that quickly brings them to what they seek.
+- **Quest with a bounty (to design).** If nothing is found, the person opens a quest with a bounty. Quest creation needs its own design pass.
+- **Technology question.** Holonic app store + modern marketplace + authorship and licensing, applied to art, then to every domain and its subdomains: a forming Golden Age taxonomy. Candidate for the technology library next to 188 (awaits Sasha's yes).
+
+### 2026-12-11 — Training Center: Sasha's own trainings and courses (Sasha)
+
+Status: captured. Does not change the December focus D2–D11.
+
+- **Founder Academy** and **Integral Mystery School** go into the Training Center as Sasha's trainings. Recordings exist (two 5-session workshops on YouTube @IntegralEvolution; transcripts in knowledgegraph `30 Sources/youtube/integral-mystery-school/`).
+- For now this is a roadmap entry only: no pages, prices or build yet.
+- **Upload all of Sasha's educational courses** (Sasha, 2026-12-11 20:58 MST): digitize his past structured courses onto the platform («они мощнейшие»). First one: **Inspirited Leadership** (IMS Level 2, Training 2), built from source by the course templates.
+- **Two learning steps** (Sasha, 2026-12-11, direction, «посмотрим, как сделаем»): one learning space (Learning), step 1 **Academy**, step 2 **Mystery School teachings** (deep meanings that need preparation). Entry to step 2: complete step 1, or simply via skill 3.
+- **Price: open.** Sasha does not yet know whether to charge for the courses («думаю, ответ придёт»). His criterion: it becomes clear once the shift each course gives is clear («когда будут ясны сдвиги, которые каждый курс даёт»). So each course states its shift first.
+
+### 2026-12-14 — Hand-drawn game logos Я / I / YO (Sasha, 08:36 MST): current task
+
+Status: in progress. Not on the site yet.
+
+- **What:** the game's title logo becomes one word per language, **Я** (Russian), **I** (English), **YO** (Spanish), from Sasha's own paper drawings. He reads each letter as the civilizational code behind its language (recorded in the etalon, corpus 6e14adb).
+- **Done so far:** the one-word logo is decided (2026-12-09, replaces «as I am» / «original ME»); his three drawings digitized with locked geometry and photoreal materials (v1, corpus 1dabb64); v2 keeps his painted surface (Sasha: «much warmer»), v3 adds his ceremony words per letter (2026-12-10).
+- **Rule for the next passes** (Sasha, 2026-12-10): a high-fidelity digital transfer of his paper drawing; add artistry without losing the hand's aliveness.
+- **Goal** (Sasha: «до трех букв в стадии готовности на сайте»): all three letters ready and live in the title: RU layer swapped in GameTitle, EN/ES door mode on `/` and `/es`. Goes live on his «да».
+
+### 2026-12-14 — Translate the Book of Psychoactive Infographics (Sasha, 08:35 MST)
+
+Status: captured. Not started.
+
+- **For now the Book is mixed-language** (Sasha: «пока можно делать микс из русского и англ и испанского в одном месте /book, а потом переведем»). Russian and Spanish cards sit in `docs/assets/infographics/book/` beside their English originals as language variants (`<id>.ru`, `<id>.es`).
+- **Later: translate the whole Book** into English, Russian and Spanish, so each language reads as a complete Book. First Russian batch: the session cards from the call of 2026-12-14 (18 cards).
+
+### 2026-12-11 — Article «Дух и Dux, или Греко-римская борьба»: publish and build a course (Sasha, 22:43 MST)
+
+Status: captured. Draft v2 lives in Hark project «Россия и Украина» (docs/dukh-dux-statya-draft-v2.md); the theory lives in [`docs/r-and-d/evolutionary-holonic-linguistics/dukh-dux.md`](../r-and-d/evolutionary-holonic-linguistics/dukh-dux.md).
+
+- **Publish the article on the site** (Sasha: «я хочу её опубликовать»). Goes live on his yes to the final text.
+- **Build a course from the article** (Sasha: «и по ней курс сделать»), through the course templates (course-as-app). Its shift is stated first, as for every course.
+- Link (Hark's suggestion, not decided): the article's formula «вдохновлённое лидерство, гармонизированное дыханием» is the same subject as the course **Inspirited Leadership** above; the article can be its door.
+
+### 2026-12-11 — Sasha grooms the console and the learning app store (Sasha, 21:48 MST)
+
+Status: captured. Sasha's own review items.
+
+- **Sasha reviews and grooms the My AI console** (buttons, bundles, how each one is unlocked).
+- **Sasha reviews and grooms our educational app store** (courses as apps; Inspirited Leadership is the first one built from source).
+- **Pricing direction** (open, details in monetization_strategies §9): one-time prices on a Fibonacci ladder; console buttons unlocked one by one or in bundles, each with a short course on how to use it.
+- **Name, decided** (Sasha, 2026-12-11 22:10 MST; superseded 2026-12-16 22:53 MST by **Магазин Мастерства = Mastery Shop = Tienda de Maestría**): **Магазин Изменений = Shift Shop = Tienda de Cambios.** Replaces «Аппстор Изменений» (App Store is Apple's mark).
+
+### 2026-12-11 — Shift Shop and awakened etalons (Sasha, 22:10–22:20 MST: «ОГРОМНОЕ ДА НА ВСЕ»)
+
+Status: approved direction. Idea: Technology 202 «The Awakened Holon». Form: Meta-Template §6a.
+
+- **Three layers of one system:** Shift Shop (where a person chooses a shift: courses, buttons, bundles) → the My AI console (where what was opened lives and works) → the etalon (what a button launches).
+- **Two stores** (Sasha, 22:48 MST): Shift Shop = the educational app store (courses, shifts); the Console = the app store of AI skills (buttons). Both get **categories** and **upvotes** by a simplified synthesis of Reddit, Hacker News, Product Hunt and Steam (Technology 203 «The Vote After the Path»): upvote only, one account = one vote, vote only after use, one order «helped N of M» (Wilson), «New» under 5 finishers, real examples next to the count (v3, etalon run).
+- **Every etalon gets four fields:** Input, Output, Examples, Place. The Wizard asks for the Input at the start and shows two Examples to orient the person.
+- **Examples from real completed wizards, anonymous by default.** Named examples are a later phase, on Sasha's word.
+- **The same examples appear in four places:** inside the etalon, on its landing, in the Top Talent reveal, in the Shift Shop.
+- **Chains and bundles:** the output of one etalon is the input of another.
+- **Next:** fill the four fields for existing etalons and console buttons; then wire examples into landings, the reveal and the Shift Shop (reveal = core flow: Sasha's yes on the exact change).
+
+### 2026-12-11 — Etalon combos for every task, then an etalon for agent specs (Sasha, 23:19 MST; start week of 2026-12-14)
+
+Status: approved direction, starts Monday 2026-12-14. Why: the Etalon system works only if every task, theory included, starts at [the router](../templates/template-router.md) (Rule 1a) and finds its **combo** of etalons, not one etalon or none. On 2026-12-11 Technology 203 was designed without it.
+
+Order (each step uses the result of the one before; an agent does not skip ahead):
+
+0. **List the tasks and confirm their meaning with Sasha first.** Write out the kinds of tasks we actually do (from the router table, `docs/tasks/`, this roadmap's Focus and Backlog). One line each: what the task is for, in plain words. Bring the list to Sasha; only tasks he confirms go on. No combos before his yes on the list.
+1. **Find the combo of etalons for each confirmed task.** For each task: which etalons, in which order, what each one's Output feeds into the next one's Input (the four fields, Meta-Template §6a). Write it as a router row (`Template: a → b → c`). Where no combo covers a task, note «gap» and do not invent an etalon yet. Router rows are L1: Sasha's yes before merge (Meta-Template §7.6).
+2. **Build a new etalon for writing specs for agents, using step 1 as its module.** Method: deep integral synthesis ([integral-synthesis.md](../templates/integral-synthesis.md), full mode, many exemplars of agent specs and handoffs). The new etalon's first move: look up the task's combo from step 1 and put it in the spec, so the agent receiving it knows which etalons to run. Parent to compare with: [spec-handoff.md](../templates/spec-handoff.md); the synthesis decides whether this is its new version or a new etalon next to it.
+3. **Update the etalon of creating etalons** ([template-creation.md](../templates/template-creation.md)) with what steps 0–2 teach. First update done 2026-12-11 (draft v0.2, §2a «Combo before a new etalon»).
+
+Done when: Sasha has confirmed the task list; every confirmed task has a combo or a named gap in the router; the spec etalon exists, is roasted, and is used once on a real @claude issue; template-creation carries the lessons. Also planned that week: categorize the etalons together with Sasha.
+
+### 2026-12-12 — Etalons grow from players' use (Sasha, 18:41 CST; after combos steps 0–1)
+
+Status: approved direction. Why: [Technology 204](../01-vision/phase_shift_technology_library.md) and Meta-Template §6b say an etalon grows by its own use; today only agents run the growth check. This loop lets every player's use in the console feed it. The Meta-Etalon is an etalon too, so it grows by the same loop.
+
+Loop, five pieces (each uses the one before):
+
+1. **Save.** When a player runs an etalon from the console, keep the result (etalon, version, input kind, output), anonymous by default, with the player's opt-in. Needs a database table: Lovable migration = credits, Sasha's yes.
+2. **Check.** Only checked results go on: upvotes by Technology 203 rules, or the person's own word, or a roast.
+3. **Growth check.** An agent runs §6b on the checked results of each etalon: novelty → a new kind in its Library of results; best practice → the Library, the best two become Examples; nuance → the Wizard, version up. Output is a PR to the etalon file.
+4. **Approve.** Level by Meta-Template §7.6: Library rows go in on green; Wizard and version changes wait for Sasha's yes.
+5. **Show.** The player sees that their result fed the etalon («your result is now an example»).
+
+Size: one migration, three @claude issues (save + opt-in; check; growth-check agent), one small console change. Depends on: the console actually running etalons for players; combos steps 0–1 above.
+
+### 2026-12-14 — Items from the project map (Sasha, 13:53 MST; roadmap only)
+
+Status: captured. Source: [project map](../core/project-map.md).
+- **Yellow pages of people and shops** (map 2.13; new).
+- **Messenger**, something like Twitter? Needs a deep integral synthesis of what works for us (map 2.14).
+- **Bulletin board.** Needs a deep integral synthesis of what works for us (map 2.15).
+- **Unique Business Canvas.** Important for us, we need to move forward here (map 5.2).
+- **Simple bounty system.** To be assembled; something already exists, inventory it first (map 5.7).
+
+### 2026-12-15 — Six doors first; the door and its rabbit hole (Sasha, 15:10 and 15:31 MST)
+
+Status: captured; door pattern written into the etalon of etalons ([meta-template §9a](../templates/meta-template.md)).
+- **Six doors first** = the six primary faces of the hypercube = the six sectors of the map: Theory of Everything (no page yet), Я / game `/`, Meta-Etalon `/etalon`, My AI `/ai`, uniqueness · business · collective `/business`, etalons · technologies · products (`/products` + `/library`, not one door yet). Community doors (`/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/web3`) are the second circle. Synthesis C4 closed.
+- **Every door:** an animated image; hero = one-word name, its function, one action button that names the transformational shift, an arrow inviting down into the rabbit hole.
+- **The rabbit hole:** infographics «Hero's Journey to <the shift>», the primary infographics of how that result comes about. Few, and not the same number per door (likely 2–7, maybe 2, 3, 5, 7); the geometry is decided case by case.
+- **Shown as Hark shows cards:** a stack hung on the screen, contents heavily blurred (only the layout reads: a picture in the middle, a title, faint lines), label «tap to open», four cards visible in the stack; only the first opens on tap, the rest stay blurred so the person sees they can click through.
+- **Nesting (important):** cards nest; depth = how far we go into detail and embodiment.
+- **Applies to every module:** part of the etalon of apps = buttons = products = etalons.
+
+### 2026-12-14 — Week of the Great Synthesis; graphics bundle; style «Life under moonlight» (Sasha, 12:18 MST; roadmap only)
+
+Status: captured. Order is Sasha's.
+
+**The week (Sasha's sequence):** (1) Sasha gives the project map he received; (2) we walk the roadmap item by item, Sasha gives his understanding, inputs and inspiration for each; (3) we make the work roadmap; (4) core infrastructure first: how we work, how Hark sets tasks for agents, how we work economically; (5) the first meta-accelerating infrastructure (which and in what order to be decided first): likely catalog, router, other etalon-related artifacts, the knowledge graph, all mapping of the project, so we take an excellent snapshot. Mode: synthesis, summing up, the most whole and simultaneous vision of the project.
+
+**Graphics, done as one bundle by Sasha** (Hark organizes the week's graphics work so Sasha makes it all in one pass):
+- Digits 1 to 9.
+- Icons, all in one style.
+- The style itself is already there in fact; its name: **«Life under moonlight»** («Жизнь под лунным светом»). Write it up as a style on the **Etalon** page.
+
+**Etalon page, first version.** Includes the style «Life under moonlight».
+
+**Update the design of the 1st, 2nd and 3rd panels.** At the right moment (Sasha: «наверное это надо в правильный момент сделать будет»); timing to be set within the work roadmap.
+
+### 2026-12-13 — The word «Round» in the game (Sasha, 13:42 CST; roadmap only)
+
+Status: captured. Find the place for the word **Round** in the game.
+
+What a Round is: the holonic primitive from the [life as a game and a school synthesis](research/life-as-game-and-school/synthesis.md): Entry into a frame → Goal → Move → Return → Integration → Rise. Each Round is whole and is itself a move in a larger Round. In substance it is our holonic cycle (Will to New Impulse) plus an explicit frame.
+
+Sasha's readings of the Round by number of steps: on 4, the elements and the seasons; on 5, the seasons turning around the 5th element at the center; on 7, the days of the week; on 8, the phases of the moon.
+
+Sasha, 14:26 CST: «в том то и прикол что это циклы в циклах, одновременно». The point is not to pick one reading: the 4, 5, 7 and 8 rounds run at once, nested (a day inside a week inside a lunar month inside a season), and a player lives in all of them simultaneously.
+
+Task: find where «Round» names the cycles a player lives through in the game, nested and running at once (a session inside a quest cycle inside a lunar cycle inside a season), so the same word holds at every scale. Any change to core flows (reveal, start screen and intro, themes, entry into the game) needs Sasha's yes on the exact change.
+
+### 2026-12-12 — Growth loop in three phases; onboarding into Sasha's AI (Sasha, 19:23 CST; roadmap only)
+
+Status: captured. Refines the loop above: who feeds the etalons, in what order.
+
+**Phase 1. Only Sasha.** Etalons grow only from Sasha's own use.
+
+**Phase 2. Chosen people, opt-in.** Sasha picks people whose work can strongly enrich the platform (system architects and similar), possibly invites them one by one, and asks them right away to run experiments, so etalons get distilled from their work. Only those who opt in.
+
+**Phase 3. All players, opt-in.** Every player can opt in; a mechanism reviews the results at scale and picks what can serve as an etalon (or feed one). Pilot first on one surface, not the whole site: the **Top Talent Reveal**. Show on the reveal page the top-talent phrases other players got, each with the player's photo, or initials when there is no photo, not clickable. Purpose: people see it works, for very many people, and each phrase is truly unique; the page becomes a magnet, hard to leave without doing one's own reveal. Reveal is a core flow: Sasha's yes on the exact change before build.
+
+**Separate task: onboarding people into Sasha's AI («wooing»).** People switching to a new AI need a reason. Show at once that this AI already knows them: hyper-personalization + a frontier model + activation = results they have never seen from an AI. Ingredients:
+- the **Deep Talent Reveal** interview goes here;
+- buttons that show the person many interesting things about themselves through Sasha's AI;
+- in activation, point them to their Unique Business: take the outline of their business with the Unique Product Build and show it to them, so they see the AI really gets it.
+
+### 2026-12-11 — Veche: a holonic council (Sasha; roadmap only)
+
+Status: captured. Does not change the December focus D2–D11.
+
+- Start something like a holonic council: **veche**, with its analogs in every language (віче, wiec, thing / Alþingi, cabildo abierto, kurultai, loya jirga).
+- First case: a «Russian-Ukrainian» council of scholars and ведуны that resolves historical disputes on the facts and prepares a joint plan for developing the territories.
+- For now this is a roadmap entry only: no format, members or build yet.
 
 ### Day 130 — Practitioner Node follow-ons
 
@@ -290,7 +886,7 @@
 
 | # | Item | Priority | Notes |
 |---|------|----------|-------|
-| CK1 | **Investor pitch deck assembly from the product evolution table** | 🟡 started 2026-07-08 | Spine pre-written: shelf-today = market-we-enter slide · category lines = product slides · evolution column = vision slide · "seven doors one room" = thesis slide. Table: `alexanders_unique_business.md`. Sasha has prior deck work to bring in. Casebook: `marketing_playbook.md` Part III-B/"Category King Casebook" |
+| CK1 | **Investor pitch deck assembly from the product evolution table** | 🟡 started 2026-07-08 | Form: [Pitch deck blueprint](https://claude.ai/artifact/PQkyXTGELLGNbLZ8jD9kGx) (Sasha, 2026-12-18: «we will use this template»; backlog entry 2026-12-18). Spine pre-written: shelf-today = market-we-enter slide · category lines = product slides · evolution column = vision slide · "seven doors one room" = thesis slide. Table: `alexanders_unique_business.md`. Sasha has prior deck work to bring in. Casebook: `marketing_playbook.md` Part III-B/"Category King Casebook" |
 | CK2 | **Threshold Language Harvest → 5-7 stable archetypes** | 🟡 started 2026-07-07 | 4 of ~12 voices done (Nia, Roman, Catalina, Denis). Kinetic-metaphor + vector-not-self + curve-position discoveries logged in session log Day 118 |
 | CK3 | **Personalytics deck → 2015-2026 lineage mapping** | 🟡 [brief] | Sasha found the deck; book-grade lineage evidence (category creation without category language, 2018) |
 | CK4 | **Sergey live demo of the collaboration form** | 🔴 | 9-step demo drafted (see session log); record it → pitch-deck proof + landing demo |
@@ -527,6 +1123,36 @@ A unique face of eternity.
 ---
 
 ## 🔮 Parked / Future
+
+### Parked (2026-12-17) — February 2027: the 3D fractal holon, «see your exact address» (Sasha: «For the 3D fractal, we can make a stunning 3D animation so that the person sees their exact address there. I guess that's for later, maybe Feb. Please put into the roadmap for Feb.»)
+- **What:** the «explain truthfully» view of the nested Console and holomaps: a 3D growing fractal (pine cone → romanesco broccoli → 4D-like growth), each module a scale, and the person's own position lit as **their exact address** in it. Spec home: `docs/core/holomap_presentation_etalon.md` § Mandala navigation (v0.3).
+- **Build:** WebGL animation, slower to make than the 2D mandala; the 2D mandala and the holomap cards come first (they feed it the data).
+- **Depends on:** holomap cards (2026-12-17, `docs/holomaps/`), the person's placement (holonavigation), the 2D mandala.
+- **When:** February 2027. Not before the 2D navigation runs.
+
+### Parked (2026-12-16) — Trademark shortlist for the lawyer (Sasha, 22:32 MST: «давай, покажи и запиши в роадмэп его на парковку»)
+Evolver's draft, not legal advice; a lawyer decides. Register only the one or two names the brand rests on; internal names are not registered.
+1. **The Console** (with logo; RU «Пульт», ES «El Control»): the product name; a plain word, protects well only together with the logo.
+2. **Evolver**: the AI co-founder's public name; check conflicts first.
+3. **Find Your Top Talent**: the domain and company name; descriptive, likely weak alone.
+4. **Etalon / Meta-Etalon**: candidate only if it becomes the public name of the method.
+Not to register: My AI (Snap trademark, reg. 8394635), Pro AI (pending application by another company, filed 2026-12-01).
+
+### Parked (2026-12-16) — January and later: three tests of the etalon factory (Sasha, 19:08 CST: «Да, так. Это на будущее. Это пока не декабрь. Это мы ставим на январь и дальше. Паркуем в роадмэп.»)
+Status: parked, January 2027 and later. Not December work.
+1. **Does packaged mastery work without its author?** Someone else's mastery, packed into an etalon, run by another person with no author beside them. First case: Eva's etalon.
+2. **Does the button get better from its runs?** Each run returns a lesson and the etalon improves (Technologies 204, 206).
+3. **Does anyone pay for someone else's etalon?** First paid run of an etalon by a person who is not its author.
+Links: `docs/core/etalon_birth_and_money_flow.md`; `docs/core/mastery_digitization_cycle.md`.
+
+### Parked (2026-12-15) — Trust and vandalism in the shared world (Sasha, 22:02 and 23:01 MST)
+- Trust as an integrated model (no single namesake; draws on Couchsurfing vouches and Discourse trust levels, among others): vouches strongest (a voucher loses trust if their person vandalizes), then accepted contributions, then real photos and a filled profile. No identity check. Levels unlock more rights step by step.
+- Offer the same model to players for their own communities.
+- Shop & Village: your shop is yours and cannot be vandalized; shared things are only proposed and accepted. One real place = one village = one channel.
+- When: now Sasha accepts every shared change; switch on when the first outside contributors arrive. Details: [shared world rules §9–§11](../core/synthesis/shared-world-rules-synthesis.md).
+
+### Parked (2026-12-07) — Equilibrium Task Flow, phases 2–4 (ex C0)
+Backend + ops and the 3×3 caps shipped Oct 19–20, 2026 (PR #87, #88). App UI (#72), Hark panels and lunar integration are not in the December focus. Spec: [`equilibrium_task_flow_spec.md`](../04-products/equilibrium_task_flow_spec.md).
 
 ### Parked (2026-10-16) — Founder Cockpit kitchen scene with Viktor Tsoi (AI video)
 Sasha tells the Founder Cockpit story (kitchen version: scattered map, the network, flying in fog, the root-network forest) to Viktor Tsoi, in English, in a Soviet kitchen over vodka, pickles and fish on a newspaper. One video, reusable across channels and the landing page. Source copy: Hark chat 2026-10-16 ("Founder Cockpit: kitchen version"). Constraint: zero budget, free tiers only. Real-likeness caveat: mainstream generators refuse a real person's face, so Tsoi likely as silhouette/back-to-camera/stylized figure. **Restore condition:** Sasha says "let's make the Tsoi video".

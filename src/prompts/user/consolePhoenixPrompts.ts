@@ -1,6 +1,6 @@
 /**
  * Your AI Console v1, the Phoenix chain: the five button prompts.
- * Spec: docs/specs/your-ai-console/console-v1.md
+ * Spec: docs/specs/my-ai/console-v1.md
  *
  * Three prompts are new (1 to 3). Buttons 4 and 5 reuse existing prompts, imported unchanged:
  *   4 = ROAST THE RESULT + ANOTHER ROUND (moved verbatim out of `/ai-os`, see roastPrompts.ts)

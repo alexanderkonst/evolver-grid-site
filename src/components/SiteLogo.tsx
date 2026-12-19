@@ -3,7 +3,7 @@ import { isProductLandingRoute } from "@/lib/shellRoutes";
 import MoonMedallion from "@/components/game/MoonMedallion";
 // Day 48 (Sasha): the brand logo (orb + FIND YOUR TOP TALENT wordmark).
 // Same asset used by the SpacesRail and the top-right shell icon.
-import brandLogo from "@/assets/you-be-original-main-lockup.webp"; // Day 123 (Sasha 2026-07-13): main brand -> YOU be original
+import { useTaglineLockups } from "@/lib/taglineLockups"; // #678: the lockup carries the one-word tagline of the active language
 
 /**
  * SiteLogo — Full brand lockup, fixed top-center of the viewport, links to home.
@@ -16,6 +16,7 @@ import brandLogo from "@/assets/you-be-original-main-lockup.webp"; // Day 123 (S
  */
 const SiteLogo = () => {
     const location = useLocation();
+    const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
 
     // Village-as-dashboard step 1 (Sasha 2026-11-03): in the village (map and every place)
     // the logo is its emblem, the moon medallion, at the same top-centre spot; it leads back
@@ -163,7 +164,7 @@ const SiteLogo = () => {
         >
             <img
                 src={brandLogo}
-                alt="YOU — be original."
+                alt={brandAlt}
                 className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
                 style={{
                     filter: "drop-shadow(0 0 14px rgba(244, 212, 114, 0.3))",

@@ -1,4 +1,4 @@
-"""D01 · One Turn of the Earth. A 24-hour dial in four quarters. All text from D01.card.yaml."""
+"""D01 · Your day is one turn of the Earth. A 24-hour dial in four quarters. All text from D01.card.yaml."""
 import math
 from kit import vocab as K
 

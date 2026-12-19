@@ -1,0 +1,20 @@
+# Russian variant of X03 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: X03.ru
+lang: ru
+chapter: '3.5'
+number: 3
+of: 12
+title: Твой миф растёт между главной ложью и главным убеждением
+caption: Ложь, в которую верит скрытая часть; убеждение, которым ты стремишься жить.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Миф · Тень
+  photo: X03-split-stone-seedling.jpg
+  lie: Главная ложь
+  belief: Главное убеждение
+  myth: Твой миф
+sources:
+- Sasha, Unique Business session 2026-12-04 (transcript in private ledger)
+- photos/X03-split-stone-seedling.jpg (Hark, generate_image 2026-12-07)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

@@ -1,3 +1,26 @@
+---
+protocol: etalon/v1
+id: calibration
+button: "«Сверить с эталоном»"
+version: 1.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Work that reaches players true to every etalon above it, and instruments we can trust"
+calibration: "Each finding names the etalon line it breaks: canon (E1), spec or template (E2), tests (E3), outsider use (E4)"
+attunement: "Fix at the level where the deviation lives"
+input: "The thing to calibrate and its level (change, feature, release, practice): a PR, spec, URL or file"
+output: "Ranked findings, each with its etalon line, and corrections made at the right level"
+examples: []
+feeds: [qa-pass, roasting]
+shift: "Craft (nearest 115)"
+summary: "Calibration («Сверка с эталоном»): testing and QA as return to the etalon. Wizard W1–W7 (object → etalon chain → pre-mortem → machine measure → outsider measure → person measure → close and recalibrate); the chain E0 person · E1 canon · E2 spec · E3 tests · E4 live; finding format with an etalon line; correction at the right level; instrument check; intervals; agent rules; recurring deviations. Parent of qa-pass and roasting for QA. Replaces qa-testing v0"
+status: "draft v1 (2026-11-27, first run: #562)"
+when:
+  - task: "Testing and QA of anything (a PR, a feature, a release, a template): check it against its etalon chain, measure with machines, outsiders and people, close every deviation into a correction"
+    at: "(children: qa-pass, roasting)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Calibration: return every thing to its etalon («Сверка с эталоном»)
 
 *Name confirmed by Sasha 2026-11-27 14:09 MST («да отлично»). Canonical template v1, 2026-11-27, Evolver (Hark). Replaces [qa-testing.md](./qa-testing.md) v0 (same day). Built by the [meta-template](./meta-template.md) §9 (Wizard + Template), roasted by [roasting.md](./roasting.md) v2 ([roast of v0](../02-strategy/research/qa/roast-of-qa-testing-v0.md)), found by [integral-synthesis.md](./integral-synthesis.md) across 42 exemplars in 7 clusters ([synthesis v1](../02-strategy/research/qa/synthesis.md)). The system's invariant (Sasha, 2026-11-27 13:18 MST): «возвращение к эталону самости чего бы то ни было». This template is that invariant applied to our own work: testing and QA.*
@@ -9,8 +32,14 @@
 - **Shift carried:** Craft (nearest PST 115) · check: a fresh agent runs the Wizard on a feature and every finding names its etalon line
 - **What emerges:** work that reaches players true to every etalon above it, and instruments we can trust
 - **As a part of the whole:** the Etalon system's invariant turned on itself: before anything asks a person to return to their etalon, it has returned to its own
-- **Version:** v1 · last changed 2026-11-27 · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
+- **Version:** v1.1 · last changed 2026-12-07 (click-through instrument rules §10, two §11 lines) · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
 - **Status · applied in:** draft v1 · first run: issue #562 (roast fixes)
+
+### Awakened holon: four fields (§6a)
+- **Input:** The thing to calibrate and its level (a change, a feature, a release, a practice): a PR, spec, URL or file, plus the repo docs and approvals that hold its etalon lines (Wizard W1, W2).
+- **Output:** Work that reaches players true to every etalon above it, and instruments we can trust: findings that each name their etalon line, and corrections made at the level where the deviation lives.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Craft, parent [meta-template.md](./meta-template.md); children [qa-pass.md](./qa-pass.md) (E3 machine measure, one PR) and [roasting.md](./roasting.md) (outsider measure); replaces [qa-testing.md](./qa-testing.md).
 
 ---
 
@@ -106,6 +135,9 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 - No «done» to the founder before a live walk: the agent plays the flow on the live site under its own account, pastes its own answer in one action, and a calibration runs in parallel. Report only what was seen; mark the rest «not checked».
 - A status driver must see what it drives (query branches by issue number across all pages) or report itself blind.
 
+- Click-through instruments (2026-12-07, bioclock run): (a) tap a control at its visible hit area and assert `elementFromPoint` at the tap point IS that control; a button's box can be as big as the whole dial (crown 200×200) and its centre then hits a neighbour. (b) Every control: its hit area fully inside the viewport at 390 and 1280. (c) Set the language the way the app reads it (`localStorage app-language` or the `/ru` `/es` prefix) and confirm the header changed before judging strings. (d) Expected behaviour comes from the code and spec of the build under test (e.g. which place a component is mounted as), never from memory. (e) Keep a console-noise allowlist (third-party «Permissions policy violation: unload») so real errors stand out. (f) A failing check is first rerun with the instrument fixed: in this run 6 of 9 first failures were the script, 3 were the product.
+- Machine click-through script for a component: [tools/clickthrough_qa.py](./tools/clickthrough_qa.py) (local Playwright, guest) (every page × 390 touch + 1280 mouse × reduced motion × en/es/ru; each control by pointer AND keyboard; state read from data-* attributes; persistence after reload; screenshots per state). Copy and adapt for any interactive surface.
+
 ## 11. Recurring deviations (append one line per closed debrief; prune per §9)
 - [ ] Floating launcher (Chat) or instrument glyph covers a primary control at 390 / 768 / 1440
 - [ ] Content slides under a fixed transparent header on scroll
@@ -124,6 +156,9 @@ When an alarm fires, suspect the instrument first, then the thing. A disagreeing
 - [ ] Reload mid-ritual drops the player into a legacy screen (2026-11-29)
 - [ ] Primary button dead or misrouted while the entry animation runs (2026-11-29)
 - [ ] After-screen state contradicts the rite just completed (2026-11-29)
+- [ ] A control cut by the screen edge (crown of a dial placed in a corner): visible but untappable (2026-12-07)
+- [ ] A new aria-label or button text added only in en; es/ru fall back to English (2026-12-07)
+- (2026-12-07, clock) **Same thing on two pages → diff the DOM, not screenshots.** Freeze time (`page.clock.set_fixed_time`), serialise the component's SVG in its own units, normalise generated ids, diff page A vs page B; every remaining line is either an allowed difference written in the etalon or a bug. Also: tap the part of a control that is on screen (a hit rect can extend past the viewport), and check every bitmap's `naturalWidth` against its drawn width × device pixel ratio.
 
 ## 12. Anti-patterns
 A check with no etalon. Calibrating the agent with the agent. Dismissing a disagreeing check. One layer. The builder measures only their own work. A date beats the evidence. A finding with no owner. Retrying to green. Trusting «done». A limit written as an instruction. Statistics from 5 people. A single root cause. «Etalon» as decoration without a line it points to.
@@ -139,3 +174,10 @@ Roast of the live game, two sessions ([roast-2026-11-27.md](../02-strategy/resea
 | [synthesis v1](../02-strategy/research/qa/synthesis.md), 7 clusters / 42 exemplars | 2026-11-27 | etalon chain, traceability, instrument check, damped etalon change, recall, adaptive intervals (metrology); layers, adversary, close the loop (6 other clusters) |
 | Sasha, «инвариант всей системы» | 2026-11-27 13:18 MST | the frame: return to the etalon of selfhood of anything |
 | skill `scout-playtest-review` patterns log | 2026-10-28 → 2026-11-27 | agent rules, recurring deviations |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |
