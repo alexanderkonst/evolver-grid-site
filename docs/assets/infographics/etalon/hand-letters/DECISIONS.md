@@ -60,3 +60,7 @@ Sasha: «У Yo должны быть плавные линии букв, «ча�
 ## 2026-12-19 14:23 · YO upright, mirror-symmetric
 Sasha: «Да. Только Y O должны быть вертикально симметричны, сейчас у них наклоны ненужные.»
 - O lean 12° removed; Y stem exactly vertical; both neon shadows now fall straight down (were right/left), so each letter mirrors about its vertical axis.
+
+## 2026-12-19 15:31 · Y arms = the Holy Grail drawing's sheaf
+Sasha 15:25: «Не совсем чаша верная, углы должны быть как у нас в теории и на моем мистическом рисунке.» 15:30: «Нет, не под 45. А как на рисунке моем!» 15:31, on v7: «Именно!!», «Да».
+- Each Y arm is the traced upper sheaf of his Holy Grail drawing (left/right averaged, cubic spline): it leaves the waist tangent to the horizontal and steepens continuously to about 65-70°. Stem on the vertical. Not a 45° line (v6 rejected). v7-yo/geom_yo7.py, comparison v7-yo/yo7-vs-drawing.jpg.
