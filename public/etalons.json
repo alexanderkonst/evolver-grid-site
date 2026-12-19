@@ -523,7 +523,7 @@
       "protocol": "etalon/v1",
       "id": "holonavigation",
       "button": "A system seen whole, with its one next shift (candidate label)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
