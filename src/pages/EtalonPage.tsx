@@ -35,6 +35,8 @@ type Step = {
   builtOn?: string[];
   today?: string;
   next?: string;
+  /** A link under «Built on» (not a list item: the three items are approved as they are). */
+  deeper?: { label: string; href: string };
   marker?: Marker;
 };
 
@@ -82,6 +84,11 @@ const STEPS: Step[] = [
       "A whole suite of transformational products, tested and sold",
       "And more",
     ],
+    deeper: {
+      // Sasha 2026-12-19 03:16 MST: «линкуй ее в /etalon» (the One Act landing of the Theory of Everything).
+      label: "Theory of Everything: One Act, a meta-study of universal ontologies",
+      href: "https://hark.com/site/d34c64f6-87d9-4104-9096-c936382983d5",
+    },
     today: "Playable, roughly v0.8",
     next: "v1.0 beta likely in January",
   },
@@ -213,6 +220,13 @@ export default function EtalonPage() {
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
+                      {s.deeper && (
+                        <p className="et-built-label">
+                          <a href={s.deeper.href} target="_blank" rel="noopener noreferrer">
+                            {s.deeper.label} →
+                          </a>
+                        </p>
+                      )}
                     </>
                   )}
 
