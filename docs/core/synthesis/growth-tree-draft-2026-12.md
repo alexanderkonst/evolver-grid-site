@@ -421,5 +421,94 @@ These carry no shift of their own; each is a place in the holarchy. The column s
 | `f6-5-insight-to-catalog` | ⑧.1 |
 | `f6-6-equilibrium` | T6 |
 
-<!-- NAVIGATION-GAPS-OPEN: replaced in the last batch -->
+### 3.8 What the mapping shows (counted from the tables above)
+
+| | Modules |
+|---|---|
+| Placed on a trunk node (T1–T9) | 12 |
+| Placed on a branch node (①–⑨) | 83 |
+| `NAV` (where-you-are) | 1 |
+| Doors into the trunk (`onboarding`, `tour`) | 2 |
+| Not a growth node: infrastructure | 25 |
+| Not a growth node: doc | 24 |
+| Not a growth node: craft | 2 |
+| Not a growth node: retired | 1 |
+| **Total modules** | **150** |
+
+By when: **78 live** (screen or readable document now), **3 Dec**, **46 Jan**, **23 «—»** (infrastructure with no player-facing form). Where the modules pile up: branches ④, ⑧ and ⑨ hold 54 of the 96 modules on the tree; ①, ②, ③, ⑤, ⑥, ⑦ hold 29, and the trunk 12. *(guess on the reading:)* the game today is richer in the personal business, authoring and seeing-instruments than in body, relationships and the other areas of whole development (§5).
+
+## 4. Navigation: how the player sees where they are
+
+Built from the game-navigation synthesis ([synthesis.md](../../02-strategy/research/navigation/synthesis.md): eight invariants, ten kept solutions, 40+ titles), the navigation instrument ([architecture.md](../../specs/navigation-instrument/architecture.md)) and Sasha's decisions of 2026-11-24 (where-am-I: *both* the place in the village and the step on the path). Nothing here changes code; the constellation path view waits on Sasha's own review (the synthesis's F3).
+
+**One sentence:** the tree is shown as a **constellation, not a ladder**: lit stars are what the player has proven, one star glows as the next move, the rest are faint with the reason they are closed, and nothing carries a number.
+
+| State of a node | How it looks | Line shown | Rule it follows |
+|---|---|---|---|
+| **Proven** (the player showed the proof) | a lit star; tap shows the shift (Когда · Было · Стало) and the proof they gave | the player's own proof in their words | I6 earned map: the world fills as you live (S7) |
+| **Next** (one only) | a glowing star with one pull toward it | «Твой следующий шаг: T6 Свой ритм. Внутри: …» + what it unlocks | I3 one next move (S3), I4 pitch before commit (S5) |
+| **Closed** (needs something first) | a faint star | «Откроется, когда <реальное событие>. Внутри: <результат>.» | the lock rule, [game_of_being_you §14.3](../../02-strategy/game_of_being_you.md); I2 readable gates (S4) |
+| **Branch** (a field hanging from a trunk star) | a thread from its star, named; its nodes appear once the star is proven | the field's name only until opened | the instrument holds only what you earned (architecture §2, rule 2) |
+| **New** (just proven) | the star lights once, at the next calm moment | one line: «Загорелась звезда: Дар назван» | body-lit ritual (architecture §5.2) |
+
+**Where am I (both, as Sasha decided).** Every module's eyebrow reads *place · node*, for example «Мастерская · T6 Свой ритм»: the village place and the tree node. The tree lives in the **Path face** of the carried instrument and in Your House / Quest Board; pane 2 appears at the milestones when the player looks at the order of quests (decision F1). Every screen still answers the same three questions once: where am I, what is the one next move and what it gives, how do I get home (acceptance test of the synthesis); the tree adds a fourth, answered by the star: *which star am I on*.
+
+**Skill and quest in one tap.** Tapping any star opens one card with both views of the same node: «Что я теперь могу» (the shift, rule 11) and «Что показать» (the proof). That is the skill=quest primitive made visible: no second map, no separate skill screen.
+
+**No XP, no levels, no comparing people (sub-facet 2.9).**
+- A node's state comes from a **real event in the save** (a sentence written, a reply received, a first exchange logged), never from a counter. This is `placeState` reading events, not points ([§14.3](../../02-strategy/game_of_being_you.md)).
+- No percent complete, no streak score, no star count on the screen, no word «level». T6's proof is the player's own record across a lunar cycle, not a score.
+- No ranks, no leaderboards, no «how many have passed this star». Another player is visible only as a person with a gift line, in the Yellow Pages and the Messenger (⑤, ⑥), never as a position on the tree.
+- The Excalibur milestone shows the four signals as four lights, and a «no» as «here is where you stand» (rule of the ④ test), not as a fail.
+- The grading risk named by the primitive (a button can be held without changing the person, [the primitive's open point 1](./skill-quest-primitive-2026-12.md)) is answered by the proof: a star lights on what the player *shows*, not on what they *own*.
+
+**The guide.** My AI (the carried instrument, F2 accepted) reads the same tree and recommends **one next star at a time**; recommendations can wait in place (Sasha, roadmap 2026-12-19 04:21: «рекомендовать один курс за раз (рекомендации могут висеть)»). Code that exists to build on: `suggest-next-quest`, `suggest-main-quest`, `library-advisor`. The tree gives the AI what it needed: a main line that is not about Excalibur, and a branch to pick from where the player is drawn.
+
+**Migration from the Journey in code.** `JOURNEY_SEQUENCE` and J0–J13 ([§14.2](../../02-strategy/game_of_being_you.md)) are today's trunk. The mapping, so nothing is lost when Sasha decides (core flow: **needs his yes**):
+
+| Journey step | Goes to |
+|---|---|
+| J1 Pass the uniqueness test | T1 |
+| J2 Discover your mission | T5 |
+| J3 Soul colors (not built) | ①.4 |
+| J4 Your real level · J5 Your assets | T3 |
+| J6 Uniqueness in one phrase · J7 Tagline | ④.1 |
+| J8 Webinar · J9 Mastermind | ⑤.1 |
+| J10 21-day practice | T6 |
+| J11 Name your price · J12 First sale | ④.4 · ④.5 |
+| J13 Your voice (Town Hall) | ⑥.1 |
+| (new) | T2, T4, T7, T8, T9 |
+
+## 5. Gaps: where the tree has no module yet
+
+**Trunk nodes with no module of their own**
+1. **T2 Дар узнан людьми.** Technology 56 is the shift; there is no flow that shares the result and collects replies from people who know the player. `unique-gift` has the result to share.
+2. **T4 Известно, ради чего.** The myth lives inside the `unique-business` steps, not as a screen of its own; the rite form is `initiation` (Jan).
+3. **T7 Дар дошёл до человека.** No button yet for the honest story to one person with one request (technologies 46 and 170). Nearest: `fmf-session`.
+4. **T9 Мастерство упаковано.** Only the etalon card `console-button`; no player-facing «pack my method» flow before January.
+
+**Branch nodes with no module:** ①.4 (Top Shadow reveal exists in the code per the roadmap, Day 166, but is not in the registry; Spectrum Reading, J3, was never built) · ②.2 (Academy courses run under `/academy`, but no course is a registry module) · ③.3 (moon rites) · ⑥.3 (own village or shop: D6, D7 and #728 are not modules yet) · ⑦.3 (the Lead space, January).
+
+**Other gaps**
+- **Whole development has thin branches.** The registry is heavy in business, authoring and seeing (§3.8). The eight areas of quality of life that T3 shows (body, relationships, money and others) have no branch of their own except the rhythm of T6; this is where «цельное развитие» is weakest *(guess)*.
+- **The 213 technologies are not on the tree yet.** Each is a button with a shift ([technology-buttons-2026-12.md](./technology-buttons-2026-12.md)); placed by their shift they would populate every node with real side quests. This is the largest step still open (§6, point 6).
+- **No bounty module** (sub-facet 5.7 is empty): ④.5 and ⑦ would use one.
+- **Sub-facets with no module:** 1.3, 2.4, 2.5, 2.8, 2.9, 2.15, 5.7 (§3.7). Of these only 2.5 (navigation, Sasha's «5 elements» reading) and 5.7 (bounty) wait on a module for the tree; 2.9 is a law, not a module.
+
+## 6. Open for Sasha
+
+1. **Nine nodes on the trunk: yes?** Which to merge, split or move? The count is what five rules left (§1); Sasha can change a rule and the count changes. Specifically: does T6 «Свой ритм» belong on the trunk or in a branch, and are T2 and T3 correctly swappable?
+2. **Is «Дар назван» the first shift for everyone?** Or does the first shift come before it (technology 9, «чего хочу и где застрял»)?
+3. **Branches ⑧ Автор мастерства and ⑨ Видеть целое** are Evolver's addition to ①–⑦. Keep, fold into ⑦ and ②, or drop?
+4. **The return of the trunk at the next scale** (pair, village): in or out?
+5. **Excalibur thresholds** carried from the rejected draft, still open: how many recognitions (it said three), one request, and whether an agreed exchange counts as money.
+6. **Next pass:** place the 213 technology buttons on the nodes by their shift, and give each branch the life areas of whole development?
+7. **Replace the Journey in code with this trunk** (touches game entry and core flows): only on his yes, with the mapping of §4.
+
+## 7. Sources and what was touched
+
+- Primitive and review: [skill-quest-primitive-2026-12.md](./skill-quest-primitive-2026-12.md), [skill-tree-x-quest-tree-review-2026-12.md](./skill-tree-x-quest-tree-review-2026-12.md). Navigation: [synthesis.md](../../02-strategy/research/navigation/synthesis.md), [nav_map_v0.md](../../02-strategy/research/navigation/nav_map_v0.md), [architecture.md](../../specs/navigation-instrument/architecture.md); [holonavigation.md](../../templates/holonavigation.md) was used as the method (the map before the nodes), not re-read in full. Modules: [registry](../../modules/registry/README.md), [modules.json](../../../public/modules.json). Shift form: [shift-offer.md §1b](../../templates/shift-offer.md), issue #734 (PR #735). Path and tests: [project-map.md §2.2](../project-map.md), [hero-path-tests-draft-2026-12.md](./hero-path-tests-draft-2026-12.md), [game_of_being_you.md §14.2](../../02-strategy/game_of_being_you.md). Roadmap: [Active Backlog](../../02-strategy/roadmap.md).
+- **Rule 11 as the shift-description etalon:** recorded in `docs/templates/shift-offer.md` by issue #734 (PR #735, open at the time of writing); this PR does not touch that file, to avoid a conflict. After #735 merges, the «Applied in» line of `shift-offer.md` can name this file.
+- **Not checked:** the shift lines of the 96 placed modules are read from names, master results and cards, not from each module's source; the live / Dec / Jan labels are read from registry status and the roadmap, not from a run of the site. Nothing was run in a browser.
+- Superseded: [hero-main-quest-draft-2026-12.md](./hero-main-quest-draft-2026-12.md). Linked from: registry `f2-2-heros-path.md` and `f2-10-skill-tree.md`.
 
