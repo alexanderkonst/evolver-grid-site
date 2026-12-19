@@ -78,7 +78,8 @@ describe("placeRooms", () => {
     for (const p of VILLAGE_PLACES.filter((x) => x.rule.closed && x.key !== "quest-board")) {
       const { rooms } = placeRooms(p, guest(), { signedIn: true });
       if (placeRooms(p, guest()).rooms.every((r) => r.state !== "closed")) continue;
-      const lines = rooms.map((r) => r.line);
+      // A room that stands open in a closed place (`alwaysOpen`, the Shop's hall) has no lock line to repeat.
+      const lines = rooms.filter((r) => r.state === "closed").map((r) => r.line);
       expect(new Set(lines).size, `${p.key}: ${lines.join(" | ")}`).toBe(lines.length);
       for (const l of lines) expect(l, p.key).toMatch(/^Opens when .+\. Inside: .+\.$/);
     }
@@ -274,6 +275,20 @@ describe("pane and scene fixes from the Hark pass", () => {
     expect(village).toMatch(/gives=\{moveCopy\.result\}/);
     expect(village).toMatch(/className="vl-newcomer__gives"/);
     expect(village).toMatch(/aria-describedby=\{gives \? givesId : undefined\}/);
+  });
+});
+
+describe("the Shop's door in the Market (roadmap row 8)", () => {
+  it("stands open for a guest while the rest of the Market is closed, and leads to the Shop's hall", () => {
+    const { rooms } = placeRooms(at("market"), guest());
+    const shop = rooms.find((r) => r.id === "shop")!;
+    expect(shop).toMatchObject({ name: "Shop", to: "/game/marketplace/shop", state: "open" });
+    expect(shop.line).toBe("the shops of the village, and the way to open yours");
+    for (const id of ["overview", "my-products"]) expect(rooms.find((r) => r.id === id)?.state, id).toBe("closed");
+  });
+
+  it("is the Market's first room", () => {
+    expect(PLACE_ROOMS.market?.[0]).toMatchObject({ id: "shop", alwaysOpen: true });
   });
 });
 

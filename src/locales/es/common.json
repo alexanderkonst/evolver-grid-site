@@ -457,6 +457,10 @@
         "result": "una página que lleva tu oferta",
         "closed": "Se abre cuando tu misión está guardada. Dentro: una página que lleva tu oferta."
       },
+      "shop": {
+        "name": "Tienda",
+        "result": "las tiendas de la aldea y el camino para abrir la tuya"
+      },
       "overview": {
         "name": "Resumen",
         "result": "tu puesto y los puestos de otros residentes",
@@ -518,6 +522,66 @@
       "C05E03": "Asume el papel que es tuyo."
     },
     "tagline": "Cómo la experiencia interior y la ciencia moderna revelan juntas la naturaleza de la realidad."
+  },
+  "shop": {
+    "backMarket": "← Mercado",
+    "backShop": "← Tienda",
+    "title": "Tienda",
+    "hall": {
+      "imageAlt": "Un arco encalado al atardecer enmarca un edificio blanco con cúpulas, ventanas en arco y una balaustrada; un nicho azul en el muro.",
+      "wing": "Tiendas de la aldea",
+      "headline": "Tu tienda, abierta en la Tienda.",
+      "empty": "Esta ala se abre con su primera tienda.",
+      "open": "Abrir mi tienda"
+    },
+    "open": {
+      "title": "Abrir mi tienda",
+      "sub": "Un nombre, lo primero que ofreces y cuánto cuesta cada manera de tomarlo.",
+      "signGroup": "El letrero",
+      "name": "Nombre de la tienda",
+      "nameHint": "Una línea, hasta {{max}} caracteres.",
+      "headline": "Lo que recibe una persona",
+      "headlineHint": "El resultado con el que una persona se va. Hasta {{max}} caracteres.",
+      "listingGroup": "Lo primero que ofreces",
+      "listing": "Nombre de la oferta",
+      "listingHint": "El cambio que da, en pocas palabras.",
+      "keep": "Guardar mi borrador",
+      "savedLine": "Guardado en este dispositivo.",
+      "failedLine": "Este dispositivo no lo guardó. Copia tus palabras a un lugar seguro.",
+      "draftNote": "Tu borrador se queda en este dispositivo. Publicar aún no está abierto."
+    },
+    "preview": {
+      "label": "Cómo lo ve un visitante",
+      "namePlaceholder": "El nombre de tu tienda",
+      "headlinePlaceholder": "Lo que recibe una persona",
+      "listingPlaceholder": "Tu primera oferta",
+      "free": "Gratis",
+      "opensLater": "Se abre después del 5 de enero",
+      "notOffered": "No se ofrece"
+    },
+    "price": {
+      "ai": {
+        "label": "Cuánto cuesta tomar esto con mi IA",
+        "short": "Con mi IA",
+        "hint": "Un paso pequeño: 1 a 3. Un método o un artefacto: 5. Un entregable: 8. Un cambio que reconstruye un negocio, o un rito: 13."
+      },
+      "author": {
+        "label": "Cuánto cuesta tomar esto conmigo",
+        "short": "Conmigo",
+        "hint": "Una sesión contigo: 21 a 89."
+      },
+      "container": {
+        "label": "Cuánto cuesta tomar esto en mi contenedor",
+        "short": "En mi contenedor",
+        "hint": "Un grupo o un programa 1:1 contigo: 144 en adelante."
+      },
+      "notOffered": "No se ofrece",
+      "currencyNote": "USD, un solo pago.",
+      "legacy": "Precio actual {{price}} (fuera de la escala)",
+      "chooseStep": "Elegir un paso",
+      "errorOrder": "Sube «{{field}}»: no puede costar menos que «{{other}}».",
+      "errorLadder": "«{{field}}» debe ser uno de los pasos de la lista."
+    }
   },
   "errors": {
     "saveGenericBody": "No pudimos guardar eso ahora mismo. Inténtalo de nuevo en un momento.",
@@ -10034,7 +10098,12 @@
     "tabConversation": "Conversación",
     "tab": "Consola",
     "intro": "Cinco botones. Cada uno te da un resultado y se lo pasa al siguiente.",
-    "lap": "Vuelta {{n}}",
+    "dial": {
+      "eyebrow": "Vuelta {{n}} · {{done}} de 5",
+      "nextMove": "Tu siguiente paso",
+      "whole": "La vuelta está completa",
+      "wholeLine": "Lo que sobrevivió vuelve al principio."
+    },
     "closed": "Cerrado",
     "locked": {
       "2": "Se abre cuando tengas tu meta. Dentro: el caso a favor, con sus riesgos.",
