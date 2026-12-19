@@ -85,3 +85,6 @@
 
 ---
 *Hark note on 3.2 (2026-12-14):* confirmed. The trinity **Форма · Рост · Путь** (Form · Growth · Path) was chosen by Sasha 2026-12-08 22:25 MST: Meta-Etalon / etalon of the holon = Form, etalon of building etalons = Growth, holonavigation = Path (its cycle See · Focus · Act, Technology 182). Sasha 2026-12-09: together they give aliveness. On the map the three are listed Form→Growth→Path and named in reverse order.
+
+---
+*Naming note (2026-12-19, issue #746; the map above is not edited):* the space in the level-1 panel that holds the project forum (2.14 Мессенджер, 2.15 Доска объявлений, module rooms and the Leadership Circle: [forum.md](../templates/forum.md)) is called **«Форум проекта»**. Sasha, 2026-12-19 05:27 MST, verbatim: «форум проекта (так и назовем давай это пространство в панели 1-ого уровня)». Order of the spaces that follow Uniqueness, in his words: коллектив, метч-мейкинг, эквилибриум, консоль ИИ, обучение, форум проекта, магазин ([uniqueness-line-2026-12.md §6.2](./synthesis/uniqueness-line-2026-12.md)).

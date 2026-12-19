@@ -8,6 +8,8 @@
 >
 > **Context (22:16–22:21 MST, verbatim in [roadmap.md](../../02-strategy/roadmap.md) entry «2026-12-18 22:16 MST»):** module rooms and a Leadership Circle for people who adopt or lead modules of the system, history read-only first («пусть сейчас для начала можно только читать историю…», 22:16); then 22:21: «типа ты будешь создавать новые чаты в Телеграм? мне кажется нас забанят очень быстро. Нужен свой модуль.» The bar of simplicity he named in the same exchange (Apple / Jobs, Telegram, Wikipedia, Tinkoff / Plata) is recorded here from the brief Evolver received, not from a verbatim line †.
 >
+> **Naming (Sasha, 2026-12-19 05:27 MST, issue #746):** the space in the level-1 panel that holds this forum is called **«Форум проекта»**. Only the name of the space changes; the primitives, rooms and routes of this synthesis stay as written.
+>
 > **Status:** research by Evolver (Hark), 2026-12-18. **Kind** (documentation etalon rule 5): the request and the decision «a forum, our own module, read-only first» are **Sasha's**; facets, best-of grading, the primitive core and the v1/v2 cut are **Evolver's** *(guess until Sasha confirms)*. **Feeds:** [forum.md](../../templates/forum.md) (the etalon card). **Lands in:** sub-facets 2.14 Messenger and 2.15 Bulletin board of [module-map-facet-2-i-game.md](./module-map-facet-2-i-game.md); build spec [issue #714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) (Phase A read-only, Phase B posting waits on Sasha's yes).
 >
 > **Marks:** *(opened)* = primary page read in full 2026-12-18 · *(s)* = search excerpt · † = Evolver's memory, page not opened in this pass · *(guess)* = Evolver's reading.
