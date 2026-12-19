@@ -11,6 +11,9 @@ form: "button: A mini-course from your body of work"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/course-from-source.md
 ---
 # A mini-course from your body of work

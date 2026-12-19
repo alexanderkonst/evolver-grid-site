@@ -13,6 +13,9 @@ form: "button: A room beside each module"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/forum.md
 ---
 # A room beside each module

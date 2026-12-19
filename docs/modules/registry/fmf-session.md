@@ -12,6 +12,9 @@ form: screen at /fmf
 lives: game
 route: /fmf
 owner: Sasha (Aleksandr Konstantinov)
+requires: [mission-discovery]
+price: 555
+price_status: live
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # FMF Session

@@ -11,6 +11,9 @@ form: "button: Clients saying it in their own words"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [fmf-session]
+price: 5
+price_status: proposed
 source: docs/templates/testimonial-clips.md
 ---
 # Clients saying it in their own words

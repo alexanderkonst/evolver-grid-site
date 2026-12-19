@@ -11,6 +11,9 @@ form: "button: One change, the whole Book recomputed, in a version"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/book-change.md
 ---
 # One change, the whole Book recomputed, in a version

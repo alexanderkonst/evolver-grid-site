@@ -4,6 +4,8 @@
 
 *Updated: 2025-01-07 v2.0*
 
+> **Superseded where it speaks of XP and levels of people.** Sasha, map line 2.9 (corrected by him 2026-12-14 13:53 MST): «Без XP, уровней и сравнения людей». Home: [`docs/core/project-map.md`](../core/project-map.md) §2. This spec stays as history; where it conflicts, the map governs. (One-line pointer from the «one voice» pass, issue #708.)
+
 ---
 
 ## XP Philosophy

@@ -11,6 +11,9 @@ form: "button: Your method, loaded by any agent that reads the format"
 lives: meta-module
 route: null
 owner: Agent Skills (open standard, originated by Anthropic; maintained in the agentskills GitHub organization)
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/agent-skills.md
 ---
 # Your method, loaded by any agent that reads the format

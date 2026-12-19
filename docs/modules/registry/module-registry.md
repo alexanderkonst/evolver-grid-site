@@ -11,6 +11,9 @@ form: files with front matter → public/modules.json + holarchy view
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: scripts/modules-graph.ts
 ---
 # Module registry (this document)

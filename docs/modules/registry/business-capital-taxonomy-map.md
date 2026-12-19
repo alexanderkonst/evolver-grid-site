@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/holomaps/business_capital_taxonomy_map.md
 ---
 # business capital taxonomy

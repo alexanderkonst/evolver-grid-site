@@ -11,6 +11,9 @@ form: "button: A telling you can trust"
 lives: meta-module
 route: null
 owner: Claire Petitmengin & Pierre Vermersch (with Michel Bitbol on validity)
+requires: []
+price: 8
+price_status: proposed
 source: docs/modules/adopted/micro-phenomenology-petitmengin-vermersch.md
 ---
 # A telling you can trust

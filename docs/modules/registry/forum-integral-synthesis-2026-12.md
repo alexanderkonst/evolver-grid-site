@@ -11,6 +11,9 @@ form: null
 lives: game
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/core/synthesis/forum-integral-synthesis-2026-12.md
 ---
 # forum-integral-synthesis-2026-12

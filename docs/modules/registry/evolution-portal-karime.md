@@ -12,6 +12,9 @@ form: screen at /products/evolution-portal/karime
 lives: game
 route: /products/evolution-portal/karime
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # Evolution Portal, Karime variant (private, noindex)

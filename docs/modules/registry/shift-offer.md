@@ -11,6 +11,10 @@ form: "button: An offer that names the shift and its price"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [daily-loop]
+requires_soft: [fmf-session]
+price: 8
+price_status: proposed
 source: docs/templates/shift-offer.md
 ---
 # An offer that names the shift and its price

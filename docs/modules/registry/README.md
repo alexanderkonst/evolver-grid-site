@@ -6,7 +6,7 @@
 
 **What it is.** One file per module in this folder, each with YAML front matter. A module is an etalon, a product, a button, an app, a document that does a job, or a place in the map (a facet or a sub-facet). Every module has exactly one parent, so the files form a tree (a holarchy: whole → facet → sub-facet → module); `also_in` records the other sub-facets a module serves. This folder is the single home of the inventory: other documents link here and do not copy the list.
 
-**Counts** (from the files): 206 modules · 49 sub-facets · 6 facets · 157 leaves · 110 with a stage, 96 not yet rated · 38 with a route · prism filled on 0 (the prism column is empty until Sasha reads it per module; the 213 technologies carry theirs in [technology-buttons-2026-12.md](../../core/synthesis/technology-buttons-2026-12.md)).
+**Counts** (from the files): 206 modules · 49 sub-facets · 6 facets · 157 leaves · 110 with a stage, 96 not yet rated · 38 with a route · prism filled on 0 (the prism column is empty until Sasha reads it per module; the 213 technologies carry theirs in [technology-buttons-2026-12.md](../../core/synthesis/technology-buttons-2026-12.md)) · prices: 53 proposed, 2 live, 49 free, 102 not sold (map places, texts) · 2 live prices off the Fibonacci ladder: FMF Session $555, PMF (formerly Build Container / BUILT) $1111.
 
 ## The map (whole → facets → sub-facets; the number after a sub-facet = modules under it)
 
@@ -99,21 +99,21 @@ flowchart LR
   n_f1_8_research_collaboration --> n_invitation_synthesis_2026_12["invitation-synthesis"]
 ```
 
-| Sub-facet | Module | Kind | Stage | Lives | Route |
-|---|---|---|---|---|---|
-| Universal ontology (evolutionary meta-integrative research) | [The whole thing in one sentence](../../templates/holonic-prism.md) | lens | 4 | meta-module |  |
-|  | [One reading from every position](../../templates/holonic-seeing.md) | lens | 2 | meta-module |  |
-|  | [Wholeness («Цельность»)](../../templates/integral-synthesis.md) | etalon | 2 | meta-module |  |
-|  | [Prime Radiant](../../07-technology/prime_radiant_spec.md) | doc-module | · | meta-module |  |
-| Mathematical formalization | [One more step of the theory, written, checked and plain](../../templates/theory-formalization.md) | etalon | 4 | meta-module |  |
-|  | [universal ontology formalization](../../01-vision/universal_ontology_formalization.md) | doc-module | · | meta-module |  |
-| Physical formalization | *(no module yet)* | | | | |
-| Holonic taxonomy of fields of knowledge | [universal ontology](../../01-vision/universal_ontology.md) | doc-module | · | meta-module |  |
-| Modular applied theories | [Where your whole stands on its growth path](../../templates/seven-notes-wizard.md) | etalon | 2 | meta-module |  |
-| Taxonomy and evolutionary maps of primitives | [skill-quest primitive](../../core/synthesis/skill-quest-primitive-2026-12.md) | doc-module | · | meta-module |  |
-|  | [worktools holomap](../../holomaps/worktools_evolution_holomap.md) | doc-module | · | meta-module |  |
-| Knowledge graph, learning | [Any source woven into what you know](../../templates/source-integration.md) | etalon | 4 | meta-module |  |
-| Research collaboration | [invitation-synthesis](../../core/synthesis/invitation-synthesis-2026-12.md) | doc-module | · | meta-module |  |
+| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |
+|---|---|---|---|---|---|---|---|
+| Universal ontology (evolutionary meta-integrative research) | [The whole thing in one sentence](../../templates/holonic-prism.md) | lens | 4 | meta-module |  | free | · |
+|  | [One reading from every position](../../templates/holonic-seeing.md) | lens | 2 | meta-module |  | free | · |
+|  | [Wholeness («Цельность»)](../../templates/integral-synthesis.md) | etalon | 2 | meta-module |  | free | · |
+|  | [Prime Radiant](../../07-technology/prime_radiant_spec.md) | doc-module | · | meta-module |  | · | · |
+| Mathematical formalization | [One more step of the theory, written, checked and plain](../../templates/theory-formalization.md) | etalon | 4 | meta-module |  | 8 | · |
+|  | [universal ontology formalization](../../01-vision/universal_ontology_formalization.md) | doc-module | · | meta-module |  | · | · |
+| Physical formalization | *(no module yet)* | | | | | | |
+| Holonic taxonomy of fields of knowledge | [universal ontology](../../01-vision/universal_ontology.md) | doc-module | · | meta-module |  | · | · |
+| Modular applied theories | [Where your whole stands on its growth path](../../templates/seven-notes-wizard.md) | etalon | 2 | meta-module |  | 5 | · |
+| Taxonomy and evolutionary maps of primitives | [skill-quest primitive](../../core/synthesis/skill-quest-primitive-2026-12.md) | doc-module | · | meta-module |  | · | · |
+|  | [worktools holomap](../../holomaps/worktools_evolution_holomap.md) | doc-module | · | meta-module |  | · | · |
+| Knowledge graph, learning | [Any source woven into what you know](../../templates/source-integration.md) | etalon | 4 | meta-module |  | 5 | · |
+| Research collaboration | [invitation-synthesis](../../core/synthesis/invitation-synthesis-2026-12.md) | doc-module | · | meta-module |  | · | · |
 
 ### 2. I / the Game
 
@@ -168,44 +168,44 @@ flowchart LR
   n_f2_i_game --> n_f2_15_bulletin_board("Bulletin board")
 ```
 
-| Sub-facet | Module | Kind | Stage | Lives | Route |
-|---|---|---|---|---|---|
-| The game (and tutorial) | [Dashboard](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/dashboard` |
-|  | [game design almanac](../../02-strategy/game_design_almanac.md) | doc-module | · | game |  |
-|  | [game of being you](../../02-strategy/game_of_being_you.md) | doc-module | · | game |  |
-|  | [Onboarding](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/start` |
-|  | [Privacy Policy](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/privacy` |
-|  | [Terms of Service](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/terms` |
-|  | [Tour (within onboarding)](../../02-strategy/module_taxonomy.md) | product | 3 | game |  |
-|  | [Your Data, Plainly](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/data` |
-| Hero's path ①–⑦ (incl. rites of passage) | [Daily Loop](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/next-move` |
-|  | [Destiny](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/destiny` |
-|  | [A product that changes who you are, and shows it](../../templates/digital-initiation.md) | etalon | 2 | meta-module |  |
-|  | [hero-path tests (draft)](../../core/synthesis/hero-path-tests-draft-2026-12.md) | doc-module | · | game |  |
-|  | [A passage that changes who you are, and holds](../../templates/initiation.md) | etalon | 4 | meta-module |  |
-| Cult status, design | [An icon that is a small art object](../../templates/cult-icon.md) | etalon | 2 | meta-module |  |
-| Assembly from parts of cult games | *(no module yet)* | | | | |
-| Navigation: panels, cursor, 5 elements | *(no module yet)* | | | | |
-| Villages and spaces (Heroes III motifs) | [Events](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/game/meet` |
-|  | [game spaces](../../02-strategy/game_spaces.md) | doc-module | · | game |  |
-| Build your own: village, app, shop | [Business Incubator](../../02-strategy/module_taxonomy.md) | product | 2 | game | `/game/build` |
-|  | [A spec any agent builds right the first time](../../templates/spec-handoff.md) | etalon | 2 | meta-module |  |
-| Real architecture of growing centers of civilization | *(no module yet)* | | | | |
-| No XP, levels or comparing people | *(no module yet)* | | | | |
-| Skill tree of shifts and skills, free transformational resources | [Growth Paths](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/learn/paths` |
-|  | [Library](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/library` |
-|  | [skill-tree × quest-tree review](../../core/synthesis/skill-tree-x-quest-tree-review-2026-12.md) | doc-module | · | game |  |
-|  | [Skill Trees (retired in taxonomy v3.3)](../../02-strategy/module_taxonomy.md) | product | · | game |  |
-| Real growth systems for the skill tree | [Professional Development Map](../../holomaps/professional_development_map.md) | doc-module | · | game |  |
-|  | [Quality of Life Map](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/quality-of-life-map` |
-|  | [Transition holomap](../../holomaps/transition_holomap.md) | doc-module | · | game |  |
-| Art gallery | [Art](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/art` |
-| Yellow pages of people and shops | [Founders Showcase](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/marketplace/founders` |
-|  | [Originals Index v2](../../02-strategy/module_taxonomy.md) | product | 1 | game |  |
-|  | [The Originals (v1, founder list)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/the-originals` |
-| Messenger | [A room beside each module](../../templates/forum.md) | etalon | 2 | meta-module |  |
-|  | [forum-integral-synthesis-2026-12](../../core/synthesis/forum-integral-synthesis-2026-12.md) | doc-module | · | game |  |
-| Bulletin board | *(no module yet)* | | | | |
+| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |
+|---|---|---|---|---|---|---|---|
+| The game (and tutorial) | [Dashboard](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/dashboard` | free | · |
+|  | [game design almanac](../../02-strategy/game_design_almanac.md) | doc-module | · | game |  | · | · |
+|  | [game of being you](../../02-strategy/game_of_being_you.md) | doc-module | · | game |  | · | · |
+|  | [Onboarding](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/start` | free | · |
+|  | [Privacy Policy](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/privacy` | free | · |
+|  | [Terms of Service](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/terms` | free | · |
+|  | [Tour (within onboarding)](../../02-strategy/module_taxonomy.md) | product | 3 | game |  | free | · |
+|  | [Your Data, Plainly](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/data` | free | · |
+| Hero's path ①–⑦ (incl. rites of passage) | [Daily Loop](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/next-move` | free | `quality-of-life` |
+|  | [Destiny](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/destiny` | free | · |
+|  | [A product that changes who you are, and shows it](../../templates/digital-initiation.md) | etalon | 2 | meta-module |  | 13 | · |
+|  | [hero-path tests (draft)](../../core/synthesis/hero-path-tests-draft-2026-12.md) | doc-module | · | game |  | · | · |
+|  | [A passage that changes who you are, and holds](../../templates/initiation.md) | etalon | 4 | meta-module |  | 13 | `unique-gift` |
+| Cult status, design | [An icon that is a small art object](../../templates/cult-icon.md) | etalon | 2 | meta-module |  | 5 | · |
+| Assembly from parts of cult games | *(no module yet)* | | | | | | |
+| Navigation: panels, cursor, 5 elements | *(no module yet)* | | | | | | |
+| Villages and spaces (Heroes III motifs) | [Events](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/game/meet` | free | · |
+|  | [game spaces](../../02-strategy/game_spaces.md) | doc-module | · | game |  | · | · |
+| Build your own: village, app, shop | [Business Incubator](../../02-strategy/module_taxonomy.md) | product | 2 | game | `/game/build` | free | · |
+|  | [A spec any agent builds right the first time](../../templates/spec-handoff.md) | etalon | 2 | meta-module |  | 5 | · |
+| Real architecture of growing centers of civilization | *(no module yet)* | | | | | | |
+| No XP, levels or comparing people | *(no module yet)* | | | | | | |
+| Skill tree of shifts and skills, free transformational resources | [Growth Paths](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/learn/paths` | free | · |
+|  | [Library](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/library` | free | · |
+|  | [skill-tree × quest-tree review](../../core/synthesis/skill-tree-x-quest-tree-review-2026-12.md) | doc-module | · | game |  | · | · |
+|  | [Skill Trees (retired in taxonomy v3.3)](../../02-strategy/module_taxonomy.md) | product | · | game |  | · | · |
+| Real growth systems for the skill tree | [Professional Development Map](../../holomaps/professional_development_map.md) | doc-module | · | game |  | · | · |
+|  | [Quality of Life Map](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/quality-of-life-map` | free | `unique-gift` |
+|  | [Transition holomap](../../holomaps/transition_holomap.md) | doc-module | · | game |  | · | · |
+| Art gallery | [Art](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/art` | free | · |
+| Yellow pages of people and shops | [Founders Showcase](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/marketplace/founders` | free | · |
+|  | [Originals Index v2](../../02-strategy/module_taxonomy.md) | product | 1 | game |  | · | · |
+|  | [The Originals (v1, founder list)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/the-originals` | free | · |
+| Messenger | [A room beside each module](../../templates/forum.md) | etalon | 2 | meta-module |  | free | · |
+|  | [forum-integral-synthesis-2026-12](../../core/synthesis/forum-integral-synthesis-2026-12.md) | doc-module | · | game |  | · | · |
+| Bulletin board | *(no module yet)* | | | | | | |
 
 ### 3. Meta-Etalon
 
@@ -240,27 +240,27 @@ flowchart LR
   n_f3_7_wizard_template --> n_template_creation["A new part, born in the image of the whole"]
 ```
 
-| Sub-facet | Module | Kind | Stage | Lives | Route |
-|---|---|---|---|---|---|
-| Me → couple → village → region → network | [priroda synthesis](../../02-strategy/priroda_synthesis.md) | doc-module | · | meta-module |  |
-|  | [resilient-ecosystems-etalon](../../core/synthesis/resilient-ecosystems-etalon.md) | doc-module | · | meta-module |  |
-|  | [self-organize octave 2](../../core/synthesis/self-organize-octave-2.md) | doc-module | · | meta-module |  |
-| Etalon of the holon · of building etalons · holonavigation (Form · Growth · Path) | [Holomap](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/holomap` |
-|  | [A system seen whole, with its one next shift](../../templates/holonavigation.md) | etalon | 2 | meta-module |  |
-|  | [holonavigation self-improvement](../../core/synthesis/holonavigation-self-improvement-2026-12-15.md) | doc-module | · | meta-module |  |
-|  | [morphogenetic holomap](../../02-strategy/morphogenetic_holomap.md) | doc-module | · | meta-module |  |
-|  | [morphogenetic navigation](../../04-products/morphogenetic_navigation.md) | doc-module | · | meta-module |  |
-| Catalog and router | [Your method, loaded by any agent that reads the format](../../modules/adopted/agent-skills.md) | adopted-module | 2 | meta-module |  |
-|  | Module registry (this document) | doc-module | 2 | meta-module |  |
-|  | [The right template, every time, without asking](../../templates/template-router.md) | etalon | 4 | meta-module |  |
-| Holonic app store: The Shift Shop | [🔘 Any method, one press away](../../templates/console-button.md) | etalon | 4 | meta-module |  |
-|  | [Four fields for every console button](../../templates/console-buttons-four-fields.md) | etalon | 2 | meta-module |  |
-|  | [Marketplace](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/game/marketplace` |
-| Shift = etalon = product = button = app etalon | [An offer that names the shift and its price](../../templates/shift-offer.md) | etalon | 2 | meta-module |  |
-| Etalon of building apps | [📐 The structure and content of anything, before its look](../../templates/conceptual-architecture.md) | etalon | 4 | meta-module |  |
-|  | [Your shift, shaped into a pitch and shipped in a cycle](../../modules/adopted/shape-up.md) | adopted-module | 2 | meta-module |  |
-| Etalon = wizard + template | [The template of templates](../../templates/meta-template.md) | etalon | 4 | meta-module |  |
-|  | [A new part, born in the image of the whole](../../templates/template-creation.md) | etalon | 2 | meta-module |  |
+| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |
+|---|---|---|---|---|---|---|---|
+| Me → couple → village → region → network | [priroda synthesis](../../02-strategy/priroda_synthesis.md) | doc-module | · | meta-module |  | · | · |
+|  | [resilient-ecosystems-etalon](../../core/synthesis/resilient-ecosystems-etalon.md) | doc-module | · | meta-module |  | · | · |
+|  | [self-organize octave 2](../../core/synthesis/self-organize-octave-2.md) | doc-module | · | meta-module |  | · | · |
+| Etalon of the holon · of building etalons · holonavigation (Form · Growth · Path) | [Holomap](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/holomap` | free | `unique-gift` |
+|  | [A system seen whole, with its one next shift](../../templates/holonavigation.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [holonavigation self-improvement](../../core/synthesis/holonavigation-self-improvement-2026-12-15.md) | doc-module | · | meta-module |  | · | · |
+|  | [morphogenetic holomap](../../02-strategy/morphogenetic_holomap.md) | doc-module | · | meta-module |  | · | · |
+|  | [morphogenetic navigation](../../04-products/morphogenetic_navigation.md) | doc-module | · | meta-module |  | · | · |
+| Catalog and router | [Your method, loaded by any agent that reads the format](../../modules/adopted/agent-skills.md) | adopted-module | 2 | meta-module |  | 5 | · |
+|  | Module registry (this document) | doc-module | 2 | meta-module |  | · | · |
+|  | [The right template, every time, without asking](../../templates/template-router.md) | etalon | 4 | meta-module |  | free | · |
+| Holonic app store: The Shift Shop | [🔘 Any method, one press away](../../templates/console-button.md) | etalon | 4 | meta-module |  | free | `daily-loop`, soft `fmf-session` |
+|  | [Four fields for every console button](../../templates/console-buttons-four-fields.md) | etalon | 2 | meta-module |  | free | · |
+|  | [Marketplace](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/game/marketplace` | free | `product-builder` |
+| Shift = etalon = product = button = app etalon | [An offer that names the shift and its price](../../templates/shift-offer.md) | etalon | 2 | meta-module |  | 8 | `daily-loop`, soft `fmf-session` |
+| Etalon of building apps | [📐 The structure and content of anything, before its look](../../templates/conceptual-architecture.md) | etalon | 4 | meta-module |  | free | soft `holonic-prism` |
+|  | [Your shift, shaped into a pitch and shipped in a cycle](../../modules/adopted/shape-up.md) | adopted-module | 2 | meta-module |  | 8 | · |
+| Etalon = wizard + template | [The template of templates](../../templates/meta-template.md) | etalon | 4 | meta-module |  | free | · |
+|  | [A new part, born in the image of the whole](../../templates/template-creation.md) | etalon | 2 | meta-module |  | free | · |
 
 ### 4. My AI / Console
 
@@ -283,16 +283,16 @@ flowchart LR
   n_f4_6_token_payment --> n_etalon_birth_and_money_flow["etalon birth and money flow"]
 ```
 
-| Sub-facet | Module | Kind | Stage | Lives | Route |
-|---|---|---|---|---|---|
-| Trinity: model · hyper-personalization · activation of potential | [ai-synthesis-architecture](../../core/synthesis/ai-synthesis-architecture.md) | doc-module | · | my-ai |  |
-| Console of etalons: buttons / shifts / skills + combos | [Your tool for thought, funded as a public good](../../modules/adopted/tools-for-thought-matuschak-nielsen.md) | adopted-module | 2 | my-ai |  |
-| Hyper-personalization through deep understanding of the person | [uniqueness holomap](../../holomaps/uniqueness_holomap.md) | doc-module | · | my-ai |  |
-| Activation of potential: holonavigation maps, system prompt, primitives | [Etalon of Symbiotic Self-Improvement](../../holomaps/ai_self_improvement_holomap.md) | doc-module | · | my-ai |  |
-|  | [Reflection Proposal automation](../../02-strategy/module_taxonomy.md) | product | 1 | my-ai |  |
-| Golden-Age AI harness + etalons + disappearing interfaces | [Your AI, wired and alive](../../templates/harness-etalon.md) | etalon | 2 | my-ai |  |
-|  | [Any product as one tree you can touch](../../templates/interface-etalon.md) | etalon | 2 | my-ai |  |
-| Token as payment plus commission | [etalon birth and money flow](../../core/etalon_birth_and_money_flow.md) | doc-module | · | my-ai |  |
+| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |
+|---|---|---|---|---|---|---|---|
+| Trinity: model · hyper-personalization · activation of potential | [ai-synthesis-architecture](../../core/synthesis/ai-synthesis-architecture.md) | doc-module | · | my-ai |  | · | · |
+| Console of etalons: buttons / shifts / skills + combos | [Your tool for thought, funded as a public good](../../modules/adopted/tools-for-thought-matuschak-nielsen.md) | adopted-module | 2 | my-ai |  | 5 | · |
+| Hyper-personalization through deep understanding of the person | [uniqueness holomap](../../holomaps/uniqueness_holomap.md) | doc-module | · | my-ai |  | · | · |
+| Activation of potential: holonavigation maps, system prompt, primitives | [Etalon of Symbiotic Self-Improvement](../../holomaps/ai_self_improvement_holomap.md) | doc-module | · | my-ai |  | · | · |
+|  | [Reflection Proposal automation](../../02-strategy/module_taxonomy.md) | product | 1 | my-ai |  | · | · |
+| Golden-Age AI harness + etalons + disappearing interfaces | [Your AI, wired and alive](../../templates/harness-etalon.md) | etalon | 2 | my-ai |  | 8 | · |
+|  | [Any product as one tree you can touch](../../templates/interface-etalon.md) | etalon | 2 | my-ai |  | 8 | · |
+| Token as payment plus commission | [etalon birth and money flow](../../core/etalon_birth_and_money_flow.md) | doc-module | · | my-ai |  | · | · |
 
 ### 5. Uniqueness, business, collective and collaborations
 
@@ -356,57 +356,57 @@ flowchart LR
   n_f5_uniqueness_collective --> n_f5_7_bounty("Simple bounty system")
 ```
 
-| Sub-facet | Module | Kind | Stage | Lives | Route |
-|---|---|---|---|---|---|
-| Uniqueness scanner: essence · direction · resources | [business capital taxonomy](../../holomaps/business_capital_taxonomy_map.md) | doc-module | · | meta-module |  |
-|  | [FMF Session](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/fmf` |
-|  | [Mission Discovery](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/mission-discovery` |
-|  | [The original energy of your name](../../templates/name-vibration.md) | etalon | 4 | meta-module |  |
-|  | [Personality Tests](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/resources/personality-tests` |
-|  | [Quiz](../../02-strategy/module_taxonomy.md) | product | 1 | game |  |
-|  | [Resource Mapping](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/me/assets` |
-|  | [Unique Gift](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/zone-of-genius` |
-|  | [philosophy](../../01-vision/unique_gift_philosophy.md) | doc-module | · | meta-module |  |
-|  | [unique gift technology](../../07-technology/unique_gift_technology.md) | doc-module | · | meta-module |  |
-| Unique business canvas | [Your whole business on one map](../../templates/product-map.md) | etalon | 2 | meta-module |  |
-|  | [One signal, every profile](../../templates/signal-everywhere.md) | etalon | 2 | meta-module |  |
-|  | [Unique Business](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/me/genius-business` |
-|  | [Your business on half a page](../../templates/unique-business-canvas.md) | etalon | 2 | meta-module |  |
-|  | [Unique Business Canvas (product)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/game/build/canvas` |
-| Excalibur / PMF etalon | [excalibur examples](../../08-content/excalibur_examples.md) | doc-module | · | meta-module |  |
-|  | [excalibur technology](../../07-technology/excalibur_technology.md) | doc-module | · | meta-module |  |
-| PMF / BUILT: etalon and product / container | [The session becomes its products by itself](../../templates/after-session.md) | etalon | 2 | meta-module |  |
-|  | [An application in your true voice](../../templates/application-loop.md) | etalon | 2 | meta-module |  |
-|  | [Evolution Portal (practitioner node)](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/products/evolution-portal` |
-|  | [Evolution Portal, Karime variant (private, noindex)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/products/evolution-portal/karime` |
-|  | [Your record, owned by you](../../modules/adopted/hypercerts.md) | adopted-module | 2 | meta-module |  |
-|  | [A telling you can trust](../../modules/adopted/micro-phenomenology-petitmengin-vermersch.md) | adopted-module | 2 | meta-module |  |
-|  | [Your change, in your own story](../../modules/adopted/most-significant-change.md) | adopted-module | 2 | meta-module |  |
-|  | [Your change, rated every session](../../modules/adopted/outcome-rating-scale-fit.md) | adopted-module | 2 | meta-module |  |
-|  | [Paid for the change you can show](../../modules/adopted/pine-gilmore-progression-of-economic-value.md) | adopted-module | 2 | meta-module |  |
-|  | [PMF (formerly Build Container / BUILT)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/products/pmf` |
-|  | [Product Builder](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/build/product-builder` |
-|  | [What the session really showed](../../templates/session-reflection.md) | etalon | 4 | meta-module |  |
-|  | [A session that ends in clear direction](../../templates/session-script.md) | etalon | 2 | meta-module |  |
-|  | [Clients saying it in their own words](../../templates/testimonial-clips.md) | etalon | 2 | meta-module |  |
-|  | [Your change, measured in your own words](../../templates/transformation-results.md) | etalon | 4 | meta-module |  |
-| Modular collaboration: terms, intake, business model, operations | [collaboration gift taxonomy](../../holomaps/collaboration_gift_taxonomy_holomap.md) | doc-module | · | meta-module |  |
-|  | [collaboration spectrum](../../holomaps/collaboration_spectrum_holomap.md) | doc-module | · | meta-module |  |
-|  | [collabtech layers](../../holomaps/collabtech_layered_taxonomy_holomap.md) | doc-module | · | meta-module |  |
-|  | [A proposal that fits their mission](../../templates/ecosystem-offer.md) | etalon | 2 | meta-module |  |
-|  | [Every invitation, from listed to live](../../templates/invitation-operations.md) | etalon | 2 | meta-module |  |
-|  | [Whom to invite first, and in what order](../../templates/invitation-strategy.md) | etalon | 2 | meta-module |  |
-|  | [Your work, seen as a part of the whole](../../templates/invitation-to-a-respected-author.md) | etalon | 2 | meta-module |  |
-| Founders' collective: learning · bond · book · terms · self-organization | [collective architecture v0.1](../../02-strategy/collective/collective_architecture_v0.1.md) | doc-module | · | meta-module |  |
-|  | [Community Webinar](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/communities` |
-|  | [Connections](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/game/collaborate/connections` |
-|  | [Founder Cockpit (landing)](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/build/cockpit` |
-|  | [Founder Cockpit (dashboard)](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/build/cockpit/dashboard` |
-|  | [Founder Cockpit (offers board)](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/build/cockpit/offers` |
-|  | [matchmaker brief v4.0](../../02-strategy/briefs/matchmaker_brief_v4.0.md) | doc-module | · | meta-module |  |
-|  | [Matchmaking](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/collaborate/matches` |
-|  | [Men's Circle](../../02-strategy/module_taxonomy.md) | product | 6 | game | `/mens-circle` |
-| Simple bounty system | *(no module yet)* | | | | |
+| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |
+|---|---|---|---|---|---|---|---|
+| Uniqueness scanner: essence · direction · resources | [business capital taxonomy](../../holomaps/business_capital_taxonomy_map.md) | doc-module | · | meta-module |  | · | · |
+|  | [FMF Session](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/fmf` | 555 (live) | `mission-discovery` |
+|  | [Mission Discovery](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/mission-discovery` | free | `unique-business` |
+|  | [The original energy of your name](../../templates/name-vibration.md) | etalon | 4 | meta-module |  | 5 | · |
+|  | [Personality Tests](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/resources/personality-tests` | free | · |
+|  | [Quiz](../../02-strategy/module_taxonomy.md) | product | 1 | game |  | free | · |
+|  | [Resource Mapping](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/me/assets` | free | `unique-gift` |
+|  | [Unique Gift](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/zone-of-genius` | free | · |
+|  | [philosophy](../../01-vision/unique_gift_philosophy.md) | doc-module | · | meta-module |  | · | · |
+|  | [unique gift technology](../../07-technology/unique_gift_technology.md) | doc-module | · | meta-module |  | · | · |
+| Unique business canvas | [Your whole business on one map](../../templates/product-map.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [One signal, every profile](../../templates/signal-everywhere.md) | etalon | 2 | meta-module |  | 5 | `fmf-session` |
+|  | [Unique Business](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/me/genius-business` | free | `unique-gift` |
+|  | [Your business on half a page](../../templates/unique-business-canvas.md) | etalon | 2 | meta-module |  | 13 | · |
+|  | [Unique Business Canvas (product)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/game/build/canvas` | free | · |
+| Excalibur / PMF etalon | [excalibur examples](../../08-content/excalibur_examples.md) | doc-module | · | meta-module |  | · | · |
+|  | [excalibur technology](../../07-technology/excalibur_technology.md) | doc-module | · | meta-module |  | · | · |
+| PMF / BUILT: etalon and product / container | [The session becomes its products by itself](../../templates/after-session.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [An application in your true voice](../../templates/application-loop.md) | etalon | 2 | meta-module |  | 8 | `signal-everywhere` |
+|  | [Evolution Portal (practitioner node)](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/products/evolution-portal` | 55 | `product-builder` |
+|  | [Evolution Portal, Karime variant (private, noindex)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/products/evolution-portal/karime` | · | · |
+|  | [Your record, owned by you](../../modules/adopted/hypercerts.md) | adopted-module | 2 | meta-module |  | 8 | · |
+|  | [A telling you can trust](../../modules/adopted/micro-phenomenology-petitmengin-vermersch.md) | adopted-module | 2 | meta-module |  | 8 | · |
+|  | [Your change, in your own story](../../modules/adopted/most-significant-change.md) | adopted-module | 2 | meta-module |  | 5 | · |
+|  | [Your change, rated every session](../../modules/adopted/outcome-rating-scale-fit.md) | adopted-module | 2 | meta-module |  | 5 | · |
+|  | [Paid for the change you can show](../../modules/adopted/pine-gilmore-progression-of-economic-value.md) | adopted-module | 2 | meta-module |  | 5 | · |
+|  | [PMF (formerly Build Container / BUILT)](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/products/pmf` | 1111 (live) | `fmf-session`, `product-builder` |
+|  | [Product Builder](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/build/product-builder` | free | soft `signal-everywhere` |
+|  | [What the session really showed](../../templates/session-reflection.md) | etalon | 4 | meta-module |  | 5 | · |
+|  | [A session that ends in clear direction](../../templates/session-script.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [Clients saying it in their own words](../../templates/testimonial-clips.md) | etalon | 2 | meta-module |  | 5 | `fmf-session` |
+|  | [Your change, measured in your own words](../../templates/transformation-results.md) | etalon | 4 | meta-module |  | 8 | · |
+| Modular collaboration: terms, intake, business model, operations | [collaboration gift taxonomy](../../holomaps/collaboration_gift_taxonomy_holomap.md) | doc-module | · | meta-module |  | · | · |
+|  | [collaboration spectrum](../../holomaps/collaboration_spectrum_holomap.md) | doc-module | · | meta-module |  | · | · |
+|  | [collabtech layers](../../holomaps/collabtech_layered_taxonomy_holomap.md) | doc-module | · | meta-module |  | · | · |
+|  | [A proposal that fits their mission](../../templates/ecosystem-offer.md) | etalon | 2 | meta-module |  | 8 | `signal-everywhere` |
+|  | [Every invitation, from listed to live](../../templates/invitation-operations.md) | etalon | 2 | meta-module |  | 5 | · |
+|  | [Whom to invite first, and in what order](../../templates/invitation-strategy.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [Your work, seen as a part of the whole](../../templates/invitation-to-a-respected-author.md) | etalon | 2 | meta-module |  | 5 | · |
+| Founders' collective: learning · bond · book · terms · self-organization | [collective architecture v0.1](../../02-strategy/collective/collective_architecture_v0.1.md) | doc-module | · | meta-module |  | · | · |
+|  | [Community Webinar](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/communities` | free | · |
+|  | [Connections](../../02-strategy/module_taxonomy.md) | product | 3 | game | `/game/collaborate/connections` | free | soft `fmf-session` |
+|  | [Founder Cockpit (landing)](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/build/cockpit` | free | `product-builder` |
+|  | [Founder Cockpit (dashboard)](../../02-strategy/module_taxonomy.md) | product | 5 | game | `/build/cockpit/dashboard` | free | · |
+|  | [Founder Cockpit (offers board)](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/build/cockpit/offers` | free | · |
+|  | [matchmaker brief v4.0](../../02-strategy/briefs/matchmaker_brief_v4.0.md) | doc-module | · | meta-module |  | · | · |
+|  | [Matchmaking](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/game/collaborate/matches` | free | soft `fmf-session` |
+|  | [Men's Circle](../../02-strategy/module_taxonomy.md) | product | 6 | game | `/mens-circle` | 21 | · |
+| Simple bounty system | *(no module yet)* | | | | | | |
 
 ### 6. Etalons, technologies, products
 
@@ -453,40 +453,40 @@ flowchart LR
   n_f6_6_equilibrium --> n_equilibrium_watch_v2["Equilibrium Biologic Watch 'v2'"]
 ```
 
-| Sub-facet | Module | Kind | Stage | Lives | Route |
-|---|---|---|---|---|---|
-| Library of phase-shift technologies | [phase shift technology library](../../01-vision/phase_shift_technology_library.md) | doc-module | · | meta-module |  |
-|  | [An insight, named and kept](../../templates/technology.md) | etalon | 2 | meta-module |  |
-|  | [Technologies as buttons (213)](../../core/synthesis/technology-buttons-2026-12.md) | technology-library | 2 | meta-module |  |
-| Living fractal etalons: wizards and templates for AI and human | [One change, the whole Book recomputed, in a version](../../templates/book-change.md) | etalon | 4 | meta-module |  |
-|  | [«Сверить с эталоном»](../../templates/calibration.md) | etalon | 2 | meta-module |  |
-|  | [Your cycle, studied and made better by every use](../../modules/adopted/deming-pdsa.md) | adopted-module | 2 | meta-module |  |
-|  | [documentation etalon](../../core/documentation_etalon.md) | doc-module | · | meta-module |  |
-|  | [etalon-protocol](../../core/etalon-protocol.md) | doc-module | · | meta-module |  |
-|  | [Shipped, reported, learned from](../../templates/improvement-loop.md) | etalon | 2 | meta-module |  |
-|  | [Your structure, run by anyone, credited to you](../../modules/adopted/liberating-structures.md) | adopted-module | 2 | meta-module |  |
-|  | [The word whose function still lives](../../templates/linguistic-etalon.md) | etalon | 4 | meta-module |  |
-|  | [Every object in its place, one name, one catalog row](../../templates/media-etalon.md) | etalon | 2 | meta-module |  |
-|  | [«увидеть потенциал для роста!» (see the potential for growth)](../../templates/roasting.md) | etalon | 4 | meta-module |  |
-| Infographics, iconography | [One insight, one card, in the Book](../../templates/infographic.md) | etalon | 4 | meta-module |  |
-| Interface design | [One element changed, everywhere it lives, nothing left behind](../../templates/brand-element-change.md) | etalon | 2 | meta-module |  |
-|  | [The education store as one tree](../../templates/interface-etalon-example-education.md) | etalon | 2 | meta-module |  |
-|  | [A module a player gets in one screen](../../templates/module-form.md) | etalon | 2 | meta-module |  |
-|  | [A screen checked at three widths, row by row](../../templates/qa-pass.md) | etalon | 2 | meta-module |  |
-|  | [Superseded: see calibration](../../templates/qa-testing.md) | etalon | 2 | meta-module |  |
-|  | [A place renamed or moved in one pass, nothing left pointing at the old one](../../templates/site-routing-change.md) | etalon | 2 | meta-module |  |
-|  | [An interface a first-timer gets in seconds](../../templates/subtraction-loop.md) | etalon | 2 | meta-module |  |
-| Insight → form → infographic → shift → infoproduct → etalon → app → button → catalog | [Every mini-training becomes an app with one result](../../templates/course-as-app.md) | etalon | 2 | meta-module |  |
-|  | [A mini-course from your body of work](../../templates/course-from-source.md) | etalon | 2 | meta-module |  |
-|  | [A course page that names the promise and opens the course in one click](../../templates/course-landing.md) | etalon | 4 | meta-module |  |
-|  | [A mini-training that grows with every source, nothing unsigned](../../templates/course-update.md) | etalon | 4 | meta-module |  |
-|  | [Transcriber](../../02-strategy/module_taxonomy.md) | product | 3 | meta-module | `/transcriber` |
-| Equilibrium: improvements | [Clock](../../02-strategy/module_taxonomy.md) | product | 1 | meta-module |  |
-|  | [Equilibrium (Telegram bot)](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module |  |
-|  | [Equilibrium v1.x Clock (web)](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/equilibrium` |
-|  | [equilibrium task engine manual](../../04-products/equilibrium_task_engine_manual.md) | doc-module | · | meta-module |  |
-|  | [task flow spec](../../04-products/equilibrium_task_flow_spec.md) | doc-module | · | meta-module |  |
-|  | [Equilibrium Biologic Watch (v2)](../../02-strategy/module_taxonomy.md) | product | 6 | meta-module | `/build/equilibrium` |
+| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |
+|---|---|---|---|---|---|---|---|
+| Library of phase-shift technologies | [phase shift technology library](../../01-vision/phase_shift_technology_library.md) | doc-module | · | meta-module |  | · | · |
+|  | [An insight, named and kept](../../templates/technology.md) | etalon | 2 | meta-module |  | 3 | · |
+|  | [Technologies as buttons (213)](../../core/synthesis/technology-buttons-2026-12.md) | technology-library | 2 | meta-module |  | · | · |
+| Living fractal etalons: wizards and templates for AI and human | [One change, the whole Book recomputed, in a version](../../templates/book-change.md) | etalon | 4 | meta-module |  | 5 | · |
+|  | [«Сверить с эталоном»](../../templates/calibration.md) | etalon | 2 | meta-module |  | free | · |
+|  | [Your cycle, studied and made better by every use](../../modules/adopted/deming-pdsa.md) | adopted-module | 2 | meta-module |  | 5 | · |
+|  | [documentation etalon](../../core/documentation_etalon.md) | doc-module | · | meta-module |  | · | · |
+|  | [etalon-protocol](../../core/etalon-protocol.md) | doc-module | · | meta-module |  | · | · |
+|  | [Shipped, reported, learned from](../../templates/improvement-loop.md) | etalon | 2 | meta-module |  | 5 | · |
+|  | [Your structure, run by anyone, credited to you](../../modules/adopted/liberating-structures.md) | adopted-module | 2 | meta-module |  | 5 | · |
+|  | [The word whose function still lives](../../templates/linguistic-etalon.md) | etalon | 4 | meta-module |  | 3 | · |
+|  | [Every object in its place, one name, one catalog row](../../templates/media-etalon.md) | etalon | 2 | meta-module |  | 3 | · |
+|  | [«увидеть потенциал для роста!» (see the potential for growth)](../../templates/roasting.md) | etalon | 4 | meta-module |  | free | · |
+| Infographics, iconography | [One insight, one card, in the Book](../../templates/infographic.md) | etalon | 4 | meta-module |  | 5 | · |
+| Interface design | [One element changed, everywhere it lives, nothing left behind](../../templates/brand-element-change.md) | etalon | 2 | meta-module |  | 3 | · |
+|  | [The education store as one tree](../../templates/interface-etalon-example-education.md) | etalon | 2 | meta-module |  | 3 | · |
+|  | [A module a player gets in one screen](../../templates/module-form.md) | etalon | 2 | meta-module |  | 5 | · |
+|  | [A screen checked at three widths, row by row](../../templates/qa-pass.md) | etalon | 2 | meta-module |  | 3 | · |
+|  | [Superseded: see calibration](../../templates/qa-testing.md) | etalon | 2 | meta-module |  | · | · |
+|  | [A place renamed or moved in one pass, nothing left pointing at the old one](../../templates/site-routing-change.md) | etalon | 2 | meta-module |  | 3 | · |
+|  | [An interface a first-timer gets in seconds](../../templates/subtraction-loop.md) | etalon | 2 | meta-module |  | 5 | · |
+| Insight → form → infographic → shift → infoproduct → etalon → app → button → catalog | [Every mini-training becomes an app with one result](../../templates/course-as-app.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [A mini-course from your body of work](../../templates/course-from-source.md) | etalon | 2 | meta-module |  | 8 | · |
+|  | [A course page that names the promise and opens the course in one click](../../templates/course-landing.md) | etalon | 4 | meta-module |  | 5 | · |
+|  | [A mini-training that grows with every source, nothing unsigned](../../templates/course-update.md) | etalon | 4 | meta-module |  | 5 | · |
+|  | [Transcriber](../../02-strategy/module_taxonomy.md) | product | 3 | meta-module | `/transcriber` | free | · |
+| Equilibrium: improvements | [Clock](../../02-strategy/module_taxonomy.md) | product | 1 | meta-module |  | free | · |
+|  | [Equilibrium (Telegram bot)](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module |  | free | · |
+|  | [Equilibrium v1.x Clock (web)](../../02-strategy/module_taxonomy.md) | product | 5 | meta-module | `/equilibrium` | free | `quality-of-life` |
+|  | [equilibrium task engine manual](../../04-products/equilibrium_task_engine_manual.md) | doc-module | · | meta-module |  | · | · |
+|  | [task flow spec](../../04-products/equilibrium_task_flow_spec.md) | doc-module | · | meta-module |  | · | · |
+|  | [Equilibrium Biologic Watch (v2)](../../02-strategy/module_taxonomy.md) | product | 6 | meta-module | `/build/equilibrium` | free | `quality-of-life` |
 
 ## The file format
 
@@ -506,11 +506,17 @@ form: "screen at /zone-of-genius"  # product / button form
 lives: game                     # game | my-ai | meta-module
 route: /zone-of-genius          # checked against src/App.tsx
 owner: Sasha (Aleksandr Konstantinov)
+requires: [unique-gift]         # module ids this one needs done or bought first (hard); [] = an entry module
+requires_soft: []               # optional: the usual way in, not required
+price: 0                        # integer USD, one-time; a Fibonacci step, or 0
+price_status: free              # free | not-sold | live (kept from product_brief §0, may be off the ladder) | proposed (Evolver's, Fibonacci)
 source: docs/02-strategy/module_taxonomy.md
 ---
 ```
 
 **Why `children` is not a field.** A parent written in both directions drifts. The script derives children from `parent`, fails on a missing parent, a cycle, or a module not reachable from the whole, and writes the children into `modules.json`.
+
+**Requirements and price (issue #744; fields defined in [console-button.md](../../templates/console-button.md) §6, rules and the off-ladder list in [prices-2026-12.md](../prices-2026-12.md)).** `requires` lists module ids that must be done or bought first, written only where the source says so (the growth tree's Needs column, the Excalibur order, the product brief's ladder); `requires_soft` is the usual way in. `price` is one-time USD: only integer Fibonacci steps (0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, …), by the size of the shift and the form (AI alone cheap, with the author higher, in a container highest; [set-assembly.md](../../02-strategy/set-assembly.md)). `price_status`: **proposed** = Evolver's proposal, waiting on Sasha (all of them today); **live** = the live price from [product_brief.md](../../04-products/product_brief.md) §0, kept as it is even when it is off the ladder; **free** = free tier, 0 (the free tier is whole, D11); **not-sold** = a place in the map, a text, or a retired item, 0. The generator fails on a price off the ladder (unless live), on a missing field, on a cycle, and when a free module hard-requires a paid one. The chain map built from these fields: [button-chains-2026-12.md](../../core/synthesis/button-chains-2026-12.md).
 
 **Stage of readiness (1–7)** is the module taxonomy's version scale ([module_taxonomy.md](../../02-strategy/module_taxonomy.md), «Module Versioning Scheme»): 1 = concept · 2 = prototype · 3 = proof of concept · 4 = alpha · 5 = mvp · 6 = commercial · 7 = iterating. Taxonomy versions map 0.1→1, 0.3→2, 0.5→3, 0.7→4, 0.9→5, 1.0→6, 1.x→7. For an etalon card, a version 0.x or a «draft» status = 2, a card at 1.0 or higher with no «draft» = 4, an adopted card (author not yet confirmed) = 2: Evolver's rule, a guess for Sasha to correct. Documents that are modules carry no stage until rated.
 

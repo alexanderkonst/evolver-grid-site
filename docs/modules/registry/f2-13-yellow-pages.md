@@ -11,6 +11,9 @@ form: null
 lives: game
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/core/project-map.md §2.13
 ---
 # Yellow pages of people and shops

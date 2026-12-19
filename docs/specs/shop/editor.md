@@ -145,8 +145,36 @@ One page, one flow, **live preview first**.
 3. **Review of the first upload:** who the steward is (Sasha, a Leadership Circle member, or an automatic scan first).
 4. **Real faces in skins** are forbidden in the prompt (no recognisable faces in the picture); the author's face lives in field 3 only. Keep? *(recommended: yes)*
 
+## 10. The price dropdown (Fibonacci integers) *(spec only, no code; issue #744)*
+Sasha, 2026-12-19 05:05 MST: «цифры ставим золотым сечением, то есть дроп даун с интеджер цифрами в порядке fibonacci sequence». Where it lives: the **per-product short form** of each listing ([concept.md](./concept.md) §6.2), opened from group 5 of the editor (§7, «Add listing»). It is a field of the listing, not of the shop's page, so the eight parameters of §6 and the six fields of §3 do not change.
+
+**The three ways to take a module** ([set-assembly.md](../../02-strategy/set-assembly.md), decision 3) are three prices, each its own dropdown, shown in this order:
+
+| Dropdown | Meaning | Default |
+|---|---|---|
+| **Price: with my AI** | the person does it alone with their AI | *Free* (0) |
+| **Price: with me** | the person does it with the author, in a session | *not offered* (the way is switched off until a step is chosen) |
+| **Price: in my container** | a group or 1:1 programme with the author | *not offered* |
+
+**The list (the same for all three, nothing else can be typed):** `Free (0)` · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55 · 89 · 144 · 233 · 377 · 610 · 987 · 1,597 · 2,584 · 4,181 · 6,765. Shown as «$13», the currency note «USD, one time» under the field. The list ends at 6,765 until Sasha says otherwise (the ladder itself continues: 10,946, 17,711, …); the owner who needs more writes to the steward, so the list stays short enough to read (twenty items, one tap on a phone).
+
+**Rules**
+1. **No free typing.** The field is a select. No «other amount», no cents, no currency switch. The server rejects any value not on the list (the same ladder as `scripts/button-chains.ts`, one list for the editor, the registry and the checks).
+2. **Order of the three:** *with my AI* ≤ *with me* ≤ *in my container* (set-assembly: AI alone cheap, with the author higher, the container highest). A choice that breaks the order is refused with one sentence naming the field to change.
+3. **The author sets the price and may change it as often as they want** (set-assembly decision 4): a change applies to new buyers; whoever has bought keeps what they bought, once.
+4. **A hint, not a default:** under each dropdown one line says the step the shift's size suggests (small step: 1 to 3; a method or one artifact: 5; a deliverable: 8; a venture-level shift or a rite: 13), with the sentence of [prices-2026-12.md](../../modules/prices-2026-12.md) §1. The suggestion never fills the field.
+5. **Legacy price.** A listing that already has a live price off the ladder (e.g. 555, 1,111) shows it read-only as «Current price $555 (not on the ladder)» with a button «Choose a step»; nothing is changed until the owner or Sasha chooses. This is the rule that protects live prices (prices-2026-12.md §3).
+6. **Tips are not prices.** A tip ([set-assembly.md](../../02-strategy/set-assembly.md) decision 5) is a separate gesture on the buyer's side, any amount, free modules included; it is not part of this dropdown.
+7. **Payment is not built here.** Until Sasha lifts the Stripe hold and 2027-01-05 passes, the dropdown stores the chosen step and the shop shows «Free» for every listing's first way; paid ways show as «Opens after 5 January».
+8. **Keyboard and phone:** a native select (arrow keys, type-ahead), the closed field shows the chosen value; at 390 px the list opens as the phone's own picker. Label = the result in the owner's voice: «What it costs to take this with my AI».
+
+**Data (the field in the listing record):** `price_ai`, `price_author`, `price_container`, each an integer on the ladder or `null` (way not offered); the registry's `price` of a module is `price_ai` for a button and the highest offered price for a product, with `price_status: proposed` until Sasha confirms (docs/modules/registry/README.md).
+
+**Open for Sasha:** the top of the list (6,765 or higher); whether *with me* and *in my container* both exist in v1 or only the first and the third; whether a price of 0 for the second and third is allowed (a free session).
+
 ## Calibration
 - **Cold-agent test:** a fresh agent with only this file lists the six fields, the one added field, the eight parameters, and the limits of the three skin files.
 - **Prompt test:** run the §5.3 prompt in one outside AI; the three returned files pass the editor's check on the first try, or the prompt is revised.
 - **Owner test:** a member with a phone sets name, face, one skin, one listing and publishes in one sitting.
+- **Price test (§10):** a fresh agent with only this file and the registry lists the twenty values of the dropdown, says why 14 is refused, and says what happens to a live price of 555.
 - **Cover test** on the proto-landing; **QA pass** at three widths and with reduced motion.

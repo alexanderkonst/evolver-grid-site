@@ -1,16 +1,19 @@
 // Module registry → graph. The registry is docs/modules/registry/*.md (one file per module, YAML front matter).
-// Reads those files, validates them, and writes two outputs (never edit either by hand):
+// Reads those files, validates them, and writes three outputs (never edit any by hand):
 //   public/modules.json                 the open feed (nodes + edges + counts)
 //   docs/modules/registry/README.md     the holarchy view (Mermaid + one table per facet)
+//   docs/core/synthesis/button-chains-2026-12.md   the chain map: requirements and prices (scripts/button-chains.ts)
 // Usage: bunx tsx scripts/modules-graph.ts [--check]    (--check validates only and exits 1 on errors, writes nothing)
 // Also: `npm run modules:graph` / `npm run modules:check`. Node 22+ runs it without tsx (type stripping).
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { buildChains, isLadder, PRICE_STATUSES } from "./button-chains.ts";
 
 const REG = "docs/modules/registry";
 const OUT_JSON = "public/modules.json";
 const OUT_README = path.join(REG, "README.md");
+const OUT_CHAINS = "docs/core/synthesis/button-chains-2026-12.md";
 const APP = "src/App.tsx";
 const checkOnly = process.argv.includes("--check");
 
@@ -32,6 +35,7 @@ type Mod = {
   id: string; name: string; kind: string; parent: string | null; also_in?: string[]; facet: number | null;
   prism: number | null; stage: number | null; etalon: string | null; form: string | null; lives: string;
   route: string | null; owner: string; source: string; status?: string;
+  requires?: string[]; requires_soft?: string[]; price?: number; price_status?: string;
 };
 
 const errors: string[] = [];
@@ -71,6 +75,14 @@ for (const m of mods) {
   if (m.kind !== "whole" && !(Number.isInteger(m.facet) && m.facet! >= 1 && m.facet! <= 6)) errors.push(`${at}: facet must be 1–6`);
   if (m.stage !== null && m.stage !== undefined && !(Number.isInteger(m.stage) && m.stage >= 1 && m.stage <= 7)) errors.push(`${at}: stage must be 1–7 or null`);
   if (m.prism !== null && m.prism !== undefined && !PRISMS.includes(m.prism)) errors.push(`${at}: prism ${m.prism} not in ${PRISMS.join(",")}`);
+  if (!Array.isArray(m.requires)) errors.push(`${at}: requires must be a list (may be empty)`);
+  if (!Number.isInteger(m.price) || m.price! < 0) errors.push(`${at}: price must be a non-negative integer (USD)`);
+  else if (!m.price_status || !PRICE_STATUSES.includes(m.price_status)) errors.push(`${at}: price_status "${m.price_status}" not in ${PRICE_STATUSES.join("|")}`);
+  else {
+    if ((m.price_status === "free" || m.price_status === "not-sold") && m.price !== 0) errors.push(`${at}: price_status ${m.price_status} needs price 0`);
+    if (m.price_status === "proposed" && (m.price === 0 || !isLadder(m.price!))) errors.push(`${at}: a proposed price must be a positive Fibonacci integer, got ${m.price}`);
+    if (m.price_status === "live" && m.price === 0) errors.push(`${at}: a live price must be above 0`);
+  }
   if (m.status && !STATUSES.includes(m.status)) errors.push(`${at}: status "${m.status}" not in ${STATUSES.join("|")}`);
   if (m.parent === null || m.parent === undefined) { if (m.kind !== "whole") errors.push(`${at}: only the whole has no parent`); }
   else if (!byId.has(m.parent)) errors.push(`${at}: parent "${m.parent}" does not exist`);
@@ -95,6 +107,8 @@ const walk = (id: string, d: number) => { if (depth.has(id)) { errors.push(`cycl
 if (wholes[0]) walk(wholes[0].id, 0);
 for (const m of mods) if (!depth.has(m.id)) errors.push(`${m.id}: not reachable from the whole`);
 
+const chains = buildChains(mods);
+errors.push(...chains.errors);
 for (const w of warnings) console.warn("warning:", w);
 if (errors.length) { for (const e of errors) console.error("error:", e); console.error(`\n${errors.length} error(s) in ${REG}`); process.exit(1); }
 
@@ -136,6 +150,8 @@ for (const f of facets) {
   for (const s of kids(f.id)) top += `  ${mid(f.id)} --> ${mid(s.id)}("${label(s)} · ${descendants(s.id).length}")\n`;
 }
 
+const priceCell = (m: Mod) => (m.price_status === "not-sold" ? "·" : m.price === 0 ? "free" : `${m.price}${m.price_status === "live" ? " (live)" : ""}`);
+const reqCell = (m: Mod) => [...(m.requires ?? []).map((r) => `\`${r}\``), ...(m.requires_soft ?? []).map((r) => `soft \`${r}\``)].join(", ") || "·";
 const stageCell = (m: Mod) => (m.stage ? `${m.stage}` : "·");
 const link = (m: Mod) => {
   const target = m.etalon ?? (/^docs\//.test(m.source) ? m.source.split(/ [§(]/)[0] : null);
@@ -150,17 +166,20 @@ for (const f of facets) {
     body += `  ${mid(f.id)} --> ${mid(s.id)}("${label(s)}")\n`;
     for (const m of kids(s.id)) body += `  ${mid(s.id)} --> ${mid(m.id)}["${label(m)}"]\n`;
   }
-  body += "```\n\n| Sub-facet | Module | Kind | Stage | Lives | Route |\n|---|---|---|---|---|---|\n";
+  body += "```\n\n| Sub-facet | Module | Kind | Stage | Lives | Route | Price, USD | Requires |\n|---|---|---|---|---|---|---|---|\n";
   for (const s of subs) {
     const ms = kids(s.id);
-    if (!ms.length) body += `| ${e(s.name)} | *(no module yet)* | | | | |\n`;
+    if (!ms.length) body += `| ${e(s.name)} | *(no module yet)* | | | | | | |\n`;
     ms.forEach((m, i) => {
-      body += `| ${i === 0 ? e(s.name) : ""} | ${link(m)} | ${m.kind} | ${stageCell(m)} | ${m.lives} | ${m.route ? "`" + m.route + "`" : ""} |\n`;
+      body += `| ${i === 0 ? e(s.name) : ""} | ${link(m)} | ${m.kind} | ${stageCell(m)} | ${m.lives} | ${m.route ? "`" + m.route + "`" : ""} | ${priceCell(m)} | ${reqCell(m)} |\n`;
     });
   }
 }
 
 const c = feed.counts;
+const live = mods.filter((m) => m.price_status === "live");
+const priceCounts = count(mods, (m) => m.price_status ?? "none");
+const offLadder = live.filter((m) => !isLadder(m.price!));
 const readme = `# Module registry: the holonic inventory of every module
 
 > **Generated.** Do not edit this file by hand: it is rebuilt by \`scripts/modules-graph.ts\` from the module files next to it. Change a module file, then run \`npm run modules:graph\`. The open feed is [\`/modules.json\`](../../../public/modules.json).
@@ -169,7 +188,7 @@ const readme = `# Module registry: the holonic inventory of every module
 
 **What it is.** One file per module in this folder, each with YAML front matter. A module is an etalon, a product, a button, an app, a document that does a job, or a place in the map (a facet or a sub-facet). Every module has exactly one parent, so the files form a tree (a holarchy: whole → facet → sub-facet → module); \`also_in\` records the other sub-facets a module serves. This folder is the single home of the inventory: other documents link here and do not copy the list.
 
-**Counts** (from the files): ${c.modules} modules · ${c.by_kind["sub-facet"]} sub-facets · ${c.by_kind["facet"]} facets · ${c.leaves} leaves · ${c.stage_rated} with a stage, ${c.stage_unrated} not yet rated · ${c.with_route} with a route · prism filled on ${c.with_prism} (the prism column is empty until Sasha reads it per module; the 213 technologies carry theirs in [technology-buttons-2026-12.md](../../core/synthesis/technology-buttons-2026-12.md)).
+**Counts** (from the files): ${c.modules} modules · ${c.by_kind["sub-facet"]} sub-facets · ${c.by_kind["facet"]} facets · ${c.leaves} leaves · ${c.stage_rated} with a stage, ${c.stage_unrated} not yet rated · ${c.with_route} with a route · prism filled on ${c.with_prism} (the prism column is empty until Sasha reads it per module; the 213 technologies carry theirs in [technology-buttons-2026-12.md](../../core/synthesis/technology-buttons-2026-12.md)) · prices: ${priceCounts["proposed"] ?? 0} proposed, ${priceCounts["live"] ?? 0} live, ${priceCounts["free"] ?? 0} free, ${priceCounts["not-sold"] ?? 0} not sold (map places, texts) · ${offLadder.length} live price${offLadder.length === 1 ? "" : "s"} off the Fibonacci ladder: ${offLadder.map((m) => `${m.name} $${m.price}`).join(", ") || "none"}.
 
 ## The map (whole → facets → sub-facets; the number after a sub-facet = modules under it)
 
@@ -196,11 +215,17 @@ form: "screen at /zone-of-genius"  # product / button form
 lives: game                     # ${LIVES.join(" | ")}
 route: /zone-of-genius          # checked against src/App.tsx
 owner: Sasha (Aleksandr Konstantinov)
+requires: [unique-gift]         # module ids this one needs done or bought first (hard); [] = an entry module
+requires_soft: []               # optional: the usual way in, not required
+price: 0                        # integer USD, one-time; a Fibonacci step, or 0
+price_status: free              # free | not-sold | live (kept from product_brief §0, may be off the ladder) | proposed (Evolver's, Fibonacci)
 source: docs/02-strategy/module_taxonomy.md
 ---
 \`\`\`
 
 **Why \`children\` is not a field.** A parent written in both directions drifts. The script derives children from \`parent\`, fails on a missing parent, a cycle, or a module not reachable from the whole, and writes the children into \`modules.json\`.
+
+**Requirements and price (issue #744; fields defined in [console-button.md](../../templates/console-button.md) §6, rules and the off-ladder list in [prices-2026-12.md](../prices-2026-12.md)).** \`requires\` lists module ids that must be done or bought first, written only where the source says so (the growth tree's Needs column, the Excalibur order, the product brief's ladder); \`requires_soft\` is the usual way in. \`price\` is one-time USD: only integer Fibonacci steps (0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, …), by the size of the shift and the form (AI alone cheap, with the author higher, in a container highest; [set-assembly.md](../../02-strategy/set-assembly.md)). \`price_status\`: **proposed** = Evolver's proposal, waiting on Sasha (all of them today); **live** = the live price from [product_brief.md](../../04-products/product_brief.md) §0, kept as it is even when it is off the ladder; **free** = free tier, 0 (the free tier is whole, D11); **not-sold** = a place in the map, a text, or a retired item, 0. The generator fails on a price off the ladder (unless live), on a missing field, on a cycle, and when a free module hard-requires a paid one. The chain map built from these fields: [button-chains-2026-12.md](../../core/synthesis/button-chains-2026-12.md).
 
 **Stage of readiness (1–7)** is the module taxonomy's version scale ([module_taxonomy.md](../../02-strategy/module_taxonomy.md), «Module Versioning Scheme»): ${STAGES.map((s, i) => `${i + 1} = ${s.split(":")[0].toLowerCase()}`).join(" · ")}. Taxonomy versions map 0.1→1, 0.3→2, 0.5→3, 0.7→4, 0.9→5, 1.0→6, 1.x→7. For an etalon card, a version 0.x or a «draft» status = 2, a card at 1.0 or higher with no «draft» = 4, an adopted card (author not yet confirmed) = 2: Evolver's rule, a guess for Sasha to correct. Documents that are modules carry no stage until rated.
 
@@ -234,5 +259,6 @@ if (checkOnly) {
 } else {
   fs.writeFileSync(OUT_JSON, JSON.stringify(feed, null, 2) + "\n");
   fs.writeFileSync(OUT_README, readme);
-  console.log(`wrote ${OUT_JSON} and ${OUT_README}: ${mods.length} modules, ${edges.length} edges, ${warnings.length} warning(s)`);
+  fs.writeFileSync(OUT_CHAINS, chains.md);
+  console.log(`wrote ${OUT_JSON} and ${OUT_README} and ${OUT_CHAINS}: ${mods.length} modules, ${edges.length} edges, ${warnings.length} warning(s)`);
 }

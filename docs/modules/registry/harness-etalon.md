@@ -11,6 +11,9 @@ form: "button: Your AI, wired and alive"
 lives: my-ai
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/harness-etalon.md
 ---
 # Your AI, wired and alive
