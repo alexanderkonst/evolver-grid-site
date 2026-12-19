@@ -2,6 +2,7 @@
 
 > **DRAFT, NOT IN FORCE.** Working notes on what we want to revise and add to `LICENSE.md` (and `DISTRIBUTOR_AGREEMENT.md`). The current `LICENSE.md` stays the only valid text until the business model is settled and the owner approves a rewrite. Money terms are hypotheses; nothing here is published as terms.
 > Status: 2026-12-15, owner request («предварительный синтез… с соответствующей пометкой»).
+> **Update 2026-12-19:** business model v0.1 now exists ([`business-model.md`](./business-model.md)) → **next: licence text.** Decided there: licensee → licensor and node → network pay **10% of revenue as a licence condition, not a gift** (2026-12-19 04:21 MST); licence issued by Integral Transformation Inc. (hypothesis until a lawyer). Rows 1–3 and 6 below are read against that document.
 
 ## Why revise
 The current license (owner decision 2026-10-30) treats outside authors as **clients of the platform** who pay a commission. The model forming in December 2026 treats them as **members of a shared world** who give gifts from their fruits. The two do not fit together.
