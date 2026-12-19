@@ -149,6 +149,12 @@ Chain as it now stands (Sasha's words, arranged): something in nothing → self-
 
 Plain English: oscillation and the turn are two different things. Oscillation is a consequence of self-relation (the return into oneself, §19.3). The turn, or spin, is simply the bending of the potential (as in §13.3: spin is what a system does when a potential difference exists). Time is the presence, the existence, of a process: as soon as a proto-process begins, proto-time begins (§13.3). Measure is pulse, oscillation and waves: their presence and their differences.
 
+### 22.8 What holds matter (01:08)
+
+> «продолжающиеся колебания и волны? то есть дыхание  вселенной, то есть продолжающееся самоотношение. Так ведь?»
+
+Plain English: what holds the knot of light together is the continuing oscillations and waves: the breathing of the universe, which is continuing self-relation. Kin to §21 (the whole breathes through its cells).
+
 ---
 
 ## 21. THE DECEMBER 16 RECOGNITION: The Whole Breathes Through Its Cells
