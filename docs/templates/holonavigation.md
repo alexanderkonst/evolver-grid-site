@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: holonavigation
 button: "A system seen whole, with its one next shift (candidate label)"
-version: 1.0.0
+version: 1.1.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -35,7 +35,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **What emerges:** for any system, the set of maps (steps 0–8), the one shift (step 9), the technology, first step and trace (step 10), and a standing loop that re-reads on the trace
 - **As a part of the whole:** the Meta-Template's own navigation: the whole seeing a part (See), choosing where the next phase shift is (Focus), and making it (Act). Holostrategy (meta-template §Holostrategy) is the same cycle written as mechanics 0–9; this file is the one place where the method lives
 - **Siblings / repeats:** [holonic-seeing.md](./holonic-seeing.md) (27 positions on one object, one reading; this file runs it per module and adds Focus and Act), [holonic-prism.md](./holonic-prism.md) (one sentence of anything; used in W1 and W6), [integral-synthesis.md](./integral-synthesis.md) (one domain across many exemplars; a different job), [product-map.md](./product-map.md) (the offer side of step 6), [calibration.md](./calibration.md) (return a thing to its etalon; the See of QA), [roasting.md](./roasting.md) (the check before Focus is final). **Not this:** `docs/02-strategy/research/navigation/` is *game navigation* (how a player finds the next screen in The Game of Being Me), a different thing that shares only the word [NAVR synthesis L3]
-- **Version:** v1.0 · last changed 2026-12-09 · change log: v1.0 = first etalon, from the whole holomap / holonavigation corpus (§12); the method before this lived in `docs/04-products/morphogenetic_navigation.md` §Holonavigation (2026-10-30) and in Technology 182
+- **Version:** v1.1 · last changed 2026-12-19 · change log: v1.1 = §13 Navigating a made thing (the reader's navigation kit N1–N8, from issue #727, the Book reader); additive, no meaning changed; v1.0 = first etalon, from the whole holomap / holonavigation corpus (§12); the method before this lived in `docs/04-products/morphogenetic_navigation.md` §Holonavigation (2026-10-30) and in Technology 182
 - **Status · applied in · last reviewed:** draft v1 (written by an agent from the corpus; not yet run cold, not yet approved by Sasha) · worked examples inherited from [NAV L587–618] (solo founder, FindYourTopTalent platform, Evolver partnership) · 2026-12-09
 
 ### Awakened holon: four fields (§6a)
@@ -389,9 +389,32 @@ Folder hygiene in `docs/holomaps/` and its neighbours, listed for whoever owns i
 Template: holonavigation v1 · Version: v1.0 · Shift check: unknown
 Template change: none
 
+## 13. Navigating a made thing: the reader's kit (N1–N8)
+*Added v1.1, 2026-12-19, from issue #727 (the Book of Infographics reader). Additive: §0–§12 are unchanged. Sasha's ask, verbatim (roadmap, 2026-12-19 02:55 MST): «с первоклассной навигацией тоже пожалуйста (используя и обновляя эталон навигации)», *translated:* "with first-class navigation too, please (using and updating the navigation etalon)".*
+
+§1–§12 see a *system* whole. A reader holding a *made thing* (a book, an atlas, a library, a course) needs the same See in the hand: «where am I in the whole», what is before and after, where else this idea sits. The kit below is that See for a thing with a holarchy (whole → parts → chapters → items). It is the smallest set that answered the question on a phone.
+
+| # | Part | Law | Check |
+|---|---|---|---|
+| N1 | **Contents** | The whole holarchy, nested, with a count at every node; the node you are in is marked; one tap jumps. On a phone it is a sheet, never a second column. | every chapter reachable in one tap from the Contents; counts add up to the whole |
+| N2 | **Breadcrumb** | Whole › part › chapter, each level tappable; the last is the page you are on and is not a link. In a sticky bar it is one line (the whole is dropped once you are inside it; «Part 3»). | the crumb names the chapter in view, also after a jump |
+| N3 | **Prev / next** | Next and previous item walk the whole reading order across chapter and part borders; chapter-skip is separate. Keys ← → and [ ], swipe on touch. | first item has no previous, last has no next; a chapter border is crossed without a dead end |
+| N4 | **Cuts (numeric prisms)** | One **main cut** (the holarchy the author made). Other cuts are **views of the same items** regrouped by a number (2, 3, 4, 6, 7, 12). A view is never a copy: every item sits in exactly one slot of every cut, prev/next and the strip follow the active cut. Each cut states its kind: *main* (the author's), *semantic* (a proposed reading, waits for the author's yes), *sitting* (mechanical: whole chapters in reading order, near-equal weight). | a test: each cut has the number of slots it names, covers every leaf once, no empty slot |
+| N5 | **Search** | All words must match (title, caption, id, chapter title), case and accents ignored, title ranked first; an empty result says so and offers the way out; `/` focuses it. | a known title is found by one of its words |
+| N6 | **Where am I in the whole** | The whole as one bar, widths by item count, the current slot dark; inside the viewer its fill shows progress through the slot; plus «n / total» in the active cut. | the bar and the number agree with the breadcrumb |
+| N7 | **Links** | State lives in the address: the cut, the open item, the query, the anchor (`?view=7&card=A02#ch-3.4`). A link reproduces the screen; an unknown value falls back to the main cut, never an error page. | open the link cold: same screen |
+| N8 | **Mobile first** | Touch targets 44 px; one sticky bar of a single row plus the strip; no horizontal scroll at 390 px; the layout reacts to the width of the *content area*, not the screen (the shell may leave a phone's worth of width on a desktop, so no permanent sidebar). | 390 px screenshot, no overflow; every part above works by thumb |
+
+**Built-in lessons (each cost a wrong first version):** (1) a sticky bar is measured where it *will be* when stuck, not where it is when the jump starts, or every jump lands a screen too low; (2) the shell may scroll an inner pane, so «where am I» listens to scroll in the capture phase and the jump scrolls the nearest scrolling parent; (3) colours come from the skin tokens, and an opaque bar reads the token to pick light or dark, because a translucent sticky bar shows the text under it; (4) a prism cut by meaning is the author's, so it ships marked *proposed*; the mechanical cut ships as «sittings» and says so.
+
+**Done when** (one run of N1–N8 on a made thing): the eight checks above pass in a test or a browser pass, the spec states each cut's kind, and the PR shows a phone screenshot.
+
+**Worked example:** the Book reader, [docs/specs/infographics-book/release.md](../specs/infographics-book/release.md); code `src/lib/infographicBookNav.ts` (pure model, 37 tests), `src/components/book/`, `src/pages/spaces/transformation/InfographicBook.tsx`.
+
 ## Library of results
 *Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
 | 2026-12-15 | [The Etalon System perfecting itself](../core/synthesis/holonavigation-self-improvement-2026-12-15.md) | novelty: first run on the Etalon System itself | none |
+| 2026-12-19 | [The Book of Infographics reader](../specs/infographics-book/release.md) | novelty: first run on a made thing (a book), not a system: §13 added | §13 (N1–N8) |

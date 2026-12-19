@@ -259,6 +259,7 @@
 7. My AI infrastructure (D13): «так, тут поясни что за задача вообще, как ты ее понял?» → open, Evolver explains.
 
 **Book of Infographics, full release (verbatim):** «кстати надо записать выпуск полной Книги инфографики, распределенной по вложенным главам, можно разбить разными числовыми призмами. Доверю тебе эту работу, и с первоклассной навигацией тоже пожалуйста (используя и обновляя эталон навигации, или создав если нет такого). Распиши ее, положи в роадмеп.» → Evolver's; spec and build in issue #727. Base: `docs/assets/infographics/BOOK.md`, `docs/assets/infographics/book/`, navigation etalon `docs/templates/holonavigation.md`.
+- **Status (2026-12-19, issue #727):** built in one PR. Spec [release.md](../specs/infographics-book/release.md), inventory [inventory.md](../specs/infographics-book/inventory.md) (148 cards in the Book, 22 built outside it, 42 language variants). Reader at `/game/learn/book` rebuilt: Contents, breadcrumbs, prev/next across chapters, search, cut by prism 2 · 3 · 4 · 6 · 7 · 12 (views of the same cards), where-am-I strip, links to a card; navigation etalon `holonavigation.md` enriched to v1.1 (§13). His: yes or edits on the proposed readings for prisms 2 and 4, and on placing the 22 outside cards (release.md §7).
 
 **Ten YouTube trainings (verbatim, sentence unfinished):** «Еще вот эту: в ютубе у меня на канале 10 тренингов. Первоклассных. Каждый из них я хочу чтобы стал … А вместе первые 5 и вторые 5 стали бандлами в магазине (сдвигов).» → two bundles of 5 in the shop; what each training becomes: open, asked.
 
