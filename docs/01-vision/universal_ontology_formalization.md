@@ -10587,7 +10587,7 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 - [E] Prior art, measured: a structure that cannot stand still can be held by fast oscillation. Kapitza 1951: an inverted pendulum stands when its pivot vibrates fast enough. Paul trap (Nobel 1989): an oscillating field holds an ion no static field can hold. Optical lattices: standing light waves hold atoms. Oscillons and breathers: localized lumps of a nonlinear field that live long because they oscillate.
 - [M] Reading R156breath (Sasha's, adopted as the answer to S_bind's «what»): the knot is held not by a static force but by ongoing oscillation, self-relation that does not stop. Matter = a knot of light (turn, topology) held by breathing (oscillation). The two motions of 155.6 meet here without becoming one: the turn gives the knot, the oscillation holds it.
 - [E] Where a number could come from: dynamic holding works only when the oscillation is fast compared with the spreading (Kapitza condition), so the held size is set by the holding wave's length and strength. If the chain fixes the breathing's frequency, it fixes the knot's size. Not done; seam S_bind narrows to S_breath: what fixes the breathing's frequency and strength.
-- Status: mixed (his words + prior-art mechanism). Grade D. Inputs 13.
+- Status: mixed (his words + prior-art mechanism). Grade D. Inputs 13. Sasha 2026-12-19 01:37 MST on the reading «the turn ties the knot, the breathing holds it; the knot's size is set by the breathing's frequency»: «круто, берем» → R156breath adopted as working reading.
 
 ## Step 157. Re-formalized through the breathing: matter = a knot held by breathing (Sasha 2026-12-19 01:11 MST: «ре-формализуй через это разрешение»)
 
