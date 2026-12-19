@@ -13,7 +13,7 @@ state: letter drafted
 
 Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md) · the whole: [the-whole.md](../the-whole.md) · etalon: [invitation-to-a-respected-author.md](../../../../templates/invitation-to-a-respected-author.md)
 
-**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition: the card link opens and shows the author's name (P2).
+**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition met: the card is on main and credited to them (P2).
 
 > **Subject:** «Most Significant Change», as a part of an open map of human change
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the story becomes evidence that pays, and it stays with its teller» ✅ · (2) body 197 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: Davies & Dart, MSC Guide 2005; steps and limitations as summarised at https://en.wikipedia.org/wiki/Most_significant_change_technique (opened 2026-12-18; Guide ch. 3 itself not opened) (module map B39) ✅ · (4) gift exists: ⏳ card [`most-significant-change`](../../../../modules/adopted/most-significant-change.md) is being written by another agent on 2026-12-18; check the link opens with their name before Sasha's yes · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the story becomes evidence that pays, and it stays with its teller» ✅ · (2) body 197 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: Davies & Dart, MSC Guide 2005; steps and limitations as summarised at https://en.wikipedia.org/wiki/Most_significant_change_technique (opened 2026-12-18; Guide ch. 3 itself not opened) (module map B39) ✅ · (4) gift exists: ✅ card [`most-significant-change`](../../../../modules/adopted/most-significant-change.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
 *Notes:* «Dr.» for both: both did PhD work on MSC (wiki). Dart's company: Clear Horizon.

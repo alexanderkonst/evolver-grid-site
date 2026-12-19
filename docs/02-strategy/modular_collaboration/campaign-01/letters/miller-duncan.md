@@ -13,7 +13,7 @@ state: letter drafted
 
 Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md) · the whole: [the-whole.md](../the-whole.md) · etalon: [invitation-to-a-respected-author.md](../../../../templates/invitation-to-a-respected-author.md)
 
-**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition: the card link opens and shows the author's name (P2).
+**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition met: the card is on main and credited to them (P2).
 
 > **Subject:** The Outcome Rating Scale, as a part of an open map of human change
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the client's own rating becomes the numeric line of a change that can be paid for» ✅ · (2) body 199 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: ORS quotes from https://www.scottdmiller.com/downloadmeasures.html (opened 2026-12-18) (module map B38) ✅ · (4) gift exists: ⏳ card [`outcome-rating-scale-fit`](../../../../modules/adopted/outcome-rating-scale-fit.md) is being written by another agent on 2026-12-18; check the link opens with their name before Sasha's yes · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the client's own rating becomes the numeric line of a change that can be paid for» ✅ · (2) body 199 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: ORS quotes from https://www.scottdmiller.com/downloadmeasures.html (opened 2026-12-18) (module map B38) ✅ · (4) gift exists: ✅ card [`outcome-rating-scale-fit`](../../../../modules/adopted/outcome-rating-scale-fit.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
 *Notes:* «Dr.» for both †. License note: the ORS page says «NO ELECTRONIC OR DIGITAL USE OF THE SCALES IS PERMITTED» without an authorized vendor; the card and any running use must respect this.

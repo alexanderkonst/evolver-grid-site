@@ -102,7 +102,7 @@ Asking before giving. «Let's jump on a call.» A chapter title or a role assign
 
 > Sasha, 2026-12-18 20:36 MST, verbatim: «Это глубоко точно описывает реальное письмо. Написано великолепно! Давай это в Эталон как пример.» Harmonized the same minute: Sasha, 2026-12-18 20:36 MST, verbatim: «Единственное, я бы еще раз подумал об информировании и фрейминге этих людей в сторону чего-то фантазийного - “просто гипотеза”. У нас не просто гипотеза дорогой друг. Это твоя критическая ошибка. В в остальном глубочайше высоко-качественном текст закрался фрейминг из защиты от нападения за счет преуменьшения собственной силы. Я в такое больше не играю. Поэтому запиши, но этот микро-подмодуль письма давай гармонизируем.»
 
-**To:** B. Joseph Pine II & James H. Gilmore (module map B29, top 1 of 5). **Precondition before any send:** W2: their adopted card must exist and be linked (being written 2026-12-18); and Sasha's yes to this exact text.
+**To:** B. Joseph Pine II & James H. Gilmore (module map B29, top 1 of 5). **Precondition before any send:** W2: their adopted card must exist and be linked (on main since 2026-12-18 ✅); and Sasha's yes to this exact text.
 
 > **Subject:** «Charge for demonstrated outcomes», as a part of an open map of human change
 >
@@ -120,7 +120,7 @@ Asking before giving. «Let's jump on a call.» A chapter title or a role assign
 >
 > Aleksandr Konstantinov · [link]
 
-**Calibration run v0.3.0 (2026-12-18 21:27 MST, Evolver):** body 193 words ✅ ≤200; (8) together: three others named, the whole in one sentence ✅; (4) gift: ⏳ card being written (link above); all other checks as below. Same text: [campaign-01/letters/pine-gilmore.md](../02-strategy/modular_collaboration/campaign-01/letters/pine-gilmore.md).
+**Calibration run v0.3.0 (2026-12-18 21:27 MST, Evolver):** body 193 words ✅ ≤200; (8) together: three others named, the whole in one sentence ✅; (4) gift: ✅ card on main, credited; all other checks as below. Same text: [campaign-01/letters/pine-gilmore.md](../02-strategy/modular_collaboration/campaign-01/letters/pine-gilmore.md).
 
 **Calibration run v0.2 (2026-12-18, Evolver):** (1) one-line unlock: «our way to charge for outcomes gets a way to demonstrate them» ✅ · (2) body 177 words (counted with `wc -w`) ✅ · (3) named piece: «Charging for Change», May 2025, quote from the [Substack post](https://transformationsbook.substack.com/p/charging-for-change) as cited in the module map ✅ · (4) gift exists: ❌ the card is not built yet (row B29 only), so the draft cannot go out · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: v0.1 failed (it closed on «It is a hypothesis; we have not run it on real reports yet», a shrink-as-defense; Sasha 20:36); v0.2 ✅ (the way is stated as what it is and does; no results claimed).
 

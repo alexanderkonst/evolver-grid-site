@@ -13,7 +13,7 @@ state: letter drafted
 
 Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md) · the whole: [the-whole.md](../the-whole.md) · etalon: [invitation-to-a-respected-author.md](../../../../templates/invitation-to-a-respected-author.md)
 
-**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition: the card link opens and shows the author's name (P2).
+**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition met: the card is on main and credited to them (P2).
 
 > **Subject:** «With great precision»: the lived account as a part of an open map of human change
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «our interview becomes the check that lets a person's own account count as proof of a change» ✅ · (2) body 199 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: Petitmengin 2006 second-person paper (https://clairepetitmengin.fr/AArticles%20versions%20finales/PCS%20-%20Second%20Person.pdf), Petitmengin & Bitbol 2009, Vermersch «L'entretien d'explicitation» 1994/2019 (module map B34–B35) ✅ · (4) gift exists: ⏳ card [`micro-phenomenology-petitmengin-vermersch`](../../../../modules/adopted/micro-phenomenology-petitmengin-vermersch.md) is being written by another agent on 2026-12-18; check the link opens with their name before Sasha's yes · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «our interview becomes the check that lets a person's own account count as proof of a change» ✅ · (2) body 199 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: Petitmengin 2006 second-person paper (https://clairepetitmengin.fr/AArticles%20versions%20finales/PCS%20-%20Second%20Person.pdf), Petitmengin & Bitbol 2009, Vermersch «L'entretien d'explicitation» 1994/2019 (module map B34–B35) ✅ · (4) gift exists: ✅ card [`micro-phenomenology-petitmengin-vermersch`](../../../../modules/adopted/micro-phenomenology-petitmengin-vermersch.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
 *Notes:* Titles «Dr.» for both are † (Vermersch's doctorate not checked). Possibly better as two letters, one each (Sasha's call); kept as one as the map treats them as one module.

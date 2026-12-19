@@ -13,7 +13,7 @@ state: letter drafted
 
 Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md) · the whole: [the-whole.md](../the-whole.md) · etalon: [invitation-to-a-respected-author.md](../../../../templates/invitation-to-a-respected-author.md)
 
-**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition: the card link opens and shows the author's name (P2).
+**Nothing is sent without Sasha's yes to this exact text and recipient.** Precondition met: the card is on main and credited to them (P2).
 
 > **Subject:** «Charge for demonstrated outcomes», as a part of an open map of human change
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «our way to charge for outcomes gets a way to demonstrate them» ✅ · (2) body 193 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: «Charging for Change», May 2025, quote from https://transformationsbook.substack.com/p/charging-for-change (module map B29) ✅ · (4) gift exists: ⏳ card [`pine-gilmore-progression-of-economic-value`](../../../../modules/adopted/pine-gilmore-progression-of-economic-value.md) is being written by another agent on 2026-12-18; check the link opens with their name before Sasha's yes · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «our way to charge for outcomes gets a way to demonstrate them» ✅ · (2) body 193 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: «Charging for Change», May 2025, quote from https://transformationsbook.substack.com/p/charging-for-change (module map B29) ✅ · (4) gift exists: ✅ card [`pine-gilmore-progression-of-economic-value`](../../../../modules/adopted/pine-gilmore-progression-of-economic-value.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
 *Notes:* «Joe» and «Jim» are how they are commonly known (†, not checked); formal salutation until confirmed.
