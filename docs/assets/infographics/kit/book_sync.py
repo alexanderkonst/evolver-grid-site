@@ -2,7 +2,8 @@
 
 Usage: python3 kit/book_sync.py --check [<card>.card.yaml ...]     (no files: every spec under infographics/)
 For each spec whose id is a Book card id: its title and caption must equal BOOK.md's and infographicBook.ts's.
-A spec whose id is not in the Book is SKIPped (proofs, drafts). Specs are the source: fix the spec, then BOOK.md / .ts.
+A spec whose id is not in the Book is SKIPped (proofs, drafts). So is a spec that lives in another book/<dir>/ than
+the Book card with the same id (e.g. the Nature series' book/nature/D01 vs the Book's book/doors/D01). Specs are the source: fix the spec, then BOOK.md / .ts.
 Reads src/ only; never writes it.
 """
 import glob
@@ -22,11 +23,11 @@ def parse_book(md):
     """id -> {title, caption} from BOOK.md card lists and from the '### ID · Title' sections."""
     cards = {}
     for line in md.splitlines():
-        m = re.match(r"^- \[(.+?)\]\(book/[^/)]+/([^)]+?)\.png\)(?: · (.*))?$", line)
+        m = re.match(r"^- \[(.+?)\]\(book/([^/)]+)/([^)]+?)\.png\)(?: · (.*))?$", line)
         if m:
-            rest = m.group(3) or ""
+            rest = m.group(4) or ""
             rest = re.sub(r"(^| · )status: .*$", "", rest).strip()
-            cards[m.group(2)] = {"title": m.group(1), "caption": rest}
+            cards[m.group(3)] = {"title": m.group(1), "caption": rest, "dir": m.group(2)}
     cur = None
     for line in md.splitlines():
         h = re.match(r"^### ([IVX]+\.\d+) · (.+)$", line)
@@ -81,6 +82,10 @@ def main(paths):
     for p in paths or find_specs():
         spec = specmod.load(p)
         status, detail = check_spec(spec, book, ts)
+        home = book.get(spec.get("id"), {}).get("dir")
+        here = os.path.basename(os.path.dirname(os.path.abspath(p)))
+        if home and home != here and os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) == "book":
+            status, detail = "SKIP", f"same id as the Book card in book/{home}/; this spec is in book/{here}/ (another series)"
         print(f"{status:<4}  {spec.get('id', p)}  book_sync   {detail}")
         failed += status == "FAIL"
     print(f"book_sync: {len(book)} BOOK.md ids, {len(ts)} reader ids, {failed} FAIL line(s)")

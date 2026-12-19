@@ -68,7 +68,7 @@ A card spec = the modules it chooses + its content. The registry is [kit/modules
 | **M4** Invariants | 2.0 | `engine-v4/moon.py::MOON_PHOTO,MOON_CENTER,MOON_R,MOON_BBOX,HEADER_CY,FOOTER_CY,y_for_cap_center,_moon_sprite,Card._moon_photo`, `engine-v4/v4lib.py::V4.credit,V4.footer,V4.star`, `engine-v4/moon-full.jpg`, `engine-v4/fyt-mark-gold.png` | `footer`, `numbering`, `attribution`, `assets` |
 | **M5** Numeric prism | 1.0 | `engine-v4/v4lib.py::hexpts,V4.prism,V4.tri_split` | `prism` |
 | **M6** Languages | 1.0 | `book/adp/localize.py`, `book/adp/fonts/` | `language` |
-| **M7** Lint and DoD | 1.0 | `kit/lint.py`, `kit/asis.py`, `kit/book_sync.py` | `spec-fields`, `source-file`, `registry` |
+| **M7** Lint and DoD | 1.1 | `kit/lint.py`, `kit/asis.py`, `kit/book_sync.py` | `spec-fields`, `source-file`, `registry` |
 <!-- modules:end -->
 
 **How a card chooses.** The choice is read from the spec's own fields, nothing else to fill in: `skin` (M1), `text.photo` (M3), the card number `number` / `of` (M4), the `- Prism: <number> · <form>` line of its BOOK.md entry (M5), `lang` (M6). A spec may also pin the module versions it was drawn with, `modules: {M1: "1.0", M3: "1.0"}` (optional; draws nothing; not part of the render fingerprint). `python3 kit/modules.py --affected M3` lists the cards that use a module and marks a pin that is behind.
