@@ -1,0 +1,38 @@
+{
+ "source": "geom_yo4.py (redrawn 2026-12-19 on Sasha: Y grail with angles, O vesica piscis)",
+ "Y": {
+  "kind": "arms = traced upper sheaf of the Holy Grail drawing (tangent-horizontal at the waist, steepening to ~65-70 deg), vertical stem",
+  "node": [
+   330,
+   480
+  ],
+  "rim": [
+   [
+    90.0,
+    170.0
+   ],
+   [
+    570.0,
+    170.0
+   ]
+  ],
+  "stem_end": [
+   330.0,
+   800.0
+  ]
+ },
+ "O": {
+  "vesica_R": 370,
+  "width": 370,
+  "height": 640.9,
+  "lean_deg": 0,
+  "centre": [
+   870,
+   450
+  ]
+ },
+ "shadows": {
+  "Y": "right",
+  "O": "left"
+ }
+}

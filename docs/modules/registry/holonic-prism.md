@@ -11,6 +11,9 @@ form: "button: The whole thing in one sentence"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/holonic-prism.md
 ---
 # The whole thing in one sentence

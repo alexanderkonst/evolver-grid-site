@@ -11,6 +11,9 @@ form: "button: An interface a first-timer gets in seconds"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/subtraction-loop.md
 ---
 # An interface a first-timer gets in seconds

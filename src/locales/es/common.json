@@ -10035,7 +10035,12 @@
     "tabConversation": "Conversación",
     "tab": "Consola",
     "intro": "Cinco botones. Cada uno te da un resultado y se lo pasa al siguiente.",
-    "lap": "Vuelta {{n}}",
+    "dial": {
+      "eyebrow": "Vuelta {{n}} · {{done}} de 5",
+      "nextMove": "Tu siguiente paso",
+      "whole": "La vuelta está completa",
+      "wholeLine": "Lo que sobrevivió vuelve al principio."
+    },
     "closed": "Cerrado",
     "locked": {
       "2": "Se abre cuando tengas tu meta. Dentro: el caso a favor, con sus riesgos.",

@@ -13,6 +13,9 @@ form: "button: A spec any agent builds right the first time"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/spec-handoff.md
 ---
 # A spec any agent builds right the first time

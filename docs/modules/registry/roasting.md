@@ -11,6 +11,9 @@ form: "button: «увидеть потенциал для роста!» (see the
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/roasting.md
 ---
 # «увидеть потенциал для роста!» (see the potential for growth)

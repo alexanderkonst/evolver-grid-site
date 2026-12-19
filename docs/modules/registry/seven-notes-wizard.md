@@ -11,6 +11,9 @@ form: "button: Where your whole stands on its growth path"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/seven-notes-wizard.md
 ---
 # Where your whole stands on its growth path

@@ -11,6 +11,9 @@ form: "button: Any source woven into what you know"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/source-integration.md
 ---
 # Any source woven into what you know

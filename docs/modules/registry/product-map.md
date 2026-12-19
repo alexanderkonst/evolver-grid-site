@@ -11,6 +11,9 @@ form: "button: Your whole business on one map"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/product-map.md
 ---
 # Your whole business on one map

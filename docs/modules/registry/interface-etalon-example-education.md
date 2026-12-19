@@ -11,6 +11,9 @@ form: "button: The education store as one tree"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 3
+price_status: proposed
 source: docs/templates/interface-etalon-example-education.md
 ---
 # The education store as one tree

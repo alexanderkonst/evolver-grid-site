@@ -370,7 +370,7 @@ Physical twin: San Pancho as Village #1 (§16).
 ### 14.1 Principles (absurdly simple)
 
 1. **The Journey is the spine.** One ordered path (14.2) drives the village hints, the rail order, the lock states and Your House. A screen that serves no Journey step is an extra, never in the way.
-2. **One world, one map, one menu.** The village is the navigation. The rail is the same places, same order, same names as the map. The title screen is the only door in.
+2. **One world, one map, one menu.** The village is the navigation. The rail is the same places, same order, same names as the map. The title screen is the only door in. *(Sasha, 2026-12-15 15:10 MST: six doors, one per sector of the map; this line now holds for the door of face 2 only. Home of the verdict: [roadmap, «Six doors first»](roadmap.md#2026-12-15--six-doors-first-the-door-and-its-rabbit-hole-sasha-1510-and-1531-mst).)*
 3. **The village is where you play.** It is the main game screen, not a menu: it always shows the next move you can make and what it will give you (the transformational result), and what just changed.
 4. **Every module has one form: Intro → one button → the result → Outro → back to the village.** Intro: the transformational result you will get, and one button. Outro: what just happened, congratulations, the §13.4 ritual (1–10), and the way back to the village where the next hint is waiting.
 5. **Open is alive; closed is faded.** The world is in color. A place or possibility you cannot enter yet is dim/desaturated, cannot be entered, and says in one line what opens it and what is inside. One component, every place, room, quest, module, in every theme. No «locked / disabled / coming soon / paywall / unlock» words; the picture says it.

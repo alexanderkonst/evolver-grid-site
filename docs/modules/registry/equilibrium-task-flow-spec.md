@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/04-products/equilibrium_task_flow_spec.md
 ---
 # task flow spec

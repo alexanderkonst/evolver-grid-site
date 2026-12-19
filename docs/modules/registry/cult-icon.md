@@ -13,6 +13,9 @@ form: "button: An icon that is a small art object"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/cult-icon.md
 ---
 # An icon that is a small art object

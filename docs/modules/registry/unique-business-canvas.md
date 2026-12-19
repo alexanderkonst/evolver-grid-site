@@ -11,6 +11,9 @@ form: "button: Your business on half a page"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 13
+price_status: proposed
 source: docs/templates/unique-business-canvas.md
 ---
 # Your business on half a page

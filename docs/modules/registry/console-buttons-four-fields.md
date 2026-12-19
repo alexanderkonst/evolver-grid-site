@@ -13,6 +13,9 @@ form: "button: Four fields for every console button"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/console-buttons-four-fields.md
 ---
 # Four fields for every console button

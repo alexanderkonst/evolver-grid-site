@@ -11,6 +11,9 @@ form: "button: «Сверить с эталоном»"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/calibration.md
 ---
 # «Сверить с эталоном»

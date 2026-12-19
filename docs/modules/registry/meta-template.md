@@ -11,6 +11,9 @@ form: "button: The template of templates"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/meta-template.md
 ---
 # The template of templates

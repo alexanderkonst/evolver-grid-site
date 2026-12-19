@@ -11,6 +11,9 @@ form: "button: Shipped, reported, learned from"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/improvement-loop.md
 ---
 # Shipped, reported, learned from
