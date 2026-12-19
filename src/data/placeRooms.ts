@@ -27,7 +27,17 @@ export type StaticRoom = {
   result: string;
   /** Only a signed-in player has this room (a guest is not shown a door that asks them to sign up). */
   signedInOnly?: boolean;
+  /**
+   * The room stands open even when its place is closed: a door anyone may walk through (the Shop's hall, where
+   * a visitor looks around before they have an offer). Its work stays behind its own gate.
+   */
+  alwaysOpen?: boolean;
 };
+
+/** The Shop's hall inside the Market (docs/specs/shop/shop-of-shops.md §2, roadmap row 8). */
+export const SHOP_ROUTE = "/game/marketplace/shop";
+/** Where «Open my shop» leads: the owner's page with the price dropdown (docs/specs/shop/editor.md §10). */
+export const SHOP_OPEN_ROUTE = `${SHOP_ROUTE}/open`;
 
 export const PLACE_ROOMS: Partial<Record<VillagePlaceKey, readonly StaticRoom[]>> = {
   house: [
@@ -63,6 +73,7 @@ export const PLACE_ROOMS: Partial<Record<VillagePlaceKey, readonly StaticRoom[]>
     { id: "ubb-landing-page", name: "Landing Page", to: "/ubb/landing-page", result: "a landing page that carries your offer" },
   ],
   market: [
+    { id: "shop", name: "Shop", to: SHOP_ROUTE, result: "the shops of the village, and the way to open yours", alwaysOpen: true },
     { id: "overview", name: "Overview", to: "/game/marketplace", result: "your shop, and the shops of other residents" },
     { id: "my-products", name: "My Products", to: "/game/marketplace/my-products", result: "the products you sell" },
   ],

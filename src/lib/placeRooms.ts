@@ -110,10 +110,10 @@ export const placeRooms = (
     rooms.push({
       id: room.id,
       name: tr(t, `village.room.${room.id}.name`, room.name),
-      line: placeClosed
+      line: placeClosed && !room.alwaysOpen
         ? lockOf(tr(t, `village.room.${room.id}.result`, room.result), `village.room.${room.id}.closed`)
         : tr(t, `village.room.${room.id}.result`, room.result),
-      state: placeClosed ? "closed" : "open",
+      state: placeClosed && !room.alwaysOpen ? "closed" : "open",
       to: room.to,
     });
   }
