@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: forum
 button: "A room beside each module"
-version: 0.2.1
+version: 0.2.2
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -16,7 +16,7 @@ feeds: []
 shift: "The room belongs to the thing (candidate, awaits Sasha)"
 summary: "How to build and run our own forum for module rooms: primitives FP1–FP9 from an integral synthesis of 12 forums (Hacker News, Lobsters, Reddit, Stack Overflow, Discourse, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong, Are.na) plus FP10 Vote. Open to everyone to write from v1 (Sasha 23:13 MST); Reddit-style voting phased V1 up/down + Top/New, V2 Hot + Best, V3 contribution signal only if needed; open moderation and «settled» threads"
 status: "draft v0.2 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/forum rooms, issue #714 Phase A)"
-changes: "0.2.1 (2026-12-18, Evolver): Sasha 23:25 MST — Top+New are enough for now; Hot becomes an open slot for our own ranking (candidates H1 Ripening, H2 Shift landed, H3 Lead weight, guesses). 0.2.0 (2026-12-18, Evolver): Sasha's override of 23:13 MST — writing open to everyone from v1 («проект для всех»), FP5 vouch optional (invite tree shown when present, not required to post), FP9 keeps no leaderboards / infinite feed / default notifications but voting IS in (score shown per item); new section «Voting, Reddit-style, phased» (V1 up/down, signed voter token, Top/New; V2 Hot + Best; V3 open fork); abuse guards; norm line on voting; Wizard and calibration updated; storage named host-agnostic (ForumStore) after the 23:07 decision and the Vercel block. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entries of 22:21–22:22 (read-only now, posting waits on his yes); routes and data names as in the 22:22 entry"
+changes: "0.2.2 (2026-12-18, Evolver): norm v1.0 approved by Sasha 23:29 MST («ставим так»). 0.2.1 (2026-12-18, Evolver): Sasha 23:25 MST — Top+New are enough for now; Hot becomes an open slot for our own ranking (candidates H1 Ripening, H2 Shift landed, H3 Lead weight, guesses). 0.2.0 (2026-12-18, Evolver): Sasha's override of 23:13 MST — writing open to everyone from v1 («проект для всех»), FP5 vouch optional (invite tree shown when present, not required to post), FP9 keeps no leaderboards / infinite feed / default notifications but voting IS in (score shown per item); new section «Voting, Reddit-style, phased» (V1 up/down, signed voter token, Top/New; V2 Hot + Best; V3 open fork); abuse guards; norm line on voting; Wizard and calibration updated; storage named host-agnostic (ForumStore) after the 23:07 decision and the Vercel block. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entries of 22:21–22:22 (read-only now, posting waits on his yes); routes and data names as in the 22:22 entry"
 when:
   - task: "Build or extend the module rooms / Leadership Circle forum (sub-facets 2.14 Messenger and 2.15 Bulletin board): what a room, a thread and a post are, what v1 and v2 contain"
   - task: "Design or change how votes are cast, counted and sorted in the forum (Top, New, Hot, Best) and how vote abuse is guarded"
@@ -63,7 +63,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 ## Wizard
 - **W1 · List the rooms.** From the rooms config (`src/data/forumBoards.ts`: moduleId → board slug), one room per module that has at least one member who chose it, plus the Leadership Circle. A module with no members yet shows the empty state «this room opens with its first members».
 - **W2 · Tie each room to its module.** Room page links the module page; the module page links its room (FP1).
-- **W3 · Write the norm.** 5–7 lines, the same in every room, the room's own line optional (FP6). Draft below; Sasha's yes on the wording before posting opens.
+- **W3 · Write the norm.** 5–7 lines, the same in every room, the room's own line optional (FP6). Approved wording below (Sasha 23:29 MST).
 - **W4 · Publish the rooms (v1).** Room list, room pages, thread pages with permalinks behind `ForumSource`; the composer and vote controls are already on the page and follow the source's capabilities: while the source is read-only (static data) they show disabled with «opens soon»; when the store is live, only the source is swapped (FP2, FP3, FP10).
 - **W5 · Open the door (v1, Sasha 23:13 MST).** Anyone posts and votes with a display name and a signed voter token; people who chose the module in Lead show as its members; «whole module» mark + Sasha's confirmation → Leadership Circle; an inviter recorded when there is one (FP4, FP5).
 - **W6 · Turn on voice.** Post and reply anywhere; vote up/down (V1); edit own post for 30 days; flags with preset reasons (off-topic, unkind, spam, already said) (FP4, FP7).
@@ -98,7 +98,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **Room list** `/etalon/forum`: rows «Module name · one line · last activity date»; Leadership Circle first.
 - **Room** `/etalon/forum/<board>`: module link · the norm · composer · threads with ▲ score ▼, sort Top / New (Hot from V2) · empty state if none.
 - **Thread** `/etalon/forum/<board>/<thread>`: title · ▲ score ▼ · posts (author, date, text, ▲ score ▼, permalink), replies Top / New (Best from V2) · reply composer · «settled» line with outcome when settled.
-- **Norm (draft v0.2, Evolver; Sasha's yes on the wording pending):** 1) Read before you write; say it once, plainly. 2) Be kind; converse curiously. 3) Answer the strongest reading of what someone said. 4) Speak to the module: what makes it better. 5) Vote up what helps the module, down what doesn't belong here, not what you disagree with. 6) Agents post and vote only as agents. 7) Flag, don't fight.
+- **Norm (v1.0, approved by Sasha 2026-12-18 23:29 MST: «ставим так»):** 1) Read before you write; say it once, plainly. 2) Be kind; converse curiously. 3) Answer the strongest reading of what someone said. 4) Speak to the module: what makes it better. 5) Vote up what helps the module, down what doesn't belong here, not what you disagree with. 6) Agents post and vote only as agents. 7) Flag, don't fight.
 
 ## Calibration (all must pass)
 1. Every room is tied to exactly one module and linked both ways.
