@@ -2,7 +2,7 @@
 YO v4 geometry (Sasha 2026-12-19 04:35: «YO - это Y с углами и формой чаши грааля, а O в форме весики пайсис. Перенарисуй»).
 Y = grail chalice: straight-line bowl with angles (rim tips -> bowl corners -> node), stem with a knop, foot mirrored like the bowl.
 O = vesica piscis: intersection of two equal circles, centres one radius apart; leans right 12 deg (DNA 4).
-Layers (DNA yo v0.2): gold core (Y), silver/electrum core (O), ink outline, counter, UV neon shadow (Y to the right, O to the left).
+Layers (DNA yo v0.2): gold core (Y), silver/electrum core (O), ink outline, counter, UV neon shadow (v7b: O lit below-front -> shadow up; Y lit below-back -> neon below).
 Locked: every vertex and angle below; free: a slight hand wobble on ink and neon edges only.
 Out: yo4-clean2.png (flat RGBA, lock2 silhouette) + geom/yo7-geom.json."""
 import numpy as np, cv2, json
@@ -67,8 +67,11 @@ Yc, Oc = mask(Ycore), mask(Ocore)
 Yink = mask(Ycore.buffer(INK), 2.5, 1); Oink = mask(Oout.buffer(INK), 2.5, 2) & ~mask(Oin.buffer(-INK)) if False else mask(Ocore.buffer(INK), 2.5, 2)
 counter = mask(Oin.buffer(-INK))
 sh = lambda m, dx, dy: np.roll(np.roll(m, dy, 0), dx, 1)
-Yneon = sh(mask(Ycore.buffer(INK + 6), 4, 3), 0, 24)   # v5b: shadow straight down, keeps mirror symmetry
-Oneon = sh(mask(Ocore.buffer(INK + 6), 4, 4), 0, 24)   # v5b: straight down
+Yneon = sh(mask(Ycore.buffer(INK + 6), 4, 3), 0, 26)   # Y: light from below-back, neon spills below
+# v7b (Sasha 2026-12-19 15:33: «неоновая тень идет от источника света диаметрально противоположного в Y & O. В О снизу-спереди, в У снизу-сзади»):
+# O lit from below-front -> its shadow falls up and behind it (neon above, also seen in the top of the counter).
+# Y lit from below-back -> the light comes from behind, so its neon spills out below the letter (kept as Yneon, down).
+Oneon = sh(mask(Ocore.buffer(INK + 6), 4, 4), 0, -26)
 img = np.zeros((H, W, 4), np.uint8)
 NEON, INKC, GOLD, SILV, CNT = (176, 255, 160), (14, 14, 16), (200, 158, 62), (214, 214, 220), (24, 26, 32)
 for m, col in [(Yneon | Oneon, NEON), (Yink | Oink, INKC), (counter, CNT), (Oneon & counter, NEON), (Oc, SILV), (Yc, GOLD)]:

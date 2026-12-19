@@ -26,7 +26,7 @@ const DOOR_HERO = "/game/door/hero_door.webp";
 const DOOR_SIGN: Record<string, string> = {
   ru: "/game/door/ya_ru.png?v=5",
   en: "/game/door/i_en.png?v=5",
-  es: "/game/door/yo_es.png?v=7",
+  es: "/game/door/yo_es.png?v=8",
 };
 const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = {
   ru: {

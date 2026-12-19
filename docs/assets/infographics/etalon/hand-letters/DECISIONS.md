@@ -64,3 +64,7 @@ Sasha: «Да. Только Y O должны быть вертикально с�
 ## 2026-12-19 15:31 · Y arms = the Holy Grail drawing's sheaf
 Sasha 15:25: «Не совсем чаша верная, углы должны быть как у нас в теории и на моем мистическом рисунке.» 15:30: «Нет, не под 45. А как на рисунке моем!» 15:31, on v7: «Именно!!», «Да».
 - Each Y arm is the traced upper sheaf of his Holy Grail drawing (left/right averaged, cubic spline): it leaves the waist tangent to the horizontal and steepens continuously to about 65-70°. Stem on the vertical. Not a 45° line (v6 rejected). v7-yo/geom_yo7.py, comparison v7-yo/yo7-vs-drawing.jpg.
+
+## 2026-12-19 15:33 · Neon shadows from diametrically opposite lights
+Sasha: «Только тут еще задумка что неоновая тень идет от источника света диаметрально противоположного в Y & O. В О снизу-спереди, в в У снизу-сзади. Сделай.»
+- O is lit from below-front: its neon shadow falls up and behind it (above the letter, and in the top of the counter). Y is lit from below-back: the light comes from behind, so its neon spills out below the letter. Offsets are vertical only, so each letter stays mirror-symmetric. (My reading of front/back as up/down offsets.)
