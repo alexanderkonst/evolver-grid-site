@@ -10631,6 +10631,8 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 - [O] What is not yet fixed: which cell (cube, octahedron, tetrahedron, or the stella's pieces), which boundary behaviour, and which modes are «knots». Each choice must come from the chain (L5–L10), not from the data.
 - Discipline (standing rule): the chosen cell, boundary and mode rule are written down before any comparison with measured masses; then compared once. Comparison is not done in this step.
 
+**158.4 Correction (2026-12-19 02:11 MST, caught while drawing the landing page).** [E] The medial triangle (−½ T) lies inside T and touches the midpoints of its sides; T ∪ (−½ T) is a triangle with its inner inverted triangle, not a hexagram. The hexagram is T ∪ (−T): the inverted triangle at equal size. Corrected reading of 154.2/154.10 and of L6: the triangle's relations form its inverse (−½ T, exact); taken at equal size, as the vision's equal terms require (I154eq) and since there is no measure at the root (Def 73, scale undefined), the counter-triangle is −T and with T forms the hexagram. L6 function reads v ↦ −v (point inversion), with the medial −½ as its trace inside the triangle. No other step depends on the factor ½; the antiprism lift (154.3) used equal triangles already.
+
 **158.3 Ledger (T155).** Inputs 13 → 13. Seams: S_breath now has a concrete route (spectrum of the L7 cell). Contradictions 0. Own number: not yet; the route can give dimensionless ratios once cell, boundary and mode rule are fixed by the chain. Grade D, route to C or better.
 
 ## Open seams (next tasks)
