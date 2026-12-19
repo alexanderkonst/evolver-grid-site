@@ -118,7 +118,7 @@ The cards and feeds (`/etalons.json`, `/holomaps.json`) stay public: seeing is t
 ### Protection of the core as every touch updates the whole (Sasha, 2026-12-18)
 > Sasha, 2026-12-18 16:59 MST, verbatim: «Кстати, реально же лонч сиквенс! Дальше любое касание системы - обновляет всю систему включая самое самое ядро, так? Нужны ли какие-то автоматические системы защиты? или рано? или можно фазово это делать?»
 
-*(Evolver, recommendation; confidence high on the principle, medium on the phase triggers)* Yes, a launch sequence: every run may enrich what it touches, and the core is touched too. Protection is needed now, but only the cheap kind; the rest comes in phases, each switched on by a real trigger, not by a date. Rule: **touches flow freely at the edge, slowly toward the core.** Like a tree: leaves change daily, the trunk by rings.
+**Status: approved by Sasha, 2026-12-18 20:22 MST** («да!! это очень круто!!!… делай как рекомендуешь!»). *(Evolver, recommendation; confidence high on the principle, medium on the phase triggers)* Yes, a launch sequence: every run may enrich what it touches, and the core is touched too. Protection is needed now, but only the cheap kind; the rest comes in phases, each switched on by a real trigger, not by a date. Rule: **touches flow freely at the edge, slowly toward the core.** Like a tree: leaves change daily, the trunk by rings.
 
 | Phase | Trigger | Protection |
 |---|---|---|

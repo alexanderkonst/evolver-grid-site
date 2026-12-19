@@ -249,6 +249,9 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-18 20:22 MST — Invitations to module authors and phased protection of the core: in January (Sasha, verbatim: «да!! это очень круто!!! куда задокументируем? делай как рекомендуешь! В роадмэпе на январь это точно должно быть»)
+Status: approved, January 2027 (rows 14–16 of the launch sequence in «January: Sasha invites and curates» below). Homes: [invitation etalon](../templates/invitation-to-a-respected-author.md) · [synthesis](../core/synthesis/invitation-synthesis-2026-12.md) · [protection phases](../core/etalon-protocol.md) · [module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md). His question at 16:59: «для каждого из трудов я могу показать анблок их в чем… сказать что это от того, что я их увидел в бОльшем целом как части и пригласить, так?»
+
 ### 2026-12-18 16:32 MST — Make the Planetary OS pitch deck from the blueprint (Sasha, verbatim; status: his)
 - **Verbatim:** «Yes, we will use this template! … So please put a task to the roadmap to make a pitch deck for the project. And a link to this pitch deck blueprint.»
 - **Blueprint (the template):** [Pitch deck blueprint](https://claude.ai/artifact/PQkyXTGELLGNbLZ8jD9kGx), extracted 2026-12-18 from a reference investor deck: story architecture, navigation, layout, type and header system, motion, slide archetypes, and the persuasion moves behind each element. Private Claude doc; Sasha shares it when needed.
@@ -420,12 +423,15 @@ Status: captured; page copy goes live only with Sasha's yes.
 | 5 | Essay «A living blockchain of evolution», `/essays/living-blockchain`, dated | ✅ live; Sasha reads once | Sasha |
 | 6 | Holonic Console skill v0 + enrichment rule | ✅ in repo | done |
 | 7 | **«How was the shift for you?» asked after every shift, answers stored per person** | ❌ **not built: the one gap that blocks the January proof** (needs a table → one Lovable prompt) | Evolver drafts, Sasha runs the prompt |
-| 8 | Prior-art check on the living blockchain | ❌ open (one research pass) | Evolver |
+| 8 | Prior-art check on the living blockchain | ✅ done 2026-12-18: [Technology 213](../01-vision/phase_shift_technology_library.md) + [module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md) (45 works; none takes the person's own etalon as the yardstick; «not found», not «doesn't exist») | Evolver |
 | 9 | First-wave list: 10–15 makers, by name ([launch_plan.md § First wave](./modular_collaboration/launch_plan.md)) | ❌ open | Sasha |
 | 10 | Draft cards for each first-wave maker (Card flow v2, step 2) | waits on 9 | Evolver |
 | 11 | Invites go out (Sasha's words, his yes per message) | waits on 9–10 | Sasha |
 | 12 | Database Tiny → Mini before invites land | parked until 11 | Sasha |
 | 13 | First chain report (essay's promise) | end of January | both |
+| 14 | **Invite the authors of adopted modules** (Sasha 2026-12-18): for each work, the unlock + «I saw you as a part of a larger whole» + one free door. Etalon: [invitation-to-a-respected-author.md](../templates/invitation-to-a-respected-author.md) v0.1, from [invitation synthesis](../core/synthesis/invitation-synthesis-2026-12.md). Gift first: the author's credited card exists before the letter | ❌ cards for top-5 authors first (Pine & Gilmore draft letter written, not sent) | Evolver drafts cards + letters, Sasha's yes per letter |
+| 15 | **Protection of the core, in phases** ([etalon-protocol.md](../core/etalon-protocol.md), «Protection of the core»): phase 0 live now; phase 1 switches on with the first outside author (owners rule on core files, meaning-diff shown to the author) | ✅ phase 0 · phase 1 waits on 14 | Evolver |
+| 16 | Infographic T01 «The highest-paid offer is the change in your customer» (Pine & Gilmore) in the Book, 3.3 | ✅ in the Book (not announced) | done |
 **Critical path:** 7 and 9. Everything else is built or follows from them.
 
 **Living blockchain, next steps (Evolver's recommendation, 2026-12-17):** (1) a real prior-art check before any public claim; (2) prove it on ourselves first: collect «how was the shift for you?» tellings from January players and see if the chain holds; (3) public essay **published 2026-12-17** at `/essays/living-blockchain` (source `docs/08-content/essays/living_blockchain_of_evolution.md`), flag planted with the date; it promises a January report on what the chains show.
