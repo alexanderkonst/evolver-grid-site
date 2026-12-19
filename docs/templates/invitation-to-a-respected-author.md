@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: invitation-to-a-respected-author
 button: "Your work, seen as a part of the whole"
-version: 0.2.0
+version: 0.2.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -16,7 +16,7 @@ feeds: []
 shift: "Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha)"
 summary: "An invitation to a respected author (researcher, writer, founder) built on Sasha's move: show the unlock, say it comes from seeing them in a larger whole as a part, invite with no ask they pay for. Seven primitives (Name, Give first, Unlock, Place, Stand, One door, Cut) from an integral synthesis of 11 sources; Wizard W1–W8; calibration; worked example to Pine & Gilmore (DRAFT)"
 status: "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-synthesis-2026-12.md; no letter sent)"
-changes: "0.2.0 (2026-12-18 20:36 MST, Sasha): full-strength statement: no shrinking our own power as a defense; P5, W3, template, calibration 7, anti-patterns and the worked example harmonized; worked example made the etalon's reference letter. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md"
+changes: "0.2.1 (2026-12-18 20:57 MST, Sasha «ок»): reference letter line made concrete: «names what people pay for at the top: the change in themselves». 0.2.0 (2026-12-18 20:36 MST, Sasha): full-strength statement: no shrinking our own power as a defense; P5, W3, template, calibration 7, anti-patterns and the worked example harmonized; worked example made the etalon's reference letter. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md"
 when:
   - task: "Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite»)"
   - task: "Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole"
@@ -104,7 +104,7 @@ Asking before giving. «Let's jump on a call.» A chapter title or a role assign
 >
 > In «Charging for Change» (May 2025) you write that one should «charge for the demonstrated outcomes your customers achieve». The open part in your own frame is the demonstration itself.
 >
-> We keep an open map of methods for human change, each credited to its author. Your Progression of Economic Value sits in it, under your names, as the part that says what is being paid for: [link]. Beside it stands our way to demonstrate the outcome: the person's own account of the change, checked for the marks of lived experience and chained over time. It gives the transformation stage the proof it needs to be priced.
+> We keep an open map of methods for human change, each credited to its author. Your Progression of Economic Value sits in it, under your names, as the part that names what people pay for at the top: the change in themselves. [link] Beside it stands our way to demonstrate the outcome: the person's own account of the change, checked for the marks of lived experience and chained over time. It gives the transformation stage the proof it needs to be priced.
 >
 > I write because I see your work as the part of this whole that names what people are buying when they buy a change.
 >
