@@ -24,3 +24,8 @@ Owner: Alexander (Sasha) Konstantinov. Orchestrator: Hark. Plan: ChatGPT Plus ($
 ## Task cards (Sasha, 2026-12-07)
 - A task lives in its card `docs/tasks/<ID>.md`; the standard is `docs/tasks/README.md`. Work only from a card with status `ready`; if the card is missing or `draft`, comment and stop.
 - Terms: `docs/canon/glossary.md`. Never redefine a term.
+
+## Before you start, and before you call it done (Sasha, 2026-12-19 15:33 CST)
+- Start at [docs/templates/template-router.md](docs/templates/template-router.md): it names the etalon for what you are making. Follow it.
+- Every roadmap row has a one-line **contract** in rule 11 form (Когда · Было: мог · Стало: могу) plus acceptance checks, and must meet the six-point **Bar** above the December table in [docs/02-strategy/roadmap.md](docs/02-strategy/roadmap.md).
+- **Honest judge (roadmap row 15):** you never mark your own row done. A separate judge agent that did not build it checks the contract and the six Bar conditions, including a live browser walk as tester and first-time player on phone and desktop, and writes PASS or FAIL with reasons. FAIL sends the row back to you.
