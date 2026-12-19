@@ -1,0 +1,66 @@
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import GameShellV2 from "@/components/game/GameShellV2";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import { PLACE_BACK_LINK_CLASS, PLACE_TITLE_CLASS } from "@/components/game/VillagePlaceHeader";
+import { SHOP_OPEN_ROUTE } from "@/data/placeRooms";
+import "./Shop.css";
+
+/**
+ * The Shop: the hall where people's shops stand (docs/specs/shop/shop-of-shops.md, roadmap row 8).
+ * It is the Market place deepened, reached by the «Shop» door in the Market's pane in the Village.
+ *
+ * Law S1: the hall adds nothing a shop does not need. Today no shop stands yet, so the hall is the
+ * «empty wing» state of §5: one image, one sentence, one button. No invented shops and no invented
+ * faces (law S2): a storefront appears here only when a real person has opened one.
+ * The look is read from Sasha's photos (docs/specs/shop/inspiration/): whitewashed arches, blue niches,
+ * the last gold light on the wall.
+ */
+const ShopHall = () => {
+  const { t } = useTranslation();
+  return (
+    <GameShellV2>
+      <ErrorBoundary>
+        <main className="shop shop--hall" aria-labelledby="shop-title">
+          {/* pb: room under the last control for the «Chat with us» pill (--chat-clearance) */}
+          <div className="shop__wrap">
+            <header className="shop__head">
+              <Link to="/village/market" className={PLACE_BACK_LINK_CLASS}>
+                {t("shop.backMarket")}
+              </Link>
+              <h1 id="shop-title" className={`${PLACE_TITLE_CLASS} shop__title`}>
+                {t("shop.title")}
+              </h1>
+            </header>
+
+            <figure className="shop-arch" data-testid="shop-arch">
+              <picture>
+                <source srcSet="/game/shop/arch-640.webp" media="(max-width: 600px)" type="image/webp" />
+                <img
+                  className="shop-arch__img"
+                  src="/game/shop/arch-960.webp"
+                  width={960}
+                  height={1200}
+                  alt={t("shop.hall.imageAlt")}
+                />
+              </picture>
+              <span className="shop-arch__light" aria-hidden="true" />
+            </figure>
+
+            <section className="shop__body" aria-label={t("shop.hall.wing")}>
+              <h2 className="shop__headline">{t("shop.hall.headline")}</h2>
+              <div className="shop-bay" data-testid="shop-bay">
+                <p className="shop-bay__line">{t("shop.hall.empty")}</p>
+                <Link to={SHOP_OPEN_ROUTE} className="shop-btn shop-btn--gold">
+                  {t("shop.hall.open")}
+                </Link>
+              </div>
+            </section>
+          </div>
+        </main>
+      </ErrorBoundary>
+    </GameShellV2>
+  );
+};
+
+export default ShopHall;

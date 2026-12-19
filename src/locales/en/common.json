@@ -61,6 +61,66 @@
       "lampUnlit": "The lamp is not lit yet."
     }
   },
+  "shop": {
+    "backMarket": "← Market",
+    "backShop": "← Shop",
+    "title": "Shop",
+    "hall": {
+      "imageAlt": "A whitewashed arch at sunset frames a white building with domes, arched windows and a balustrade; a blue niche in the wall.",
+      "wing": "Shops in the village",
+      "headline": "Your shop, open in the Shop.",
+      "empty": "This wing opens with its first shop.",
+      "open": "Open my shop"
+    },
+    "open": {
+      "title": "Open my shop",
+      "sub": "A name, the first thing you offer, and what each way of taking it costs.",
+      "signGroup": "The sign",
+      "name": "Shop name",
+      "nameHint": "One line, up to {{max}} characters.",
+      "headline": "What a person gets",
+      "headlineHint": "The result a person leaves with. Up to {{max}} characters.",
+      "listingGroup": "The first thing you offer",
+      "listing": "Name of the offer",
+      "listingHint": "The shift it gives, in a few words.",
+      "keep": "Keep my draft",
+      "savedLine": "Saved on this device.",
+      "failedLine": "This device would not keep it. Copy your words somewhere safe.",
+      "draftNote": "Your draft stays on this device. Publishing is not open yet."
+    },
+    "preview": {
+      "label": "How a visitor sees it",
+      "namePlaceholder": "Your shop's name",
+      "headlinePlaceholder": "What a person gets",
+      "listingPlaceholder": "Your first offer",
+      "free": "Free",
+      "opensLater": "Opens after 5 January",
+      "notOffered": "Not offered"
+    },
+    "price": {
+      "ai": {
+        "label": "What it costs to take this with my AI",
+        "short": "With my AI",
+        "hint": "A small step: 1 to 3. A method or one artifact: 5. A deliverable: 8. A change that rebuilds a business, or a rite: 13."
+      },
+      "author": {
+        "label": "What it costs to take this with me",
+        "short": "With me",
+        "hint": "A session with you: 21 to 89."
+      },
+      "container": {
+        "label": "What it costs to take this in my container",
+        "short": "In my container",
+        "hint": "A group or a 1:1 programme with you: 144 and above."
+      },
+      "notOffered": "Not offered",
+      "currencyNote": "USD, one time.",
+      "legacy": "Current price {{price}} (not on the ladder)",
+      "chooseStep": "Choose a step",
+      "errorOrder": "Raise “{{field}}”: it cannot cost less than “{{other}}”.",
+      "errorLadder": "“{{field}}” must be one of the steps in the list."
+    }
+  },
   "errors": {
     "saveGenericBody": "We couldn't save that just now. Please try again in a moment.",
     "schemaDriftBody": "We're updating this part of the app. Please try again shortly. Your work is safe.",
@@ -3965,6 +4025,10 @@
         "name": "Landing Page",
         "result": "a landing page that carries your offer",
         "closed": "Opens when your mission is saved. Inside: a landing page that carries your offer."
+      },
+      "shop": {
+        "name": "Shop",
+        "result": "the shops of the village, and the way to open yours"
       },
       "overview": {
         "name": "Overview",
