@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: invitation-strategy
 button: "Whom to invite first, and in what order"
-version: 0.2.0
+version: 0.2.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -18,7 +18,7 @@ feeds:
 shift: "Recognition before recruitment, wave by wave (Etalon Protocol §5a; candidate, awaits Sasha)"
 summary: "How to choose whom to invite and in what order: map → scored list (gap × reach × likely yes, 1–3 each) → three calibration waves of 5–7 authors, each one dense chain that names its next-order whole, varied on purpose; calibrate after each wave, then decide wave 4+; warm and connector-introduced first; re-rank toward the most enthusiastic; ask every yes and no «who would you point us to?». Seven primitives SP1–SP7 from an integral synthesis of 9 sources"
 status: "draft v0.2 (2026-12-18; lines approved by Sasha 22:01 marked; synthesis: docs/core/synthesis/invitation-strategy-synthesis-2026-12.md; no invitation sent)"
-changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md · 0.2.0 (2026-12-18, Evolver): Sasha's 22:01 approvals recorded; one first wave → three calibration waves of 5–7 that differ on purpose; outputs list.md + waves.md (plan.md retired); scores 1–3; W9 calibrate after each wave; first application: campaign-01"
+changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md · 0.2.0 (2026-12-18, Evolver): Sasha's 22:01 approvals recorded; one first wave → three calibration waves of 5–7 that differ on purpose; outputs list.md + waves.md (plan.md retired); scores 1–3; W9 calibrate after each wave; first application: campaign-01 · 0.2.1 (2026-12-19, Evolver): pointer added, nothing changed in meaning: Sasha 2026-12-18 23:38 MST asked for a map of the first seven waves (his player taxonomy, categories 1–7), one or more full chains each; the chain rule (SP4) and spread (SP5) are applied per category in seven-wave-map.md; each author stands in one wave only"
 when:
   - task: "Choose the three calibration waves (or any next wave) of authors to invite to confirm their adopted modules (Etalon Protocol §5a step 4 «Invite»)"
   - task: "Re-rank who comes next after a reply arrives"
@@ -72,6 +72,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **W9 · Calibrate after each wave.** *(approved by Sasha 2026-12-18 22:01)* What got a yes, a correction, a no, silence; which «together» sentence landed; which channel opened. Write it into the libraries of results of this etalon, [invitation-operations.md](./invitation-operations.md) and [invitation-to-a-respected-author.md](./invitation-to-a-respected-author.md); adjust the next wave; after wave 3, decide wave 4+.
 
 ## Wave selection rule
+*(2026-12-19, v0.2.1: Sasha's 23:38 request for a map of seven waves, one per player category 1–7 of [player-taxonomy.md](../02-strategy/modular_collaboration/player-taxonomy.md), applies the same rule per category: [seven-wave-map.md](../02-strategy/modular_collaboration/seven-wave-map.md). Each author stands in one wave only.)*
 *(Three calibration waves approved by Sasha 2026-12-18 22:01.)* For each of the three waves, take one chain of the whole that 5–7 authors complete together; among chains, prefer the one whose authors score highest on gap × reach × likely yes, entered warm or through a connector, with no two from one organization. Everyone else in the 10–15 of the launch plan is a connector or an alternate.
 
 ## Calibration (all must pass)
