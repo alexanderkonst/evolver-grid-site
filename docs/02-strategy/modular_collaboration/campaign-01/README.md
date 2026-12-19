@@ -25,12 +25,14 @@ etalon: docs/templates/invitation-to-a-respected-author.md v0.3.0
 
 Each letter names the author's own piece, its place in the loop, and the 2–4 others beside it (primitive P8 «Together» of the [invitation etalon](../../../templates/invitation-to-a-respected-author.md)). So every letter carries the whole, told from one of its parts.
 
-## The package (wave 1)
+> **2026-12-19 update:** Sasha's 23:38 MST request put a map of seven waves above these three calibration waves: [seven-wave-map.md](../seven-wave-map.md). The five letters below are re-homed there: Hypercerts (revised, moved to [letters/wave-1/](./letters/wave-1/)) is wave 1; the other four are wave 6. Their text is unchanged.
+
+## The package (calibration wave 1, now re-homed)
 | Letter | Their part in the loop | Card |
 |---|---|---|
 | [Pine & Gilmore](./letters/pine-gilmore.md) | what people pay for at the top: the change in themselves | pine-gilmore-progression-of-economic-value |
 | [Petitmengin & Vermersch](./letters/petitmengin-vermersch.md) | the check: a lived account, told with precision | micro-phenomenology-petitmengin-vermersch |
-| [Hypercerts](./letters/hypercerts.md) | the owned record, «add, never break» | hypercerts |
+| [Hypercerts](./letters/wave-1/hypercerts.md) | the owned record, «add, never break» | hypercerts |
 | [Davies & Dart](./letters/most-significant-change.md) | a person's own story as evidence | most-significant-change |
 | [Miller & Duncan](./letters/miller-duncan.md) | the number beside the story, over time | outcome-rating-scale-fit |
 

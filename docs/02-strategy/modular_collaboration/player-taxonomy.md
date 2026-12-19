@@ -87,6 +87,9 @@ The first octave of players, from the earliest adopters of the evolutionary avan
 - The day of the launch ({day}).
 - Whether categories 5–7 go in the first launch.
 
+## 3a. The map of the first seven waves (2026-12-19)
+Chains, authors and the order within each wave for categories 1–7: [seven-wave-map.md](./seven-wave-map.md) (Sasha, 2026-12-18 23:38 MST). Wave-1 letters: [campaign-01/letters/wave-1/](./campaign-01/letters/wave-1/).
+
 ## 4. How this relates to the existing calibration waves (Evolver's reading, guess)
 
 The three calibration waves in [campaign-01/waves.md](campaign-01/waves.md) are chains of outside *authors* (wave 1 proof of change, wave 2 passage game, wave 3 gift to economy). They sit mostly in categories 1–2 and 6–7 of this taxonomy. The taxonomy is the wider frame: who the whole invites, by type of player; the waves are how one chain of them is invited at a time. Strategy and operations etalons: [invitation-strategy](../../templates/invitation-strategy.md), [invitation-operations](../../templates/invitation-operations.md).
