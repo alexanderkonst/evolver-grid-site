@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: shift-offer
 button: "An offer that names the shift and its price"
-version: 0.1.0
+version: 0.3.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -16,8 +16,10 @@ feeds: [product-map]
 shift: "173 Sell the Shift, Not the Content"
 summary: "One offer sheet per template, module or product: Point A in their words, what they will see and do at B, the line «Ты увидишь… и сделаешь…» / \"You will see… and you will…\", a self-checkable promise, price by depth of shift; carries PST 173"
 status: "draft (applied to the game modules, `game_of_being_you.md` §17, 2026-10-27); guarantee fork open for Sasha"
+changes: "0.1.1 (2026-12-19, Evolver, enrichment under etalon-protocol §7, add-only): §8 gains one line on where a craft is listed in the multi-level shop (its own space, act-button, the words «transformation» and «shift» earned), from issue #728; no meaning changed; 0.2.0 (2026-12-19, issue #725): new §1b, the shift line for a technology or button in Sasha's skill prism (rules 1–11, calibration examples), add-only, §1a and the rest untouched; rule 11 pending Sasha's ok; 0.3.0 (2026-12-19, issue #734): rule 11 (Когда · Было · Стало) recorded as the final form of the shift line after Sasha's «да» (04:02 MST), the five rule-11 calibration lines added verbatim, applied to all 214 rows of the technology-buttons table; §1a and the rest untouched"
 when:
   - task: "Offer for a module / product / template"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Shift offer: from any template, module or product to an offer that names the result
 
@@ -49,6 +51,74 @@ A **primitive** names the mechanism (e.g. split → wholeness). It is not yet th
 2. **How do I now FEEL myself?** (new state, self-experience)
 3. **What possibilities do I now SEE as available?** (new horizon)
 "What's in it for the person?" is answered only when all three have concrete answers in their words. The offer line is built from them.
+
+## 1b. The shift line: Sasha's skill prism (2026-12-19, issue #725)
+*Where the line is one short phrase about a **technology or button** (a library entry, an inventory row, a card in the store), not a whole offer sheet. It is the same shift as §1a, said as a skill before and after. Calibrated in five rounds by Sasha on 2026-12-19 (7/10 → 8 → 9 → 9.2 → «сильно энергетически, довольно точно по сути»), then fixed as rule 11 on his «да» (2026-12-19 04:02 MST, calibration thread in #725 comments). Rule 11 is the final form.*
+
+**The final form (rule 11): three parts: Когда · Было · Стало.**
+- **Когда [ситуация]** (EN: "When [situation]"): the situation the person is in, so a stranger can tell what the shift is about.
+- **Было: мог …** / **Стало: могу …** (EN: "Before: I could … / After: I can …").
+- Each of the Было / Стало parts is one concrete ability in the person's reality. The Стало names the *so-what*: what the new ability gets them, so the value is visible.
+- The Было comes from the technology's own text (the stuck state it names), never invented. No number the source does not give.
+
+**Rules 1–9 hold inside each part** (the 7/10 → 9/10 diagnosis, Sasha 02:19–02:57 MST):
+1. **One result, no mechanism.** Drop «потому что…», «и тогда…»; the how lives in the button, not in the shift.
+2. **Short:** one verb, 1st or 2nd person; a single sentence per part.
+3. **Something you can see or hold** (a sentence, a client, a sale, a letter), not states («ясность», «результат»).
+4. **Positive act, not «перестану…».**
+5. **The person's own deed**, not what others do to them («к тебе придут», «услышишь от людей»).
+6. **No guaranteed outcomes.** Name what the person does and what they observe; the result as what becomes visible or possible, not a promise («закроешь продажу» → «получишь первые запросы»).
+7. **No metaphors** («туман», «зеркало»): literal words a scientist would sign.
+8. **Phenomenological:** what the person sees, hears, notices in their own experience.
+9. **The chain closes on what the person wanted.** Action → what they observe → the end they care about (clients who pay, a decision made, a word that lands). No vague intermediate nouns («запросы», «ценность», «результат») unless the line says what they are and why they matter.
+
+**Rule 11 (final; Sasha «да», 2026-12-19 04:02 MST):** three parts: **Когда [ситуация]** · **Было: мог [the real before, taken from the technology's own text in the library, never invented]** · **Стало: могу [the new ability and why it matters]**. Rules 1–10 hold inside each part (one deed, visible, positive, own act, no guaranteed outcomes, no metaphors, no numbers the source does not give, the chain closes on what the person wanted). Keep the technology's full law (e.g. 130: difference drives the deal only where trust and likeness carry it; 172: hold one essence under many names, speak in the other's language; 46 is the composite and includes «business is a conversation of two people, any channel»). *Why:* it answers his note on the skill-prism five: «энергетически, довольно точно по сути, но контекста недостаточно чтобы понять о чем сдвиг».
+
+**Check before sending a line.** Cover the technology's name: would a stranger say which situation this is (the Когда), and what the person can now do that they could not? Does the so-what close on something the person wanted? Is there a word a scientist would not sign?
+
+### Calibration examples (Sasha's, 2026-12-19; target register)
+*Rule 11, the calibration five, verbatim (the form to match):*
+
+| # | Когда | Было | Стало |
+|---|---|---|---|
+| 46 | Когда ищешь первых клиентов и партнёров. | мог придумывать цепляющий пост или воронку и не получать ни одного разговора. | могу написать одному человеку свою честную историю с одной просьбой, в чате, лично или по видео, и в разговоре вдвоём понять, работаем ли мы; так приходят первые продажи. |
+| 56 | Когда получил описание себя (например, результат теста таланта). | мог прочитать его и остаться в сомнении, правда ли это про меня. | могу показать его людям, которые меня знают, и по их ответам понять, видят ли они во мне то же, а значит, можно ли на это опираться. |
+| 130 | Когда выбираешь, кому предлагать свою работу. | мог выбирать клиентов по похожести и получать тёплые беседы без оплаты. | могу найти человека, близкого по ценностям и сильного там, где я слаб, и построить сделку, в которой обоим есть за что платить. |
+| 170 | Когда план с каждой версией становится не яснее, а мутнее. | мог переписывать его в третий раз и понимать хуже, чем во второй. | могу принять это как знак и проверить план в разговоре с живым человеком, вернув ясность, которую дальнейшее обдумывание уже не даёт. |
+| 172 | Когда хочется назвать знакомую вещь новым словом. | мог принять новое слово за новую вещь и строить заново то, что уже есть. | могу держать одну суть под разными именами, говорить с каждым на его языке и тратить силы только на действительно новое. |
+
+*The earlier rule-10 round (two parts, no Когда), kept as the record of the step before:*
+
+| # | Technology | Было | Стало |
+|---|---|---|---|
+| 46 | The Sovereign Story | мог продавать только через рекламу и уговоры, и тратил месяцы без клиентов | могу одним честным письмом знакомым получить первые встречи, которые становятся продажами |
+| 170 | When It Gets Murkier, Touch Reality | мог неделями крутить одну мысль в голове | могу за один разговор проверить её на человеке и двигаться дальше в тот же день |
+| 172 | Semantics Does Not Change Essence | мог неделями строить новое под новым словом | могу за минуту проверить, есть ли за словом новая суть, и тратить время только на настоящее новое |
+
+**How 46 moved across the rounds (Sasha's own target for each round).** Start, scored 7/10: «Напишешь одно честное сообщение… и к тебе придут первые клиенты». 02:19 target: «Закроешь первую продажу одним честным письмом». 02:22 target: «Отправишь знакомым свою честную историю с одной просьбой и получишь первые запросы». 02:57 target: «Расскажешь знакомым свою честную историю с одной просьбой, и те, кому это нужно, сами попросят о встрече, которая станет первой продажей». 03:01 target: the Было / Стало above (rule 10); 04:02 «да»: the Когда added in front (rule 11). What each round removed: mechanism and others acting (rules 1, 5) → a promised outcome (6) → an unexplained noun «запросы» (9) → the missing so-what, before and after (10).
+
+### Example bank: Sasha's own lines in the corpus (read-only list, found 2026-12-19)
+*Tag: [S] Sasha's own words; [E] Evolver's draft under his «Ты увидишь… и сделаешь…» form, kept as a form example, not as his calibration. Honest note: his line «Упакуешь свою уникальность в одно предложение» has no verbatim hit in `docs/`; the lines below are the nearest. Each is in the older «see + do» form (§4) and can be re-said as Было / Стало.*
+
+| # | Line | Tag · source |
+|---|---|---|
+| 1 | «Твой главный талант — названный одной ясной фразой.» | [S] `module-form.md:171` (dictated 2026-11-03; EN twin at :170) |
+| 2 | "You enter in limbo, you leave with one working path." | [S] `alexanders_unique_business.md:4368` (the /destiny page) |
+| 3 | «Ты увидишь свой продукт в одной фразе и соберёшь его первый модуль с ИИ.» | [E] `04-products/synthesizer.md:21` |
+| 4 | "You will see your uniqueness in one phrase that is unmistakably yours, and you will use it to introduce yourself today." | [E] `game_of_being_you.md:858` (nearest to «упакуешь уникальность в одну фразу») |
+| 5 | "You will see why your price is part of the gift, and you will say it out loud to one real client." | [E] `game_of_being_you.md:902` |
+| 6 | "You will see your stall already standing, built from what you've played, and you will send it to one person today." | [E] `game_of_being_you.md:920` |
+| 7 | "You will see the one move that matters next, and you will make it today." | [E] `game_of_being_you.md:946` (the shortest) |
+| 8 | "You will see your lifelong pattern as a one-sentence business you recognize as yours, and you will send your first message before we hang up." | [E] `game_of_being_you.md:988` |
+| 9 | "You will see proof in the world that someone pays you for being you, and you will receive your first payment for your own offer." | [E] `game_of_being_you.md:911` |
+| 10 | "You will see the partner who holds what you lack, and you will start one piece of work together." | [E] `game_of_being_you.md:973` |
+| 11 | "You will see who resonates with you and exactly why, and you will meet one of them." | [E] `game_of_being_you.md:964` |
+| 12 | "The signal gets named. You see yourself as clearly as others already see you." | library `phase_shift_technology_library.md:4915` (closest to technology 56) |
+| 13 | «you will name the gap yourself», «your body will say 9 or more out of 10 to your own one-sentence business», «you will have one real booking in your calendar» | [S] §4 step 5 of this file (self-checkable promises) |
+
+Not usable as models (rule 1: mechanism inside): the «Shift carried» lines of templates (e.g. `session-script.md:30`) and the long Promise at `alexanders_unique_business.md:1312`.
+
+**Applied in:** the shift column of [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) v0.3 (rule 11), all 214 rows.
 
 ## 2. Principles (from the BE/DO cycle, meta-template §2b)
 1. **Technology is the shift, template is the path.** The offer quotes the shift (BE) and stands on the path (DO). If either is missing, there is no offer yet.
@@ -143,6 +213,7 @@ A mixed reading (A everywhere, B only on paid doors) is possible; that is also S
 - If the template carries no shift (a spec, a production line, a tool), write **Craft** and sell it as a skill or service: what it produces, how fast, at what quality. No "you will see".
 - If a module has a shift but no measurable B yet, write the **gap** and hold back the promise until a check exists. The offer line may still be used as an invitation, not as a promise.
 - A promise we cannot check is not made, however good it sounds.
+- **Where craft is listed (multi-level shop, 2026-12-19):** a craft is sold in the space of its own type (commodity, good, service or experience), with an act-button («Order», «Buy», «Book», «Reserve»), never in the Transformations space. The words «transformation» and «shift» are earned by passing the five tests in `docs/specs/shop/concept.md` §4.2, which restate this template's Point A, Point B and check.
 
 ## 9. After delivery
 - Record the check (victory + 1–10, the person's words, the real act) where the template says.
@@ -162,6 +233,8 @@ A mixed reading (A everywhere, B only on paid doors) is possible; that is also S
 | [meta-template.md](./meta-template.md) §2b | 2026-10-27 | Sasha-approved | technology/template as BE/DO; «Shift carried» required; Craft |
 | [session-script.md](./session-script.md) §4.4 | live `/ignite`, 2026-10-27 | Sasha's page | the existing money-back guarantee as precedent for fork B |
 | Two guarantee laws (inner vs business), measurement never a refund trigger | 2026-11-18 ~15:45 MST | Sasha, chat (Vector/BUILT for Gleb) | replaces the 2026-10-28 "no guarantee" decision |
+| The shift line as a skill prism: rules 1–10 and the calibration examples (v0.2, §1b) | 2026-12-19 02:10–03:15 MST | Sasha, issue #725 comments | the five calibration rounds; the example bank; applied to all 214 inventory rows |
+| Rule 11: Когда · Было · Стало as the final form (v0.3, §1b) | 2026-12-19 04:02 MST | Sasha «да», calibration thread in #725 comments; applied in issue #734 | the Когда part; the rule-11 calibration five (46, 56, 130, 170, 172); all 214 inventory rows re-said in three parts |
 
 ## Library of results
 *Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*

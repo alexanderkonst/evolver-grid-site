@@ -156,6 +156,23 @@ Structured inventory of user assets across 7 types: Expertise, Life Experiences,
 **Integration Notes**
 Currently Google Sheets. Needs UI and database integration.
 
+**Canonical taxonomy, nested (type → sub-type → category)**
+> Mirror of the live code, read 2026-12-18: `src/modules/asset-mapping/data/assetTypes.ts`, `assetSubtypes.ts`, `assetCategories.ts`. The code holds 6 types; **Interests** is the 7th type in this doc and has no sub-types in code yet.
+- **Expertise** → Scientific & Technical · Business & Economics · Arts & Humanities · Social Sciences · Applied Fields
+- **Life Experiences** → Personal Growth · Cultural Immersion · Humanitarian & Service · Nature & Adventure
+- **Networks** → Professional (incl. Alumni, Mentorship Circles, Entrepreneurial Ecosystems) · Community (Local Organizations, Volunteer, Spiritual, Hobby, Neighborhood) · Industry · Global · **Key connections (new, see below)**
+- **Material Resources** → Financial Capital (Liquid Savings, Investment Portfolio, Income Streams, Credit Access, **Access to others' cashflow (new)**) · Digital Assets · Investment Interests · Physical Space · Equipment · Natural Resources
+- **Intellectual Property** → Innovations · Methodologies · Creative Works
+- **Influence** → Thought Leadership · Media Reach · Industry Recognition (Awards, Board Positions, Expert Status, Patent Citation, Peer Recognition) · Community Impact
+- **Interests** → no canonical sub-types yet (open)
+
+**Upgrade (Evolver, 2026-12-18, after the fact; not yet confirmed by Sasha):** to hold the assets Sasha named for the Meta-Meta-Etalon module map (awards, high-centrality connections, access to cashflow, communities):
+1. *Awards* → already held: Influence → Industry Recognition → Awards. No change.
+2. *Communities* → Networks → Community holds communities one belongs to. **New category** `communities-led` («Communities led or hosted»: an audience, a membership, a school the person convenes) under Networks → Community, because hosting a community is a different asset from belonging to one.
+3. *High-centrality connections* → **new sub-type** `key-connections` («Key connections») under Networks, categories: super-connectors · decision-makers and gatekeepers · bridges between communities · funders' circles. The existing sub-types sort networks by kind of group; centrality is about single people who sit on many paths, so it needed its own place.
+4. *Access to cashflow* → **new category** `cashflow-access` («Access to others' cashflow»: budgets, grant pools, revenue shares or sponsor money one can direct but does not own) under Material Resources → Financial Capital.
+Code mirror: not changed (code is built through @claude issues). Matchmaking (`docs/02-strategy/matchmaking_strategy.md`, `type_id`) still reads the 6 code types.
+
 **Contact**
 Aleksandr
 

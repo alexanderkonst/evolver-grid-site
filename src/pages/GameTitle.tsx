@@ -20,9 +20,14 @@ import "./GameTitle.css";
 
 const HERO_SRC = "/game/hero_forest.webp";
 /** Title door etalon (Sasha, 2026-12-09, «4-ая – ОНО»): his hand Я inside the crystal at the exact screen centre,
- *  rays as the 3D axes. RU first; EN/ES keep the old title until their hand names arrive. */
+ *  rays as the 3D axes. Each language has its own hand word (Sasha 2026-12-19 «давай поставим буквы на сайт»):
+ *  Я (ru), I (en), YO (es: Y as the grail, O as the vesica piscis). Layers are art objects with alpha, normal blend. */
 const DOOR_HERO = "/game/door/hero_door.webp";
-const DOOR_SIGN: Record<string, string> = { ru: "/game/door/ya_ru.png" };
+const DOOR_SIGN: Record<string, string> = {
+  ru: "/game/door/ya_ru.png?v=5",
+  en: "/game/door/i_en.png?v=5",
+  es: "/game/door/yo_es.png?v=6",
+};
 const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = {
   ru: {
     start: "СТАРТ",
@@ -30,6 +35,24 @@ const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = 
       ["Новая игра", "Открой свою Уникальность"],
       ["Загрузить игру", "Продолжи свой путь"],
       ["Об игре", "История · Комната инвестора"],
+      ["Code", ""],
+    ],
+  },
+  en: {
+    start: "START",
+    items: [
+      ["New Game", "Discover your Uniqueness"],
+      ["Load Game", "Continue your journey"],
+      ["About", "The story · Investor Room"],
+      ["Code", ""],
+    ],
+  },
+  es: {
+    start: "INICIO",
+    items: [
+      ["Nueva partida", "Descubre tu Unicidad"],
+      ["Cargar partida", "Continúa tu camino"],
+      ["Sobre el juego", "La historia · Sala del inversor"],
       ["Code", ""],
     ],
   },

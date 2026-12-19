@@ -19,6 +19,7 @@ status: "working draft v0.1 (2026-12-16; first run: self-improvement etalon)"
 when:
   - task: "Place any whole (business, craft, team, corpus, AI) on its seven notes: which note, what blocks, how the next is proven"
     at: "(W1–W7, quality filters F1–F4)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Seven Notes Wizard: place any whole on its growth path (v0.1, working draft)
 

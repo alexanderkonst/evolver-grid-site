@@ -1,5 +1,7 @@
 # Etalon of Trustworthy Documentation (v0.4, hypothesis)
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
 *Created 2026-12-16 on Sasha's yes (17:31 MST). Sasha, 13:22 MST: «пришло время эталона по достоверной и правильной документации информации в корпус».*
 
 **What it is for:** how a thought born in our conversation enters the corpus honestly. Neighbours: source integration (outside sources), template creation (how an etalon is born), meta-template (what any etalon is made of), the "one fact in one place" rule.

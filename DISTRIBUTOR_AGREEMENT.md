@@ -1,9 +1,9 @@
 # Distributor Agreement
 
-**Version 0.6 · October 30, 2026**
+**Version 0.7 · December 19, 2026**
 *This is a draft. The intent is binding; the legal language will tighten with counsel review before any first signature.*
 
-> **On where the 10% goes (v0.1 transparency note).** The revenue share defined in §3 currently routes to Alexander Konstantinov personally as **founder steward** — covering years of unpaid R&D, apparatus operating costs (Supabase, AI APIs, hosting, code maintenance), and founder compensation during bootstrap. This is the *founder-steward phase* of a declared three-phase trajectory toward a **governed purpose entity that cannot be sold**. The full evolution — threshold-triggered transition at ~25 active distributors, declared allocation buckets, distributor council governance at Phase 3 — is documented in [`docs/02-strategy/commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md). When this doc says "Commons" in §7 it refers to the *data commons* (opt-in anonymized artifacts); the *revenue commons* is the trajectory described in the treasury evolution doc.
+> **On where the Licence share goes (v0.1 transparency note).** The Licence share (10% of revenue above the free tier) defined in §3 currently routes to Alexander Konstantinov personally as **founder steward** — covering years of unpaid R&D, apparatus operating costs (Supabase, AI APIs, hosting, code maintenance), and founder compensation during bootstrap. This is the *founder-steward phase* of a declared three-phase trajectory toward a **governed purpose entity that cannot be sold**. The full evolution — threshold-triggered transition at ~25 active distributors, declared allocation buckets, distributor council governance at Phase 3 — is documented in [`docs/02-strategy/commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md). When this doc says "Commons" in §7 it refers to the *data commons* (opt-in anonymized artifacts); the *revenue commons* is the trajectory described in the treasury evolution doc.
 
 ---
 
@@ -19,28 +19,26 @@ Use the hosted Platform at [findyourtoptalent.com](https://findyourtoptalent.com
 
 **Pricing is currently bespoke per engagement.** Published tiers will be defined as the model matures through real pilots and community deployments. Until then, contact Alexander Konstantinov directly to discuss commercial use under Path A — the specific shape (onboarding fee, monthly per active member, flat community fee, hybrid) is calibrated to your context: individual use, community deployment, venture-studio cohort, network-state pilot, etc.
 
-On Path A, you owe NOTHING beyond the agreed subscription terms. The hosted Platform handles infrastructure, updates, AI gateway, billing — you just use it. No rev-share. No reporting. No audit. The subscription IS the commercial license.
+On Path A, you owe NOTHING beyond the agreed subscription terms. The hosted Platform handles infrastructure, updates, AI gateway, billing — you just use it. No Licence share. No reporting. No audit. The subscription IS the commercial license.
 
 **Path A is the right path for ~95% of commercial use cases.** Path B exists for the rare situation where hosted constraints don't fit (regulated industry, white-label brand requirements, custom infrastructure, sovereignty-critical deployments, etc.).
 
 ### Path B — Fork and self-host (this document)
 
-If you fork the Platform and run your own instance — modifying the code, hosting on your own infrastructure, operating under your own brand — the Distributor Agreement below applies. Summary: 10% rev-share above a $1,000/month free tier, opt-in commons contribution, attribution preserved, audit by exception.
+If you fork the Platform and run your own instance — modifying the code, hosting on your own infrastructure, operating under your own brand — the Distributor Agreement below applies. Summary: **Licence share** of 10% of revenue above a $1,000/month free tier, opt-in commons contribution, attribution preserved, audit by exception.
 
 > **The two paths are mutually exclusive on a given operation.** Path A means "use Sasha's hosted Platform." Path B means "run your own forked Platform." If you outgrow Path A and start forking, you cross to Path B. If you previously forked under Path B and decide hosted is simpler, you migrate to Path A.
 
-### Author revenue split (hosted platform)
+### Authors selling their own products
 
-*Owner decision, Aleksandr Konstantinov, 2026-10-30.* When an outside author (someone other than the Licensor) sells a course, micro-course or other product **on the hosted Platform**, the sale is split by who brought the buyer:
+*Superseded 2026-12-19, see [`business-model.md`](./docs/02-strategy/business-model.md) F2 and F3.* The author split of 2026-10-30 (two-thirds / one-third when the Platform brought the buyer, 90 / 10 when the author did) is withdrawn and is not a term of this agreement. It assumed that payment runs inside the Platform.
 
-| Who brought the buyer | Author | Platform |
-|---|---|---|
-| The Platform / the game | **two-thirds (66.6%)** | **one-third (33.3%)** |
-| The author themself | **90%** | **10%** |
+Current model, in force as a description, not as a condition of this licence:
 
-The Platform is paid for what it actually did: bringing the buyer earns a third, hosting a sale the author brought in earns a tenth. No flat Uber-style take on every sale.
+- A founder **outside** the founder collective may give the game a **Gift to the game**: voluntary, about 10%, only on sales the game brought through its free part. It is a gift on trust and cannot be enforced.
+- A founder **inside** the founder collective pays the **Collective share** (10% of all sales while a member, capped at 10x). It replaces the gift; never both on one sale.
 
-This is **not** the Path B revenue share. The 10% in §3 is what a fork-and-self-host Distributor owes on their own instance's revenue above the $1,000/month free tier; the author split above applies only to sales on the hosted Platform. Business-model context: [`monetization_strategies.md` §6](./docs/02-strategy/monetization_strategies.md#6-owner-decisions-2026-10-30-author-split-and-retro-pool). Methodology license: [`LICENSE.md`](./LICENSE.md).
+Neither is the **Licence share**. The Licence share in §3 is what a fork-and-self-host Distributor owes on their own instance's revenue above the $1,000/month free tier. Business-model context: [`business-model.md`](./docs/02-strategy/business-model.md). Methodology license: [`LICENSE.md`](./LICENSE.md).
 
 The rest of this document is **Path B** — the Distributor Agreement for fork-and-self-host operators.
 
@@ -79,15 +77,15 @@ Subject to your compliance with this agreement, the Licensor grants you a **non-
 3. **Use the methodology** — apply the playbook, frameworks, and protocols of the Platform in your commercial offerings, including using AI-generated artifacts in client work.
 4. **Sublicense to your end users** — your clients can use your Distributor Instance under your terms.
 
-This license is **conditional on the rev-share, reporting, and other obligations below**. License terminates automatically upon material breach (see §6).
+This license is **conditional on the Licence share, reporting, and other obligations below**. License terminates automatically upon material breach (see §6).
 
 ---
 
-## 3. Revenue Share
+## 3. Licence Share
 
 ### 3.1 Rate
 
-You owe the Licensor **10% of Platform Revenue**, paid monthly.
+You owe the Licensor the **Licence share: 10% of Platform Revenue** above the free tier in §3.2, paid monthly. The Licence share is a condition of this licence, not a gift.
 
 ### 3.2 Free Tier
 
@@ -107,7 +105,7 @@ Revenue share is calculated on **gross Platform Revenue** as defined in §1, bef
 
 ### 3.5 Refunds, Chargebacks, Disputes
 
-If a transaction is refunded or charged back, the corresponding revenue share is reversed in the next monthly settlement.
+If a transaction is refunded or charged back, the corresponding Licence share is reversed in the next monthly settlement.
 
 ---
 
@@ -115,9 +113,9 @@ If a transaction is refunded or charged back, the corresponding revenue share is
 
 The path of least friction is to integrate Stripe Connect into your Distributor Instance using the OAuth flow the Platform provides. When configured:
 
-- Every transaction through your Distributor Instance auto-splits 90% / 10% at the moment of payment.
+- Every transaction through your Distributor Instance auto-splits at the moment of payment: the Licence share (10%) goes to the Licensor, the rest (90%) to you.
 - You see your 90% in your Stripe dashboard immediately.
-- The 10% routes to the Licensor's Stripe account automatically.
+- The Licence share routes to the Licensor's Stripe account automatically.
 - No manual reporting required — Stripe handles the bookkeeping for both parties.
 - The free tier ($1,000/month) is reconciled at month-end via a credit if applicable.
 
@@ -209,7 +207,7 @@ For clarity:
 - **You cannot sublicense the underlying Platform code itself** as a standalone offering (e.g., you cannot resell the Platform code to other parties as a SaaS template). You can only operate Distributor Instances under your own brand for your own users.
 - **You cannot remove the LICENSE, LICENSE.md, or DISTRIBUTOR_AGREEMENT.md files** from your fork, even if you remove all UI references to them.
 - **You cannot use the Platform to deceive users** about the nature of the methodology, the source of the artifacts, or the existence of this Distributor model.
-- **You cannot circumvent the rev-share** by routing Platform Revenue through external entities to misrepresent it.
+- **You cannot circumvent the Licence share** by routing Platform Revenue through external entities to misrepresent it.
 
 ---
 
@@ -217,7 +215,7 @@ For clarity:
 
 ### 10.1 Termination by Distributor
 
-You may terminate this agreement at any time by ceasing all commercial use of the Platform and notifying the Licensor in writing. Outstanding revenue share through the date of termination remains due.
+You may terminate this agreement at any time by ceasing all commercial use of the Platform and notifying the Licensor in writing. Outstanding Licence share through the date of termination remains due.
 
 ### 10.2 Termination by Licensor
 
@@ -225,13 +223,13 @@ The Licensor may terminate this agreement upon **material breach** (non-payment 
 
 ### 10.3 Effect of Termination
 
-Upon termination, your commercial license ends. You must cease commercial operation of the Distributor Instance within 60 days. Outstanding revenue share remains due. Artifacts already generated for your users remain valid (they are theirs) — termination does not retroactively invalidate user-owned outputs.
+Upon termination, your commercial license ends. You must cease commercial operation of the Distributor Instance within 60 days. Outstanding Licence share remains due. Artifacts already generated for your users remain valid (they are theirs) — termination does not retroactively invalidate user-owned outputs.
 
 ---
 
 ## 11. Dual Licensing
 
-If the rev-share or commons-contribution model is incompatible with your organizational requirements (e.g., enterprise procurement that cannot accept rev-share clauses), contact the Licensor to discuss a **separate flat-fee commercial license**. Rates are set on a per-engagement basis based on scope and scale.
+If the Licence share or commons-contribution model is incompatible with your organizational requirements (e.g., enterprise procurement that cannot accept a Licence share clause), contact the Licensor to discuss a **separate flat-fee commercial license**. Rates are set on a per-engagement basis based on scope and scale.
 
 ---
 
@@ -245,7 +243,7 @@ This is not legal advice. Both parties are responsible for their own legal and t
 
 ## 13. Changes to This Agreement
 
-The Licensor may update this agreement to clarify language, add new optional contribution paths, or adjust terms in response to scaled-up operations. Substantive changes (revenue share rate, free tier, scope) will be **prospective only** — they apply to revenue earned after the effective date of the change, never retroactively. Existing Distributors will be notified at least 60 days before any substantive change.
+The Licensor may update this agreement to clarify language, add new optional contribution paths, or adjust terms in response to scaled-up operations. Substantive changes (Licence share rate, free tier, scope) will be **prospective only** — they apply to revenue earned after the effective date of the change, never retroactively. Existing Distributors will be notified at least 60 days before any substantive change.
 
 ---
 
@@ -268,7 +266,7 @@ The artifacts you generate are **yours**. You retain full ownership of the *cont
 The right to use your outputs *commercially* tracks the path under which you're using the Platform:
 
 - **Path A (hosted subscription)** — commercial rights to outputs are defined in your specific subscription agreement. Pricing and the exact scope of commercial use (personal use only / paid client work / agency / community deployment) are bespoke at this stage. Upgrading or extending the agreement at any time retroactively grants additional commercial rights to outputs already produced.
-- **Distributor Instance (Path B)** — outputs generated through your forked instance are part of the Platform Revenue surface and are governed by the rev-share, reporting, and other obligations of this agreement.
+- **Distributor Instance (Path B)** — outputs generated through your forked instance are part of the Platform Revenue surface and are governed by the Licence share, reporting, and other obligations of this agreement.
 
 ### 15.3 Methodology shape stays licensed
 
@@ -280,7 +278,7 @@ What you own is the *output*. What remains licensed under CC BY-NC-SA 4.0 is the
 |---|---|
 | Use, edit, publish, and own the outputs you generate | Re-publish the prompts, taxonomies, or sequencing as your own framework |
 | Upgrade tiers and retroactively gain commercial rights to existing outputs | Sell client deliverables produced on Tasting or Builder tiers |
-| Apply the methodology in your own thinking and offers | Operate a Distributor Instance commercially without the rev-share obligations of §3 |
+| Apply the methodology in your own thinking and offers | Operate a Distributor Instance commercially without the Licence share obligations of §3 |
 
 ---
 
@@ -288,7 +286,7 @@ What you own is the *output*. What remains licensed under CC BY-NC-SA 4.0 is the
 
 If a situation arises that this document does not address, the spirit to apply is:
 
-- **Distributors are partners, not licensees.** The 10% is a revenue share that sustains the apparatus all distributors use and, at Phase 2 threshold, flows into a governed purpose entity that cannot be sold (see [`commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md)).
+- **Distributors are partners, not licensees.** The Licence share (10%) sustains the apparatus all distributors use and, at Phase 2 threshold, flows into a governed purpose entity that cannot be sold (see [`commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md)).
 - **Friction is the enemy.** The simplest interpretation that honors both parties wins.
 - **Trust by default, audit by exception.** Most Distributors will be honest. The agreement is structured for that majority.
 - **The Commons is the long game.** Small short-term decisions should favor the long-term health of the shared dataset and the network of holons.
@@ -297,7 +295,9 @@ When in doubt, talk to the Licensor directly: [Telegram](https://t.me/integralev
 
 ---
 
-*v0.6 · October 30, 2026 · Added "Author revenue split (hosted platform)" before the Path B text: outside authors selling on the hosted Platform get two-thirds (66.6%) when the Platform brought the buyer (one-third, 33.3%, to the Platform) and 90% when they brought the buyer themselves (10% to the Platform). Kept distinct from the §3 Path B 10% revenue share. Owner decision by Aleksandr Konstantinov.*
+*v0.7 · December 19, 2026 · Names fixed for the three «10%» obligations (Gift to the game, Collective share, Licence share); the Path B revenue share is now called the Licence share (rate and $1,000/month free tier unchanged). The v0.6 author split is withdrawn (see v0.6 entry). Licensor unchanged. Issue #747; Sasha, 2026-12-19 05:48 MST.*
+
+*v0.6 · October 30, 2026 · **Superseded 2026-12-19, see business-model.md F2 and F3.** Added "Author revenue split (hosted platform)" before the Path B text: outside authors selling on the hosted Platform get two-thirds (66.6%) when the Platform brought the buyer (one-third, 33.3%, to the Platform) and 90% when they brought the buyer themselves (10% to the Platform). Kept distinct from the §3 Path B 10% revenue share. Owner decision by Aleksandr Konstantinov.*
 
 *v0.5 · May 20, 2026 (Day 77) · Removed the Path A subscription tier table (Tasting / Builder / Locked-in / Founders 50 / Ignition) — those tiers were a hypothesis, never actually enforced in practice, and pricing is still being arrived at through real pilots. Path A pricing is now stated as bespoke per engagement, published tiers to be defined as the model matures. §15.2 Generated Outputs updated to remove specific tier names; references the subscription agreement directly. Path B (10% rev-share fork-and-self-host) unchanged.*
 

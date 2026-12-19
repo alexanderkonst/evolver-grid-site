@@ -34,7 +34,11 @@ permissions:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     # Never blocks: a red table is information, and a broken runner must not stop a merge either.
     continue-on-error: true
     defaults:
@@ -79,13 +83,13 @@ jobs:
           PREVIEW_URL: ${{ steps.preview.outputs.url }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           CI: "true"
-        run: npx playwright test
+        run: npx playwright test --shard=${{ matrix.shard }}/3
 
       - name: Upload screenshots and report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-pass-artifacts
+          name: qa-pass-artifacts-${{ matrix.shard }}
           path: |
             e2e/artifacts/screenshots
             e2e/artifacts/html-report

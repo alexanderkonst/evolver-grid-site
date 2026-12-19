@@ -19,6 +19,7 @@ status: "draft v0.1 · 2026-12-14"
 when:
   - task: "Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor)"
     at: "draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # After the Session: the session becomes its products by itself
 
@@ -47,7 +48,7 @@ At most one question to Sasha before the run (which session, default: the newest
 | A1 Gather | Pull the full transcript from Fathom; the client's thread from Telegram or WhatsApp since the last session; photos from Mac Downloads dated that day; the CRM row and canvas | the session (who, when) | a source list with paths, all private | the transcript is whole (never a summary); each source is named or marked «none» |
 | A2 Mirror | Run [session-reflection.md](./session-reflection.md) | A1 | the reflection to Sasha, support first, one move | its quality gate passes |
 | A3 Book | Run Session series S1–S4 ([infographic.md](./infographic.md#session-series-client-work--the-book--v25-2026-12-07)) | A1 | reuse map, new cards as draft | lint and `book_build.py --check` pass; no client data on any card |
-| A4 Canvas | Update the client's working canvas with what the session settled; if it changed, the clean edition (§10) | A1, A2 | canvas new version | every change carries a timestamp from the transcript |
+| A4 Canvas | Update the client's working canvas by [unique-business-canvas.md §12](./unique-business-canvas.md#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-v10-2026-12-18) (U1–U6); if it changed, the clean edition (§10) | A1, A2 | canvas new version | every change carries a timestamp from the transcript |
 | A5 Client package | Session PDF (S5) + a message draft in Sasha's voice, in the client's language and channel: the same-day reflection of [session-script.md](./session-script.md) with the PDF attached | A3, A4 | PDF + draft message | every PDF page looked at; the draft names one next step for the client |
 | A6 Testimony | Mark verbatim lines worth a clip in the quote bank ([testimonial-clips.md](./testimonial-clips.md)) | A1 | candidates, consent «not asked» | verbatim only; nothing public |
 | A7 Release | Show Sasha the package in one message. On his «да»: send the A5 message and PDF from his account in the client's channel; write the CRM pulse; run S6 (one lesson back) and the growth check ([meta-template.md](./meta-template.md) §6b) | A2–A6 | sent message, CRM line, lesson line, trace line | nothing reaches the client before his «да»; the trace line is on the package |

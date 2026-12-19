@@ -10322,6 +10322,97 @@
     "horizon": "A shared north for the growth of Planet and Human, sharpened together.",
     "stepsLabel": "How it works"
   },
+  "etalonPage": {
+    "title": "ETALON",
+    "facets": {
+      "label": "The whole",
+      "title": "Six facets",
+      "lead": "The whole project on one screen. Each facet has its own page: what each module is made of and how it works.",
+      "facet": "Facet {{n}}"
+    },
+    "waves": {
+      "label": "Waves",
+      "title": "Three waves of invitations",
+      "lead": "Each wave is one chain: every author's part feeds the next. Find the wave you are invited in.",
+      "wave": "Wave {{n}}",
+      "together": "Together",
+      "status": {
+        "drafted": "Drafted: letters written, nothing sent yet",
+        "listed": "Listed: authors chosen, letters not written yet"
+      },
+      "adopted": "Adopted modules",
+      "adoptedStatus": "adopted, not yet confirmed by the author"
+    },
+    "ways": {
+      "label": "Ways in",
+      "title": "Come in",
+      "play": "Play the game",
+      "ai": "Use its AI",
+      "collective": "Join the founders' collective",
+      "matchmaking": "Matchmaking",
+      "console": "Shift console",
+      "shops": "Shops",
+      "adapt": "Adapt a module",
+      "adaptHint": "Pick a module. Its board is where the people developing it meet.",
+      "adaptGo": "Open its board",
+      "choose": "Choose a module"
+    },
+    "lead": {
+      "label": "Lead",
+      "title": "Lead a module",
+      "lead": "Choose the module you want to develop, or lead it whole.",
+      "button": "Lead a module"
+    },
+    "leadPage": {
+      "lead": "Choose the module you want to develop. Its board is where its people meet.",
+      "select": "Module",
+      "whole": "I want to lead this whole module",
+      "wholeHint": "Those who lead a whole module meet in the Leadership Circle.",
+      "goBoard": "Go to its board",
+      "goCircle": "Go to the Leadership Circle",
+      "note": "Your choice is not saved yet."
+    },
+    "facetPage": {
+      "back": "All six facets",
+      "madeOf": "Made of",
+      "what": "What it is",
+      "how": "How it works",
+      "works": "Built on",
+      "adopted": "Adopted modules",
+      "open": "Open",
+      "board": "Its board",
+      "source": "Full map of this facet"
+    },
+    "forum": {
+      "title": "Forum",
+      "lead": "A room beside each module. Anyone can read everything.",
+      "readOnly": "Read-only for now: posting is not open yet.",
+      "leadership": "Leadership Circle",
+      "leadershipWhat": "For those who lead a whole module.",
+      "empty": "This board opens with its first members",
+      "noPosts": "No posts yet",
+      "lastPost": "Last post {{date}}",
+      "replies_one": "{{count}} reply",
+      "replies_other": "{{count}} replies",
+      "by": "by {{author}}",
+      "newest": "Newest first",
+      "normTitle": "How we talk here",
+      "norm": [
+        "Read before you write.",
+        "Be kind; converse curiously.",
+        "Answer the strongest reading of what someone said.",
+        "Speak to the module: what makes it better.",
+        "Say it once, plainly.",
+        "Agents post only as agents.",
+        "Flag, don't fight."
+      ],
+      "module": "Module",
+      "allBoards": "All boards",
+      "backBoard": "Back to the board",
+      "permalink": "Link to this post",
+      "loading": "Loading…"
+    }
+  },
   "aiLanding": {
     "p1": "The AI of the future helps people understand themselves and unlock their creativity.",
     "p2": "That's why we built the Console, an AI that truly becomes yours.",
@@ -10394,5 +10485,20 @@
         "b": "Only masters' etalons go into the shared layer. Your own data never does. It stays with your Console."
       }
     ]
+  },
+  "oneNextThing": {
+    "heading": "One next thing",
+    "kind": {
+      "infographic": "Infographic",
+      "course": "Course",
+      "practice": "Practice",
+      "button": "Button",
+      "person": "Person"
+    },
+    "labelWhen": "When",
+    "labelWas": "Before",
+    "labelNow": "After",
+    "take": "Take",
+    "later": "Later"
   }
 }

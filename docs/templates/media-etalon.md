@@ -17,6 +17,7 @@ summary: "Every photo, audio, video or other digital object Sasha sends: sorted 
 status: "draft v0.1 (2026-12-12)"
 when:
   - task: "Any photo, screenshot, audio, video or file Sasha sends: sort it, name it, catalog it"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Media etalon: organize photos, audio, video and other digital objects
 

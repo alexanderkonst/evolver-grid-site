@@ -18,6 +18,7 @@ summary: "Any source (a link, essay, paper, book, post, repo, a long course, a c
 status: "v2.0 (2026-11-21)"
 when:
   - task: "Integrate a source on the stream (link, essay, paper, book, course, conversation): graph with authorship, use decided"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Source Integration: any source → graph → corpus → use → reflection
 

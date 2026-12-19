@@ -1,5 +1,7 @@
 # Etalon: the invariant of the whole system
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
 > **We help any whole, from a person to a planet, see its etalon, measure how far it has drifted, and take a step back to itself.**
 > Short: **Everything we build helps a whole return to itself.**
 > *(Sasha, 2026-12-14 19:18 MST: «да». RU: «Мы помогаем любому целому, от человека до планеты, увидеть свой эталон, измерить, насколько отклонилось, и сделать шаг назад к себе». Primitive: a whole returning to its etalon; Technology 205.)*

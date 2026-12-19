@@ -18,6 +18,7 @@ summary: "A grant, fellowship or accelerator application from first draft to sub
 status: "in use (MIT Solve 2027, from 2026-11-03)"
 when:
   - task: "Grant / fellowship / accelerator application"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Application loop: from first draft to a submission in Sasha's hand
 

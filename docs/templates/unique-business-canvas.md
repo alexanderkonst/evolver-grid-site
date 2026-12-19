@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: unique-business-canvas
 button: "Your business on half a page"
-version: 0.1.0
+version: 0.2.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -22,6 +22,9 @@ when:
     at: "#10-clean-edition-the-canvas-written-out-чистовик--etalon-v10-2026-12-09 , registered etalon"
   - task: "A person's unique business as a showable deck: «this is what you get» (14 cards, cover → one sentence → at a glance → one card per artifact → reality check, PDF + sheet)"
     at: "#11-showcase-edition-the-unique-business-in-pictures--etalon-v01-2026-12-10-candidate , candidate etalon (D14)"
+  - task: "After a session, bring a person's working canvas up to date: one current state on the six artifacts, new versions with scores and transcript timestamps, previous states kept below"
+    at: "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-v10-2026-12-18 , registered etalon"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Unique Business Canvas: one signal, refracted into a business
 
@@ -208,6 +211,27 @@ Name & surfaces · tribe (9+) · top talent (9+) · **Master Tuning Forks** (pri
 - Output: PDF (one card per page) + contact sheet. Renderer: [build_showcase.py](../assets/canvas/showcase/build_showcase.py) (uses the card kit from the session decks; moving the kit into the engine is open).
 
 **Check.** A stranger flips the 14 cards in two minutes and can say what this person does, for whom, how, and what it costs; the person reads it and says «это я».
+
+## 12. Canvas update after sessions: the working canvas catches up · etalon v1.0 (2026-12-18)
+
+*Approved by Sasha 2026-12-18 17:04 MST («утверждаю эталон, отличное решение!»). Born 2026-12-18 16:18 MST on Sasha's ask (chat): «Прочитай, затем обнови karimes_unique_business.md новой информацией из последних сессий, особенно последних двух… создай эталон по обновлению файла уникального бизнеса… используй эталон обновления эталонов, и обязательно ознакомиться с unique business template & unique business playbook». Written by [template-creation.md](./template-creation.md) W1–W5: W2 found a near etalon (this file; [after-session.md](./after-session.md) A4 names the step in one line), so this is a new version of this file, not a new file. First applied: a private client canvas, sessions 2026-12-12 and 2026-12-17 (run 1 below).*
+
+**Shift (W1).** was: session words pile up as dated nuance lists under an old «current state», the artifact list lags the scale (§3), and nobody can say in a minute where the business stands · now: after each session the working canvas leads with one current state on today's six artifacts, every new version carries its score and its timestamp from the transcript, and older versions move down unchanged · **check:** Sasha (or the person) reads the top block and says where each of the six stands, and every line there traces to a transcript timestamp or an older version in the same file.
+
+**Place.** L2 Business development, part of this file; step A4 of [after-session.md](./after-session.md); the clean edition (§10) is rendered from its result; the showcase (§11) reads it. Parent: this file v0.1.
+
+**Wizard (U1–U6).** At most one question to Sasha (which sessions; default: every session since the canvas's last dated state).
+
+| Step | Do | Input | Output | Gate |
+|---|---|---|---|---|
+| U1 Read | Read the canvas top (current state, artifact status) and the whole transcripts since its last state; the session PDFs are leads, the transcript is the source | canvas, transcripts | list of what each session settled, with timestamps | each claim has a timestamp; transcripts read whole, never only a summary |
+| U2 Sort by artifact | Put every settled thing under one of the six (§3 scale: Uniqueness · Myth · Tribe · Transition · Shift · Unique Offer; Shadow lives inside Uniqueness); the rest goes to product, method or parked | U1 | one row per artifact: new version or «no change» | nothing invented; a thing that fits none stays in the nuance list |
+| U3 Version | New version only where the session produced a new formulation: vX.Y + date + the person's score in their words; only a higher score replaces (law 3); a lower or unscored one stands as «candidate» next to the current | U2 | versioned lines | score is the person's own, quoted with its timestamp; «—» when not scored |
+| U4 Rewrite the top | One CURRENT STATE block on the six, dated «as of <last session>», newest on top; the previous state block moves down under «Previous states» unchanged (law 6: never delete a spoken version) | U3 | new top block | the old block is byte-identical below; the artifact status table matches the top |
+| U5 Nuance and open | Per session: verbatim lines that carry the change (with timestamps), what was parked, what is next | U1 | session sections | verbatim only; no other clients; no family talk |
+| U6 Release | Commit to the private ledger with one line per artifact changed; trace line; report in plain words; then the clean edition (§10) when Sasha asks | U4, U5 | commit, trace | private repo only; trace `Template: unique-business-canvas §12 v1.0 · Version: canvas vX · Shift check: unknown` |
+
+**Rules.** Private: client canvases live in the private ledger, never here. The artifact list comes from §3 only. Sessions and the playbook are Sasha's: this step records what the session settled and never proposes how to run the next one.
 
 ## Genealogy
 | Source | Date | Provenance | What it contributed |

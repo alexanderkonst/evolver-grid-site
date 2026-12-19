@@ -18,6 +18,7 @@ summary: "The mirror after a live session: support first, blind spots with times
 status: "v1 (first applied 2026-11-04)"
 when:
   - task: "Reflection after a client session"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Session Reflection: the mirror after a live session
 

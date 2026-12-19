@@ -7,14 +7,18 @@ import path from "node:path";
 import YAML from "yaml";
 
 const DIR = "docs/templates";
+// Adopted modules (etalon-protocol §5a) live in their own folder and join the same registry and feed.
+const SOURCES = [DIR, "docs/modules/adopted"].filter((d) => fs.existsSync(d));
 const cards = [];
-for (const f of fs.readdirSync(DIR).sort()) {
+for (const src of SOURCES) for (const f of fs.readdirSync(src).sort()) {
   if (!f.endsWith(".md") || f === "README.md" || f === "registry.md") continue;
-  const fm = fs.readFileSync(path.join(DIR, f), "utf8").match(/^---\n([\s\S]*?)\n---\n/);
+  const fm = fs.readFileSync(path.join(src, f), "utf8").match(/^---\n([\s\S]*?)\n---\n/);
   if (!fm) continue;
   const c = YAML.parse(fm[1]);
-  if (c?.protocol?.startsWith("etalon/")) cards.push({ ...c, file: `docs/templates/${f}` });
+  if (c?.protocol?.startsWith("etalon/")) cards.push({ ...c, file: `${src}/${f}` });
 }
+// Link to a card from docs/templates/ (registry, router, README live there).
+const rel = (id) => { const c = cards.find((x) => x.id === id); return c ? path.relative(DIR, c.file) .replace(/^(?!\.)/, "./") : `./${id}.md`; };
 
 const byId = Object.fromEntries(cards.map((c) => [c.id, c]));
 const usedBy = {};
@@ -40,7 +44,7 @@ const lines = [
   "| Button (the result) | Etalon | Input → Output | Part of | Feeds | Version | Author |",
   "|---|---|---|---|---|---|---|",
   ...cards.map((c) =>
-    `| ${esc(c.button)} | [${c.id}](./${c.id}.md) | ${esc(c.input)} → ${esc(c.output)} | ${c.parent === c.id ? "root" : `[${c.parent}](./${c.parent}.md)`} | ${(c.feeds ?? []).map((t) => (byId[t] ? `[${t}](./${t}.md)` : t)).join(", ")} | ${c.version} | ${esc(c.author)} |`),
+    `| ${esc(c.button)} | [${c.id}](${rel(c.id)}) | ${esc(c.input)} → ${esc(c.output)} | ${c.parent === c.id ? "root" : `[${c.parent}](${rel(c.parent)})`} | ${(c.feeds ?? []).map((t) => (byId[t] ? `[${t}](${rel(t)})` : t)).join(", ")} | ${c.version} | ${esc(c.author)} |`),
   "",
 ];
 fs.writeFileSync(path.join(DIR, "registry.md"), lines.join("\n"));
@@ -53,8 +57,12 @@ const fill = (file, table) => {
   if (!re.test(t)) throw new Error(`${file}: etalons markers missing`);
   fs.writeFileSync(p, t.replace(re, `$1\n${table.join("\n")}\n$2`));
 };
-const link = (c, at) => `[${c.id}.md](./${c.id}.md${at?.startsWith("#") ? at.split(" ")[0] : ""})${at ? " " + esc(at.startsWith("#") ? at.split(" ").slice(1).join(" ") : at) : ""}`.trim();
-const routes = cards.flatMap((c) => (c.when ?? []).map((w) => ({ c, w })));
+const link = (c, at) => `[${c.id}.md](${rel(c.id)}${at?.startsWith("#") ? at.split(" ")[0] : ""})${at ? " " + esc(at.startsWith("#") ? at.split(" ").slice(1).join(" ") : at) : ""}`.trim();
+// Compact cards may describe one task as a scalar rather than a route list.
+const routes = cards.flatMap((c) => {
+  const when = c.when == null ? [] : Array.isArray(c.when) ? c.when : [c.when];
+  return when.map((w) => ({ c, w: typeof w === "string" ? { task: w } : w }));
+});
 fill("template-router.md", [
   "| Task | Template | Result (= Controller button) | Phase Shift Technology |",
   "|---|---|---|---|",
@@ -63,7 +71,7 @@ fill("template-router.md", [
 fill("README.md", [
   "| Template | What it produces | Status |",
   "|---|---|---|",
-  ...cards.map((c) => `| [${c.id}.md](./${c.id}.md) | ${esc(c.summary ?? c.output)} | ${esc(c.status ?? "")} |`),
+  ...cards.map((c) => `| [${c.id}.md](${rel(c.id)}) | ${esc(c.summary ?? c.output)} | ${esc(c.status ?? "")} |`),
 ]);
 console.log(`router: ${routes.length} routes · README: ${cards.length} rows`);
 console.log(`registry: ${cards.length} etalons → docs/templates/registry.md, public/etalons.json`);

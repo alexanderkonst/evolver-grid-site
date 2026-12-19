@@ -19,6 +19,7 @@ status: "draft v1 (2026-11-27, first run: #562)"
 when:
   - task: "Testing and QA of anything (a PR, a feature, a release, a template): check it against its etalon chain, measure with machines, outsiders and people, close every deviation into a correction"
     at: "(children: qa-pass, roasting)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Calibration: return every thing to its etalon («Сверка с эталоном»)
 

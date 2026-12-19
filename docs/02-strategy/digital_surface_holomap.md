@@ -10,6 +10,7 @@ number: 6
 lens_type: layered
 cycle: "Push → Publish → Presence → Physical → Paid → Hidden"
 stages_section: "The 6 Tiers"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # The Digital Surface Holomap — The Projection Matrix
 

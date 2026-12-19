@@ -18,6 +18,7 @@ summary: "The one landing of every mini-training at `/academy/<slug>`: one compo
 status: "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)"
 when:
   - task: "Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Course Landing: one page per mini-training, one form for all
 

@@ -10,11 +10,14 @@ on:
     branches: [main]
     paths:
       - "docs/templates/**"
+      - "docs/modules/adopted/**"
       - "docs/holomaps/**"
       - "docs/02-strategy/*holomap*.md"
       - "docs/05-reference/money-studies/money_holomap.md"
       - "docs/ai/*holomap*.md"
+      - "docs/modules/**"
       - "scripts/check-etalons.mjs"
+      - "scripts/add-enrich-field.mjs"
       - "scripts/emit-etalon-registry.mjs"
       - "scripts/emit-holomaps.mjs"
   workflow_dispatch: {}
@@ -39,6 +42,9 @@ jobs:
       - name: Install the YAML reader only
         run: npm install --no-save --ignore-scripts --no-package-lock yaml@2
 
+      - name: Give every card the enrichment command (protocol v1.4, Sasha 2026-12-18 21:27; idempotent)
+        run: node scripts/add-enrich-field.mjs
+
       - name: Check every etalon card
         run: node scripts/check-etalons.mjs --strict
 
@@ -52,6 +58,7 @@ jobs:
           if git diff --quiet; then echo "registry already current"; exit 0; fi
           git config user.name "etalon-registry[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/templates/template-router.md docs/templates/README.md docs/templates/registry.md public/etalons.json public/holomaps.json
+          git add docs/templates docs/holomaps docs/core public/etalons.json public/holomaps.json
+          git add docs/modules docs/02-strategy docs/05-reference/money-studies docs/ai 2>/dev/null || true
           git commit -m "etalons: regenerate registry from cards [automated]"
           git push

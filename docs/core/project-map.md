@@ -1,6 +1,13 @@
 # Project map (Sasha, 2026-12-12; text v1 2026-12-14)
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
 > Source: Sasha's hand-drawn hexagon map (photo IMG_4444, stamped RECEIVED 12 DEC 2026). Text read by Hark, corrected and extended by Sasha 2026-12-14 13:53 MST. Recorded word for word. **Each line is a layer, by levels of depth** (Sasha: «каждая строка - слой, по уровням глубины»). Single source for the map; elsewhere link here.
+
+## The whole: Meta-Meta-Etalon (name, Sasha 2026-12-18)
+> Sasha, 2026-12-18 15:37 MST, verbatim: «But that is linked to the Meta-Meta-Etalon. Which btw is now the name of the entire whole thing.» Status: decided (his).
+
+**Meta-Meta-Etalon** = the entire whole on this map: Meta-Etalon, I (the game), the Console (Evolver AI and all AI work), the Etalons, the Theory of Everything, the Unique Collective. The **Meta-Etalon** keeps its meaning: the etalon of the holon (Form), one part of this whole ([etalon.md](./etalon.md)). This file is the home of the whole; elsewhere link here.
 
 Карта проекта, 2026-12-12
 Сверху: МЕТА-ЭТАЛОН · ВХОДЫ (дверь) · Я
@@ -78,3 +85,6 @@
 
 ---
 *Hark note on 3.2 (2026-12-14):* confirmed. The trinity **Форма · Рост · Путь** (Form · Growth · Path) was chosen by Sasha 2026-12-08 22:25 MST: Meta-Etalon / etalon of the holon = Form, etalon of building etalons = Growth, holonavigation = Path (its cycle See · Focus · Act, Technology 182). Sasha 2026-12-09: together they give aliveness. On the map the three are listed Form→Growth→Path and named in reverse order.
+
+---
+*Naming note (2026-12-19, issue #746; the map above is not edited):* the space in the level-1 panel that holds the project forum (2.14 Мессенджер, 2.15 Доска объявлений, module rooms and the Leadership Circle: [forum.md](../templates/forum.md)) is called **«Форум проекта»**. Sasha, 2026-12-19 05:27 MST, verbatim: «форум проекта (так и назовем давай это пространство в панели 1-ого уровня)». Order of the spaces that follow Uniqueness, in his words: коллектив, метч-мейкинг, эквилибриум, консоль ИИ, обучение, форум проекта, магазин ([uniqueness-line-2026-12.md §6.2](./synthesis/uniqueness-line-2026-12.md)).

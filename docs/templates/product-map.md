@@ -18,6 +18,7 @@ summary: "A whole business as one map: its niche of shifts (consciousness / phys
 status: "draft (worked example from `game_of_being_you.md` §17, 2026-10-28)"
 when:
   - task: "Whole business map of shifts × paths"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Product map: a business as shifts × paths
 

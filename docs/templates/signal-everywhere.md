@@ -15,6 +15,7 @@ examples: []
 feeds: []
 when:
   - task: "Carry a founder's signal from the canvas to every profile and surface"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Signal Everywhere ETALON: one signal, every profile
 

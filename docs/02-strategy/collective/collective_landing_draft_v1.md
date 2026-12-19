@@ -25,7 +25,7 @@ Founders who have walked the path at least to a clear Promise and a first offer,
 
 ## Terms
 
-- **10% revenue share** once your business earns. No equity, ever, and no pooling of anyone's investment money.
+- **Collective share: 10%** of your sales once your business earns. No equity, ever, and no pooling of anyone's investment money.
 - **Today** the 10% is held by Aleksandr as steward of the collective and partly funds shared infrastructure.
 - **Over 2027–2028** his roles pass step by step to members: trainers, founders running the program for others, people running operations.
 - **Later** the 10% moves to an entity that cannot be sold and that the members govern.
