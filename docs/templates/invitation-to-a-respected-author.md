@@ -1,0 +1,127 @@
+---
+protocol: etalon/v1
+id: invitation-to-a-respected-author
+button: "Your work, seen as a part of the whole"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A short letter in which a respected author sees what their own work unlocks as a part of a larger whole, why the writer sees them there, and one free door they can open or leave closed in under a minute"
+calibration: "The recipient could say in one line what their work unlocks here, the body is under 180 words, it names one piece of their work exactly, it asks one thing that costs them nothing, and a no costs them nothing"
+attunement: "Cut the letter to the named work, the unlock, the place in the whole, and one free door"
+input: "One body of work from the module map (author, the piece, its adopted card or map row), the whole it now sits in, and the writer (Sasha)"
+output: "One letter draft (subject + body), marked DRAFT, with its calibration line; nothing is sent without Sasha's yes"
+examples: []
+feeds: []
+shift: "Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha)"
+summary: "An invitation to a respected author (researcher, writer, founder) built on Sasha's move: show the unlock, say it comes from seeing them in a larger whole as a part, invite with no ask they pay for. Seven primitives (Name, Give first, Unlock, Place, Stand, One door, Cut) from an integral synthesis of 11 sources; Wizard W1–W8; calibration; worked example to Pine & Gilmore (DRAFT)"
+status: "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-synthesis-2026-12.md; no letter sent)"
+changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md"
+when:
+  - task: "Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite»)"
+  - task: "Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole"
+---
+# Invitation to a respected author: your work, seen as a part of the whole
+
+> Sasha, 2026-12-18 16:59 MST, verbatim: «получается что для каждого из трудов я могу показать анблок их в чем, верно? и сказать что это от того, что я их увидел в бОльшем целом как части и пригласить, так? значит надо эталон того, как писать приглашения уважаемым людям.»
+>
+> *Translation:* "So for each of the bodies of work I can show what their unlock is, right? And say that it comes from my having seen them in a larger whole as parts, and invite them, yes? So we need an etalon for how to write invitations to respected people."
+>
+> Also: «And as you do this, update whatever etalon you touch wherever you see an enrichment potential.» (same session)
+>
+> **Status:** draft v0.1, written by Evolver (Hark) on 2026-12-18. The three-move core is Sasha's; the primitives, wizard and thresholds are Evolver's synthesis from [invitation-synthesis-2026-12.md](../core/synthesis/invitation-synthesis-2026-12.md) (11 opened sources); anything without a source there is a guess. **Nothing is sent by this etalon.** Sending any letter is an outbound message and needs Sasha's yes to that exact draft and recipient (approval rules; warm contacts are his alone).
+
+## Meta-description
+- **Level / parent:** L2 · parent [meta-template.md](./meta-template.md). Used at step 4 «Invite» of [Etalon Protocol §5a](../core/etalon-protocol.md) (adopted modules). Input map: [module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md).
+- **Siblings:** [integral-synthesis.md](./integral-synthesis.md) (the method that produced the primitives), [source-integration.md](./source-integration.md) (how their work is woven in before the letter).
+- **As a part of the whole:** the whole grows by recognition, not recruitment (§5a); this letter is the moment the recognition is told to the person.
+
+## The core move (Sasha's three)
+1. **Show the unlock.** What their work gains, specifically, by being seen as a part of a larger whole: the open problem in their own frame it now meets, the function it now has, the people it now reaches.
+2. **Say where it comes from.** Plainly: «I see your work as a part of a larger whole, and here is its place.» Not flattery; the reason, which also tells them what we see their work doing.
+3. **Invite.** With no ask they must pay for (no money, no work, no call), and an easy yes or no.
+
+## The seven primitives (from the synthesis, §4)
+| # | Primitive | Does | Check |
+|---|---|---|---|
+| P1 | **Name** | one piece of their work, exactly, in their words (a quote or a title, with a year) | a stranger could find the piece from the letter |
+| P2 | **Give first** | the adoption is done before the letter: their card or map row exists, credited to them, with a link | the link opens and shows their name |
+| P3 | **Unlock** | what their work becomes as a part, in their own frame | they could say it back in one line |
+| P4 | **Place** | that this comes from seeing them in the whole, and where they sit | the place is named (module, function) |
+| P5 | **Stand** | one line on who writes and why; motive upfront; no apology; no claim beyond what is true today | no inflated status, no «proven» for a hypothesis |
+| P6 | **One door** | one small ask with its terms, plus an easy no | the ask costs them nothing; no reply is fine |
+| P7 | **Cut** | remove every word not serving P1–P6; courtesy in proportion | under 180 words in the body |
+
+## Wizard
+- **W1 · Pick the work.** One body of work from the module map with fit «strong» (or Sasha's choice). Read the opened sources in the map; open the author's own latest piece yourself.
+- **W2 · Check the gift exists (P2).** Their adopted card or map row is in the repo, credited, with source links. If not, stop: adopt first (§5a step 2). A letter without a done gift is an ask, not an invitation.
+- **W3 · Find the unlock (P3).** In their own frame: what do they themselves name as open, hard or next? Quote it. Then one sentence: what the whole adds there. Mark honestly what is a hypothesis.
+- **W4 · Write the place (P4).** One sentence: which part of the whole their work is, and what it does there. Use their words for their idea, ours for the whole.
+- **W5 · Choose the one door (P6).** Default: «look at the card and tell us whether it represents your work fairly; a yes, a no, or a correction are all welcome; no reply is needed.» Other doors, only one per letter: «would you want to steward this card?», «is there someone you'd point us to?». Never: a call, a meeting, money, a review of our whole, a deadline.
+- **W6 · Stand (P5).** One line: who Sasha is, why he writes. No titles we do not hold, no numbers we cannot show.
+- **W7 · Cut (P7) and calibrate.** Run the calibration below. Mark the draft `DRAFT, not sent`.
+- **W8 · After (continuation).** Only after Sasha's yes and his send: if no answer, one short follow-up after about two weeks, then stop. On a no: thank, ask nothing more, leave the card credited and marked «not confirmed by the author». On a yes or a correction: apply it, tell them what changed, and later tell them what happened through their module (the keynote rule: «Tell them how it went», [SABE](https://www.sabeonline.org/organising/inviting-a-keynote/)).
+
+## Template
+```
+Subject: <their idea in their words> as a part of <the whole, plainly>
+
+Dear <name as they sign>,
+
+<P1: the piece, quoted, with year.> <P3: the open part in their frame, one sentence.>
+
+<P2+P4: we have placed your work in <the whole>, credited to you: <link>. Its place: <module, function>.>
+<P3: what it gains there, one or two sentences; hypothesis marked as such.>
+
+<P4: I write because I see your work as the part of this whole that <function>.>
+
+<P6: the one door + the easy no.>
+
+<P5: name, one line, link.>
+```
+
+## Calibration (all must pass)
+1. **One-line unlock:** from the letter alone, the recipient could say in one line what their work unlocks here.
+2. **Under 180 words** in the body (salutation and signature excluded). *(Threshold is a guess from «about a paragraph» (McKenzie) and «two-liners» (Graham); adjust by results.)*
+3. **One named piece** of their work, findable.
+4. **The gift exists:** the link opens and shows their name.
+5. **One ask, free:** it costs them no money, no work beyond reading one card, no meeting.
+6. **An easy no:** the letter says that no reply, or a no, is fine.
+7. **Honest status:** nothing untested is called proven.
+
+## Anti-patterns (from the synthesis)
+Asking before giving. «Let's jump on a call.» A chapter title or a role assigned without their fit (Weiler: «This is the title of the projected chapter, are you willing to write it?»). Flattery with no named piece. Borrowed authority or fake urgency (Cialdini's line between influence and manipulation). A long description of our whole instead of their place in it. Two asks in one letter.
+
+## Worked example (DRAFT, not to be sent)
+**To:** B. Joseph Pine II & James H. Gilmore (module map B29, top 1 of 5). **Precondition before any send:** W2: their adopted card must exist and be linked (today they are a row in the module map, not yet a card); and Sasha's yes to this exact text.
+
+> **Subject:** «Charge for demonstrated outcomes», as a part of an open map of human change
+>
+> Dear Mr. Pine, dear Mr. Gilmore,
+>
+> In «Charging for Change» (May 2025) you write that one should «charge for the demonstrated outcomes your customers achieve». The open part in your own frame is the demonstration itself.
+>
+> We keep an open map of methods for human change, each credited to its author. Your Progression of Economic Value sits in it, under your names, as the part that says what is being paid for: [link]. Beside it we are testing a way to demonstrate the outcome: the person's own account of the change, checked for the marks of lived experience and chained over time. If it holds, the transformation stage gets the proof it needs to be priced. It is a hypothesis; we have not run it on real reports yet.
+>
+> I write because I see your work as the part of this whole that names what people are buying when they buy a change.
+>
+> Would you look at the card and tell us whether it represents your work fairly? A yes, a no or a correction are all welcome, and no reply is needed.
+>
+> Aleksandr Konstantinov · [link]
+
+**Calibration run (2026-12-18, Evolver):** (1) one-line unlock: «our way to charge for outcomes gets a way to demonstrate them» ✅ · (2) body 177 words (counted with `wc -w`) ✅ · (3) named piece: «Charging for Change», May 2025, quote from the [Substack post](https://transformationsbook.substack.com/p/charging-for-change) as cited in the module map ✅ · (4) gift exists: ❌ the card is not built yet (row B29 only), so the draft cannot go out · (5) one free ask ✅ · (6) easy no ✅ · (7) honest status ✅ (hypothesis named).
+
+*Names: «Joe» and «Jim» are how they are commonly known (from memory †, not checked); the formal salutation is used until confirmed.*
+
+## Genealogy
+| Source | Date | What it contributed |
+|---|---|---|
+| Sasha's message (quoted at the top) | 2026-12-18 16:59 MST | the three-move core; the request for this etalon |
+| [Etalon Protocol §5a](../core/etalon-protocol.md) | 2026-12-18 | Map → Adopt → Show → Invite → Pay; this etalon is step 4 |
+| [invitation-synthesis-2026-12.md](../core/synthesis/invitation-synthesis-2026-12.md) | 2026-12-18 | facets F1–F9, best-of S1–S11, primitives P1–P7 |
+| [integral-synthesis.md](./integral-synthesis.md) v0.2 | 2026-12-18 | the method (three core questions) |
+
+## Library of results
+| Date | Result | Why it entered | What it changed |
+|---|---|---|---|
+| (none yet: no letter has been sent) | | | |

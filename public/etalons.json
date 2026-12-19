@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 49,
+  "count": 50,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -665,7 +665,7 @@
       "protocol": "etalon/v1",
       "id": "integral-synthesis",
       "button": "Wholeness («Цельность»)",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -682,7 +682,8 @@
       ],
       "shift": "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)",
       "summary": "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner",
-      "status": "draft v0 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/)",
+      "status": "draft v0.2 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/; second: invitations to respected authors, docs/core/synthesis/invitation-synthesis-2026-12.md)",
+      "changes": "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results",
       "when": [
         {
           "task": "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
@@ -734,6 +735,36 @@
       "fed_by": [
         "conceptual-architecture"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "invitation-to-a-respected-author",
+      "button": "Your work, seen as a part of the whole",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A short letter in which a respected author sees what their own work unlocks as a part of a larger whole, why the writer sees them there, and one free door they can open or leave closed in under a minute",
+      "calibration": "The recipient could say in one line what their work unlocks here, the body is under 180 words, it names one piece of their work exactly, it asks one thing that costs them nothing, and a no costs them nothing",
+      "attunement": "Cut the letter to the named work, the unlock, the place in the whole, and one free door",
+      "input": "One body of work from the module map (author, the piece, its adopted card or map row), the whole it now sits in, and the writer (Sasha)",
+      "output": "One letter draft (subject + body), marked DRAFT, with its calibration line; nothing is sent without Sasha's yes",
+      "examples": [],
+      "feeds": [],
+      "shift": "Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha)",
+      "summary": "An invitation to a respected author (researcher, writer, founder) built on Sasha's move: show the unlock, say it comes from seeing them in a larger whole as a part, invite with no ask they pay for. Seven primitives (Name, Give first, Unlock, Place, Stand, One door, Cut) from an integral synthesis of 11 sources; Wizard W1–W8; calibration; worked example to Pine & Gilmore (DRAFT)",
+      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-synthesis-2026-12.md; no letter sent)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md",
+      "when": [
+        {
+          "task": "Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite»)"
+        },
+        {
+          "task": "Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole"
+        }
+      ],
+      "file": "docs/templates/invitation-to-a-respected-author.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -1387,7 +1418,7 @@
         },
         {
           "task": "After a session, bring a person's working canvas up to date: one current state on the six artifacts, new versions with scores and transcript timestamps, previous states kept below",
-          "at": "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-draft-v01-2026-12-18 , draft"
+          "at": "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-v10-2026-12-18 , registered etalon"
         }
       ],
       "file": "docs/templates/unique-business-canvas.md",
