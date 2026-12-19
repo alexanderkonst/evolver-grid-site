@@ -1,4 +1,4 @@
-"""P01 · Progression of economic value (Pine & Gilmore). Photo figure: five stone steps, one label per step. All text comes from the card spec."""
+"""T01 · Progression of economic value (Pine & Gilmore). Photo figure: five stone steps, one label per step. All text comes from the card spec."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "adp"))

@@ -130,6 +130,7 @@ chapters:
           - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
           - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
           - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}
+          - {id: T01, spec: economy/T01.card.yaml, status: approved v1}   # Pine & Gilmore progression of economic value; Sasha 2026-12-18 16:59 MST «Да, ставим в книгу.» (extends the 3.3 claim, W1)
       - number: "3.4"
         title: Founder-Market Fit Discovery
         claim: "Change the uniqueness, and everything downstream changes automatically."   # fmf-08 caption; BOOK.md: builds on 3.1 (DNA, uniqueness and myth) and 3.2 (the client is you)

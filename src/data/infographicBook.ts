@@ -212,6 +212,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "VI.01", title: "The client rates each of their goals on their own 0–10 scale", caption: "Rated at the start, the middle and the end.", image: "/infographics/book/laws/VI.01.png", status: "draft v6" },
       { id: "VI.02", title: "Each goal is compared to what you expected", caption: "At the end, one question for each goal: \"How far did it come true?\"", image: "/infographics/book/laws/VI.02.png", status: "draft v6" },
       { id: "VI.03", title: "Seen Change Gets Paid Fairly", caption: "Show clients what moved, in their own words. Never ask them to price it.", image: "/infographics/book/laws/VI.03.png", status: "draft v6" },
+      { id: "T01", title: "The highest-paid offer is the change in your customer", caption: "Pine & Gilmore, The Experience Economy (1999): each step up is worth more.", image: "/infographics/book/economy/T01.png", status: "approved v1" },
     ],
   },
   {
