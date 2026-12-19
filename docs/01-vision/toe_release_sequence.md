@@ -12,6 +12,9 @@
 
 ## The sequence
 
+*Order updated 2026-12-19 01:06 MST: Sasha «отлично, поменяй» to Evolver's proposal to put scientific matchmakers and networks first, since they open rungs 1–3 at once.*
+
+0. Scientific matchmakers who know many researchers across many domains (his examples: Diamantidis, MIT Media Lab), and networks of that kind (Singularity University), as their own wave of invitations.
 1. Researchers of a theory of everything itself.
 2. The researchers whose discoveries became milestones (modules) in the version we have integrated so far.
 3. Integral theorists and practitioners, and meta-systemic architects.
@@ -32,5 +35,5 @@
 
 ### What this adds
 - **Name in sends, for now** (Sasha 2026-12-19 01:05 MST: «пока что»): «a meta-study of universal ontologies». This honours the record's rule (it does not claim a theory of everything before a prediction).
-- **First wave, added (his):** scientific matchmakers, people who know many researchers across many domains at once (his examples: Diamantidis, MIT Media Lab; Singularity University). **Networks of that kind are a wave of invitations too.** Place relative to rungs 1–5 above: his call; Evolver's reading (guess): they open rungs 1–3 at once, so they go first or alongside rung 1.
+- **First wave, added (his):** scientific matchmakers, people who know many researchers across many domains at once (his examples: Diamantidis, MIT Media Lab; Singularity University). **Networks of that kind are a wave of invitations too.** Placed first (rung 0 above), on his «поменяй».
 - **Public living bibliography (his idea, status: proposed, not built):** a public, updating bibliography of everyone who contributed and what exactly, mirroring the systems we already have, so it is in effect a modular description of the whole system; it ends in an invitation to research collaboration. Today the sources sit in three places, not one, and mostly without quotes: prior art cited step by step in [universal_ontology_formalization.md](universal_ontology_formalization.md); external works B1–B103 mapped to modules in [the module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md); names by facet in [lineage/who-already-sees-it.md](lineage/who-already-sees-it.md). Publishing needs his yes.
