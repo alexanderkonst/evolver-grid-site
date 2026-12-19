@@ -10499,6 +10499,12 @@ Quotes from memory, not re-checked against texts.
 After: branching and growth, waves in the ocean of light, time as fluidity (§13, §15).
 Open: whether step 3 is a new act or the ray's own self-relation (pole, pole, and the line between them as third); carried both.
 
+**154.15 Octahedron first, then merkaba and cube; the 90° turn (Sasha 00:23 MST).** Words: «из 2Д меркабы получается сначала октаэдр, и он раскладывается на 3Д меркабу, и куб. Так? куб единственный дает полностью заполненный объем в 3Д, то есть он и есть объем. а 3Д меркаба … начинает вращаться вдоль своей оси на 90 градусов каждый раз, то есть она застывает в скольки положениях? или потом со временем переходы уже плавные? или же дискретные?»
+- [E] Order holds: extend the 8 faces of the octahedron until they meet: its one and only stellation is the stella octangula (two tetrahedra, Kepler 1619); the hull of that is the cube. Octahedron → 3D merkaba → cube.
+- [E] Among the regular solids only the cube fills space alone, without gaps. Octahedra and tetrahedra together also fill space (tetrahedral-octahedral honeycomb, «octet truss»): core and merkaba pieces fill space as a pair.
+- [E] A 90° turn about one of the octahedron's axes swaps the two tetrahedra (each lands where the other was); 180° brings each back to itself (checked). Positions where the merkaba coincides with itself: 4 per full turn about one axis; 24 orientations in all (rotation group of the cube, order 24; 48 with mirrors). With spin's double cover (Step 111) the octahedral half-turns lift to the quaternion group; a full return needs 720°.
+- [M] Discrete or smooth: geometry gives a discrete set of coinciding positions and smooth motion between them; the core «breathes» through the turn (vision §11.3a). The vision's own time line (§15.3: static → quasi-discrete → fluid) reads as discrete at the start, smooth later (§17.5: «the first action almost fully discrete»). Carried as reading R154turn [O], mixed.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
