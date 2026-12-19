@@ -46,3 +46,8 @@ One letter first (YO, richest), through all stages; the method then runs on Я a
 - Sasha: the hand style adds artistry, the artist is visible, game elements made by an artist look alive.
 - Rule: keep his painted surface, tremor and silhouette (no smoothing). Materials (gold, electrum, UV neon, black) are lifted over his paint; output clipped to his own silhouette. v1 smoothing retired.
 - v2/: ya, i, yo final2 RGBA; site-ready/ layers replaced with v2. Not on the site; publishing waits for «да».
+
+## 2026-12-19 · YO redrawn (v4) and all three doors live
+Sasha, 04:35 MST: «давай поставим буквы на сайт. Только учти что YO - это Y с углами и формой чаши грааля, а O в форме весики пайсис. Перенарисуй ее. А так - имплементируй все.»
+- Y: grail chalice built from straight lines with angles: rim tips → bowl corners → node, stem with a knop, foot mirroring the bowl. O: true vesica piscis (two equal circles, centres one radius apart), leaning right 12°. Shadows: Y to the right, O to the left. Geometry locked in v4-yo/geom_yo4.py + yo4-geom.json; material pass (gold leaf, white electrum, UV neon) clipped to it.
+- Site: Я /ru, I /, YO /es (commit 3fabca69), normal blend, layers in site-ready/.
