@@ -50,6 +50,16 @@
         "6": "Planear",
         "7": "Plantar"
       },
+      "moonVerb": {
+        "0": "suelta",
+        "1": "recibe",
+        "2": "mira",
+        "3": "equípate",
+        "4": "cosecha",
+        "5": "agradece",
+        "6": "nota",
+        "7": "anota"
+      },
       "dayWord": {
         "0": "Visión",
         "1": "Acción",

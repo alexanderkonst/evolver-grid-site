@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import { MOON_PHASES, getLunarState, type HolonicPhase } from "@/lib/equilibrium-cycles";
 import { PHASE_PLAN, semanticPositionFromLunarIndex, type EqPhaseName } from "@/modules/equilibrium/phasePlan";
 import { tr } from "@/lib/villageCopy";
+import { PHASE_VERB } from "@/lib/phaseVerbs";
 
 /**
  * Moon dial — the village map's small Equilibrium watch (village-as-dashboard step 2).
@@ -45,6 +46,8 @@ export type DialSector = {
   position: number;
   name: EqPhaseName;
   label: string;
+  /** The phase verb (K-ENG-9, phaseVerbs.ts), English: what you do in this phase. */
+  verb: string;
   moonName: string;
   beDo: BeDo;
 };
@@ -55,6 +58,7 @@ export const DIAL_SECTORS: DialSector[] = PHASE_PLAN.map((p) => {
     position: p.position,
     name: p.name,
     label: PHASE_LABEL[p.name],
+    verb: PHASE_VERB[p.name],
     moonName: p.moonName,
     beDo: BE_DO_BY_QUADRANT[quadrant],
   };

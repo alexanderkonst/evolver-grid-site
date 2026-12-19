@@ -1,3 +1,4 @@
+import { phaseVerbByIndex } from "@/lib/phaseVerbs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -112,10 +113,10 @@ describe.each(INSTANTS)("every surface agrees at $iso ($label)", ({ iso, phase }
     expect(html).toContain(`data-moon-pos="${pos}"`);
     expect(html).toMatch(new RegExp(`data-moon-segment="${pos}" data-moon-phase="${phase}" class="bio-clock__moon is-now"`));
     expect(html.match(/bio-clock__moon is-now/g)).toHaveLength(1);
-    const texts = [...html.matchAll(/<text[^>]*bio-clock__word[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].trim());
+    const texts = [...html.matchAll(/<text[^>]*bio-clock__word[^>]*>(.*?)<\/text>/g)].map((m) => m[1].replace(/<tspan[^>]*>.*?<\/tspan>/g, "").trim());
     expect(texts[0]).toBe(moonPhaseName(phase));
     expect(texts[1]).toBe(phaseWord(MOON_PHASES[phase].energy)); // the word is the engine's, not a stale override
-    expect(html).toContain(`aria-label="${moonPhaseName(phase)}, ${phaseWord(MOON_PHASES[phase].energy)}`);
+    expect(html).toContain(`aria-label="${moonPhaseName(phase)}, ${phaseWord(MOON_PHASES[phase].energy)}, ${phaseVerbByIndex(phase)}`);
   });
 
   it("the clock reads the moon from nowMs even when the cycles it was handed are a stale snapshot", () => {
@@ -124,7 +125,7 @@ describe.each(INSTANTS)("every surface agrees at $iso ($label)", ({ iso, phase }
       /data-ring="moon".*?(?=data-ring="week")/s.exec(html)![0],
       /data-moon-segment="0".*?(?=data-week-segment="0")/s.exec(html)![0],
       /data-moon="\d" data-moon-pos="\d"/.exec(html)![0],
-      ...[...html.matchAll(/<text[^>]*(?:moon-name|moon-word)[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]),
+      ...[...html.matchAll(/<text[^>]*(?:moon-name|moon-word)[^>]*>(.*?)<\/text>/g)].map((m) => m[1]),
     ];
     expect(moonPart(clock(ms, ms - 3 * 86_400_000))).toEqual(moonPart(clock(ms)));
   });
