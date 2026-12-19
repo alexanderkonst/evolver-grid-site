@@ -50,6 +50,7 @@ Derived from how the Autopilot run on #724 went (read the roadmap, take the next
 | A8 | **Document** | Document everything carefully: the change, where it lives, how to see it | one link per change |
 | A9 | **Status write-back (mandatory)** | **On each pass, write the latest status into every roadmap item touched** (§1.1). An item read but not changed keeps its line; an item changed has a new line | grep the roadmap for each touched item: the status line carries today's date |
 | A10 | **Enrich** | Update whatever etalon you touched wherever you see potential for enrichment; log in the etalon's changes ([etalon-protocol.md §7](../core/etalon-protocol.md)) | the report lists each etalon touched and what changed, or «nothing to enrich» |
+| A13 | **Publish at the end of every pass** (Sasha, 2026-12-19 06:52 MST: «И кстати добавь это к автопилоту. Чтобы в конце прогона ты публиковал проект.») | Last action of every pass, after the status write-back: publish the project on Lovable (project d60f1762-6406-4529-8ada-af24fdbcc605, Publish → Update; free, never type in the Lovable chat), then open findyourtoptalent.com once to see it is up. Skip only when nothing merged since the last publish | the live site shows main as of this pass, or the reason it was skipped |
 | A12 | **Report on the button** | When the pass was started by the button, the last line to Sasha is always the same two numbers: % of December rows done and the Hark limit left, plus a row that became done, if any. Never instead of them | the reply carries both numbers |
 | A11 | **Show** | Show Sasha every change compactly, and invite him to play the game himself: the main acceptance (Sasha, 2026-12-19 01:51 MST: «чтобы я сам сыграл в игру») | one short list with one clickable link per change |
 
@@ -102,6 +103,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 7. No status time is later than the clock at the end of the pass (A0).
 8. No row says «waits for an agent's limit» while another agent is free (A4).
 9. A button pass ends with % done and the Hark limit (A12).
+11. Every pass ends with a publish or a stated reason to skip (A13).
 10. Nothing a person sees is called done without the design gate and the browser walk along the QA and user-testing pathways (A6).
 
 ## 5. Register
@@ -128,6 +130,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 ## Changes
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-19 | 0.4.0 | A13: publish the project at the end of every pass (Sasha 06:52 MST) |
 | 2026-12-19 | 0.3.0 | Design gate in A6 and Check 10: cult-level, no AI slop, every detail, then a live browser walk along QA and user-testing pathways (Sasha 06:46 MST) |
 | 2026-12-19 | 0.2.0 | After the first button pass (Sasha 06:30 MST: «обнови все что считаешь нужным»): A0 orient and clock, A4 no idle rows, A12 the two numbers on every button pass; Checks 7–9 |
 | 2026-12-19 | 0.1.0 | First card (issue #743): the pass A1–A11, status vocabulary, hold list, Requirements |
