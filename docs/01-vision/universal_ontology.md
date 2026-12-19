@@ -154,6 +154,11 @@ Plain English: oscillation and the turn are two different things. Oscillation is
 > «продолжающиеся колебания и волны? то есть дыхание  вселенной, то есть продолжающееся самоотношение. Так ведь?»
 
 Plain English: what holds the knot of light together is the continuing oscillations and waves: the breathing of the universe, which is continuing self-relation. Kin to §21 (the whole breathes through its cells).
+### 22.9 Quality flows into quantity (01:40)
+
+> «так частоты вытекают. Просто люди такие вещи как частоты не видят в спектре, а видят только как значение. Но сама суть, качество частоты как таковой меняется плавно от рождения до кристаллизации в физику видную в 3Д мире материи. И в этом ответ. Само качество шагов перетекает в количество. По функции наиболее математически представляющей каждое преобразование. У тебя же есть уже конкретные математические преобразования под каждый шаг? Не понимаю чего ты ждешь. Давай видеть всего слона.»
+
+Plain English: the frequencies follow from the chain. People see a frequency only as a value, not as its quality; but the quality of frequency changes smoothly from birth to crystallization into the physics visible in the 3D world of matter. The quality of each step flows into quantity, through the function that best represents each transformation mathematically. See the whole elephant.
 
 ---
 

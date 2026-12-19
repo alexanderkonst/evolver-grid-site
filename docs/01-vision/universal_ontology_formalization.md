@@ -10606,6 +10606,33 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 
 **157.5 Ledger (T155).** Inputs 13 → 13. Seams: S_bind narrowed to S_breath (what fixes each knot's frequency); none closed. Contradictions 0; one sub-reading failed against data (electron size) and is recorded. Own number: none: the Compton relation translates mass into frequency but leaves one free number per particle. The chain gives a number only if it fixes the breathing frequencies or their ratios. Grade D.
 
+## Step 158. The whole elephant: one transformation per step, quality into quantity (Sasha 2026-12-19 01:40 MST, vision §22.9)
+
+🔗 Words: «Само качество шагов перетекает в количество. По функции наиболее математически представляющей каждое преобразование… Давай видеть всего слона.»
+
+**158.1 The map.** Each level of the cascade (Step 156) with the function that represents its transformation and the quantity it leaves behind. [E] for each function as mathematics; [M] for its assignment to the level.
+
+| Level | Transformation | Function | Quantity it leaves |
+|---|---|---|---|
+| L0 point | something from nothing | 0 → 1 | the unit |
+| L1 self-relation | the mark re-enters itself | x = −1/x (re-entry; Spencer-Brown, Kauffman) | x = ±i: the first quality, a number that is not a size |
+| L2 oscillation | return into oneself | multiplication by i; continuous e^{iωt} | period 4; a frequency ω (the one scale) |
+| L3 pulse, ray | out and back, the diameter | f(t−x)+g(t+x) (d'Alembert); λν = c | the speed c: length per period |
+| L4 time | presence of process | count of events, growth N(t) (P104-grow) | proper time as a count |
+| L5 turn, angle | ray related to itself; potential bends | rotation in the plane, three equal terms | angle 2π/3, cos = −½ |
+| L6 2D merkaba | triangle related to itself | v ↦ −½ v (point inversion with halving) | factor −½; 6-fold |
+| L7 space | 90° look into the centre | antiprism lift; stellation; symmetry group of the cube | 3 axes; √2, √3; tetrahedron = 1/3 of the cube, octahedron core = 1/6; 24 orientations (48 with mirrors) |
+| L8 light | oscillation carried as a turn | Maxwell field; SU(2) → SO(3) | helicity ±1; 720° (factor 2) |
+| L9 growth | multiply, then branch | exponential e^{N}; curvature dilution e^{−2N} | Ω_k > 0 (sign) |
+| L10 matter | knot held by breathing | Hopf map S³ → S² (integer linking); m = hν/c² | integers (knot counts); mass = frequency |
+
+**158.2 Where the frequencies come from (the route Sasha names).** [M] If a knot is held by breathing inside the space of L7, its breathing frequencies are the standing modes of that space: the eigenvalues of the wave operator (L3) on the cell the geometry gives (L7). Ratios of such frequencies are fixed by geometry alone, with no free number: for a cube cell, f ∝ √(n₁²+n₂²+n₃²) (1 : √2 : √3 : 2 : …); for the tetrahedron and octahedron cells the spectra are known (Lamé for the equilateral triangle, extended for some simplices). Then mass ratios = frequency ratios (L10). This is quality flowing into quantity through the functions of the map: geometry (quality) → spectrum (quantity).
+- [E] What is exact: the spectra of these cells are computable.
+- [O] What is not yet fixed: which cell (cube, octahedron, tetrahedron, or the stella's pieces), which boundary behaviour, and which modes are «knots». Each choice must come from the chain (L5–L10), not from the data.
+- Discipline (standing rule): the chosen cell, boundary and mode rule are written down before any comparison with measured masses; then compared once. Comparison is not done in this step.
+
+**158.3 Ledger (T155).** Inputs 13 → 13. Seams: S_breath now has a concrete route (spectrum of the L7 cell). Contradictions 0. Own number: not yet; the route can give dimensionless ratios once cell, boundary and mode rule are fixed by the chain. Grade D, route to C or better.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -10694,6 +10721,7 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 84. S_lift / S_turn (Step 155): the 90° turn read as one more self-relation (§22.4, [O]); discrete coinciding orientations (24) with smooth motion between, vision time line reads discrete then fluid; untested. S_three now rests on P154-tri (mixed), I111assoc unnecessary for the count.
 85. S_bind (Step 156): matter as a stable knot of light needs a nonlinear self-interaction; read as self-relation (R156bind); measured light-on-light is far too weak; what holds the knot is open. Integers of matter as knot counts (R156int), candidate.
 86. S_breath (Step 157): what fixes each knot's breathing frequency (mass = Compton frequency, R157mass); size ≈ ħ/mc fits the proton (ratio 4.00, Haramein coincidence flagged, foil only), fails for the electron as a radius.
+87. S_cell (Step 158): which cell (cube, octahedron, tetrahedron, stella pieces), boundary and mode rule the chain fixes for the breathing knots; to be written before any comparison with masses.
 
 ## Sources
 
