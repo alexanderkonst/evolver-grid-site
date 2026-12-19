@@ -10482,6 +10482,13 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 - [M] Why interchangeable at the root: there is no measure yet (Def 73, order before geometry); a longer side would need a ruler from outside, and at the first act there is no outside. With nothing to make one relation differ in size from another, they do not (sufficient reason). Same law at every point (R111stat) gives the same for the lift (I154eq).
 - [O] Carried, not decided: the roles differ (child, father, mother, 154.8). Reading: roles are qualities, not lengths; difference of role does not give difference of size at the root. Size differences, if any, come later with time and growth (P104-grow). Status of I154eq: mixed, grade of the argument M, not E.
 
+**154.13 Traditions on the equal triad (Sasha 00:17 asked).** [O], parallels only, not support.
+- Christian Trinity, Athanasian Creed: three persons, «none is greater or less than another», «coequal»; Aquinas: the persons are subsistent relations (difference = relation, not size), as in 154.12.
+- Sāṃkhya: unmanifest nature (prakṛti) is the three guṇas in equilibrium (sāmyāvasthā); manifestation begins when the equilibrium is disturbed. Parallel: equal at the root, inequality comes with unfolding (P104-grow).
+- Kashmir Shaivism (Trika): one consciousness with three powers, will, knowing, action (icchā, jñāna, kriyā), none prior.
+- Dao De Jing 42: one gives two, two gives three, three gives the ten thousand things (three as the generator, not the equality).
+Quotes from memory, not re-checked against texts.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
