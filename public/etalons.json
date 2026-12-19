@@ -217,7 +217,7 @@
       "protocol": "etalon/v1",
       "id": "console-button",
       "button": "🔘 Any method, one press away",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -231,8 +231,8 @@
         "console-buttons-four-fields"
       ],
       "shift": "188 Holonic App Store",
-      "summary": "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7",
-      "status": "v1 (2026-12-06; replaces the meta-template addendum)",
+      "summary": "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7; Requirements (which buttons or shifts must be done or bought first) and Price (Fibonacci ladder) on every button",
+      "status": "v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)",
       "when": [
         {
           "task": "Turn a template into a console button (AI OS or My AI console)"
@@ -246,7 +246,7 @@
       "protocol": "etalon/v1",
       "id": "console-buttons-four-fields",
       "button": "Four fields for every console button",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "console-button",
@@ -258,7 +258,7 @@
       "examples": [],
       "feeds": [],
       "summary": "The four fields of the awakened holon (Input, Output, Examples, Place; meta-template §6a) for every button of the My AI console registry (the five Phoenix chain buttons): what each needs, what each gives, which button feeds which",
-      "status": "v1 (2026-12-12; issue #693)",
+      "status": "v0.2 (2026-12-19; Requires and Price columns, issue #743); v1 (2026-12-12; issue #693)",
       "when": [
         {
           "task": "Fill or check the four fields (Input, Output, Examples, Place) of a console button"
