@@ -87,7 +87,7 @@ const STEPS: Step[] = [
     deeper: {
       // Sasha 2026-12-19 03:16 MST: «линкуй ее в /etalon» (the One Act landing of the Theory of Everything).
       label: "Theory of Everything: One Act, a meta-study of universal ontologies",
-      href: "https://hark.com/site/d34c64f6-87d9-4104-9096-c936382983d5",
+      href: "/theory",
     },
     today: "Playable, roughly v0.8",
     next: "v1.0 beta likely in January",

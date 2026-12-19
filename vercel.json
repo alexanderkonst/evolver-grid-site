@@ -29,7 +29,15 @@
       "destination": "/business/index.html"
     },
     {
-      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|business|ai/?$|.*\\..*$).*)",
+      "source": "/theory",
+      "destination": "/theory/index.html"
+    },
+    {
+      "source": "/theory/",
+      "destination": "/theory/index.html"
+    },
+    {
+      "source": "/((?!api|assets|commercial-os|karime|prisms|regeneration|network-states|consciousness|metacrisis|business|theory|ai/?$|.*\\..*$).*)",
       "destination": "/index.html"
     }
   ],

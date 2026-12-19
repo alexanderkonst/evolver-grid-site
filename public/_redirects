@@ -21,5 +21,9 @@
 /unique-business   /business   301
 /unique-business/   /business   301
 
+# Theory of Everything landing (static), Sasha 2026-12-19 04:07 MST.
+/theory   /theory/index.html   200
+/theory/   /theory/index.html   200
+
 # SPA fallback for the React app (everything else).
 /* /index.html 200
