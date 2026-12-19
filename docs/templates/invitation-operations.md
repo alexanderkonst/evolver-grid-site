@@ -21,6 +21,7 @@ changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; p
 when:
   - task: "Run a campaign of invitations to authors of adopted modules (Etalon Protocol §5a step 4 «Invite»)"
   - task: "Triage a reply from an invited author, or decide the next move on any invitation"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Invitation operations: every invitation, from listed to live
 

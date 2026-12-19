@@ -22,6 +22,7 @@ changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; p
 when:
   - task: "Choose the first wave (or any next wave) of authors to invite to confirm their adopted modules (Etalon Protocol §5a step 4 «Invite»)"
   - task: "Re-rank who comes next after a reply arrives"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Invitation strategy: whom to invite first, and in what order
 
