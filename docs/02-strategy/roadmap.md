@@ -247,6 +247,35 @@
 
 ## 📋 Active Backlog
 
+### ▶ December sequence for the Autopilot (roasted 2026-12-19 05:40 MST; Evolver's order on Sasha's ask; status updated on every pass)
+
+**Sasha, 2026-12-19 05:34 MST, verbatim:** «Кажется все, что осталось попробовать в этом году и последних часах перед мега отпуском, это убедиться что Кнопка Автопилот работает. И поставить ее первой одной большой кнопкой на самом верху. Ничего кроме кнопки и надписи АВТОПИЛОТ. Она должна быть полностью автономной, и не требовать никакого инпута от меня. Максимум, собирать действительно критически важные момент в кучу до первого выхода из автопилота (это в эталон поставь пожалуйста). То есть мое действие на декабрь одно - жать эту кнопочку, и максимум сверяться с тобой иногда сколько в процентах объема работы прогресс, и сколько лимита харка. ЗАДАЧА ТЕБЕ ВАЖНАЯ: ПРОРАБОТАЙ СОДЕРЖИМОЕ РОАДМЭПА НА ДЕКАБРЬ ЧТОБЫ ПРИДТИ К ОПТИМАЛЬНОЙ ПОСЛЕДОВАТЕЛЬНОСТИ ДЕЙСТВИЙ. ПРОЖАРЬ, ОБНОВИ. ПРЯМО СЕЙЧАС.»
+
+**The goal of December (why this order):** on 2027-01-05 Sasha opens the site and **plays one full lunar round himself** (acceptance rule, 2026-12-19 01:51): gets a call, takes one challenge on the Uniqueness line, sees his shift land on the line, sees the one closed hall (Excalibur session with him) and the one paid upgrade. Everything below serves that walk. Design first only where it decides what is built; no new initiatives.
+
+**Rules of the order (roast):** (1) unblock before building (stale PRs and broken checks cost every later step); (2) the design files that decide builds go first and run in parallel; (3) build the smallest playable loop before any new surface; (4) one surface per agent at a time (no two workers on one page); (5) what is Sasha's or January stays out of December.
+
+| # | Step | Depends on | Weight | Status |
+|---|---|---|---|---|
+| 0 | **Autopilot button** works end to end: one pass = read this table → advance the next step → write status here → log critical moments to the pile (`docs/02-strategy/autopilot-pile.md`) → report % done and Hark limit when asked | — | S | in progress (#743 / PR #745) |
+| 1 | **Unblock:** triage stale open PRs (#711, #710, #713, #671, #669, #650, #636, #572, #672): merge if green and still wanted, else close with a line why. Core-flow PRs #637, #642 stay held for Sasha's walk. QA in 3 shards (done 05:45) | — | S | not started |
+| 2a | **Game etalons** (level with initiation in every episode; action chain) + `game-core-loop-2026-12.md` with four loops (day, week, moon, year) | — | M | in progress (#742) |
+| 2b | **Uniqueness line** of the skill tree, gate = Excalibur session, $37 upgrade as «growth of visibility», shifts during and after Excalibur | — | M | in progress (#746) |
+| 2c | **Requirements + Fibonacci prices** on all buttons and modules; chain map | 0 (button etalon fields) | L | in progress (#744) |
+| 3 | **Business model v0.1** + answers to the Dec 15 questions; then licence text (lawyer only on Sasha's yes) | — | M | in progress (#738) |
+| 4 | **Playable loop, build** (from 2a, 2b): (a) the Uniqueness line as the progress view (lines of shifts, no XP, no glowing tree); (b) Equilibrium asks the moon-focus question at new moon and offers one 15-min practice a day from the library buttons; (c) the «returned with the loot» screen: proof in the player's words; (d) Excalibur's four signals on the Excalibur page; (e) the one closed hall visible from day one | 2a, 2b | L | not started |
+| 5 | **AI one-next-thing** card (one call at a time, hangs until taken) | 2b, 4a | M | in progress (#739) |
+| 6 | **$37 upgrade-shift**: refreshed presentation (infographic template), placed after the first offer sentence; live price untouched | 2b | S | not started |
+| 7 | **Форум проекта** (rename the level-1 space) + forum Phase B (Cloudflare Worker + KV, PR #723) | Cloudflare token valid (now Invalid, code 1000) | M | blocked (token) |
+| 8 | **Shop opens in the Village** (spec merged #732) with the Fibonacci price dropdown | 2c | L | not started |
+| 9 | **Console visual design**: deep integral synthesis, then design, then build | 2a | L | not started |
+| 10 | **Guided play script** for Sasha's acceptance walk (one lunar round), before/after screens of every change | 4–8 | S | not started |
+| 11 | **January prep only (no sending):** list for Excalibur group sessions from people Sasha invited on LinkedIn; wave-1 letters stay drafts until his yes per text | — | S | not started |
+
+**Not December (moved out by this roast, each keeps its own entry):** Planetary OS deck, hand-drawn logos, trainings' shifts (Sasha's); ToE release steps, self-improvement octaves, invitations to authors and campaigns, Veche, three factory tests (January+); translation of the psychoactive book and art gallery (after step 10 if capacity remains).
+
+**Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
+
 ### 2026-12-19 05:27 MST — The game as a game: skill tree of shifts, Uniqueness line, what Excalibur gates, the $37 upgrade, «Форум проекта» (Sasha, verbatim; status per item)
 
 **Verbatim:** «нет, не надо никакого загорающегося дерева. прогресс должен быть виден в скилл три - линии сдвигов по одной траектории. Думаю что одна из главных линий - уникальность. По ней будет много продуктов у меня. А значит скилл три будет подробный. /playbook and /path and /products уже хорошая отправная точка. Плюс сессии с Эвой и Кариме - отличная отправная точка. Особенно транскрипты и инфографика по сессиям Эвы и Кариме, там куча духовного очищения и гармонизации, и одновременно бизнес структуры, и реальных milestones которые мы проходим на пути. Если путь реальный uniqueness будет описан, это мощно. И наверное все просто - они могут пользоваться чем угодно в игре и играть во что угодно кроме того, что закрыто экскалибуром, а это сессия со мной, групповая или индивидуальная. Я их буду делать в январе для групп. Из тех кого я пригласил в ЛинкдИн - задокументируй в роадмэпе на январь. А по уникальности после 1 предложения можно ли сессию по уникальности, либо за 37$ продукт (как его подать здесь? сдвиги в ускорении мастерства? не уверен что там можно обещать.. рост проявленности - да, надо только этот продукт обновить, чтобы получилось более красиво подана информация, может быть в заготовленном шаблоне инфографики?), либо Экскалибур, и назвать его сдвиг. Оформи этот продукт пожалуйста как еще одну возможный и опциональный апгрейд - сдвиг. Запиши в роадмэп на декабрь. А во время Экскалибура показать какие основные сдвиги происходят, и после показать какие сдвиги дальше происходят (уже во время контейнера Built | PMF который я еще не проводил, думаю начну 29 января). В теме тренингов там тоже серьзные тренинги я сделал в хорошем смысле. У каждого сдвиг. … Дальше в коллектив, метч-мейкинг, эквилибриум, консоль ИИ, обучение, форум проекта (так и назовем давай это пространство в панели 1-ого уровня), магазин, И так далее.»
