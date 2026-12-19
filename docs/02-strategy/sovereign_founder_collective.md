@@ -194,6 +194,7 @@ $10k/$100k cap and should be re-run at $5k/$50k.
   how agencies and consultants bill. No fund, no securities apparatus.
 - **Never hold or pool anyone else's investment money.** That one rule keeps Sasha
   out of fund/securities regulation.
+  *(Pointer, «one voice» pass: the project-level fund question has Sasha's answer, 2026-11-20 15:53, «Fund: keep, but later (not this moon)», home: [golden_age_canon §6a](./golden_age_canon.md). It changes nothing in this file's rules.)*
 - Investors, if ever, do **direct** deals with graduated founders; Sasha takes a
   finder's fee as the scout. A pool, if one exists, is someone else's; he only
   feeds it deal flow.

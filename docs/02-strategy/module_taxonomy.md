@@ -310,7 +310,7 @@ Concept  Prototype  PoC   Alpha   MVP  Commercial
 | Version | **0.7** (Alpha) |
 | Master Result | Stuck in my head → Embodied daily practice |
 | Start | `/library` |
-| End | Practice complete → XP |
+| End | Practice complete → XP *(XP superseded: Sasha, map 2.9, 2026-12-14 13:53 MST: «Без XP, уровней и сравнения людей»; home: [project-map](../core/project-map.md))* |
 | Dependencies | None |
 
 **Submodules:**

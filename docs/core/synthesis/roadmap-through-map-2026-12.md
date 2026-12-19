@@ -428,7 +428,7 @@ Confidence: high on keeping sectors and on Calibration-per-module (it is our own
 
 ## 7b. Closed by Sasha's own decisions (Hark, 2026-12-15, on his «да» to «я сам закрываю всё, что уже решено твоими словами»)
 
-**C4 closed (Sasha, 2026-12-15 15:10 MST):** «Дверей много, но начнем с 6 ... Главная идея: это первичные грани гиперкуба. И мы знаем какие.» Many doors; first build six, one per primary face, which are the six sectors of the map. Existing pages: 1 Theory of Everything (no page yet), 2 Я / game `/` (+ `/you`), 3 Meta-Etalon `/etalon`, 4 My AI `/ai`, 5 Uniqueness, business, collective `/business` (+ `/collective`), 6 Etalons, technologies, products (`/products` and `/library`, not one door yet). Second circle, community doors: `/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/web3`. «The title screen is the only door in» (Game of Being You) now reads as the door of face 2 only.
+**C4 closed (Sasha, 2026-12-15 15:10 MST).** The verdict and his words live in one home: [roadmap, «Six doors first»](../../02-strategy/roadmap.md#2026-12-15--six-doors-first-the-door-and-its-rabbit-hole-sasha-1510-and-1531-mst) (moved there in the «one voice» pass; the list of existing pages is there too).
 
 Each line: conflict → what is now settled → whose words settle it.
 
