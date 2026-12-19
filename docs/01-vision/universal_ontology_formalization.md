@@ -10541,6 +10541,12 @@ Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три �
 - After three: the vision says rays multiply (two: 2D, three: 3D) and then branch (§13.4), fractal radial multiplication (§15.4), «три, и просто повторяется» (R118rep). So the next repetition gives branching, not a 4th dimension. Hark's «eight-step cycle = next dimension» (§20 note) is not supported by the vision as a dimension; kept only as «next octave of the cycle», [O].
 - Matter: the best place is §15.4 («устойчивые эквилибриумы движения энергии, и кристаллизацию во все более организованную материю») with §19.2 (constants as stable variants) and §15.5 (ocean of light): matter = stable equilibria of the motion of light. Formal counterparts already in the record: knotted field solutions (Hopfion, Step 81) and the etalon as invariant set (Step 153). A multi-step programme, not one step.
 
+**155.7 Oscillation and turn: analysis (Sasha 00:59: «разбери»).** Result: two motions, one shared piece of mathematics, one meeting place.
+- [E] Both use the quarter-turn i (i⁴ = 1). Oscillation: i acts on the phase, an internal plane (1 → i → −1 → −i, return into oneself). Turn: a rotation of direction in space, driven by a potential difference (§13.3). Same symbol, different spaces; identifying them would erase the difference between «inside» (phase) and «where» (direction), which the vision forbids (§22.7).
+- [E] Meeting place: circularly polarised light. As the phase advances, the field's direction turns in space; the photon carries helicity ±1 (measured). There the oscillation is carried as a turn without being the same thing.
+- [M] Link: this is where Step 108's seam S_one sits (photon spin 1 vs spacetime ripple spin 2): the turn carried by light is spin 1. Candidate route, not a derivation.
+- T155 for «identify them»: would remove one concept but contradict the vision → rejected. For «keep both, name the meeting place»: inputs 13 → 13, seams closed 0, contradictions 0, one new link (to S_one). Grade D.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
