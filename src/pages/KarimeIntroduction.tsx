@@ -63,7 +63,7 @@ const KarimeIntroduction = () => {
             <div className="ki-brand">
               <a href="#" className="ki-brand-link" aria-label="Karima Kuri, back to top">
                 <img className="ki-brand-logo" src="/karime/introduction/karima-logo.jpeg" alt="" width="64" height="64" />
-                <div className="ki-wordmark">Karima Kuri<span>Ceremony · Healing Arts · Leadership</span></div>
+                <div className="ki-wordmark">Karima Kuri<span>Ceremonialist · Healing Artist · Guidance to Leadership</span></div>
               </a>
             </div>
             <nav className="ki-nav" aria-label="Karima’s introduction">
@@ -220,7 +220,7 @@ const KarimeIntroduction = () => {
         <footer className="ki-footer">
           <div className="ki-container ki-footer-inner">
             <a href="#" className="ki-wordmark">Karima Kuri<span>Tiscareño</span></a>
-            <p>Ceremony · Healing Arts · Leadership</p>
+            <p>Ceremonialist · Healing Artist · Guidance to Leadership</p>
             <div className="ki-footer-links">
               <a href={TELEGRAM_HANDLE_URL} target="_blank" rel="noopener noreferrer">Telegram <ArrowUpRight size={14} aria-hidden="true" /></a>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
