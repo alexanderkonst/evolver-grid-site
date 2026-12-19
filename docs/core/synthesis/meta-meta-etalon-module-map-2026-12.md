@@ -1,11 +1,163 @@
-# Meta-Meta-Etalon · module map, prior art and assets · 2026-12-18
+# Meta-Meta-Etalon · module map, prior art and assets · 2026-12-18 (v0.2: correspondence map of all six facets)
 
-`Template: integral-synthesis + source-integration + holonavigation (combo, router Rule 1a) · Version: v0.1 · Shift check: unknown`
+`Template: integral-synthesis + source-integration + holonavigation (combo, router Rule 1a) · Version: v0.2 · Shift check: unknown`
 
 > Sasha, 2026-12-18 15:37 MST, verbatim: «But that is linked to the Meta-Meta-Etalon. Which btw is now the name of the entire whole thing.» And: «I invite people to bring their module. And people have probably created each part of this, they just haven't brought them together.»
 > Asked for in [integration-moment-2026-12-18.md §8](./integration-moment-2026-12-18.md) (Sasha: «ABSOLUTELY!!!»).
 > **Status:** research by Evolver, 2026-12-18. Every source below was opened on 2026-12-18 unless marked otherwise. A claim with no link is Evolver's reading and is marked *(guess)*. A year or fact marked † comes from Evolver's memory, not from the opened page. No outreach was made to anyone.
 > **Taxonomy change made with this doc:** see §4 and [module_registry.md, Asset Inventory System](../../05-reference/module_registry.md) (marked «Evolver, 2026-12-18, after the fact»).
+
+---
+
+## 0. v0.2 · the correspondence map of the whole (2026-12-18)
+
+> Sasha, 2026-12-18 21:08 MST, verbatim: «Сейчас мы посмотрели на экономику авторства/мастерства/трансформации, так? Это часть одного из шести граней мета-мета-эталона - грани уникальности (и коллектива, как его развития и его де-факто эталона). А помимо этих граней-модулей есть условно все остальные грани-модули, и в них в каждой есть подграни-подмодули, и есть модули в них и в их подмодулях, и так до бесконечности фрактального деления… И каждый модуль имеет под собой людей которые над ними работают. Многие из них видны. Можно модули начать разбирать на таксономию, имея их хороший список. Чтобы сделать хорошую карту, можно взять те модули которые мы уже создали и закартографировали. От них оттолкнуться, и составить карту соответствий модулей которые в системе мета-мета-эталон видны, тем созданным корпусам (в идеале), или bodies of work которые являются этими модулями.»
+>
+> Sasha, 2026-12-18 21:27 MST, verbatim: «значит есть некий целостный набор? и им можно сказать значит это - вместе с А, Б, В… мы формируем целое следующего порядка… И таким образом вся система может себя описать.»
+
+**Status:** v0.2 written by Evolver 2026-12-18 from the inventory done the same evening (facets and sub-facets from [project-map.md](../project-map.md), 49 sub-facets). **Kind:** the two quotes above and the direction (fractal facets → sub-facets → modules → the people behind each; a correspondence map from our modules to outside bodies of work; «together with A, B, C we form a whole of the next order») are **Sasha's**. The cluster readings («together» lines), the match grades and the gap list are **Evolver's reading *(guess)***. No outreach to anyone.
+
+**changes:** v0.1 (2026-12-18, 15:37 ask) module map by facet, B1–B45, prior art on the trigger, asset map → **v0.2 (2026-12-18, 21:08 + 21:27 asks)** added §0: one file per facet with sub-facets → our modules → outside works → match → «together» cluster; new works indexed B46–B103; §2.7 and §3 kept as the economy branch of facet 5; nothing removed.
+
+**Marks used in the facet files:** *opened* = page opened on 2026-12-18 (v0.1 entries B1–B45); *(s)* = known from a search excerpt, page not opened; *†* = from Evolver's memory, not checked against a page. Links for (s) and † works are canonical addresses, not opened in this pass. **Match:** *full* = the outside work does the same job, adoptable almost as is; *partial* = same direction, other reference point or scope; *gap* = no outside work found for our module, or no module of ours for a known need.
+
+### 0.1 The six facet files
+
+| # | Facet (project-map) | File | Sub-facets |
+|---|---|---|---|
+| 1 | Theory of Everything | [module-map-facet-1-theory-of-everything.md](./module-map-facet-1-theory-of-everything.md) | 8 |
+| 2 | I / the Game | [module-map-facet-2-i-game.md](./module-map-facet-2-i-game.md) | 15 |
+| 3 | Meta-Etalon | [module-map-facet-3-meta-etalon.md](./module-map-facet-3-meta-etalon.md) | 7 |
+| 4 | My AI / Console | [module-map-facet-4-console.md](./module-map-facet-4-console.md) | 6 |
+| 5 | Uniqueness, business, collective and collaborations | [module-map-facet-5-uniqueness-collective.md](./module-map-facet-5-uniqueness-collective.md) | 7 (+ economy branch = §2.7, §3 here) |
+| 6 | Etalons, technologies, products | [module-map-facet-6-etalons-technologies.md](./module-map-facet-6-etalons-technologies.md) | 6 |
+
+### 0.2 Compact tree
+
+```
+Meta-Meta-Etalon
+├─ 1 Theory of Everything ── ontology · math · physics · taxonomy of knowledge · applied theories · primitives · knowledge graph · research collab
+│     together: Koestler+Whitehead+Wilber+Fong&Spivak+Gnoli+NSM+Luhmann+Polymath
+├─ 2 I / the Game ── game · hero's path ①–⑦ · cult status · cult-game parts · navigation · villages · build-your-own · real centers · no XP · skill tree · growth systems · gallery · yellow pages · messenger · bulletin board
+│     together: Campbell+van Gennep+Turner+McGonigal+Deci&Ryan+Kegan+Bridges+Heroes III
+├─ 3 Meta-Etalon ── levels · Form·Growth·Path · catalog/router · Shift Shop · shift=product · app etalon · etalon=wizard+template
+│     together: Alexander+Gawande+Ostrom+Scharmer+Christensen+Agent Skills+Shape Up
+├─ 4 Console ── trinity · console of etalons · hyper-personalization · activation · harness+disappearing UI · token payment
+│     together: Licklider+Engelbart+Weiser+Matuschak&Nielsen+Agent Skills+OpenRouter
+├─ 5 Uniqueness & collective ── scanner · canvas · Excalibur/PMF · PMF/BUILT · modular collaboration · founders' collective · bounty
+│     └─ economy of authorship/mastery/transformation (§2.7, §3: Pine&Gilmore, Petitmengin, Vermersch, MSC, ORS, Hypercerts …)
+│     together: Hendricks+Gallup+ABCD+Osterwalder+Ellis/Vohra+Schön+Laloux+Gitcoin+Pine&Gilmore
+└─ 6 Etalons & technologies ── technology library · living etalons · infographics · interface design · insight→button · Equilibrium
+      together: Liberating Structures+Deming+Hypercerts+Neurath+Tufte+Rams+Forte
+```
+
+### 0.3 The system describes itself (Sasha 21:27, one line per facet; *Evolver's reading*)
+1. **Theory of Everything.** Koestler's holon, Whitehead's process, Wilber's quadrants, Fong & Spivak's composition, Gnoli's integrative levels, the semantic primes and Luhmann's slip-box together form one composable, process-holonic theory with its own atoms, shelves and graph, built in the open the way Polymath builds proofs.
+2. **I / the Game.** Campbell's journey, van Gennep's and Turner's passage, McGonigal's real-life games, Deci & Ryan's intrinsic motivation and Kegan's and Bridges' real growth stages together form a game whose levels are real developmental passages, played for their own sake in a Heroes-III-like world of villages.
+3. **Meta-Etalon.** Alexander's pattern language, Gawande's checklist, Ostrom's nested commons, Scharmer's path, Christensen's jobs-to-be-done and Agent Skills together form a nested pattern language of shifts in which every pattern is a runnable, sellable, improvable product at every scale, from me to a network of villages.
+4. **Console.** Licklider's symbiosis, Engelbart's augmentation, Weiser's disappearing computer, Matuschak & Nielsen's tools for thought, Agent Skills and OpenRouter's pay-per-token rail together form a console that knows one person deeply, disappears into use and pays each skill at model price.
+5. **Uniqueness & collective.** Hendricks' zone of genius, Gallup's strengths, ABCD's asset maps, Osterwalder's canvas, Ellis' 40% test, Schön's reflective practice, Laloux's self-managing organizations, Gitcoin's bounties and Pine & Gilmore's transformation economy together form a path from one person's gift to a self-organizing economy of unique businesses that pays on proven change.
+6. **Etalons & technologies.** Liberating Structures, Deming's improvement cycle, Hypercerts and Verifiable Credentials, Neurath's and Tufte's graphics, Rams' and Krug's subtraction and Forte's insight-to-product pipeline together form a living library of methods that records, depicts, simplifies and improves itself through use.
+7. **The whole.** The six clusters together are the Meta-Meta-Etalon seen from outside: each facet is already a next-order whole of existing works, and the six of them in one frame are the system describing itself through its parts.
+
+### 0.4 Counts (v0.2)
+Rows = sub-facets; «modules» = linked files of ours in the rows (a few modules without their own file, such as Mission Discovery or the Men's Circle, sit inside a shared registry link and are not counted separately); «works» = distinct B-numbers in the rows. A row can carry two grades («full for the canvas · gap for signal-everywhere»), so grade counts add up to more than the rows.
+
+| Facet | Sub-facets | Our module files | Outside works | Rows with full | with partial | with gap |
+|---|---|---|---|---|---|---|
+| 1 ToE | 8 | 11 | 13 | 2 | 6 | 2 |
+| 2 I / Game | 15 | 13 | 22 | 3 | 7 | 6 |
+| 3 Meta-Etalon | 7 | 16 | 14 | 3 | 3 | 1 |
+| 4 Console | 6 | 9 | 9 | 2 | 4 | 2 |
+| 5 Uniqueness & collective | 7 + economy branch | 26 | 32 (incl. B29–B45) | 4 | 5 | 4 |
+| 6 Etalons & technologies | 6 | 21 | 13 | 3 | 3 | 1 |
+| **Total** | **49** | **84 distinct files** | **96 named in rows; 103 in the whole map (B1–B103)** | **17** | **28** | **16** |
+
+The inventory behind v0.2 estimated ~115 modules once modules without their own file are counted; the gap list below merges the 16 gap marks into 14 gaps.
+
+### 0.5 Biggest gaps (no outside work found, or no module of ours yet)
+1. **Verified telling that triggers payment to the method's author** (facet 5, economy; §3.3): no system found with all four parts.
+2. **Digital initiation that verifies a passage** (facet 2.2 ③): rites exist, digital proof of the passage does not.
+3. **Hyper-personalization by essence** (facet 4.3): memory products remember facts, not the person's essence.
+4. **Yellow pages by uniqueness** (facet 2.13): directories sort by category, none by a person's unique gift.
+5. **Evolutionary maps of primitives across domains** (facet 1.6): primes exist per domain (language, chemistry), no cross-domain evolutionary map.
+6. **Game navigation «5 elements»** (facet 2.5): open; waits for Sasha's own reading.
+7. **AI metacognition benchmark** (facet 4.4): no benchmark found for an AI's awareness of its own growth stage.
+8. **A shop that sells shifts, not apps** (facet 3.4): app stores sell tools; none sells a named change.
+9. **Name vibration** (facet 5.1): no outside body of work found that we would adopt.
+10. **Signal everywhere: one kernel rendered to every profile** (facet 5.2): no tool found.
+11. **Equilibrium improvements** (facet 6.6): open by Sasha's word («это я наговорю в нужный момент»).
+12. **Art gallery** (facet 2.12): no module of ours yet.
+13. **Messenger and bulletin board for our world** (facet 2.14–2.15): outside works known, no module of ours yet (roadmap).
+14. **Simple bounty system** (facet 5.7): outside works known (Gitcoin, Cobudget), no home doc of ours.
+
+Richest facet: 5. Poorest: 4 and the community parts of 2 (2.12–2.15).
+
+### 0.6 Index of new works (B46–B103, added in v0.2)
+Numbers continue v0.1 (B1–B45). Each work's row, link and mark live in its facet file; this index is the one list.
+
+| # | Work | Facet |
+|---|---|---|
+| B46 | Alfred North Whitehead, *Process and Reality* † | 1 |
+| B47 | Brendan Fong & David Spivak, *Seven Sketches in Compositionality* (s) | 1 |
+| B48 | Lee Cronin & Sara Walker et al., assembly theory, *Nature* 2023 (s, disputed) | 1 |
+| B49 | Claudio Gnoli, Integrative Levels Classification (s) | 1 |
+| B50 | G. I. Gurdjieff, law of octaves † | 1 |
+| B51 | Anna Wierzbicka & Cliff Goddard, Natural Semantic Metalanguage, semantic primes (s) | 1 |
+| B52 | Math Academy, knowledge graph of mathematics (s) | 1 |
+| B53 | Niklas Luhmann, Zettelkasten † | 1, 6 |
+| B54 | Jesse Schell, *The Art of Game Design* † | 2 |
+| B55 | Raph Koster, *A Theory of Fun for Game Design* † | 2 |
+| B56 | Victor Turner, liminality, *The Ritual Process* † | 2 |
+| B57 | Bill Plotkin, *Soulcraft* / Eco-Soul Wheel † | 2 |
+| B58 | Douglas Atkin, *The Culting of Brands* (s) | 2 |
+| B59 | Susan Kare, Macintosh icons † | 2 |
+| B60 | Auroville † | 2 |
+| B61 | Alfie Kohn, *Punished by Rewards* † | 2 |
+| B62 | Integral Life Practice (Wilber, Patten, Leonard, Morelli) † | 2 |
+| B63 | Robert Kegan, orders of consciousness † | 2 |
+| B64 | Susanne Cook-Greuter, ego development stages † | 2 |
+| B65 | William Bridges, *Transitions* † | 2 |
+| B66 | WHO, WHOQOL quality-of-life instrument † | 2 |
+| B67 | Bluesky, AT Protocol † | 2 |
+| B68 | Craig Newmark, Craigslist † | 2 |
+| B69 | Global Ecovillage Network † | 3 |
+| B70 | Rudolf Steiner, Waldorf education † | 3 |
+| B71 | C. Otto Scharmer, Theory U † | 3 |
+| B72 | OpenAI, GPT Store † | 3 |
+| B73 | Clayton Christensen, Jobs to Be Done † | 3 |
+| B74 | Alex Hormozi, *$100M Offers* † | 3 |
+| B75 | Ryan Singer / Basecamp, *Shape Up* † | 3 |
+| B76 | Eric Ries, *The Lean Startup* † | 3 |
+| B77 | Atul Gawande, *The Checklist Manifesto* † | 3 |
+| B78 | OpenAI, ChatGPT memory † | 4 |
+| B79 | Anthropic, Claude Code † | 4 |
+| B80 | OpenClaw † | 4 |
+| B81 | OpenRouter, pay-per-token router (s) | 4 |
+| B82 | John Kretzmann & John McKnight, Asset-Based Community Development † | 5 |
+| B83 | Ethan Roland & Gregory Landua, 8 Forms of Capital † | 5 |
+| B84 | Ikigai † | 5 |
+| B85 | Simon Wardley, Wardley maps † | 5 |
+| B86 | Sean Ellis 40% test / Rahul Vohra, Superhuman PMF engine (s) | 5 |
+| B87 | Donald Schön, *The Reflective Practitioner* † | 5 |
+| B88 | William Miller & Stephen Rollnick, Motivational Interviewing † | 5 |
+| B89 | Bernhard Bockelbrink, James Priest, Liliana David, Sociocracy 3.0 † | 5 |
+| B90 | Brian Robertson, Holacracy † | 5 |
+| B91 | Enspiral network (s) | 5 |
+| B92 | Y Combinator † | 5 |
+| B93 | Boardy, AI networking agent † | 5 |
+| B94 | Cobudget (s) | 5 |
+| B95 | Henri Lipmanowicz & Keith McCandless, Liberating Structures (s) | 6 |
+| B96 | W. Edwards Deming, PDSA cycle † | 6 |
+| B97 | Dublin Core Metadata Initiative † | 6 |
+| B98 | Edward Tufte, *The Visual Display of Quantitative Information* † | 6 |
+| B99 | Steve Krug, *Don't Make Me Think* † | 6 |
+| B100 | Jakob Nielsen, usability heuristics † | 6 |
+| B101 | Dieter Rams, ten principles of good design † | 6 |
+| B102 | Bret Victor, «Inventing on Principle» † | 6 |
+| B103 | Tiago Forte, *Building a Second Brain* † | 6 |
+
+Adopted module cards (being written in parallel, linked by expected path): [Pine & Gilmore](../../modules/adopted/pine-gilmore-progression-of-economic-value.md), [micro-phenomenology](../../modules/adopted/micro-phenomenology-petitmengin-vermersch.md), [Hypercerts](../../modules/adopted/hypercerts.md), [Most Significant Change](../../modules/adopted/most-significant-change.md), [Outcome Rating Scale / FIT](../../modules/adopted/outcome-rating-scale-fit.md).
 
 ---
 
@@ -110,6 +262,8 @@ Fit: **strong** = same function, could be adopted almost as is; **partial** = sa
 | 5.7 bounties | B28 Gitcoin · [gitcoin.co](https://www.gitcoin.co/) | Bounties and a library of funding mechanisms (retro funding, attestation-based funding, quadratic funding …) | Bounties for shifts, settled by a verified telling | strong |
 
 ### 2.7 The economic loop of the protocol (Technology 213 rows, deepened)
+
+> v0.2: this section and §3 are the **economy branch** of facet 5 (economy of authorship, mastery and transformation), kept here as their one home; [module-map-facet-5-uniqueness-collective.md](./module-map-facet-5-uniqueness-collective.md) links back to them.
 | Sub-part | # Body of work | What they bring | What we add *(guess)* | Fit |
 |---|---|---|---|---|
 | pay for the change | B29 B. Joseph Pine II & James H. Gilmore · see the note below | The price ladder up to transformations, and four ways to «charge for the demonstrated outcomes your customers achieve» | A proof of the outcome told by the person, chained over time | strong |
@@ -133,6 +287,8 @@ Fit: **strong** = same function, could be adopted almost as is; **partial** = sa
 ---
 
 ## 3. Prior art on the trigger
+
+> v0.2: economy branch of facet 5, see the note under §2.7.
 
 **The piece:** «a person's own first-person telling of a shift, chained to their earlier tellings, as proof that triggers payment to the method's author». Four parts: (a) first-person telling, (b) chained to the same person's earlier tellings, (c) used as proof, (d) payment released to the **method's author**.
 
