@@ -7,7 +7,7 @@ Locked: every vertex and angle below; free: a slight hand wobble on ink and neon
 Out: yo4-clean2.png (flat RGBA, lock2 silhouette) + geom/yo7-geom.json."""
 import numpy as np, cv2, json
 from PIL import Image
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import box, LineString, Point, Polygon
 from shapely.ops import unary_union
 from shapely import affinity
 
@@ -45,6 +45,28 @@ Oout = A.intersection(B)                    # width R, height R*sqrt(3)
 Oin = Oout.buffer(-CORE, join_style=2)
 # v5b: upright, no lean (Sasha 2026-12-19 14:23: «Y O должны быть вертикально симметричны, сейчас у них наклоны ненужные»)
 Ocore = Oout.difference(Oin)
+# v7c (Sasha 2026-12-19 15:43: «буквы теперь выстрой по горизонтали и вертикали чтобы были выровнены относительно друг друга»):
+# Y and O share one top line and one baseline (the O's height), the pair is centred in the frame,
+# and the gap between them is one stroke width. Y is moved and its stem length set; its arms keep their exact traced shape.
+_yb, _ob = Ycore.bounds, Ocore.bounds
+_dy_top = _ob[1] - _yb[1]
+Ycore = affinity.translate(Ycore, 0, _dy_top)
+_yb = Ycore.bounds
+if abs(_yb[3] - _ob[3]) > 0.5:   # set stem length so the baselines meet
+    _stem_top = Ycore.intersection(box(_yb[0], _yb[1], _yb[2], _yb[3] - 140))
+    _stem = box((_yb[0] + _yb[2]) / 2 - 42, _yb[3] - 200, (_yb[0] + _yb[2]) / 2 + 42, _ob[3])
+    _cx = (_yb[0] + _yb[2]) / 2
+    _sw = Ycore.intersection(box(_yb[0], _yb[3] - 60, _yb[2], _yb[3])).bounds
+    _stem = box(_sw[0], _yb[3] - 200, _sw[2], _ob[3])
+    Ycore = unary_union([_stem_top, _stem, Ycore.intersection(box(_yb[0], _yb[1], _yb[2], _yb[3] - 140))]) if _ob[3] > _yb[3] else Ycore.intersection(box(_yb[0], _yb[1], _yb[2], _ob[3]))
+_yb, _ob = Ycore.bounds, Ocore.bounds
+GAP = CORE
+_dx_o = (_yb[2] + GAP) - _ob[0]
+Ocore = affinity.translate(Ocore, _dx_o, 0); Oout = affinity.translate(Oout, _dx_o, 0); Oin = affinity.translate(Oin, _dx_o, 0)
+_l, _r = Ycore.bounds[0], Ocore.bounds[2]
+_dx = W / 2 - (_l + _r) / 2; _dyc = H / 2 - (Ocore.bounds[1] + Ocore.bounds[3]) / 2
+Ycore = affinity.translate(Ycore, _dx, _dyc); Ocore = affinity.translate(Ocore, _dx, _dyc)
+Oout = affinity.translate(Oout, _dx, _dyc); Oin = affinity.translate(Oin, _dx, _dyc)
 
 def mask(geom, wobble=0.0, seed=0):
     m = np.zeros((H, W), np.uint8)
@@ -67,11 +89,11 @@ Yc, Oc = mask(Ycore), mask(Ocore)
 Yink = mask(Ycore.buffer(INK), 2.5, 1); Oink = mask(Oout.buffer(INK), 2.5, 2) & ~mask(Oin.buffer(-INK)) if False else mask(Ocore.buffer(INK), 2.5, 2)
 counter = mask(Oin.buffer(-INK))
 sh = lambda m, dx, dy: np.roll(np.roll(m, dy, 0), dx, 1)
-Yneon = sh(mask(Ycore.buffer(INK + 6), 4, 3), 0, 26)   # Y: light from below-back, neon spills below
+Yneon = sh(mask(Ycore.buffer(INK + 6), 1.2, 3), 0, 26)   # Y: light from below-back, neon spills below
 # v7b (Sasha 2026-12-19 15:33: «неоновая тень идет от источника света диаметрально противоположного в Y & O. В О снизу-спереди, в У снизу-сзади»):
 # O lit from below-front -> its shadow falls up and behind it (neon above, also seen in the top of the counter).
 # Y lit from below-back -> the light comes from behind, so its neon spills out below the letter (kept as Yneon, down).
-Oneon = sh(mask(Ocore.buffer(INK + 6), 4, 4), 0, -26)
+Oneon = sh(mask(Ocore.buffer(INK + 6), 1.2, 4), 0, -26)  # v7c: low wobble keeps the neon symmetric
 img = np.zeros((H, W, 4), np.uint8)
 NEON, INKC, GOLD, SILV, CNT = (176, 255, 160), (14, 14, 16), (200, 158, 62), (214, 214, 220), (24, 26, 32)
 for m, col in [(Yneon | Oneon, NEON), (Yink | Oink, INKC), (counter, CNT), (Oneon & counter, NEON), (Oc, SILV), (Yc, GOLD)]:
