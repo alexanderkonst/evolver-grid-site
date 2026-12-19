@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/07-technology/prime_radiant_spec.md
 ---
 # Prime Radiant

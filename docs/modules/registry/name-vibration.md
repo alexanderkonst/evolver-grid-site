@@ -11,6 +11,9 @@ form: "button: The original energy of your name"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/name-vibration.md
 ---
 # The original energy of your name

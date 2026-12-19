@@ -11,6 +11,9 @@ form: "button: Your structure, run by anyone, credited to you"
 lives: meta-module
 route: null
 owner: Henri Lipmanowicz & Keith McCandless (Liberating Structures community; Fieldbook 2026 with Nancy White)
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/liberating-structures.md
 ---
 # Your structure, run by anyone, credited to you

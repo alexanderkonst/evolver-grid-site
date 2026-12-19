@@ -11,6 +11,9 @@ form: "button: A proposal that fits their mission"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [signal-everywhere]
+price: 8
+price_status: proposed
 source: docs/templates/ecosystem-offer.md
 ---
 # A proposal that fits their mission

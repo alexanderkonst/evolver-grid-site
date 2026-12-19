@@ -12,6 +12,9 @@ form: screen at /products/evolution-portal
 lives: game
 route: /products/evolution-portal
 owner: Sasha (Aleksandr Konstantinov)
+requires: [product-builder]
+price: 55
+price_status: proposed
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # Evolution Portal (practitioner node)

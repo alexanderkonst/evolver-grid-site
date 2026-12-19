@@ -11,6 +11,9 @@ form: "button: Your change, rated every session"
 lives: meta-module
 route: null
 owner: Scott D. Miller & Barry L. Duncan
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/outcome-rating-scale-fit.md
 ---
 # Your change, rated every session

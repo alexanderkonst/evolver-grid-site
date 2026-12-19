@@ -11,6 +11,9 @@ form: "button: A passage that changes who you are, and holds"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [unique-gift]
+price: 13
+price_status: proposed
 source: docs/templates/initiation.md
 ---
 # A passage that changes who you are, and holds

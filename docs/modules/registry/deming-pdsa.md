@@ -11,6 +11,9 @@ form: "button: Your cycle, studied and made better by every use"
 lives: meta-module
 route: null
 owner: W. Edwards Deming (†1993 †); The W. Edwards Deming Institute
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/deming-pdsa.md
 ---
 # Your cycle, studied and made better by every use

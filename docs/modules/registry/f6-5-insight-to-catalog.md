@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/core/project-map.md §6.5
 ---
 # Insight → form → infographic → shift → infoproduct → etalon → app → button → catalog

@@ -11,6 +11,9 @@ form: "button: Every mini-training becomes an app with one result"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/course-as-app.md
 ---
 # Every mini-training becomes an app with one result

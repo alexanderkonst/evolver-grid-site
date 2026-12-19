@@ -180,6 +180,8 @@ Aka Value Ladder aka CJM
 
 Решение Саши, 2026-10-30, одобрено как публичный коммерческий текст. Цены пакетов ещё не назначены: на сайте без цен, без кнопок, без checkout.
 
+> **Позднее решение (Sasha, 2026-12-11 21:06 MST): «оплата за МОЙ ИИ будет думаю по токенам, так? Просто токены. Без лимитов, без планов, просто токены».** Дом решения: [Technology 199](../01-vision/phase_shift_technology_library.md); карта 4.6: [project-map](../core/project-map.md). Публичный текст ниже не менялся: новая формулировка для сайта ждёт слова Саши.
+
 **Слова Саши (2026-10-30, дословно):**
 
 > "We are as generous as we can be with the AI credits but when you start to really use this AI more and hit the limits, we will offer you larger packages of AI credits, that also come with an upgrade to the model's power."

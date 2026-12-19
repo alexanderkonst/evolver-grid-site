@@ -11,6 +11,9 @@ form: "button: A course page that names the promise and opens the course in one 
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/course-landing.md
 ---
 # A course page that names the promise and opens the course in one click

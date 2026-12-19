@@ -11,6 +11,9 @@ form: "button: A new part, born in the image of the whole"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/template-creation.md
 ---
 # A new part, born in the image of the whole

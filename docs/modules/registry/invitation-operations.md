@@ -11,6 +11,9 @@ form: "button: Every invitation, from listed to live"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/invitation-operations.md
 ---
 # Every invitation, from listed to live

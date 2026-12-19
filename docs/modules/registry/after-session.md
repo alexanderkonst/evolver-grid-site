@@ -11,6 +11,9 @@ form: "button: The session becomes its products by itself"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/after-session.md
 ---
 # The session becomes its products by itself

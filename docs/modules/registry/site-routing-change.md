@@ -11,6 +11,9 @@ form: "button: A place renamed or moved in one pass, nothing left pointing at th
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 3
+price_status: proposed
 source: docs/templates/site-routing-change.md
 ---
 # A place renamed or moved in one pass, nothing left pointing at the old one

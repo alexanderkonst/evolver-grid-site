@@ -11,6 +11,9 @@ form: "button: A mini-training that grows with every source, nothing unsigned"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/course-update.md
 ---
 # A mini-training that grows with every source, nothing unsigned

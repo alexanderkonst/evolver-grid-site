@@ -11,6 +11,9 @@ form: "button: Paid for the change you can show"
 lives: meta-module
 route: null
 owner: B. Joseph Pine II & James H. Gilmore
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/pine-gilmore-progression-of-economic-value.md
 ---
 # Paid for the change you can show

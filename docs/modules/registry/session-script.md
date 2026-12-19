@@ -11,6 +11,9 @@ form: "button: A session that ends in clear direction"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/session-script.md
 ---
 # A session that ends in clear direction

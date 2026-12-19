@@ -11,6 +11,9 @@ form: "button: One element changed, everywhere it lives, nothing left behind"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 3
+price_status: proposed
 source: docs/templates/brand-element-change.md
 ---
 # One element changed, everywhere it lives, nothing left behind

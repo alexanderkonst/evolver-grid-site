@@ -11,6 +11,9 @@ form: "button: What the session really showed"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 5
+price_status: proposed
 source: docs/templates/session-reflection.md
 ---
 # What the session really showed
