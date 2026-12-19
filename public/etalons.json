@@ -1246,7 +1246,7 @@
       "protocol": "etalon/v1",
       "id": "shift-offer",
       "button": "An offer that names the shift and its price",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -1262,7 +1262,7 @@
       "shift": "173 Sell the Shift, Not the Content",
       "summary": "One offer sheet per template, module or product: Point A in their words, what they will see and do at B, the line «Ты увидишь… и сделаешь…» / \"You will see… and you will…\", a self-checkable promise, price by depth of shift; carries PST 173",
       "status": "draft (applied to the game modules, `game_of_being_you.md` §17, 2026-10-27); guarantee fork open for Sasha",
-      "changes": "0.1.1 (2026-12-19, Evolver, enrichment under etalon-protocol §7, add-only): §8 gains one line on where a craft is listed in the multi-level shop (its own space, act-button, the words «transformation» and «shift» earned), from issue #728; no meaning changed; 0.2.0 (2026-12-19, issue #725): new §1b, the shift line for a technology or button in Sasha's skill prism (rules 1–11, calibration examples), add-only, §1a and the rest untouched; rule 11 pending Sasha's ok",
+      "changes": "0.1.1 (2026-12-19, Evolver, enrichment under etalon-protocol §7, add-only): §8 gains one line on where a craft is listed in the multi-level shop (its own space, act-button, the words «transformation» and «shift» earned), from issue #728; no meaning changed; 0.2.0 (2026-12-19, issue #725): new §1b, the shift line for a technology or button in Sasha's skill prism (rules 1–11, calibration examples), add-only, §1a and the rest untouched; rule 11 pending Sasha's ok; 0.3.0 (2026-12-19, issue #734): rule 11 (Когда · Было · Стало) recorded as the final form of the shift line after Sasha's «да» (04:02 MST), the five rule-11 calibration lines added verbatim, applied to all 214 rows of the technology-buttons table; §1a and the rest untouched",
       "when": [
         {
           "task": "Offer for a module / product / template"
