@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import BiologicClock from "@/components/game/BiologicClock";
+import BiologicClock, { type ClockView } from "@/components/game/BiologicClock";
 import { tr } from "@/lib/villageCopy";
 import "./MoonDial.css";
 
@@ -58,12 +58,12 @@ const useClockPush = (onPush?: (px: number) => void) => {
   return ref;
 };
 
-export const MoonDial = ({ className, onPush, size }: { className?: string; onPush?: (px: number) => void; size?: number }) => {
+export const MoonDial = ({ className, onPush, size, onViewChange }: { className?: string; onPush?: (px: number) => void; size?: number; onViewChange?: (view: ClockView) => void }) => {
   const { t } = useTranslation();
   const pushRef = useClockPush(onPush);
   return (
     <aside ref={pushRef} className={`moon-dial${className ? ` ${className}` : ""}`} aria-label={tr(t, "village.dial.aria", "Moon dial: tonight in Equilibrium")}>
-      <BiologicClock className="moon-dial__clock" placement="card" place="village" size={size} />
+      <BiologicClock className="moon-dial__clock" placement="card" place="village" size={size} onViewChange={onViewChange} />
     </aside>
   );
 };

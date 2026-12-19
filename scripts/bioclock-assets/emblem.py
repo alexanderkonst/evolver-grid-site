@@ -1,6 +1,7 @@
-"""Builds the Biologic clock's centre emblem (2x and 3x WebP) from Sasha's original, scripts/bioclock-assets/src/emblem-original.png
+"""Builds the Biologic clock's centre emblem (256, 512 and 1024 px WebP) from Sasha's original, scripts/bioclock-assets/src/emblem-original.png
 (1254x1254, on white). The white is keyed to transparency, the gold and blue are un-matted from it, and the result is cropped to a square
-about the ring's centre and only ever scaled DOWN (256 and 384 px, from a 1192 px crop).
+about the ring's centre and only ever scaled DOWN (256, 512 and 1024 px, from a 1192 px crop). The emblem is drawn 26/200 of the dial (about 26 to 182 CSS px, 1x to 3x), so it ships as a
+`w`-descriptor srcset with `sizes` equal to the drawn width (clock manual K-RND-1, F-2); the browser picks the smallest file that is not upscaled..
 Usage: python3 scripts/bioclock-assets/emblem.py <out-dir>   (needs Pillow with WebP, and numpy)"""
 import sys
 from pathlib import Path
@@ -28,10 +29,11 @@ cy, cx = 627, 627  # ring centre in the original (measured; the rays are not per
 half = 596  # covers the top ray (y 45) and the bottom ray (y 1190) with a small margin
 assert ys.min() >= cy - half and ys.max() <= cy + half and xs.min() >= cx - half and xs.max() <= cx + half, "crop clips the emblem"
 crop = Image.fromarray(rgba, "RGBA").crop((cx - half, cy - half, cx + half, cy + half))
-assert crop.width >= 384 and crop.height >= 384, "never upscale"
+assert crop.width >= 1024 and crop.height >= 1024, "never upscale"
 
 out.mkdir(parents=True, exist_ok=True)
-for name, px in (("emblem-2x", 256), ("emblem-3x", 384)):
+for px in (256, 512, 1024):
+    name = f"emblem-{px}"
     im = crop.resize((px, px), Image.LANCZOS)
     target = out / f"{name}.webp"
     im.save(target, "WEBP", quality=90, alpha_quality=95, method=6)

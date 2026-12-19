@@ -69,6 +69,10 @@ const ChatLauncher = () => {
   // the page depends on. The page carries its own contact line.
   const isPersonalLetterRoute = location.pathname.startsWith("/karima");
 
+  // Clock manual K-STG-1 (F-10): the /equilibrium clock stage shows only the clock; no «Chat with us» pill on it.
+  // This route only: the launcher stays everywhere else.
+  const isClockStageRoute = /^\/equilibrium\/?$/.test(location.pathname);
+
   const recordChannelChoice = (channel: Channel) => {
     // Feed a standard dataLayer when analytics is present, without making
     // analytics a dependency or allowing it to interrupt the contact action.
@@ -83,7 +87,7 @@ const ChatLauncher = () => {
     setOpen(false);
   };
 
-  if (isQuizRoute || isPersonalLetterRoute || focusMode) return null;
+  if (isQuizRoute || isPersonalLetterRoute || isClockStageRoute || focusMode) return null;
 
   // WP-15: on the Journey screens a phone's primary button sits at the bottom of the column,
   // where the 48px pill would cover it. There the pill tucks into the corner (12px, not 16px)

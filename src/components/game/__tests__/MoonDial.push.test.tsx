@@ -34,7 +34,7 @@ describe("clockPush", () => {
 
   it("the Village gives the map frame that much room under it", () => {
     const src = readFileSync(new URL("../../../pages/Village.tsx", import.meta.url), "utf8");
-    expect(src).toContain("<MoonDial className=\"vl-watch\" onPush={setClockPush} />");
+    expect(src).toContain("<MoonDial className=\"vl-watch\" onPush={setClockPush} onViewChange={onClockView} />");
     expect(src).toContain("marginBottom: clockPush");
   });
 });

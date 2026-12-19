@@ -285,12 +285,13 @@ const skyVars = (sky: VillageSky): CSSProperties =>
 const SkyVeil = ({ light }: { light: LightOfDay }) => <div className="vl-sky-veil" data-light={light} aria-hidden="true" />;
 
 /** The moon disc with its real phase shape; lit on the right while waxing, the left while waning. */
-const SkyMoon = ({ sky }: { sky: VillageSky }) => (
+const SkyMoon = ({ sky, aside = false }: { sky: VillageSky; aside?: boolean }) => (
   <div
     className="vl-moon"
     data-phase={sky.phase}
     data-waxing={sky.cycle < 0.5}
     data-gibbous={Math.cos(sky.cycle * 2 * Math.PI) < 0}
+    data-aside={aside ? "true" : undefined}
     aria-hidden="true"
   >
     <div className="vl-moon__glow" />
@@ -378,6 +379,9 @@ const Village = () => {
   const mobile = useIsMobile();
   // px the open clock card runs past the map on a phone; the frame leaves this much room so the card pushes «Your next move» down
   const [clockPush, setClockPush] = useState(0);
+  // Clock manual K-ONE-2e (F-13): while the clock's view 3 (Year and Day rings) is open, the sky moon steps aside so the Year ring never touches it
+  const [clockOpen, setClockOpen] = useState(false);
+  const onClockView = useCallback((view: number) => setClockOpen(view === 3), []);
   const signedIn = useSignedIn();
   const sheet = useCharacterSheet();
   // W2: the one player name (Reception's «Welcome back, <name>»); null for a guest.
@@ -719,10 +723,10 @@ const Village = () => {
              </div>
             </div>
             <div className="vl-vignette" aria-hidden="true" />
-            <SkyMoon sky={sky} />
+            <SkyMoon sky={sky} aside={clockOpen} />
             {/* The biological clock (#385): a compact watch in the map's top-right corner; its card
                 (views 2–3, with the player's Moon Focus) drops down over the map. */}
-            <MoonDial className="vl-watch" onPush={setClockPush} />
+            <MoonDial className="vl-watch" onPush={setClockPush} onViewChange={onClockView} />
           </div>
 
           <div className="vl-foot vl-intro">

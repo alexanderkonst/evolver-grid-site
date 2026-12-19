@@ -243,10 +243,14 @@ export const ClockStage = () => {
  * The page: the stage inside the shell with the rail folded, logo hidden, and no pane 2 at all (issue #626: the stage has no
  * rows for it, so an opened pane was an empty dark column). The rail's own seam folds and unfolds the menu.
  */
-const ClockStagePage = () => (
-  <GameShellV2 hideLogo defaultRailMinimized defaultSectionsPanelClosed hideSectionsPane>
-    <ClockStage />
-  </GameShellV2>
-);
+const ClockStagePage = () => {
+  const { t } = useTranslation();
+  // K-STG-1 (F-9): the phone top bar names the stage «Equilibrium», not the village section it is filed under.
+  return (
+    <GameShellV2 hideLogo defaultRailMinimized defaultSectionsPanelClosed hideSectionsPane headerTitle={t("clockStage.title", "Equilibrium")}>
+      <ClockStage />
+    </GameShellV2>
+  );
+};
 
 export default ClockStagePage;
