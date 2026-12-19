@@ -16,7 +16,7 @@ export const NOTE_PLACEHOLDER =
   "What you offer, who it's for, prices — or leave empty, we'll read your site.";
 
 export const SOCIAL_CONTRACT_TEXT =
-  "When the game brings me a buyer, 10% of that sale goes to the game as a gift. It keeps the game, its team and its players going. No contract, only my word. Once a month I'll say how many buyers came from the game.";
+  "When the game brings me a buyer through the free part of the game, 10% of that sale goes to the game as a gift. It keeps the game, its team and its players going. No contract, only my word. Once a month I'll say how many buyers came from the game.";
 
 export const THANK_YOU_TEXT =
   "Thank you. Aleksandr sees your note right away. We'll read your site, draft your cards and email them to you to confirm. Nothing goes live without your yes.";

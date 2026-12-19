@@ -28,6 +28,7 @@ shocks:
     name: Si-Do
     meaning: "The first real exchange: someone pays or says yes"
 beyond: ["8 Fluency", "9 Volition", "10 Hosting"]
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # The Transition Holomap — the interval between two fits
 

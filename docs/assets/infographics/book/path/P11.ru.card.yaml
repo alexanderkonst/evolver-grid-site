@@ -1,0 +1,20 @@
+# Russian variant of P11 (not listed in book.yaml; used in the client's session PDF). Script P11.ru.py runs P11.py on this spec.
+id: P11.ru
+lang: ru
+chapter: '3.6'
+number: 7
+of: 11
+title: Сделать что-то впервые — это и есть рост
+caption: Чуть покалывает, чуть страшно. Никогда не скучно.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Путь · Впервые
+  photo: s1217-fiddlehead.jpg
+  first: Впервые
+  firsts: покалывание
+  grow: Рост
+  grows: разворачивается
+sources:
+- 'Sasha, Unique Business session 2026-12-17 (transcript in private ledger, 54:00-55:00): "do something for the first time, it always excites, something tingles, a little scary… find your inner force, your growth in it… if you keep doing something for the first time, that is the direct definition of growth; and it is fun, always something new, never boring."'
+- photos/s1217-fiddlehead.jpg (Hark, generate_image 2026-12-18)

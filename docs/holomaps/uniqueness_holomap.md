@@ -27,6 +27,7 @@ shocks:
     name: Si-Do
     meaning: "From having the gift to transmitting it: a stranger can pick the pattern up and use it without the originator in the room"
 beyond: ["8 Instrumentation", "9 Propagation", "10 Symbiosis"]
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # The Uniqueness Holomap — how a gift becomes a voice
 

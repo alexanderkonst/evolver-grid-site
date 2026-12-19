@@ -18,6 +18,7 @@ summary: "The original meaning of a name or surname: the stem by sound → its m
 status: "v1 (2026-11-11)"
 when:
   - task: "Meaning of a name or surname"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Name Vibration: the original meaning of a name
 

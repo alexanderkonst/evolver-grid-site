@@ -1,0 +1,128 @@
+/* /etalon sections and sub-pages (issue #714). Scoped under .et, reuses EtalonPage.css tokens.
+   Mobile first (375 px), tap targets >= 44 px, no new dependencies. */
+
+.et .et-label {
+  font-family: var(--et-mono); font-size: 12px; font-weight: 300; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--et-dim);
+}
+.et-hero-title { letter-spacing: 0.2em; }
+
+/* (a) Six facets */
+.et-facets { margin-top: 32px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+.et-facet-tile {
+  display: flex; flex-direction: column; gap: 8px; min-height: 44px; padding: 22px 20px;
+  border-radius: 2px; text-decoration: none; color: var(--et-ink);
+  box-shadow: inset 0 0 0 1px var(--et-line);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.et-facet-tile:hover { background: rgba(var(--et-moon-glow-rgb), 0.04); box-shadow: inset 0 0 0 1px rgba(var(--et-moon-deep-rgb), 0.7); }
+.et-facet-tile:focus-visible { outline: 2px solid var(--et-moon); outline-offset: 3px; }
+.et-facet-tile h3 { font-family: var(--et-serif); font-size: clamp(22px, 2.4vw, 26px); font-weight: 500; letter-spacing: 0.04em; line-height: 1.2; }
+.et-facet-tile p { font-size: 16px; line-height: 1.5; color: var(--et-mute); }
+@media (min-width: 640px) { .et-facets { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .et-facets { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* (b) Waves */
+.et-waves { margin-top: 36px; display: grid; gap: 44px; }
+.et-wave h3 { margin-top: 6px; font-family: var(--et-serif); font-size: clamp(24px, 2.8vw, 30px); font-weight: 500; line-height: 1.2; }
+.et-chip {
+  display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(var(--et-moon-deep-rgb), 0.55);
+  font-family: var(--et-mono); font-size: 11px; font-weight: 300; letter-spacing: 0.12em;
+  text-transform: uppercase; line-height: 1.4; color: var(--et-ink);
+}
+.et-chain { margin-top: 18px; counter-reset: et-chain; border-top: 1px solid var(--et-line); }
+.et-chain li { counter-increment: et-chain; position: relative; padding: 12px 0 12px 32px; border-bottom: 1px solid var(--et-line); }
+.et-chain li::before {
+  content: counter(et-chain); position: absolute; left: 0; top: 13px;
+  font-family: var(--et-mono); font-size: 13px; color: var(--et-dim);
+}
+.et-chain strong { display: block; font-weight: 500; font-size: 16px; color: var(--et-ink); }
+.et-chain span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--et-mute); }
+.et-together { margin-top: 18px; padding-left: 16px; border-left: 2px solid rgba(var(--et-moon-deep-rgb), 0.7); }
+.et-together p { margin-top: 4px; font-family: var(--et-serif); font-size: clamp(19px, 2vw, 22px); line-height: 1.4; color: var(--et-ink); }
+.et-cards { margin-top: 18px; display: grid; gap: 10px; }
+.et-card { padding: 14px 16px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--et-line); }
+.et-card a, .et-card b { display: flex; align-items: center; min-height: 44px; font-family: var(--et-serif); font-size: 19px; font-weight: 500; line-height: 1.25; color: var(--et-moon); text-decoration: none; }
+.et-card a:hover { text-decoration: underline; }
+.et-card p { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--et-mute); }
+.et-card .et-card-status { color: var(--et-dim); font-size: 13px; }
+
+/* (c) Ways in */
+.et-ways { margin-top: 32px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+.et-ways .et-btn { width: 100%; }
+.et-way { display: grid; gap: 6px; }
+.et-way-sub { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 14px; color: var(--et-mute); text-decoration: underline; text-underline-offset: 3px; }
+.et-way-sub:hover { color: var(--et-ink); }
+button.et-btn { cursor: pointer; border: 0; }
+.et-btn[aria-disabled="true"], .et-btn:disabled { opacity: 0.45; pointer-events: none; }
+@media (min-width: 640px) { .et-ways { grid-template-columns: 1fr 1fr; } }
+.et-picker { margin-top: 16px; display: grid; gap: 12px; padding: 18px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--et-line); }
+.et-picker p { font-size: 15px; line-height: 1.5; color: var(--et-mute); }
+.et-select {
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 2px; border: 0;
+  background: #0f151e; color: var(--et-ink); font: inherit; font-size: 16px;
+  box-shadow: inset 0 0 0 1px rgba(var(--et-moon-deep-rgb), 0.55);
+}
+.et-select:focus-visible { outline: 2px solid var(--et-moon); outline-offset: 2px; }
+
+/* Sub-pages */
+.et-page-sec { padding-top: clamp(28px, 5vw, 56px); }
+.et-back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-family: var(--et-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--et-mute); text-decoration: none;
+}
+.et-back:hover { color: var(--et-ink); }
+.et-page h1 { margin-top: 20px; font-size: clamp(28px, 6vw, 44px); max-width: none; }
+.et-page .et-lede { margin-top: 14px; }
+.et .et-note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--et-dim); }
+
+/* Facet page: one module per sub-facet */
+.et-modules { margin-top: 36px; border-top: 1px solid var(--et-line); }
+.et-module { padding: 28px 0; border-bottom: 1px solid var(--et-line); scroll-margin-top: 16px; }
+.et-module-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.et-module-n { font-family: var(--et-mono); font-size: 13px; color: var(--et-dim); font-variant-numeric: tabular-nums; }
+.et-module h2 { font-size: clamp(20px, 2.6vw, 26px); letter-spacing: 0.06em; text-transform: none; }
+.et-module .et-chip { margin-top: 0; }
+.et-module dl { margin-top: 14px; display: grid; gap: 10px; }
+.et-module dt { font-family: var(--et-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--et-dim); }
+.et-module dd { margin-top: 2px; font-size: 16px; line-height: 1.55; color: var(--et-ink); }
+.et .et-module-open { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--et-mute); }
+.et-module h3 { margin-top: 18px; font-family: var(--et-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--et-dim); }
+.et-links { margin-top: 2px; display: grid; gap: 0; }
+.et-links li { font-size: 15px; line-height: 1.5; color: var(--et-mute); overflow-wrap: anywhere; }
+.et-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--et-ink); text-decoration: underline; text-decoration-color: rgba(200, 210, 222, 0.35); text-underline-offset: 3px; }
+.et-links a:hover { text-decoration-color: var(--et-moon); }
+.et-board-link { margin-top: 16px; display: inline-flex; align-items: center; min-height: 44px; color: var(--et-moon); font-family: var(--et-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; }
+.et-board-link:hover { text-decoration: underline; }
+
+/* Lead page */
+.et-form { margin-top: 28px; display: grid; gap: 16px; }
+.et-form label { font-size: 15px; color: var(--et-mute); }
+.et-check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.et-check input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--et-moon); }
+.et-check span { font-size: 17px; line-height: 1.4; color: var(--et-ink); }
+.et-check small { display: block; margin-top: 4px; font-size: 14px; color: var(--et-dim); }
+
+/* Forum */
+.et-forum-group { margin-top: 32px; }
+.et-forum-group h2 { font-family: var(--et-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.16em; color: var(--et-dim); }
+.et-rows { margin-top: 10px; border-top: 1px solid var(--et-line); }
+.et-row { display: block; padding: 14px 0; min-height: 44px; border-bottom: 1px solid var(--et-line); text-decoration: none; color: var(--et-ink); }
+.et-row:hover .et-row-title { text-decoration: underline; text-underline-offset: 3px; }
+.et-row-title { font-size: 17px; font-weight: 500; line-height: 1.35; }
+.et-row-title small { margin-right: 8px; font-family: var(--et-mono); font-size: 12px; font-weight: 400; color: var(--et-dim); }
+.et .et-row-what { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--et-mute); }
+.et .et-row-meta { margin-top: 4px; font-size: 13px; color: var(--et-dim); }
+.et-norm { margin-top: 24px; padding: 16px 18px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--et-line); }
+.et-norm ol { margin-top: 8px; list-style: decimal; padding-left: 1.3em; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; color: var(--et-mute); }
+.et .et-empty { margin-top: 20px; padding: 28px 18px; text-align: center; font-family: var(--et-serif); font-size: 20px; line-height: 1.4; color: var(--et-ink); border-radius: 2px; box-shadow: inset 0 0 0 1px var(--et-line); }
+.et-post { padding: 18px 0; border-bottom: 1px solid var(--et-line); scroll-margin-top: 16px; }
+.et-post:target { background: rgba(var(--et-moon-glow-rgb), 0.04); }
+.et .et-post-meta { font-size: 13px; color: var(--et-dim); }
+.et-post-meta a { color: var(--et-dim); }
+.et .et-post-text { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--et-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Intro line under a section heading (new sections only; `.et p` resets margins). */
+.et .et-intro { margin-top: 16px; }

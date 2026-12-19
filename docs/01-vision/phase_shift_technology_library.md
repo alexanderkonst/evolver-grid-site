@@ -10985,5 +10985,29 @@ A shift is proven when the person tells what it was like, and the telling fits t
 ### How it is proven
 Next proof: run the check on real reports from the first path (Gleb's Crossing or the next container): a blind reader (AI) separates true tellings from written-to-order ones, and the result matches the person's own verdict and later action. Prior art as far as Evolver knows (as of 2026-06 training, to verify): micro-phenomenology and explicitation interviews show the marks of lived reports; automated reflective-writing analytics grade reflection depth. No known source frames the lived report as a one-way proof of learning at scale. Not verified by a search.
 
+### Prior art and the module map (web check, Dec 18, 2026)
+> Sasha, 2026-12-18: «I invite people to bring their module. And people have probably created each part of this, they just haven't brought them together.» And: «Everybody integrates at a particular breadth and depth.»
+
+*(Evolver, from a web check on Dec 18, 2026; sources listed below.)* Each part of the living blockchain already exists as someone's module. Nobody found so far joins all of them.
+
+| Part of our whole | Closest existing module | What they bring | What they lack that we add |
+|---|---|---|---|
+| Pay for the change, not the hour | Pine & Gilmore, Progression of Economic Value: commodities → goods → services → experiences → transformations (1997 article, 1999 book; *The Transformation Economy*, Feb 2026) | The economic ladder, premium pricing, decades of business authority | A way to prove the transformation happened |
+| A record the person owns | Learning Economy Foundation (CEO Chris Purifoy): LearnCard, the Lifelong Learning Passport, Learning and Employment Records, Credential Engine partnership. A blockchain protocol was proposed in 2018 at the UN General Assembly. Whether today's passport runs on a ledger is not confirmed. | Open standards, institutional reach, wallets | Felt change. They record credentials and skills; we record what the shift was like |
+| A record that can't be transferred | Weyl, Ohlhaver & Buterin, *Decentralized Society* (soulbound tokens, 2022) | Crypto design, Ethereum clout | A human source of the tokens |
+| Pay after proof | Hypercerts, Optimism retro funding | Funding rails that pay once impact is shown | Individual human growth as the impact |
+| Why people buy | Aaron Hurst, *The Purpose Economy* (2014): purpose at three levels, personal → social → societal | A demand map: why people pay for meaning | The shift itself, as a unit |
+| Reading a lived account | Micro-phenomenology (Petitmengin), explicitation interview (Vermersch) | Rigorous markers of lived experience | Scale (AI) and chaining across time |
+
+**The open gap:** no source found uses a person's own telling of a shift, chained to their earlier tellings, as the proof that triggers payment to the method's author. This one piece is ours. Searches on «first-person report as proof of learning» returned nothing formal. This is not an exhaustive check yet.
+
+**How Hurst fits** *(interpretation)*: purpose is not beneath the shift. It sits on another axis. Hurst's three levels say where a shift lands: in the self, in a relationship, or in society. This could become a field on every telling: the level of purpose this shift served.
+
+**Synthesis of this moment** (2026-12-18): uniqueness as the axis, the trigger, soulbound and retro funding grounded, Hurst's levels as a field «where did this shift land» on our holonic ladder: [integration-moment-2026-12-18.md](../core/synthesis/integration-moment-2026-12-18.md). Adopted modules: [etalon-protocol §5a](../core/etalon-protocol.md).
+
+**What «bring your module» means here:** each row is an invitation. The author keeps the module; we give it a card, a place in the chain, and a share of the value when shifts run through it.
+
+Sources: [Experience economy (Wikipedia)](https://www.wikipedia.org/wiki/Experience_economy) · [Fortune on *The Transformation Economy*, 2026](https://fortune.com/2026/02/03/how-economy-evolved-from-agrarian-industrial-service-experience-transformation/) · [Learning economy (Wikipedia)](https://en.wikipedia.org/wiki/Learning_economy) · [Lifelong Learning Passport launch](https://www.edtechinnovationhub.com/news/lifelong-learning-passport-launches-offering-a-universal-portable-record-of-skills-and-achievements) · [LEF + Credential Engine](https://credentialengine.org/resources/learning-economy-foundation-and-credential-engine-joint-services-scaling-ler-ecosystems-with-linked-open-data-and-learncard/) · [Hurst in Fast Company](https://www.fastcompany.com/3028410/welcome-to-the-purpose-economy)
+
 ### Cross-references — Connects to
 Technology 185 (The Visible Shift — Measure in Their Words); Technology 204 (The Etalon Grows by Its Own Use); Technology 211 (One Breath for Cell and Whole); Technology 212 (The Holonic Console); `docs/core/button_shift_measure.md` (the measure this proof completes); `docs/core/etalon-protocol.md` § Graph of shifts; `docs/core/synthesis/ai-synthesis-architecture.md` (stitch row S9).

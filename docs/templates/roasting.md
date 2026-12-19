@@ -18,6 +18,7 @@ summary: "The next version of anything: critique rounds without fixing (fidelity
 status: "in use (Appleseed, `deepen-*`, roast gates, live roasts)"
 when:
   - task: "Critique / next version of anything"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Roasting: see everything wrong before fixing anything, then survive reality
 

@@ -1,0 +1,19 @@
+# Book section 3.9 (Requests and closes). Words: Sasha's Unique Business session 2026-12-17 (generic, client not named; transcript private). Draft v1, Session series S3; extends the 3.9 claim (W1 default).
+id: R07
+chapter: '3.9'
+number: 5
+of: 7
+title: Name the cost of waiting, and they see a choice
+caption: 'People look away from what waiting costs them. Naming it is tough love.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Requests · Decision
+  photo: s1217-hourglass.jpg
+  w: Waiting
+  ws: looks free
+  m: Its cost
+  ms: named aloud
+sources:
+- 'Sasha, Unique Business session 2026-12-17 (transcript in private ledger, 14:51-18:23 and 47:12-49:00): "the person doesn''t know the cost of inaction, they look away from that"; "it''s an act of motherly tough love"; "it nudges a decision and it shows a choice."'
+- photos/s1217-hourglass.jpg (Hark, generate_image 2026-12-18, no style reference)

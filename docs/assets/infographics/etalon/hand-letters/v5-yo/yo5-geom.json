@@ -1,0 +1,38 @@
+{
+ "source": "geom_yo4.py (redrawn 2026-12-19 on Sasha: Y grail with angles, O vesica piscis)",
+ "Y": {
+  "kind": "smooth cubic arms (round bowl, flared rim), stem swelling 60->96 px",
+  "node": [
+   330,
+   455
+  ],
+  "rim": [
+   [
+    128.0,
+    105.0
+   ],
+   [
+    532.0,
+    105.0
+   ]
+  ],
+  "stem_end": [
+   330.0,
+   790.0
+  ]
+ },
+ "O": {
+  "vesica_R": 370,
+  "width": 370,
+  "height": 640.9,
+  "lean_deg": 0,
+  "centre": [
+   860,
+   450
+  ]
+ },
+ "shadows": {
+  "Y": "right",
+  "O": "left"
+ }
+}

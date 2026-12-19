@@ -21,7 +21,7 @@ Route `/bring-your-module`. **Linked from `/etalon` as the second door since 202
 - Link where people buy or join it.
 - Referral parameter your site reads (default `ref`; option «my site can't read referral links yet»).
 
-**Social contract** (one required checkbox, wording from partner_offer.md): «When the game brings me a buyer, 10% of that sale goes to the game as a gift. No contract, only our word. I'll report monthly how many buyers came from the game.»
+**Social contract** (one required checkbox, wording from partner_offer.md): «When the game brings me a buyer through the free part of the game, 10% of that sale goes to the game as a gift. No contract, only our word. I'll report monthly how many buyers came from the game.» *(Wording updated 2026-12-19; the site string `SOCIAL_CONTRACT_TEXT` in `src/lib/partnerIntake.ts` aligned to the first sentence the same day, issue #747. Name: Gift to the game. Money flows: [`../business-model.md`](../business-model.md) F2.)*
 
 Spam guard: hidden honeypot field; no captcha.
 

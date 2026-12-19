@@ -10,7 +10,7 @@ One epic launch: one message from Sasha to many people at once. Partners connect
 
 ## Fixed inputs (from the canon)
 
-- Terms: «10% of what each client who comes from the game pays you. No clients, nothing to pay.» (Sasha 2026-11-02, brief v5.1). Sold through our checkout later: 66.6 / 33.3 (monetization §6).
+- Terms: the Gift to the game, ~10% of what each client who comes through the free part of the game pays you, voluntary; no clients, nothing to give (Sasha 2026-11-02, brief v5.1; refined 2026-12-15, see [business-model.md](../business-model.md) F2). Sold through our checkout later: Gift to the game or Collective share. *Superseded 2026-12-19: 66.6 / 33.3 (monetization §6).*
 - Acceptance: nothing to sign; listing your module is accepting (Distributor Agreement v0.6).
 - Tone: inform and inspire, no urgency, everyone keeps their own way out (brief v5.1).
 - 180° line: «let's connect our systems, my players will come to you».

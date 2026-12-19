@@ -4,7 +4,7 @@
 
 **Live:** [FindYourTopTalent.Com](https://findyourtoptalent.com) · [aleksandrkonstantinov.com](https://aleksandrkonstantinov.com)
 
-[![Code License: PolyForm NC 1.0.0](https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-blue.svg)](./LICENSE) [![Docs License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE.md) [![Distributor License: 10% rev-share](https://img.shields.io/badge/Commercial-10%25%20rev--share-purple.svg)](./DISTRIBUTOR_AGREEMENT.md)
+[![Code License: PolyForm NC 1.0.0](https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-blue.svg)](./LICENSE) [![Docs License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE.md) [![Distributor License: 10% Licence share](https://img.shields.io/badge/Commercial-10%25%20Licence%20share-purple.svg)](./DISTRIBUTOR_AGREEMENT.md)
 
 > **Forkable by design.** This is a master holon meant to seed a network of holons — see [Self-Hosting](#self-hosting) below. If you've felt the frequency of this work, you can run your own instance for yourself or your community.
 
@@ -258,7 +258,7 @@ This is a personal-scale project run by one founder. Issues and PRs are welcome 
 
 ### Going commercial?
 
-The PolyForm NC license covers personal and non-commercial community use. The moment you start charging anyone (clients, members, subscribers) through your forked instance, you cross into commercial territory and need a [Distributor Agreement](./DISTRIBUTOR_AGREEMENT.md) — radically simple 10% rev-share, free under $1K/month, you keep your brand. See the [License section](#license--the-holonic-franchise-model) above.
+The PolyForm NC license covers personal and non-commercial community use. The moment you start charging anyone (clients, members, subscribers) through your forked instance, you cross into commercial territory and need a [Distributor Agreement](./DISTRIBUTOR_AGREEMENT.md) — radically simple Licence share of 10% above a $1,000/month free tier, you keep your brand. See the [License section](#license--the-holonic-franchise-model) above.
 
 ---
 
@@ -424,12 +424,12 @@ If you want to **fork the code and run it commercially** — charge clients for 
 
 The terms are radically simple:
 
-- **10% revenue share** on platform revenue (everything sold through your forked instance).
+- **Licence share: 10%** of platform revenue above the free tier (everything sold through your forked instance).
 - **Free under $1,000/month** in platform revenue — experiment without friction.
 - **Optional brand attribution** — *"Powered by Find Your Top Talent"* in the footer if you choose, removable.
 - **Opt-in commons** — you choose which of your community's anonymized data flows into the public commons that benefits every distributor.
 
-You keep 90%. You operate under your own brand. You serve your own tribe. The 10% is a revenue share that sustains the shared apparatus and, at Phase 2 threshold (~25 active distributors), flows into a governed purpose entity that cannot be sold — see [`docs/02-strategy/commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md).
+You keep 90%. You operate under your own brand. You serve your own tribe. The Licence share sustains the shared apparatus and, at Phase 2 threshold (~25 active distributors), flows into a governed purpose entity that cannot be sold — see [`docs/02-strategy/commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md).
 
 See [`DISTRIBUTOR_AGREEMENT.md`](./DISTRIBUTOR_AGREEMENT.md) for the full terms.
 
@@ -437,8 +437,8 @@ See [`DISTRIBUTOR_AGREEMENT.md`](./DISTRIBUTOR_AGREEMENT.md) for the full terms.
 
 - **MIT** would let anyone close the code and resell — extracts value, gives nothing back.
 - **AGPL-3.0** keeps the code open but allows commercial use without compensation — disrespects the years of methodology development.
-- **PolyForm NC + 10% rev-share** treats every commercial fork as a partner: they distribute under their brand, they keep most of the value they create, and a small revenue share sustains the shared apparatus and (at Phase 2 threshold) flows into a governed purpose entity that cannot be sold. The pattern: **fractal sovereignty with proportional contribution** — sometimes called *the Sovereign Network* as a soft brand handle. Full treasury trajectory: [`docs/02-strategy/commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md).
+- **PolyForm NC + Licence share (10%)** treats every commercial fork as a partner: they distribute under their brand, they keep most of the value they create, and a small Licence share sustains the shared apparatus and (at Phase 2 threshold) flows into a governed purpose entity that cannot be sold. The pattern: **fractal sovereignty with proportional contribution** — sometimes called *the Sovereign Network* as a soft brand handle. Full treasury trajectory: [`docs/02-strategy/commons_treasury_evolution.md`](./docs/02-strategy/commons_treasury_evolution.md).
 
-For dual-licensing (organizations that want a private commercial license without the rev-share structure), contact Alexander Konstantinov.
+For dual-licensing (organizations that want a private commercial license without the Licence share structure), contact Alexander Konstantinov.
 
 ---

@@ -18,6 +18,7 @@ summary: "One insight of Sasha's as a Phase Shift Technology in the library: ent
 status: "draft v0.1 (2026-12-16; first run: Technology 207)"
 when:
   - task: "Write or revise a Phase Shift Technology from Sasha's insight (Facet, Essence in his words, formula, why strong, in one line, cross-references)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Phase Shift Technology: Template + Wizard (v0.2, working)
 

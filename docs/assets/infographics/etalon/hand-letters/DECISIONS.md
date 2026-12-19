@@ -46,3 +46,17 @@ One letter first (YO, richest), through all stages; the method then runs on Я a
 - Sasha: the hand style adds artistry, the artist is visible, game elements made by an artist look alive.
 - Rule: keep his painted surface, tremor and silhouette (no smoothing). Materials (gold, electrum, UV neon, black) are lifted over his paint; output clipped to his own silhouette. v1 smoothing retired.
 - v2/: ya, i, yo final2 RGBA; site-ready/ layers replaced with v2. Not on the site; publishing waits for «да».
+
+## 2026-12-19 · YO redrawn (v4) and all three doors live
+Sasha, 04:35 MST: «давай поставим буквы на сайт. Только учти что YO - это Y с углами и формой чаши грааля, а O в форме весики пайсис. Перенарисуй ее. А так - имплементируй все.»
+- Y: grail chalice built from straight lines with angles: rim tips → bowl corners → node, stem with a knop, foot mirroring the bowl. O: true vesica piscis (two equal circles, centres one radius apart), leaning right 12°. Shadows: Y to the right, O to the left. Geometry locked in v4-yo/geom_yo4.py + yo4-geom.json; material pass (gold leaf, white electrum, UV neon) clipped to it.
+- Site: Я /ru, I /, YO /es (commit 3fabca69), normal blend, layers in site-ready/.
+
+## 2026-12-19 12:28 · YO v5 smooth, I as dominant as Я
+Sasha: «У Yo должны быть плавные линии букв, «чаша» передана через тип кривых, не так буквально как ты сделал. И «I» надо сделать более доминантной, на уровне «Я» пожалуйста.»
+- Y: only smooth cubic curves; the arms make a round-bottomed bowl with a slight rim flare, the stem swells gently toward its base. No knop, no foot, no corners (v4 was too literal). O: vesica piscis unchanged. Material in code from leaf textures (v5-yo/texture_yo5.py) so the locked curves stay exact.
+- I: layer height 150 → 195 (max width 160), on par with Я.
+
+## 2026-12-19 14:23 · YO upright, mirror-symmetric
+Sasha: «Да. Только Y O должны быть вертикально симметричны, сейчас у них наклоны ненужные.»
+- O lean 12° removed; Y stem exactly vertical; both neon shadows now fall straight down (were right/left), so each letter mirrors about its vertical axis.

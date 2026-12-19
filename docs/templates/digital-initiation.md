@@ -18,6 +18,7 @@ summary: "Initiation Design Wizard for digital products: the same primitive in t
 status: "draft v0 (2026-11-28)"
 when:
   - task: "Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Initiation Design Wizard for digital products
 

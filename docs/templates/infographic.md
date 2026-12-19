@@ -21,6 +21,7 @@ when:
     at: "v2.5 (modules M1–M7; code in `docs/assets/infographics/kit/`)"
   - task: "A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back)"
     at: "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Template · Infographic card · v2.7 (2026-12-14)
 
@@ -179,6 +180,8 @@ Short form: **one session → moments → client PDF in her theme → reuse or n
 - 2026-12-10 (four cards from the session's pictures, Sasha 20:44 MST): of fifteen picture cards, eleven were already Book cards (3.8, 3.9, X09, VI.01, VI.03, primitives-17, their-language, I01, clients-laser); four ideas were new. A single card that extends an existing section's claim goes into that section (W1 default: 2.1, 3.6, 3.9), renumbering that section; S4's new section is for a whole series. The style reference leaked its water ripples into two photos: for a dry subject, generate without the reference and describe the moonlight instead. A title starting with "W" overhangs the 80 px margin in Cormorant (lint `margins`): reword the opening.
 
 - 2026-12-12 (Sasha 2026-12-14 19:24 MST: «Create the infographics for it for Karime, in her style… send via WhatsApp… if any is worthy of The Book, change it to my style»): an artifacts session gives mostly client-only pages (uniqueness, shadow, myth, ideal client with scores); of ~13 moments one idea was new to the Book (categories: «a shelf they already know», 3.8 clients-shelf); the rest were reuse (filter → D06, focus and grace → clients-antenna, Excalibur → X02, method → R06). S5 now names the client's theme and lets Hark send on Sasha's ask.
+
+- 2026-12-18 (mentorship session 2026-12-17, after-session run 1): of ~12 moments, 6 were Book claims (X09 sell the shift, their-words, D03 value ladder, X10 living landing page, I02 flow and structure, I04 only the next step); 3 new cards extend 3.6 (P09–P11, W1). In the client PDF, quote-only pages read empty: give each moment one visual (a theme asset, the new card's Book photo in a soft circle, or a tiny diagram) plus a one-line essence under it. A private life example (a client's own «boss») stays in the client PDF only, unnamed.
 
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
