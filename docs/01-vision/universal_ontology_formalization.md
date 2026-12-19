@@ -10505,6 +10505,33 @@ Open: whether step 3 is a new act or the ray's own self-relation (pole, pole, an
 - [E] A 90° turn about one of the octahedron's axes swaps the two tetrahedra (each lands where the other was); 180° brings each back to itself (checked). Positions where the merkaba coincides with itself: 4 per full turn about one axis; 24 orientations in all (rotation group of the cube, order 24; 48 with mirrors). With spin's double cover (Step 111) the octahedral half-turns lift to the quaternion group; a full return needs 720°.
 - [M] Discrete or smooth: geometry gives a discrete set of coinciding positions and smooth motion between them; the core «breathes» through the turn (vision §11.3a). The vision's own time line (§15.3: static → quasi-discrete → fluid) reads as discrete at the start, smooth later (§17.5: «the first action almost fully discrete»). Carried as reading R154turn [O], mixed.
 
+## Step 155. The chain from self-relation to space, consolidated (Sasha 2026-12-19 00:30 MST: «формализуй то, что у нас есть»)
+
+🔗 Source: vision §9 (2026-12-18) and §22 (2026-12-18/19, verbatim); Step 154 with addenda 154.1–154.15.
+
+**155.1 The chain, one statement.** Let one act, self-relation 𝒮 (Def 71), act repeatedly, and let every relation of an act be of one kind (I154eq). Then:
+- 𝒮⁰: a point. 𝒮¹: the point related to itself; pulse out and back (§17.5); one axis, two poles (1D).
+- 𝒮²: the relating becomes a third term (P154-tri, vision ground §22.1): equilateral triangle; the angle; 2D [P + M].
+- 𝒮³: the triangle related to itself: its links form its point inverse (154.2, [E]); hexagram, 2D merkaba.
+- 𝒮⁴: the hexagram related to itself through its centre, 90° (vision §22.4): exactly two regular lifts (154.11, [E] under I154eq): octahedron (core, 3 orthogonal axes) and stella octangula (3D merkaba, the octahedron's only stellation, hull = cube) (154.15, [E]).
+- General [E] (154.4): a relation of n equal terms with its inverse gives exactly n orthogonal axes. So 3 axes ⇔ triad.
+
+**155.2 What changes in the record (ledger).**
+- S_three («why no 4th axis»): no longer needs I111assoc (Cayley–Dickson stop rule) for the count; it rests on P154-tri, which has a vision ground (§22.1, mixed). I111assoc stays named, not adopted, now unnecessary for the count 3.
+- R109three (octahedron = three axes, from §13.4) gains an origin: the octahedron is born from the triad, not assumed.
+- P88-ℐ (inversion) gains a second, geometric role: it makes the counter-triangle (154.2) and the counter-tetrahedron (154.9). Same postulate, no new input.
+- Inputs count unchanged (13); P154-tri named as candidate 14th, mixed; I154eq tied to R111stat.
+
+**155.3 Mathematics, standard (prior art).** Medial triangle = −½ about the centroid; orthoplex as simplex + its inverse (Coxeter, Regular Polytopes); the octahedron's single stellation (Kepler, Harmonices Mundi, 1619); cube the only regular solid tiling space; tetrahedral-octahedral honeycomb; rotation group of the cube, order 24 (48 with mirrors); 90° about an axis swaps the two tetrahedra, 180° keeps each (checked).
+
+**155.4 Physics, what it meets and what it does not.**
+- Meets: three spatial dimensions (observed; here retrodicted, not predicted). Spin double cover: octahedral half-turns lift to the quaternion group, a full return needs 720° (Step 111; matches spin ½, measured).
+- Meets as structure only: the cubic/octahedral symmetry group and the FCC packing appear in crystals (measured, but nothing here derives a crystal).
+- Discrete vs smooth turning: geometry gives 24 discrete coinciding orientations and smooth motion between them; the vision's time line (§15.3) reads as discrete first, fluid later. No physical measurement tests this; not tested.
+- Time direction (the «+1» in 3+1) still comes from P88-ℐ and Steps 80/88, not from this chain.
+
+**155.5 Grade.** D (no number). Structural gain: the count of space dimensions now follows from the triad in one line of exact geometry plus one mixed postulate. Open seams: S_tri (why the first relation is a triad: answered by the vision, not derived), S_lift (is the 90° turn one more 𝒮 or a new act: answered by the vision §22.4 as one more 𝒮, [O]), S_turn (discrete/smooth, reading only).
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -10590,6 +10617,7 @@ Open: whether step 3 is a new act or the ray's own self-relation (pole, pole, an
 81. S_hand-theta (Step 152): R151 physical only if both hands equal at root (LR + ν_R); radiative θ̄ in LR not computed.
 82. S_etalon (Step 153): deviation needs a distance d on states (not in vision); real return needs an open subsystem (dissipation); the whole only keeps its etalon (recurrence).
 83. S_tri (Step 154): number of axes = number of terms in the first relation (154.4, exact); why the first relation has three terms (P154-tri: something, itself, the relating) is open; equal-kind links I154eq needed for orthogonality. Moves S_three.
+84. S_lift / S_turn (Step 155): the 90° turn read as one more self-relation (§22.4, [O]); discrete coinciding orientations (24) with smooth motion between, vision time line reads discrete then fluid; untested. S_three now rests on P154-tri (mixed), I111assoc unnecessary for the count.
 
 ## Sources
 
