@@ -45,7 +45,7 @@ Derived from how the Autopilot run on #724 went (read the roadmap, take the next
 | A3 | **Route** | Router and combo first (router Rule 1a): find the etalon or the combo; name it («Template: …»). Read the task card `docs/tasks/<ID>.md` when one exists | the template is named |
 | A4 | **Brief and orchestrate** | Write one brief per agent (Claude, Codex, Jules, GitHub agent, Lovable within its credits) by [spec-handoff.md](./spec-handoff.md); one agent per file; the checker is not the builder ([multi_agent_etalon.md](../core/multi_agent_etalon.md)). **No idle rows:** when an agent is at its limit (e.g. Claude's 5-hour window), hand a ready row to the next agent with free capacity (Codex, Jules, Lovable) instead of writing «waits for the limit» | each agent has a brief and a named checker |
 | A5 | **Build** | Build to the etalons: the design bar, the product etalons, the best existing implementations on the platform (copy the most successful, not random) | the output exists in the repo |
-| A6 | **Check** | Run the check, quote fresh output (`verification-before-completion`); browser check with [qa-pass.md](./qa-pass.md) for anything a person sees; calibrate against the etalon ([calibration.md](./calibration.md)) | check output quoted; cult-optimisation check passed |
+| A6 | **Check** | Run the check, quote fresh output (`verification-before-completion`); **design gate:** anything a person sees is cult-level and never AI slop, worked out to the smallest detail (Sasha, 2026-12-19 06:46 MST: «И дизайн чтобы везде был культовые и не ИИ слоповый, а именно проработанный до мелочей, и потом пройденный в браузере по крутанской qa & user testing pathways. Задокументируй это вот еще в кнопку Автопилота»); then walked live in the browser along the QA and user-testing pathways ([qa-pass.md](./qa-pass.md), scout-playtest-review: tester and first-time player, phone and desktop); calibrate against the etalon ([calibration.md](./calibration.md)) | check output quoted; cult-optimisation check passed |
 | A7 | **Publish** | Merge and publish what is ready, on findyourtoptalent.com, within the hold list (§2) | live, or held with the reason |
 | A8 | **Document** | Document everything carefully: the change, where it lives, how to see it | one link per change |
 | A9 | **Status write-back (mandatory)** | **On each pass, write the latest status into every roadmap item touched** (§1.1). An item read but not changed keeps its line; an item changed has a new line | grep the roadmap for each touched item: the status line carries today's date |
@@ -102,6 +102,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 7. No status time is later than the clock at the end of the pass (A0).
 8. No row says «waits for an agent's limit» while another agent is free (A4).
 9. A button pass ends with % done and the Hark limit (A12).
+10. Nothing a person sees is called done without the design gate and the browser walk along the QA and user-testing pathways (A6).
 
 ## 5. Register
 | Button | Category | Icon | Result | Input | Console · suite | Template |
@@ -127,5 +128,6 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 ## Changes
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-19 | 0.3.0 | Design gate in A6 and Check 10: cult-level, no AI slop, every detail, then a live browser walk along QA and user-testing pathways (Sasha 06:46 MST) |
 | 2026-12-19 | 0.2.0 | After the first button pass (Sasha 06:30 MST: «обнови все что считаешь нужным»): A0 orient and clock, A4 no idle rows, A12 the two numbers on every button pass; Checks 7–9 |
 | 2026-12-19 | 0.1.0 | First card (issue #743): the pass A1–A11, status vocabulary, hold list, Requirements |
