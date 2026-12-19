@@ -306,3 +306,23 @@
 .ki-credential-band { padding-block: 40px; background: var(--ki-ivory); }
 .ki-credential-band .ki-credentials { margin: 0; padding: 0; border: 0; }
 @media (max-width: 760px) { .ki-credential-band { padding-block: 32px; } }
+
+/* v1.0 night hero (2026-12-18): the phoenix image on the right, text on a dark field on the left. */
+.ki-hero-night { color: #f3e8e2; }
+.ki-hero-night .ki-atmosphere { background: #140d0b; }
+.ki-hero-night .ki-atmosphere img { filter: none; object-position: right center; }
+.ki-hero-night::before { background: linear-gradient(180deg, rgba(14,9,8,.62), transparent 150px), linear-gradient(90deg, rgba(14,9,8,.94) 0%, rgba(14,9,8,.82) 32%, rgba(14,9,8,.35) 52%, rgba(14,9,8,0) 66%), linear-gradient(0deg, rgba(14,9,8,.72), transparent 24%); }
+.karime-introduction .ki-hero-night .ki-eyebrow { color: #e7c3c4; }
+.karime-introduction .ki-hero-night h1 em { color: #e9b8b2; }
+.ki-hero-night .ki-header, .ki-hero-night .ki-hero-bottom { border-color: rgba(243,232,226,.2); }
+.ki-hero-night .ki-header-contact { background: rgba(20,13,11,.35); border-color: rgba(243,232,226,.5); }
+.ki-hero-night .ki-header-contact:hover { background: rgba(243,232,226,.12); }
+.ki-hero-night .ki-hero-bottom p span { color: #cdb9b0; }
+.karime-introduction .ki-hero-night .ki-button { background: #f3e8e2; border-color: #f3e8e2; color: #2a1f19; }
+.karime-introduction .ki-hero-night .ki-button:hover { background: #e7c3c4; border-color: #e7c3c4; }
+.karime-introduction .ki-hero-night .ki-button:focus-visible { outline-color: #f3e8e2; }
+@media (max-width: 760px) {
+  .ki-hero-night::before { background: linear-gradient(90deg, rgba(14,9,8,.9), rgba(14,9,8,.72) 55%, rgba(14,9,8,.45)), linear-gradient(0deg, rgba(14,9,8,.8), transparent 35%); }
+  .ki-hero-night .ki-atmosphere img { object-position: 78% center; }
+}
+@media (min-width: 761px) { .karime-introduction .ki-hero-night h1 { max-width: min(620px, 46vw); } .ki-hero-night .ki-hero-support { max-width: min(480px, 40vw); } }

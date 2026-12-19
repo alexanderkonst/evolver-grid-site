@@ -5,7 +5,6 @@ import { useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import GameShellV2 from "@/components/game/GameShellV2";
-import KarimeIntroductionBackground from "@/components/landing/KarimeIntroductionBackground";
 import { useSkin } from "@/contexts/SkinContext";
 import "./KarimeIntroduction.css";
 
@@ -14,6 +13,8 @@ const WHATSAPP_URL =
   "https://wa.me/14157070563?text=Hi%20Karima%2C%20I%27d%20love%20to%20arrange%20a%20free%20chemistry%20call%20with%20you%2C%20can%20you%20send%20me%20the%20calendar%20link%20please%3F";
 const TELEGRAM_HANDLE_URL = "https://t.me/doctoraquantum";
 const PORTRAIT = "/karime/introduction/karima-soft-portrait.png";
+// v1.0 hero (2026-12-18): the phoenix rising from the fire, between Lebanese cedars and an oyamel forest.
+const HERO_IMAGE = "/karime/introduction/phoenix-hero.jpg";
 
 const BIOGRAPHY = [
   "I was born in Mexico. For over a decade, I worked in international policy: shaping national policies for digital development and technological inclusion within the Mexican government, and leading global technology governance projects at the World Economic Forum. I was selected as a Global Leadership Fellow and hold a master’s in public policy from Oxford.",
@@ -54,10 +55,12 @@ const KarimeIntroduction = () => {
       />
       <div className="karime-introduction" lang="en">
         <a className="ki-skip-link" href="#ki-main">Skip to introduction</a>
-        <section className="ki-hero" aria-labelledby="ki-title">
+        <section className="ki-hero ki-hero-night" aria-labelledby="ki-title">
+          <div className="ki-atmosphere" aria-hidden="true">
+            <img src={HERO_IMAGE} alt="" fetchPriority="high" width="2064" height="1152" />
+          </div>
           <header className="ki-header ki-container">
             <div className="ki-brand">
-              <KarimeIntroductionBackground />
               <a href="#" className="ki-brand-link" aria-label="Karima Kuri, back to top">
                 <img className="ki-brand-logo" src="/karime/introduction/karima-logo.jpeg" alt="" width="64" height="64" />
                 <div className="ki-wordmark">Karima Kuri<span>Ceremony · Healing Arts · Leadership</span></div>
