@@ -1,0 +1,21 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X01
+chapter: "3.5"
+number: 1
+of: 12
+title: "Three sentences lead from your name to your first sales"
+caption: "Your uniqueness, then your business, then real money from your gifts."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Unique Business · The path"
+  photo: X01-stepping-stones.jpg
+  s1: "Uniqueness"
+  s1s: "you, named"
+  s2: "Excalibur"
+  s2s: "your business"
+  s3: "Build"
+  s3s: "first sales"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X01-stepping-stones.jpg (Hark, generate_image 2026-12-07)"

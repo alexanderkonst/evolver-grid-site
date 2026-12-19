@@ -24,7 +24,7 @@ The v4 "lunar" engine ([engine-v4/](engine-v4/README.md)) is the latest style. `
 
 ## Moon world (public)
 
-Public infographics and the small brand mark live in the moon world of The Game of Being You (Sasha, 2026-10-27). Taken from the live game's Lunar skin (`src/styles/theme-tokens.css`, `[data-skin="lunar"]` in `src/index.css`, `src/lib/gameFonts.ts`). The grayscale house style above stays for internal cards until Sasha says otherwise.
+Public infographics and the small brand mark live in the moon world of The Game of Being Me (Sasha, 2026-10-27). Taken from the live game's Lunar skin (`src/styles/theme-tokens.css`, `[data-skin="lunar"]` in `src/index.css`, `src/lib/gameFonts.ts`). The grayscale house style above stays for internal cards until Sasha says otherwise.
 
 **Palette** (6, no others)
 

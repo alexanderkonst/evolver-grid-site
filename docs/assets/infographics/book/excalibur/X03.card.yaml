@@ -1,0 +1,18 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X03
+chapter: "3.5"
+number: 3
+of: 12
+title: "Your myth grows between your master lie and your master belief"
+caption: "The lie a hidden part believes; the belief you quest to live."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Myth · Shadow"
+  photo: X03-split-stone-seedling.jpg
+  lie: "Master lie"
+  belief: "Master belief"
+  myth: "Your myth"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X03-split-stone-seedling.jpg (Hark, generate_image 2026-12-07)"

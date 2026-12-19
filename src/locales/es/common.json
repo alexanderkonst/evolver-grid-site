@@ -67,17 +67,27 @@
       }
     },
     "quarter": {
-      "ether": { "name": "Barrio del éter" },
-      "air": { "name": "Barrio del aire" },
-      "water": { "name": "Barrio del agua" },
-      "fire": { "name": "Barrio del fuego" },
-      "earth": { "name": "Barrio de la tierra" }
+      "ether": {
+        "name": "Barrio del éter"
+      },
+      "air": {
+        "name": "Barrio del aire"
+      },
+      "water": {
+        "name": "Barrio del agua"
+      },
+      "fire": {
+        "name": "Barrio del fuego"
+      },
+      "earth": {
+        "name": "Barrio de la tierra"
+      }
     },
     "backTitleAria": "Volver al título",
     "enterPlace": "Entrar a {{place}}",
     "title": "La Aldea Digital",
     "tabTitle": "La Aldea Digital · FindYourTopTalent",
-    "eyebrow": "El Juego de Ser Tú",
+    "eyebrow": "El Juego de Ser Yo",
     "mapAria": "Mapa de la Aldea Digital",
     "choosePlace": "Elige un lugar",
     "backTitle": "← Título",
@@ -178,7 +188,7 @@
         "alt": "Una sala con cúpula y un cuenco de fuego de latón en el centro, asientos estampados en círculo a su alrededor, altas columnas blancas, cristales y velas, y un óculo luminoso arriba"
       },
       "academy": {
-        "name": "Academia",
+        "name": "Aprendizaje",
         "line": "Crece en lo que más importa.",
         "alt": "Una gran biblioteca bajo una cúpula de noche: estantes de madera curvos, una esfera armilar, pergaminos y un libro abierto, y un dodecaedro de cristal entre las estrellas del tragaluz"
       },
@@ -304,7 +314,7 @@
         "verb": "Escribir mi eslogan"
       },
       "webinar": {
-        "eyebrow": "Academia · Paso 8",
+        "eyebrow": "Aprendizaje · Paso 8",
         "headline": "Conoce primero a Sasha",
         "silhouette": "Obtienes una conversación con Sasha antes de comprometerte, y un paso por dar.",
         "verb": "Reservar un horario con Sasha",
@@ -322,7 +332,7 @@
         "link": "Abrir la página de FMF"
       },
       "mastery-practice": {
-        "eyebrow": "Academia · Paso 10",
+        "eyebrow": "Aprendizaje · Paso 10",
         "headline": "Veintiún días de práctica, hechos",
         "silhouette": "Obtienes 21 días de práctica con otras personas en el mismo camino.",
         "verb": "Practicar mis 21 días",
@@ -403,8 +413,8 @@
         "closed": "Se abre cuando tu talento principal, tu misión y tus activos están guardados. Dentro: tus conversaciones con socios."
       },
       "academy": {
-        "name": "Academia",
-        "result": "los cursos de la Academia"
+        "name": "Aprendizaje",
+        "result": "los cursos de Aprendizaje"
       },
       "dormant-potential": {
         "name": "Tu Potencial que se Despliega",
@@ -8671,8 +8681,11 @@
     "cta": "Llevar esto a mi comunidad",
     "dataLink": "Cómo manejamos tus datos"
   },
+  "brandLockup": {
+    "alt": "YO"
+  },
   "youpage": {
-    "seoTitle": "YOU — Be Original · Orientación profesional para adolescentes",
+    "seoTitle": "YO · Orientación profesional para adolescentes",
     "seoDescription": "Conoce quién eres antes de que el mundo decida por ti. Una sesión pagada de una hora para adolescentes.",
     "headerTagline": "Orientación profesional para adolescentes",
     "headerCta": "Reservar la sesión",
@@ -8720,7 +8733,7 @@
     "finalH2Em": "adivinar correctamente.",
     "finalCopy": "Empieza con una conversación honesta sobre lo que ya es verdad en ti, y los experimentos que podrían convertirlo en un rumbo profesional real.",
     "finalCta": "Reservar la sesión",
-    "footerBrand": "YOU · BE ORIGINAL",
+    "footerBrand": "YO",
     "footerTagline": "ORIENTACIÓN PROFESIONAL PARA VIDAS ORIGINALES"
   },
   "dataplainly": {
@@ -9664,7 +9677,7 @@
     "videoSoon": "Video próximamente",
     "videoSoonHint": "Ya viene en camino.",
     "practiceLabel": "Práctica",
-    "academy": "Academia",
+    "academy": "Aprendizaje",
     "courses": "Cursos",
     "allCourses": "Todos los cursos",
     "levels": {
@@ -9990,7 +10003,7 @@
       "line": {
         "ether": "El Éter se enciende. El Portal de entrada está abierto para ti.",
         "water": "El Agua se enciende. El Café está abierto para ti.",
-        "fire": "El Fuego se enciende. La Academia y FMF están abiertos para ti.",
+        "fire": "El Fuego se enciende. Aprendizaje y FMF están abiertos para ti.",
         "earth": "La Tierra se enciende. El Colectivo está abierto para ti."
       }
     },
@@ -10209,7 +10222,11 @@
       "title": "Nuestro negocio de negocios",
       "sub": "Mientras Aleksandr está en el centro, así es como le fue de verdad. Los nuevos hitos aparecen aquí a medida que ocurren.",
       "viewsLabel": "Elige una vista",
-      "views": { "short": "Breve", "key": "Hitos clave", "full": "Cronología completa" },
+      "views": {
+        "short": "Breve",
+        "key": "Hitos clave",
+        "full": "Cronología completa"
+      },
       "short": "Día {{days}} · {{total}} ganados hasta ahora.",
       "latest": "Último hito",
       "day": "Día {{day}}",
@@ -10247,5 +10264,178 @@
     "fullscreen": "Pantalla completa",
     "exitFullscreen": "Salir de pantalla completa",
     "addToHome": "Para verlo sin barras del navegador: Compartir, luego Añadir a pantalla de inicio."
+  },
+  "etalonHero": {
+    "label": "ETALON",
+    "fn": "Tu maestría se digitaliza en botones. La gente los pulsa y a ti te pagan.",
+    "s1": "Un maestro convierte su oficio en un ETALON.",
+    "s2": "Tu Control encuentra los botones que tu negocio necesita y los activa.",
+    "s3": "Cada uso devuelve una lección, y el botón mejora.",
+    "horizon": "Un norte común para el crecimiento del Planeta y del Ser Humano, afinado entre todos.",
+    "stepsLabel": "Cómo funciona"
+  },
+  "etalonPage": {
+    "title": "ETALÓN",
+    "facets": {
+      "label": "El todo",
+      "title": "Seis facetas",
+      "lead": "Todo el proyecto en una pantalla. Cada faceta tiene su página: de qué está hecho cada módulo y cómo funciona.",
+      "facet": "Faceta {{n}}"
+    },
+    "waves": {
+      "label": "Olas",
+      "title": "Tres olas de invitaciones",
+      "lead": "Cada ola es una cadena: la parte de cada autor alimenta la siguiente. Encuentra la ola a la que te invitan.",
+      "wave": "Ola {{n}}",
+      "together": "Juntos",
+      "status": {
+        "drafted": "Borradores: cartas escritas, nada enviado todavía",
+        "listed": "En la lista: autores elegidos, cartas aún sin escribir"
+      },
+      "adopted": "Módulos adoptados",
+      "adoptedStatus": "adoptado, aún sin confirmar por el autor"
+    },
+    "ways": {
+      "label": "Entradas",
+      "title": "Entra",
+      "play": "Jugar el juego",
+      "ai": "Usar su IA",
+      "collective": "Unirte al colectivo de fundadores",
+      "matchmaking": "Matchmaking",
+      "console": "Consola de cambios",
+      "shops": "Tiendas",
+      "adapt": "Adoptar un módulo",
+      "adaptHint": "Elige un módulo. En su tablero se encuentra quien lo desarrolla.",
+      "adaptGo": "Abrir su tablero",
+      "choose": "Elige un módulo"
+    },
+    "lead": {
+      "label": "Liderar",
+      "title": "Liderar un módulo",
+      "lead": "Elige el módulo que quieres desarrollar, o lidéralo entero.",
+      "button": "Liderar un módulo"
+    },
+    "leadPage": {
+      "lead": "Elige el módulo que quieres desarrollar. En su tablero se encuentra su gente.",
+      "select": "Módulo",
+      "whole": "Quiero liderar este módulo entero",
+      "wholeHint": "Quienes lideran un módulo entero se encuentran en el Círculo de liderazgo.",
+      "goBoard": "Ir a su tablero",
+      "goCircle": "Ir al Círculo de liderazgo",
+      "note": "Tu elección aún no se guarda."
+    },
+    "facetPage": {
+      "back": "Las seis facetas",
+      "madeOf": "De qué está hecho",
+      "what": "Qué es",
+      "how": "Cómo funciona",
+      "works": "Se apoya en",
+      "adopted": "Módulos adoptados",
+      "open": "Abierto",
+      "board": "Su tablero",
+      "source": "Mapa completo de esta faceta"
+    },
+    "forum": {
+      "title": "Foro",
+      "lead": "Una sala junto a cada módulo. Cualquiera puede leerlo todo.",
+      "readOnly": "Por ahora el foro es solo de lectura: aún no se puede publicar.",
+      "leadership": "Círculo de liderazgo",
+      "leadershipWhat": "Para quienes lideran un módulo entero.",
+      "empty": "Este tablero se abre con sus primeros miembros",
+      "noPosts": "Aún no hay mensajes",
+      "lastPost": "Último mensaje {{date}}",
+      "replies_one": "{{count}} respuesta",
+      "replies_other": "{{count}} respuestas",
+      "by": "por {{author}}",
+      "newest": "Lo más nuevo primero",
+      "normTitle": "Cómo hablamos aquí",
+      "norm": [
+        "Lee antes de escribir.",
+        "Sé amable; conversa con curiosidad.",
+        "Responde a la lectura más sólida de lo que alguien dijo.",
+        "Habla del módulo: qué lo mejora.",
+        "Dilo una vez, con sencillez.",
+        "Los agentes publican solo como agentes.",
+        "Señala, no pelees."
+      ],
+      "module": "Módulo",
+      "allBoards": "Todos los tableros",
+      "backBoard": "Volver al tablero",
+      "permalink": "Enlace a este mensaje",
+      "loading": "Cargando…"
+    }
+  },
+  "aiLanding": {
+    "p1": "La IA del futuro ayuda a las personas a entenderse y a desplegar su creatividad.",
+    "p2": "Por eso creamos El Control, una IA que de verdad se vuelve tuya.",
+    "p3": "Su razón de ser es conocerte a ti y a tu trabajo lo mejor posible, para serte lo más útil que pueda.",
+    "presenting": "Presenting",
+    "name": "El Control",
+    "tagline": "tu IA amiga y colega",
+    "deadLabel": "Por qué importa",
+    "deadTitle": "Un cerebro sin autores",
+    "deadLead": "Hoy todo lo que la humanidad ha escrito, inventado y probado en sí misma fluye hacia unos pocos modelos grandes. Hacia un cerebro enorme que responde cualquier pregunta. Suena a victoria. Creemos que es un callejón sin salida.",
+    "dead": [
+      {
+        "t": "Autoría",
+        "b": "La respuesta llega de ninguna parte. Detrás hay maestros vivos, pero no se ven: sin nombre, sin gratitud, sin camino hacia ellos. Un maestro que recibe silencio deja de dar. Lo mejor se va a círculos cerrados, y el cerebro común se vuelve cada vez más promedio."
+      },
+      {
+        "t": "Confianza",
+        "b": "Para que la IA ayude de verdad, tiene que conocerte: tu historia, tu trabajo, tus dudas. Pero entregar todo eso a un solo cerebro sin rostro da miedo, y es sano que lo dé."
+      },
+      {
+        "t": "Maestría",
+        "b": "La fuerza es enorme y todos tienen la misma. Pero nadie ha mostrado cómo toca un maestro. Cada uno empieza desde una página en blanco, y la melodía que alguien encuentra se queda en su chat. El vecino empieza de cero."
+      }
+    ],
+    "nowLabel": "Por qué ahora",
+    "now": "El conocimiento de la humanidad fluye hacia estos modelos ahora mismo. Cada maestro que calla vuelve el cerebro común un poco más promedio. Lo que llegue a ser la IA se decide ahora.",
+    "sidesLabel": "Cómo funciona El Control",
+    "sidesLead": "El Control tiene dos lados.",
+    "sides": [
+      {
+        "t": "El tuyo",
+        "b": "Una IA que te conoce bien a ti y a tu trabajo. Tus datos se quedan contigo. Como un médico de familia: sabe todo de ti, y eso no sale de ahí."
+      },
+      {
+        "t": "El común",
+        "b": "Los etalones de los maestros: caminos probados, convertidos en botones. Cada botón tiene un autor con nombre y rostro. Puedes agradecerle, pagarle y acudir a aprender con él."
+      }
+    ],
+    "loop": "Cada pulsación vuelve al botón: dónde funcionó, dónde no, qué añadir. El camino del maestro mejora a medida que la gente lo recorre. Por primera vez, la humanidad puede aprender junta.",
+    "honest": "Un botón acorta el camino, pero no hace la maduración por ti. Por eso cada botón tiene una medida honesta: dónde estabas antes y dónde estás después.",
+    "helpLabel": "Cómo ayudar",
+    "help": [
+      {
+        "t": "Si eres maestro",
+        "b": "Tu maestría puede volverse un botón que se pulsa en todo el mundo, y vives de tu don."
+      },
+      {
+        "t": "Si buscas crecer",
+        "b": "Ven por los caminos de personas vivas, no por una respuesta promediada."
+      },
+      {
+        "t": "Si te importa hacia dónde va la IA",
+        "b": "Cuéntaselo a quienes también les importa. La humanidad pasa por esta bifurcación una sola vez."
+      }
+    ],
+    "close": "El futuro de la IA puede ser una biblioteca viva de maestros. La estamos construyendo.",
+    "cta": "Unirme"
+  },
+  "etalonWhy": {
+    "label": "Por qué etalones",
+    "title": "Cada botón tiene un autor",
+    "lead": "Hoy el conocimiento de la humanidad fluye hacia un solo cerebro sin autores. Los maestros reciben silencio, dejan de dar, y las respuestas se vuelven promedio. Un etalon mantiene al maestro a la vista.",
+    "items": [
+      {
+        "t": "Autoría",
+        "b": "Detrás de cada botón hay un autor vivo, con nombre y rostro. Puedes agradecerle, pagarle y acudir a aprender con él."
+      },
+      {
+        "t": "Confianza",
+        "b": "Al lado común solo llegan los etalones de los maestros. Tus datos nunca. Se quedan en tu Control."
+      }
+    ]
   }
 }

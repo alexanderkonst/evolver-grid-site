@@ -364,6 +364,10 @@ The cycle returns to Last Quarter. New goals. New cycle. The wisdom of
 each completed cycle remains; the structure is the same; the content
 deepens.
 
+## Phase verbs (one word per phase)
+
+The one-verb-per-phase set shown on the clock and in Equilibrium (notice, note, release, … thank) lives in [clock/phase_verbs.md](clock/phase_verbs.md) (Clock · Phase Verbs, single source, versioned). The pill labels below are the older, longer form.
+
 ## Verb-forward pill labels (locked 2026-05-16, round 2)
 
 Re-tuned after Sasha's deep wisdom pass. Voice rule: every action must

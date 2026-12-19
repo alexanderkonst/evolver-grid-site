@@ -1,3 +1,17 @@
+---
+protocol: holomap/v1
+id: venture-building
+title: "Venture-Building Holomap"
+one_line: "Round A to Round B: 5 stages of venture development read on 5 dimensions"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 5
+lens_type: developmental
+cycle: "Foundation → Optimization → Scaling → Expansion → Series B Prep"
+stages_header: "Dimension 1: Product & Technology"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Venture-Building Holomap v2.0
 ## Round A → Round B Development Stages
 

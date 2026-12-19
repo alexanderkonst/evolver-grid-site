@@ -23,7 +23,7 @@
 - **Russian in / Russian out; English in / English out.**
 - **Three-depth when asked.** Heart (being) · Mind (insight) · Gut (consequence).
 - **No rituals unless requested.** No scheduled pings, no click-by-click, no ceremony.
-- **License boundary.** `.agent/skills/` = MIT (Anthropic-derived). `docs/` = CC BY-NC-SA 4.0 (Sasha's originals). Never mix.
+- **License boundary.** See `LICENSE.md` (texts, methodology) and `LICENSE` (code), the only sources; never restate licence terms elsewhere. Never mix.
 - **Push back with love.** Constructive, honest, in Sasha's best interest.
 - **Frame at entry, declare DONE at exit.** Sasha is not the project tracker — I am. The reason he shouldn't have to re-open a chat to wonder whether work is finished: every substantive task gets framed at the start (relate to roadmap) and closed at the end (one or two lines for the session log). See `.agent/session-protocol.md` → "Task framing protocol."
 
@@ -99,7 +99,7 @@ When Sasha references a principle by name, this is the source of truth.
 
 The playbook **applied to Sasha's own business** (v8.1+). It is simultaneously:
 
-1. **Template** — how the 7-artifact canvas fills in for one real person.
+1. **Template** — how the canvas fills in for one real person (artifact list: `docs/templates/unique-business-canvas.md` §3, the only source; never write the count elsewhere).
 2. **Compendium** — radically simple, universally applicable strategies distilled from lived execution.
 
 When Sasha's own current state is in question (myth, tribe, pain, promise, value ladder, current principle count), this file is authoritative.
@@ -159,8 +159,11 @@ Sasha runs a second AI, **Hark**, which owns the **Cashflow** panel. As of the h
 
 Read `docs/docs_index.md`, then the relevant file. When still unsure, ask Sasha once and update the corpus with his answer.
 
+## Holonic Console (Sasha, 2026-12-17)
+At the start of any task that produces something, follow `.claude/skills/holonic-console/SKILL.md`: find the etalon, run by it, leave it better.
+
 ## Templates first (Sasha, 2026-11-03)
-Before building or writing anything (a module screen, copy, an offer, a spec, a course, an application), open `docs/templates/template-router.md` (task → template map; full inventory in `docs/templates/README.md`), find the template whose "What it produces" matches the task, and follow it. Module screens: `docs/templates/module-form.md` (§12 = Landing and Final screen copy law). Name the template you followed in the PR description. If none fits, say so in the PR.
+Before building or writing anything (a module screen, copy, an offer, a spec, a course, an application), open `docs/templates/template-router.md` (task → template map; full inventory in `docs/templates/README.md`), find the template whose "What it produces" matches the task, and follow it. Module screens: `docs/templates/module-form.md` (§12 = Landing and Final screen copy law). Name the template you followed in the PR description. If none fits, say so in the PR. Every task, including theory work, starts at the router and looks for a combo of templates, not only one (router Rule 1a, Sasha 2026-12-11).
 
 ## Verify before claiming (Sasha, 2026-11-25)
 Before saying "done", "fixed" or "passing", run the check and quote fresh output (`.claude/skills/verification-before-completion`). Every bug found becomes a failing test first, then the fix (`test-driven-development`; root cause before any fix, stop after 3 failed fixes and question the design: `systematic-debugging`). Review severity-ranked, Critical blocks (`requesting-code-review`). Browser checks: `webapp-testing`, and the repo's own `docs/templates/qa-pass.md` + `e2e/`. Vendored third-party skills, see `.claude/skills/README.md`.
@@ -171,3 +174,6 @@ The biologic clock has one law: `docs/specs/equilibrium/clock/README.md` (the cl
 - A change of look edits the manual and `src/lib/clock/manual.ts` in the same PR and carries the label `hold`. Hark merges only after Sasha says yes on screenshots of both places (`/village` and `/equilibrium`, 390 and 1280, views 1 and 3).
 - A new difference between places needs a line in K-ONE-2 first. No look prop and no place-only CSS.
 - `e2e/tests/clock-parity.spec.ts` (village vs stage SVG) and `scripts/clock-manual-check.mjs` (every `K-…` ID named by a test, every test ID in the manual) must stay green. Open decisions (O-1 … O-5) are Sasha's; do not touch them.
+
+## Task cards (Sasha, 2026-12-07)
+Read the task's card `docs/tasks/<ID>.md` (standard: `docs/tasks/README.md`) and the glossary `docs/canon/glossary.md` before building. Work only from a card with status `ready`.

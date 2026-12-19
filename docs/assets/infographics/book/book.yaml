@@ -50,6 +50,7 @@ chapters:
         claim_status: draft
         cards:
           - {id: S01, spec: see-yourself/S01.card.yaml, status: draft v1}
+          - {id: uniqueness-outgrown, spec: see-yourself/uniqueness-outgrown.card.yaml, status: approved v1}   # Sasha's session 2026-12-10, extends the 2.1 claim (W1 default)
       - number: "2.2"
         title: Mission
         claim: "Your genius points toward a mission."   # S02 title; zone-of-genius landing §1.4
@@ -105,6 +106,7 @@ chapters:
         relates:
           - {to: "2.1", kind: supports}
         cards:
+          - {id: find-clients, spec: ideal-client/find-clients.card.yaml, status: approved v1}   # Sasha 2026-12-09 22:49
           - {id: ideal-client-01, spec: ideal-client/ideal-client-01.card.yaml, status: draft v1}
           - {id: ideal-client-02, spec: ideal-client/ideal-client-02.card.yaml, status: draft v1}
           - {id: ideal-client-03, spec: ideal-client/ideal-client-03.card.yaml, status: draft v1}
@@ -114,6 +116,7 @@ chapters:
           - {id: ideal-client-07, spec: ideal-client/ideal-client-07.card.yaml, status: draft v1}
           - {id: ideal-client-08, spec: ideal-client/ideal-client-08.card.yaml, status: draft v1}
           - {id: ideal-client-09, spec: ideal-client/ideal-client-09.card.yaml, status: draft v1}
+          - {id: clients-friends, spec: ideal-client/clients-friends.card.yaml, status: draft v1}   # Session series S3, 2026-12-17
           - {id: III.01, spec: laws/III.01.card.yaml, status: draft v6}
           - {id: III.02, spec: laws/III.02.card.yaml, status: draft v6}
       - number: "3.3"
@@ -121,9 +124,13 @@ chapters:
         claim: "Seen change gets paid fairly."   # VI.03 title
         claim_status: draft
         cards:
+          - {id: their-language, spec: results/their-language.card.yaml, status: approved v1}   # Sasha 2026-12-09 21:29 «великолепно!!! В книгу»
+          - {id: their-words, spec: results/their-words.card.yaml, status: approved v1}   # Sasha 2026-12-09 22:49 «По всему - да. принимаем.»
+          - {id: their-shift, spec: results/their-shift.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva); photo version on his ask 21:28 MST
           - {id: VI.01, spec: laws/VI.01.card.yaml, status: draft v6}
           - {id: VI.02, spec: laws/VI.02.card.yaml, status: draft v6}
           - {id: VI.03, spec: laws/VI.03.card.yaml, status: draft v6}
+          - {id: T01, spec: economy/T01.card.yaml, status: approved v1}   # Pine & Gilmore progression of economic value; Sasha 2026-12-18 16:59 MST «Да, ставим в книгу.» (extends the 3.3 claim, W1)
       - number: "3.4"
         title: Founder-Market Fit Discovery
         claim: "Change the uniqueness, and everything downstream changes automatically."   # fmf-08 caption; BOOK.md: builds on 3.1 (DNA, uniqueness and myth) and 3.2 (the client is you)
@@ -151,6 +158,95 @@ chapters:
           - {id: fmf-17, spec: fmf/fmf-17.card.yaml, status: draft v1}
           - {id: fmf-18, spec: fmf/fmf-18.card.yaml, status: draft v1}
           - {id: fmf-19, spec: fmf/fmf-19.card.yaml, status: draft v1}
+      - number: "3.5"
+        title: From Excalibur to Build
+        claim: "Pull your sword, then build: three sentences take you from your name to your first sales."   # X01; Sasha's Unique Business session 2026-12-04, added on his ask 2026-12-07
+        claim_status: draft
+        relates:
+          - {to: "3.4", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: X01, spec: excalibur/X01.card.yaml, status: draft v1}
+          - {id: X02, spec: excalibur/X02.card.yaml, status: draft v1}
+          - {id: X03, spec: excalibur/X03.card.yaml, status: draft v1}
+          - {id: X04, spec: excalibur/X04.card.yaml, status: draft v1}
+          - {id: X05, spec: excalibur/X05.card.yaml, status: draft v1}
+          - {id: X06, spec: excalibur/X06.card.yaml, status: draft v1}
+          - {id: X07, spec: excalibur/X07.card.yaml, status: draft v1}
+          - {id: X08, spec: excalibur/X08.card.yaml, status: draft v1}
+          - {id: X09, spec: excalibur/X09.card.yaml, status: draft v1}
+          - {id: X10, spec: excalibur/X10.card.yaml, status: draft v1}
+          - {id: X11, spec: excalibur/X11.card.yaml, status: draft v1}
+          - {id: X12, spec: excalibur/X12.card.yaml, status: draft v1}
+          - {id: unique-style, spec: excalibur/unique-style.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva): style from uniqueness → first artifacts
+      - number: "3.6"
+        title: "After the sword: walking the path"
+        claim: "Pulling the sword means stepping onto your path."   # P04 title; Sasha's Unique Business sessions 2026-12-03 and 2026-12-07, added on his ask 2026-12-07
+        claim_status: draft
+        relates:
+          - {to: "3.5", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: P01, spec: path/P01.card.yaml, status: draft v1}
+          - {id: P02, spec: path/P02.card.yaml, status: draft v1}
+          - {id: P03, spec: path/P03.card.yaml, status: draft v1}
+          - {id: P04, spec: path/P04.card.yaml, status: draft v1}
+          - {id: P09, spec: path/P09.card.yaml, status: approved v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P10, spec: path/P10.card.yaml, status: approved v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P11, spec: path/P11.card.yaml, status: approved v1}   # Sasha's session 2026-12-17, extends the 3.6 claim (W1 default)
+          - {id: P08, spec: path/P08.card.yaml, status: approved v1}   # Sasha's session 2026-12-10, extends the 3.6 claim (W1 default)
+          - {id: P05, spec: path/P05.card.yaml, status: draft v1}
+          - {id: P06, spec: path/P06.card.yaml, status: draft v1}
+          - {id: P07, spec: path/P07.card.yaml, status: draft v1}
+      - number: "3.7"
+        title: One Business, Many Doors
+        claim: "Many entry doors, one business."   # D04; Sasha's Unique Business session 2026-12-07 (Karime), added on his ask 2026-12-07 19:06 MST
+        claim_status: draft
+        relates:
+          - {to: "3.5", kind: supports}
+          - {to: "3.2", kind: supports}
+        cards:
+          - {id: D01, spec: doors/D01.card.yaml, status: draft v1}
+          - {id: D02, spec: doors/D02.card.yaml, status: draft v1}
+          - {id: D03, spec: doors/D03.card.yaml, status: draft v1}
+          - {id: D04, spec: doors/D04.card.yaml, status: draft v1}
+          - {id: D05, spec: doors/D05.card.yaml, status: draft v1}
+          - {id: D06, spec: doors/D06.card.yaml, status: draft v1}
+          - {id: D07, spec: doors/D07.card.yaml, status: draft v1}
+          - {id: D08, spec: doors/D08.card.yaml, status: draft v1}
+          - {id: D09, spec: doors/D09.card.yaml, status: draft v1}
+      - number: "3.8"
+        title: Antenna and Laser
+        claim: "Your uniqueness works both ways."   # clients-two-ways; Sasha's Unique Business session 2026-12-10 + chat 12:30 MST, book-ready series on his ask 16:02 CST
+        claim_status: draft
+        relates:
+          - {to: "3.2", kind: supports}
+          - {to: "3.7", kind: supports}
+        cards:
+          - {id: clients-two-ways, spec: ideal-client/clients-two-ways.card.yaml, status: approved v2}
+          - {id: clients-square, spec: ideal-client/clients-square.card.yaml, status: approved v2}
+          - {id: clients-antenna, spec: ideal-client/clients-antenna.card.yaml, status: approved v2}
+          - {id: clients-shelf, spec: ideal-client/clients-shelf.card.yaml, status: approved v2}   # Session series S3, 2026-12-12
+          - {id: clients-real-estate, spec: ideal-client/clients-real-estate.card.yaml, status: approved v2}
+          - {id: clients-warm, spec: ideal-client/clients-warm.card.yaml, status: approved v2}
+          - {id: clients-laser, spec: ideal-client/clients-laser.card.yaml, status: approved v2}
+          - {id: clients-sequence, spec: ideal-client/clients-sequence.card.yaml, status: approved v2}
+          - {id: collective-01, spec: collective/collective-01.card.yaml, status: draft v1}   # Sasha 2026-12-14 «Ок» to placing it in 3.8
+      - number: "3.9"
+        title: Requests and closes
+        claim: "Work that starts from a clear request ends in a result you can name."   # Sasha's Unique Business session 2026-12-10 (generic, client not named); Session series S4
+        claim_status: draft
+        relates:
+          - {to: "3.3", kind: supports}
+          - {to: "3.8", kind: supports}
+        cards:
+          - {id: R01, spec: containers/R01.card.yaml, status: approved v2}
+          - {id: R02, spec: containers/R02.card.yaml, status: approved v2}
+          - {id: R03, spec: containers/R03.card.yaml, status: approved v2}
+          - {id: R05, spec: containers/R05.card.yaml, status: approved v1}   # Step-1 card from the same session, 2026-12-10
+          - {id: R07, spec: containers/R07.card.yaml, status: approved v1}   # Session series S3, 2026-12-17
+          - {id: R06, spec: containers/R06.card.yaml, status: approved v1}   # Step-1 card from the same session, 2026-12-10
+          - {id: R04, spec: containers/R04.card.yaml, status: approved v2}
   - number: "4"
     title: "Branch B: Grow"
     claim: "Grow: further learning and activation of potential."   # book.yaml note of the chapter
@@ -181,6 +277,21 @@ chapters:
           - {id: G06, spec: grow/G06.card.yaml, status: draft v1}
           - {id: G07, spec: grow/G07.card.yaml, status: draft v1}
           - {id: G08, spec: grow/G08.card.yaml, status: draft v1}
+      - number: "4.3"
+        title: Integration and balance
+        claim: "What you truly see in yourself can't be unseen."   # I01 title; same sessions 2026-12-03 and 2026-12-07
+        claim_status: draft
+        relates:
+          - {to: "3.6", kind: supports}
+        cards:
+          - {id: I01, spec: integration/I01.card.yaml, status: draft v1}
+          - {id: I02, spec: integration/I02.card.yaml, status: draft v1}
+          - {id: spectrum, spec: integration/spectrum.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva), beside I02 flow/structure
+          - {id: old-os, spec: integration/old-os.card.yaml, status: draft v1}   # Sasha's session 2026-12-10 (Eva)
+          - {id: I03, spec: integration/I03.card.yaml, status: draft v1}
+          - {id: I04, spec: integration/I04.card.yaml, status: draft v1}
+          - {id: I05, spec: integration/I05.card.yaml, status: draft v1}
+          - {id: I06, spec: integration/I06.card.yaml, status: draft v1}
   - number: "5"
     title: "Closing: the system behind it"
     claim: "Each shift we deliver exists as a product, a game step and a software module."   # VII.01 subtitle in BOOK.md; relates 3.1: noosphere-1 "Nobody holds all six from one source" (the six cells of 3.1)

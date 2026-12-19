@@ -12,10 +12,10 @@ text:
   label: "established · practice"
   center: {name: 29.5 days, sub: a week each}
   seasons:
-    - {name: Fire, sub: will, phases: Celebrating · Planning}
-    - {name: Water, sub: emanation, phases: Planting · Clearing}
-    - {name: Earth, sub: digestion, phases: Gathering · Seeing}
-    - {name: Air, sub: enrichment, phases: Prep · Harvesting}
+    - {name: Fire, sub: will, phases: Celebrating · Intending}
+    - {name: Water, sub: emanation, phases: Planning · Clearing}
+    - {name: Earth, sub: digestion, phases: Resourcing · Clarifying}
+    - {name: Air, sub: enrichment, phases: Prepping · Harvesting}
 sources:
   - docs/08-content/nature_mini_training.md (section 6, M01; section 4 table)
   - docs/04-products/equilibrium_user_manual.md (Lunar Energy, the eight phases) and docs/01-vision/holonic_cycles.md (Lunar)

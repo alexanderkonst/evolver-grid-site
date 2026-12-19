@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: application-loop
+button: "An application in your true voice"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A submission-ready application that has survived two roasts and two passes through Sasha's own abstract"
+calibration: "Sasha edits the final text by hand and recognizes himself in it"
+attunement: "Hark drafts from Sasha's signal and the corpus, roasts it twice, and Sasha takes the last version into his own hands"
+input: "Sasha's signal, the program's own questions and limits, the corpus and memory, then Sasha's corrections on each version"
+output: "A submission-ready application, plus a sharper positioning and project description that carry into the next application"
+examples: []
+feeds: [roasting]
+shift: "93 Vision ↔ Viability Balancing"
+summary: "A grant, fellowship or accelerator application from first draft to submission: draft → roast → v2 → abstract to Sasha → his inputs → v3 + roast → abstract again → (one more layer) → Sasha edits by hand → submit on his yes"
+status: "in use (MIT Solve 2027, from 2026-11-03)"
+when:
+  - task: "Grant / fellowship / accelerator application"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Application loop: from first draft to a submission in Sasha's hand
 
 *Template from Sasha, 2026-11-03 (chat, dictated; recorded close to his words; § 0 added 15:34 MST). Applies to every grant, fellowship, accelerator or prize application. First run: MIT Solve 2027 (Global Economic Prosperity Challenge).*
@@ -10,6 +32,12 @@
 - **As a part of the whole:** the story of the whole told to capital, refined each time it is told
 - **Siblings / repeats:** [roasting.md](./roasting.md) (the roast steps); Hark specialty `application-blueprint` (field-level method); [docs/02-strategy/non_equity_programs.md](../02-strategy/non_equity_programs.md) (the queue this loop runs on)
 - **Status · applied in · last reviewed:** in use · MIT Solve 2027 (from 2026-11-03) · 2026-11-03
+
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's signal (why he applies, what must come through) and the program's own questions and limits (§0); the corpus and memory for Hark's draft; later, Sasha's corrections on each version.
+- **Output:** A submission-ready application, plus a sharper positioning and project description that carry into the next application.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Business development (Investor), parent [meta-template.md](./meta-template.md); the roast steps run on [roasting.md](./roasting.md); fed by the queue in [non_equity_programs.md](../02-strategy/non_equity_programs.md); Hark specialty `application-blueprint` holds the field-level method.
 
 ---
 
@@ -44,3 +72,10 @@ Hark carries the drafting and the roasting; Sasha gives the signal, reads the pr
 
 ## 4. Applied in
 - MIT Solve 2027, Global Economic Prosperity Challenge: started 2026-11-03 (draft v1, roast and v2 in the Hark project "MIT Solve 2027 Application").
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

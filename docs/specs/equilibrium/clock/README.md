@@ -34,6 +34,9 @@ Line IDs (`K-…`) are stable. Each one has a test that names it (see §10). Sta
 - K-ENG-6 Day: four equal parts from midnight: night 0–6, morning 6–12, day 12–18, evening 18–24 [11-28]. live
 - K-ENG-7 Names the player reads: neutral moon names New Moon, Growing Crescent, Growing Half, Almost Full, Full Moon, Past Full, Fading Half, Fading Crescent (ru/es in the spec, Rings v7 item 7); no «Gibbous», «Waxing», «Waning», «Quarter» [11-26]. live
 - K-ENG-8 Energy words. Moon: clearing, resourcing, clarifying, prepping, harvesting, celebrating, intending, planning. Week: envisioning, action, clarity & comms, expansion, fun & beauty, structure, renewal [11-28]. ru/es per locale tables. live
+- K-ENG-9 Phase verbs: beside each one-word moon energy, one soft imperative verb (notice · note · release · receive · see · equip · reap · thank). Sub-module, single source: [phase_verbs.md](phase_verbs.md) (Clock · Phase Verbs v1.0) [12-07]. approved, to build
+- K-ENG-10 Moon phases v2.0: 16 half-phases (each phase in two halves of ~1.85 days) and short phase descriptions; newest version, older ones kept. Single source: [phases_v2.md](phases_v2.md) [12-12]. draft, waits for Sasha's yes on Hark-proposed lines
+- K-ENG-11 Plant map: plants for each weekday energy and moon half-phase, for the «plant of the moment». Single source: [plant_map.md](plant_map.md) (Clock · Plant Map v1.0) [12-12]. draft, not built
 
 ## 4. Geometry (200-unit viewBox, centre 100,100)
 - K-GEO-1 Moon ring r 84, Week ring r 56; ring width = 15 × r/84 (Moon 15, Week 10) [11-26]. live

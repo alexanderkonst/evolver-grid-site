@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: course-update
+button: "A mini-training that grows with every source, nothing unsigned"
+version: 2.0.3
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A published mini-training stays alive: any source becomes signed, credited micro-modules under a new version"
+calibration: "For any version, its changelog line names the source and the originator"
+attunement: "Run the loop from Sasha's link to candidate insights, signature message, new micro-modules and a new version"
+input: "Sasha's link (a source URL or path), the mini-training name and module id, and his yes, no or edit on each candidate insight"
+output: "New signed micro-modules in the live mini-training under a new version, each changelog line naming the source and the originator"
+examples: []
+feeds: [improvement-loop, infographic, spec-handoff, course-as-app, source-integration]
+shift: "40 The Recursive Proof (proposed) · also 117, 187, 154"
+summary: "The update loop of a living mini-training: a source in → candidate insights with authorship → Sasha signs each (да / нет / правка) → infographic → 90 s NotebookLM micro-module → code → semver bump → surfaces read the new version → announce only with his yes"
+status: "v2.0 (2026-11-26; first run in flight: ADP Body update, Bashar + Michio Kushi)"
+when:
+  - task: "Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Course Update: a new source → signed insights → new micro-modules → a new version
 
 *Version: v2.0.3 · last changed: 2026-11-28 · last verified: not yet (first run in flight, §5) · change log: §8. Status: canonical. Lens: Causal.*
@@ -10,6 +32,12 @@
 - As a part of the whole: the Meta-Template sees this as [source-integration.md](./source-integration.md) pointed at one live product. What the organism takes in becomes tissue of a mini-training that is already shipped, and nothing joins it unsigned.
 - Siblings / repeats: [source-integration.md](./source-integration.md) (steps 1–2: card, authorship, Use Map target 6), [infographic.md](./infographic.md) + kit (step 4), [course-from-source.md](./course-from-source.md) (episode format, Ask-AI button, signature, Versioning), [docs/04-workflows/notebooklm_video_production.md](../04-workflows/notebooklm_video_production.md) → [Runbook: 8 actions per module](../04-workflows/notebooklm_video_production.md#runbook-8-actions-per-module) (step 5, click level), [course-as-app.md](./course-as-app.md) (the app tile, step 8), [spec-handoff.md](./spec-handoff.md) (the step 6 issue), [improvement-loop.md](./improvement-loop.md) (report and retro, step 10). `course-landing.md` (issue #523) joins as a sibling when it lands.
 - Version · last changed · last verified · applied in: v2.0 · 2026-11-26 · not yet (no run has finished) · ADP Body update, 2026-11-26 (in flight). Change log: §8. Versioning of this file and of its runbooks: step 10.
+
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's link (a source URL or path) and the name of the mini-training and its module id (§0 run line); Sasha's да / нет / правка on each candidate insight (step 3).
+- **Output:** New signed micro-modules in the live mini-training under a new version; each changelog line names the source and the originator.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); the update half of [course-from-source.md](./course-from-source.md) (its step 11); steps hand to [source-integration.md](./source-integration.md), [infographic.md](./infographic.md), [spec-handoff.md](./spec-handoff.md), [course-as-app.md](./course-as-app.md) and [improvement-loop.md](./improvement-loop.md).
 
 **Why it exists.** A mini-training is never finished (course-from-source, Words: a wizard that leads to one result, kept alive). Without one loop, each update is improvised: an episode goes in without Sasha's signature, a version string is typed into one page and not the other, the originator of an idea is lost between the transcript and the video. This file holds only the order, who acts, Sasha's gates and the exact places. Every *how* stays in the linked template (single source of truth).
 
@@ -237,3 +265,10 @@ The versions of this file are in §8 Changelog.
 ---
 Template: course-update v2.0.3 · Version: docs patch · Shift check: the title names the shift
 Template change: course-update v2.0.2 → v2.0.3: step 4 links the infographic rule "Title = the shift" and its rules 8–9, fixed format and colour-photo figures (issues #568, #569)
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

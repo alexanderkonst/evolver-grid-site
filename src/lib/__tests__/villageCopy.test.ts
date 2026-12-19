@@ -138,7 +138,7 @@ describe("the next move and the sky", () => {
     const keys: Record<string, string> = {
       "village.title": "The Digital Village",
       "village.tabTitle": "The Digital Village · FindYourTopTalent",
-      "village.eyebrow": "The Game of Being You",
+      "village.eyebrow": "The Game of Being Me",
       "village.mapAria": "Digital Village map",
       "village.choosePlace": "Choose a place",
       "village.backTitle": "← Title",

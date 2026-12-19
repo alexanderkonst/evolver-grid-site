@@ -1,0 +1,26 @@
+# Russian variant of fmf-04 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: fmf-04.ru
+lang: ru
+chapter: '3.4'
+number: 4
+of: 19
+title: Лазерный фокус кончает с духовным туманом, суетой и надрывом
+caption: 'Признаки: профили постоянно меняются, кампаний много-много.'
+skin: v4
+max_words: 29
+waive:
+  words: 'Title promoted to the card''s own claim and the caption says how or why (issue #604, Wizard W3): prose is 37 words, over the 29 this card was drawn with.'
+text:
+  eyebrow: Шесть ловушек (2/2) · Фаундер и рынок
+  rows:
+  - trap: Духовный туман
+    sub: Глубина и красивые слова, без конкретного результата
+  - trap: Суета и надрыв
+    sub: Много движения, мало рычага
+  - trap: Бросить канал
+    sub: потому что он не продал сразу
+  focus: Лазерный фокус
+sources:
+- 'Sasha''s masterclass «Founder Market Fit Discovery» (2026-10-24): slides and handwritten notes (p5)'
+- 'GitHub issue #529 (card definition and order, Sasha 2026-11-26)'
+- RU variant for the 2026-12-14 call PDF (Hark, local)

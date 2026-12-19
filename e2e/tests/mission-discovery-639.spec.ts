@@ -141,8 +141,12 @@ test.describe("#639 · Mission Discovery fixes", () => {
   });
 
   for (const lng of ["en", "es", "ru"] as const) {
-    test(`2, 3, 4, 6 · paste screen in ${lng}: placeholder matches the JSON, prompt can be opened, COPY says so, Find is off while empty, no My AI link`, async ({ page, context }, info) => {
-      await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+    test(`2, 3, 4, 6 · paste screen in ${lng}: placeholder matches the JSON, prompt can be opened, COPY says so, Find is off while empty, no My AI link`, async ({ page, context, browserName }, info) => {
+      // Only Chromium knows these two permission names. In WebKit the grant is rejected, but the unknown name stays
+      // on the context, so the next context.newPage() throws "Unknown permission: clipboard-write": axe-core makes
+      // that call when it finishes a run (@axe-core/playwright finishRun). Swallowing the rejection hid it until then.
+      // The copy path needs no grant in WebKit: a tap is a user gesture, and the screen falls back to a textarea copy.
+      if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
       await mock(page, { lng });
       await toPaste(page, lng);
 

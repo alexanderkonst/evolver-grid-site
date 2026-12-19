@@ -1,0 +1,21 @@
+# The Four E series (book ch.5), draft until Sasha's yes. RU corpus variant, not listed in book.yaml.
+id: E01.ru
+lang: ru
+chapter: '5'
+number: 1
+of: 6
+title: Каждый оборот ведёт глубже в себя
+caption: Четыре спицы одного колеса, которое крутится.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Четыре Э · Оцифровка мастерства
+  photo: E01-dogwood.jpg
+  s1: Эссенция
+  s2: Эквилибриум
+  s3: Экскалибур
+  s4: Эталон
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-15 21:23, 23:15 MST; 2026-12-16 17:29 MST (wheel of four spokes, ever deeper)'
+- photos/E01-dogwood.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

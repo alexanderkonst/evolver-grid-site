@@ -20,3 +20,7 @@ Owner: Alexander (Sasha) Konstantinov. Orchestrator: Hark. Plan: ChatGPT Plus ($
 - Never rewrite locked master texts or anything under docs/ that the issue doesn't name.
 - License: .agent/skills/ = MIT; docs/ = CC BY-NC-SA 4.0. Never mix.
 - Never commit secrets or private CRM data (names, amounts) to this public repo.
+
+## Task cards (Sasha, 2026-12-07)
+- A task lives in its card `docs/tasks/<ID>.md`; the standard is `docs/tasks/README.md`. Work only from a card with status `ready`; if the card is missing or `draft`, comment and stop.
+- Terms: `docs/canon/glossary.md`. Never redefine a term.

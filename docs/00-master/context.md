@@ -15,7 +15,7 @@
 | §1 Identity | Who built this, why, and what it believes | 2 min |
 | §2 Ontology | The foundational architecture of reality that everything rests on | 5 min |
 | §3 Technologies | The 61 named phase shift discoveries that power the methodology | 3 min |
-| §4 Methodology | The 7-artifact Unique Business Canvas and how it works | 5 min |
+| §4 Methodology | The Unique Business Canvas and how it works | 5 min |
 | §5 Platform | What's built — 19 modules across 6 spaces | 3 min |
 | §6 Strategy | How it grows — assembly, matchmaking, white-label, distribution | 4 min |
 | §7 Navigation | Where the project is NOW — Day 30, revenue, pipeline | 2 min |
@@ -42,7 +42,7 @@
 | 6 | `docs/02-strategy/morphogenetic_holomap.md` | ~835 | 12-perspective venture navigation instrument |
 | 7 | `docs/02-strategy/roadmap.md` | ~1050 | Sprint-level priorities, status, and 15 postponed items |
 | 8 | `docs/03-playbooks/unique_business_playbook.md` | ~3660 | The master playbook (v3.5) — philosophy, frameworks, workflows |
-| 9 | `docs/02-strategy/unique-businesses/alexanders_unique_business.md` | ~6000 | Founder's own 7-artifact canvas + funnel v3.0 spec |
+| 9 | `docs/02-strategy/unique-businesses/alexanders_unique_business.md` | ~6000 | Founder's own canvas + funnel v3.0 spec |
 | 10 | `docs/03-playbooks/integrated_product_building_workflow.md` | ~250 | 5-phase product workflow |
 | 11 | `docs/02-strategy/venture_building_holomap.md` | ~137 | 5×5 venture development map |
 | 12 | `docs/02-strategy/white_label_strategy.md` | ~118 | Invisible rails, visible storefronts |
@@ -245,19 +245,9 @@ These are the project's operating vocabulary: "Copernican Inversion," "scatter p
 | 6 | **Breathing Rhythm** | One act per day. Inhale (post). Exhale (respond). Repeat |
 | 7 | **Violin Concerto** | Same protocol, unique output every time. Can't pyramid-scheme uniqueness |
 
-## The 7-Artifact Canvas
+## The Unique Business Canvas
 
-Every unique business produces 7 artifacts through a single Productize Yourself Session (~90 min):
-
-| # | Artifact | Question it answers | Example output |
-|---|----------|--------------------|----|
-| 1 | **Uniqueness** | "What is my unique genius?" | 12-perspective archetype profile |
-| 2 | **Myth** | "What is the story only I can tell?" | The founder's transformational narrative |
-| 3 | **Tribe** | "Who are MY people?" | 3-5 qualifiers + life situation |
-| 4 | **Pain** | "What lie keeps them stuck?" | Forensic pain card (9.95 precision) |
-| 5 | **Promise** | "What transformation do I deliver?" | Master result + 3 sub-results |
-| 6 | **Lead Magnet** | "How do they taste the transformation?" | Recognition trigger + entry content |
-| 7 | **Value Ladder** | "How do they go deeper?" | Direction Call → Productize Yourself Session → BUILT → Node |
+The artifact list and its count live in one place only: [the canvas etalon](../templates/unique-business-canvas.md#3-the-six-artifacts-and-the-derivation-order-underneath). This file does not repeat them (single source of truth, Sasha 2026-12-15).
 
 **The derivation chain:** Each artifact is derived from the previous one. Change artifact 1 → everything downstream changes automatically. There is no independent design.
 
@@ -300,7 +290,7 @@ If any of these are true, recalibrate back to the seed:
 4. You feel the need to do MORE → do LESS
 5. Any copy activates fear or scarcity → run the Purity Check
 
-The system holds together through three integrity tests: features serve the 7 artifacts, workflows honor the 7 principles, copy passes the Purity Check. Drift downstream traces back to a skipped test.
+The system holds together through three integrity tests: features serve the canvas artifacts, workflows honor the 7 principles, copy passes the Purity Check. Drift downstream traces back to a skipped test.
 
 ---
 
@@ -501,7 +491,7 @@ The pattern that produces results fastest is direct personal outreach to real hu
 
 > *This section distills `alexanders_unique_business.md` (4,350 lines) and `alexanders_operating_system.md`.*
 
-## Alexander's 7-Artifact Canvas
+## Alexander's Canvas (dated snapshot, v1.1)
 
 | Artifact | Content |
 |----------|---------|
@@ -577,8 +567,9 @@ When you need more than 80%, go here:
 
 ## Licensing
 
-| Scope | License |
-|-------|---------|
+Licensing lives in one place only: [`LICENSE.md`](../../LICENSE.md) (texts and methodology) and [`LICENSE`](../../LICENSE) (code). This file does not restate it.
+
+-------|---------|
 | **Core philosophy & ontology** | CC BY 4.0 — use freely with attribution |
 | **Documentation, playbooks, session artifacts** | CC BY-NC-SA 4.0 — non-commercial, share-alike |
 | **Platform code** | MIT (unless specified otherwise) |

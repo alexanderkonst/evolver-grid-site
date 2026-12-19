@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: spec-handoff
+button: "A spec any agent builds right the first time"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "An issue a worker can finish cold, a PR that proves itself row by row, and a merge Hark can stand behind"
+calibration: "Every DoD row of the issue has evidence in the PR, and the worker needed no follow-up question"
+attunement: "Write the issue from the product chain and the Definition of Done, then review the PR against it"
+input: "Sasha's intent, the product chain behind it, the roadmap row, the 2 to 5 files a worker reads first and the source commit SHA"
+output: "An issue with task, scope, Definition of Done with evidence, files, verification, decisions and exit line, and a PR that proves itself"
+examples: []
+feeds: [infographic]
+shift: "Craft (nearest 115)"
+summary: "An issue an agent can finish cold, three build gates, evidence that counts, PR rules and the review before merge; synthesized from 6 tellings"
+status: "in use (Hark → Claude Code / Codex)"
+when:
+  - task: "@claude issue, agent spec, bug-fix PR or PR comment"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Spec & handoff: intent turned into work an agent can finish without a follow-up question
 
 *Canonical template, synthesized 2026-10-27 by Evolver from six tellings (Genealogy at the end). Sasha's own handover to Hark (2026-10-13, `output/hark_spec_handover.md`) is the newest Sasha-confirmed telling and wins where tellings differ; older shapes stay as dated notes. This is how Hark writes an issue for Claude Code / Codex / Jules and reviews the PR that comes back.*
@@ -10,6 +32,12 @@
 - **As a part of the whole:** the Causal lens turned on the Meta-Template itself: the whole building its own next part without Sasha re-explaining it
 - **Siblings / repeats:** [improvement-loop.md](./improvement-loop.md) (the loop specs run inside); module form (synthesis pending: the before/after screen pair below is its Intro/Outro); Hark specialties `sasha-spec-writing`, `scout-frontend-design` (UI), `graph-curator` (graph imports); Session Protocol (`.agent/session-protocol.md`)
 - **Status · applied in · last reviewed:** in use · issues #39 → PR #40 onward, the Game blueprint work packages, SoWs in `docs/specs/` · 2026-10-27
+
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's intent for something to build, the product chain behind it (ICP, transformation, pain of A, dream outcome, the user's action, §2), the roadmap row, the 2 to 5 files a worker reads first and the source commit SHA (§3).
+- **Output:** An issue a worker can finish cold (task, scope in and out, a Definition of Done with evidence, files, verification, decisions, exit line), a PR that proves itself row by row, and a merge Hark can stand behind.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Ops & Agents, part of [meta-template.md](./meta-template.md): the Causal lens turned on the Meta-Template itself. Parent of [site-routing-change.md](./site-routing-change.md) and [brand-element-change.md](./brand-element-change.md). Related: [improvement-loop.md](./improvement-loop.md) (the loop specs run inside), module form (its before/after screen pair), Hark specialties `sasha-spec-writing` and `scout-frontend-design`.
 
 ---
 
@@ -95,3 +123,10 @@ Codex lane vs RULES (retired, then back); canon-lock registry empty (only CLAUDE
 | `docs/specs/ubb-deep-context/` planning / implementation / debugging SoWs | 2026-05-21 | "Sasha + AI lane", decisions signed off by Sasha | the three-gate triad in practice; locked decisions; roast amendments; lift-gated smoke tests; telemetry; rollback; user-felt validation; "self-reported scores are not evidence" |
 | SoW + DoD files: `docs/specs/{commercial-os,proactive-matchmaker,i18n,corpus-sync,products-page}/scope_of_work.md`, `{layout-route-refactor,profile-space}/sow_and_dods.md` | 2026-06-13 → 2026-09-10 | AI-written specs with Sasha's decisions | header shape (module, built on, surface owner); "what already exists: reuse, do not respec"; ground truth verified in code; honest effort after an adversarial roast; waves |
 | `output/hark_spec_handover.md` (= Hark reference `how-we-write-specs.md`) + Hark specialty `sasha-spec-writing` (+ `spec-ui-taste`) | 2026-10-13; sample rule 2026-10-20 | Sasha's own handover to Hark (canonical); specialty is Hark's digest | the canonical issue order; DoD rules; what a worker needs; mistakes table; splitting and PR rules; review checklist; parallel-worker rules; open contradictions; examples → sample → work |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

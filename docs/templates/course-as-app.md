@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: course-as-app
+button: "Every mini-training becomes an app with one result"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A course is an app with one result, wrapped in a loop from teaser to closing infographic to entry into the game"
+calibration: "Someone who finished a course enters the game on their own, and someone who saw a teaser starts the course"
+attunement: "Wrap the existing course in the loop: tile, infographic series, teaser, closing infographic, invitation into the game"
+input: "The course the author already has: its data file or the folder of materials, nothing else"
+output: "An app with one result: a tile, an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game"
+examples: []
+feeds: [course-landing]
+shift: "187 The Packaged Shift"
+summary: "A mini-training as an app with one result: tile (before/after icon, bold name, tagline), teaser infographic as lead magnet, closing infographic as integration, entry and invitation into the game"
+status: "v0 (2026-11-25)"
+when:
+  - task: "Turn a mini-training into an app with one result, with a teaser and closing infographic and an entry into the game"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Course as App (the shift loop)
 
 > Every mini-training becomes an app with one result, wrapped in a loop: teaser infographic → course → closing infographic → entry into the game.
@@ -11,6 +33,12 @@
 - As a part of the whole: the Meta-Template sees a transmission that keeps moving: what was received is condensed, and the condensed form becomes the next person's door
 - Siblings / repeats: [infographic.md](./infographic.md) (the cards), [course-from-source.md](./course-from-source.md) (building the course), PST 8 One Acorn, Every Magnification
 - Status · applied in · last reviewed: v0.1 (one button) · Potential, Crossing, Vision (courses exist), Nature, My AI (to create) · 2026-11-25
+
+### Awakened holon: four fields (§6a)
+- **Input:** The course the author already has: its data file `src/data/courses/<course>.ts`, or the folder of materials; nothing else (§Run it with AI).
+- **Output:** An app with one result: a tile (icon before → after, bold name, tagline), an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); extends [course-from-source.md](./course-from-source.md) (steps 9 and 10); sibling [infographic.md](./infographic.md); its tile opens [course-landing.md](./course-landing.md); in the store a Power sits inside a training, a training inside an app, an app inside the game (§The stores).
 
 ## Invariant (PST 187)
 **One unit: a packaged shift, before → after.** It can be shown (an icon, a teaser, a closing card), walked (a course) or pressed (a button). The end of one person's shift, condensed into one image, is the door for the next person.
@@ -44,7 +72,7 @@ The Training Center splits into the **Academy of Human Development** and the **M
 5. **Course.** Built by [course-from-source.md](./course-from-source.md).
 6. **Closing infographic.** The course ends with the infographic: an integration accelerator.
 7. **Invite into the game.** Every course is an entry into the game; the ending explicitly invites the person in. (How: Sasha, pending.)
-8. **Price.** The first course is free; every course after it is paid (amounts: Sasha).
+8. **Price.** The first course is free; every course after it is paid (amounts: Sasha). At the end, offer to buy the course for a random person (scholarships: [monetization_strategies.md §7](../02-strategy/monetization_strategies.md#7-scholarships-pay-a-course-forward-sasha-2026-12-11)).
 9. **Update this template** after each app.
 
 ## Where the store lives
@@ -80,8 +108,16 @@ Spec only. Building the button is a separate @claude issue; the learner's **Ente
 | Vision | Activates Your Inner Vision | Activation of Inner Vision | icon #506 |
 | Nature | Aligns You With Natural Rhythms | draft v0.2 (texts, awaiting signature): [nature_mini_training.md](../08-content/nature_mini_training.md) | icon #533 |
 | My AI | Sets Up My AI | to create | icon #506 |
+| Leadership | Unites Spirit and Leadership in You | Inspirited Leadership (IMS L2): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md) | icon v6 code-drawn (`apps/v6/render-leadership.py`), 2026-12-11; teaser + closing card specced, not rendered |
 
 ## Open
 - How the invitation into the game works.
 - Academy vs Mystery School split per app.
 - Prices after the first course.
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

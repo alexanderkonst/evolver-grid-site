@@ -1,0 +1,19 @@
+# The Four E series (book ch.5), draft until Sasha's yes. RU corpus variant, not listed in book.yaml.
+id: E02.ru
+lang: ru
+chapter: '5'
+number: 2
+of: 6
+title: Увиденный эталон ведёт тебя в равновесие
+caption: 'Высшее я, потенциал, мечта, миссия, предназначение: он ведёт неминуемо.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Четыре Э · Сначала эталон
+  photo: E02-seedling.jpg
+  etalon: Твой эталон
+  you: Ты
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-16 20:12 MST «человек видит свой эталон … и он его ведет неминуемо в эквилибриум»'
+- photos/E02-seedling.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

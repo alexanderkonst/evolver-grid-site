@@ -1,0 +1,25 @@
+id: T193
+chapter: library
+number: 1
+of: 1
+title: A relationship is a third whole with its own seasons
+caption: Ask which season it is in, and where it is stuck.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 193 · Relationships
+  beings:
+  - One
+  - Other
+  center: WE
+  seasons:
+  - title: Winter
+    sub: notice
+  - title: Spring
+    sub: consent
+  - title: Summer
+    sub: grow it
+  - title: Autumn
+    sub: pass it on
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 193, line 10309; oral, 2026-12-08, 23:33 MST)

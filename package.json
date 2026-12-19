@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "predev": "node scripts/sync-brief-to-tool.mjs && node scripts/emit-crm-snapshot.mjs && node scripts/emit-project-pulse-snapshot.mjs && node scripts/emit-public-skills.mjs && bunx tsx scripts/generate-sitemap.ts",
-    "prebuild": "node scripts/clock-manual-check.mjs && node scripts/sync-brief-to-tool.mjs && node scripts/emit-crm-snapshot.mjs && node scripts/emit-project-pulse-snapshot.mjs && node scripts/emit-public-skills.mjs && bunx tsx scripts/generate-sitemap.ts",
+    "prebuild": "node scripts/clock-manual-check.mjs && node scripts/check-etalons.mjs --strict && node scripts/emit-etalon-registry.mjs && node scripts/emit-holomaps.mjs --strict && node scripts/sync-brief-to-tool.mjs && node scripts/emit-crm-snapshot.mjs && node scripts/emit-project-pulse-snapshot.mjs && node scripts/emit-public-skills.mjs && bunx tsx scripts/generate-sitemap.ts",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "check:clock-manual": "node scripts/clock-manual-check.mjs",
     "build": "npm run typecheck && vite build",
@@ -27,7 +27,12 @@
     "check:schema-drift": "node scripts/check-schema-drift.mjs",
     "check:schema-drift:strict": "node scripts/check-schema-drift.mjs --strict",
     "preview": "vite preview",
-    "brief": "node scripts/sync-brief-to-tool.mjs"
+    "brief": "node scripts/sync-brief-to-tool.mjs",
+    "etalons:check": "node scripts/check-etalons.mjs",
+    "etalons:emit": "node scripts/emit-etalon-registry.mjs",
+    "modules:graph": "bunx tsx scripts/modules-graph.ts",
+    "modules:check": "bunx tsx scripts/modules-graph.ts --check",
+    "holomaps:emit": "node scripts/emit-holomaps.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

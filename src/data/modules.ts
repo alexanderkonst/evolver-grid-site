@@ -3,6 +3,7 @@ import { CMS_COURSE_PATH, CONSCIOUSNESS_MEETS_SCIENCE } from "@/data/courses/con
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH as ADP_COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
 import { NATURE, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { AIV_COURSE_SLUG } from "@/data/courses/activationOfInnerVision";
+import { IL_COURSE_PATH, IL_COURSE_SLUG, IL_COURSE_TITLE } from "@/data/courses/inspiritedLeadership";
 
 /**
  * THE module registry (Module 2 · L2): one list of every module in the game, ours and,
@@ -482,6 +483,20 @@ export const modules: Module[] = [
     price: "$27",
     space: "LEARN",
     description: "<p>An advanced micro-course on 27-perspective seeing, by Aleksandr Konstantinov. After Integral Mystery School.</p>",
+    owner: "evolver",
+    source: "internal",
+    place: "academy",
+  },
+  {
+    id: "course-inspirited-leadership",
+    title: IL_COURSE_TITLE,
+    slug: IL_COURSE_SLUG,
+    category: "LEARN",
+    tagline: "Unites Spirit and Leadership in You",
+    status: "Coming Soon", // videos in production (courseSales.ts shows the same line); no price set yet (Sasha's)
+    space: "LEARN",
+    startRoute: IL_COURSE_PATH,
+    description: "<p>A mini-training by Aleksandr Konstantinov from Integral Mystery School Level 2: unite spirit and leadership, find your leadership blend, the missions that call you, and what you are here to lead.</p>",
     owner: "evolver",
     source: "internal",
     place: "academy",

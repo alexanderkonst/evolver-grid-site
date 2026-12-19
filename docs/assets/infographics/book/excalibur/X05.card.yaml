@@ -1,0 +1,18 @@
+# Book section 3.5 (From Excalibur to Build). Words: Sasha's Unique Business session with a client, 2026-12-04 (generic, client not named). Sasha 2026-12-07 13:33 MST asked to add the session cards to the Book.
+id: X05
+chapter: "3.5"
+number: 5
+of: 12
+title: "Describe your client clearly, and they come from both sides"
+caption: "Tell AI who to reach; your eyes learn to spot them."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Ideal client · Laser focus"
+  photo: X05-crystal-two-beams.jpg
+  out: "You reach out"
+  in: "Life brings them"
+  desc: "Your description"
+sources:
+  - "Sasha, Unique Business session 2026-12-04 (transcript in private ledger)"
+  - "photos/X05-crystal-two-beams.jpg (Hark, generate_image 2026-12-07)"

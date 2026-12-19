@@ -11,10 +11,10 @@ text:
   eyebrow: "Nature · Moon"
   label: "practice"
   phases:
-    - {name: Planning, sub: last quarter, act: notice}
-    - {name: Planting, sub: waning crescent, act: note}
+    - {name: Intending, sub: last quarter, act: notice}
+    - {name: Planning, sub: waning crescent, act: note}
     - {name: Clearing, sub: new moon, act: release}
-    - {name: Gathering, sub: waxing crescent, act: receive}
+    - {name: Resourcing, sub: waxing crescent, act: receive}
   rule: the how is none of your business
 sources:
   - docs/08-content/nature_mini_training.md (section 6, M02; section 4 table)

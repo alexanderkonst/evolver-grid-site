@@ -189,3 +189,8 @@ Session 030 kept one residence description while moving the friend between actor
 ## O41 — December 5: transfer and repeated role difficulty
 
 [Session 031](sessions/031/record.md) combined one noun description with actor, companion and recipient roles. Companion and recipient still needed cues. Tutor-induced ambiguity in the Russian prompt was repaired. Learner asked about the curriculum direction; next selection should expand communicative range.
+
+
+## O42 — December 7: familiar forms as contextual explanation
+
+[Session 032](sessions/032/record.md) introduced explanatory n desu in three motivated contexts. Dictionary-form attachment worked immediately with iku. Recipient/companion and object roles still needed help; requested comparison table was supplied.

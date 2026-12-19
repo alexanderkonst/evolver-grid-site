@@ -19,7 +19,7 @@ Precise matchmaking is part of my life's work, not a side channel. My mission, a
 
 If they ask what that involves: we articulate their distinctive contribution, develop their founder-market fit, and build a product around it. Where there is a fit, I can also deliver the process for their clients or train them to carry it themselves. Founders retain ownership of what they build; paid work has explicit, agreed terms. Do not promise inevitable product-market fit, a revenue result, or a guaranteed one-month transformation.
 
-Much of this process can now also be played as **THE GAME OF BEING YOU** at findyourtoptalent.com. The game serves the player's real life and never competes with it: its purpose is a door outward, into their own life and business, which matters more than the way in. Mention it only where it helps; do not present me as a game company.
+Much of this process can now also be played as **THE GAME OF BEING ME** at findyourtoptalent.com. The game serves the player's real life and never competes with it: its purpose is a door outward, into their own life and business, which matters more than the way in. Mention it only where it helps; do not present me as a game company.
 
 **Find people whose lived experience, current work, and expressed direction give us something specific and valuable to explore together.** Shared interests are useful, but insufficient. Bring evidence for a possible connection; leave the conclusion open to the person.
 
@@ -226,7 +226,7 @@ PR #304, 2026-11-03; v1.2 upload of the same day), Evolver's memory of Sasha's d
 1. Header and opening: version v5.0; location San Pancho, Mexico (Sasha 2026-10-16: offers located in San Pancho);
    new paragraph with his mission verbatim (canvas v1.12 MISSION block, Lifelong Dedication) — precision match-making
    for collaboration is named inside it, so the matchmaker is framed as part of the mission.
-2. What the work involves: added THE GAME OF BEING YOU and its principle "the game serves real life, door outward
+2. What the work involves: added THE GAME OF BEING ME and its principle "the game serves real life, door outward
    matters more than the way in" (Sasha's game principles, 2026-11-03). Approved description sentence unchanged.
 3. Who comes first: added his thesis "highest leverage in business is to be more in touch with one's uniqueness"
    (Sasha, 2026-11-03; canvas v1.12 §2.2) and his niche "the soul showing up in work, or uniqueness as the key to

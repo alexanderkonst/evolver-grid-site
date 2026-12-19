@@ -1,0 +1,23 @@
+id: T188
+chapter: library
+number: 1
+of: 1
+title: A button is the superprompt
+caption: Give AI something to look at; the button carries the work.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 188 · Holonic app store
+  levels:
+  - title: Power
+    sub: one button
+  - title: Training
+    sub: holds powers
+  - title: App
+    sub: holds trainings
+  - title: Game
+    sub: holds apps
+  center: INPUT
+  loop: one store, levels
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 188, line 10155; oral, 2026-11-26, 18:10 and 19:04 MST)

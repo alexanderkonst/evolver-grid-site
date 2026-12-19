@@ -1,0 +1,21 @@
+id: T191
+chapter: library
+number: 1
+of: 1
+title: The AI company collapses into one person
+caption: Agents take the work; trust, distribution and capital come through people.
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 191 · One-person company
+  center: YOU
+  circle:
+  - title: Trust
+    sub: the circle
+  - title: Distribution
+    sub: through people
+  - title: Capital
+    sub: not hires
+  ring: buttons, not headcount
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 191, line 10256; oral, 2026-12-06, 16:23 MST)

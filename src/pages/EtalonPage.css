@@ -159,3 +159,15 @@
   .et h1 { font-size: 50px; max-width: 40%; }
   .et-subtitle { font-size: 26px; }
 }
+
+/* ETALON hero block (2026-12-16) */
+.et-function .et-function-line { color: var(--et-ink); font-family: var(--et-serif); font-size: clamp(22px, 2.6vw, 32px); line-height: 1.35; margin: 10px 0 28px; }
+.et-mech { list-style: decimal; padding-left: 1.4em; display: grid; gap: 10px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; color: var(--et-ink); margin: 8px 0 28px; }
+.et-horizon { font-size: 14px; line-height: 1.5; color: var(--et-mute); letter-spacing: 0.01em; }
+
+/* Why etalons (synthesis of «Один мозг без авторов», 2026-12-17) */
+.et-why-list { margin-top: 32px; display: grid; gap: 28px; }
+.et-why-list li { padding-left: 18px; border-left: 1px solid var(--et-line); }
+.et-why-list h3 { font-family: var(--et-serif); font-size: clamp(22px, 2.6vw, 28px); font-weight: 500; color: var(--et-moon); margin-bottom: 8px; }
+.et-why-list p { font-size: 17px; line-height: 1.55; color: var(--et-mute); }
+.et-why-honest { margin-top: 24px; font-size: 15px; line-height: 1.55; color: var(--et-dim); }

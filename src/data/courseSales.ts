@@ -17,6 +17,8 @@
  *    Price and format: Sasha, 2026-10-30 ($111 · recorded each).
  *  - Advanced micro-course (/27): src/data/courses/activationOfInnerVision.ts,
  *    docs/08-content/activation_of_inner_vision_course.md. Price $27 (Sasha, 2026-10-30 22:37), display only.
+ *  - Inspirited Leadership (mini-training of Integral Mystery School L2, Training 2):
+ *    src/data/courses/inspiritedLeadership.ts, docs/08-content/inspirited_leadership_course.md. No price (Sasha's).
  *  - Live group: Sasha, 2026-10-30 ("Live group · 1 month · $333 — live version of
  *    Founder Academy + Integral Mystery School · Join the waitlist").
  *
@@ -29,6 +31,7 @@ import { CONSCIOUSNESS_MEETS_SCIENCE, CMS_COURSE_PATH } from "@/data/courses/con
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH as ADP_COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
 import { NATURE, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { ACTIVATION_OF_INNER_VISION, AIV_COURSE_PATH } from "@/data/courses/activationOfInnerVision";
+import { INSPIRITED_LEADERSHIP } from "@/data/courses/inspiritedLeadership";
 import { getRegistryModule } from "@/data/modules";
 import type { Module } from "@/types/module";
 
@@ -134,6 +137,8 @@ const natureEpisodes = countEpisodes(NATURE.modules, true);
 const adpVideos = countEpisodes(ACTIVATE_YOUR_DORMANT_POTENTIAL.modules, true);
 const aivVideos = countEpisodes(ACTIVATION_OF_INNER_VISION.modules, false);
 const aivPublished = countEpisodes(ACTIVATION_OF_INNER_VISION.modules, true);
+const ilEpisodes = countEpisodes(INSPIRITED_LEADERSHIP.modules, false);
+const ilPublished = countEpisodes(INSPIRITED_LEADERSHIP.modules, true);
 
 export const COURSE_SALES: CourseSalesData[] = [
     {
@@ -268,6 +273,31 @@ export const COURSE_SALES: CourseSalesData[] = [
             kind: "telegram",
             label: "Ask on Telegram",
             message: "Hi Aleksandr, I'd like to take the advanced micro-course Activation of Inner Vision ($27).",
+        },
+    },
+    {
+        ...fromRegistry(INSPIRITED_LEADERSHIP.slug),
+        versioning: versioningOf(INSPIRITED_LEADERSHIP),
+        eyebrow: "Mini-training · Integral Mystery School, Level 2",
+        lead: `${ilEpisodes} short episodes from Aleksandr's Inspirited Leadership training: why spirit, breath and leader were once one word, the four archetypes of integral leadership, the map of what humanity is up to, and an activation on what you are here to lead.`,
+        forWhom: [
+            "You lead something, or feel called to, and want it to come from spirit, not only from strategy.",
+            "You carry a strong inner life and want practical frameworks to act on it.",
+            "You hold several missions and wonder how they fit together.",
+        ],
+        modules: INSPIRITED_LEADERSHIP.modules,
+        practice: [
+            "Split 100 points across the four leadership styles and find your growth driver, and the style that cannot be zero.",
+            "Feel which pillars and focus areas of the map call you, then ask an AI with web search for aligned projects and people.",
+            "A three-part breath activation on “why am I here on Earth” and “what am I here to lead”, and four lines you write at the end.",
+        ],
+        format: `${ilEpisodes} short episodes · about 90 seconds each · one question for your AI after each`,
+        order: "Integral Mystery School, Level 2 · Training 2",
+        status: ilPublished === 0 ? "Videos in production" : undefined,
+        cta: {
+            kind: "waitlist",
+            label: "Notify me when ready",
+            waitlistName: "Inspirited Leadership (mini-training)",
         },
     },
     {

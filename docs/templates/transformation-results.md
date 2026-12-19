@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: transformation-results
+button: "Your change, measured in your own words"
+version: 1.3.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One page per client with goals in their words, 0 to 10 scores at start, mid and end, growth per goal, and the client's own verdict against what they expected"
+calibration: "The client says in their own words whether it came true: less, as or more than expected"
+attunement: "Score each goal in the client's own statement at start, mid and end, and ask for their verdict"
+input: "The client's goals in their own words, their explanation of each, the 0 to 10 baseline, the desired change and the mid and end re-measures"
+output: "One page per client in the private ledger: goals, scores then, mid and now, growth per goal and on average, a one-sentence result and the client's verdict"
+examples: []
+feeds: []
+shift: "185 The Visible Shift"
+summary: "One page per client: their goals in their words, 0–10 at start / mid / end, growth, one-phrase result, and their verdict against what they expected (Goal Attainment Scaling, −2…+2)"
+status: "v1 (2026-11-17; The Crossing, The Vector, BUILD)"
+when:
+  - task: "Measuring a client's transformation"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Transformation results (measure a shift in the client's own words)
 
 *v1.3, 2026-11-18 (statements come from the client's own explanation in session 1, baseline in session 2: Sasha). v1.2 same day (score statements, not topics; retrospective «then»; promise the measurement, not a number: Sasha). v1.1, 2026-11-17 (expected level in words, not a number: Sasha). v1 same day. Sasha: «это я буду дальше всем клиентам давать». First applied: The Crossing, client 1 (+113%). Used in: The Crossing, The Vector, BUILD (guarantee). Product map: [product_brief §0](../04-products/product_brief.md).*
@@ -7,6 +29,12 @@
 - Lens: **Causal** (named goals → baseline → desired change in their words → re-measure → verdict → fair exchange).
 - Shift carried: PST 185 The Visible Shift: Measure in Their Words · before: the client's change is felt but unnamed, so it can't be shown or fairly paid · after: the change is named in their words, scored 0–10 at start/mid/end and judged against their own expectation · check: the client says in their words whether it came true, less / as / more than expected.
 - Why: transformation can only be judged by the person who lives it. A simple scale lets them see what they received, and a person who sees the value they got calibrates the exchange by themselves (money, a gift, a referral, gratitude). Unseen value distorts the exchange.
+
+### Awakened holon: four fields (§6a)
+- **Input:** The client's goals in their own words, their explanation of each (session 1), the 0 to 10 baseline (session 2), the desired change in their words, and the mid and end re-measures (Steps 1 to 4).
+- **Output:** One page per client in the private ledger: goals, desired change, then, mid and now scores, growth per goal and on average, the one-sentence result, and the client's own verdict against what they expected (Output form).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default). Client pages live in the private ledger and are not linked here.
+- **Place:** Level and parent in the template tree: open (the meta-description names none). Used in The Crossing, The Vector and BUILD (guarantee); product map in [product_brief §0](../04-products/product_brief.md).
 
 ## Never
 - Never ask the client to price the shift in money. It is awkward, anchors the price and makes the client a judge. Value shows in the verdict and in whether they continue.
@@ -73,3 +101,10 @@ Goal Attainment Scaling (Kiresuk & Sherman, 1968); routine outcome monitoring (O
   3. Увидеть свои пробелы → «Я ясно вижу, что именно меня тормозит, и знаю, что с этим делаю.»
   4. Дальнейшее развитие уникальности → «То, что во мне уникально, я каждую неделю выражаю в делах и в работе, а не только понимаю.»
 - The Crossing, client 1, closing call 2026-11-10: average 2,5 → 5,3, +113%; satisfaction 7/10. (Desired change in words and GAS verdict not yet asked; first full run: The Vector with client 1.)
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

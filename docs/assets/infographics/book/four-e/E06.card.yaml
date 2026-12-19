@@ -1,0 +1,20 @@
+# The Four E series (book ch.5), draft until Sasha's yes.
+id: E06
+chapter: '5'
+number: 6
+of: 6
+title: Your shifts in mastery become etalons others run
+caption: People and AIs run them for themselves, and your etalon seeds their essence.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: The Four E · Etalon
+  photo: E06-dandelion.jpg
+  etalon: Your etalon
+  seeds: Buttons for others
+  sprout: Their essence
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-15 23:54 MST (Etalon = package shifts into digital etalon-products others and AIs run); interpretation line «someone''s etalon becomes
+  a seed of another''s essence» (Evolver, in the doc)'
+- photos/E06-dandelion.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

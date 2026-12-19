@@ -1,0 +1,22 @@
+id: T189
+chapter: library
+number: 1
+of: 1
+title: Every product that changes you is an initiation
+caption: 'A marked passage: you leave as someone new, and are recognized.'
+skin: v4
+max_words: 105
+text:
+  eyebrow: Technology 189 · Products as initiations
+  steps:
+  - Transition
+  - Threshold
+  - Gap
+  - Cost
+  - Revelation
+  - Recognition
+  - Return
+  center: YOU
+  after: someone new
+sources:
+- docs/01-vision/phase_shift_technology_library.md (Technology 189, line 10184; oral, 2026-11-27 15:51 MST and 2026-11-28 11:33 CST)

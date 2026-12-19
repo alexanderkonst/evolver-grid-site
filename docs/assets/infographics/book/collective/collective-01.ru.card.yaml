@@ -1,0 +1,23 @@
+# NEW card from the 2026-12-14 call. In book.yaml 3.8 as card 8 (Sasha 2026-12-14 «Ок»).
+# Words: Sasha, call with Анатолий Д. 2026-12-14, 00:47:00-00:48:09 (collective of founders, revenue-share collaborations: one has a product, another a community; no investment needed).
+id: collective-01.ru
+lang: ru
+chapter: '3.8'
+number: 9
+of: 9
+title: Вместе уникальным бизнесам не нужны инвестиции
+caption: У одного продукт, у другого сообщество. Они коллаборируют и делят выручку.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Коллектив фаундеров · Коллаборации
+  photo: collective-two-streams.jpg
+  prod: Продукт
+  prods: у одного
+  comm: Сообщество
+  comms: у другого
+  share: Общая выручка
+  shares: делят между собой
+sources:
+- Sasha, call 2026-12-14 00:47:00-00:48:09 (Fathom 212572267)
+- photos/collective-two-streams.jpg (Hark, generate_image 2026-12-14)

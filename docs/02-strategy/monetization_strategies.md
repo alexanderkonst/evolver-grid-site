@@ -14,7 +14,7 @@
 
 ## The One-Line Version
 
-> **PolyForm NC code + 10% rev-share license + forkable kit + opt-in commons + per-founder voice generation = the model.**
+> **PolyForm NC code + Licence share (10% above a $1,000/month free tier) + forkable kit + opt-in commons + per-founder voice generation = the model.**
 >
 > A new commercial-decentralization pattern: forkable open-source apparatus + per-founder voice generation + opt-in shared data commons + 10% revenue share that funds a governed purpose entity over time (see [`commons_treasury_evolution.md`](./commons_treasury_evolution.md)). Distributors become **sovereign nodes** operating under their own brand, contributing back through a transparent revenue share, and benefiting from a public dataset that compounds in value as the network grows. **Six commercial layers** sit on top of this foundation, sequenced across **four phases**, designed to compound rather than compete.
 >
@@ -54,9 +54,9 @@ Six distinct ways money enters, each a different "who pays for what":
 
 1. **Individual ladder** (Play #1) — a person pays for their own depth: free profile, then a **$37 deeper talent view** (a low-ticket preliminary step that warms toward the session), then $555 session, $5K build, $500/month container.
 2. **Facilitator tool** (Play #2) — a coach or guide pays to run it with their own clients.
-3. **Forked operator** (Play #3) — a sovereign operator self-hosts their own branded copy and sends back 10% of revenue above a $1,000/month free tier.
+3. **Forked operator** (Play #3) — a sovereign operator self-hosts their own branded copy and sends back the **Licence share**: 10% of revenue above a $1,000/month free tier.
 4. **Hosted community** (Play #5) — an organization pays (per active member plus an onboarding fee) to run the whole thing for its membership under its own brand. Example shape: a ~300-member network at $2K/90-day pilot, then ~$2.25K/month; communities generally $5-50K/year or $5-20/member/month.
-5. **Venture carry = Sovereign Founder Collective** (Play #4) — 10% revenue share of the unique businesses of collective members, no equity. At each 10x of the founder's revenue (from revenue at joining) the agreement renews on the same terms unless either side chooses to end it. *(Sasha, 2026-11-25; replaces "equity or persistent rev-share, ~5-10%", per his rule of 2026-11-04: capped rev share or debt, no equity.)* Terms, single source: [`collective_terms_roadmap.md`](./collective/collective_terms_roadmap.md).
+5. **Venture carry = Sovereign Founder Collective** (Play #4) — the **Collective share**: 10% of the sales of the unique businesses of collective members while they are members, no equity. At each 10x of the founder's revenue (from revenue at joining) the agreement renews on the same terms unless either side chooses to end it. *(Sasha, 2026-11-25; replaces "equity or persistent rev-share, ~5-10%", per his rule of 2026-11-04: capped rev share or debt, no equity.)* Terms, single source: [`collective_terms_roadmap.md`](./collective/collective_terms_roadmap.md).
 6. **Teaching license** (Play #6) — institutions pay to teach the method: a per-trainer certification fee ($1-5K), annual maintenance ($500-2K), and a per-student fee.
 
 A free kernel sits underneath all six: the 2-minute talent profile, given away on purpose so it spreads. Nobody is charged for the seed; the six lines are charges on what grows from it.
@@ -124,15 +124,59 @@ The honest catch you already named: the exact prices, and the exact way of charg
 
 *Decided by Aleksandr Konstantinov, 2026-10-30.*
 
-**Author revenue split (outside authors on the hosted platform).** Courses, micro-courses and products by outside authors sold on the platform split by who brought the buyer:
-
-- **Buyer brought by the platform / the game:** two-thirds (66.6%) to the author, one-third (33.3%) to the platform.
-- **Buyer brought by the author themself:** 90% to the author, 10% to the platform.
-
-Why: the platform is paid for what it actually did, bringing the buyer. No flat Uber-like take on every sale. This is separate from the 10% revenue share fork operators owe (line 3 above, Distributor Agreement §3). Legal text: [`DISTRIBUTOR_AGREEMENT.md` → Author revenue split](../../DISTRIBUTOR_AGREEMENT.md#author-revenue-split-hosted-platform). Answers open question 1 in [`evolutionary_avantgarde_taxonomy.md`](./evolutionary_avantgarde_taxonomy.md).
+**Author revenue split (outside authors on the hosted platform): superseded 2026-12-19, see [`business-model.md`](./business-model.md) F2 and F3.** The 2026-10-30 rule split a sale by who brought the buyer: two-thirds (66.6%) to the author and one-third (33.3%) to the platform when the platform or the game brought the buyer; 90% / 10% when the author did. It assumed payment inside the platform. It is replaced by the **Gift to the game** (F2: voluntary, about 10%, only on sales the game brought through its free part), and for a founder inside the collective by the **Collective share** (F3: 10% of all sales while a member, capped at 10x), never both on one sale. Neither is the **Licence share** that fork operators owe (line 3 above, Distributor Agreement §3). Legal text: [`DISTRIBUTOR_AGREEMENT.md` → Authors selling their own products](../../DISTRIBUTOR_AGREEMENT.md#authors-selling-their-own-products). Answered open question 1 in [`evolutionary_avantgarde_taxonomy.md`](./evolutionary_avantgarde_taxonomy.md) in October; superseded with it.
 
 **Retro pool distribution: opt-in claimants first.** The retro pool (the share of revenue that pays back retroactively for proven traces, see the Planet row in [`evolutionary_avantgarde_taxonomy.md`](./evolutionary_avantgarde_taxonomy.md)) is distributed at first **only among those who come to claim their share**. Why: split across ~8 billion people from day one, each share is below one cent and the transfer costs more than the payout. As the pool grows, the circle of recipients widens toward everyone. The size of the pool is still open.
 
+### 7. Scholarships: pay a course forward (Sasha, 2026-12-11)
+
+*Idea by Aleksandr Konstantinov, 2026-12-11 21:01 MST («Это очень круто!»). Status: captured; mechanics and prices open.*
+
+- At the end of a course, the person who finished it is offered to **buy the course for a random person**, for as many people as they like.
+- [added] The recipient is chosen at random among those waiting for the course; the giver does not choose who.
+- [added] Why at the end: the giver has just felt the course's shift, so the gift carries the shift forward.
+- Open: who counts as «waiting» (a waitlist, people who opened the course page), whether the giver may stay anonymous, whether the recipient is told who gave. Price follows each course's shift (roadmap, Training Center 2026-12-11).
+
+
+- **Who gets it (Sasha, 2026-12-11 21:09 MST): first come, first served** from the waiting queue. Names: EN pay it forward; ES cadena de favores; RU «заплати другому», «передай добро дальше».
+- Automation (decided, Sasha 2026-12-11 21:21 MST: «Так и сделаем… Это решение хорошо сидит»): a gifted seat is a code in a queue; it goes to the next person waiting, bound to one signed-in account (Google sign-in), one free seat per account ever, not transferable; unclaimed in 7 days it returns to the queue. No wallets, no proof of human for now; add phone check only if abuse shows up.
+
+- **Why no equity (Sasha, 2026-12-11 21:35 MST):** the core is a commons; the project belongs to humanity, so it cannot be owned, and selling equity would be its full opposite («как Empire & Foundation у Азимова… айкидо галактическое»). So it was funded by non-equity means: the founder's and his family's personal funds and credit. Those obligations are the project's founding investment and are repaid first from revenue.
+- **Course money (Sasha, 2026-12-11 21:21 MST):** at first Sasha manages the money himself and settles his accumulated obligations gradually; then we set up a treasury and decide together. «Проявится как и когда.» See [commons_treasury_evolution.md](./commons_treasury_evolution.md).
+
+#### 7.1 Pay it forward on every paid product (Sasha, 2026-12-11 21:24 MST; roast v1 by Hark; accepted in full 21:43 MST: «ОЧЕНЬ КРУТО!!! ВСЕ БЕРЕМ В РАБОТУ»)
+
+Sasha: «Это мы пожалуй на все платные продукты поставим. И возьмем небольшую комиссию с этих инвестиций в других людей, в планету. Что-то вроде 0.5%?»
+
+What the gift is, per product:
+- **Course:** a seat. FCFS from the queue, as decided.
+- **My AI:** tokens (Technology 199). A token gift is an amount, not a seat; it can be split among several people.
+- **Sasha's time (sessions, mentorship):** conflicts with Technology 194 «I choose my clients». Proposal: the gift goes to a pool; Sasha picks from the queue, not FCFS.
+
+Roast, what breaks and the fix:
+1. Empty queue at launch: gifts wait in a pool with a public counter «N мест ждут человека»; never refunded.
+2. Many Google accounts to farm free seats: value is low; one free gift per account; SMS code only if abuse shows up.
+3. Claimed and abandoned: 7 days to claim; untouched 30 days after claim, the seat returns to the pool. (Proposal.)
+4. Recipient gives one line: why they want it. Does not change FCFS order; filters bots and gives the donor a human voice back.
+5. Donor sees the result: «your gift reached a person, they finished module 3». The feedback loop is what makes people give again.
+6. Payments: gift = a normal purchase with quantity N «for someone». No wallets, no crypto. (Stripe untouched until Sasha lifts it.)
+
+The 0.5% fee:
+- On our own products the gift is already a sale at full price; a fee on top charges the giver twice. Proposal: 0% on our products.
+- Card processing costs ~3% plus a fixed fee per payment, so 0.5% does not cover it; it is a signal, not income. Benchmarks: GoFundMe 0% platform fee plus processing; Kickstarter 5%.
+- Where 0.5% fits: gifts into other people's products and planet projects on the platform, straight to the treasury, shown openly. Optional checkbox «cover the fees».
+- Wefunder for comparison (wefunder.com/pricing, help.wefunder.com, Dec 2026): Reg CF 7.9% of the raise plus $1K/yr from the company; investors pay 2% by bank (min $8, max $150) or 5.5% + $2 by card. That price carries securities regulation (FINRA portal, Form C), which gifts do not.
+- Hark's recommendation: 0% on our products; on gifts to others' products and planet projects, card processing passed through at cost, shown as its own line, plus 1% to the treasury. 1% is round, readable, still far below everyone. Status: Sasha decides 0.5% or 1%.
+- Build note: the payment flow waits on the Stripe hold.
+
+### 8. My AI is paid in tokens (Sasha, 2026-12-11)
+
+*Direction by Aleksandr Konstantinov, 2026-12-11 21:06 MST. Status: captured.*
+
+- **Payment for My AI: just tokens.** No limits, no plans, just tokens.
+- **Tokens can be gifted** to someone (same spirit as §7 scholarships).
+- Why: tokens are the new currency, with a rate readable from the value of the companies that make them ([Technology 198](../01-vision/phase_shift_technology_library.md)). Pricing and gifting: [Technology 199](../01-vision/phase_shift_technology_library.md). Where to invest: [Technology 200](../01-vision/phase_shift_technology_library.md).
+- Open: price per token for the person (pass-through plus margin), how a gift is sent.
 ---
 
 ## Strategic Crystallization (Day 76–77, May 19–20, 2026)
@@ -171,7 +215,7 @@ Solves the "value is mostly upfront" problem inherent to matching products. Onbo
 
 **Specific dollar amounts are deliberately not locked.** Pricing is bespoke per engagement at this stage. Real pilots will reveal the right shape — commercial communities (venture studios, Network States, founder communities) can sustain higher pricing because their ROI math is clear (matched ventures → carry, equity, thesis validation). Conscious / non-commercial communities need a different shape (smaller fees, or flat community fee, or sliding-scale gift contribution).
 
-The existing 10% revenue-share Distributor Agreement (Path B) stays in place for rare fork-and-self-host operators. The *primary* commercial model for the matching product is hosted subscription (Path A) — per engagement, structurally per-active-member with onboarding fee.
+The existing Distributor Agreement with its Licence share of 10% (Path B) stays in place for rare fork-and-self-host operators. The *primary* commercial model for the matching product is hosted subscription (Path A) — per engagement, structurally per-active-member with onboarding fee.
 
 ### Parallel beachhead targets (run alongside NS pilot)
 
@@ -234,9 +278,9 @@ The codebase ships under [PolyForm Noncommercial 1.0.0](../../LICENSE). Personal
 ### 2. CC BY-NC-SA 4.0 documentation license
 Methodology, playbook, frameworks under [CC BY-NC-SA 4.0](../../LICENSE.md). Free to study, adapt, share with attribution for non-commercial use; commercial use of the methodology requires permission.
 
-### 3. Distributor Agreement with 10% revenue share
+### 3. Distributor Agreement with the Licence share (10%)
 [Distributor Agreement v0.1](../../DISTRIBUTOR_AGREEMENT.md) governs commercial use:
-- 10% of platform revenue (gross), free under USD $1,000/month
+- Licence share: 10% of platform revenue (gross), free under USD $1,000/month
 - Stripe Connect Express auto-split as preferred mechanism (when wired)
 - Distributor keeps 90%, operates under their own brand
 - No upfront fee, no minimum quota, no certification cost
@@ -365,7 +409,7 @@ Each play is described through the three-depths instrument: **❤️ Essence** (
 **🧠 Significance.** This is **Step 11 of the [Assembly](./planetary_os_assembly.md)** — other communities adopting the tools — at the highest level of distributor sovereignty. It's the play that activates the fractal scaling mechanism. Each distributor is a complete holon. Theoretically infinite. The commons effect compounds: every distributor's anonymized contributions make the public dataset more valuable for every other distributor and any aligned external project. **This is the play that makes the [Integration Layer Manifesto](../06-architecture/integration_layer_manifesto.md) commercially real, not aspirational.**
 
 **🔥 Implications.**
-- **Pricing model is locked:** 10% rev share on platform revenue (gross), $1K/month free tier, distributor keeps 90%. Codified in [Distributor Agreement v0.1](../../DISTRIBUTOR_AGREEMENT.md).
+- **Pricing model is locked:** Licence share of 10% on platform revenue (gross), $1K/month free tier, distributor keeps 90%. Codified in [Distributor Agreement v0.1](../../DISTRIBUTOR_AGREEMENT.md).
 - **Infrastructure debt is real** — provisioning automation + brand wizard + Stripe Connect Express need to be built before this can run "Skool-easy". Estimated 4-5 weeks of focused work, much less with Sasha + Lovable. Until then, distribution is hands-on per-distributor (only Oyi/Sergey-level technical founders can manage it on their own).
 - **Long-tail expectation:** with 50 distributors averaging $3K/month each = $150K/month platform revenue × 10% = $15K/month to commons (Sasha). With 500 distributors at the same average = $150K/month to commons. The math gets serious only at network scale.
 - **Critical risk:** if the per-founder Specificity Matrix experience isn't excellent, the whole sovereignty premise collapses — distributors will feel like they're using Sasha's brand badly relabeled. Quality of voice generation is load-bearing.
@@ -387,11 +431,13 @@ The full pitch to a candidate distributor (Oyi, Sergey, Sandra, Kirill, Karime, 
 **Keep 90%:** they're owners of their venture, not licensees of someone else's product.
 **Optional dual-license path:** if enterprise clients require it later.
 
-What they trade for this: 10% of revenue once they cross $1K/month. That's the revenue share — destined for the governed purpose entity at Phase 2 (see [`commons_treasury_evolution.md`](./commons_treasury_evolution.md)).
+What they trade for this: the Licence share, 10% of revenue once they cross $1K/month. That's the Licence share — destined for the governed purpose entity at Phase 2 (see [`commons_treasury_evolution.md`](./commons_treasury_evolution.md)).
 
 ---
 
 ### 4. Venture Studio Play — 10% on Everything on the Platform
+
+*Superseded 2026-11-25 and 2026-12-19: the live term is the **Collective share** (10% of all sales while a member, capped at 10x, no equity), see line 5 of §1 and [`business-model.md`](./business-model.md) F3. The text below is the original play, kept for history.*
 
 **❤️ Essence.** Sasha takes **equity or persistent rev share in the ventures themselves** that founders create using the platform. Sasha is not just renting tools or licensing methodology — he's a **structural co-creator** of every venture born here. The 10% (or 5%, or whatever number) follows the venture **after** they leave the platform, into their independent operations forever, because the venture wouldn't exist without the master holon.
 
@@ -453,7 +499,7 @@ What they trade for this: 10% of revenue once they cross $1K/month. That's the r
 |------|----------|----------------------------|-------------|
 | #1 User | Individual founder | Direct payment ($555/$5K/$500-mo value ladder) | None — foundational |
 | #2 Coach | Existing facilitator with clients | Subscription / per-use / rev-share *(open)* | With #6 (system license) — both involve third parties using methodology; needs clear separation between *hosted-tool-use* (coach) and *certified-teaching-rights* (system) |
-| #3 Distributor | Sovereign founder running their own instance | 10% rev-share on platform revenue | With #5 (community white-label) — both are "fork" plays at different scales; needs different agreements + different infra |
+| #3 Distributor | Sovereign founder running their own instance | Licence share: 10% on platform revenue above $1K/month | With #5 (community white-label) — both are "fork" plays at different scales; needs different agreements + different infra |
 | #4 Venture Studio | Exceptional founder coming through #1 | SAFE / advisory equity / persistent rev-share | With #1 (user) — adding equity ask to user pricing changes conversion psychology entirely; must be opt-in tier, not default |
 | #5 Community | Collective / organization | Annual fee / per-member / rev-share *(open)* | With #3 — overlap in deployment model; community is "many users under one banner," distributor is "one user as their own brand" |
 | #6 System License | Training school / accelerator / certified trainer | Certification fee + annual + per-student | With #2 (coach) — who has the right to call themselves a teacher/practitioner of the system |
@@ -536,7 +582,7 @@ This is also where the model's long-term moat lives. **Forkable code is forkable
 |---|------|-------|---------|----------------|-----------|--------------|
 | 1 | Conscious Entrepreneur | n/a — direct customer | ✅ $555 / $5K / $500-mo | ✅ ZoG → Excalibur → UBB → first clients flow | 6 founders (Oyi, Sergey, Sandra, Alexa, Karime, Kirill) | Phase 1 ✅ |
 | 2 | Purpose Coach | 🔄 separate agreement *(open)* | 🔄 model *(open)* | 🔄 facilitator console *(not built)* | 0 | Phase 1 🔄 |
-| 3 | Platform Distribution | ✅ PolyForm NC + Distributor Agreement v0.1 | ✅ 10% rev share, $1K/mo free tier | 🔄 provisioning automation + brand wizard + Stripe Connect Express *(not built)* | 0 | Phase 1 🔄 |
+| 3 | Platform Distribution | ✅ PolyForm NC + Distributor Agreement v0.1 | ✅ Licence share 10%, $1K/mo free tier | 🔄 provisioning automation + brand wizard + Stripe Connect Express *(not built)* | 0 | Phase 1 🔄 |
 | 4 | Venture Studio | 🔭 SAFE template *(not drafted)* | 🔭 split *(not decided)* | 🔭 nothing yet | 0 | Phase 3 🔭 |
 | 5 | Community White-Label | 🔭 enterprise contract template *(not drafted)* | 🔭 model *(open)* | 🔭 nothing yet | 0 | Phase 2 🔭 |
 | 6 | Unique Business System License | 🔭 certification + license template *(not drafted)* | 🔭 fee structure *(open)* | 🔭 certification program *(not built)* | 0 | Phase 4 🔭 |
@@ -565,7 +611,7 @@ This is also where the model's long-term moat lives. **Forkable code is forkable
 
 - ⏳ **Provisioning automation** — Supabase Management API + Vercel API integration to one-click deploy a distributor instance. Needed for "Skool-easy" onboarding.
 - ⏳ **Brand wizard** — UI capturing distributor's brand assets (logo, colors, name) and writing them to a `branding` config table on the fresh instance.
-- ⏳ **Stripe Connect Express integration** — Sasha sets up as Stripe Platform; OAuth flow integrates Stripe Connect into distributor instances; auto-split routing sends 90% to distributor, 10% to commons.
+- ⏳ **Stripe Connect Express integration** — Sasha sets up as Stripe Platform; OAuth flow integrates Stripe Connect into distributor instances; auto-split routing sends 90% to distributor, the Licence share (10%) to the licensor.
 - ⏳ **Distributor onboarding flow** — guided wizard route at `findyourtoptalent.com/become-distributor` that orchestrates the above.
 - ⏳ **Facilitator console** — for play #2; logged-in surface where coaches run sessions for clients.
 - ⏳ **Commons publication** — read API + UI surface for the anonymized commons; opt-in checkboxes wired into each artifact-generation flow.
@@ -704,3 +750,11 @@ This is **Big Idea #1 (master holon prototypes everything before the network) an
 ---
 
 *v2.3 · May 19, 2026 (Day 76) · Single canonical doc for the dynamic, sequenced six-play monetization strategy. Six plays. One foundation. Four phases. Sixteen open decisions tracked. The plays compound; they don't compete. The 10% revenue share is now explicitly trajectoried into a governed purpose entity at Phase 2 threshold (~25 distributors) — see companion doc [`commons_treasury_evolution.md`](./commons_treasury_evolution.md). Sovereignty primitive consistent at every scale: consent token (user) → fork (distributor) → CC BY-NC-SA (methodology) → steward-ownership (network treasury). **Soft brand for marketing moments: the Sovereign Network.** Otherwise the model travels by what it IS.*
+
+### 9. One-time app prices on a Fibonacci ladder (Sasha, 2026-12-11 21:48 MST; open)
+
+- Sasha's idea: what an app (course, console button) costs once follows the Fibonacci sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233… The step is set by the depth of the shift the app gives (roadmap, Training Center 2026-12-11).
+- Everything is one-time: you buy an app and keep it. Recurring only where we carry a running cost: tokens for My AI (§8), paid by use, not by subscription.
+- Console buttons (Hark's recommendation): no subscriptions; unlock one button or a bundle once, each button comes with a short course on how to use it. Running cost goes through tokens.
+- Status: direction, Sasha decides the ladder steps per app.
+

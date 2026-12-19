@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: name-vibration
+button: "The original energy of your name"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: holonic-seeing
+etalon: "One simple, whole hypothesis about the original energy, meaning and message of a name, with its trail through the ancient languages"
+calibration: "The person (or Sasha) names the essence in one line and recognizes it, or rejects it with a reason"
+attunement: "Follow the name's sound back through the ancient languages to its closest root and state the one original energy"
+input: "One name or a list (given names and surnames, any language, any script)"
+output: "Per name: the stem by sound, the meaning across ancient languages, the closest PIE root, the original energy in one line and a one or two sentence essence"
+examples: []
+feeds: []
+shift: "New, not yet in the library (candidate)"
+summary: "The original meaning of a name or surname: the stem by sound → its meaning across the great ancient languages (common denominator) → the closest PIE root by sound → the original energy → one simple, whole hypothesis"
+status: "v1 (2026-11-11)"
+when:
+  - task: "Meaning of a name or surname"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Name Vibration: the original meaning of a name
 
 *Created 2026-11-11 by Evolver at Sasha's request (chat, dictated): «запиши вот этот подход по нахождению значения уникальной вибрации имени в новый шаблон». The five steps below are his, recorded close to his words; the rest only unfolds them. Born in a live chat where the method had just landed («Ну все стало ясно. Сомнений нет.») and was then run on a batch of names, given and family.*
@@ -10,6 +32,12 @@
 - As a part of the whole: Uniqueness heard through sound: the gift (bedrock primitive 1) read from the name a person already carries.
 - Siblings / repeats: unique-business-canvas.md (Uniqueness, Myth), holonic-seeing.md (convergence of many readings into one).
 - Status · applied in · last reviewed: v1 · first run 2026-11-11 (private chat; the names stay private) · 2026-11-11
+
+### Awakened holon: four fields (§6a)
+- **Input:** one name or a list (given names and surnames, any language, any script).
+- **Output:** per name: the stem by sound, the meaning across ancient languages with the common denominator, the closest PIE root by sound, the original energy in one line, and a one or two sentence essence.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Consciousness development (uniqueness); child of [holonic-seeing.md](./holonic-seeing.md) in spirit, sibling of [unique-business-canvas.md](./unique-business-canvas.md) (Uniqueness, Myth).
 
 ## Inputs
 One name or a list (given names and surnames, any language, any script). If a list, run each name through all five steps on its own, then optionally look for the common thread across the list at the end.
@@ -53,3 +81,10 @@ Synthesize and simplify into one final, integral hypothesis: one or two sentence
 | Source | Date | Provenance | Contributed |
 |---|---|---|---|
 | Sasha, chat | 2026-11-11 | dictated, verbatim steps 1–5 | the whole method |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

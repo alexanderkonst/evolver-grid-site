@@ -1,0 +1,25 @@
+# Russian variant of clients-laser for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: clients-laser.ru
+lang: ru
+chapter: '3.8'
+number: 7
+of: 9
+title: Лазер наводится на профили, больше всего похожие на твоих идеальных клиентов
+caption: Ты стучишься и просто разговариваешь.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Поиск клиентов · Холодные контакты
+  photo: clients-laser.jpg
+  beam: ИИ находит
+  beams: одного за другим
+  who: Один незнакомец
+  whos: твой идеальный клиент
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- 'Sasha, Eva session 2026-12-10 (Fathom 211899834, 01:33–01:45): cold reach-out = knock on the door of someone you don''t know; AI knows the ideal client and adds them daily; then you simply start a conversation;
+  «всё просто»'
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- title v2: Sasha chat 2026-12-10 21:28 MST
+- photos/clients-laser.jpg (Hark, generate_image 2026-12-10 v2: one beam, one lit stranger; redo after Sasha 20:05 MST «вот эта не зашла»)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

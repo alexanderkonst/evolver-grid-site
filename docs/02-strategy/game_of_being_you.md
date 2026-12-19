@@ -1,6 +1,8 @@
 > §10a, §13.4, §14.3, §14.4, §15.5 and §15.8 (the module form and its rules) are synthesized into docs/templates/module-form.md (2026-10-27). This file is kept as a source.
 
-# THE GAME OF BEING YOU — Game Blueprint
+# THE GAME OF BEING ME — Game Blueprint
+
+> **Rename (Sasha, 2026-12-08, issue #675):** the game was *The Game of Being You*. Now: EN **The Game of Being Me** · RU **Игра Быть Собой** · ES **El Juego de Ser Yo**. Older dated entries below keep the former name where they quote it. File names, routes and DB keys are unchanged.
 
 > **Names (Sasha, 2026-11-24):** the business-creation Mastermind is now **FMF**, "Discover Founder-Market Fit in Three Days, Guaranteed" (`/build/fmf`); the BUILT / BUILD container is now **PMF**, "Early signal of Product-Market Fit in One Moon Cycle, Guaranteed" (`/products/pmf`). Old routes redirect. Older entries below keep the names used at the time. Canonical names, prices and FMF dates: [product_brief.md §0](../04-products/product_brief.md).
 
@@ -91,7 +93,7 @@ Open: the reading method (prompt + validation against the cases where colors wer
 ## 4. Title screen (homepage)
 
 - Full-bleed cinematic frame: a **clear, faintly ice-blue topaz** dodecahedron hovers over a still black mountain lake before dawn. A thin white beam enters from the left, and a soft real spectrum exits to the right and is reflected in the water.
-- Title **THE GAME OF BEING YOU** → subtitle → tagline. (No "presents" label; removed by Sasha 2026-10-26.)
+- Title **THE GAME OF BEING ME** → subtitle → tagline. (No "presents" label; removed by Sasha 2026-10-26.)
 - Vertical menu (mono, keyboard Up/Down/Enter + hover; sublabel on hover):
   - `NEW GAME` → Discover your Uniqueness (Zone of Genius entry, character creation)
   - `LOAD GAME` → continue your journey (sign in)
@@ -1052,7 +1054,7 @@ Mean 3.0 → **50**; laws: Fitts FAIL (Chat launcher still covers targets @390),
 3. **One player, several truths** (reduces trust; signed-in). Same account, same session: Level 2/10 vs 4 vs 7, three different next moves (Quest Board / «Read Your Genius Profile» / «Articulate Your Top 3 Talents»); name «Umza · Montoya» in the rail, «Aleksandr Konstantinov» at Reception, «ALEKSANDR» at Home; `/asset-mapping` says «Opens when your mission is saved» with the button disabled, while Home shows 43 assets and the Quest Board marks Assets Done. Likely cause (`code`, `ModuleIntro.tsx`): after `SHEET_WAIT_MS` = 4 s the intro stops waiting and computes the state from a sheet that has not loaded, which reads as closed. Signed-in pages still say «No signup» (`/?path=match`, `/?path=build`) and «Welcome, guest» (`/map-classic` chip). → #241 (P0).
 4. **Internal tools inside the game** (adds friction; fork for Sasha). Mastermind, Workshop and Town Hall show a FOUNDER TOOLS sub-menu (Equilibrium, Commercial OS, Automated Venture Builder, Founder Cockpit, Playbook, Roadmap, Products, «Karime's Unique Offer», Dashboard, Holomap); right after sign-in the player lands on a method page with «Fork it on GitHub» (`signed-in`). Playbook / Roadmap / Dashboard must stay reachable (§14.13), so this is Sasha's question 1, not an issue.
 5. **Holes in the way around** (adds friction). «← Village» on Market and Workshop links to `/game`, which redirects to the Quest Board (`code`: `VillagePlaceHeader.tsx` line 8); Mastermind has no ← Village @390; Town Hall reached directly is a picture and a bounce, no closed line; `/spaces`, `/build`, `/xyz` show «Profile Private — This profile is not available right now.» (fall into `/:username`); the skin toggle loops Lapis → Aurum → Dao and never back to Lunar (`code`: `SpacesRail.tsx` `TOGGLE_NEXT_SKIN`); the Outro still says «Home, the Quest Board and the Oracle are open» (`code`: `journeyModules.ts`). → #242 (P1).
-6. **Phone: covered and look-alike targets** (adds friction, `observed@390`). «Chat with us» still covers «Skip »», the corner of the next-move card, the Café card and a «Done when» line (in #236's scope, in build); closed cards in the phone list have no closed look and stay tappable links; sign-up inputs 40 px; EN pill ~34 px high; the fixed YOU logo overlaps the «The Game of Being You» eyebrow on `/village`; «DONE WHEN» label crowds its sentence. → #243 (P1, after #236).
+6. **Phone: covered and look-alike targets** (adds friction, `observed@390`). «Chat with us» still covers «Skip »», the corner of the next-move card, the Café card and a «Done when» line (in #236's scope, in build); closed cards in the phone list have no closed look and stay tappable links; sign-up inputs 40 px; EN pill ~34 px high; the fixed YOU logo overlaps the «The Game of Being Me» eyebrow on `/village`; «DONE WHEN» label crowds its sentence. → #243 (P1, after #236).
 7. **First seconds and screen readers** (polish). «Press any key»: Space does nothing, Enter and click work; reveal progress lives only in a visual bar (no `aria-live`), the static line «This usually takes 2–4 minutes» is all a screen reader gets; the next-move button is named only «ENTER», the corner link «← TITLE»; place tab titles generic on Village places («The Digital Village · FindYourTopTalent» for Home, Quest Board…; #236 covers game tab titles). → #242 (P1).
 
 ### 19.4 Since 10-28: fixed and confirmed live

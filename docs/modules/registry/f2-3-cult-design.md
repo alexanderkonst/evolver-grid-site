@@ -1,0 +1,18 @@
+---
+id: f2-3-cult-design
+name: Cult status, design
+kind: sub-facet
+parent: f2-i-game
+facet: 2
+prism: null
+stage: null
+etalon: null
+form: null
+lives: game
+route: null
+owner: Sasha (Aleksandr Konstantinov)
+source: docs/core/project-map.md §2.3
+---
+# Cult status, design
+
+Sub-facet 2.3 of the project map (Sasha, 2026-12-12, corrected 2026-12-14).
