@@ -5,7 +5,7 @@
 > Part of [meta-meta-etalon-module-map-2026-12.md §0](./meta-meta-etalon-module-map-2026-12.md) (Sasha's words 2026-12-18 21:08 and 21:27 MST recorded there, verbatim). Sub-facets as in [project-map.md §2](../project-map.md).
 > **Status:** v0.2, written by Evolver 2026-12-18. **Kind:** structure Sasha's (facet → sub-facet → module → bodies of work; «together» = a next-order whole); match grades and «together» readings Evolver's *(guess)*. No outreach.
 > **Marks:** *opened* = page opened 2026-12-18 (B1–B45, links in the main file §2); *(s)* = search excerpt, page not opened; *†* = Evolver's memory. Links of (s)/† works are canonical addresses, not opened in this pass. **Match:** full · partial · gap.
-> **changes:** v0.2 (2026-12-18) first version of this file, split out from the main map's §0.
+> **changes:** v0.2 (2026-12-18) first version of this file, split out from the main map's §0. · 2026-12-18 (Evolver, add-only): 2.14–2.15 linked to the forum etalon and its synthesis (Sasha 22:22 «можно пока в виде форума сделать»).
 
 Home docs: [game_of_being_you.md](../../02-strategy/game_of_being_you.md), [game_design_almanac.md](../../02-strategy/game_design_almanac.md), [game_spaces.md](../../02-strategy/game_spaces.md).
 
@@ -24,8 +24,8 @@ Home docs: [game_of_being_you.md](../../02-strategy/game_of_being_you.md), [game
 | 2.11 Real growth systems for the skill tree | [Professional Development Map](../../holomaps/professional_development_map.md) · [Transition holomap](../../holomaps/transition_holomap.md) · Quality of Life Map ([module_registry](../../05-reference/module_registry.md)) | B63 Robert Kegan, orders of consciousness · [wiki](https://en.wikipedia.org/wiki/Robert_Kegan) · †. B64 Susanne Cook-Greuter, ego development · † . B65 William Bridges, *Transitions* · [wiki](https://en.wikipedia.org/wiki/William_Bridges_(author)) · †. B66 WHO, WHOQOL · [who.int](https://www.who.int/tools/whoqol) · † | partial (each covers one branch; ours put them on one tree) |
 | 2.12 Art gallery | — | — | **gap** (no module of ours) |
 | 2.13 Yellow pages of people and shops | (matchmaking in [module_registry](../../05-reference/module_registry.md)) | — | **gap** (no directory by uniqueness found) |
-| 2.14 Messenger | — (roadmap) | B67 Bluesky, AT Protocol · [atproto.com](https://atproto.com/) · † | **gap** on our side |
-| 2.15 Bulletin board | — (roadmap) | B68 Craigslist · [wiki](https://en.wikipedia.org/wiki/Craigslist) · † | **gap** on our side |
+| 2.14 Messenger | module rooms + Leadership Circle as a forum: [forum.md](../../templates/forum.md), synthesis [forum-integral-synthesis-2026-12.md](./forum-integral-synthesis-2026-12.md) (Sasha 2026-12-18 22:22) | B67 Bluesky, AT Protocol · [atproto.com](https://atproto.com/) · † | **partial**: etalon + synthesis drafted, build [#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) Phase A |
+| 2.15 Bulletin board | same forum: [forum.md](../../templates/forum.md) (rooms, threads, settled into canon) | B68 Craigslist · [wiki](https://en.wikipedia.org/wiki/Craigslist) · † | **partial**: etalon + synthesis drafted, build [#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) Phase A |
 
 **Gap cells (5):** 2.2 verified digital passage; 2.5 «5 elements»; 2.12 gallery; 2.13 yellow pages by uniqueness; 2.14–2.15 messenger and board (one cell). Community parts (2.12–2.15) are the poorest corner of the map.
 

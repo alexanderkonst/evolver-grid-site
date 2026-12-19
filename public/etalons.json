@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 57,
+  "count": 58,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -463,6 +463,37 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "forum",
+      "button": "A room beside each module",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One room beside each living module (plus the Leadership Circle): its whole history readable by anyone with the link; voice earned step by step by people who chose the module; one short norm and every moderator act in plain sight; no counters, no feed; what a thread settles flows back into the module",
+      "calibration": "Each room is tied to exactly one module and linked both ways; history reads without an account; every post has a permalink; the norm (5–7 lines) is visible in the room; no like counts, leaderboards or infinite feed; every moderator act is logged with its reason; at least one settled thread is linked from its module once posting is open",
+      "attunement": "Put the talk back beside the thing it is about",
+      "input": "The list of opened modules (rooms config), the people who chose each module in Lead and the «whole module» marks, the room norm, and the existing threads (static files in v1, database in v2)",
+      "output": "A set of module rooms and the Leadership Circle room: room list, room pages, thread pages with permalinks, the norm, and (from v2) posting rights, the public moderation log and settled threads linked from their modules",
+      "examples": [],
+      "feeds": [],
+      "shift": "The room belongs to the thing (candidate, awaits Sasha)",
+      "summary": "How to build and run our own forum for module rooms: nine primitives FP1–FP9 from an integral synthesis of 12 forums (Hacker News, Lobsters, Reddit, Stack Overflow, Discourse, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong, Are.na). v1 read-only from static data; v2 posting with earned voice, invitation tree, open moderation and «settled» threads, after Sasha's yes",
+      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/chat rooms, issue #714 Phase A)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entry of 22:21 (read-only now, posting waits on his yes)",
+      "when": [
+        {
+          "task": "Build or extend the module rooms / Leadership Circle forum (sub-facets 2.14 Messenger and 2.15 Bulletin board): what a room, a thread and a post are, what v1 and v2 contain"
+        },
+        {
+          "task": "Decide who may read, post, flag or steward in a module room, and how a thread settles back into its module"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/forum.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "harness-etalon",
       "button": "Your AI, wired and alive",
       "version": "0.1.0",
@@ -705,7 +736,7 @@
       "shift": "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)",
       "summary": "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner",
       "status": "draft v0.2 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/; second: invitations to respected authors, docs/core/synthesis/invitation-synthesis-2026-12.md)",
-      "changes": "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results",
+      "changes": "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results · 0.2.0+ (2026-12-18, Evolver, add-only): third run (forum) logged in Library of results",
       "when": [
         {
           "task": "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
