@@ -51,6 +51,7 @@ Derived from how the Autopilot run on #724 went (read the roadmap, take the next
 | A9 | **Status write-back (mandatory)** | **On each pass, write the latest status into every roadmap item touched** (§1.1). An item read but not changed keeps its line; an item changed has a new line | grep the roadmap for each touched item: the status line carries today's date |
 | A10 | **Enrich** | Update whatever etalon you touched wherever you see potential for enrichment; log in the etalon's changes ([etalon-protocol.md §7](../core/etalon-protocol.md)) | the report lists each etalon touched and what changed, or «nothing to enrich» |
 | A13 | **Publish at the end of every pass** (Sasha, 2026-12-19 06:52 MST: «И кстати добавь это к автопилоту. Чтобы в конце прогона ты публиковал проект.») | Last action of every pass, after the status write-back: publish the project on Lovable (project d60f1762-6406-4529-8ada-af24fdbcc605, Publish → Update; free, never type in the Lovable chat), then open findyourtoptalent.com once to see it is up. Skip only when nothing merged since the last publish | the live site shows main as of this pass, or the reason it was skipped |
+| A14 | **Brief after a button pass** (Sasha, 2026-12-19 12:26 MST: «попросим брифом давать результат по итогам прогона автопилота») | A pass started by the button answers in Hark Brief v2 chat form, Russian, plain words, ≤80 words: channel word (ЗНАТЬ or ТРЕВОГА) · what moved this pass with a live link · «Нужно от тебя: ничего» · one line «Что понял → что меняется» · last line the two numbers from A12 | Sasha reads the pass in 30 seconds and knows the next step |
 | A12 | **Report on the button** | When the pass was started by the button, the last line to Sasha is always the same two numbers: % of December rows done and the Hark limit left, plus a row that became done, if any. Never instead of them | the reply carries both numbers |
 | A11 | **Show** | Show Sasha every change compactly, and invite him to play the game himself: the main acceptance (Sasha, 2026-12-19 01:51 MST: «чтобы я сам сыграл в игру») | one short list with one clickable link per change |
 
@@ -130,6 +131,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 ## Changes
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-19 | 0.5.0 | A14: brief after every button pass (Sasha 12:26 MST) |
 | 2026-12-19 | 0.4.0 | A13: publish the project at the end of every pass (Sasha 06:52 MST) |
 | 2026-12-19 | 0.3.0 | Design gate in A6 and Check 10: cult-level, no AI slop, every detail, then a live browser walk along QA and user-testing pathways (Sasha 06:46 MST) |
 | 2026-12-19 | 0.2.0 | After the first button pass (Sasha 06:30 MST: «обнови все что считаешь нужным»): A0 orient and clock, A4 no idle rows, A12 the two numbers on every button pass; Checks 7–9 |
