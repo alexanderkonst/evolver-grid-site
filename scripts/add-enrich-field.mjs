@@ -13,7 +13,9 @@ const LINE = `enrich: "${ENRICH}"`;
 const MARK = `> **Enrichment command:** ${ENRICH} ([etalon-protocol.md §7](${"PROTO"}))`;
 
 const dry = process.argv.includes("--dry");
-const CARD_DIRS = ["docs/templates", "docs/modules/adopted", "docs/modules", "docs/holomaps"];
+// Same dirs as scripts/emit-holomaps.mjs for holomap cards; only files with a protocol card are touched.
+const CARD_DIRS = ["docs/templates", "docs/modules/adopted", "docs/modules", "docs/holomaps",
+  "docs/02-strategy", "docs/05-reference/money-studies", "docs/ai"];
 // Top of the growth hierarchy: the whole, the Meta-Etalon, the protocol, the documentation etalon, other core etalons.
 const TOP_DOCS = [
   "docs/core/project-map.md",
