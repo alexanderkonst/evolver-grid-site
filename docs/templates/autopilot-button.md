@@ -72,7 +72,7 @@ Every roadmap item carries one status line in this form, at the top of its entry
 Rules: the date is the day of the pass (MST). Do not delete the older status line; add the new one above it so the history reads top-down. A status is a timestamped belief: before writing «in progress» or «done», look at the issue, PR or file (memory-hygiene law in `CLAUDE.md`). The roadmap's older items that carry no status line are not an error; the pass gives each one a line the first time it touches it.
 
 ### 1.2 The judge step (Sasha, 2026-12-19 15:33 CST: «Перейми»; roadmap row 15)
-The human reads a short contract, not the code. So the one who builds never says «done».
+The human reads a short contract, not the code. So the one who builds never says «done». **General etalon: [honest-judge.md](./honest-judge.md)** (any item, not only roadmap rows); since 2026-12-19 17:20 CST the judge runs as its own task «СУДЬЯ», not inside the pass.
 
 1. **Who.** The builder and the orchestrator never set «done», not even on a docs row. A **separate judge agent that did not build the row** does (a fresh run, not the builder's thread). The judge is picked by the same no-idle rule as A4.
 2. **What it checks.**
