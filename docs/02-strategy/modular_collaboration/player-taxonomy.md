@@ -47,6 +47,8 @@
 > Наверное еще одна категория, но это наверное чуть позже, хотя… может и сразу
 > 
 > 5. Венчурные коллективы по главе с лидерами.
+>
+> Correction, Sasha 2026-12-19 00:30 MST, verbatim: «Я сказал ранее венчурных коллективов, поменяй на коллективы фаундеров. Не будем использовать слово венчур.»
 > 
 > Это их уникальная работа явно, они к этому пришли не просто так.
 > 
@@ -70,7 +72,7 @@ The first octave of players, from the earliest adopters of the evolutionary avan
 2. **Builders of the entire whole in modules.**
 3. **Founders of authentically expressed unique businesses that sell packaged transformation**: consciousness-technology operators and other authors of shift methods.
 4. **Founders ready to take out their Excalibur**: ready to operate on newly opening layers of their uniqueness, and who have run a business far enough to grok and swiftly implement simple business playbooks.
-5. **Venture collectives, led by their leaders.** «Это их уникальная работа явно».
+5. **Founder collectives, led by their leaders.** (Sasha's word, 2026-12-19: «коллективы фаундеров»; the word «venture» is not used.) «Это их уникальная работа явно».
 6. **Creators of other integral or compatible systems** that focus on one facet (narratives, systematic distribution of resource flows, architecture and digital trust tools, the new economy, even uniqueness) but have not assembled the full whole.
 7. **People working on the Theory of Everything** as a whole or on its important parts.
 8. **The second octave begins**: healers, shamans, people of medicine, systems architects; web3. Talented, but not yet integrating AI or not yet packaging their methods. Large, many-layered; itself a new wave of 7 waves.
