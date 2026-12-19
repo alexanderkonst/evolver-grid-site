@@ -326,3 +326,25 @@ Live status of each: [campaign-01/state.md](./campaign-01/state.md).
 
 ## Links
 Taxonomy: [player-taxonomy.md](./player-taxonomy.md) · Campaign: [campaign-01/README.md](./campaign-01/README.md) · Scored list: [list.md](./campaign-01/list.md) · Calibration waves: [waves.md](./campaign-01/waves.md) · Strategy: [invitation-strategy](../../templates/invitation-strategy.md) · Operations: [invitation-operations](../../templates/invitation-operations.md) · Roadmap: [roadmap.md](../roadmap.md)
+
+## Two lenses on the same seven waves: AI and Uniqueness
+
+**Sasha, 2026-12-19 06:51 MST (verbatim):** «Последняя задача в роудмэп - ИИ, и уникальность - там тоже будем искать волнами людей. Заполни тоже что за волны (если еще не сделали), чтобы коммуникация у нас была сразу холоническая, не кусочная. Задокументируй.»
+
+**Rule (Evolver's recommendation, *(guess)* until Sasha changes it):** no second and third wave map. The seven waves above stay the one frame; the AI line and the Uniqueness line are two lenses on it. Each person we find sits in one wave cell and one lens, and every letter names three things in this order: their part, the whole of their wave, and the larger whole (the game, where both lenses meet). One story, many doors; never a separate pitch per line.
+
+**The two wholes the lenses point to:**
+- **AI lens:** one AI that knows you and works for your craft (the Console, row 9; the one-next-thing card, row 5).
+- **Uniqueness lens:** the path from a person's uniqueness to a business that carries it (the Uniqueness line of the skill tree, rows 2b and 4.4; the Excalibur gate).
+
+| Wave | Category (as above) | AI lens: who we look for | Uniqueness lens: who we look for |
+|---|---|---|---|
+| 1 | key contributors to the infrastructure core | authors of open agent standards, skills formats, personal memory and tools for thought | authors of open, named methods for seeing a person's gift (assessments, reflection methods) |
+| 2 | builders of the entire whole in modules | designers of AI companions and tutors that carry a real developmental passage, not engagement | designers of developmental paths and rites of passage that mark a gift becoming a calling |
+| 3 | founders selling packaged transformation; shift-method authors | practitioners who turned their own method into an AI that runs it with clients | coaches and authors whose method starts from the person's gift or zone of genius |
+| 4 | founders ready to take out their Excalibur | founders building AI-native one-person or small-team businesses around their craft | founders whose business already is their uniqueness and who are ready to name it to the market |
+| 5 | founder collectives led by their leaders | collectives and guilds of AI builders who share tools, budgets and public goods | communities of unique businesses that match, refer and build together |
+| 6 | creators of other integral or compatible systems, each on one facet | makers of AI value, alignment and sense-making systems compatible with an integral map | makers of typologies and gift systems, each one facet of uniqueness |
+| 7 | Theory of Everything or its parts | researchers of AI, consciousness and collective intelligence | thinkers of individuation and the uniqueness of the person |
+
+**How the lists get filled:** the same way as the authors above (5–7 per cell, public sources opened, † for what is not verified, «to find» routes), by the Autopilot as roadmap row 13. Nothing is sent; letters stay drafts until Sasha's yes per text.
