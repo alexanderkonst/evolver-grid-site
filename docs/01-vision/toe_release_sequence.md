@@ -56,5 +56,10 @@ His judgment: «Думаю что наше уже такое.»
 - **Accepted science, joined.** Causal order and waves (Sorkin; d'Alembert), relativity's light cone, Maxwell's field and its knots (Rañada; Kedia, Irvine), the Hopf map, de Broglie's internal clock, dynamic stabilization (Kapitza; Paul), Coxeter's geometry: each kept as it is, each placed at its step. The new part is the joining: one chain from one act, with quality flowing into quantity through one function per step (Step 158).
 - **Honest edge.** Frame and structure are in place; one testable sign (an open universe); the route to own numbers is named (frequencies as the tones of the geometry of space). That route, not a claim, is what we invite people into.
 
+### Where the novelty is (Sasha 2026-12-19 01:57 MST, verbatim)
+> «погоди как раз наоборот же, новизна в невиданном синтезе, еще и с включением мистического инсайта.»
+
+So: **we claim novelty, and it is the synthesis.** The parts belong to their authors (causal order, knots of light, Dalhuisen, Beck, Coxeter and others), and we name them. What is new is the whole: one chain from one act, joining accepted science with mystical insight taken as a source and recorded verbatim, each step marked by its status. Evolver's guard (wording only): «to our knowledge, no such synthesis has been made», since no survey of all syntheses exists; this replaces the earlier line «novelty not claimed», which applies only to single results (for example the Grail law), not to the whole.
+
 ### First invitations (his)
 The first invitations go to the people whose bodies of work paved the way for this integration: the authors of the modules (rung 2 above). Their list = the prior art cited step by step in the formalization record, gathered in [living-bibliography.md](living-bibliography.md). Letters follow the etalons [invitation-strategy.md](../templates/invitation-strategy.md) and [invitation-to-a-respected-author.md](../templates/invitation-to-a-respected-author.md). Relation to rung 0 (scientific matchmakers, placed first at 01:06) not stated by him; carried both. Status: decided as intent; nothing sent; every send on his fresh yes.
