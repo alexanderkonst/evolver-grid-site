@@ -69,7 +69,12 @@ const NeonThread = () => {
     const amp = phone ? 7 : 20;
     const period = phone ? 900 : 1500; // a long, stretched sine
     const entry = phone ? 260 : 420;
-    d = `M ${x0} 0 C ${x0} ${entry * 0.45}, ${xc + amp} ${entry * 0.55}, ${xc} ${entry}`;
+    // Right under the hero it turns left above the credential logos (never crossing them),
+    // rounds the corner left of the first logo, and only then starts its long sine.
+    const lift = phone ? 14 : 20;
+    d = `M ${x0} 0 C ${x0} ${lift * 1.2}, ${x0 - 40} ${lift}, ${x0 - 80} ${lift}`;
+    d += ` L ${xc + 40} ${lift} C ${xc + 12} ${lift}, ${xc} ${lift + 18}, ${xc} ${lift + 60}`;
+    d += ` C ${xc} ${entry * 0.6}, ${xc + amp} ${entry * 0.8}, ${xc} ${entry}`;
     const step = period / 4;
     let y = entry, k = 0;
     while (y < h) {
@@ -118,7 +123,6 @@ const KarimeIntroduction = () => {
           <header className="ki-header ki-container">
             <div className="ki-brand">
               <a href="#" className="ki-brand-link" aria-label="Karima Kuri, back to top">
-                <img className="ki-brand-logo" src="/karime/introduction/karima-logo.jpeg" alt="" width="64" height="64" />
                 <div className="ki-wordmark">Karima Kuri<span>Ceremonialist · Healing Artist · Guidance to Leadership</span></div>
               </a>
             </div>
