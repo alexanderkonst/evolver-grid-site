@@ -21,7 +21,7 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > The Outcome Rating Scale (2003) is «a brief, 4-item measure designed to assess areas of life functioning known to change» and «takes less than one minute to complete and score». In Feedback-Informed Treatment it guides the work, session by session. The open part in your frame: what that rating carries beyond the room.
 >
-> We keep an open map of methods for human change, each credited to its author. The ORS and FIT sit in it, under your names, as the number beside a person's own story of their change and shows its line over time: https://github.com/alexanderkonst/evolver-grid-site/blob/main/docs/modules/adopted/outcome-rating-scale-fit.md
+> We keep an open map of methods for human change, each credited to its author. The ORS and FIT sit in it, under your names, as the number beside a person's own story of their change, showing its line over time: https://github.com/alexanderkonst/evolver-grid-site/blob/main/docs/modules/adopted/outcome-rating-scale-fit.md
 >
 > Beside you stand the transformation economy of Pine and Gilmore, the micro-phenomenology of Petitmengin and Vermersch, and the owned records of Hypercerts. Together they form a proof-of-change loop: a person's change, told by the person, checked for lived experience, owned by them and chained over time, is paid for on that proof.
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the client's own rating becomes the numeric line of a change that can be paid for» ✅ · (2) body 199 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: ORS quotes from https://www.scottdmiller.com/downloadmeasures.html (opened 2026-12-18) (module map B38) ✅ · (4) gift exists: ✅ card [`outcome-rating-scale-fit`](../../../../modules/adopted/outcome-rating-scale-fit.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the client's own rating becomes the numeric line of a change that can be paid for» ✅ · (2) body 198 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: ORS quotes from https://www.scottdmiller.com/downloadmeasures.html (opened 2026-12-18) (module map B38) ✅ · (4) gift exists: ✅ card [`outcome-rating-scale-fit`](../../../../modules/adopted/outcome-rating-scale-fit.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
 *Notes:* «Dr.» for both †. License note: the ORS page says «NO ELECTRONIC OR DIGITAL USE OF THE SCALES IS PERMITTED» without an authorized vendor; the card and any running use must respect this.
