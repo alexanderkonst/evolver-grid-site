@@ -800,7 +800,7 @@
       "protocol": "etalon/v1",
       "id": "invitation-operations",
       "button": "Every invitation, from listed to live",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
