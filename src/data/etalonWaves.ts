@@ -34,8 +34,8 @@ export interface AdoptedCard {
   id: string;
   button: string;
   author: string;
-  /** Status as written in the card's front matter. */
-  status: "adopted, not yet confirmed by the author";
+  /** Status as written in the card's front matter (always «adopted, not yet confirmed by …»). */
+  status: string;
   path: string;
 }
 
@@ -74,6 +74,44 @@ export const ADOPTED_CARDS: AdoptedCard[] = [
     author: "Scott D. Miller & Barry L. Duncan",
     status: "adopted, not yet confirmed by the author",
     path: "docs/modules/adopted/outcome-rating-scale-fit.md",
+  },
+  // Cards written 2026-12-19 for wave 1 of the seven-wave map
+  // (docs/02-strategy/modular_collaboration/seven-wave-map.md). That map is not on /etalon yet,
+  // so these cards sit under no calibration wave; facet pages can still show them.
+  {
+    id: "liberating-structures",
+    button: "Your structure, run by anyone, credited to you",
+    author: "Henri Lipmanowicz & Keith McCandless (Liberating Structures community; Fieldbook 2026 with Nancy White)",
+    status: "adopted, not yet confirmed by the authors",
+    path: "docs/modules/adopted/liberating-structures.md",
+  },
+  {
+    id: "agent-skills",
+    button: "Your method, loaded by any agent that reads the format",
+    author: "Agent Skills (open standard, originated by Anthropic; maintained in the agentskills GitHub organization)",
+    status: "adopted, not yet confirmed by the maintainers",
+    path: "docs/modules/adopted/agent-skills.md",
+  },
+  {
+    id: "shape-up",
+    button: "Your shift, shaped into a pitch and shipped in a cycle",
+    author: "Ryan Singer",
+    status: "adopted, not yet confirmed by the author",
+    path: "docs/modules/adopted/shape-up.md",
+  },
+  {
+    id: "tools-for-thought-matuschak-nielsen",
+    button: "Your tool for thought, funded as a public good",
+    author: "Andy Matuschak & Michael Nielsen",
+    status: "adopted, not yet confirmed by the authors",
+    path: "docs/modules/adopted/tools-for-thought-matuschak-nielsen.md",
+  },
+  {
+    id: "deming-pdsa",
+    button: "Your cycle, studied and made better by every use",
+    author: "W. Edwards Deming (†1993 †); The W. Edwards Deming Institute",
+    status: "adopted, not yet confirmed by the Institute",
+    path: "docs/modules/adopted/deming-pdsa.md",
   },
 ];
 

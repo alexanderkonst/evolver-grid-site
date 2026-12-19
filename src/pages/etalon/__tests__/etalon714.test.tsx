@@ -127,7 +127,15 @@ describe("data", () => {
       [2, "listed"],
       [3, "listed"],
     ]);
-    expect(ETALON_WAVES[0].authors.map((a) => a.adoptedId).sort()).toEqual(ADOPTED_CARDS.map((c) => c.id).sort());
+    expect(ETALON_WAVES[0].authors.map((a) => a.adoptedId).sort()).toEqual(
+      [
+        "hypercerts",
+        "micro-phenomenology-petitmengin-vermersch",
+        "most-significant-change",
+        "outcome-rating-scale-fit",
+        "pine-gilmore-progression-of-economic-value",
+      ].sort(),
+    );
   });
 
   it("Phase A history is empty; no chat files exist", () => {
