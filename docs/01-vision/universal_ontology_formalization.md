@@ -10437,6 +10437,26 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 **Not claimed.** No number, no new physics; Definition 153 is a postulate (mine) on top of Def 71; the metric d and the dissipation channel are inputs not given by the vision. Grade D (definition plus one exact identity, prior art: transitive G-sets, Poincaré recurrence, Banach).
 **Seam.** S_etalon: what fixes the distance d (deviation), and through what channel a part sheds drift (open system).
 
+## Step 154. From triangle to three axes (Sasha 2026-12-18 23:23 MST)
+
+🔗 Source: Sasha 2026-12-18 23:23 MST (vision §9 «From Triangle to Three Axes», evolver-grid-site 6f6281b3): three terms and three links, seen as a cycle, give a hexagon and a merkaba; «это связь между треугольником и 3 осями… как из отношения чего-то к чему-то получить 3Д пространство». Sasha 23:45: «именно!!! делай».
+
+**154.1 [E] Cycle of a triangle = hexagon.** Walking a triangle term, link, term, link, term, link gives six steps in cyclic order: the truncated triangle, a hexagon.
+
+**154.2 [E] The links form the inverted triangle.** Place each link at the midpoint of its side. The three midpoints form the medial triangle, which equals −½ times the original about the centroid: the original passed through point inversion. Terms + links = two triangles in opposite orientation = hexagram (merkaba seen in the plane). Checked numerically (form83).
+
+**154.3 [E] Lift = octahedron, links of opposite poles = three orthogonal axes.** Raise the inverted triangle above the original and join by a zigzag with all edges equal: the triangular antiprism with equal edges is the regular octahedron (side √3 gives height √2). Its three pairs of opposite vertices join each vertex of one triangle with the inversion of that vertex; the three joining lines are mutually orthogonal (checked: all dot products 0). They are ±x, ±y, ±z.
+
+**154.4 [E] General form.** For any n: the regular (n−1)-simplex {e_i} and its point inverse {−e_i}, joined with all edges equal, form the n-dimensional cross-polytope; it has exactly n mutually orthogonal axes; seen along its main diagonal, the two simplices are a regular figure and its inverse (checked n = 3, 4, 5). So: **number of axes = number of terms in the relation**, and the lift is the inversion of the relation.
+
+**154.5 [M] What the chain needs.** (a) Point inversion of the triangle = P88-ℐ / §11.1 inside-out (the «встречный» triangle is the inverse, not a second independent triangle) [M, reading R154inv, mixed]. (b) Equal edges (all links of the same kind) fix the height and give orthogonality; with unequal edges the axes are skew, not orthogonal [E]. Candidate I154eq: «all relations of the first act are of one kind» (vision: «same law at every point», R111stat) [M mixed].
+
+**154.6 [O] What it does to S_three.** S_three («why no 4th axis») is not closed; it is moved: 3 axes ⇔ the first relation has 3 terms (154.4). Candidate P154-tri [P]: the first relation is triadic: something, itself, and the relating (Def 71 read as three, not two). If P154-tri is adopted, 3D follows from self-relation + inversion + one kind of link, and I111assoc becomes unnecessary for the count 3. Named, not adopted.
+
+**154.7 Links.** Vision §20 (cube from corner = hexagon; octahedron dual to cube) and §9 meet here: hexagram = octahedron along a 3-fold axis = cube along its diagonal (dual). Steps 109 addendum 2 (R109three), 111 (I111assoc, S_three), 87/88 (inversion).
+
+**Grade.** D (no number); structural gain: a candidate derivation of 3 axes from the relation itself. New seam S_tri: why the first relation has three terms. Prior art: orthoplex as antiprism of simplex with its inverse is standard polytope geometry (Coxeter, Regular Polytopes); the reading «relation → space» is ours, novelty not claimed.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -10521,6 +10541,7 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 80. S_theta (Step 151): θ̄ = 0 from inversion; open: Yukawa action (I151yuk), radiative θ̄ from hand bit, θ = π exclusion to verify.
 81. S_hand-theta (Step 152): R151 physical only if both hands equal at root (LR + ν_R); radiative θ̄ in LR not computed.
 82. S_etalon (Step 153): deviation needs a distance d on states (not in vision); real return needs an open subsystem (dissipation); the whole only keeps its etalon (recurrence).
+83. S_tri (Step 154): number of axes = number of terms in the first relation (154.4, exact); why the first relation has three terms (P154-tri: something, itself, the relating) is open; equal-kind links I154eq needed for orthogonality. Moves S_three.
 
 ## Sources
 
