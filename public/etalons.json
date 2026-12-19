@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 50,
+  "count": 52,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -738,6 +738,73 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "invitation-operations",
+      "button": "Every invitation, from listed to live",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Every invitation of a campaign has exactly one state in one file, one owner for its next move, a same-day answer to every reply, one follow-up then stop, and a path from confirmed to live, chained and paying",
+      "calibration": "state.md shows each name in exactly one state with its owner and date; no letter is sent before the card exists and Sasha's yes; every reply has a triage line dated the day it landed; no name has more than one follow-up",
+      "attunement": "Cut the process to the state, the owner, and the next move",
+      "input": "campaign-NN/plan.md from invitation-strategy, the credited cards, the letter drafts from invitation-to-a-respected-author, replies as they land",
+      "output": "campaign-NN/state.md kept current: one row per name with state, owner, date, next move; Sasha sees only what needs his yes",
+      "examples": [],
+      "feeds": [
+        "invitation-to-a-respected-author"
+      ],
+      "shift": "Recognition before recruitment, handled so no one waits (Etalon Protocol §5a; candidate, awaits Sasha)",
+      "summary": "How each invitation is processed: states listed → card → letter drafted → Sasha's yes → sent → replied (yes / correction / no) or silent → one follow-up → closed; confirmed → live & chained → paying. Owner per state, state in campaign-NN/state.md, same-day reply triage, guards. Seven primitives OP1–OP7",
+      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-strategy-synthesis-2026-12.md; no invitation sent)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md",
+      "when": [
+        {
+          "task": "Run a campaign of invitations to authors of adopted modules (Etalon Protocol §5a step 4 «Invite»)"
+        },
+        {
+          "task": "Triage a reply from an invited author, or decide the next move on any invitation"
+        }
+      ],
+      "file": "docs/templates/invitation-operations.md",
+      "fed_by": [
+        "invitation-strategy"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "invitation-strategy",
+      "button": "Whom to invite first, and in what order",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A ranked first wave of 5–7 authors whose modules feed one another, so one chain of the whole runs end to end, entered through people who already know them, with a rule that re-ranks after every reply",
+      "calibration": "The wave's modules form one chain with no hand mapping; every name has gap, reach and likely-yes scored with a reason; no two from one organization; each has a channel (warm, connector, or none yet); alternates are listed",
+      "attunement": "Cut the list to one dense chain and the people who open the door to it",
+      "input": "The module map (adopted works and their place), Sasha's warm base as he gives it, connectors who know the authors, the open gaps in the whole",
+      "output": "campaign-NN/plan.md: the ranked wave, the chain it completes, channel per name, alternates, and the re-ranking log; nothing is sent",
+      "examples": [],
+      "feeds": [
+        "invitation-operations",
+        "invitation-to-a-respected-author"
+      ],
+      "shift": "Recognition before recruitment, wave by wave (Etalon Protocol §5a; candidate, awaits Sasha)",
+      "summary": "How to choose whom to invite and in what order: score by gap in the whole × reach × likely yes; first wave = one dense chain of 5–7 authors; warm and connector-introduced first; re-rank toward the most enthusiastic; ask every yes and no «who would you point us to?». Seven primitives SP1–SP7 from an integral synthesis of 9 sources",
+      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-strategy-synthesis-2026-12.md; no invitation sent)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md",
+      "when": [
+        {
+          "task": "Choose the first wave (or any next wave) of authors to invite to confirm their adopted modules (Etalon Protocol §5a step 4 «Invite»)"
+        },
+        {
+          "task": "Re-rank who comes next after a reply arrives"
+        }
+      ],
+      "file": "docs/templates/invitation-strategy.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "invitation-to-a-respected-author",
       "button": "Your work, seen as a part of the whole",
       "version": "0.2.1",
@@ -764,7 +831,10 @@
         }
       ],
       "file": "docs/templates/invitation-to-a-respected-author.md",
-      "fed_by": []
+      "fed_by": [
+        "invitation-operations",
+        "invitation-strategy"
+      ]
     },
     {
       "protocol": "etalon/v1",
