@@ -116,6 +116,7 @@ const KarimeIntroduction = () => {
               {HERO_LAYERS.map((name) => (
                 <img key={name} className={`ki-layer ki-layer-${name}`} src={`/karime/introduction/hero-layer-${name}.webp`} alt="" width="2624" height="1632" decoding="async" />
               ))}
+              <img className="ki-layer ki-layer-pulse" src="/karime/introduction/hero-layer-ring.webp" alt="" width="2624" height="1632" decoding="async" />
               <div className="ki-mist" />
             </div>
             <div className="ki-embers">{EMBERS.map((e, i) => <span key={i} style={e} />)}</div>
