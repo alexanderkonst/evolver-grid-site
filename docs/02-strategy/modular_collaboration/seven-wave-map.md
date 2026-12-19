@@ -32,7 +32,7 @@ etalon: "docs/templates/invitation-strategy.md v0.2.0 + docs/templates/invitatio
 | 2 | builders of the entire whole in modules | a passage game: a game whose levels are real developmental passages, each one lived, marked and seen, played for its own sake | 6 |
 | 3 | founders of authentic unique businesses that sell packaged transformation; operators of consciousness technology and authors of shift methods | a path from one person's gift to a packaged shift that is sold, carried in a conversation, tracked on results and turned into the next product | 6 |
 | 4 | founders ready to take out their Excalibur | a short ladder of business playbooks that takes a founder's uniqueness to a business that fits its market, measured, in the right place and with its capital counted | 5 |
-| 5 | venture collectives led by their leaders | a self-organizing collective of unique businesses that agrees on clear rules, budgets together and pays for public goods after the fact | 6 |
+| 5 | founder collectives led by their leaders | a self-organizing collective of unique businesses that agrees on clear rules, budgets together and pays for public goods after the fact | 6 |
 | 6 | creators of other integral or compatible systems, each on one facet | a proof-of-change loop: a person's change, told by the person, checked for lived experience, owned by them and chained over time, is paid for on that proof | 6 (+1 from wave 1) |
 | 7 | people working on the Theory of Everything or its important parts | a composable theory of everything: an integral map of levels, written in the mathematics of composition and the physics of rules, with atoms of meaning, shelves of knowledge and an open lab where it is built | 7 |
 
@@ -180,9 +180,9 @@ Five authors, one chain, five organizations. Alternates: Marc Andreessen on PMF 
 
 ---
 
-## Wave 5 · Venture collectives, led by their leaders
+## Wave 5 · Founder collectives, led by their leaders
 
-**1. What this wave is.** Collectives that are themselves the unique work of their leaders: self-organizing ventures whose leaders can bring the whole a model of how a founders' collective runs. Sasha: «Это их уникальная работа явно».
+**1. What this wave is.** Collectives that are themselves the unique work of their leaders: self-organizing collectives of founders whose leaders can bring the whole a model of how a founders' collective runs. Sasha: «Это их уникальная работа явно».
 
 **2. Key modules (how a collective forms, agrees, budgets and funds).**
 
@@ -203,7 +203,7 @@ Five authors, one chain, five organizations. Alternates: Marc Andreessen on PMF 
 | 1 | Frédéric Laloux · B27 | *Reinventing Organizations* (opened in the map) | 1 | the evolutionary model of an organization; withdrawn from public work † | to find | 6 (guess) |
 | 2 | Sociocracy 3.0 (Bernhard Bockelbrink, James Priest, Liliana David) · B89 † | the S3 patterns, free, CC-licensed · [sociocracy30.org](https://sociocracy30.org/) † | 2 | self-organization with clear agreements | to find | 18 |
 | 3 | HolacracyOne (Brian Robertson) · B90 † | Holacracy · [holacracy.org](https://www.holacracy.org/) † | 2 | the same link in another form, one author per form | to find | 6 (guess) |
-| 4 | Enspiral / Cobudget · B91, B94 (s) | a network of ventures; collaborative budgeting · [enspiral.com](https://www.enspiral.com/), [cobudget.com](https://cobudget.com/) (s) | 3 | a self-funding collective, run by its members | to find | 12 |
+| 4 | Enspiral / Cobudget · B91, B94 (s) | a network of founders and their companies; collaborative budgeting · [enspiral.com](https://www.enspiral.com/), [cobudget.com](https://cobudget.com/) (s) | 3 | a self-funding collective, run by its members | to find | 12 |
 | 5 | Gitcoin · B28 | bounties; funding mechanisms (opened in the map) | 4 | bounties settled on proof; gap 5.7 | to find | 18 |
 | 6 | Optimism Collective (retro funding) · B32 | Retroactive Public Goods Funding (opened in the map) | 5 | pay after proof, at society level | to find | 9 |
 
