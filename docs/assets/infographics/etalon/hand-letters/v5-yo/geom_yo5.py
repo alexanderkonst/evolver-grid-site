@@ -26,7 +26,7 @@ def vstroke(pts, w0, w1):
 node = (330, 455)
 armL = bez(node, (235, 440), (150, 330), (128, 105))
 armR = bez(node, (425, 440), (510, 330), (532, 105))
-stem = bez(node, (330, 560), (328, 680), (326, 790))
+stem = bez(node, (330, 560), (330, 680), (330, 790))
 Ycore = unary_union([vstroke(armL, 60, 70), vstroke(armR, 60, 70), vstroke(stem, 60, 96),
                      Point(node).buffer(34), Point(armL[-1]).buffer(35), Point(armR[-1]).buffer(35)]).buffer(6).buffer(-6)
 rimL, rimR, bowlL, bowlR, knop, stem_end, footL, footR = tuple(armL[-1].round()), tuple(armR[-1].round()), None, None, None, tuple(stem[-1].round()), None, None
@@ -35,7 +35,7 @@ R = 370; c = (860, 450)
 A = Point(c[0] - R / 2, c[1]).buffer(R, 256); B = Point(c[0] + R / 2, c[1]).buffer(R, 256)
 Oout = A.intersection(B)                    # width R, height R*sqrt(3)
 Oin = Oout.buffer(-CORE, join_style=2)
-Oout = affinity.rotate(Oout, 12, origin=c); Oin = affinity.rotate(Oin, 12, origin=c)
+# v5b: upright, no lean (Sasha 2026-12-19 14:23: «Y O должны быть вертикально симметричны, сейчас у них наклоны ненужные»)
 Ocore = Oout.difference(Oin)
 
 def mask(geom, wobble=0.0, seed=0):
@@ -59,8 +59,8 @@ Yc, Oc = mask(Ycore), mask(Ocore)
 Yink = mask(Ycore.buffer(INK), 2.5, 1); Oink = mask(Oout.buffer(INK), 2.5, 2) & ~mask(Oin.buffer(-INK)) if False else mask(Ocore.buffer(INK), 2.5, 2)
 counter = mask(Oin.buffer(-INK))
 sh = lambda m, dx, dy: np.roll(np.roll(m, dy, 0), dx, 1)
-Yneon = sh(mask(Ycore.buffer(INK + 6), 4, 3), 30, 16)   # Y shadow falls to the right
-Oneon = sh(mask(Ocore.buffer(INK + 6), 4, 4), -30, 16)                   # O shadow falls to the left
+Yneon = sh(mask(Ycore.buffer(INK + 6), 4, 3), 0, 24)   # v5b: shadow straight down, keeps mirror symmetry
+Oneon = sh(mask(Ocore.buffer(INK + 6), 4, 4), 0, 24)   # v5b: straight down
 img = np.zeros((H, W, 4), np.uint8)
 NEON, INKC, GOLD, SILV, CNT = (176, 255, 160), (14, 14, 16), (200, 158, 62), (214, 214, 220), (24, 26, 32)
 for m, col in [(Yneon | Oneon, NEON), (Yink | Oink, INKC), (counter, CNT), (Oneon & counter, NEON), (Oc, SILV), (Yc, GOLD)]:
@@ -72,6 +72,6 @@ flat = Image.new('RGB', (W, H), (0, 0, 0)); flat.paste(Image.fromarray(img), (0,
 ang = lambda p, q: round(float(np.degrees(np.arctan2(q[1] - p[1], q[0] - p[0]))), 1)
 json.dump({'source': 'geom_yo4.py (redrawn 2026-12-19 on Sasha: Y grail with angles, O vesica piscis)',
            'Y': {'kind': 'smooth cubic arms (round bowl, flared rim), stem swelling 60->96 px', 'node': node, 'rim': [list(map(float, rimL)), list(map(float, rimR))], 'stem_end': list(map(float, stem_end))},
-           'O': {'vesica_R': R, 'width': R, 'height': round(R * 3 ** 0.5, 1), 'lean_deg': 12, 'centre': c},
+           'O': {'vesica_R': R, 'width': R, 'height': round(R * 3 ** 0.5, 1), 'lean_deg': 0, 'centre': c},
            'shadows': {'Y': 'right', 'O': 'left'}}, open('geom/yo5-geom.json', 'w'), indent=1)
 print('ok')

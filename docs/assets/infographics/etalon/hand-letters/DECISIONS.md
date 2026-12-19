@@ -56,3 +56,7 @@ Sasha, 04:35 MST: «давай поставим буквы на сайт. Тол
 Sasha: «У Yo должны быть плавные линии букв, «чаша» передана через тип кривых, не так буквально как ты сделал. И «I» надо сделать более доминантной, на уровне «Я» пожалуйста.»
 - Y: only smooth cubic curves; the arms make a round-bottomed bowl with a slight rim flare, the stem swells gently toward its base. No knop, no foot, no corners (v4 was too literal). O: vesica piscis unchanged. Material in code from leaf textures (v5-yo/texture_yo5.py) so the locked curves stay exact.
 - I: layer height 150 → 195 (max width 160), on par with Я.
+
+## 2026-12-19 14:23 · YO upright, mirror-symmetric
+Sasha: «Да. Только Y O должны быть вертикально симметричны, сейчас у них наклоны ненужные.»
+- O lean 12° removed; Y stem exactly vertical; both neon shadows now fall straight down (were right/left), so each letter mirrors about its vertical axis.

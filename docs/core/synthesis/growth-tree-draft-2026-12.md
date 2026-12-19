@@ -8,6 +8,8 @@
 >
 > **Progress view, corrected by Sasha 2026-12-19 05:27 MST** («нет, не надо никакого загорающегося дерева. прогресс должен быть виден в скилл три - линии сдвигов по одной траектории»): the *constellation* of lit stars in §4 below is **superseded**; the player's progress is shown as lines of shifts, one trajectory (the Uniqueness line, roadmap 4.4). This file stays the map of what exists; the nodes, shifts and proofs below are unchanged.
 >
+> **Reorganised as lines (Sasha, 2026-12-19 05:27 MST; issue #746):** the tree is now read as **lines of shifts along one trajectory**. This file stays the map and the id system (T1–T9, ①–⑨ are reused by id); the player's progress view is drawn as lines, and the first line, **Uniqueness**, is written in [uniqueness-line-2026-12.md](./uniqueness-line-2026-12.md) (nodes U1–U12, the gate «everything open except the Excalibur session with Sasha», the $37 upgrade-shift, Excalibur's shifts during and after). Other lines (collective, matchmaking, Equilibrium, AI console, learning, Форум проекта, shop) sit beside it, [§6.2 there](./uniqueness-line-2026-12.md). Nothing in the nodes, shifts or proofs below changes.
+>
 > **Supersedes** [hero-main-quest-draft-2026-12.md](./hero-main-quest-draft-2026-12.md) (seven steps to Excalibur). Sasha rejected that frame: the game is not about Excalibur, and «кто сказал что 7?». What carries over: its four-signal Excalibur test, now the milestone of one branch (④ below).
 >
 > **Task, Sasha, 2026-12-19 04:29 MST, verbatim:** «не погоди. кто сказал что 7? кто сказал что вся игра про экскалибур? про что вообще игра? про раскрытие себя, верно? Это все говорит, верно? там много всего - и обучение и все что хочешь. Это про раскрытие себя, про цельное развитие себя. Играешь в раскрытие себя, в цельное развитие себя. Тренажерка для развития. И нам нужно целое дерево, понимаешь? посмотри мы описывали навигацию в играх, модули все наши, теперь ты знаешь как сдвиг описывать неплохо (задокументируй в рекомендуемый тобой эталон), а также описывали скилл три и квест три как радикально схлопываются в один, помнишь? найди это все и сделай первый черновик меппинга модулей в ствол и ветви.»
@@ -15,6 +17,7 @@
 > **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](../etalon-protocol.md))
 
 **changes:**
+- v0.1++ (2026-12-19, issue #746) link to the Uniqueness line added; note that the tree is reorganised as lines (progress shown as lines of shifts, not a constellation); add-only, nodes, shifts and proofs untouched.
 - v0.1+ (2026-12-19, issue #742) link to the game core loop added; §4 progress view marked superseded by Sasha's 05:27 correction; nothing else changed.
 - v0.1 (2026-12-19, issue #736) first version. Trunk of nine nodes derived by five rules (§1), nine branches, every one of the 206 registry nodes placed (§3), navigation without XP (§4), gaps (§5), open points (§6).
 
@@ -446,7 +449,9 @@ By when: **78 live** (screen or readable document now), **3 Dec**, **46 Jan**, *
 
 Built from the game-navigation synthesis ([synthesis.md](../../02-strategy/research/navigation/synthesis.md): eight invariants, ten kept solutions, 40+ titles), the navigation instrument ([architecture.md](../../specs/navigation-instrument/architecture.md)) and Sasha's decisions of 2026-11-24 (where-am-I: *both* the place in the village and the step on the path). Nothing here changes code; the constellation path view waits on Sasha's own review (the synthesis's F3).
 
-**One sentence:** the tree is shown as a **constellation, not a ladder**: lit stars are what the player has proven, one star glows as the next move, the rest are faint with the reason they are closed, and nothing carries a number.
+> **Superseded by Sasha, 2026-12-19 05:27 MST (issue #746):** no lit stars; progress is shown as **lines of shifts along one trajectory**, see [uniqueness-line-2026-12.md §6](./uniqueness-line-2026-12.md). The where-am-I rule, the one-tap card (shift + proof), the no-XP law and the guide below still hold; read «star» as «node on a line», and «constellation» as «line».
+
+**One sentence (original, superseded):** the tree is shown as a **constellation, not a ladder**: lit stars are what the player has proven, one star glows as the next move, the rest are faint with the reason they are closed, and nothing carries a number.
 
 | State of a node | How it looks | Line shown | Rule it follows |
 |---|---|---|---|
