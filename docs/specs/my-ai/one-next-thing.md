@@ -95,7 +95,7 @@ Table `next_thing_recommendations` (own rows only, RLS `auth.uid() = user_id`; m
 | `offered_at`, `resolved_at` | when minted; when Take or Later was pressed |
 
 - **Take:** `status = taken`, `resolved_at = now`, the player goes to the item's route. The item never returns.
-- **Later:** `status = later`, `resolved_at = now`. The item sleeps 14 days (*guess*), then may be picked again. The card slot is free at once, so the next pick may come (subject to §5).
+- **Later:** `status = later`, `resolved_at = now`. The item sleeps 14 days (*guess*), then may be picked again. The card leaves at once; the next pick (subject to §5) comes on the player's next visit to the Quest Board, so pressing Later never shows another card on the spot.
 - What is **not** logged: any score, any comparison, any ranking of players, anything the player did not do themselves.
 
 ## 8. Where it runs, and what the model does
