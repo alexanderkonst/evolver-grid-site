@@ -10497,7 +10497,7 @@ Quotes from memory, not re-checked against texts.
 4. The triangle relates to itself once more: its relations form the inverted triangle; 2D merkaba (154.2, 154.10).
 5. Looking into its own centre as in a mirror, 90° turn: 3D; octahedron (axes, core) and stella octangula (two mirrored tetrahedra, hull cube) (154.9, 154.11). Matches §19.1 step 4 (exit with a 90° turn; torque; love).
 After: branching and growth, waves in the ocean of light, time as fluidity (§13, §15).
-Open: whether step 3 is a new act or the ray's own self-relation (pole, pole, and the line between them as third); carried both.
+Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три члена такие: полюс, полюс и линия между ними. - да! И остальное на мой взгляд все так.» → step 3 is the ray related to itself (pole, pole, the line between); R154seq confirmed by Sasha, mixed. Every step 1–5 is one act, self-relation, repeated.
 
 **154.15 Octahedron first, then merkaba and cube; the 90° turn (Sasha 00:23 MST).** Words: «из 2Д меркабы получается сначала октаэдр, и он раскладывается на 3Д меркабу, и куб. Так? куб единственный дает полностью заполненный объем в 3Д, то есть он и есть объем. а 3Д меркаба … начинает вращаться вдоль своей оси на 90 градусов каждый раз, то есть она застывает в скольки положениях? или потом со временем переходы уже плавные? или же дискретные?»
 - [E] Order holds: extend the 8 faces of the octahedron until they meet: its one and only stellation is the stella octangula (two tetrahedra, Kepler 1619); the hull of that is the cube. Octahedron → 3D merkaba → cube.
