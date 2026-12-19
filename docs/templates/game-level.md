@@ -12,7 +12,7 @@ attunement: "Design the door first, then the crossing, then the return; plain wo
 input: "One shift the level carries (Когда · Было · Стало, rule 11), the player's place on the line, and the act in life that proves it"
 output: "One level written in the three-screen grammar (Вход · Порог · Возвращение): door line, one question, the act in three sizes, the return stem, the line segment, the next door, plus the seven-component initiation check and the five-point ethics check"
 examples: []
-feeds: []
+feeds: [game-action-chain]
 shift: "Когда проектируешь шаг игры. Было: мог сделать экран с контентом и кнопкой «дальше». Стало: могу построить шаг как порог (дверь, переход, возвращение), после которого игрок называет, что теперь может (candidate, awaits Sasha)"
 summary: "The game level etalon by deep integral synthesis of 21 sources (Miyamoto/Hayashida, Wright, Meier, Chen, Miyazaki, Blow, Koster, Schell, flow, Suits, MDA, Cook, SDT, McGonigal, loop games, and our initiation research): 8 invariants, one principle (the level is a threshold), the Вход · Порог · Возвращение grammar with copy rules, the initiation built in, ethics, anti-patterns, a Wizard"
 status: "draft v0.1 (2026-12-19; issue #742; synthesis in compact mode; first application: docs/core/synthesis/game-core-loop-2026-12.md)"

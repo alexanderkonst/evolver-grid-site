@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 66,
+  "count": 67,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -523,6 +523,39 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "game-action-chain",
+      "button": "One sentence rises through every loop",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A chain of player actions in which every action is a verb with an answer, challenge is sized to the player's edge, each loop (action, session, day, week, moon, year) gathers the traces of the loop below into one shift, and the next move is always one call, never a menu",
+      "calibration": "At any moment the player has exactly one next move on top; every loop's output is the next loop's input; two weeks away costs nothing and the world shows what changed; each scale shows one visible shift in rule 11 (Когда · Было · Стало); no streak, no points, no ranking",
+      "attunement": "Size the loop to the clock it lives on; ask the right question at the right moment; let the sentence rise",
+      "input": "The levels (doors) available on the line of shifts, the player's place on the line, the player's own clocks (day, week, moon, birthday year), and the practices and trainings the library holds",
+      "output": "A chain spec: per loop its trigger (the Equilibrium question), verb, answer, trace, rule-11 shift, size at the edge and what carries up; the link types between actions; the ethics and calibration checks",
+      "examples": [],
+      "feeds": [],
+      "shift": "Когда проектируешь, что игрок делает день за днём. Было: мог собрать набор разных экранов и напоминаний. Стало: могу построить цепочку, где каждое действие даёт ответ, каждая петля собирает следы нижней в один сдвиг, а следующий ход всегда один (candidate, awaits Sasha)",
+      "summary": "The game action chain etalon by deep integral synthesis: 8 invariants (one next move, verb and answer, a moving edge, knowledge carries, rhythm at scales with own triggers, absence is free, a visible shift per scale, rare big and many small), one principle (one sentence rises), six loops (action, session, day, week, moon, year) with Equilibrium as the trigger, link types, ethics, a Wizard",
+      "status": "draft v0.1 (2026-12-19; issue #742; compact synthesis; first application: docs/core/synthesis/game-core-loop-2026-12.md; week and moon scales rest on our own specs and hypotheses, no opened outside evidence)",
+      "changes": "0.1.0 (2026-12-19, issue #742, Evolver): first version, with Sasha's add-on of 05:05 MST (four loops daily, weekly, lunar, yearly; Equilibrium as the trigger; 15–30 min trainings and 15 min practices from the library) and the corrections of 05:27 and 05:37",
+      "when": [
+        {
+          "task": "Design or review a chain of player actions or one loop of the game (day, week, moon, year): what the player does, in what order, on which trigger, with what answer and what shift"
+        },
+        {
+          "task": "Decide what Equilibrium asks, when, and what the answer feeds (moon call, daily practice, weekly one-next-thing, yearly line)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/game-action-chain.md",
+      "fed_by": [
+        "game-level"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "game-level",
       "button": "One door, one crossing, one return: a level that changes the player",
       "version": "0.1.0",
@@ -535,7 +568,9 @@
       "input": "One shift the level carries (Когда · Было · Стало, rule 11), the player's place on the line, and the act in life that proves it",
       "output": "One level written in the three-screen grammar (Вход · Порог · Возвращение): door line, one question, the act in three sizes, the return stem, the line segment, the next door, plus the seven-component initiation check and the five-point ethics check",
       "examples": [],
-      "feeds": [],
+      "feeds": [
+        "game-action-chain"
+      ],
       "shift": "Когда проектируешь шаг игры. Было: мог сделать экран с контентом и кнопкой «дальше». Стало: могу построить шаг как порог (дверь, переход, возвращение), после которого игрок называет, что теперь может (candidate, awaits Sasha)",
       "summary": "The game level etalon by deep integral synthesis of 21 sources (Miyamoto/Hayashida, Wright, Meier, Chen, Miyazaki, Blow, Koster, Schell, flow, Suits, MDA, Cook, SDT, McGonigal, loop games, and our initiation research): 8 invariants, one principle (the level is a threshold), the Вход · Порог · Возвращение grammar with copy rules, the initiation built in, ethics, anti-patterns, a Wizard",
       "status": "draft v0.1 (2026-12-19; issue #742; synthesis in compact mode; first application: docs/core/synthesis/game-core-loop-2026-12.md)",
