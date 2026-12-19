@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: forum
 button: "A room beside each module"
-version: 0.2.0
+version: 0.2.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
