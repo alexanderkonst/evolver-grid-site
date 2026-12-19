@@ -60,3 +60,86 @@ Status: Sasha's idea; value reading is Evolver's guess.
 4. Chains: the end of one cycle type feeds the start of another, so technologies can be composed into routes.
 5. Teaching and AI reading: learn one cycle, understand its whole group; a new technology gets read by its address.
 Risk: forcing. Only 3 of 10 fit strictly; the `fit` field must stay honest or the table lies.
+
+---
+
+## Full run (2026-12-17, issue #709)
+
+- **Status:** hypothesis, interpretation by Evolver; nothing here goes into the theory of everything without Sasha's yes.
+- **Scope:** all 212 entries of [phase_shift_technology_library.md](../../01-vision/phase_shift_technology_library.md) (Technologies 1–211 plus 104b, which has its own heading), read entry by entry from their own text with the strict rule above. 220 addresses, because 8, 9, 11 and 155 are split (8a–b, 9a–c, 11a–b, 155a–e). Each entry now carries an `Address:` line under its title; the same data is in [technology-addresses.csv](./technology-addresses.csv) (one row per technology or split) for the knowledge-graph import.
+- **Conventions:** `facet` is copied from the entry's own `Facet:` line; compound values (`Form → Path`, `Path × Path`) are kept without the `(meeting: …)` tail, and `Field` (203) and `Craft` (204) are the entries' own words. Entries 193 and 208 have no Facet line, so `none`. 155a–e use 155's prefix; the file calls them 19a–e. `parts` and `phases` are `none` where the text names no count. The 220 addresses were produced by 11 parallel readers from one brief, and the Evolver merged the results without re-reading every entry; cycle-type choices in the grey zone (`step` vs `collapse`, `return loop` vs `inversion`) are judgment calls. No new cycle type was needed, so the type list above is unchanged. Four entries are flagged by readers as arguably splittable and were left whole: 12, 14 (14f), 47, 64 (64c).
+
+### Counts per cycle type and per fit (220 rows)
+
+| cycle type | yes | partial | no | total |
+|---|---|---|---|---|
+| emanation | 3 | 7 | 0 | 10 |
+| unfolding | 5 | 6 | 0 | 11 |
+| return loop | 8 | 25 | 0 | 33 |
+| collapse | 4 | 7 | 0 | 11 |
+| inversion | 4 | 10 | 0 | 14 |
+| step | 6 | 30 | 7 | 43 |
+| lens | 38 | 24 | 36 | 98 |
+| **all** | **68** | **109** | **43** | **220** |
+
+Reading *(Evolver)*: 68 of 220 (31%) fit strictly, against 3 of 10 in the first test, so the earlier rate was not an outlier of the first ten. 43 entries do not fit at all. `lens` is the biggest type by far (a library of seeing instruments and rules, not of movements); only 122 rows carry a real cycle.
+
+### Full-address collisions (candidate duplicates)
+
+Rule: rows with `fit` yes or partial and a numeric `parts` (134 of 220) are compared on the whole address `cycle_type · parts · phases · facet`; rows with `fit: no` or `parts: none` have no full address. 22 groups hold 62 rows. A collision is a candidate to read side by side, not a verdict.
+
+| cycle type | parts | phases | facet | technologies (fit) |
+|---|---|---|---|---|
+| unfolding | 4 | 4 | Growth | 8a (yes), 139 (yes) |
+| return loop | 3 | none | Form | 97 (partial), 205 (yes) |
+| collapse | 1 | none | Path | 13 (partial), 49 (yes) |
+| collapse | 4 | none | Form → Path | 22 (partial), 47 (partial) |
+| inversion | 2 | none | Form | 7 (partial), 89 (partial) |
+| step | 3 | none | Form | 104 (yes), 176 (partial) |
+| step | 7 | 7 | Form → Path | 27 (partial), 46 (partial) |
+| lens | 1 | none | Form | 20 (partial), 33 (partial) |
+| lens | 2 | none | Form | 23 (yes), 78 (yes), 104b (yes), 197 (yes) |
+| lens | 2 | none | Form → Path | 55 (partial), 73 (yes), 130 (yes), 138 (partial), 174 (yes) |
+| lens | 2 | none | Growth | 8b (partial), 18 (partial), 75 (partial), 80 (yes) |
+| lens | 2 | none | Growth × Growth | 155a (yes), 155b (partial) |
+| lens | 2 | none | Path | 16 (yes), 30 (yes), 195 (partial) |
+| lens | 2 | none | Path × Path | 58 (partial), 116 (partial) |
+| lens | 3 | none | Form | 21 (yes), 145 (yes), 154 (yes), 190 (partial), 192 (yes) |
+| lens | 3 | none | Form → Path | 35 (yes), 144 (yes) |
+| lens | 3 | none | Path | 31 (yes), 127 (yes), 181 (yes) |
+| lens | 4 | none | Form | 17 (yes), 32 (partial), 113 (partial), 142 (yes), 202 (yes) |
+| lens | 4 | none | Form → Path | 114 (yes), 188 (partial) |
+| lens | 5 | none | Form | 70 (partial), 94 (yes), 159 (yes), 160 (yes) |
+| lens | 7 | none | Form | 63 (yes), 101 (partial) |
+| lens | 12 | none | Form | 15 (yes), 28 (yes), 41 (yes) |
+
+Reading *(Evolver)*:
+1. **Movement collisions (the strong ones):** (collapse · 1 · Path) 13 and 49; (collapse · 4 · Form → Path) 22 and 47; (inversion · 2 · Form) 7 and 89; (return loop · 3 · Form) 97 and 205; (step · 3 · Form) 104 and 176; (step · 7 · 7 · Form → Path) 27 and 46; (unfolding · 4 · 4 · Growth) 8a and 139. These pairs share a movement, a count and a facet; worth reading as possible duplicates or as one technology at two scales.
+2. **Lens collisions are weak evidence.** A lens has no phases, so its address is only (number × facet); five lenses with 3 parts in Form (21, 145, 154, 190, 192) are different triads. A real duplicate test for lenses needs the content of the parts, not the address.
+3. The two collisions predicted by the ten-entry test, (emanation · 3) for 1 and 4 and (unfolding · 4) for 5 and 8, did not repeat: 4 is typed with 12 parts (the dodecahedron) and 5 has no single count, so only 8a meets another unfolding of 4 (139).
+
+### Empty cells: cycle type × parts among the values used
+
+Rows with `fit` yes or partial and a numeric `parts`; columns are the parts values that occur. Empty cells (0) are places to look for a missing technology, or evidence that the combination does not occur.
+
+| cycle type | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 9 | 10 | 12 | 27 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| emanation | 1 | 1 | 2 | 2 | · | · | · | 1 | · | 1 | · |
+| unfolding | · | 1 | 2 | 4 | · | · | 1 | · | · | 2 | · |
+| return loop | 2 | 6 | 10 | 2 | · | · | · | · | · | · | · |
+| collapse | 2 | 2 | 2 | 3 | · | · | · | · | · | 1 | · |
+| inversion | · | 7 | 1 | 1 | 1 | · | · | · | · | · | · |
+| step | · | 1 | 6 | 2 | 1 | · | 4 | · | · | · | 1 |
+| lens | 3 | 21 | 11 | 9 | 6 | 1 | 3 | 1 | 1 | 5 | · |
+
+`·` = empty. 37 of 77 cells are empty. Per cycle type, parts values with no technology:
+
+- **emanation:** 5, 6, 7, 10, 27
+- **unfolding:** 1, 5, 6, 9, 10, 27
+- **return loop:** 5, 6, 7, 9, 10, 12, 27
+- **collapse:** 5, 6, 7, 9, 10, 27
+- **inversion:** 1, 6, 7, 9, 10, 12, 27
+- **step:** 1, 6, 9, 10, 12
+- **lens:** 27
+
+Reading *(Evolver)*: the movement types (everything except `lens`) are populated at 1–4 parts, with scattered single entries above that (unfolding at 7 and 12, emanation at 9 and 12, collapse at 12, step at 7, 5 and 27, inversion at 5). `return loop` has nothing above 4 and `lens` is the only type with a 6, 9 or 10. Whether the empty cells point to missing technologies (as Mendeleev's empty slots did) or only to a library that is thin on cycles is not decided by this run. The two readings differ: the first predicts that a new technology with that address can be found, the second does not.
