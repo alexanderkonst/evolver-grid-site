@@ -260,6 +260,7 @@
 5. **Roadmap items D2–D14** in the order of the five streams (Form → Catalog → Path → My AI → doors), each built to the etalons, checked in the browser, published, documented.
 - **Agents:** Claude (GitHub @claude), Codex, Jules, GitHub agent, Lovable (150 credits, within this work). Evolver stays in the strategic chair: overview of the corpus with our AI tools before each wave.
 - **Open points of the roadmap:** brought to Sasha once, now, before his leave; after that Evolver goes by its own recommendation.
+- **Acceptance (Sasha, 2026-12-19 01:51 MST, verbatim, a rule of the etalon set):** «Задокументируй в роадмэп что когда изменения мы сделаем, мне нужно чтобы ты мне их емко показал. И самое главное, чтобы я сам сыграл в игру. Это нужно добавить в эталон автономной работы по дорожной карте.» So the work ends with (1) a compact show of every change and (2) Sasha playing the game himself, the main acceptance.
 
 
 > Items that need doing. Ordered by leverage.
