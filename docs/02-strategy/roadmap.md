@@ -247,6 +247,17 @@
 
 ## 📋 Active Backlog
 
+### 2026-12-19 04:21 MST — Business model decisions; AI paid by tokens; the AI as the one-next-thing recommender (Sasha, verbatim; status: decided unless marked)
+
+**Business model (verbatim):** «ок, все да, делай.» to Evolver's two asks → (1) licensee → licensor and node → network: **10% of revenue as a licence condition** (not a gift), as already promised in the game footer; (2) the licence is issued by **Integral Transformation Inc.** (hypothesis until a lawyer). Evolver assembles one business-model document (every money flow: who pays whom for what) and answers Sasha's 2026-12-15 questions (risks, forkability and its boundary, precedents, sustainability); then the licence text; lawyer and publishing only on Sasha's yes.
+
+**AI paid by tokens (verbatim):** «Платная сильная модель - один из пунктов. Как насчет просто токены, люди покупают токены, нам стоят сколько-то эти токены. Пока просто через лавабл на ту же карточку мою личную, а потом переключимся в январе (поставь на январь) на карточку компании.» → people buy tokens; our model cost runs through Lovable on Sasha's personal card for now. **January:** switch billing to the company card. Open (Evolver's): token price and pack sizes; how the sale is taken (Lovable payments vs the Stripe rule «Страйп пока не трогай», which stays until Sasha lifts it).
+
+**The AI recommends (verbatim):** «ПОГОДИ-КА. ЗНАЧИТ НАШ ИИ МОЖЕТ НЕВЕРОЯТНО КРУТО ПОРЕКОМЕНДОВАТЬ ЧЕЛОВЕКУ ЧТО-ТО. ПОСЛАТЬ 1 ИНФОГРАФИКУ ОПРЕДЕЛЕННУЮ В НЕДЕЛЮ НАПРИМЕР. рекомендовать один курс за раз (рекомендации могут висеть). И вот так можно придумать ряд использований таких в игре. Что самое сочное здесь ты видишь?»
+- Evolver's answer (guess, for Sasha's check): the juiciest is **one next thing, chosen to move the player along the main quest** (`docs/core/synthesis/hero-main-quest-draft-2026-12.md`): the AI sees which Excalibur signal the player is on (Моё · Узнали · Нужно · Обмен) and picks from the whole library the one infographic, course, button or person that moves that signal. Recommendations wait in place until taken.
+- Already in the code to build on: `suggest-next-quest`, `suggest-main-quest`, `library-advisor`, `send-weekly-matches-digest`, `proactive-match-proposal`, `your-ai-console`, `your-ai-turn`.
+
+
 ### 2026-12-19 02:55 MST — Sasha's answers to the autopilot forks; Book of Infographics release; trainings as bundles; the multi-level shop and the shop of shops (Sasha, verbatim; status: decided unless marked)
 
 **Forks (verbatim answers to Evolver's seven recommendations):**
@@ -267,6 +278,7 @@
 
 **The shop of shops and the shop editor (verbatim):** «Внутреннее убранство магазина давай сделаем по фото которые я сейчас положу сюда, сохрани куда следует чтобы ими вдохновляться на тему магазина. Давай так: То, что я пошлю пусть будет просто "магазином", "shop" (of shops). То есть местом где у людей магазины. Дизайны пространств, зданий помнишь что мы открываем для людей? чтобы они могли добавлять по сути скины? заанимированные дизайны? то есть нам нужна страница edit магазина которая показывает ограниченный набор прикольных опций, верно? Типа можно нажать кнопку upload mine, и включить промпт для анимирования чтобы их ИИ дал именно то, что нам подходит по технологии и размеру, так ведь? И нужно продумать первый сет параметров кастомизации магазина. Ну и конечно лого, название, автор с лицом, товары-сдвиги как иконка, кнопка с названным сдвигом, и простенький прото-лендинг, то есть какой-то минимальный набор полей - тут надо сделать глубокий интегральный синтез по эталону. ПОжалуйста все задокументируй.»
 - Task: issue #728. Builds on the Mastery Shop entry (2026-12-16 22:53 MST). Inspiration photos: `docs/specs/shop/inspiration/` (when Sasha sends them).
+- **Status 2026-12-19:** first pass written, docs only, **draft v0.1** (Evolver's readings marked *(guess)*, waiting on Sasha): [spec folder](../specs/shop/README.md) · [concept](../specs/shop/concept.md) (five types, ladder, what sets transformation apart, App Store laws, one architecture per type, five spaces, settlements' entry) · [the Shop of shops](../specs/shop/shop-of-shops.md) · [the shop editor](../specs/shop/editor.md) (fields, skins, «Upload mine» + the ready prompt, first eight parameters) · [ten trainings as two bundles](../specs/shop/trainings-bundles.md). Next (his): the photos, five decisions in concept §9, the ten titles and the finished sentence.
 
 
 ### 2026-12-19 01:35 MST — Autopilot on the roadmap during Sasha's leave (2026-12-19 to 2027-01-05): Evolver builds, orchestrates, documents; Sasha only says «продолжай» (Sasha, verbatim below; status: decided, in work)
@@ -277,7 +289,7 @@
 0. **Etalon set «Roadmap Autopilot»** (`docs/templates/roadmap-autopilot/`): one set that bundles the etalons this work runs on (roadmap reading and strategic overview, task brief per agent, design and usability, holonic navigation, landing page, QA in browser, publish, documentation, enrichment of any etalon touched, cult-optimisation check).
 1. **Inventory of product etalons and best implementations on the platform:** which screens and components set the quality bar, so new work copies the most successful designs, not random ones.
 2. **Design etalon enriched** with Sasha's words above: commercial readiness, modular design system decided at the start, radical simplicity and usability, holonic navigation, user paths, images, animation, browser check.
-3. **Module inventory as a holonic document:** one registry of all modules (module = etalon = product = button = app), each with its place in the holarchy; built as files with front matter that generate a graph (a separate knowledge graph later, if the registry outgrows the repo).
+3. **Module inventory as a holonic document:** one registry of all modules (module = etalon = product = button = app), each with its place in the holarchy; built as files with front matter that generate a graph (a separate knowledge graph later, if the registry outgrows the repo). **Status 2026-12-19 (issue #724): first pass built, docs and one script; waiting on Sasha's check:** [docs/modules/registry/](../modules/registry/README.md) (206 files with front matter, `public/modules.json`, `scripts/modules-graph.ts`).
 4. **Landing template from the /etalon page** (made today), then the /etalon pitch structure and each of the 6 facet pages upgraded on it, plus navigation of the game and of the materials.
 5. **Roadmap items D2–D14** in the order of the five streams (Form → Catalog → Path → My AI → doors), each built to the etalons, checked in the browser, published, documented.
 - **Agents:** Claude (GitHub @claude), Codex, Jules, GitHub agent, Lovable (150 credits, within this work). Evolver stays in the strategic chair: overview of the corpus with our AI tools before each wave.

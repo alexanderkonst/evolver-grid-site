@@ -58,7 +58,11 @@ const fill = (file, table) => {
   fs.writeFileSync(p, t.replace(re, `$1\n${table.join("\n")}\n$2`));
 };
 const link = (c, at) => `[${c.id}.md](${rel(c.id)}${at?.startsWith("#") ? at.split(" ")[0] : ""})${at ? " " + esc(at.startsWith("#") ? at.split(" ").slice(1).join(" ") : at) : ""}`.trim();
-const routes = cards.flatMap((c) => (c.when ?? []).map((w) => ({ c, w })));
+// Compact cards may describe one task as a scalar rather than a route list.
+const routes = cards.flatMap((c) => {
+  const when = c.when == null ? [] : Array.isArray(c.when) ? c.when : [c.when];
+  return when.map((w) => ({ c, w: typeof w === "string" ? { task: w } : w }));
+});
 fill("template-router.md", [
   "| Task | Template | Result (= Controller button) | Phase Shift Technology |",
   "|---|---|---|---|",

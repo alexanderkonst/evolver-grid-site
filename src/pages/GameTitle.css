@@ -263,7 +263,7 @@
 .gt-door__sign {
   position: absolute; left: 50%; top: 50%; z-index: 0; pointer-events: none;
   width: max(18.605vw, 33.333svh); height: auto; aspect-ratio: 1;
-  mix-blend-mode: screen; transform: translate(-50%, -50%);
+  mix-blend-mode: normal; transform: translate(-50%, -50%);
   animation: gt-door-in 2.8s ease-out both, gt-door-burns 30s ease-in-out infinite alternate;
 }
 @keyframes gt-door-in { from { opacity: 0; } to { opacity: 1; } }
