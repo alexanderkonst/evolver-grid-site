@@ -113,4 +113,5 @@ Organizing principle: **the room belongs to the thing.** Every primitive below i
 - No usage data: v1 sizes (how many rooms open first) follow the waves in [campaign-01/waves.md](../../02-strategy/modular_collaboration/campaign-01/waves.md).
 
 ## changes
+- v0.2 (2026-12-18, Evolver): storage decision on Sasha's 23:07 MST message («хранить без lovable… бесплатный и простой вариант»): posting (v2) stores data as JSON in Vercel Blob behind one function `api/forum.ts` (invite codes FP5, public modlog FP7, no accounts FP9), no Supabase, no Lovable credits; spec in issue #714 Phase B; host blocked until 2026-12-29 14:16 MST (Vercel fair-use soft-block), Cloudflare Workers + KV is the free alternative.
 - v0.1 (2026-12-18, Evolver): first version, on Sasha's message of 22:22 MST. Route and data names aligned with the roadmap entry of 22:22 (`/etalon/forum`, `ForumSource`, `src/data/forumBoards.ts`); Newest/Top fork noted in §7.
