@@ -13,7 +13,7 @@ const WHATSAPP_URL =
   "https://wa.me/14157070563?text=Hi%20Karima%2C%20I%27d%20love%20to%20arrange%20a%20free%20chemistry%20call%20with%20you%2C%20can%20you%20send%20me%20the%20calendar%20link%20please%3F";
 const TELEGRAM_HANDLE_URL = "https://t.me/doctoraquantum";
 const PORTRAIT = "/karime/introduction/karima-soft-portrait.png";
-// v1.0 hero (2026-12-18): the phoenix rising from the fire, between Lebanese cedars and an oyamel forest.
+// v1.1 hero (2026-12-18): golden-ratio phoenix scene at twilight; the neon ring's thread runs into the moss.
 const HERO_IMAGE = "/karime/introduction/phoenix-hero.jpg";
 
 const BIOGRAPHY = [
@@ -36,6 +36,14 @@ const THRESHOLD = [
   "You don’t want someone to put out this fire. You want someone to cross it with you, so it can change you.",
 ];
 
+// Slow embers rising from the fire (decorative).
+const EMBERS = Array.from({ length: 16 }, (_, i) => ({
+  left: `${(i * 37) % 100}%`,
+  animationDelay: `${(i * 1.7) % 9}s`,
+  animationDuration: `${7 + ((i * 3) % 6)}s`,
+  "--ki-drift": `${((i * 29) % 60) - 30}px`,
+}) as React.CSSProperties);
+
 const KarimeIntroduction = () => {
   const { pushTemporarySkin } = useSkin();
   const [searchParams] = useSearchParams();
@@ -57,7 +65,8 @@ const KarimeIntroduction = () => {
         <a className="ki-skip-link" href="#ki-main">Skip to introduction</a>
         <section className="ki-hero ki-hero-night" aria-labelledby="ki-title">
           <div className="ki-atmosphere" aria-hidden="true">
-            <img src={HERO_IMAGE} alt="" fetchPriority="high" width="2064" height="1152" />
+            <img src={HERO_IMAGE} alt="" fetchPriority="high" width="2624" height="1632" />
+            <div className="ki-embers">{EMBERS.map((e, i) => <span key={i} style={e} />)}</div>
           </div>
           <header className="ki-header ki-container">
             <div className="ki-brand">
@@ -78,13 +87,10 @@ const KarimeIntroduction = () => {
 
           <div className="ki-hero-content ki-container">
             {referrer && <p className="ki-eyebrow ki-referrer">An introduction, by way of {referrer}</p>}
-            <h1 id="ki-title">
-              <span className="ki-title-first">A heartbreak, an illness, a loss is not only a problem to fix</span>{" "}
-              <span>It is a <em>rite of passage in disguise</em></span>
-            </h1>
-            <p className="ki-hero-support">Crossed as one, it yields real spiritual evolution. I walk through the fire with you, so you come out changed, not only relieved.</p>
+            <p className="ki-hero-lead">Treat heartbreak, illness and crisis as problems to fix, and they return, louder.</p>
+            <h1 id="ki-title">Treat them as <em>rites of passage</em> and the crisis dissolves into growth and gifts.</h1>
             <a className="ki-button" href="#ki-contact">
-              Book a free chemistry call <ArrowDown size={17} aria-hidden="true" />
+              Cross the fire with me <ArrowDown size={17} aria-hidden="true" />
             </a>
           </div>
 
@@ -97,6 +103,9 @@ const KarimeIntroduction = () => {
         </section>
 
         <main id="ki-main" tabIndex={-1}>
+          <svg className="ki-thread" aria-hidden="true" viewBox="0 0 100 1000" preserveAspectRatio="none">
+            <path d="M60 0 C 92 60, 30 120, 62 190 S 28 330, 58 420 S 92 560, 60 650 S 26 800, 56 880 S 80 960, 64 1000" />
+          </svg>
           <div className="ki-credential-band">
             <div className="ki-container">
               <ul className="ki-credentials" aria-label="Background and qualifications">
@@ -110,14 +119,16 @@ const KarimeIntroduction = () => {
           <section id="ki-threshold" className="ki-about ki-section" aria-labelledby="ki-threshold-heading">
             <div className="ki-container">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">01 / Is this you?</p>
+                <p className="ki-eyebrow">01 · Is this you?</p>
                 <h2 id="ki-threshold-heading">There is no way <em>but through it</em></h2>
               </div>
               <div className="ki-prose">
                 {THRESHOLD.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <figure className="ki-photo ki-photo-wide ki-photo-natural">
+              <figure className="ki-photo ki-photo-wide ki-photo-natural ki-photo-captioned">
                 <img src="/karime/introduction/karima-fire.jpg" alt="Karima kneeling by a ceremonial fire at night, one hand raised, a circle of people behind her" width="1350" height="1080" loading="lazy" decoding="async" />
+                <figcaption>Fire ceremony · Mexico</figcaption>
+                <img className="ki-smoke" src="/karime/introduction/smoke-spiral.png" alt="" aria-hidden="true" loading="lazy" />
               </figure>
               <div className="ki-conviction">
                 <p>Waiting has a cost. Each time the passage is postponed, it comes back heavier, and you hold everything together for everyone else one more time.</p>
@@ -128,7 +139,7 @@ const KarimeIntroduction = () => {
           <section id="ki-for-you" className="ki-for-you ki-section" aria-labelledby="ki-for-you-heading">
             <div className="ki-container ki-audience-layout">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">02 / Who I serve</p>
+                <p className="ki-eyebrow">02 · Who I serve</p>
                 <h2 id="ki-for-you-heading">Who I{" "}<br /><em>work with</em></h2>
               </div>
               <figure className="ki-audience-portrait">
@@ -149,7 +160,7 @@ const KarimeIntroduction = () => {
               )}
 
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">03 / Meet Karima</p>
+                <p className="ki-eyebrow">03 · Meet Karima</p>
                 <h2 id="ki-about-heading">A curandera &amp; <em>a ceremonialist</em></h2>
                 <p className="ki-heading-support">Also a former Global Leadership Fellow at the World Economic Forum and an Oxford alum</p>
               </div>
@@ -177,7 +188,7 @@ const KarimeIntroduction = () => {
           <section id="ki-work" className="ki-work ki-section" aria-labelledby="ki-work-heading">
             <div className="ki-container">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">04 / The components of this work</p>
+                <p className="ki-eyebrow">04 · The components of this work</p>
                 <h2 id="ki-work-heading">Shamanic <em>healing arts</em></h2>
               </div>
               <div className="ki-healing-components">
@@ -201,7 +212,7 @@ const KarimeIntroduction = () => {
           <section id="ki-expectations" className="ki-expectations ki-section" aria-labelledby="ki-expectations-heading">
             <div className="ki-container">
               <div className="ki-section-heading">
-                <p className="ki-eyebrow">05 / Ways of working together</p>
+                <p className="ki-eyebrow">05 · Ways of working together</p>
                 <h2 id="ki-expectations-heading">Individuals, couples <em>and groups</em></h2>
               </div>
               <p className="ki-journeys-intro">Personalized journeys and containers, blending ceremonial work, healing sessions and transpersonal coaching.</p>
@@ -218,7 +229,7 @@ const KarimeIntroduction = () => {
 
           <section id="ki-contact" className="ki-contact ki-section" aria-labelledby="ki-contact-heading">
             <div className="ki-container ki-contact-inner">
-              <p className="ki-eyebrow">06 / An invitation</p>
+              <p className="ki-eyebrow">06 · An invitation</p>
               <p className="ki-manifesto-close">I turn venom into medicine<br />For those ready to cross the fire, not put it out</p>
               <h2 id="ki-contact-heading">Book a free 30-min <em>chemistry call</em></h2>
               <a className="ki-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">

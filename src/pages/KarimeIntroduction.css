@@ -346,3 +346,132 @@
 .ki-hero-night .ki-header { margin-top: 24px; padding: 18px 28px; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
 .ki-hero-night .ki-header-contact { border-radius: 999px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); }
 @media (max-width: 760px) { .ki-hero-night .ki-header { margin-top: 12px; padding: 12px 16px; border-radius: 14px; } }
+
+/* ===================================================================
+   v1.1 (2026-12-18): the page reads like Karima's session infographics.
+   Warm dark field, bone text, rose accents, hairlines, moon, smoke,
+   a quiet neon thread that leaves the phoenix's ring and stitches the sections.
+   Fonts: Fraunces (opsz 144, wght 300, SOFT 100, roman only) + Tenor Sans. No italics.
+   =================================================================== */
+@font-face { font-family: "Karime Fraunces"; src: url("/fonts/karime/Fraunces-Roman-VF.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Karime Tenor"; src: url("/fonts/karime/TenorSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+.karime-introduction {
+  --ki-ivory: #2b2523; --ki-sand: #2b2523; --ki-ink: #f1e7e1; --ki-muted: #a89a93;
+  --ki-clay: #e7c3c4; --ki-dark: #221d1b; --ki-rule: rgba(196,148,154,.32);
+  --ki-rose: #c4949a; --ki-rose-l: #e7c3c4; --ki-bone: #f1e7e1;
+  --ki-serif: "Karime Fraunces", "Fraunces", Georgia, serif;
+  --ki-sans: "Karime Tenor", "Tenor Sans", "DM Sans", sans-serif;
+  background: radial-gradient(ellipse 900px 700px at 8% 18%, rgba(70,52,52,.55), transparent 70%), radial-gradient(ellipse 1000px 900px at 100% 62%, rgba(58,52,46,.6), transparent 70%), #2b2523;
+  color: var(--ki-bone); font-family: var(--ki-sans); font-size: 17px; letter-spacing: .01em;
+}
+.karime-introduction ::selection { background: rgba(196,148,154,.45); color: #fff; }
+.karime-introduction :is(h1, h2, blockquote, .ki-wordmark, .ki-hinge, .ki-manifesto-close, .ki-container-types li, .ki-credentials span) {
+  font-family: var(--ki-serif); font-weight: 300; font-style: normal; font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.karime-introduction em, .karime-introduction :is(h1, h2) em { font-style: normal; color: var(--ki-rose-l); }
+.karime-introduction h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.1; }
+.karime-introduction h3 { font-family: var(--ki-serif); font-weight: 300; font-variation-settings: "opsz" 72, "SOFT" 100; font-size: 24px; color: var(--ki-bone); }
+.karime-introduction .ki-eyebrow { font-family: var(--ki-sans); font-weight: 400; font-size: 11px; letter-spacing: .24em; color: var(--ki-rose-l) !important; }
+.karime-introduction p { color: #e3d6cf; }
+.ki-section { position: relative; background: transparent !important; }
+.ki-for-you, .ki-work, .ki-credential-band { background: transparent !important; color: var(--ki-bone); }
+.ki-steps li, .ki-healing-components > div, .ki-coaching-component, .ki-formats > div, .ki-container-types li { border-color: var(--ki-rule) !important; }
+.ki-healing-components p, .ki-coaching-component p, .ki-steps p, .ki-formats p { color: #d9cbc4; }
+.ki-container-types span, .ki-heading-support, .ki-credentials small, .ki-portrait figcaption span:last-child { color: var(--ki-muted) !important; }
+
+/* Logos on the dark field. */
+.ki-logo img { filter: brightness(0) invert(.92); opacity: .9; }
+.ki-logo-sofia img { filter: none; opacity: 1; }
+.ki-sofia-art .ki-sofia-lettering { filter: brightness(0) invert(.92); }
+.ki-healing-mark b { border-color: var(--ki-rose) !important; color: var(--ki-bone); font-family: var(--ki-serif); font-weight: 300; }
+.ki-credentials li + li { border-color: var(--ki-rule); }
+
+/* Photos: soft edges, small tracked captions. */
+.ki-photo img, .ki-portrait img, .ki-audience-portrait img { border-radius: 3px; }
+.ki-audience-portrait::after { box-shadow: none; background: linear-gradient(0deg, rgba(43,37,35,.25), transparent 30%); }
+.ki-photo-captioned { position: relative; overflow: visible; }
+.ki-photo figcaption { margin-top: 12px; font-family: var(--ki-sans); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ki-muted); }
+.ki-smoke { position: absolute; right: -90px; bottom: -40px; width: 150px !important; height: auto !important; opacity: .45; pointer-events: none; }
+
+/* Quotes: a rose hairline on the left, as in the infographics. */
+.ki-conviction { border-top: 0 !important; padding-top: 0 !important; }
+.ki-conviction p:first-child:not(:has(+ blockquote)), .ki-conviction blockquote {
+  padding-left: 24px; border-left: 1px solid var(--ki-rose); color: var(--ki-rose-l);
+  font-family: var(--ki-serif); font-weight: 300; font-variation-settings: "opsz" 72, "SOFT" 100; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35;
+}
+.ki-conviction blockquote + p { color: #d9cbc4; }
+.ki-manifesto-close { color: var(--ki-rose-l) !important; font-size: 26px !important; }
+
+/* The moon above the first section. */
+#ki-threshold .ki-section-heading { position: relative; }
+#ki-threshold .ki-section-heading::after { content: ""; position: absolute; right: 0; top: -8px; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fbf7f2 0%, #d9d2cb 55%, #9d958e 100%); box-shadow: 0 0 34px rgba(255,255,255,.16); }
+
+/* Buttons: glass with a very thin rose glow. */
+.karime-introduction .ki-button, .karime-introduction .ki-hero-night .ki-button, .ki-hero-night .ki-header-contact {
+  background: rgba(255,255,255,.07) !important; color: var(--ki-bone) !important; border: 1px solid rgba(231,195,196,.42) !important; border-radius: 14px;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 0 0 1px rgba(231,195,196,.08), 0 0 16px rgba(231,195,196,.16), inset 0 1px 0 rgba(255,255,255,.08);
+  font-family: var(--ki-sans); letter-spacing: .06em; transition: box-shadow 240ms ease, background-color 240ms ease;
+}
+.karime-introduction .ki-button:hover, .ki-hero-night .ki-header-contact:hover { background: rgba(231,195,196,.12) !important; box-shadow: 0 0 0 1px rgba(231,195,196,.16), 0 0 24px rgba(231,195,196,.28), inset 0 1px 0 rgba(255,255,255,.1); }
+
+/* Header: a full-width glass band with rounded corners at the screen edges. */
+.ki-hero-night .ki-header.ki-container { width: auto; margin: 10px 10px 0; padding: 14px max(28px, calc((100% - 1200px) / 2)); border-radius: 20px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); }
+.ki-hero-night .ki-nav a { font-family: var(--ki-sans); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+.ki-wordmark { color: var(--ki-bone); }
+.ki-wordmark span { font-family: var(--ki-sans) !important; letter-spacing: .16em; text-transform: uppercase; font-size: 10px !important; color: var(--ki-rose-l) !important; }
+
+/* Hero copy: lead line, headline with the rose on the turn. */
+.ki-hero-night .ki-hero-content { max-width: 1200px; }
+.ki-hero-lead { max-width: min(470px, 38vw); font-family: var(--ki-sans); font-size: 17px; line-height: 1.6; letter-spacing: .02em; color: #d9cbc4 !important; }
+.karime-introduction .ki-hero-night h1 { margin-top: 22px; font-size: clamp(38px, 3.9vw, 60px); line-height: 1.12; max-width: min(560px, 40vw); color: var(--ki-bone); }
+.ki-hero-night .ki-hero-content .ki-button { margin-top: 34px; }
+
+/* Embers rising slowly from the fire (decorative). */
+.ki-embers { position: absolute; left: 62%; width: 15%; bottom: 22%; height: 40%; pointer-events: none; }
+.ki-embers span { position: absolute; bottom: 0; width: 3px; height: 3px; border-radius: 50%; background: #ffc27a; box-shadow: 0 0 6px 1px rgba(255,150,70,.8); opacity: 0; animation: ki-ember linear infinite; }
+@keyframes ki-ember { 0% { transform: translate(0,0) scale(1); opacity: 0; } 12% { opacity: .9; } 70% { opacity: .5; } 100% { transform: translate(var(--ki-drift, 0), -340px) scale(.3); opacity: 0; } }
+
+/* The neon thread: leaves the ring in the hero, runs quietly down the whole page. */
+#ki-main { position: relative; }
+.ki-thread { position: absolute; z-index: 0; top: 0; right: 4%; width: 90px; height: 100%; pointer-events: none; overflow: visible; opacity: .55; }
+.ki-thread path { fill: none; stroke: #f2b8cf; stroke-width: 1.2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 3px rgba(255,140,200,.9)) drop-shadow(0 0 10px rgba(255,120,190,.5)); }
+#ki-main > section, #ki-main > div { position: relative; z-index: 1; }
+.ki-hero-bottom { border-color: rgba(231,195,196,.2) !important; }
+.ki-hero-bottom p { font-family: var(--ki-sans); letter-spacing: .04em; }
+
+.ki-footer { background: #1f1a18; color: #e3d6cf; border-top: 1px solid var(--ki-rule); }
+.ki-skip-link { background: #2b2523; color: var(--ki-bone); }
+
+/* Phone: the phoenix on top, the text on the axis below it. */
+@media (max-width: 760px) {
+  .ki-hero-night { min-height: 0; }
+  .ki-hero-night::before { display: none; }
+  .ki-hero-night .ki-atmosphere { position: relative; inset: auto; order: 1; height: 62svh; min-height: 420px; }
+  .ki-hero-night .ki-atmosphere img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 69% 45%; }
+  .ki-hero-night .ki-atmosphere::after { content: ""; position: absolute; inset: auto 0 0 0; height: 35%; background: linear-gradient(0deg, #2b2523, transparent); }
+  .ki-hero-night .ki-header.ki-container { position: absolute; z-index: 3; top: 0; left: 0; right: 0; margin: 8px; padding: 10px 14px; border-radius: 16px; }
+  .ki-hero-night .ki-hero-content { order: 2; align-items: center; text-align: center; padding-block: 8px 40px; }
+  .ki-hero-lead, .karime-introduction .ki-hero-night h1 { max-width: 30ch; margin-inline: auto; }
+  .karime-introduction .ki-hero-night h1 { font-size: 34px; }
+  .ki-hero-night .ki-hero-bottom { order: 3; }
+  .ki-embers { left: 52%; width: 30%; bottom: 20%; }
+  .ki-thread { right: 1%; width: 40px; opacity: .4; }
+  .ki-smoke { display: none; }
+  #ki-threshold .ki-section-heading::after { width: 36px; height: 36px; top: -44px; }
+}
+.karime-introduction :is(h1, h2) em, .karime-introduction em { font-weight: 300; }
+.ki-audience-copy p, .ki-prose { font-family: var(--ki-sans) !important; font-size: 17px; line-height: 1.8; }
+/* The threshold reads like the infographic: keyed lines in the serif, with rose hairlines. */
+#ki-threshold .ki-prose { margin-top: 48px; max-width: 760px; }
+#ki-threshold .ki-prose p { font-family: var(--ki-serif); font-weight: 300; font-variation-settings: "opsz" 72, "SOFT" 100; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.4; color: var(--ki-bone); padding-top: 16px; border-top: 1px solid var(--ki-rule); }
+#ki-threshold .ki-prose > p + p { margin-top: 30px; }
+/* The invitation: the same warm dark field, a soft rose glow instead of the sanctuary film. */
+.ki-contact { background: transparent; }
+.ki-contact::before { background: radial-gradient(ellipse 700px 380px at 50% 60%, rgba(196,148,154,.16), transparent 70%); }
+.ki-contact h2 { color: var(--ki-bone); }
+.ki-contact-details { color: var(--ki-muted); }
+.karime-introduction figure.ki-photo { margin-top: 56px; }
+.karime-introduction .ki-work-pair figure.ki-photo { margin-top: 0; }
+@media (max-width: 760px) { .karime-introduction figure.ki-photo { margin-top: 36px; } .ki-wordmark span { font-size: 8px !important; letter-spacing: .12em; } }
