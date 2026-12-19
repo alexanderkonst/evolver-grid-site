@@ -1,11 +1,11 @@
 ---
 protocol: etalon/v1
 kind: adopted-module
-version: 0.1.1
+version: 0.2.0
 parent: transformation-results
 examples: []
 status: "adopted, not yet confirmed by the author"
-changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» names the people behind the Foundation and a contact route, from hypercerts.org/about (opened 2026-12-18)"
+changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» names the people behind the Foundation and a contact route, from hypercerts.org/about (opened 2026-12-18) · 0.2.0 (2026-12-19, Evolver): added its second place in the whole, the record of every use in the Self-Improving Library of Methods (wave 1 of the seven-wave map), and the link to deming-pdsa in `feeds`; nothing removed, nothing about the loop changed"
 id: hypercerts
 button: "Your record, owned by you"
 author: Hypercerts Foundation
@@ -15,7 +15,7 @@ calibration: "Who wrote this record and where does it live (the person's own rep
 attunement: "Write the checked telling as a record in the person's own repository and link it to their earlier tellings"
 input: "A checked telling (and the session self-ratings beside it)"
 output: "An owned, chained record of the change that any app can read and that a payment can point to"
-feeds: [pine-gilmore-progression-of-economic-value]
+feeds: [pine-gilmore-progression-of-economic-value, deming-pdsa]
 summary: "Hypercerts: records of work that others add to (evidence, evaluation, endorsement, funding), each signed and kept by its author; add, never break; no blockchain or tokens: the record step of the Proof-of-Change Loop"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
@@ -35,6 +35,9 @@ Its protocol rules: open lexicons; «Add, never break: old records stay valid»;
 
 ## Its role in the loop «change → proof → payment»
 **Who owns the record.** The person does. A checked telling becomes a record in the person's own repository; a guide, a peer or a method's author adds an evaluation under their own name; each new telling chains to the earlier ones. A payment points to the record.
+
+## Its second place: the memory of the library (wave 1)
+Hypercerts sits in two wholes. In the **Proof-of-Change Loop** it keeps one person's change. In the **Self-Improving Library of Methods** (wave 1 of the [seven-wave map](../../02-strategy/modular_collaboration/seven-wave-map.md)) it keeps every *use of a method*: a person runs a method (a card from [liberating-structures](./liberating-structures.md), loaded as in [agent-skills](./agent-skills.md), built as in [shape-up](./shape-up.md), used through a console as in [tools-for-thought-matuschak-nielsen](./tools-for-thought-matuschak-nielsen.md)), the result becomes a record they own, others add evaluations under their own names, and [deming-pdsa](./deming-pdsa.md) studies the records so the method improves. The same rule, «add, never break», lets every earlier use stay valid while the method changes.
 
 ## The unlock
 Hypercerts records the work of projects: land, open source, journalism, research. In the whole, the piece of work is a person's own inner change, and the record is told by the person who changed. That opens Hypercerts' «Later» column now, for a new class of work: outcome payments released on proof of change, to the guide and to the method's author, with trust that travels between every school, coach and platform that reads the same records. Our protocol already runs on the same rule (Etalon Protocol §6: transcend and include, add never break), so the fit is native.

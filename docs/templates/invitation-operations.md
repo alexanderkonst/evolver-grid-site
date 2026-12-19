@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: invitation-operations
 button: "Every invitation, from listed to live"
-version: 0.2.0
+version: 0.2.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -91,6 +91,8 @@ Every reply, whatever it is (6a–6c), also gets the pointer question «who else
 - One follow-up maximum; a no or a close is final for the campaign.
 - A confirmed author's card changes only with their yes (protection phase 1).
 - No time estimates for Sasha's own steps; only Evolver's same-day triage rule.
+
+- **Co-authors (Sasha, 2026-12-19 00:56 MST, verbatim: «одно, адресованное обоим. Когда это релеватно. И по одному когда у них явно разные и идентифицируемые по открытым источникам модули.»):** a pair of co-authors gets one letter addressed to both when their work is one; separate letters, one each, only when open sources clearly show distinct modules for each.
 
 ## Calibration (all must pass)
 1. Every name is in exactly one state, with owner and date.
