@@ -13,6 +13,9 @@ form: null
 lives: my-ai
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/holomaps/uniqueness_holomap.md
 ---
 # uniqueness holomap

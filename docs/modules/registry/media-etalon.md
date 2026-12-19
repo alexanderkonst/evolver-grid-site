@@ -11,6 +11,9 @@ form: "button: Every object in its place, one name, one catalog row"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 3
+price_status: proposed
 source: docs/templates/media-etalon.md
 ---
 # Every object in its place, one name, one catalog row

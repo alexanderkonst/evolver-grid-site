@@ -11,6 +11,9 @@ form: null
 lives: my-ai
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/core/project-map.md §4.5
 ---
 # Golden-Age AI harness + etalons + disappearing interfaces

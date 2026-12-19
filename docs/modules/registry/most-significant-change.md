@@ -11,6 +11,9 @@ form: "button: Your change, in your own story"
 lives: meta-module
 route: null
 owner: Rick Davies & Jess Dart
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/most-significant-change.md
 ---
 # Your change, in your own story

@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/core/synthesis/resilient-ecosystems-etalon.md
 ---
 # resilient-ecosystems-etalon

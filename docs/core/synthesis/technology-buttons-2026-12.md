@@ -115,7 +115,7 @@ Sasha, 2026-12-19 05:05 MST, verbatim: «проведи это со всем к�
 | **[L]** | the library or [§3.2](#32-chains-buttons-that-compose-into-a-path) (its `[G]` lines) says so in words: «builds on», «cascaded from», «follows from», «requires», «once … is legible» |
 | **[T]** | A's own text takes B's result as its input (A's *Стало* or *Было* names it), with In type = B's Out type or the same named thing |
 
-**hard** = the button cannot run without B's result (B's *Стало* is the thing A starts from); **soft** = the usual way in, it runs without. «—» = no requirement (an entry button). 38 buttons carry a requirement and 176 carry none; most of the 213 are single presses, not links of a chain, and are left without an edge on purpose. The map built from these edges: [button-chains-2026-12.md](./button-chains-2026-12.md).
+**hard** = the button cannot run without B's result (B's *Стало* is the thing A starts from); **soft** = the usual way in, it runs without. «—» = no requirement (an entry button). 40 buttons carry a requirement (21 hard edges, 25 soft edges) and 174 carry none; most of the 213 are single presses, not links of a chain, and are left without an edge on purpose. The map built from these edges: [button-chains-2026-12.md](./button-chains-2026-12.md).
 
 **Free entry.** The trunk start (the gift reveal, technology **5** Unique Gift, node T1 of the [growth tree](./growth-tree-draft-2026-12.md)) is free, and so is **56** Externalized Self-Recognition (node T2, Sasha's own calibrated line, the same free reveal flow). Free-tier rule (roadmap D11: free tier whole, payment only after 2027-01-05): a free button never has a paid *hard* requirement. The rest of the free tier is not enumerated for the 213 yet *(Sasha adds)*.
 

@@ -11,6 +11,9 @@ form: "button: The word whose function still lives"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 3
+price_status: proposed
 source: docs/templates/linguistic-etalon.md
 ---
 # The word whose function still lives

@@ -11,6 +11,9 @@ form: "button: Your tool for thought, funded as a public good"
 lives: my-ai
 route: null
 owner: Andy Matuschak & Michael Nielsen
+requires: []
+price: 5
+price_status: proposed
 source: docs/modules/adopted/tools-for-thought-matuschak-nielsen.md
 ---
 # Your tool for thought, funded as a public good

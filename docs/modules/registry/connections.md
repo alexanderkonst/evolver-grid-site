@@ -12,6 +12,10 @@ form: screen at /game/collaborate/connections
 lives: game
 route: /game/collaborate/connections
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+requires_soft: [fmf-session]
+price: 0
+price_status: free
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # Connections

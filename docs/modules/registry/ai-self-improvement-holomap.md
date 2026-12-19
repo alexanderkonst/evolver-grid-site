@@ -11,6 +11,9 @@ form: null
 lives: my-ai
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/holomaps/ai_self_improvement_holomap.md
 ---
 # Etalon of Symbiotic Self-Improvement

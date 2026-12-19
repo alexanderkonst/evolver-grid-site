@@ -11,6 +11,9 @@ form: "button: Your shift, shaped into a pitch and shipped in a cycle"
 lives: meta-module
 route: null
 owner: Ryan Singer
+requires: []
+price: 8
+price_status: proposed
 source: docs/modules/adopted/shape-up.md
 ---
 # Your shift, shaped into a pitch and shipped in a cycle

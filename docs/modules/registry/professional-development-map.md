@@ -11,6 +11,9 @@ form: null
 lives: game
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/holomaps/professional_development_map.md
 ---
 # Professional Development Map

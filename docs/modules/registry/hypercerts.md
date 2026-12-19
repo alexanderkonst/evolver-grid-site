@@ -11,6 +11,9 @@ form: "button: Your record, owned by you"
 lives: meta-module
 route: null
 owner: Hypercerts Foundation
+requires: []
+price: 8
+price_status: proposed
 source: docs/modules/adopted/hypercerts.md
 ---
 # Your record, owned by you

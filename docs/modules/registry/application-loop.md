@@ -11,6 +11,9 @@ form: "button: An application in your true voice"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [signal-everywhere]
+price: 8
+price_status: proposed
 source: docs/templates/application-loop.md
 ---
 # An application in your true voice

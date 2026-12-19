@@ -13,6 +13,9 @@ form: "button: Any product as one tree you can touch"
 lives: my-ai
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/interface-etalon.md
 ---
 # Any product as one tree you can touch

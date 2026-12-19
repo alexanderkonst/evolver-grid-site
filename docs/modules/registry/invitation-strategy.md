@@ -11,6 +11,9 @@ form: "button: Whom to invite first, and in what order"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/invitation-strategy.md
 ---
 # Whom to invite first, and in what order

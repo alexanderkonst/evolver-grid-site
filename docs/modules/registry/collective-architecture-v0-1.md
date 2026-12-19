@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/02-strategy/collective/collective_architecture_v0.1.md
 ---
 # collective architecture v0.1

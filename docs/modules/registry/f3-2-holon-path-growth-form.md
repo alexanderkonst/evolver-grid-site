@@ -11,6 +11,9 @@ form: null
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: not-sold
 source: docs/core/project-map.md §3.2
 ---
 # Etalon of the holon · of building etalons · holonavigation (Form · Growth · Path)

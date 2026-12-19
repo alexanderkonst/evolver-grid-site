@@ -13,6 +13,9 @@ form: "button: A system seen whole, with its one next shift"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/holonavigation.md
 ---
 # A system seen whole, with its one next shift

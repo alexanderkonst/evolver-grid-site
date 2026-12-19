@@ -12,6 +12,9 @@ form: screen at /equilibrium
 lives: meta-module
 route: /equilibrium
 owner: Sasha (Aleksandr Konstantinov)
+requires: [quality-of-life]
+price: 0
+price_status: free
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # Equilibrium v1.x Clock (web)

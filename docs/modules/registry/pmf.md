@@ -12,6 +12,9 @@ form: screen at /products/pmf
 lives: game
 route: /products/pmf
 owner: Sasha (Aleksandr Konstantinov)
+requires: [fmf-session, product-builder]
+price: 1111
+price_status: live
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # PMF (formerly Build Container / BUILT)
