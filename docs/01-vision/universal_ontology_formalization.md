@@ -10467,6 +10467,11 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 - [E] Octahedron and cube are dual (vertex ↔ face); polar duality is reciprocity in a sphere, the same kind of inside-out as inversion (§11.1, P88-ℐ). The core of the 3D merkaba is the octahedron; its hull is the cube.
 - [O] Reading: the flat merkaba already holds both sides of space as one inside-out pair: the directions (octahedron, 6 = 3 axes × 2 poles) and the filled volume (cube, 8 = 2³ octants). Space = axes + what they span, born together from one 2D figure.
 
+**154.10 Addendum (Sasha 2026-12-19 00:06 MST).** Words: «А она выходит сама из треугольника который просто повторяет самоотношение еще раз к себе самому, верно? и рождается 2Д меркаба. Продолжай документировать.»
+- [E] Yes, in the exact sense of 154.2: the triangle's three links, taken as points, form the triangle itself passed through inversion (−½ about the centre). So the counter-triangle is not added from outside: it is the triangle's own relations, seen as a triangle. Triangle ∪ its relations = hexagram.
+- [M] Reading R154rep: the same act, self-relation as inversion (§11.1, P88-ℐ), applied once more to its own result. Point → (self-relation, three terms) triangle with its angle (2D) → (self-relation of the triangle to itself) 2D merkaba → (lift, 154.9) octahedron and 3D merkaba. The first two moves stay in the plane; the third needs the new 90° direction (Open Edge 2), so «repeat self-relation» generates the hexagram exactly, and the third dimension is its lift, not a third repetition in the plane.
+- Status: R154rep mixed (his words + 154.2). Open: whether the lift itself is one more repetition of self-relation (then each repetition adds what the last could not hold); carried, not decided.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
