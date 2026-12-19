@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 67,
+  "count": 70,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -210,6 +210,7 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/conceptual-architecture.md",
       "fed_by": [
+        "design-process",
         "holonic-prism"
       ]
     },
@@ -217,7 +218,7 @@
       "protocol": "etalon/v1",
       "id": "console-button",
       "button": "🔘 Any method, one press away",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -232,7 +233,7 @@
       ],
       "shift": "188 Holonic App Store",
       "summary": "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7; Requirements (which buttons or shifts must be done or bought first) and Price (Fibonacci ladder) on every button",
-      "status": "v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)",
+      "status": "v1.2 (2026-12-19; register prices filled as Evolver's proposal, issue #744); v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)",
       "when": [
         {
           "task": "Turn a template into a console button (AI OS or My AI console)"
@@ -427,6 +428,36 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "design-process",
+      "button": "Redesign anything in seven steps, with your hand on the key moment",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A design goes from a given input to a built result in seven steps, and the human polish and approval sit before the spec, not after the build",
+      "calibration": "Each step leaves a file, Sasha's yes is quoted at step 4 before any spec is written, and the built result matches the approved sketch",
+      "attunement": "Take the input, read what exists, write the architecture, sketch it, let the human polish and approve it, then spec and build",
+      "input": "An input: Sasha's inspiration, or for work not from scratch a signal, a chosen direction, a task or a goal; and what exists today (page, product, object) if it is a redesign",
+      "output": "Seven artifacts in order: input note, analysis of the current, conceptual architecture, sketch, approved polish, spec, built result",
+      "examples": [],
+      "feeds": [
+        "conceptual-architecture",
+        "spec-handoff"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "How a design or redesign goes from input to build: input or inspiration → analysis of the current → conceptual architecture (step 2, conceptual-architecture.md) → sketch → human polish and approval → spec → build; Wizard W0–W6",
+      "status": "draft v0.1 (2026-12-19; Sasha's steps of 2026-12-09, row 14; awaits Sasha)",
+      "when": [
+        {
+          "task": "Design or redesign a page, product, module, brand piece or interface from an input to a built result (the order of the steps; each step's own etalon is in its row)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/design-process.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "digital-initiation",
       "button": "A product that changes who you are, and shows it",
       "version": "0.4.0",
@@ -459,6 +490,33 @@
       "fed_by": [
         "initiation"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "door-sign",
+      "button": "A sign for the door: one word, read from the code of its language",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A door has one sign, a hand word that is Sasha's reading of the civilizational code behind its language, kept in his hand and carried in real materials",
+      "calibration": "Sasha, seeing the sign cold in the door, says «да», and a stranger can name one layer of meaning without being told",
+      "attunement": "Read the code of the language in Sasha's words, lock the geometry where the meaning lives, keep his hand everywhere else",
+      "input": "The door (which entrance, which language), Sasha's hand sketch of the word and his reading of its code in his own words",
+      "output": "One sign per door (RGBA layer, per theme) with its DNA card and art-object text (RU original, EN), checked at hero, menu and icon size; variations when the door count is more than one",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "The entrance sign of the site: Sasha's hand word for a door, restored in real materials with his hand kept; Wizard W1–W6; first run: Я (RU), I (EN), YO (ES)",
+      "status": "draft v0.1 (2026-12-19; written from the first run, row 14; awaits Sasha)",
+      "when": [
+        {
+          "task": "Make the sign for an entrance door of the site (the main word over a door, one per language) or a variation of it for a further door or language"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/door-sign.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -993,6 +1051,33 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "lightweight-3d-objects",
+      "button": "A 3D object that costs one small canvas",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A solid turns on the page as one small 2D canvas: exact geometry, faces that carry the look, a loop that sleeps when nobody looks",
+      "calibration": "The object draws on one canvas with no 3D library, runs at most 30 frames a second, runs no loop when the tab is hidden or motion is reduced, and its geometry has tests",
+      "attunement": "Pure geometry in a lib file, one canvas component beside it, faces lit by the one light, the loop gated",
+      "input": "The object (a regular solid or another convex body, what it stands for), the approved look (a reference page or image), and the box it lives in",
+      "output": "A geometry and drawing module in `src/lib/`, a canvas component in `src/components/`, tests for both, within the performance budget",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "How the site draws light-weight 3D objects: one 2D canvas, exact vertices, orthographic projection, front faces only, one light, 30 fps cap, still frame under reduced motion; read from `AirOctahedron.tsx` and `ElementCrystal.tsx`; Wizard W1–W6",
+      "status": "draft v0.1 (2026-12-19; written from the code that exists, row 14; awaits Sasha)",
+      "when": [
+        {
+          "task": "Add or change a light-weight 3D object on the site (a rotating solid, a crystal, an element body, a carried object) without a 3D library"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/lightweight-3d-objects.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "linguistic-etalon",
       "button": "The word whose function still lives",
       "version": "1.0.0",
@@ -1473,6 +1558,7 @@
       "file": "docs/templates/spec-handoff.md",
       "fed_by": [
         "course-update",
+        "design-process",
         "digital-initiation"
       ]
     },
