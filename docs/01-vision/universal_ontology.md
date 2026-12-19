@@ -1330,6 +1330,39 @@ These theories collectively support the idea that reality is composed of interco
 
 ---
 
+---
+
+## 9. FROM TRIANGLE TO THREE AXES — the looped triangle reveals the hexagon (2026-12-18)
+
+**Status:** Sasha's insight, placed into the Theory of Everything on his explicit instruction («Этот инсайт ставим прямиком в теорию всего!»). Kind: his. The readings in 9.2 are Evolver's, marked guess, waiting on his check. «Посмотрим как это ложится на теорию всего» — the fit is still open.
+
+### 9.1 Sasha, 2026-12-18 23:23 MST, verbatim
+
+> и кстати, в чем роль технологий? они по определению сдвиги, причем ФАЗОВЫЕ, то есть сдвигают сразу семь стадий зрелости чего бы то ни было.
+> 
+> То есть… что?
+> 
+> Это кнопки каждая? а какие у них тогда функции?
+> 
+> все 210+ технологий кнопки? давай пропишем их сдвиги,  и функции, в дополнение к грани, призме, циклу. Что уже важнейшая связка, потому что там еще между ними три разных связи, если их видеть как цикл, то есть грань-призма, цикл-призма, цикл-грань. То есть вместе это меркаба, то есть в том числе и гексогон.
+> 
+> То есть через цикл мы выходим из треугольника в зацикленный треугольник который выявляет гексагонную структуру в феномене, в данном случае в то как технологии фазового сдвига имеют в себе такую структуру внутреннюю.
+> 
+> Этот инсайт ставим прямиком в теорию всего! Это важный ключ. Это связь между треугольником, и 3 осями. Это довольно первичный шаг вселенной, это как из отношения чего-то к чему-то получить 3Д пространство. Посмотрим как это ложится на теорию всего.
+
+### 9.2 The key, stated plainly (Evolver's reading, guess)
+
+1. **Three terms.** Every technology of phase-shifting is addressed by three terms: its **facet** (where in the whole it sits), its **prism** (the number through which it is seen) and its **cycle** (what moves through it).
+2. **Three relations.** Between the three terms run three relations: facet–prism, cycle–prism, cycle–facet. Seen statically, terms and relations form a **triangle**.
+3. **Looping the triangle.** Seen as a cycle, each relation is walked both ways (there and back). Three relations × two directions = six edges, the **hexagon**; the two opposite walks are two interpenetrating triangles, the **merkaba** (star of two tetrahedra) whose shadow is the hexagram.
+4. **Three axes, three dimensions.** Each relation, walked both ways, becomes an **axis** with two poles. Three axes = 3D space. So: from the relation of something to something, the looped triangle yields three-dimensional space. Sasha names this «довольно первичный шаг вселенной».
+5. **Where it may sit in this ontology (guess):** after §1b (the duality of the diameter: one relation, two poles) and the prism 3 of §4e; it is the step from one axis (2) to three axes (3 × 2 = 6), i.e. from line to space. To be checked against §2 Primordial Dynamics and §4c Dimensions Are Perspectives.
+
+### 9.3 What it means for the technologies (Sasha's instruction)
+
+Every technology is a **phase shift**: it moves anything across all seven stages of maturity at once. Each is a **button** with a **function**. The library (docs/01-vision/phase_shift_technology_library.md, Technologies 1–213) gets, for each technology: its shift (from → to), its function as a button, and its facet, prism and cycle with the three relations between them. Pass scheduled for 2026-12-19 after the token pool resets; the probe on the first ten is docs/core/synthesis/cycle-prism-probe-2026-12.md.
+
+
 ## Application
 
 *How the ontology applies to any creative endeavor.*
@@ -1542,6 +1575,7 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 *Updated: July 3, 2026 (§12 The Prime Invariant: relationships before objects, invariance under transformation, the five articles, generative ontology as source-pattern before projection)*
 *Updated: June 5, 2026 (§11 The June 5 Recognitions: Source as two-holes-in-one, octahedron as raw diamond, pulse and spin, the depiction ladder, "I am that"; Open Edges preamble added at top; all three edges resolved June 5: Edge 1 via inversion, the inside-out mechanism, folded into §11.1; Edge 2 via orthogonality, each new axis opening a whole new infinity; Edge 3 via the stella octangula, folded into §11.3)*
 *Updated: April 3, 2026 (§4e Seven Number-Prisms — The Integral Directory of Seeing Systems)*
+*Updated: December 18, 2026 (§9 From Triangle to Three Axes — the looped triangle reveals the hexagon, Sasha 23:23 MST)*
 *Updated: April 2, 2026 (§4d Holonic Seeing Mode — The 26-Perspective Instrument)*
 *Updated: March 26, 2026 (§2c Cosmological Breath — Masculine leads creation, Feminine leads evolution; §4c Dimensions Are Perspectives)*
 *Updated: February 22, 2026 (Cosmogenesis, Epistemology, Rosetta Stone, Legibility, Creative Act, AI Clarity)*
