@@ -7,6 +7,8 @@
 
 > **Refreshed July 27, 2026 (Day 137).** Audited against `src/App.tsx` route registrations; shipped vs specified vs seed now distinguished. This pass covers modules and routes shipped since v3.1 (2026-03-16) — Founder Cockpit, legal/trust pages, Communities, Evolution Portal (+ Karime variant), Build Container, `/destiny` unlocked from auth — plus three items that are documented but not yet code (Quiz spec, Originals Index v2, Reflection Proposal automation). See changelog v3.3 at the bottom for the full diff. Submodule-level detail below this pass is as of v3.1 and has not been individually re-verified line by line — treat top-level Version/Status/Route as current, submodule tables as directionally current.
 
+
+> **Registry (2026-12-19, issue #724):** the per-module inventory with parent holon, facet, stage and route now lives as one file per module in [docs/modules/registry/](../modules/registry/README.md) (built into `public/modules.json`). This matrix stays the source for versions and routes; the registry links here and does not replace it.
 ---
 
 ## ⟡ Executive Summary & 27-Perspective Synthesis
