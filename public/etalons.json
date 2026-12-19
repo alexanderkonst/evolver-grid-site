@@ -1569,6 +1569,7 @@
         "pine-gilmore-progression-of-economic-value"
       ],
       "summary": "Hypercerts: records of work that others add to (evidence, evaluation, endorsement, funding), each signed and kept by its author; add, never break; no blockchain or tokens: the record step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/modules/adopted/hypercerts.md",
       "fed_by": [
         "micro-phenomenology-petitmengin-vermersch",
@@ -1596,6 +1597,7 @@
         "hypercerts"
       ],
       "summary": "Petitmengin's micro-phenomenological interview, Vermersch's explicitation interview, and the validity criteria of Petitmengin & Bitbol (2009): the check step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/modules/adopted/micro-phenomenology-petitmengin-vermersch.md",
       "fed_by": [
         "most-significant-change"
@@ -1622,6 +1624,7 @@
         "micro-phenomenology-petitmengin-vermersch"
       ],
       "summary": "Rick Davies' and Jess Dart's Most Significant Change technique, «monitoring without indicators»: the gathering step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/modules/adopted/most-significant-change.md",
       "fed_by": []
     },
@@ -1646,6 +1649,7 @@
         "hypercerts"
       ],
       "summary": "Miller & Duncan's Outcome Rating Scale and Feedback-Informed Treatment: a brief self-rating at every session, the numeric spine beside the telling in the Proof-of-Change Loop. The principle is adopted; the scales are used only under their license",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/modules/adopted/outcome-rating-scale-fit.md",
       "fed_by": []
     },
@@ -1668,6 +1672,7 @@
       "output": "A payment released on proof, split between the guide and the method's author",
       "feeds": [],
       "summary": "Pine & Gilmore's Progression of Economic Value (commodities → goods → services → experiences → transformations) and Pine's «charge for the demonstrated outcomes»: the payment step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/modules/adopted/pine-gilmore-progression-of-economic-value.md",
       "fed_by": [
         "hypercerts"

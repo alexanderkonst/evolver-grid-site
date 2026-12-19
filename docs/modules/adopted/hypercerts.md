@@ -17,6 +17,7 @@ input: "A checked telling (and the session self-ratings beside it)"
 output: "An owned, chained record of the change that any app can read and that a payment can point to"
 feeds: [pine-gilmore-progression-of-economic-value]
 summary: "Hypercerts: records of work that others add to (evidence, evaluation, endorsement, funding), each signed and kept by its author; add, never break; no blockchain or tokens: the record step of the Proof-of-Change Loop"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Hypercerts, adopted
 

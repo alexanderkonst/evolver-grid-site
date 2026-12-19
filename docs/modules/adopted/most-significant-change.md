@@ -17,6 +17,7 @@ input: "A person who walked a shift (session, course, program) and the period to
 output: "A significant-change story with its why, selected and reflected back, ready to be checked"
 feeds: [micro-phenomenology-petitmengin-vermersch]
 summary: "Rick Davies' and Jess Dart's Most Significant Change technique, «monitoring without indicators»: the gathering step of the Proof-of-Change Loop"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Most Significant Change (Davies & Dart), adopted
 
