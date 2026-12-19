@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 65,
+  "count": 67,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -523,6 +523,72 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "game-action-chain",
+      "button": "One sentence rises through every loop",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A chain of player actions in which every action is a verb with an answer, challenge is sized to the player's edge, each loop (action, session, day, week, moon, year) gathers the traces of the loop below into one shift, and the next move is always one call, never a menu",
+      "calibration": "At any moment the player has exactly one next move on top; every loop's output is the next loop's input; two weeks away costs nothing and the world shows what changed; each scale shows one visible shift in rule 11 (Когда · Было · Стало); no streak, no points, no ranking",
+      "attunement": "Size the loop to the clock it lives on; ask the right question at the right moment; let the sentence rise",
+      "input": "The levels (doors) available on the line of shifts, the player's place on the line, the player's own clocks (day, week, moon, birthday year), and the practices and trainings the library holds",
+      "output": "A chain spec: per loop its trigger (the Equilibrium question), verb, answer, trace, rule-11 shift, size at the edge and what carries up; the link types between actions; the ethics and calibration checks",
+      "examples": [],
+      "feeds": [],
+      "shift": "Когда проектируешь, что игрок делает день за днём. Было: мог собрать набор разных экранов и напоминаний. Стало: могу построить цепочку, где каждое действие даёт ответ, каждая петля собирает следы нижней в один сдвиг, а следующий ход всегда один (candidate, awaits Sasha)",
+      "summary": "The game action chain etalon by deep integral synthesis: 8 invariants (one next move, verb and answer, a moving edge, knowledge carries, rhythm at scales with own triggers, absence is free, a visible shift per scale, rare big and many small), one principle (one sentence rises), six loops (action, session, day, week, moon, year) with Equilibrium as the trigger, link types, ethics, a Wizard",
+      "status": "draft v0.1 (2026-12-19; issue #742; compact synthesis; first application: docs/core/synthesis/game-core-loop-2026-12.md; week and moon scales rest on our own specs and hypotheses, no opened outside evidence)",
+      "changes": "0.1.0 (2026-12-19, issue #742, Evolver): first version, with Sasha's add-on of 05:05 MST (four loops daily, weekly, lunar, yearly; Equilibrium as the trigger; 15–30 min trainings and 15 min practices from the library) and the corrections of 05:27 and 05:37",
+      "when": [
+        {
+          "task": "Design or review a chain of player actions or one loop of the game (day, week, moon, year): what the player does, in what order, on which trigger, with what answer and what shift"
+        },
+        {
+          "task": "Decide what Equilibrium asks, when, and what the answer feeds (moon call, daily practice, weekly one-next-thing, yearly line)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/game-action-chain.md",
+      "fed_by": [
+        "game-level"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "game-level",
+      "button": "One door, one crossing, one return: a level that changes the player",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One level (episode) is one threshold: a door the player sees before it opens, one act that costs something real, and a return that names the shift in the player's own words and shows the next door; every level is an initiation without saying so",
+      "calibration": "A first-time player on a phone walks Вход → Порог → Возвращение, can say what they can now do that they could not before (one rule-11 line), sees the sentence on their line of shifts, and sees one next door; nothing on the way counts points, compares people or sells",
+      "attunement": "Design the door first, then the crossing, then the return; plain words, no pomp, no confetti in the gap",
+      "input": "One shift the level carries (Когда · Было · Стало, rule 11), the player's place on the line, and the act in life that proves it",
+      "output": "One level written in the three-screen grammar (Вход · Порог · Возвращение): door line, one question, the act in three sizes, the return stem, the line segment, the next door, plus the seven-component initiation check and the five-point ethics check",
+      "examples": [],
+      "feeds": [
+        "game-action-chain"
+      ],
+      "shift": "Когда проектируешь шаг игры. Было: мог сделать экран с контентом и кнопкой «дальше». Стало: могу построить шаг как порог (дверь, переход, возвращение), после которого игрок называет, что теперь может (candidate, awaits Sasha)",
+      "summary": "The game level etalon by deep integral synthesis of 21 sources (Miyamoto/Hayashida, Wright, Meier, Chen, Miyazaki, Blow, Koster, Schell, flow, Suits, MDA, Cook, SDT, McGonigal, loop games, and our initiation research): 8 invariants, one principle (the level is a threshold), the Вход · Порог · Возвращение grammar with copy rules, the initiation built in, ethics, anti-patterns, a Wizard",
+      "status": "draft v0.1 (2026-12-19; issue #742; synthesis in compact mode; first application: docs/core/synthesis/game-core-loop-2026-12.md)",
+      "changes": "0.1.0 (2026-12-19, issue #742, Evolver): first version",
+      "when": [
+        {
+          "task": "Design or review one level / episode / step of the game (a myth step, a mission step, a moon, the Excalibur rite): what it must contain, in what order, in what words, so that it is a game level and an initiation at once"
+        },
+        {
+          "task": "Write the Вход · Порог · Возвращение screens of a module (shape and copy rules for roadmap step 4.2)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/game-level.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "harness-etalon",
       "button": "Your AI, wired and alive",
       "version": "0.1.0",
@@ -765,7 +831,7 @@
       "shift": "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)",
       "summary": "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner",
       "status": "draft v0.2 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/; second: invitations to respected authors, docs/core/synthesis/invitation-synthesis-2026-12.md)",
-      "changes": "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results · 0.2.0+ (2026-12-18, Evolver, add-only): third run (forum) logged in Library of results",
+      "changes": "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results · 0.2.0+ (2026-12-18, Evolver, add-only): third run (forum) logged in Library of results · 0.2.0+ (2026-12-19, Evolver, add-only, issue #742): fourth and fifth runs (game level, game action chain) logged in Library of results",
       "when": [
         {
           "task": "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"

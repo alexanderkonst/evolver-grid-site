@@ -89,4 +89,4 @@ van Gennep 1909, Turner 1967/1969, Eliade 1958, Campbell 1949, Whitehouse (modes
 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
-| (none yet) | | | |
+| 2026-12-19 | Built into every game level as the three screens Вход · Порог · Возвращение: [game-level.md](./game-level.md) §8.1 | novelty: the seven components carried by screen copy without naming the rite; recognition kept thin by design where witnesses are dropped (Sasha 05:37) and given to a real initiator only at full rites | none (a candidate for Examples after the first level is walked) |
