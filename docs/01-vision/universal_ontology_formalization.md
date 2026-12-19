@@ -10489,6 +10489,16 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 - Dao De Jing 42: one gives two, two gives three, three gives the ten thousand things (three as the generator, not the equality).
 Quotes from memory, not re-checked against texts.
 
+**154.14 Where the triangle sits in the sequence (Sasha 00:19 asked: «какой акт у создания треугольника, какой до и какой после»).** Reading R154seq [O], Hark's arrangement of vision §19, §17–§17.5, §1b and 154.8–154.11; not confirmed by Sasha.
+0. Something in nothing: the point (§19.1, §15.1).
+1. Self-relation: the point relates to itself (§19.1 step 1; Def 71).
+2. Pulse, then ray: out and back in one instant; one axis, two poles, the diameter (§17, §17.5, §1b; §19.1 steps 2–3). 1D.
+3. **Triangle**: the relating becomes a term of its own; the line bends, an angle appears («искривление потенциала», 154.8). Three terms: something, itself, the relating. 2D.
+4. The triangle relates to itself once more: its relations form the inverted triangle; 2D merkaba (154.2, 154.10).
+5. Looking into its own centre as in a mirror, 90° turn: 3D; octahedron (axes, core) and stella octangula (two mirrored tetrahedra, hull cube) (154.9, 154.11). Matches §19.1 step 4 (exit with a 90° turn; torque; love).
+After: branching and growth, waves in the ocean of light, time as fluidity (§13, §15).
+Open: whether step 3 is a new act or the ray's own self-relation (pole, pole, and the line between them as third); carried both.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
