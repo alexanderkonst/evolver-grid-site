@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: interface-etalon
 button: "Any product as one tree you can touch"
-version: 0.2.0
+version: 0.2.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: conceptual-architecture
@@ -16,6 +16,7 @@ feeds: []
 shift: "188 Holonic App Store"
 when:
   - task: "Turn a product's conceptual architecture into one tree a person can touch"
+changes: "0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Interface ETALON: one tree of possibilities, the same grammar at every level
@@ -135,6 +136,16 @@ Each: the principle; cult interfaces that show it (from knowledge, not fetched);
 Organizing principle (from nav synthesis §3, extended to the tree): **one tree, three answers, one home.** Every touch answers once: where am I in the tree, what is the one next move (and what it gives), how do I get home. Everything else is the world.
 
 ---
+
+## 3a. Calibration: Plata / Jobs / Telegram / Wikipedia simplicity
+Source: [plata-cx-spirit-2026-12](../core/synthesis/plata-cx-spirit-2026-12.md) (film «Plata за риск», 2026, quotes with timestamps; Sasha 2026-12-18 22:16 MST asked for simplicity at this level). Check every screen against the five primitives:
+1. **One thing, one place** (Wikipedia: one page per subject).
+2. **One obvious next move at the moment of need** (Jobs; Plata: freeze or reissue card details in one tap, the control sized to the real problem).
+3. **No wait** (Telegram: instant; Plata officially bans «аурита», "later").
+4. **No distance between problem and fix** (Wikipedia edit-in-place; Plata: walk up to the co-founder and fix it now).
+5. **The cost lives inside** (Plata: «процесс», launch infra doubled so the customer feels nothing).
+
+**Calibration question:** does the person need to read, wait, ask or go somewhere else to do the one thing they came for? Any yes = not yet simple; run [subtraction-loop](./subtraction-loop.md).
 
 ## 4. The bridge: from conceptual architecture to screens
 A conceptual architecture (`conceptual-architecture.md` §1) says *what* and *for whom*. This table says *where it sits and what the person touches*.
