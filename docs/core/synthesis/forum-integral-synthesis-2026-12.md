@@ -1,6 +1,6 @@
 # Forum · integral synthesis · 2026-12-18
 
-`Template: integral-synthesis v0.2 (§Three core questions) · Version: v0.1 · Shift check: unknown`
+`Template: integral-synthesis v0.2 (§Three core questions) · Version: v0.3 · Shift check: unknown`
 
 > Sasha, 2026-12-18 22:22 MST, verbatim: «можно пока в виде форума сделать, а форума можно найти ядро через интегральный глубокий синтез форумов и то что работает. Hacker News etc.»
 >
@@ -74,7 +74,7 @@ Organizing principle: **the room belongs to the thing.** Every primitive below i
 
 **Check (integral-synthesis Phase 8 gate):** every best-of S1–S12 is rebuilt by at least one primitive or cut below; every facet F1–F10 is covered (F1 FP5 · F2 FP1 · F3 FP2 · F4 FP3, FP9 · F5 FP3 · F6 FP4 · F7 FP4 · F8 FP6, FP7 · F9 FP8 · F10 FP1, FP4).
 
-**Cut, with reasons:** HN/Reddit vote ranking (cut for v1–v2: rooms are small, time order is enough; FP9) · SO reputation numbers (cut: rank by number conflicts with our no-XP rule; steps stay, the score goes) · MetaFilter $5 door (cut: invitation already filters; money is Sasha's call) · Reddit nesting (cut: flat is simpler and reads on a phone) · Lobsters hats (later: a «module author» mark is enough at first) · mailing-list mode (later, v3: a digest by email).
+**Cut, with reasons:** HN/Reddit vote ranking (cut for v1–v2: rooms are small, time order is enough; FP9; **overridden by Sasha 2026-12-18 23:13 MST: voting is in, see §8**) · SO reputation numbers (cut: rank by number conflicts with our no-XP rule; steps stay, the score goes) · MetaFilter $5 door (cut: invitation already filters; money is Sasha's call) · Reddit nesting (cut: flat is simpler and reads on a phone) · Lobsters hats (later: a «module author» mark is enough at first) · mailing-list mode (later, v3: a digest by email).
 
 ---
 
@@ -107,11 +107,23 @@ Organizing principle: **the room belongs to the thing.** Every primitive below i
 ---
 
 ## 7. Gaps and what was not established
-- **One fork for Sasha:** the roadmap entry of 22:22 lists «Newest/Top order». «Top» needs votes, which FP9 (calm surface) and our no-XP rule leave out. Evolver's recommendation: v1 Newest only (rooms are small); add Top in v2 only if a room grows past one screen, ranked by replies, not by likes *(guess)*.
+- **Fork settled by Sasha 2026-12-18 23:13 MST** (voting in, Reddit-style, phased; §8). Original text kept: **One fork for Sasha:** the roadmap entry of 22:22 lists «Newest/Top order». «Top» needs votes, which FP9 (calm surface) and our no-XP rule leave out. Evolver's recommendation: v1 Newest only (rooms are small); add Top in v2 only if a room grows past one screen, ranked by replies, not by likes *(guess)*.
 - Opened in full: HN guidelines, Lobsters about, Stack Overflow privileges, Discourse trust levels. Reddit, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong / Alignment Forum, Are.na and HN's ranking formula and karma thresholds are from Evolver's memory † and were not re-checked in this pass.
 - Sasha's simplicity references (Apple / Jobs, Telegram, Wikipedia, Tinkoff / Plata) are not quoted verbatim here; the line in the roadmap does not carry them.
 - No usage data: v1 sizes (how many rooms open first) follow the waves in [campaign-01/waves.md](../../02-strategy/modular_collaboration/campaign-01/waves.md).
 
+## 8. v0.3 · Sasha's override: open writing and Reddit-style voting
+> Sasha, 2026-12-18 23:13 MST, verbatim: «Форум: … Пока форум только для чтения, как ты сказал. - нет, давай сразу и для записей. В смысле только для чтения? а кто там пишет? нет, это проект для всех. … в первой версии только порядок «свежее сверху», без голосования… - НЕТ! Именно с голосованием! как сделать оптимально и радикально просто внедрения механизма как в reddit? даже если пофазово. В ОСТАЛЬНОМ, ВСЕ ДЕЛАЕМ!!!!»
+>
+> *Translation:* "… «read-only for now» — no, let's do writing right away; who writes there then? this is a project for everyone. … «newest-on-top only, without voting» — NO! Exactly with voting! How to make a Reddit-like mechanism optimal and radically simple to implement? even if in phases. EVERYTHING ELSE, WE DO!!!!"
+
+**Kind:** writing open to everyone from v1 and voting are **Sasha's** (decided). The voting core below is **Evolver's** *(guess until Sasha confirms)*; full spec in [forum.md](../../templates/forum.md) §«Voting, Reddit-style, phased» (v0.2.0).
+- **What changes in the core:** FP4 becomes «open voice, earned weight» (everyone posts, replies, votes; weight and tools are earned); FP5 vouch optional (invite tree shown when present, never required to post); FP9 keeps no leaderboards / per-person totals / infinite feed / default notifications, but each item shows its score; new **FP10 Vote**. The cut of HN/Reddit vote ranking in §4 is reversed; the cut of SO reputation numbers stands until Sasha decides V3.
+- **Voting core:** V1 up/down on threads and replies, one vote per voter per item (voter = signed voter token: random id + HMAC, kept in localStorage, sent as a header; simplest thing that resists casual double voting without mail or cross-site cookies), score = ups − downs, sorts Top and New. V2 Hot (Reddit's classic `log10(max(|s|,1))·sign(s) + age_seconds/45000`, Amir Salihefendic's explanation †) for threads, Best (Wilson lower bound, Evan Miller «How Not To Sort By Average Rating» †) for replies. V3 per-person contribution signal only if needed: **open**, conflicts with the no-XP rule, Sasha's call.
+- **Guards:** rate limits per token and IP, new voters weigh 0 until first post or 24 h *(guess)*, no self-votes, admin hide with a public modlog (FP7).
+- **Build:** [#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) Phase A renders composer and vote controls wired to `ForumSource` capabilities (disabled «opens soon» while read-only); Phase B = posting open to all + voting V1 + Lead choices behind a host-agnostic `ForumStore` (host TBD: Vercel blocked until 2026-12-29 14:16 MST; Cloudflare Workers + KV waits on Sasha's yes).
+
 ## changes
+- v0.3 (2026-12-18, Evolver): Sasha's override of 23:13 MST recorded verbatim (§8): writing open to everyone from v1, voting in (Reddit-style, phased V1/V2/V3), FP4/FP5/FP9 adjusted, FP10 Vote added; §4 cut and §7 fork marked as overridden (text kept, add never break); storage named host-agnostic `ForumStore`.
 - v0.2 (2026-12-18, Evolver): storage decision on Sasha's 23:07 MST message («хранить без lovable… бесплатный и простой вариант»): posting (v2) stores data as JSON in Vercel Blob behind one function `api/forum.ts` (invite codes FP5, public modlog FP7, no accounts FP9), no Supabase, no Lovable credits; spec in issue #714 Phase B; host blocked until 2026-12-29 14:16 MST (Vercel fair-use soft-block), Cloudflare Workers + KV is the free alternative.
 - v0.1 (2026-12-18, Evolver): first version, on Sasha's message of 22:22 MST. Route and data names aligned with the roadmap entry of 22:22 (`/etalon/forum`, `ForumSource`, `src/data/forumBoards.ts`); Newest/Top fork noted in §7.
