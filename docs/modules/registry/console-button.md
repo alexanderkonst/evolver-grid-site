@@ -14,6 +14,10 @@ form: "button: 🔘 Any method, one press away"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [daily-loop]
+requires_soft: [fmf-session]
+price: 0
+price_status: free
 source: docs/templates/console-button.md
 ---
 # 🔘 Any method, one press away

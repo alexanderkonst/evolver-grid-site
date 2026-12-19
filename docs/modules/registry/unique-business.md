@@ -12,6 +12,9 @@ form: screen at /game/me/genius-business
 lives: game
 route: /game/me/genius-business
 owner: Sasha (Aleksandr Konstantinov)
+requires: [unique-gift]
+price: 0
+price_status: free
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # Unique Business

@@ -11,6 +11,9 @@ form: "button: One reading from every position"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 0
+price_status: free
 source: docs/templates/holonic-seeing.md
 ---
 # One reading from every position

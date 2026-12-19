@@ -11,6 +11,9 @@ form: "button: One more step of the theory, written, checked and plain"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/theory-formalization.md
 ---
 # One more step of the theory, written, checked and plain

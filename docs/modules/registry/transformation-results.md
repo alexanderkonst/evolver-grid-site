@@ -11,6 +11,9 @@ form: "button: Your change, measured in your own words"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 8
+price_status: proposed
 source: docs/templates/transformation-results.md
 ---
 # Your change, measured in your own words

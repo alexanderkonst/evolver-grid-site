@@ -12,6 +12,9 @@ form: screen at /mens-circle
 lives: game
 route: /mens-circle
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 21
+price_status: proposed
 source: docs/02-strategy/module_taxonomy.md (v3.4, Overview by Space)
 ---
 # Men's Circle

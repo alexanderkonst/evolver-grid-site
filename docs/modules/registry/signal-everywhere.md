@@ -11,6 +11,9 @@ form: "button: One signal, every profile"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: [fmf-session]
+price: 5
+price_status: proposed
 source: docs/templates/signal-everywhere.md
 ---
 # One signal, every profile

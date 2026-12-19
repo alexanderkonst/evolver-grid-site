@@ -11,6 +11,9 @@ form: "button: A screen checked at three widths, row by row"
 lives: meta-module
 route: null
 owner: Sasha (Aleksandr Konstantinov)
+requires: []
+price: 3
+price_status: proposed
 source: docs/templates/qa-pass.md
 ---
 # A screen checked at three widths, row by row

@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: console-button
 button: "🔘 Any method, one press away"
-version: 1.1.0
+version: 1.2.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -15,7 +15,7 @@ examples: []
 feeds: [console-buttons-four-fields]
 shift: "188 Holonic App Store"
 summary: "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7; Requirements (which buttons or shifts must be done or bought first) and Price (Fibonacci ladder) on every button"
-status: "v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)"
+status: "v1.2 (2026-12-19; register prices filled as Evolver's proposal, issue #744); v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)"
 when:
   - task: "Turn a template into a console button (AI OS or My AI console)"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
@@ -90,12 +90,12 @@ My AI console record (`specs/my-ai/console-v1.md`, Button format): `{id, label{e
 ## 5. Register
 | Button | Category | Icon | Result | Input | Console · suite | Template | Requires (§6) | Price (§6) |
 |---|---|---|---|---|---|---|---|---|
-| Roasting | Power | a comedian roasting the audience (idea, Sasha) | «увидеть потенциал для роста!» (*see the potential for growth!*) | any artifact | open | [roasting.md](./roasting.md) | none | open |
-| Integral synthesis | Power | open | **Wholeness** («Цельность») | a domain or a set of exemplars | open | [integral-synthesis.md](./integral-synthesis.md) | none | open |
-| Roast + Integral synthesis | Combo | open | **Growth potential** («Потенциал роста») | your artifact | open | both | Roasting + Integral synthesis (both Powers, in this order) | open |
-| 🔺 The whole thing in one sentence | Power | 🔺 | one sentence a stranger gets | any product, module or prompt | AI OS · Clarify (`holonic-prism`) | [holonic-prism.md](./holonic-prism.md) | none | open |
-| 📐 Structure and content | Power | 📐 | the structure and content of anything, before its look | a brief, a page, a product | AI OS · Design (`conceptual-architecture`), first; cold run on /business passed 2026-12-06 | [conceptual-architecture.md](./conceptual-architecture.md) | none hard; 🔺 The whole thing in one sentence first is the usual way (it feeds this one) | open |
-| 🛫 Autopilot: the roadmap, followed by itself | Superpower | 🛫 | the roadmap, followed by itself, with the latest status in every item touched | the roadmap + repo access + agents + driver tasks + approval rules | open | [autopilot-button.md](./autopilot-button.md) | hard: the five Requirements R1–R7 of that card; soft: [template-router](./template-router.md), [spec-handoff](./spec-handoff.md), [qa-pass](./qa-pass.md) | open |
+| Roasting | Power | a comedian roasting the audience (idea, Sasha) | «увидеть потенциал для роста!» (*see the potential for growth!*) | any artifact | open | [roasting.md](./roasting.md) | none | 0 free *(guess)* |
+| Integral synthesis | Power | open | **Wholeness** («Цельность») | a domain or a set of exemplars | open | [integral-synthesis.md](./integral-synthesis.md) | none | 0 free *(guess)* |
+| Roast + Integral synthesis | Combo | open | **Growth potential** («Потенциал роста») | your artifact | open | both | Roasting + Integral synthesis (both Powers, in this order) | 0 free *(guess; both Powers are free)* |
+| 🔺 The whole thing in one sentence | Power | 🔺 | one sentence a stranger gets | any product, module or prompt | AI OS · Clarify (`holonic-prism`) | [holonic-prism.md](./holonic-prism.md) | none | 0 free *(guess)* |
+| 📐 Structure and content | Power | 📐 | the structure and content of anything, before its look | a brief, a page, a product | AI OS · Design (`conceptual-architecture`), first; cold run on /business passed 2026-12-06 | [conceptual-architecture.md](./conceptual-architecture.md) | none hard; 🔺 The whole thing in one sentence first is the usual way (it feeds this one) | 0 free *(guess)* |
+| 🛫 Autopilot: the roadmap, followed by itself | Superpower | 🛫 | the roadmap, followed by itself, with the latest status in every item touched | the roadmap + repo access + agents + driver tasks + approval rules | open | [autopilot-button.md](./autopilot-button.md) | hard: the five Requirements R1–R7 of that card; soft: [template-router](./template-router.md), [spec-handoff](./spec-handoff.md), [qa-pass](./qa-pass.md) | 13 *(guess; a Superpower, three or more Powers)* |
 
 First worked Combo: Roast + Integral synthesis on the app icons, 2026-11-26. Store list with levels (a Power inside a training, a training inside an app, an app inside the game): [course-as-app.md](./course-as-app.md) §The stores.
 
@@ -113,8 +113,9 @@ This section is the one home of both fields. Other button files (the four-fields
 **Price** = what one unlock costs, once (one-time; nothing recurring except the tokens of My AI, [monetization_strategies.md](../02-strategy/monetization_strategies.md) §8–9).
 - The price is a step of the **Fibonacci ladder** (the golden-section law, Sasha 2026-12-19 05:05 MST: integer numbers dropping down in the order of the Fibonacci sequence): **1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233…**
 - The step is set by the depth of the shift the button gives ([monetization_strategies.md](../02-strategy/monetization_strategies.md) §9). Not by the length of the prompt, not by taste.
-- A price is one of: a ladder step, `free`, or `open` (Sasha has not set it). **Only Sasha sets a ladder step.** An agent may propose one, marked *(guess)*, and never writes it as final. Every button above reads `open` today.
-- Currency/unit: open (the monetization doc names the ladder, not the unit); do not write a currency sign until it is decided.
+- A price is one of: a ladder step, `free`, or `open` (Sasha has not set it). **Only Sasha sets a ladder step.** An agent may propose one, marked *(guess)*, and never writes it as final. The register above carries Evolver's proposals (issue #744); the 213 technology buttons and the 206 modules carry theirs in their own homes: [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) §0.6 and [modules/registry](../modules/registry/README.md); the rules and the live prices off the ladder: [prices-2026-12.md](../modules/prices-2026-12.md); the chain map: [button-chains-2026-12.md](../core/synthesis/button-chains-2026-12.md).
+- Currency/unit: **USD, one-time** *(Evolver's proposal, issue #744; the brief's live prices are in dollars)*; waits on Sasha's yes. The ladder reaches 6,765 and beyond (…, 987, 1,597, 2,584, 4,181, 6,765); in the module editor it is a dropdown with no free typing ([specs/shop/editor.md](../specs/shop/editor.md) §10).
+- A free-tier button (free tier whole, roadmap D11) never hard-requires a paid one.
 
 | Field | Values | Who sets it |
 |---|---|---|
@@ -130,6 +131,7 @@ This section is the one home of both fields. Other button files (the four-fields
 | Technology 190 | 2026-12-06 | the site is the console |
 | This file v1 | 2026-12-06 17:15 | Wizard W1–W7, where a button goes, record shapes, DoD, register |
 | Requirements and Price | 2026-12-19 05:05 MST | W3b, §6, DoD 7, two columns in the register (issue #743) |
+| Prices on every button and module | 2026-12-19 05:05 MST | register prices, unit, free-tier rule (issue #744) |
 
 ## Library of results
 *Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
@@ -142,3 +144,4 @@ This section is the one home of both fields. Other button files (the four-fields
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-19 | 1.1.0 | Requirements and Price fields: W3b, §6 (one home), DoD 7, two register columns, Autopilot added to the register (issue #743). Added only; no field renamed or removed |
+| 2026-12-19 | 1.2.0 | Register Price column filled with Evolver's proposals; unit USD; free-tier rule; links to the three homes of the 213 technologies, the 206 modules and the chain map (issue #744). Added only; no field renamed or removed |
