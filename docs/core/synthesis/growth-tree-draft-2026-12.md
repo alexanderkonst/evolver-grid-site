@@ -167,6 +167,75 @@ flowchart LR
   K["④.1 Дело на полстраницы"] -.-> A
 ```
 
-<!-- MAPPING-SECTION: replaced in the next batch -->
+## 3. Every module of the registry, placed
+
+Source: [`docs/modules/registry/`](../../modules/registry/README.md) (206 files: 1 whole, 6 facets, 49 sub-facets, 150 modules) and [`public/modules.json`](../../../public/modules.json). **All 150 modules are in the tables below, by facet and sub-facet; the 56 structure nodes (whole, facets, sub-facets) are in §3.7.** A check at the end of this file counts them.
+
+**Legend.**
+- **Place** is a trunk node `T1`–`T9`, a branch node `①.1`–`⑨.3` (§2), `door` (leads into the trunk and has no proof of its own, rule 2), `NAV` (carries where-you-are, §4), or **«not a growth node»** with one line why: *infrastructure* (builds or runs the platform, serves no growth shift of a player), *doc* (a document the tree reads, or a reading quest at ⑨.3), *craft* (the card itself says it carries no shift, [shift-offer §8](../../templates/shift-offer.md)).
+- **Shift** is rule 11 short (Когда · Было: мог · Стало: могу), Evolver's reading from the module's name, master result and card; **none is checked by Sasha** and the Было is not re-read from each module's source. Where the shift equals its node's line in §2, the cell says «= node».
+- **When** is what a player has: **live** (a screen or a readable document exists now, per registry status), **Dec** (on the December roadmap), **Jan** (the etalon card becomes a console button or My AI walks it in January, *guess*), «—» (not applicable). Where the registry's own placement of a module differs from the place here, the registry is Evolver's guess too (its files say so); this table is the reading for the tree.
+
+### 3.1 Facet 2 · I / the Game (31 modules)
+
+| Module | Place | Shift (rule 11, short) | When |
+|---|---|---|---|
+| `onboarding` | door → T1 | — a door: the player enters and meets T1; no proof of change of its own | live |
+| `tour` | door → T1 | — a door: first-time orientation inside onboarding | live |
+| `dashboard` | NAV · T3 | Когда: открыл игру после перерыва и не помнишь, где ты. Было: мог искать нужное по меню. Стало: могу увидеть на одной странице, что уже пройдено и что ждёт дальше | live |
+| `quality-of-life` | T3 | Когда: не знаешь, как у тебя на самом деле дела по областям жизни. Было: мог отвечать «нормально». Стало: могу оценить жизнь по восьми областям и увидеть, где просадка | live |
+| `daily-loop` | T6 | Когда: узнал о себе важное, а через неделю всё по-старому. Было: мог вдохновиться и вернуться к прежнему. Стало: могу сделать сегодня один следующий шаг своей практики и записать, что заметил | live |
+| `destiny` | ③.2 | = node (Sasha's page line: «You enter in limbo, you leave with one working path») | live |
+| `initiation` | ③.1 | = node | Jan |
+| `digital-initiation` | ③.1 | Когда: продукт должен менять человека, а не информировать. Было: мог показывать контент. Стало: могу провести человека через переход и показать ему его новый статус | Jan |
+| `growth-paths` | ②.1 | Когда: хочешь расти по порядку, а не по случайным советам. Было: мог брать практики наугад. Стало: могу идти по пути из нескольких практик в нужном порядке | live |
+| `library` | ②.1 | Когда: ищешь практику и не знаешь, где её искать. Было: мог искать по всему интернету. Стало: могу найти в библиотеке практику под свой запрос и сделать её | live |
+| `professional-development-map` | ①.3 | = node (a document: the integral professional development map) | live (doc) |
+| `transition-holomap` | ①.3 | Когда: одна жизненная посадка кончилась, другая ещё не началась. Было: мог ждать, пока прояснится само. Стало: могу увидеть промежуток между двумя посадками картой и назвать, что в нём делать | live (doc) |
+| `events` | ⑤.1 | Когда: хочешь живой встречи с людьми по пути. Было: мог ждать приглашений. Стало: могу прийти на событие игры и познакомиться вживую | live |
+| `art` | ⑤.2 | Когда: делаешь работы, и показать некому. Было: мог держать их у себя. Стало: могу показать их в галерее игры | live |
+| `founders-showcase` | ⑤.2 | Когда: ты основатель, и тебя не видно. Было: мог рассказывать о деле лично. Стало: могу выставить своё дело в витрине основателей | live |
+| `the-originals` | ⑤.2 | Когда: ищешь других основателей. Было: мог искать по знакомым. Стало: могу найти в списке основателей тех, кто мне по пути | live |
+| `originals-index-v2` | ⑤.2 | Когда: список основателей не отвечает, кто чем уникален. Было: мог листать список. Стало: могу найти человека по его уникальности *(seed, no code)* | Jan |
+| `forum` | ⑥.1 | = node | Dec |
+| `business-incubator` | ④.1 | Когда: хочешь начать своё дело и не знаешь, с какой части. Было: мог откладывать. Стало: могу начать собирать дело по частям | live (prototype) |
+| `game-of-being-you` | not a growth node (doc) | The game blueprint. Its Journey J0–J13 (§14.2) is the path the code follows today and the older, longer draft of the trunk (§1); the tree reads it | live (doc) |
+| `game-design-almanac` | not a growth node (doc) | The game-design grammar the tree is built from | live (doc) |
+| `game-spaces` | not a growth node (doc) | The spaces of the village, home of the where-you-are map (§4) | live (doc) |
+| `hero-path-tests-draft-2026-12` | not a growth node (doc) | The tests Sasha passed: the evidence behind T1–T9 (§1) | live (doc) |
+| `skill-tree-x-quest-tree-review-2026-12` | not a growth node (doc) | The review the tree stands on (§1) | live (doc) |
+| `skill-trees` | not a growth node (retired) | Retired in taxonomy v3.3; this tree does its job | — |
+| `forum-integral-synthesis-2026-12` | not a growth node (doc) | The synthesis behind `forum` | live (doc) |
+| `cult-icon` | not a growth node (infrastructure) | Icon craft for the game's look | — |
+| `spec-handoff` | not a growth node (infrastructure) | How agents receive build tasks | — |
+| `privacy-policy` | not a growth node (infrastructure) | Legal page | live |
+| `terms-of-service` | not a growth node (infrastructure) | Legal page | live |
+| `your-data-plainly` | not a growth node (infrastructure) | Trust page: what happens to the player's data | live |
+
+### 3.2 Facet 3 · Meta-Etalon (19 modules)
+
+| Module | Place | Shift (rule 11, short) | When |
+|---|---|---|---|
+| `console-button` | T9 | = node (the minimum form of a packed method: one input, one result, a label that names it) | Jan |
+| `shift-offer` | ④.2 | Когда: предложение описывает, что внутри, а не что изменится. Было: мог писать, из чего состоит курс. Стало: могу назвать точку А человека его словами, что он увидит и сделает в точке Б, и проверку, которую он проведёт сам | Jan |
+| `marketplace` | ④.5 | Когда: есть что предложить, а выставить негде. Было: мог отправлять предложение в личных сообщениях. Стало: могу выставить его в общем магазине, где его может купить незнакомый человек | live |
+| `holomap` | ⑨.2 · NAV | Когда: хочешь увидеть, где ты в большом целом. Было: мог видеть жизнь как набор дел. Стало: могу увидеть её картой с моим местом и следующей областью | live |
+| `holonavigation` | ⑨.2 | Когда: дело, команда или ты сам не движетесь, и неясно почему. Было: мог чинить то, что бросается в глаза. Стало: могу найти самое несущее слабое место, выбрать один сдвиг и первый шаг на неделю | Jan |
+| `morphogenetic-holomap` | ⑨.2 | Когда: нужно понять, на какой стадии зрелости стоит целое. Было: мог судить на глаз. Стало: могу отметить стадию из семи на карте и увидеть, куда оно идёт | live (doc) |
+| `morphogenetic-navigation` | ⑨.2 | = the same reading, as the method behind the holomap | live (doc) |
+| `agent-skills` | ⑧.2 | Когда: твой метод знает только ты. Было: мог пересказывать его каждому ИИ вручную. Стало: могу положить метод в папку с описанием, которую загрузит любой ИИ этого формата, с моим именем | Jan |
+| `console-buttons-four-fields` | ⑧.2 | Когда: кнопка есть, а чужой не поймёт, что внутри. Было: мог назвать кнопку и не описать вход и выход. Стало: могу записать для каждой кнопки вход, выход, примеры и место | Jan |
+| `meta-template` | ⑧.2 | Когда: видишь повторяемый сдвиг и держишь его в голове. Было: мог каждый раз делать заново. Стало: могу записать сдвиг шаблоном, который повторяют без меня | Jan |
+| `template-creation` | ⑧.2 | Когда: замечаешь пробел среди своих методов. Было: мог рассуждать о нём. Стало: могу создать новый шаблон по образу целого: место, имя, шаги, проверка, версия | Jan |
+| `conceptual-architecture` | ⑧.2 | Когда: строишь продукт, и никто не может объяснить, что он делает. Было: мог начинать с внешнего вида. Стало: могу сначала записать, для кого он, что в человеке меняет и что делает каждая часть | Jan |
+| `shape-up` | ⑧.4 | Когда: хочешь сделать сдвиг и не знаешь, какой кусок взять. Было: мог планировать большое без границ. Стало: могу описать задачу, срок и границы одним питчем и выпустить за один цикл | Jan |
+| `holonavigation-self-improvement-2026-12-15` | not a growth node (doc) | The log of one holonavigation run on the Etalon System | live (doc) |
+| `module-registry` | not a growth node (doc) | The inventory this tree reads | live (doc) |
+| `priroda-synthesis` | not a growth node (doc) | Scale-ladder synthesis; feeds the return of the trunk at pair and village scale (§2) | live (doc) |
+| `resilient-ecosystems-etalon` | not a growth node (doc) | What keeps a living network alive; feeds ⑥ and the next scale | live (doc) |
+| `self-organize-octave-2` | not a growth node (doc) | The second-octave concept of self-organization; feeds ⑥ and ⑦ at the next scale | live (doc) |
+| `template-router` | not a growth node (infrastructure) | Agents map a task to its template | — |
+
+<!-- MAPPING-REST: facets 1, 4, 5, 6 and structure nodes, next batch -->
 
 <!-- NAVIGATION-GAPS-OPEN: replaced in the last batch -->
