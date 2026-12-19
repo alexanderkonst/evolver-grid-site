@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 63,
+  "count": 65,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -153,6 +153,7 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/calibration.md",
       "fed_by": [
+        "design",
         "digital-initiation"
       ]
     },
@@ -397,6 +398,36 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/cult-icon.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "design",
+      "button": "A screen built from one kit, copied from the best one, checked in the browser, ready to sell",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Every page, screen and component is decided as a kit first (tokens, components, page skeleton), is one radically simple idea with one user path, copies a named best screen, passes the browser check at three widths and the cult check, and is fit to charge money for",
+      "calibration": "A fresh agent and a stranger, shown the finished screen cold, say in five seconds who it is for, what they get and what to press; the PR names its donor screen, its tokens, its page type and its path, with the qa-pass table attached",
+      "attunement": "Name the donor screen in quality-bar.md, fix the kit rows, build, run the browser pass, score the cult ingredients, and write what the donor taught back into quality-bar.md",
+      "input": "The task from the roadmap or an issue, the person it is for and the one shift it makes, and the donor screen chosen from quality-bar.md",
+      "output": "A design brief (kit rows, page type, path, motion and image rows), the built screen, the qa-pass table, the cult score, and the enrichment line for this etalon and quality-bar.md",
+      "examples": [],
+      "feeds": [
+        "qa-pass",
+        "calibration"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "The one home of design: eight laws (commercial readiness, kit decided first, radical simplicity, radical usability, holonic navigation, user paths, images and motion, browser check) plus cult-ness and copy-the-best, with a 9-step Wizard; it links the existing design sources instead of restating them",
+      "status": "draft v0.1 (2026-12-19, Roadmap Autopilot step 2, issue #724; not yet run on a real screen; Sasha's words below verbatim)",
+      "when": [
+        {
+          "task": "Design, redesign or review any page, screen, module screen or component of the site or the game: kit, page type, user path, navigation, images, motion, browser check, cult check"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/design.md",
       "fed_by": []
     },
     {
@@ -1096,7 +1127,8 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/qa-pass.md",
       "fed_by": [
-        "calibration"
+        "calibration",
+        "design"
       ]
     },
     {
@@ -1514,6 +1546,36 @@
       "fed_by": [
         "after-session"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "theory-formalization",
+      "button": "One more step of the theory, written, checked and plain",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "when": [
+        {
+          "task": "Formalize a piece of the universal ontology (a recognition of Sasha's, a question he asks, a re-formalization pass) into mathematics and physics, step by step, in the public formalization record"
+        }
+      ],
+      "etalon": "Every step of the theory carries Sasha's words verbatim, each claim with its register and its measured status, checked before it is stated, with a ledger line, in one plain answer with a link",
+      "calibration": "Sasha corrects no misread vision, no confused concept, no unchecked figure; every step ends with inputs, seams, contradictions and number",
+      "attunement": "Read the vision in full, then the physics, then write the step",
+      "input": "A recognition, question or instruction from Sasha about the theory",
+      "output": "His words in the vision (§, time, zone), a numbered step or addendum in docs/01-vision/universal_ontology_formalization.md, one commit, one plain answer with the commit link",
+      "examples": [
+        "Step 154 with 154.1–154.15 (2026-12-18/19): triangle → hexagram → octahedron and 3D merkaba",
+        "Step 155.6 (2026-12-19): oscillation ≠ turn, a correction recorded as a standing rule",
+        "Step 156–157 (2026-12-19): the cascade top to bottom; matter as a knot held by breathing"
+      ],
+      "feeds": [],
+      "summary": "How a step of the theory is made: words first, vision read in full, claims tagged and checked, prior art and measurement named, ledger, plain answer",
+      "status": "DRAFT v0.1 (2026-12-19), created on Sasha's request 01:11 MST from what worked this session; meaning awaits his yes",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/theory-formalization.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",

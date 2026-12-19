@@ -6,7 +6,8 @@ version: 0.1.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
-when: "Formalize a piece of the universal ontology (a recognition of Sasha's, a question he asks, a re-formalization pass) into mathematics and physics, step by step, in the public formalization record"
+when:
+  - task: "Formalize a piece of the universal ontology (a recognition of Sasha's, a question he asks, a re-formalization pass) into mathematics and physics, step by step, in the public formalization record"
 etalon: "Every step of the theory carries Sasha's words verbatim, each claim with its register and its measured status, checked before it is stated, with a ledger line, in one plain answer with a link"
 calibration: "Sasha corrects no misread vision, no confused concept, no unchecked figure; every step ends with inputs, seams, contradictions and number"
 attunement: "Read the vision in full, then the physics, then write the step"
