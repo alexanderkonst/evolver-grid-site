@@ -5,6 +5,8 @@ etalon: docs/templates/invitation-strategy.md v0.2.0
 ---
 # Campaign 01: three calibration waves (list → order)
 
+> **Superseded in structure, kept in content (2026-12-19):** the seven-wave map ([seven-wave-map.md](../seven-wave-map.md), §8) re-homes these three waves: calibration wave 1 → wave 6 (Hypercerts → wave 1), wave 2 → wave 2, wave 3 → split across waves 1, 3, 4 and 5. Nothing below was changed.
+
 > Sasha, 2026-12-18 22:01 MST, verbatim: «…5–7 авторов… - только я бы сказал что 3 таких волны по 5-7 авторов чтобы откалибровать вариации. Задокументируй, делай.»
 >
 > *Translation:* "…5–7 authors… only I'd say three such waves of 5–7 authors each, to calibrate the variations. Document it, do it."

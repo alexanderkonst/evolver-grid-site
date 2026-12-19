@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 58,
+  "count": 63,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -835,7 +835,7 @@
       "protocol": "etalon/v1",
       "id": "invitation-strategy",
       "button": "Whom to invite first, and in what order",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -852,7 +852,7 @@
       "shift": "Recognition before recruitment, wave by wave (Etalon Protocol §5a; candidate, awaits Sasha)",
       "summary": "How to choose whom to invite and in what order: map → scored list (gap × reach × likely yes, 1–3 each) → three calibration waves of 5–7 authors, each one dense chain that names its next-order whole, varied on purpose; calibrate after each wave, then decide wave 4+; warm and connector-introduced first; re-rank toward the most enthusiastic; ask every yes and no «who would you point us to?». Seven primitives SP1–SP7 from an integral synthesis of 9 sources",
       "status": "draft v0.2 (2026-12-18; lines approved by Sasha 22:01 marked; synthesis: docs/core/synthesis/invitation-strategy-synthesis-2026-12.md; no invitation sent)",
-      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md · 0.2.0 (2026-12-18, Evolver): Sasha's 22:01 approvals recorded; one first wave → three calibration waves of 5–7 that differ on purpose; outputs list.md + waves.md (plan.md retired); scores 1–3; W9 calibrate after each wave; first application: campaign-01",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md · 0.2.0 (2026-12-18, Evolver): Sasha's 22:01 approvals recorded; one first wave → three calibration waves of 5–7 that differ on purpose; outputs list.md + waves.md (plan.md retired); scores 1–3; W9 calibrate after each wave; first application: campaign-01 · 0.2.1 (2026-12-19, Evolver): pointer added, nothing changed in meaning: Sasha 2026-12-18 23:38 MST asked for a map of the first seven waves (his player taxonomy, categories 1–7), one or more full chains each; the chain rule (SP4) and spread (SP5) are applied per category in seven-wave-map.md; each author stands in one wave only",
       "when": [
         {
           "task": "Choose the three calibration waves (or any next wave) of authors to invite to confirm their adopted modules (Etalon Protocol §5a step 4 «Invite»)"
@@ -869,7 +869,7 @@
       "protocol": "etalon/v1",
       "id": "invitation-to-a-respected-author",
       "button": "Your work, seen as a part of the whole",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -883,7 +883,7 @@
       "shift": "Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha)",
       "summary": "An invitation to a respected author (researcher, writer, founder) built on Sasha's move: show the unlock, say it comes from seeing them in a larger whole as a part, invite with no ask they pay for. Eight primitives (Name, Give first, Unlock, Place, Stand, One door, Cut, Together); P1–P7 from an integral synthesis of 11 sources, P8 from Sasha 2026-12-18 21:27; Wizard W1–W8 plus W4b; calibration; reference letter to Pine & Gilmore (DRAFT); first use: campaign-01",
       "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-synthesis-2026-12.md; no letter sent)",
-      "changes": "0.3.0 (2026-12-18 21:27 MST, Sasha: «вместе с А, Б, В… мы формируем целое следующего порядка»; Evolver): primitive P8 «Together» added (name the 2–4 others adopted beside them and the next-order whole they form, one sentence: the system describes itself through its parts); wizard W4b; template line; calibration 8; body limit 180 → 200 words (P8 adds one sentence of ~35 words; nothing else grows); reference letter gets P8 (one approved sentence folded into it, the rest unchanged); first campaign linked. 0.2.1 (2026-12-18 20:57 MST, Sasha «ок»): reference letter line made concrete: «names what people pay for at the top: the change in themselves». 0.2.0 (2026-12-18 20:36 MST, Sasha): full-strength statement: no shrinking our own power as a defense; P5, W3, template, calibration 7, anti-patterns and the worked example harmonized; worked example made the etalon's reference letter. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md",
+      "changes": "0.3.1 (2026-12-19, Evolver; found while drafting the six wave-1 letters of the seven-wave map): three additive hints, nothing changed in meaning: W4b draft the shared whole-sentence first and fit the rest around it (it costs ~33 words of the 200); W2 a card link opens only once the card is on the branch the link points to (a card on an unmerged branch is not yet a gift); W1 a work owned by an open standard or an organization with no named person needs a named recipient found before the letter, since the etalon addresses a person · 0.3.0 (2026-12-18 21:27 MST, Sasha: «вместе с А, Б, В… мы формируем целое следующего порядка»; Evolver): primitive P8 «Together» added (name the 2–4 others adopted beside them and the next-order whole they form, one sentence: the system describes itself through its parts); wizard W4b; template line; calibration 8; body limit 180 → 200 words (P8 adds one sentence of ~35 words; nothing else grows); reference letter gets P8 (one approved sentence folded into it, the rest unchanged); first campaign linked. 0.2.1 (2026-12-18 20:57 MST, Sasha «ок»): reference letter line made concrete: «names what people pay for at the top: the change in themselves». 0.2.0 (2026-12-18 20:36 MST, Sasha): full-strength statement: no shrinking our own power as a defense; P5, W3, template, calibration 7, anti-patterns and the worked example harmonized; worked example made the etalon's reference letter. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md",
       "when": [
         {
           "task": "Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite»)"
@@ -1586,11 +1586,65 @@
     {
       "protocol": "etalon/v1",
       "kind": "adopted-module",
-      "version": "0.1.1",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the maintainers",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); facts from agentskills.io and github.com/agentskills/agentskills, opened 2026-12-19",
+      "id": "agent-skills",
+      "button": "Your method, loaded by any agent that reads the format",
+      "author": "Agent Skills (open standard, originated by Anthropic; maintained in the agentskills GitHub organization)",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Agent Skills specification stays its maintainers': code under Apache 2.0, documentation under CC-BY-4.0 per the repository page",
+      "etalon": "A method is a folder with one SKILL.md file: a name and a description at minimum, then instructions; an agent loads the name and description first, the full instructions only when a task matches, and runs bundled scripts or references on demand",
+      "calibration": "Does the folder carry a name, a description that says when to use it, and instructions an agent can follow with nothing else; does the agent load the full text only when the task calls for it?",
+      "attunement": "Write the description so an agent knows when the skill is relevant, and keep the rest for when it is",
+      "input": "A named method (a library entry) with its purpose, steps and credit",
+      "output": "A skill folder any skills-compatible agent can find and load, carrying its author's name",
+      "feeds": [
+        "shape-up"
+      ],
+      "summary": "Agent Skills: the open SKILL.md format with progressive disclosure (discovery, activation, execution); the loading link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/agent-skills.md",
+      "fed_by": [
+        "liberating-structures"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the Institute",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); deming.org returned HTTP 403 to every fetch on 2026-12-19, so every statement about the Institute and the wording of PDSA is † (search excerpts of secondary pages and memory), to be re-checked on the Institute's own page before any letter is sent",
+      "id": "deming-pdsa",
+      "button": "Your cycle, studied and made better by every use",
+      "author": "W. Edwards Deming (†1993 †); The W. Edwards Deming Institute",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the PDSA cycle and the Institute's pages stay their owners'",
+      "etalon": "Improvement is a cycle of four steps: Plan (a change and a prediction), Do (try it small), Study (compare what happened with what was predicted), Act (adopt, adapt or abandon); the third step is Study, not Check",
+      "calibration": "Was a prediction written before the change, and does the study compare the result with it, so the next plan starts from what was learned?",
+      "attunement": "Write the prediction first, then study the result against it",
+      "input": "A recorded use of a method (what was done, what was expected, what happened)",
+      "output": "A change to the method for the next use, with the prediction and the result kept beside it",
+      "feeds": [
+        "liberating-structures"
+      ],
+      "summary": "Deming's PDSA cycle, as the Deming Institute teaches it: the improvement link of the Self-Improving Library of Methods; closes the loop back to the named method",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/deming-pdsa.md",
+      "fed_by": [
+        "hypercerts"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.2.0",
       "parent": "transformation-results",
       "examples": [],
       "status": "adopted, not yet confirmed by the author",
-      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» names the people behind the Foundation and a contact route, from hypercerts.org/about (opened 2026-12-18)",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» names the people behind the Foundation and a contact route, from hypercerts.org/about (opened 2026-12-18) · 0.2.0 (2026-12-19, Evolver): added its second place in the whole, the record of every use in the Self-Improving Library of Methods (wave 1 of the seven-wave map), and the link to deming-pdsa in `feeds`; nothing removed, nothing about the loop changed",
       "id": "hypercerts",
       "button": "Your record, owned by you",
       "author": "Hypercerts Foundation",
@@ -1601,14 +1655,43 @@
       "input": "A checked telling (and the session self-ratings beside it)",
       "output": "An owned, chained record of the change that any app can read and that a payment can point to",
       "feeds": [
-        "pine-gilmore-progression-of-economic-value"
+        "pine-gilmore-progression-of-economic-value",
+        "deming-pdsa"
       ],
       "summary": "Hypercerts: records of work that others add to (evidence, evaluation, endorsement, funding), each signed and kept by its author; add, never break; no blockchain or tokens: the record step of the Proof-of-Change Loop",
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/modules/adopted/hypercerts.md",
       "fed_by": [
         "micro-phenomenology-petitmengin-vermersch",
-        "outcome-rating-scale-fit"
+        "outcome-rating-scale-fit",
+        "tools-for-thought-matuschak-nielsen"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the authors",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST: «Пиши все письма для первой волны»); facts from liberatingstructures.com and its history page, opened 2026-12-19",
+      "id": "liberating-structures",
+      "button": "Your structure, run by anyone, credited to you",
+      "author": "Henri Lipmanowicz & Keith McCandless (Liberating Structures community; Fieldbook 2026 with Nancy White)",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); Liberating Structures and the site content stay their authors' and community's, published under CC BY-SA 4.0 on their site",
+      "etalon": "A method is a named, small, open structure: a few minutes to learn, free to use, adapted by the people who run it, with its creators credited by name",
+      "calibration": "Can a group who has never met the authors run the structure from its page alone, and does the page name who made it?",
+      "attunement": "Give each method a name, a one-line purpose and the five elements of a structure, and leave the rest to the people who run it",
+      "input": "A method we want in the library (its name, what it is for, how a group runs it)",
+      "output": "A library entry that anyone can run, credited to its author, ready to be loaded as a card",
+      "feeds": [
+        "agent-skills"
+      ],
+      "summary": "Liberating Structures: an open library of 43 micro-structures for groups, CC BY-SA 4.0, spread peer to peer; the naming link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/liberating-structures.md",
+      "fed_by": [
+        "deming-pdsa"
       ]
     },
     {
@@ -1711,6 +1794,60 @@
       "file": "docs/modules/adopted/pine-gilmore-progression-of-economic-value.md",
       "fed_by": [
         "hypercerts"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); facts from basecamp.com/shapeup and ryansinger.co, opened 2026-12-19; Singer's departure from 37signals from a search excerpt (†, podcast pages), not an official page",
+      "id": "shape-up",
+      "button": "Your shift, shaped into a pitch and shipped in a cycle",
+      "author": "Ryan Singer",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Shape Up book is © 37signals LLC, all rights reserved (as its page states); the card quotes the glossary briefly and describes, it does not copy",
+      "etalon": "Work is shaped before it is built: rough, solved and bounded; a pitch states the problem, the appetite, the solution, the rabbit holes and the no-gos; a team is committed for one cycle with no interruptions",
+      "calibration": "Is the pitch rough enough to leave room for the builders, solved enough to be built, and bounded by an appetite stated before work starts?",
+      "attunement": "Shape the shift into a pitch with an appetite, then bet on it for one cycle",
+      "input": "A shift worth building (a problem someone has and a time we will give it)",
+      "output": "A shaped pitch and a built result in one bounded cycle, ready to become a card",
+      "feeds": [
+        "tools-for-thought-matuschak-nielsen"
+      ],
+      "summary": "Ryan Singer's Shape Up: shaping, pitches, betting and six-week cycles; the build link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/shape-up.md",
+      "fed_by": [
+        "agent-skills"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the authors",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); quotes from the essay and andymatuschak.org, opened 2026-12-19; the final third of the essay was not read (the fetch was cut off) and the essay's licence section was not read",
+      "id": "tools-for-thought-matuschak-nielsen",
+      "button": "Your tool for thought, funded as a public good",
+      "author": "Andy Matuschak & Michael Nielsen",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the essay, Quantum Country and Orbit stay their authors' works; the essay's own licence section was not read",
+      "etalon": "A tool for thought is built through an insight-through-making loop: research and product-making together, with the tool changing how its user thinks; the mnemonic medium embeds memory in the text itself",
+      "calibration": "Does using the tool change what the person can think or remember, and does the maker learn from real use how to improve it?",
+      "attunement": "Build the tool and the insight together, and let each use teach the next version",
+      "input": "A method that should change how someone thinks, with a person using it",
+      "output": "A tool the person uses, and what their use teaches the maker",
+      "feeds": [
+        "hypercerts"
+      ],
+      "summary": "Matuschak and Nielsen's «How can we develop transformative tools for thought?»: tools for thought are public goods and undersupplied; the use link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/tools-for-thought-matuschak-nielsen.md",
+      "fed_by": [
+        "shape-up"
       ]
     }
   ]
