@@ -1,12 +1,12 @@
 # Partner offer · Bring your module into the Game of Being Me
 
-v2.1 draft · 2026-11-22 · Hark, from Sasha's chat decisions 2026-11-22 11:00–11:59 and 14:14 (firmer wording: social contract). Replaces v1 (10% commission). Not published; Sasha approves the text. Background: [referrals_both_ways.md](./referrals_both_ways.md), [launch_from_corpus.md](./launch_from_corpus.md) §1.
+v2.1 draft · 2026-11-22 · Hark, from Sasha's chat decisions 2026-11-22 11:00–11:59 and 14:14 (firmer wording: social contract). Replaces v1 (10% commission). Not published; Sasha approves the text. **Wording change 2026-12-19:** «through the free part of the game» added (Sasha 2026-12-15 21:00 MST, as recorded in issue #738); all money flows now live in [`../business-model.md`](../business-model.md), flow F2. Background: [referrals_both_ways.md](./referrals_both_ways.md), [launch_from_corpus.md](./launch_from_corpus.md) §1.
 
 > **Name:** «Partner offer» (Sasha, 2026-12-17: «Partner offer is A GREAT NAME!»). Glossary entry in `docs/canon/glossary.md`. The reason he called big: **the card is worth something before any player arrives**; filling it sharpens a maker's offer to one result, one input, one check.
 
 ## The offer in one line
 
-Let's connect our systems: my players will come to you. When the game brings you a buyer, 10% of that sale goes back to the game. That's our social contract: it grows the whole game, and everyone in it.
+Let's connect our systems: my players will come to you. When the game brings you a buyer through its free part, 10% of that sale goes back to the game. That's our social contract: it grows the whole game, and everyone in it.
 
 ## How it works
 
@@ -20,7 +20,7 @@ Let's connect our systems: my players will come to you. When the game brings you
 
 - **No contract.** We agree in words, and that's it. You can leave any time.
 - **Your module stays your own business.** You sell it yourself, on your own site, under your own terms. You handle your own taxes and payment fees.
-- **When the game brings you a buyer, 10% of what they paid goes to the game.** This is our social contract. No lawyer or court stands behind it, only our word to each other. It is a gift, and we count on it.
+- **When the game brings you a buyer through the free part of the game, 10% of what they paid goes to the game.** This is our social contract. No lawyer or court stands behind it, only our word to each other. It is a gift, and we count on it.
 - **Gifts go in crypto** to the game's wallet: [wallet address and network, to choose].
 - **Mark it as a gift everywhere:** in the transfer note and in your own books.
 - **Who brought the buyer:** the game remembers a player's first visit. No time limit.
