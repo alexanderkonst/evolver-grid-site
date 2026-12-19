@@ -1,0 +1,125 @@
+---
+protocol: etalon/v1
+id: autopilot-button
+button: "🛫 Autopilot: the roadmap, followed by itself"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: console-button
+etalon: "One press and the agent reads the roadmap, builds what is next by the etalons, documents it, and writes the latest status into every roadmap item it touched"
+calibration: "Open the roadmap after a pass: every item the pass touched carries a status from the vocabulary and the date; a stranger reads the roadmap and knows which part is in which state; no fork was sent to Sasha"
+attunement: "Be the strategic chair, not only the hands: read the roadmap, pick by leverage, build to the etalons, leave every item with its newest status"
+input: "The roadmap file (docs/02-strategy/roadmap.md), repo access, the agents and their limits, the driver tasks (the issues that carry the work) and the approval rules"
+output: "A pass: items built or moved on, a compact show of every change, the roadmap with the latest status in every item touched, and a one-line report to Sasha"
+examples: []
+feeds: []
+summary: "The Roadmap Autopilot as a button: autonomous following of the roadmap (read, pick, brief agents, build, check, publish, document, enrich), with a mandatory status write-back on every pass, the hold list, and Requirements"
+status: "v0.1 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731)"
+when:
+  - task: "Кнопка «Автопилот»: follow the roadmap on its own, build the next items by the etalons, document, and write the latest status into each item touched. Requirements: a roadmap file, repo access, agents (builder and checker), driver tasks (one issue per item), approval rules (the hold list: no outbound letters, warm contacts, LinkedIn, Stripe, money beyond Lovable credits, private data)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
+# Autopilot button (autonomous following of the roadmap)
+
+> Button (= the result): **🛫 Autopilot: the roadmap, followed by itself**. Source: Sasha 2026-12-19 01:35 MST (the Autopilot during his leave, 2026-12-19 to 2027-01-05: «просто запускать тебя чтобы ты смотрел роадмэп, и строил по нему»; his words are verbatim in `docs/02-strategy/roadmap.md`, entry «Autopilot on the roadmap»), 2026-12-19 01:51 MST (acceptance), 2026-12-19 05:05 MST (status on every pass, the name «Кнопка "Автопилот"», requirements; verbatim below). Template: [console-button.md](./console-button.md) (a Superpower: many Powers in a chain). Issue #743.
+
+Sasha, 2026-12-19 05:05 MST, verbatim: «И добавь задачу отмечать последний статус при каждом проходе по задачами в роадмэпе. ЭТО МЕГА ВАЖНО ЧТОБЫ НАМ (ТЕБЕ!) ЗНАТЬ В КАКОЙ ЧАСТИ РОАДМЭПА КАКОЙ СТАТУС. Запиши это в эталон автономного следования по роадмэпу. Который мы назовем Кнопка "Автопилот". Добавь его в роутер, добавь в его описание requirements.»
+
+- **Status · applied in · last reviewed:** v0.1 · the Autopilot run on issue #724 (module registry, merged as #731) · 2026-12-19
+- **Shift carried:** Before: the roadmap is a long file that only Sasha (or an agent he prompts item by item) reads, and nobody can tell from it which part is done, running or stuck. After: one press, the roadmap is followed by itself and every item shows its latest status. Check: Sasha opens the roadmap and reads each item's state without asking.
+
+### Awakened holon: four fields (§6a)
+- **Input:** The roadmap file, repo access, the agents, the driver tasks (issues) and the approval rules (see §3 Requirements).
+- **Output:** A pass: items moved on, a compact show of every change, the roadmap with the latest status written into every item touched, and a one-line report.
+- **Examples:** pending (two real anonymized results of completed passes, anonymous by default)
+- **Place:** Parent [console-button.md](./console-button.md) (the button etalon; category **Superpower**: chains of Powers). Reads the router ([template-router.md](./template-router.md)) before every task; the multi-agent rules [`docs/core/multi_agent_etalon.md`](../core/multi_agent_etalon.md); the documentation law [`docs/core/documentation_etalon.md`](../core/documentation_etalon.md).
+
+## 1. The pass (what the button does, in order)
+Derived from how the Autopilot run on #724 went (read the roadmap, take the next item in the leverage order, build it to the etalon, publish, document), plus the step Sasha added on 2026-12-19 05:05.
+
+| # | Step | What happens | Gate |
+|---|---|---|---|
+| A1 | **Read** | Read `docs/02-strategy/roadmap.md` (This Week's Scope, Active Backlog, Waiting On) and the entries' own latest-status lines. With the corpus tools, look at the whole before the part (strategic chair, not only hands) | the list of candidate items exists, each with its current status |
+| A2 | **Pick** | Pick by leverage. Scope = what is in the roadmap + what Evolver recommends creating inside this work (Sasha, 2026-12-19 01:35). Never ask Sasha to decide a fork: take the recommendation and mark it *(guess)* | one item or a small set, named in one line |
+| A3 | **Route** | Router and combo first (router Rule 1a): find the etalon or the combo; name it («Template: …»). Read the task card `docs/tasks/<ID>.md` when one exists | the template is named |
+| A4 | **Brief and orchestrate** | Write one brief per agent (Claude, Codex, Jules, GitHub agent, Lovable within its credits) by [spec-handoff.md](./spec-handoff.md); one agent per file; the checker is not the builder ([multi_agent_etalon.md](../core/multi_agent_etalon.md)) | each agent has a brief and a named checker |
+| A5 | **Build** | Build to the etalons: the design bar, the product etalons, the best existing implementations on the platform (copy the most successful, not random) | the output exists in the repo |
+| A6 | **Check** | Run the check, quote fresh output (`verification-before-completion`); browser check with [qa-pass.md](./qa-pass.md) for anything a person sees; calibrate against the etalon ([calibration.md](./calibration.md)) | check output quoted; cult-optimisation check passed |
+| A7 | **Publish** | Merge and publish what is ready, on findyourtoptalent.com, within the hold list (§2) | live, or held with the reason |
+| A8 | **Document** | Document everything carefully: the change, where it lives, how to see it | one link per change |
+| A9 | **Status write-back (mandatory)** | **On each pass, write the latest status into every roadmap item touched** (§1.1). An item read but not changed keeps its line; an item changed has a new line | grep the roadmap for each touched item: the status line carries today's date |
+| A10 | **Enrich** | Update whatever etalon you touched wherever you see potential for enrichment; log in the etalon's changes ([etalon-protocol.md §7](../core/etalon-protocol.md)) | the report lists each etalon touched and what changed, or «nothing to enrich» |
+| A11 | **Show** | Show Sasha every change compactly, and invite him to play the game himself: the main acceptance (Sasha, 2026-12-19 01:51 MST: «чтобы я сам сыграл в игру») | one short list with one clickable link per change |
+
+### 1.1 Status vocabulary (the one list)
+Every roadmap item carries one status line in this form, at the top of its entry or on the line that already says «Status»:
+
+`**Status YYYY-MM-DD:** <state> · <what, link>`
+
+| State | Meaning | What follows the state |
+|---|---|---|
+| **not started** | decided or asked, no work yet | (nothing) |
+| **in progress** | someone is on it | the issue or PR link (`#NNN`) |
+| **blocked** | cannot move | **by what**: a person's yes, a date, a service, another item |
+| **done** | finished and checked | the link to the result (file, PR, live page) |
+| **dropped** | will not be done | **why** (in one line; Sasha's words if he said it) |
+
+Rules: the date is the day of the pass (MST). Do not delete the older status line; add the new one above it so the history reads top-down. A status is a timestamped belief: before writing «in progress» or «done», look at the issue, PR or file (memory-hygiene law in `CLAUDE.md`). The roadmap's older items that carry no status line are not an error; the pass gives each one a line the first time it touches it.
+
+## 2. Hold list (what the Autopilot never does alone)
+Sasha, 2026-12-19 01:35 MST: no forks brought to him; he only says «продолжай». These still hold, whatever the pass wants:
+- **Outbound letters** and any sending to people (drafts are fine; sending is not).
+- **Warm contacts** and the **LinkedIn** outreach (Hark's lane, `CLAUDE.md` §Lane boundary).
+- **Stripe** and any payment setup.
+- **Money beyond Lovable credits** (150 credits are inside the Autopilot's scope).
+- **Private data** (the private ledger, CRM, warm-base files): read only what the lane allows, never copy into this repo.
+- Core flows (start screen, intro, reveal, themes, entry): quality-bar changes are allowed without his yes per change (his answer 2026-12-19 02:55), but the meaning and copy of the reveal stay untouched; keep before/after for his walk.
+
+Anything on the hold list that the pass needs becomes a status **blocked (by his yes: …)**, in the roadmap, and the pass goes to the next item. It is never a question in chat.
+
+## 3. Requirements (what must exist before the button runs)
+| # | Requirement | How to check it |
+|---|---|---|
+| R1 | **A roadmap file** with the structure the pass reads: Active Backlog, entries with Sasha's words and dated headings, a status line per entry or the place to add one | `docs/02-strategy/roadmap.md` exists and has `## 📋 Active Backlog` |
+| R2 | **Repo access** to write and push (a branch, PRs) and to read the corpus | `git push` to a branch works; the Etalon feed `public/etalons.json` is readable |
+| R3 | **Agents**: at least one builder and one checker from different runs (Claude via @claude; Codex, Jules, GitHub agent; Lovable inside its credits) and their limits known | each agent named in the brief with its limit; the checker is not the builder |
+| R4 | **Driver tasks**: one issue per item (spec per [spec-handoff.md](./spec-handoff.md)) that carries the work and its Definition of Done | the issue link is in the roadmap item |
+| R5 | **Approval rules**: the hold list (§2), the outbound/money/private-data limits and the lane boundary with Hark (`CLAUDE.md`) | §2 is read at the start of the pass |
+| R6 | **Etalons**: the router, the etalon feed, the holonic-console skill | `docs/templates/template-router.md` and `public/etalons.json` exist |
+| R7 | **A way to check**: build, tests, browser (`e2e/`, qa-pass) | the check command runs and returns output |
+
+Buttons and shifts that must be done before this one: the **Requirements** field of [console-button.md](./console-button.md) §6 applies to this button too. **Requires:** [template-router.md](./template-router.md) (route), [spec-handoff.md](./spec-handoff.md) (brief), [qa-pass.md](./qa-pass.md) and [calibration.md](./calibration.md) (check), [improvement-loop.md](./improvement-loop.md) (plan → ship → report → retro). **Price:** open (Sasha prices every module on the Fibonacci ladder; see [console-button.md](./console-button.md) §6).
+
+## 4. Checks (Definition of done for a pass)
+1. The pass names the template or combo it followed (router Rule 2).
+2. Every roadmap item the pass touched has `**Status YYYY-MM-DD:**` with a state from §1.1 and its link or reason.
+3. No item was sent to Sasha as a fork; open points are written as «blocked (by …)» with the recommendation taken as a *(guess)*.
+4. Nothing from §2 was done.
+5. A fresh check output is quoted for anything called done.
+6. The show (A11) lists every change with one link each.
+
+## 5. Register
+| Button | Category | Icon | Result | Input | Console · suite | Template |
+|---|---|---|---|---|---|---|
+| Autopilot | Superpower | 🛫 | **the roadmap, followed by itself**, with the latest status in every item touched | the roadmap + repo access + agents + driver tasks + approval rules | open (Sasha's console) | this file |
+
+## Genealogy
+| Source | Date | What it gave |
+|---|---|---|
+| Autopilot on the roadmap | 2026-12-19 01:35 MST | the scope, no forks, the hold list, orchestration of agents, documentation, enrichment |
+| Acceptance | 2026-12-19 01:51 MST | the compact show of every change; Sasha plays the game himself |
+| Forks answered | 2026-12-19 02:55 MST | core-flow quality changes without per-change yes; publish as ready, no letters |
+| Status on every pass, name, requirements | 2026-12-19 05:05 MST | A9 and §1.1, the name «Кнопка "Автопилот"», §3 |
+| Registry step (issue #724, merged #731) | 2026-12-19 | the first run this card is derived from |
+
+## Library of results
+*Meta-Template §6b: the etalon grows by its own use. After every pass, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the steps, version up. Only checked results, anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |
+
+## Changes
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-19 | 0.1.0 | First card (issue #743): the pass A1–A11, status vocabulary, hold list, Requirements |

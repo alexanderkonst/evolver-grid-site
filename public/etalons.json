@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 64,
+  "count": 65,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -65,6 +65,32 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/application-loop.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "autopilot-button",
+      "button": "🛫 Autopilot: the roadmap, followed by itself",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "console-button",
+      "etalon": "One press and the agent reads the roadmap, builds what is next by the etalons, documents it, and writes the latest status into every roadmap item it touched",
+      "calibration": "Open the roadmap after a pass: every item the pass touched carries a status from the vocabulary and the date; a stranger reads the roadmap and knows which part is in which state; no fork was sent to Sasha",
+      "attunement": "Be the strategic chair, not only the hands: read the roadmap, pick by leverage, build to the etalons, leave every item with its newest status",
+      "input": "The roadmap file (docs/02-strategy/roadmap.md), repo access, the agents and their limits, the driver tasks (the issues that carry the work) and the approval rules",
+      "output": "A pass: items built or moved on, a compact show of every change, the roadmap with the latest status in every item touched, and a one-line report to Sasha",
+      "examples": [],
+      "feeds": [],
+      "summary": "The Roadmap Autopilot as a button: autonomous following of the roadmap (read, pick, brief agents, build, check, publish, document, enrich), with a mandatory status write-back on every pass, the hold list, and Requirements",
+      "status": "v0.1 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731)",
+      "when": [
+        {
+          "task": "Кнопка «Автопилот»: follow the roadmap on its own, build the next items by the etalons, document, and write the latest status into each item touched. Requirements: a roadmap file, repo access, agents (builder and checker), driver tasks (one issue per item), approval rules (the hold list: no outbound letters, warm contacts, LinkedIn, Stripe, money beyond Lovable credits, private data)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/autopilot-button.md",
       "fed_by": []
     },
     {
