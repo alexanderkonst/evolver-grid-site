@@ -271,6 +271,7 @@
 | 9 | **Console visual design**: deep integral synthesis, then design, then build | 2a | L | not started |
 | 10 | **Guided play script** for Sasha's acceptance walk (one lunar round), before/after screens of every change | 4–8 | S | not started |
 | 11 | **January prep only (no sending):** list for Excalibur group sessions from people Sasha invited on LinkedIn; wave-1 letters stay drafts until his yes per text | — | S | not started |
+| 12 | **Polish layers (after rows 0–11 are done; as many layers as keep paying):** a full site run as QA, then bug fixes, design and navigation improvements, optimisations. See «Step 12 in detail» below | 0–11 | L, repeats | not started |
 
 #### Step 4 in detail: five level mechanics (Sasha, 2026-12-19 05:37 MST: «Свидетели… Летопись… эти отбрасываем. Остальное делаем - поставь задачи в роадмэп. Только пропиши их качественно - сейчас некоторые звучат как фантазии, их нужно красиво, сильно и элегантно приземлить.»)
 
@@ -287,6 +288,18 @@ Dropped by Sasha: witnesses (a shift counts when another person notices it) and 
 **4.5 One closed hall** (on the Village map). Every building is open except one: the Excalibur circle with Sasha, visible from the first day. Tapping its door shows «Открывается, когда меч вынут» and the four signals (4.1) with the player's own state. When D is logged the door opens onto the same booking as 4.1. **Accept:** a new player sees the closed hall on day one; after D the door opens.
 
 Order inside step 4: 4.4 and 4.2 first (they carry the shift), then 4.1 and 4.5 (one data record, two surfaces), then 4.3 (needs #739). One agent per surface.
+
+#### Step 12 in detail: polish layers (Sasha, 2026-12-19 05:42 MST: «добавь в роадмэп задачу по полному прогону по сайту с тестированием с целью QA. И последующим исправлением багов и улучшению дизайна и навигации. У нас есть эталон под это, используй. И обновляй и улучшай его… Это после выполнения всех задач роамэпа на декабрь начнем слой или два или три полировки. Или больше даже! Может и улучшений! Оптимизаций!»)
+
+Starts only when rows 0–11 are done. Each **layer** is one full loop, and the Autopilot repeats layers while each one still finds real gains.
+
+1. **Run.** Walk the whole live site (findyourtoptalent.com) as a guest and as a signed-in player: every route in the router, every button, every core path (start → reveal → myth → mission → Uniqueness line → Excalibur → Village), at the three fixed widths and reduced motion of [qa-pass.md](../templates/qa-pass.md), with the click-through tool `docs/templates/tools/clickthrough_qa.py`, plus judgment passes (first-time user, returning player) checked against [calibration.md](../templates/calibration.md).
+2. **Findings.** One list per layer in `docs/02-strategy/research/qa/layer-N-YYYY-MM-DD.md`, in the qa-pass findings shape, each finding sorted: **bug** · **design** · **navigation** · **optimisation** (speed, weight, cost), with severity and screenshot.
+3. **Fix.** @claude issues grouped by surface (one agent per surface), bugs first, then navigation, design, optimisation; merge on green; publish via Lovable; re-run only the touched screens.
+4. **Layer report.** Before/after per change, count of findings by kind, and what the next layer will look for. Core-flow copy and meaning stay untouched (02:55 rule); anything only Sasha can decide goes to the pile.
+5. **Enrich the etalon.** After every layer, update [qa-pass.md](../templates/qa-pass.md) with what the layer taught (a new check, a viewport, a missed class of bug), log it in its `changes` and Library of results, version up. Its status moves from draft toward v2 as the full-site run becomes one command.
+
+**Stop rule:** a layer whose findings are only minor (no bug, no navigation break) closes the polish; the next layers become optimisation only.
 
 **Not December (moved out by this roast, each keeps its own entry):** Planetary OS deck, hand-drawn logos, trainings' shifts (Sasha's); ToE release steps, self-improvement octaves, invitations to authors and campaigns, Veche, three factory tests (January+); translation of the psychoactive book and art gallery (after step 10 if capacity remains).
 
