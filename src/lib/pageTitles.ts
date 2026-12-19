@@ -85,7 +85,10 @@ const titleRules: TitleRule[] = [
  * Returns "" for root and unknown routes — caller should drop the " | "
  * separator in those cases (see App.tsx).
  */
-export const getPageTitle = (pathname: string): string => {
+export const getPageTitle = (pathname: string, t?: (key: string) => string): string => {
   const match = titleRules.find((entry) => entry.match(pathname));
-  return match ? match.title : "";
+  if (!match) return "";
+  // The Shop reads in the reader's language (roadmap row 8); other tabs keep their English names.
+  if (t && match.title === "Shop") return t("shop.title");
+  return match.title;
 };

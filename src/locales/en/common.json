@@ -68,9 +68,23 @@
     "hall": {
       "imageAlt": "A whitewashed arch at sunset frames a white building with domes, arched windows and a balustrade; a blue niche in the wall.",
       "wing": "Shops in the village",
-      "headline": "Your shop, open in the Shop.",
+      "headline": "Three ways to take an offer",
       "empty": "This wing opens with its first shop.",
-      "open": "Open my shop"
+      "open": "Open my shop",
+      "ways": {
+        "ai": {
+          "name": "With your AI",
+          "line": "You and your AI go through it on your own."
+        },
+        "author": {
+          "name": "With the author",
+          "line": "A session with the person who made it."
+        },
+        "container": {
+          "name": "In the author's container",
+          "line": "A group or a 1:1 programme run by the author."
+        }
+      }
     },
     "open": {
       "title": "Open my shop",
@@ -118,7 +132,8 @@
       "legacy": "Current price {{price}} (not on the ladder)",
       "chooseStep": "Choose a step",
       "errorOrder": "Raise “{{field}}”: it cannot cost less than “{{other}}”.",
-      "errorLadder": "“{{field}}” must be one of the steps in the list."
+      "errorLadder": "“{{field}}” must be one of the steps in the list.",
+      "free0": "Free (0)"
     }
   },
   "errors": {
@@ -3703,7 +3718,10 @@
       "gated": "Opens when your top talent is saved to your account",
       "next": "Next",
       "done": "Done",
-      "live": "Live"
+      "live": "Live",
+      "openDoor": {
+        "market": "Shop open"
+      }
     },
     "sky": {
       "new": "New moon. A night for letting go.",

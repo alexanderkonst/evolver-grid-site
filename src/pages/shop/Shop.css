@@ -65,6 +65,12 @@
   max-width: 16ch; text-wrap: balance;
 }
 
+/* The three ways to take an offer: plain rows between hairlines, no cards. */
+.shop-ways { list-style: none; margin: 0; padding: 0; display: grid; max-width: 34rem; border-top: 1px solid var(--shop-hair); }
+.shop-ways__item { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--shop-hair); }
+.shop-ways__name { font-size: 1.3rem; line-height: 1.2; color: var(--shop-ink); }
+.shop-ways__line { font-size: 1.05rem; line-height: 1.4; color: var(--shop-ink-2); }
+
 /* The empty bay: a niche, grey and open, with one button (shop-of-shops §5). */
 .shop-bay {
   display: grid; gap: 16px; justify-items: start; max-width: 30rem; padding: 32px 24px 24px;
@@ -143,13 +149,22 @@
 .shop-card__ways li span:last-child { font-family: var(--shop-mono); font-size: 0.8125rem; color: var(--shop-ink); text-align: right; }
 
 /* ── Wide screens ─────────────────────────────────────────── */
-@media (min-width: 880px) {
+/* The viewport is not the page: from 1024px the rails take 560px, so two columns need the content area (880px), not 880px of screen. */
+@media (min-width: 880px) and (max-width: 1023px), (min-width: 1440px) {
   .shop__wrap { padding: 28px 32px calc(var(--chat-clearance, 72px) + 2rem); gap: 32px 56px; }
   .shop--hall .shop__wrap { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); grid-template-areas: "head head" "arch body"; align-items: center; }
   .shop-arch { justify-self: start; }
   .shop__headline { font-size: 3rem; max-width: 18ch; }
   .shop--open .shop__wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); grid-template-areas: "head head" "form preview"; }
   .shop-preview { position: sticky; top: 24px; align-self: start; }
+}
+
+/* 1200–1439px: the rails leave 640–880px. The hall still stands in two columns, a narrower arch beside its words, so the
+   words and the button are in the first screen. The owner's page stays one column here. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .shop--hall .shop__wrap { padding: 24px 24px calc(var(--chat-clearance, 72px) + 2rem); gap: 24px 36px; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); grid-template-areas: "head head" "arch body"; align-items: start; }
+  .shop--hall .shop-arch { justify-self: start; }
+  .shop--hall .shop__headline { font-size: 2.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -49,7 +49,7 @@ const PriceSelect = ({ way, value, onChange, error }: Props) => {
             {way !== "ai" && <option value="">{t("shop.price.notOffered")}</option>}
             {PRICE_LADDER.map((n) => (
               <option key={n} value={n}>
-                {optionLabel(n)}
+                {optionLabel(n, t("shop.price.free0"))}
               </option>
             ))}
           </select>

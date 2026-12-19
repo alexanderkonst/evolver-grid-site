@@ -13,6 +13,7 @@ import {
   sceneObjectPosition,
   type VillagePlace,
 } from "@/data/villagePlaces";
+import { PLACE_ROOMS } from "@/data/placeRooms";
 import LeaveParticle from "@/components/game/LeaveParticle";
 import PlaceParticles from "@/components/game/PlaceParticles";
 import { hasParticleInvite, useVillageParticles } from "@/hooks/useVillageParticles";
@@ -99,6 +100,8 @@ type Direction = "left" | "right" | "up" | "down";
 const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
+/** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
+const hasOpenDoor = (p: VillagePlace) => (PLACE_ROOMS[p.key] ?? []).some((r) => r.alwaysOpen);
 const RECEPTION_INDEX =VILLAGE_PLACES.findIndex((p) => p.key === "reception");
 const ASPECT = VILLAGE_MAP.width / VILLAGE_MAP.height;
 
@@ -414,8 +417,10 @@ const Village = () => {
   const isNew = (p: VillagePlace) => changes.fresh.includes(p);
   // Issue #354: Home waits on the SAVE, not on the reveal. For a guest who has revealed, its tag
   // says so, in step with the next-move card, instead of «Not open yet».
-  const gatedText = (p: VillagePlace) =>
-    ready && gatedByUnsavedTalent(p, save)
+  const gatedText = (p: VillagePlace, i?: number) =>
+    ready && i !== undefined && shown[i] === "closed" && hasOpenDoor(p)
+      ? tr(t, `village.state.openDoor.${p.key}`, "Shop open")
+      : ready && gatedByUnsavedTalent(p, save)
       ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
       : undefined;
   // The first sale (J12, WP-11) lights the player's house on the map; its own state is unchanged.
@@ -491,9 +496,12 @@ const Village = () => {
   // Tab title, scoped to this page; follows the language switcher.
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = tr(t, "village.tabTitle", "The Digital Village · FindYourTopTalent");
+    const ownTitle = tr(t, "village.tabTitle", "The Digital Village · FindYourTopTalent");
+    document.title = ownTitle;
     return () => {
-      document.title = prevTitle;
+      // The scene leaves after its fade, when the next page (the Shop, say) has already named its tab:
+      // give the old title back only if the tab still wears the village's own.
+      if (document.title === ownTitle) document.title = prevTitle;
     };
   }, [t]);
 
@@ -632,7 +640,7 @@ const Village = () => {
                     return (
                       // Issue #270: a closed pin is aria-disabled (PlaceState's default) and goes nowhere:
                       // no dead arch. It still takes hover and focus, so its «Opens when…» line shows below.
-                      <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false}>
+                      <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
                         {/* The building's windows: how much light this place has for the player now. */}
                         <span className="vl-window" aria-hidden="true" />
                         {mobile ? (
@@ -660,7 +668,7 @@ const Village = () => {
                             <span className="vl-pin__name">{placeName(p, t)}</span>
                             <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                           </button>
-                        ) : shown[i] === "closed" ? (
+                        ) : shown[i] === "closed" && !hasOpenDoor(p) ? (
                           <a
                             ref={(el) => {
                               pinRefs.current[i] = el;
@@ -690,7 +698,7 @@ const Village = () => {
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
                             <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
-                            {ready ? <PlaceStateTag state={shown[i]} /> : null}
+                            {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                             {signal(i)}
                             {isNew(p) ? <NewTag /> : null}
                             {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
@@ -782,8 +790,8 @@ const Village = () => {
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
               {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
-                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false}>
-                  {shown[i] === "closed" ? (
+                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
+                  {shown[i] === "closed" && !hasOpenDoor(p) ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
                       <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
@@ -793,7 +801,7 @@ const Village = () => {
                   ) : (
                     <Link to={pinTo(p)}>
                       <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
-                      {ready ? <PlaceStateTag state={shown[i]} /> : null}
+                      {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
                       {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}

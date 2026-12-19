@@ -49,6 +49,14 @@ const ShopHall = () => {
 
             <section className="shop__body" aria-label={t("shop.hall.wing")}>
               <h2 className="shop__headline">{t("shop.hall.headline")}</h2>
+              <ul className="shop-ways" data-testid="shop-ways">
+                {(["ai", "author", "container"] as const).map((way) => (
+                  <li key={way} className="shop-ways__item">
+                    <span className="shop-ways__name">{t(`shop.hall.ways.${way}.name`)}</span>
+                    <span className="shop-ways__line">{t(`shop.hall.ways.${way}.line`)}</span>
+                  </li>
+                ))}
+              </ul>
               <div className="shop-bay" data-testid="shop-bay">
                 <p className="shop-bay__line">{t("shop.hall.empty")}</p>
                 <Link to={SHOP_OPEN_ROUTE} className="shop-btn shop-btn--gold">

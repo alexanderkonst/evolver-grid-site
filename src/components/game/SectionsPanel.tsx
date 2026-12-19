@@ -10,8 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { PLAYBOOK_STEPS } from "@/data/playbookSteps";
 import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
 import { journeyStepLine, journeyStepRows } from "@/lib/journeyLabels";
-import { ORACLE_READING } from "@/data/villagePlaces";
-import { placeSaveFromSheet, placeState } from "@/lib/placeState";
+import { ORACLE_READING, VILLAGE_PLACES } from "@/data/villagePlaces";
+import { closedLine, placeSaveFromSheet, placeState } from "@/lib/placeState";
 import { FOUNDER_TOOL_OPENS_WHEN } from "@/data/founderTools";
 import { resolveFounderTools } from "@/lib/founderTools";
 import { COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
@@ -987,6 +987,12 @@ const SectionsPanel = ({
         });
     }, []);
 
+    // The Market's own state, read from the same save as the map (placeState), so the pane and the map agree.
+    const marketPlace = VILLAGE_PLACES.find((p) => p.key === "market");
+    const marketClosed =
+        !!marketPlace && !sheet.isLoading && placeState(marketPlace, placeSaveFromSheet(sheet)) === "closed";
+    const marketClosedLine = marketPlace ? closedLine(marketPlace, t) : "";
+
     // Build sections with conditional items based on user
     const getSections = () => {
         const rawBaseData = SPACE_SECTIONS[activeSpaceId];
@@ -1015,7 +1021,19 @@ const SectionsPanel = ({
                           },
                       ),
                   }
-                : rawBaseData;
+                : activeSpaceId === "buysell"
+                  ? {
+                        ...rawBaseData,
+                        // The Shop is open to everyone. Every other row of the Market waits on the Market
+                        // itself (the map shows it closed): a row that would only bounce says so, here as
+                        // on the map, with its line, instead of a link that goes back to a closed door.
+                        sections: marketClosed
+                            ? rawBaseData.sections.map((s) =>
+                                  s.id === "shop" ? s : { ...s, locked: true, lockedHint: marketClosedLine },
+                              )
+                            : rawBaseData.sections,
+                    }
+                  : rawBaseData;
 
         // Café (MEET): Create Event and My RSVPs both sit behind sign-in, so a guest only
         // sees Browse Events. Hidden rather than sent to a sign-up form with no explanation.

@@ -131,7 +131,10 @@
       "gated": "Se abre cuando tu talento principal está guardado en tu cuenta",
       "next": "Siguiente",
       "done": "Hecho",
-      "live": "En vivo"
+      "live": "En vivo",
+      "openDoor": {
+        "market": "Tienda abierta"
+      }
     },
     "sky": {
       "new": "Luna nueva. Una noche para soltar.",
@@ -530,9 +533,23 @@
     "hall": {
       "imageAlt": "Un arco encalado al atardecer enmarca un edificio blanco con cúpulas, ventanas en arco y una balaustrada; un nicho azul en el muro.",
       "wing": "Tiendas de la aldea",
-      "headline": "Tu tienda, abierta en la Tienda.",
+      "headline": "Tres maneras de tomar una oferta",
       "empty": "Esta ala se abre con su primera tienda.",
-      "open": "Abrir mi tienda"
+      "open": "Abrir mi tienda",
+      "ways": {
+        "ai": {
+          "name": "Con tu IA",
+          "line": "Lo recorres con tu IA, a tu ritmo."
+        },
+        "author": {
+          "name": "Con quien lo creó",
+          "line": "Una sesión con la persona que lo creó."
+        },
+        "container": {
+          "name": "En su contenedor",
+          "line": "Un grupo o un programa 1:1 con quien lo creó."
+        }
+      }
     },
     "open": {
       "title": "Abrir mi tienda",
@@ -580,7 +597,8 @@
       "legacy": "Precio actual {{price}} (fuera de la escala)",
       "chooseStep": "Elegir un paso",
       "errorOrder": "Sube «{{field}}»: no puede costar menos que «{{other}}».",
-      "errorLadder": "«{{field}}» debe ser uno de los pasos de la lista."
+      "errorLadder": "«{{field}}» debe ser uno de los pasos de la lista.",
+      "free0": "Gratis (0)"
     }
   },
   "errors": {
