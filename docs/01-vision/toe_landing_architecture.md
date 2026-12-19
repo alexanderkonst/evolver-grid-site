@@ -37,3 +37,22 @@ For: researchers whose work is one of the modules, integral theorists, system ar
 ## 8. Open for the owner
 1. Russian version (recommend: yes, after the English one is approved).
 2. Public share and where it lives on the site (needs his yes).
+
+## 9. Hero animation: storyboard v0.1 (2026-12-19 03:25 MST)
+Sasha 03:20: «сделай анимацию первой заглавной страницы. Может быть мы все покажем в анимации просто? Точка света в темноте, расширяется в сферу, и так далее? … лучей, сфер, кристаллов и преобразования света - чем точнее тем более убедительно … пошагово после большого взрыва, такой explainer нужен».
+Guard: the ladder is levels of one act, not a timeline; time appears only at step 4. The explainer says «step by step», not «after the Big Bang».
+| # | Scene | Step | Caption |
+|---|---|---|---|
+| 1 | Dark; one point of light | L0 | One |
+| 2 | A faint ring leaves the point and returns into it | L1 | It relates to itself |
+| 3 | The ring breathes in and out, four beats | L2 | Oscillation |
+| 4 | A pulse expands as a sphere and returns; one direction stays as a ray | L3 | Light's measure: out and back |
+| 5 | Pulses tick along the ray | L4 | Time: a count of events |
+| 6 | The ray turns; three rays at 120°, a triangle | L5 | The turn |
+| 7 | The inverse triangle at equal size: hexagram, six rays | L6 | Hexagram |
+| 8 | Lift: octahedron on three axes, then stella octangula in a cube | L7 | Space: three axes |
+| 9 | Oscillation rides the turn: a helix of light along the ray, full return at 720° | L8 | Light |
+| 10 | The cell multiplies and branches; space opens | L9 | Growth |
+| 11 | Light ties into two linked rings; the glow breathes | L10 | Matter: a knot held by breathing |
+| 12 | The whole ladder at once, as the ink drawing | — | One act |
+Form: dark field, white light, exact geometry (WebGL/canvas), glass and spectrum only where light passes through form; each scene carries its status letter.
