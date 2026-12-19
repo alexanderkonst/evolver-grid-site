@@ -1,11 +1,11 @@
 ---
 protocol: etalon/v1
 kind: adopted-module
-version: 0.1.0
+version: 0.1.1
 parent: transformation-results
 examples: []
 status: "adopted, not yet confirmed by the author"
-changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18"
+changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): quotes now from the 2005 Guide itself (official copy on mande.co.uk, opened); PhD and first-use facts checked against the Guide; authors' own inquiry addresses as printed in 2005"
 id: most-significant-change
 button: "Your change, in your own story"
 author: Rick Davies & Jess Dart
@@ -24,10 +24,14 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 > Sasha, 2026-12-18 21:08 MST, verbatim: «давай» · 21:27 MST: «Дерзнем? LAUNCH SEQUENCE». (*Translation:* "Let's go" · "Shall we dare? LAUNCH SEQUENCE.") Home and card shape decided by Evolver.
 
 ## Who
-**Rick Davies**, who invented the technique in Bangladesh in 1994–95 with the Christian Commission for Development in Bangladesh, as part of his PhD on organisational learning; and **Jess Dart** (Clear Horizon, Melbourne), co-author of the guide and its promoter in Australia. Home: [MSC page on Monitoring and Evaluation NEWS](https://www.mande.co.uk/special-issues/most-significant-change-msc/) (opened 2026-12-18). Core reading: Davies & Dart, [«The Most Significant Change (MSC) Technique: A Guide to its Use»](https://www.mande.co.uk/wp-content/uploads/2018/01/MSCGuide.pdf) (2005); Dart & Davies (2003), *American Journal of Evaluation* 24(2): 137–155.
+**Dr Rick Davies**, who «developed the MSC technique as part of the fieldwork for his PhD on organisational learning in non-government aid organisations» with the Christian Commission for Development in Bangladesh (CCDB), «the first organisation to use MSC monitoring, in Rajshahi, Bangladesh, in 1994»; and **Dr Jessica (Jess) Dart** (Clear Horizon), co-author of the guide, who «completed her PhD on MSC in 2000» and promoted it in Australia (all quotes: the Guide, 2005, ch. 8 «History of MSC» and ch. 2 Step 4, opened 2026-12-18). Inquiries, as printed in the Guide (2005): Rick Davies, rick@mande.co.uk; Jessica Dart, Clear Horizon (address of 2005; current address to confirm). Home: [MSC page on Monitoring and Evaluation NEWS](https://www.mande.co.uk/special-issues/most-significant-change-msc/) (opened 2026-12-18). Core reading: Davies & Dart, [«The Most Significant Change (MSC) Technique: A Guide to Its Use»](https://www.mande.co.uk/wp-content/uploads/2005/MSCGuide.pdf) (Version 1.00, April 2005; official copy on mande.co.uk, opened 2026-12-18); Dart & Davies (2003), *American Journal of Evaluation* 24(2): 137–155.
 
 ## Their work, in their own frame
-> «The most significant change (MSC) technique is a means of "monitoring without indicators"» ([mande.co.uk](https://www.mande.co.uk/special-issues/most-significant-change-msc/))
+> «Essentially, the process involves the collection of significant change (SC) stories emanating from the field level, and the systematic selection of the most significant of these stories by panels of designated stakeholders or staff.» (Davies & Dart, [Guide](https://www.mande.co.uk/wp-content/uploads/2005/MSCGuide.pdf), 2005, ch. 1 «What is MSC, in a nutshell?»)
+>
+> «The results of a selection process must be fed back to those who provided the SC stories.» (Guide, Step 6) · and in its troubleshooting, «Feedback is being forgotten»: «In many monitoring and evaluation (M&E) systems, feedback of analysis and recommendations is an afterthought or may even be neglected altogether.» (Guide, ch. 3, pp. 51–52)
+
+Its home page names it «a means of "monitoring without indicators"» ([mande.co.uk](https://www.mande.co.uk/special-issues/most-significant-change-msc/)).
 
 Significant-change stories are collected from the field, read aloud, and the most significant are selected by panels of stakeholders, with in-depth discussion of why. It is most useful where outcomes cannot be predicted and vary widely across people. The bibliography holds 360+ documents; the guide is translated into many languages; a community of practice and trainers carry it.
 

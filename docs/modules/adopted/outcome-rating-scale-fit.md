@@ -1,11 +1,11 @@
 ---
 protocol: etalon/v1
 kind: adopted-module
-version: 0.1.0
+version: 0.1.1
 parent: transformation-results
 examples: []
 status: "adopted, not yet confirmed by the author"
-changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18"
+changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): Duncan's co-authorship checked on his own site; ORS dated 2000 (Miller & Duncan) per that account, not 2003; Duncan's home (Better Outcomes Now, PCOMS) added"
 id: outcome-rating-scale-fit
 button: "Your change, rated every session"
 author: Scott D. Miller & Barry L. Duncan
@@ -24,7 +24,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 > Sasha, 2026-12-18 21:08 MST, verbatim: «давай» · 21:27 MST: «Дерзнем? LAUNCH SEQUENCE». (*Translation:* "Let's go" · "Shall we dare? LAUNCH SEQUENCE.") Home and card shape decided by Evolver.
 
 ## Who
-**Scott D. Miller** ([scottdmiller.com](https://www.scottdmiller.com/downloadmeasures.html), opened 2026-12-18), with **Barry L. Duncan**, co-developers of the Outcome Rating Scale (2003) and the Session Rating Scale, and of Feedback-Informed Treatment (FIT). Electronic tools: [Center for Clinical Excellence, FIT software](https://centerforclinicalexcellence.com/fit-software-tools/).
+**Scott D. Miller** ([scottdmiller.com](https://www.scottdmiller.com/downloadmeasures.html), opened 2026-12-18), with **Barry L. Duncan**: the two co-developed the Outcome Rating Scale and the Session Rating Scale. Duncan's own account: «the Outcome Rating Scale (ORS) and Session Rating Scale (SRS) were codeveloped … and the ORS (Miller & Duncan, 2000) was born» ([Better Outcomes Now, «ORS and SRS Rating Scales: Path to Development»](https://betteroutcomesnow.com/blog/ors-and-srs-rating-scales-development), Nov 16, 2020, opened 2026-12-18). From there the two homes diverge: Miller's Feedback-Informed Treatment (FIT) and Duncan's Partners for Change Outcome Management System (PCOMS) with its web application [Better Outcomes Now](https://betteroutcomesnow.com/backed-by-pcoms/) (10 randomized trials listed there, opened 2026-12-18). The 2003 date often cited is the validation paper (Miller, Duncan et al., 2003 †). Electronic tools: [Center for Clinical Excellence, FIT software](https://centerforclinicalexcellence.com/fit-software-tools/).
 
 ## Their work, in their own frame
 > «The ORS is a brief, 4-item measure designed to assess areas of life functioning known to change as a result of therapeutic intervention. It takes less than one minute to complete and score.» ([scottdmiller.com](https://www.scottdmiller.com/downloadmeasures.html))

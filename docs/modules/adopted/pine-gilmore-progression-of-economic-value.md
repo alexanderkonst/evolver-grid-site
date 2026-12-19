@@ -1,11 +1,11 @@
 ---
 protocol: etalon/v1
 kind: adopted-module
-version: 0.1.0
+version: 0.1.1
 parent: transformation-results
 examples: []
 status: "adopted, not yet confirmed by the author"
-changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18"
+changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» checked against strategichorizons.com (opened): their own words for who they are, «co-founders» (unverified) replaced, contact route added"
 id: pine-gilmore-progression-of-economic-value
 button: "Paid for the change you can show"
 author: B. Joseph Pine II & James H. Gilmore
@@ -24,7 +24,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 > Sasha, 2026-12-18 21:08 MST, verbatim: «давай» · 21:27 MST: «Дерзнем? LAUNCH SEQUENCE». (*Translation:* "Let's go" · "Shall we dare? LAUNCH SEQUENCE.") Home and card shape decided by Evolver.
 
 ## Who
-**B. Joseph Pine II** and **James H. Gilmore**, co-founders of Strategic Horizons ([strategichorizons.com](https://strategichorizons.com/), opened 2026-12-18), who pioneered the Experience Economy in the late 1990s (HBR, July 1998, [«Welcome to the Experience Economy»](https://hbr.org/1998/07/welcome-to-the-experience-economy)). *The Transformation Economy* (HBR Press, 2026) is by Pine ([book cover on strategichorizons.com](https://strategichorizons.com/)). Pine writes the Substack [Transformations](https://transformationsbook.substack.com/).
+**B. Joseph Pine II** and **James H. Gilmore**, of Strategic Horizons, «The Home of The Experience Economy» ([strategichorizons.com](https://strategichorizons.com/), opened 2026-12-18: «Joe Pine and Jim Gilmore originally pioneered the idea of the Experience Economy in the late 1990s»; contact route on that page: Explore@StrategicHorizons.com, for speaking, workshops and advisory inquiries), who pioneered the Experience Economy in the late 1990s (HBR, July 1998, [«Welcome to the Experience Economy»](https://hbr.org/1998/07/welcome-to-the-experience-economy)). *The Transformation Economy* (HBR Press, 2026) is by Pine ([book cover on strategichorizons.com](https://strategichorizons.com/)). Pine writes the Substack [Transformations](https://transformationsbook.substack.com/).
 
 ## Their work, in their own frame
 Economic value climbs a ladder: commodities → goods → services → experiences → transformations. Each stage charges for something different; at the top the customer pays for who they become. Pine names the price form himself:

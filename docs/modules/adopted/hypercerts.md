@@ -1,11 +1,11 @@
 ---
 protocol: etalon/v1
 kind: adopted-module
-version: 0.1.0
+version: 0.1.1
 parent: transformation-results
 examples: []
 status: "adopted, not yet confirmed by the author"
-changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18"
+changes: "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» names the people behind the Foundation and a contact route, from hypercerts.org/about (opened 2026-12-18)"
 id: hypercerts
 button: "Your record, owned by you"
 author: Hypercerts Foundation
@@ -25,6 +25,8 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 
 ## Who
 The **Hypercerts Foundation** ([hypercerts.org](https://www.hypercerts.org/), opened 2026-12-18), which keeps the Hypercerts protocol: shared record formats for work, evidence, evaluations and funding, on AT Protocol, with Certified as the infrastructure that runs accounts and hosting ([guide](https://docs.hypercerts.org/guide)). In production with Ma Earth (a $2.2M round to 201 projects in 56 countries, 11,700+ donors) and the Good Market digital commons.
+
+**The people** ([hypercerts.org/about](https://www.hypercerts.org/about), opened 2026-12-18): «an independent, grant-funded nonprofit»; **Holke Brammer**, founder and director («Leads the Foundation, its strategy and its partnerships»); Evelyn Osman and Karma Yoezer (engineering); Kristofer Lund (product). Hypercerts began at Protocol Labs in 2022 and moved from blockchain to AT Protocol in September 2025. Collaborators named there: Ma Earth, GainForest, Silvi, Protocol Labs. **Contact route:** team@hypercerts.org and [hypercerts.org/contact](https://hypercerts.org/contact) («If you fund, evaluate or build tools for valuable work … let's talk»); code at [github.com/hypercerts-org](https://github.com/hypercerts-org); a monthly open community call.
 
 ## Their work, in their own frame
 > «A hypercert is a record that is fundable. It describes a piece of work. Then others add to it: evidence, measurements, evaluations, endorsements and funding. Each addition is signed by its author, kept in their own repository, and lowers the cost of the next decision.» ([hypercerts.org](https://www.hypercerts.org/))
