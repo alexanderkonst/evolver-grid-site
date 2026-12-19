@@ -12,7 +12,7 @@ import { expect, test, type Page } from "@playwright/test";
  *   PREVIEW_URL=http://127.0.0.1:8080 npx playwright test tests/instrument-ritual.spec.ts
  */
 
-const FIRE_LINE = "Fire is lit. The Academy and FMF are open to you.";
+const FIRE_LINE = "Fire is lit. Learning and FMF are open to you.";
 const LIT_SEEN_KEY = "fytt:instrument-lit-seen:guest";
 const MUTE_KEY = "fytt:instrument-sound-muted";
 

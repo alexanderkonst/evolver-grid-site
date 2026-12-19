@@ -27,6 +27,12 @@ import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
 import CockpitLanding from "./pages/CockpitLanding";
 import CollectiveLanding from "./pages/CollectiveLanding";
 import EtalonPage from "./pages/EtalonPage";
+// Issue #714: /etalon sub-pages (six facets, lead, read-only forum), lazy so /etalon stays light.
+const EtalonFacetPage = lazy(() => import("./pages/etalon/EtalonFacetPage"));
+const EtalonLeadPage = lazy(() => import("./pages/etalon/EtalonLeadPage"));
+const EtalonForumIndex = lazy(() => import("./pages/etalon/EtalonForumPages").then((m) => ({ default: m.EtalonForumIndex })));
+const EtalonForumBoard = lazy(() => import("./pages/etalon/EtalonForumPages").then((m) => ({ default: m.EtalonForumBoard })));
+const EtalonForumThread = lazy(() => import("./pages/etalon/EtalonForumPages").then((m) => ({ default: m.EtalonForumThread })));
 import HolomapView from "./pages/HolomapView";
 import EssayLivingBlockchain from "./pages/EssayLivingBlockchain";
 import AiPage from "./pages/AiPage";
@@ -596,6 +602,13 @@ const App = () => (
                   <Route path="/collective" element={<CollectiveLanding />} />
                   {/* Issue #663: public static Etalon page, English only, no auth/DB/AI, no shell. */}
                   <Route path="/etalon" element={<EtalonPage />} />
+                  {/* Issue #714 (Phase A, no DB): Lead, the read-only module forum, then the six facet
+                      pages. Static paths are registered before the :facet param; unknown facet → /etalon. */}
+                  <Route path="/etalon/lead" element={<EtalonLeadPage />} />
+                  <Route path="/etalon/forum" element={<EtalonForumIndex />} />
+                  <Route path="/etalon/forum/:board" element={<EtalonForumBoard />} />
+                  <Route path="/etalon/forum/:board/:thread" element={<EtalonForumThread />} />
+                  <Route path="/etalon/:facet" element={<EtalonFacetPage />} />
                   {/* Sasha 2026-12-17: mandala navigation v0, reads /holomaps.json. Unlisted. */}
                   <Route path="/holomaps" element={<HolomapView />} />
                   <Route path="/essays/living-blockchain" element={<EssayLivingBlockchain />} />
