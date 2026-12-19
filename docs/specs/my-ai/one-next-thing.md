@@ -78,7 +78,7 @@ One card on the Quest Board, under the player's next quest.
 
 - **Eyebrow:** the kind, one word (Infographic / Course / Practice / Button / Person).
 - **Title:** the item's name.
-- **Why this, now:** the item's **own rule-11 shift line**: «Когда … · Было: мог … · Стало: могу …» in the player's language, verbatim from the catalog, never rewritten by a model. Where the model phrasing is on (§8) it adds **one** sentence above the line that ties the player's own known result to it («Твой дар назван: Катализатор. Эта карточка — про следующий шаг …»); the shift line stays under it.
+- **Why this, now:** the item's **own rule-11 shift line**: «Когда … · Было: мог … · Стало: могу …» in the player's language, verbatim from the catalog, never rewritten by a model. Where an item has no line of its own the node's line is used (the tree's «= node» convention). Where the model phrasing is on (§8) it adds **one** sentence above the line that ties the player's own known result to it («Твой дар назван: Катализатор. Эта карточка — про следующий шаг …»); the shift line stays under it.
 - **Two buttons:** **Take** (opens the item) and **Later**. No third button, no counter, no «+XP», no «N others took this».
 - No score, no rank, no streak, no comparison.
 
@@ -90,7 +90,7 @@ Table `next_thing_recommendations` (own rows only, RLS `auth.uid() = user_id`; m
 |---|---|
 | `id`, `user_id` | row, owner |
 | `item_id`, `kind`, `node` | what was recommended, of what kind, for which tree node |
-| `status` | `open` · `taken` · `later` |
+| `status` | `open` · `taken` · `later` · `expired` (the item left the catalog or its node was met while it waited; closed by the app, not by the player) |
 | `why_text` | the model's one sentence, if any (stored once; the model is not called again) |
 | `offered_at`, `resolved_at` | when minted; when Take or Later was pressed |
 
