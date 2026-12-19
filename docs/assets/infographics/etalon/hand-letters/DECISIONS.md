@@ -68,3 +68,7 @@ Sasha 15:25: «Не совсем чаша верная, углы должны б
 ## 2026-12-19 15:33 · Neon shadows from diametrically opposite lights
 Sasha: «Только тут еще задумка что неоновая тень идет от источника света диаметрально противоположного в Y & O. В О снизу-спереди, в в У снизу-сзади. Сделай.»
 - O is lit from below-front: its neon shadow falls up and behind it (above the letter, and in the top of the counter). Y is lit from below-back: the light comes from behind, so its neon spills out below the letter. Offsets are vertical only, so each letter stays mirror-symmetric. (My reading of front/back as up/down offsets.)
+
+## 2026-12-19 15:43 · Y and O aligned to each other
+Sasha: «Да! Только буквы теперь выстрой по горизонтали и вертикали чтобы были выровнены относительно друг друга.»
+- Y and O share one top line and one baseline (the O's height); the gap between them is one stroke width; the pair is centred in the frame (and on the crystal's beam). The Y's traced arms are only moved, never reshaped; its stem length sets the shared baseline. Neon wobble lowered so the glow stays symmetric.
