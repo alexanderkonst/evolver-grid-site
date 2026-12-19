@@ -326,3 +326,23 @@
   .ki-hero-night .ki-atmosphere img { object-position: 78% center; }
 }
 @media (min-width: 761px) { .karime-introduction .ki-hero-night h1 { max-width: min(620px, 46vw); } .ki-hero-night .ki-hero-support { max-width: min(480px, 40vw); } }
+
+/* v1.0 photos (2026-12-18): ceremony photos placed by meaning; other people's faces blurred. */
+.ki-photo { margin: 56px 0 0; overflow: hidden; }
+.ki-photo img { display: block; width: 100%; height: auto; }
+.ki-photo-wide { max-width: 960px; margin-inline: auto; aspect-ratio: 1.618 / 1; }
+.ki-photo-wide img { height: 100%; object-fit: cover; }
+.ki-work-pair { display: grid; grid-template-columns: .618fr 1fr; gap: 64px; align-items: center; margin-top: 64px; }
+.ki-work-pair .ki-photo { margin: 0; }
+.ki-work-pair .ki-coaching-component { margin-top: 0; }
+@media (max-width: 760px) {
+  .ki-photo { margin-top: 36px; }
+  .ki-work-pair { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
+  .ki-photo-tall { max-width: 420px; }
+}
+.ki-photo-natural { aspect-ratio: auto; max-width: 820px; }
+.ki-photo-natural img { height: auto; }
+/* Glass header on the night hero (Sasha, 2026-12-18). */
+.ki-hero-night .ki-header { margin-top: 24px; padding: 18px 28px; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.ki-hero-night .ki-header-contact { border-radius: 999px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); }
+@media (max-width: 760px) { .ki-hero-night .ki-header { margin-top: 12px; padding: 12px 16px; border-radius: 14px; } }

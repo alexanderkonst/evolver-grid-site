@@ -116,6 +116,9 @@ const KarimeIntroduction = () => {
               <div className="ki-prose">
                 {THRESHOLD.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
+              <figure className="ki-photo ki-photo-wide ki-photo-natural">
+                <img src="/karime/introduction/karima-fire.jpg" alt="Karima kneeling by a ceremonial fire at night, one hand raised, a circle of people behind her" width="1350" height="1080" loading="lazy" decoding="async" />
+              </figure>
               <div className="ki-conviction">
                 <p>Waiting has a cost. Each time the passage is postponed, it comes back heavier, and you hold everything together for everyone else one more time.</p>
               </div>
@@ -183,9 +186,14 @@ const KarimeIntroduction = () => {
                 <div><h3>Microdosing protocols</h3><p>With the intention of supporting nervous system regulation, healing and spiritual stabilization.</p></div>
                 <div><h3>Shamanic limpias</h3><p>Cleansing work assisted by the elemental energies of fire and water, tobacco, sacred smokes and herbal remedies.</p></div>
               </div>
+              <div className="ki-work-pair">
+              <figure className="ki-photo ki-photo-tall">
+                <img src="/karime/introduction/karima-smoke.jpg" alt="Karima offering sacred smoke from a clay vessel during a ceremony" width="734" height="1100" loading="lazy" decoding="async" />
+              </figure>
               <div className="ki-coaching-component ki-section-heading">
                 <h2>Transpersonal <em>coaching</em></h2>
                 <p>Working with the mental, emotional, energetic, physical and spiritual bodies as a whole. These containers aim to purify, harmonize and reconnect a person with their true essence, supporting the metabolization of difficult life experiences and stabilization through the passage.</p>
+              </div>
               </div>
             </div>
           </section>
@@ -197,6 +205,9 @@ const KarimeIntroduction = () => {
                 <h2 id="ki-expectations-heading">Individuals, couples <em>and groups</em></h2>
               </div>
               <p className="ki-journeys-intro">Personalized journeys and containers, blending ceremonial work, healing sessions and transpersonal coaching.</p>
+              <figure className="ki-photo ki-photo-wide">
+                <img src="/karime/introduction/karima-circle.jpg" alt="Karima speaking in a group circle around an altar of flowers and candles in an open-air temple" width="1800" height="1201" loading="lazy" decoding="async" />
+              </figure>
               <ul className="ki-container-types">
                 <li>One-on-one</li>
                 <li>Couples</li>
