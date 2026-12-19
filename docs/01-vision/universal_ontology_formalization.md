@@ -10477,6 +10477,11 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 - [E] «Only two» holds under one condition: every face regular (all relations of one kind, I154eq). Lifts of the hexagram that keep its six points, its 3-fold turn, and the mirror (inversion) between its two triangles must put the triangles at heights +h and −h, optionally with one axial pair over the centre. With all faces equilateral exactly two survive: without the axial pair, the regular octahedron (one value of h); with it, two regular tetrahedra mirroring each other, the stella octangula. Without the regular-face condition there is a continuous family (any h), and the flat hexagram with an axial pair gives a hexagonal bipyramid, whose faces cannot all be equilateral.
 - [E] Precision on «maximal place»: the octahedron is the space the two mirrored tetrahedra share (their common core, vision §11.3a); the largest space they reach together is the cube (their hull). Core = octahedron (directions, 3 axes), hull = cube (8 octants), dual to each other (154.9).
 
+**154.12 Why the sides are equal (Sasha 2026-12-19 00:16 MST asked: «все грани треугольника одинаковые да? почему?»).**
+- [E] If the three terms are interchangeable (any permutation leaves the relation the same), the only triangle with that symmetry is equilateral, and the only lifts with equal faces are the two of 154.11.
+- [M] Why interchangeable at the root: there is no measure yet (Def 73, order before geometry); a longer side would need a ruler from outside, and at the first act there is no outside. With nothing to make one relation differ in size from another, they do not (sufficient reason). Same law at every point (R111stat) gives the same for the lift (I154eq).
+- [O] Carried, not decided: the roles differ (child, father, mother, 154.8). Reading: roles are qualities, not lengths; difference of role does not give difference of size at the root. Size differences, if any, come later with time and growth (P104-grow). Status of I154eq: mixed, grade of the argument M, not E.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
