@@ -10527,7 +10527,7 @@ Open: whether step 3 is a new act or the ray's own self-relation (pole, pole, an
 **155.4 Physics, what it meets and what it does not.**
 - Meets: three spatial dimensions (observed; here retrodicted, not predicted). Spin double cover: octahedral half-turns lift to the quaternion group, a full return needs 720° (Step 111; matches spin ½, measured).
 - Meets as structure only: the cubic/octahedral symmetry group and the FCC packing appear in crystals (measured, but nothing here derives a crystal).
-- Discrete vs smooth turning: geometry gives 24 discrete coinciding orientations and smooth motion between them; the vision's time line (§15.3) reads as discrete first, fluid later. No physical measurement tests this; not tested.
+- Discrete vs smooth turning: geometry gives 24 discrete coinciding orientations and smooth motion between them; the vision's time line (§15.3) reads as discrete first, fluid later. No physical measurement tests this; not tested. Sasha 2026-12-19 00:32 MST on this reading: «о, кайф, звучит как глубокая правда та же но на более приземленном языке. Включай в работу.» → R154turn adopted as working reading (mixed: his yes + exact geometry); physics status unchanged (not tested).
 - Time direction (the «+1» in 3+1) still comes from P88-ℐ and Steps 80/88, not from this chain.
 
 **155.5 Grade.** D (no number). Structural gain: the count of space dimensions now follows from the triad in one line of exact geometry plus one mixed postulate. Open seams: S_tri (why the first relation is a triad: answered by the vision, not derived), S_lift (is the 90° turn one more 𝒮 or a new act: answered by the vision §22.4 as one more 𝒮, [O]), S_turn (discrete/smooth, reading only).
