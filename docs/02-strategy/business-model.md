@@ -8,15 +8,50 @@
 
 ---
 
+## Names: three obligations, three names
+
+*R1 resolved 2026-12-19.* Sasha, 2026-12-19 05:48 MST, on risk R1 («three different obligations, three names»): «выбери каждому». Evolver chose; the names below are now decided. Use them everywhere, and nothing else.
+
+| Flow | EN | RU | Never call it |
+|---|---|---|---|
+| F2 · author → game, voluntary, only when the game brought the buyer through its free part | **Gift to the game** | **Дар игре** | commission, fee, share |
+| F3 · founder → founder collective, while a member, capped at 10x | **Collective share** | **Доля коллектива** | tax, tithe, commission |
+| F5 · licensee → licensor, node → network, a condition of the licence | **Licence share** | **Лицензионная доля** | gift, tithe, commission |
+
+Every «10%» in the repo is one of these three, or it is not a money flow of this model. Where a text says only «10%», it must say which.
+
+### Three doors
+
+Sasha, 2026-12-19 05:58 MST, verbatim: «разве не получается что можно 1) продавать свои продукты 2) вместе пользоваться коммонс фаундеров 3) продавать продукты платформы для коммерческого использования (или что за самый прямой кейс лицензии? что я лицензирую?». Yes: three doors, one obligation behind each.
+
+| Door | What you do | What you owe |
+|---|---|---|
+| 1. Own products | You sell your own modules and sessions | **Gift to the game** (F2), only on sales the game brought through its free part |
+| 2. Founders' commons | You use the commons together with the other founders | **Collective share** (F3) |
+| 3. Commercial use of the platform's method and materials (playbook, etalons, infographics, game code) | You sell with them under your own brand | **Licence share** (F5) |
+
+**Most direct licence case (Evolver's reading, for Sasha to check):** a coach or a studio runs paid sessions, or their own Village, with Sasha's method under their own brand. That is what the licence licenses: the right to run the method and use the materials commercially. What Sasha licenses is the method and its materials, not the person.
+
+### Author and founder are one person: F2 and F3 differ by status
+
+Sasha, 2026-12-19 06:05 MST: «Слушай автор и фаундер это один человек, так ведь?!!» Yes. F2 and F3 do not differ by who pays; they differ by **status**:
+
+- A founder **outside** the collective gives the **Gift to the game**: voluntary, ~10%, only on sales the game brought through its free part.
+- A founder **inside** the collective pays the **Collective share**: 10% of all sales while a member, capped at 10x. It **replaces** the gift. Never both on one sale.
+
+This closes the open double-payment question (a collective member who is also an author pays only the Collective share; the gift is inside it). The proposal was Evolver's, the status rule is Sasha's correction of 2026-12-19 06:05 MST.
+
+---
+
 ## 1. The map in one table
 
 | # | Who pays | Whom | For what | How much | Status |
 |---|---|---|---|---|---|
 | F1 | Buyer | The author of the module | A module, session or container | Set by the author (see F7) | **Decided** |
-| F2 | Author of a module | The game | Buyers who came through the free part of the game | ~10% of that sale, a voluntary gift | **Decided** |
-| F3 | Founder in the collective | The founder collective | Belonging, shared infrastructure | 10% of sales while in the collective | **Decided**, «leaning simple» |
+| F2 | Author of a module, **outside** the collective | The game | Buyers who came through the free part of the game | **Gift to the game:** ~10% of that sale, voluntary | **Decided** |
+| F3 | Founder **inside** the collective | The founder collective | Belonging, shared infrastructure | **Collective share:** 10% of all sales while in the collective, capped at 10x; replaces the gift | **Decided**, «leaning simple» |
 | F4 | Partner with a community | Sasha (and partner) | Sasha runs the process for the partner's community | 66% Sasha / 33% partner | **Decided** |
-| F5 | Licensee (runs the method under their own brand) and node (runs a village or a network branch) | The licensor and the network | The right to run it | 10% of revenue, **a licence condition, not a gift** | **Decided** |
+| F5 | Licensee (runs the method under their own brand) and node (runs a village or a network branch) | The licensor and the network | The right to run it | **Licence share:** 10% of revenue above a free tier of $1,000 per month; **a licence condition, not a gift** | **Decided** (rate, 2026-12-19 04:21 MST); free tier **Evolver's choice**, 2026-12-19 |
 | F6 | Player (and, behind the scenes, the company → model provider via Lovable) | The platform, for the strong AI | **Tokens** for the strong model | Price and pack sizes open; model cost on Sasha's personal card now, company card from January | **Decided** (tokens, card); price **open** |
 | F7 | Player | Any helpful author | A tip, whatever the module cost, free included | The player's choice | **Decided** |
 | F8 | Investor or lender | The company | Funding | No equity; capped revenue share or debt | **Decided** |
@@ -31,24 +66,26 @@
 - On partner modules the sale happens **on the author's own site, on the author's terms**; the author handles their own taxes and payment fees. ([`partner_offer.md`](./modular_collaboration/partner_offer.md), terms.)
 - **Guess:** inside the platform's own checkout (if it ever sells for authors) the split belongs to F2 and the open ledger idea in [`etalon_birth_and_money_flow.md`](../core/etalon_birth_and_money_flow.md); that file is a hypothesis and conflicts with F2 (see risk R2).
 
-### F2 · Author → the game: a voluntary gift, about 10%
+### F2 · Author → the game: the Gift to the game (Дар игре), about 10%
+- **Status rule (Sasha, 2026-12-19 06:05 MST):** the author is a founder. A founder inside the collective pays the Collective share (F3) instead, never both on one sale. F2 applies to authors outside the collective.
 - **Rule (Sasha, 2026-11-22):** the author sells on their own; **when the game brings a buyer**, the author gives the game a voluntary gift (10% recommended). **No payouts to bringers**, no shared pots; money goes one way only: author → game. A mandatory 10% tied to sales is a commission in substance, so it stays a gift on trust. ([`partner_offer.md`](./modular_collaboration/partner_offer.md), «Why it is built this way».)
 - **Refinement (Sasha, 2026-12-15 21:00 MST, as recorded in issue #738):** the gift applies **when the buyer came through the free part of the game**. A buyer the author brought on their own owes nothing. The verbatim of this line was not found in the repo; the wording is carried from the issue.
-- **Social-contract wording** (to change on the site and in the partner docs): «When the game brings me a buyer **through the free part of the game**, 10% of that sale goes to the game as a gift. …». Docs updated in this PR; the site string `SOCIAL_CONTRACT_TEXT` in `src/lib/partnerIntake.ts` follows in a code PR (this PR is docs only).
+- **Social-contract wording** (used on the site and in the partner docs): «When the game brings me a buyer **through the free part of the game**, 10% of that sale goes to the game as a gift. …». Docs and the site string `SOCIAL_CONTRACT_TEXT` in `src/lib/partnerIntake.ts` aligned 2026-12-19 (issue #747).
 - Tax note, already in the partner offer: a payment made because the game brought a buyer is income for the receiver in substance, whatever it is called. The game declares what it receives. Open: how it books it, with an accountant, before real money moves.
-- **Supersedes** for partner modules the older author split 66.6/33.3 (buyer brought by the platform) and 90/10 (buyer brought by the author), decided 2026-10-30 ([`monetization_strategies.md` §6](./monetization_strategies.md)); those assumed payment inside the platform.
+- **Supersedes** the older author split (66.6/33.3 when the buyer was brought by the platform, 90/10 when brought by the author), decided 2026-10-30 ([`monetization_strategies.md` §6](./monetization_strategies.md)); those assumed payment inside the platform. Superseded 2026-12-19; kept only as a dated note where history matters, never as a live term.
 
-### F3 · Founder → founder collective: 10%
-- **10% of sales while in the collective** (Sasha, 2026-12-15, «leaning simple», as recorded in issue #738). The verbatim was not found in the repo.
+### F3 · Founder → founder collective: the Collective share (Доля коллектива), 10%
+- **10% of all sales while in the collective** (Sasha, 2026-12-15, «leaning simple», as recorded in issue #738). The verbatim was not found in the repo. It **replaces** the Gift to the game (F2) for a member: never both on one sale (Sasha, 2026-12-19 06:05 MST).
 - Existing terms this sits on ([`collective_terms_roadmap.md`](./collective/collective_terms_roadmap.md)): the 10% stays the same while who holds it changes: today Sasha as steward, partly funding shared infrastructure; through 2027–2028 it moves step by step to an entity the members govern. **Cap (Sasha, 2026-11-25 18:06 MST):** the 10% runs until the member's revenue grows 10x from where it was on joining, then renews on the same terms unless either side decides not to.
 
 ### F4 · Partner brings a community, Sasha runs the process: 66 / 33
 - **66% Sasha / 33% partner** when the partner brings their community and Sasha runs the process (Sasha, 2026-12-03, as recorded in issue #738). The verbatim was not found in the repo.
-- **Guess:** this is the live form of product-brief row 7 («Провожу для твоих клиентов», earlier written 50/50) and of the white-label host split in [`community_whitelabel_spec.md`](./community_whitelabel_spec.md) (earlier 50/50). The brief's figures should be aligned to this once Sasha confirms (risk R3).
+- This is the live form of product-brief row 7 («Провожу для твоих клиентов», earlier written 50/50) and of the white-label host split in [`community_whitelabel_spec.md`](./community_whitelabel_spec.md) (earlier 50/50). Both aligned to 66/33 on 2026-12-19 (issue #747; Sasha, 2026-12-19 05:48 MST, on R3: «сделай прямо сейчас»). Not a gift, not a Licence share: a split of the revenue from a community the partner brought.
 
-### F5 · Licensee → licensor, node → network: 10% as a licence condition
-- **10% of revenue, a condition of the licence, not a gift** (Sasha, 2026-12-19 04:21 MST: «ок, все да, делай.»). It matches the promise already on the site: «Going commercial? 10% revenue share, you keep your brand.» (`src/locales/en/common.json`, `footerCommercialLine`).
-- **Who issues the licence:** Integral Transformation Inc. (2026-12-19 04:21 MST; **hypothesis until a lawyer**). Until then the licensor in `LICENSE.md` is Sasha personally.
+### F5 · Licensee → licensor, node → network: the Licence share (Лицензионная доля), 10% as a licence condition
+- **Licence share: 10% of revenue above a free tier of $1,000 per month, a condition of the licence, not a gift** (rate: Sasha, 2026-12-19 04:21 MST: «ок, все да, делай.»). **Free tier: Evolver's choice, 2026-12-19** (decided in the issue #747 brief on Sasha's R3 «сделай прямо сейчас»): it survives, because it matches the Distributor Agreement already in force and the promise already on the site: «Going commercial? 10% revenue share, you keep your brand.» (`src/locales/en/common.json`, `footerCommercialLine`).
+- **Door 3** (see Names): the Licence share is what commercial use of the platform's method and materials costs.
+- **Who issues the licence:** Integral Transformation Inc. (2026-12-19 04:21 MST; **hypothesis until a lawyer**). Until then the licensor in `LICENSE.md` is Sasha personally. **Unchanged** (R8 stays open: Sasha, 2026-12-19 05:48 MST, «пока оставляем так»).
 - This is the one flow that is **enforceable by contract**, unlike F2. That is the whole difference between a gift and a condition, and it is why the two must never be mixed in wording.
 
 ### F6 · Player → platform: tokens for the strong model
@@ -75,10 +112,10 @@ flowchart LR
   P[Player] -- "F1 price set by the author" --> A[Author of a module]
   P -- "F7 tip" --> A
   P -- "F6 tokens for the strong AI" --> G[Platform and the game]
-  A -- "F2 voluntary gift ~10%, buyer came through the free part of the game" --> G
-  F[Founder in the collective] -- "F3 10% of sales" --> C[Founder collective]
+  A -- "F2 Gift to the game, ~10%, voluntary, buyer came through the free part of the game" --> G
+  F[Founder in the collective] -- "F3 Collective share, 10% of sales, replaces the gift" --> C[Founder collective]
   PT[Partner with a community] -- "F4 66% Sasha / 33% partner" --> S[Sasha runs the process]
-  L[Licensee or node] -- "F5 10% of revenue, licence condition" --> LI[Licensor: Integral Transformation Inc., hypothesis]
+  L[Licensee or node] -- "F5 Licence share, 10% above $1,000/month, licence condition" --> LI[Licensor: Integral Transformation Inc., hypothesis]
   G -- "F6 model cost via Lovable" --> M[Model provider]
   I[Investor or lender] -- "F8 capped rev share or debt, no equity" --> LI
   LI -. "steward now, entity the members govern later" .- C
@@ -98,14 +135,14 @@ Ranked by what can hurt most. Each row: what, where it shows, a ready option.
 
 | # | Risk or inconsistency | Where | Ready option (guess) |
 |---|---|---|---|
-| R1 | **Gift versus condition blur.** F2 is a gift on trust; F5 and F3 are conditions. A buyer, a lawyer or a tax office reads one word («10%») for three different obligations. | F2, F3, F5 | Three names, used everywhere: **gift** (F2), **licence share** (F5), **collective share** (F3). Never «commission» or «tithe» for F5. |
+| R1 | **Gift versus condition blur.** F2 is a gift on trust; F5 and F3 are conditions. A buyer, a lawyer or a tax office reads one word («10%») for three different obligations. | F2, F3, F5 | **Resolved 2026-12-19.** Sasha, 05:48 MST: «выбери каждому». Names: **Gift to the game** / Дар игре (F2), **Collective share** / Доля коллектива (F3), **Licence share** / Лицензионная доля (F5). See «Names» at the top. Never «commission» or «tithe» for any of them. |
 | R2 | **The open-ledger idea contradicts F2.** [`etalon_birth_and_money_flow.md`](../core/etalon_birth_and_money_flow.md) pays contributors by weight of contribution, a split among many; F2 rejects any payout to bringers and any shared pot (Sasha 2026-11-22: a «legal, financial, accounting and tax nightmare»). | F1, F2 | Mark the ledger idea as the **later stage** the partner offer already names («next stage: recursive, automatic split at purchase»), not part of v0.1. |
-| R3 | **Old numbers still on pages.** `LICENSE.md` and `DISTRIBUTOR_AGREEMENT.md` carry the 66.6/33.3 and 90/10 author split and Path B «10% above $1,000/month»; product-brief rows 7 and 8 carry 50/50 and «10% Sasha, part to Collective»; F4 says 66/33; F5 says 10% with no free tier. | F4, F5 | The licence text pass (next step) is where these are reconciled. Decide in one line whether the **$1,000/month free tier** survives under F5. |
+| R3 | **Old numbers still on pages.** `LICENSE.md` and `DISTRIBUTOR_AGREEMENT.md` carried the 66.6/33.3 and 90/10 author split and Path B «10% above $1,000/month»; product-brief rows 7 and 8 carried 50/50 and «10% Sasha, part to Collective»; F4 says 66/33; F5 said 10% with no free tier. | F4, F5 | **Resolved 2026-12-19.** Sasha, 05:48 MST: «сделай прямо сейчас». Old figures replaced by the current model in every file that carried them (issue #747). **Free tier survives** (Evolver's choice): Licence share = 10% of revenue above $1,000 per month. |
 | R4 | **Tax reading of F2.** A recurring % tied to sales is income in substance, whatever it is called (the partner offer cites Duberstein 1960). Crypto and minimal KYC do not help; low KYC aimed at tax reads as evasion. | F2 | The game declares what it receives and pays tax on it. Accountant before first money, as already written. |
 | R5 | **Enforcement gap in F2 and F3.** A gift cannot be enforced; a founder leaving the collective can stop paying. | F2, F3 | Accept it for F2 (that is what keeps it a gift). For F3 keep leave-anytime and the 10x renewal; rely on the benefit, not the stick. |
 | R6 | **Attribution: «came through the free part of the game».** Who counts as brought? Today the game remembers a player's first visit, no time limit; the refinement narrows it to the free part. Self-reported monthly counts can drift. | F2 | Keep first-visit memory (`ref`) and the monthly self-report; add a visible, public list of givers (already in the licence draft) so trust is social. |
 | R7 | **Single point of failure in the money path.** All money runs through one entity and one person; the model cost sits on a personal card until January. | F6, F8 | January: company card (decided). Keep the 2027–2028 handover in [`collective_terms_roadmap.md`](./collective/collective_terms_roadmap.md) as the long fix. |
-| R8 | **Licensor identity.** The licence is issued by Integral Transformation Inc. only as a hypothesis; `LICENSE.md` names Sasha personally; moving it needs the copyright holder's assignment or a new grant. | F5 | Lawyer question, first on the list: assign or exclusively license the rights to the company. |
+| R8 | **Licensor identity.** The licence is issued by Integral Transformation Inc. only as a hypothesis; `LICENSE.md` names Sasha personally; moving it needs the copyright holder's assignment or a new grant. **Stays open** (Sasha, 2026-12-19 05:48 MST: «пока оставляем так»; the licensor is not changed anywhere). | F5 | Lawyer question, first on the list: assign or exclusively license the rights to the company. |
 | R9 | **Strong-AI tokens: cost above price.** If model cost per task rises faster than the token price, each player loses us money. | F6 | Price per task with a margin, review monthly; cheap model stays free so the free part never breaks. |
 | R10 | **Name collision.** «MY AI» belongs to Snap Inc. and «PRO-AI» has a pending application ([roadmap](./roadmap.md), night session item 7). | F5, F6 | Not a money flow, but it blocks a licence that names the product. Lawyer check before any logo. |
 
@@ -115,11 +152,11 @@ Ranked by what can hurt most. Each row: what, where it shows, a ready option.
 
 | Layer | What it is | May a fork change it? | What a fork owes |
 |---|---|---|---|
-| **Core** (ring 1: the laws of the world, the etalon protocol, the shared graph, the licence itself) | What stays the same | A fork may copy and run it. A change to the core is not a fork; it is a **proposal**, ratified by practice. A fork that rewrites the core stops being «compatible with Etalon». | F5: 10% of revenue as the licence condition. Keeps the seal only while the core is intact. |
+| **Core** (ring 1: the laws of the world, the etalon protocol, the shared graph, the licence itself) | What stays the same | A fork may copy and run it. A change to the core is not a fork; it is a **proposal**, ratified by practice. A fork that rewrites the core stops being «compatible with Etalon». | F5: the Licence share (10% of revenue above $1,000 per month) as the licence condition. Keeps the seal only while the core is intact. |
 | **Frames** (ring 2: module format, slots, the etalon check, the seal) | The membrane that lets modules plug in | May extend, must stay **shape-compatible** so modules still plug in. | Same F5; the seal is the only defence that works at a distance. |
-| **Content** (ring 3: villages, shops, modules, prices) | What people build | Fully free: **your shop is yours** (Shop & Village). The author owns their module and sets the price. | Nothing to the licensor on a sale the author made alone; F2 only when the game brought the buyer. |
+| **Content** (ring 3: villages, shops, modules, prices) | What people build | Fully free: **your shop is yours** (Shop & Village). The author owns their module and sets the price. | Nothing to the licensor on a sale the author made alone; the Gift to the game (F2) only when the game brought the buyer, and for a collective member the Collective share (F3) instead. |
 
-- **What «forkable» means in law today.** Code is PolyForm Noncommercial 1.0.0: anyone may read, copy and run it non-commercially. Docs and methodology are CC BY-NC-SA 4.0. Commercial use runs through the Distributor Agreement (10% above a free tier). v0.1 keeps that shape and calls the 10% **a licence condition** (F5).
+- **What «forkable» means in law today.** Code is PolyForm Noncommercial 1.0.0: anyone may read, copy and run it non-commercially. Docs and methodology are CC BY-NC-SA 4.0. Commercial use runs through the Distributor Agreement (Licence share: 10% above a $1,000/month free tier). v0.1 keeps that shape and calls the 10% **a licence condition** (F5).
 - **The honest limit.** Nothing stops a hostile copy from ignoring the licence; the defence is not a lawyer but three things: the **seal** (only the original can say «compatible with Etalon»), the **shared graph** (value is in the network, which a copy does not carry), and the **name** («the gift is free, the system is paid, the name is permanent», [the three terms](../05-reference/the_three_terms.md)).
 - **Boundary rule in one line (guess):** *a fork may change anything a village may change; it may not change what the world needs in order to stay one world.*
 - **Open:** where exactly the line between frames and core falls for the licence text (a clause listing the protected core is the clean way); decided together with the licence, with a lawyer.
@@ -142,7 +179,7 @@ Ranked by what can hurt most. Each row: what, where it shows, a ready option.
 
 ### 4.4 Overall sustainability
 
-**Verdict (guess):** sustainable in structure, **unproven in numbers**. No flow above has yet carried real money end to end: no partner has given a gift, no licensee has paid the 10%, no token has been sold. [`monetization_strategies.md`](./monetization_strategies.md) and the current-status row in the roadmap hold the actual revenue; this file does not.
+**Verdict (guess):** sustainable in structure, **unproven in numbers**. No flow above has yet carried real money end to end: no partner has given a gift, no licensee has paid the Licence share, no token has been sold. [`monetization_strategies.md`](./monetization_strategies.md) and the current-status row in the roadmap hold the actual revenue; this file does not.
 
 | Test | Reading |
 |---|---|
@@ -158,12 +195,14 @@ Ranked by what can hurt most. Each row: what, where it shows, a ready option.
 
 ## 5. Open before the licence text
 
-1. **Free tier** under F5: does the $1,000/month free tier of the current Distributor Agreement survive? (R3)
+1. ~~**Free tier** under F5: does the $1,000/month free tier survive?~~ **Resolved 2026-12-19** (R3; Sasha, 05:48 MST, «сделай прямо сейчас»): it survives (Evolver's choice). Licence share = 10% of revenue above $1,000 per month.
 2. **Token price and pack sizes;** Lovable payments or Stripe. (F6)
 3. **Verbatims** for F3 and F4 and the 2026-12-15 21:00 refinement of F2: the lines are carried from issue #738; Sasha or Hark points to the file, or the roadmap gets them.
-4. **Aligning old numbers** in `LICENSE.md`, `DISTRIBUTOR_AGREEMENT.md`, product-brief rows 7 and 8, and `etalon_birth_and_money_flow.md`: all in the licence-text pass. This file does not edit them.
-5. **Licensor:** Sasha personally or Integral Transformation Inc.; assignment of rights. (R8)
+4. **Aligning old numbers** in `etalon_birth_and_money_flow.md` (the other files were aligned 2026-12-19, issue #747). That file is a later-stage hypothesis (R2).
+5. **Licensor:** Sasha personally or Integral Transformation Inc.; assignment of rights. (R8; Sasha, 2026-12-19 05:48 MST, «пока оставляем так»: stays open, unchanged everywhere.)
 6. **Tip mechanics:** rail, receipts. (F7)
+7. ~~**Double payment:** a collective member who is also an author pays the Collective share and the gift?~~ **Resolved 2026-12-19** (Sasha, 06:05 MST: «Слушай автор и фаундер это один человек, так ведь?!!»): the Collective share replaces the gift; never both on one sale. See «Names».
 
 ## Genealogy
+- 2026-12-19 issue #747: «Names» section (R1 resolved), three doors, author = founder rule, R3 resolved, free tier kept; old numbers reconciled in the licence texts, product brief, white-label spec, monetization strategies and the partner docs; `SOCIAL_CONTRACT_TEXT` aligned to F2.
 - 2026-12-19 v0.1 from issue #738, the roadmap block «Business model decisions» (2026-12-19 04:21 MST), [`partner_offer.md`](./modular_collaboration/partner_offer.md), [`set-assembly.md`](./set-assembly.md), [`collective_terms_roadmap.md`](./collective/collective_terms_roadmap.md), [`license-revision-draft.md`](./license-revision-draft.md), [`shared-world-rules-synthesis.md`](../core/synthesis/shared-world-rules-synthesis.md), `LICENSE.md` and `DISTRIBUTOR_AGREEMENT.md`.

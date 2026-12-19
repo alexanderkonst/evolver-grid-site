@@ -41,7 +41,7 @@ The game brings you players for free. The 10% is how you keep that engine going 
 - **Modules are unique businesses** that sell a clearly described, measured result, not a commodity. So there is no competition between modules inside the game.
 - **Gift, not commission:** an obligatory 10% tied to sales is a commission in substance, whatever it's called. The 10% is a firm social norm (Sasha 14:14: «слишком мягко… надо быть более прямыми»), but nothing enforces it: no contract, no penalty, no removal for not giving. That keeps it a gift. Between partner and game, nothing for a legal system to hold: no contract, only trust (Sasha 14:15). What remains is one narrow question on the receiving side: gifts that arrive in the game's wallet are still money the game receives, so how the game records them (income or gift, in which country) is the one thing to check with an accountant or lawyer before real money moves.
 - **Gift, not donation:** "donation" reads as giving to a charity or nonprofit; the game is neither.
-- Replaces canon 66.6/33.3 and 90/10 author splits for partner modules at this stage (those assumed payment inside the platform).
+- Replaces canon 66.6/33.3 and 90/10 author splits for partner modules at this stage (those assumed payment inside the platform). Name: **Gift to the game** (Дар игре); superseded 2026-12-19, see [`../business-model.md`](../business-model.md) F2.
 
 ## Tax: what holds in any legal system (Hark, 2026-11-22 14:2x, for Sasha's question)
 

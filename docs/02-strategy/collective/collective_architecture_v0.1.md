@@ -23,7 +23,7 @@ COLLECTIVE: its own space in the game; opens at a working unique business;
   ├─ 5 Mini-hackathons      build a real thing together in a day
   └─ 6 Rhythm               all of it on one lunar cycle
         ↓
-Terms: 10% rev share, steward now → member-governed entity (2027–28). No equity.
+Terms: Collective share (10% of all sales while a member, capped at 10x), steward now → member-governed entity (2027–28). No equity.
 ```
 
 ## The parts: what each is, its power, its result
@@ -37,7 +37,7 @@ Terms: 10% rev share, steward now → member-governed entity (2027–28). No equ
 | 4 | Scaling experts | A team of experts in growing a business (sales, marketing, finance, legal, ops) who serve the collective's founders | Founders get what a solo founder can't afford alone | A next stage of revenue with a named expert beside them | The team exists (Sasha, 2026-11-25); its page is to write |
 | 5 | Mini-hackathons | Short shared sprints (one day or a weekend): founders build one real piece together (landing, offer, funnel, AI routine) | Momentum and proof in a day, not a month | A shipped thing by the end of the day | Prior: Network School hackathon 2026-01-24 (logs); /bring-your-module |
 | 6 | Rhythm | The lunar cycle (Equilibrium): low weeks gather and plan, high weeks lead and harvest | Everyone moves on the same beat without meetings for meetings' sake | Planning and harvest at fixed points of the month | natural_work_rhythms.md, Equilibrium, FMF dates on Last Quarter |
-| 7 | Terms | 10% rev share; who holds it moves from steward to a member-governed entity | Fair, simple, no equity | One line anyone can read | collective_terms_roadmap.md |
+| 7 | Terms | Collective share, 10%; who holds it moves from steward to a member-governed entity | Fair, simple, no equity | One line anyone can read | collective_terms_roadmap.md |
 | 8 | Landing | The public page that explains all of the above, entry by invitation | One place that says what the collective is and why join | A founder who can decide yes or no | collective_landing_draft_v1.md (v1, not published) |
 | 9 | Shared infrastructure | One stack for all members: the platform, cockpit, AI, payments, landings, templates | No founder builds the basics alone | Tools ready on day one | The platform itself (findyourtoptalent.com), templates in docs/templates |
 | 10 | Media synergy | A shared media resource: each member's content amplifies the others (channels, cross-features, shared stories) | Reach of the whole collective, not one person | More eyes on each business | To describe |
