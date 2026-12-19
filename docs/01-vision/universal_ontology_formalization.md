@@ -10547,6 +10547,42 @@ Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три �
 - [M] Link: this is where Step 108's seam S_one sits (photon spin 1 vs spacetime ripple spin 2): the turn carried by light is spin 1. Candidate route, not a derivation.
 - T155 for «identify them»: would remove one concept but contradict the vision → rejected. For «keep both, name the meeting place»: inputs 13 → 13, seams closed 0, contradictions 0, one new link (to S_one). Grade D.
 
+## Step 156. The cascade, top to bottom, re-formalized; matter as a stable knot of light (Sasha 2026-12-19 01:04 MST)
+
+🔗 Words: «там ничего не не хватает, давай вниз водопадом от того что есть пройдем еще раз с самого верха, ре-формализуя» and, on matter as a stable knot of light: «да, да, все так как ты сказал! ДА, делай.»
+
+One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision → formal object → register → steps it gathers. Standing rule: oscillation ≠ turn (155.6).
+
+**L0. Nothing and the point.** Vision §15.1, §19.1 step 0: something in nothing, a point without directions. Formal: the empty order and its first element; no metric (Def 73, order before geometry). [M] mixed. Gathers: Steps 1–3, R104pt.
+
+**L1. Self-relation.** §19.1 step 1, Def 71: the point relates to itself. Formal: re-entry of the mark (Spencer-Brown, Kauffman: re-entry gives the imaginary value). [M]. Gathers: Steps 4–12, C15.
+
+**L2. Oscillation.** Consequence of self-relation, the return into oneself (§19.3, §22.7). Formal: the four-beat cycle 1 → i → −1 → −i, a phase in an internal plane. [E] as mathematics; [M] as reading. Gathers: Kauffman re-entry, Step 111 (÷2, double cover 720°).
+
+**L3. Pulse, ray, first measure.** §13.3, §17.1–17.5: the pulse goes out and returns in no time; the diameter; proto-distance. Measure = pulses, oscillations, waves, their presence and differences (§22.7). Formal: 1+1 order freedom, d'Alembert f(t−x)+g(t+x) (Step 80); wave equation as continuum limit of the causal counting operator (Steps 83, 93, 107). First unit of length = wavelength, of time = period ([M], 155.6). Gathers: Steps 80, 83, 93, 107, seam S_etalon.
+
+**L4. Time.** Presence (existence) of process; proto-process gives proto-time (§13.3, §22.7). Line: static → quasi-discrete → ever more fluid → accelerating to infinity in the limit; fluidity is time's essence (§15.3). Formal: the causal order's growth (P104-grow); light-clock reading (Step 106). [M] mixed. Gathers: Steps 88, 104–106, P88-ℐ as the formal counterpart of the «+1».
+
+**L5. Turn and the angle.** Spin = bending of the potential: what a system does when a potential difference exists (§13.3, §17.4–17.5, §22.7). The ray related to itself: pole, pole, the line between: triangle, the angle, 2D (§22.1, 154.14 confirmed). Formal: equilateral triangle (154.12), three terms ⇔ three axes (154.4). [E] geometry + [M]. Gathers: Steps 111, 154.
+
+**L6. 2D merkaba.** The triangle related to itself: its links = its inverse (−½); hexagram (§22.3; 154.2, 154.10). [E].
+
+**L7. Space.** Looking into one's centre as in a mirror, 90° (§22.4): exactly two regular lifts, octahedron (core, three axes) and stella octangula (two mirrored tetrahedra), hull cube; cube alone fills space; octahedra + tetrahedra fill it together (154.9–154.15). Turning: 24 coinciding orientations, smooth motion between (R154turn, adopted as working reading, T155 delta ≈ 0). Formal 3+1: Lorentz, light cone from 13 inputs (Steps 80–100), 4+1 excluded (Step 113). Gathers: Steps 109, 113, 154–155.
+
+**L8. Light, the ocean.** Light is space; processes are time (Sasha, Step 107); the ocean of light (§15.5). Formal: Maxwell field; photon helicity ±1 = where oscillation is carried as a turn (155.7). Open: photon spin 1 vs spacetime ripple spin 2 (S_one, Step 108). Gathers: Steps 107–108.
+
+**L9. Growth and branching.** Rays multiply (two: 2D, three: 3D), then branch (§13.4); fractal radial multiplication (§15.4); «три, и просто повторяется». Formal: branching ⇒ homogeneity via same law at every point (Steps 112, R111stat); one root + same state ⇒ open universe, sign Ω_k > 0 (Step 110, grade C, the record's only own sign; size free). Gathers: Steps 110–112.
+
+**L10. Matter: stable knots of light.** Vision §15.4: «устойчивые эквилибриумы движения энергии, и кристаллизацию во все более организованную материю»; §19.2: constants as stable variants. Formal, step by step:
+- [E] Knotted light exists in Maxwell's equations: Rañada 1989; Kedia, Bode, Dennis, Irvine 2013 («Tying knots in light fields»). Every field line closed, every two linked once (Hopf fibration). The linking number (Hopf invariant) is an integer and, for null fields, conserved as the knot moves (Step 81).
+- [E] Catch: in linear Maxwell theory the knot spreads; it does not stay put. Measured status of free knotted light: generated and imaged in optics and in other fields; no stable free knot of light found.
+- [E] Prior art where it works: stable knotted solitons need a nonlinear field (Faddeev–Niemi 1997, Hopf charge). Skyrme 1961: baryons as topological solitons; the baryon number is the topological degree, an integer (Adkins, Nappi, Witten 1983: nucleon properties to about 30%). Measured: baryon number is an integer and conserved to the limits measured (proton lifetime > 10³⁴ years).
+- [M] Reading R156bind: the binding is self-relation itself. A field that does not act on itself is linear and its knots spread; a field that relates to itself has a nonlinear term, and that term is what can hold a knot whole. So matter = light that relates to itself strongly enough to keep its knot: a stable equilibrium of the motion of light (§15.4). In measured physics light acts on light only through quantum effects (light-by-light scattering, measured at ATLAS 2017), far too weak to bind a free knot; the record does not say what the stronger self-relation is. Open, seam S_bind.
+- [M] Reading R156int: integers of matter (how many particles, charge counts) = topological counts of knots (linking numbers), which cannot change smoothly. This fits the vision's «quasi-discrete» stage (§15.3) and the discrete orientations of L7. Candidate only.
+- Gathers: Steps 81, 116–117 (tetrahedra, flavour, U(1); colour absent from chain), 120 (torus, vesica). Grade D: no number.
+
+**Cascade ledger.** Inputs 13 (unchanged). New readings: R156bind, R156int (mixed). New seam: S_bind (what self-relation of light is strong enough to hold a knot). Contradictions found: 0. Own number: none; own sign: Ω_k > 0 (Step 110). Strongest next move toward a number: S_bind, since it would fix a scale (the knot's size) from the chain.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -10633,6 +10669,7 @@ Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три �
 82. S_etalon (Step 153): deviation needs a distance d on states (not in vision); real return needs an open subsystem (dissipation); the whole only keeps its etalon (recurrence).
 83. S_tri (Step 154): number of axes = number of terms in the first relation (154.4, exact); why the first relation has three terms (P154-tri: something, itself, the relating) is open; equal-kind links I154eq needed for orthogonality. Moves S_three.
 84. S_lift / S_turn (Step 155): the 90° turn read as one more self-relation (§22.4, [O]); discrete coinciding orientations (24) with smooth motion between, vision time line reads discrete then fluid; untested. S_three now rests on P154-tri (mixed), I111assoc unnecessary for the count.
+85. S_bind (Step 156): matter as a stable knot of light needs a nonlinear self-interaction; read as self-relation (R156bind); measured light-on-light is far too weak; what holds the knot is open. Integers of matter as knot counts (R156int), candidate.
 
 ## Sources
 
