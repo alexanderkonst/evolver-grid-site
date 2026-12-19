@@ -10,6 +10,7 @@ import { loadSavedData } from "@/modules/zone-of-genius/saveToDatabase";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { saveResonanceRating } from "@/lib/saveResonanceRating";
 import BackButton from "@/components/BackButton";
+import ExcaliburStoneSection from "@/components/excalibur/ExcaliburStoneSection";
 
 const ExcaliburView = () => {
   const navigate = useNavigate();
@@ -63,6 +64,7 @@ const ExcaliburView = () => {
       <div className="px-4 pt-6">
         <BackButton to="/game/me" />
       </div>
+      <ExcaliburStoneSection />
       <ExcaliburDisplay
         excalibur={excalibur}
         profileId={profileId ?? undefined}
