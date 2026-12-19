@@ -8,6 +8,26 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-15"></a>
+## Row 15 · Honest judge
+
+### 2026-12-19 17:15 MST · FAIL
+Checked: PR [#768](https://github.com/alexanderkonst/evolver-grid-site/pull/768) (merged 16:42), main at the time of judging. Docs only; every acceptance item read in the files themselves.
+
+- **Contract** (Когда строитель говорит «готово» · Было: мог принять его слово · Стало: могу прочитать короткий договор и вердикт отдельного судьи): **FAIL.**
+  - PASS: judge step is in [autopilot-button.md](../templates/autopilot-button.md) (step A7a, §1.2, Check 12, changelog 0.6.0); [AGENTS.md](../../AGENTS.md) exists and points to the router, the Bar and the judge rule; the general etalon [honest-judge.md](../templates/honest-judge.md) is linked from the router, the templates index and the Autopilot etalon; the file is not an orphan.
+  - PASS: first row judged: a real verdict ([row 2c](#row-2c)) is linked from the roadmap row.
+  - **FAIL: «contracts exist on all open rows».** [row-contracts-2026-12.md](./row-contracts-2026-12.md) stops at Row 16. Rows 17 (Theory of Everything), 18 (knowledge graph) and 19 (Equilibrium clock) are open in the table and have no contract. Rows 17 and 18 were in the table (15:38) before the PR merged.
+- **1 · Player path and quests: PASS.** The row is the rule that guards every other row; it adds nothing the player sees.
+- **2 · Shifts on the skill tree: PASS.** Its own shift is in rule 11 form in the contracts file.
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check: PASS.** Plain words; one rule per line; «the human reads a short contract, not the code».
+- **5 · Design to the etalon bar: PASS (docs).** Follows the etalon header; no orphan.
+- **6 · Live walk: not applicable, docs only.**
+- **Fix:** add a contract (Когда · Было: мог · Стало: могу + acceptance checks, from each row's own text, no new scope) for rows 17, 18, 19 to row-contracts-2026-12.md, and add one line to the file saying new rows get their contract when they are added. Then set the row to «merged … waits on the judge» again.
+
+---
+
 <a id="row-2c"></a>
 ## Row 2c · Requirements and Fibonacci prices on all buttons and modules
 
