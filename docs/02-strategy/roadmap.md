@@ -268,6 +268,7 @@
 | 6 | **$37 upgrade-shift**: refreshed presentation (infographic template), placed after the first offer sentence; live price untouched | 2b | S | not started |
 | 7 | **Форум проекта** (rename the level-1 space) + forum Phase B (Cloudflare Worker + KV, PR #723) | Cloudflare token valid (now Invalid, code 1000) | M | blocked (token) |
 | 8 | **Shop opens in the Village** (spec merged #732) with the Fibonacci price dropdown | 2c | L | not started |
+| 8b | **Order in the spaces** (Sasha, 2026-12-19 05:54 MST: «еще одна задача это навести порядок в пространствах. Тот который назван FMF надо поменять ему название. Разберись… Она широкая, и это в правильный момент надо делать… ЭТО АРХИВАЖНО!!!»). See «Step 8b in detail» below | 4, 7, 8 | L | not started |
 | 9 | **Console visual design**: deep integral synthesis, then design, then build | 2a | L | not started |
 | 10 | **Guided play script** for Sasha's acceptance walk (one lunar round), before/after screens of every change | 4–8 | S | not started |
 | 11 | **January prep only (no sending):** list for Excalibur group sessions from people Sasha invited on LinkedIn; wave-1 letters stay drafts until his yes per text | — | S | not started |
@@ -288,6 +289,21 @@ Dropped by Sasha: witnesses (a shift counts when another person notices it) and 
 **4.5 One closed hall** (on the Village map). Every building is open except one: the Excalibur circle with Sasha, visible from the first day. Tapping its door shows «Открывается, когда меч вынут» and the four signals (4.1) with the player's own state. When D is logged the door opens onto the same booking as 4.1. **Accept:** a new player sees the closed hall on day one; after D the door opens.
 
 Order inside step 4: 4.4 and 4.2 first (they carry the shift), then 4.1 and 4.5 (one data record, two surfaces), then 4.3 (needs #739). One agent per surface.
+
+#### Step 8b in detail: order in the spaces (Sasha, 2026-12-19 05:54 MST, verbatim above; «ЭТО АРХИВАЖНО!!!»)
+
+**Why at this point:** after step 4 (the closed hall and the Uniqueness line live on the Village map), step 7 (the level-1 space becomes «Форум проекта») and step 8 (the shop gets its place), and before step 9 (console visual design), step 10 (guided play script) and step 12 (polish layers). Earlier would be renamed twice; later would bake the mess into the design and the play script.
+
+**The known case:** the Village place `fire-circle` (`src/data/villagePlaces.ts`, route `/build/fmf`) is **named «FMF»**, the name of a product (the three-day Founder-Market Fit session), not of a place. **Decision (Evolver):** the place takes its own name **«Fire Circle»** (RU «Круг огня»), matching its key, its picture (a domed hall around a fire bowl) and its element; FMF stays the name of the session held there (line: «Where FMF meets, one per moon.»). The route `/build/fmf` keeps working; any new route redirects.
+
+**The whole task:**
+1. **Inventory** every space a player can stand in: the level-1 panel spaces, the Village places (`villagePlaces.ts`), the rail (`railPlaces.ts`), panes (`PLACE_BY_PANE`), rooms (`placeRooms.ts`), shell routes (`shellRoutes.ts`), page titles (`pageTitles.ts`). One table: key · shown name EN/RU · route · pane · element · what happens there · which product/module lives inside.
+2. **One rule for names:** a space is named for **what it is as a place**, never for a product, a programme or a price; products live inside places. One name per space across map, rail, panel, page title, locale files and docs.
+3. **Find the mess:** product-named places (FMF), two names for one place, one name for two places, places with no door, doors to nowhere, routes that land in the wrong place (e.g. Reception and Fire Circle sharing panes with the Quest Board and Workshop).
+4. **Fix:** rename by the rule; map his order of spaces (collective, matchmaking, Equilibrium, AI console, learning, Форум проекта, shop, 05:27) onto the places; redirects for every changed route; locale EN/RU/ES; docs updated in one pass (documentation etalon).
+5. **Proof:** before/after table of every space, the Village map and the level-1 panel as screenshots, all old links still land.
+
+Core-flow rule holds: start screen, intro, reveal, themes untouched in meaning and copy. Anything that changes what a place *is* (merging or removing a space) goes to the pile, not decided alone.
 
 #### Step 12 in detail: polish layers (Sasha, 2026-12-19 05:42 MST: «добавь в роадмэп задачу по полному прогону по сайту с тестированием с целью QA. И последующим исправлением багов и улучшению дизайна и навигации. У нас есть эталон под это, используй. И обновляй и улучшай его… Это после выполнения всех задач роамэпа на декабрь начнем слой или два или три полировки. Или больше даже! Может и улучшений! Оптимизаций!»)
 
