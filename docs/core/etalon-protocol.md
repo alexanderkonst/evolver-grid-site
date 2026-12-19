@@ -115,6 +115,20 @@ The cards and feeds (`/etalons.json`, `/holomaps.json`) stay public: seeing is t
 
 **When the architecture itself changes** (e.g. skill trees restructure): cards hold pointers, not copies, and every table is regenerated from cards on push. So a structural change is: change the spec (major version), migrate the cards with one script, push; CI recalculates everything. Cost is one migration script, not a hand rewrite.
 
+### Protection of the core as every touch updates the whole (Sasha, 2026-12-18)
+> Sasha, 2026-12-18 16:59 MST, verbatim: «Кстати, реально же лонч сиквенс! Дальше любое касание системы - обновляет всю систему включая самое самое ядро, так? Нужны ли какие-то автоматические системы защиты? или рано? или можно фазово это делать?»
+
+*(Evolver, recommendation; confidence high on the principle, medium on the phase triggers)* Yes, a launch sequence: every run may enrich what it touches, and the core is touched too. Protection is needed now, but only the cheap kind; the rest comes in phases, each switched on by a real trigger, not by a date. Rule: **touches flow freely at the edge, slowly toward the core.** Like a tree: leaves change daily, the trunk by rings.
+
+| Phase | Trigger | Protection |
+|---|---|---|
+| 0 · Now (one author + agents) | already true | (1) **Add, never break** (guard above): meaning changes are a major version and wait for the author's yes. (2) **Core list**: the Meta-Etalon, this protocol, the ToE, core product flows and the start screen change only with Sasha's yes to that exact change; agents may propose, not write. (3) **Trail**: every enrichment logged in the card's changes line; git keeps every version, so any step can be rolled back. (4) **CI gate**: `etalons:check` must pass on every push. |
+| 1 · First outside authors | first adopted or confirmed module | Their card changes only with their yes; a diff of meaning (not wording) is shown to them; core files get an owners rule in the repo, so a pull request touching them needs Sasha's review. |
+| 2 · Many authors, money moving | first author payout | Tellings that trigger payment pass verification (micro-phenomenology markers) and a fraud check; a meaning change to a module with paying shifts waits a cool-down and can be reverted within it. |
+| 3 · Self-governance | authors ask to steward | Each part of the whole is governed by those who hold its modules; the core keeps a slow, high bar (several yeses). |
+
+**Why not more now:** heavy locks before outside traffic exist would slow the one thing that matters at this stage, the whole learning from use. **Why not less:** the core is touched by every run, and one drifting sentence in the core changes every etalon that reads it.
+
 ## 8. The test (decides v2, or a step back)
 v1 **earns v2** (a public spec page and an import path from other repos) if, by **2027-01-15**, one of these happens:
 1. **S9 test (Hark):** two etalons from different authors combine through `feeds` with no manual mapping.
