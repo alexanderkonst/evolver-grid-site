@@ -249,6 +249,9 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-19 — Technologies as buttons: shift, function, facet, prism, cycle for all 213 (Sasha, 2026-12-18 23:23 MST, verbatim in [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) §0.1; issue #716)
+- First pass written, docs only: [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) (214 rows: 1–213 plus 104b; what we see, what the library gives as a whole, what opened). Status: Evolver's readings, guesses, waiting on Sasha's check.
+
 ### 2026-12-18 23:38 MST — Seven-wave map: key modules forming full chains, then all wave-1 letters (Sasha, verbatim: «так погоди. Пиши все письма для первой волны. Но для этого сначала делай ее таксономию, находи ключевые модули которые образуют полные цепочки. Когда у нас будет эта карта по первым 7 волнам, только тогда мы можем написать письмо каждого, верно? делай»)
 - **Status:** drafted 2026-12-19 on issue #717 (docs only; nothing sent). Map: [seven-wave-map.md](modular_collaboration/seven-wave-map.md) (one chain of 5–7 authors per category 1–7, next-order whole per wave, hand-offs, where calibration waves 1–3 went). Wave-1 letters (six, DRAFT) in [campaign-01/letters/wave-1/](modular_collaboration/campaign-01/letters/wave-1/); five new adopted cards in `docs/modules/adopted/`. Next (his): yes or edits on each letter's exact text and recipient; letters for waves 2–7 only after the map is read and approved.
 
