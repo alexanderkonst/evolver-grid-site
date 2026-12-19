@@ -247,6 +247,17 @@
 
 ## 📋 Active Backlog
 
+### 2026-12-19 04:21 MST — Business model decisions; AI paid by tokens; the AI as the one-next-thing recommender (Sasha, verbatim; status: decided unless marked)
+
+**Business model (verbatim):** «ок, все да, делай.» to Evolver's two asks → (1) licensee → licensor and node → network: **10% of revenue as a licence condition** (not a gift), as already promised in the game footer; (2) the licence is issued by **Integral Transformation Inc.** (hypothesis until a lawyer). Evolver assembles one business-model document (every money flow: who pays whom for what) and answers Sasha's 2026-12-15 questions (risks, forkability and its boundary, precedents, sustainability); then the licence text; lawyer and publishing only on Sasha's yes.
+
+**AI paid by tokens (verbatim):** «Платная сильная модель - один из пунктов. Как насчет просто токены, люди покупают токены, нам стоят сколько-то эти токены. Пока просто через лавабл на ту же карточку мою личную, а потом переключимся в январе (поставь на январь) на карточку компании.» → people buy tokens; our model cost runs through Lovable on Sasha's personal card for now. **January:** switch billing to the company card. Open (Evolver's): token price and pack sizes; how the sale is taken (Lovable payments vs the Stripe rule «Страйп пока не трогай», which stays until Sasha lifts it).
+
+**The AI recommends (verbatim):** «ПОГОДИ-КА. ЗНАЧИТ НАШ ИИ МОЖЕТ НЕВЕРОЯТНО КРУТО ПОРЕКОМЕНДОВАТЬ ЧЕЛОВЕКУ ЧТО-ТО. ПОСЛАТЬ 1 ИНФОГРАФИКУ ОПРЕДЕЛЕННУЮ В НЕДЕЛЮ НАПРИМЕР. рекомендовать один курс за раз (рекомендации могут висеть). И вот так можно придумать ряд использований таких в игре. Что самое сочное здесь ты видишь?»
+- Evolver's answer (guess, for Sasha's check): the juiciest is **one next thing, chosen to move the player along the main quest** (`docs/core/synthesis/hero-main-quest-draft-2026-12.md`): the AI sees which Excalibur signal the player is on (Моё · Узнали · Нужно · Обмен) and picks from the whole library the one infographic, course, button or person that moves that signal. Recommendations wait in place until taken.
+- Already in the code to build on: `suggest-next-quest`, `suggest-main-quest`, `library-advisor`, `send-weekly-matches-digest`, `proactive-match-proposal`, `your-ai-console`, `your-ai-turn`.
+
+
 ### 2026-12-19 02:55 MST — Sasha's answers to the autopilot forks; Book of Infographics release; trainings as bundles; the multi-level shop and the shop of shops (Sasha, verbatim; status: decided unless marked)
 
 **Forks (verbatim answers to Evolver's seven recommendations):**
