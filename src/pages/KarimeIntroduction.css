@@ -504,3 +504,9 @@
 .ki-contact .ki-atmosphere :is(img, video) { filter: saturate(.55) brightness(.75); opacity: .55; }
 .ki-contact::before { background: linear-gradient(180deg, #2b2523 0%, rgba(43,37,35,.55) 30%, rgba(43,37,35,.6) 70%, #2b2523 100%), radial-gradient(ellipse 700px 380px at 50% 60%, rgba(196,148,154,.18), transparent 70%); }
 .ki-contact { padding-block: 160px; }
+/* v1.3: the neon thread runs down the left, through every section to the end of the page. */
+.ki-below { position: relative; }
+.karime-introduction .ki-thread { position: absolute; z-index: 2; top: 0; left: 0; right: auto; width: auto; height: auto; pointer-events: none; overflow: visible; opacity: .6; }
+.karime-introduction .ki-thread path { fill: none; stroke: #f2b8cf; stroke-width: 1.2; vector-effect: none; filter: drop-shadow(0 0 3px rgba(255,140,200,.9)) drop-shadow(0 0 10px rgba(255,120,190,.45)); }
+.ki-footer { position: relative; z-index: 1; }
+@media (max-width: 760px) { .karime-introduction .ki-thread { opacity: .45; } }

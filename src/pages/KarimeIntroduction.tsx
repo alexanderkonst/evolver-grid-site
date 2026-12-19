@@ -1,6 +1,6 @@
 // v1.0 (2026-12-18): upgraded from the Unique Business sessions of 2026-12-12 and 2026-12-17
 // (myth v3.0, ideal client v3.0, the threshold). Previous version frozen at /karima/v0.9.
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import SEO from "@/components/SEO";
@@ -47,6 +47,43 @@ const EMBERS = Array.from({ length: 16 }, (_, i) => ({
   animationDuration: `${7 + ((i * 3) % 6)}s`,
   "--ki-drift": `${((i * 29) % 60) - 30}px`,
 }) as React.CSSProperties);
+
+// The neon thread: it leaves the phoenix's ring (8 o'clock), slips behind the cannabis, sinks into the moss,
+// and re-emerges here, running down the left side of the whole page as a long, quiet sinusoid to the very end.
+const NeonThread = () => {
+  const ref = useRef<SVGSVGElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = ref.current?.parentElement;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.scrollHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const { w, h } = box;
+  let d = "";
+  if (w && h) {
+    const phone = w < 761;
+    const x0 = phone ? 0.36 * w : 0.42 * w; // where the thread leaves the hero image
+    const xc = phone ? 12 : Math.max(26, (w - 1200) / 2 - 56); // its lane on the left
+    const amp = phone ? 7 : 20;
+    const period = phone ? 900 : 1500; // a long, stretched sine
+    const entry = phone ? 260 : 420;
+    d = `M ${x0} 0 C ${x0} ${entry * 0.45}, ${xc + amp} ${entry * 0.55}, ${xc} ${entry}`;
+    const step = period / 4;
+    let y = entry, k = 0;
+    while (y < h) {
+      const xa = xc + (k % 2 === 0 ? -amp : amp);
+      d += ` S ${xa} ${y + step * 1.1}, ${xc} ${y + step * 2}`;
+      y += step * 2; k++;
+    }
+  }
+  return (
+    <svg ref={ref} className="ki-thread" aria-hidden="true" width={w || 1} height={h || 1} viewBox={`0 0 ${w || 1} ${h || 1}`}>
+      {d && <path d={d} />}
+    </svg>
+  );
+};
 
 const KarimeIntroduction = () => {
   const { pushTemporarySkin } = useSkin();
@@ -112,10 +149,9 @@ const KarimeIntroduction = () => {
           </div>
         </section>
 
+        <div className="ki-below">
+          <NeonThread />
         <main id="ki-main" tabIndex={-1}>
-          <svg className="ki-thread" aria-hidden="true" viewBox="0 0 100 1000" preserveAspectRatio="none">
-            <path d="M60 0 C 92 60, 30 120, 62 190 S 28 330, 58 420 S 92 560, 60 650 S 26 800, 56 880 S 80 960, 64 1000" />
-          </svg>
           <div className="ki-credential-band">
             <div className="ki-container">
               <ul className="ki-credentials" aria-label="Background and qualifications">
@@ -261,6 +297,7 @@ const KarimeIntroduction = () => {
             </div>
           </div>
         </footer>
+        </div>
       </div>
     </GameShellV2>
   );
