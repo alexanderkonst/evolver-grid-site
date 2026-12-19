@@ -19,7 +19,7 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Dear Dr. Davies, dear Dr. Dart,
 >
-> «The Most Significant Change (MSC) Technique: A Guide to Its Use» (2005) turns people's own stories of the change that mattered most into evidence for learning. Its own troubleshooting names a step that gets lost: feeding the selection back to the tellers.
+> «The Most Significant Change (MSC) Technique: A Guide to Its Use» (2005) turns people's own stories of the change that mattered most into evidence for learning. Its own troubleshooting names a step that gets lost: «Feedback is being forgotten».
 >
 > We keep an open map of methods for human change, each credited to its author. MSC sits in it, under your names, as the part where a person's own story of their change becomes evidence others can trust: https://github.com/alexanderkonst/evolver-grid-site/blob/main/docs/modules/adopted/most-significant-change.md There each story stays owned by its teller, so the feedback travels with it.
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the story becomes evidence that pays, and it stays with its teller» ✅ · (2) body 197 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: Davies & Dart, MSC Guide 2005; steps and limitations as summarised at https://en.wikipedia.org/wiki/Most_significant_change_technique (opened 2026-12-18; Guide ch. 3 itself not opened) (module map B39) ✅ · (4) gift exists: ✅ card [`most-significant-change`](../../../../modules/adopted/most-significant-change.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «the story becomes evidence that pays, and it stays with its teller» ✅ · (2) body 194 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: Davies & Dart, MSC Guide 2005; quote «Feedback is being forgotten» from the Guide itself, ch. 3 «Troubleshooting» (official copy https://www.mande.co.uk/wp-content/uploads/2005/MSCGuide.pdf, opened 2026-12-18; replaces the earlier Wikipedia summary) (module map B39) ✅ · (4) gift exists: ✅ card [`most-significant-change`](../../../../modules/adopted/most-significant-change.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
-*Notes:* «Dr.» for both: both did PhD work on MSC (wiki). Dart's company: Clear Horizon.
+*Notes:* «Dr.» for both: the Guide's own inquiry box reads «Dr Rick Davies» and «Dr Jessica Dart» (2005). Addresses printed there: rick@mande.co.uk; Jessica Dart at Clear Horizon (2005; current address to confirm). One recipient per email, so Sasha decides one letter to each or one to Rick Davies first. *(Recalibrated 2026-12-18, Evolver: unlock sentence now quotes the Guide; body shorter.)*

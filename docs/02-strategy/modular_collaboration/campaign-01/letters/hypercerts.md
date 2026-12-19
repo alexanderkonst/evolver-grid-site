@@ -2,14 +2,14 @@
 id: campaign-01/letters/hypercerts
 status: "DRAFT, not sent"
 etalon: invitation-to-a-respected-author v0.3.0
-to: "Hypercerts Foundation (person to find)"
+to: "Holke Brammer, founder and director, Hypercerts Foundation"
 module_map_row: B19
 card: docs/modules/adopted/hypercerts.md
 channel: "Sasha's email (Gmail), one recipient per letter"
-address: "to find"
+address: "to find (personal); route: team@hypercerts.org or hypercerts.org/contact"
 state: letter drafted
 ---
-# Invitation: Hypercerts Foundation (person to find) (DRAFT, not sent)
+# Invitation: Holke Brammer, Hypercerts Foundation (DRAFT, not sent)
 
 Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md) · the whole: [the-whole.md](../the-whole.md) · etalon: [invitation-to-a-respected-author.md](../../../../templates/invitation-to-a-respected-author.md)
 
@@ -17,7 +17,7 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 
 > **Subject:** «Add, never break», as a part of an open map of human change
 >
-> Dear <name to find>,
+> Dear Holke Brammer,
 >
 > Hypercerts keep records of work that others add to, each signed and kept by its author, under the rule «Add, never break: old records stay valid». The open part in your own frame: «outcome payments», named as a later direction.
 >
@@ -31,6 +31,6 @@ Campaign: [campaign-01](../README.md) · wave 1 · state: [state.md](../state.md
 >
 > Aleksandr Konstantinov · https://www.linkedin.com/in/alexanderkonstantinov1/
 
-**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «outcome payments get a proof that lives inside the owned record» ✅ · (2) body 198 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: hypercerts.org quotes «Add, never break: old records stay valid», «No blockchain or tokens»; «outcome payments» as a later direction (module map B19, rows 92 and 153) ✅ · (4) gift exists: ✅ card [`hypercerts`](../../../../modules/adopted/hypercerts.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
+**Calibration run (2026-12-18, Evolver, etalon v0.3.0):** (1) one-line unlock: «outcome payments get a proof that lives inside the owned record» ✅ · (2) body 198 words (counted with `str.split`, URLs count as one) ✅ ≤200 · (3) named piece: hypercerts.org quotes «Add, never break: old records stay valid», «No blockchain or tokens»; «outcome payments» as a later direction (module map B19, rows 92 and 153); recipient from [hypercerts.org/about](https://www.hypercerts.org/about) (opened 2026-12-18): Holke Brammer, «Founder and director … Leads the Foundation, its strategy and its partnerships» ✅ · (4) gift exists: ✅ card [`hypercerts`](../../../../modules/adopted/hypercerts.md) on main 2026-12-18, `author` field shows their names · (5) one free ask ✅ · (6) easy no ✅ · (7) full-strength truth: the whole is stated as what it is and does; no results or numbers claimed ✅ · (8) together: three other authors named and the next-order whole in one sentence ✅
 
-*Notes:* Recipient person to find (a named founder or the foundation's contact); the letter stays one recipient.
+*Notes:* Recipient: Holke Brammer, founder and director (hypercerts.org/about, opened 2026-12-18). Route: team@hypercerts.org or the contact form, unless a personal address or a connector is found (his Bluesky: holke.xyz; GitHub: holkexyz). Full name in the salutation until we know how he signs; the letter stays one recipient. *(Recalibrated 2026-12-18, Evolver: salutation filled; body unchanged.)*
