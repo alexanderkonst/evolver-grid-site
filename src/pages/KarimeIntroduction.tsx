@@ -37,7 +37,7 @@ const THRESHOLD = [
   "You don’t want someone to put out this fire. You want someone to cross it with you, so it can change you.",
 ];
 
-// Light layers cut from the hero image: each breathes on its own rhythm (fire flickers, ring and lotus glow, moon shimmers).
+// Light layers cut from the hero image: each breathes on its own rhythm (fire flickers, the neon on the ground and the lotus glow, moon shimmers).
 const HERO_LAYERS = ["moon", "lotus", "ring", "cannabis", "fire"];
 
 // Slow embers rising from the fire (decorative).
