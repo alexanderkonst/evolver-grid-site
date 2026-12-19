@@ -49,12 +49,28 @@
 4. It offers a new, valuable wholeness compared with the previous view: of knowing as such, of human nature and of reality.
 His judgment: «Думаю что наше уже такое.»
 
-### The value of this new wholeness (Evolver's formulation, for his yes)
+### The value of this new wholeness (Evolver's formulation; approved by Sasha 2026-12-19 02:02 MST: «да. круто!»)
 - **One act, all the way down.** A single act, self-relation, read level by level, gives the point, oscillation, the ray and light's speed, time as the presence of process, the angle, three dimensions, light, growth and matter (formalization Steps 154–158). The founding statement fits in one line; the inputs are listed (13) and open to inspection.
 - **Knowing is inside physics, not outside it.** The first act of the world is a relation of something to itself; the step that makes space three-dimensional is a whole looking into its own centre and seeing itself (vision §22.4). The knower and the known are one process at different depths. Knowing as such gets a place in the same chain as light and matter.
 - **Human nature on the same law.** A person, like a knot of light, is a pattern held by continuing self-relation, by breathing (vision §21, §22.8). Inner work, becoming aware of oneself, and cosmology are one law at different scales.
 - **Accepted science, joined.** Causal order and waves (Sorkin; d'Alembert), relativity's light cone, Maxwell's field and its knots (Rañada; Kedia, Irvine), the Hopf map, de Broglie's internal clock, dynamic stabilization (Kapitza; Paul), Coxeter's geometry: each kept as it is, each placed at its step. The new part is the joining: one chain from one act, with quality flowing into quantity through one function per step (Step 158).
 - **Honest edge.** Frame and structure are in place; one testable sign (an open universe); the route to own numbers is named (frequencies as the tones of the geometry of space). That route, not a claim, is what we invite people into.
+
+### Has this been done before? (Sasha 02:02: «А этого не сделано было еще? если не было, то в чем ценность которая высвобождается?»)
+Nearest earlier attempts, each with what it lacks for this whole (Evolver, from known literature, not an exhaustive survey):
+- Arthur M. Young, *The Reflexive Universe* (1976): a process from light to matter to life to humans, turning at a midpoint; closest in spirit; no stepwise formal derivation of physics, no ledger.
+- Christopher Langan, CTMU: reality as self-processing, self-reference at the root; philosophical, no stepwise physics with measured status.
+- Ken Wilber, integral theory (AQAL); Whitehead, process philosophy: integrate knowing and being; do not derive physics.
+- David Bohm, implicate order; Fritjof Capra, *The Tao of Physics*: physics beside mysticism as parallels, not one chain.
+- Wolfram Physics Project; causal set theory (Sorkin): physics from simple rules or order, stepwise; no inner side, no mystical source.
+- Spencer-Brown and Kauffman: self-reference as the first act, with imaginary values; not carried down to matter.
+To our knowledge none joins all four of Sasha's criteria in one record: stepwise physics with stated assumptions, one-line axiom, accepted theories joined, and the inner side (knowing, human nature, mystical insight recorded verbatim) inside the same chain.
+
+### The value released
+- **For knowing:** inner work and science stop being two worlds. Becoming aware of oneself (the 90° look into one's centre) is the same act that makes space; a person can study the universe by the same act they use to know themselves.
+- **For science:** every accepted theory gets its place on one map, and the seams between them become named research directions (spin 1 vs 2, what fixes the breathing frequencies, the cell's tones). A route to numbers is named.
+- **For people and teams:** the law «a whole holds by breathing through its cells» (§21, §22.8) is the same for a knot of light, a person and a collective; practices and technologies (the Phase Shift library) get one ground.
+- **For collaboration:** the authors of the modules see their work as a part of a larger whole and can be invited as such; the living bibliography is that map.
 
 ### Where the novelty is (Sasha 2026-12-19 01:57 MST, verbatim)
 > «погоди как раз наоборот же, новизна в невиданном синтезе, еще и с включением мистического инсайта.»
