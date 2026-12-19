@@ -5,6 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import GameShellV2 from "@/components/game/GameShellV2";
+import KarimeIntroductionBackground from "@/components/landing/KarimeIntroductionBackground";
 import { useSkin } from "@/contexts/SkinContext";
 import "./KarimeIntroduction.css";
 
@@ -36,6 +37,9 @@ const THRESHOLD = [
   "You don’t want someone to put out this fire. You want someone to cross it with you, so it can change you.",
 ];
 
+// Light layers cut from the hero image: each breathes on its own rhythm (fire flickers, ring and lotus glow, moon shimmers).
+const HERO_LAYERS = ["moon", "lotus", "ring", "cannabis", "fire"];
+
 // Slow embers rising from the fire (decorative).
 const EMBERS = Array.from({ length: 16 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
@@ -65,7 +69,13 @@ const KarimeIntroduction = () => {
         <a className="ki-skip-link" href="#ki-main">Skip to introduction</a>
         <section className="ki-hero ki-hero-night" aria-labelledby="ki-title">
           <div className="ki-atmosphere" aria-hidden="true">
-            <img src={HERO_IMAGE} alt="" fetchPriority="high" width="2624" height="1632" />
+            <div className="ki-scene">
+              <img src={HERO_IMAGE} alt="" fetchPriority="high" width="2624" height="1632" />
+              {HERO_LAYERS.map((name) => (
+                <img key={name} className={`ki-layer ki-layer-${name}`} src={`/karime/introduction/hero-layer-${name}.webp`} alt="" width="2624" height="1632" decoding="async" />
+              ))}
+              <div className="ki-mist" />
+            </div>
             <div className="ki-embers">{EMBERS.map((e, i) => <span key={i} style={e} />)}</div>
           </div>
           <header className="ki-header ki-container">
@@ -228,6 +238,8 @@ const KarimeIntroduction = () => {
           </section>
 
           <section id="ki-contact" className="ki-contact ki-section" aria-labelledby="ki-contact-heading">
+            {/* The sanctuary film from v0.9, now the quiet backdrop of the invitation. */}
+            <KarimeIntroductionBackground />
             <div className="ki-container ki-contact-inner">
               <p className="ki-eyebrow">06 · An invitation</p>
               <p className="ki-manifesto-close">I turn venom into medicine<br />For those ready to cross the fire, not put it out</p>
