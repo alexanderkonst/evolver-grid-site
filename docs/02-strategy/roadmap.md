@@ -279,6 +279,7 @@
 | 10 | **Guided play script** for Sasha's acceptance walk (one lunar round), before/after screens of every change | 4–8 | S | not started 2026-12-19 06:29 (waits on 4–8) |
 | 11 | **January prep only (no sending):** list for Excalibur group sessions from people Sasha invited on LinkedIn; wave-1 letters stay drafts until his yes per text | — | S | not started 2026-12-19 06:29 (January prep, after the build rows) |
 | 12 | **Polish layers (after rows 0–11 are done; as many layers as keep paying):** a full site run as QA, then bug fixes, design and navigation improvements, optimisations. See «Step 12 in detail» below | 0–11 | L, repeats | not started 2026-12-19 06:29 (waits on 0–11) |
+| 13 | **AI and Uniqueness waves** (Sasha, 2026-12-19 06:51 MST: «ИИ, и уникальность - там тоже будем искать волнами людей… чтобы коммуникация у нас была сразу холоническая, не кусочная»): the two lenses on the seven waves are written ([seven-wave-map § Two lenses](modular_collaboration/seven-wave-map.md)); next, fill 5–7 real people per cell from public sources, each with their part in one sentence; letters stay drafts, nothing sent | — | M | in progress 2026-12-19 06:53: frame done, names to find |
 
 #### Step 4 in detail: five level mechanics (Sasha, 2026-12-19 05:37 MST: «Свидетели… Летопись… эти отбрасываем. Остальное делаем - поставь задачи в роадмэп. Только пропиши их качественно - сейчас некоторые звучат как фантазии, их нужно красиво, сильно и элегантно приземлить.»)
 
