@@ -35,7 +35,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 ## Meta-description
 - **Level / parent:** L2 · parent [meta-template.md](./meta-template.md). Lands in sub-facets 2.14 Messenger and 2.15 Bulletin board of [module-map-facet-2-i-game.md](../core/synthesis/module-map-facet-2-i-game.md).
 - **Siblings:** [invitation-strategy.md](./invitation-strategy.md) (who comes in, in which wave: the people who fill the rooms), [invitation-operations.md](./invitation-operations.md), [integral-synthesis.md](./integral-synthesis.md) (the method that produced this card).
-- **Built on (link, not copy):** [roadmap.md](../02-strategy/roadmap.md) entries 22:16 and 22:21 (rooms, Lead, Leadership Circle, read-only first, no Telegram, `ForumSource`, `src/data/rooms.ts`); build spec [issue #714](https://github.com/alexanderkonst/evolver-grid-site/issues/714).
+- **Built on (link, not copy):** [roadmap.md](../02-strategy/roadmap.md) entries 22:16, 22:21 and 22:22 (rooms, Lead, Leadership Circle, read-only first, no Telegram, a forum: `/etalon/forum`, `ForumSource`, `src/data/forumBoards.ts`; open fork Newest/Top, see synthesis §7); build spec [issue #714](https://github.com/alexanderkonst/evolver-grid-site/issues/714).
 - **As a part of the whole:** the module is the canon, the room is how it changes; people who bring a module meet the people who develop it beside the module itself, in view of everyone.
 
 ## The core move
