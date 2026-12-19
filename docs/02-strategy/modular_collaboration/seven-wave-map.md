@@ -112,6 +112,11 @@ Alternates: Integral Life (Ken Wilber, B62 †) · Alfie Kohn (B61 †) · Raph 
 
 ## Wave 3 · Founders of unique businesses that sell packaged transformation; shift-method authors
 
+> **Who to look for: people who have already pulled their Excalibur** (Sasha, 2026-12-19 04:33 MST, verbatim: «добавь как-то ссылку может на это в то место где в январе мы будем писать волнам людей, и одна из волн - люди которые уже яркие уникальные бизнесы построили (как мы их найдем кстати запиши еще туда вопрос разрешить). Вот можно их пытаться найти таких, которые уже Экскалибур вытащили успешно.»)
+> - Yardstick: the four signals of [Excalibur pulled](../../07-technology/excalibur_technology.md#excalibur-pulled-four-signals-the-initiation) (Моё · Узнали · Нужно · Обмен). A wave-3 founder passes all four in public view: one offer said in one breath, recognized as them, asked for, paid for.
+> - **Open question, to resolve before January: how do we find them?** Evolver's first guesses, unchecked: (1) public signals of all four (a one-line offer on their site, testimonials in their clients' words, a waitlist or a sold-out cohort); (2) people the bibliography and the shift library already name as authors of a shift they sell; (3) asking each accepted wave-1/2 contact «who do you know that…»; (4) Sasha's own field. Warm contacts stay Sasha's.
+> - Wave 4 («founders ready to take out their Excalibur») uses the same four signals to see where each one stands.
+
 **1. What this wave is.** People who already sell a transformation in a package, in their own authentic form, and authors of shift methods. They are the first human users and the best teachers of our shift-offer and shift-shop modules.
 
 **2. Key modules (from a gift to a packaged shift sold on proof).**
