@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: theory-formalization
 button: "One more step of the theory, written, checked and plain"
-version: 0.1.0
+version: 1.0.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -15,7 +15,7 @@ output: "His words in the vision (§, time, zone), a numbered step or addendum i
 examples: ["Step 154 with 154.1–154.15 (2026-12-18/19): triangle → hexagram → octahedron and 3D merkaba", "Step 155.6 (2026-12-19): oscillation ≠ turn, a correction recorded as a standing rule", "Step 156–157 (2026-12-19): the cascade top to bottom; matter as a knot held by breathing"]
 feeds: []
 summary: "How a step of the theory is made: words first, vision read in full, claims tagged and checked, prior art and measurement named, ledger, plain answer"
-status: "DRAFT v0.1 (2026-12-19), created on Sasha's request 01:11 MST from what worked this session; meaning awaits his yes"
+status: "v1.0 (2026-12-19), meaning approved by Sasha 01:59 MST («да»)"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Theory formalization: one step, done right
@@ -36,3 +36,4 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 
 ## Changes
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
+- v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
