@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Etalon Protocol conformance check (docs/core/etalon-protocol.md §3).
-// Usage: node scripts/check-etalons.mjs [dir=docs/templates] [--strict]
+// Usage: node scripts/check-etalons.mjs [dir] [--strict]   (no dir = docs/templates + docs/modules/adopted, §5a)
 // --strict exits 1 if any file that carries a card is below L1.
 import fs from "node:fs";
 import path from "node:path";
@@ -8,19 +8,22 @@ import YAML from "yaml";
 
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
-const dir = args.find((a) => !a.startsWith("--")) ?? "docs/templates";
+const argDir = args.find((a) => !a.startsWith("--"));
+const DIRS = argDir ? [argDir] : ["docs/templates", "docs/modules/adopted"].filter((d) => fs.existsSync(d));
 const REQUIRED = ["protocol", "id", "button", "version", "author", "license", "parent",
   "etalon", "calibration", "attunement", "input", "output"];
 
-const files = fs.readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md" && f !== "registry.md");
-const ids = new Set(files.map((f) => f.replace(/\.md$/, "")));
+const files = DIRS.flatMap((dir) => fs.readdirSync(dir)
+  .filter((f) => f.endsWith(".md") && f !== "README.md" && f !== "registry.md")
+  .map((f) => path.join(dir, f)));
+const ids = new Set(files.map((f) => path.basename(f, ".md")));
 const rows = [];
 let failed = 0;
 const noEnrich = []; // protocol v1.4: `enrich` is optional but on by default; missing = warning, never an error
 
 for (const f of files) {
-  const text = fs.readFileSync(path.join(dir, f), "utf8");
-  const id = f.replace(/\.md$/, "");
+  const text = fs.readFileSync(f, "utf8");
+  const id = path.basename(f, ".md");
   const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
   let level = /Awakened holon: four fields/.test(text) ? "L0" : "-";
   const problems = [];

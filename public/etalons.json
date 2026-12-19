@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 52,
+  "count": 57,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -1546,6 +1546,131 @@
       "file": "docs/templates/unique-business-canvas.md",
       "fed_by": [
         "after-session"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18",
+      "id": "hypercerts",
+      "button": "Your record, owned by you",
+      "author": "Hypercerts Foundation",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Hypercerts protocol and its open lexicons stay the Hypercerts Foundation's and its partners'",
+      "etalon": "Each telling of a change is a record owned by the person who told it, kept in their own repository; others add evidence, evaluations, endorsements and funding under their own names; new records add, never break, the earlier ones",
+      "calibration": "Who wrote this record and where does it live (the person's own repository or a platform's database)? Is every addition signed by its author? Does the new telling link to the earlier ones without changing them?",
+      "attunement": "Write the checked telling as a record in the person's own repository and link it to their earlier tellings",
+      "input": "A checked telling (and the session self-ratings beside it)",
+      "output": "An owned, chained record of the change that any app can read and that a payment can point to",
+      "feeds": [
+        "pine-gilmore-progression-of-economic-value"
+      ],
+      "summary": "Hypercerts: records of work that others add to (evidence, evaluation, endorsement, funding), each signed and kept by its author; add, never break; no blockchain or tokens: the record step of the Proof-of-Change Loop",
+      "file": "docs/modules/adopted/hypercerts.md",
+      "fed_by": [
+        "micro-phenomenology-petitmengin-vermersch",
+        "outcome-rating-scale-fit"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18",
+      "id": "micro-phenomenology-petitmengin-vermersch",
+      "button": "A telling you can trust",
+      "author": "Claire Petitmengin & Pierre Vermersch (with Michel Bitbol on validity)",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the micro-phenomenological interview and the explicitation interview stay their authors' works",
+      "etalon": "A first-person telling of a shift that is a lived account of one specific moment, described with precision, and that holds as authentic and coherent",
+      "calibration": "Does the telling evoke one specific moment rather than a general opinion, describe how it was lived with precision, and stay authentic and coherent across the account and across the person's earlier tellings?",
+      "attunement": "Bring the teller back to one specific moment of the change and let them describe how it was lived, step by step",
+      "input": "A person's telling of their change (from the significant-change story or the session)",
+      "output": "A checked telling: the lived moment made explicit, marked authentic and coherent, ready to be recorded and chained",
+      "feeds": [
+        "hypercerts"
+      ],
+      "summary": "Petitmengin's micro-phenomenological interview, Vermersch's explicitation interview, and the validity criteria of Petitmengin & Bitbol (2009): the check step of the Proof-of-Change Loop",
+      "file": "docs/modules/adopted/micro-phenomenology-petitmengin-vermersch.md",
+      "fed_by": [
+        "most-significant-change"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18",
+      "id": "most-significant-change",
+      "button": "Your change, in your own story",
+      "author": "Rick Davies & Jess Dart",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the MSC technique and «The Most Significant Change (MSC) Technique: A Guide to its Use» (2005) stay their authors' works",
+      "etalon": "The person's own story of the most significant change they lived, gathered in their words, read aloud and discussed by the people around the work, with the reasons why this change matters",
+      "calibration": "Is it the person's own story of one change, in their words, with why it is significant to them, and has it been read and its value discussed by those who hold the work?",
+      "attunement": "Ask the one question: looking back, what was the most significant change for you, and why?",
+      "input": "A person who walked a shift (session, course, program) and the period to look back on",
+      "output": "A significant-change story with its why, selected and reflected back, ready to be checked",
+      "feeds": [
+        "micro-phenomenology-petitmengin-vermersch"
+      ],
+      "summary": "Rick Davies' and Jess Dart's Most Significant Change technique, «monitoring without indicators»: the gathering step of the Proof-of-Change Loop",
+      "file": "docs/modules/adopted/most-significant-change.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18",
+      "id": "outcome-rating-scale-fit",
+      "button": "Your change, rated every session",
+      "author": "Scott D. Miller & Barry L. Duncan",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the ORS, the SRS and Feedback-Informed Treatment stay their authors' works; the scales themselves are used only under their license (paper free for individual practitioners; electronic use only through authorized vendors)",
+      "etalon": "At every session the person rates, in under a minute, how their life is going in the areas that change through the work, and the guide uses the rating to correct course in real time; the series of ratings sits beside the telling as its numeric spine",
+      "calibration": "Is there a rating from the person at every session, made by the person and not the guide, and does the work change when the rating says it is not helping?",
+      "attunement": "Ask for the person's own short rating at the start of each session and adjust the work to what it shows",
+      "input": "A person in an ongoing shift (sessions, course, program)",
+      "output": "A session-by-session series of the person's own ratings, chained with their tellings",
+      "feeds": [
+        "hypercerts"
+      ],
+      "summary": "Miller & Duncan's Outcome Rating Scale and Feedback-Informed Treatment: a brief self-rating at every session, the numeric spine beside the telling in the Proof-of-Change Loop. The principle is adopted; the scales are used only under their license",
+      "file": "docs/modules/adopted/outcome-rating-scale-fit.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18",
+      "id": "pine-gilmore-progression-of-economic-value",
+      "button": "Paid for the change you can show",
+      "author": "B. Joseph Pine II & James H. Gilmore",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Progression of Economic Value, the Experience Economy and the Transformation Economy stay their authors' works",
+      "etalon": "Payment is released for the change a person demonstrably achieves, not for the hours, the session or the experience: the offer sits at the transformation stage and charges for the outcome",
+      "calibration": "Is the price tied to a demonstrated outcome (guarantee, success fee, or a share the customer releases afterwards), and is the demonstration the person's own checked telling?",
+      "attunement": "Move one part of the fee onto the demonstrated outcome, released when the person's checked telling shows the change",
+      "input": "An offer (session, course, program) and the person's checked, chained telling of their change",
+      "output": "A payment released on proof, split between the guide and the method's author",
+      "feeds": [],
+      "summary": "Pine & Gilmore's Progression of Economic Value (commodities → goods → services → experiences → transformations) and Pine's «charge for the demonstrated outcomes»: the payment step of the Proof-of-Change Loop",
+      "file": "docs/modules/adopted/pine-gilmore-progression-of-economic-value.md",
+      "fed_by": [
+        "hypercerts"
       ]
     }
   ]

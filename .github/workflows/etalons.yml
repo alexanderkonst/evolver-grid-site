@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "docs/templates/**"
+      - "docs/modules/adopted/**"
       - "docs/holomaps/**"
       - "docs/02-strategy/*holomap*.md"
       - "docs/05-reference/money-studies/money_holomap.md"
