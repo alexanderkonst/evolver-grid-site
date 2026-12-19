@@ -1,6 +1,8 @@
 import { memo, useEffect, useState } from "react";
 import { X, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { MOON_PHASES } from "@/lib/equilibrium-cycles";
+import { phaseVerbText } from "@/lib/phaseVerbs";
 
 interface PhaseTransitionEyebrowProps {
   /** Current lunar segment index (0-7). */
@@ -49,6 +51,7 @@ const PhaseTransitionEyebrowBase = ({
   // surface (or skip) the transition, mark the current phase as seen.
   const [previouslySeen, setPreviouslySeen] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     try {
@@ -97,6 +100,11 @@ const PhaseTransitionEyebrowBase = ({
           </>
         )}{" "}
         into <span className="not-italic font-medium">{toShort}</span>
+        {/* K-ENG-9: the new phase's verb, small and soft: «… moved into Clearing · release» */}
+        <span data-phase-verb="" className="not-italic font-normal opacity-70">
+          {" · "}
+          {phaseVerbText(currentSegmentIndex, t)}
+        </span>
       </span>
       <button
         type="button"
