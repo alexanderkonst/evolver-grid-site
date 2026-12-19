@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: shift-offer
 button: "An offer that names the shift and its price"
-version: 0.1.0
+version: 0.1.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -16,6 +16,7 @@ feeds: [product-map]
 shift: "173 Sell the Shift, Not the Content"
 summary: "One offer sheet per template, module or product: Point A in their words, what they will see and do at B, the line «Ты увидишь… и сделаешь…» / \"You will see… and you will…\", a self-checkable promise, price by depth of shift; carries PST 173"
 status: "draft (applied to the game modules, `game_of_being_you.md` §17, 2026-10-27); guarantee fork open for Sasha"
+changes: "0.1.1 (2026-12-19, Evolver, enrichment under etalon-protocol §7, add-only): §8 gains one line on where a craft is listed in the multi-level shop (its own space, act-button, the words «transformation» and «shift» earned), from issue #728; no meaning changed"
 when:
   - task: "Offer for a module / product / template"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
@@ -144,6 +145,7 @@ A mixed reading (A everywhere, B only on paid doors) is possible; that is also S
 - If the template carries no shift (a spec, a production line, a tool), write **Craft** and sell it as a skill or service: what it produces, how fast, at what quality. No "you will see".
 - If a module has a shift but no measurable B yet, write the **gap** and hold back the promise until a check exists. The offer line may still be used as an invitation, not as a promise.
 - A promise we cannot check is not made, however good it sounds.
+- **Where craft is listed (multi-level shop, 2026-12-19):** a craft is sold in the space of its own type (commodity, good, service or experience), with an act-button («Order», «Buy», «Book», «Reserve»), never in the Transformations space. The words «transformation» and «shift» are earned by passing the five tests in `docs/specs/shop/concept.md` §4.2, which restate this template's Point A, Point B and check.
 
 ## 9. After delivery
 - Record the check (victory + 1–10, the person's words, the real act) where the template says.
