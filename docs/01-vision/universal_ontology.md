@@ -139,6 +139,16 @@ Plain English: the 90° turn is looking into one's own centre as a whole and see
 
 Chain as it now stands (Sasha's words, arranged): something in nothing → self-relation → pulse and ray → triangle (the angle, 2D) → the triangle relates to itself again: 2D merkaba → looking into its own centre, 90°: octahedron, 3D merkaba, cube (3D, volume) → turning.
 
+### 22.7 Oscillation is not the turn; time; measure (00:51)
+
+> «в смысле!! конечно разные! колебание - следствие самоотношения, “поворот" это просто искривление потенциала, вот что мы называем словом “поворот” или “спин”. Это важно! Не ошибайся в этом больше, задокументируй!!!»
+
+> «время это присутствие (существование) процесса. Как только начинается прото-процесс, начинается прото-время. Это у нас уже тоже есть.»
+
+> «Ну пульс, колебание и волны - это и есть мера. Пульсация и волны. Их наличие и различия.»
+
+Plain English: oscillation and the turn are two different things. Oscillation is a consequence of self-relation (the return into oneself, §19.3). The turn, or spin, is simply the bending of the potential (as in §13.3: spin is what a system does when a potential difference exists). Time is the presence, the existence, of a process: as soon as a proto-process begins, proto-time begins (§13.3). Measure is pulse, oscillation and waves: their presence and their differences.
+
 ---
 
 ## 21. THE DECEMBER 16 RECOGNITION: The Whole Breathes Through Its Cells
