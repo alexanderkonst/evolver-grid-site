@@ -26,7 +26,7 @@ def parse_book(md):
         if m:
             rest = m.group(3) or ""
             rest = re.sub(r"(^| · )status: .*$", "", rest).strip()
-            cards[m.group(2)] = {"title": m.group(1), "caption": rest}
+            cards[m.group(2)] = {"title": m.group(1), "caption": rest, "dir": m.group(0).split("(book/")[1].split("/")[0]}
     cur = None
     for line in md.splitlines():
         h = re.match(r"^### ([IVX]+\.\d+) · (.+)$", line)
@@ -47,9 +47,11 @@ def parse_ts(src):
     return cards
 
 
-def check_spec(spec, book, ts):
-    """-> (status, detail)"""
+def check_spec(spec, book, ts, folder=None):
+    """-> (status, detail). `folder` is the spec's folder under book/; the same id in another folder is a different card."""
     cid = spec.get("id")
+    if folder and book.get(cid, {}).get("dir") not in (None, folder):
+        return "SKIP", f"same id, other folder: the Book's {cid} lives in book/{book[cid]['dir']}/"
     inb, ints = cid in book, cid in ts
     if not inb and not ints:
         return "SKIP", "not a Book card id"
@@ -80,7 +82,7 @@ def main(paths):
     failed = 0
     for p in paths or find_specs():
         spec = specmod.load(p)
-        status, detail = check_spec(spec, book, ts)
+        status, detail = check_spec(spec, book, ts, os.path.basename(os.path.dirname(os.path.abspath(p))))
         print(f"{status:<4}  {spec.get('id', p)}  book_sync   {detail}")
         failed += status == "FAIL"
     print(f"book_sync: {len(book)} BOOK.md ids, {len(ts)} reader ids, {failed} FAIL line(s)")
