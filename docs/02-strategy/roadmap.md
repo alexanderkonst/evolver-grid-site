@@ -258,7 +258,7 @@
 | # | Step | Depends on | Weight | Status |
 |---|---|---|---|---|
 | 0 | **Autopilot button** works end to end: one pass = read this table → advance the next step → write status here → log critical moments to the pile (`docs/02-strategy/autopilot-pile.md`) → report % done and Hark limit when asked | — | S | in progress (#743 / PR #745) |
-| 1 | **Unblock:** triage stale open PRs (#711, #710, #713, #671, #669, #650, #636, #572, #672): merge if green and still wanted, else close with a line why. Core-flow PRs #637, #642 stay held for Sasha's walk. QA in 3 shards (done 05:45) | — | S | not started |
+| 1 Also: the 11 old QA failures: title screen / Load Game → Jules (#748), page transitions → Codex (#749) (Sasha 2026-12-19 05:49: «пофикси (поставь задачу Jules / Codex)»); if either has no PR within 24 h, hand it to @claude. | **Unblock:** triage stale open PRs (#711, #710, #713, #671, #669, #650, #636, #572, #672): merge if green and still wanted, else close with a line why. Core-flow PRs #637, #642 stay held for Sasha's walk. QA in 3 shards (done 05:45) | — | S | not started |
 | 2a | **Game etalons** (level with initiation in every episode; action chain) + `game-core-loop-2026-12.md` with four loops (day, week, moon, year) | — | M | in progress (#742) |
 | 2b | **Uniqueness line** of the skill tree, gate = Excalibur session, $37 upgrade as «growth of visibility», shifts during and after Excalibur | — | M | in progress (#746) |
 | 2c | **Requirements + Fibonacci prices** on all buttons and modules; chain map | 0 (button etalon fields) | L | in progress (#744) |
