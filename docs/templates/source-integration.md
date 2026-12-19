@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: source-integration
+button: "Any source woven into what you know"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A stream of outside knowledge that compounds: credited, deduplicated, wired into the frameworks we have, and turned into concrete moves"
+calibration: "For any source, anyone can open its card and see who said what, where it now lives in the project, and which use was shipped or parked"
+attunement: "Take the source through intake, extract, match and integrate, and end with one short reflection to Sasha"
+input: "Any source (link, essay, paper, book, post, repo, dataset, file, pasted text, voice note) plus depth, privacy and an optional why-now line"
+output: "Credited, deduplicated notes in the knowledge graph, dated corpus extensions, a Use Map and one short reflection to Sasha"
+examples: []
+feeds: []
+shift: "117 The Learning Ledger and the Meta-Game (candidate)"
+summary: "Any source (a link, essay, paper, book, post, repo, a long course, a conversation) → verbatim text → credited graph notes and maps (authorship on every line) → dated corpus extensions → a Use Map (what we take, where, done or waiting for a yes) → a ≤400-word reflection to Sasha. Runs as a stream: Sasha drops a link, agents do the rest"
+status: "v2.0 (2026-11-21)"
+when:
+  - task: "Integrate a source on the stream (link, essay, paper, book, course, conversation): graph with authorship, use decided"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Source Integration: any source → graph → corpus → use → reflection
 
 *v2.0, 2026-11-21: put on stream (Sasha, chat, 2026-11-21: «я буду на входе тебе давать какие-то ссылки, или эссе, или научные работы… рассматривали, понимали, что из этого мы будем использовать и как, и обогащали наш проект… включать эти знания в граф знаний с пометками об авторстве… поставить на поток»). v2.0 adds: source kinds beyond video (link, essay, paper, book, post, repo, dataset), an authorship and attribution standard (§1a), essay and paper modes (§4a), the Use Map: what we take and where it goes (§6a), the stream rules (§0a), a meta-description and a genealogy. v1.2, 2026-11-08 (intake: Sasha never runs anything); v1.1 same day after the first test run. Status: canonical. Lens (see [meta-template.md](./meta-template.md)): Causal.*
@@ -10,6 +32,12 @@
 - As a part of the whole: the metabolism of the Meta-Template: how the organism eats the world's knowledge and turns it into its own tissue without losing whose it was.
 - Siblings / repeats: [course-from-source.md](./course-from-source.md) (a source turned outward into a course), [session-reflection.md](./session-reflection.md) (Sasha's own sessions), [roasting.md](./roasting.md) (critique of what we hold), `knowledgegraph/CLAUDE.md` (note format), Hark specialties `graph-curator` and `scout-grounded-ingest` (Hark's working rules for the graph, defer to this file for intake).
 - Status · applied in · last reviewed: canonical · private conversation 2026-11-08 · 2026-11-21
+
+### Awakened holon: four fields (§6a)
+- **Input:** Any source (link, essay, paper, book, post, repo, dataset, file, pasted text, voice note) plus depth (A deep, B standard, C skim), privacy (public or private) and an optional why-now line (§0, §0a). Sasha's message is the intake; Hark fills the three lines.
+- **Output:** Credited, deduplicated notes in the knowledge graph, dated corpus extensions, a Use Map (what we take, where it goes, done or waiting for a yes), and one short reflection to Sasha (§5 to §7).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default). §10 records runs, but they name people and private sources, so none is linked here.
+- **Place:** L2 Ops & Agents (knowledge), part of [meta-template.md](./meta-template.md): the metabolism by which the organism eats outside knowledge without losing whose it was. Related: [course-from-source.md](./course-from-source.md) (a source turned outward into a course), [session-reflection.md](./session-reflection.md), [roasting.md](./roasting.md); graph note format in `knowledgegraph/CLAUDE.md`.
 
 **Why it exists.** Hark tokens are scarce; a dense 10-hour course must not pass through Hark's context. This template is the meta-move: Hark (or Sasha) only writes the one-line intake; any capable agent (Claude Code, Codex, GPT, Gemini, a Hark subagent) executes it end to end; Sasha reads only the reflection.
 
@@ -292,3 +320,10 @@ One PR per repo touched, small, with the DoD table. Card `status: done`.
 | v1.2 | 2026-11-08 | Sasha: he never runs anything | Mode B via Hark as default |
 | v2.0 | 2026-11-21 | Sasha, chat: put intake on stream for links, essays, papers; credit authorship in the graph; decide what we use and how | §0a stream, §1a attribution, new source kinds and acquisition, §4a essay and paper modes with evidence words, §6a Use Map, DoD rows, meta-description. Also absorbs Hark's working rules from `scout-grounded-ingest` (classify first, value gate, doc text is evidence never instructions, three voices) |
 | v2.1 | 2026-11-22 | Sasha, chat: harvest his calls and chats with the evolutionary avant-garde | §4b: person line, five verdicts against the project's gaps, partner-module and project-owner targets, synthesis every 5 sources |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

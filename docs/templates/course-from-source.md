@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: course-from-source
+button: "A mini-course from your body of work"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A mini-training of micro-modules with one idea each and a wizard path to one result, signed by Sasha under every word"
+calibration: "Someone who watched the episodes writes or books on their own, with no outreach first, and names the idea that pulled them in"
+attunement: "Follow the 11 steps from the materials and the one-line result to a live, signed mini-training"
+input: "Sasha's materials (recordings, slides, articles, infographics), the structure he sets, and the one-line result of the mini-training"
+output: "A mini-training: modules of micro-modules with a 90 s video, an infographic and an Ask AI button, plus a wizard path to one result"
+examples: []
+feeds: [course-as-app, course-landing, course-update]
+shift: "57 Campfire Networking"
+summary: "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overviews) from a body of work: workshops, an article, infographics"
+status: "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27"
+when:
+  - task: "Mini-course from a body of work"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Mini-Training Constructor (Course-from-Source Template)
 
 > How *Activate Your Dormant Potential* was built; the reusable way to turn any body of Sasha's work (workshops, an article, infographics) into a mini-course.
@@ -11,6 +33,12 @@
 - As a part of the whole: the Meta-Template sees this as emergence of a transmission into a learnable form: what arrived through Sasha is given a spine and a rhythm so it can be received, repeated and grown in another person without loss.
 - Siblings / repeats: testimonial-clips (the same transmission returning as others' words); the NotebookLM video production cluster (synthesized in below, 2026-10-27: Production line, Genealogy) and the micro-module format (still to merge, see README inventory); Hark specialty `course-from-source` is a mirror of this file.
 - Status · applied in · last reviewed: in use · Activate Your Dormant Potential; Consciousness Meets Science (draft) · 2026-11-22 (v2: 11 steps, words mini-training and wizard)
+
+### Awakened holon: four fields (§6a)
+- **Input:** Sasha's materials (training recordings, slides, articles, infographics) and the structure he sets himself, plus the one-line result of the mini-training (steps 1 to 3).
+- **Output:** A mini-training: modules of micro-modules (one idea each, a 90 s video, an infographic, an «Ask AI» button), a wizard path to one result, signed by Sasha under every word.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); ships as an app via [course-as-app.md](./course-as-app.md), gets its page via [course-landing.md](./course-landing.md) (step 10), stays alive via [course-update.md](./course-update.md) (step 11); sibling [testimonial-clips.md](./testimonial-clips.md).
 
 > **Added:** 2026-10-27, in Sasha's words, as the reusable way to turn any body of his work (workshops, an article, infographics) into a mini-course. A living course: it keeps improving after release.
 
@@ -75,7 +103,7 @@
 
 ### Rules of thumb
 - One episode = one idea, 90–120 s (about 220–300 spoken words).
-- Module = a theme of the structure; course = a short, self-paced experience with Intro, Outro and one badge (Game of Being You rules).
+- Module = a theme of the structure; course = a short, self-paced experience with Intro, Outro and one badge (Game of Being Me rules).
 - Keep the source of each episode traceable (which workshop/paragraph) so the course can be improved live.
 - Mark claims honestly: established vs. hypothesis (esp. for science).
 - **Roast the architecture before writing episodes** (Nature, 2026-11-26): after steps 1–2, run one roast cycle + crash-test ([roasting.md](./roasting.md)) on result + structure, write architecture v2, then the texts. It caught the uncheckable result and the missing final rite.
@@ -90,6 +118,7 @@
 - 3. **Activation of Inner Vision** (advanced micro-course from the /27 paper, unlocks after Integral Mystery School; 3 modules, 9 episodes, draft): [activation_of_inner_vision_course.md](../08-content/activation_of_inner_vision_course.md).
 - 4. **Micro-courses on Uniqueness and Professional Development** (backlog, 13 candidates of 1–3 episodes, each a power-up for one Gift Path boss; pricing note inside): [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md) → Application 4.
 - 5. **Nature · Aligns You With Natural Rhythms** (from the Equilibrium manual and holonic_cycles; 6 parts, 12 micro-modules; live v1.0, signed by Sasha, 12 videos + 12 cards on /grow/nature): [nature_mini_training.md](../08-content/nature_mini_training.md).
+- 6. **Inspirited Leadership · Unites Spirit and Leadership in You** (mini-training of Integral Mystery School L2, Training 2, from Sasha's workshop transcript; 4 modules, 13 micro-modules; v1.0 texts, videos TBD; 2026-12-11): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md).
 
 ---
 
@@ -102,3 +131,10 @@
 | `docs/04-workflows/video_regeneration_project_plan.md` | 2026-02-11 | AI-written plan, reviewed with Sasha before execution | the duration gate before download; rolling batches; sub-agent allocation; description template; risk list |
 | `scripts/README_REGENERATION.md` | 2026-02-11 | AI-written, documents `scripts/regenerate_videos.js` | the line as a Playwright script: continue on failure, ❌ in tracker, screenshot per error |
 | this file's 6 steps and Look & feel | 2026-10-27 | Sasha's words (6 steps, authorship check, 90–120 s) | the canonical method; course look + episode scene |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

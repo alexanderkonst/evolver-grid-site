@@ -2,12 +2,14 @@
  * /bring-your-module: short partner intake form «Bring your module» (issues #383, #404).
  * Spec: docs/02-strategy/modular_collaboration/partner_intake.md; terms wording from partner_offer.md v2.1.
  *
- * Not linked from any screen: it becomes reachable when the public page goes live (Sasha's yes).
+ * Card form v1 (2026-12-17): the module is asked as an Etalon Protocol card (docs/core/etalon-protocol.md
+ * v1.2 §5); «connects» is picked from /etalons.json. Field copy is a draft for Sasha.
+ * Linked from /etalon as the second door (launch plan L5; Sasha's yes 2026-12-17).
  * Submit inserts one row into `partner_submissions`, then pings the `notify-partner-submission`
  * edge function (fire-and-forget) so Sasha is emailed at once. If the insert fails, the form
  * falls back to a prefilled email so it never dead-ends.
  */
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -28,7 +30,15 @@ import {
   toSubmissionRow,
   type PartnerFormInput,
   type PartnerSubmissionRow,
+  CARD_FIELDS,
+  CARD_FIELD_MAX,
+  cardCompleteness,
+  emptyCard,
+  type CardKey,
+  type ModuleCard,
 } from "@/lib/partnerIntake";
+
+type RegistryEtalon = { id: string; button: string };
 
 /** The address the site already notifies (waitlist and genius-offer edge functions). */
 const CONTACT_EMAIL = "alexanderkonst@gmail.com";
@@ -69,6 +79,24 @@ const BringYourModule = () => {
   const [email, setEmail] = useState("");
   const [projectUrl, setProjectUrl] = useState("");
   const [note, setNote] = useState("");
+  const [moduleCard, setModuleCard] = useState<ModuleCard>(emptyCard);
+  const [etalons, setEtalons] = useState<RegistryEtalon[]>([]);
+  const setField = (k: CardKey, v: string) => setModuleCard((c) => ({ ...c, [k]: v }));
+
+  // The open feed of the Etalon Protocol; if it does not load, «connects» falls back to free text.
+  useEffect(() => {
+    let alive = true;
+    fetch("/etalons.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { etalons?: RegistryEtalon[] } | null) => {
+        if (alive && d?.etalons) setEtalons(d.etalons.map(({ id, button }) => ({ id, button })));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const completeness = cardCompleteness(moduleCard);
   const [accepted, setAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +107,7 @@ const BringYourModule = () => {
     if (!name.trim()) return "Please add your name.";
     if (!isValidEmail(email)) return "Please add a valid email.";
     if (!normalizeUrl(projectUrl)) return "Please add a link to your project.";
+    if (completeness === "partial") return "Please fill the four starred fields of your module, or leave the whole card empty.";
     if (!accepted) return "Please accept the social contract to continue.";
     return null;
   };
@@ -101,6 +130,7 @@ const BringYourModule = () => {
       email,
       projectUrl: normalizeUrl(projectUrl) ?? projectUrl,
       note,
+      card: moduleCard,
       acceptedSocialContract: accepted,
       honeypot,
     };
@@ -158,8 +188,8 @@ const BringYourModule = () => {
       }}
     >
       <SEO
-        title="Bring your module | Game of Being You"
-        description="Bring your course, product or sessions into the Game of Being You."
+        title="Bring your module | Game of Being Me"
+        description="Bring your course, product or sessions into the Game of Being Me."
         path="/bring-your-module"
         noIndex
       />
@@ -190,12 +220,12 @@ const BringYourModule = () => {
           Bring your module
         </h1>
         <p className="text-base sm:text-lg" style={body}>
-          Bring your course, product or sessions into the Game of Being You. Players find your work inside the
+          Bring your course, product or sessions into the Game of Being Me. Players find your work inside the
           game's village and go to your own site to buy. You keep your site, your prices and your clients.
         </p>
         <p className="text-base sm:text-lg" style={body}>
-          Leave three things. We read your site, draft one card per offer and email them to you to confirm.
-          Nothing goes live without your yes.
+          Describe your module as one card below, or leave the card empty and we will draft it with you from
+          your site. Nothing goes live without your yes.
         </p>
       </header>
 
@@ -212,11 +242,57 @@ const BringYourModule = () => {
           <Label htmlFor="bym-url">Link to your project</Label>
           <Input id="bym-url" inputMode="url" placeholder="https://" value={projectUrl} onChange={(e) => setProjectUrl(e.target.value)} maxLength={PARTNER_LIMITS.projectUrl} />
         </div>
+      </section>
+
+      <section className="rounded-2xl p-6 sm:p-7 space-y-4" style={card} aria-labelledby="bym-module-title">
+        <h2 id="bym-module-title" className="text-xl" style={title}>
+          Your module
+        </h2>
+        <p className="text-[15px]" style={body}>
+          Describe one module the way every module in the game is described. Fields with * are needed for the card; leave
+          the whole card empty and we will read your site instead.
+        </p>
+        {CARD_FIELDS.map((f) => (
+          <div key={f.key} className="space-y-1.5">
+            <Label htmlFor={`bym-card-${f.key}`}>
+              {f.label}
+              {f.required ? " *" : ""}
+            </Label>
+            {f.key === "connects" && etalons.length > 0 ? (
+              <select
+                id="bym-card-connects"
+                className="w-full rounded-md border px-3 py-2 text-[15px] bg-white"
+                value={moduleCard.connects}
+                onChange={(e) => setField("connects", e.target.value)}
+              >
+                <option value="">None, or not sure</option>
+                {etalons.map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {e.button}
+                  </option>
+                ))}
+              </select>
+            ) : f.multiline ? (
+              <Textarea id={`bym-card-${f.key}`} rows={2} value={moduleCard[f.key]} onChange={(e) => setField(f.key, e.target.value)} maxLength={CARD_FIELD_MAX} />
+            ) : (
+              <Input id={`bym-card-${f.key}`} value={moduleCard[f.key]} onChange={(e) => setField(f.key, e.target.value)} maxLength={CARD_FIELD_MAX} />
+            )}
+            <p className="text-[13px]" style={{ ...body, color: "#3d4a66" }}>
+              {f.hint}
+            </p>
+          </div>
+        ))}
+        <p className="text-[13px]" style={{ ...body, color: "#3d4a66" }} aria-live="polite" data-testid="bym-card-state">
+          {completeness === "full" && "Your card is complete."}
+          {completeness === "core" && "Your card is ready. We can fill the optional fields with you."}
+          {completeness === "partial" && "A few starred fields are still empty."}
+          {completeness === "empty" && "No card yet: we will read your site."}
+        </p>
         <div className="space-y-1.5">
-          <Label htmlFor="bym-note">Anything we should know?</Label>
+          <Label htmlFor="bym-note">Anything else we should know?</Label>
           <Textarea
             id="bym-note"
-            rows={4}
+            rows={3}
             placeholder={NOTE_PLACEHOLDER}
             value={note}
             onChange={(e) => setNote(e.target.value)}

@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: product-map
+button: "Your whole business on one map"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "One product map per business, shifts down the side and replicable paths across the top, every product a cell and every empty cell a visible choice"
+calibration: "The founder points to any product and names its row and column, and from the map alone names the next cell worth building and why"
+attunement: "Lay the business out as shifts by paths and read the next product, path or shift to deepen from the empty cells"
+input: "A business with its niche of shifts named first, and the shifts and paths it has"
+output: "One product map kept as a table, and the next product to build, the next path to simplify and the next shift to deepen"
+examples: []
+feeds: []
+shift: "174 The Product Map: Shifts × Paths"
+summary: "A whole business as one map: its niche of shifts (consciousness / physical reality) down the side, replicable and simplified paths by depth across the top (video, game module, session, mastermind), each cell one Shift Offer, with four checks; carries PST 174"
+status: "draft (worked example from `game_of_being_you.md` §17, 2026-10-28)"
+when:
+  - task: "Whole business map of shifts × paths"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Product map: a business as shifts × paths
 
 *Template created 2026-10-28 by Evolver from PST 174 (Sasha, 2026-10-28: «Карта продуктов - это фазовые сдвиги × реплицируемые и упрощенные пути их реализации»). Builds on [shift-offer.md](./shift-offer.md): each lit cell of the map is one Shift Offer. Written for a founder-led transformation business like ours, and usable for any unique business, whether its niche is shifts of consciousness or of physical reality.*
@@ -10,6 +32,12 @@
 - **As a part of the whole:** the BE/DO cycle laid out as a business: the library (shifts) and the templates (paths) meeting in one grid, so the uniqueness of the business shows as the uniqueness of its map
 - **Siblings / repeats:** [shift-offer.md](./shift-offer.md) (one cell), [unique-business-canvas.md](./unique-business-canvas.md) (the business on half a page; the map is its offer side), [module-form.md](./module-form.md) (the game-module path), [session-script.md](./session-script.md) (the session path), [course-from-source.md](./course-from-source.md) (the video path), `docs/02-strategy/product_formats_taxonomy.md` (the catalogue of possible formats), `docs/02-strategy/monetization_evolution_ladder.md` (the ladder of offers)
 - **Status · applied in · last reviewed:** draft · worked example from `docs/02-strategy/game_of_being_you.md` §17 (§6 below) · 2026-10-28
+
+### Awakened holon: four fields (§6a)
+- **Input:** a business (founder-led or any unique business), its niche of shifts named first, and the shifts and paths it has; each lit cell is one Shift Offer ([shift-offer.md](./shift-offer.md)).
+- **Output:** one product map per business, kept as a table (shifts × paths), and from it the next product to build, the next path to simplify and the next shift to deepen.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Business development, parent [meta-template.md](./meta-template.md); domain parent `docs/03-playbooks/unique_business_playbook.md`. Siblings: [shift-offer.md](./shift-offer.md) (one cell), [unique-business-canvas.md](./unique-business-canvas.md), [module-form.md](./module-form.md), [session-script.md](./session-script.md), [course-from-source.md](./course-from-source.md).
 
 ---
 
@@ -142,3 +170,10 @@ Not on the map because §17 gives them no shift yet: J3 Spectrum Reading, J13 To
 | [shift-offer.md](./shift-offer.md) | 2026-10-27 | template (PST 173) | each cell = one Shift Offer; price by depth; Craft honesty |
 | [meta-template.md](./meta-template.md) §2b | 2026-10-27 | root template | technology = shift (BE), template = path (DO); «Shift carried» |
 | `docs/02-strategy/game_of_being_you.md` §17 | 2026-10-27 | Evolver, from the game blueprint and code | the worked example |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

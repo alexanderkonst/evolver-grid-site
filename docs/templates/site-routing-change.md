@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: site-routing-change
+button: "A place renamed or moved in one pass, nothing left pointing at the old one"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: spec-handoff
+etalon: "A place renamed, moved or added in one pass with nothing left pointing at the old one"
+calibration: "A live check of the map, the place, each room and the old route, all resolving"
+attunement: "Change every row of the «Where a place lives» table in one issue and one diff, with a redirect from any old route"
+input: "The place being renamed, moved or added, the grep list of every occurrence, and Sasha's yes where a hard line is touched"
+output: "One issue and one diff over the files in the table, a redirect from any old route, and a live check of the map, place, rooms and old route"
+examples: []
+feeds: []
+shift: "Craft (nearest 115)"
+summary: "Rename, move or add a village place, room or route: rename the label and keep the key, redirect old routes, the file map of where a place lives, steps and DoD"
+status: "draft v0.1 (2026-11-25, first application: Workshop → Collective, #512)"
+when:
+  - task: "Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Site routing change: rename, move or add a place, a room or a route
 
 > Button (= the result): **A place renamed or moved in one pass, nothing left pointing at the old one.** Source: Sasha, 2026-11-25 18:38 MST («сделай шаблон по изменению раутинга сайта для ИИ агентов которые будут брать эту задачу в будущем (и добавь в наш раутер)»), first applied to Workshop → Collective (#512). Template: meta-template.
@@ -8,6 +30,12 @@
 - **Shift carried:** Craft (nearest 115). The village stays one coherent map while it grows.
 - **Siblings:** [module-form.md](./module-form.md) (copy of the place), [qa-pass.md](./qa-pass.md) (checking it), [spec-handoff.md](./spec-handoff.md) (the issue)
 - **Status · last reviewed:** v0.1 · 2026-11-25
+
+### Awakened holon: four fields (§6a)
+- **Input:** The place being renamed, moved or added (old name and key, new name), the `grep` list of every occurrence in `src`, `e2e` and `public` (Steps, step 1), and Sasha's yes to the exact change where a hard line is touched (Rules, item 3).
+- **Output:** A place renamed or moved in one pass with nothing left pointing at the old one: one issue and one diff over the files in the «Where a place lives» table, a redirect from any old route, and a live check of the map, the place, each room and the old route.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 Ops & Agents, child of [spec-handoff.md](./spec-handoff.md) (the issue it is written with). Related: [module-form.md](./module-form.md) (the copy of the place), [qa-pass.md](./qa-pass.md) (checking it). First applied: Workshop to Collective (#512).
 
 ## Rules
 1. **Rename the label, keep the key.** A place key (`workshop`), pane id (`build`), room id and route are internal ids used by state, tests, the tour and saved progress. A rename changes `name`, `line`, copy, image and i18n strings only. Change a key only when Sasha asks for it explicitly.
@@ -45,3 +73,19 @@
 - Every room opens; the old route redirects; saved progress unchanged.
 - `grep` for the old visible name returns only history, docs and ids.
 - All tests green.
+
+## Freeze before rewrite: page versions (draft, 2026-12-18)
+*Sasha, 2026-12-18 16:18 MST: «Сохрани текущую версию страницы, как? может что-то вроде karima/v0.9? И применим это ко всем страницам?» First applied: /karima → /karima/v0.9.*
+
+1. Before a page's copy or architecture is rewritten, its current component is copied whole to `<Page>V<major><minor>.tsx` (e.g. `KarimeIntroductionV09.tsx`) and routed at `/<slug>/v<X.Y>` (e.g. `/karima/v0.9`). The copy is frozen: never edited again; its SEO carries `noIndex` and its own path.
+2. The live page stays at `/<slug>`; its header comment names its version and the frozen one before it.
+3. Every check of the slug's pathname (shell chrome, logo, language switcher, chat launcher) also matches `/<slug>/v…`.
+4. Version numbers: the page as it stood = the last v0.x; the first rewrite from a canvas = v1.0.
+5. Applies to every page from its next rewrite on; no back-fill of pages that are not being rewritten.
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

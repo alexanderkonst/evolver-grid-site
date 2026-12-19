@@ -1,3 +1,26 @@
+---
+protocol: etalon/v1
+id: calibration
+button: "«Сверить с эталоном»"
+version: 1.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Work that reaches players true to every etalon above it, and instruments we can trust"
+calibration: "Each finding names the etalon line it breaks: canon (E1), spec or template (E2), tests (E3), outsider use (E4)"
+attunement: "Fix at the level where the deviation lives"
+input: "The thing to calibrate and its level (change, feature, release, practice): a PR, spec, URL or file"
+output: "Ranked findings, each with its etalon line, and corrections made at the right level"
+examples: []
+feeds: [qa-pass, roasting]
+shift: "Craft (nearest 115)"
+summary: "Calibration («Сверка с эталоном»): testing and QA as return to the etalon. Wizard W1–W7 (object → etalon chain → pre-mortem → machine measure → outsider measure → person measure → close and recalibrate); the chain E0 person · E1 canon · E2 spec · E3 tests · E4 live; finding format with an etalon line; correction at the right level; instrument check; intervals; agent rules; recurring deviations. Parent of qa-pass and roasting for QA. Replaces qa-testing v0"
+status: "draft v1 (2026-11-27, first run: #562)"
+when:
+  - task: "Testing and QA of anything (a PR, a feature, a release, a template): check it against its etalon chain, measure with machines, outsiders and people, close every deviation into a correction"
+    at: "(children: qa-pass, roasting)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Calibration: return every thing to its etalon («Сверка с эталоном»)
 
 *Name confirmed by Sasha 2026-11-27 14:09 MST («да отлично»). Canonical template v1, 2026-11-27, Evolver (Hark). Replaces [qa-testing.md](./qa-testing.md) v0 (same day). Built by the [meta-template](./meta-template.md) §9 (Wizard + Template), roasted by [roasting.md](./roasting.md) v2 ([roast of v0](../02-strategy/research/qa/roast-of-qa-testing-v0.md)), found by [integral-synthesis.md](./integral-synthesis.md) across 42 exemplars in 7 clusters ([synthesis v1](../02-strategy/research/qa/synthesis.md)). The system's invariant (Sasha, 2026-11-27 13:18 MST): «возвращение к эталону самости чего бы то ни было». This template is that invariant applied to our own work: testing and QA.*
@@ -11,6 +34,12 @@
 - **As a part of the whole:** the Etalon system's invariant turned on itself: before anything asks a person to return to their etalon, it has returned to its own
 - **Version:** v1.1 · last changed 2026-12-07 (click-through instrument rules §10, two §11 lines) · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
 - **Status · applied in:** draft v1 · first run: issue #562 (roast fixes)
+
+### Awakened holon: four fields (§6a)
+- **Input:** The thing to calibrate and its level (a change, a feature, a release, a practice): a PR, spec, URL or file, plus the repo docs and approvals that hold its etalon lines (Wizard W1, W2).
+- **Output:** Work that reaches players true to every etalon above it, and instruments we can trust: findings that each name their etalon line, and corrections made at the level where the deviation lives.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Craft, parent [meta-template.md](./meta-template.md); children [qa-pass.md](./qa-pass.md) (E3 machine measure, one PR) and [roasting.md](./roasting.md) (outsider measure); replaces [qa-testing.md](./qa-testing.md).
 
 ---
 
@@ -145,3 +174,10 @@ Roast of the live game, two sessions ([roast-2026-11-27.md](../02-strategy/resea
 | [synthesis v1](../02-strategy/research/qa/synthesis.md), 7 clusters / 42 exemplars | 2026-11-27 | etalon chain, traceability, instrument check, damped etalon change, recall, adaptive intervals (metrology); layers, adversary, close the loop (6 other clusters) |
 | Sasha, «инвариант всей системы» | 2026-11-27 13:18 MST | the frame: return to the etalon of selfhood of anything |
 | skill `scout-playtest-review` patterns log | 2026-10-28 → 2026-11-27 | agent rules, recurring deviations |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import OneNextThingCard from "@/components/game/OneNextThingCard";
 import PlaceState from "@/components/game/PlaceState";
 import ReflectionQuests from "@/components/game/ReflectionQuests";
 import SaveCharacterCta from "@/components/game/SaveCharacterCta";
@@ -132,6 +133,10 @@ const QuestBoard = () => {
                 </ol>
               </section>
             ) : null}
+
+            {/* #739: My AI's one next thing (infographic, course, practice, button), chosen by the growth tree.
+                Renders nothing while there is nothing to offer or the database part is missing. */}
+            {sheet.userId && !saveFirst ? <OneNextThingCard sheet={sheet} /> : null}
 
             {/* Share card slice 2: a visitor's answer comes back as a quest. Renders nothing
                 while the database part is missing or nothing is unread, so the board is unchanged. */}

@@ -1,0 +1,28 @@
+# Russian variant of ideal-client-01 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: ideal-client-01.ru
+lang: ru
+chapter: '3.2'
+number: 1
+of: 9
+title: Твой идеальный клиент и есть ты
+caption: Никто другой не ты. Поэтому меряй каждого тем, насколько он близок к тебе.
+skin: v4
+max_words: 42
+parity:
+  module: ideal_client
+  fn: k1
+  index: 1
+text:
+  eyebrow: Идеальный клиент · Мишень
+  you: ты
+  ring_labels:
+  - '4'
+  - '6'
+  - '8'
+  - '9'
+  ten: '10'
+  quote: Найди людей, больше всего похожих на тебя. Дай им то, что есть только у тебя.
+sources:
+- docs/assets/infographics/engine-v4/ideal_client.py (k1)
+- docs/assets/infographics/BOOK.md (Find Your Ideal Client and Take Them Across, card 01)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

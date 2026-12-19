@@ -1,0 +1,23 @@
+# Russian variant of clients-warm for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: clients-warm.ru
+lang: ru
+chapter: '3.8'
+number: 6
+of: 9
+title: Напиши тому, кто пришёл на ум
+caption: Нельзя написать сотне сразу. Напиши одному.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Поиск клиентов · Тёплые контакты
+  photo: clients-warm.jpg
+  msg: Разговор
+  msgs: не рассылка
+  who: Один человек
+  whos: пришёл на ум
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger): antenna = magnetism through specificity; real estate; warm reach-outs one at a time; cold reach-outs'
+- Sasha, Eva session 2026-12-10 (Fathom 211899834, 01:33–01:45), plain-words explanation of antenna and laser
+- 'Sasha, chat 2026-12-10 12:30 MST: antenna (after the OLUWA/SASHA meme) and the laser''s mechanics'
+- photos/clients-warm.jpg (Hark, generate_image 2026-12-10)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

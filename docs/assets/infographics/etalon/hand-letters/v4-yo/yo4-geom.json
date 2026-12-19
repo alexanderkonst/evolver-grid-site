@@ -1,0 +1,66 @@
+{
+ "source": "geom_yo4.py (redrawn 2026-12-19 on Sasha: Y grail with angles, O vesica piscis)",
+ "Y": {
+  "rim": [
+   [
+    135,
+    105
+   ],
+   [
+    525,
+    105
+   ]
+  ],
+  "bowl_corners": [
+   [
+    205,
+    350
+   ],
+   [
+    455,
+    350
+   ]
+  ],
+  "node": [
+   330,
+   470
+  ],
+  "knop": [
+   330,
+   610
+  ],
+  "stem_end": [
+   330,
+   735
+  ],
+  "foot": [
+   [
+    215,
+    800
+   ],
+   [
+    445,
+    800
+   ]
+  ],
+  "angles_deg": {
+   "rim_to_bowl_L": 74.1,
+   "bowl_to_node_L": 43.8,
+   "foot_L": 150.5
+  }
+ },
+ "O": {
+  "vesica_R": 370,
+  "width": 370,
+  "height": 640.9,
+  "lean_deg": 12,
+  "centre": [
+   860,
+   450
+  ]
+ },
+ "shadows": {
+  "Y": "right",
+  "O": "left"
+ }
+}

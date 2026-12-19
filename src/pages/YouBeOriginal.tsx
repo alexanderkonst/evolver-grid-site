@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { ArrowDown, ArrowUpRight, Asterisk, Orbit, Sparkles } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import logo from "@/assets/you-be-original-holo-transparent.png";
+import { useTaglineLockups } from "@/lib/taglineLockups";
 import aleksandrPhoto from "@/assets/aleksandr-photo.jpeg";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 import { buildLocalePath, initialLocaleScope, LOCALE_STORAGE_KEY } from "@/i18n/localeScope";
@@ -12,6 +12,7 @@ const BOOKING_URL = "https://cal.com/aleksandrkonstantinov/professional-discover
 
 export default function YouBeOriginal() {
   const { t } = useTranslation();
+  const tagline = useTaglineLockups();
 
   // Day 124: /you defaults to Russian, unlike the rest of the site (English
   // default). Only redirects a bare, unprefixed visit with no prior explicit
@@ -44,8 +45,8 @@ export default function YouBeOriginal() {
       </Helmet>
 
       <header className="you-header">
-        <a className="you-brand" href="/you" aria-label="YOU — be original">
-          <img src={logo} alt="YOU — be original" />
+        <a className="you-brand" href="/you" aria-label={tagline.alt}>
+          <img src={tagline.holoTransparent} alt={tagline.alt} />
         </a>
         <p>{t("youpage.headerTagline")}</p>
         <div className="you-header-actions">
@@ -135,7 +136,7 @@ export default function YouBeOriginal() {
       </section>
 
       <section className="you-final">
-        <img src={logo} alt="YOU — be original" />
+        <img src={tagline.holoTransparent} alt={tagline.alt} />
         <p>{t("youpage.finalLabel")}</p>
         <h2>
           {t("youpage.finalH2Pre")} <em>{t("youpage.finalH2Em")}</em>

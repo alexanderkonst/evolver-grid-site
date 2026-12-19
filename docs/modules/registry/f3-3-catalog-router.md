@@ -1,0 +1,18 @@
+---
+id: f3-3-catalog-router
+name: Catalog and router
+kind: sub-facet
+parent: f3-meta-etalon
+facet: 3
+prism: null
+stage: null
+etalon: null
+form: null
+lives: meta-module
+route: null
+owner: Sasha (Aleksandr Konstantinov)
+source: docs/core/project-map.md §3.3
+---
+# Catalog and router
+
+Sub-facet 3.3 of the project map (Sasha, 2026-12-12, corrected 2026-12-14).

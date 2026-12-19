@@ -1,0 +1,19 @@
+# Book chapter 2.1 (See yourself · Uniqueness). Words: Sasha's Unique Business session 2026-12-10 (generic, client not named; transcript private). Draft v1, Session series S3; extends the 2.1 claim (W1 default).
+id: uniqueness-outgrown
+chapter: '2.1'
+number: 2
+of: 5
+title: An old name stops fitting because you've grown
+caption: 'Nobody resonates at zero. You walked a path; the old sentence just expired.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Uniqueness · Never finished
+  photo: s1210-cicada.jpg
+  old: Old name
+  olds: outgrown
+  now: You now
+  nows: new clarity
+sources:
+- 'Sasha, Unique Business session 2026-12-10 (transcript in private ledger, 0:24-2:52): "Zone of genius exploration does not finish ever"; "it''s not possible not to resonate at all at zero"; "it''s meant to appear as if it doesn''t resonate anymore after some time, because the person has walked a whole path and they have a whole new clarity"; "that previous one starts to feel expired"'
+- photos/s1210-cicada.jpg (Hark, generate_image 2026-12-10)

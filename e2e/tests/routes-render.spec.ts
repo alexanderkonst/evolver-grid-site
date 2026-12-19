@@ -24,7 +24,7 @@ type Case = {
 const SIGN_IN = { path: /^\/auth/, heading: /Create your account/ };
 
 const CASES: Case[] = [
-  { name: "title screen", route: "/", guest: { path: /^\/$/, heading: /The Game of Being You/ }, signedIn: { path: /^\/$/, heading: /The Game of Being You/ } },
+  { name: "title screen", route: "/", guest: { path: /^\/$/, heading: /The Game of Being Me/ }, signedIn: { path: /^\/$/, heading: /The Game of Being Me/ } },
   { name: "village map", route: "/village", guest: { path: /^\/village$/, heading: /The Digital Village/ }, signedIn: { path: /^\/village$/, heading: /The Digital Village/ } },
   { name: "reception", route: "/village/reception", guest: { path: /^\/village\/reception$/, heading: /Entry Portal/ }, signedIn: { path: /^\/village\/reception$/, heading: /Entry Portal/ } },
   { name: "Café", route: "/game/meet", guest: { path: /^\/game\/meet$/, heading: /Café/ }, signedIn: { path: /^\/game\/meet$/, heading: /Café/ } },

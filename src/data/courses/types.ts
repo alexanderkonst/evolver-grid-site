@@ -90,6 +90,12 @@ export interface CourseConfig {
      * (course title + tagline) that opens the image full screen. Omitted = no card.
      */
     infographic?: string;
+    /**
+     * Videos-only page (issue #688): every episode on one page as its title, one short line, its infographic
+     * button and its video. Points, practice, Ask AI cards, step headings and the header extras are not rendered
+     * (the data stays in the file). Omitted = the full player.
+     */
+    videosOnly?: boolean;
     modules: CourseModule[];
     practices: CoursePractice[];
     /**

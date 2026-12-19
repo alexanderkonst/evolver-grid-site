@@ -34,6 +34,11 @@ This is the moat. The matching engine's job is to deserve the data — produce m
 
 ## 1. What we're building, why it matters
 
+### The shift (Sasha, 2026-12-17: «THAT'S THE ANGLE I NEEDED ON THE MATCH-MAKING!!!»)
+> «It's shift are REAL PROFESSIONAL COLLABORATION POSSIBILITIES, "not just interesting people to get on a call with" like Boardy AI and similar.»
+
+**Before:** «here are interesting people». **After:** «here is a collaboration you two can start, and why it works». Already in the engine: v3 returns `collaborationProposal` per match (§5.6, §5.7). The bar from now on: a match without a concrete proposal is not shown as a match. Measure: proposals that turned into a real collaboration (a call booked is not the measure). Role in the protocol: this is the lever that breaks the cold start (etalon-protocol.md § Network effects): one author gets five real collaborations without waiting for a thousand players.
+
 ### The matching engine is the platform's center
 
 Everything the user does on the platform — taking the reveal, activating the deeper view, mapping assets, completing QoL, discovering mission, generating UBB artifacts — feeds the same downstream function: **finding the people whose collaboration with them creates new value.** The activation surfaces aren't ends in themselves; they're how we accumulate the primitives the matching engine queries against.

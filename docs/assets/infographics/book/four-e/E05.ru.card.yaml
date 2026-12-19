@@ -1,0 +1,19 @@
+# The Four E series (book ch.5), draft until Sasha's yes. RU corpus variant, not listed in book.yaml.
+id: E05.ru
+lang: ru
+chapter: '5'
+number: 5
+of: 6
+title: 'Экскалибур: ты встаёшь на свой, оригинальный путь'
+caption: Суть твоего предложения в одном остром, ясном выражении, которое продаёт.
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Четыре Э · Экскалибур
+  photo: E05-footprints.jpg
+  quo: Статус-кво
+  path: Свой путь
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-15 23:54 MST (Excalibur = one sharp, clear expression that sells); 2026-12-16 13:22 MST (steps onto their OWN original path)'
+- photos/E05-footprints.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

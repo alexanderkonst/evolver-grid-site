@@ -10,6 +10,8 @@ vi.mock("@/components/SEO", () => ({
   },
 }));
 
+import "@/i18n/config";
+import en from "@/locales/en/common.json";
 import EtalonPage from "../EtalonPage";
 
 const render = () =>
@@ -31,24 +33,19 @@ describe("/etalon page", () => {
   const html = render();
   const plain = text(html);
 
-  it("sets the document title and a meta description from the thesis line", () => {
-    expect(seo.props?.title).toBe("The Etalon System — Infrastructure of the Golden Age");
-    expect(seo.props?.description).toBe(
-      "Entrepreneurship becomes radically simpler when you build directly from your own signal of uniqueness.",
-    );
+  // Issue #714 (Sasha 2026-12-18 22:16 MST, «поставим просто ЭТАЛОН, не нужно писать мета-мета и так далее»):
+  // the title is just ETALON, in the tab and on the page; the hero line etalonHero.fn is the description.
+  it("sets the document title to ETALON and the description from the hero line", () => {
+    expect(seo.props?.title).toBe("ETALON");
+    expect(seo.props?.description).toBe(en.etalonHero.fn);
     expect(seo.props?.path).toBe("/etalon");
   });
 
   it("has the hero copy and the hero image", () => {
-    expect(html).toContain("<h1>The Etalon System</h1>");
-    expect(html).toContain(
-      '<p class="et-tagline">Kernel Module for the Golden Age Infrastructure</p>',
-    );
-    expect(html.indexOf("</h1>")).toBeLessThan(html.indexOf("Kernel Module for the Golden Age Infrastructure"));
-    expect(html.indexOf("Kernel Module for the Golden Age Infrastructure")).toBeLessThan(
-      html.indexOf("Infrastructure of the Golden Age</p>"),
-    );
-    expect(plain).toContain("Infrastructure of the Golden Age");
+    expect(html).toContain('<h1 class="et-hero-title">ETALON</h1>');
+    expect(html).not.toContain("et-tagline");
+    expect(plain).not.toContain("Infrastructure of the Golden Age");
+    expect(plain).not.toContain("Meta-Meta");
     // No author signature (Sasha, 16:01 MST); step 04 reads "With facilitation" (16:04 MST).
     expect(plain).not.toContain("Konstantinov");
     expect(plain).not.toContain("Aleksandr");
@@ -100,8 +97,10 @@ describe("/etalon page", () => {
       "A whole suite of transformational products, tested and sold",
       "And more",
     ]);
-    expect(plain).not.toMatch(/theory of everything/i);
-    expect(plain).not.toMatch(/phase-shift/i);
+    // Scoped to the seven steps: since #714 the six facet tiles above them name «Theory of Everything».
+    const steps = text(html.match(/<ol class="et-steps">(.*?)<\/ol>/s)?.[1] ?? "");
+    expect(steps).not.toMatch(/theory of everything/i);
+    expect(steps).not.toMatch(/phase-shift/i);
     expect(plain).toContain(
       "A game / digital village / online training center / social network / market / matchmaker / hyper-personalized AI activated through evolutionary self-awareness.",
     );
@@ -116,11 +115,16 @@ describe("/etalon page", () => {
     expect(plain).toContain("January 2027 launch");
   });
 
-  it("has two 'Play now' buttons to / and no other links, and never says competitor", () => {
-    const links = [...html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)];
+  // Since #714 the facets, waves, ways in and Lead sit above; their links are tested in
+  // src/pages/etalon/__tests__/etalon714.test.tsx. The original sections keep exactly these doors.
+  it("has two doors twice (Play now, Bring your module; launch plan L5, Sasha 2026-12-17) and no other links in the original sections, and never says competitor", () => {
+    const original = html.slice(html.indexOf('class="et-sec et-lead"'));
+    const links = [...original.matchAll(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)];
     expect(links.map((m) => [m[1], m[2]])).toEqual([
       ["/", "Play now"],
+      ["/bring-your-module", "Bring your module"],
       ["/", "Play now"],
+      ["/bring-your-module", "Bring your module"],
     ]);
     expect(plain).toContain("Find your signal today.");
     expect(plain).not.toMatch(/competitor/i);

@@ -1,0 +1,18 @@
+# The Four E series (book ch.5), draft until Sasha's yes.
+id: E04
+chapter: '5'
+number: 4
+of: 6
+title: Your etalon of self is your essence
+caption: The etalon shows the path to the essence, and its form.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: The Four E · Essence
+  photo: E04-nautilus.jpg
+  essence: Essence
+  etalon: 'Etalon: the path'
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-16 17:29 MST «Эталон себя — это и есть эссенция»'
+- photos/E04-nautilus.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

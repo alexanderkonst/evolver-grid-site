@@ -1,0 +1,62 @@
+# Restoration Etalon v0.1 (architecture approved by Sasha 2026-12-09 23:33: «ДА ПО ВСЕМУ»)
+Goal: Sasha's hand sketches (Я, I, YO) become a new quality: every design idea kept, execution restored digitally. Very cool art design, no longer rough.
+
+## Principle
+The sketch is a score, not pixels to filter. Split INTENT (what he meant) from EXECUTION (how the marker landed). Keep intent exactly, re-execute it in real materials. Hand stays visible; accidents go.
+
+## Stages (each shown to Sasha: да / правка)
+0. Design DNA. Per letter, a named list of elements and meanings: skeleton, black outline, body fill, inlays, halo, symbols. YO: Y = grail, O = vesica piscis. I: gold vine winding the stem, electrum bands. Я: electrum and gold lines running inside the black outline. Sasha confirms or corrects the list.
+1. Materials (his words): halo = soft tonal neon (not bright, emissive, pale); gold paint = gold (metal, warm, specular, fine glitter); white = white metallic, electrum (cool-warm silver, bright highlights); outline = deep black ink; body colours sampled from his photo.
+2. Geometry restored. Centre lines and contours traced from his photo. Low-frequency shape kept (his proportions, curves, asymmetry, symbols); high-frequency jitter removed (wobble, gaps, smudges, uneven widths he did not mean). Tolerance set so overlay with the original still matches.
+3. Material render. Each element on its own layer: height from the stroke, light on metals, glow on neon. Done in code (2.5D), real, not flat vector. Geometry locked, so no AI redraw can change a shape.
+4. Fidelity check. Overlay on his original; all DNA elements present; symbols intact; materials read right; still his hand. Fails go back one stage.
+5. In the door. Screen layer in the crystal; checked at hero, menu and icon size.
+
+## Order
+One letter first (YO, richest), through all stages; the method then runs on Я and I. Result goes into the Door Sign etalon.
+
+## Decisions log (grows with each stage)
+- 2026-12-09: architecture approved. Materials: halo soft tonal neon, gold = gold, white = electrum.
+- Stage 0 YO: DNA sheet letters/dna-yo-v0.1.jpg (8 elements; open: O body material, halo glow vs depth, rim intent).
+- Stage 0 YO v0.2 (Sasha 23:39): Y gold inside, O silver inside; shadows cast opposite per letter (Y right, O left); grail angles/proportions exact, hidden graph (easter egg) → geometry stage must lock angles, no smoothing there; neon = UV-fluorescent yellow-green (highlighter under blacklight) — the target colour. Rim = accident (my call, unanswered).
+- Stage 1 materials v0.1 (Sasha «делай» 23:41): code-rendered swatches gold/silver/black ink/UV neon #CCFF30 + Y and O combos: letters/materials-v0.1.jpg (materials.py).
+
+## Letter I DNA v0.1 (Sasha 2026-12-09 23:44 MST, his words)
+- Neon (the soft green-grey strokes on the black body) = energy movements in the torus. KEEP and IMPROVE, never erase.
+- White bands = electrum metal (gold-silver alloy, pale warm white). Refs: real close-ups (mineral specimen, Urwerk UR-100 Electrum).
+- Gold = gold. Reads as realistic sinusoids running up-down and left-right over the whole figure.
+- Soft neon glow around the centre (the pale disc at mid-stem), quiet, not loud.
+
+## Stage 1 verdict (Sasha 23:49): materials v0.1 REJECTED, «клипарт из 90х». Formula shading has no real texture.
+- Neon ref = his 4 UV photos (files/uploads/image-fc0c512d7aaa.png, Screenshot 2026-12-09 at 23.47.23 / 23.48.35 / 23.49.51): UV-reactive ink on skin under blacklight: pale mint/cyan-green to yellow-green fluorescence, soft, bleeding into violet-blue ambient. NOT saturated lime.
+- Proposed: photoreal macro samples via generate_image from real refs (his UV photos; gold leaf; electrum close-ups), then transfer onto his strokes. Awaiting his word.
+
+## Materials v0.3 (Sasha 2026-12-09 23:59: «Да 1 и 2»)
+- UV neon (materials/mat-neon.jpg) and gold (materials/mat-gold.jpg) APPROVED.
+- Electrum: much whiter, not yellow, so it never blends with the gold; texture from sample 3 kept, colour graded to neutral white (materials/mat-electrum.jpg).
+
+## Restored v1, stages 2–5 (2026-12-10, on Sasha's «да» to stage 2 and «доводи до самой цели… до трех букв в стадии готовности на сайте»)
+- Stage 2 geometry: YO: Y core = graph (junction + 3 branches, polyline vertices kept, angles measured, never smoothed: left 125°, right 28°, stem −92°); O vesica and counter = contour low-pass; ink band constant; neon = silhouette shifted (Y right, O left). Я, I: layers ink / gold / electrum / neon; marker tremor removed per line, his curves kept; Я tongue: three lines re-laid perfectly straight and parallel (never cross); I neon = quiet disc behind the centre.
+- Stage 3 material: photoreal pass from the approved materials v0.3 (gold leaf, white electrum, UV neon, black ink), using the locked geometry as the only shape reference.
+- Stage 4 lock: every material clipped to its locked mask (AI drift refilled from the same material). Ink kept deep black (rim = accident).
+- Stage 5 door: site-ready/ ya_ru.png, i_en.png, yo_es.png = 512×512 RGBA layers for the crystal centre (normal alpha blend, not screen, so the black ink stays visible). Not on the site: publishing waits for Sasha's «да».
+
+## v2: his paint kept (2026-12-10 11:51, Sasha «Да»)
+- Source: daylight photo IMG_4345 (sources/IMG_4345-daylight.jpeg); the dark photo hid detail (Я lines are continuous, neon dots at Я top tip and I top serif, green brush strokes inside I).
+- Sasha: the hand style adds artistry, the artist is visible, game elements made by an artist look alive.
+- Rule: keep his painted surface, tremor and silhouette (no smoothing). Materials (gold, electrum, UV neon, black) are lifted over his paint; output clipped to his own silhouette. v1 smoothing retired.
+- v2/: ya, i, yo final2 RGBA; site-ready/ layers replaced with v2. Not on the site; publishing waits for «да».
+
+## 2026-12-19 · YO redrawn (v4) and all three doors live
+Sasha, 04:35 MST: «давай поставим буквы на сайт. Только учти что YO - это Y с углами и формой чаши грааля, а O в форме весики пайсис. Перенарисуй ее. А так - имплементируй все.»
+- Y: grail chalice built from straight lines with angles: rim tips → bowl corners → node, stem with a knop, foot mirroring the bowl. O: true vesica piscis (two equal circles, centres one radius apart), leaning right 12°. Shadows: Y to the right, O to the left. Geometry locked in v4-yo/geom_yo4.py + yo4-geom.json; material pass (gold leaf, white electrum, UV neon) clipped to it.
+- Site: Я /ru, I /, YO /es (commit 3fabca69), normal blend, layers in site-ready/.
+
+## 2026-12-19 12:28 · YO v5 smooth, I as dominant as Я
+Sasha: «У Yo должны быть плавные линии букв, «чаша» передана через тип кривых, не так буквально как ты сделал. И «I» надо сделать более доминантной, на уровне «Я» пожалуйста.»
+- Y: only smooth cubic curves; the arms make a round-bottomed bowl with a slight rim flare, the stem swells gently toward its base. No knop, no foot, no corners (v4 was too literal). O: vesica piscis unchanged. Material in code from leaf textures (v5-yo/texture_yo5.py) so the locked curves stay exact.
+- I: layer height 150 → 195 (max width 160), on par with Я.
+
+## 2026-12-19 14:23 · YO upright, mirror-symmetric
+Sasha: «Да. Только Y O должны быть вертикально симметричны, сейчас у них наклоны ненужные.»
+- O lean 12° removed; Y stem exactly vertical; both neon shadows now fall straight down (were right/left), so each letter mirrors about its vertical axis.

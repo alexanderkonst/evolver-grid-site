@@ -71,7 +71,7 @@ Link under it: "See the full dashboard" → `/dashboard`.
 
 ## 7. Terms
 
-- 10% revenue share, only once your business earns. No equity.
+- Collective share: 10%, only once your business earns. No equity.
 - At each 10x of your revenue, the agreement renews on the same terms, unless either side chooses to end it.
 - Today Aleksandr holds it as steward of the collective; it partly funds the shared tools.
 - Over 2027–2028 his roles pass step by step to members.

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 const categories = [
+  { id: "paintings", label: "PAINTINGS" },
   { id: "ceremonial-space-designs", label: "CEREMONIAL SPACE DESIGNS" },
   { id: "digital-illustrations-stickers", label: "DIGITAL ILLUSTRATIONS & STICKERS" },
   { id: "star-code-jewellery", label: "STAR CODES" },

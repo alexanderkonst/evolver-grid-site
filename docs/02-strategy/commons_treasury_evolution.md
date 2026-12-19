@@ -8,7 +8,7 @@
 
 ## TLDR
 
-The 10% revenue share defined in §3 of the [Distributor Agreement](../../DISTRIBUTOR_AGREEMENT.md) evolves across three phases:
+The Licence share (10%) defined in §3 of the [Distributor Agreement](../../DISTRIBUTOR_AGREEMENT.md) evolves across three phases:
 
 1. **Phase 1 (now, v0.1):** routes to Alexander Konstantinov personally as **founder steward**. Covers years of unpaid R&D, apparatus operating costs (Supabase, AI APIs, hosting, code maintenance), and founder compensation during bootstrap. 1–25 active Path B distributors.
 2. **Phase 2 (threshold: 25 active distributors):** transfers to a **purpose entity** — steward-ownership LLC or perpetual purpose trust — with declared allocation buckets (founder steward share / operating treasury / distributor commons fund), transparent annual report.
@@ -24,7 +24,7 @@ The 10% revenue share defined in §3 of the [Distributor Agreement](../../DISTRI
 
 Linus Torvalds takes **no percentage** of Linux revenue. He draws a salary from the Linux Foundation, which is funded by corporate memberships (IBM, Intel, Google, Microsoft, AWS). The money flow is *corporations → foundation → maintainers*. Linus is a non-owner employee.
 
-This venture's 10% revenue share is structurally different: communities pay the platform a percentage of *their own revenue*. That's closer to **Substack** (10% of subscription revenue) or **Patreon** (8–12% of creator earnings) than to Linus.
+This venture's Licence share is structurally different: communities pay the platform a percentage of *their own revenue*. That's closer to **Substack** (10% of subscription revenue) or **Patreon** (8–12% of creator earnings) than to Linus.
 
 ### This is the Chouinard / steward-ownership path
 
@@ -56,7 +56,7 @@ No existing model matches exactly. The combination of *forkable open-source code
 
 ### Phase 1 — Founder Steward (now, v0.1)
 
-**Structure:** Path B revenue share (10% above $1K/month free tier) routes via Stripe Connect Express auto-split to Alexander Konstantinov's Stripe account directly. Path A subscriptions ($22/mo through $5,555 one-time) route the same way.
+**Structure:** Path B Licence share (10% above $1K/month free tier) routes via Stripe Connect Express auto-split to Alexander Konstantinov's Stripe account directly. Path A subscriptions ($22/mo through $5,555 one-time) route the same way.
 
 **What the founder steward share covers:**
 - Compensation for years of unpaid R&D (Jan 2026 onward + significant prior methodology work)
@@ -75,7 +75,7 @@ No existing model matches exactly. The combination of *forkable open-source code
 
 **Structure:** create a legal entity (steward-ownership LLC, perpetual purpose trust, or similar — choice deferred to counsel review at threshold) that:
 
-- Receives the 10% revenue share going forward
+- Receives the Licence share (10%) going forward
 - Cannot be sold, merged, or IPO'd
 - Has no equity holders with claims on appreciation
 - Pays Alexander Konstantinov a defined founder steward salary
@@ -140,7 +140,7 @@ This consistency is the **load-bearing claim of the entire venture**. If soverei
 ## What This Means for Distributors
 
 ### For Path A subscribers ($22–$5,555)
-No change. Subscription is the commercial license. The 10% rev-share applies only to Path B fork-and-self-host distributors above $1K/month. Path A revenue flows to the same founder steward share / operating treasury / commons fund allocations declared above.
+No change. Subscription is the commercial license. The Licence share (10%) applies only to Path B fork-and-self-host distributors above $1K/month. Path A revenue flows to the same founder steward share / operating treasury / commons fund allocations declared above.
 
 ### For Path B distributors (fork + self-host above $1K/month)
 - Today: your 10% routes to Alexander Konstantinov personally as founder steward. This is transparent (§3 of Distributor Agreement) and stays accurate until Phase 2 threshold is reached.

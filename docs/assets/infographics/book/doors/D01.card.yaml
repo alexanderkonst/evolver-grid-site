@@ -1,0 +1,17 @@
+# Book section 3.7 (One Business, Many Doors). Words: Sasha's Unique Business session with a client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 19:06 MST: «через работу с клиентами пополнять и обновлять Книгу».
+id: D01
+chapter: "3.7"
+number: 1
+of: 9
+title: "In a container, the direct route only looks slow"
+caption: "The mind wants a straight line. The path unfolds as it should."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Container · Trust the process"
+  photo: D01-river-meander.jpg
+  slow: "Looks slow"
+  arrive: "Arrives"
+sources:
+  - "Sasha, Unique Business session 2026-12-07 (transcript in project uploads)"
+  - "photos/D01-river-meander.jpg (Hark, generate_image 2026-12-07)"

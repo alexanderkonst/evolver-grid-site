@@ -1,0 +1,19 @@
+id: their-shift
+chapter: "3.3"
+number: 3
+of: 3
+title: "Measure the shift, not the person"
+caption: "Each wish in the client's own words, scored twice from 0 to 10: when we started, and now. Their number leads."
+skin: v4
+max_words: 95
+text:
+  eyebrow: "Results, not hours · Self-assessment"
+  photo: their-shift.jpg
+  start: "Then"
+  starts: "where we started"
+  now: "Now"
+  nows: "their own number"
+  quote: "Only the one who lives the shift can score it."
+sources:
+  - Sasha's Unique Business session 2026-12-10 (generic, client not named)
+  - photos/their-shift.jpg (Hark, generate_image 2026-12-10; photo version on Sasha's ask 21:28 MST «картинки в первую очередь»)

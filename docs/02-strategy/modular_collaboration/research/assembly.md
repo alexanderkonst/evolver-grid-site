@@ -17,10 +17,10 @@ Hark, 2026-11-21. Read-only, snapshot `/workspace/work/egs2` (docs + `DISTRIBUTO
   - Path A is hosted. Path B is fork and self-host: 10% of gross above a $1k/month free tier, with a Stripe Connect 90/10 auto-split.
   - *"There is nothing to sign on day one — the act of going commercial is the act of accepting these terms."*
   - *"Trust by default, audit by exception"* (§5.3, §16). Refunds are reversed (§3.5). Exit by notice (§10); commons opt-in, default off (§7).
-  - **Author revenue split** (owner decision 2026-10-30, also in `LICENSE.md`): when the platform or the game brought the buyer, the author gets 66.6% and the platform 33.3%. When the author brought the buyer, the split is 90/10. *"The Platform is paid for what it actually did."*
+  - **Author revenue split** (owner decision 2026-10-30, also in `LICENSE.md`): when the platform or the game brought the buyer, the author gets 66.6% and the platform 33.3%. When the author brought the buyer, the split is 90/10. *"The Platform is paid for what it actually did."* **Superseded 2026-12-19, see [business-model.md](../../business-model.md) F2 and F3** (Gift to the game; Collective share for members).
 - `commons_treasury_evolution.md` (v0.1, 2026-05-19): 10% to founder-steward now → unsellable purpose entity at 25 distributors → council at 50+.
 - `sovereign_founder_collective.md` (2026-08-13+): *"capped revenue-share, with the founder keeping 100%"*. PMF is *"10% of the first $55,555… capped at $5,555"*. Node licence 10%. *"Never hold or pool anyone else's investment money."*
-- `04-products/product_brief.md` §0.1: #6 Collective = *"10% выручки в общую казну"*. #7 "Провожу для твоих клиентов" = rev share 50/50. #8 Licence = 10% to Sasha, or *"90% их, 10% в Sovereign Founder Collective"*, which contradicts the first wording. `/license` (live) shows *"Revenue share by agreement. Requires 12 months of traction."*
+- `04-products/product_brief.md` §0.1: #6 Collective = *"10% выручки в общую казну"*. #7 "Провожу для твоих клиентов" = rev share 50/50 *(superseded 2026-12-19: 66/33, F4)*. #8 Licence = 10% to Sasha, or *"90% их, 10% в Sovereign Founder Collective"*, which contradicts the first wording. `/license` (live) shows *"Revenue share by agreement. Requires 12 months of traction."*
 - Host terms:
   - `outreach_ops.md` §3.6 (July): host gets *"33% of their first two purchases"*. This is a capped referral, paid *by us*.
   - `community_whitelabel_spec.md` Host Bridge Offer (draft 2026-10-30): 50/50 on Mastermind seats. White-label standing price $1,500 setup + $75/mo.

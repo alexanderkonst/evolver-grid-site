@@ -1,0 +1,22 @@
+# NEW card (2026-12-14), English base of collective-01.ru (Hark translation of Sasha words). In book.yaml 3.8 as card 8 (Sasha 2026-12-14 «Ок»).
+# Words: Sasha, call with Анатолий Д. 2026-12-14, 00:47:00-00:48:09 (collective of founders, revenue-share collaborations: one has a product, another a community; no investment needed).
+id: collective-01
+chapter: '3.8'
+number: 9
+of: 9
+title: "Together, unique businesses need no investment"
+caption: "One has a product, another a community. They collaborate and share the revenue."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Founder collective · Collaborations"
+  photo: collective-two-streams.jpg
+  prod: Product
+  prods: one has it
+  comm: Community
+  comms: another has it
+  share: Shared revenue
+  shares: split between them
+sources:
+- Sasha, call 2026-12-14 00:47:00-00:48:09 (Fathom 212572267)
+- photos/collective-two-streams.jpg (Hark, generate_image 2026-12-14)

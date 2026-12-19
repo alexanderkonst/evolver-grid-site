@@ -1,6 +1,28 @@
+---
+protocol: etalon/v1
+id: testimonial-clips
+button: "Clients saying it in their own words"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "Real people's own words about what shifted for them, kept exactly as spoken and left in the game for those who come after"
+calibration: "A newcomer watches a clip and says that's me, and the speaker gave consent freely"
+attunement: "Cut verbatim clips from recorded calls, subtitle them, get each speaker's yes, and embed after a module's Outro"
+input: "Recorded calls (transcript and video, or text-only transcripts for a quote card) and each speaker's recorded yes"
+output: "Verbatim clips of 4 to 20 s with English subtitles in 16:9 and 9:16, one 30 to 45 s compilation and a quote bank with consent recorded"
+examples: []
+feeds: []
+shift: "155 Testimony Frequency"
+summary: "Short verbatim testimonial clips (4–20 s, subtitled, 16:9 + 9:16) cut from recorded calls, consent-gated, for the game's Outro notes"
+status: "in use (first batch 2026-10-27, private until consent)"
+when:
+  - task: "Testimonial clips from calls"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Testimonial clips — template
 
-**Produces:** ultra-short video clips (4–20 s) of real people speaking about Sasha's work **in their own words**, cut from recorded calls, with burned-in English subtitles, in two framings (original 16:9 and vertical 9:16), plus one 30–45 s compilation. First use: notes after a module's Outro at each village place in *The Game of Being You* (§14.4: Outro → back to the village).
+**Produces:** ultra-short video clips (4–20 s) of real people speaking about Sasha's work **in their own words**, cut from recorded calls, with burned-in English subtitles, in two framings (original 16:9 and vertical 9:16), plus one 30–45 s compilation. First use: notes after a module's Outro at each village place in *The Game of Being Me* (§14.4: Outro → back to the village).
 
 ## Meta-description
 - Level / parent: L2 · Content & Transmission (proposed L1, awaiting Sasha's confirmation, Meta-Template T3) · parent: [meta-template.md](./meta-template.md)
@@ -10,6 +32,12 @@
 - As a part of the whole: the Meta-Template sees this as emergence reflected back by others as social proof: the same transformation the other templates set in motion, now visible from outside, in the voice of the one it happened to.
 - Siblings / repeats: course-from-source (transmission going out; this is it coming back); game blueprint §15 Miyazaki ("leave a particle of yourself", a new kind of testimonial) and §14.4 Outro; the transmission-repurposing gap in the README inventory.
 - Status · applied in · last reviewed: in use · first batch 2026-10-27 (private until consent) · 2026-10-27
+
+### Awakened holon: four fields (§6a)
+- **Input:** Recorded calls (Fathom transcript and video, Zoom or other recordings, text-only transcripts that give a quote card only) and each speaker's recorded yes (§1, §6).
+- **Output:** Verbatim clips of 4 to 20 s with burned-in English subtitles in 16:9 and 9:16, one 30 to 45 s compilation, and a quote bank with consent recorded; embedded as notes after a module's Outro in the game (§7).
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default). The first batch (2026-10-27) is private and consent-gated, so nothing is linked.
+- **Place:** L2 Content & Transmission (proposed L1, awaiting Sasha's confirmation), part of [meta-template.md](./meta-template.md): emergence reflected back by others. Related: [course-from-source.md](./course-from-source.md) (transmission going out; this is it coming back), [session-script.md](./session-script.md) §5 (asks for the moment on record), game blueprint §14.4 Outro and §15.
 
 **Hard rules**
 1. **Verbatim only.** Never paraphrase, merge two sentences from different moments, or "clean up" meaning. Subtitles carry the transcript words; the only edit allowed is cutting at sentence boundaries.
@@ -83,3 +111,10 @@ Before anything leaves private storage:
 - **2026-10-27, first batch** (Fathom, Jun 2025 → Oct 2026): 7 clips from 5 people (one Russian → English), plus one 35 s compilation. All private, consent pending; quote bank and clips are kept outside this public repo. Several key sessions turned out not to be in Fathom (Zoom / text only).
 
 *This repo is public: never commit names, quotes or clips of people here before their consent.*
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

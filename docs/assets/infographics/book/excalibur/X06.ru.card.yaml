@@ -1,0 +1,20 @@
+# Russian variant of X06 for the 2026-12-14 call PDF (corpus variant, Sasha 2026-12-14 08:35; not listed in book.yaml).
+id: X06.ru
+lang: ru
+chapter: '3.5'
+number: 6
+of: 12
+title: 'Служи тем, кто на несколько стадий позади: не новичкам и не коллегам'
+caption: 'Порог: место, где они застряли внутри стадии.'
+skin: v4
+caption_size: 28
+text:
+  eyebrow: Стадии мастерства · Золотая середина
+  photo: X06-nautilus.jpg
+  you: Ты
+  clients: Твои клиенты
+  early: Слишком рано
+sources:
+- Sasha, Unique Business session 2026-12-04 (transcript in private ledger)
+- photos/X06-nautilus.jpg (Hark, generate_image 2026-12-07)
+- RU variant for the 2026-12-14 call PDF (Hark, local)

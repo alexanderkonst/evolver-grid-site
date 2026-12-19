@@ -1,0 +1,1973 @@
+{
+  "protocol": "etalon/v1",
+  "spec": "docs/core/etalon-protocol.md",
+  "count": 67,
+  "etalons": [
+    {
+      "protocol": "etalon/v1",
+      "id": "after-session",
+      "button": "The session becomes its products by itself",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "session-script",
+      "etalon": "After a session its whole trace arrives ready for one yes, with nothing forwarded by hand",
+      "calibration": "For a Fathom-recorded session, the package is in Sasha's chat with no file sent by him, and nothing reached the client before his yes",
+      "attunement": "Run the chain from the finished session: mirror, Book cards, canvas, client PDF and message draft, testimony candidates",
+      "input": "A finished session: Fathom recording, client chat thread, notebook or board photos, the client's CRM row and canvas",
+      "output": "One package in Sasha's chat: mirror, Book cards, updated canvas, client PDF with message draft, testimony candidates",
+      "examples": [],
+      "feeds": [
+        "session-reflection",
+        "infographic",
+        "unique-business-canvas",
+        "testimonial-clips"
+      ],
+      "shift": "Craft (nearest 125)",
+      "summary": "After the Session: everything that follows a client session, gathered and chained (reflection, Book cards, canvas, client PDF and message, testimony), released on one «да»",
+      "status": "draft v0.1 · 2026-12-14",
+      "when": [
+        {
+          "task": "Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor)",
+          "at": "draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/after-session.md",
+      "fed_by": [
+        "session-script"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "application-loop",
+      "button": "An application in your true voice",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A submission-ready application that has survived two roasts and two passes through Sasha's own abstract",
+      "calibration": "Sasha edits the final text by hand and recognizes himself in it",
+      "attunement": "Hark drafts from Sasha's signal and the corpus, roasts it twice, and Sasha takes the last version into his own hands",
+      "input": "Sasha's signal, the program's own questions and limits, the corpus and memory, then Sasha's corrections on each version",
+      "output": "A submission-ready application, plus a sharper positioning and project description that carry into the next application",
+      "examples": [],
+      "feeds": [
+        "roasting"
+      ],
+      "shift": "93 Vision ↔ Viability Balancing",
+      "summary": "A grant, fellowship or accelerator application from first draft to submission: draft → roast → v2 → abstract to Sasha → his inputs → v3 + roast → abstract again → (one more layer) → Sasha edits by hand → submit on his yes",
+      "status": "in use (MIT Solve 2027, from 2026-11-03)",
+      "when": [
+        {
+          "task": "Grant / fellowship / accelerator application"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/application-loop.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "autopilot-button",
+      "button": "🛫 Autopilot: the roadmap, followed by itself",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "console-button",
+      "etalon": "One press and the agent reads the roadmap, builds what is next by the etalons, documents it, and writes the latest status into every roadmap item it touched",
+      "calibration": "Open the roadmap after a pass: every item the pass touched carries a status from the vocabulary and the date; a stranger reads the roadmap and knows which part is in which state; no fork was sent to Sasha",
+      "attunement": "Be the strategic chair, not only the hands: read the roadmap, pick by leverage, build to the etalons, leave every item with its newest status",
+      "input": "The roadmap file (docs/02-strategy/roadmap.md), repo access, the agents and their limits, the driver tasks (the issues that carry the work) and the approval rules",
+      "output": "A pass: items built or moved on, a compact show of every change, the roadmap with the latest status in every item touched, and a one-line report to Sasha",
+      "examples": [],
+      "feeds": [],
+      "summary": "The Roadmap Autopilot as a button: autonomous following of the roadmap (read, pick, brief agents, build, check, publish, document, enrich), with a mandatory status write-back on every pass, the hold list, and Requirements",
+      "status": "v0.1 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731)",
+      "when": [
+        {
+          "task": "Кнопка «Автопилот»: follow the roadmap on its own, build the next items by the etalons, document, and write the latest status into each item touched. Requirements: a roadmap file, repo access, agents (builder and checker), driver tasks (one issue per item), approval rules (the hold list: no outbound letters, warm contacts, LinkedIn, Stripe, money beyond Lovable credits, private data)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/autopilot-button.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "book-change",
+      "button": "One change, the whole Book recomputed, in a version",
+      "version": "1.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A Book where a change is a file: every card, language and page that uses it is recomputed in a new version",
+      "calibration": "After a change, book_build --check prints in sync, lint PASS, and the change file holds the plan and the result",
+      "attunement": "Plan the change as a dry run, then apply only what the plan said and rebuild",
+      "input": "The ask verbatim, from Sasha's words or the issue, written as a change file with who, why and ask",
+      "output": "The change replayed across every card, language and surface that uses it, in new versions, with a replayable history",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "One change to the Book of Psychoactive Infographics recomputed across its cards, languages and surfaces: a change file (`book/changes/`), `--plan` (the impact set, writes nothing), `--apply` (edit, re-render only what changed, bump versions, log), Wizard W1–W6",
+      "status": "v1.0 (2026-11-28; issue #580 L2)",
+      "when": [
+        {
+          "task": "A change to the Book that reaches several cards, languages or surfaces: a wording, a term, a claim, a card moved to another section (plan, apply, versions, history in `book/changes/`)",
+          "at": "v1.0 (engine `docs/assets/infographics/kit/book_change.py`)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/book-change.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "brand-element-change",
+      "button": "One element changed, everywhere it lives, nothing left behind (candidate label)",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "spec-handoff",
+      "etalon": "One modular brand element is changed across the whole site and a search for the old one finds only rows marked history",
+      "calibration": "After the last package, searching for the old element returns only history rows, and a fresh agent can run W1 to W7 from the file",
+      "attunement": "Audit every occurrence, spec the scope, change it in small packages that each prove themselves, then verify the publish",
+      "input": "The issue and Sasha's quoted decision: the element, its old and new exact text, the languages, whether it sits on a core flow",
+      "output": "An audit table of every occurrence, a spec with scope and per-package DoD, small PRs that each prove themselves, a verified publish",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "One modular brand element (tagline, game title, name, lockup, share image) changed across the whole site: audit by string and by pixels, scope, DoD, images rebuilt from their sources in the same formats and sizes, verify, publish, search again; Wizard W1–W7; reuses spec-handoff, qa-pass, site-routing-change, linguistic-etalon, name-vibration, infographic / book-change",
+      "status": "**DRAFT — awaiting Sasha's approval** (v0.1, 2026-12-09; worked examples: game title #675 → PR #676, tagline #678)",
+      "when": [
+        {
+          "task": "Change one modular brand element across the whole site (a tagline, the game title, a name, a lockup, a share image): audit every place incl. images → scope → DoD → rebuild images from their sources → verify → publish. **DRAFT, awaiting Sasha's approval**",
+          "at": "(DRAFT v0.1; first runs: game title #675 → PR #676, tagline #678)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/brand-element-change.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "calibration",
+      "button": "«Сверить с эталоном»",
+      "version": "1.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Work that reaches players true to every etalon above it, and instruments we can trust",
+      "calibration": "Each finding names the etalon line it breaks: canon (E1), spec or template (E2), tests (E3), outsider use (E4)",
+      "attunement": "Fix at the level where the deviation lives",
+      "input": "The thing to calibrate and its level (change, feature, release, practice): a PR, spec, URL or file",
+      "output": "Ranked findings, each with its etalon line, and corrections made at the right level",
+      "examples": [],
+      "feeds": [
+        "qa-pass",
+        "roasting"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "Calibration («Сверка с эталоном»): testing and QA as return to the etalon. Wizard W1–W7 (object → etalon chain → pre-mortem → machine measure → outsider measure → person measure → close and recalibrate); the chain E0 person · E1 canon · E2 spec · E3 tests · E4 live; finding format with an etalon line; correction at the right level; instrument check; intervals; agent rules; recurring deviations. Parent of qa-pass and roasting for QA. Replaces qa-testing v0",
+      "status": "draft v1 (2026-11-27, first run: #562)",
+      "when": [
+        {
+          "task": "Testing and QA of anything (a PR, a feature, a release, a template): check it against its etalon chain, measure with machines, outsiders and people, close every deviation into a correction",
+          "at": "(children: qa-pass, roasting)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/calibration.md",
+      "fed_by": [
+        "digital-initiation"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "conceptual-architecture",
+      "button": "📐 The structure and content of anything, before its look",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A stranger reads the architecture and can say who it is for, what changes in them, and what each section does",
+      "calibration": "Does the whole fit in one sentence, with one person, one shift, and one job for every section?",
+      "attunement": "Write the whole in one sentence, then the person and shift, then give every section one job",
+      "input": "The brief (text, link, file or an existing page) naming what is being architected and what it is part of",
+      "output": "An architecture file: the whole in one sentence, sources, person and shift, skeleton or layers, laws, content, decisions left for the owner",
+      "examples": [],
+      "feeds": [
+        "interface-etalon"
+      ],
+      "shift": "candidate 115 Articulation Is the Mechanism of Growth",
+      "summary": "The structure and content of anything before its look: Wizard W1–W7 (object → sources → one person, one shift → one sentence → structure → content → close) and the architecture file it fills; button 📐 in AI OS Design",
+      "status": "v1 (2026-12-06; first application: default page design, D12)",
+      "when": [
+        {
+          "task": "Structure and content of a page, product, module, document or system, before its look; any new public page (D12)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/conceptual-architecture.md",
+      "fed_by": [
+        "holonic-prism"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "console-button",
+      "button": "🔘 Any method, one press away",
+      "version": "1.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Anyone presses one button with one input and gets the result; a stranger reads only the label and says what they will get",
+      "calibration": "Does the label name the result? Does the prompt run cold on a sample input to a filled Template?",
+      "attunement": "Write one console button as a data record, linked both ways (template header, router row, register)",
+      "input": "A template file with Wizard + Template, and the button's input as a thing",
+      "output": "One console button record: label = the result, icon, input line, category, prompt",
+      "examples": [],
+      "feeds": [
+        "console-buttons-four-fields"
+      ],
+      "shift": "188 Holonic App Store",
+      "summary": "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7; Requirements (which buttons or shifts must be done or bought first) and Price (Fibonacci ladder) on every button",
+      "status": "v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)",
+      "when": [
+        {
+          "task": "Turn a template into a console button (AI OS or My AI console)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/console-button.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "console-buttons-four-fields",
+      "button": "Four fields for every console button",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "console-button",
+      "etalon": "Every console button carries what a template carries: Input, Output, Examples and Place",
+      "calibration": "Where the registry or the spec does not say, the field reads open, and Examples stay pending until the repo holds a real anonymized run",
+      "attunement": "Read the registry and the chain spec, and write the four fields per button without changing src/",
+      "input": "The registry CONSOLE_BUTTONS and INPUT_CARDS, the one-press decision in runStep.ts and the chain spec console-v1.md",
+      "output": "A table of the five Phoenix chain buttons, each with Input, Output, Examples and Place",
+      "examples": [],
+      "feeds": [],
+      "summary": "The four fields of the awakened holon (Input, Output, Examples, Place; meta-template §6a) for every button of the My AI console registry (the five Phoenix chain buttons): what each needs, what each gives, which button feeds which",
+      "status": "v0.2 (2026-12-19; Requires and Price columns, issue #743); v1 (2026-12-12; issue #693)",
+      "when": [
+        {
+          "task": "Fill or check the four fields (Input, Output, Examples, Place) of a console button"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/console-buttons-four-fields.md",
+      "fed_by": [
+        "console-button"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "course-as-app",
+      "button": "Every mini-training becomes an app with one result",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A course is an app with one result, wrapped in a loop from teaser to closing infographic to entry into the game",
+      "calibration": "Someone who finished a course enters the game on their own, and someone who saw a teaser starts the course",
+      "attunement": "Wrap the existing course in the loop: tile, infographic series, teaser, closing infographic, invitation into the game",
+      "input": "The course the author already has: its data file or the folder of materials, nothing else",
+      "output": "An app with one result: a tile, an infographic series, a teaser as lead magnet, a closing infographic, and an invitation into the game",
+      "examples": [],
+      "feeds": [
+        "course-landing"
+      ],
+      "shift": "187 The Packaged Shift",
+      "summary": "A mini-training as an app with one result: tile (before/after icon, bold name, tagline), teaser infographic as lead magnet, closing infographic as integration, entry and invitation into the game",
+      "status": "v0 (2026-11-25)",
+      "when": [
+        {
+          "task": "Turn a mini-training into an app with one result, with a teaser and closing infographic and an entry into the game"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/course-as-app.md",
+      "fed_by": [
+        "course-from-source",
+        "course-update",
+        "digital-initiation",
+        "infographic"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "course-from-source",
+      "button": "A mini-course from your body of work",
+      "version": "2.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A mini-training of micro-modules with one idea each and a wizard path to one result, signed by Sasha under every word",
+      "calibration": "Someone who watched the episodes writes or books on their own, with no outreach first, and names the idea that pulled them in",
+      "attunement": "Follow the 11 steps from the materials and the one-line result to a live, signed mini-training",
+      "input": "Sasha's materials (recordings, slides, articles, infographics), the structure he sets, and the one-line result of the mini-training",
+      "output": "A mini-training: modules of micro-modules with a 90 s video, an infographic and an Ask AI button, plus a wizard path to one result",
+      "examples": [],
+      "feeds": [
+        "course-as-app",
+        "course-landing",
+        "course-update"
+      ],
+      "shift": "57 Campfire Networking",
+      "summary": "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overviews) from a body of work: workshops, an article, infographics",
+      "status": "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27",
+      "when": [
+        {
+          "task": "Mini-course from a body of work"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/course-from-source.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "course-landing",
+      "button": "A course page that names the promise and opens the course in one click",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "course-as-app",
+      "etalon": "Every course has the same landing: the promise in one line, the course as a gift with one button, filled from the course data",
+      "calibration": "A visitor who opened the landing presses the one button and starts the course",
+      "attunement": "Draw the landing from the one data file with one component and link it both ways to the course",
+      "input": "The run line: the course slug, the CTA label and the teaser path (or none), plus the course data file and its source doc",
+      "output": "One landing at /academy/slug, drawn by one component from one data file, one click from the course",
+      "examples": [],
+      "feeds": [],
+      "shift": "173 Sell the Shift, Not the Content (candidate)",
+      "summary": "The one landing of every mini-training at `/academy/<slug>`: one component (`CourseSalesPage.tsx`) fed by one data file (`courseSales.ts`), sections in one order (title, promise, level + category, version, what you get from course data, series or teaser once published, start CTA, related courses), gift-first voice, a links checklist (Academy, course page header, catalogue → landing; landing → course, related) with tests",
+      "status": "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)",
+      "when": [
+        {
+          "task": "Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/course-landing.md",
+      "fed_by": [
+        "course-as-app",
+        "course-from-source",
+        "infographic"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "course-update",
+      "button": "A mini-training that grows with every source, nothing unsigned",
+      "version": "2.0.3",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A published mini-training stays alive: any source becomes signed, credited micro-modules under a new version",
+      "calibration": "For any version, its changelog line names the source and the originator",
+      "attunement": "Run the loop from Sasha's link to candidate insights, signature message, new micro-modules and a new version",
+      "input": "Sasha's link (a source URL or path), the mini-training name and module id, and his yes, no or edit on each candidate insight",
+      "output": "New signed micro-modules in the live mini-training under a new version, each changelog line naming the source and the originator",
+      "examples": [],
+      "feeds": [
+        "improvement-loop",
+        "infographic",
+        "spec-handoff",
+        "course-as-app",
+        "source-integration"
+      ],
+      "shift": "40 The Recursive Proof (proposed) · also 117, 187, 154",
+      "summary": "The update loop of a living mini-training: a source in → candidate insights with authorship → Sasha signs each (да / нет / правка) → infographic → 90 s NotebookLM micro-module → code → semver bump → surfaces read the new version → announce only with his yes",
+      "status": "v2.0 (2026-11-26; first run in flight: ADP Body update, Bashar + Michio Kushi)",
+      "when": [
+        {
+          "task": "Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/course-update.md",
+      "fed_by": [
+        "course-from-source"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "cult-icon",
+      "button": "An icon that is a small art object",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Every icon is a small art object: the reading of the thing's code, carried in layers, in real materials, with a living hand",
+      "calibration": "Sasha, seeing the icon cold, says it is cult, and a stranger can name one layer of meaning without being told",
+      "attunement": "Read the thing's code in Sasha's words, sketch by hand or pick one of three sketches, and measure it against the frozen exemplars",
+      "input": "Sasha's reading of the thing's code in his words, and his hand sketch or his pick among three AI sketches",
+      "output": "One icon per thing (RGBA 1024 and 128, per theme) with its DNA card, in one visual language across the game and the site",
+      "examples": [],
+      "feeds": [],
+      "when": [
+        {
+          "task": "Design an icon for the game, a course or a product at iconic level, starting from the thing's code"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/cult-icon.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "digital-initiation",
+      "button": "A product that changes who you are, and shows it",
+      "version": "0.4.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "initiation",
+      "etalon": "Using the product changes who the user is, the product shows the new status, and the user comes back without being pushed",
+      "calibration": "The user can say what they became, the product shows that new status, and they return to it unprompted",
+      "attunement": "Map the journey as it is, design the missing touches with a dose and ethics check, and hand it on as an issue",
+      "input": "The live rite the product carries (testimonials, session notes, Sasha's method) and the product itself (data file, spec or live URL)",
+      "output": "An annotated journey map, one wireframe per new touch, a dose and degree plan, the seven-point ethics check, a signal plan with a tracker",
+      "examples": [],
+      "feeds": [
+        "module-form",
+        "subtraction-loop",
+        "spec-handoff",
+        "calibration",
+        "course-as-app"
+      ],
+      "shift": "candidate (not yet in the library)",
+      "summary": "Initiation Design Wizard for digital products: the same primitive in the language of screens: pattern library per component (carrier, patterns, anti-patterns, signal), holonic sizes Power → training → app → game, dark-pattern check, shift signals; Wizard W1–W7",
+      "status": "draft v0 (2026-11-28)",
+      "when": [
+        {
+          "task": "Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/digital-initiation.md",
+      "fed_by": [
+        "initiation"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "ecosystem-offer",
+      "button": "A proposal that fits their mission",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A sovereign founder's proposal to an existing community, built on proof of one real circle and written in their language",
+      "calibration": "Do the gates hold: proof of one real circle done, three named ecosystems, pain in one sentence, pilot terms, a demo link?",
+      "attunement": "Write one proposal of under 90 words to a named person in one ecosystem, from the proof",
+      "input": "Proof of one real circle done, three chosen ecosystems each with a named person, their pain, pilot terms, a demo link, one line on the founder",
+      "output": "One short proposal (under 90 words) from a sovereign founder to an existing community or ecosystem, built on proof, in their language",
+      "examples": [],
+      "feeds": [],
+      "shift": "122 Two Wholes, One Shared Core (candidate)",
+      "summary": "One short proposal from a sovereign founder to an existing ecosystem: six gates (proof, who, their pain, pilot, demo, one line), the circle offer shape, a message skeleton under 90 words, what comes after a yes; carries \"all seven in every scale\"",
+      "status": "draft (FYTT, 2026-10-30; waits for Mastermind proof)",
+      "when": [
+        {
+          "task": "Proposal to an existing ecosystem"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/ecosystem-offer.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "forum",
+      "button": "A room beside each module",
+      "version": "0.2.3",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One room beside each living module (plus the Leadership Circle): its whole history readable by anyone with the link; open to everyone to write and vote from v1 («проект для всех»); the best rises by Reddit-style up/down votes; one short norm and every moderator act in plain sight; no leaderboards, no infinite feed; what a thread settles flows back into the module",
+      "calibration": "Each room is tied to exactly one module and linked both ways; history reads without an account; every post has a permalink; the norm (5–7 lines) is visible in the room; anyone can post and vote, one vote per voter per item, score = ups − downs on each item, sorts Top and New; no leaderboards or infinite feed; every moderator act is logged with its reason; at least one settled thread is linked from its module once posting is open",
+      "attunement": "Put the talk back beside the thing it is about",
+      "input": "The list of opened modules (rooms config), the people who chose each module in Lead and the «whole module» marks, the room norm, the existing threads and votes (static files until the store is live, then JSON in a host-agnostic ForumStore)",
+      "output": "A set of module rooms and the Leadership Circle room: room list, room pages, thread pages with permalinks, the norm, a composer and vote controls on every thread and reply, Top/New sorts (Hot and Best in V2), the public moderation log and settled threads linked from their modules",
+      "examples": [],
+      "feeds": [],
+      "shift": "The room belongs to the thing (candidate, awaits Sasha)",
+      "summary": "How to build and run our own forum for module rooms: primitives FP1–FP9 from an integral synthesis of 12 forums (Hacker News, Lobsters, Reddit, Stack Overflow, Discourse, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong, Are.na) plus FP10 Vote. Open to everyone to write from v1 (Sasha 23:13 MST); Reddit-style voting phased V1 up/down + Top/New, V2 Hot + Best, V3 contribution signal only if needed; open moderation and «settled» threads",
+      "status": "draft v0.2 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/forum rooms, issue #714 Phase A)",
+      "changes": "0.2.3+ (2026-12-19, Evolver, issue #746, add-only): naming note, the level-1 panel space that holds the forum is called «Форум проекта» (Sasha 2026-12-19 05:27 MST); no meaning changed, no version bump. 0.2.3 (2026-12-18, Evolver): Sasha 23:34 MST — Hot deferred, candidates H1–H3 rejected. 0.2.2 (2026-12-18, Evolver): norm v1.0 approved by Sasha 23:29 MST («ставим так»). 0.2.1 (2026-12-18, Evolver): Sasha 23:25 MST — Top+New are enough for now; Hot becomes an open slot for our own ranking (candidates H1 Ripening, H2 Shift landed, H3 Lead weight, guesses). 0.2.0 (2026-12-18, Evolver): Sasha's override of 23:13 MST — writing open to everyone from v1 («проект для всех»), FP5 vouch optional (invite tree shown when present, not required to post), FP9 keeps no leaderboards / infinite feed / default notifications but voting IS in (score shown per item); new section «Voting, Reddit-style, phased» (V1 up/down, signed voter token, Top/New; V2 Hot + Best; V3 open fork); abuse guards; norm line on voting; Wizard and calibration updated; storage named host-agnostic (ForumStore) after the 23:07 decision and the Vercel block. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entries of 22:21–22:22 (read-only now, posting waits on his yes); routes and data names as in the 22:22 entry",
+      "when": [
+        {
+          "task": "Build or extend the module rooms / Leadership Circle forum (sub-facets 2.14 Messenger and 2.15 Bulletin board): what a room, a thread and a post are, what v1 and v2 contain"
+        },
+        {
+          "task": "Design or change how votes are cast, counted and sorted in the forum (Top, New, Hot, Best) and how vote abuse is guarded"
+        },
+        {
+          "task": "Decide who may read, post, flag or steward in a module room, and how a thread settles back into its module"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/forum.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "game-action-chain",
+      "button": "One sentence rises through every loop",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A chain of player actions in which every action is a verb with an answer, challenge is sized to the player's edge, each loop (action, session, day, week, moon, year) gathers the traces of the loop below into one shift, and the next move is always one call, never a menu",
+      "calibration": "At any moment the player has exactly one next move on top; every loop's output is the next loop's input; two weeks away costs nothing and the world shows what changed; each scale shows one visible shift in rule 11 (Когда · Было · Стало); no streak, no points, no ranking",
+      "attunement": "Size the loop to the clock it lives on; ask the right question at the right moment; let the sentence rise",
+      "input": "The levels (doors) available on the line of shifts, the player's place on the line, the player's own clocks (day, week, moon, birthday year), and the practices and trainings the library holds",
+      "output": "A chain spec: per loop its trigger (the Equilibrium question), verb, answer, trace, rule-11 shift, size at the edge and what carries up; the link types between actions; the ethics and calibration checks",
+      "examples": [],
+      "feeds": [],
+      "shift": "Когда проектируешь, что игрок делает день за днём. Было: мог собрать набор разных экранов и напоминаний. Стало: могу построить цепочку, где каждое действие даёт ответ, каждая петля собирает следы нижней в один сдвиг, а следующий ход всегда один (candidate, awaits Sasha)",
+      "summary": "The game action chain etalon by deep integral synthesis: 8 invariants (one next move, verb and answer, a moving edge, knowledge carries, rhythm at scales with own triggers, absence is free, a visible shift per scale, rare big and many small), one principle (one sentence rises), six loops (action, session, day, week, moon, year) with Equilibrium as the trigger, link types, ethics, a Wizard",
+      "status": "draft v0.1 (2026-12-19; issue #742; compact synthesis; first application: docs/core/synthesis/game-core-loop-2026-12.md; week and moon scales rest on our own specs and hypotheses, no opened outside evidence)",
+      "changes": "0.1.0 (2026-12-19, issue #742, Evolver): first version, with Sasha's add-on of 05:05 MST (four loops daily, weekly, lunar, yearly; Equilibrium as the trigger; 15–30 min trainings and 15 min practices from the library) and the corrections of 05:27 and 05:37",
+      "when": [
+        {
+          "task": "Design or review a chain of player actions or one loop of the game (day, week, moon, year): what the player does, in what order, on which trigger, with what answer and what shift"
+        },
+        {
+          "task": "Decide what Equilibrium asks, when, and what the answer feeds (moon call, daily practice, weekly one-next-thing, yearly line)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/game-action-chain.md",
+      "fed_by": [
+        "game-level"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "game-level",
+      "button": "One door, one crossing, one return: a level that changes the player",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One level (episode) is one threshold: a door the player sees before it opens, one act that costs something real, and a return that names the shift in the player's own words and shows the next door; every level is an initiation without saying so",
+      "calibration": "A first-time player on a phone walks Вход → Порог → Возвращение, can say what they can now do that they could not before (one rule-11 line), sees the sentence on their line of shifts, and sees one next door; nothing on the way counts points, compares people or sells",
+      "attunement": "Design the door first, then the crossing, then the return; plain words, no pomp, no confetti in the gap",
+      "input": "One shift the level carries (Когда · Было · Стало, rule 11), the player's place on the line, and the act in life that proves it",
+      "output": "One level written in the three-screen grammar (Вход · Порог · Возвращение): door line, one question, the act in three sizes, the return stem, the line segment, the next door, plus the seven-component initiation check and the five-point ethics check",
+      "examples": [],
+      "feeds": [
+        "game-action-chain"
+      ],
+      "shift": "Когда проектируешь шаг игры. Было: мог сделать экран с контентом и кнопкой «дальше». Стало: могу построить шаг как порог (дверь, переход, возвращение), после которого игрок называет, что теперь может (candidate, awaits Sasha)",
+      "summary": "The game level etalon by deep integral synthesis of 21 sources (Miyamoto/Hayashida, Wright, Meier, Chen, Miyazaki, Blow, Koster, Schell, flow, Suits, MDA, Cook, SDT, McGonigal, loop games, and our initiation research): 8 invariants, one principle (the level is a threshold), the Вход · Порог · Возвращение grammar with copy rules, the initiation built in, ethics, anti-patterns, a Wizard",
+      "status": "draft v0.1 (2026-12-19; issue #742; synthesis in compact mode; first application: docs/core/synthesis/game-core-loop-2026-12.md)",
+      "changes": "0.1.0 (2026-12-19, issue #742, Evolver): first version",
+      "when": [
+        {
+          "task": "Design or review one level / episode / step of the game (a myth step, a mission step, a moon, the Excalibur rite): what it must contain, in what order, in what words, so that it is a game level and an initiation at once"
+        },
+        {
+          "task": "Write the Вход · Порог · Возвращение screens of a module (shape and copy rules for roadmap step 4.2)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/game-level.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "harness-etalon",
+      "button": "Your AI, wired and alive",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "An AI harness that works without the person thinking about it, recorded so it can be rebuilt or copied",
+      "calibration": "Does the harness run its monthly tasks without the person, and does the recorded instance rebuild it?",
+      "attunement": "Create or heal one piece of the harness at a time, then record the instance",
+      "input": "What the AI should take off the person's plate this month, the accounts and machine to connect, the person's yes-list of rules, their corpus and identity",
+      "output": "A harness that works without the person thinking about it, and a recorded instance of exactly how it is built",
+      "examples": [],
+      "feeds": [],
+      "when": [
+        {
+          "task": "Set up or heal a person's AI harness (accounts, machine, rules, corpus), one step at a time"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/harness-etalon.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "holonavigation",
+      "button": "A system seen whole, with its one next shift (candidate label)",
+      "version": "1.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One map of the whole, one weakest load-bearing module, one shift with a proof signal, one first step this week, one trace",
+      "calibration": "From the five-line summary the owner can say the module, the phase, the shift and the first step",
+      "attunement": "See the system whole, focus on its one shift, act with a first step, trace it, and set a dated next reading",
+      "input": "A system (its name, scale, owner) and its material (docs, notes, transcripts, numbers), and an existing holomap where one exists",
+      "output": "Maps 0 to 8, the one shift with its proof signal, the technology, first step, trace and date of the next See, and a five-line summary",
+      "examples": [],
+      "feeds": [
+        "roasting"
+      ],
+      "shift": "182 The Holo-Trinity: See · Focus · Act · 181 Holomethodology of Phase Shifts",
+      "summary": "A system seen whole and moved: See (steps 0–8: boundary, primitives, who, what for, where now, how it moves, what is exchanged, how it is built, where it leads) → Aim (step 9: the weakest load-bearing module, the system's phase, one shift, its proof signal) → Act (step 10: one library technology, the first small step, the trace, the date of the next See) → See again. Holomaps as the See layer (the 27 × 7 backbone and the family of maps), the self-refreshing loop, scales from person to planet, platform and business read as one system, boost from Scharmer, Rumelt and Wardley as checks; Wizard W1–W7, DoD, contradictions between tellings listed; synthesized from the holomap / holonavigation corpus",
+      "status": "draft v1 (2026-12-09; issue #673; not yet run cold)",
+      "when": [
+        {
+          "task": "See any system whole (person, venture, platform, partnership, planet; platform work and business work on one map), find its weakest load-bearing module, choose the one shift and its first step, trace, See again; build or read a holomap"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/holonavigation.md",
+      "fed_by": [
+        "holonic-prism",
+        "holonic-seeing"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "holonic-prism",
+      "kind": "lens",
+      "button": "The whole thing in one sentence",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A thing is read through one prism from essence to significance to consequences and ends in one sentence",
+      "calibration": "Does the block name its layer, essence, significance, consequences and one sentence, and pass one down to the layer below?",
+      "attunement": "Run the prism on the thing and pass its one sentence to the layer below",
+      "input": "The thing the user gives: a product, a module, a prompt, a page or a decision",
+      "output": "One block: Layer, Essence, Significance, Consequences, One sentence, and the sentence passed down to the layer below",
+      "examples": [],
+      "feeds": [
+        "conceptual-architecture",
+        "holonavigation",
+        "infographic"
+      ],
+      "shift": "115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate)",
+      "summary": "Product // Module // Prompt: any layer seen at bedrock as Essence / Significance / Consequences, packed into one sentence and passed down; button «🔺 The whole thing in one sentence» in AI OS Clarify",
+      "status": "v1 (2026-11-19)",
+      "when": [
+        {
+          "task": "See anything at depth and say it in one sentence; any product / module / prompt"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/holonic-prism.md",
+      "fed_by": [
+        "integral-synthesis"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "holonic-seeing",
+      "kind": "lens",
+      "button": "One reading from every position",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A reading seen from every position that names something no single position caught and ends in one concrete act",
+      "calibration": "The reading names something no single position caught, and ends in one concrete action",
+      "attunement": "Read the thing from all 27 positions and land the reading in one irreversible act",
+      "input": "One thing to read: an artifact, a decision, a design or a strategy",
+      "output": "One unified reading seen from every position (27 positions) that ends in one concrete, irreversible act",
+      "examples": [],
+      "feeds": [
+        "roasting",
+        "holonavigation"
+      ],
+      "shift": "15 Complete Seeing Guaranteed · 66 The 27th Perspective",
+      "summary": "One unified reading of anything from 27 positions (4 quadrants × 3 depths, the centre, the seeing of the seeing, then the one act); synthesized from 5 tellings",
+      "status": "in use (synthesis layers, roasts, `/27`, Hark specialty)",
+      "when": [
+        {
+          "task": "One unified reading from all positions"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/holonic-seeing.md",
+      "fed_by": [
+        "integral-synthesis"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "improvement-loop",
+      "button": "Shipped, reported, learned from",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Building as a cycle of doing and being that turns again, with the plan itself improved on every turn",
+      "calibration": "The planning retro names one change to how we plan, and the next plan visibly carries it",
+      "attunement": "Land the next item, report it in meaning, update the plan, and add one line to the planning retro",
+      "input": "The plan of a long build as the source of truth, and its next item",
+      "output": "A landed item with a report in meaning, an updated plan, and a new line in the planning retro",
+      "examples": [],
+      "feeds": [],
+      "shift": "161 The Hexagon Cycle",
+      "summary": "The standing loop for long builds: work by plan, ship, report in meaning, review the plan, improve the planning itself (with a planning retro)",
+      "status": "in use (The Game of Being Me, from 2026-10-27)",
+      "when": [
+        {
+          "task": "Long build: plan → ship → report → retro"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/improvement-loop.md",
+      "fed_by": [
+        "course-update"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "infographic",
+      "button": "One insight, one card, in the Book",
+      "version": "2.7.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One card of the Book where the title is the shift and a reader of the title alone says the insight back",
+      "calibration": "A reader of the title alone says the insight back, and the card's lint line reads PASS",
+      "attunement": "Build the card from modules and run lint until it reads PASS",
+      "input": "One insight in Sasha's words, the Book contents and idea flow, and the choice of modules (skin, figure, prism, language)",
+      "output": "One card of the Book: spec, rendered PNG, reader data and BOOK.md blocks, with lint PASS and the trace line",
+      "examples": [],
+      "feeds": [
+        "course-as-app",
+        "course-landing"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "One insight as one card of the Book of Psychoactive Infographics, built from seven modules (Style, Title, Visual harmony, Invariants, Numeric prism, Languages, Lint and DoD), each with its own version, code and lint rules (`docs/assets/infographics/kit/modules.yaml`); Wizard W1–W6; the first principle Title = the shift",
+      "status": "v2.0 (2026-11-28; issue #580 L0)",
+      "when": [
+        {
+          "task": "One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor",
+          "at": "v2.5 (modules M1–M7; code in `docs/assets/infographics/kit/`)"
+        },
+        {
+          "task": "A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back)",
+          "at": "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/infographic.md",
+      "fed_by": [
+        "after-session",
+        "course-update",
+        "holonic-prism",
+        "session-reflection",
+        "spec-handoff"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "initiation",
+      "button": "A passage that changes who you are, and holds",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A person comes out of a passage as someone new, and it holds",
+      "calibration": "The new status is recognized by someone who matters and is still lived a moon later",
+      "attunement": "Fill the seven components for the transition and add what is missing, with an ethics check and a return plan",
+      "input": "A transition (who goes in, who comes out, at what level) and its three roles: initiand, initiator, witnesses",
+      "output": "The seven-component table filled, the design of what is missing or weak, the ethics check, the return plan, and the trace line",
+      "examples": [],
+      "feeds": [
+        "digital-initiation"
+      ],
+      "shift": "candidate (not yet in the library)",
+      "summary": "The primitive of any initiation: one sentence, three phases, seven components (each with its «without it…» test), three roles, ethics, where it breaks; Wizard W1–W7",
+      "status": "v1 (2026-11-28; from the initiation synthesis, docs/02-strategy/research/initiation/)",
+      "when": [
+        {
+          "task": "Design or examine any initiation (a rite, a passage, a change of status): the seven components, three roles, ethics, return"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/initiation.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "integral-synthesis",
+      "button": "Wholeness («Цельность»)",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A domain seen as a small set of invariant tasks, each answered once, reassembled as one whole from its best exemplars",
+      "calibration": "Does every element carry evidence, and does the document end in a cut list and a short list of decisions for the owner?",
+      "attunement": "Take the domain apart across its best exemplars and put it back as one whole",
+      "input": "A domain (a function of a product) or a set of exemplars, plus the target it must serve and its owner",
+      "output": "One synthesis document (the reassembled whole, levels, elements with evidence, cut list, deltas, decisions) and a reusable invariant set",
+      "examples": [],
+      "feeds": [
+        "holonic-seeing",
+        "roasting",
+        "holonic-prism"
+      ],
+      "shift": "98 Prime Invariant Branding · 82 Linguistic Synthesis (candidate)",
+      "summary": "One domain synthesized across many iconic exemplars: frame and acceptance walk → corpus → one fixed dossier schema → task invariants by common denominator (seven tests) → A/B/C-graded solution ledger → solutions × invariants matrix → one organizing principle → holonic reassembly level by level → subtraction pass → fit to canon → roast → one sentence → decisions for the owner",
+      "status": "draft v0.2 (2026-11-24; first application: game navigation, docs/02-strategy/research/navigation/; second: invitations to respected authors, docs/core/synthesis/invitation-synthesis-2026-12.md)",
+      "changes": "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results · 0.2.0+ (2026-12-18, Evolver, add-only): third run (forum) logged in Library of results · 0.2.0+ (2026-12-19, Evolver, add-only, issue #742): fourth and fifth runs (game level, game action chain) logged in Library of results",
+      "when": [
+        {
+          "task": "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/integral-synthesis.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "interface-etalon-example-education",
+      "button": "The education store as one tree",
+      "version": "0.3.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "interface-etalon",
+      "etalon": "The education store drawn as one tree: area, training, module, Power, with three ways to the next step",
+      "calibration": "Does a node card answer what result the button gives, where it sits in the tree, and how to get home?",
+      "attunement": "Place each training on its path in the one tree and draw one node card",
+      "input": "A store to place as one tree: here the education store with its trainings and the 8 areas of quality of life",
+      "output": "The store drawn as one tree (area, training, module, Power), three ways to the next step, and one node card",
+      "examples": [],
+      "feeds": [],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/interface-etalon-example-education.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "interface-etalon",
+      "button": "Any product as one tree you can touch",
+      "version": "0.2.1",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "conceptual-architecture",
+      "etalon": "Every screen is a node of one tree built with one grammar, so any new product drops into its place and looks like the whole",
+      "calibration": "A stranger shown any one screen says in 3 seconds what its button gives, where it sits in the tree, and how to get home",
+      "attunement": "Place the product as a node in the one tree and write its node card, touch table and state table",
+      "input": "A conceptual architecture (or the brief), the product-map cell and the template-router",
+      "output": "One interface spec per product or module: node card, touch table and state table, placed in the one tree",
+      "examples": [],
+      "feeds": [],
+      "shift": "188 Holonic App Store",
+      "when": [
+        {
+          "task": "Turn a product's conceptual architecture into one tree a person can touch"
+        }
+      ],
+      "changes": "0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/interface-etalon.md",
+      "fed_by": [
+        "conceptual-architecture"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "invitation-operations",
+      "button": "Every invitation, from listed to live",
+      "version": "0.2.1",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Every invitation of a campaign has exactly one state in one file, one owner for its next move, a same-day answer to every reply, one follow-up then stop, and a path from confirmed to live, chained and paying",
+      "calibration": "state.md shows each name in exactly one state with its owner and date; no letter is sent before the card exists and Sasha's yes; every reply has a triage line dated the day it landed; no name has more than one follow-up",
+      "attunement": "Cut the process to the state, the owner, and the next move",
+      "input": "campaign-NN/list.md and waves.md from invitation-strategy, the credited cards, the letter drafts from invitation-to-a-respected-author, replies as they land",
+      "output": "campaign-NN/state.md kept current: one row per name with state, owner, date, next move; Sasha sees only what needs his yes",
+      "examples": [],
+      "feeds": [
+        "invitation-to-a-respected-author"
+      ],
+      "shift": "Recognition before recruitment, handled so no one waits (Etalon Protocol §5a; candidate, awaits Sasha)",
+      "summary": "How each invitation is processed: states listed → card → letter drafted → Sasha's yes → sent → replied (yes / correction / no) or silent → one follow-up → closed; confirmed → live & chained → paying. Owner per state, state in campaign-NN/state.md, same-day reply triage, guards. Seven primitives OP1–OP7",
+      "status": "draft v0.2 (2026-12-18; lines approved by Sasha 22:01 marked; synthesis: docs/core/synthesis/invitation-strategy-synthesis-2026-12.md; no invitation sent)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md · 0.2.0 (2026-12-18, Evolver): Sasha's 22:01 approvals recorded and marked (states chain, drafts by Evolver with Sasha's yes per letter, warm contacts only with him, order rebuilt after every reply with the pointer question); calibration after each wave added (W7)",
+      "when": [
+        {
+          "task": "Run a campaign of invitations to authors of adopted modules (Etalon Protocol §5a step 4 «Invite»)"
+        },
+        {
+          "task": "Triage a reply from an invited author, or decide the next move on any invitation"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/invitation-operations.md",
+      "fed_by": [
+        "invitation-strategy"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "invitation-strategy",
+      "button": "Whom to invite first, and in what order",
+      "version": "0.2.1",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Map → scored list → order → process: three calibration waves of 5–7 authors each, each wave one end-to-end chain of the whole that names the next-order whole its authors form together, the waves differing on purpose (facet, author type, warmth, channel) so we learn what varies; entered warm or through connectors where they exist; the order rebuilt after every reply",
+      "calibration": "Each wave's modules form one chain with no hand mapping and one «together» sentence; every name on the list has gap, reach and likely-yes scored 1–3 with a reason, guesses marked; no two from one organization in a wave; the three waves differ on at least facet and author type; each name has a channel (warm, connector, or none yet); alternates are listed",
+      "attunement": "Cut the list to one dense chain and the people who open the door to it",
+      "input": "The module map (adopted works and their place), Sasha's warm base as he gives it, connectors who know the authors, the open gaps in the whole",
+      "output": "campaign-NN/list.md (the scored list with its re-ranking log) and campaign-NN/waves.md (three calibration waves: chain, whole sentence, alternates); nothing is sent",
+      "examples": [],
+      "feeds": [
+        "invitation-operations",
+        "invitation-to-a-respected-author"
+      ],
+      "shift": "Recognition before recruitment, wave by wave (Etalon Protocol §5a; candidate, awaits Sasha)",
+      "summary": "How to choose whom to invite and in what order: map → scored list (gap × reach × likely yes, 1–3 each) → three calibration waves of 5–7 authors, each one dense chain that names its next-order whole, varied on purpose; calibrate after each wave, then decide wave 4+; warm and connector-introduced first; re-rank toward the most enthusiastic; ask every yes and no «who would you point us to?». Seven primitives SP1–SP7 from an integral synthesis of 9 sources",
+      "status": "draft v0.2 (2026-12-18; lines approved by Sasha 22:01 marked; synthesis: docs/core/synthesis/invitation-strategy-synthesis-2026-12.md; no invitation sent)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 21:08 MST; primitives from invitation-strategy-synthesis-2026-12.md · 0.2.0 (2026-12-18, Evolver): Sasha's 22:01 approvals recorded; one first wave → three calibration waves of 5–7 that differ on purpose; outputs list.md + waves.md (plan.md retired); scores 1–3; W9 calibrate after each wave; first application: campaign-01 · 0.2.1 (2026-12-19, Evolver): pointer added, nothing changed in meaning: Sasha 2026-12-18 23:38 MST asked for a map of the first seven waves (his player taxonomy, categories 1–7), one or more full chains each; the chain rule (SP4) and spread (SP5) are applied per category in seven-wave-map.md; each author stands in one wave only",
+      "when": [
+        {
+          "task": "Choose the three calibration waves (or any next wave) of authors to invite to confirm their adopted modules (Etalon Protocol §5a step 4 «Invite»)"
+        },
+        {
+          "task": "Re-rank who comes next after a reply arrives"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/invitation-strategy.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "invitation-to-a-respected-author",
+      "button": "Your work, seen as a part of the whole",
+      "version": "0.3.1",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A short letter in which a respected author sees what their own work unlocks as a part of a larger whole, why the writer sees them there, who stands beside them and the next-order whole they form together, and one free door they can open or leave closed in under a minute",
+      "calibration": "The recipient could say in one line what their work unlocks here, the body is at most 200 words, it names one piece of their work exactly, it names the 2–4 others beside them and the whole they form in one sentence, it asks one thing that costs them nothing, and a no costs them nothing",
+      "attunement": "Cut the letter to the named work, the unlock, the place in the whole, who stands beside them, and one free door",
+      "input": "One body of work from the module map (author, the piece, its adopted card or map row), the whole it now sits in, and the writer (Sasha)",
+      "output": "One letter draft (subject + body), marked DRAFT, with its calibration line; nothing is sent without Sasha's yes",
+      "examples": [],
+      "feeds": [],
+      "shift": "Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha)",
+      "summary": "An invitation to a respected author (researcher, writer, founder) built on Sasha's move: show the unlock, say it comes from seeing them in a larger whole as a part, invite with no ask they pay for. Eight primitives (Name, Give first, Unlock, Place, Stand, One door, Cut, Together); P1–P7 from an integral synthesis of 11 sources, P8 from Sasha 2026-12-18 21:27; Wizard W1–W8 plus W4b; calibration; reference letter to Pine & Gilmore (DRAFT); first use: campaign-01",
+      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/invitation-synthesis-2026-12.md; no letter sent)",
+      "changes": "0.3.1 (2026-12-19, Evolver; found while drafting the six wave-1 letters of the seven-wave map): three additive hints, nothing changed in meaning: W4b draft the shared whole-sentence first and fit the rest around it (it costs ~33 words of the 200); W2 a card link opens only once the card is on the branch the link points to (a card on an unmerged branch is not yet a gift); W1 a work owned by an open standard or an organization with no named person needs a named recipient found before the letter, since the etalon addresses a person · 0.3.0 (2026-12-18 21:27 MST, Sasha: «вместе с А, Б, В… мы формируем целое следующего порядка»; Evolver): primitive P8 «Together» added (name the 2–4 others adopted beside them and the next-order whole they form, one sentence: the system describes itself through its parts); wizard W4b; template line; calibration 8; body limit 180 → 200 words (P8 adds one sentence of ~35 words; nothing else grows); reference letter gets P8 (one approved sentence folded into it, the rest unchanged); first campaign linked. 0.2.1 (2026-12-18 20:57 MST, Sasha «ок»): reference letter line made concrete: «names what people pay for at the top: the change in themselves». 0.2.0 (2026-12-18 20:36 MST, Sasha): full-strength statement: no shrinking our own power as a defense; P5, W3, template, calibration 7, anti-patterns and the worked example harmonized; worked example made the etalon's reference letter. 0.1.0 (2026-12-18, Evolver): born from Sasha's message of 16:59 MST; core = his three moves; primitives from invitation-synthesis-2026-12.md",
+      "when": [
+        {
+          "task": "Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite»)"
+        },
+        {
+          "task": "Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/invitation-to-a-respected-author.md",
+      "fed_by": [
+        "invitation-operations",
+        "invitation-strategy"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "linguistic-etalon",
+      "button": "The word whose function still lives",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A word is chosen by the work it does that survived every change of its form, held in RU, EN and ES",
+      "calibration": "Sasha's three-second test on the card: the word resonates or not, threshold 4 of 5",
+      "attunement": "Trace the word's chain of forms and keep the forms that still carry its work",
+      "input": "A word as Sasha said it, its function in use, and dictionary or etymology pages",
+      "output": "The word's function in one line, its chain of forms with sources, a verdict per language (RU, EN, ES) and the three-second test",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "when": [
+        {
+          "task": "Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/linguistic-etalon.md",
+      "fed_by": [
+        "meta-template"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "media-etalon",
+      "button": "Every object in its place, one name, one catalog row",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A living media library in two homes, Drive for originals and the corpus for web copies and the catalog, sorted by one taxonomy",
+      "calibration": "Every object has one category, one name and one catalog row, and can be found and used again",
+      "attunement": "Sort each sent object into its category, in Drive and in the corpus, and add one catalog row",
+      "input": "One or many objects Sasha sends (photo, screenshot, audio, video, PDF, other), with any words he adds",
+      "output": "Each object in its category in Drive and in the corpus with one catalog row, and one short reply saying where each went",
+      "examples": [],
+      "feeds": [],
+      "summary": "Every photo, audio, video or other digital object Sasha sends: sorted by his taxonomy v1 (his Drive folders), named, original in Drive, web copy and one catalog row in `docs/media/`",
+      "status": "draft v0.1 (2026-12-12)",
+      "when": [
+        {
+          "task": "Any photo, screenshot, audio, video or file Sasha sends: sort it, name it, catalog it"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/media-etalon.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "meta-template",
+      "button": "The template of templates",
+      "version": "3.6.1",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A template is how a shift Sasha sees becomes repeatable without him: one cycle and one line, every part in the image of the whole",
+      "calibration": "Every finished piece of work ends with one line, Template change: … (or none), and the growth check of §6b",
+      "attunement": "Run the five-step cycle: transmission, router, apply, roast, edit the template with a new version",
+      "input": "Sasha names a vision, a formula or a workflow in chat",
+      "output": "A new or improved template, recorded close to his words, with a version and a Template change line",
+      "examples": [],
+      "feeds": [
+        "linguistic-etalon",
+        "roasting"
+      ],
+      "when": [
+        {
+          "task": "Anything else / a new template"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/meta-template.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "module-form",
+      "button": "A module a player gets in one screen",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A place a player enters, does one real thing in, sees what is now true about their life, and leaves with the village brighter",
+      "calibration": "On the Outro the player sees their own result in their own words, rates it, and the village visibly changes",
+      "attunement": "Shape every place as Intro, one button, result, Outro, with the result shown on a stable surface and never a toast",
+      "input": "A place, room or module with one real transformational result and one button",
+      "output": "A place with Intro, one button, the result in the player's own words, and an Outro that unlocks what is next",
+      "examples": [],
+      "feeds": [],
+      "shift": "81 The Specificity Loop",
+      "summary": "The one form of every place, room and module: Intro → one button → result → Outro, the victories ritual, the real choice, the lock rule, the Koster check, build and polish gates; synthesized from 9 sources",
+      "status": "in use (Journey J1–J12, WP-5); §11 Share card micro-template (2026-10-30); §12 Landing and Final screen copy law (Sasha, 2026-11-03; first applied: Entry Portal path screen)",
+      "when": [
+        {
+          "task": "Game module, place, room, any screen; landing / intro copy; final / reveal headline",
+          "at": "(§12 Landing and Final copy law)"
+        },
+        {
+          "task": "Audit of modules against the form",
+          "at": "§9 + §12.6"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/module-form.md",
+      "fed_by": [
+        "digital-initiation"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "name-vibration",
+      "button": "The original energy of your name",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "holonic-seeing",
+      "etalon": "One simple, whole hypothesis about the original energy, meaning and message of a name, with its trail through the ancient languages",
+      "calibration": "The person (or Sasha) names the essence in one line and recognizes it, or rejects it with a reason",
+      "attunement": "Follow the name's sound back through the ancient languages to its closest root and state the one original energy",
+      "input": "One name or a list (given names and surnames, any language, any script)",
+      "output": "Per name: the stem by sound, the meaning across ancient languages, the closest PIE root, the original energy in one line and a one or two sentence essence",
+      "examples": [],
+      "feeds": [],
+      "shift": "New, not yet in the library (candidate)",
+      "summary": "The original meaning of a name or surname: the stem by sound → its meaning across the great ancient languages (common denominator) → the closest PIE root by sound → the original energy → one simple, whole hypothesis",
+      "status": "v1 (2026-11-11)",
+      "when": [
+        {
+          "task": "Meaning of a name or surname"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/name-vibration.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "product-map",
+      "button": "Your whole business on one map",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One product map per business, shifts down the side and replicable paths across the top, every product a cell and every empty cell a visible choice",
+      "calibration": "The founder points to any product and names its row and column, and from the map alone names the next cell worth building and why",
+      "attunement": "Lay the business out as shifts by paths and read the next product, path or shift to deepen from the empty cells",
+      "input": "A business with its niche of shifts named first, and the shifts and paths it has",
+      "output": "One product map kept as a table, and the next product to build, the next path to simplify and the next shift to deepen",
+      "examples": [],
+      "feeds": [],
+      "shift": "174 The Product Map: Shifts × Paths",
+      "summary": "A whole business as one map: its niche of shifts (consciousness / physical reality) down the side, replicable and simplified paths by depth across the top (video, game module, session, mastermind), each cell one Shift Offer, with four checks; carries PST 174",
+      "status": "draft (worked example from `game_of_being_you.md` §17, 2026-10-28)",
+      "when": [
+        {
+          "task": "Whole business map of shifts × paths"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/product-map.md",
+      "fed_by": [
+        "shift-offer"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "qa-pass",
+      "button": "A screen checked at three widths, row by row",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A pass/fail table on every PR at three fixed widths plus reduced motion, one verdict per DoD row, that any agent reads at a glance and re-runs with one command",
+      "calibration": "Every DoD row of the spec has a check with evidence, or is listed as manual with the reason",
+      "attunement": "Run the suite and post the table on the PR, asserting by machine everything a machine can assert",
+      "input": "A PR or preview and the spec with the DoD rows it covers (guest view only)",
+      "output": "A pass/fail table on the PR with one verdict per DoD row, findings in one fixed shape, re-runnable with one command",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "QA as code (eleven rules, exploratory browser pass, vendored agent skills): the spec's DoD rows turned into assertions at three fixed viewports (1440×900, 768×1024, 390×844) plus reduced motion, axe, an overlap check by bounding box, a findings format, and the rule that an agent's browser pass is only for judgment calls code cannot assert; runs from `e2e/` on every PR's preview",
+      "status": "draft v0 (2026-11-25, first application: GoBY §25 navigation, #460)",
+      "when": [
+        {
+          "task": "QA of a screen or module against its spec / DoD: viewports, a11y, reduced motion, overlaps, regressions; what code asserts vs what an agent judges",
+          "at": "(code in `e2e/`)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/qa-pass.md",
+      "fed_by": [
+        "calibration"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "qa-testing",
+      "button": "Superseded: see calibration",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Superseded stub; its content is folded into calibration v1",
+      "calibration": "Superseded; use calibration for any check against the etalon",
+      "attunement": "Open calibration.md and run it instead",
+      "input": "Open (superseded stub; nothing derivable)",
+      "output": "Open (superseded stub; nothing derivable)",
+      "examples": [],
+      "feeds": [],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/qa-testing.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "roasting",
+      "button": "«увидеть потенциал для роста!» (see the potential for growth)",
+      "version": "2.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "The next version of an artifact, spec or strategy that carries everything the critique saw, with the one seed that survived",
+      "calibration": "The creator feels challenged and supported, and the next version scores higher on their gut (artifacts) or arrives as kinetic calm (strategies)",
+      "attunement": "Critique in rounds without fixing, then one synthesis, ending with the one irreversible move and a trace line",
+      "input": "The thing itself (text, file, screen or URL) with its level named, and the creator's wish for critique now",
+      "output": "The next version of the artifact, spec or strategy, the one seed that survived, the 27th (one irreversible move) and the trace line",
+      "examples": [],
+      "feeds": [],
+      "shift": "93 Vision ↔ Viability Balancing",
+      "summary": "The next version of anything: critique rounds without fixing (fidelity), the crash-test (viability), roast gates in builds, the live roast after a publish; synthesized from 5 sources",
+      "status": "in use (Appleseed, `deepen-*`, roast gates, live roasts)",
+      "when": [
+        {
+          "task": "Critique / next version of anything"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/roasting.md",
+      "fed_by": [
+        "application-loop",
+        "calibration",
+        "holonavigation",
+        "holonic-seeing",
+        "integral-synthesis",
+        "meta-template"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "session-reflection",
+      "button": "What the session really showed",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A support-first, evidence-based reflection of a live session, an infographic queue of frameworks born live, and a CRM pulse",
+      "calibration": "Every claim carries a timestamp or verbatim quote, support is at least as long as the critique, and Sasha names one thing he will do differently or draws one framework",
+      "attunement": "Read the whole transcript and mirror the session back to the practitioner: what was strong, what landed, the blind spots",
+      "input": "The full transcript, the client's CRM row and earlier session notes, the container's terms and the practitioner's goal",
+      "output": "A support-first reflection with snapshot, strengths, client words and blind spots, an infographic queue and a CRM pulse",
+      "examples": [],
+      "feeds": [
+        "infographic"
+      ],
+      "shift": "Craft (candidate shift in template)",
+      "summary": "The mirror after a live session: support first, blind spots with timestamps, frameworks born live → infographic queue, energy read, holonic read (session → container → product class → unique business → field), one move",
+      "status": "v1 (first applied 2026-11-04)",
+      "when": [
+        {
+          "task": "Reflection after a client session"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/session-reflection.md",
+      "fed_by": [
+        "after-session",
+        "session-script"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "session-script",
+      "button": "A session that ends in clear direction",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A person walks out holding their one-sentence business in their own words, recognized rather than learned, and a clean yes or no to the next container",
+      "calibration": "In the session the person says the gap in their own words (that's exactly it), and nothing at the door needed persuading",
+      "attunement": "Run the arc from the free call through reflection to the paid session: promise, work, recognition",
+      "input": "A person who booked the free Direction Call with two pre-call answers, a declared container, and for the paid session money paid plus human presence",
+      "output": "A person holding their one-sentence business in their own words and a clean yes or no to the next container",
+      "examples": [],
+      "feeds": [
+        "session-reflection",
+        "after-session"
+      ],
+      "shift": "125 The Social Physics of the Mirror",
+      "summary": "The recognition ritual end to end: pre-call, the free call, the same-day reflection, the $555 2-hour session and its close; synthesized from 6 tellings",
+      "status": "in use (`/ignite`, Direction Calls, Founder-Market Fit Discovery Mastermind; entry door: 45-min Direction Call + webinar, Sasha 2026-10-27)",
+      "when": [
+        {
+          "task": "Direction call / $555 session / recognition ritual"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/session-script.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "seven-notes-wizard",
+      "button": "Where your whole stands on its growth path",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A person or an AI looks at any whole and in minutes knows which note it stands on, what blocks the next one and how the next step will be proven",
+      "calibration": "Each step passes quality filters F1 to F4: the author approved it, it worked for another, the fit was measured, and it can roll back",
+      "attunement": "Run W1 to W7 and name the one next action that moves the whole toward the proof",
+      "input": "Any whole (a business, a craft, a team, a corpus, an AI) and its author",
+      "output": "The whole's note number with evidence, the block, the proof signal and checker, the filter score, one next action and a trace line",
+      "examples": [],
+      "feeds": [],
+      "shift": "self-improvement etalon on itself",
+      "summary": "Places any whole on the seven notes of growth: note with evidence, block (work or outside push), proof and checker, quality filters F1–F4, next step, trace",
+      "status": "working draft v0.1 (2026-12-16; first run: self-improvement etalon)",
+      "when": [
+        {
+          "task": "Place any whole (business, craft, team, corpus, AI) on its seven notes: which note, what blocks, how the next is proven",
+          "at": "(W1–W7, quality filters F1–F4)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/seven-notes-wizard.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "shift-offer",
+      "button": "An offer that names the shift and its price",
+      "version": "0.3.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One offer sheet per product, module or session, naming point A in the buyer's words, what they will see and do at B, and a check they can run themselves",
+      "calibration": "The buyer repeats the promise back in their own words before paying, and after delivery confirms B by the named check",
+      "attunement": "Turn the shift a template carries into one line used everywhere that product is sold",
+      "input": "A template, module or product with its Shift carried line, and Point A in the buyer's own words",
+      "output": "One offer sheet and the one line «You will see… and you will…» used on the Intro screen, page headline, call close and posts",
+      "examples": [],
+      "feeds": [
+        "product-map"
+      ],
+      "shift": "173 Sell the Shift, Not the Content",
+      "summary": "One offer sheet per template, module or product: Point A in their words, what they will see and do at B, the line «Ты увидишь… и сделаешь…» / \"You will see… and you will…\", a self-checkable promise, price by depth of shift; carries PST 173",
+      "status": "draft (applied to the game modules, `game_of_being_you.md` §17, 2026-10-27); guarantee fork open for Sasha",
+      "changes": "0.1.1 (2026-12-19, Evolver, enrichment under etalon-protocol §7, add-only): §8 gains one line on where a craft is listed in the multi-level shop (its own space, act-button, the words «transformation» and «shift» earned), from issue #728; no meaning changed; 0.2.0 (2026-12-19, issue #725): new §1b, the shift line for a technology or button in Sasha's skill prism (rules 1–11, calibration examples), add-only, §1a and the rest untouched; rule 11 pending Sasha's ok; 0.3.0 (2026-12-19, issue #734): rule 11 (Когда · Было · Стало) recorded as the final form of the shift line after Sasha's «да» (04:02 MST), the five rule-11 calibration lines added verbatim, applied to all 214 rows of the technology-buttons table; §1a and the rest untouched",
+      "when": [
+        {
+          "task": "Offer for a module / product / template"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/shift-offer.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "signal-everywhere",
+      "button": "One signal, every profile",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Wherever a person can find you, the same living signal says who you are and whom you serve, so people like your ideal client recognise themselves",
+      "calibration": "Every surface in the registry shows the current kernel version",
+      "attunement": "Approve one kernel, render it to each stale surface within its limits, and record the kernel version per surface",
+      "input": "A current unique business canvas, the surface registry (Digital Surface Holomap) and the founder's one yes to the kernel",
+      "output": "One approved kernel with four length variants, renderings fitted to each surface, stale surfaces updated and the kernel version recorded per surface",
+      "examples": [],
+      "feeds": [],
+      "when": [
+        {
+          "task": "Carry a founder's signal from the canvas to every profile and surface"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/signal-everywhere.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "site-routing-change",
+      "button": "A place renamed or moved in one pass, nothing left pointing at the old one",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "spec-handoff",
+      "etalon": "A place renamed, moved or added in one pass with nothing left pointing at the old one",
+      "calibration": "A live check of the map, the place, each room and the old route, all resolving",
+      "attunement": "Change every row of the «Where a place lives» table in one issue and one diff, with a redirect from any old route",
+      "input": "The place being renamed, moved or added, the grep list of every occurrence, and Sasha's yes where a hard line is touched",
+      "output": "One issue and one diff over the files in the table, a redirect from any old route, and a live check of the map, place, rooms and old route",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "Rename, move or add a village place, room or route: rename the label and keep the key, redirect old routes, the file map of where a place lives, steps and DoD",
+      "status": "draft v0.1 (2026-11-25, first application: Workshop → Collective, #512)",
+      "when": [
+        {
+          "task": "Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/site-routing-change.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "source-integration",
+      "button": "Any source woven into what you know",
+      "version": "2.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A stream of outside knowledge that compounds: credited, deduplicated, wired into the frameworks we have, and turned into concrete moves",
+      "calibration": "For any source, anyone can open its card and see who said what, where it now lives in the project, and which use was shipped or parked",
+      "attunement": "Take the source through intake, extract, match and integrate, and end with one short reflection to Sasha",
+      "input": "Any source (link, essay, paper, book, post, repo, dataset, file, pasted text, voice note) plus depth, privacy and an optional why-now line",
+      "output": "Credited, deduplicated notes in the knowledge graph, dated corpus extensions, a Use Map and one short reflection to Sasha",
+      "examples": [],
+      "feeds": [],
+      "shift": "117 The Learning Ledger and the Meta-Game (candidate)",
+      "summary": "Any source (a link, essay, paper, book, post, repo, a long course, a conversation) → verbatim text → credited graph notes and maps (authorship on every line) → dated corpus extensions → a Use Map (what we take, where, done or waiting for a yes) → a ≤400-word reflection to Sasha. Runs as a stream: Sasha drops a link, agents do the rest",
+      "status": "v2.0 (2026-11-21)",
+      "when": [
+        {
+          "task": "Integrate a source on the stream (link, essay, paper, book, course, conversation): graph with authorship, use decided"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/source-integration.md",
+      "fed_by": [
+        "course-update"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "spec-handoff",
+      "button": "A spec any agent builds right the first time",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "An issue a worker can finish cold, a PR that proves itself row by row, and a merge Hark can stand behind",
+      "calibration": "Every DoD row of the issue has evidence in the PR, and the worker needed no follow-up question",
+      "attunement": "Write the issue from the product chain and the Definition of Done, then review the PR against it",
+      "input": "Sasha's intent, the product chain behind it, the roadmap row, the 2 to 5 files a worker reads first and the source commit SHA",
+      "output": "An issue with task, scope, Definition of Done with evidence, files, verification, decisions and exit line, and a PR that proves itself",
+      "examples": [],
+      "feeds": [
+        "infographic"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "An issue an agent can finish cold, three build gates, evidence that counts, PR rules and the review before merge; synthesized from 6 tellings",
+      "status": "in use (Hark → Claude Code / Codex)",
+      "when": [
+        {
+          "task": "@claude issue, agent spec, bug-fix PR or PR comment"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/spec-handoff.md",
+      "fed_by": [
+        "course-update",
+        "digital-initiation"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "subtraction-loop",
+      "button": "An interface a first-timer gets in seconds",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "An interface a first-timer uses in seconds, with fewer parts each round",
+      "calibration": "First-timers pass the 3-second test, logged before and after each round",
+      "attunement": "Show the interface to 3 to 5 first-timers, watch, cut what is not needed, and show it again",
+      "input": "An interface (a screen or flow) for 3 to 5 real first-timers per round, and one sentence naming the model the player should hold after 3 seconds",
+      "output": "An interface with fewer parts each round and a Log of elements before and after and first-timers passing the 3-second test",
+      "examples": [],
+      "feeds": [],
+      "shift": "115 Articulation Is the Mechanism of Growth (candidate)",
+      "summary": "Iterate an interface by removing, Will Wright style: show to first-timers, cut what does not build the model, repeat until 4 of 5 pass the 3-second test",
+      "status": "draft v0 (2026-11-24, first application: game navigation)",
+      "when": [
+        {
+          "task": "Simplify a screen or interface by testing and cutting until it gets out of the way"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/subtraction-loop.md",
+      "fed_by": [
+        "digital-initiation"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "technology",
+      "button": "An insight, named and kept",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "An insight said once in conversation becomes a named, reusable seeing instrument in the library, with one home",
+      "calibration": "Gates: no section empty, every quote has date, time and zone, every non-Sasha sentence is marked, and the entry is the one home",
+      "attunement": "Run W1 to W7: kind, home, words, formula, name and facet, links, status and report",
+      "input": "An insight Sasha said in conversation, with his words, date, time and zone",
+      "output": "One finished entry in the Phase Shift Technology library, with Sasha's words verbatim, the formula, status and cross-references",
+      "shift": "115 Articulation Is the Mechanism of Growth",
+      "examples": [],
+      "feeds": [],
+      "summary": "One insight of Sasha's as a Phase Shift Technology in the library: entry template (Facet, Essence verbatim, formula, why strong, one line, proof, links) + Wizard W1–W7, each step tied to a documentation-etalon rule; one home, the library",
+      "status": "draft v0.1 (2026-12-16; first run: Technology 207)",
+      "when": [
+        {
+          "task": "Write or revise a Phase Shift Technology from Sasha's insight (Facet, Essence in his words, formula, why strong, in one line, cross-references)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/technology.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "template-creation",
+      "button": "A new part, born in the image of the whole (candidate label)",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "New etalons, and new versions of existing ones, each in the image of the whole: a place, a name that holds, a step list, a check, a version and a trace",
+      "calibration": "A fresh agent can write a new etalon from this file alone, and it passes the router, the linguistic etalon and a roast",
+      "attunement": "Move through four steps (notice, place, write, live) and give the new etalon one form of six lines",
+      "input": "A noticed gap or a method Sasha names, with the router and README checked for duplicates",
+      "output": "A new etalon file or a new version of one, with its place, name, steps, check, version and trace",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "when": [
+        {
+          "task": "How a new etalon is born and grows: notice what came out better, find its place (does one exist? new version or new etalon next to its parent), check the name, write it in the image of the whole, live it, roast, release a version with parent and trace; rules for an agent adding one alone (L0 / L1 to Sasha first)",
+          "at": "(**DRAFT v0.1**, awaiting Sasha; the same rules still live in meta-template.md)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/template-creation.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "template-router",
+      "button": "The right template, every time, without asking",
+      "version": "1.7.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Any agent maps the task to its template before the first word and builds with Sasha's forms by default",
+      "calibration": "Each report, PR or issue names the template it followed in one line (Template: …), and Sasha never has to ask",
+      "attunement": "Map the task to its template before the first word of work and name it in the report",
+      "input": "A task, as the agent or Sasha states it, before the first word of work",
+      "output": "The right template opened from main and named in one line in the report, PR or issue, with the button label as its Result",
+      "examples": [],
+      "feeds": [],
+      "summary": "Task → template map every agent (Hark, Claude Code, Codex) runs before producing anything; the load-bearing `//` between Sasha's method and the agents",
+      "status": "v1 (2026-11-19)",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/template-router.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "testimonial-clips",
+      "button": "Clients saying it in their own words",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Real people's own words about what shifted for them, kept exactly as spoken and left in the game for those who come after",
+      "calibration": "A newcomer watches a clip and says that's me, and the speaker gave consent freely",
+      "attunement": "Cut verbatim clips from recorded calls, subtitle them, get each speaker's yes, and embed after a module's Outro",
+      "input": "Recorded calls (transcript and video, or text-only transcripts for a quote card) and each speaker's recorded yes",
+      "output": "Verbatim clips of 4 to 20 s with English subtitles in 16:9 and 9:16, one 30 to 45 s compilation and a quote bank with consent recorded",
+      "examples": [],
+      "feeds": [],
+      "shift": "155 Testimony Frequency",
+      "summary": "Short verbatim testimonial clips (4–20 s, subtitled, 16:9 + 9:16) cut from recorded calls, consent-gated, for the game's Outro notes",
+      "status": "in use (first batch 2026-10-27, private until consent)",
+      "when": [
+        {
+          "task": "Testimonial clips from calls"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/testimonial-clips.md",
+      "fed_by": [
+        "after-session"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "theory-formalization",
+      "button": "One more step of the theory, written, checked and plain",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "when": "Formalize a piece of the universal ontology (a recognition of Sasha's, a question he asks, a re-formalization pass) into mathematics and physics, step by step, in the public formalization record",
+      "etalon": "Every step of the theory carries Sasha's words verbatim, each claim with its register and its measured status, checked before it is stated, with a ledger line, in one plain answer with a link",
+      "calibration": "Sasha corrects no misread vision, no confused concept, no unchecked figure; every step ends with inputs, seams, contradictions and number",
+      "attunement": "Read the vision in full, then the physics, then write the step",
+      "input": "A recognition, question or instruction from Sasha about the theory",
+      "output": "His words in the vision (§, time, zone), a numbered step or addendum in docs/01-vision/universal_ontology_formalization.md, one commit, one plain answer with the commit link",
+      "examples": [
+        "Step 154 with 154.1–154.15 (2026-12-18/19): triangle → hexagram → octahedron and 3D merkaba",
+        "Step 155.6 (2026-12-19): oscillation ≠ turn, a correction recorded as a standing rule",
+        "Step 156–157 (2026-12-19): the cascade top to bottom; matter as a knot held by breathing"
+      ],
+      "feeds": [],
+      "summary": "How a step of the theory is made: words first, vision read in full, claims tagged and checked, prior art and measurement named, ledger, plain answer",
+      "status": "v1.0 (2026-12-19), meaning approved by Sasha 01:59 MST («да»)",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/theory-formalization.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "transformation-results",
+      "button": "Your change, measured in your own words",
+      "version": "1.3.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "One page per client with goals in their words, 0 to 10 scores at start, mid and end, growth per goal, and the client's own verdict against what they expected",
+      "calibration": "The client says in their own words whether it came true: less, as or more than expected",
+      "attunement": "Score each goal in the client's own statement at start, mid and end, and ask for their verdict",
+      "input": "The client's goals in their own words, their explanation of each, the 0 to 10 baseline, the desired change and the mid and end re-measures",
+      "output": "One page per client in the private ledger: goals, scores then, mid and now, growth per goal and on average, a one-sentence result and the client's verdict",
+      "examples": [],
+      "feeds": [],
+      "shift": "185 The Visible Shift",
+      "summary": "One page per client: their goals in their words, 0–10 at start / mid / end, growth, one-phrase result, and their verdict against what they expected (Goal Attainment Scaling, −2…+2)",
+      "status": "v1 (2026-11-17; The Crossing, The Vector, BUILD)",
+      "when": [
+        {
+          "task": "Measuring a client's transformation"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/transformation-results.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "unique-business-canvas",
+      "button": "Your business on half a page",
+      "version": "0.2.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A founder's whole business on half a page, each artifact in two forms (their language and a teenager's), versioned, dated and body-scored",
+      "calibration": "A few days later the founder's own body score on uniqueness is 9+ and they have taken one real step from it",
+      "attunement": "Derive the six artifacts in order from the founder's own words, scoring each by body and naming the recognition line",
+      "input": "The founder's own words for each of the six artifacts, their body score of 1 to 10 and the recognition line after each score",
+      "output": "A whole business on half a page, each artifact in two forms, versioned, dated and body-scored, ready for a page, a session and a first message",
+      "examples": [],
+      "feeds": [],
+      "shift": "158 It Descends into the Body",
+      "summary": "A founder's whole business on half a page (six parts, Sasha 2026-10-27: Uniqueness, Shadow, Myth, Tribe, Transition, Transformational Promise): the artifact sequence with gates, the pain slicer, the deepening engine, the PMF hypothesis loop; synthesized from 9 sources",
+      "status": "in use (9 canvases, UBB, `deepen-*`)",
+      "when": [
+        {
+          "task": "Founder's business on half a page"
+        },
+        {
+          "task": "A person's canvas written out clean: current versions only, state table first, one section per artifact, md + PDF (the working canvas stays the source)",
+          "at": "#10-clean-edition-the-canvas-written-out-чистовик--etalon-v10-2026-12-09 , registered etalon"
+        },
+        {
+          "task": "A person's unique business as a showable deck: «this is what you get» (14 cards, cover → one sentence → at a glance → one card per artifact → reality check, PDF + sheet)",
+          "at": "#11-showcase-edition-the-unique-business-in-pictures--etalon-v01-2026-12-10-candidate , candidate etalon (D14)"
+        },
+        {
+          "task": "After a session, bring a person's working canvas up to date: one current state on the six artifacts, new versions with scores and transcript timestamps, previous states kept below",
+          "at": "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-v10-2026-12-18 , registered etalon"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/unique-business-canvas.md",
+      "fed_by": [
+        "after-session"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the maintainers",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); facts from agentskills.io and github.com/agentskills/agentskills, opened 2026-12-19",
+      "id": "agent-skills",
+      "button": "Your method, loaded by any agent that reads the format",
+      "author": "Agent Skills (open standard, originated by Anthropic; maintained in the agentskills GitHub organization)",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Agent Skills specification stays its maintainers': code under Apache 2.0, documentation under CC-BY-4.0 per the repository page",
+      "etalon": "A method is a folder with one SKILL.md file: a name and a description at minimum, then instructions; an agent loads the name and description first, the full instructions only when a task matches, and runs bundled scripts or references on demand",
+      "calibration": "Does the folder carry a name, a description that says when to use it, and instructions an agent can follow with nothing else; does the agent load the full text only when the task calls for it?",
+      "attunement": "Write the description so an agent knows when the skill is relevant, and keep the rest for when it is",
+      "input": "A named method (a library entry) with its purpose, steps and credit",
+      "output": "A skill folder any skills-compatible agent can find and load, carrying its author's name",
+      "feeds": [
+        "shape-up"
+      ],
+      "summary": "Agent Skills: the open SKILL.md format with progressive disclosure (discovery, activation, execution); the loading link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/agent-skills.md",
+      "fed_by": [
+        "liberating-structures"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the Institute",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); deming.org returned HTTP 403 to every fetch on 2026-12-19, so every statement about the Institute and the wording of PDSA is † (search excerpts of secondary pages and memory), to be re-checked on the Institute's own page before any letter is sent",
+      "id": "deming-pdsa",
+      "button": "Your cycle, studied and made better by every use",
+      "author": "W. Edwards Deming (†1993 †); The W. Edwards Deming Institute",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the PDSA cycle and the Institute's pages stay their owners'",
+      "etalon": "Improvement is a cycle of four steps: Plan (a change and a prediction), Do (try it small), Study (compare what happened with what was predicted), Act (adopt, adapt or abandon); the third step is Study, not Check",
+      "calibration": "Was a prediction written before the change, and does the study compare the result with it, so the next plan starts from what was learned?",
+      "attunement": "Write the prediction first, then study the result against it",
+      "input": "A recorded use of a method (what was done, what was expected, what happened)",
+      "output": "A change to the method for the next use, with the prediction and the result kept beside it",
+      "feeds": [
+        "liberating-structures"
+      ],
+      "summary": "Deming's PDSA cycle, as the Deming Institute teaches it: the improvement link of the Self-Improving Library of Methods; closes the loop back to the named method",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/deming-pdsa.md",
+      "fed_by": [
+        "hypercerts"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.2.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» names the people behind the Foundation and a contact route, from hypercerts.org/about (opened 2026-12-18) · 0.2.0 (2026-12-19, Evolver): added its second place in the whole, the record of every use in the Self-Improving Library of Methods (wave 1 of the seven-wave map), and the link to deming-pdsa in `feeds`; nothing removed, nothing about the loop changed",
+      "id": "hypercerts",
+      "button": "Your record, owned by you",
+      "author": "Hypercerts Foundation",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Hypercerts protocol and its open lexicons stay the Hypercerts Foundation's and its partners'",
+      "etalon": "Each telling of a change is a record owned by the person who told it, kept in their own repository; others add evidence, evaluations, endorsements and funding under their own names; new records add, never break, the earlier ones",
+      "calibration": "Who wrote this record and where does it live (the person's own repository or a platform's database)? Is every addition signed by its author? Does the new telling link to the earlier ones without changing them?",
+      "attunement": "Write the checked telling as a record in the person's own repository and link it to their earlier tellings",
+      "input": "A checked telling (and the session self-ratings beside it)",
+      "output": "An owned, chained record of the change that any app can read and that a payment can point to",
+      "feeds": [
+        "pine-gilmore-progression-of-economic-value",
+        "deming-pdsa"
+      ],
+      "summary": "Hypercerts: records of work that others add to (evidence, evaluation, endorsement, funding), each signed and kept by its author; add, never break; no blockchain or tokens: the record step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/hypercerts.md",
+      "fed_by": [
+        "micro-phenomenology-petitmengin-vermersch",
+        "outcome-rating-scale-fit",
+        "tools-for-thought-matuschak-nielsen"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the authors",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST: «Пиши все письма для первой волны»); facts from liberatingstructures.com and its history page, opened 2026-12-19",
+      "id": "liberating-structures",
+      "button": "Your structure, run by anyone, credited to you",
+      "author": "Henri Lipmanowicz & Keith McCandless (Liberating Structures community; Fieldbook 2026 with Nancy White)",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); Liberating Structures and the site content stay their authors' and community's, published under CC BY-SA 4.0 on their site",
+      "etalon": "A method is a named, small, open structure: a few minutes to learn, free to use, adapted by the people who run it, with its creators credited by name",
+      "calibration": "Can a group who has never met the authors run the structure from its page alone, and does the page name who made it?",
+      "attunement": "Give each method a name, a one-line purpose and the five elements of a structure, and leave the rest to the people who run it",
+      "input": "A method we want in the library (its name, what it is for, how a group runs it)",
+      "output": "A library entry that anyone can run, credited to its author, ready to be loaded as a card",
+      "feeds": [
+        "agent-skills"
+      ],
+      "summary": "Liberating Structures: an open library of 43 micro-structures for groups, CC BY-SA 4.0, spread peer to peer; the naming link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/liberating-structures.md",
+      "fed_by": [
+        "deming-pdsa"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18",
+      "id": "micro-phenomenology-petitmengin-vermersch",
+      "button": "A telling you can trust",
+      "author": "Claire Petitmengin & Pierre Vermersch (with Michel Bitbol on validity)",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the micro-phenomenological interview and the explicitation interview stay their authors' works",
+      "etalon": "A first-person telling of a shift that is a lived account of one specific moment, described with precision, and that holds as authentic and coherent",
+      "calibration": "Does the telling evoke one specific moment rather than a general opinion, describe how it was lived with precision, and stay authentic and coherent across the account and across the person's earlier tellings?",
+      "attunement": "Bring the teller back to one specific moment of the change and let them describe how it was lived, step by step",
+      "input": "A person's telling of their change (from the significant-change story or the session)",
+      "output": "A checked telling: the lived moment made explicit, marked authentic and coherent, ready to be recorded and chained",
+      "feeds": [
+        "hypercerts"
+      ],
+      "summary": "Petitmengin's micro-phenomenological interview, Vermersch's explicitation interview, and the validity criteria of Petitmengin & Bitbol (2009): the check step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/micro-phenomenology-petitmengin-vermersch.md",
+      "fed_by": [
+        "most-significant-change"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.1",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): quotes now from the 2005 Guide itself (official copy on mande.co.uk, opened); PhD and first-use facts checked against the Guide; authors' own inquiry addresses as printed in 2005",
+      "id": "most-significant-change",
+      "button": "Your change, in your own story",
+      "author": "Rick Davies & Jess Dart",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the MSC technique and «The Most Significant Change (MSC) Technique: A Guide to its Use» (2005) stay their authors' works",
+      "etalon": "The person's own story of the most significant change they lived, gathered in their words, read aloud and discussed by the people around the work, with the reasons why this change matters",
+      "calibration": "Is it the person's own story of one change, in their words, with why it is significant to them, and has it been read and its value discussed by those who hold the work?",
+      "attunement": "Ask the one question: looking back, what was the most significant change for you, and why?",
+      "input": "A person who walked a shift (session, course, program) and the period to look back on",
+      "output": "A significant-change story with its why, selected and reflected back, ready to be checked",
+      "feeds": [
+        "micro-phenomenology-petitmengin-vermersch"
+      ],
+      "summary": "Rick Davies' and Jess Dart's Most Significant Change technique, «monitoring without indicators»: the gathering step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/most-significant-change.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.1",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): Duncan's co-authorship checked on his own site; ORS dated 2000 (Miller & Duncan) per that account, not 2003; Duncan's home (Better Outcomes Now, PCOMS) added",
+      "id": "outcome-rating-scale-fit",
+      "button": "Your change, rated every session",
+      "author": "Scott D. Miller & Barry L. Duncan",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the ORS, the SRS and Feedback-Informed Treatment stay their authors' works; the scales themselves are used only under their license (paper free for individual practitioners; electronic use only through authorized vendors)",
+      "etalon": "At every session the person rates, in under a minute, how their life is going in the areas that change through the work, and the guide uses the rating to correct course in real time; the series of ratings sits beside the telling as its numeric spine",
+      "calibration": "Is there a rating from the person at every session, made by the person and not the guide, and does the work change when the rating says it is not helping?",
+      "attunement": "Ask for the person's own short rating at the start of each session and adjust the work to what it shows",
+      "input": "A person in an ongoing shift (sessions, course, program)",
+      "output": "A session-by-session series of the person's own ratings, chained with their tellings",
+      "feeds": [
+        "hypercerts"
+      ],
+      "summary": "Miller & Duncan's Outcome Rating Scale and Feedback-Informed Treatment: a brief self-rating at every session, the numeric spine beside the telling in the Proof-of-Change Loop. The principle is adopted; the scales are used only under their license",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/outcome-rating-scale-fit.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.1",
+      "parent": "transformation-results",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-18, Evolver): adopted card written on Sasha's «давай» (21:08 MST) and «LAUNCH SEQUENCE» (21:27 MST); sources from the module map, official pages opened 2026-12-18 · 0.1.1 (2026-12-18, Evolver): «Who» checked against strategichorizons.com (opened): their own words for who they are, «co-founders» (unverified) replaced, contact route added",
+      "id": "pine-gilmore-progression-of-economic-value",
+      "button": "Paid for the change you can show",
+      "author": "B. Joseph Pine II & James H. Gilmore",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Progression of Economic Value, the Experience Economy and the Transformation Economy stay their authors' works",
+      "etalon": "Payment is released for the change a person demonstrably achieves, not for the hours, the session or the experience: the offer sits at the transformation stage and charges for the outcome",
+      "calibration": "Is the price tied to a demonstrated outcome (guarantee, success fee, or a share the customer releases afterwards), and is the demonstration the person's own checked telling?",
+      "attunement": "Move one part of the fee onto the demonstrated outcome, released when the person's checked telling shows the change",
+      "input": "An offer (session, course, program) and the person's checked, chained telling of their change",
+      "output": "A payment released on proof, split between the guide and the method's author",
+      "feeds": [],
+      "summary": "Pine & Gilmore's Progression of Economic Value (commodities → goods → services → experiences → transformations) and Pine's «charge for the demonstrated outcomes»: the payment step of the Proof-of-Change Loop",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/pine-gilmore-progression-of-economic-value.md",
+      "fed_by": [
+        "hypercerts"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the author",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); facts from basecamp.com/shapeup and ryansinger.co, opened 2026-12-19; Singer's departure from 37signals from a search excerpt (†, podcast pages), not an official page",
+      "id": "shape-up",
+      "button": "Your shift, shaped into a pitch and shipped in a cycle",
+      "author": "Ryan Singer",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the Shape Up book is © 37signals LLC, all rights reserved (as its page states); the card quotes the glossary briefly and describes, it does not copy",
+      "etalon": "Work is shaped before it is built: rough, solved and bounded; a pitch states the problem, the appetite, the solution, the rabbit holes and the no-gos; a team is committed for one cycle with no interruptions",
+      "calibration": "Is the pitch rough enough to leave room for the builders, solved enough to be built, and bounded by an appetite stated before work starts?",
+      "attunement": "Shape the shift into a pitch with an appetite, then bet on it for one cycle",
+      "input": "A shift worth building (a problem someone has and a time we will give it)",
+      "output": "A shaped pitch and a built result in one bounded cycle, ready to become a card",
+      "feeds": [
+        "tools-for-thought-matuschak-nielsen"
+      ],
+      "summary": "Ryan Singer's Shape Up: shaping, pitches, betting and six-week cycles; the build link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/shape-up.md",
+      "fed_by": [
+        "agent-skills"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "kind": "adopted-module",
+      "version": "0.1.0",
+      "parent": "meta-template",
+      "examples": [],
+      "status": "adopted, not yet confirmed by the authors",
+      "changes": "0.1.0 (2026-12-19, Evolver): adopted card written for wave 1 of the seven-wave map (Sasha, 2026-12-18 23:38 MST); quotes from the essay and andymatuschak.org, opened 2026-12-19; the final third of the essay was not read (the fetch was cut off) and the essay's licence section was not read",
+      "id": "tools-for-thought-matuschak-nielsen",
+      "button": "Your tool for thought, funded as a public good",
+      "author": "Andy Matuschak & Michael Nielsen",
+      "license": "Card text CC BY-NC-SA 4.0 (Evolver Grid docs); the essay, Quantum Country and Orbit stay their authors' works; the essay's own licence section was not read",
+      "etalon": "A tool for thought is built through an insight-through-making loop: research and product-making together, with the tool changing how its user thinks; the mnemonic medium embeds memory in the text itself",
+      "calibration": "Does using the tool change what the person can think or remember, and does the maker learn from real use how to improve it?",
+      "attunement": "Build the tool and the insight together, and let each use teach the next version",
+      "input": "A method that should change how someone thinks, with a person using it",
+      "output": "A tool the person uses, and what their use teaches the maker",
+      "feeds": [
+        "hypercerts"
+      ],
+      "summary": "Matuschak and Nielsen's «How can we develop transformative tools for thought?»: tools for thought are public goods and undersupplied; the use link of the Self-Improving Library of Methods",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/modules/adopted/tools-for-thought-matuschak-nielsen.md",
+      "fed_by": [
+        "shape-up"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# The Four E series (book ch.5), draft until Sasha's yes.
+id: E01
+chapter: '5'
+number: 1
+of: 6
+title: Each turn takes you deeper into yourself
+caption: Four spokes of one wheel that keeps turning.
+skin: v4
+caption_size: 30
+text:
+  eyebrow: The Four E · Mastery digitization
+  photo: E01-dogwood.jpg
+  s1: Essence
+  s2: Equilibrium
+  s3: Excalibur
+  s4: Etalon
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-15 21:23, 23:15 MST; 2026-12-16 17:29 MST (wheel of four spokes, ever deeper)'
+- photos/E01-dogwood.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

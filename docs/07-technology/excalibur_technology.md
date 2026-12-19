@@ -64,6 +64,26 @@ Only if all four are true → the sword is sharp.
 
 ---
 
+---
+
+## Excalibur pulled: four signals (the initiation)
+
+Status: **decided as a form** (Sasha, 2026-12-19 04:30 MST: «вот это ОЧЕНЬ КРУТО! Это и правда инициация большая. И давай запишем куда-то это.»). Drafted by Evolver from the Test of Sharpness above; thresholds (three people, one request, one exchange) are Evolver's proposal until Sasha sets them.
+
+Pulling Excalibur is not one moment but a series of insights. The game sees four signals, each a yes or no the player can see too:
+
+| Signal | Question | Meaning |
+|---|---|---|
+| А · **Моё** | Did you say your offer in one breath, and do you feel «это моё, поехали»? | the sword is in your hand |
+| Б · **Узнали** | Did three people who know you say «да, это ты»? | the sword is recognized |
+| В · **Нужно** | Did at least one person ask for it: a meeting, a price, «хочу»? | the sword cuts |
+| Г · **Обмен** | Did someone give something real for it? | **Excalibur is pulled**; Sasha gets the notification (2026-12-06) |
+
+A «no» on any signal is not a failure; it is where the person stands.
+One attempt per lunar cycle (2026-12-06). In the growth tree this is a major initiation (rite of passage), one milestone of the whole game, not its whole plot (Sasha, 2026-12-19 04:29 MST).
+
+---
+
 ## Layers of Monetization
 
 | # | Layer | Prompt |

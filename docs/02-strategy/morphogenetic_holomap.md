@@ -1,3 +1,24 @@
+---
+protocol: holomap/v1
+id: morphogenetic
+title: "Morphogenetic Navigation Holo Map"
+one_line: "The navigation instrument: 27 perspectives of a venture, each read through 7 evolutionary stages"
+version: 2.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 7
+lens_type: developmental
+cycle: "Seed → Sprout → Growth → Maturation → Fruition → Transmission → Propagation"
+stages_section: "Evolutionary Stages — Now 7 (The Law of Seven, Two Shocks)"
+shocks:
+  - between: [3, 4]
+    name: Mi-Fa
+    meaning: "Love: the holding that lets the form stabilize; the willingness to receive care from outside itself"
+  - between: [6, 7]
+    name: Si-Do
+    meaning: "Crystallization: the moment seeing becomes form"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Morphogenetic Navigation Holo Map
 
 > *The Navigation Instrument — Venture v2.0 (27×7 Topology)*

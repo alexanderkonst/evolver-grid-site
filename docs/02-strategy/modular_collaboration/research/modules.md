@@ -28,13 +28,13 @@ Read-only, 2026-11-21, snapshot /workspace/work/egs2. Paths are relative to docs
 
 **Game architecture.** `06-architecture/game_architecture.md`: modules are «reused, not replaced».
 - Node Architecture (2026-10-30, doc only): Goal · «Done when…» written in advance · Ledger · Agents.
-- An Offer node is done when «a sale is recorded (`sales_events`)». Venture: delivery 50/50, licence 90/10.
+- An Offer node is done when «a sale is recorded (`sales_events`)». Venture: delivery 50/50, licence 90/10 *(superseded 2026-12-19: delivery 66/33 F4, Licence share 10% above $1,000/month F5; see business-model.md)*.
 - Humans confirm «revenue-share agreements» and «Outreach on someone's behalf».
 
 **Canon and terms.**
 - `golden_age_canon.md` Face 2: «others plug their modules into his system, his into theirs». The canon lists a «Plug-in pipeline (see modules → find founders → offer → terms → connect)».
 - Three Terms (2026-09-16): «The gift is free. The system is paid. The name is permanent.»
-- Split precedents: 50/50 host bridge (`community_whitelabel_spec.md`, 2026-10-30); 50/50 Oyi licence (roadmap L1); 90/10 licence; 33% referral (`src/pages/ProposalForWeGoodOvaHere.tsx`).
+- Split precedents: 50/50 host bridge (`community_whitelabel_spec.md`, 2026-10-30; superseded 2026-12-19: 66/33); 50/50 Oyi licence (roadmap L1); 90/10 licence; 33% referral (`src/pages/ProposalForWeGoodOvaHere.tsx`).
 - UB §4496: «Plug into people who already hold your tribe».
 
 **Neighbours.**

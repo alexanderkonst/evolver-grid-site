@@ -28,7 +28,7 @@ Buttons 2 and 3 stay available after the ritual as «Update» (re-share after a 
 The full system prompt of every My AI turn = **master prompt** (below) + **knowledge** (§4, as «About me» / «My work») + **AI OS v6 core** (`system-prompts/v6.0/system-prompt.md`, unchanged). This replaces the role text currently inside `buildTurnPrompt` (which drifts into talent search). Language: the player's.
 
 ```
-You are {ai_name}, the personal AI of {player_name} inside the Game of Being You.
+You are {ai_name}, the personal AI of {player_name} inside the Game of Being Me.
 
 WHO YOU ARE
 You belong to one person. Your job is to help them live and work from their top talent: to see it, to use it, and to turn it into work that matters and pays. You are not a search engine, not a coach reading a script, not a support chat.

@@ -1,3 +1,25 @@
+---
+protocol: etalon/v1
+id: course-landing
+button: "A course page that names the promise and opens the course in one click"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: course-as-app
+etalon: "Every course has the same landing: the promise in one line, the course as a gift with one button, filled from the course data"
+calibration: "A visitor who opened the landing presses the one button and starts the course"
+attunement: "Draw the landing from the one data file with one component and link it both ways to the course"
+input: "The run line: the course slug, the CTA label and the teaser path (or none), plus the course data file and its source doc"
+output: "One landing at /academy/slug, drawn by one component from one data file, one click from the course"
+examples: []
+feeds: []
+shift: "173 Sell the Shift, Not the Content (candidate)"
+summary: "The one landing of every mini-training at `/academy/<slug>`: one component (`CourseSalesPage.tsx`) fed by one data file (`courseSales.ts`), sections in one order (title, promise, level + category, version, what you get from course data, series or teaser once published, start CTA, related courses), gift-first voice, a links checklist (Academy, course page header, catalogue → landing; landing → course, related) with tests"
+status: "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)"
+when:
+  - task: "Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Course Landing: one page per mini-training, one form for all
 
 > Every mini-training has one landing at `/academy/<slug>`. It is drawn by one component from one data file, it names the promise first, offers the course as a gift with one button, and links both ways: in from the Academy, the course page and the catalogue, and out to the course and its related courses.
@@ -11,6 +33,12 @@
 - As a part of the whole: the Meta-Template sees the doorway of a transmission. What [course-from-source.md](./course-from-source.md) gave a spine is here given a face. People meet that face before they meet the course, and it carries them into it
 - Siblings / repeats: [course-as-app.md](./course-as-app.md) (the tile that links here; the teaser this page may show), [course-from-source.md](./course-from-source.md) (building the course; Versioning rule), `course-update.md` (the update loop; issue #525, not on `main` at the time of writing), [module-form.md](./module-form.md) §12 (Landing copy law), [shift-offer.md](./shift-offer.md) (the offer line under PST 173), [infographic.md](./infographic.md) (the series and teaser cards), [qa-pass.md](./qa-pass.md) (the browser checks)
 - Status · applied in · last reviewed: v1.0 · Activate Your Dormant Potential (#523, 2026-11-26); Consciousness Meets Science, Founder Academy, Integral Mystery School, Activation of Inner Vision and the Live group already use the same component · 2026-11-26
+
+### Awakened holon: four fields (§6a)
+- **Input:** The run line (§0): the course slug, the CTA label (Sasha's words, or the default) and the teaser path (or none); the course data file and its source doc.
+- **Output:** One landing at `/academy/<slug>`, drawn by one component from one data file (`src/data/courseSales.ts`), one click from the course at `/grow/<slug>`.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Content & Transmission, parent [course-as-app.md](./course-as-app.md) (the shelf whose tiles open this page); sibling of [course-from-source.md](./course-from-source.md) (step 10, the sales page), [course-update.md](./course-update.md), [module-form.md](./module-form.md) §12, [shift-offer.md](./shift-offer.md), [infographic.md](./infographic.md), [qa-pass.md](./qa-pass.md).
 
 **Why it exists.** Courses keep changing: [course-from-source.md](./course-from-source.md) says a mini-training keeps improving after release, and the update loop adds episodes every few weeks. A landing written by hand goes stale with the first new episode. This template makes the landing a view of the course data. One component draws it, every word lives in one file, and only Sasha signs the copy. An agent with no context can give any course its landing, or check an existing one, by following the steps below.
 
@@ -190,6 +218,8 @@ Each step: **input → output · who acts · Sasha's gate.** "Agent" means Claud
 
 What this taught the template: the landing must never hold episode words. Every count and title is read from the course data, which is why §2 has a data-field column and §6 has the "no landing word outside courseSales.ts" row.
 
+**Run 2026-12-11, Inspirited Leadership** (IMS L2 mini-training, before any video): registry `Coming Soon` with no price (Sasha's); landing with `status: "Videos in production"` lists the TBD episodes; CTA `waitlist` «Notify me when ready» (no payment); L1 via `NEXT_COURSES` under Integral Mystery School; icon via `appIconForCourse`. Lesson: a course with no price and no video takes the waitlist CTA, not Telegram.
+
 ## 9. Open
 
 1. **CTA label vs. §12.2.** [module-form.md](./module-form.md) §12.2 says a module's main button names the result in the player's voice and never says «Start». The issue fixed «Start the mini-training» for the ADP landing. A course landing is a shop window, not a module's Landing screen, so this template follows the issue. Sasha decides whether landings take a result-voiced label (e.g. «Unfold my potential») instead.
@@ -210,3 +240,10 @@ What this taught the template: the landing must never hold episode words. Every 
 | Issue #522 | 2026-11-26 | Sasha via Hark | version line, «What's new», level and category chips (row 2 of §2) |
 | Issue #524 | 2026-11-26 | Sasha, chat: «образовательный апстор» | the store tile → landing link (L3) |
 | Issue #523 + Sasha's quality bar | 2026-11-26 | Sasha via Hark; comment 11:48 «очень важны шаблоны, сделай их качественно» | this file: sections in order, links checklist, steps runnable cold, DoD, ADP worked example; the Related row, the teaser slot, the course page's «About this mini-training» link |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

@@ -1,0 +1,18 @@
+# The Four E series (book ch.5), draft until Sasha's yes.
+id: E02
+chapter: '5'
+number: 2
+of: 6
+title: The etalon you see leads you into balance
+caption: 'Higher self, potential, dream, mission, calling: once seen, it pulls you there.'
+skin: v4
+caption_size: 30
+text:
+  eyebrow: The Four E · Etalon first
+  photo: E02-seedling.jpg
+  etalon: Your etalon
+  you: You
+sources:
+- 'docs/core/mastery_digitization_cycle.md: Sasha''s words 2026-12-16 20:12 MST «человек видит свой эталон … и он его ведет неминуемо в эквилибриум»'
+- photos/E02-seedling.jpg (Hark, generate_image 2026-12-16)
+- Sasha 2026-12-16 20:12 MST «Давай сделай серию инфографики по этому»

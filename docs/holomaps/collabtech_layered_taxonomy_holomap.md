@@ -1,3 +1,17 @@
+---
+protocol: holomap/v1
+id: collabtech-layers
+title: "CollabTech Layered Taxonomy Holomap"
+one_line: "8 infrastructure layers of collaboration, each with its primitives, app types and real products or vacancies"
+version: 1.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 8
+lens_type: layered
+cycle: "Identity & Access → Teaming → Work Map → Agreements & Money → Decisions & Rules → AI Helpers → Insights → Interfaces & Bridges"
+stages_section: "The map"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # CollabTech Layered Taxonomy Holomap
 
 **CollabTech Holomap — v1.1**

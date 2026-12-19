@@ -1,3 +1,28 @@
+---
+protocol: etalon/v1
+id: module-form
+button: "A module a player gets in one screen"
+version: 0.1.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A place a player enters, does one real thing in, sees what is now true about their life, and leaves with the village brighter"
+calibration: "On the Outro the player sees their own result in their own words, rates it, and the village visibly changes"
+attunement: "Shape every place as Intro, one button, result, Outro, with the result shown on a stable surface and never a toast"
+input: "A place, room or module with one real transformational result and one button"
+output: "A place with Intro, one button, the result in the player's own words, and an Outro that unlocks what is next"
+examples: []
+feeds: []
+shift: "81 The Specificity Loop"
+summary: "The one form of every place, room and module: Intro → one button → result → Outro, the victories ritual, the real choice, the lock rule, the Koster check, build and polish gates; synthesized from 9 sources"
+status: "in use (Journey J1–J12, WP-5); §11 Share card micro-template (2026-10-30); §12 Landing and Final screen copy law (Sasha, 2026-11-03; first applied: Entry Portal path screen)"
+when:
+  - task: "Game module, place, room, any screen; landing / intro copy; final / reveal headline"
+    at: "(§12 Landing and Final copy law)"
+  - task: "Audit of modules against the form"
+    at: "§9 + §12.6"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Module form: Intro → one button → result → Outro
 
 *Canonical template, synthesized 2026-10-27 by Evolver from the game blueprint's module rules and the older module checklists (Genealogy at the end). The game blueprint (`docs/02-strategy/game_of_being_you.md`, Sasha's decisions of 2026-10-26/27) is the newest Sasha-confirmed telling and wins; the checklists stay as the build layer underneath. The blueprint keeps its sections; this file is the one form every place, room and module takes.*
@@ -10,6 +35,12 @@
 - **As a part of the whole:** each place as one breath of the whole: the game never adds anything artificial; it makes a real step legible, beautiful and playable
 - **Siblings / repeats:** [spec-handoff.md](./spec-handoff.md) (the before/after screen pair and the build gates); [session-script.md](./session-script.md) (the same arc live: promise → work → recognition); [testimonial-clips.md](./testimonial-clips.md) (voices in Outro notes); the stall auto-assembly (blueprint §14.12)
 - **Status · applied in · last reviewed:** in use · Journey modules J1–J12 (blueprint §14.5, WP-5, WP-19, WP-20) · 2026-11-03 (§12 Landing and Final screen copy law)
+
+### Awakened holon: four fields (§6a)
+- **Input:** a place, room or module with one real transformational result and one button; the passage itself stays unchanged inside.
+- **Output:** a place a player can enter, do one real thing in, see what is now true about their life in their own words, and leave with the village brighter: Intro, one button, result, Outro.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · The Game & the Village (proposed L1), parent the game blueprint (the Blueprint lens, [meta-template.md](./meta-template.md) §2a). Siblings: [spec-handoff.md](./spec-handoff.md), [session-script.md](./session-script.md), [testimonial-clips.md](./testimonial-clips.md); applied in Journey modules J1 to J12.
 
 ---
 
@@ -167,3 +198,10 @@ Landing: result named · one button in the player's voice · at most one small a
 | Game blueprint §15.5, §15.8 *Real choice*, *Koster facet check* | 2026-10-27 | Evolver, from game-design lineages, accepted into the blueprint | the real life choice at every Outro; the seven-question check before any new place |
 | PST 81 *The Specificity Loop* | 2026-04-25 | Sasha's funnel discovery, AI-codified | the recognition form after a rating (joined to the Outro in this synthesis) |
 | Sasha's dictation, Landing and Final screen | 2026-11-03 | Sasha (chat) | §12: every module = a transformational result; Landing names the result, one button in the player's voice, one small alternative line, an image, nothing else; Final names the essence again + one compact line of significance, «first time in your life»; Entry Portal worked example |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |

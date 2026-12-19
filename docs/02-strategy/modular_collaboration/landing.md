@@ -21,7 +21,7 @@ Draft v1 · 2026-11-21 · Hark. Research of how the industry builds partner page
 
 ## 2. Page outline for us (draft, English)
 
-1. **Headline:** «Bring your module into the Game of Being You.» Sub: «Players looking for what you teach or offer find you inside the game, and come to your world to buy.»
+1. **Headline:** «Bring your module into the Game of Being Me.» Sub: «Players looking for what you teach or offer find you inside the game, and come to your world to buy.»
 2. **Who we partner with:** founders with a living ecosystem: courses, practices, products, communities.
 3. **Live modules, one row each:** our own modules first (Zone of Genius, Quality of Life, Genius Offer), then the first partner row, each as what it gives a player.
 4. **What we bring:** players who already know their genius and their next step; the high-precision profile (later, level 4).

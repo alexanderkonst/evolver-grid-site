@@ -266,7 +266,7 @@ Every icon spec carries `shift:`, one phrase naming the shift the icon shows: th
 
 ### Icons v6 (issue #559, approved by Sasha 2026-11-27; the current icons)
 
-Five apps (`potential`, `crossing`, `vision`, `nature`, `my-ai`; the id `your-ai` became `my-ai`) x four themes (`lunar`, `lapis`, `aurum`, `grayscale`). The files are finished rasters in `apps/v6/`: `<app>-<theme>.png` (1024) and `<app>-<theme>@128.png`, plus `sheet-v6.png`. Vision and Nature are code-drawn by `apps/v6/render6.py`; the other three are art. The kit does not draw v6.
+Five apps (`potential`, `crossing`, `vision`, `nature`, `my-ai`; the id `your-ai` became `my-ai`) x four themes (`lunar`, `lapis`, `aurum`, `grayscale`). The files are finished rasters in `apps/v6/`: `<app>-<theme>.png` (1024) and `<app>-<theme>@128.png`, plus `sheet-v6.png`. Vision and Nature are code-drawn by `apps/v6/render6.py`; the other three are art. The kit does not draw v6. **Leadership** (Inspirited Leadership, 2026-12-11) is the sixth app, code-drawn by `apps/v6/render-leadership.py` with the same primitives (breath helix narrowing into one golden ray; grayscale = luminance of lunar).
 
 The spec carries `icon_version: 6` and a `themes:` map, `<theme>: {png: v6/<app>-<theme>.png, png128: v6/<app>-<theme>@128.png}`, paths relative to the spec; `caption` is the tagline, `text.shape` says the sign in words. `python3 kit/lint.py apps/<id>.card.yaml` runs `ICON_V6_RULES`:
 

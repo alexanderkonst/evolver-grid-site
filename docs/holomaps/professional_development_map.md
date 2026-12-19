@@ -1,3 +1,17 @@
+---
+protocol: holomap/v1
+id: professional-development
+title: "Professional Development Map"
+one_line: "16 stages of professional altitude in four tiers: Employee, Entrepreneur, Founder, Investor and Mentor"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+number: 16
+lens_type: developmental
+cycle: "Dependent Contributor → … → Legacy Builder and Philanthropist (Employee 1-5 · Entrepreneur 6-8 · Founder 9-12 · Investor/Mentor 13-16)"
+stages_headings: "### Stage "
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Integral Professional Development Map
 
 v1.0. Sasha's original. Source CSV in `assets/`.

@@ -1,0 +1,18 @@
+# Book section 3.7 (One Business, Many Doors). Words: Sasha's Unique Business session with a client, 2026-12-07 (generic, client not named). Sasha 2026-12-07 19:06 MST: «через работу с клиентами пополнять и обновлять Книгу».
+id: D03
+chapter: "3.7"
+number: 3
+of: 9
+title: "Your value ladder is a cone of products"
+caption: "Each module has its price, trust and length. New containers find their place."
+skin: v4
+caption_size: 28
+text:
+  eyebrow: "Value ladder · Modules"
+  photo: D03-pine-cone.jpg
+  entry: "Entry product"
+  mods: "Next modules"
+  goal: "The goal"
+sources:
+  - "Sasha, Unique Business session 2026-12-07 (transcript in project uploads)"
+  - "photos/D03-pine-cone.jpg (Hark, generate_image 2026-12-07)"

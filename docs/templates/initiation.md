@@ -1,9 +1,37 @@
+---
+protocol: etalon/v1
+id: initiation
+button: "A passage that changes who you are, and holds"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A person comes out of a passage as someone new, and it holds"
+calibration: "The new status is recognized by someone who matters and is still lived a moon later"
+attunement: "Fill the seven components for the transition and add what is missing, with an ethics check and a return plan"
+input: "A transition (who goes in, who comes out, at what level) and its three roles: initiand, initiator, witnesses"
+output: "The seven-component table filled, the design of what is missing or weak, the ethics check, the return plan, and the trace line"
+examples: []
+feeds: [digital-initiation]
+shift: "candidate (not yet in the library)"
+summary: "The primitive of any initiation: one sentence, three phases, seven components (each with its «without it…» test), three roles, ethics, where it breaks; Wizard W1–W7"
+status: "v1 (2026-11-28; from the initiation synthesis, docs/02-strategy/research/initiation/)"
+when:
+  - task: "Design or examine any initiation (a rite, a passage, a change of status): the seven components, three roles, ethics, return"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # Initiation: the primitive of any initiation
 
 `Version: v1 · last changed: 2026-11-28 · change log: v1 2026-11-28 from the primitive (Sasha «Да, это хорошо! Запиши его как шаблон инициации», 10:55 CST)`
 Template: meta-template v3.1 · Children: [digital-initiation.md](./digital-initiation.md) (the same primitive in the language of screens). Research: [primitive.md](../02-strategy/research/initiation/primitive.md), [synthesis.md](../02-strategy/research/initiation/synthesis.md), six dossiers (35 exemplars). Phase Shift Technology: none yet (candidate; PST entry only with Sasha's yes).
 
 **Shift carried:** a person comes out of a passage as someone new, and it holds. **Check:** the new status is recognized by someone who matters and is still lived a moon later.
+
+### Awakened holon: four fields (§6a)
+- **Input:** the thing to design or examine: a transition (who goes in, who comes out, at what level), plus its three roles (initiand, initiator, witnesses).
+- **Output:** the seven-component table filled, the design of what is missing or weak, the ethics check (five yes/no), the return plan, and the trace line.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** template under [meta-template.md](./meta-template.md) (v3.1); its child is [digital-initiation.md](./digital-initiation.md) (the same primitive in the language of screens). Research: [primitive.md](../02-strategy/research/initiation/primitive.md), [synthesis.md](../02-strategy/research/initiation/synthesis.md). Level in the L1 domain tree: open.
 
 ## 0. Wizard
 | Step | Ask / do | Input | Output | Gate |
@@ -55,3 +83,10 @@ Wedding: single → spouse · threshold the ceremony · gap the vow moment · co
 
 ## Genealogy
 van Gennep 1909, Turner 1967/1969, Eliade 1958, Campbell 1949, Whitehouse (modes of religiosity), Bremmer (Eleusis), Norton & Gino 2014, Vohs 2013, Cimino 2022, Gilbert 2007 «How a Spiritual Initiation Works»; Sasha's integration arc and devaluation insight (2026-11-27).
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| 2026-12-19 | Built into every game level as the three screens Вход · Порог · Возвращение: [game-level.md](./game-level.md) §8.1 | novelty: the seven components carried by screen copy without naming the rite; recognition kept thin by design where witnesses are dropped (Sasha 05:37) and given to a real initiator only at full rites | none (a candidate for Examples after the first level is walked) |

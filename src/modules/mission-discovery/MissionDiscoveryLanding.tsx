@@ -139,7 +139,11 @@ const MissionDiscoveryLanding = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const returnPath = searchParams.get("return") || "/";
-    const { toast } = useToast();
+    const { toast: showToast } = useToast();
+    // axe `list` (#677): Radix renders each toast as an <li role="status"> inside its <ol> viewport, and an <ol>
+    // may hold only listitems. Radix already announces the toast text through its own live region, so the
+    // <li> goes back to being a listitem. Nothing changes on screen.
+    const toast: typeof showToast = (props) => showToast({ role: "listitem", ...props });
     const { path: entryPath } = useEntryPath();
 
     const [state, setState] = useState<State>("prompt");

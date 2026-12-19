@@ -1,3 +1,26 @@
+---
+protocol: etalon/v1
+id: qa-pass
+button: "A screen checked at three widths, row by row"
+version: 1.0.0
+author: Aleksandr Konstantinov
+license: CC BY-NC-SA 4.0
+parent: meta-template
+etalon: "A pass/fail table on every PR at three fixed widths plus reduced motion, one verdict per DoD row, that any agent reads at a glance and re-runs with one command"
+calibration: "Every DoD row of the spec has a check with evidence, or is listed as manual with the reason"
+attunement: "Run the suite and post the table on the PR, asserting by machine everything a machine can assert"
+input: "A PR or preview and the spec with the DoD rows it covers (guest view only)"
+output: "A pass/fail table on the PR with one verdict per DoD row, findings in one fixed shape, re-runnable with one command"
+examples: []
+feeds: []
+shift: "Craft (nearest 115)"
+summary: "QA as code (eleven rules, exploratory browser pass, vendored agent skills): the spec's DoD rows turned into assertions at three fixed viewports (1440×900, 768×1024, 390×844) plus reduced motion, axe, an overlap check by bounding box, a findings format, and the rule that an agent's browser pass is only for judgment calls code cannot assert; runs from `e2e/` on every PR's preview"
+status: "draft v0 (2026-11-25, first application: GoBY §25 navigation, #460)"
+when:
+  - task: "QA of a screen or module against its spec / DoD: viewports, a11y, reduced motion, overlaps, regressions; what code asserts vs what an agent judges"
+    at: "(code in `e2e/`)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+---
 # QA pass: a check any agent can run, and the code that runs it
 
 *Draft v1, 2026-11-25 (v0 plus Sasha's addenda A, B, C on #460: «commercial grade, Apple-caliber»). First application: the GoBY §25 navigation DoD (epic #453, issue #460). Built so deep QA no longer waits for a person or for Hark to browse a preview by hand at desktop width only.*
@@ -10,6 +33,12 @@
 - **As a part of the whole:** the closing half of [spec-handoff.md](./spec-handoff.md): the spec says what done looks like; the QA pass is the part of "done" that runs by itself
 - **Siblings:** [spec-handoff.md](./spec-handoff.md) (the DoD rows this checks), [module-form.md](./module-form.md) §9 (the module audit), [subtraction-loop.md](./subtraction-loop.md) (the 3-second test), `e2e/` (the code), `.claude/skills/` (the vendored verification, TDD, debugging, review and browser skills, §15)
 - **Status · applied in · last reviewed:** draft v1 · #460 (navigation, `/village`) · 2026-11-25
+
+### Awakened holon: four fields (§6a)
+- **Input:** a PR or preview, and the spec with the DoD rows it covers (issue or PR, section, rows); guest view only.
+- **Output:** a pass/fail table on the PR at three fixed widths (plus reduced motion), one verdict per DoD row, findings in one fixed shape, re-runnable with one command.
+- **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
+- **Place:** L2 · Ops & Agents, parent [meta-template.md](./meta-template.md); the closing half of [spec-handoff.md](./spec-handoff.md). Siblings: [module-form.md](./module-form.md) §9, [subtraction-loop.md](./subtraction-loop.md); code in `e2e/`, skills in `.claude/skills/`.
 
 ---
 
@@ -146,3 +175,10 @@ Vendored under `.claude/skills/` (third-party, license and source line in each; 
 | Issue #460 addendum A (Sasha) | 2026-11-25 | the vendored skills (§15) and the `CLAUDE.md` routing line |
 | Issue #460 addendum B (Sasha) | 2026-11-25 | the eleven rules and the four-level severity scale (§13) |
 | Issue #460 addendum C (Sasha) | 2026-11-25 | the exploratory browser pass and its loop (§14) |
+
+## Library of results
+*Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
+
+| Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
+|---|---|---|---|
+| (none yet) | | | |
