@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: meta-template
 button: "The template of templates"
-version: 3.6.0
+version: 3.6.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -15,11 +15,14 @@ examples: []
 feeds: [linguistic-etalon, roasting]
 when:
   - task: "Anything else / a new template"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # The Meta-Template: the template of templates
 
 ## Core v3 (one screen) · Version: v3.6 · 2026-12-15 (v3.6: prisms and contradictions, §9b; v3.5: the door and its rabbit hole, §9a; v3.4: the etalon grows by its own use, §6b; v3.1: Wizard + Template, §9; v3.2: Linguistic ETALON, step 2a; v3.3: awakened holon, four fields §6a)
 *Approved by Sasha 2026-11-26 12:01 MST («ОЧЕНЬ КРУТО!!! делай»), after a roast of v2. Everything below the line «Appendix A» is Sasha's transmission of 2026-10-27, unchanged.*
+
+> **Enrichment command, on every card by default** (Sasha, 2026-12-18 21:27 MST, approved: «Add this command to each button on the console, and to every etalon, including the most growth-hierarchy-wise top ones.»). Every new etalon's card carries `enrich:` with the command word for word ([etalon-protocol.md](../core/etalon-protocol.md) §2, §7). Copy it from this card. Changes: v3.6.1 (2026-12-18) added this line and the `enrich:` field.
 
 > **One primitive** (Sasha, 2026-12-15): all etalons stand on one primitive: a whole that returns to its own etalon. See [etalon.md](../core/etalon.md).
 

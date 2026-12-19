@@ -24,6 +24,7 @@ when:
     at: "#11-showcase-edition-the-unique-business-in-pictures--etalon-v01-2026-12-10-candidate , candidate etalon (D14)"
   - task: "After a session, bring a person's working canvas up to date: one current state on the six artifacts, new versions with scores and transcript timestamps, previous states kept below"
     at: "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-v10-2026-12-18 , registered etalon"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Unique Business Canvas: one signal, refracted into a business
 

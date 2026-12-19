@@ -19,6 +19,7 @@ status: "draft v0.2 (2026-11-24; first application: game navigation, docs/02-str
 changes: "0.2.0 (2026-12-18, Evolver, enrichment under etalon-protocol §7, add-only): Sasha's three core questions added as §Three core questions (facets · what each does brilliantly · core of holonic primitives), mapped onto the phases; dossier schema part 4 gains «what they do brilliantly»; a primitive-core output line added to Phase 7; second run logged in Library of results"
 when:
   - task: "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Integral Holonic Deep Synthesis: take a domain apart across its best exemplars, put it back together as one whole
 

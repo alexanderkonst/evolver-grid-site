@@ -18,6 +18,7 @@ summary: "A system seen whole and moved: See (steps 0–8: boundary, primitives,
 status: "draft v1 (2026-12-09; issue #673; not yet run cold)"
 when:
   - task: "See any system whole (person, venture, platform, partnership, planet; platform work and business work on one map), find its weakest load-bearing module, choose the one shift and its first step, trace, See again; build or read a holomap"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Holonavigation: see a system whole, find its one shift, act, trace, see again
 

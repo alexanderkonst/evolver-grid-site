@@ -32,6 +32,7 @@
           "at": "draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/after-session.md",
       "fed_by": [
         "session-script"
@@ -62,6 +63,7 @@
           "task": "Grant / fellowship / accelerator application"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/application-loop.md",
       "fed_by": []
     },
@@ -89,6 +91,7 @@
           "at": "v1.0 (engine `docs/assets/infographics/kit/book_change.py`)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/book-change.md",
       "fed_by": []
     },
@@ -116,6 +119,7 @@
           "at": "(DRAFT v0.1; first runs: game title #675 → PR #676, tagline #678)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/brand-element-change.md",
       "fed_by": []
     },
@@ -146,6 +150,7 @@
           "at": "(children: qa-pass, roasting)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/calibration.md",
       "fed_by": [
         "digital-initiation"
@@ -176,6 +181,7 @@
           "task": "Structure and content of a page, product, module, document or system, before its look; any new public page (D12)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/conceptual-architecture.md",
       "fed_by": [
         "holonic-prism"
@@ -206,6 +212,7 @@
           "task": "Turn a template into a console button (AI OS or My AI console)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/console-button.md",
       "fed_by": []
     },
@@ -231,6 +238,7 @@
           "task": "Fill or check the four fields (Input, Output, Examples, Place) of a console button"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/console-buttons-four-fields.md",
       "fed_by": [
         "console-button"
@@ -261,6 +269,7 @@
           "task": "Turn a mini-training into an app with one result, with a teaser and closing infographic and an entry into the game"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/course-as-app.md",
       "fed_by": [
         "course-from-source",
@@ -296,6 +305,7 @@
           "task": "Mini-course from a body of work"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/course-from-source.md",
       "fed_by": []
     },
@@ -322,6 +332,7 @@
           "task": "Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/course-landing.md",
       "fed_by": [
         "course-as-app",
@@ -358,6 +369,7 @@
           "task": "Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/course-update.md",
       "fed_by": [
         "course-from-source"
@@ -383,6 +395,7 @@
           "task": "Design an icon for the game, a course or a product at iconic level, starting from the thing's code"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/cult-icon.md",
       "fed_by": []
     },
@@ -415,6 +428,7 @@
           "task": "Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/digital-initiation.md",
       "fed_by": [
         "initiation"
@@ -443,6 +457,7 @@
           "task": "Proposal to an existing ecosystem"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/ecosystem-offer.md",
       "fed_by": []
     },
@@ -466,6 +481,7 @@
           "task": "Set up or heal a person's AI harness (accounts, machine, rules, corpus), one step at a time"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/harness-etalon.md",
       "fed_by": []
     },
@@ -494,6 +510,7 @@
           "task": "See any system whole (person, venture, platform, partnership, planet; platform work and business work on one map), find its weakest load-bearing module, choose the one shift and its first step, trace, See again; build or read a holomap"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/holonavigation.md",
       "fed_by": [
         "holonic-prism",
@@ -528,6 +545,7 @@
           "task": "See anything at depth and say it in one sentence; any product / module / prompt"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/holonic-prism.md",
       "fed_by": [
         "integral-synthesis"
@@ -560,6 +578,7 @@
           "task": "One unified reading from all positions"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/holonic-seeing.md",
       "fed_by": [
         "integral-synthesis"
@@ -588,6 +607,7 @@
           "task": "Long build: plan → ship → report → retro"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/improvement-loop.md",
       "fed_by": [
         "course-update"
@@ -624,6 +644,7 @@
           "at": "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/infographic.md",
       "fed_by": [
         "after-session",
@@ -658,6 +679,7 @@
           "task": "Design or examine any initiation (a rite, a passage, a change of status): the seven components, three roles, ethics, return"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/initiation.md",
       "fed_by": []
     },
@@ -689,6 +711,7 @@
           "task": "Synthesize one domain across many exemplars (navigation, onboarding, progression…): take it apart, find the task invariants by common denominator, keep the proven solutions, reassemble one whole without overload"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/integral-synthesis.md",
       "fed_by": []
     },
@@ -707,6 +730,7 @@
       "output": "The store drawn as one tree (area, training, module, Power), three ways to the next step, and one node card",
       "examples": [],
       "feeds": [],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/interface-etalon-example-education.md",
       "fed_by": []
     },
@@ -731,6 +755,7 @@
           "task": "Turn a product's conceptual architecture into one tree a person can touch"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/interface-etalon.md",
       "fed_by": [
         "conceptual-architecture"
@@ -830,6 +855,7 @@
           "task": "Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/invitation-to-a-respected-author.md",
       "fed_by": [
         "invitation-operations",
@@ -857,6 +883,7 @@
           "task": "Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/linguistic-etalon.md",
       "fed_by": [
         "meta-template"
@@ -884,6 +911,7 @@
           "task": "Any photo, screenshot, audio, video or file Sasha sends: sort it, name it, catalog it"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/media-etalon.md",
       "fed_by": []
     },
@@ -891,7 +919,7 @@
       "protocol": "etalon/v1",
       "id": "meta-template",
       "button": "The template of templates",
-      "version": "3.6.0",
+      "version": "3.6.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -910,6 +938,7 @@
           "task": "Anything else / a new template"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/meta-template.md",
       "fed_by": []
     },
@@ -941,6 +970,7 @@
           "at": "§9 + §12.6"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/module-form.md",
       "fed_by": [
         "digital-initiation"
@@ -969,6 +999,7 @@
           "task": "Meaning of a name or surname"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/name-vibration.md",
       "fed_by": []
     },
@@ -995,6 +1026,7 @@
           "task": "Whole business map of shifts × paths"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/product-map.md",
       "fed_by": [
         "shift-offer"
@@ -1024,6 +1056,7 @@
           "at": "(code in `e2e/`)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/qa-pass.md",
       "fed_by": [
         "calibration"
@@ -1044,6 +1077,7 @@
       "output": "Open (superseded stub; nothing derivable)",
       "examples": [],
       "feeds": [],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/qa-testing.md",
       "fed_by": []
     },
@@ -1070,6 +1104,7 @@
           "task": "Critique / next version of anything"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/roasting.md",
       "fed_by": [
         "application-loop",
@@ -1105,6 +1140,7 @@
           "task": "Reflection after a client session"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/session-reflection.md",
       "fed_by": [
         "after-session",
@@ -1137,6 +1173,7 @@
           "task": "Direction call / $555 session / recognition ritual"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/session-script.md",
       "fed_by": []
     },
@@ -1164,6 +1201,7 @@
           "at": "(W1–W7, quality filters F1–F4)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/seven-notes-wizard.md",
       "fed_by": []
     },
@@ -1192,6 +1230,7 @@
           "task": "Offer for a module / product / template"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/shift-offer.md",
       "fed_by": []
     },
@@ -1215,6 +1254,7 @@
           "task": "Carry a founder's signal from the canvas to every profile and surface"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/signal-everywhere.md",
       "fed_by": []
     },
@@ -1241,6 +1281,7 @@
           "task": "Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/site-routing-change.md",
       "fed_by": []
     },
@@ -1267,6 +1308,7 @@
           "task": "Integrate a source on the stream (link, essay, paper, book, course, conversation): graph with authorship, use decided"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/source-integration.md",
       "fed_by": [
         "course-update"
@@ -1297,6 +1339,7 @@
           "task": "@claude issue, agent spec, bug-fix PR or PR comment"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/spec-handoff.md",
       "fed_by": [
         "course-update",
@@ -1326,6 +1369,7 @@
           "task": "Simplify a screen or interface by testing and cutting until it gets out of the way"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/subtraction-loop.md",
       "fed_by": [
         "digital-initiation"
@@ -1354,6 +1398,7 @@
           "task": "Write or revise a Phase Shift Technology from Sasha's insight (Facet, Essence in his words, formula, why strong, in one line, cross-references)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/technology.md",
       "fed_by": []
     },
@@ -1379,6 +1424,7 @@
           "at": "(**DRAFT v0.1**, awaiting Sasha; the same rules still live in meta-template.md)"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/template-creation.md",
       "fed_by": []
     },
@@ -1399,6 +1445,7 @@
       "feeds": [],
       "summary": "Task → template map every agent (Hark, Claude Code, Codex) runs before producing anything; the load-bearing `//` between Sasha's method and the agents",
       "status": "v1 (2026-11-19)",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/template-router.md",
       "fed_by": []
     },
@@ -1425,6 +1472,7 @@
           "task": "Testimonial clips from calls"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/testimonial-clips.md",
       "fed_by": [
         "after-session"
@@ -1453,6 +1501,7 @@
           "task": "Measuring a client's transformation"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/transformation-results.md",
       "fed_by": []
     },
@@ -1491,6 +1540,7 @@
           "at": "#12-canvas-update-after-sessions-the-working-canvas-catches-up--etalon-v10-2026-12-18 , registered etalon"
         }
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/unique-business-canvas.md",
       "fed_by": [
         "after-session"

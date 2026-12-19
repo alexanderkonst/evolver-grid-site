@@ -15,6 +15,7 @@ examples: []
 feeds: []
 summary: "Task → template map every agent (Hark, Claude Code, Codex) runs before producing anything; the load-bearing `//` between Sasha's method and the agents"
 status: "v1 (2026-11-19)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Template Router: task → template, for every agent
 

@@ -1,7 +1,7 @@
 {
   "protocol": "holomap/v1",
   "spec": "docs/core/holomap_presentation_etalon.md",
-  "count": 11,
+  "count": 7,
   "holomaps": [
     {
       "protocol": "holomap/v1",
@@ -14,6 +14,7 @@
       "number": 7,
       "lens_type": "developmental",
       "cycle": "Apart → Seen together → One voice → Graph → Grows from use → Checks itself → Proposes its next level",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/ai_self_improvement_holomap.md",
       "stages": [
         {
@@ -156,6 +157,7 @@
       "number": 10,
       "lens_type": "developmental",
       "cycle": "Holding Fortress → Random Conversations → Exchanges → Collabs → Partnerships → Gigs → Teams → Swarms → Holonic Ecosystems → Mycelium-like Collective Symbiosis",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/collaboration_spectrum_holomap.md",
       "stages": [
         {
@@ -234,6 +236,7 @@
       "number": 8,
       "lens_type": "layered",
       "cycle": "Identity & Access → Teaming → Work Map → Agreements & Money → Decisions & Rules → AI Helpers → Insights → Interfaces & Bridges",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/collabtech_layered_taxonomy_holomap.md",
       "stages": [
         {
@@ -300,6 +303,7 @@
       "number": 16,
       "lens_type": "developmental",
       "cycle": "Dependent Contributor → … → Legacy Builder and Philanthropist (Employee 1-5 · Entrepreneur 6-8 · Founder 9-12 · Investor/Mentor 13-16)",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/professional_development_map.md",
       "stages": [
         {
@@ -464,6 +468,7 @@
         "9 Volition",
         "10 Hosting"
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/transition_holomap.md",
       "stages": [
         {
@@ -738,6 +743,7 @@
         "9 Propagation",
         "10 Symbiosis"
       ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/uniqueness_holomap.md",
       "stages": [
         {
@@ -963,6 +969,7 @@
       "number": 6,
       "lens_type": "developmental",
       "cycle": "Analog Coordination → Digital Files → Work in the Cloud → Linked Work → CollabTech → Programmed Networks",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/holomaps/worktools_evolution_holomap.md",
       "stages": [
         {
@@ -1000,246 +1007,6 @@
           "name": "Programmed Networks",
           "center": "Work routes by clear rules, money streams as progress happens, teams spin up on demand.",
           "voice": "Policies (not meetings) trigger most hand-offs and payouts; progress-based streaming payouts are live; disputes close fast by a standard process."
-        }
-      ],
-      "aspects": [],
-      "cells": {},
-      "shifts": {}
-    },
-    {
-      "protocol": "holomap/v1",
-      "id": "digital-surface",
-      "title": "The Digital Surface Holomap",
-      "one_line": "A projection matrix: every digital, physical and hybrid surface through which the unique business can project its signal, scored by yield",
-      "version": "1.0.0",
-      "author": "Aleksandr Konstantinov",
-      "license": "CC BY-NC-SA 4.0",
-      "number": 6,
-      "lens_type": "layered",
-      "cycle": "Push → Publish → Presence → Physical → Paid → Hidden",
-      "file": "docs/02-strategy/digital_surface_holomap.md",
-      "stages": [
-        {
-          "n": 1,
-          "name": "Push",
-          "center": "Warm DMs, email broadcasts, partner outreach, community messages",
-          "voice": "22"
-        },
-        {
-          "n": 2,
-          "name": "Publish",
-          "center": "Content across LinkedIn, Telegram, YouTube, IG, FB, X, long-form, podcasts, communities",
-          "voice": "38"
-        },
-        {
-          "n": 3,
-          "name": "Presence",
-          "center": "Profile bios, signatures, website, directories, tech presence",
-          "voice": "34"
-        },
-        {
-          "n": 4,
-          "name": "Physical",
-          "center": "Body, spaces, events, word of mouth, printed artifacts",
-          "voice": "24"
-        },
-        {
-          "n": 5,
-          "name": "Paid",
-          "center": "Social ads, search ads, sponsorships, boosted content",
-          "voice": "9"
-        },
-        {
-          "n": 6,
-          "name": "Hidden",
-          "center": "Communication metadata, device surfaces, document footers, payment descriptions",
-          "voice": "24"
-        }
-      ],
-      "aspects": [],
-      "cells": {},
-      "shifts": {}
-    },
-    {
-      "protocol": "holomap/v1",
-      "id": "morphogenetic",
-      "title": "Morphogenetic Navigation Holo Map",
-      "one_line": "The navigation instrument: 27 perspectives of a venture, each read through 7 evolutionary stages",
-      "version": "2.0.0",
-      "author": "Aleksandr Konstantinov",
-      "license": "CC BY-NC-SA 4.0",
-      "number": 7,
-      "lens_type": "developmental",
-      "cycle": "Seed → Sprout → Growth → Maturation → Fruition → Transmission → Propagation",
-      "shocks": [
-        {
-          "between": [
-            3,
-            4
-          ],
-          "name": "Mi-Fa",
-          "meaning": "Love: the holding that lets the form stabilize; the willingness to receive care from outside itself"
-        },
-        {
-          "between": [
-            6,
-            7
-          ],
-          "name": "Si-Do",
-          "meaning": "Crystallization: the moment seeing becomes form"
-        }
-      ],
-      "file": "docs/02-strategy/morphogenetic_holomap.md",
-      "stages": [
-        {
-          "n": 1,
-          "name": "Seed",
-          "center": "Do",
-          "voice": "🌰"
-        },
-        {
-          "n": 2,
-          "name": "Sprout",
-          "center": "Re",
-          "voice": "🌱"
-        },
-        {
-          "n": 3,
-          "name": "Growth",
-          "center": "Mi",
-          "voice": "🌿"
-        },
-        {
-          "n": 4,
-          "name": "Maturation",
-          "center": "Fa",
-          "voice": "🌳"
-        },
-        {
-          "n": 5,
-          "name": "Fruition",
-          "center": "Sol",
-          "voice": "🍎"
-        },
-        {
-          "n": 6,
-          "name": "Transmission",
-          "center": "La",
-          "voice": "📡"
-        },
-        {
-          "n": 7,
-          "name": "Propagation",
-          "center": "Si→Do'",
-          "voice": "🌍"
-        }
-      ],
-      "aspects": [],
-      "cells": {},
-      "shifts": {}
-    },
-    {
-      "protocol": "holomap/v1",
-      "id": "venture-building",
-      "title": "Venture-Building Holomap",
-      "one_line": "Round A to Round B: 5 stages of venture development read on 5 dimensions",
-      "version": "2.0.0",
-      "author": "Aleksandr Konstantinov",
-      "license": "CC BY-NC-SA 4.0",
-      "number": 5,
-      "lens_type": "developmental",
-      "cycle": "Foundation → Optimization → Scaling → Expansion → Series B Prep",
-      "file": "docs/02-strategy/venture_building_holomap.md",
-      "stages": [
-        {
-          "n": 1,
-          "name": "Foundation",
-          "center": "",
-          "voice": ""
-        },
-        {
-          "n": 2,
-          "name": "Optimization",
-          "center": "",
-          "voice": ""
-        },
-        {
-          "n": 3,
-          "name": "Scaling",
-          "center": "",
-          "voice": ""
-        },
-        {
-          "n": 4,
-          "name": "Expansion",
-          "center": "",
-          "voice": ""
-        },
-        {
-          "n": 5,
-          "name": "Series B Prep",
-          "center": "",
-          "voice": ""
-        }
-      ],
-      "aspects": [],
-      "cells": {},
-      "shifts": {}
-    },
-    {
-      "protocol": "holomap/v1",
-      "id": "money",
-      "title": "The Money Holomap",
-      "one_line": "Money as a holon: 8 modules read across 7 stages, from Survival to Money-as-Love",
-      "version": "1.0.0",
-      "author": "Aleksandr Konstantinov",
-      "license": "CC BY-NC-SA 4.0",
-      "number": 7,
-      "lens_type": "developmental",
-      "cycle": "Survival → Transactional → Accumulative → Strategic → Generative → Stewardship → Money-as-Love",
-      "file": "docs/05-reference/money-studies/money_holomap.md",
-      "stages": [
-        {
-          "n": 1,
-          "name": "Survival",
-          "center": "Money as life-or-death scarcity",
-          "voice": ""
-        },
-        {
-          "n": 2,
-          "name": "Transactional",
-          "center": "Money as tit-for-tat exchange",
-          "voice": ""
-        },
-        {
-          "n": 3,
-          "name": "Accumulative",
-          "center": "Money as security pile; hoarding logic",
-          "voice": ""
-        },
-        {
-          "n": 4,
-          "name": "Strategic",
-          "center": "Money as instrument; leverage, systems, investment",
-          "voice": ""
-        },
-        {
-          "n": 5,
-          "name": "Generative",
-          "center": "Money as energy directed through service; being sought rather than seeking",
-          "voice": ""
-        },
-        {
-          "n": 6,
-          "name": "Stewardship",
-          "center": "Money as trust held for the whole; circulation design",
-          "voice": ""
-        },
-        {
-          "n": 7,
-          "name": "Money-as-Love",
-          "center": "Money indistinguishable from usefulness and love; pure flow",
-          "voice": ""
         }
       ],
       "aspects": [],

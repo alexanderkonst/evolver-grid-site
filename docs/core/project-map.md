@@ -1,5 +1,7 @@
 # Project map (Sasha, 2026-12-12; text v1 2026-12-14)
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
 > Source: Sasha's hand-drawn hexagon map (photo IMG_4444, stamped RECEIVED 12 DEC 2026). Text read by Hark, corrected and extended by Sasha 2026-12-14 13:53 MST. Recorded word for word. **Each line is a layer, by levels of depth** (Sasha: «каждая строка - слой, по уровням глубины»). Single source for the map; elsewhere link here.
 
 ## The whole: Meta-Meta-Etalon (name, Sasha 2026-12-18)

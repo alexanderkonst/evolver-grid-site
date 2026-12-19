@@ -18,6 +18,7 @@ summary: "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overview
 status: "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27"
 when:
   - task: "Mini-course from a body of work"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Mini-Training Constructor (Course-from-Source Template)
 

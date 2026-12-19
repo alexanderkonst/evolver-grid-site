@@ -1,11 +1,15 @@
 # Etalon Protocol v1
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. (§7, v1.4)
+
 > **One line:** a shared form for an etalon, so that people who don't know each other can build modules that plug into each other and into any Console without a middleman.
 > Born 2026-12-17 from Sasha's question (with Hark, then Claude Code): «если всю нашу систему Мета-эталон рассмотреть как протокол, какой вид открывается?» v0 the same day; v1 on his word: «Work on v1. This is important! … we have been de facto using a protocol without even realizing it.»
 > **The finding behind v1:** the protocol already existed. 45 of 49 templates carried the same four fields in prose (meta-template §6a). v1 makes that hidden protocol explicit and machine-readable, and adds nothing on top of it.
 > Stitch row: **S9** in [ai-synthesis-architecture.md](synthesis/ai-synthesis-architecture.md) (Hark): «the format works as a protocol: etalons connect without pairwise stitching». §6 below is its test.
 
-Template: meta-template v3.6 · Version: v1.3 (§6 how it changes, §7 why it matters) · Shift check: unknown
+Template: meta-template v3.6 · Version: v1.4 (§6 how it changes, §7 why it matters) · Shift check: unknown
+
+Changes: v1.4 (2026-12-18, approved by Sasha 21:27 MST): card field `enrich:` (§2), the enrichment command carried by every etalon, holomap and console button; supersedes «no etalon repeats it» in §7. v1.3 and earlier: §5a, §6, §7.
 
 ## 1. What the protocol is (three things, nothing more)
 1. **Form:** one card for each etalon, written as YAML front matter at the top of its file (§2).
@@ -38,9 +42,10 @@ when:                           # the tasks it is for; each becomes a row of the
     at: "§10"                   # optional: a section or #anchor inside the file
 summary: "…"                    # optional: the longer «what it produces» for the README
 status: "…"                     # optional: in use / draft, with where it was applied
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."   # optional, default ON: the enrichment command (§7)
 ---
 ```
-**Required:** everything except `kind`, `shift`, `examples`, `feeds`, `when`, `summary` and `status`. An etalon with no `when` does not appear in the router (an example or a superseded stub). The prose body stays as it is: the card holds the short values, and the body explains them and carries the Wizard (the steps). When the two disagree, the card wins and the body gets fixed.
+**Required:** everything except `kind`, `shift`, `examples`, `feeds`, `when`, `summary`, `status` and `enrich`. **`enrich` is optional but on by default:** every card carries the enrichment command (§7) word for word, so any agent or person who opens any single card, without the protocol or the console skill, gets the instruction to leave it better. New cards get it from the meta-template; `scripts/add-enrich-field.mjs` adds it to any card that lacks it (idempotent). `etalons:check` warns, never fails, on a card without it. A card may sharpen the text for its own etalon but keep the guard. An etalon with no `when` does not appear in the router (an example or a superseded stub). The prose body stays as it is: the card holds the short values, and the body explains them and carries the Wizard (the steps). When the two disagree, the card wins and the body gets fixed.
 
 **Hark's S9 fields map one to one:** name → `button` · shift → `shift` · steps → the Wizard in the body · check → `calibration` · author → `author`.
 
@@ -112,6 +117,13 @@ The cards and feeds (`/etalons.json`, `/holomaps.json`) stay public: seeing is t
 *(Evolver)* Yes, with one guard. This is note 5 of the Etalon of Symbiotic Self-Improvement («Grows from use»: every run leaves its etalon better, Technology 204) turned from a hope into a standing instruction. The CI already closes the loop: a changed card rebuilds the router and the feed on push. **Guard:** an agent may add (a sharper example, a new check, a `feeds` link it actually used, a calibration line); a change that removes or changes meaning is a major version and waits for the author's yes (§6). Each enrichment is logged in the card's changes line, so the self-improvement leaves a trail. Lives in the Holonic Console skill (`.claude/skills/holonic-console/SKILL.md`), step 4.
 
 **Architecture, resolved (Sasha asked: an etalon for updating etalons in each etalon, or the etalon of etalons?):** one rule, one home. The rule lives here (the protocol, which every card already declares through `protocol: etalon/v1`); the procedure lives in the console skill. **No etalon repeats it.** A card saying `protocol: etalon/v1` is the mention: it means «I can be enriched under §6». The Meta-Template (the etalon for making etalons) births new ones; enrichment improves existing ones; both obey §6. Same pattern as HTTP: a page does not restate HTTP.
+
+**v1.4: the command travels on every card (Sasha, 2026-12-18).**
+> Sasha, 2026-12-18 21:27 MST, verbatim: «And as you do this, update whatever etalon you touch wherever you see a potential for enrichment in quality. Add this command to each button on the console, and to every etalon, including the most growth-hierarchy-wise top ones.»
+
+**Status: approved by Sasha 21:27** (his message is the explicit yes to this change of the core). This supersedes «no etalon repeats it» above: the rule still has one home (this section) and one procedure (console skill step 4), but the *command* is now carried as the `enrich:` field on every card (§2): templates, holomaps (`holomap/v1` cards), the meta-template, and the top docs, the Meta-Meta-Etalon ([project-map.md](project-map.md)), the Meta-Etalon ([etalon.md](etalon.md)), this protocol and [documentation_etalon.md](documentation_etalon.md), which carry it as a marked «Enrichment command» line under their title. Why carry it rather than point to it: a card is often read alone (by an agent fetching `/etalons.json`, by a Console button pressed far from this repo), and a pointer it never follows does nothing. Every Console button is a card, so every button press carries the command. The text:
+
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.
 
 **When the architecture itself changes** (e.g. skill trees restructure): cards hold pointers, not copies, and every table is regenerated from cards on push. So a structural change is: change the spec (major version), migrate the cards with one script, push; CI recalculates everything. Cost is one migration script, not a hand rewrite.
 

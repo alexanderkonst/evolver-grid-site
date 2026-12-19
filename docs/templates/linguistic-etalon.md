@@ -16,6 +16,7 @@ feeds: []
 shift: "Craft (nearest 115)"
 when:
   - task: "Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Linguistic ETALON: the functional-evolutionary etalon of a word
 

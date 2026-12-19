@@ -16,6 +16,7 @@ feeds: []
 shift: "188 Holonic App Store"
 when:
   - task: "Turn a product's conceptual architecture into one tree a person can touch"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Interface ETALON: one tree of possibilities, the same grammar at every level
 

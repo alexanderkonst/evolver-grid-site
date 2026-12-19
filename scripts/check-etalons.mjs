@@ -16,6 +16,7 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "READ
 const ids = new Set(files.map((f) => f.replace(/\.md$/, "")));
 const rows = [];
 let failed = 0;
+const noEnrich = []; // protocol v1.4: `enrich` is optional but on by default; missing = warning, never an error
 
 for (const f of files) {
   const text = fs.readFileSync(path.join(dir, f), "utf8");
@@ -38,6 +39,7 @@ for (const f of files) {
         else level = "L2";
       }
       if (level !== "L1" && level !== "L2") { failed++; level = "!!"; }
+      if (!card.enrich) noEnrich.push(id);
     }
   }
   rows.push({ id, level, problems });
@@ -46,4 +48,5 @@ for (const f of files) {
 const count = (l) => rows.filter((r) => r.level === l).length;
 for (const r of rows) console.log(`${r.level.padEnd(3)} ${r.id}${r.problems.length ? "  ← " + r.problems.join("; ") : ""}`);
 console.log(`\n${rows.length} etalons · L2 ${count("L2")} · L1 ${count("L1")} · L0 ${count("L0")} · none ${count("-")}${failed ? ` · ${failed} broken card(s)` : ""}`);
+if (noEnrich.length) console.warn(`warning: ${noEnrich.length} card(s) without \`enrich\` (protocol §2; fix: node scripts/add-enrich-field.mjs): ${noEnrich.join(", ")}`);
 if (strict && failed) process.exit(1);

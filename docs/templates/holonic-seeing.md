@@ -19,6 +19,7 @@ summary: "One unified reading of anything from 27 positions (4 quadrants × 3 de
 status: "in use (synthesis layers, roasts, `/27`, Hark specialty)"
 when:
   - task: "One unified reading from all positions"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Holonic Seeing: the 27-position instrument
 

@@ -18,6 +18,7 @@ summary: "Rename, move or add a village place, room or route: rename the label a
 status: "draft v0.1 (2026-11-25, first application: Workshop → Collective, #512)"
 when:
   - task: "Rename, move or add a village place, a room or a site route (Workshop → Collective, new building, moved page)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Site routing change: rename, move or add a place, a room or a route
 

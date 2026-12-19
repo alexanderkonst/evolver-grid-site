@@ -21,6 +21,7 @@ when:
     at: "(§12 Landing and Final copy law)"
   - task: "Audit of modules against the form"
     at: "§9 + §12.6"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Module form: Intro → one button → result → Outro
 

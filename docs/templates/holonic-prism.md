@@ -19,6 +19,7 @@ summary: "Product // Module // Prompt: any layer seen at bedrock as Essence / Si
 status: "v1 (2026-11-19)"
 when:
   - task: "See anything at depth and say it in one sentence; any product / module / prompt"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Holonic Prism — prompt (v1)
 

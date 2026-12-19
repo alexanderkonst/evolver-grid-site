@@ -18,6 +18,7 @@ summary: "An issue an agent can finish cold, three build gates, evidence that co
 status: "in use (Hark → Claude Code / Codex)"
 when:
   - task: "@claude issue, agent spec, bug-fix PR or PR comment"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Spec & handoff: intent turned into work an agent can finish without a follow-up question
 

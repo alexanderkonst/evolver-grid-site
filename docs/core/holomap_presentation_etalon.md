@@ -1,5 +1,7 @@
 # Holomap presentation etalon: how anyone, and any AI, sees through a holomap
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
 > Sasha, 2026-12-16 22:55 MST, verbatim (status: his): «это важно все, холокарты это мощь невероятная, это вроде прайм рэдианта Азимова, это МОЩЬ»
 
 Version: v0.4 · 2026-12-17 (v0.4: holomap card; v0.3: mandala navigation, 2D and 3D) · Status: core, words of Sasha; architecture from the Transition Holomap

@@ -18,6 +18,7 @@ summary: "A template turned into one press: formula icon + result + input, Power
 status: "v1 (2026-12-06; replaces the meta-template addendum)"
 when:
   - task: "Turn a template into a console button (AI OS or My AI console)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Console button (a template turned into one press)
 

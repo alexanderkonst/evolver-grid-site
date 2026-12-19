@@ -18,6 +18,7 @@ summary: "The update loop of a living mini-training: a source in → candidate i
 status: "v2.0 (2026-11-26; first run in flight: ADP Body update, Bashar + Michio Kushi)"
 when:
   - task: "Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Course Update: a new source → signed insights → new micro-modules → a new version
 

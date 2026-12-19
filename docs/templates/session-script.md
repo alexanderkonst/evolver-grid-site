@@ -18,6 +18,7 @@ summary: "The recognition ritual end to end: pre-call, the free call, the same-d
 status: "in use (`/ignite`, Direction Calls, Founder-Market Fit Discovery Mastermind; entry door: 45-min Direction Call + webinar, Sasha 2026-10-27)"
 when:
   - task: "Direction call / $555 session / recognition ritual"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Session script: the recognition ritual (free call → reflection → the $555 2-hour session)
 

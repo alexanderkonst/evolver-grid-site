@@ -19,6 +19,7 @@ status: "v1.0 (2026-11-28; issue #580 L2)"
 when:
   - task: "A change to the Book that reaches several cards, languages or surfaces: a wording, a term, a claim, a card moved to another section (plan, apply, versions, history in `book/changes/`)"
     at: "v1.0 (engine `docs/assets/infographics/kit/book_change.py`)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Template · Book change · v1.1 (2026-12-02)
 

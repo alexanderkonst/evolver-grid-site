@@ -18,6 +18,7 @@ summary: "The standing loop for long builds: work by plan, ship, report in meani
 status: "in use (The Game of Being Me, from 2026-10-27)"
 when:
   - task: "Long build: plan → ship → report → retro"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Improvement loop (work by plan, report, improve the planning itself)
 

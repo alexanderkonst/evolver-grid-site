@@ -1,5 +1,7 @@
 # Multi-agent work etalon
 
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
 Version: v0.1 · 2026-12-16 · Status: working rules, first check done
 Origin: Sasha, 2026-12-16 19:26 CST, «Да!!!» to collecting the scattered rules into one etalon and using the 03:45 MST run on #701 as the first check.
 Related: [documentation_etalon.md](documentation_etalon.md), [etalon.md](etalon.md)

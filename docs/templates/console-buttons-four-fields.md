@@ -17,6 +17,7 @@ summary: "The four fields of the awakened holon (Input, Output, Examples, Place;
 status: "v1 (2026-12-12; issue #693)"
 when:
   - task: "Fill or check the four fields (Input, Output, Examples, Place) of a console button"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Console buttons: four fields of the awakened holon
 

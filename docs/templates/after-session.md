@@ -19,6 +19,7 @@ status: "draft v0.1 · 2026-12-14"
 when:
   - task: "Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor)"
     at: "draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips)"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # After the Session: the session becomes its products by itself
 

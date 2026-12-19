@@ -18,6 +18,7 @@ summary: "One offer sheet per template, module or product: Point A in their word
 status: "draft (applied to the game modules, `game_of_being_you.md` §17, 2026-10-27); guarantee fork open for Sasha"
 when:
   - task: "Offer for a module / product / template"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Shift offer: from any template, module or product to an offer that names the result
 

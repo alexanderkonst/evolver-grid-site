@@ -20,6 +20,7 @@ changes: "0.2.1 (2026-12-18 20:57 MST, Sasha «ок»): reference letter line ma
 when:
   - task: "Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite»)"
   - task: "Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole"
+enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Invitation to a respected author: your work, seen as a part of the whole
 
