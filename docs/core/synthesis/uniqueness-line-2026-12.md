@@ -260,7 +260,7 @@ The product's information is a stream (brief row 1b); Sasha's ask is that it be 
 
 ## 6. The progress view: lines of shifts along one trajectory
 
-**Sasha:** «нет, не надо никакого загорающегося дерева. прогресс должен быть виден в скилл три - линии сдвигов по одной траектории.» The tree stays the map of what exists ([growth-tree-draft-2026-12.md](./growth-tree-draft-2026-12.md), reorganised as lines, §6.3); what the player sees of their own progress is a **line**.
+**Sasha:** «нет, не надо никакого загорающегося дерева. прогресс должен быть виден в скилл три - линии сдвигов по одной траектории.» The tree stays the map of what exists ([growth-tree-draft-2026-12.md](./growth-tree-draft-2026-12.md), reorganised as lines, §6.4); what the player sees of their own progress is a **line**.
 
 ### 6.1 How the Uniqueness line looks to the player
 
