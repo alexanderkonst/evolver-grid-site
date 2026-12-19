@@ -1362,6 +1362,8 @@ These theories collectively support the idea that reality is composed of interco
 
 Every technology is a **phase shift**: it moves anything across all seven stages of maturity at once. Each is a **button** with a **function**. The library (docs/01-vision/phase_shift_technology_library.md, Technologies 1–213) gets, for each technology: its shift (from → to), its function as a button, and its facet, prism and cycle with the three relations between them. Pass scheduled for 2026-12-19 after the token pool resets; the probe on the first ten is docs/core/synthesis/cycle-prism-probe-2026-12.md.
 
+*Pass done 2026-12-19 (Evolver's readings, guesses, waiting on Sasha's check):* all of them, with shift, button function, facet, prism, cycle, the three relations, counts and chains, in [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md).
+
 
 ## Application
 

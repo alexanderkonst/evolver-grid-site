@@ -249,6 +249,9 @@
 
 > Items that need doing. Ordered by leverage.
 
+### 2026-12-19 — Technologies as buttons: shift, function, facet, prism, cycle for all 213 (Sasha, 2026-12-18 23:23 MST, verbatim in [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) §0.1; issue #716)
+- First pass written, docs only: [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md) (214 rows: 1–213 plus 104b; what we see, what the library gives as a whole, what opened). Status: Evolver's readings, guesses, waiting on Sasha's check.
+
 ### 2026-12-18 23:05 MST — Player taxonomy of the launch: eight categories (second octave begins at 8), blessing before launch, four chains of 5–7, scheduled for January (Sasha, verbatim in [player-taxonomy.md](modular_collaboration/player-taxonomy.md) §0: «ЗАДОКУМЕНТИРУЙ! НА СЕЙЧАС ДОСТАТОЧНО, НА ЯНВАРЬ ТОЧНО ТОЖЕ, И ДАЛЬШЕ БУДЕТ РАСКРЫВАТЬСЯ… задокументируй дословно пожалуйста, и поставь на январь.»)
 - **January:** (1) Sasha writes personally to a small circle for advice and blessing before the launch (names in the private ledger; his call whom and when); (2) campaign to leaders who can join the leadership team, linking /etalon; (3) chains of 5–7 across categories 1–4, categories 5–7 now or shortly after. Status: his, unfolding.
 
