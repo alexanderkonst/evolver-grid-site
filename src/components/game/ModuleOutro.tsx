@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useLeave } from "@/lib/motion";
 import LeaveParticle from "@/components/game/LeaveParticle";
+import NameTodaysAct from "@/components/game/NameTodaysAct";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import { useJourneyVictory } from "@/hooks/useJourneyVictory";
 import { useModuleChoice } from "@/hooks/useModuleChoice";
@@ -222,6 +223,8 @@ const ModuleOutro = ({ module, result, className, hideRating = false, extra }: P
             </p>
           </fieldset>
         ) : null}
+
+        <NameTodaysAct source="journey" />
 
         {extra}
 
