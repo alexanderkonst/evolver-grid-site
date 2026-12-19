@@ -1,11 +1,13 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";
 import { ETALON_FACETS, getFacet, getModule, pick } from "@/data/etalonFacets";
 import { LEADERSHIP_CIRCLE_BOARD } from "@/data/forumBoards";
 import type { ForumBoard } from "@/lib/forum/ForumSource";
-import { useForumRead } from "@/lib/forum/useForumSource";
+import { useForumRead, useForumSource } from "@/lib/forum/useForumSource";
 import { EtalonShell, formatDate } from "./EtalonShell";
+import { Composer, OrderToggle, VoteControl, type ComposerValues, type OrderKey } from "./ForumControls";
 
 /**
  * Forum (issue #714, Phase A): /etalon/forum, /etalon/forum/<board>, /etalon/forum/<board>/<thread>.
@@ -14,7 +16,24 @@ import { EtalonShell, formatDate } from "./EtalonShell";
  * FP2 flat threads with a permalink per post, FP3 newest activity first and readable without
  * an account, FP6 the short norm in every room, FP9 no counts of likes, no votes, no feed.
  * Order: Newest only (Sasha 2026-12-19). Data comes only through useForumSource().
+ *
+ * Phase B (forum.md 0.2.3 W4–W6, FP10): composer and ▲ score ▼ on every thread and reply, sort
+ * Best / New (?order=new keeps it in the link). They follow source.capabilities(): disabled with
+ * «Opens soon» while the source is static, live when the Worker answers. Default order: Best.
  */
+
+/** ?order=new → "newest"; anything else → "best" (forum.md V1: default Top/Best). */
+function useOrder(): [OrderKey, (o: OrderKey) => void] {
+  const [params, setParams] = useSearchParams();
+  const order: OrderKey = params.get("order") === "new" ? "newest" : "best";
+  const set = (o: OrderKey) => {
+    const next = new URLSearchParams(params);
+    if (o === "newest") next.set("order", "new");
+    else next.delete("order");
+    setParams(next, { replace: true });
+  };
+  return [order, set];
+}
 
 const FORUM = "/etalon/forum";
 
@@ -23,8 +42,10 @@ function useBoardName() {
   return (b: ForumBoard) => (b.slug === LEADERSHIP_CIRCLE_BOARD ? t("etalonPage.forum.leadership") : b.name);
 }
 
-function ReadOnlyLine() {
+/** Shown while the source cannot write (static data); gone when posting is live. */
+function ReadOnlyLine({ live = false }: { live?: boolean }) {
   const { t } = useTranslation();
+  if (live) return <p className="et-note">{t("etalonPage.forum.voteRule")}</p>;
   return <p className="et-note">{t("etalonPage.forum.readOnly")}</p>;
 }
 
@@ -58,15 +79,17 @@ function BoardRow({ board }: { board: ForumBoard }) {
 
 export function EtalonForumIndex() {
   const { t, i18n } = useTranslation();
+  const source = useForumSource();
   const boards = useForumRead((s) => s.listBoards(), []);
   const circle = boards?.find((b) => b.slug === LEADERSHIP_CIRCLE_BOARD);
+  const live = Boolean(boards) && source.capabilities().canPost;
 
   return (
     <EtalonShell back={{ to: "/etalon", label: t("etalonPage.title") }}>
       <SEO title={`${t("etalonPage.forum.title")} · ${t("etalonPage.title")}`} description={t("etalonPage.forum.lead")} path={FORUM} />
       <h1>{t("etalonPage.forum.title")}</h1>
       <p className="et-lede">{t("etalonPage.forum.lead")}</p>
-      <ReadOnlyLine />
+      <ReadOnlyLine live={live} />
       {!boards ? (
         <Loading />
       ) : (
@@ -118,10 +141,19 @@ export function EtalonForumBoard() {
   const { board: slug = "" } = useParams();
   const { t, i18n } = useTranslation();
   const boardName = useBoardName();
+  const source = useForumSource();
+  const navigate = useNavigate();
+  const [order, setOrder] = useOrder();
   const board = useForumRead((s) => s.getBoard(slug), [slug]);
-  const threads = useForumRead((s) => s.listThreads(slug), [slug]);
+  const threads = useForumRead((s) => s.listThreads(slug, order), [slug, order]);
+  const caps = threads ? source.capabilities() : { canPost: false, canVote: false };
 
   if (board === null) return <Navigate to={FORUM} replace />;
+
+  const post = async (v: ComposerValues) => {
+    const th = await source.createThread({ board: slug, title: v.title, text: v.text, name: v.name, website: v.website });
+    navigate(`${FORUM}/${slug}/${th.id}`);
+  };
 
   const found = board ? getModule(board.moduleId) : undefined;
   const facet = found ? found.facet : board?.facet ? getFacet(board.facet) : undefined;
@@ -152,9 +184,9 @@ export function EtalonForumBoard() {
               <Link className="et-way-sub" to="/etalon/lead">{t("etalonPage.lead.button")}</Link>
             </p>
           )}
-          <ReadOnlyLine />
+          <ReadOnlyLine live={caps.canPost} />
           <Norm />
-          <p className="et-label" style={{ marginTop: 28 }}>{t("etalonPage.forum.newest")}</p>
+          <OrderToggle value={order} onChange={setOrder} />
           {!threads ? (
             <Loading />
           ) : threads.length === 0 ? (
@@ -162,7 +194,7 @@ export function EtalonForumBoard() {
           ) : (
             <ul className="et-rows">
               {threads.map((th) => (
-                <li key={th.id}>
+                <li key={th.id} className="et-row-scored">
                   <Link className="et-row" to={`${FORUM}/${board.slug}/${th.id}`}>
                     <div className="et-row-title">{th.title}</div>
                     <p className="et-row-meta">
@@ -170,27 +202,42 @@ export function EtalonForumBoard() {
                       {t("etalonPage.forum.replies", { count: th.replyCount })}
                     </p>
                   </Link>
+                  <VoteControl itemId={th.id} score={th.score} myVote={th.myVote} canVote={caps.canVote} />
                 </li>
               ))}
             </ul>
           )}
+          <Composer kind="thread" canPost={caps.canPost} onSubmit={post} />
         </>
       )}
     </EtalonShell>
   );
 }
 
-function Post({ id, author, createdAt, text }: { id: string; author: string; createdAt: string; text: string }) {
+interface PostProps {
+  id: string;
+  author: string;
+  createdAt: string;
+  text: string;
+  score?: number;
+  myVote?: -1 | 0 | 1;
+  invitedBy?: string;
+  canVote: boolean;
+}
+
+function Post({ id, author, createdAt, text, score, myVote, invitedBy, canVote }: PostProps) {
   const { t, i18n } = useTranslation();
   return (
     <article id={`p-${id}`} className="et-post">
       <p className="et-post-meta">
-        {author} ·{" "}
+        {author}
+        {invitedBy ? ` (${t("etalonPage.forum.invitedBy", { name: invitedBy })})` : ""} ·{" "}
         <a href={`#p-${id}`} title={t("etalonPage.forum.permalink")}>
           <time dateTime={createdAt}>{formatDate(createdAt, i18n.language)}</time>
         </a>
       </p>
       <p className="et-post-text">{text}</p>
+      <VoteControl itemId={id} score={score} myVote={myVote} canVote={canVote} />
     </article>
   );
 }
@@ -198,7 +245,16 @@ function Post({ id, author, createdAt, text }: { id: string; author: string; cre
 export function EtalonForumThread() {
   const { board: slug = "", thread: threadId = "" } = useParams();
   const { t } = useTranslation();
-  const data = useForumRead((s) => s.getThread(threadId), [threadId]);
+  const source = useForumSource();
+  const [order, setOrder] = useOrder();
+  const [version, setVersion] = useState(0);
+  const data = useForumRead((s) => s.getThread(threadId, order), [threadId, order, version]);
+  const caps = data ? source.capabilities() : { canPost: false, canVote: false };
+
+  const reply = async (v: ComposerValues) => {
+    await source.reply({ threadId, text: v.text, name: v.name, website: v.website });
+    setVersion((n) => n + 1);
+  };
 
   if (data === null) return <Navigate to={`${FORUM}/${slug}`} replace />;
   if (data && data.thread.boardSlug !== slug) {
@@ -213,13 +269,19 @@ export function EtalonForumThread() {
         <>
           <SEO title={`${data.thread.title} · ${t("etalonPage.forum.title")}`} description={data.thread.text.slice(0, 150)} path={`${FORUM}/${slug}/${data.thread.id}`} />
           <h1>{data.thread.title}</h1>
-          <ReadOnlyLine />
+          <ReadOnlyLine live={caps.canPost} />
           <div className="et-rows" style={{ marginTop: 20 }}>
-            <Post id={data.thread.id} author={data.thread.author} createdAt={data.thread.createdAt} text={data.thread.text} />
-            {data.replies.map((r) => (
-              <Post key={r.id} id={r.id} author={r.author} createdAt={r.createdAt} text={r.text} />
-            ))}
+            <Post {...data.thread} canVote={caps.canVote} />
           </div>
+          {data.replies.length > 1 && <OrderToggle value={order} onChange={setOrder} />}
+          {data.replies.length > 0 && (
+            <div className="et-rows">
+              {data.replies.map((r) => (
+                <Post key={r.id} {...r} canVote={caps.canVote} />
+              ))}
+            </div>
+          )}
+          <Composer kind="reply" canPost={caps.canPost} onSubmit={reply} />
         </>
       )}
     </EtalonShell>

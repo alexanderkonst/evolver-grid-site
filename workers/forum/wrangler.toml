@@ -1,0 +1,20 @@
+# Forum API for /etalon/forum (issue #714, Phase B). Cloudflare Workers + KV, free plan
+# (Sasha, 2026-12-19 00:56 MST). No secrets in this file: set them with `wrangler secret put`.
+name = "etalon-forum"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+account_id = "fdc244aa2272099463f5f451b466c0cc"
+workers_dev = true
+
+# Create the namespace once (`wrangler kv namespace create FORUM_KV`), then paste its id here.
+[[kv_namespaces]]
+binding = "FORUM_KV"
+id = "REPLACE_WITH_FORUM_KV_NAMESPACE_ID"
+
+# Secrets (not in the repo):
+#   FORUM_SIGNING_KEY  random, at least 32 chars; signs voter tokens and hashes IPs
+#   FORUM_ADMIN_KEY    random; Bearer key for hide, void-votes, circle-remove, invites, lead-choices
+
+[vars]
+# "1" lets http://localhost:* call the API (local dev). Leave "0" in production.
+ALLOW_LOCALHOST = "0"
