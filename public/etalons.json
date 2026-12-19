@@ -478,8 +478,8 @@
       "feeds": [],
       "shift": "The room belongs to the thing (candidate, awaits Sasha)",
       "summary": "How to build and run our own forum for module rooms: nine primitives FP1–FP9 from an integral synthesis of 12 forums (Hacker News, Lobsters, Reddit, Stack Overflow, Discourse, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong, Are.na). v1 read-only from static data; v2 posting with earned voice, invitation tree, open moderation and «settled» threads, after Sasha's yes",
-      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/chat rooms, issue #714 Phase A)",
-      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entry of 22:21 (read-only now, posting waits on his yes)",
+      "status": "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/forum rooms, issue #714 Phase A)",
+      "changes": "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entries of 22:21–22:22 (read-only now, posting waits on his yes); routes and data names as in the 22:22 entry",
       "when": [
         {
           "task": "Build or extend the module rooms / Leadership Circle forum (sub-facets 2.14 Messenger and 2.15 Bulletin board): what a room, a thread and a post are, what v1 and v2 contain"

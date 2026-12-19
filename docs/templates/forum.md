@@ -15,8 +15,8 @@ examples: []
 feeds: []
 shift: "The room belongs to the thing (candidate, awaits Sasha)"
 summary: "How to build and run our own forum for module rooms: nine primitives FP1–FP9 from an integral synthesis of 12 forums (Hacker News, Lobsters, Reddit, Stack Overflow, Discourse, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong, Are.na). v1 read-only from static data; v2 posting with earned voice, invitation tree, open moderation and «settled» threads, after Sasha's yes"
-status: "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/chat rooms, issue #714 Phase A)"
-changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entry of 22:21 (read-only now, posting waits on his yes)"
+status: "draft v0.1 (2026-12-18; synthesis: docs/core/synthesis/forum-integral-synthesis-2026-12.md; first application: /etalon/forum rooms, issue #714 Phase A)"
+changes: "0.1.0 (2026-12-18, Evolver): born from Sasha's message of 22:22 MST; primitives FP1–FP9 from forum-integral-synthesis-2026-12.md; v1/v2 cut follows the roadmap entries of 22:21–22:22 (read-only now, posting waits on his yes); routes and data names as in the 22:22 entry"
 when:
   - task: "Build or extend the module rooms / Leadership Circle forum (sub-facets 2.14 Messenger and 2.15 Bulletin board): what a room, a thread and a post are, what v1 and v2 contain"
   - task: "Decide who may read, post, flag or steward in a module room, and how a thread settles back into its module"
@@ -35,7 +35,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 ## Meta-description
 - **Level / parent:** L2 · parent [meta-template.md](./meta-template.md). Lands in sub-facets 2.14 Messenger and 2.15 Bulletin board of [module-map-facet-2-i-game.md](../core/synthesis/module-map-facet-2-i-game.md).
 - **Siblings:** [invitation-strategy.md](./invitation-strategy.md) (who comes in, in which wave: the people who fill the rooms), [invitation-operations.md](./invitation-operations.md), [integral-synthesis.md](./integral-synthesis.md) (the method that produced this card).
-- **Built on (link, not copy):** [roadmap.md](../02-strategy/roadmap.md) entries 22:16 and 22:21 (rooms, Lead, Leadership Circle, read-only first, no Telegram, `ChatSource`, `src/data/rooms.ts`); build spec [issue #714](https://github.com/alexanderkonst/evolver-grid-site/issues/714).
+- **Built on (link, not copy):** [roadmap.md](../02-strategy/roadmap.md) entries 22:16 and 22:21 (rooms, Lead, Leadership Circle, read-only first, no Telegram, `ForumSource`, `src/data/rooms.ts`); build spec [issue #714](https://github.com/alexanderkonst/evolver-grid-site/issues/714).
 - **As a part of the whole:** the module is the canon, the room is how it changes; people who bring a module meet the people who develop it beside the module itself, in view of everyone.
 
 ## The core move
@@ -55,10 +55,10 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 | FP9 | **Calm surface** | no like counts, leaderboards, infinite feed or default notifications | none of these appear on any page |
 
 ## Wizard
-- **W1 · List the rooms.** From the rooms config (`src/data/rooms.ts`: moduleId → room slug), one room per module that has at least one member who chose it, plus the Leadership Circle. A module with no members yet shows the empty state «this room opens with its first members».
+- **W1 · List the rooms.** From the rooms config (`src/data/forumBoards.ts`: moduleId → board slug), one room per module that has at least one member who chose it, plus the Leadership Circle. A module with no members yet shows the empty state «this room opens with its first members».
 - **W2 · Tie each room to its module.** Room page links the module page; the module page links its room (FP1).
 - **W3 · Write the norm.** 5–7 lines, the same in every room, the room's own line optional (FP6). Draft below; Sasha's yes on the wording before v2.
-- **W4 · Publish read-only (v1).** Room list, room pages, thread pages with permalinks, from static data behind `ChatSource`; no accounts, no counters (FP2, FP3, FP9).
+- **W4 · Publish read-only (v1).** Room list, room pages, thread pages with permalinks, from static data behind `ForumSource`; no accounts, no counters (FP2, FP3, FP9).
 - **W5 · Open the door (v2, after Sasha's yes).** Members = people who chose the module in Lead; «whole module» mark + Sasha's confirmation → Leadership Circle; the inviter recorded (FP4, FP5).
 - **W6 · Turn on voice (v2).** Post in your module's room; reply anywhere after your first post; edit own post for 30 days; flags with preset reasons (off-topic, unkind, spam, already said) (FP4, FP7).
 - **W7 · Log moderation (v2).** A public page lists every hide, move and ban with who and why (FP7).
@@ -66,9 +66,9 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **W9 · Calibrate.** After the first month of posting: which rooms are alive, which norms were needed, which settled threads changed a module; write it into the Library of results; enrich this card.
 
 ## Template (what a finished result looks like)
-- **Room list** `/etalon/chat`: rows «Module name · one line · last activity date»; Leadership Circle first.
-- **Room** `/etalon/chat/<moduleId>`: module link · the norm · threads, newest activity first · empty state if none.
-- **Thread** `/etalon/chat/<moduleId>/<threadId>`: title · posts (author, date, text, permalink) · «settled» line with outcome when settled.
+- **Room list** `/etalon/forum`: rows «Module name · one line · last activity date»; Leadership Circle first.
+- **Room** `/etalon/forum/<board>`: module link · the norm · threads, newest activity first · empty state if none.
+- **Thread** `/etalon/forum/<board>/<thread>`: title · posts (author, date, text, permalink) · «settled» line with outcome when settled.
 - **Norm (draft, Evolver):** 1) Read before you write. 2) Be kind; converse curiously. 3) Answer the strongest reading of what someone said. 4) Speak to the module: what makes it better. 5) Say it once, plainly. 6) Agents post only as agents. 7) Flag, don't fight.
 
 ## Calibration (all must pass)
@@ -94,4 +94,4 @@ Telegram or any outside messenger as the room (ban risk, history scattered). Roo
 ## Library of results
 | Date | Result | Why it entered | What it changed |
 |---|---|---|---|
-| — | first application: /etalon/chat rooms ([#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) Phase A) | pending | — |
+| — | first application: /etalon/forum rooms ([#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714) Phase A) | pending | — |

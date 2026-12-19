@@ -91,10 +91,10 @@ Organizing principle: **the room belongs to the thing.** Every primitive below i
 
 ## 6. What to build first for our module boards
 **v1 · read-only (Phase A of [#714](https://github.com/alexanderkonst/evolver-grid-site/issues/714), no DB, no credits)**
-1. `/etalon/chat` lists rooms: one per opened module plus the Leadership Circle; each row = module name, one line of what it is, last activity date (FP1, FP3).
+1. `/etalon/forum` lists rooms: one per opened module plus the Leadership Circle; each row = module name, one line of what it is, last activity date (FP1, FP3).
 2. Room page: module link, the short norm (FP6), threads newest activity first; empty state «this room opens with its first members».
 3. Thread page: title, posts in time order, author name and date, a permalink per post (FP2, FP3).
-4. Data from static files behind the swappable `ChatSource` interface; no accounts, no counters, no notifications (FP9).
+4. Data from static files behind the swappable `ForumSource` interface; no accounts, no counters, no notifications (FP9).
 5. «Lead» and «Adapt a module» point into the matching room; the Leadership Circle room is readable by all, its posts written by its members only (S11 pattern).
 
 **v2 · posting (Phase B, waits on Sasha's yes: DB and realtime cost Lovable credits)**
@@ -107,9 +107,10 @@ Organizing principle: **the room belongs to the thing.** Every primitive below i
 ---
 
 ## 7. Gaps and what was not established
+- **One fork for Sasha:** the roadmap entry of 22:22 lists «Newest/Top order». «Top» needs votes, which FP9 (calm surface) and our no-XP rule leave out. Evolver's recommendation: v1 Newest only (rooms are small); add Top in v2 only if a room grows past one screen, ranked by replies, not by likes *(guess)*.
 - Opened in full: HN guidelines, Lobsters about, Stack Overflow privileges, Discourse trust levels. Reddit, Wikipedia talk pages, MetaFilter, Usenet, phpBB, Craigslist, LessWrong / Alignment Forum, Are.na and HN's ranking formula and karma thresholds are from Evolver's memory † and were not re-checked in this pass.
 - Sasha's simplicity references (Apple / Jobs, Telegram, Wikipedia, Tinkoff / Plata) are not quoted verbatim here; the line in the roadmap does not carry them.
 - No usage data: v1 sizes (how many rooms open first) follow the waves in [campaign-01/waves.md](../../02-strategy/modular_collaboration/campaign-01/waves.md).
 
 ## changes
-- v0.1 (2026-12-18, Evolver): first version, on Sasha's message of 22:22 MST.
+- v0.1 (2026-12-18, Evolver): first version, on Sasha's message of 22:22 MST. Route and data names aligned with the roadmap entry of 22:22 (`/etalon/forum`, `ForumSource`, `src/data/forumBoards.ts`); Newest/Top fork noted in §7.
