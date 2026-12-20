@@ -49,7 +49,7 @@ async function checkOption(page: Page, info: import("@playwright/test").TestInfo
 
   // Order inside the option: first sentence (title), then the card, then the $37 button.
   const order = await option.evaluate((el) => {
-    const h3 = el.querySelector("h3");
+    const h3 = el.querySelector("h1, h3");
     const img = el.querySelector('img[src*="uniqueness-visibility"]');
     const a = el.querySelector('a[href^="https://buy.stripe.com"]');
     const before = (x: Node | null, y: Node | null) => !!x && !!y && !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -114,4 +114,43 @@ test.describe("#759 · $37 upgrade-shift card", () => {
     const option = page.locator("div.rounded-3xl", { has: page.locator('a[href^="https://buy.stripe.com/00w6oH7wo21R41XaDedEs0H"]') }).last();
     await checkOption(page, info, LANGS[0], "759-step4-en-360.png", option);
   });
+
+  // Judge pass 2026-12-20 (row 6, second FAIL): the card must be where a person reaches the $37 option.
+  // The offer page has no build-path gate, so the card shows for everyone, in the page language.
+  for (const lang of LANGS) {
+    test(`offer page (/activate-top-talent) · ${lang.code} · 360 px · text and card in the page language`, async ({ page }, info) => {
+      await page.setViewportSize(PHONE_360);
+      await mockBackend(page);
+      await page.goto(`${lang.prefix}/activate-top-talent`, { waitUntil: "load" });
+      const title = page.locator("h1");
+      await expect(title).toBeVisible({ timeout: 30_000 });
+      if (lang.code !== "en") {
+        // The whole offer text is translated, not only the rail: no English offer sentence left.
+        await expect(page.getByText("Monetize Your Top Talent")).toHaveCount(0);
+        await expect(page.getByText("Leverage your top talent")).toHaveCount(0);
+        await expect(page.getByText("Have a code?")).toHaveCount(0);
+      }
+      await checkOption(page, info, lang, `759-offer-${lang.code}-360.png`, page.locator("div.rounded-3xl", { has: page.locator('a[href^="https://buy.stripe.com"]') }).last());
+    });
+  }
+
+  // The match path (the default) hides the $37 option on the saved-pattern view; a line in words leads to the offer page.
+  for (const lang of LANGS) {
+    test(`saved pattern (/zone-of-genius/appleseed, default path) · ${lang.code} · a line in words leads to the offer page`, async ({ page }, info) => {
+      await page.setViewportSize(PHONE_360);
+      await savedReveal(page);
+      await page.goto(`${lang.prefix}/zone-of-genius/appleseed`, { waitUntil: "load" });
+      await expect(page.locator("#activate")).toHaveCount(0);
+      const link = page.getByRole("button", { name: /\$37/ });
+      await link.scrollIntoViewIfNeeded({ timeout: 30_000 });
+      await expect(link).toBeVisible();
+      await page.waitForTimeout(2500);
+      const dir = path.join("artifacts", "screenshots", info.project.name);
+      fs.mkdirSync(dir, { recursive: true });
+      await page.screenshot({ path: path.join(dir, `759-saved-match-${lang.code}-360.png`) });
+      await link.click();
+      await page.waitForURL(new RegExp(`${lang.prefix}/activate-top-talent`));
+      await expect(page.locator(`img[src$="${lang.src}"]`)).toBeVisible({ timeout: 30_000 });
+    });
+  }
 });

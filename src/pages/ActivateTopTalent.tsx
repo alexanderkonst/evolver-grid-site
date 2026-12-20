@@ -21,11 +21,13 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import GameShellV2 from "@/components/game/GameShellV2";
 import { CTA_SMALL_CAPS_STYLE } from "@/lib/landingDesign";
 import { trackCTAClick } from "@/lib/funnelAnalytics";
 import { supabase } from "@/integrations/supabase/client";
+import { upgradeShiftCardSrc } from "@/lib/upgradeShiftCard";
 
 const STRIPE_ACTIVATE_LINK = "https://buy.stripe.com/00w6oH7wo21R41XaDedEs0H";
 
@@ -36,6 +38,7 @@ const ACTIVATION_COUPON_CODES = new Set([
 
 const ActivateTopTalent = () => {
     const navigate = useNavigate();
+    const { t, i18n } = useTranslation();
     const [couponOpen, setCouponOpen] = useState(false);
     const [couponInput, setCouponInput] = useState("");
     const [couponError, setCouponError] = useState(false);
@@ -91,10 +94,10 @@ const ActivateTopTalent = () => {
                             color: "var(--skin-text-muted, rgba(11,42,90,0.65))",
                             opacity: 0.8,
                         }}
-                        aria-label="Back"
+                        aria-label={t('appleseed.activatePageBack')}
                     >
                         <ArrowLeft className="w-3 h-3" aria-hidden="true" />
-                        Back
+                        {t('appleseed.activatePageBack')}
                     </button>
 
                     {/* The card — verbatim styling pulled from
@@ -126,8 +129,23 @@ const ActivateTopTalent = () => {
                                 color: "var(--skin-text-primary, #0a1628)",
                             }}
                         >
-                            Find Out How to Use &amp; Monetize Your Top Talent
+                            {t('appleseed.option2Title')}
                         </h1>
+
+                        {/* Roadmap row 6 (issue #759): the $37 upgrade-shift card,
+                            When / Was / Became, right after the offer's first
+                            sentence (the headline). Same picture and same
+                            language variants as the reveal pages' $37 option. */}
+                        <img
+                            src={upgradeShiftCardSrc(i18n.resolvedLanguage)}
+                            alt={t('appleseed.option2ShiftAlt')}
+                            width={1080}
+                            height={1350}
+                            loading="lazy"
+                            decoding="async"
+                            className="block w-full max-w-md mx-auto h-auto rounded-2xl"
+                            style={{ border: "1px solid var(--skin-hairline, rgba(26,30,58,0.12))" }}
+                        />
 
                         <a
                             href={STRIPE_ACTIVATE_LINK}
@@ -149,7 +167,7 @@ const ActivateTopTalent = () => {
                             }}
                         >
                             <span style={CTA_SMALL_CAPS_STYLE}>
-                                Leverage your top talent — $37
+                                {t('appleseed.option2Cta')}
                             </span>
                             <ArrowRight
                                 aria-hidden="true"
@@ -167,7 +185,7 @@ const ActivateTopTalent = () => {
                                 color: "var(--skin-ink-muted, rgba(122, 81, 8, 0.95))",
                             }}
                         >
-                            7 min of understanding the value you bring + 6 min of guided meditation to connect with your talent somatically
+                            {t('appleseed.option2Detail')}
                         </p>
 
                         {/* Coupon bypass — same exceptional / testing path
@@ -188,7 +206,7 @@ const ActivateTopTalent = () => {
                                     opacity: 0.95,
                                 }}
                             >
-                                Have a code?
+                                {t('appleseed.haveCode')}
                             </button>
                         ) : (
                             <form
@@ -205,8 +223,8 @@ const ActivateTopTalent = () => {
                                                 setCouponError(false);
                                         }}
                                         autoFocus
-                                        placeholder="Code"
-                                        aria-label="Activation code"
+                                        placeholder={t('appleseed.couponPlaceholder')}
+                                        aria-label={t('appleseed.couponAriaLabel')}
                                         className="flex-1 min-w-0 rounded-full px-3.5 py-2 text-xs bg-[var(--skin-input-fill,rgba(255,255,255,0.7))] border outline-none focus:ring-2 focus:ring-[hsla(40,70%,55%,0.45)]"
                                         style={{
                                             fontFamily: "'Source Serif 4', serif",
@@ -228,7 +246,7 @@ const ActivateTopTalent = () => {
                                             color: "var(--skin-ink, #5d4307)",
                                         }}
                                     >
-                                        Apply
+                                        {t('appleseed.couponApply')}
                                     </button>
                                 </div>
                                 {couponError && (
@@ -239,7 +257,7 @@ const ActivateTopTalent = () => {
                                             color: "rgba(180, 50, 50, 0.85)",
                                         }}
                                     >
-                                        Invalid code.
+                                        {t('appleseed.couponInvalid')}
                                     </p>
                                 )}
                             </form>
