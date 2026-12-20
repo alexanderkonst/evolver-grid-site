@@ -24,3 +24,14 @@ Structure: 1 source; 2 first principles (air, moisture); 2 frame (earth, sky); 4
 
 ## Evolver's reading for a team of nine *(guess)*
 Atum = founder holding the whole; Shu = space and pace; Tefnut = care and rhythm; Geb = builder and delivery; Nut = holder of the frame and the community; Osiris = renewal, what ends and returns; Isis = integrator who rebuilds the whole; Seth = challenger and guardian; Nephthys = transitions, onboarding and offboarding.
+
+
+## Sasha, 2026-12-20 13:12 MST (his words)
+«это очень круто! думаю что мне нужны в команду такие люди. как они объясняют что набор именно такой? и почему именно 9? И откуда эта информация?»
+
+Status: his wish recorded (people like these for the team); not a roadmap task.
+
+Evolver's answer (sources: Wikipedia «Ennead», which cites the Pyramid Texts of Dynasties V–VI):
+- The set is a family tree, not a list: Atum creates himself; his children Shu and Tefnut; their children Geb and Nut; their children Osiris, Isis, Set, Nephthys. 1 + 2 + 2 + 4 = 9, one creation story in three generations.
+- Egyptian name psḏt (Pesedjet) means «the Nine». Why nine: in Egyptian writing three marks the plural, so three times three reads as «all the gods» *(scholars' reading, not stated by the Egyptians)*.
+- It was the Heliopolis priests' version; other enneads existed (Lesser, Dual, «Seven Enneads»; Seti I's had himself in three forms); sometimes Horus the Elder was in it. Hermopolis counted eight (Ogdoad).
