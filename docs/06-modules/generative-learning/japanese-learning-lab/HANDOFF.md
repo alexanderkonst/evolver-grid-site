@@ -118,3 +118,5 @@ Latest December 5: session 031 closed after three tasks. Read sessions/031/recor
 
 
 Latest December 7: session 032 complete. Explanatory n desu taught with iku, agetai, matte iru. See sessions/032/record.md. Next: new familiar explanatory context, possibly explanatory question after preparation. Three short aligned prompts.
+
+Latest December 15 lesson, recorded December 19. [Session 033](sessions/033/record.md) closed after both sets of three. Start next with a familiar question, explanation and follow-up. Use aligned Russian prompts and romaji feedback. Complete the standing lesson-close routine in [JP-LEDGER](../../../tasks/JP-LEDGER.md) at the end of the lesson.

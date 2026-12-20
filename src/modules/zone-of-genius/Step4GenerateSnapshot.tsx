@@ -1083,6 +1083,20 @@ ${snapshotText}`;
                     Find Out How to Use &amp; Monetize Your Top Talent
                   </h3>
 
+                  {/* Roadmap row 6 (issue #759): the $37 upgrade-shift as one
+                      Book card, When / Was / Became, same as AppleseedDisplay.
+                      Picture only: copy, price and the Stripe link are untouched. */}
+                  <img
+                    src="/infographics/book/see-yourself/uniqueness-visibility.png"
+                    alt={t("appleseed.option2ShiftAlt")}
+                    width={1080}
+                    height={1350}
+                    loading="lazy"
+                    decoding="async"
+                    className="block w-full h-auto rounded-2xl"
+                    style={{ border: "1px solid rgba(26,30,58,0.12)" }}
+                  />
+
                   <a
                     href={STRIPE_ACTIVATE_LINK}
                     target="_blank"
