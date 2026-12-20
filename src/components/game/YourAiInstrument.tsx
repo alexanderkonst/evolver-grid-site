@@ -68,6 +68,8 @@ const ACCENT = "#bcd7e6";
 const INK = "#e8eef2";
 const MUTED = "#9fb2bd";
 const PANEL = "#0b0e13";
+/** Δ8: the panel is glass over the already blurred world; text keeps AA even over a white world (airFaceSurface.test). */
+const GLASS = "rgba(11,14,19,0.86)";
 const RAISED = "#121820";
 const HAIRLINE = "rgba(188,215,230,0.18)";
 const SERIF = "'Cormorant Garamond', serif";
@@ -234,7 +236,11 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
     transform: !focusedGroup || reduced ? "none" : focusedGroup === g ? `scale(${TOUR_SCALE_IN})` : `scale(${TOUR_SCALE_OUT})`,
     transition: `opacity ${reduced ? 200 : 700}ms ${EASE}, transform 700ms ${EASE}`,
   });
-  const bubble = "max-w-[88%] rounded-2xl px-3 py-2 text-[14px] leading-relaxed whitespace-pre-wrap break-words";
+  // Δ2: lines sit on the surface, unboxed. Only the latest exchange is at full contrast; older ones step down.
+  const line = "max-w-[60ch] text-[15px] leading-relaxed whitespace-pre-wrap break-words";
+  const arrive = reduced ? "" : "animate-in fade-in slide-in-from-bottom-1.5 duration-[240ms]";
+  const lastPlayer = messages.map((m) => m.role).lastIndexOf("player");
+  const latestFrom = lastPlayer < 0 ? 0 : lastPlayer;
   const pill =
     "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]";
 
@@ -249,9 +255,8 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
       onTouchEnd={onTouchEnd}
       className="pointer-events-auto relative flex h-dvh w-full min-h-0 flex-col overflow-hidden outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] sm:h-[calc(100dvh-4rem)] sm:w-[min(72rem,calc(100vw-4rem))] sm:rounded-2xl sm:p-0"
       style={{
-        backgroundColor: PANEL,
+        backgroundColor: GLASS,
         border: `1px solid ${HAIRLINE}`,
-        boxShadow: "0 28px 60px -14px rgba(0,0,0,0.75)",
         color: INK,
         transformOrigin: "center",
         opacity: active ? 1 : 0,
@@ -259,28 +264,23 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
         transition: `opacity ${closeMs}ms ${EASE}, transform ${closeMs}ms ${EASE}`,
       }}
     >
+              {/* Δ8: one engraved arc at the top, echoing the water ring. Decoration only. */}
+              <svg aria-hidden="true" data-testid="air-arc" viewBox="0 0 160 10" className="pointer-events-none absolute left-1/2 top-0 h-2.5 w-40 -translate-x-1/2" fill="none">
+                <path d="M2 9 Q80 -5 158 9" stroke={HAIRLINE} strokeWidth="1" />
+              </svg>
               <div
                 ref={contentRef}
                 className="relative flex min-h-0 flex-1 flex-col gap-3 p-4"
               >
-                {/* Group 1 · header */}
+                {/* Group 1 · header (Δ7): back, the crystal, the name, close. The rest lives in the footer. */}
                 <header className="flex items-center gap-3" style={lit("header")}>
                   <button type="button" onClick={onBack} aria-label={t("instrument.back")} className={`${pill} !px-0 w-11`} style={{ color: MUTED }}>
                     <ChevronLeft aria-hidden="true" className="h-4 w-4" />
                   </button>
                   <AirOctahedron size={40} still reduced={reduced} />
-                  <div className="min-w-0 flex-1">
-                    <h2 id={titleId} className="text-xl leading-tight" style={{ fontFamily: SERIF, fontWeight: 600, color: INK }}>
-                      {t("yourAiInstrument.title")}
-                    </h2>
-                    <p className="text-[12px]" style={{ color: MUTED }}>{t("yourAiInstrument.powered")}</p>
-                    <p className="text-[12px]" style={{ color: MUTED }} aria-live="polite">
-                      {t("yourAiInstrument.turnsRemaining", { count: Math.max(0, YOUR_AI_DAILY_FREE_TURNS - turnsUsed) })}
-                    </p>
-                  </div>
-                  <button type="button" onClick={() => setBeat(0)} aria-label={t("yourAiInstrument.replay")} className={`${pill} !px-0 w-11`} style={{ color: MUTED }}>
-                    <RotateCcw aria-hidden="true" className="h-4 w-4" />
-                  </button>
+                  <h2 id={titleId} className="min-w-0 flex-1 text-xl leading-tight" style={{ fontFamily: SERIF, fontWeight: 600, color: INK }}>
+                    {t("yourAiInstrument.title")}
+                  </h2>
                   <button type="button" onClick={onClose} aria-label={t("yourAiInstrument.close")} className={`${pill} !px-0 w-11`} style={{ color: MUTED }}>
                     <X aria-hidden="true" className="h-4 w-4" />
                   </button>
@@ -336,26 +336,27 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
                     ref={logRef}
                     role="log"
                     aria-live="polite"
-                    className="min-h-0 flex-1 space-y-2 overflow-y-auto rounded-xl p-3"
-                    style={{ backgroundColor: RAISED, border: `1px solid ${HAIRLINE}` }}
+                    className="min-h-0 flex-1 space-y-4 overflow-y-auto p-1"
                   >
-                    <div className={bubble} style={{ color: INK, border: `1px solid ${HAIRLINE}` }}>
-                      {t("yourAiInstrument.greeting")}
-                    </div>
-                    {messages.map((m, i) => (
-                      <div key={i} className={m.role === "player" ? "flex justify-end" : "flex justify-start"}>
-                        <div
-                          className={bubble}
-                          style={
-                            m.role === "player"
-                              ? { backgroundColor: "rgba(188,215,230,0.14)", color: INK }
-                              : { border: `1px solid ${HAIRLINE}`, color: INK }
-                          }
-                        >
-                          {m.text}
-                        </div>
+                    {messages.length === 0 && (
+                      <div data-role="ai" data-latest="true" className={`flex flex-col items-start ${arrive}`}>
+                        <p className={line} style={{ color: INK }}>{t("yourAiInstrument.greeting")}</p>
                       </div>
-                    ))}
+                    )}
+                    {messages.map((m, i) => {
+                      const latest = i >= latestFrom;
+                      const color = latest ? INK : MUTED;
+                      return m.role === "player" ? (
+                        <div key={i} data-role="player" data-latest={latest ? "true" : "false"} className="flex flex-col items-end gap-0.5 text-right">
+                          <span className="text-[11px] uppercase tracking-[0.14em]" style={{ color: MUTED }}>{t("yourAiInstrument.you")}</span>
+                          <p className={line} style={{ color }}>{m.text}</p>
+                        </div>
+                      ) : (
+                        <div key={i} data-role="ai" data-latest={latest ? "true" : "false"} className={`flex flex-col items-start ${i === messages.length - 1 ? arrive : ""}`}>
+                          <p className={line} style={{ color }}>{m.text}</p>
+                        </div>
+                      );
+                    })}
                     {thinking && <p className="text-[13px] italic" style={{ color: MUTED }}>{t("yourAiInstrument.thinking")}</p>}
                     {turnError && (
                       <p role="alert" className="text-[13px]" style={{ color: INK }}>
@@ -444,6 +445,19 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
                 </section>
 
                 </div>
+
+                {/* Δ7: the small footer. What the header gave up: who powers it, the free turns, the tour. */}
+                <footer data-testid="instrument-footer" className="flex shrink-0 items-center justify-between gap-3" style={lit("header")}>
+                  <div className="min-w-0 text-[12px] leading-snug" style={{ color: MUTED }}>
+                    <p>{t("yourAiInstrument.powered")}</p>
+                    <p aria-live="polite">
+                      {t("yourAiInstrument.turnsRemaining", { count: Math.max(0, YOUR_AI_DAILY_FREE_TURNS - turnsUsed) })}
+                    </p>
+                  </div>
+                  <button type="button" onClick={() => setBeat(0)} aria-label={t("yourAiInstrument.replay")} className={`${pill} !px-0 w-11`} style={{ color: MUTED }}>
+                    <RotateCcw aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </footer>
               </div>
 
               {/* The tour caption: one line per beat, skippable, shown once, replayable from the header. */}

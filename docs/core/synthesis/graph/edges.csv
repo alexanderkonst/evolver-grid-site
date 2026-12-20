@@ -1,0 +1,1567 @@
+from,to,type,evidence
+M00,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L6 @88f8b11
+M00,MAP:top,lands_in,top line (above sectors)
+M00,CON:C4,in_conflict,"conflict: the slot between Meta-Etalon and Я is the door here, the hero's path in etalon.md (C4). «ВХОДЫ» is defined in no other listed source"
+M01,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L8 @88f8b11
+M01,SEC:1,lands_in,«1. Теория всего»
+M02,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L10 @88f8b11
+M02,LAY:1.1,lands_in,«1. 1 Универсальная онтология»
+M03,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L11 @88f8b11
+M03,LAY:1.2,lands_in,"«1.2 Математическая формализация», «1.3 Физическая формализация»"
+M03,LAY:1.3,lands_in,"«1.2 Математическая формализация», «1.3 Физическая формализация»"
+M03,O04,refers_to,named in the inventory row
+M03,O14,refers_to,named in the inventory row
+M04,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L13 @88f8b11
+M04,LAY:1.4,lands_in,«1.4 Холоническая таксономия областей познания»
+M05,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L14 @88f8b11
+M05,LAY:1.5,lands_in,«1.5 Модульные прикладные теории»
+M06,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L15 @88f8b11
+M06,LAY:1.6,lands_in,«1.6 Таксономия и эволюционные карты ПРИМИТИВОВ»
+M06,P20,refers_to,named in the inventory row
+M06,CON:C0,in_conflict,"lands; home of the primitive (P20) and of T15, which disagree (C0)"
+M07,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L16 @88f8b11
+M07,LAY:1.7,lands_in,"«1.7 Граф знаний, обучение»"
+M08,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L17 @88f8b11
+M08,LAY:1.8,lands_in,«1.8 Исследовательская коллаборация»
+M09,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L19 @88f8b11
+M09,SEC:2,lands_in,«2. Я / I / YO»
+M10,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L21 @88f8b11
+M10,LAY:2.1,lands_in,«2.1 Игра (и туториал?)»
+M10,G01,refers_to,named in the inventory row
+M11,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L22 @88f8b11
+M11,LAY:2.2,lands_in,«2.2 Путь героя»
+M11,E17,refers_to,named in the inventory row
+M11,H06,refers_to,named in the inventory row
+M11,CON:C3,in_conflict,"conflict: 7 steps here; H1–H5 in holon-core (H06); 3-part button «entry, shift, result» in etalon.md (E17); Gift Path 4 stages / 22 steps in GoBY; 12-step journ"
+M12,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L23 @88f8b11
+M12,LAY:2.3,lands_in,"«2.3 Культовость, дизайн»"
+M13,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L24 @88f8b11
+M13,LAY:2.4,lands_in,«2.4 Сборка из элементов культовых игр»
+M13,G19,refers_to,named in the inventory row
+M14,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L25 @88f8b11
+M14,LAY:2.5,lands_in,"«2.5 Навигация по игре, включая панели, курсор, 5 элементов»"
+M14,E18,refers_to,named in the inventory row
+M15,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L26 @88f8b11
+M15,LAY:2.6,lands_in,«2.6 Деревни и пространства в них»
+M15,G29,refers_to,named in the inventory row
+M16,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L27 @88f8b11
+M16,LAY:2.7,lands_in,«2.7 Создать своё»
+M17,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L28 @88f8b11
+M17,LAY:2.8,lands_in,«2.8 Вдохновение в реальной архитектуре…»
+M18,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L29 @88f8b11
+M18,LAY:2.9,lands_in,"«2.9 Без XP, уровней и сравнения людей»"
+M18,G23,refers_to,named in the inventory row
+M18,G34,refers_to,named in the inventory row
+M18,CON:C6,in_conflict,"conflict: stat cards and «People love stats» (G34, G23), GoBY visible progress (C6)"
+M19,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L30 @88f8b11
+M19,LAY:2.10,lands_in,«2.10 Skill tree сдвигов и умений…»
+M20,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L31 @88f8b11
+M20,LAY:2.11,lands_in,«2.11 Real growth systems / branches…»
+M21,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L32 @88f8b11
+M21,LAY:2.12,lands_in,«2.12 Галерея Искусства»
+M22,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L33 @88f8b11
+M22,LAY:2.13,lands_in,«2.13 Желтые страницы…»
+M23,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L34 @88f8b11
+M23,LAY:2.14,lands_in,"«2.14 Мессенджер», «2.15 Доска объявлений»"
+M23,LAY:2.15,lands_in,"«2.14 Мессенджер», «2.15 Доска объявлений»"
+M24,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L37 @88f8b11
+M24,SEC:3,lands_in,«3. Мета-эталон»
+M24,CON:C2,in_conflict,conflict: a sector here; no face in canon or holon-core; «this document is the Meta-Etalon itself» in etalon.md (C2)
+M25,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L39 @88f8b11
+M25,LAY:3.1,lands_in,«3.1 Я → пара → деревня → регион → сеть…»
+M25,E09,refers_to,named in the inventory row
+M25,P20,refers_to,named in the inventory row
+M25,CON:C9,in_conflict,conflict: scale ladders differ: universe/person/business/village/template (E09); person/pair/business/collective/planet (P20) (C9)
+M26,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L40 @88f8b11
+M26,LAY:3.2,lands_in,«3.2 эталон холона · Эталон построения эталонов · эталон холонавигации»
+M26,M44,refers_to,named in the inventory row
+M26,P14,refers_to,named in the inventory row
+M27,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L41 @88f8b11
+M27,LAY:3.3,lands_in,"«3.3 Каталог, и роутер»"
+M28,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L42 @88f8b11
+M28,LAY:3.4,lands_in,«3.4 Холонический магазин приложений»
+M29,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L43 @88f8b11
+M29,LAY:3.5,lands_in,«3.5 Сдвиг = эталон = продукт = кнопка = эталон приложения»
+M29,CON:C5,in_conflict,conflict: «Сдвиг = эталон» here; etalon.md keeps etalon (the measure) and shift (one step) apart (C5)
+M30,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L44 @88f8b11
+M30,LAY:3.6,lands_in,«3.6 Эталон создания приложений»
+M31,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L45 @88f8b11
+M31,LAY:3.7,lands_in,«3.7 Эталон = визард + шаблон»
+M32,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L47 @88f8b11
+M32,SEC:4,lands_in,«4. Мой ИИ»
+M32,H04,refers_to,named in the inventory row
+M32,G02,refers_to,named in the inventory row
+M33,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L49 @88f8b11
+M33,LAY:4.1,lands_in,«4.1 Ядро и суть в троице»
+M34,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L51 @88f8b11
+M34,LAY:4.2,lands_in,«4.2 КОНСОЛЬ ЭТАЛОНОВ»
+M35,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L53 @88f8b11
+M35,LAY:4.3,lands_in,«4.3 Гиперперсонализация…»
+M36,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L55 @88f8b11
+M36,LAY:4.4,lands_in,«4.4 Активация потенциала…»
+M37,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L57 @88f8b11
+M37,LAY:4.5,lands_in,«4.5 ИИ-обвязка Золотого века…»
+M38,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L58 @88f8b11
+M38,LAY:4.6,lands_in,«4.6 ТОКЕН КАК ОПЛАТА ПЛЮС КОМИССИЯ»
+M38,G21,refers_to,named in the inventory row
+M38,CON:C11,in_conflict,"conflict: «Free tier, then credit packs» in canon (G21) (C11)"
+M39,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L60 @88f8b11
+M39,SEC:5,lands_in,"«5. Уникальность, бизнес, коллектив и коллаборации»"
+M39,CON:C1,in_conflict,lands; merges canon faces 2 and 3 and holon-core H0.B + H0.C (C1)
+M40,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L62 @88f8b11
+M40,LAY:5.1,lands_in,«5.1 Сканер уникальности»
+M40,U12,refers_to,named in the inventory row
+M41,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L63 @88f8b11
+M41,LAY:5.2,lands_in,«5.2 Канвас уникального бизнеса»
+M41,X17,refers_to,named in the inventory row
+M41,U13,refers_to,named in the inventory row
+M41,CON:C7,in_conflict,conflict: artifact count 7 (X17) vs 18 (U13) (C7)
+M42,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L64 @88f8b11
+M42,LAY:5.3,lands_in,"«5.3 Эталон «Экскалибур» / PMF», «5.4 PMF / BUILT»"
+M42,LAY:5.4,lands_in,"«5.3 Эталон «Экскалибур» / PMF», «5.4 PMF / BUILT»"
+M43,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L66 @88f8b11
+M43,LAY:5.5,lands_in,"«5.5 Модульная коллаборация», «5.6 Коллектив фаундеров», «5.7 простая система баунти»"
+M43,LAY:5.6,lands_in,"«5.5 Модульная коллаборация», «5.6 Коллектив фаундеров», «5.7 простая система баунти»"
+M43,LAY:5.7,lands_in,"«5.5 Модульная коллаборация», «5.6 Коллектив фаундеров», «5.7 простая система баунти»"
+M44,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L70 @88f8b11
+M44,SEC:6,lands_in,"«6. Эталоны, технологии, продукты»"
+M44,CON:C1,in_conflict,lands; no canon face holds it (library sits in face 4 there) (C1)
+M45,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L72 @88f8b11
+M45,LAY:6.1,lands_in,«6.1 Библиотека технологий фазового сдвига»
+M45,G43,refers_to,named in the inventory row
+M46,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L73 @88f8b11
+M46,LAY:6.2,lands_in,«6.2 Живые фрактальные эталоны»
+M47,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L74 @88f8b11
+M47,LAY:6.3,lands_in,"«6.3 Инфографика, иконографика», «6.4 Дизайн интерфейсов»"
+M47,LAY:6.4,lands_in,"«6.3 Инфографика, иконографика», «6.4 Дизайн интерфейсов»"
+M48,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L76 @88f8b11
+M48,LAY:6.5,lands_in,«6.5 Инсайт → оформление → … → каталог»
+M49,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L77 @88f8b11
+M49,LAY:6.6,lands_in,«6.6 Эквилибриум - улучшения»
+M49,G40,refers_to,named in the inventory row
+M50,DOC:docs/core/project-map.md,homed_in,docs/core/project-map.md L80 @88f8b11
+M50,LAY:3.2,lands_in,«3.2»
+E01,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L3 @88f8b11
+E01,MAP:top,lands_in,top line; governs all six sectors
+E02,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L6 @88f8b11
+E02,SEC:3,lands_in,«3. Мета-эталон» (the grammar of every etalon)
+E02,P20,refers_to,named in the inventory row
+E02,GB18,refers_to,named in the inventory row
+E02,CON:C5,in_conflict,conflict: Technology 205 calls the grammar «etalon + measure + step» (P20); the module form says Intro → button → result → Outro (GB18); several sources call a 
+E03,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L11 @88f8b11
+E03,LAY:1.6,lands_in,"«1.6», whole project"
+E03,HM09,refers_to,named in the inventory row
+E03,HM55,refers_to,named in the inventory row
+E03,GB10,refers_to,named in the inventory row
+E03,CON:C0,in_conflict,"lands; other «invariants»: player authorship (GB10), self-awareness (HM09), Prime Invariant (HM55) (C0)"
+E04,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L16 @88f8b11
+E04,SEC:5,lands_in,"5 (steps 1–6), 2 + 4 + 6 (step 7)"
+E04,CON:C3,in_conflict,conflict: another seven (C3); «10% revenue share to the collective» (C8)
+E04,CON:C8,in_conflict,conflict: another seven (C3); «10% revenue share to the collective» (C8)
+E05,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L29 @88f8b11
+E05,LAY:1.6,lands_in,«1.6»
+E06,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L35 @88f8b11
+E06,LAY:6.2,lands_in,"3 (nesting), 6.2"
+E07,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L41 @88f8b11
+E07,LAY:1.1,lands_in,«1.1»
+E07,O16,duplicate_of,duplicate: formalization Def 153 universal etalon (O16)
+E08,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L44 @88f8b11
+E08,LAY:3.1,lands_in,«3.1»
+E08,O17,refers_to,named in the inventory row
+E08,CON:C9,in_conflict,conflict: rungs differ from map 3.1 and PST 205; the formalization says the universe does not return (O17) (C9)
+E09,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L52 @88f8b11
+E09,LAY:5.4,lands_in,«5.4» (containers); no measure layer
+E10,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L60 @88f8b11
+E10,MAP:unplaced,unplaced_on_map,— (no layer)
+E11,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L62 @88f8b11
+E11,LAY:6.1,lands_in,«6.1»
+E11,P28,refers_to,named in the inventory row
+E12,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L67 @88f8b11
+E12,MAP:top,lands_in,top line «МЕТА-ЭТАЛОН · … · Я»
+E12,CON:C4,in_conflict,"conflict: the bridge is the hero's path here, the door on the map (C4)"
+E13,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L69 @88f8b11
+E13,SEC:3,lands_in,«3. Мета-эталон»
+E13,CON:C2,in_conflict,"conflict: a document here, a sector on the map, no face in canon (C2)"
+E14,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L71 @88f8b11
+E14,MAP:top,lands_in,top line
+E14,CON:C15,in_conflict,"conflict: the project's name (Planetary OS, Golden Age infrastructure) (C15); and the word's two senses (C5)"
+E14,CON:C5,in_conflict,"conflict: the project's name (Planetary OS, Golden Age infrastructure) (C15); and the word's two senses (C5)"
+E15,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L76 @88f8b11
+E15,LAY:3.1,lands_in,"«3.1 … сеть», «4.5» (vanishing interfaces)"
+E15,LAY:4.5,lands_in,"«3.1 … сеть», «4.5» (vanishing interfaces)"
+E16,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L81 @88f8b11
+E16,LAY:3.5,lands_in,"«3.5», «2.2»"
+E16,LAY:2.2,lands_in,"«3.5», «2.2»"
+E16,CON:C3,in_conflict,"conflict: 3 parts here, 7 steps in map 2.2 (C3)"
+E17,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L83 @88f8b11
+E17,LAY:2.5,lands_in,«2.5 … 5 элементов»
+E17,GB43,duplicate_of,duplicate: GB43 three answers
+E18,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L87 @88f8b11
+E18,LAY:6.2,lands_in,"«6.2», «6.3», «5.2»"
+E18,LAY:6.3,lands_in,"«6.2», «6.3», «5.2»"
+E18,LAY:5.2,lands_in,"«6.2», «6.3», «5.2»"
+E19,DOC:docs/core/etalon.md,homed_in,docs/core/etalon.md L95 @88f8b11
+E19,SEC:2,lands_in,"2, 4"
+E19,SEC:4,lands_in,"2, 4"
+H01,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L6 @88f8b11
+H01,SEC:3,lands_in,«3. Мета-эталон»
+H01,P27,duplicate_of,duplicate: PST 128 «The Name Is the Result» (P27)
+H02,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L8 @88f8b11
+H02,LAY:3.3,lands_in,"«3.3 Каталог, и роутер»"
+H03,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L11 @88f8b11
+H03,MAP:top,lands_in,top line
+H04,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L14 @88f8b11
+H04,SEC:2,lands_in,"2, 5, 5, 1 + 4"
+H04,SEC:5,lands_in,"2, 5, 5, 1 + 4"
+H04,SEC:1,lands_in,"2, 5, 5, 1 + 4"
+H04,SEC:4,lands_in,"2, 5, 5, 1 + 4"
+H04,CON:C1,in_conflict,conflict: four faces + ring vs six sectors with «Мой ИИ» as a sector (C1)
+H05,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L25 @88f8b11
+H05,MAP:unplaced,unplaced_on_map,—
+H05,G49,refers_to,named in the inventory row
+H06,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L27 @88f8b11
+H06,LAY:2.2,lands_in,«2.2 Путь героя»
+H06,CON:C3,in_conflict,conflict: 5 holons here vs 7 steps (map) vs 3-part button (etalon.md) (C3)
+H07,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L31 @88f8b11
+H07,LAY:5.1,lands_in,«5.1» (three of four); QoL has no layer
+H08,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L36 @88f8b11
+H08,LAY:5.2,lands_in,«5.2»–«5.4»
+H08,LAY:5.4,lands_in,«5.2»–«5.4»
+H09,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L40 @88f8b11
+H09,LAY:2.10,lands_in,"«2.10», «3.»"
+H10,DOC:docs/01-vision/holon-core.md,homed_in,docs/01-vision/holon-core.md L44 @88f8b11
+H10,LAY:4.2,lands_in,«4.2 КОНСОЛЬ ЭТАЛОНОВ»
+G01,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L40 @88f8b11
+G01,SEC:2,lands_in,2 · 5 · 5 · 1
+G01,SEC:5,lands_in,2 · 5 · 5 · 1
+G01,SEC:1,lands_in,2 · 5 · 5 · 1
+G01,CON:C1,in_conflict,conflict: four faces vs six sectors (C1)
+G02,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L45 @88f8b11
+G02,SEC:4,lands_in,«4. Мой ИИ»
+G03,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L46 @88f8b11
+G03,SEC:5,lands_in,«5.»
+G04,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L270 @88f8b11
+G04,LAY:6.5,lands_in,"1, 2, 6.5"
+G05,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L16 @88f8b11
+G05,MAP:top,lands_in,whole project
+G05,E01,refers_to,named in the inventory row
+G06,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L55 @88f8b11
+G06,LAY:6.1,lands_in,"1, 6.1, 4, 4.4"
+G06,LAY:4.4,lands_in,"1, 6.1, 4, 4.4"
+G07,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L61 @88f8b11
+G07,LAY:5.5,lands_in,"«5.5», «5.6»"
+G07,LAY:5.6,lands_in,"«5.5», «5.6»"
+G08,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L72 @88f8b11
+G08,LAY:1.3,lands_in,«1.3»
+G09,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L79 @88f8b11
+G09,LAY:1.6,lands_in,«1.6»
+G09,E03,duplicate_of,duplicate: E03
+G10,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L82 @88f8b11
+G10,LAY:1.1,lands_in,«1.1»
+G10,O06,duplicate_of,duplicate: O06
+G11,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L81 @88f8b11
+G11,MAP:top,lands_in,whole project
+G12,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L80 @88f8b11
+G12,LAY:2.2,lands_in,«2.2 ③ rites of passage»
+G13,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L83 @88f8b11
+G13,LAY:3.5,lands_in,"«3.5», «4.2»"
+G13,LAY:4.2,lands_in,"«3.5», «4.2»"
+G14,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L84 @88f8b11
+G14,LAY:4.5,lands_in,«4.5»
+G15,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L85 @88f8b11
+G15,LAY:4.2,lands_in,"«4.2», «3.3»"
+G15,LAY:3.3,lands_in,"«4.2», «3.3»"
+G16,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L87 @88f8b11
+G16,LAY:5.4,lands_in,«5.4»
+G17,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L88 @88f8b11
+G17,LAY:5.5,lands_in,«5.5»
+G18,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L89 @88f8b11
+G18,LAY:4.3,lands_in,«4.3»
+G19,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L90 @88f8b11
+G19,LAY:2.4,lands_in,«2.4»
+G20,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L91 @88f8b11
+G20,LAY:2.8,lands_in,«2.8»
+G20,GB34,duplicate_of,duplicate: GB34
+G21,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L122 @88f8b11
+G21,LAY:4.6,lands_in,«4.6»
+G21,CON:C11,in_conflict,"conflict: tokens with commission (map 4.6), «just tokens, no plans» (PST 199) (C11)"
+G22,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L96 @88f8b11
+G22,LAY:2.4,lands_in,«2.4»
+G23,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L95 @88f8b11
+G23,LAY:2.4,lands_in,«2.4»
+G23,CON:C6,in_conflict,conflict: «People love stats» vs map 2.9 (C6)
+G24,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L98 @88f8b11
+G24,LAY:2.2,lands_in,«2.2»
+G24,GB40,refers_to,named in the inventory row
+G25,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L99 @88f8b11
+G25,LAY:2.9,lands_in,«2.9»
+G26,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L114 @88f8b11
+G26,LAY:5.6,lands_in,"4, 5.6"
+G27,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L102 @88f8b11
+G27,LAY:5.5,lands_in,«5.5»
+G27,CON:C8,in_conflict,conflict: what the 10% is (C8); internal duplicate row at L105
+G28,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L103 @88f8b11
+G28,LAY:4.2,lands_in,"«4.2», «4.3»"
+G28,LAY:4.3,lands_in,"«4.2», «4.3»"
+G29,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L134 @88f8b11
+G29,LAY:2.6,lands_in,«2.6»
+G30,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L104 @88f8b11
+G30,LAY:6.6,lands_in,«6.6»
+G31,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L136 @88f8b11
+G31,LAY:2.6,lands_in,"«2.6», «2.8»"
+G31,LAY:2.8,lands_in,"«2.6», «2.8»"
+G32,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L154 @88f8b11
+G32,LAY:1.7,lands_in,"«1.7», «2.10»"
+G32,LAY:2.10,lands_in,"«1.7», «2.10»"
+G32,R08,refers_to,named in the inventory row
+G33,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L232 @88f8b11
+G33,LAY:2.6,lands_in,«2.6»
+G33,GB13,duplicate_of,duplicate: GB13
+G34,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L146 @88f8b11
+G34,LAY:2.9,lands_in,«2.9»
+G34,CON:C6,in_conflict,conflict: map 2.9 (C6)
+G35,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L162 @88f8b11
+G35,LAY:5.5,lands_in,«5.5»
+G36,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L165 @88f8b11
+G36,SEC:3,lands_in,«3.»
+G37,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L171 @88f8b11
+G37,LAY:5.5,lands_in,«5.5»
+G37,U03,refers_to,named in the inventory row
+G38,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L179 @88f8b11
+G38,LAY:4.2,lands_in,"4.2 (name), 5"
+G39,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L182 @88f8b11
+G39,LAY:5.2,lands_in,«5.2»–«5.6»
+G39,LAY:5.6,lands_in,«5.2»–«5.6»
+G39,X19,refers_to,named in the inventory row
+G40,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L193 @88f8b11
+G40,LAY:6.6,lands_in,«6.6»
+G41,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L197 @88f8b11
+G41,LAY:5.6,lands_in,«5.6»
+G41,CON:C19,in_conflict,"conflict: fund vs «No fund, no pooling» (canon fork 1, L275) (C19)"
+G42,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L198 @88f8b11
+G42,LAY:5.6,lands_in,"«5.6», «3.»"
+G43,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L207 @88f8b11
+G43,LAY:6.1,lands_in,«6.1»
+G44,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L209 @88f8b11
+G44,LAY:4.4,lands_in,«4.4»
+G45,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L208 @88f8b11
+G45,LAY:4.4,lands_in,«4.4»
+G45,CON:C16,in_conflict,"conflict: the file is a market snapshot, not a forecast; filed under face 4, not sector 4 (C16)"
+G46,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L210 @88f8b11
+G46,LAY:3.2,lands_in,«3.2»
+G46,CON:C10,in_conflict,conflict: the cited file says See · Focus · Act (C10)
+G47,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L213 @88f8b11
+G47,LAY:6.3,lands_in,"«6.3», «1.7», «2.10»"
+G47,LAY:1.7,lands_in,"«6.3», «1.7», «2.10»"
+G47,LAY:2.10,lands_in,"«6.3», «1.7», «2.10»"
+G48,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L223 @88f8b11
+G48,MAP:unplaced,unplaced_on_map,—
+G49,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L276 @88f8b11
+G49,MAP:unplaced,unplaced_on_map,—
+G49,H04,refers_to,named in the inventory row
+G49,H05,refers_to,named in the inventory row
+G50,DOC:docs/02-strategy/golden_age_canon.md,homed_in,docs/02-strategy/golden_age_canon.md L279 @88f8b11
+G50,MAP:unplaced,unplaced_on_map,"many still have no map layer (Direction Call, QoL, Daily Loop)"
+MT01,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L39 @88f8b11
+MT01,LAY:1.1,lands_in,"spans «1.1», 3, 5, 6"
+MT01,MT33,refers_to,named in the inventory row
+MT01,CON:C1,in_conflict,conflict: 3 tiers + 7 apps vs 6 sectors vs 4 faces; a second stack in the same file (MT33) (C1)
+MT02,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L43 @88f8b11
+MT02,LAY:1.1,lands_in,«1. 1 Универсальная онтология»
+MT02,CON:C14,in_conflict,lands; Prime Radiant has no map layer (C14)
+MT03,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L48 @88f8b11
+MT03,LAY:5.1,lands_in,«5.1»
+MT04,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L49 @88f8b11
+MT04,LAY:4.4,lands_in,"«4.4», «3.2»"
+MT04,LAY:3.2,lands_in,"«4.4», «3.2»"
+MT05,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L50 @88f8b11
+MT05,LAY:3.7,lands_in,"«3. Мета-эталон», «3.7»"
+MT06,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L51 @88f8b11
+MT06,LAY:3.1,lands_near,— (nearest 3.1)
+MT06,CON:C15,in_conflict,"conflict: one box here, the whole project in CLAUDE.md and the roadmap title (C15)"
+MT07,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L58 @88f8b11
+MT07,LAY:2.10,lands_in,"«2.10», «2.11»"
+MT07,LAY:2.11,lands_in,"«2.10», «2.11»"
+MT08,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L56 @88f8b11
+MT08,LAY:2.2,lands_in,"«2.2 (5)», «5.5»"
+MT08,LAY:5.5,lands_in,"«2.2 (5)», «5.5»"
+MT09,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L576 @88f8b11
+MT09,LAY:5.6,lands_in,«5.6»
+MT10,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L82 @88f8b11
+MT10,LAY:6.5,lands_near,— (nearest 6.5)
+MT10,X21,refers_to,named in the inventory row
+MT11,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L104 @88f8b11
+MT11,LAY:3.4,lands_in,"partial overlap with 2, 5, 3.4"
+MT11,CON:C1,in_conflict,"conflict: not the six sectors, not the four faces; no AI, no Theory, no Meta-Etalon (C1)"
+MT12,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L33 @88f8b11
+MT12,LAY:3.3,lands_in,«3.3»
+MT13,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L31 @88f8b11
+MT13,LAY:6.1,lands_in,«6.1»
+MT14,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L186 @88f8b11
+MT14,LAY:3.5,lands_in,«3.5»
+MT15,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L195 @88f8b11
+MT15,LAY:5.1,lands_in,"«5.1», «5.3»"
+MT15,LAY:5.3,lands_in,"«5.1», «5.3»"
+MT16,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L215 @88f8b11
+MT16,MAP:unplaced,unplaced_on_map,—
+MT17,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L251 @88f8b11
+MT17,LAY:5.1,lands_in,«5.1»
+MT17,U12,duplicate_of,"duplicate: map 5.1, U12"
+MT18,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L291 @88f8b11
+MT18,LAY:2.5,lands_in,"«2.5», «4.2»"
+MT18,LAY:4.2,lands_in,"«2.5», «4.2»"
+MT19,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L311 @88f8b11
+MT19,LAY:2.9,lands_in,«2.9»
+MT19,CON:C6,in_conflict,conflict: map 2.9 forbids XP (C6)
+MT20,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L309 @88f8b11
+MT20,LAY:2.10,lands_in,"«2.10», «4.2»"
+MT20,LAY:4.2,lands_in,"«2.10», «4.2»"
+MT21,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L336 @88f8b11
+MT21,LAY:2.11,lands_in,«2.11»
+MT22,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L416 @88f8b11
+MT22,LAY:2.10,lands_in,«2.10»
+MT23,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L481 @88f8b11
+MT23,LAY:2.6,lands_in,"«2.6», «2.2 (5)»"
+MT23,LAY:2.2,lands_in,"«2.6», «2.2 (5)»"
+MT24,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L512 @88f8b11
+MT24,SEC:5,lands_in,«5.»
+MT25,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L532 @88f8b11
+MT25,LAY:5.2,lands_in,«5.2»
+MT25,CON:C7,in_conflict,conflict: 7 vs 18 artifacts (C7)
+MT26,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L543 @88f8b11
+MT26,LAY:5.2,lands_in,«5.2»
+MT27,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L558 @88f8b11
+MT27,LAY:5.4,lands_in,"«5.4», «6.5»"
+MT27,LAY:6.5,lands_in,"«5.4», «6.5»"
+MT28,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L588 @88f8b11
+MT28,MAP:unplaced,unplaced_on_map,—
+MT29,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L628 @88f8b11
+MT29,LAY:3.4,lands_in,"«3.4», «6.5»"
+MT29,LAY:6.5,lands_in,"«3.4», «6.5»"
+MT30,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L688 @88f8b11
+MT30,LAY:4.4,lands_in,«4.4»
+MT31,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L760 @88f8b11
+MT31,LAY:6.6,lands_in,«6.6»
+MT32,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L787 @88f8b11
+MT32,LAY:2.1,lands_in,"top line «ВХОДЫ (дверь)», «2.1», «4.3»"
+MT32,LAY:4.3,lands_in,"top line «ВХОДЫ (дверь)», «2.1», «4.3»"
+MT33,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L1162 @88f8b11
+MT33,SEC:1,lands_in,«1.»
+MT33,MT01,refers_to,named in the inventory row
+MT34,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L1151 @88f8b11
+MT34,LAY:1.5,lands_in,«1.5»
+MT35,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L1175 @88f8b11
+MT35,LAY:6.5,lands_in,«6.5»
+MT36,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L877 @88f8b11
+MT36,LAY:5.3,lands_in,«5.3»
+MT36,CON:C10,in_conflict,duplicate (third triad beside Etalon · Mirror · Shift and See · Focus · Act) (C10)
+MT37,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L944 @88f8b11
+MT37,LAY:3.3,lands_in,"«3.3», «5.7»"
+MT37,LAY:5.7,lands_in,"«3.3», «5.7»"
+MT38,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L829 @88f8b11
+MT38,LAY:2.12,lands_in,«2.12»
+MT39,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L975 @88f8b11
+MT39,MAP:top,lands_in,«ВХОДЫ (дверь)»
+MT40,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L1198 @88f8b11
+MT40,LAY:5.1,lands_in,"«5.1», «1.6»"
+MT40,LAY:1.6,lands_in,"«5.1», «1.6»"
+MT40,U13,duplicate_of,duplicate: U13
+MT41,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L1199 @88f8b11
+MT41,LAY:5.1,lands_in,«5.1»
+MT42,DOC:docs/02-strategy/module_taxonomy.md,homed_in,docs/02-strategy/module_taxonomy.md L852 @88f8b11
+MT42,MAP:unplaced,unplaced_on_map,—
+HM01,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L19 @88f8b11
+HM01,LAY:4.4,lands_in,«4.4 … холонавигационные карты»; «3.2 … эталон холонавигации»
+HM01,LAY:3.2,lands_in,«4.4 … холонавигационные карты»; «3.2 … эталон холонавигации»
+HM02,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3 @88f8b11
+HM02,LAY:1.6,lands_in,«1.6 … эволюционные карты ПРИМИТИВОВ»
+HM02,CON:C12,in_conflict,"conflict: base-octave tables still list 6 stages (L216, L221); upgrade dated Day 34 (L1543) vs Day 44 (L2088); 27 derived three ways (C12)"
+HM03,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2126 @88f8b11
+HM03,LAY:4.4,lands_in,«4.4»
+HM03,CON:C12,in_conflict,conflict: «4×3×3+3 lattice» = 39 at L2218; 3 dantians × 3 octaves × 3 scales at L574 (C12)
+HM04,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L94 @88f8b11
+HM04,LAY:4.4,lands_in,«4.4»
+HM04,N02,duplicate_of,duplicate: N02
+HM05,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L48 @88f8b11
+HM05,LAY:4.4,lands_in,«4.4»
+HM06,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L52 @88f8b11
+HM06,MAP:unplaced,unplaced_on_map,—
+HM06,CON:C17,in_conflict,"conflict: CLAUDE.md says the file is archived, «Do not rewrite it» (C17)"
+HM07,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L34 @88f8b11
+HM07,LAY:4.4,lands_in,«4.4»; «6.1»
+HM07,LAY:6.1,lands_in,«4.4»; «6.1»
+HM07,P12,duplicate_of,duplicate: PST 154 (P12)
+HM08,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L99 @88f8b11
+HM08,LAY:4.4,lands_in,«4.4»
+HM08,CON:C5,in_conflict,conflict (term): Mirror vs Calibration per etalon.md L6 (C5)
+HM09,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L64 @88f8b11
+HM09,MAP:unplaced,unplaced_on_map,—
+HM09,CON:C0,in_conflict,conflict: two «invariants» (etalon.md L11) (C0)
+HM10,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L70 @88f8b11
+HM10,MAP:unplaced,unplaced_on_map,— (CRM is Hark's lane)
+HM10,CON:C13,in_conflict,orphan; another trinity (C13)
+HM11,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L111 @88f8b11
+HM11,LAY:1.1,lands_in,"«1.1», «1.2»"
+HM11,LAY:1.2,lands_in,"«1.1», «1.2»"
+HM12,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L137 @88f8b11
+HM12,LAY:1.1,lands_in,«1.1»
+HM12,CON:C13,in_conflict,"conflict: addenda still read «ESSENCE (Mind)» (L812, L1942) (C13)"
+HM13,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2084 @88f8b11
+HM13,LAY:4.1,lands_in,"«4.1», «4.2»"
+HM13,LAY:4.2,lands_in,"«4.1», «4.2»"
+HM14,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L143 @88f8b11
+HM14,LAY:3.1,lands_in,«3.1»
+HM15,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L173 @88f8b11
+HM15,LAY:1.6,lands_in,«1.6»
+HM15,CON:C3,in_conflict,conflict: 6-row tables; another seven (C3); key test (list 3)
+HM16,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L180 @88f8b11
+HM16,LAY:1.6,lands_in,«1.6»; Mi–Fa ≈ «5.6» (L3597)
+HM16,LAY:5.6,lands_in,«1.6»; Mi–Fa ≈ «5.6» (L3597)
+HM16,P26,refers_to,named in the inventory row
+HM16,P27,refers_to,named in the inventory row
+HM16,CON:C13,in_conflict,"conflict: placements differ (stages 3/4 vs 6/7, P7→P8 / P26→P27 at L3631, lens 3/4 in universal_ontology) and fired/unfired status (L3193 vs L3469) (C13)"
+HM17,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L197 @88f8b11
+HM17,LAY:4.4,lands_in,«4.4»
+HM18,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L285 @88f8b11
+HM18,MAP:unplaced,unplaced_on_map,—
+HM18,CON:C1,in_conflict,conflict: another whole-project structure beside the 6 sectors (C1)
+HM19,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L315 @88f8b11
+HM19,LAY:5.1,lands_in,«5.1 … контакт со своей самостью»
+HM20,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L488 @88f8b11
+HM20,MAP:unplaced,unplaced_on_map,—
+HM21,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L505 @88f8b11
+HM21,LAY:3.2,lands_in,«3.2»
+HM22,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L521 @88f8b11
+HM22,LAY:3.2,lands_in,«3.2»
+HM23,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L533 @88f8b11
+HM23,LAY:3.1,lands_in,«3.1»
+HM23,N05,refers_to,named in the inventory row
+HM23,P11,refers_to,named in the inventory row
+HM23,P15,refers_to,named in the inventory row
+HM23,P19,refers_to,named in the inventory row
+HM23,CON:C13,in_conflict,conflict: P15/P19/P11 names drift (L2190 vs L2781 etc.); N05 reads it differently (C13)
+HM24,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L570 @88f8b11
+HM24,LAY:3.5,lands_in,«3.5»
+HM25,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1415 @88f8b11
+HM25,LAY:4.4,lands_in,«4.4»
+HM25,P26,refers_to,named in the inventory row
+HM25,CON:C12,in_conflict,"conflict: three meanings of «26th» (P26 cell, hold all 12 + centre, Declaration) (C12)"
+HM26,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L635 @88f8b11
+HM26,LAY:4.4,lands_in,«4.4»
+HM27,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L683 @88f8b11
+HM27,LAY:4.4,lands_in,«4.4»
+HM28,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L747 @88f8b11
+HM28,LAY:6.1,lands_in,«6.1»
+HM28,N09,duplicate_of,"duplicate: N09, playbook Part 0"
+HM29,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L749 @88f8b11
+HM29,SEC:4,lands_in,«4.»
+HM29,N12,duplicate_of,duplicate: N12
+HM30,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L840 @88f8b11
+HM30,LAY:5.6,lands_in,"«5.6», «3.1»"
+HM30,LAY:3.1,lands_in,"«5.6», «3.1»"
+HM31,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L927 @88f8b11
+HM31,LAY:6.1,lands_in,«6.1»
+HM32,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1008 @88f8b11
+HM32,LAY:5.1,lands_in,«5.1»
+HM32,S25,duplicate_of,"duplicate: S25, PST 76"
+HM33,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1159 @88f8b11
+HM33,LAY:6.1,lands_in,«6.1»
+HM34,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1122 @88f8b11
+HM34,LAY:6.5,lands_in,«6.5»
+HM35,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1269 @88f8b11
+HM35,MAP:unplaced,unplaced_on_map,—
+HM36,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1494 @88f8b11
+HM36,LAY:1.2,lands_in,«1.2»
+HM37,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1663 @88f8b11
+HM37,MAP:unplaced,unplaced_on_map,—
+HM38,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1693 @88f8b11
+HM38,LAY:6.1,lands_in,«6.1»
+HM38,N17,duplicate_of,duplicate: N17
+HM39,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1731 @88f8b11
+HM39,LAY:4.3,lands_in,"«4.3», «5.1»"
+HM39,LAY:5.1,lands_in,"«4.3», «5.1»"
+HM39,CON:C5,in_conflict,conflict (term): external mirror vs «seen by the whole itself» (C5)
+HM40,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1260 @88f8b11
+HM40,SEC:3,lands_in,«3. Мета-эталон» (nearest)
+HM41,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L1984 @88f8b11
+HM41,MAP:unplaced,unplaced_on_map,—
+HM42,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2101 @88f8b11
+HM42,LAY:1.6,lands_in,«1.6»
+HM43,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2459 @88f8b11
+HM43,LAY:2.2,lands_in,«2.2»
+HM43,CON:C3,in_conflict,conflict: another seven (C3)
+HM44,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2585 @88f8b11
+HM44,LAY:5.1,lands_in,«5.1»; «6.2»
+HM44,LAY:6.2,lands_in,«5.1»; «6.2»
+HM45,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2595 @88f8b11
+HM45,LAY:5.6,lands_in,«5.6»; «3.1»
+HM45,LAY:3.1,lands_in,«5.6»; «3.1»
+HM45,CON:C8,in_conflict,conflict: what the 10% is (C8); 3 scales vs 5 (C9)
+HM45,CON:C9,in_conflict,conflict: what the 10% is (C8); 3 scales vs 5 (C9)
+HM46,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2831 @88f8b11
+HM46,LAY:6.4,lands_in,«6.4»
+HM46,P15,refers_to,named in the inventory row
+HM47,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2932 @88f8b11
+HM47,LAY:1.6,lands_in,«1.6»
+HM47,CON:C0,in_conflict,conflict: C0
+HM48,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2915 @88f8b11
+HM48,LAY:1.1,lands_in,"«1.1», «3.3», «3.4»"
+HM48,LAY:3.3,lands_in,"«1.1», «3.3», «3.4»"
+HM48,LAY:3.4,lands_in,"«1.1», «3.3», «3.4»"
+HM48,S10,duplicate_of,duplicate: S10
+HM49,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2921 @88f8b11
+HM49,LAY:6.4,lands_in,«6.4»
+HM50,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L2991 @88f8b11
+HM50,LAY:6.2,lands_in,«6.2»; «5.4»
+HM50,LAY:5.4,lands_in,«6.2»; «5.4»
+HM51,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3070 @88f8b11
+HM51,LAY:5.1,lands_in,«5.1»
+HM51,U12,duplicate_of,"duplicate: map 5.1, U12"
+HM52,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3087 @88f8b11
+HM52,MAP:unplaced,unplaced_on_map,—
+HM52,P27,refers_to,named in the inventory row
+HM53,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3232 @88f8b11
+HM53,SEC:5,lands_in,sector 5 title
+HM54,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3273 @88f8b11
+HM54,LAY:3.5,lands_in,«3.5»
+HM55,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3326 @88f8b11
+HM55,LAY:2.3,lands_in,"«2.3», «6.3»"
+HM55,LAY:6.3,lands_in,"«2.3», «6.3»"
+HM56,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3375 @88f8b11
+HM56,LAY:1.1,lands_in,"«1.1», «5.1»"
+HM56,LAY:5.1,lands_in,"«1.1», «5.1»"
+HM57,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3383 @88f8b11
+HM57,LAY:4.4,lands_in,"«4.4», «6.1»"
+HM57,LAY:6.1,lands_in,"«4.4», «6.1»"
+HM57,P10,duplicate_of,"duplicate: PST 123–126 (P10–P11), U10, U11, U14"
+HM57,P11,duplicate_of,"duplicate: PST 123–126 (P10–P11), U10, U11, U14"
+HM57,U10,duplicate_of,"duplicate: PST 123–126 (P10–P11), U10, U11, U14"
+HM57,U11,duplicate_of,"duplicate: PST 123–126 (P10–P11), U10, U11, U14"
+HM57,U14,duplicate_of,"duplicate: PST 123–126 (P10–P11), U10, U11, U14"
+HM58,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3384 @88f8b11
+HM58,LAY:2.2,lands_in,"«2.2 (5)», «5.5»"
+HM58,LAY:5.5,lands_in,"«2.2 (5)», «5.5»"
+HM59,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3609 @88f8b11
+HM59,LAY:4.4,lands_in,"«4.4», «6.6»"
+HM59,LAY:6.6,lands_in,"«4.4», «6.6»"
+HM60,DOC:docs/02-strategy/morphogenetic_holomap.md,homed_in,docs/02-strategy/morphogenetic_holomap.md L3168 @88f8b11
+HM60,MAP:unplaced,unplaced_on_map,—
+N01,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L17 @88f8b11
+N01,LAY:1.5,lands_in,«1.5 Модульные прикладные теории»
+N02,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L78 @88f8b11
+N02,LAY:1.5,lands_in,1.5 (timing: no layer)
+N03,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L86 @88f8b11
+N03,LAY:4.4,lands_in,«4.4 … холонавигационные карты»
+N03,CON:C13,in_conflict,conflict: «Essence (Mind)» here (L91) vs Essence = Heart in the holomap and HN (C13)
+N04,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L121 @88f8b11
+N04,LAY:4.4,lands_in,4.4
+N05,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L134 @88f8b11
+N05,LAY:4.4,lands_in,4.4
+N05,P15,refers_to,named in the inventory row
+N05,P26,refers_to,named in the inventory row
+N05,CON:C13,in_conflict,conflict: HN L175 and the holomap read P15–P26 as «the same 12 at planetary scope» (C13)
+N06,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L154 @88f8b11
+N06,LAY:3.5,lands_in,«3.5 Сдвиг = …»
+N07,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L152 @88f8b11
+N07,LAY:1.2,lands_in,«1.2 Математическая формализация» (loose)
+N08,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L162 @88f8b11
+N08,LAY:1.5,lands_in,1.5
+N08,CON:C13,in_conflict,"conflict: shocks «Between Perspectives 7 and 8» and Si-Do at «Sprout to Growth» here; Mi–Fa between Growth and Maturation, Si–Do between Transmission and Propag"
+N09,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L189 @88f8b11
+N09,MAP:unplaced,unplaced_on_map,— (no sector)
+N10,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L227 @88f8b11
+N10,LAY:3.1,lands_in,«3.1 Я → пара → …»
+N10,CON:C9,in_conflict,conflict: scale ladders differ (C9)
+N11,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L264 @88f8b11
+N11,LAY:4.4,lands_in,4.4; «4.5 ИИ-обвязка…»
+N11,LAY:4.5,lands_in,4.4; «4.5 ИИ-обвязка…»
+N11,N30,duplicate_of,duplicate: HN self-refreshing loop (N30)
+N12,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L281 @88f8b11
+N12,LAY:4.4,lands_in,4.4 (loose)
+N13,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L298 @88f8b11
+N13,LAY:5.2,lands_in,"«5.2», «5.4»"
+N13,LAY:5.4,lands_in,"«5.2», «5.4»"
+N14,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L318 @88f8b11
+N14,MAP:unplaced,unplaced_on_map,—
+N15,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L334 @88f8b11
+N15,SEC:5,lands_near,— (closest 5)
+N16,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L373 @88f8b11
+N16,LAY:6.5,lands_in,«6.5 … самоулучшение через применение» (loose)
+N17,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L437 @88f8b11
+N17,LAY:6.1,lands_in,"«6.1» (PST 14, 75)"
+N18,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L465 @88f8b11
+N18,LAY:3.2,lands_in,«3.2 … эталон холонавигации»; 4.4
+N18,LAY:4.4,lands_in,«3.2 … эталон холонавигации»; 4.4
+N18,CON:C10,in_conflict,"conflict: names of the Path loop: See · Aim · Act (here) / SEE → DECIDE → ACT (canon cites this file, which never says DECIDE) / See · Direct · Act (PST 205) (C"
+N19,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L467 @88f8b11
+N19,LAY:3.2,lands_in,3.2
+N20,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L505 @88f8b11
+N20,LAY:4.4,lands_in,4.4; «4.2 КОНСОЛЬ ЭТАЛОНОВ»
+N20,LAY:4.2,lands_in,4.4; «4.2 КОНСОЛЬ ЭТАЛОНОВ»
+N21,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L511 @88f8b11
+N21,LAY:1.6,lands_in,«1.6 … ПРИМИТИВОВ»
+N21,CON:C0,in_conflict,conflict: = meta-template §5a (T15) vs etalon.md «Primitive: a whole returning to its etalon» (C0)
+N22,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L513 @88f8b11
+N22,LAY:2.2,lands_in,«2.2 Путь героя»
+N22,CON:C3,in_conflict,conflict: another seven (C3); «Mirror» reused as a stage name (C5)
+N22,CON:C5,in_conflict,conflict: another seven (C3); «Mirror» reused as a stage name (C5)
+N23,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L546 @88f8b11
+N23,LAY:4.5,lands_in,«4.5» (loose)
+N24,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L567 @88f8b11
+N24,LAY:1.5,lands_in,1.5
+N25,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L585 @88f8b11
+N25,LAY:2.10,lands_in,«2.10 Skill tree…»
+N25,CON:C6,in_conflict,"conflict (mild): progress bar vs «2.9 Без XP, уровней…» (C6)"
+N26,DOC:docs/04-products/morphogenetic_navigation.md,homed_in,docs/04-products/morphogenetic_navigation.md L463 @88f8b11
+N26,MAP:unplaced,unplaced_on_map,—
+N26,CON:C14,in_conflict,"conflict: used as a name elsewhere (meta-template Holostrategy «working name», sacred space map L716, PST 1) (C14)"
+N27,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L7 @88f8b11
+N27,LAY:3.2,lands_in,«3.2 … ПУТЬ · РОСТ · ФОРМА»
+N27,M50,refers_to,named in the inventory row
+N27,T01,refers_to,named in the inventory row
+N28,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L28 @88f8b11
+N28,LAY:3.5,lands_in,3.5
+N28,CON:C5,in_conflict,conflict: etalon.md «A shift (сдвиг) is one step of return» and «Not a norm imposed from outside» (C5)
+N29,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L59 @88f8b11
+N29,LAY:3.2,lands_in,3.2
+N29,CON:C13,in_conflict,"conflict: Head = See here, Essence = Heart in the holomap, Essence (Mind) in NAV (C13)"
+N30,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L77 @88f8b11
+N30,LAY:3.2,lands_in,3.2
+N31,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L164 @88f8b11
+N31,LAY:4.4,lands_in,4.4; «1.6 … эволюционные карты»
+N31,LAY:1.6,lands_in,4.4; «1.6 … эволюционные карты»
+N31,U01,refers_to,named in the inventory row
+N32,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L167 @88f8b11
+N32,LAY:4.4,lands_in,4.4
+N32,CON:C13,in_conflict,conflict: NAV L35 «it PREDICTS them» (C13)
+N33,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L176 @88f8b11
+N33,LAY:1.6,lands_in,1.6
+N33,N08,refers_to,named in the inventory row
+N33,CON:C3,in_conflict,conflict: shock positions (N08); another seven (C3)
+N34,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L189 @88f8b11
+N34,LAY:4.4,lands_in,4.4; «3.2 Эталон построения эталонов»
+N34,LAY:3.2,lands_in,4.4; «3.2 Эталон построения эталонов»
+N35,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L214 @88f8b11
+N35,LAY:4.5,lands_in,«4.5»
+N36,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L227 @88f8b11
+N36,MAP:unplaced,unplaced_on_map,—
+N37,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L233 @88f8b11
+N37,LAY:3.1,lands_in,3.1
+N37,CON:C9,in_conflict,conflict: scale ladders (C9)
+N38,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L15 @88f8b11
+N38,LAY:6.2,lands_in,6.2
+N39,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L15 @88f8b11
+N39,LAY:2.5,lands_in,«2.5 Навигация по игре…»
+N40,DOC:docs/templates/holonavigation.md,homed_in,docs/templates/holonavigation.md L369 @88f8b11
+N40,LAY:6.5,lands_in,«6.5 … самоулучшение через применение»
+N40,P19,duplicate_of,duplicate: PST 204 (P19)
+X01,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L60 @88f8b11
+X01,MAP:top,lands_in,whole project
+X01,CON:C15,in_conflict,conflict: the project's name (C15); context.md is v1.1 of 2026-04-02
+X02,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L64 @88f8b11
+X02,MAP:unplaced,unplaced_on_map,partial overlap
+X02,MT11,duplicate_of,duplicate: MT11 (and its conflict with the six sectors)
+X03,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L81 @88f8b11
+X03,MAP:top,lands_in,top line
+X04,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L104 @88f8b11
+X04,LAY:1.1,lands_in,«1.1»
+X04,O08,duplicate_of,duplicate: formalization Part IV (O08)
+X05,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L106 @88f8b11
+X05,LAY:1.1,lands_in,«1.1»
+X06,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L120 @88f8b11
+X06,LAY:1.1,lands_in,«1.1»
+X06,T01,duplicate_of,"duplicate: a family of cycles (hexagon PST 161, living cycle T01, See · Focus · Act)"
+X07,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L149 @88f8b11
+X07,LAY:1.1,lands_in,«1.1»
+X08,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L166 @88f8b11
+X08,LAY:4.4,lands_in,«4.4»
+X08,CON:C12,in_conflict,"conflict: 26 here vs 27 in the holomap v2.0, PST, formalization Step 65 «27 = 26 + 1» (C12)"
+X09,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L178 @88f8b11
+X09,LAY:6.1,lands_in,«6.1»
+X09,CON:C18,in_conflict,conflict: count 57/61 vs 205 (C18)
+X10,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L180 @88f8b11
+X10,SEC:1,lands_in,"spans 1, 3, 5, 6"
+X10,SEC:3,lands_in,"spans 1, 3, 5, 6"
+X10,SEC:5,lands_in,"spans 1, 3, 5, 6"
+X10,SEC:6,lands_in,"spans 1, 3, 5, 6"
+X10,MT01,duplicate_of,"duplicate: MT01, P04"
+X10,P04,duplicate_of,"duplicate: MT01, P04"
+X11,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L219 @88f8b11
+X11,LAY:6.1,lands_in,«6.1»
+X11,CON:C5,in_conflict,conflict (term): mirror held by another vs «seen by the whole itself» (C5)
+X12,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L236 @88f8b11
+X12,SEC:5,lands_in,«5.»
+X13,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L250 @88f8b11
+X13,LAY:5.2,lands_in,«5.2»
+X13,U13,refers_to,named in the inventory row
+X13,CON:C7,in_conflict,conflict: 7 vs «the 18-artifact Unique Business Canvas» (U13) (C7)
+X14,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L262 @88f8b11
+X14,LAY:5.2,lands_in,«5.2»
+X15,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L264 @88f8b11
+X15,LAY:5.4,lands_in,«5.4»
+X15,G39,refers_to,named in the inventory row
+X16,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L274 @88f8b11
+X16,LAY:5.4,lands_in,«5.4»
+X17,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L295 @88f8b11
+X17,SEC:5,lands_in,«5.»
+X18,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L303 @88f8b11
+X18,LAY:6.2,lands_in,«6.2»
+X19,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L322 @88f8b11
+X19,MAP:unplaced,unplaced_on_map,—
+X19,MT10,refers_to,named in the inventory row
+X20,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L335 @88f8b11
+X20,LAY:2.2,lands_in,«2.2»
+X20,CON:C3,in_conflict,conflict: another step count (C3)
+X21,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L367 @88f8b11
+X21,SEC:5,lands_in,"5, 6"
+X21,SEC:6,lands_in,"5, 6"
+X22,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L386 @88f8b11
+X22,LAY:5.5,lands_in,"«5.5», «2.6»"
+X22,LAY:2.6,lands_in,"«5.5», «2.6»"
+X23,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L440 @88f8b11
+X23,MAP:top,lands_in,top line «ВХОДЫ (дверь)»
+X24,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L524 @88f8b11
+X24,MAP:unplaced,unplaced_on_map,— (personal)
+X25,DOC:docs/00-master/context.md,homed_in,docs/00-master/context.md L582 @88f8b11
+X25,MAP:unplaced,unplaced_on_map,—
+X25,CON:C20,in_conflict,conflict: PST and formalization headers say CC BY-NC-SA 4.0; CLAUDE.md: `docs/` = CC BY-NC-SA (C20)
+U01,DOC:docs/holomaps/README.md,homed_in,docs/holomaps/README.md L5 @88f8b11
+U01,LAY:4.4,lands_in,"«4.4», «1.6»"
+U01,LAY:1.6,lands_in,"«4.4», «1.6»"
+U02,DOC:docs/holomaps/collaboration_spectrum_holomap.md,homed_in,docs/holomaps/collaboration_spectrum_holomap.md L13 @88f8b11
+U02,LAY:5.5,lands_in,«5.5»
+U02,G37,refers_to,named in the inventory row
+U03,DOC:docs/holomaps/collaboration_gift_taxonomy_holomap.md,homed_in,docs/holomaps/collaboration_gift_taxonomy_holomap.md L7 @88f8b11
+U03,LAY:5.5,lands_in,"«5.5», «2.2 (5)»"
+U03,LAY:2.2,lands_in,"«5.5», «2.2 (5)»"
+U03,CON:C5,in_conflict,conflict (term): a mirror given by another person (C5)
+U04,DOC:docs/holomaps/collaboration_gift_taxonomy_holomap.md,homed_in,docs/holomaps/collaboration_gift_taxonomy_holomap.md L43 @88f8b11
+U04,LAY:3.1,lands_in,«3.1 … пара»
+U04,P21,duplicate_of,"duplicate: PST 109, 193 (P21)"
+U05,DOC:docs/holomaps/collaboration_gift_taxonomy_holomap.md,homed_in,docs/holomaps/collaboration_gift_taxonomy_holomap.md L49 @88f8b11
+U05,LAY:5.5,lands_in,«5.5»
+U06,DOC:docs/holomaps/collabtech_layered_taxonomy_holomap.md,homed_in,docs/holomaps/collabtech_layered_taxonomy_holomap.md L50 @88f8b11
+U06,MAP:unplaced,unplaced_on_map,—
+U07,DOC:docs/holomaps/worktools_evolution_holomap.md,homed_in,docs/holomaps/worktools_evolution_holomap.md L11 @88f8b11
+U07,MAP:unplaced,unplaced_on_map,—
+U08,DOC:docs/holomaps/professional_development_map.md,homed_in,docs/holomaps/professional_development_map.md L5 @88f8b11
+U08,LAY:4.3,lands_near,— (closest «4.3»)
+U09,DOC:docs/holomaps/business_capital_taxonomy_map.md,homed_in,docs/holomaps/business_capital_taxonomy_map.md L44 @88f8b11
+U09,LAY:5.6,lands_in,«5.6 … условия»
+U09,CON:C19,in_conflict,conflict: «reserve equity for the conscious venture-scale opt-in» vs canon fund fork (C19); not listed in the folder README
+U10,DOC:docs/holomaps/transition_holomap.md,homed_in,docs/holomaps/transition_holomap.md L11 @88f8b11
+U10,LAY:4.4,lands_in,«4.4»
+U11,DOC:docs/holomaps/transition_holomap.md,homed_in,docs/holomaps/transition_holomap.md L21 @88f8b11
+U11,LAY:4.4,lands_in,«4.4»
+U11,CON:C13,in_conflict,conflict: shocks at 3→4 and 6→7 here vs Growth/Maturation and Transmission/Propagation in the holomap (C13)
+U12,DOC:docs/holomaps/uniqueness_holomap.md,homed_in,docs/holomaps/uniqueness_holomap.md L60 @88f8b11
+U12,LAY:5.1,lands_in,«5.1 … эссенция · направление · ресурсы»
+U12,HM51,duplicate_of,"duplicate: map 5.1, HM51, GB25"
+U12,GB25,duplicate_of,"duplicate: map 5.1, HM51, GB25"
+U13,DOC:docs/holomaps/uniqueness_holomap.md,homed_in,docs/holomaps/uniqueness_holomap.md L112 @88f8b11
+U13,LAY:5.1,lands_in,"«5.1», «1.6»"
+U13,LAY:1.6,lands_in,"«5.1», «1.6»"
+U13,MT25,refers_to,named in the inventory row
+U13,X13,refers_to,named in the inventory row
+U13,CON:C7,in_conflict,"conflict: «18-artifact» vs 7 artifacts (X13, MT25) (C7)"
+U14,DOC:docs/holomaps/uniqueness_holomap.md,homed_in,docs/holomaps/uniqueness_holomap.md L37 @88f8b11
+U14,LAY:5.1,lands_in,«5.1»
+U14,CON:C5,in_conflict,conflict: tests «Mirror … seen by the whole itself» (C5)
+U15,DOC:docs/holomaps/transition_holomap.md,homed_in,docs/holomaps/transition_holomap.md L119 @88f8b11
+U15,LAY:4.4,lands_in,«4.4»
+O01,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L7 @88f8b11
+O01,LAY:1.1,lands_in,"«1.1»–«1.3», «6.1»"
+O01,LAY:1.3,lands_in,"«1.1»–«1.3», «6.1»"
+O01,LAY:6.1,lands_in,"«1.1»–«1.3», «6.1»"
+O02,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L11 @88f8b11
+O02,LAY:1.2,lands_in,"«1.2», «1.3»"
+O02,LAY:1.3,lands_in,"«1.2», «1.3»"
+O03,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L33 @88f8b11
+O03,LAY:1.2,lands_in,«1.2»
+O04,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L1078 @88f8b11
+O04,LAY:1.1,lands_in,"«1.1», «1.2»"
+O04,LAY:1.2,lands_in,"«1.1», «1.2»"
+O05,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L55 @88f8b11
+O05,LAY:1.2,lands_in,«1.2»
+O06,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L70 @88f8b11
+O06,LAY:1.2,lands_in,«1.2»
+O07,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L128 @88f8b11
+O07,LAY:1.3,lands_in,«1.3»
+O07,G08,duplicate_of,duplicate: G08
+O08,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L250 @88f8b11
+O08,LAY:1.1,lands_in,«1.1»
+O08,X04,duplicate_of,"duplicate: X04, X07"
+O08,X07,duplicate_of,"duplicate: X04, X07"
+O09,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L383 @88f8b11
+O09,LAY:1.2,lands_in,"«1.2», «4.4»"
+O09,LAY:4.4,lands_in,"«1.2», «4.4»"
+O09,X08,refers_to,named in the inventory row
+O09,CON:C54,in_conflict,lands; reconciles X08's 26 with 27; R1 against R2 is a prism (C54)
+O10,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L503 @88f8b11
+O10,LAY:1.3,lands_in,«1.3»
+O11,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L543 @88f8b11
+O11,LAY:1.3,lands_in,"«1.3», «4.4»"
+O11,LAY:4.4,lands_in,"«1.3», «4.4»"
+O12,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L648 @88f8b11
+O12,LAY:1.2,lands_in,«1.2»
+O13,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L1210 @88f8b11
+O13,LAY:1.2,lands_in,«1.2»
+O13,CON:C5,in_conflict,conflict (word): a third sense of «mirror» (C5)
+O14,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L1855 @88f8b11
+O14,LAY:1.3,lands_in,«1.3 Физическая формализация»
+O15,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L10429 @88f8b11
+O15,LAY:1.2,lands_in,"«1.2», «1.6»"
+O15,LAY:1.6,lands_in,"«1.2», «1.6»"
+O16,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L10433 @88f8b11
+O16,LAY:1.1,lands_in,«1.1»
+O16,E07,duplicate_of,duplicate: E07
+O17,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L10434 @88f8b11
+O17,LAY:1.1,lands_in,«1.1»
+O17,E01,refers_to,named in the inventory row
+O17,CON:C21,in_conflict,"conflict: «any whole, from a person to a planet» (E01) vs only open subsystems return (C21)"
+O18,DOC:docs/01-vision/universal_ontology_formalization.md,homed_in,docs/01-vision/universal_ontology_formalization.md L10438 @88f8b11
+O18,LAY:1.2,lands_in,«1.2»
+P01,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L21 @88f8b11
+P01,LAY:6.1,lands_in,«6.1»
+P02,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L41 @88f8b11
+P02,LAY:6.1,lands_in,«6.1»
+P03,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L78 @88f8b11
+P03,MAP:unplaced,unplaced_on_map,— (personal)
+P04,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L235 @88f8b11
+P04,SEC:1,lands_in,"spans 1, 3, 5, 6"
+P04,SEC:3,lands_in,"spans 1, 3, 5, 6"
+P04,SEC:5,lands_in,"spans 1, 3, 5, 6"
+P04,SEC:6,lands_in,"spans 1, 3, 5, 6"
+P04,MT01,duplicate_of,"duplicate: MT01, X10, HM18"
+P04,X10,duplicate_of,"duplicate: MT01, X10, HM18"
+P04,HM18,duplicate_of,"duplicate: MT01, X10, HM18"
+P05,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L98 @88f8b11
+P05,LAY:3.2,lands_in,«3.2»
+P06,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L60 @88f8b11
+P06,LAY:6.1,lands_in,«6.1»
+P07,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L217 @88f8b11
+P07,LAY:3.1,lands_in,«3.1» (Я first)
+P07,S08,duplicate_of,duplicate: S08
+P08,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L5283 @88f8b11
+P08,LAY:6.1,lands_in,«6.1»
+P09,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L7607 @88f8b11
+P09,SEC:1,lands_in,«1.»
+P10,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L7713 @88f8b11
+P10,LAY:6.1,lands_in,«6.1»
+P10,U14,duplicate_of,duplicate: U14
+P11,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L7803 @88f8b11
+P11,LAY:6.1,lands_in,"«6.1», «4.4»"
+P11,LAY:4.4,lands_in,"«6.1», «4.4»"
+P11,HM57,duplicate_of,"duplicate: HM57, U10–U14"
+P11,U10,duplicate_of,"duplicate: HM57, U10–U14"
+P11,U14,duplicate_of,"duplicate: HM57, U10–U14"
+P12,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L565 @88f8b11
+P12,LAY:6.1,lands_in,«6.1»
+P12,HM07,duplicate_of,duplicate: HM07
+P13,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9019 @88f8b11
+P13,LAY:6.1,lands_in,«6.1»
+P13,X06,duplicate_of,duplicate: family of cycles (X06)
+P14,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10282 @88f8b11
+P14,LAY:3.2,lands_in,«3.2»
+P14,CON:C0,in_conflict,conflict: candidate primitive «birth of a whole» vs approved «a whole returning to its etalon» (C0)
+P15,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9283 @88f8b11
+P15,LAY:1.6,lands_in,«1.6»
+P16,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9923 @88f8b11
+P16,LAY:3.2,lands_in,«3.2»
+P16,CON:C10,in_conflict,conflict: names of the loop (C10)
+P17,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10118 @88f8b11
+P17,LAY:3.4,lands_in,"«3.4», «4.2»"
+P17,LAY:4.2,lands_in,"«3.4», «4.2»"
+P18,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10569 @88f8b11
+P18,LAY:3.7,lands_in,"«3.7», «6.2»"
+P18,LAY:6.2,lands_in,"«3.7», «6.2»"
+P19,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10674 @88f8b11
+P19,LAY:6.5,lands_in,«6.5»
+P20,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10699 @88f8b11
+P20,LAY:1.6,lands_in,«1.6»; governs all
+P20,CON:C10,in_conflict,conflict: grammar named «etalon + measure + step» here vs «Etalon · Mirror · Shift» (etalon.md); cites holonavigation as «See · Direct · Act» (C10)
+P21,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10309 @88f8b11
+P21,LAY:3.1,lands_in,«3.1 … пара»
+P21,U04,duplicate_of,duplicate: U04
+P22,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10451 @88f8b11
+P22,MAP:top,lands_in,top line
+P22,E12,duplicate_of,duplicate: E12
+P23,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10616 @88f8b11
+P23,LAY:3.3,lands_in,"«3.3», «3.4»"
+P23,LAY:3.4,lands_in,"«3.3», «3.4»"
+P24,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9566 @88f8b11
+P24,LAY:3.5,lands_in,"«3.5», «2.10»"
+P24,LAY:2.10,lands_in,"«3.5», «2.10»"
+P25,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9376 @88f8b11
+P25,SEC:3,lands_in,«3.»
+P25,T03,duplicate_of,duplicate: T03
+P26,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10090 @88f8b11
+P26,LAY:6.5,lands_in,«6.5»
+P27,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L7929 @88f8b11
+P27,LAY:3.5,lands_in,«3.5»
+P27,H01,duplicate_of,duplicate: H01
+P28,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10059 @88f8b11
+P28,LAY:5.4,lands_in,«5.4»
+P28,E11,duplicate_of,"duplicate: E11, H08"
+P28,H08,duplicate_of,"duplicate: E11, H08"
+P29,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L1136 @88f8b11
+P29,LAY:4.4,lands_in,«4.4»
+P29,CON:C12,in_conflict,conflict: 26 vs 27 (C12)
+P30,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10471 @88f8b11
+P30,LAY:4.6,lands_in,«4.6»
+P30,G21,refers_to,named in the inventory row
+P30,CON:C11,in_conflict,conflict: credit packs (G21) (C11)
+P31,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L7447 @88f8b11
+P31,LAY:1.6,lands_in,«1.6»
+P31,U06,refers_to,named in the inventory row
+P32,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9650 @88f8b11
+P32,SEC:4,lands_in,«4.»
+P33,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L10184 @88f8b11
+P33,LAY:2.2,lands_in,«2.2 ③»
+P34,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L35 @88f8b11
+P34,MAP:unplaced,unplaced_on_map,—
+P34,CON:C18,in_conflict,conflict: C18
+P35,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L7508 @88f8b11
+P35,LAY:5.6,lands_in,«5.6»
+P36,DOC:docs/01-vision/phase_shift_technology_library.md,homed_in,docs/01-vision/phase_shift_technology_library.md L9740 @88f8b11
+P36,LAY:6.1,lands_in,«6.1»
+P36,A06,duplicate_of,duplicate: A06
+S00,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L418 @88f8b11
+S00,MAP:top,lands_in,— (no sector; top line «Я» at most)
+S01,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L10 @88f8b11
+S01,LAY:5.1,lands_in,"«5.1», «5.2»"
+S01,LAY:5.2,lands_in,"«5.1», «5.2»"
+S01,E04,duplicate_of,duplicate: etalon.md seven steps 1–3 (E04)
+S02,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L319 @88f8b11
+S02,LAY:5.5,lands_in,«5.5 Модульная коллаборация»
+S03,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L131 @88f8b11
+S03,LAY:4.4,lands_near,— (closest «4.4»)
+S03,CON:C13,in_conflict,"conflict: third depth named Consequence, Implications and Nth-Degree in different places (C13)"
+S04,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L692 @88f8b11
+S04,MAP:unplaced,unplaced_on_map,— (no capture/pricing layer)
+S05,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L61 @88f8b11
+S05,LAY:5.1,lands_in,«5.1»
+S06,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L62 @88f8b11
+S06,LAY:5.3,lands_in,«5.3 Эталон «Экскалибур» / PMF»
+S06,CON:C3,in_conflict,"conflict: 3 steps here, 5 at L587, Excalibur «at the end of the hero's journey» (L580) vs business at step (4) of 7 in map 2.2 (C3)"
+S07,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L581 @88f8b11
+S07,MAP:unplaced,unplaced_on_map,—
+S08,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L132 @88f8b11
+S08,LAY:3.1,lands_in,«3.1 Я → …» (Я first)
+S08,P07,duplicate_of,duplicate: PST Recursive Truth (P07); moonshot BIG IDEA #1
+S09,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L714 @88f8b11
+S09,LAY:4.4,lands_in,«4.4»
+S09,CON:C12,in_conflict,"conflict: «12×7» here vs historical v1.4 «12×6» (CLAUDE.md, holomap); «26-perspective» at L721 vs 27 (C12)"
+S10,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L730 @88f8b11
+S10,LAY:1.6,lands_in,"«1.6», «3.2»"
+S10,LAY:3.2,lands_in,"«1.6», «3.2»"
+S11,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L209 @88f8b11
+S11,LAY:3.1,lands_in,«3.1 … сеть деревень и регионов»
+S11,CON:C15,in_conflict,conflict: the project's name (C15)
+S12,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L215 @88f8b11
+S12,LAY:4.4,lands_in,"«4.4», «4.3»"
+S12,LAY:4.3,lands_in,"«4.4», «4.3»"
+S13,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L748 @88f8b11
+S13,LAY:4.4,lands_in,«4.4»
+S14,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L746 @88f8b11
+S14,MAP:unplaced,unplaced_on_map,— (sector 4 is the user's AI)
+S15,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L137 @88f8b11
+S15,MAP:unplaced,unplaced_on_map,—
+S16,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L82 @88f8b11
+S16,LAY:2.1,lands_in,"«2.1», «2.10»"
+S16,LAY:2.10,lands_in,"«2.1», «2.10»"
+S16,CON:C6,in_conflict,"conflict: «2.9 Без XP, уровней…» (C6)"
+S17,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L609 @88f8b11
+S17,LAY:3.1,lands_in,«3.1»
+S17,CON:C9,in_conflict,conflict: scale ladders (C9)
+S18,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L615 @88f8b11
+S18,LAY:5.1,lands_in,"5 (5.1, 5.5)"
+S18,LAY:5.5,lands_in,"5 (5.1, 5.5)"
+S18,CON:C0,in_conflict,"conflict: L0–L5 here, L0–L6 in the AI taxonomy; another use of «primitives» (C0)"
+S19,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L614 @88f8b11
+S19,LAY:5.6,lands_in,«5.6»
+S19,CON:C8,in_conflict,conflict: what the 10% is (C8)
+S20,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L631 @88f8b11
+S20,LAY:3.5,lands_in,"«3.5», «4.2»"
+S20,LAY:4.2,lands_in,"«3.5», «4.2»"
+S21,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L725 @88f8b11
+S21,LAY:2.11,lands_near,— (nearest «2.11»)
+S22,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L592 @88f8b11
+S22,LAY:5.2,lands_in,"«5.2», «5.4»"
+S22,LAY:5.4,lands_in,"«5.2», «5.4»"
+S22,CON:C3,in_conflict,conflict: another seven (C3)
+S23,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L594 @88f8b11
+S23,LAY:6.2,lands_in,«6.2»
+S24,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L688 @88f8b11
+S24,LAY:1.5,lands_near,— (nearest 1.5)
+S25,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L729 @88f8b11
+S25,MAP:unplaced,unplaced_on_map,—
+S26,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L716 @88f8b11
+S26,MAP:top,lands_in,top line «МЕТА-ЭТАЛОН»; 3
+S26,CON:C14,in_conflict,"conflict: one thing, several names (Prime Radiant / universal etalon / Meta-Etalon) (C14)"
+S27,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L718 @88f8b11
+S27,LAY:1.2,lands_in,«1.2»
+S28,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L717 @88f8b11
+S28,SEC:1,lands_in,1 → 3 → 6 (roughly)
+S28,SEC:3,lands_in,1 → 3 → 6 (roughly)
+S28,SEC:6,lands_in,1 → 3 → 6 (roughly)
+S28,P04,duplicate_of,duplicate: P04
+S29,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L731 @88f8b11
+S29,LAY:1.6,lands_in,«1.6»
+S30,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L267 @88f8b11
+S30,LAY:4.5,lands_in,"«4.5», «6.5»"
+S30,LAY:6.5,lands_in,"«4.5», «6.5»"
+S31,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L480 @88f8b11
+S31,MAP:unplaced,unplaced_on_map,—
+S32,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L444 @88f8b11
+S32,MAP:unplaced,unplaced_on_map,—
+S33,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L458 @88f8b11
+S33,MAP:unplaced,unplaced_on_map,—
+S34,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L673 @88f8b11
+S34,LAY:5.5,lands_in,"«5.5», «5.6»"
+S34,LAY:5.6,lands_in,"«5.5», «5.6»"
+S35,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L790 @88f8b11
+S35,MAP:unplaced,unplaced_on_map,—
+S36,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L791 @88f8b11
+S36,LAY:1.6,lands_in,«1.6»
+S37,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L796 @88f8b11
+S37,LAY:6.1,lands_in,«6.1»
+S38,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L785 @88f8b11
+S38,LAY:2.10,lands_in,«2.10»
+S39,DOC:docs/02-strategy/sacred_space_map.md,homed_in,docs/02-strategy/sacred_space_map.md L869 @88f8b11
+S39,LAY:6.6,lands_in,«6.6»
+S39,G44,duplicate_of,"duplicate: G44, MT Equilibrium"
+A01,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L11 @88f8b11
+A01,MAP:unplaced,unplaced_on_map,—
+A01,G45,refers_to,named in the inventory row
+A02,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L144 @88f8b11
+A02,MAP:unplaced,unplaced_on_map,—
+A03,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L83 @88f8b11
+A03,LAY:4.5,lands_in,«4.5» (partly)
+A04,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L148 @88f8b11
+A04,LAY:4.4,lands_in,«4.4» (weak)
+A04,CON:C16,in_conflict,conflict: the canon calls the doc a forecast («Where AI goes and how it plays out»); it is a snapshot diff (C16)
+A05,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L151 @88f8b11
+A05,LAY:4.1,lands_in,not «4.1»
+A05,CON:C16,in_conflict,"conflict: canon puts it under face 4 (Theory), not sector 4 (C16)"
+A06,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L271 @88f8b11
+A06,LAY:6.1,lands_in,«6.1» (Tech 177); 3b looks like «5.2»
+A06,LAY:5.2,lands_in,«6.1» (Tech 177); 3b looks like «5.2»
+A07,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L311 @88f8b11
+A07,LAY:6.1,lands_in,«6.1»
+A08,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L313 @88f8b11
+A08,LAY:5.5,lands_in,"«5.5», «5.6»"
+A08,LAY:5.6,lands_in,"«5.5», «5.6»"
+A09,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L328 @88f8b11
+A09,LAY:6.1,lands_in,«6.1»
+A10,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L362 @88f8b11
+A10,MAP:unplaced,unplaced_on_map,—
+A11,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L379 @88f8b11
+A11,LAY:1.6,lands_in,«1.6»
+A11,CON:C0,in_conflict,conflict: a third meaning of «primitive» (C0)
+A12,DOC:docs/ai/taxonomy_v0_2026-10.md,homed_in,docs/ai/taxonomy_v0_2026-10.md L398 @88f8b11
+A12,LAY:1.4,lands_in,«1.4» (weak)
+GB01,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L9 @88f8b11
+GB01,LAY:2.1,lands_in,«2.1»
+GB02,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L13 @88f8b11
+GB02,LAY:2.2,lands_in,«2.2»
+GB02,CON:C3,in_conflict,conflict: seven words ≠ map's seven steps (C3)
+GB03,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L58 @88f8b11
+GB03,LAY:5.1,lands_in,«5.1»
+GB04,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L77 @88f8b11
+GB04,LAY:2.5,lands_in,«2.5 … 5 элементов»
+GB04,GB33,refers_to,named in the inventory row
+GB05,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L83 @88f8b11
+GB05,LAY:5.1,lands_in,«5.1» (weak)
+GB05,CON:C6,in_conflict,conflict: «level on each path» (L89) vs 2.9 (C6)
+GB06,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L107 @88f8b11
+GB06,LAY:2.2,lands_in,"top line «ВХОДЫ (дверь)», «2.2»"
+GB06,CON:C3,in_conflict,conflict: 4 levels as another stage count (C3)
+GB07,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L115 @88f8b11
+GB07,LAY:2.3,lands_in,«2.3»
+GB08,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L178 @88f8b11
+GB08,LAY:2.9,lands_in,«2.9»
+GB08,CON:C6,in_conflict,"conflict: level redefined as average (L1278), word dropped (L1431); vs map 2.9 (C6)"
+GB09,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L200 @88f8b11
+GB09,LAY:2.9,lands_in,«2.9»
+GB10,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L243 @88f8b11
+GB10,LAY:2.4,lands_in,"«2.4», «1.6»"
+GB10,LAY:1.6,lands_in,"«2.4», «1.6»"
+GB10,CON:C0,in_conflict,conflict: etalon.md «Инвариант всей системы: возвращение к эталону самости» (C0)
+GB11,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L265 @88f8b11
+GB11,LAY:2.2,lands_in,«2.2»
+GB11,CON:C3,in_conflict,conflict: four acts vs seven steps (C3)
+GB12,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L292 @88f8b11
+GB12,LAY:2.6,lands_in,«2.6»
+GB13,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L297 @88f8b11
+GB13,LAY:2.6,lands_in,«2.6 … дом»
+GB14,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L324 @88f8b11
+GB14,LAY:2.2,lands_in,«2.2 ③ rites of passage»
+GB15,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L333 @88f8b11
+GB15,LAY:2.2,lands_in,«2.2»
+GB16,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L356 @88f8b11
+GB16,LAY:2.2,lands_in,«2.2 (6)» (weak)
+GB17,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L372 @88f8b11
+GB17,LAY:2.2,lands_in,«2.2»
+GB17,CON:C3,in_conflict,"conflict: 14 steps vs 7, Gift Path, 13 quests, Funnel v2 (C3)"
+GB18,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L375 @88f8b11
+GB18,LAY:3.5,lands_in,"«3.5», «3.7»"
+GB18,LAY:3.7,lands_in,"«3.5», «3.7»"
+GB18,CON:C5,in_conflict,conflict: two module grammars (module-form vs Etalon · Mirror · Shift) (C5)
+GB19,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L376 @88f8b11
+GB19,LAY:2.5,lands_in,«2.5»
+GB20,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L378 @88f8b11
+GB20,LAY:2.9,lands_in,«2.9»
+GB20,CON:C6,in_conflict,conflict: «Streaks and numbers are allowed» (L1230) (C6)
+GB21,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L579 @88f8b11
+GB21,LAY:2.3,lands_in,"«2.3», «2.5»"
+GB21,LAY:2.5,lands_in,"«2.3», «2.5»"
+GB22,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L621 @88f8b11
+GB22,LAY:2.7,lands_in,«2.7»
+GB23,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L636 @88f8b11
+GB23,LAY:2.6,lands_in,"«2.6», «2.12»"
+GB23,LAY:2.12,lands_in,"«2.6», «2.12»"
+GB24,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L647 @88f8b11
+GB24,LAY:5.1,lands_in,«5.1» (weak)
+GB24,CON:C5,in_conflict,conflict: «nobody names their own invariant alone» vs Mirror «seen by the whole itself» (C5)
+GB25,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L673 @88f8b11
+GB25,LAY:5.1,lands_in,«5.1»
+GB26,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L696 @88f8b11
+GB26,LAY:2.2,lands_in,«2.2 (5)» (weak)
+GB27,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L697 @88f8b11
+GB27,LAY:3.5,lands_in,«3.5»
+GB28,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L698 @88f8b11
+GB28,LAY:2.4,lands_in,«2.4»
+GB29,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L703 @88f8b11
+GB29,LAY:6.6,lands_in,«6.6»
+GB30,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L755 @88f8b11
+GB30,LAY:2.8,lands_in,"«2.8», «3.1»"
+GB30,LAY:3.1,lands_in,"«2.8», «3.1»"
+GB30,G31,refers_to,named in the inventory row
+GB31,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L806 @88f8b11
+GB31,LAY:3.5,lands_in,"«3.5», «6.1»"
+GB31,LAY:6.1,lands_in,"«3.5», «6.1»"
+GB32,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1011 @88f8b11
+GB32,LAY:4.1,lands_in,"«4.1», «4.3»"
+GB32,LAY:4.3,lands_in,"«4.1», «4.3»"
+GB33,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1118 @88f8b11
+GB33,LAY:2.2,lands_in,"«2.2 (4)», «5.3»"
+GB33,LAY:5.3,lands_in,"«2.2 (4)», «5.3»"
+GB33,CON:C3,in_conflict,"conflict: heading says 22 steps, table lists 24; vs 2.9 (C3, C6)"
+GB33,CON:C6,in_conflict,"conflict: heading says 22 steps, table lists 24; vs 2.9 (C3, C6)"
+GB34,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1222 @88f8b11
+GB34,LAY:2.8,lands_in,"«2.8», «2.9»"
+GB34,LAY:2.9,lands_in,"«2.8», «2.9»"
+GB34,GB09,duplicate_of,"duplicate: GB09, G20"
+GB34,G20,duplicate_of,"duplicate: GB09, G20"
+GB35,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1225 @88f8b11
+GB35,LAY:2.2,lands_in,"«2.2», «2.10»"
+GB35,LAY:2.10,lands_in,"«2.2», «2.10»"
+GB36,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1227 @88f8b11
+GB36,LAY:3.1,lands_in,«3.1»
+GB36,CON:C9,in_conflict,conflict: 3 scales vs 5 (C9)
+GB37,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1275 @88f8b11
+GB37,LAY:5.1,lands_in,«5.1»
+GB38,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1346 @88f8b11
+GB38,LAY:2.2,lands_in,«2.2»
+GB38,CON:C3,in_conflict,conflict: 13 vs 7 (C3)
+GB39,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1383 @88f8b11
+GB39,LAY:2.15,lands_in,"«2.15», «5.7»"
+GB39,LAY:5.7,lands_in,"«2.15», «5.7»"
+GB40,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1437 @88f8b11
+GB40,LAY:2.2,lands_in,"«2.2 ③ (6)», «6.6»"
+GB40,LAY:6.6,lands_in,"«2.2 ③ (6)», «6.6»"
+GB40,G19,refers_to,named in the inventory row
+GB41,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1432 @88f8b11
+GB41,LAY:2.13,lands_in,«2.13»
+GB42,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1435 @88f8b11
+GB42,LAY:2.14,lands_in,"«2.14», «2.7»"
+GB42,LAY:2.7,lands_in,"«2.14», «2.7»"
+GB43,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1460 @88f8b11
+GB43,LAY:2.5,lands_in,«2.5»
+GB43,E18,duplicate_of,duplicate: E18 (five parts)
+GB44,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1493 @88f8b11
+GB44,LAY:4.2,lands_in,"«4.», «4.2»"
+GB45,DOC:docs/02-strategy/game_of_being_you.md,homed_in,docs/02-strategy/game_of_being_you.md L1517 @88f8b11
+GB45,LAY:2.5,lands_in,«2.5»
+GB45,GB04,refers_to,named in the inventory row
+T01,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L8 @88f8b11
+T01,LAY:3.2,lands_in,«3.2»
+T01,N27,refers_to,named in the inventory row
+T02,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L6 @88f8b11
+T02,MAP:top,lands_in,top line
+T03,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L59 @88f8b11
+T03,SEC:3,lands_in,«3. Мета-эталон»
+T04,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L61 @88f8b11
+T04,LAY:3.2,lands_in,«3.2»
+T05,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L80 @88f8b11
+T05,LAY:3.2,lands_in,«3.2 … ФОРМА»
+T06,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L94 @88f8b11
+T06,LAY:6.1,lands_in,"«6.1», «6.2»"
+T06,LAY:6.2,lands_in,"«6.1», «6.2»"
+T06,CON:C18,in_conflict,"conflict: «174 numbered technologies» here vs 183 (PST header), 129 (PST quadrant), ~200 (etalon.md), 205 actual (C18)"
+T07,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L98 @88f8b11
+T07,LAY:3.5,lands_in,«3.5»
+T07,GB31,refers_to,named in the inventory row
+T08,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L99 @88f8b11
+T08,LAY:6.5,lands_in,«6.5»
+T09,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L116 @88f8b11
+T09,SEC:3,lands_in,«3. Мета-эталон»
+T10,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L126 @88f8b11
+T10,LAY:1.6,lands_in,«1.6»
+T10,CON:C0,in_conflict,conflict: «Everything we build is assembled from five primitives» vs «Everything we build helps a whole return to itself» (C0)
+T11,DOC:docs/templates/meta-template.md,homed_in,docs/templates/meta-template.md L137 @88f8b11
+T11,LAY:5.1,lands_in,"5.1, 2, 4, 2.6"
+T11,LAY:2.6,lands_in,"5.1, 2, 4, 2.6"
+T11,N21,duplicate_of,duplicate: N21
+R01,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L1 @88f8b11
+R01,MAP:unplaced,unplaced_on_map,—
+R01,CON:C15,in_conflict,conflict: the project's name (C15)
+R02,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L71 @88f8b11
+R02,SEC:5,lands_in,«5.»
+R03,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L81 @88f8b11
+R03,MAP:top,lands_in,top line
+R04,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L241 @88f8b11
+R04,SEC:3,lands_in,«3.»
+R05,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L254 @88f8b11
+R05,LAY:2.12,lands_in,"«2.12», «3.3»"
+R05,LAY:3.3,lands_in,"«2.12», «3.3»"
+R06,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L269 @88f8b11
+R06,MAP:unplaced,unplaced_on_map,—
+R07,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L279 @88f8b11
+R07,SEC:2,lands_in,«2.»
+R08,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L288 @88f8b11
+R08,LAY:6.3,lands_in,«6.3»
+R09,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L295 @88f8b11
+R09,LAY:1.7,lands_in,«1.7»
+R10,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L303 @88f8b11
+R10,LAY:4.2,lands_in,"«4.2», «3.4»"
+R10,LAY:3.4,lands_in,"«4.2», «3.4»"
+R11,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L312 @88f8b11
+R11,LAY:3.4,lands_in,«3.4»
+R12,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L324 @88f8b11
+R12,LAY:4.2,lands_in,«4.2»
+R13,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L337 @88f8b11
+R13,LAY:6.5,lands_in,«6.5»
+R14,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L351 @88f8b11
+R14,LAY:2.13,lands_in,"2.13–2.15, 5.2, 5.7"
+R14,LAY:2.15,lands_in,"2.13–2.15, 5.2, 5.7"
+R14,LAY:5.2,lands_in,"2.13–2.15, 5.2, 5.7"
+R14,LAY:5.7,lands_in,"2.13–2.15, 5.2, 5.7"
+R15,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L360 @88f8b11
+R15,SEC:3,lands_in,«3.»
+R16,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L375 @88f8b11
+R16,SEC:2,lands_in,«2.»
+R17,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L387 @88f8b11
+R17,LAY:6.5,lands_in,"«6.5», «4.»"
+R18,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L402 @88f8b11
+R18,LAY:5.6,lands_in,«5.6 … самоорганизация»
+R19,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L410 @88f8b11
+R19,LAY:5.4,lands_in,"«5.4», «5.6»"
+R19,LAY:5.6,lands_in,"«5.4», «5.6»"
+R20,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L718 @88f8b11
+R20,LAY:6.3,lands_in,«6.3»; —
+R21,DOC:docs/02-strategy/roadmap.md,homed_in,docs/02-strategy/roadmap.md L1110 @88f8b11
+R21,MAP:unplaced,unplaced_on_map,—
+TOE:A1,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A1,TOE:A6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A1,TOE:C1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A2,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A2,TOE:A6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A2,TOE:A8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A3,TOE:A12,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A3,TOE:A4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A3,TOE:B4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A3,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A3,TOE:E1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A4,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A4,TOE:B11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A5,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A5,TOE:A9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A5,TOE:D2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A6,TOE:A7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A6,TOE:A9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A6,TOE:B10,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A7,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A7,TOE:A6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A8,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A8,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A8,TOE:A9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A8,TOE:B13,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A8,TOE:B2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A9,TOE:A10,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A9,TOE:A2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A9,TOE:A8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A9,TOE:B4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A10,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A10,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A10,TOE:A8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A11,TOE:A10,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A11,TOE:A12,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A11,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A11,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A12,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A12,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A12,TOE:B11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A12,TOE:B3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A13,TOE:B8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A13,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A14,TOE:A1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A14,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:A14,TOE:C4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B1,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B1,TOE:A8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B1,TOE:B2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B1,TOE:B3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B2,TOE:A9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B2,TOE:B11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B2,TOE:B4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B2,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B3,TOE:A12,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B3,TOE:B1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B4,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B4,TOE:A8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B4,TOE:B1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B4,TOE:B13,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B4,TOE:B2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B5,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B5,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B5,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B5,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B6,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B6,TOE:B7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B6,TOE:B8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B6,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B6,TOE:D1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B7,TOE:A13,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B7,TOE:B10,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B7,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B7,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B8,TOE:A13,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B8,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B8,TOE:B7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B8,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B8,TOE:D1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B9,TOE:B5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B9,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B9,TOE:B7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B9,TOE:F4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B10,TOE:A6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B10,TOE:C6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B10,TOE:D6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B11,TOE:A12,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B11,TOE:B12,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B11,TOE:B2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B11,TOE:C4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B12,TOE:B11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B13,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:B13,TOE:B4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C1,TOE:A1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C1,TOE:C2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C1,TOE:C3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C1,TOE:D7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C2,TOE:A5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C2,TOE:B8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C2,TOE:C3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C2,TOE:D2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C3,TOE:A11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C3,TOE:C2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C3,TOE:D2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C4,TOE:A14,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C4,TOE:B11,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C4,TOE:C5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C4,TOE:D7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C5,TOE:B13,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C5,TOE:C4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C5,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C5,TOE:E3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C6,TOE:B10,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C6,TOE:C7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C6,TOE:D5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C7,TOE:C6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:C7,TOE:E1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D1,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D1,TOE:B8,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D1,TOE:D2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D2,TOE:C3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D2,TOE:D1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D2,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D2,TOE:D5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D3,TOE:A13,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D3,TOE:C5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D3,TOE:D2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D3,TOE:D4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D4,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D4,TOE:F4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D5,TOE:B2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D5,TOE:C6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D5,TOE:D2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D6,TOE:A6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D6,TOE:B10,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D6,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D7,TOE:A9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:D7,TOE:C1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E1,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E1,TOE:C7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E1,TOE:E2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E1,TOE:E4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E2,TOE:E1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E2,TOE:E3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E2,TOE:E5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E3,TOE:B6,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E3,TOE:B7,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E3,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E3,TOE:C5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E3,TOE:E2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E4,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E4,TOE:E1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:E4,TOE:F3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F1,TOE:C2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F1,TOE:F2,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F2,TOE:F1,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F2,TOE:F3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F3,TOE:A3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F3,TOE:E4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F4,TOE:B5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F4,TOE:B9,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F4,TOE:D3,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F4,TOE:D4,toe_stated_link,Links (stated) in toe_v1_glossary.md
+TOE:F5,TOE:E5,toe_stated_link,Links (stated) in toe_v1_glossary.md
+X04,TOE:C1,toe_related_guess,"name shares title terms hologr,holon,princi (Evolver, guess)"
+O08,TOE:C1,toe_related_guess,"name shares title terms hologr,princi (Evolver, guess)"
+N27,TOE:C5,toe_related_guess,"name shares title terms cycle,holon (Evolver, guess)"
+X06,TOE:C5,toe_related_guess,"name shares title terms cycle,holon (Evolver, guess)"
+O11,TOE:C5,toe_related_guess,"name shares title terms cycle,holon (Evolver, guess)"
+HM55,TOE:C7,toe_related_guess,"name shares title terms invari,prime (Evolver, guess)"
+O08,TOE:C7,toe_related_guess,"name shares title terms invari,prime (Evolver, guess)"
+X08,TOE:D2,toe_related_guess,"name shares title terms holoni,seeing (Evolver, guess)"
+O09,TOE:D3,toe_related_guess,"name shares title terms number,prisms (Evolver, guess)"
+N07,TOE:D5,toe_related_guess,"name shares title terms trinit,triple (Evolver, guess)"
+X07,TOE:D6,toe_related_guess,"name shares title terms anatom,rosett,stone,toroid,tradit (Evolver, guess)"
+O08,TOE:D6,toe_related_guess,"name shares title terms rosett,stone (Evolver, guess)"
+E03,TOE:E1,toe_related_guess,"name shares title terms etalon,invari,return (Evolver, guess)"
+E05,TOE:E1,toe_related_guess,"name shares title terms etalon,return (Evolver, guess)"
+G09,TOE:E1,toe_related_guess,"name shares title terms etalon,return (Evolver, guess)"
+O17,TOE:E1,toe_related_guess,"name shares title terms etalon,return (Evolver, guess)"
+E02,TOE:E2,toe_related_guess,"name shares title terms calibr,etalon (Evolver, guess)"
+O16,TOE:E4,toe_related_guess,"name shares title terms etalon,univer (Evolver, guess)"
+O17,TOE:E4,toe_related_guess,"name shares title terms etalon,univer (Evolver, guess)"
+M01,TOE:E5,toe_related_guess,"name shares title terms everyt,theory (Evolver, guess)"
+G01,TOE:E5,toe_related_guess,"name shares title terms everyt,theory (Evolver, guess)"
+HM42,TOE:F1,toe_related_guess,"name shares title terms discov,recogn (Evolver, guess)"
+M45,TOE:F4,toe_related_guess,"name shares title terms phase,shift,techno (Evolver, guess)"
+E11,TOE:F4,toe_related_guess,"name shares title terms shift,techno (Evolver, guess)"
+G30,TOE:F4,toe_related_guess,"name shares title terms cycle,phase (Evolver, guess)"
+G43,TOE:F4,toe_related_guess,"name shares title terms phase,shift,techno (Evolver, guess)"
+N27,TOE:F4,toe_related_guess,"name shares title terms cycle,facet (Evolver, guess)"
+X09,TOE:F4,toe_related_guess,"name shares title terms phase,shift,techno (Evolver, guess)"
+P01,TOE:F4,toe_related_guess,"name shares title terms phase,shift,techno (Evolver, guess)"
+P05,TOE:F4,toe_related_guess,"name shares title terms facet,techno (Evolver, guess)"
+P13,TOE:F4,toe_related_guess,"name shares title terms cycle,techno,triang (Evolver, guess)"
+P17,TOE:F4,toe_related_guess,"name shares title terms shift,techno (Evolver, guess)"
+P23,TOE:F4,toe_related_guess,"name shares title terms facet,techno (Evolver, guess)"
+P24,TOE:F4,toe_related_guess,"name shares title terms shift,techno (Evolver, guess)"
+P28,TOE:F4,toe_related_guess,"name shares title terms shift,techno (Evolver, guess)"
+T06,TOE:F4,toe_related_guess,"name shares title terms shift,techno (Evolver, guess)"
+E01,TOE:E2,quoted_in_toe_v1,same quoted passage
+O02,TOE:F2,quoted_in_toe_v1,same quoted passage

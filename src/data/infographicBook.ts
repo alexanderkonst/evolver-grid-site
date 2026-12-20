@@ -100,6 +100,7 @@ export const BOOK_CHAPTERS: BookChapter[] = [
     cards: [
       { id: "S01", title: "You're not lost. You're unnamed.", caption: "The problem isn't a lack of genius. Most people have never had it named.", image: "/infographics/book/see-yourself/S01.png", status: "draft v1" },
       { id: "uniqueness-outgrown", title: "An old name stops fitting because you've grown", caption: "Nobody resonates at zero. You walked a path; the old sentence just expired.", image: "/infographics/book/see-yourself/uniqueness-outgrown.png", status: "approved v1" },
+      { id: "uniqueness-visibility", title: "You say who you are one step more exactly", caption: "Find where it shows. Feel it in your body.", image: "/infographics/book/see-yourself/uniqueness-visibility.png", status: "draft v1" },
     ],
   },
   {

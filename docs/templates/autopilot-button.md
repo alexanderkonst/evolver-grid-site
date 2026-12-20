@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: autopilot-button
 button: "🛫 Autopilot: the roadmap, followed by itself"
-version: 0.1.0
+version: 0.6.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: console-button
@@ -14,7 +14,7 @@ output: "A pass: items built or moved on, a compact show of every change, the ro
 examples: []
 feeds: []
 summary: "The Roadmap Autopilot as a button: autonomous following of the roadmap (read, pick, brief agents, build, check, publish, document, enrich), with a mandatory status write-back on every pass, the hold list, and Requirements"
-status: "v0.1 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731)"
+status: "v0.6 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731; judge step added by issue #766)"
 when:
   - task: "Кнопка «Автопилот»: follow the roadmap on its own, build the next items by the etalons, document, and write the latest status into each item touched. Requirements: a roadmap file, repo access, agents (builder and checker), driver tasks (one issue per item), approval rules (the hold list: no outbound letters, warm contacts, LinkedIn, Stripe, money beyond Lovable credits, private data)"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
@@ -47,6 +47,7 @@ Derived from how the Autopilot run on #724 went (read the roadmap, take the next
 | A5 | **Build** | Build to the etalons: the design bar, the product etalons, the best existing implementations on the platform (copy the most successful, not random) | the output exists in the repo |
 | A6 | **Check** | Run the check, quote fresh output (`verification-before-completion`); **design gate:** anything a person sees is cult-level and never AI slop, worked out to the smallest detail (Sasha, 2026-12-19 06:46 MST: «И дизайн чтобы везде был культовые и не ИИ слоповый, а именно проработанный до мелочей, и потом пройденный в браузере по крутанской qa & user testing pathways. Задокументируй это вот еще в кнопку Автопилота»); then walked live in the browser along the QA and user-testing pathways ([qa-pass.md](./qa-pass.md), scout-playtest-review: tester and first-time player, phone and desktop); calibrate against the etalon ([calibration.md](./calibration.md)) | check output quoted; cult-optimisation check passed |
 | A7 | **Publish** | Merge and publish what is ready, on findyourtoptalent.com, within the hold list (§2) | live, or held with the reason |
+| A7a | **Judge (honest judge, roadmap row 15)** | The builder and the orchestrator never set «done». A separate judge that did not build the row checks it (§1.2) and writes PASS or FAIL. Only PASS lets A9 write «done» | a judge verdict with a reason per condition is linked from the row |
 | A8 | **Document** | Document everything carefully: the change, where it lives, how to see it | one link per change |
 | A9 | **Status write-back (mandatory)** | **On each pass, write the latest status into every roadmap item touched** (§1.1). An item read but not changed keeps its line; an item changed has a new line | grep the roadmap for each touched item: the status line carries today's date |
 | A10 | **Enrich** | Update whatever etalon you touched wherever you see potential for enrichment; log in the etalon's changes ([etalon-protocol.md §7](../core/etalon-protocol.md)) | the report lists each etalon touched and what changed, or «nothing to enrich» |
@@ -65,10 +66,34 @@ Every roadmap item carries one status line in this form, at the top of its entry
 | **not started** | decided or asked, no work yet | (nothing) |
 | **in progress** | someone is on it | the issue or PR link (`#NNN`) |
 | **blocked** | cannot move | **by what**: a person's yes, a date, a service, another item |
-| **done** | finished and checked | the link to the result (file, PR, live page) |
+| **done** | finished and checked, **and the judge wrote PASS** (§1.2) | the link to the result (file, PR, live page) and the link to the PASS verdict |
 | **dropped** | will not be done | **why** (in one line; Sasha's words if he said it) |
 
 Rules: the date is the day of the pass (MST). Do not delete the older status line; add the new one above it so the history reads top-down. A status is a timestamped belief: before writing «in progress» or «done», look at the issue, PR or file (memory-hygiene law in `CLAUDE.md`). The roadmap's older items that carry no status line are not an error; the pass gives each one a line the first time it touches it.
+
+### 1.2 The judge step (Sasha, 2026-12-19 15:33 CST: «Перейми»; roadmap row 15)
+The human reads a short contract, not the code. So the one who builds never says «done». **General etalon: [honest-judge.md](./honest-judge.md)** (any item, not only roadmap rows); since 2026-12-19 17:20 CST the judge runs as its own task «СУДЬЯ», not inside the pass.
+
+1. **Who.** The builder and the orchestrator never set «done», not even on a docs row. A **separate judge agent that did not build the row** does (a fresh run, not the builder's thread). The judge is picked by the same no-idle rule as A4.
+2. **What it checks.**
+   - **The contract** of the row, one line in rule 11 form: **Когда · Было: мог · Стало: могу**, with the row's acceptance checks. A row without a contract has no PASS: the judge returns FAIL with the reason «no contract». Contracts live on the row, or in `docs/02-strategy/row-contracts-2026-12.md` for rows whose table cells stay untouched.
+   - **The six Bar conditions** («Bar for every row» above the December table in `docs/02-strategy/roadmap.md`): (1) serves the player path and the quests; (2) any shift sits on the skill tree in rule 11; (3) the hidden initiation, unnamed; (4) the cult check; (5) design finished to the etalon bar; (6) walked live.
+3. **The live walk.** For anything a person sees, the judge opens the live path in a browser and walks it **as a tester and as a first-time player, on phone and on desktop** ([qa-pass.md](./qa-pass.md), scout-playtest-review). For a docs-only row the judge writes «6: not applicable, docs only» with that reason, and checks the files instead. The builder's own screenshots never count.
+4. **The verdict.** **PASS** or **FAIL**, with **a reason per condition**: the contract and Bar 1–6, seven lines, each `PASS` or `FAIL` plus one sentence of evidence (a link, a quoted output, a screenshot). One FAIL makes the whole verdict FAIL.
+5. **FAIL.** The row returns to **in progress** (§1.1), the status line carries the FAIL reasons and the verdict link, and the builder fixes it. The judge does not fix anything.
+6. **Two FAILs on the same reason** (the same condition, the same defect): the pass stops retrying and writes one line into `docs/02-strategy/autopilot-pile.md` (what, why it is critical, options, the recommendation); the row stays **in progress** and the pass goes to the next row.
+7. **The judge changes nothing.** It reads, walks and writes the verdict (a comment on the issue or PR, or one verdict file). It does not edit the code, the docs, the roadmap or the status lines; A9 writes the status after the verdict.
+8. **Verdict shape:**
+
+| Check | PASS / FAIL | Reason (one sentence, with evidence) |
+|---|---|---|
+| Contract (Когда · Было · Стало, acceptance checks) | | |
+| Bar 1 · player path and quests | | |
+| Bar 2 · shift in rule 11 | | |
+| Bar 3 · hidden initiation, unnamed | | |
+| Bar 4 · cult check | | |
+| Bar 5 · design finished | | |
+| Bar 6 · live walk (tester + first-time player, phone + desktop) | | |
 
 ## 2. Hold list (what the Autopilot never does alone)
 Sasha, 2026-12-19 01:35 MST: no forks brought to him; he only says «продолжай». These still hold, whatever the pass wants:
@@ -106,6 +131,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 9. A button pass ends with % done and the Hark limit (A12).
 11. Every pass ends with a publish or a stated reason to skip (A13).
 10. Nothing a person sees is called done without the design gate and the browser walk along the QA and user-testing pathways (A6).
+12. No row is called done by its builder or by the orchestrator: every «done» links a PASS from a separate judge (§1.2); a FAIL sent the row back to in progress; two FAILs on one reason are in the pile.
 
 ## 5. Register
 | Button | Category | Icon | Result | Input | Console · suite | Template |
@@ -131,6 +157,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 ## Changes
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-19 | 0.6.0 | Honest judge (roadmap row 15; Sasha 15:33 CST: «Перейми»): step A7a and §1.2; «done» needs a PASS from a separate judge; FAIL returns the row to in progress; two FAILs on one reason go to the pile; the judge changes nothing; Check 12 |
 | 2026-12-19 | 0.5.0 | A14: brief after every button pass (Sasha 12:26 MST) |
 | 2026-12-19 | 0.4.0 | A13: publish the project at the end of every pass (Sasha 06:52 MST) |
 | 2026-12-19 | 0.3.0 | Design gate in A6 and Check 10: cult-level, no AI slop, every detail, then a live browser walk along QA and user-testing pathways (Sasha 06:46 MST) |

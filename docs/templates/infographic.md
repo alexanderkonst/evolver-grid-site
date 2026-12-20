@@ -68,7 +68,7 @@ A card spec = the modules it chooses + its content. The registry is [kit/modules
 | **M4** Invariants | 2.0 | `engine-v4/moon.py::MOON_PHOTO,MOON_CENTER,MOON_R,MOON_BBOX,HEADER_CY,FOOTER_CY,y_for_cap_center,_moon_sprite,Card._moon_photo`, `engine-v4/v4lib.py::V4.credit,V4.footer,V4.star`, `engine-v4/moon-full.jpg`, `engine-v4/fyt-mark-gold.png` | `footer`, `numbering`, `attribution`, `assets` |
 | **M5** Numeric prism | 1.0 | `engine-v4/v4lib.py::hexpts,V4.prism,V4.tri_split` | `prism` |
 | **M6** Languages | 1.0 | `book/adp/localize.py`, `book/adp/fonts/` | `language` |
-| **M7** Lint and DoD | 1.0 | `kit/lint.py`, `kit/asis.py`, `kit/book_sync.py` | `spec-fields`, `source-file`, `registry` |
+| **M7** Lint and DoD | 1.1 | `kit/lint.py`, `kit/asis.py`, `kit/book_sync.py` | `spec-fields`, `source-file`, `registry` |
 <!-- modules:end -->
 
 **How a card chooses.** The choice is read from the spec's own fields, nothing else to fill in: `skin` (M1), `text.photo` (M3), the card number `number` / `of` (M4), the `- Prism: <number> · <form>` line of its BOOK.md entry (M5), `lang` (M6). A spec may also pin the module versions it was drawn with, `modules: {M1: "1.0", M3: "1.0"}` (optional; draws nothing; not part of the render fingerprint). `python3 kit/modules.py --affected M3` lists the cards that use a module and marks a pin that is behind.
@@ -183,6 +183,8 @@ Short form: **one session → moments → client PDF in her theme → reuse or n
 
 - 2026-12-18 (mentorship session 2026-12-17, after-session run 1): of ~12 moments, 6 were Book claims (X09 sell the shift, their-words, D03 value ladder, X10 living landing page, I02 flow and structure, I04 only the next step); 3 new cards extend 3.6 (P09–P11, W1). In the client PDF, quote-only pages read empty: give each moment one visual (a theme asset, the new card's Book photo in a soft circle, or a tiny diagram) plus a one-line essence under it. A private life example (a client's own «boss») stays in the client PDF only, unnamed.
 
+- 2026-12-19 (the $37 upgrade-shift card, issue #759): a shift in the form When / Was / Became fits one card without breaking the 25-word budget: the When goes to the eyebrow («Visibility · When your gift barely shows»), the Became is the title (the state after), the caption says how, and the Was and Became sit as the two figure labels (one word + at most three). The figure carries the before and after in one object (a fern curled at the stem, opening at the tip). Placing a label by `K.tag` needs the leader line to end at the label's near edge (left-aligned: its left edge; right-aligned: its right edge), or the line cuts through the sub-line. A photo placed by `photo_figure.place` is not always square: take label points from the rendered card (screen px minus `x0`,`y0`, divided by the scale), not from the photo as viewed. For a card shown on a web page, an element screenshot of a fading-in block shows the empty backdrop: wait for the fade, then take a viewport screenshot.
+
 ## Rule
 A card gets its place in BOOK.md first, then it is drawn. One card = one entry. Nothing is kept elsewhere; other places link here.
 
@@ -236,6 +238,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.7 (2026-12-19, no rule or module changed): one lesson line added (a When / Was / Became shift on one card; label leader lines; photo points; web screenshots), from issue #759.
 - v2.7 (2026-12-14): S5 = client PDF in the client's own theme, Hark may send it on Sasha's ask; short form reordered to the practised order; lesson from the 2026-12-12 session.
 - v2.6 (2026-12-10): rule 10, a series is book-ready from the first draft, one idea per card, in logical order; S3 points to it (Sasha 16:02 CST). No module or card changed.
 - v2.5 (2026-12-07): Session series registered as an etalon; shift + check, gate column, S6 feed-back step, privacy of the PDF (Sasha 19:36 MST: «сделай как рекомендуешь и улучши»).

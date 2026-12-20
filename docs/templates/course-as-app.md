@@ -31,7 +31,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - Shift carried: **PST 187 The Packaged Shift** (Sasha's yes, 2026-11-25) · **before:** a course is content you consume and then leave · **after:** a course is an app with a result; its infographic both pulls people in and seals the integration, and its end is an invitation into the game · **check:** someone who finished a course enters the game on their own, and someone who saw a teaser starts the course
 - What emerges: a shelf of result-apps, each one a door into the game
 - As a part of the whole: the Meta-Template sees a transmission that keeps moving: what was received is condensed, and the condensed form becomes the next person's door
-- Siblings / repeats: [infographic.md](./infographic.md) (the cards), [course-from-source.md](./course-from-source.md) (building the course), PST 8 One Acorn, Every Magnification
+- Siblings / repeats: [course-packaging.md](./course-packaging.md) (draft v0.1: the Intro video before the course, the Outro video after it, the 1–10 shift rating with the person's own words, the shift on the skill tree), [infographic.md](./infographic.md) (the cards), [course-from-source.md](./course-from-source.md) (building the course), PST 8 One Acorn, Every Magnification
 - Status · applied in · last reviewed: v0.1 (one button) · Potential, Crossing, Vision (courses exist), Nature, My AI (to create) · 2026-11-25
 
 ### Awakened holon: four fields (§6a)
@@ -70,7 +70,7 @@ The Training Center splits into the **Academy of Human Development** and the **M
 3. **Infographic series.** Every course has its own series on the kit ([infographic.md](./infographic.md)).
 4. **Teaser.** A piece of the series works as a lead magnet and leads to the course.
 5. **Course.** Built by [course-from-source.md](./course-from-source.md).
-6. **Closing infographic.** The course ends with the infographic: an integration accelerator.
+6. **Closing infographic.** The course ends with the infographic: an integration accelerator. *(Added 2026-12-20, roadmap row 21: before it stands the Outro video with the 1–10 rating and the person's own words, and the course opens with an Intro video; both are written in [course-packaging.md](./course-packaging.md).)*
 7. **Invite into the game.** Every course is an entry into the game; the ending explicitly invites the person in. (How: Sasha, pending.)
 8. **Price.** The first course is free; every course after it is paid (amounts: Sasha). At the end, offer to buy the course for a random person (scholarships: [monetization_strategies.md §7](../02-strategy/monetization_strategies.md#7-scholarships-pay-a-course-forward-sasha-2026-12-11)).
 9. **Update this template** after each app.

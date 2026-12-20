@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 67,
+  "count": 72,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -71,7 +71,7 @@
       "protocol": "etalon/v1",
       "id": "autopilot-button",
       "button": "🛫 Autopilot: the roadmap, followed by itself",
-      "version": "0.1.0",
+      "version": "0.6.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "console-button",
@@ -83,7 +83,7 @@
       "examples": [],
       "feeds": [],
       "summary": "The Roadmap Autopilot as a button: autonomous following of the roadmap (read, pick, brief agents, build, check, publish, document, enrich), with a mandatory status write-back on every pass, the hold list, and Requirements",
-      "status": "v0.1 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731)",
+      "status": "v0.6 (2026-12-19; issue #743; derived from the Autopilot run of issues #724, #731; judge step added by issue #766)",
       "when": [
         {
           "task": "Кнопка «Автопилот»: follow the roadmap on its own, build the next items by the etalons, document, and write the latest status into each item touched. Requirements: a roadmap file, repo access, agents (builder and checker), driver tasks (one issue per item), approval rules (the hold list: no outbound letters, warm contacts, LinkedIn, Stripe, money beyond Lovable credits, private data)"
@@ -210,6 +210,7 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/conceptual-architecture.md",
       "fed_by": [
+        "design-process",
         "holonic-prism"
       ]
     },
@@ -217,7 +218,7 @@
       "protocol": "etalon/v1",
       "id": "console-button",
       "button": "🔘 Any method, one press away",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -232,7 +233,7 @@
       ],
       "shift": "188 Holonic App Store",
       "summary": "A template turned into one press: formula icon + result + input, Power / Combo / Superpower, where a button goes (AI OS suites, My AI console), record shapes, DoD, register; Wizard W1–W7; Requirements (which buttons or shifts must be done or bought first) and Price (Fibonacci ladder) on every button",
-      "status": "v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)",
+      "status": "v1.2 (2026-12-19; register prices filled as Evolver's proposal, issue #744); v1.1 (2026-12-19; Requirements and Price fields, issue #743); v1 (2026-12-06; replaces the meta-template addendum)",
       "when": [
         {
           "task": "Turn a template into a console button (AI OS or My AI console)"
@@ -368,6 +369,36 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "course-packaging",
+      "button": "A course that opens with its promise and closes with your own shift (candidate label)",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "course-as-app",
+      "etalon": "Every finished course is packaged the same way: an Intro video before it, an Outro video after it, a 1–10 rating of the shift with the person's own words, and the shift placed on the skill tree",
+      "calibration": "A first-time person who finishes a packaged course can say its goal, its shift and its steps in their own words, and their rating and words are saved for that person and that course",
+      "attunement": "Read the course data, say its shift in rule 11, name its steps and their order, write the Intro and the Outro, and wire the rating, the words and the skill-tree node",
+      "input": "A finished course (its data file in src/data/courses/, its registry entry) and its author's signed shift line, or a draft of it marked as a draft",
+      "output": "An Intro script and an Outro script (each ≤ 2 min), the two videos in place before and after the course, a rating-and-words screen with saved answers per person and course, and the course's shift as a node on the skill tree",
+      "examples": [],
+      "feeds": [
+        "testimonial-clips"
+      ],
+      "shift": "187 The Packaged Shift (also 185 The Visible Shift; candidates for Sasha to confirm)",
+      "summary": "How a finished course is packaged: Intro video before it (goal, why, the shift in rule 11, the named steps, why they go in this order), Outro video after it (the same steps again, the 1–10 rating of the shift, the person's own words on how it happened), both ≤ 1.5–2 min; the rating and words saved per person and course; the shift placed on the skill tree; best practices cited",
+      "status": "draft v0.1 (2026-12-20; etalon only, no course packaged yet; the videos wait for the ten YouTube-training courses; roadmap row 21)",
+      "when": [
+        {
+          "task": "Package a finished course or mini-training: its Intro and Outro videos (≤ 2 min each), the 1–10 shift rating with the person's own words, and its shift on the skill tree",
+          "at": "(draft v0.1; the etalon is written, the videos wait for the ten YouTube courses; roadmap row 21)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/course-packaging.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "course-update",
       "button": "A mini-training that grows with every source, nothing unsigned",
       "version": "2.0.3",
@@ -427,6 +458,36 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "design-process",
+      "button": "Redesign anything in seven steps, with your hand on the key moment",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A design goes from a given input to a built result in seven steps, and the human polish and approval sit before the spec, not after the build",
+      "calibration": "Each step leaves a file, Sasha's yes is quoted at step 4 before any spec is written, and the built result matches the approved sketch",
+      "attunement": "Take the input, read what exists, write the architecture, sketch it, let the human polish and approve it, then spec and build",
+      "input": "An input: Sasha's inspiration, or for work not from scratch a signal, a chosen direction, a task or a goal; and what exists today (page, product, object) if it is a redesign",
+      "output": "Seven artifacts in order: input note, analysis of the current, conceptual architecture, sketch, approved polish, spec, built result",
+      "examples": [],
+      "feeds": [
+        "conceptual-architecture",
+        "spec-handoff"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "How a design or redesign goes from input to build: input or inspiration → analysis of the current → conceptual architecture (step 2, conceptual-architecture.md) → sketch → human polish and approval → spec → build; Wizard W0–W6",
+      "status": "draft v0.1 (2026-12-19; Sasha's steps of 2026-12-09, row 14; awaits Sasha)",
+      "when": [
+        {
+          "task": "Design or redesign a page, product, module, brand piece or interface from an input to a built result (the order of the steps; each step's own etalon is in its row)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/design-process.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "digital-initiation",
       "button": "A product that changes who you are, and shows it",
       "version": "0.4.0",
@@ -459,6 +520,33 @@
       "fed_by": [
         "initiation"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "door-sign",
+      "button": "A sign for the door: one word, read from the code of its language",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A door has one sign, a hand word that is Sasha's reading of the civilizational code behind its language, kept in his hand and carried in real materials",
+      "calibration": "Sasha, seeing the sign cold in the door, says «да», and a stranger can name one layer of meaning without being told",
+      "attunement": "Read the code of the language in Sasha's words, lock the geometry where the meaning lives, keep his hand everywhere else",
+      "input": "The door (which entrance, which language), Sasha's hand sketch of the word and his reading of its code in his own words",
+      "output": "One sign per door (RGBA layer, per theme) with its DNA card and art-object text (RU original, EN), checked at hero, menu and icon size; variations when the door count is more than one",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "The entrance sign of the site: Sasha's hand word for a door, restored in real materials with his hand kept; Wizard W1–W6; first run: Я (RU), I (EN), YO (ES)",
+      "status": "draft v0.1 (2026-12-19; written from the first run, row 14; awaits Sasha)",
+      "when": [
+        {
+          "task": "Make the sign for an entrance door of the site (the main word over a door, one per language) or a variation of it for a further door or language"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/door-sign.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -709,6 +797,32 @@
       "fed_by": [
         "integral-synthesis"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "honest-judge",
+      "button": "⚖️ Honest judge: done only when someone who did not build it says so",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "calibration",
+      "etalon": "Nothing is called done by the one who built it: a separate judge reads the contract, checks every condition with evidence, walks it live, and returns PASS or FAIL with one reason per line",
+      "calibration": "Pick any item marked done: it links to a verdict by a judge that did not build it, the verdict has one evidenced line per condition, and a stranger reading only the verdict knows why it passed",
+      "attunement": "Be the fair outsider: no stake in PASS, read the promise, test it the way the person will meet it, say what you saw",
+      "input": "The thing to judge (a roadmap row, a PR, a feature, a document, an etalon, a button), its contract (Когда · Было: мог · Стало: могу + acceptance checks), the bar it must meet, and the live links",
+      "output": "One verdict: PASS or FAIL, one line per condition (PASS/FAIL + one sentence of evidence), written where the item lives; the status changes only after it",
+      "examples": [],
+      "feeds": [],
+      "summary": "The general judge etalon: separation of building and judging, contract first, evidence per condition, live walk as a tester and a first-time person, read-only judge, verdict as the only way to done, two same FAILs go to a person",
+      "status": "v0.1 (2026-12-19; Sasha 17:49 CST: «Под функцию «судьи» делай эталон и внедряй его в систему эталонов. Кажется это что-то оч полезное»; first applied as roadmap row 15 and the СУДЬЯ task)",
+      "when": [
+        {
+          "task": "Deciding whether anything built is done: a roadmap row, a PR, a feature, a release, a document, an etalon, a button, a course. Any time a builder would say «готово»"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/honest-judge.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -990,6 +1104,33 @@
         "invitation-operations",
         "invitation-strategy"
       ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "lightweight-3d-objects",
+      "button": "A 3D object that costs one small canvas",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A solid turns on the page as one small 2D canvas: exact geometry, faces that carry the look, a loop that sleeps when nobody looks",
+      "calibration": "The object draws on one canvas with no 3D library, runs at most 30 frames a second, runs no loop when the tab is hidden or motion is reduced, and its geometry has tests",
+      "attunement": "Pure geometry in a lib file, one canvas component beside it, faces lit by the one light, the loop gated",
+      "input": "The object (a regular solid or another convex body, what it stands for), the approved look (a reference page or image), and the box it lives in",
+      "output": "A geometry and drawing module in `src/lib/`, a canvas component in `src/components/`, tests for both, within the performance budget",
+      "examples": [],
+      "feeds": [],
+      "shift": "Craft (nearest 115)",
+      "summary": "How the site draws light-weight 3D objects: one 2D canvas, exact vertices, orthographic projection, front faces only, one light, 30 fps cap, still frame under reduced motion; read from `AirOctahedron.tsx` and `ElementCrystal.tsx`; Wizard W1–W6",
+      "status": "draft v0.1 (2026-12-19; written from the code that exists, row 14; awaits Sasha)",
+      "when": [
+        {
+          "task": "Add or change a light-weight 3D object on the site (a rotating solid, a crystal, an element body, a carried object) without a 3D library"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/lightweight-3d-objects.md",
+      "fed_by": []
     },
     {
       "protocol": "etalon/v1",
@@ -1473,6 +1614,7 @@
       "file": "docs/templates/spec-handoff.md",
       "fed_by": [
         "course-update",
+        "design-process",
         "digital-initiation"
       ]
     },
@@ -1562,7 +1704,7 @@
       "protocol": "etalon/v1",
       "id": "template-router",
       "button": "The right template, every time, without asking",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -1605,7 +1747,8 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/testimonial-clips.md",
       "fed_by": [
-        "after-session"
+        "after-session",
+        "course-packaging"
       ]
     },
     {

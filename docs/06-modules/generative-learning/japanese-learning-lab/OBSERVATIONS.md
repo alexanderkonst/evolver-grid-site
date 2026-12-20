@@ -194,3 +194,7 @@ Session 030 kept one residence description while moving the friend between actor
 ## O42 — December 7: familiar forms as contextual explanation
 
 [Session 032](sessions/032/record.md) introduced explanatory n desu in three motivated contexts. Dictionary-form attachment worked immediately with iku. Recipient/companion and object roles still needed help; requested comparison table was supplied.
+
+## O43 — December 15 · Explanatory question and role choice
+
+[Session 033](sessions/033/record.md) shows local use of n desu ka with several predicates. The particle after dare depends on its role in the action. Dōshite needed a reminder and an extra o after it was repaired. An unfamiliar word in the sumu mnemonic itself needed explanation. Use familiar words as sound cues and keep unclear dictation separate from learner errors.
