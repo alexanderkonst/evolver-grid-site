@@ -14,6 +14,8 @@
 
 **Linked from:** [roadmap row 4b](./roadmap.md) · [the Uniqueness line §6.1](../core/synthesis/uniqueness-line-2026-12.md) · [the core loop §5](../core/synthesis/game-core-loop-2026-12.md) · [the template router](../templates/template-router.md).
 
+**Launch sequence (same path for ToE scientists):** [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) (draft, Evolver, roadmap row 25) reads this path step by step and marks where a Theory-of-Everything scientist walks the same quest and where they split. It changes nothing in the eight quests above.
+
 **changes:** v0.1 (2026-12-19, issue #754) first version: §1 the path on one screen, §2 the rules of the board, §3 the eight quests, §4 what stays in sight all round, §5 after the first round, §6 the cult check, §7 what the build needs, §8 open for Sasha, §9 limits.
 
 ---
