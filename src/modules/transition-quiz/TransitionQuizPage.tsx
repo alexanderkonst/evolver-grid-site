@@ -653,7 +653,7 @@ const TransitionQuizPage = () => {
 };
 
 export function QuizCorridorHeader({ progress }: { progress?: number }) {
-  const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
+  const { mark: brandLogo, alt: brandAlt } = useTaglineLockups(); // row 26: the gold hand-drawn mark
   const progressValue = typeof progress === "number" ? Math.round(progress * 100) : null;
 
   return (

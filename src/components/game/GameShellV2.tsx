@@ -55,6 +55,7 @@ import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import { OPEN_CHAT_EVENT } from "@/components/ChatLauncher";
 import SiteLogo from "@/components/SiteLogo";
 import MoonMedallion from "@/components/game/MoonMedallion";
+import { useTaglineLockups } from "@/lib/taglineLockups"; // row 26: the gold hand-drawn mark in the phone top bar
 import YourAiInstrument from "@/components/game/YourAiInstrument";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { placeName as villagePlaceName, placeTagline } from "@/lib/villageCopy";
@@ -470,6 +471,7 @@ export const GameShellV2 = (props: GameShellV2Props) => {
  */
 const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, hideSectionsPane = false, spaceOverride }: GameShellV2Props) => {
     const { t } = useTranslation();
+    const { mark: goldMark, alt: brandAlt } = useTaglineLockups();
     const { toast } = useToast();
     const location = useLocation();
     const isAuthRoute = location.pathname === "/auth" || location.pathname.startsWith("/auth/");
@@ -2155,6 +2157,13 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                         {/* Village-as-dashboard step 1 (Sasha 2026-11-03): on a phone the logo's
                             emblem in the top bar is the moon medallion, back to the village; the
                             pill beside it keeps only ☰. Partner skins keep their mark in the pill. */}
+                        {/* Row 26 (Sasha 2026-12-19): the site logo on a phone is Sasha's hand-drawn mark in
+                            gold (I / Я / YO by language), first in the bar and leading home. */}
+                        {__isYouShell ? (
+                            <Link to="/" className="flex-shrink-0 grid place-items-center min-h-[44px]" aria-label={`${brandAlt}: ${t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" })}`}>
+                                <img src={goldMark} alt="" aria-hidden="true" className="h-8 w-auto max-w-[56px] object-contain" draggable={false} style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }} />
+                            </Link>
+                        ) : null}
                         {__isYouShell ? <MoonMedallion size={44} side="bottom" /> : null}
                         <button
                             onClick={handleBackToNavigation}

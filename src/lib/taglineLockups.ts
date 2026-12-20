@@ -17,7 +17,15 @@ import lockupRu from "@/assets/lockups/ru/you-be-original-lockup-ru.webp";
 import holoRu from "@/assets/lockups/ru/you-be-original-holo-ru.webp";
 import holoTransparentRu from "@/assets/lockups/ru/you-be-original-holo-transparent-ru.png";
 
+// Row 26 (Sasha 2026-12-19): the site logo is Sasha's hand-drawn mark in gold, one per language:
+// EN «I», ES «YO», RU «Я». Built by docs/assets/infographics/etalon/hand-letters/gold-logo/ (transparent webp, 320 px tall).
+import markEn from "@/assets/brand/gold-mark-en.webp";
+import markEs from "@/assets/brand/gold-mark-es.webp";
+import markRu from "@/assets/brand/gold-mark-ru.webp";
+
 export interface TaglineLockups {
+  /** The gold hand-drawn mark of the language: the header logo. */
+  mark: string;
   main: string;
   lockup: string;
   holo: string;
@@ -25,9 +33,9 @@ export interface TaglineLockups {
 }
 
 export const TAGLINE_LOCKUPS: Record<"en" | "es" | "ru", TaglineLockups> = {
-  en: { main: mainEn, lockup: lockupEn, holo: holoEn, holoTransparent: holoTransparentEn },
-  es: { main: mainEs, lockup: lockupEs, holo: holoEs, holoTransparent: holoTransparentEs },
-  ru: { main: mainRu, lockup: lockupRu, holo: holoRu, holoTransparent: holoTransparentRu },
+  en: { mark: markEn, main: mainEn, lockup: lockupEn, holo: holoEn, holoTransparent: holoTransparentEn },
+  es: { mark: markEs, main: mainEs, lockup: lockupEs, holo: holoEs, holoTransparent: holoTransparentEs },
+  ru: { mark: markRu, main: mainRu, lockup: lockupRu, holo: holoRu, holoTransparent: holoTransparentRu },
 };
 
 /** The lockup set for a language code («es-MX» counts as «es»); anything unknown gets English. */
