@@ -136,6 +136,12 @@
         "market": "Tienda abierta"
       }
     },
+    "doorLine": {
+      "market": "La Tienda está abierta para todos. El resto del Mercado se abre cuando tu oferta está guardada."
+    },
+    "enterDoor": {
+      "market": "Entrar en la Tienda"
+    },
     "sky": {
       "new": "Luna nueva. Una noche para soltar.",
       "waxing": "La luna crece. Construye.",
@@ -357,6 +363,12 @@
     "yourTalent": "Tu talento principal: {{name}}",
     "continue": "Continuar",
     "room": {
+      "market-ignite": {
+        "closed": "Se abre cuando tu oferta está guardada. Dentro: una sesión privada para encontrar tu Founder-Market Fit."
+      },
+      "market-public-page": {
+        "closed": "Se abre cuando tu oferta está guardada. Dentro: tu página pública, la que compartes."
+      },
       "me-overview": {
         "name": "Personaje",
         "result": "tu cristal, tu misión y tu archivo de guardado",
@@ -533,6 +545,8 @@
     "hall": {
       "imageAlt": "Un arco encalado al atardecer enmarca un edificio blanco con cúpulas, ventanas en arco y una balaustrada; un nicho azul en el muro.",
       "wing": "Tiendas de la aldea",
+      "ladder": "Todos los precios están en una sola escalera: Gratis, $1, $2, $3, $5, $8, $13 y así hasta $6,765.",
+      "example": "Un ejemplo, no una tienda real",
       "headline": "Tres maneras de tomar una oferta",
       "empty": "Esta ala se abre con su primera tienda.",
       "open": "Abrir mi tienda",

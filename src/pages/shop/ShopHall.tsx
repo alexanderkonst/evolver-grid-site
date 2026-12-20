@@ -4,6 +4,7 @@ import GameShellV2 from "@/components/game/GameShellV2";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { PLACE_BACK_LINK_CLASS, PLACE_TITLE_CLASS } from "@/components/game/VillagePlaceHeader";
 import { SHOP_OPEN_ROUTE } from "@/data/placeRooms";
+import { EXAMPLE_PRICES, formatPrice } from "@/lib/shopPrices";
 import "./Shop.css";
 
 /**
@@ -31,6 +32,7 @@ const ShopHall = () => {
               <h1 id="shop-title" className={`${PLACE_TITLE_CLASS} shop__title`}>
                 {t("shop.title")}
               </h1>
+              <p className="shop__ladder" data-testid="shop-ladder">{t("shop.hall.ladder")}</p>
             </header>
 
             <figure className="shop-arch" data-testid="shop-arch">
@@ -49,10 +51,14 @@ const ShopHall = () => {
 
             <section className="shop__body" aria-label={t("shop.hall.wing")}>
               <h2 className="shop__headline">{t("shop.hall.headline")}</h2>
+              <p className="shop-ways__cap" data-testid="shop-ways-cap">{t("shop.hall.example")}</p>
               <ul className="shop-ways" data-testid="shop-ways">
                 {(["ai", "author", "container"] as const).map((way) => (
                   <li key={way} className="shop-ways__item">
                     <span className="shop-ways__name">{t(`shop.hall.ways.${way}.name`)}</span>
+                    <span className="shop-ways__price" data-testid={`shop-example-${way}`}>
+                      {EXAMPLE_PRICES[way] === 0 ? t("shop.preview.free") : formatPrice(EXAMPLE_PRICES[way])}
+                    </span>
                     <span className="shop-ways__line">{t(`shop.hall.ways.${way}.line`)}</span>
                   </li>
                 ))}
