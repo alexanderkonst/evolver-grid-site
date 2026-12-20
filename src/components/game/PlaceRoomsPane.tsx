@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PLACE_ROOMS } from "@/data/placeRooms";
 import type { VillagePlace } from "@/data/villagePlaces";
@@ -55,6 +56,7 @@ const RoomRow = ({ row, t }: { row: Row; t: ReturnType<typeof useTranslation>["t
           {row.name}
           {row.optional ? <>{" "}<span className="vl-rooms__opt">({journeyOptionalWord(t)})</span></> : null}
         </span>
+        {row.state === "closed" ? <Lock aria-hidden="true" className="vl-rooms__lock" size={13} strokeWidth={1.75} data-testid="room-lock" /> : null}
         {word ? <span className="vl-rooms__state">{word}</span> : null}
       </span>
       {row.line ? <span className="vl-rooms__line">{row.line}</span> : null}

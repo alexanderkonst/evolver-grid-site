@@ -119,6 +119,22 @@ Checked: PR [#757](https://github.com/alexanderkonst/evolver-grid-site/pull/757)
 <a id="row-8"></a>
 ## Row 8 · Shop opens in the Village
 
+### 2026-12-20 02:35 MST · PASS (third pass)
+Checked: PR [#796](https://github.com/alexanderkonst/evolver-grid-site/pull/796) (merged 02:09 MST); live bundle on findyourtoptalent.com serves the new `ShopHall` chunk (three ways with example prices). Walked live in a browser, signed out, desktop width, as a first-time player (taps only after the home page) and as a tester (direct URLs). Phone: the browser cannot resize; the judge looked at the builder's phone screenshots in `docs/specs/shop/qa/` (round3-phone-*) and saw no clipping, but did not walk the phone live.
+
+- **Contract** (Когда хочу найти, что предлагают в игре · Было: мог увидеть предложения только вне игры · Стало: могу зайти в магазин в Деревне и увидеть цену по лестнице Фибоначчи): **met.**
+  - PASS: one tap from the Village map (MARKET, «SHOP OPEN») lands in the Shop hall; the first screen shows the ladder line (Free, $1 … $6,765) and three example prices (Free / $55 / $233, marked «An example, not a real shop»).
+  - PASS: «Open my shop» gives three dropdowns with the 20-step ladder, «Бесплатно (0)» / «Gratis (0)» in RU and ES, no payment step.
+  - PASS: «NOT OPEN YET» appears only under the five truly locked doors on the map; not on the Shop hall; locked side-pane doors each have their own line and a lock mark.
+  - PASS: both direct URLs `/game/marketplace/shop` and `/shop/open` load signed out.
+- **1 · Player path and quests: PASS.** Home → START → NEW GAME → SKIP INTRO → ← VILLAGE → MARKET: shop in one tap from the map.
+- **2 · Shifts on the skill tree: PASS.** No new shift claimed.
+- **3 · Hidden initiation: PASS (not named).**
+- **4 · Cult check: PASS.** A new player finds the door, sees a price at once, no dead door under an «open» label.
+- **5 · Design to the etalon bar: PASS.** Photo, serif headings, consistent spacing; judged finished.
+- **6 · Live walk: PASS with a limit.** Desktop done as player and tester; phone checked from the builder's screenshots only.
+- **Not counted against the row (polish):** SKIP INTRO leaves the player at Entry Portal, one extra «← Village» tap; «open» used in two senses («Shop open» vs «This wing opens with its first shop»); screen-reader names run label and description together; some English strings on the ES map; «Founder-Market Fit» untranslated in RU/ES; RU «Занятие» for a session.
+
 ### 2026-12-20 00:00 MST · FAIL (second pass)
 Checked: PR [#791](https://github.com/alexanderkonst/evolver-grid-site/pull/791) (fix, merged 23:11 MST 2026-12-19); live site findyourtoptalent.com walked in a browser, signed out, **desktop width only** (the browser cannot resize; the builder's phone screenshots in `docs/specs/shop/qa/` were not independently checked). First-time player by taps: Home → START → NEW GAME → SKIP INTRO → Village map → MARKET door → Shop door → Shop hall → OPEN MY SHOP. Tester on direct URLs `/game/marketplace/shop` and `/game/marketplace/shop/open`: both load signed out.
 

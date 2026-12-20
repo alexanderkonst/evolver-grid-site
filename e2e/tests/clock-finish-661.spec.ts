@@ -12,28 +12,21 @@ const open = async (page: Page, path: string) => {
   await page.waitForTimeout(600);
 };
 
-test.describe("/village: the «Open Equilibrium →» pill is fully below the dial, in both views (item 5)", () => {
+test.describe("/village: the «Open Equilibrium →» pill is fully below the dial (item 5; one view since Clock B, L-11)", () => {
   for (const [width, height] of [[1280, 800], [390, 844]]) {
-    test(`${width}×${height}: dial-only and expanded`, async ({ page }) => {
+    test(`${width}×${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await open(page, "/village");
-      for (const view of ["1", "3"]) {
-        if (view === "3") {
-          await page.locator(".bio-clock__dial").click({ position: { x: 100, y: 100 }, force: true });
-          await expect(page.locator(".bio-clock")).toHaveAttribute("data-view", "3");
-        }
-        await expect(page.locator(".bio-clock")).toHaveAttribute("data-view", view);
-        await page.waitForTimeout(300);
-        const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
-        const door = (await page.locator(".bio-clock__door").boundingBox())!;
-        expect(door.y - (dial.y + dial.height), `view ${view}: gap between the dial's outer edge and the pill`).toBeGreaterThanOrEqual(8);
-        // the dial's lowest point is the dial, not the pill
-        const hitsDoor = await page.evaluate(
-          ({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".bio-clock__door"),
-          { x: dial.x + dial.width / 2, y: dial.y + dial.height - 4 },
-        );
-        expect(hitsDoor, `view ${view}: nothing of the pill lies over the dial`).toBe(false);
-      }
+      await page.waitForTimeout(300);
+      const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
+      const door = (await page.locator(".bio-clock__door").boundingBox())!;
+      expect(door.y - (dial.y + dial.height), "gap between the dial's outer edge and the pill").toBeGreaterThanOrEqual(8);
+      // the dial's lowest point is the dial, not the pill
+      const hitsDoor = await page.evaluate(
+        ({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".bio-clock__door"),
+        { x: dial.x + dial.width / 2, y: dial.y + dial.height - 4 },
+      );
+      expect(hitsDoor, "nothing of the pill lies over the dial").toBe(false);
     });
   }
 });
@@ -59,12 +52,10 @@ test.describe("/equilibrium: a tap on empty stage space cycles the background A 
       await expect.poll(bg).toBe("C");
       await page.mouse.click(empty.x, empty.y);
       await expect.poll(bg).toBe("A");
-      // the dial is its whole square (clock-redo-656 taps its corner): a tap there, or in the middle, toggles the view and leaves the background alone
+      // the dial is its whole square (clock-redo-656 taps its corner): a tap there, or in the middle, is the dial's own and leaves the background alone
       await page.mouse.click(dial.x + 8, dial.y + 8);
-      await expect(page.locator(".bio-clock")).toHaveAttribute("data-view", "3");
       expect(await bg()).toBe("A");
       await page.mouse.click(dial.x + dial.width / 2, dial.y + dial.height / 2);
-      await expect(page.locator(".bio-clock")).toHaveAttribute("data-view", "1");
       expect(await bg()).toBe("A");
     });
   }

@@ -101,7 +101,13 @@ const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
-const hasOpenDoor = (p: VillagePlace) => (PLACE_ROOMS[p.key] ?? []).some((r) => r.alwaysOpen);
+const openDoorOf = (p: VillagePlace) => (PLACE_ROOMS[p.key] ?? []).find((r) => r.alwaysOpen);
+const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
+/**
+ * Where a tap on a place leads. A closed place with an open door (the Market's Shop) leads straight through the door:
+ * one tap from the map to the Shop's hall, not a second one through the Market's hall (roadmap row 8).
+ */
+const pinHref = (p: VillagePlace, state: PlaceStateName) => (state === "closed" ? openDoorOf(p)?.to : undefined) ?? pinTo(p);
 const RECEPTION_INDEX =VILLAGE_PLACES.findIndex((p) => p.key === "reception");
 const ASPECT = VILLAGE_MAP.width / VILLAGE_MAP.height;
 
@@ -573,9 +579,16 @@ const Village = () => {
   const lastIndex = lastPlace ? VILLAGE_PLACES.indexOf(lastPlace) : -1;
   const lastState = lastIndex >= 0 ? shown[lastIndex] : "open";
   // Closed and live say their own line; every other state keeps the place's line.
-  const lastLine = lastPlace && (lastState === "closed" || lastState === "live")
+  const lastDoor = lastPlace && lastState === "closed" ? openDoorOf(lastPlace) : undefined;
+  // A closed place whose door stands open does not say «Not open yet» over that door: it says what is open and
+  // what waits, and its one action leads through the door (the Market: the Shop is open, the rest waits).
+  const lastLine = lastPlace && lastDoor
+    ? tr(t, `village.doorLine.${lastPlace.key}`, "The Shop is open to everyone. The rest of the Market opens when your offer is saved.")
+    : lastPlace && (lastState === "closed" || lastState === "live")
     ? placeLine(lastPlace, lastState, t, signedIn === true, playerName)
     : undefined;
+  const sceneState: PlaceStateName = lastDoor ? "open" : lastState;
+  const enterTo = lastDoor?.to ?? lastPlace?.to ?? "";
   const lastPending = lastIndex >= 0 && !ready && states[lastIndex] === "closed";
   // The colour the player has brought back to this place (placeColor): each earned object
   // shines and gives the scene a little more colour. Until the save loads, the scene stays grey.
@@ -691,7 +704,7 @@ const Village = () => {
                               pinRefs.current[i] = el;
                             }}
                             className="vl-pin__link"
-                            to={pinTo(p)}
+                            to={pinHref(p, shown[i])}
                             onMouseEnter={() => select(i)}
                             onFocus={() => select(i)}
                           >
@@ -799,7 +812,7 @@ const Village = () => {
                       <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
                     </a>
                   ) : (
-                    <Link to={pinTo(p)}>
+                    <Link to={pinHref(p, shown[i])}>
                       <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                       {signal(i)}
@@ -823,7 +836,7 @@ const Village = () => {
             {/* §25.3: the scene and the second pane stand together; keyed by place, so every entry opens it afresh. */}
             <PlaceRoomsPane key={lastPlace.key} place={lastPlace} save={save} signedIn={signedIn === true} mobile={mobile} move={move} ready={ready} />
             <PlaceState
-              state={lastState}
+              state={sceneState}
               className="vl-place__state"
               style={{ "--vl-soul": lastSoul.toFixed(3) } as CSSProperties}
               bodyClassName="vl-place__copy"
@@ -859,14 +872,16 @@ const Village = () => {
                 <Link
                   ref={enterRef}
                   className={`vl-enter${lastPending ? " is-pending" : ""}`}
-                  to={lastPlace.to}
+                  to={enterTo}
                   aria-label={
-                    startGame && lastPlace.key === "reception"
+                    lastDoor
+                      ? tr(t, `village.enterDoor.${lastPlace.key}`, "Enter the Shop")
+                      : startGame && lastPlace.key === "reception"
                       ? tr(t, "intro.startGame", "START GAME")
                       : t("village.enterPlace", { place: placeName(lastPlace, t), defaultValue: "Enter {{place}}" })
                   }
                   data-intro-anchor={lastPlace.key === "reception" ? "start" : undefined}
-                  onClick={(e) => leave(() => navigate(lastPlace.to), e)}
+                  onClick={(e) => leave(() => navigate(enterTo), e)}
                 >
                   {startGame && lastPlace.key === "reception" ? tr(t, "intro.startGame", "START GAME") : tr(t, "village.enter", "ENTER")}
                 </Link>
@@ -890,7 +905,7 @@ const Village = () => {
                 // group, so it reads enabled; and it says what it gives (§25.6), as its quest row does.
                 // With a result on this device it is «Keep your light lit»; a returning resident can
                 // still sign in and come back.
-                lastState === "closed" && !lastPending && move && moveCopy && signedIn !== null ? (
+                lastState === "closed" && !lastDoor && !lastPending && move && moveCopy && signedIn !== null ? (
                   <ClosedNextMove
                     key={guestResult ? "save" : "move"}
                     hasResult={signedIn === false && guestResult}

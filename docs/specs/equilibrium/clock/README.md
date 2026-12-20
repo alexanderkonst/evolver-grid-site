@@ -76,7 +76,7 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
   a) dial size in CSS px (village 200 px desktop and phone; stage = fits its box, K-STG-2; profile up to 320 px) [11-22];
   b) centre words never below 12 px, so on a dial under 240 px they are drawn at 12 px instead of 5% of the dial, and a long name is squeezed sideways to fit inside the Week ring [11-28];
   c) Year and Day labels hidden under a 240 px dial [11-28];
-  d) the crown hit area is a fixed 44×64 px whatever the dial size [11-28];
+  d) the crown hit rect is 44 to 56 px wide and 64 px tall in CSS px, whatever the dial size (L-6, built in Clock C) [11-28];
   e) what is around the clock: the village map and sky moon; the stage background (K-STG-3); the profile header;
   f) the remembered view key per place (K-CTL-3).
 - K-ONE-3 A new difference needs a line in K-ONE-2 first (Sasha's yes). A prop or CSS rule that changes the clock's look for one place only is not allowed.
@@ -102,7 +102,7 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 - K-GEO-5 Word ring ЭКВИЛИБРИУМ: centre radius 68.8, letter height 8.2, tracking 0.30, starts 3.2 clockwise of 12 o'clock; hand-carved v5 letters; moon and planet orbs draw above the letters; the word stays readable where a lit segment crosses it [11-26, 11-28, 12-06]. live
 - K-GEO-6 Centre: Sasha's solar emblem 26/200 at the exact centre; four lowercase lines centred at −15.5%, −10%, +10%, +15.5% of the dial; font 5% of the dial (K-ONE-2b) [11-27, 11-28]. live
 - K-GEO-7 Year and Day rings outside the dial (when shown): Day r 108, Year r 121, stroke 3, four sections each with the dial's gap, a now dot; the viewBox grows by 38 on each side so Moon and Week keep their size [11-28]. live
-- K-GEO-8 Crown at 3 o'clock, centred on y = 100, fully outside the rim, never over the dial; three lights on the rim beside it at y = 100 − 6.4, 100, 100 + 6.4 [11-28]. live
+- K-GEO-8 Crown at 3 o'clock, centred on y = 100, fully outside the rim, never over the dial (head x 202.2 to 210, 18 tall); three dots just left of it in one vertical column at x = 196.8, y = 100 − 6.4, 100, 100 + 6.4 (L-4, L-5, built in Clock C, judge pending) [11-28, 12-19]. live
 - K-GEO-9 The disc outline is a perfect circle; nothing else sticks out [11-28]. live
 
 ## 5. Rings: what is lit (grammar)
@@ -125,14 +125,14 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 - K-MAT-2 Clay is texture, geometry is vector: seamless tile ≥ 1024 px drawn 1:1 and repeated, never stretched; no whole-disc image behind the dial; grooves, gaps, rim and seams in SVG [11-28, 12-04 lesson]. live
 - K-MAT-3 Moonlight drives the clay: brightness 0.55 + 0.45 × illumination on Moonlit (beige clays never dimmed, for contrast); glints opacity 0.15 + 0.85 × illumination; sheen on the moon's side [11-26, 11-28]. live
 - K-MAT-4 Guilloché rose on the centre plate: fine, of one constant on-screen pitch at every dial size, over the whole plate, under the words and the emblem; **no plate, mask or dimming under the words** (§0 L-7, L-9) [12-05, 12-06, 12-19]. built in Clock A (row 19), judge pending
-- K-MAT-5 Moonlight seam: one thin moon-blue line (#b8cdff core, #5a78aa glow) **just inside the outer electrum rim**, flowing into the crown seam; never touches or tints the Year ring [12-05, 12-06]. live, position off (F-5)
-- K-MAT-6 Crown: knurled cylinder with a smooth electrum middle band, engraved edges and sun-ray marks, moonlight seam along the band, a small moonstone cabochon; the three lights beside it are the three clays (lit one = current, breathes 8 s 0.85–1) [11-28, 12-05]. live
+- K-MAT-5 Moonlight seam: one thin moon-blue line (#b8cdff core, #5a78aa glow) **just inside the outer electrum rim**; it stops at the rim (no seam over the crown, L-4); never touches or tints the Year ring [12-05, 12-06, 12-19]. live, position off (F-5)
+- K-MAT-6 Crown (the picture's, L-4): a knurled electrum cylinder, two knurled side bands round a pale smooth band with small ticks and one white line, on a smooth sleeve; no gem, no seam over it. The three dots beside it are the three clays (L-5): hollow gold-bronze rings that fill with amber light; lit = the active finish and the one just left behind (wheel → dry → moonlit → wheel), so on Moonlit the top dot is hollow and the two below are lit, as in the picture; the active one breathes 8 s 0.85–1 [11-28, 12-05, 12-19]. built in Clock C (row 19), judge pending
 - K-MAT-7 Centre words: Philosopher Regular (names) + Bold (energy), lowercase; moon lines pearl rgb 239,233,220; on Moonlit the day lines are the same pearl, as in the picture (§0 L-7; the per-day tint stays on the beige clays) [11-28, 12-19]. live
 - K-MAT-8 No sapphire glint, no rim outline on light clays [12-05, 12-06]. live
 
 ## 8. Controls
 - K-CTL-1 Tap or Enter/Space on the dial: dial ↔ dial + Year and Day (two views; no text panel) [12-04]. live
-- K-CTL-2 Crown: tap, Enter/Space or vertical drag = next clay (Moonlit → Wheel → Dry → Moonlit); light travels 350 ms; vibrate 8 ms; hit area 44×64 px fully on screen; aria-label «Clock finish: {name}. Tap for next» in the player's language [11-26, 11-28]. live; hit area and language off (F-7, F-8)
+- K-CTL-2 Crown: tap, Enter/Space or vertical drag = next clay (Moonlit → Wheel → Dry → Moonlit); light travels 350 ms; vibrate 8 ms; hit rect 44 to 56 × 64 px fully on screen (L-6); aria-label «Clock finish: {name}. Tap for next» in the player's language [11-26, 11-28]. live; hit area and language off (F-7, F-8)
 - K-CTL-3 Remembered: clay (`bioclock-finish`) and stage background (`bioclock-stage-bg`) everywhere; the view resets to the dial on load [12-04, by code]. live
 - K-CTL-4 Door «Open Equilibrium →» under the dial, ≥ 44 px, focusable, → `/build/equilibrium`, on all three places [12-04]. live
 - K-CTL-5 Reduced motion: no light travel, no breathing, instant switches [11-26]. live
