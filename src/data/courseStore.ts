@@ -11,6 +11,7 @@
 import { COURSE_SALES, courseSalesPath } from "@/data/courseSales";
 import type { CourseCategory, CourseLevel } from "@/data/courses/types";
 import { appIconForCourse, type AppIconId } from "@/lib/appIcons";
+import type { CardCopy } from "@/lib/cardLines";
 
 export const COURSE_LEVELS: readonly CourseLevel[] = ["Fundamental", "Intermediate", "Advanced"];
 
@@ -26,6 +27,8 @@ export interface CourseTile {
     version?: string;
     /** The app icon id (src/lib/appIcons.ts), rendered by <AppIcon>. A course with no app gets a neutral placeholder. */
     app?: AppIconId;
+    /** The three lines under the name: For whom, How it works, The shift (roadmap row 22). */
+    card: CardCopy;
     /** The course landing: /academy/<slug>. */
     landingPath: string;
     /** The course page, for the secondary "Start". Absent while the course has no page of its own. */
@@ -43,6 +46,7 @@ export const getCourseTiles = (): CourseTile[] =>
         category: course.versioning?.category,
         version: course.versioning?.version,
         app: appIconForCourse(course.slug),
+        card: course.card,
         landingPath: courseSalesPath(course.slug),
         startPath: course.cta.kind === "start" ? course.cta.to : undefined,
     }));

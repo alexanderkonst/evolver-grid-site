@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { GraduationCap } from "lucide-react";
 import AppIcon from "@/components/AppIcon";
+import CardLines from "@/components/CardLines";
+import { cardLines } from "@/lib/cardLines";
 import { GOLD_TEXT_STYLE } from "@/lib/landingDesign";
 import { BODY_STYLE, EYEBROW_STYLE, TITLE_STYLE } from "@/pages/Library";
 import { PLACE_BACK_LINK_CLASS } from "@/components/game/VillagePlaceHeader";
@@ -60,6 +63,7 @@ function FilterRow<T extends string>({
 }
 
 function Tile({ tile }: { tile: CourseTile }) {
+  const { t } = useTranslation();
   return (
     <li data-testid="store-tile" data-slug={tile.slug} className="rounded-2xl p-4 liquid-glass-strong flex flex-col gap-3" style={cardStyle}>
       <Link
@@ -79,6 +83,17 @@ function Tile({ tile }: { tile: CourseTile }) {
           <span className="block text-base leading-snug" style={BODY_STYLE}>{tile.tagline}</span>
         </span>
       </Link>
+      {/* Row 22: three short lines, For whom · How it works · The shift (course-as-app.md step 2a). */}
+      <CardLines
+        lines={cardLines(tile.card, `courseCard.${tile.slug}`, t)}
+        testId="tile-lines"
+        className="m-0 grid gap-2"
+        rowClassName="grid gap-0.5"
+        labelClassName="m-0 text-[10.5px]"
+        labelStyle={EYEBROW_STYLE}
+        textClassName="m-0 text-[15px] leading-snug"
+        textStyle={BODY_STYLE}
+      />
       <div className="flex flex-wrap items-center gap-2">
         {tile.level && <span data-testid="chip-level" className="rounded-full border border-[rgba(212,175,55,0.35)] px-2.5 py-0.5 text-xs" style={BODY_STYLE}>{tile.level}</span>}
         {tile.category && <span data-testid="chip-category" className="rounded-full border border-[rgba(212,175,55,0.35)] px-2.5 py-0.5 text-xs" style={BODY_STYLE}>{tile.category}</span>}

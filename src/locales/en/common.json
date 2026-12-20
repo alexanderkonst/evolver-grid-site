@@ -102,7 +102,13 @@
       "keep": "Keep my draft",
       "savedLine": "Saved on this device.",
       "failedLine": "This device would not keep it. Copy your words somewhere safe.",
-      "draftNote": "Your draft stays on this device. Publishing is not open yet."
+      "draftNote": "Your draft stays on this device. Publishing is not open yet.",
+      "forWhom": "For whom",
+      "forWhomHint": "Who it is for, in their words. One line, up to {{max}} characters.",
+      "how": "How it works",
+      "howHint": "The format: length, steps, with whom. Up to {{max}} characters.",
+      "shift": "The shift",
+      "shiftHint": "Three parts: When … · Before: I could … · After: I can … Up to {{max}} characters."
     },
     "preview": {
       "label": "How a visitor sees it",
@@ -111,7 +117,10 @@
       "listingPlaceholder": "Your first offer",
       "free": "Free",
       "opensLater": "Opens after 5 January",
-      "notOffered": "Not offered"
+      "notOffered": "Not offered",
+      "forWhomPlaceholder": "Who it is for, in their words",
+      "howPlaceholder": "Length, steps, and with whom",
+      "shiftPlaceholder": "When … · Before: I could … · After: I can …"
     },
     "price": {
       "ai": {
@@ -10605,5 +10614,71 @@
     "labelNow": "After",
     "take": "Take",
     "later": "Later"
+  },
+  "cardLines": {
+    "label": {
+      "forWhom": "For whom",
+      "how": "How it works",
+      "shift": "The shift"
+    },
+    "shiftForm": "When {{when}} · Before: I could {{before}} · After: I can {{after}}"
+  },
+  "courseCard": {
+    "consciousness-meets-science": {
+      "forWhom": "You've had moments you can't explain, and you also trust science.",
+      "how": "{{n}} short videos, about 2 minutes each, a short practice after each.",
+      "when": "a moment I can't explain meets science",
+      "before": "only choose between head and heart",
+      "after": "tell what science has established from hypothesis"
+    },
+    "nature": {
+      "forWhom": "Some days nothing moves, and you wonder if something is wrong with you.",
+      "how": "{{n}} short episodes, about 90 seconds each, one question for your AI after each.",
+      "when": "a day feels flat",
+      "before": "only push through against my energy",
+      "after": "read my four rhythms in under a minute and plan by them"
+    },
+    "activate-your-dormant-potential": {
+      "forWhom": "You want to grow on purpose, not by accident.",
+      "how": "{{n}} short videos and {{m}} guided audio practices, at your own pace.",
+      "when": "I want to grow on purpose",
+      "before": "only grow by accident",
+      "after": "see five paths of growth on one map and pick mine"
+    },
+    "founder-academy": {
+      "forWhom": "You are building something of your own and want to grow as a person as you build.",
+      "how": "Recorded: 5 sessions, about 2 hours each, from the first live cohort.",
+      "when": "I start building something of my own",
+      "before": "only guess at what I am built to do",
+      "after": "name it and begin to turn it into work"
+    },
+    "integral-mystery-school": {
+      "forWhom": "You finished Founder Academy and want to lead from purpose and mission.",
+      "how": "Recorded: 5 sessions, about 2 hours each, after Founder Academy.",
+      "when": "I want to lead from purpose and mission",
+      "before": "hold what I know about myself in pieces",
+      "after": "act from one compass, with practical frameworks"
+    },
+    "activation-of-inner-vision": {
+      "forWhom": "You have a real situation in front of you and want to see it from every side.",
+      "how": "{{n}} short videos, each ending in a practice on your own real situation.",
+      "when": "a real situation sits in front of me",
+      "before": "see it from the one side I know",
+      "after": "see it whole from 27 positions"
+    },
+    "inspirited-leadership": {
+      "forWhom": "You lead something, or feel called to, and want it to come from spirit.",
+      "how": "{{n}} short episodes, about 90 seconds each, one question for your AI after each.",
+      "when": "I lead something, or feel called to",
+      "before": "lead from strategy alone",
+      "after": "find my leadership style and what I am here to lead"
+    },
+    "live-group": {
+      "forWhom": "You'd rather learn live, with people, than alone with recordings.",
+      "how": "Live with a group and Aleksandr, over one month, through both courses.",
+      "when": "I want to take both courses with people",
+      "before": "watch recordings alone with my questions",
+      "after": "bring my questions into the room live"
+    }
   }
 }
