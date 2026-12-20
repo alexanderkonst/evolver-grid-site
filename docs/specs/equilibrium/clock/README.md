@@ -124,10 +124,10 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 - K-MAT-1 Three clays: **Moonlit** (default, dark slate, light ink), **Wheel** (beige, faint throwing lines, thrown lip), **Dry** (beige, chalky, rare hairline cracks, sparkle) [11-26]. **Live tiles have lost the wheel lines, lip and cracks** (F-1); the decision is O-2.
 - K-MAT-2 Clay is texture, geometry is vector: seamless tile ≥ 1024 px drawn 1:1 and repeated, never stretched; no whole-disc image behind the dial; grooves, gaps, rim and seams in SVG [11-28, 12-04 lesson]. live
 - K-MAT-3 Moonlight drives the clay: brightness 0.55 + 0.45 × illumination on Moonlit (beige clays never dimmed, for contrast); glints opacity 0.15 + 0.85 × illumination; sheen on the moon's side [11-26, 11-28]. live
-- K-MAT-4 Guilloché rose on the centre plate, clearly seen at 200 px and on the stage, under the words; words fully readable [12-05, 12-06]. live, look off (F-4)
+- K-MAT-4 Guilloché rose on the centre plate: fine, of one constant on-screen pitch at every dial size, over the whole plate, under the words and the emblem; **no plate, mask or dimming under the words** (§0 L-7, L-9) [12-05, 12-06, 12-19]. built in Clock A (row 19), judge pending
 - K-MAT-5 Moonlight seam: one thin moon-blue line (#b8cdff core, #5a78aa glow) **just inside the outer electrum rim**, flowing into the crown seam; never touches or tints the Year ring [12-05, 12-06]. live, position off (F-5)
 - K-MAT-6 Crown: knurled cylinder with a smooth electrum middle band, engraved edges and sun-ray marks, moonlight seam along the band, a small moonstone cabochon; the three lights beside it are the three clays (lit one = current, breathes 8 s 0.85–1) [11-28, 12-05]. live
-- K-MAT-7 Centre words: Philosopher Regular (names) + Bold (energy), lowercase; moon lines pearl rgb 239,233,220; day lines in the day's planet tint lifted to ≥ 4.5:1 [11-28]. live
+- K-MAT-7 Centre words: Philosopher Regular (names) + Bold (energy), lowercase; moon lines pearl rgb 239,233,220; on Moonlit the day lines are the same pearl, as in the picture (§0 L-7; the per-day tint stays on the beige clays) [11-28, 12-19]. live
 - K-MAT-8 No sapphire glint, no rim outline on light clays [12-05, 12-06]. live
 
 ## 8. Controls

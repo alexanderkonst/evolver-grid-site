@@ -7,7 +7,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
-  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, MOON_SEAM, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
+  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, guillocheRose, MOON_SEAM, CENTRE_LINES, LABEL_CLEAR_R, boxClearance, labelBox, labelCorners, DAY_PARTS, DEFAULT_FINISH, PLASMA, SEG_GAP, dayPartIndex, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, LEGACY_EXPANDED_KEY, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, VIEW_KEY, YEAR_COLOUR_AT, YEAR_GLOW_AT, YEAR_BIRTHDAY_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, daysSinceBirthday, formatTimeLeft, isActivationKey, loadFinish, loadView, mixHex, moonIllumination, moonIsUp, moonMeaning, moonlight, nextFinish,
   nextView, phaseWord, ringStroke, saveFinish, saveView,
@@ -321,9 +321,9 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(centre.match(/data-centre-line=/g)).toHaveLength(4);
     expect(centre.match(/bio-clock__word--name/g)).toHaveLength(2);
     expect(centre.match(/bio-clock__word--energy/g)).toHaveLength(2);
-    // moon lines pearl rgb(239, 233, 220); Saturday's word in its own tint
-    expect(centre.match(/fill:#efe9dc/g)).toHaveLength(2);
-    expect(centre).toContain(`fill:${dayWordColour("moonlit", 5)}`);
+    // L-7 (§0, the picture): all four lines on Moonlit are one cream (pearl rgb(239, 233, 220)), the day words included
+    expect(centre.match(/fill:#efe9dc/g)).toHaveLength(4);
+    expect(dayWordColour("moonlit", 5)).toBe("#efe9dc");
     // one size on every line: 5% of the dial diameter (10 units), never under 12 px (the dial is >= 200 px: 12 units)
     const sizes = [...centre.matchAll(/class="bio-clock__word [^"]*"[^>]*font-size:([\d.]+)px/g)].map((m) => Number(m[1]));
     expect(sizes).toHaveLength(4);
@@ -381,7 +381,7 @@ describe("BiologicClock v5: two rings from one engine", () => {
         expect(ratio, `${finish} day ${day} ${c}`).toBeGreaterThanOrEqual(4.5);
       }
     }
-    expect(dayWordColour("moonlit", 3)).toBe("#c9b6ff"); // Sasha's Thursday, rgb(201, 182, 255)
+    for (let day = 0; day < 7; day++) expect(dayWordColour("moonlit", day)).toBe(FINISH_STYLE.moonlit.ink); // L-7: one cream-gold on Moonlit, no tint per day
     expect(contrastRatio(dayWordColour("wheel", 3), "#4a2a78")).toBeLessThan(1.5); // the deep Thursday on beige clay, darkened only as far as AA needs
     expect(FINISH_STYLE.moonlit.ink).toBe("#efe9dc"); // pearl rgb(239, 233, 220)
     expect(FINISH_STYLE.wheel.ink).toBe("#2b2620");
@@ -706,7 +706,7 @@ describe("Fixes v6.2 (#434)", () => {
     expect(contrastRatio("#fff4dc", "#070b16")).toBeGreaterThanOrEqual(4.5); // the moon's warm white
     expect(contrastRatio("#5b4fc4", "#070b16")).toBeLessThan(4.5); // the pure Monday indigo did not
     expect(WEEK_TEXT_COLOURS[0]).not.toBe("#5b4fc4");
-    expect(WEEK_TEXT_COLOURS[5]).toBe("#e8c447"); // already reads on the dark clay
+    expect(WEEK_TEXT_COLOURS[5]).toBe("#efe9dc"); // L-7: the day words on Moonlit are the picture's cream, like the moon words
     expect(render(BIRTHDAY)).toContain('stroke="#5b4fc4"'); // Monday, lived on a Saturday: the wire's trace keeps the pure colour
     const monday = new Date(2026, 10, 23, 10, 0).getTime();
     const html = renderAt(monday, { view: 1 });
@@ -1527,18 +1527,17 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
   const dialHtml = (html: string) => html.slice(html.indexOf('<svg class="bio-clock__dial'), html.includes('<svg class="bio-clock__crown-svg') ? html.indexOf('<svg class="bio-clock__crown-svg') : undefined);
   const crownBody = (html: string) => html.slice(html.indexOf('<svg class="bio-clock__crown-svg'), html.indexOf("</svg>", html.indexOf('<svg class="bio-clock__crown-svg')));
 
-  it("1 · guilloché: a rose of fine lines on the centre plate, doubled contrast, drawn under the words and the emblem", () => {
+  it("1 · guilloché (L-9): a fine rose of rings at one constant on-screen pitch, over the whole centre plate, under the words and the emblem", () => {
     for (const finish of FINISHES) {
       const dial = dialHtml(render(BIRTHDAY, { finish }));
       const g = /<g class="bio-clock__guilloche"[^>]*>.*?<\/g>/s.exec(dial)![0];
-      const lines = [...g.matchAll(/<ellipse [^>]*>/g)].map((m) => m[0]);
-      expect(lines.length).toBeGreaterThanOrEqual(40);
-      expect(lines.length).toBe(GUILLOCHE.lines);
-      // every line stays inside the Week ring's inner edge (r 56 − 5 = 51), centred on the dial
-      for (const l of lines) {
-        expect(num(l, "cx")).toBe(100);
-        expect(num(l, "cy")).toBe(100);
-        expect(Math.max(num(l, "rx"), num(l, "ry"))).toBeLessThanOrEqual(51);
+      const rings = [...g.matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
+      expect(rings.length).toBeGreaterThanOrEqual(10);
+      // every ring stays inside the plate (the Week ring's inner edge is r 51), centred on the dial
+      for (const d of rings) {
+        const pts = [...d.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((m) => Math.hypot(Number(m[1]) - 100, Number(m[2]) - 100));
+        expect(Math.max(...pts)).toBeLessThanOrEqual(GUILLOCHE.rOuter + 2);
+        expect(Math.min(...pts)).toBeGreaterThanOrEqual(GUILLOCHE.rInner - 2);
       }
       // under the words: the group comes before the centre texts
       expect(dial.indexOf("bio-clock__guilloche")).toBeGreaterThan(-1);
@@ -1546,35 +1545,35 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
       // static: nothing animates
       expect(g).not.toMatch(/<animate|animation|transition/);
     }
-    // #661 item 1: clearly visible at 200 px and at 1280 (opacity about 0.45, stroke about 0.3 unit); the words are protected by the mask below
-    expect(GUILLOCHE.opacity).toBeGreaterThanOrEqual(0.4);
-    expect(GUILLOCHE.opacity).toBeLessThanOrEqual(0.5);
-    expect(GUILLOCHE.width).toBeGreaterThanOrEqual(0.28);
-    expect(GUILLOCHE.width).toBeLessThanOrEqual(0.35);
+    // constant ON-SCREEN pitch: the ring spacing in px is the same at 200 px (Village) and at 716 px (stage), and stays well above one device pixel (no moiré)
+    for (const dialPx of [200, 331, 716]) {
+      const rose = guillocheRose(dialPx / 200);
+      expect(rose.pitch * (dialPx / 200)).toBeCloseTo(GUILLOCHE.pitchPx, 1);
+      expect(rose.width * (dialPx / 200)).toBeCloseTo(GUILLOCHE.widthPx, 1);
+    }
+    expect(guillocheRose(716 / 200).rings.length).toBeGreaterThan(guillocheRose(1).rings.length * 2.5);
+    expect(GUILLOCHE.pitchPx).toBeGreaterThanOrEqual(2);
+    expect(GUILLOCHE.widthPx).toBeLessThan(GUILLOCHE.pitchPx / 2);
+    // fine and soft enough to sit under the words without a plate (#661 had 0.45 and needed one)
+    expect(GUILLOCHE.opacity).toBeLessThanOrEqual(0.4);
   });
 
-  it("1a · guilloché is dimmed under every centre word (full strength elsewhere), so the words stay readable (#661)", () => {
+  it("1a · L-7: no plate, mask, dim box or backdrop under the centre words; the words carry no outline halo", () => {
     for (const finish of FINISHES) {
       const html = render(BIRTHDAY, { finish });
       const dial = dialHtml(html);
-      const g = /<g class="bio-clock__guilloche"[^>]*>/.exec(dial)![0];
-      const id = /mask="url\(#(bc-guilloche-dim-[^)]+)\)"/.exec(g)![1];
-      const mask = new RegExp(`<mask id="${id}"[^>]*>(.*?)</mask>`, "s").exec(dial)![1];
-      const boxes = [...mask.matchAll(/<rect [^>]*data-guilloche-dim="(\d)"[^>]*>/g)].map((m) => m[0]);
-      expect(boxes).toHaveLength(4);
-      boxes.forEach((box, i) => {
-        // the box is centred on the line and on the dial, and as tall as the glyphs
-        expect(num(box, "x") + num(box, "width") / 2).toBeCloseTo(100, 1);
-        expect(num(box, "y") + num(box, "height") / 2).toBeCloseTo(100 + CENTRE_LINES[i] * 200, 1);
-        expect(num(box, "height")).toBeGreaterThan(8);
-        // dimmed, not removed: a grey of GUILLOCHE.dim in the luminance mask, the rest of the mask is white
-        const grey = /fill="rgb\((\d+),/.exec(box)![1];
-        expect(Number(grey) / 255).toBeCloseTo(GUILLOCHE.dim, 1);
-      });
-      expect(mask).toMatch(/<rect x="-10" y="-10" width="220" height="220" fill="#fff"/);
+      expect(dial).not.toMatch(/data-guilloche-dim|bc-guilloche-dim|<mask id="bc-guilloche/);
+      expect(/<g class="bio-clock__guilloche"[^>]*>/.exec(dial)![0]).not.toMatch(/mask=|filter=/);
+      // the centre group holds the four words and the emblem only: no rect, no line (L-8: nothing between the word groups but the emblem)
+      const centre = dial.slice(dial.indexOf('data-ring="centre"'));
+      expect(centre).not.toMatch(/<rect|<line|<path|<circle|<ellipse/);
+      expect(centre).not.toMatch(/backdrop|blur|filter/);
     }
-    expect(GUILLOCHE.dim).toBeLessThan(0.5);
-    expect(GUILLOCHE.dim).toBeGreaterThan(0);
+    const css = read("BiologicClock.css");
+    const word = /\.bio-clock__word \{[^}]*\}/s.exec(css)![0];
+    expect(word).not.toMatch(/stroke|paint-order|text-shadow|filter|backdrop|blur/);
+    expect(css).not.toMatch(/\[data-finish="(?:wheel|dry)"\] \.bio-clock__word/);
+    expect(src).not.toMatch(/boxHalfH|data-guilloche-dim/);
   });
 
   it("1b · guilloché ink follows the clay: light lines on the dark finish, dark ink lines on the beige ones", () => {
