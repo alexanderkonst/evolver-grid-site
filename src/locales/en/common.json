@@ -3668,6 +3668,29 @@
         "4": "Fun & beauty",
         "5": "Structure",
         "6": "Renewal"
+      },
+      "finish": "Clock finish: {{name}}. Tap for next",
+      "finishName": {
+        "moonlit": "Moonlit clay",
+        "wheel": "Wheel clay",
+        "dry": "Dry clay"
+      },
+      "yearFrom": "Your year, from your birthday",
+      "yearEmpty": "Add your birthday to see your year",
+      "planet": {
+        "Moon": "Moon",
+        "Mars": "Mars",
+        "Mercury": "Mercury",
+        "Jupiter": "Jupiter",
+        "Venus": "Venus",
+        "Saturn": "Saturn",
+        "Sun": "Sun"
+      },
+      "season": {
+        "Seeding": "Seeding",
+        "Sprouting": "Sprouting",
+        "Fruiting": "Fruiting",
+        "Harvest": "Harvest"
       }
     },
     "quarter": {

@@ -74,12 +74,13 @@ describe("§0.2 places: every mount is accounted for", () => {
     }
   }
 
-  it("the mounts are exactly: Village (MoonDial), the stage, the product, and the character sheet's three ProfileClock", () => {
+  it("the mounts are exactly: Village (MoonDial), the stage, the product, the character sheet's three ProfileClock, and the signed-out preview of the profile's clock", () => {
     expect([...mounts].sort()).toEqual([
       "components/game/BiologicClock.tsx: <BiologicClockFace", // the connected BiologicClock draws the one face
       "components/game/MoonDial.tsx: <BiologicClock village", // the Village watch
       "components/game/ProfileClock.tsx: <BiologicClock profile", // the character sheet's clock
       "modules/equilibrium/EquilibriumV2Page.tsx: <BiologicClock product",
+      "pages/ClockProfilePreview.tsx: <ProfileClock", // the signed-out preview of the profile's clock (the real page is gated)
       "pages/ClockStagePage.tsx: <BiologicClock stage",
       "pages/Village.tsx: <MoonDial",
       "pages/spaces/sections/ProfileOverview.tsx: <ProfileClock",

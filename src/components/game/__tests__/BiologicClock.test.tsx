@@ -841,24 +841,23 @@ describe("Crown (L-4, L-5, L-6): the crown of the picture outside the rim, three
     for (const size of [200, 340, 716]) expect(centres("dry", size)).toEqual(base);
   });
 
-  it("L-5 · the lit/hollow rule (the picture decides): the active finish and the one just left behind are lit amber, the third is a hollow ring; on Moonlit the top dot is hollow, as in the picture", () => {
-    expect(litFinishes("moonlit")).toEqual(["dry", "moonlit"]); // the picture: top hollow, two lit
-    expect(litFinishes("dry")).toEqual(["wheel", "dry"]);
-    expect(litFinishes("wheel")).toEqual(["moonlit", "wheel"]);
+  it("L-5 · the lit/hollow rule (judge 2026-12-20): exactly ONE dot is lit amber, the active finish's; the other two are hollow rings; the three dots never move", () => {
+    expect(litFinishes("moonlit")).toEqual(["moonlit"]);
+    expect(litFinishes("dry")).toEqual(["dry"]);
+    expect(litFinishes("wheel")).toEqual(["wheel"]);
     for (const finish of FINISHES) {
       const html = withCrown({ finish });
       expect(html.match(/data-finish-point=/g)).toHaveLength(3);
-      expect(html.match(/bio-clock__crown-point is-lit/g)).toHaveLength(2);
-      expect(html.match(/data-lit="true"/g)).toHaveLength(2);
-      expect(html.match(/data-lit="false"/g)).toHaveLength(1);
+      expect(html.match(/bio-clock__crown-point is-lit/g)).toHaveLength(1);
+      expect(html.match(/data-lit="true"/g)).toHaveLength(1);
+      expect(html.match(/data-lit="false"/g)).toHaveLength(2);
       expect(html.match(/bio-clock__crown-point[^"]*is-active/g)).toHaveLength(1);
-      expect(html).toMatch(new RegExp(`bio-clock__crown-point[^"]*is-active" data-finish-point="${finish}"`));
-      // the active finish is always lit
-      expect(html).toMatch(new RegExp(`bio-clock__crown-point is-lit is-active" data-finish-point="${finish}"`));
+      // the lit one is the active one
+      expect(html).toMatch(new RegExp(`bio-clock__crown-point is-lit is-active" data-finish-point="${finish}" data-lit="true"`));
     }
     const moonlit = withCrown({ finish: "moonlit" });
     expect(moonlit).toMatch(/data-finish-point="wheel" data-lit="false"/);
-    expect(moonlit).toMatch(/data-finish-point="dry" data-lit="true"/);
+    expect(moonlit).toMatch(/data-finish-point="dry" data-lit="false"/);
     expect(moonlit).toMatch(/data-finish-point="moonlit" data-lit="true"/);
   });
 
@@ -899,10 +898,10 @@ describe("Crown (L-4, L-5, L-6): the crown of the picture outside the rim, three
 
   it("L-6 · the crown is the control: a button after the dial, aria-label names the finish, hit rect 44 … 56 × 44 … 64 px, covering the crown and the dots where the dial is big enough", () => {
     const html = withCrown();
-    expect(html).toMatch(/<button type="button" class="bio-clock__crown" data-crown="" aria-label="Clock finish: Moonlit clay\. Tap for next"/);
+    expect(html).toMatch(/<button type="button" class="bio-clock__crown bio-clock__crown--control" style="[^"]*" data-crown="" aria-label="Clock finish: Moonlit clay\. Tap for next"/);
     expect(withCrown({ finish: "wheel" })).toContain('aria-label="Clock finish: Wheel clay. Tap for next"');
     expect(withCrown({ finish: "dry" })).toContain('aria-label="Clock finish: Dry clay. Tap for next"');
-    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf('bio-clock__crown"'));
+    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf('bio-clock__crown bio-clock__crown--control'));
     // every dial size from the village's 200 px to a 1000 px stage: the px size is in range, centred on 3 o'clock, reaching the crown
     for (const size of [200, 260, 331, 340, 640, 716, 1000]) {
       const u = size / 200;
@@ -920,7 +919,8 @@ describe("Crown (L-4, L-5, L-6): the crown of the picture outside the rim, three
       expect(attr(tag, "width") * u).toBeGreaterThanOrEqual(44 - 0.5);
       expect(attr(tag, "width") * u).toBeLessThanOrEqual(56 + 0.5);
     }
-    expect(css).toMatch(/\.bio-clock__crown \{[^}]*pointer-events: none/s); // the button's own box takes no taps: only the crown does
+    expect(css).toMatch(/\.bio-clock__crown \{[^}]*pointer-events: none/s); // the picture-only crown (no handler) takes no taps
+    expect(css).toMatch(/\.bio-clock__crown--control \{[^}]*pointer-events: auto/s); // the control button IS the hit rect and takes them (judge 2026-12-20)
     expect(css).toMatch(/\.bio-clock__crown-hit \{[^}]*pointer-events: all/s);
     expect(css).toMatch(/\.bio-clock__crown-hit \{[^}]*touch-action: none/s);
     expect(css).toMatch(/\.bio-clock__crown:focus-visible \.bio-clock__crown-focus \{[^}]*opacity: 1/s);
