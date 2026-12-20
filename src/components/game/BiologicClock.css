@@ -60,9 +60,9 @@
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; display: block; overflow: visible; z-index: 3;
   width: 100%; height: 100%;
 }
-/* Clay: tile clipped to the disc, glints, sheen and the plate under the centre words. Never take taps. In view 3 they are inset to the
+/* Clay: tile clipped to the disc, glints and sheen. Never take taps. In view 3 they are inset to the
    200-unit dial (the stage is wider: it holds the plasma rings), so the disc is dial-sized in every view. */
-.bio-clock__layer, .bio-clock__glints, .bio-clock__sheen, .bio-clock__plate {
+.bio-clock__layer, .bio-clock__glints, .bio-clock__sheen {
   position: absolute; border-radius: 50%; pointer-events: none;
   top: calc((1 - var(--bc-k)) * 50%); right: calc((1 - var(--bc-k)) * 50%); bottom: calc((1 - var(--bc-k)) * 50%); left: calc((1 - var(--bc-k)) * 50%);
 }
@@ -110,11 +110,7 @@
 @keyframes bc-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .bio-clock__glints { z-index: 1; background-size: 100% 100%; background-repeat: no-repeat; mix-blend-mode: screen; }
 .bio-clock__sheen { z-index: 1; }
-/* A soft dark plate under the centre words on the dark clay: lifts the words to AA without changing the look of the tile */
-.bio-clock__plate {
-  z-index: 2;
-  background: radial-gradient(circle closest-side at 50% 50%, rgba(5, 8, 16, 0.34) 0, rgba(5, 8, 16, 0.34) 34%, rgba(5, 8, 16, 0) 52%);
-}
+/* L-7 (§0): nothing under the centre words, on any finish: the dark radial plate of the Moonlit finish was removed in Clock G. */
 /* The emblem: Sasha's muted gold sun, 26/200 of the dial, a small shadow baked into the image */
 .bio-clock__emblem {
   position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -209,7 +205,7 @@
 .bio-clock--card { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 8px; width: 100%; }
 
 @media (forced-colors: active) {
-  .bio-clock__layer, .bio-clock__glints, .bio-clock__sheen, .bio-clock__plate, .bio-clock__emblem { display: none; }
+  .bio-clock__layer, .bio-clock__glints, .bio-clock__sheen, .bio-clock__emblem { display: none; }
   .bio-clock__stage { background: Canvas; border-radius: 50%; }
   .bio-clock__arc-lived, .bio-clock__arc-ahead { stroke: CanvasText; }
   .bio-clock__year-glow, .bio-clock__channels { display: none; }
