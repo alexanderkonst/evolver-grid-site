@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
@@ -276,9 +277,9 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(v1).not.toContain("bio-clock__night");
     expect(v1.match(/data-clay=/g)).toHaveLength(1); // only the active finish is in the page
     expect(v1).toContain('data-clay="moonlit"');
-    expect(v1).toContain("/assets/equilibrium/clay/clay-moonlit.webp");
-    expect(v1).not.toContain("clay-wheel.webp");
-    expect(v1).not.toContain("clay-dry.webp");
+    expect(v1).toContain('data-tile="moonlit"'); // its image is a stylesheet rule per finish (L-3, Clock D: 1024 px for 1x/2x, 1536 px for 3x)
+    expect(v1).not.toContain('data-tile="wheel"');
+    expect(v1).not.toContain('data-tile="dry"');
     expect(v1).toContain("/assets/equilibrium/clay/clay-glints.webp");
     // the stage is the dial's own square since the Day ring went (L-11): --bc-k stays 1 in the stylesheet, nothing is set inline
     expect(v1).not.toContain("--bc-k");
@@ -627,7 +628,9 @@ describe("Craft layer: finishes, moonlight (#574)", () => {
       const html = render(BIRTHDAY, { finish: f as Finish });
       expect(html).toContain(`data-clay="${f}"`);
       expect(html).toContain(`data-finish="${f}"`);
-      expect(html.match(/clay-(wheel|dry|moonlit)\.webp/g)).toEqual([FINISH_STYLE[f].tile]);
+      // the tile's image comes from the stylesheet, one rule per finish (L-3, Clock D: image-set 1x/2x → 1024 px, 3x → 1536 px); the markup names the finish only
+      expect(html).toContain(`data-tile="${f}"`);
+      expect(html.match(/clay-(wheel|dry|moonlit)\.webp/g)).toBeNull();
     }
     // ink: dark on the beige finishes, pearl on the dark one
     expect(render(BIRTHDAY, { finish: "wheel" })).toContain("fill:#2b2620");
@@ -971,6 +974,20 @@ describe("walk-through point fixes (#614)", () => {
     }
     expect(rule(".bio-clock__tile")).toMatch(/background-size: 512px 512px; background-repeat: repeat/);
     expect(rule(".bio-clock__tile")).not.toMatch(/100% 100%/);
+    // L-3 (Clock D): a 3x screen draws the 512 CSS px tile from 1536 device px, so it gets a 1536 px tile (source px ≥ device px); 1x and 2x keep the 1024 px tile,
+    // which is byte-identical to the etalon commit's `64e31f0` (git blob ids below), so its grain is the etalon's by construction.
+    const ETALON_BLOB = { moonlit: "6b05fbe08d3d0fdf41817e34d79b7c27d7e334e6", wheel: "b54d96e5b63abad8c2147700fd4fd023b6594235", dry: "d1fd11718a4ea196fce81250c5d0cdef6d981ade" } as const;
+    for (const finish of FINISHES) {
+      const dir = "../../../../public/assets/equilibrium/clay/";
+      const data = readFileSync(new URL(`${dir}${FINISH_STYLE[finish].tile}`, import.meta.url));
+      expect(createHash("sha1").update(`blob ${data.length}\0`).update(data).digest("hex")).toBe(ETALON_BLOB[finish]);
+      const big = readFileSync(new URL(`${dir}clay-${finish}-1536.webp`, import.meta.url));
+      expect(big.subarray(8, 12).toString()).toBe("WEBP");
+      const kind = big.subarray(12, 16).toString();
+      expect([kind === "VP8X" ? 1 + big.readUIntLE(24, 3) : big.readUInt16LE(26) & 0x3fff, kind === "VP8X" ? 1 + big.readUIntLE(27, 3) : big.readUInt16LE(28) & 0x3fff]).toEqual([1536, 1536]);
+      expect(css).toContain(`.bio-clock__tile[data-tile="${finish}"] { background-image: url(/assets/equilibrium/clay/${FINISH_STYLE[finish].tile}); }`);
+      expect(css).toContain(`image-set(url(/assets/equilibrium/clay/${FINISH_STYLE[finish].tile}) 2x, url(/assets/equilibrium/clay/clay-${finish}-1536.webp) 3x)`);
+    }
     // one arc per ring segment (8 Moon + 7 Week), made only of M and A commands: circular arcs, nothing straight
     const html = v1();
     const mask = /<mask id="bc-groove-mask-[^"]*"[^>]*>(.*?)<\/mask>/s.exec(html)![1];

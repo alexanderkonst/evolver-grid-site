@@ -31,32 +31,32 @@ test.describe("/village: the «Open Equilibrium →» pill is fully below the di
   }
 });
 
-test.describe("/equilibrium: a tap on empty stage space cycles the background A → B → C → A (item 4)", () => {
+// Clock D (L-2): the stage background is a picture that follows the dial's theme. It no longer cycles by a tap on empty stage space (#661 item 4): a tap there changes nothing,
+// the crown changes the theme, and the picture follows it (Moonlit → B, Wheel → C, Dry → A).
+test.describe("/equilibrium: the background picture follows the theme, a tap on empty stage space changes nothing (L-2)", () => {
   for (const [width, height] of [[1280, 800], [390, 844]]) {
     test(`${width}×${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      await page.addInitScript(() => window.localStorage.setItem("bioclock-stage-bg", "A"));
+      await page.addInitScript(() => window.localStorage.setItem("bioclock-finish", "moonlit"));
       await open(page, "/equilibrium");
-      const bg = () => page.locator(".clock-stage").getAttribute("data-bg");
+      const bg = () => page.locator(".clock-backdrop").getAttribute("data-bg");
       const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
       const door = (await page.locator(".bio-clock__door").boundingBox())!;
       const box = (await page.locator(".bio-clock").boundingBox())!;
-      // empty stage space: inside .bio-clock's box (it is as wide as the stage), level with the door pill, beside it; not on the dial's square
       const empty = { x: (box.x + door.x) / 2, y: door.y + door.height / 2 };
-      expect(empty.x, "inside .bio-clock's box").toBeGreaterThanOrEqual(box.x);
       expect(empty.y, "below the dial's square").toBeGreaterThan(dial.y + dial.height);
-      expect(await bg()).toBe("A");
+      expect(await bg()).toBe("B");
       await page.mouse.click(empty.x, empty.y);
-      await expect.poll(bg).toBe("B");
-      await page.mouse.click(empty.x, empty.y);
-      await expect.poll(bg).toBe("C");
-      await page.mouse.click(empty.x, empty.y);
-      await expect.poll(bg).toBe("A");
-      // the dial is its whole square (clock-redo-656 taps its corner): a tap there, or in the middle, is the dial's own and leaves the background alone
+      expect(await bg(), "a tap on empty stage space leaves the picture alone").toBe("B");
+      // the crown: Moonlit → Wheel → Dry → Moonlit, the picture B → C → A → B
+      const crown = (await page.locator(".bio-clock__crown-hit").boundingBox())!;
+      for (const want of ["C", "A", "B"]) {
+        await page.mouse.click(crown.x + crown.width / 2, crown.y + crown.height / 2);
+        await expect.poll(bg).toBe(want);
+      }
+      // the dial is its whole square (clock-redo-656 taps its corner): a tap there is the dial's own and leaves the picture alone
       await page.mouse.click(dial.x + 8, dial.y + 8);
-      expect(await bg()).toBe("A");
-      await page.mouse.click(dial.x + dial.width / 2, dial.y + dial.height / 2);
-      expect(await bg()).toBe("A");
+      expect(await bg()).toBe("B");
     });
   }
 });

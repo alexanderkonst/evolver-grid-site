@@ -11,6 +11,7 @@ vi.mock("react-i18next", () => ({
 
 // The clock's DOM as the stage sees it: `.bio-clock` as wide as the stage, the dial's SVG (a square box with a disc and a ring drawn in it), the crown, the door.
 vi.mock("@/components/game/BiologicClock", () => ({
+  useClockFinishValue: () => "moonlit",
   default: () => (
     <div className="bio-clock" data-testid="clock">
       <div className="bio-clock__watch">
@@ -29,7 +30,6 @@ vi.mock("@/components/game/BiologicClock", () => ({
 vi.mock("@/components/game/GameShellV2", () => ({ default: (p: { children: unknown }) => <div>{p.children as never}</div> }));
 
 import { ClockStage } from "../ClockStagePage";
-import { STAGE_BG_KEY } from "@/lib/clockStage";
 
 const rect = (el: Element, r: { left: number; top: number; width: number; height: number }) => {
   el.getBoundingClientRect = () => ({ ...r, x: r.left, y: r.top, right: r.left + r.width, bottom: r.top + r.height, toJSON: () => ({}) }) as DOMRect;
@@ -45,54 +45,39 @@ const setup = () => {
 
 beforeEach(() => {
   window.localStorage.clear();
-  window.localStorage.setItem(STAGE_BG_KEY, "A"); // the first background, so the cycle reads A → B → C → A
   (window as unknown as { __dialTaps: number }).__dialTaps = 0;
 });
 afterEach(cleanup);
 
-describe("/equilibrium: a tap on empty stage space cycles the background A → B → C → A (#661, item 4)", () => {
-  it("a click in the clock's box, outside the dial's disc, cycles; the box is `.bio-clock`, as wide as the stage", () => {
+// Before Clock D (L-2) a tap on empty stage space cycled the background A → B → C → A (#661, item 4). The picture now follows the dial's theme (the crown), so
+// the stage takes no taps of its own: the background never changes by a tap, and the dial, the crown and the door get every tap they are given.
+describe("/equilibrium: the stage takes no taps; the picture follows the theme, not a tap (L-2, K-STG-3)", () => {
+  it("a click in the clock's box or on the stage itself changes nothing", () => {
     const { stage, getByTestId } = setup();
-    expect(stage.getAttribute("data-bg")).toBe("A");
-    // inside `.bio-clock` (the target), far from the disc: the margins, the corners
+    expect(stage.querySelector(".clock-backdrop")!.getAttribute("data-bg")).toBe("B");
     fireEvent.click(getByTestId("clock"), { clientX: 30, clientY: 30 });
-    expect(stage.getAttribute("data-bg")).toBe("B");
-    fireEvent.click(getByTestId("clock"), { clientX: 970, clientY: 680 });
-    expect(stage.getAttribute("data-bg")).toBe("C");
-    fireEvent.click(getByTestId("clock"), { clientX: 700, clientY: 100 });
-    expect(stage.getAttribute("data-bg")).toBe("A");
-  });
-
-  it("a click on the stage itself cycles, and the dial gets no tap", () => {
-    const { stage } = setup();
     fireEvent.click(stage, { clientX: 5, clientY: 5 });
-    expect(stage.getAttribute("data-bg")).toBe("B");
+    fireEvent.click(getByTestId("clock"), { clientX: 970, clientY: 680 });
+    expect(stage.querySelector(".clock-backdrop")!.getAttribute("data-bg")).toBe("B");
+    expect(window.localStorage.getItem("bioclock-stage-bg")).toBeNull();
     expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(0);
   });
 
-  it("a click anywhere on the dial's SVG square is the dial's: no background change, the dial gets the tap (clock-redo-656 taps its corner)", () => {
-    const { stage, getByTestId } = setup();
+  it("a click anywhere on the dial's SVG square is the dial's: the dial gets the tap (clock-redo-656 taps its corner)", () => {
+    const { getByTestId } = setup();
     fireEvent.click(getByTestId("dial"), { clientX: 500, clientY: 350 }); // the centre
     fireEvent.click(getByTestId("dial"), { clientX: 590, clientY: 350 }); // near the rim (90 px)
     fireEvent.click(getByTestId("ring"), { clientX: 410, clientY: 350 }); // a drawn ring
     fireEvent.click(getByTestId("dial"), { clientX: 408, clientY: 258 }); // the square's top-left corner, 8 px in: outside the disc, still the dial
-    expect(stage.getAttribute("data-bg")).toBe("A");
     expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(4);
   });
 
-  it("the crown, the door and the controls are not stage taps", () => {
+  it("the crown, the door and the controls keep their taps", () => {
     const { stage, getByTestId, container } = setup();
     fireEvent.click(getByTestId("crown-hit"), { clientX: 700, clientY: 350 });
     fireEvent.click(getByTestId("crown"), { clientX: 700, clientY: 350 });
     fireEvent.click(getByTestId("door"), { clientX: 500, clientY: 480 });
-    // a stage control (jsdom has no element fullscreen, so the page shows its «Add to Home Screen» line, which is marked as a control)
     fireEvent.click(container.querySelector("[data-stage-control]")!, { clientX: 20, clientY: 680 });
-    expect(stage.getAttribute("data-bg")).toBe("A");
-  });
-
-  it("the choice is remembered (the same key as before)", () => {
-    const { getByTestId } = setup();
-    fireEvent.click(getByTestId("clock"), { clientX: 30, clientY: 30 });
-    expect(window.localStorage.getItem(STAGE_BG_KEY)).toBe("B");
+    expect(stage.querySelector(".clock-backdrop")!.getAttribute("data-bg")).toBe("B");
   });
 });

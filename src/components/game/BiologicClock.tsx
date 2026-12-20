@@ -257,6 +257,8 @@ export type Finish = "wheel" | "dry" | "moonlit";
 export const FINISHES: readonly Finish[] = ["wheel", "dry", "moonlit"];
 export const DEFAULT_FINISH: Finish = "moonlit";
 export const FINISH_KEY = "bioclock-finish";
+/** Fired on `window` when the player changes the finish (the crown), so the picture round the dial can follow (L-2). */
+export const FINISH_EVENT = "bioclock-finish-change";
 export const nextFinish = (f: Finish): Finish => FINISHES[(FINISHES.indexOf(f) + 1) % FINISHES.length];
 
 /**
@@ -1001,7 +1003,7 @@ const ClayLayer = ({ finish, brightness, className, part }: { finish: Finish; br
         className="bio-clock__disc"
         style={{ backgroundColor: style.base, filter: brightness < 1 ? `brightness(${brightness.toFixed(3)})` : undefined }}
       >
-        <div className="bio-clock__tile" style={{ backgroundImage: `url(${CLAY(style.tile)})` }} />
+        <div className="bio-clock__tile" data-tile={finish} />
       </div>
     </div>
   );
@@ -1422,7 +1424,29 @@ const useClockFinish = (): [Finish, () => void] => {
       return next;
     });
   }, []);
+  // The picture round the dial follows the theme (L-2, Clock D): tell it when the finish changed (after the render, never inside the updater).
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(FINISH_EVENT, { detail: finish }));
+  }, [finish]);
   return [finish, cycle];
+};
+
+/** The theme the dial wears now, for what sits round it (the stage and product backgrounds, L-2): the remembered finish, live. */
+export const useClockFinishValue = (): Finish => {
+  const [finish, setFinish] = useState<Finish>(() => loadFinish(browserStorage()));
+  useEffect(() => {
+    const onChange = () => setFinish(loadFinish(browserStorage()));
+    window.addEventListener(FINISH_EVENT, onChange);
+    window.addEventListener("storage", onChange); // another tab
+    onChange();
+    return () => {
+      window.removeEventListener(FINISH_EVENT, onChange);
+      window.removeEventListener("storage", onChange);
+    };
+  }, []);
+  return finish;
 };
 
 /** Which mount the clock sits in. It keeps no state of its own any more (the view toggle is gone, L-11): the same clock everywhere. */

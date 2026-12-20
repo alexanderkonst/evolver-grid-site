@@ -74,6 +74,22 @@
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   border-radius: 50%; background-size: 512px 512px; background-repeat: repeat; background-position: center;
 }
+/* L-3 (Clock D, issue #782): the tile is drawn from real pixels at every screen density. 1x and 2x draw the 1024 px file (1:1 at DPR 2); DPR 3 draws
+   the 1536 px file (same clay, same grain, every length scaled by 1.5; scripts/bioclock-assets/clay_tile.py), so no screen upscales it and the grain
+   is never blurred. A browser with no image-set keeps the plain 1024 px url (the first declaration). One rule per finish: the file names are data. */
+.bio-clock__tile[data-tile="moonlit"] { background-image: url(/assets/equilibrium/clay/clay-moonlit.webp); }
+.bio-clock__tile[data-tile="wheel"] { background-image: url(/assets/equilibrium/clay/clay-wheel.webp); }
+.bio-clock__tile[data-tile="dry"] { background-image: url(/assets/equilibrium/clay/clay-dry.webp); }
+@supports (background-image: -webkit-image-set(url(a.webp) 1x)) {
+  .bio-clock__tile[data-tile="moonlit"] { background-image: -webkit-image-set(url(/assets/equilibrium/clay/clay-moonlit.webp) 2x, url(/assets/equilibrium/clay/clay-moonlit-1536.webp) 3x); }
+  .bio-clock__tile[data-tile="wheel"] { background-image: -webkit-image-set(url(/assets/equilibrium/clay/clay-wheel.webp) 2x, url(/assets/equilibrium/clay/clay-wheel-1536.webp) 3x); }
+  .bio-clock__tile[data-tile="dry"] { background-image: -webkit-image-set(url(/assets/equilibrium/clay/clay-dry.webp) 2x, url(/assets/equilibrium/clay/clay-dry-1536.webp) 3x); }
+}
+@supports (background-image: image-set(url(a.webp) 1x)) {
+  .bio-clock__tile[data-tile="moonlit"] { background-image: image-set(url(/assets/equilibrium/clay/clay-moonlit.webp) 2x, url(/assets/equilibrium/clay/clay-moonlit-1536.webp) 3x); }
+  .bio-clock__tile[data-tile="wheel"] { background-image: image-set(url(/assets/equilibrium/clay/clay-wheel.webp) 2x, url(/assets/equilibrium/clay/clay-wheel-1536.webp) 3x); }
+  .bio-clock__tile[data-tile="dry"] { background-image: image-set(url(/assets/equilibrium/clay/clay-dry.webp) 2x, url(/assets/equilibrium/clay/clay-dry-1536.webp) 3x); }
+}
 .bio-clock__tile::after {
   content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle closest-side, rgba(255, 244, 226, 0) 93%, rgba(255, 244, 226, 0.14) 97%, rgba(20, 16, 12, 0.28) 100%);

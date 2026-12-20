@@ -1,16 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import BiologicClock from "@/components/game/BiologicClock";
-import {
-  DRIFT_EVERY_MS, STAGE_BGS, STAGE_BG_CSS, STAGE_RESERVE_PX, STAGE_TICK_MS,
-  driftOffset, stageSizeRules, loadStageBg, nextStageBg, saveStageBg, type StageBg,
-} from "@/lib/clockStage";
+import ClockBackdrop from "@/components/game/ClockBackdrop";
+import { DRIFT_EVERY_MS, STAGE_RESERVE_PX, STAGE_TICK_MS, driftOffset, stageSizeRules } from "@/lib/clockStage";
 import "./ClockStagePage.css";
 
 /**
  * /equilibrium: the iPad clock stage. The same BiologicClock (same engine, dial taps, the «Open Equilibrium →» door under it),
- * full screen on a full-moon-light field. Spec: docs/specs/equilibrium/biologic_clock_rings_spec.md,
+ * full screen on the picture that goes with the dial's theme (ClockBackdrop, L-2). Spec: docs/specs/equilibrium/biologic_clock_rings_spec.md,
  * «iPad clock stage on /equilibrium». The product page stays at /build/equilibrium.
  */
 
@@ -20,14 +18,6 @@ type FullscreenDoc = Document & { webkitFullscreenElement?: Element | null; webk
 type FullscreenEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
 type WakeLockSentinelLike = { release: () => Promise<void>; addEventListener?: (type: "release", cb: () => void) => void };
 type WakeLockNav = Navigator & { wakeLock?: { request: (type: "screen") => Promise<WakeLockSentinelLike> } };
-
-const browserStorage = (): Storage | null => {
-  try {
-    return typeof window === "undefined" ? null : window.localStorage;
-  } catch {
-    return null;
-  }
-};
 
 const fullscreenElement = (): Element | null => {
   const d = document as FullscreenDoc;
@@ -117,18 +107,9 @@ const useStageBox = (ref: { current: HTMLElement | null }): { top: number; pull:
   return box;
 };
 
-/**
- * Is a tap on the dial, its crown, its door or a stage control? The dial is its whole SVG square: a tap anywhere in that box (disc, rings, labels, and
- * the transparent corners round the disc) is the dial's own (its `onClick` opens the birthday prompt for a signed-in player with no birthday; the dial's view toggle is gone since Clock B,
- * L-11, but this page must still never take the dial's tap away). Empty stage space is everything else, including the rest of `.bio-clock`'s box.
- */
-export const isOnDial = (target: Element): boolean =>
-  !!target.closest("[data-stage-control], .bio-clock__crown, .bio-clock__door, .bio-clock__dial");
-
 export const ClockStage = () => {
   const { t } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [bg, setBg] = useState<StageBg>(() => loadStageBg(browserStorage()));
   const [controlsVisible, setControlsVisible] = useState(true);
   const [isFull, setIsFull] = useState(false);
   const [tip, setTip] = useState(false);
@@ -184,23 +165,6 @@ export const ClockStage = () => {
     }
   };
 
-  // A tap on empty stage space cycles the background A → B → C → A. «On the dial» is the dial's whole SVG square (so the dial's own tap, the birthday
-  // prompt, is never taken away), the crown, the door and the controls: `.bio-clock` itself is as wide as the stage (issue #661), so
-  // «inside .bio-clock» says nothing, and a tap there outside the dial is empty stage space. A portalled dialog is not inside the stage in the
-  // DOM, so a click in the birthday prompt never reaches here as a stage tap.
-  // Capture phase: a bg tap inside `.bio-clock` is stopped here so nothing under it also reacts.
-  const onStageClick = (e: MouseEvent<HTMLDivElement>) => {
-    const target = e.target as Element;
-    if (!e.currentTarget.contains(target)) return;
-    if (isOnDial(target)) return;
-    if (target.closest(".bio-clock")) e.stopPropagation();
-    setBg((cur) => {
-      const next = nextStageBg(cur);
-      saveStageBg(browserStorage(), next);
-      return next;
-    });
-  };
-
   const style = {
     "--stage-top": `${box.top}px`, "--stage-pull": `${box.pull}px`, "--drift-x": `${drift.x}px`, "--drift-y": `${drift.y}px`,
     "--stage-reserve": `${STAGE_RESERVE_PX}px`,
@@ -210,10 +174,8 @@ export const ClockStage = () => {
   } as CSSProperties;
 
   return (
-    <div ref={rootRef} className="clock-stage" data-bg={bg} style={style} onClickCapture={onStageClick} role="presentation">
-      {STAGE_BGS.map((b) => (
-        <div key={b} className="clock-stage__bg" data-bg-layer={b} data-on={b === bg ? "true" : "false"} aria-hidden="true" style={{ background: STAGE_BG_CSS[b] }} />
-      ))}
+    <div ref={rootRef} className="clock-stage" style={style}>
+      <ClockBackdrop place="stage" />
 
       {/* The dial's size: rules on the clock with a fallback that always draws, the container-unit fit inside @supports (clockStage.ts) */}
       <style>{stageSizeRules()}</style>
