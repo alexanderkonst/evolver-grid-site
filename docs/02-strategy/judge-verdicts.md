@@ -111,6 +111,22 @@ Checked: PR [#757](https://github.com/alexanderkonst/evolver-grid-site/pull/757)
 <a id="row-8"></a>
 ## Row 8 · Shop opens in the Village
 
+### 2026-12-20 00:00 MST · FAIL (second pass)
+Checked: PR [#791](https://github.com/alexanderkonst/evolver-grid-site/pull/791) (fix, merged 23:11 MST 2026-12-19); live site findyourtoptalent.com walked in a browser, signed out, **desktop width only** (the browser cannot resize; the builder's phone screenshots in `docs/specs/shop/qa/` were not independently checked). First-time player by taps: Home → START → NEW GAME → SKIP INTRO → Village map → MARKET door → Shop door → Shop hall → OPEN MY SHOP. Tester on direct URLs `/game/marketplace/shop` and `/game/marketplace/shop/open`: both load signed out.
+
+- **Contract** (Когда хочу найти, что предлагают в игре · Было: мог увидеть предложения только вне игры · Стало: могу зайти в магазин в Деревне и увидеть цену по лестнице Фибоначчи): **partly met, fails on two points.**
+  - PASS: the Market door on the map is now open («SHOP OPEN»); the Shop door is first in the Market pane; the three dropdowns hold the 20-step ladder, «Free (0)» reads «Бесплатно (0)» / «Gratis (0)» in RU and ES; the hall headline is now «Three ways to take an offer»; no payment step.
+  - FAIL: acceptance says «one tap from the map»; the walk takes **two** taps (map → Market hall → Shop door). The row text itself says «two taps».
+  - FAIL: the Market hall body contradicts its own open door: heading «MARKET», «Opens when your offer is saved. Inside: your shop, and the shops of other residents.», «NOT OPEN YET». The same sentence is copied onto four disabled side-pane doors (Overview / My Products / Private Founder-Market Fit Session / My Public Page), run together with the door names («My ProductsOpens when…»). Locked doors carry no lock mark.
+- **1 · Player path and quests: PASS.** The shop is now reachable by taps from the Village map.
+- **2 · Shifts on the skill tree: PASS.** No new shift claimed.
+- **3 · Hidden initiation: PASS (not named).**
+- **4 · Cult check: FAIL.** A player who enters Market meets «NOT OPEN YET» under a door marked open; the first screen of the Shop shows no price at all, the ladder appears only one tap later.
+- **5 · Design to the etalon bar: PASS.** Finished look: a real photograph per hall, serif headings, consistent spacing; weak points are the stub Market body and the repeated door text (counted in 4).
+- **6 · Live walk: FAIL.** Desktop done as player and as tester; phone not walked by the judge (no resize); the row needs a phone pass.
+- **Not counted against the row:** Escape leaves the hall to /village; tab titles mix two patterns («Find Your Top Talent | Shop»).
+- **Fix for @claude:** (1) put the Shop door on the Village map itself (one tap), or open Market straight into the Shop hall; (2) replace the Market hall body so it does not say «NOT OPEN YET»; give each disabled door its own line and a visible lock mark; (3) show one Fibonacci price example on the Shop hall's first screen; (4) re-attach the phone screenshots after the change. Then set the row to «merged … waits on the judge» again.
+
 ### 2026-12-19 16:30 MST · FAIL
 Checked: PR [#764](https://github.com/alexanderkonst/evolver-grid-site/pull/764) (merged 16:11); live bundle on findyourtoptalent.com contains `ShopHall` and `ShopOpen` (published). Walked live, signed out, desktop (~1280 px), as a first-time player and as a tester.
 
