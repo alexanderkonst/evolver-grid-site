@@ -739,7 +739,7 @@ export const GUILLOCHE = {
 /** The rose's rings for a dial whose one viewBox unit is `unitPx` CSS px: constant pitch on screen, so the line count follows the dial's size. */
 export const guillocheRose = (unitPx: number): { pitch: number; width: number; rings: string[] } => {
   const u = Math.max(0.25, unitPx);
-  const pitch = Math.round((GUILLOCHE.pitchPx / u) * 20) / 20; // viewBox units, a clean 0.05 step so a resize does not churn
+  const pitch = Math.round((GUILLOCHE.pitchPx / u) * 100) / 100; // viewBox units, a 0.01 step: the on-screen pitch stays within 0.02 px of pitchPx at every size (0.05 drifted by 0.09 px at 716 px)
   const width = Math.round((GUILLOCHE.widthPx / u) * 100) / 100;
   const n = Math.floor((GUILLOCHE.rOuter - GUILLOCHE.rInner) / pitch);
   const amp = GUILLOCHE.wave * pitch;
