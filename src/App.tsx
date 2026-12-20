@@ -203,6 +203,7 @@ import NextStep, { NEXT_STEP_PATH } from "./pages/NextStep";
 import ProfileMissionSection from "./pages/spaces/sections/ProfileMissionSection";
 import ProfileAssetsSection from "./pages/spaces/sections/ProfileAssetsSection";
 import ProfileOverview from "./pages/spaces/sections/ProfileOverview";
+import ClockProfilePreview from "./pages/ClockProfilePreview";
 import ProfileSpaceHome from "./pages/spaces/sections/ProfileSpaceHome";
 import GeniusBusiness from "./pages/spaces/profile/GeniusBusiness";
 import GeniusBusinessAudience from "./pages/spaces/profile/GeniusBusinessAudience";
@@ -1180,6 +1181,8 @@ const App = () => (
                   <Route path="/karime/bluelotus/*" element={<ExternalRedirect to="/karime/bluelotus/index.html" />} />
                   {/* TEMP: unguarded preview route for visual verification — REMOVE or convert to auth-gated after Sasha sign-off */}
                   <Route path="/preview/equilibrium-v2" element={<GameShellV2 hideLogo><EquilibriumV2Page /></GameShellV2>} />
+                  {/* Row 19 (judge 2026-12-20): the profile's clock, signed out, because /game/me/overview is gated */}
+                  <Route path="/preview/clock-profile" element={<ClockProfilePreview />} />
                   {/* MDLS Preview · /mdls-preview · 2026-05-18 · ungated.
                       Shows every MDLS primitive in isolation per the
                       equilibrium_mdls_style_guide.md spec. Dev-only — remove

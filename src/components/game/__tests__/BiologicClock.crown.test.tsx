@@ -115,19 +115,19 @@ describe("crown: tap, swipe, keyboard", () => {
     expect(crown.getAttribute("aria-label")).toBe("Clock finish: Moonlit clay. Tap for next");
   });
 
-  it("the lit dots follow the finish (the active one and the one just left behind; the third is hollow); the label names it", () => {
+  it("exactly one dot is lit, the active finish's; the other two are hollow rings; the label names it", () => {
     const litOf = (c: HTMLElement) =>
       [...c.querySelectorAll(".bio-clock__crown-point")].map((g) => `${g.getAttribute("data-finish-point")}:${g.getAttribute("data-lit")}:${g.classList.contains("is-active")}`);
     const first = setup({ finish: "wheel" });
-    expect(litOf(first.container)).toEqual(["wheel:true:true", "dry:false:false", "moonlit:true:false"]);
+    expect(litOf(first.container)).toEqual(["wheel:true:true", "dry:false:false", "moonlit:false:false"]);
     expect(first.crown.getAttribute("aria-label")).toBe("Clock finish: Wheel clay. Tap for next");
     cleanup();
     const next = setup({ finish: nextFinish("wheel") });
-    expect(litOf(next.container)).toEqual(["wheel:true:false", "dry:true:true", "moonlit:false:false"]);
+    expect(litOf(next.container)).toEqual(["wheel:false:false", "dry:true:true", "moonlit:false:false"]);
     expect(next.container.querySelector(".bio-clock__crown-point.is-active")!.getAttribute("data-finish-point")).toBe("dry");
     cleanup();
     const last = setup({ finish: "moonlit" });
-    expect(litOf(last.container)).toEqual(["wheel:false:false", "dry:true:false", "moonlit:true:true"]); // the picture: top hollow, two lit
+    expect(litOf(last.container)).toEqual(["wheel:false:false", "dry:false:false", "moonlit:true:true"]);
   });
 
   it("a press on the crown reaches the next finish and the dial's tap is not taken (the hit rect sits on the crown's side of the dial)", () => {

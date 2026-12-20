@@ -58,6 +58,29 @@
         "4": "Diversión y belleza",
         "5": "Estructura",
         "6": "Renovación"
+      },
+      "finish": "Acabado del reloj: {{name}}. Toca para el siguiente",
+      "finishName": {
+        "moonlit": "Arcilla lunar",
+        "wheel": "Arcilla de torno",
+        "dry": "Arcilla seca"
+      },
+      "yearFrom": "Tu año, desde tu cumpleaños",
+      "yearEmpty": "Añade tu cumpleaños para ver tu año",
+      "planet": {
+        "Moon": "Luna",
+        "Mars": "Marte",
+        "Mercury": "Mercurio",
+        "Jupiter": "Júpiter",
+        "Venus": "Venus",
+        "Saturn": "Saturno",
+        "Sun": "Sol"
+      },
+      "season": {
+        "Seeding": "Siembra",
+        "Sprouting": "Brotes",
+        "Fruiting": "Fructificación",
+        "Harvest": "Cosecha"
       }
     },
     "quarter": {
