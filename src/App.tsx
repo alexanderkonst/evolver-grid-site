@@ -36,7 +36,6 @@ const EtalonForumBoard = lazy(() => import("./pages/etalon/EtalonForumPages").th
 const EtalonForumThread = lazy(() => import("./pages/etalon/EtalonForumPages").then((m) => ({ default: m.EtalonForumThread })));
 import HolomapView from "./pages/HolomapView";
 import EssayLivingBlockchain from "./pages/EssayLivingBlockchain";
-import AiPage from "./pages/AiPage";
 import CockpitDashboard from "./pages/CockpitDashboard";
 import CockpitOffersBoard from "./pages/CockpitOffersBoard";
 import PreviewBanner from "@/components/skin/PreviewBanner";
@@ -616,7 +615,9 @@ const App = () => (
                   {/* Sasha 2026-12-17: mandala navigation v0, reads /holomaps.json. Unlisted. */}
                   <Route path="/holomaps" element={<HolomapView />} />
                   <Route path="/essays/living-blockchain" element={<EssayLivingBlockchain />} />
-                  <Route path="/ai" element={<AiPage />} />
+                  {/* Row 9 slice 3 (Sasha's D4-D6, 2026-12-20): one /ai landing, the static public/ai/index.html (Hark
+                      register). Production rewrites /ai to it; this route covers in-app navigation and dev. */}
+                  <Route path="/ai" element={<ExternalRedirect to="/ai/index.html" />} />
                   {/* Sasha 2026-12-09: /metaetalon is an alias of /etalon. */}
                   <Route path="/metaetalon" element={<Navigate to="/etalon" replace />} />
                   <Route path="/meta-etalon" element={<Navigate to="/etalon" replace />} />
