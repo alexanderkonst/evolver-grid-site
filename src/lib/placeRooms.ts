@@ -129,5 +129,9 @@ export const placeRooms = (
     });
   }
 
+  // A door anyone may walk through stands first: the Shop is the first thing the Market shows, whatever is locked below it.
+  const openIds = new Set((PLACE_ROOMS[place.key] ?? []).filter((r) => r.alwaysOpen).map((r) => r.id));
+  rooms.sort((a, b) => Number(openIds.has(b.id)) - Number(openIds.has(a.id)));
+
   return { rooms: oneNextRow(rooms, place, move), order: null };
 };

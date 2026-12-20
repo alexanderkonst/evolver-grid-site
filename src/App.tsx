@@ -15,6 +15,7 @@ import RequireDeeperAccess from "@/components/RequireDeeperAccess";
 import PageTransition from "@/components/PageTransition";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { getPageTitle } from "@/lib/pageTitles";
+import { useTranslation } from "react-i18next";
 import ScrollRestoration from "@/components/ScrollRestoration";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { SkinProvider } from "@/contexts/SkinContext";
@@ -412,16 +413,17 @@ if (typeof document !== "undefined" && activeSkinScope) {
 
 const TitleManager = () => {
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     // Day 53 (Sasha 2026-04-27): drop the " | suffix" when getPageTitle
     // returns "" (root + unmapped routes). Old behavior appended "| Home"
     // / "| Explore" which read as confusing leftover boilerplate in tabs.
-    const sectionTitle = getPageTitle(location.pathname);
+    const sectionTitle = getPageTitle(location.pathname, (key) => String(t(key)));
     document.title = sectionTitle
       ? `Find Your Top Talent | ${sectionTitle}`
       : "Find Your Top Talent";
-  }, [location.pathname]);
+  }, [location.pathname, i18n.language, t]);
 
   return null;
 };

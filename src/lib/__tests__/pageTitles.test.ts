@@ -2,6 +2,13 @@ import { describe, expect, it } from "vitest";
 import { getPageTitle } from "@/lib/pageTitles";
 
 describe("getPageTitle", () => {
+  it("reads the Shop in the reader's language when given a translator (judge, row 8)", () => {
+    const ru = (key: string) => (key === "shop.title" ? "Магазин" : key);
+    expect(getPageTitle("/game/marketplace/shop/open", ru)).toBe("Магазин");
+    expect(getPageTitle("/game/marketplace/shop")).toBe("Shop");
+    expect(getPageTitle("/game/marketplace", ru)).toBe("Market");
+  });
+
   it("returns empty string for root (caller drops the suffix)", () => {
     expect(getPageTitle("/")).toBe("");
   });
