@@ -152,7 +152,7 @@ The first listing in «Open my shop» carries three short fields next to its nam
 |---|---|---|---|---|
 | `forWhom` | For whom · Для кого · Para quién | who it is for, in their words | 60 characters, one line | the example in grey: «Who it is for, in their words» |
 | `how` | How it works · Как это устроено · Cómo funciona | the format: length, steps, with whom | 64 characters | the example in grey: «Length, steps, and with whom» |
-| `shift` | The shift · Сдвиг · El cambio | rule 11, one line: *When … · Before: I could … · After: I can …* | 130 characters | the example in grey: the form itself |
+| `shift` | The shift · Сдвиг · El cambio | rule 11, one line: *When … · Was: I could … · Now: I can …* | 130 characters | the example in grey: the form itself |
 
 The words are the owner's and stay in the owner's language; the labels and the examples follow the visitor's language. A draft saved before this section reads with the three empty, nothing is lost. **Checks:** the card always shows three labelled lines (an empty one shows its example, greyed, so a visitor never sees a bare card); cover the name and a stranger can say who it is for, what the format is and what changes in them (L9 c); the shift has its three parts and promises no outcome (shift-offer §1b rule 6).
 

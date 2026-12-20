@@ -7,6 +7,8 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession: () => Promise.resolve({ data: { session: null } }) } } }));
 
 import CourseStore from "@/components/game/CourseStore";
+import AcademyPath from "@/components/game/AcademyPath";
+import { getPageTitle } from "@/lib/pageTitles";
 import { COURSE_SALES } from "@/data/courseSales";
 import { CARD_LIMITS, cardLines, cardProblems, shiftText } from "@/lib/cardLines";
 import { parseDraft, FOR_WHOM_MAX, HOW_MAX, SHIFT_MAX } from "@/lib/shopDraft";
@@ -26,10 +28,10 @@ describe("course card data (row 22)", () => {
     for (const c of COURSE_SALES) expect(cardProblems(c.card), c.slug).toEqual([]);
   });
 
-  it("the shift is three parts, joined by the form: When · Before: I could · After: I can", () => {
+  it("the shift is three parts, joined by the form: When · Was: I could · Now: I can", () => {
     const c = COURSE_SALES[0].card;
     const line = shiftText(c);
-    expect(line).toBe(`When ${c.when} · Before: I could ${c.before} · After: I can ${c.after}`);
+    expect(line).toBe(`When ${c.when} · Was: I could ${c.before} · Now: I can ${c.after}`);
   });
 
   it("a card is three lines: the builder returns exactly For whom, How it works, The shift", () => {
@@ -222,5 +224,101 @@ describe("judge fix, second pass (row 22)", () => {
 
   it("the store is one column", () => {
     expect(renderIn("en")).not.toContain("sm:grid-cols-2");
+  });
+});
+
+describe("judge fix, third pass (row 22): the Academy landing", () => {
+  const counts = (html: string, re: RegExp) => (html.match(re) ?? []).length;
+  const NEXT = ["founder-academy", "integral-mystery-school", "inspirited-leadership", "activation-of-inner-vision", "live-group"];
+
+  const renderAcademy = (lng: "en" | "ru" | "es") => {
+    const i18n = createInstance();
+    i18n.use(initReactI18next).init({
+      resources: { en: { common: en }, ru: { common: ru }, es: { common: es } },
+      lng,
+      fallbackLng: "en",
+      defaultNS: "common",
+      ns: ["common"],
+      interpolation: { escapeValue: false },
+    });
+    return renderToStaticMarkup(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter>
+          <AcademyPath />
+        </MemoryRouter>
+      </I18nextProvider>,
+    );
+  };
+
+  for (const [lng, labels] of [
+    ["en", ["For whom", "How it works", "The shift"]],
+    ["ru", ["Для кого", "Как это устроено", "Сдвиг"]],
+    ["es", ["Para quién", "Cómo funciona", "El cambio"]],
+  ] as const) {
+    it(`${lng}: all 7 landing cards carry the three lines, in order, with their labels`, () => {
+      const html = renderAcademy(lng);
+      expect(counts(html, /data-testid="academy-lines"/g)).toBe(7);
+      expect(counts(html, /data-line="forWhom"/g)).toBe(7);
+      expect(counts(html, /data-line="how"/g)).toBe(7);
+      expect(counts(html, /data-line="shift"/g)).toBe(7);
+      for (const l of labels) expect(counts(html, new RegExp(`<dt[^>]*>${l}</dt>`, "g")), `${lng} ${l}`).toBe(7);
+      expect(counts(html, /data-testid="next-course"/g)).toBe(5);
+      expect(html).not.toMatch(/\{\{|courseCard\.|cardLines\.|academyPath\./);
+    });
+  }
+
+  it("en: the shift reads «When · Was: I could · Now: I can», never Before / After", () => {
+    const html = renderAcademy("en");
+    expect(html).toContain(" · Was: I could ");
+    expect(html).toContain(" · Now: I can ");
+    expect(html).not.toMatch(/Before: I could|After: I can/);
+    expect(en.cardLines.shiftForm).toBe("When {{when}} · Was: I could {{before}} · Now: I can {{after}}");
+    expect(JSON.stringify(en.shop)).not.toMatch(/Before: I could|After: I can/);
+  });
+
+  for (const [lng, english] of [
+    ["ru", [">Academy<", "Two courses", "Unlocks after", "Step ", "videos in production", "Join the waitlist", "Mini-training", "Live group", "Advanced micro-course", "recorded", "The five elements", "The Book of", "pictures", "Inspirited"]],
+    ["es", [">Academy<", "Two courses", "Unlocks after", "Step ", "videos in production", "Join the waitlist", "Mini-training", "Live group", "Advanced micro-course", "recorded", "The five elements", "The Book of", "pictures", "Inspirited"]],
+  ] as const) {
+    it(`${lng}: no English left on the landing (title, sub, eyebrow, notes, side list)`, () => {
+      const html = renderAcademy(lng);
+      for (const e of english) expect(html, `${lng} leaks «${e}»`).not.toContain(e);
+      for (const slug of NEXT) {
+        const row = catalogs[lng].academyPath.next[slug as keyof typeof en.academyPath.next];
+        expect(html, `${lng} ${slug} title`).toContain(row.title);
+        expect(html, `${lng} ${slug} note`).toContain(row.note);
+      }
+      expect(html).toContain(catalogs[lng].academyPath.sub);
+      expect(html).toContain(`>${catalogs[lng].academyPath.title}<`);
+      expect(html).not.toContain("Your Unfolding Potential");
+      for (const slug of ["activate-your-dormant-potential", "consciousness-meets-science"] as const) {
+        expect(html, `${lng} ${slug}`).toContain(catalogs[lng].courseCard[slug].name);
+      }
+    });
+  }
+
+  it("the meta line of a quiet row stands under the name, not to its right, so it cannot run past the card", () => {
+    const html = renderAcademy("en");
+    expect(html).not.toContain("sm:ml-auto");
+    expect(html).not.toContain("sm:text-right");
+    expect(counts(html, /data-testid="next-course-meta"[^>]*>/g)).toBe(5);
+    expect(html).toMatch(/class="[^"]*min-w-0 break-words[^"]*"[^>]*data-testid="next-course-meta"/);
+  });
+
+  it("the tab title of the learning space reads in the reader's language", () => {
+    const t = (lng: "en" | "ru" | "es") => (key: string) => key.split(".").reduce<any>((o, k) => o?.[k], catalogs[lng]) as string; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(getPageTitle("/game/learn", t("en"))).toBe("Training");
+    expect(getPageTitle("/game/learn", t("ru"))).toBe("Обучение");
+    expect(getPageTitle("/game/learn", t("es"))).toBe("Aprendizaje");
+    expect(getPageTitle("/game/learn")).toBe("Training");
+  });
+
+  it("the quiet rows' English and the keys line up in every language", () => {
+    for (const lng of ["en", "ru", "es"] as const) {
+      const a = catalogs[lng].academyPath;
+      expect(Object.keys(a.next), lng).toEqual(NEXT);
+      expect(a.step).toContain("{{n}}");
+      expect(a.book.sub).toContain("{{n}}");
+    }
   });
 });

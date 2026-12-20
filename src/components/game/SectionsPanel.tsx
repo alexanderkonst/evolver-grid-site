@@ -617,21 +617,21 @@ const buildLearnSections = (t: TFunction): Section[] => {
     // Free entry course (public). Same path in both scopes: the page is not auth-gated.
     const dormantPotentialRow: Section = {
         id: "activate-your-dormant-potential",
-        label: "Your Unfolding Potential",
+        label: t("courseCard.activate-your-dormant-potential.title", { defaultValue: "Your Unfolding Potential" }),
         path: COURSE_PATH,
     };
 
     // Second free course (public), same player: Consciousness Meets Science.
     const consciousnessMeetsScienceRow: Section = {
         id: "consciousness-meets-science",
-        label: "Consciousness Meets Science",
+        label: t("courseCard.consciousness-meets-science.title", { defaultValue: "Consciousness Meets Science" }),
         path: CMS_COURSE_PATH,
     };
 
     // Third free mini-training (public), same player: Nature (issue #551), listed after Consciousness Meets Science.
     const natureRow: Section = {
         id: "nature",
-        label: "Nature",
+        label: t("courseCard.nature.title", { defaultValue: "Nature" }),
         path: NATURE_COURSE_PATH,
     };
 
