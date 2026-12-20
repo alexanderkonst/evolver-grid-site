@@ -1,0 +1,21 @@
+# Book chapter 2.1, Russian version of uniqueness-visibility (a language variant: not listed in book.yaml, served by the Zone of Genius reveal pages). Same layout, photo, kit format, sizes and positions; script uniqueness-visibility.ru.py runs uniqueness-visibility.py on this spec. Words: docs/core/synthesis/uniqueness-line-2026-12.md §4.3 (Когда · Было · Стало). Judge pass 2026-12-19 20:50 MST, row 6, fix 1. Draft: the Russian wording waits for Sasha's check.
+id: uniqueness-visibility.ru
+lang: ru
+chapter: '2.1'
+number: 3
+of: 6
+title: "Ты говоришь о себе на шаг точнее"
+caption: "Найди, где дар уже виден. Почувствуй его в теле."
+skin: v4
+caption_size: 38
+text:
+  eyebrow: Проявленность
+  when: "Когда твой дар почти не виден"
+  photo: s1219-fiddlehead.jpg
+  was: Было
+  wases: общие слова
+  became: Стало
+  becomes: точные слова
+sources:
+- 'uniqueness-visibility.card.yaml (the English card this translates)'
+- 'docs/core/synthesis/uniqueness-line-2026-12.md §4.3, the Russian table row: Когда · Было · Стало'

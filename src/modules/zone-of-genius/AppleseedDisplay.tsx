@@ -4,6 +4,7 @@ import ResonanceRating from "@/components/ui/ResonanceRating";
 import { AppleseedData } from "./appleseedGenerator";
 import { useState, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { upgradeShiftCardSrc } from "@/lib/upgradeShiftCard";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -196,7 +197,7 @@ const AppleseedDisplay = ({
     onResonanceRating,
     preview = false,
 }: AppleseedDisplayProps) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { toast } = useToast();
     const { skin } = useSkin();
     const navigate = useNavigate();
@@ -796,9 +797,10 @@ const AppleseedDisplay = ({
                             uniqueness-visibility, section 2.1; the shift line is
                             docs/core/synthesis/uniqueness-line-2026-12.md §4.3).
                             Sits right after the offer's first sentence. Picture
-                            only: copy, price and the Stripe link are untouched. */}
+                            only, in the page language (Book variants .ru / .es):
+                            copy, price and the Stripe link are untouched. */}
                         <img
-                            src="/infographics/book/see-yourself/uniqueness-visibility.png"
+                            src={upgradeShiftCardSrc(i18n.resolvedLanguage)}
                             alt={t('appleseed.option2ShiftAlt')}
                             width={1080}
                             height={1350}
