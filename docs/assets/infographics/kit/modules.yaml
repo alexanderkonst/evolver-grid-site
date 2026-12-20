@@ -106,7 +106,7 @@ modules:
   - id: M7
     name: Lint and DoD
     version: "1.1"
-    changed: "2026-12-19"
+    changed: "2026-12-20"
     code:
       - kit/lint.py
       - kit/asis.py
@@ -116,4 +116,4 @@ modules:
       dod: "python3 kit/book_build.py --check (renders and lints every card, checks the modules) and python3 -m unittest discover -s kit -p 'test_*.py' both green; no PNG changed unless a module change requires it"
     log:
       - "1.0 (2026-11-28): the checks and the Definition of Done as a module; lint rule registry added (every kit rule belongs to one module, code hashes locked) (#580 W0). No pixel changed."
-      - "1.1 (2026-12-19): book_sync skips a spec that shares an id with a Book card but lives in another book/<dir>/ (Nature D01/D02 vs Doors D01/D02). No pixel changed."
+      - "1.1 (2026-12-20): book_sync treats the same id in another book/<folder>/ as a different card (SKIP, not FAIL): Nature D01/D02 share ids with Doors D01/D02. No pixel changed."

@@ -52,6 +52,7 @@ const titleRules: TitleRule[] = [
   { match: (path) => path === "/start", title: "Onboarding" },
   { match: (path) => path.startsWith("/quality-of-life-map"), title: "Quality of Life" },
   { match: (path) => path.startsWith("/game/transformation"), title: "Training" },
+  { match: (path) => path.startsWith("/game/marketplace/shop"), title: "Shop" },
   { match: (path) => path.startsWith("/game/marketplace"), title: "Market" },
   { match: (path) => path.startsWith("/game/teams"), title: "Co-working" },
   { match: (path) => path.startsWith("/game/matches"), title: "Co-working" },

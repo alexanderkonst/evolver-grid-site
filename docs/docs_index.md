@@ -55,6 +55,8 @@ Everything about AI itself (AI OS, benchmark, the Hark leap, self-awareness map,
 | Doc | Purpose |
 |-----|---------|
 | [universal_ontology.md](./01-vision/universal_ontology.md) | **THE** foundational doc — Source, Field, Holographic Principle |
+| [toe_v1.md](./01-vision/toe_v1.md) | Theory of Everything, milestone v1 (draft, Evolver): the chain, [51-concept glossary](./01-vision/toe_v1_glossary.md), [open questions](./01-vision/toe_v1_open_questions.md) |
+| [graph/README.md](./core/synthesis/graph/README.md) | Knowledge-graph import of the 495 inventory concepts (nodes, edges, link check; draft, Evolver; roadmap row 18) |
 | [architecture_of_liberation.md](./01-vision/architecture_of_liberation.md) | **THE** product essence — what the platform actually does |
 | [foundational_ontology.md](./01-vision/foundational_ontology.md) | Philosophical foundations |
 | [holonic_vision.md](./01-vision/holonic_vision.md) | Holonic worldview applied to platform |

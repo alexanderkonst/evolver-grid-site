@@ -1,0 +1,90 @@
+{
+ "64e31f0": {
+  "face (guilloche plate, r<0.42)": 0.437,
+  "moon ring (r .70-.97)": 0.392,
+  "week ring (r .45-.68)": 0.358,
+  "year ring / rim (r>.97)": 0.062,
+  "centre words (|dy|.08-.30, |dx|<.36)": 0.432,
+  "emblem (r<.14)": 0.456,
+  "wordmark (ang 5-65, r .62-.85)": 0.271,
+  "whole disc": 0.386,
+  "week ring mean RGB (pic -> render)": [
+   [
+    76,
+    68,
+    74
+   ],
+   [
+    62,
+    65,
+    66
+   ]
+  ]
+ },
+ "f6c463e": {
+  "face (guilloche plate, r<0.42)": 0.22,
+  "moon ring (r .70-.97)": 0.393,
+  "week ring (r .45-.68)": 0.284,
+  "year ring / rim (r>.97)": 0.213,
+  "centre words (|dy|.08-.30, |dx|<.36)": 0.216,
+  "emblem (r<.14)": 0.456,
+  "wordmark (ang 5-65, r .62-.85)": 0.271,
+  "whole disc": 0.329,
+  "week ring mean RGB (pic -> render)": [
+   [
+    76,
+    68,
+    74
+   ],
+   [
+    65,
+    67,
+    68
+   ]
+  ]
+ },
+ "c83d363": {
+  "face (guilloche plate, r<0.42)": 0.234,
+  "moon ring (r .70-.97)": 0.395,
+  "week ring (r .45-.68)": 0.258,
+  "year ring / rim (r>.97)": 0.239,
+  "centre words (|dy|.08-.30, |dx|<.36)": 0.267,
+  "emblem (r<.14)": 0.456,
+  "wordmark (ang 5-65, r .62-.85)": 0.279,
+  "whole disc": 0.325,
+  "week ring mean RGB (pic -> render)": [
+   [
+    76,
+    68,
+    74
+   ],
+   [
+    69,
+    70,
+    71
+   ]
+  ]
+ },
+ "main": {
+  "face (guilloche plate, r<0.42)": 0.234,
+  "moon ring (r .70-.97)": 0.395,
+  "week ring (r .45-.68)": 0.258,
+  "year ring / rim (r>.97)": 0.239,
+  "centre words (|dy|.08-.30, |dx|<.36)": 0.267,
+  "emblem (r<.14)": 0.456,
+  "wordmark (ang 5-65, r .62-.85)": 0.279,
+  "whole disc": 0.325,
+  "week ring mean RGB (pic -> render)": [
+   [
+    76,
+    68,
+    74
+   ],
+   [
+    69,
+    70,
+    71
+   ]
+  ]
+ }
+}

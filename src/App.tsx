@@ -365,6 +365,8 @@ const MeetSpace = lazy(() => import("./pages/spaces/EventsSpace")); // was Event
 const CollaborateSpace = lazy(() => import("./pages/spaces/TeamsSpace")); // was Teams/Discover
 const TownHallSpace = lazy(() => import("./pages/spaces/CoopSpace")); // Town Hall v0 (WP-12)
 const MarketplaceSpace = lazy(() => import("./pages/spaces/MarketplaceSpace")); // OFFER
+const ShopHall = lazy(() => import("./pages/shop/ShopHall")); // the Shop: the hall of shops (roadmap row 8)
+const ShopOpen = lazy(() => import("./pages/shop/ShopOpen")); // «Open my shop»: the owner's page with the price dropdown
 const QualityOfLifeMapResults = lazy(() => import("./pages/QualityOfLifeMapResults"));
 const AdminGeniusOffers = lazy(() => import("./pages/AdminGeniusOffers"));
 const HolonicModulesPage = lazy(() => import("./pages/HolonicModulesPage"));
@@ -938,6 +940,9 @@ const App = () => (
                   <Route path="/game/transformation" element={<Navigate to="/game/learn" replace />} />
                   <Route path="/game/transformation/*" element={<Navigate to="/game/learn" replace />} />
                   {/* OFFER Space (was Marketplace) */}
+                  {/* The Shop's hall is open to everyone (a visitor looks around first); only the draft lives on the device (Phase A, no storage). */}
+                  <Route path="/game/marketplace/shop" element={<ShopHall />} />
+                  <Route path="/game/marketplace/shop/open" element={<ShopOpen />} />
                   <Route path="/game/marketplace" element={<RequireAuth closedPlace="market"><MarketplaceSpace /></RequireAuth>} />
                   <Route path="/game/marketplace/my-products" element={<RequireAuth><MyProductsPage /></RequireAuth>} />
                   <Route path="/game/marketplace/founders" element={<Navigate to="/game/marketplace" replace />} />

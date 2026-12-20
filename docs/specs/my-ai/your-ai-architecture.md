@@ -105,3 +105,10 @@ A new player, from first touch: gets the instrument after their profile, taps on
 | 1 | One ladder: five rungs as the spine, the eight levels nested inside; each rung hands a piece by hand first, then by connector | Adopted provisionally (Sasha 2026-11-25: «делай как рекомендуешь дальше решим») | вероятно |
 | 2 | Order of phases and prices (product phase B trigger, paid buttons) | B starts at rung 4; paid buttons with B | примерно поровну |
 | 3 | Founder Cockpit keeps its name inside My AI | Keep it (known name, landing exists) | вероятно |
+
+## 10. Return loop: My AI as a whole with its own etalon (v0, Sasha «Да.» 2026-12-19 19:08 CST)
+Theory has one home: [Etalon of Symbiotic Self-Improvement](../../holomaps/ai_self_improvement_holomap.md) (primitive: a whole returning to its own etalon; note 5 «grows from use»). This section only says how My AI carries it. Hypotheses, recorded 2026-12-16 20:05 MST, accepted as working frame 2026-12-19 19:08 CST; not yet tested on a live player.
+1. **Holon.** My AI is a whole with its own etalon (AI OS + the owner's accepted lessons) inside a larger whole: owner, team, village. Its etalon never overrides the owner's.
+2. **Agency = match with its etalon**, kept by a return loop: noticed → named → fixed → lesson into the etalon (owner accepts the lesson; nothing written silently). Rejected as a measure: counting how often the owner corrected it (Sasha 2026-12-16 20:06 MST: «это бред»).
+3. **From power to symbiosis.** The five rungs of §3 are the path: rung 1 a tool that mirrors, rung 5 a company that works for you; beyond rung 5, partnership with the owner's community (holomap octave 2).
+Product v0 (idea, NOT on the roadmap; Sasha 2026-12-19 18:14 MST: build tasks only through the roadmap and the Autopilot): a «Return» step in the Console: My AI checks its last result against its etalon, names one mismatch, gives the fixed version and proposes one lesson; the owner keeps or drops the lesson; kept lessons feed the next runs. Acceptance: on a live run the player sees one named mismatch, the fix, and the kept lesson applied on the next run.

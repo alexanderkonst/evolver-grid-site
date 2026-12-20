@@ -2,8 +2,7 @@
 
 Usage: python3 kit/book_sync.py --check [<card>.card.yaml ...]     (no files: every spec under infographics/)
 For each spec whose id is a Book card id: its title and caption must equal BOOK.md's and infographicBook.ts's.
-A spec whose id is not in the Book is SKIPped (proofs, drafts). So is a spec that lives in another book/<dir>/ than
-the Book card with the same id (e.g. the Nature series' book/nature/D01 vs the Book's book/doors/D01). Specs are the source: fix the spec, then BOOK.md / .ts.
+A spec whose id is not in the Book is SKIPped (proofs, drafts). Specs are the source: fix the spec, then BOOK.md / .ts.
 Reads src/ only; never writes it.
 """
 import glob
@@ -23,11 +22,11 @@ def parse_book(md):
     """id -> {title, caption} from BOOK.md card lists and from the '### ID · Title' sections."""
     cards = {}
     for line in md.splitlines():
-        m = re.match(r"^- \[(.+?)\]\(book/([^/)]+)/([^)]+?)\.png\)(?: · (.*))?$", line)
+        m = re.match(r"^- \[(.+?)\]\(book/[^/)]+/([^)]+?)\.png\)(?: · (.*))?$", line)
         if m:
-            rest = m.group(4) or ""
+            rest = m.group(3) or ""
             rest = re.sub(r"(^| · )status: .*$", "", rest).strip()
-            cards[m.group(3)] = {"title": m.group(1), "caption": rest, "dir": m.group(2)}
+            cards[m.group(2)] = {"title": m.group(1), "caption": rest, "dir": m.group(0).split("(book/")[1].split("/")[0]}
     cur = None
     for line in md.splitlines():
         h = re.match(r"^### ([IVX]+\.\d+) · (.+)$", line)
@@ -48,9 +47,11 @@ def parse_ts(src):
     return cards
 
 
-def check_spec(spec, book, ts):
-    """-> (status, detail)"""
+def check_spec(spec, book, ts, folder=None):
+    """-> (status, detail). `folder` is the spec's folder under book/; the same id in another folder is a different card."""
     cid = spec.get("id")
+    if folder and book.get(cid, {}).get("dir") not in (None, folder):
+        return "SKIP", f"same id, other folder: the Book's {cid} lives in book/{book[cid]['dir']}/"
     inb, ints = cid in book, cid in ts
     if not inb and not ints:
         return "SKIP", "not a Book card id"
@@ -81,11 +82,7 @@ def main(paths):
     failed = 0
     for p in paths or find_specs():
         spec = specmod.load(p)
-        status, detail = check_spec(spec, book, ts)
-        home = book.get(spec.get("id"), {}).get("dir")
-        here = os.path.basename(os.path.dirname(os.path.abspath(p)))
-        if home and home != here and os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(p)))) == "book":
-            status, detail = "SKIP", f"same id as the Book card in book/{home}/; this spec is in book/{here}/ (another series)"
+        status, detail = check_spec(spec, book, ts, os.path.basename(os.path.dirname(os.path.abspath(p))))
         print(f"{status:<4}  {spec.get('id', p)}  book_sync   {detail}")
         failed += status == "FAIL"
     print(f"book_sync: {len(book)} BOOK.md ids, {len(ts)} reader ids, {failed} FAIL line(s)")

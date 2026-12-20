@@ -378,6 +378,8 @@ const SPACE_SECTIONS: SpaceSections = {
     buysell: {
         title: "TRADING POST",
         sections: [
+            // The Shop: the hall of shops (roadmap row 8); open to everyone, so no lock.
+            { id: "shop", label: "Shop", path: "/game/marketplace/shop" },
             { id: "overview", label: "Overview", path: "/game/marketplace" },
             { id: "my-products", label: "My Products", path: "/game/marketplace/my-products" },
             { id: "ignite", label: "Private Founder-Market Fit Session", path: "/game/marketplace/ignite" },
@@ -480,6 +482,7 @@ export const STATIC_LABEL_KEYS: Record<string, { label: string; lockedHint?: str
     // OFFER space
     overview: { label: "rail.offer.overview.label" },
     "my-products": { label: "rail.offer.myProducts.label" },
+    shop: { label: "village.room.shop.name" },
     ignite: { label: "rail.offer.ignite.label" },
     "public-page": { label: "rail.offer.publicPage.label" },
 };
