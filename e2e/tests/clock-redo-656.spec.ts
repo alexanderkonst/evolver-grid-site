@@ -56,16 +56,18 @@ test.describe("/equilibrium", () => {
     expect(Math.abs(dial.x + dial.width / 2 - (stage.x + stage.width / 2))).toBeLessThanOrEqual(3);
   });
 
-  test("a tap on the dial toggles dial ↔ dial + Year and Day, and never opens text", async ({ page }) => {
+  test("L-11: exactly three rings (Year, Moon, Week), no Day ring and no view toggle: a tap on the dial changes nothing and opens no text", async ({ page }) => {
     await open(page, "/equilibrium");
+    const rings = () => page.locator(".bio-clock__dial [data-ring]:not([data-ring='symbols']):not([data-ring='centre'])").evaluateAll((els) => els.map((e) => e.getAttribute("data-ring")));
+    expect(await rings()).toEqual(["year", "moon", "week"]);
     const clock = page.locator(".bio-clock").first();
-    await expect(clock).toHaveAttribute("data-view", "1");
+    await expect(clock).not.toHaveAttribute("data-view", /.*/);
+    const before = await page.locator(".bio-clock__dial").first().innerHTML();
     await page.locator(".bio-clock__dial").first().click({ force: true, position: { x: 8, y: 8 } });
-    await expect(clock).toHaveAttribute("data-view", "3");
-    await expect(page.locator('[data-ring="year"], [data-ring="day"]').first()).toBeAttached();
+    expect(await rings()).toEqual(["year", "moon", "week"]);
+    expect(await page.locator(".bio-clock__dial").first().innerHTML()).toBe(before);
+    await expect(page.locator('[data-ring="day"]')).toHaveCount(0);
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
-    await page.locator(".bio-clock__dial").first().click({ force: true, position: { x: 8, y: 8 } });
-    await expect(clock).toHaveAttribute("data-view", "1");
   });
 
   test("the door: «Open Equilibrium →», >= 44 px, focusable, goes to /build/equilibrium", async ({ page }) => {
@@ -107,7 +109,7 @@ for (const path of ["/village"]) {
     await expect(door).toHaveAttribute("href", "/build/equilibrium");
     expect((await door.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await page.locator(".moon-dial .bio-clock__dial").first().click({ force: true });
-    await expect(page.locator(".moon-dial .bio-clock")).toHaveAttribute("data-view", "3");
+    await expect(page.locator('.moon-dial [data-ring="day"]')).toHaveCount(0); // L-11: no Day ring, no view to switch to
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
   });
 }

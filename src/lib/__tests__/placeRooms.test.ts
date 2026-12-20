@@ -138,7 +138,7 @@ describe("second pane contracts (source pins)", () => {
   it("a closed place gives one enabled «Your next move» that leads where the map's card leads (§25.4)", () => {
     const src = read("src/pages/Village.tsx");
     expect(src).toMatch(/<ClosedNextMove[\s\S]*?to=\{move\.to\}/);
-    expect(src).toMatch(/lastState === "closed" && !lastPending && move && moveCopy/);
+    expect(src).toMatch(/lastState === "closed" && !lastDoor && !lastPending && move && moveCopy/);
     expect(src).not.toMatch(/NewcomerPath/);
   });
 

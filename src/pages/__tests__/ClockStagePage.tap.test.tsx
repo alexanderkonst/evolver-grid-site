@@ -10,14 +10,12 @@ vi.mock("react-i18next", () => ({
 }));
 
 // The clock's DOM as the stage sees it: `.bio-clock` as wide as the stage, the dial's SVG (a square box with a disc and a ring drawn in it), the crown, the door.
-let view = "1";
 vi.mock("@/components/game/BiologicClock", () => ({
-  PLASMA: { day: 108, year: 121, width: 3 },
   default: () => (
-    <div className="bio-clock" data-view={view} data-testid="clock">
+    <div className="bio-clock" data-testid="clock">
       <div className="bio-clock__watch">
         <div className="bio-clock__stage">
-          <svg className="bio-clock__dial" viewBox={view === "3" ? "-38 -38 276 276" : "0 0 200 200"} data-testid="dial" onClick={() => { (window as unknown as { __dialTaps: number }).__dialTaps += 1; }}>
+          <svg className="bio-clock__dial" viewBox="0 0 200 200" data-testid="dial" onClick={() => { (window as unknown as { __dialTaps: number }).__dialTaps += 1; }}>
             <circle data-testid="ring" cx="100" cy="100" r="84" fill="none" stroke="#fff" strokeWidth="10" />
           </svg>
           <button type="button" className="bio-clock__crown" data-testid="crown"><svg><rect className="bio-clock__crown-hit" data-testid="crown-hit" /></svg></button>
@@ -49,7 +47,6 @@ beforeEach(() => {
   window.localStorage.clear();
   window.localStorage.setItem(STAGE_BG_KEY, "A"); // the first background, so the cycle reads A → B → C → A
   (window as unknown as { __dialTaps: number }).__dialTaps = 0;
-  view = "1";
 });
 afterEach(cleanup);
 
@@ -97,17 +94,5 @@ describe("/equilibrium: a tap on empty stage space cycles the background A → B
     const { getByTestId } = setup();
     fireEvent.click(getByTestId("clock"), { clientX: 30, clientY: 30 });
     expect(window.localStorage.getItem(STAGE_BG_KEY)).toBe("B");
-  });
-
-  it("expanded view (Year and Day): the whole square is the dial's; only space outside it cycles", () => {
-    view = "3";
-    const { stage, getByTestId } = setup();
-    rect(getByTestId("dial"), { left: 362, top: 212, width: 276, height: 276 }); // 276 units: 1 px per unit; centre (500, 350)
-    fireEvent.click(getByTestId("dial"), { clientX: 500 + 120, clientY: 350 }); // on the Year ring (r 121)
-    fireEvent.click(getByTestId("dial"), { clientX: 370, clientY: 220 }); // the corner, 8 px in
-    expect(stage.getAttribute("data-bg")).toBe("A");
-    expect((window as unknown as { __dialTaps: number }).__dialTaps).toBe(2);
-    fireEvent.click(getByTestId("clock"), { clientX: 100, clientY: 350 }); // `.bio-clock` outside the dial's square
-    expect(stage.getAttribute("data-bg")).toBe("B");
   });
 });
