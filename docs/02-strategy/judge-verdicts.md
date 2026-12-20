@@ -80,3 +80,25 @@ Checked: PR [#764](https://github.com/alexanderkonst/evolver-grid-site/pull/764)
 - **5 · Design to the etalon bar: FAIL.** Authored look (arch photo with alt text, serif headings, gold pill), but: the Shop door is **second** in the Market pane, under a locked room with no title (the row claims first); pane doors show no locked state while the map does; the hall's own side pane lists Overview / My Products / My Public Page, which bounce to a «NOT OPEN YET» page; «Free (0)» stays English inside the RU and ES dropdowns; the page title stays English on /ru and /es; the hall body is nearly empty at desktop height.
 - **6 · Live walk: FAIL.** Desktop walk blocked at the Market door; the phone walk was not done because the first-time path is already blocked before the shop.
 - **Fix for @claude:** let a new player reach the Shop from the Village map in one tap (open the Market door or put a Shop door on the map), put the Shop door first in the Market pane, fix the hall headline, the dead side-pane doors, «Free (0)» in RU/ES and the page title; then the row comes back to the judge for the phone and desktop walk.
+
+---
+
+<a id="row-17"></a>
+## Row 17 · Theory of Everything formalised to a milestone
+
+### 2026-12-19 17:40 MST · PASS
+Checked: PR [#771](https://github.com/alexanderkonst/evolver-grid-site/pull/771) on main: [toe_v1.md](../01-vision/toe_v1.md), [toe_v1_glossary.md](../01-vision/toe_v1_glossary.md), [toe_v1_open_questions.md](../01-vision/toe_v1_open_questions.md). Docs only. The row has no entry in the contracts file yet, so the judge read the contract from its Accept (ToE v1 file(s), glossary of core concepts with sources, open-questions list).
+
+- **Contract: PASS.** Milestone v1 = every core concept with definition, links and source quote; open questions listed, not guessed.
+  - PASS: the glossary has 51 entries; every entry has a definition, a quote line and links (checked by script).
+  - PASS: the open-questions file has 22 questions; each carries its source quote and says where the source leaves it open; none is answered.
+  - PASS: quotes are verbatim: 124 quoted passages checked by script against the source files; 122 match exactly, 2 differ only in markdown line breaks (checked by hand, the words match).
+  - PASS: «draft, Evolver» status on top of all three files; his words carry a date, time «not captured» where the source has none; Evolver's own additions are marked «(Evolver, guess)».
+  - PASS: all 21 relative links in the three files resolve on main; the files are linked from the vision README and from docs_index (no orphan; code search finds both).
+  - Note: v1 is not canon until Sasha's «записано» on 2027-01-05 or later; the row text says so.
+- **1 · Player path and quests: n.a.** A research-corpus row that Sasha asked for himself; it touches nothing the player sees.
+- **2 · Shifts on the skill tree: n.a.** The files carry «Shift check: unknown» in the header, stated openly.
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check: PASS.** Plain words, short entries, no claim to be a proven theory; the files refuse the name «theory of everything» until it predicts something.
+- **5 · Design to the etalon bar: PASS (docs).** Follows the documentation etalon header and rules 1–7.
+- **6 · Live walk: not applicable, docs only.**
