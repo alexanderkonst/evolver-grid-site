@@ -13,4 +13,4 @@ The sketch is a score, not pixels to filter. Split INTENT (what he meant) from E
 5. In the door. Screen layer in the crystal; checked at hero, menu and icon size.
 
 ## Order
-One letter first (YO, richest), through all stages; the method then runs on Я and I. Result goes into the Door Sign etalon.
+One letter first (YO, richest), through all stages; the method then runs on Я and I. Result goes into the Door Sign etalon, [door-sign.md](../../../../templates/door-sign.md).

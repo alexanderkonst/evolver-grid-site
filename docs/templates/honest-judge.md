@@ -80,6 +80,11 @@ Checked: <links, versions, how walked>
 - 2026-12-19 19:28 MST · row 18 (knowledge graph import) · **FAIL**: the checker passes, but the data sits in a folder, not in the graph; a green check on files is not «present in the graph». [verdict](../02-strategy/judge-verdicts.md#row-18)
 - 2026-12-19 19:28 MST · row 21 (course packaging etalon) · **PASS for the etalon part**; the row stays open for the videos; a judge can pass a part and say so. Logged a date one day ahead. [verdict](../02-strategy/judge-verdicts.md#row-21)
 
+- 2026-12-19 20:50 MST · row 20 (six cores as the roadmap's frame) · **PASS**, docs only: every claim of the row checked by script over the table (32 rows, 6 cores, none empty). [verdict](../02-strategy/judge-verdicts.md#row-20)
+- 2026-12-19 20:50 MST · row 6 ($37 upgrade card) · **FAIL**: the card is right and well made, but it is a picture with English words shown unchanged in RU and ES, the guest assessment route never shows it, and the phone was not walked. First visible row judged with a signed-in walk. [verdict](../02-strategy/judge-verdicts.md#row-6)
+- 2026-12-19 22:05 MST · row 14 (homes for three design etalons) · **PASS**, docs only. Checked by script: 11 of Sasha's quotes verbatim, 15 links resolve, each file reachable from the router and registry. [verdict](../02-strategy/judge-verdicts.md#row-14)
+
 ## Changes
 - 0.1.0 · 2026-12-19 · created from roadmap row 15 and autopilot-button §1.2, generalised to any item; cadence rule from the first day (separate loop). Sasha 17:49 CST.
 - 0.1.1 · 2026-12-19 · Library of results extended (rows 15, 18, 21). Lesson added to the practice: a verdict may pass a named part of a row and leave the row open; a check that passes on files does not prove the thing is where the contract says. Same-reason FAIL on the judge's own row goes to the pile like any other.
+- 0.1.2 · 2026-12-19 · Library extended (rows 20, 6). Lessons: for a picture with words in it, the languages of the page are part of the check; a feature on a signed-in page needs both a signed-out first-time walk (does the person ever reach it) and a signed-in walk (is it right); when the judge's browser cannot resize, the builder attaches phone screenshots to the issue and the judge reads them.

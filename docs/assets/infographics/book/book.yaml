@@ -51,6 +51,7 @@ chapters:
         cards:
           - {id: S01, spec: see-yourself/S01.card.yaml, status: draft v1}
           - {id: uniqueness-outgrown, spec: see-yourself/uniqueness-outgrown.card.yaml, status: approved v1}   # Sasha's session 2026-12-10, extends the 2.1 claim (W1 default)
+          - {id: uniqueness-visibility, spec: see-yourself/uniqueness-visibility.card.yaml, status: draft v1}   # the $37 upgrade-shift, growth of visibility (roadmap row 6, issue #759), extends the 2.1 claim (W1 default)
       - number: "2.2"
         title: Mission
         claim: "Your genius points toward a mission."   # S02 title; zone-of-genius landing §1.4

@@ -176,11 +176,10 @@
 /* Centre v8: Philosopher, lowercase, one size; the name regular, the energy bold; the colour comes from the finish (inline) */
 .bio-clock__word {
   font-family: "Philosopher", var(--vl-serif, "Cormorant Garamond", Georgia, serif); text-transform: lowercase; user-select: none;
-  paint-order: stroke; stroke: rgba(7, 11, 22, 0.5); stroke-width: 1.6px; stroke-linejoin: round;
+  /* L-7: the words sit straight on the face; nothing is drawn around or behind them */
 }
 .bio-clock__word--name { font-weight: 400; }
 .bio-clock__word--energy { font-weight: 700; }
-[data-finish="wheel"] .bio-clock__word, [data-finish="dry"] .bio-clock__word { stroke: rgba(255, 244, 226, 0.35); stroke-width: 1px; }
 
 /* Card placement (the village map): the dial and its door sit at the end of the row. */
 .bio-clock--card { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 8px; width: 100%; }
