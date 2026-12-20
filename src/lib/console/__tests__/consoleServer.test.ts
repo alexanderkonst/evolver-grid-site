@@ -146,10 +146,10 @@ describe("your-ai-console · the handler (signed-in only, capped, bounded)", () 
     expect(d.complete).not.toHaveBeenCalled();
   });
 
-  it("refuses a bad body before spending a turn: button range, context size, previous-cards size", async () => {
+  it("refuses a bad body before spending a turn: button range (6 is the Return step), context size, previous-cards size", async () => {
     for (const bad of [
       { ...good, button: 0 },
-      { ...good, button: 6 },
+      { ...good, button: 7 },
       { ...good, button: "1" },
       { ...good, context: "x".repeat(MAX_CONTEXT_CHARS + 1) },
       { ...good, context: 5 },

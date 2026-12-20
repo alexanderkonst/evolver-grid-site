@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, Copy, Lock, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Copy, Lock, RotateCcw, Undo2 } from "lucide-react";
 import type { PlayerCard } from "@/modules/zone-of-genius/yourAiCard";
 import type { DialogueMessage } from "@/modules/zone-of-genius/yourAiTurn";
 import { runConsoleButton } from "@/lib/console/consoleClient";
@@ -25,11 +25,13 @@ import {
   type ButtonId,
   type ChainState,
 } from "@/lib/console/phoenixChain";
+import { keepLesson, readLessons, removeLesson, runReturn } from "@/lib/console/returnLoop";
 import ConsoleCardView from "./ConsoleCardView";
 import ConsoleDial from "./ConsoleDial";
+import ConsoleReturn, { type ReturnView } from "./ConsoleReturn";
 import { ACCENT, HAIRLINE, INK, MUTED, PANEL, PILL, RAISED, SERIF } from "./consoleTheme";
 
-type Problem = { button: ButtonId; kind: StepProblem };
+type Problem = { button: ButtonId; kind: StepProblem; fromReturn?: boolean };
 
 type Props = {
   /** Signed-in player id; null for a guest (a guest cannot call the model). */
@@ -52,6 +54,11 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
   const goalInput = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState<ButtonId | null>(null);
   const runningRef = useRef(false);
+  // Return loop v0: the owner's kept lessons (the etalon's second half) and each result's Return view.
+  const [lessons, setLessons] = useState<string[]>(() => readLessons(ownerId));
+  const lessonsRef = useRef(lessons);
+  const [returns, setReturns] = useState<Partial<Record<ButtonId, ReturnView>>>({});
+  const [returning, setReturning] = useState<ButtonId | null>(null);
 
   const commit = useCallback(
     (next: ChainState) => {
@@ -71,6 +78,8 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
   const run = async (id: ButtonId, from: ChainState = chainRef.current) => {
     if (runningRef.current) return;
     setProblem(null);
+    // A re-run replaces this result and clears the ones after it: their Return views go too.
+    setReturns((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => Number(k) < id)));
     runningRef.current = true;
     setRunning(id);
     try {
@@ -82,6 +91,7 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
         messages,
         goal,
         locale,
+        lessons: lessonsRef.current,
         call: (request) => runConsoleButton(request, !!ownerId),
       });
       commit(out.chain);
@@ -91,6 +101,55 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
       runningRef.current = false;
       setRunning(null);
     }
+  };
+
+  const returnStep = async (id: ButtonId) => {
+    const rec = chainRef.current.cards[id];
+    if (!rec || runningRef.current) return;
+    setProblem(null);
+    runningRef.current = true;
+    setReturning(id);
+    setReturns((prev) => ({ ...prev, [id]: { status: "checking" } }));
+    try {
+      const out = await runReturn({
+        ownerId,
+        id,
+        record: rec,
+        lap: chainRef.current.lap,
+        lessons: lessonsRef.current,
+        locale,
+        call: (request) => runConsoleButton(request, !!ownerId),
+      });
+      setReturns((prev) => {
+        const { [id]: _gone, ...rest } = prev;
+        return out.kind === "card" ? { ...rest, [id]: { status: "card", card: out.card } }
+          : out.kind === "aligned" ? { ...rest, [id]: { status: "aligned" } }
+          : rest;
+      });
+      if (out.kind === "signin") setProblem({ button: id, kind: "signin", fromReturn: true });
+      else if (out.kind === "problem") setProblem({ button: id, kind: out.problem, fromReturn: true });
+    } finally {
+      runningRef.current = false;
+      setReturning(null);
+    }
+  };
+
+  const decide = (id: ButtonId, keep: boolean) => {
+    const view = returns[id];
+    if (!view || view.status !== "card") return;
+    if (keep) {
+      // Keep is the only write.
+      const next = keepLesson(ownerId, view.card.lesson);
+      lessonsRef.current = next;
+      setLessons(next);
+    }
+    setReturns((prev) => ({ ...prev, [id]: { status: keep ? "kept" : "dropped", card: view.card } }));
+  };
+
+  const dropLesson = (lesson: string) => {
+    const next = removeLesson(ownerId, lesson);
+    lessonsRef.current = next;
+    setLessons(next);
   };
 
   const goNext = (id: ButtonId) => {
@@ -126,7 +185,7 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
       <p role="alert" className="text-[13px]" style={{ color: INK }}>
         {text}{" "}
         {(problem.kind === "malformed" || problem.kind === "failed") && (
-          <button type="button" onClick={() => void run(id)} className="underline underline-offset-4" style={{ color: ACCENT }}>
+          <button type="button" onClick={() => void (problem.fromReturn ? returnStep(id) : run(id))} className="underline underline-offset-4" style={{ color: ACCENT }}>
             {t("yourAiConsole.retry")}
           </button>
         )}
@@ -187,14 +246,18 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
                       {copied === id ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <Copy aria-hidden="true" className="h-3.5 w-3.5" />}
                       {copied === id ? t("yourAiConsole.copied") : t("yourAiConsole.copy")}
                     </button>
-                    <button type="button" onClick={() => void run(id)} disabled={running !== null} className={`${action} disabled:opacity-50`} style={{ border: `1px solid ${HAIRLINE}`, color: INK }}>
+                    <button type="button" onClick={() => void run(id)} disabled={running !== null || returning !== null} className={`${action} disabled:opacity-50`} style={{ border: `1px solid ${HAIRLINE}`, color: INK }}>
                       <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
                       {t("yourAiConsole.again")}
+                    </button>
+                    <button type="button" onClick={() => void returnStep(id)} disabled={running !== null || returning !== null} className={`${action} disabled:opacity-50`} style={{ border: `1px solid ${HAIRLINE}`, color: INK }}>
+                      <Undo2 aria-hidden="true" className="h-3.5 w-3.5" />
+                      {t("yourAiConsole.return.button")}
                     </button>
                     <button
                       type="button"
                       onClick={() => goNext(id)}
-                      disabled={running !== null}
+                      disabled={running !== null || returning !== null}
                       className={`${action} disabled:opacity-50`}
                       style={{ backgroundColor: ACCENT, color: PANEL, fontWeight: 600 }}
                     >
@@ -202,12 +265,13 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
                       <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                     </button>
                   </div>
+                  {returns[id] && <ConsoleReturn id={id} view={returns[id]!} onKeep={() => decide(id, true)} onDrop={() => decide(id, false)} />}
                 </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => void run(id)}
-                  disabled={running !== null}
+                  disabled={running !== null || returning !== null}
                   aria-busy={busy}
                   className={`${PILL} w-full justify-between rounded-xl !px-3 py-2 text-left disabled:opacity-60`}
                   style={{ backgroundColor: RAISED, border: `1px solid ${HAIRLINE}`, color: INK, fontWeight: 600 }}
@@ -222,6 +286,30 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
           );
         })}
       </ol>
+
+      {lessons.length > 0 && (
+        <details className="text-[13px]" data-testid="console-lessons">
+          <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center underline underline-offset-4 [&::-webkit-details-marker]:hidden" style={{ color: ACCENT }}>
+            {t("yourAiConsole.return.keptCount", { n: lessons.length })}
+          </summary>
+          <ul className="m-0 list-none space-y-1 p-0" style={{ color: INK }}>
+            {lessons.map((lesson) => (
+              <li key={lesson} className="flex items-start justify-between gap-2">
+                <span>{lesson}</span>
+                <button
+                  type="button"
+                  onClick={() => dropLesson(lesson)}
+                  aria-label={t("yourAiConsole.return.removeLabel", { lesson })}
+                  className="min-h-11 shrink-0 px-2 underline underline-offset-4"
+                  style={{ color: MUTED }}
+                >
+                  {t("yourAiConsole.return.remove")}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   );
 };

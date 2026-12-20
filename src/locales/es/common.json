@@ -10122,6 +10122,21 @@
     "failedLine": "Mi IA no respondió esta vez.",
     "capLine": "Has usado los turnos de hoy de la Consola. Vuelven mañana.",
     "signInLine": "Inicia sesión para usar la Consola. Funciona a partir de tu perfil.",
+    "return": {
+      "button": "Retorno",
+      "checking": "Comparando con tu etalón…",
+      "mismatch": "Un desajuste",
+      "fix": "Versión corregida",
+      "lesson": "Lección propuesta",
+      "keep": "Guardar",
+      "drop": "Descartar",
+      "kept": "Guardada. Las próximas ejecuciones la usarán.",
+      "dropped": "Descartada. No se guardó nada.",
+      "aligned": "Este resultado coincide con tu etalón.",
+      "keptCount": "Lecciones guardadas ({{n}})",
+      "remove": "Quitar",
+      "removeLabel": "Quitar lección: {{lesson}}"
+    },
     "goalInput": "Tu meta",
     "field": {
       "why": "Por qué esta meta",

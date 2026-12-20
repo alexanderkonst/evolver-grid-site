@@ -3,7 +3,7 @@
 //
 // Signed-in only. AI OS v6.0 rides as the system message. The per-player daily cap is the same
 // pattern as mini-training-chat (the `your_ai_take_turn` RPC, no new migration). Body is
-// { button: 1..5, context, previousCards, locale }; prompt assembly happens here, not on the client.
+// { button: 1..5 (6 = the Return step), context, previousCards, locale }; prompt assembly happens here, not on the client.
 import { assemble, type Locale } from "./assemble.ts";
 
 export const MODEL = "google/gemini-3.1-flash-lite";
@@ -28,7 +28,7 @@ export type ParsedBody = { button: number; context: string; previousCards: unkno
 export const parseBody = (raw: unknown): { body: ParsedBody } | { error: string } => {
   if (!raw || typeof raw !== "object") return { error: "bad_body" };
   const o = raw as Record<string, unknown>;
-  if (!Number.isInteger(o.button) || (o.button as number) < 1 || (o.button as number) > 5) return { error: "bad_button" };
+  if (!Number.isInteger(o.button) || (o.button as number) < 1 || (o.button as number) > 6) return { error: "bad_button" };
   if (typeof o.context !== "string" || o.context.length > MAX_CONTEXT_CHARS) return { error: "bad_context" };
   if (!Array.isArray(o.previousCards) || o.previousCards.length > MAX_PREVIOUS_CARDS) return { error: "bad_previous_cards" };
   if (JSON.stringify(o.previousCards).length > MAX_PREVIOUS_JSON_CHARS) return { error: "previous_cards_too_large" };

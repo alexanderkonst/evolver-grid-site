@@ -93,7 +93,30 @@ ${CARD_FORMAT}
 Card keys:
 {"survived": "what remains after the burn, in a few sentences", "burned": "what did not survive, in a few sentences", "nextMove": "one sentence"}`;
 
-export type ConsolePromptKey = "GOAL_SYNTHESIS" | "CASE_AND_RISKS" | "NEXT_VERSION" | "ROAST_AND_ANOTHER_ROUND" | "CRUCIBLE_POST_MORTEM";
+/**
+ * The Return step (My AI return loop v0, docs/specs/my-ai/your-ai-architecture.md §10). Not a sixth
+ * button of the chain: it runs after any result. The etalon is AI OS (the system message) plus the
+ * owner's kept lessons (in the player context). One mismatch, one fix, one lesson; the owner decides.
+ */
+export const RETURN_CHECK_PROMPT = `You are the "Return" step of the player's Console. A result the Console just gave is in PREVIOUS CARDS (one card, its button number given). Check it against your etalon: AI OS (your system message) and the owner's kept lessons in the context below.
+
+Your job, in this order:
+1. Name ONE mismatch: the single place where the result departs from the etalon. One sentence, concrete, quoting the result's own words where you can. Not a list. Not a style note.
+2. Give the fixed version: the result's text for that place, rewritten so it matches the etalon. Short, ready to use.
+3. Propose ONE lesson: a rule of one sentence, in the imperative, that would have prevented this mismatch and that the owner may want every later run to follow. Specific to this owner's work, not a general platitude. Do not repeat a kept lesson.
+
+Rules:
+- The owner's etalon is above yours. A lesson never overrides what the owner said; it only records how to serve it better.
+- If the result already matches the etalon, say so and return only the aligned card below. Do not invent a mismatch.
+- Do not write anything for the owner beyond this card. Nothing is saved until the owner keeps the lesson.
+
+${CARD_FORMAT}
+
+Card keys:
+{"mismatch": "one sentence", "fix": "the fixed version", "lesson": "one sentence"}
+Or, only when the result already matches: {"aligned": true}`;
+
+export type ConsolePromptKey = "GOAL_SYNTHESIS" | "CASE_AND_RISKS" | "NEXT_VERSION" | "ROAST_AND_ANOTHER_ROUND" | "CRUCIBLE_POST_MORTEM" | "RETURN_CHECK";
 
 /** The full button prompts, by key. The reused prompts come first and are unchanged; the wrapper follows. */
 export const CONSOLE_PROMPTS: Record<ConsolePromptKey, string> = {
@@ -102,4 +125,5 @@ export const CONSOLE_PROMPTS: Record<ConsolePromptKey, string> = {
   NEXT_VERSION: NEXT_VERSION_PROMPT,
   ROAST_AND_ANOTHER_ROUND: `${ROAST_THE_RESULT_PROMPT}\n\n---\n\n${ANOTHER_ROUND_PROMPT}\n\n---\n\n${WEAK_AND_FIXES_WRAPPER}`,
   CRUCIBLE_POST_MORTEM: `${ITERATE_STRATEGY_CRUCIBLE_V2_PROMPT}\n\n---\n\n${SURVIVED_WRAPPER}`,
+  RETURN_CHECK: RETURN_CHECK_PROMPT,
 };

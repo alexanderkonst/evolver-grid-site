@@ -10157,6 +10157,21 @@
     "failedLine": "My AI didn't answer this time.",
     "capLine": "You've used today's Console turns. They come back tomorrow.",
     "signInLine": "Sign in to use the Console. It works from your profile.",
+    "return": {
+      "button": "Return",
+      "checking": "Checking against your etalon…",
+      "mismatch": "One mismatch",
+      "fix": "Fixed version",
+      "lesson": "Proposed lesson",
+      "keep": "Keep",
+      "drop": "Drop",
+      "kept": "Kept. The next runs will use it.",
+      "dropped": "Dropped. Nothing was saved.",
+      "aligned": "This result matches your etalon.",
+      "keptCount": "Kept lessons ({{n}})",
+      "remove": "Remove",
+      "removeLabel": "Remove lesson: {{lesson}}"
+    },
     "goalInput": "Your goal",
     "field": {
       "why": "Why this goal",

@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { signInAsMock } from "../helpers/signedIn";
+import { MOCK_USER_ID } from "../helpers/signedInTalent";
 
 /**
  * Your AI Console v1, the Phoenix chain (docs/specs/my-ai/console-v1.md), guest view.
@@ -126,4 +128,89 @@ test("a suggestion replies in place and the conversation survives reload", async
   await expect(page.getByRole("log")).toContainText("Breathwork and activations");
   await expect(page.getByRole("log")).toContainText("Let's start with one breath.");
   await expect(page.getByText("18 turns left today")).toBeVisible();
+});
+
+/**
+ * My AI return loop v0 (docs/specs/my-ai/your-ai-architecture.md §10). Signed in, backend mocked, the model
+ * mocked: no paid call leaves this test. One mismatch, the fix, Keep stores the lesson, the next run gets it.
+ */
+test.describe("Return step", () => {
+  const GOAL_CARD = {
+    goal: "Launch the first paid cohort.",
+    why: ["You teach best live.", "Your talent is synthesis.", "Three people asked."],
+    notThis: "Not a content calendar.",
+  };
+  const RETURN_CARD = {
+    mismatch: "The goal has no date.",
+    fix: "Launch the first paid cohort by March 3.",
+    lesson: "Always put a date on the goal.",
+  };
+  const CASE_CARD = {
+    case: "A cohort is the shortest path to income.",
+    risks: ["No audience", "Too much scope", "Price too low"],
+    mistakes: [
+      { mistake: "Build before asking", sign: "Slides before talks" },
+      { mistake: "Polish forever", sign: "Third rewrite" },
+      { mistake: "Discount first", sign: "Free spots" },
+    ],
+  };
+  const reply = (card: unknown) => `Full answer.\n\n\`\`\`json\n${JSON.stringify(card)}\n\`\`\``;
+  const LESSON_KEY = `fytt:console-lessons:v1:${MOCK_USER_ID}`;
+
+  async function mockModel(page: Page) {
+    const calls: { button: number; context: string }[] = [];
+    await page.route("**/functions/v1/your-ai-console", async (route) => {
+      const body = route.request().postDataJSON() as { button: number; context: string };
+      calls.push({ button: body.button, context: body.context });
+      const card = body.button === 1 ? GOAL_CARD : body.button === 6 ? RETURN_CARD : CASE_CARD;
+      await route.fulfill({ json: { text: reply(card), turns_used: calls.length, cap: 20 } });
+    });
+    return calls;
+  }
+
+  async function firstResult(page: Page) {
+    await signInAsMock(page);
+    const calls = await mockModel(page);
+    await openConsole(page);
+    const panel = page.getByTestId("console-panel");
+    await panel.getByRole("textbox", { name: "Your goal" }).fill("Launch the first paid cohort.");
+    await panel.getByRole("button", { name: LABELS[0] }).click();
+    await expect(page.getByTestId("console-card-1")).toBeVisible();
+    return { panel, calls };
+  }
+
+  test("one mismatch, the fix and one lesson; Keep stores it and the next run receives it", async ({ page }) => {
+    const { panel, calls } = await firstResult(page);
+    await panel.getByRole("button", { name: "Return", exact: true }).click();
+
+    const ret = page.getByTestId("console-return-1");
+    await expect(ret.getByTestId("return-mismatch")).toHaveText(RETURN_CARD.mismatch);
+    await expect(ret.getByTestId("return-fix")).toContainText(RETURN_CARD.fix);
+    await expect(ret.getByTestId("return-lesson")).toHaveText(RETURN_CARD.lesson);
+    expect(calls.map((c) => c.button)).toEqual([1, 6]);
+    // Nothing is written before Keep.
+    expect(await page.evaluate((k) => window.localStorage.getItem(k), LESSON_KEY)).toBeNull();
+
+    await ret.getByRole("button", { name: "Keep" }).click();
+    await expect(ret.getByText("Kept. The next runs will use it.")).toBeVisible();
+    expect(JSON.parse((await page.evaluate((k) => window.localStorage.getItem(k), LESSON_KEY)) ?? "[]")).toEqual([RETURN_CARD.lesson]);
+
+    // The next run receives the kept lesson in its context.
+    await panel.getByRole("button", { name: /^Next: / }).click();
+    await expect(page.getByTestId("console-card-2")).toBeVisible();
+    const next = calls[calls.length - 1];
+    expect(next.button).toBe(2);
+    expect(next.context).toContain(RETURN_CARD.lesson);
+  });
+
+  test("Drop writes nothing and the next run gets no lesson", async ({ page }) => {
+    const { panel, calls } = await firstResult(page);
+    await panel.getByRole("button", { name: "Return", exact: true }).click();
+    await page.getByTestId("console-return-1").getByRole("button", { name: "Drop" }).click();
+    await expect(page.getByText("Dropped. Nothing was saved.")).toBeVisible();
+    expect(await page.evaluate((k) => window.localStorage.getItem(k), LESSON_KEY)).toBeNull();
+    await panel.getByRole("button", { name: /^Next: / }).click();
+    await expect(page.getByTestId("console-card-2")).toBeVisible();
+    expect(calls[calls.length - 1].context).not.toContain(RETURN_CARD.lesson);
+  });
 });

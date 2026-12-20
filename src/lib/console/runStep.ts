@@ -43,10 +43,12 @@ export type StepInput = {
   locale: ConsoleLocale;
   /** One model call for a request: the text it returned, or a `ConsoleError`. */
   call: (request: ConsoleRequest) => Promise<string>;
+  /** The owner's kept lessons (return loop): added to the context of the run. */
+  lessons?: readonly string[];
   now?: Date;
 };
 
-export const runStep = async ({ chain, id, ownerId, playerCard, messages, goal, locale, call, now = new Date() }: StepInput): Promise<StepOutcome> => {
+export const runStep = async ({ chain, id, ownerId, playerCard, messages, goal, locale, call, lessons = [], now = new Date() }: StepInput): Promise<StepOutcome> => {
   if (!ownerId) return { kind: "problem", problem: "signin", chain };
   // Re-running N clears the cards after N.
   const base = clearAfter(chain, id, now);
@@ -57,7 +59,7 @@ export const runStep = async ({ chain, id, ownerId, playerCard, messages, goal, 
   if (id === 1 && !context && !survivorOf(base)) return { kind: "ask-goal", chain: base };
   let text: string;
   try {
-    text = await call(requestFor(base, id, context, locale));
+    text = await call(requestFor(base, id, context, locale, lessons));
   } catch (err) {
     const code = err instanceof ConsoleError ? err.code : "failed";
     const problem: Problem = code === "daily_cap_reached" ? "cap" : code === "sign_in_required" ? "signin" : "failed";

@@ -11,6 +11,8 @@ export const BUTTON_PROMPT_KEYS: Record<number, string> = {
   3: "NEXT_VERSION",
   4: "ROAST_AND_ANOTHER_ROUND",
   5: "CRUCIBLE_POST_MORTEM",
+  // The Return step (return loop v0): not a chain button, the same model path.
+  6: "RETURN_CHECK",
 };
 
 const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", es: "Spanish", ru: "Russian" };
@@ -28,7 +30,7 @@ export const assemble = ({ button, context, previousCards, locale }: AssembleInp
   const key = BUTTON_PROMPT_KEYS[button];
   const prompt = key ? CONSOLE_PROMPTS[key] : undefined;
   if (!prompt) throw new Error(`unknown button ${button}`);
-  const contextLabel = button === 1 ? "STATED GOAL" : "PLAYER CONTEXT";
+  const contextLabel = button === 1 ? "STATED GOAL" : button === 6 ? "OWNER'S KEPT LESSONS" : "PLAYER CONTEXT";
   const user = [
     prompt,
     `=== ${contextLabel} ===\n${context.trim() || "(nothing yet)"}`,

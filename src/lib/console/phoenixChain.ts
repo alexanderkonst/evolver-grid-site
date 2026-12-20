@@ -212,10 +212,13 @@ export const survivorOf = (chain: ChainState): { lap: number; card: SurvivorCard
 /** Which earlier cards each button reads (the «In» column of the spec). */
 export const INPUT_CARDS: Record<ButtonId, ButtonId[]> = { 1: [], 2: [1], 3: [1, 2], 4: [3], 5: [3, 4] };
 
+/** The Return step rides the same model path as button number 6 on the wire; it is not a chain button. */
+export const RETURN_BUTTON = 6 as const;
+
 export type PreviousCard = { button: ButtonId; lap: number; card: CardData | SurvivorCard };
 
 /** The body of the edge function call: `{ button, context, previousCards, locale }`. */
-export type ConsoleRequest = { button: ButtonId; context: string; previousCards: PreviousCard[]; locale: ConsoleLocale };
+export type ConsoleRequest = { button: ButtonId | typeof RETURN_BUTTON; context: string; previousCards: PreviousCard[]; locale: ConsoleLocale };
 
 export const MAX_CONTEXT_CHARS = 12000;
 
@@ -235,7 +238,20 @@ export const buildConsoleContext = (card: PlayerCard | null | undefined, message
   return text.length > MAX_CONTEXT_CHARS ? text.slice(text.length - MAX_CONTEXT_CHARS) : text;
 };
 
-export const requestFor = (chain: ChainState, id: ButtonId, context: string, locale: ConsoleLocale): ConsoleRequest => {
+/** The owner's kept lessons as a context block; empty when there are none. */
+export const lessonsBlock = (lessons: readonly string[]): string =>
+  lessons.length ? `OWNER'S KEPT LESSONS (follow them; they never override the owner):\n${lessons.map((l) => `- ${l}`).join("\n")}` : "";
+
+/** Kept lessons ride in the context of the next runs; the context is trimmed to leave them room. */
+export const withLessons = (context: string, lessons: readonly string[]): string => {
+  const block = lessonsBlock(lessons);
+  if (!block) return context;
+  const room = Math.max(0, MAX_CONTEXT_CHARS - block.length - 2);
+  const head = context.length > room ? context.slice(0, room).trimEnd() : context;
+  return `${head}\n\n${block}`.trim();
+};
+
+export const requestFor = (chain: ChainState, id: ButtonId, context: string, locale: ConsoleLocale, lessons: readonly string[] = []): ConsoleRequest => {
   const previousCards: PreviousCard[] = [];
   for (const from of INPUT_CARDS[id]) {
     const rec = chain.cards[from];
@@ -247,7 +263,7 @@ export const requestFor = (chain: ChainState, id: ButtonId, context: string, loc
     if (survivor) previousCards.push({ button: 5, lap: survivor.lap, card: survivor.card });
     if (chain.folded.length) ctx = `${ctx}\n\nEARLIER LAPS (one line each):\n${chain.folded.map((l) => `- ${l}`).join("\n")}`.trim();
   }
-  return { button: id, context: ctx, previousCards, locale };
+  return { button: id, context: withLessons(ctx, lessons), previousCards, locale };
 };
 
 // ---------------------------------------------------------------- parsing
@@ -298,7 +314,7 @@ const shapeCard = (id: ButtonId, o: Record<string, unknown>): CardData | null =>
 };
 
 /** The last fenced block, or failing that the trailing `{...}`; plus the text before it. */
-const splitJson = (text: string): { json: string; full: string } | null => {
+export const splitJson = (text: string): { json: string; full: string } | null => {
   const fences = [...text.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)];
   const last = fences[fences.length - 1];
   if (last && last.index !== undefined) return { json: last[1], full: text.slice(0, last.index).trim() };
