@@ -1,0 +1,157 @@
+id,kind,name,path
+DOC:docs/00-master/context.md,doc,context.md,docs/00-master/context.md
+DOC:docs/01-vision/holon-core.md,doc,holon-core.md,docs/01-vision/holon-core.md
+DOC:docs/01-vision/phase_shift_technology_library.md,doc,phase_shift_technology_library.md,docs/01-vision/phase_shift_technology_library.md
+DOC:docs/01-vision/universal_ontology_formalization.md,doc,universal_ontology_formalization.md,docs/01-vision/universal_ontology_formalization.md
+DOC:docs/02-strategy/game_of_being_you.md,doc,game_of_being_you.md,docs/02-strategy/game_of_being_you.md
+DOC:docs/02-strategy/golden_age_canon.md,doc,golden_age_canon.md,docs/02-strategy/golden_age_canon.md
+DOC:docs/02-strategy/module_taxonomy.md,doc,module_taxonomy.md,docs/02-strategy/module_taxonomy.md
+DOC:docs/02-strategy/morphogenetic_holomap.md,doc,morphogenetic_holomap.md,docs/02-strategy/morphogenetic_holomap.md
+DOC:docs/02-strategy/roadmap.md,doc,roadmap.md,docs/02-strategy/roadmap.md
+DOC:docs/02-strategy/sacred_space_map.md,doc,sacred_space_map.md,docs/02-strategy/sacred_space_map.md
+DOC:docs/04-products/morphogenetic_navigation.md,doc,morphogenetic_navigation.md,docs/04-products/morphogenetic_navigation.md
+DOC:docs/ai/taxonomy_v0_2026-10.md,doc,taxonomy_v0_2026-10.md,docs/ai/taxonomy_v0_2026-10.md
+DOC:docs/core/etalon.md,doc,etalon.md,docs/core/etalon.md
+DOC:docs/core/project-map.md,doc,project-map.md,docs/core/project-map.md
+DOC:docs/holomaps/README.md,doc,README.md,docs/holomaps/README.md
+DOC:docs/holomaps/business_capital_taxonomy_map.md,doc,business_capital_taxonomy_map.md,docs/holomaps/business_capital_taxonomy_map.md
+DOC:docs/holomaps/collaboration_gift_taxonomy_holomap.md,doc,collaboration_gift_taxonomy_holomap.md,docs/holomaps/collaboration_gift_taxonomy_holomap.md
+DOC:docs/holomaps/collaboration_spectrum_holomap.md,doc,collaboration_spectrum_holomap.md,docs/holomaps/collaboration_spectrum_holomap.md
+DOC:docs/holomaps/collabtech_layered_taxonomy_holomap.md,doc,collabtech_layered_taxonomy_holomap.md,docs/holomaps/collabtech_layered_taxonomy_holomap.md
+DOC:docs/holomaps/professional_development_map.md,doc,professional_development_map.md,docs/holomaps/professional_development_map.md
+DOC:docs/holomaps/transition_holomap.md,doc,transition_holomap.md,docs/holomaps/transition_holomap.md
+DOC:docs/holomaps/uniqueness_holomap.md,doc,uniqueness_holomap.md,docs/holomaps/uniqueness_holomap.md
+DOC:docs/holomaps/worktools_evolution_holomap.md,doc,worktools_evolution_holomap.md,docs/holomaps/worktools_evolution_holomap.md
+DOC:docs/templates/holonavigation.md,doc,holonavigation.md,docs/templates/holonavigation.md
+DOC:docs/templates/meta-template.md,doc,meta-template.md,docs/templates/meta-template.md
+MAP:top,map-top,Top line: МЕТА-ЭТАЛОН · ВХОДЫ (дверь) · Я (above the six sectors),docs/core/project-map.md
+MAP:unplaced,map-unplaced,Fits no map sector or layer (inventory status: no layer),docs/core/synthesis/inventory-2026-12.md
+SEC:1,sector,1. Теория всего,docs/core/project-map.md
+SEC:2,sector,2. Я / I / YO,docs/core/project-map.md
+SEC:3,sector,3. Мета-эталон,docs/core/project-map.md
+SEC:4,sector,4. Мой ИИ,docs/core/project-map.md
+SEC:5,sector,"5. Уникальность, бизнес, коллектив и коллаборации",docs/core/project-map.md
+SEC:6,sector,"6. Эталоны, технологии, продукты",docs/core/project-map.md
+LAY:1.1,layer,1.1 Универсальная онтология (всеобщее эволюционное мета-интеграционное исследование),docs/core/project-map.md
+LAY:1.2,layer,1.2 Математическая формализация,docs/core/project-map.md
+LAY:1.3,layer,1.3 Физическая формализация,docs/core/project-map.md
+LAY:1.4,layer,1.4 Холоническая таксономия областей познания,docs/core/project-map.md
+LAY:1.5,layer,1.5 Модульные прикладные теории,docs/core/project-map.md
+LAY:1.6,layer,1.6 Таксономия и эволюционные карты ПРИМИТИВОВ,docs/core/project-map.md
+LAY:1.7,layer,"1.7 Граф знаний, обучение",docs/core/project-map.md
+LAY:1.8,layer,1.8 Исследовательская коллаборация,docs/core/project-map.md
+LAY:2.1,layer,2.1 Игра (и туториал?),docs/core/project-map.md
+LAY:2.2,layer,"2.2 Путь героя: ① самопознание ② обучение ③ rites of passage (4) построение личного бизнеса (5) нахождение своих, с кем по пути (6) участие в самоорганизации (7) лидерские возможности в реальной жизни",docs/core/project-map.md
+LAY:2.3,layer,"2.3 Культовость, дизайн",docs/core/project-map.md
+LAY:2.4,layer,2.4 Сборка из элементов культовых игр,docs/core/project-map.md
+LAY:2.5,layer,"2.5 Навигация по игре, включая панели, курсор, 5 элементов",docs/core/project-map.md
+LAY:2.6,layer,"2.6 Деревни и пространства в них (по лейт-мотивам Heroes III): цифровая деревня, дом / пространство",docs/core/project-map.md
+LAY:2.7,layer,"2.7 Создать своё: деревня, приложение, магазин",docs/core/project-map.md
+LAY:2.8,layer,2.8 Вдохновение в реальной архитектуре растущих центров цивилизации,docs/core/project-map.md
+LAY:2.9,layer,"2.9 Без XP, уровней и сравнения людей",docs/core/project-map.md
+LAY:2.10,layer,"2.10 Skill tree сдвигов и умений, включая библиотеку бесплатных трансформационных ресурсов",docs/core/project-map.md
+LAY:2.11,layer,2.11 Real growth systems / branches for the skill tree architecture,docs/core/project-map.md
+LAY:2.12,layer,2.12 Галерея Искусства,docs/core/project-map.md
+LAY:2.13,layer,2.13 Желтые страницы страницы людей и магазинов (новое! запиши сразу в роадмэп).,docs/core/project-map.md
+LAY:2.14,layer,"2.14 Мессенджер (что-то по типу твиттера? тут надо будет сделать глубокий интегральный синтез и посмотреть что сработает для нас, в роадмэп!)",docs/core/project-map.md
+LAY:2.15,layer,"2.15 Доска объявлений (тут надо будет сделать глубокий интегральный синтез и посмотреть что сработает для нас, тоже в роадмэп!)",docs/core/project-map.md
+LAY:3.1,layer,3.1 Я → пара → деревня → регион → сеть деревень и регионов,docs/core/project-map.md
+LAY:3.2,layer,3.2 эталон холона · Эталон построения эталонов · эталон холонавигации => ПУТЬ · РОСТ · ФОРМА (я правильно же вспомнил по памяти? - от меня),docs/core/project-map.md
+LAY:3.3,layer,"3.3 Каталог, и роутер",docs/core/project-map.md
+LAY:3.4,layer,3.4 Холонический магазин приложений: The Shift Shop / Магазин Сдвигов / La Tienda de Cambios,docs/core/project-map.md
+LAY:3.5,layer,3.5 Сдвиг = эталон = продукт = кнопка = эталон приложения,docs/core/project-map.md
+LAY:3.6,layer,3.6 Эталон создания приложений,docs/core/project-map.md
+LAY:3.7,layer,3.7 Эталон = визард + шаблон,docs/core/project-map.md
+LAY:4.1,layer,"4.1 Ядро и суть в троице: МОДЕЛЬ · гиперперсонализация · активация потенциала (не только в том чтобы иметь крутую модель. Гиперперсонализация и активация также важны, но мало кто это видит.",docs/core/project-map.md
+LAY:4.2,layer,4.2 КОНСОЛЬ ЭТАЛОНОВ: кнопки / сдвиги / скиллы + комбо,docs/core/project-map.md
+LAY:4.3,layer,4.3 Гиперперсонализация через глубинное понимание человека,docs/core/project-map.md
+LAY:4.4,layer,"4.4 Активация потенциала через холонавигационные карты, системный промпт, суть и эволюция ИИ, примитивы",docs/core/project-map.md
+LAY:4.5,layer,4.5 ИИ-обвязка Золотого века + эталоны + радикально простые (“исчезающие”) интерфейсы,docs/core/project-map.md
+LAY:4.6,layer,4.6 ТОКЕН КАК ОПЛАТА ПЛЮС КОМИССИЯ (передовых моделей); через не-передовые модели бесплатно,docs/core/project-map.md
+LAY:5.1,layer,"5.1 Сканер уникальности: эссенция · направление · ресурсы, развитие уникальности, контакт со своей самостью, эссенцией",docs/core/project-map.md
+LAY:5.2,layer,"5.2 Канвас уникального бизнеса (это для нас важно кстати, нужно тут продвинуться, это в роадмэп)",docs/core/project-map.md
+LAY:5.3,layer,5.3 Эталон «Экскалибур» / PMF,docs/core/project-map.md
+LAY:5.4,layer,5.4 PMF / BUILT :: эталон (визард + шаблон) и продукт / контейнер,docs/core/project-map.md
+LAY:5.5,layer,"5.5 Модульная коллаборация: условия, интейк, бизнес-модель, операционализация",docs/core/project-map.md
+LAY:5.6,layer,5.6 Коллектив фаундеров: обучение · связка · книга · условия · самоорганизация ·,docs/core/project-map.md
+LAY:5.7,layer,"5.7 простая система баунти (в роадмэп, надо будет собрать, хотя знаю что у нас там уже что-то сделано)",docs/core/project-map.md
+LAY:6.1,layer,6.1 Библиотека технологий фазового сдвига,docs/core/project-map.md
+LAY:6.2,layer,6.2 Живые фрактальные эталоны: визарды и шаблоны для ИИ и человека,docs/core/project-map.md
+LAY:6.3,layer,"6.3 Инфографика, иконографика",docs/core/project-map.md
+LAY:6.4,layer,6.4 Дизайн интерфейсов,docs/core/project-map.md
+LAY:6.5,layer,6.5 Инсайт → оформление → инфографика → сдвиг → инфопродукт → эталон → приложение → кнопка → каталог :: самоулучшение через применение,docs/core/project-map.md
+LAY:6.6,layer,"6.6 Эквилибриум - улучшения (это я наговорю в нужный момент, знай что я уже знаю какие улучшения)",docs/core/project-map.md
+TOE:A1,toe-entry,Source (the One),docs/01-vision/toe_v1_glossary.md
+TOE:A2,toe-entry,Something in nothing; the limit point (the point without directions),docs/01-vision/toe_v1_glossary.md
+TOE:A3,toe-entry,Self-relation (самоотношение),docs/01-vision/toe_v1_glossary.md
+TOE:A4,toe-entry,Mind (ум) and the dreams of the source,docs/01-vision/toe_v1_glossary.md
+TOE:A5,toe-entry,Logos: the first thought of the Universe,docs/01-vision/toe_v1_glossary.md
+TOE:A6,toe-entry,"Two holes in one (the black and the white hole, simultaneous)",docs/01-vision/toe_v1_glossary.md
+TOE:A7,toe-entry,Inversion (the One becomes two by turning inside out),docs/01-vision/toe_v1_glossary.md
+TOE:A8,toe-entry,Pulse (the pulse comes before the ray),docs/01-vision/toe_v1_glossary.md
+TOE:A9,toe-entry,Ray = light = vector = impulse (one invariant),docs/01-vision/toe_v1_glossary.md
+TOE:A10,toe-entry,Sequential asymmetry (the first ray goes first),docs/01-vision/toe_v1_glossary.md
+TOE:A11,toe-entry,"Potential difference and spin (the turn, «поворот»)",docs/01-vision/toe_v1_glossary.md
+TOE:A12,toe-entry,Oscillation (re-entry gives it),docs/01-vision/toe_v1_glossary.md
+TOE:A13,toe-entry,Love (the relation with oneself under fractal mirroring),docs/01-vision/toe_v1_glossary.md
+TOE:A14,toe-entry,Source and Spin: the great being,docs/01-vision/toe_v1_glossary.md
+TOE:B1,toe-entry,Time,docs/01-vision/toe_v1_glossary.md
+TOE:B2,toe-entry,Space,docs/01-vision/toe_v1_glossary.md
+TOE:B3,toe-entry,Measure,docs/01-vision/toe_v1_glossary.md
+TOE:B4,toe-entry,"Light = space = information = … (the answer), and the ocean of light",docs/01-vision/toe_v1_glossary.md
+TOE:B5,toe-entry,The triad and the angle (trinity),docs/01-vision/toe_v1_glossary.md
+TOE:B6,toe-entry,The flat merkaba (hexagram) and the 3D merkaba (stella octangula),docs/01-vision/toe_v1_glossary.md
+TOE:B7,toe-entry,The octahedron,docs/01-vision/toe_v1_glossary.md
+TOE:B8,toe-entry,The 90° turn is seeing oneself,docs/01-vision/toe_v1_glossary.md
+TOE:B9,toe-entry,"The cube, the three axes, 3D space",docs/01-vision/toe_v1_glossary.md
+TOE:B10,toe-entry,The torus (toroidal field),docs/01-vision/toe_v1_glossary.md
+TOE:B11,toe-entry,Matter: a knot held by breathing,docs/01-vision/toe_v1_glossary.md
+TOE:B12,toe-entry,Quality flows into quantity,docs/01-vision/toe_v1_glossary.md
+TOE:B13,toe-entry,"The field: the Unity equation, pulse and spin as root dynamics",docs/01-vision/toe_v1_glossary.md
+TOE:C1,toe-entry,Holon and the holographic principle,docs/01-vision/toe_v1_glossary.md
+TOE:C2,toe-entry,The first duality: observer and observed,docs/01-vision/toe_v1_glossary.md
+TOE:C3,toe-entry,Omnidirectional spin and sub-sphericality,docs/01-vision/toe_v1_glossary.md
+TOE:C4,toe-entry,"The breath: the cosmological breath, and the whole breathing through its cells",docs/01-vision/toe_v1_glossary.md
+TOE:C5,toe-entry,The holon cycle (Will → Emanation → Digestion → Enrichment),docs/01-vision/toe_v1_glossary.md
+TOE:C6,toe-entry,"The unique face of eternity: essential center, soul colors, specific fit",docs/01-vision/toe_v1_glossary.md
+TOE:C7,toe-entry,The Prime Invariant and the five articles,docs/01-vision/toe_v1_glossary.md
+TOE:D1,toe-entry,Dimensions are perspectives (the person-perspective ladder),docs/01-vision/toe_v1_glossary.md
+TOE:D2,toe-entry,Holonic seeing: 12 → 13 → 26 → 27,docs/01-vision/toe_v1_glossary.md
+TOE:D3,toe-entry,"The seven number-prisms (3, 4, 7, 12, 13, 26, 27)",docs/01-vision/toe_v1_glossary.md
+TOE:D4,toe-entry,Types of prism (number × type),docs/01-vision/toe_v1_glossary.md
+TOE:D5,toe-entry,Triple trinity (27) and the law of legibility,docs/01-vision/toe_v1_glossary.md
+TOE:D6,toe-entry,The Rosetta Stone: the toroidal anatomy that traditions saw in parts,docs/01-vision/toe_v1_glossary.md
+TOE:D7,toe-entry,"The light of the cosmos: the veil, the blend, whole-to-every-address",docs/01-vision/toe_v1_glossary.md
+TOE:E1,toe-entry,Return to the etalon: the invariant of the whole system,docs/01-vision/toe_v1_glossary.md
+TOE:E2,toe-entry,Etalon · Calibration · Attunement: the primitive,docs/01-vision/toe_v1_glossary.md
+TOE:E3,toe-entry,The sacred mechanics of the holon (the six-step cycle),docs/01-vision/toe_v1_glossary.md
+TOE:E4,toe-entry,The universal etalon (Definition 153),docs/01-vision/toe_v1_glossary.md
+TOE:E5,toe-entry,Where the Theory of Everything sits in the whole,docs/01-vision/toe_v1_glossary.md
+TOE:F1,toe-entry,"Recognition, not discovery; ontology precedes mechanism",docs/01-vision/toe_v1_glossary.md
+TOE:F2,toe-entry,The honesty marker and the registers,docs/01-vision/toe_v1_glossary.md
+TOE:F3,toe-entry,"The formal record: the One is an orbit, geometry from order, and what it has not done",docs/01-vision/toe_v1_glossary.md
+TOE:F4,toe-entry,"Facet · prism · cycle: the looped triangle, and the Phase Shift Technologies",docs/01-vision/toe_v1_glossary.md
+TOE:F5,toe-entry,The four criteria and the value of the whole,docs/01-vision/toe_v1_glossary.md
+CON:C0,conflict,"What the project is built from: one primitive, or something else.",docs/core/synthesis/inventory-2026-12.md
+CON:C1,conflict,The top-level structure: four faces + a ring vs six sectors (and other whole-project trees).,docs/core/synthesis/inventory-2026-12.md
+CON:C2,conflict,"Meta-Etalon: sector, face, or document.",docs/core/synthesis/inventory-2026-12.md
+CON:C3,conflict,How many steps the path has.,docs/core/synthesis/inventory-2026-12.md
+CON:C4,conflict,What stands between the Meta-Etalon and Я.,docs/core/synthesis/inventory-2026-12.md
+CON:C5,conflict,Collisions in the grammar's own words.,docs/core/synthesis/inventory-2026-12.md
+CON:C6,conflict,"Numbers, XP and levels.",docs/core/synthesis/inventory-2026-12.md
+CON:C7,conflict,How many artifacts the canvas has.,docs/core/synthesis/inventory-2026-12.md
+CON:C8,conflict,What the 10% is.,docs/core/synthesis/inventory-2026-12.md
+CON:C9,conflict,The ladder of wholes.,docs/core/synthesis/inventory-2026-12.md
+CON:C10,conflict,The name of the Path loop.,docs/core/synthesis/inventory-2026-12.md
+CON:C11,conflict,AI pricing.,docs/core/synthesis/inventory-2026-12.md
+CON:C12,conflict,Perspective counts and the derivation of 27.,docs/core/synthesis/inventory-2026-12.md
+CON:C13,conflict,The holomap family disagrees with itself.,docs/core/synthesis/inventory-2026-12.md
+CON:C14,conflict,Prime Radiant: name or metaphor.,docs/core/synthesis/inventory-2026-12.md
+CON:C15,conflict,The project's name.,docs/core/synthesis/inventory-2026-12.md
+CON:C16,conflict,The AI taxonomy as a «forecast».,docs/core/synthesis/inventory-2026-12.md
+CON:C17,conflict,The holomap's update protocol is out of date.,docs/core/synthesis/inventory-2026-12.md
+CON:C18,conflict,How many technologies exist.,docs/core/synthesis/inventory-2026-12.md
+CON:C19,conflict,Fund or no fund.,docs/core/synthesis/inventory-2026-12.md
+CON:C20,conflict,Licence of the ontology.,docs/core/synthesis/inventory-2026-12.md
+CON:C21,conflict,Can every whole return?,docs/core/synthesis/inventory-2026-12.md
+CON:C54,conflict,Where the centre of the instrument sits: the 13th or the 27th.,docs/core/synthesis/inventory-2026-12.md
