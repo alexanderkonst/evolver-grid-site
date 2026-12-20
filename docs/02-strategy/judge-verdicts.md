@@ -8,6 +8,22 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-9"></a>
+## Row 9 · Console visual design
+
+### 2026-12-19 21:52 MST · PASS for slice 2 (the oracle surface, PR #789); the row is not done, slices 3 to 6 are not built
+Checked: PR #789 ([link](https://github.com/alexanderkonst/evolver-grid-site/pull/789), squash c685ecb), contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md#row-9--console-visual-design), design doc [visual-design-v0.md](../specs/console/visual-design-v0.md) §6a, the six Bar conditions. Live bundle on findyourtoptalent.com carries the slice (`instrument-footer`, `air-arc`, `yourAiInstrument.you` found in assets/index-DC2us1NS.js). Walked by two independent browser reviewers, desktop only: (A) signed out as a first-time player, (B) signed in with a saved account as a tester, read-only, no message sent.
+- Contract (Когда · Было: мог · Стало: могу): PASS for the slice. The panel opens from the My AI pin; header is back, crystal, title, close; the Console tab shows a dial with five stations, «LAP 1 · 0 OF 5», one lit next move and four dashed locked stations with lock lines. The doc order synthesis, design, build is on file (visual-design-v0.md, #763 and #789). Row-level acceptance is NOT met yet: slices 3 to 6 (§7) are unbuilt.
+- 1 · Serves the player path and quests: PASS. It is the player's own AI and Console chain, the place where the next move is shown.
+- 2 · Shift on the skill tree in rule 11 form: PASS. Contract in the doc §0 and in the row contract; the slice shows no new shift of its own.
+- 3 · Hidden initiation without naming it: n.a. for a restyle; nothing named, nothing removed.
+- 4 · Cult check, plain words: PASS. «I'm on every screen. Write to me, or open an app below.» No hype, no emoji; RU and ES panel text complete.
+- 5 · Design to the etalon bar: PASS with notes. One material (glass over the blurred world), engraved arc, unboxed conversation lines, dashed locked stations; legible over dark and bright parts of the world. Notes: the Conversation tab is empty until the player writes; the tab does not remember the last tab; no deep link.
+- 6 · Walked live, tester and first-time player, phone and desktop: PASS on desktop, phone NOT checked (the review browser cannot resize or emulate a phone). First-time guest: the pin answers «Your instrument isn't with you yet» until top talent, mission and assets are saved, so a signed-out newcomer cannot see the panel; this is the existing design gate, not a slice 2 bug. Builder's own phone screenshots (390x844) are in the PR.
+- Walk (tester + first-time person, phone + desktop): partial, as above.
+- Fix (small, none blocks): ES «Vibe Code» left in English; the tab pills, replay icon, back and close look under 44 px in the screenshots (the code says 44; measure on a phone); the moon-dial «Clock finish: Moonlit clay. Tap for next» is English in RU and ES (outside this slice, noted for row 12); accessible names of locked stations run label and state together.
+- Status: the row stays «in progress»; this verdict covers slice 2 only. Each next slice is judged on its own, and the row becomes done after slices 3 to 6 or after a decision to cut them.
+
 <a id="row-15"></a>
 ## Row 15 · Honest judge
 
