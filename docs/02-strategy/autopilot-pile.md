@@ -14,3 +14,10 @@ Only what Sasha alone can decide, gathered during an Autopilot run and read by h
 - 2026-12-20 05:10 MST · Row 26 (gold logo): judge FAIL twice for the same reasons: the old geometric medallion still sits in the header next to the hand-drawn mark, and the favicon is gold on an opaque white plate (not transparent, muddy at 16 px). The loop stops judging this row. Evolver's call: keep the hand mark as the only logo, transparent favicon; a builder can redo it, then ask for a judge by hand. [verdict](judge-verdicts.md#row-26)
 
 - 2026-12-20 12:58 CST Sasha: «Используешь кодекс жуля и клода?» Fact: last 40 PRs all Claude; Codex (#749) and Jules (#748) gave no PR in 24 h. Autopilot: check why Codex and Jules are silent (app installed, trigger word, label); if they work, route independent docs/test surfaces to them, one agent per surface; Claude keeps site code. If not wired, write here what is missing.
+
+
+## 2026-12-20 14:30 MST · Codex not wired (diagnosis)
+- Hark browser cannot open chatgpt.com/codex (site blocks it).
+- @codex comment on #749 at 14:28 MST: no reaction, no reply after 1 min. Issues #748/#749 had labels only, no @mention, so nothing ever triggered them.
+- Likely cause: Codex cloud has the repo connected (Sasha 14:27: «конечно подключен») but GitHub @codex mentions / code review not enabled in Codex settings for evolver-grid-site.
+- Route until fixed: QA test fixes go to Claude. Re-check #749 next pass; if Codex answers, Codex lane is live.
