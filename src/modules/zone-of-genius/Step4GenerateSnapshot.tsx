@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { localizedOrigin } from "@/i18n/localeScope";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { upgradeShiftCardSrc } from "@/lib/upgradeShiftCard";
 import { useZoneOfGenius } from "./ZoneOfGeniusContext";
 import { TALENTS } from "./talents";
 import { supabase } from "@/integrations/supabase/client";
@@ -1085,9 +1086,9 @@ ${snapshotText}`;
 
                   {/* Roadmap row 6 (issue #759): the $37 upgrade-shift as one
                       Book card, When / Was / Became, same as AppleseedDisplay.
-                      Picture only: copy, price and the Stripe link are untouched. */}
+                      Picture only, in the page language (Book variants .ru / .es): copy, price and the Stripe link are untouched. */}
                   <img
-                    src="/infographics/book/see-yourself/uniqueness-visibility.png"
+                    src={upgradeShiftCardSrc(i18n.resolvedLanguage)}
                     alt={t("appleseed.option2ShiftAlt")}
                     width={1080}
                     height={1350}

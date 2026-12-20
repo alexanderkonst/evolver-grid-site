@@ -1,0 +1,21 @@
+# Book chapter 2.1, Spanish version of uniqueness-visibility (a language variant: not listed in book.yaml, served by the Zone of Genius reveal pages). Same layout, photo, kit format, sizes and positions; script uniqueness-visibility.es.py runs uniqueness-visibility.py on this spec. Words: docs/core/synthesis/uniqueness-line-2026-12.md §4.3 (Cuando · Antes · Después). Judge pass 2026-12-19 20:50 MST, row 6, fix 1. Draft: the Spanish wording waits for Sasha's check.
+id: uniqueness-visibility.es
+lang: es
+chapter: '2.1'
+number: 3
+of: 6
+title: "Dices quién eres un paso más exacto"
+caption: "Encuentra dónde ya se nota. Siéntelo en el cuerpo."
+skin: v4
+caption_size: 38
+text:
+  eyebrow: Visibilidad
+  when: "Cuando tu don apenas se nota"
+  photo: s1219-fiddlehead.jpg
+  was: Antes
+  wases: palabras generales
+  became: Después
+  becomes: palabras exactas
+sources:
+- 'uniqueness-visibility.card.yaml (the English card this translates)'
+- 'docs/core/synthesis/uniqueness-line-2026-12.md §4.3, the English reading, in Spanish'
