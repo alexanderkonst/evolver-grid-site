@@ -239,6 +239,17 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - No existing status cell is changed; the row is not marked done (the judge does that).
 - Docs only; Bar 6 not applicable.
 
+## Row 25 · One launch sequence for players and Theory-of-Everything scientists
+**Когда** игрок или учёный, работающий над Теорией Всего, впервые заходит в проект · **Было:** мог увидеть путь игрока и не видеть, где в нём учёный · **Стало:** могу пройти один и тот же стартовый путь и в конце выйти в своё: игрок на линию Уникальности, учёный в модули Теории Всего.
+
+**Acceptance checks**
+- One sequence file ([launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md)) where each step says what is shared and where the two audiences (player, ToE scientist) split.
+- Linked from the player path ([player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md)) and from ToE v1 ([toe_v1.md](../01-vision/toe_v1.md)); the file's own «Linked from» line is true (roadmap row 25 and [great-synthesis-2026-12.md §3](../core/synthesis/great-synthesis-2026-12.md) also link it).
+- Marked «draft, Evolver»; Sasha's words verbatim with time, Evolver's readings marked *(guess)*.
+- Nothing sent (hold list): the Wave 1 invitation (910 people) stays a draft, the sequence is not published to anyone, nothing before 2027-01-05.
+- `supabase/functions/mcp/index.ts` untouched; the roadmap status cell is written by the autopilot, not by the builder.
+- Gap row of row 20, Evolver's proposal *(guess)* until Sasha confirms. Depends on rows 4b and 17 (and 18). Docs only; Bar 6 not applicable. Judge PASS.
+
 ---
 
 **New rows.** A row added to the December table gets its contract (Когда · Было: мог · Стало: могу, plus acceptance checks) in this file when it is added, not after it is built.
