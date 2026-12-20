@@ -267,7 +267,7 @@ const SpacesRail = ({
     soulColorSeed,
 }: SpacesRailProps) => {
     const { t } = useTranslation();
-    const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
+    const { mark: brandLogo, alt: brandAlt } = useTaglineLockups(); // row 26: the gold hand-drawn mark (I / Я / YO)
     // The shell mounts this rail twice (desktop + phone), so ids need a per-instance prefix.
     const uid = useId();
     const { hasSoulColors, ringGradient, glowColor } = useSoulColors(soulColors, soulColorSeed);
@@ -530,24 +530,27 @@ const SpacesRail = ({
                     </div>
                 ) : null}
                 {isDefaultYouSkin && !compact ? (
-                    <div className="lg:hidden flex justify-center py-1">
+                    /* Row 26 (Sasha 2026-12-19): the logo is the hand-drawn mark in gold, one per language
+                       (I / Я / YO). The village medallion stays beside it as its own control, at every width
+                       (it used to be laid over the orb of the old lockup, which is gone). */
+                    <div className="flex items-center justify-center gap-3 py-1 lg:h-[104px]">
                         <MoonMedallion size={44} side="right" />
-                    </div>
-                ) : null}
-                {isDefaultYouSkin && !compact ? (
-                    <div className="hidden lg:flex absolute z-10 left-3 right-3 top-2 h-[104px] items-center justify-center pointer-events-none">
-                        <div className="relative w-[304px] shrink-0" style={{ aspectRatio: "856 / 641" }}>
-                            <MoonMedallion
-                                overlay
-                                size={82}
-                                side="right"
-                                className="pointer-events-auto"
-                                style={{ position: "absolute", left: "25.53%", top: "49.3%", transform: "translate(-50%, -50%)" }}
+                        <Link
+                            to="/"
+                            className="block group transition-all hover:opacity-90"
+                            aria-label={t("spacesRail.homeAria", { brand: homeBrand, defaultValue: "{{brand}} home" })}
+                        >
+                            <img
+                                src={brandLogo}
+                                alt={brandAlt}
+                                className="h-14 lg:h-[84px] w-auto max-w-[150px] object-contain"
+                                draggable={false}
+                                style={{ filter: "drop-shadow(0 0 10px rgba(244, 212, 114, 0.28))" }}
                             />
-                        </div>
+                        </Link>
                     </div>
                 ) : null}
-                {isDefaultYouSkin && compact ? null : (
+                {isDefaultYouSkin ? null : (
                 <Link
                     to="/"
                     className={cn(
@@ -768,25 +771,12 @@ const SpacesRail = ({
                                 This viewport preserves the canonical artwork and
                                 crops around the visible sphere + wordmark. */}
                             <div className="hidden lg:flex h-[104px] w-full items-center justify-center overflow-hidden">
-                                {isDefaultYouSkin ? (
                                     <img
                                         src={brandLogo}
                                         alt={brandAlt}
-                                        className="w-[304px] max-w-none h-auto object-contain opacity-[0.82]"
-                                        draggable={false}
-                                        style={{
-                                            filter:
-                                                "saturate(0.72) contrast(1.08) brightness(0.92) drop-shadow(0 1px 0 rgba(255, 236, 165, 0.28)) drop-shadow(0 -1px 0 rgba(1, 8, 28, 0.82))",
-                                        }}
-                                    />
-                                ) : (
-                                    <img
-                                        src={brandLogo}
-                                        alt={brandAlt}
-                                        className="w-[304px] max-w-none h-auto object-contain brand-breath"
+                                        className="h-[84px] w-auto max-w-[150px] object-contain brand-breath"
                                         draggable={false}
                                     />
-                                )}
                             </div>
                         </>
                     )}
