@@ -21,7 +21,7 @@ const catalogs = { en, es, ru } as const;
 /** Every component that renders a tagline lockup and picks it by language: {path: number of lockup <img> tags}. */
 const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/components/SiteLogo.tsx": 1,
-  "src/components/game/SpacesRail.tsx": 2,
+  "src/components/game/SpacesRail.tsx": 3,
   "src/modules/zone-of-genius/ZoneOfGeniusAssessmentLayout.tsx": 1,
   "src/modules/transition-quiz/TransitionQuizPage.tsx": 1,
   "src/pages/spaces/profile/ZoneOfGeniusOverview.tsx": 1,

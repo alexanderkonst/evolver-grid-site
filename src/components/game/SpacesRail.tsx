@@ -525,8 +525,24 @@ const SpacesRail = ({
                 phone drawer: the emblem itself, in the medallion. Partner skins keep their logos. */}
             <div className={cn(compact ? "p-[6px]" : "px-3 pt-2 pb-0", isDefaultYouSkin && "relative")}>
                 {isDefaultYouSkin && compact ? (
-                    <div className="grid place-items-center w-[48px] h-[48px] mx-auto">
-                        <MoonMedallion size={42} side="right" />
+                    /* Row 26 judge fix (2026-12-20): the minimized rail showed only the round medallion as the logo.
+                       The logo is the gold hand-drawn mark (I / Я / YO) leading home; the village medallion stays
+                       under it as its own, smaller control. */
+                    <div className="flex flex-col items-center gap-1 w-[48px] mx-auto">
+                        <Link
+                            to="/"
+                            className="grid place-items-center w-[48px] h-[52px]"
+                            aria-label={t("spacesRail.homeAria", { brand: homeBrand, defaultValue: "{{brand}} home" })}
+                        >
+                            <img
+                                src={brandLogo}
+                                alt={brandAlt}
+                                className="h-[48px] w-auto max-w-[48px] object-contain"
+                                draggable={false}
+                                style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }}
+                            />
+                        </Link>
+                        <MoonMedallion size={34} side="right" />
                     </div>
                 ) : null}
                 {isDefaultYouSkin && !compact ? (
