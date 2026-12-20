@@ -35,8 +35,8 @@ import "./BiologicClock.css";
  * index. The picture of the current moon is drawn from the true elongation (real illumination and side), not the phase's icon.
  *
  * BiologicClock v10 (issue #652): the text panel is gone. The dial has two views: the dial alone (1) and the dial with the Year and Day
- * rings outside (3); one tap toggles them, nothing opens text. Under the dial one pill, «Open Equilibrium →», is the door to the full
- * Equilibrium section (`/build/equilibrium`); it replaces the «+ tap» chip. The clay, its
+ * rings outside (3); one tap toggles them, nothing opens text. (Clock E, L-17: the pill that stood under the dial is gone; one quiet icon, an electrum
+ * circle with an «open in full» glyph just outside the rim at 5 o'clock, opens `/equilibrium`, everywhere but on the stage itself.) The clay, its
  * SVG grooves, rings, wordmark, crown and finishes are untouched (the redo of #652 / #653 after the revert b0ae69a draws no image behind the dial).
  *
  * BiologicClock v9 (issue #608): Year and Day are two thin plasma rings OUTSIDE the clay rim (view 3): four sections each with gaps (Year: the
@@ -973,10 +973,32 @@ export interface BiologicClockFaceProps {
   finish?: Finish;
   /** Tap or swipe on the crown → the next finish (the lit dots follow). Without it the crown is a picture, not a control. */
   onCycleFinish?: () => void;
+  /**
+   * L-17 (§0, Clock E): the one quiet «open in full» icon just outside the rim at 5 o'clock. On by default; the stage turns it off because the
+   * stage already is the full page (the one allowed difference of places besides the background, §0.2).
+   */
+  openIcon?: boolean;
 }
 
-/** Where the door under the dial leads: the full Equilibrium section. */
-export const EQUILIBRIUM_HREF = "/build/equilibrium";
+/** Where the open icon leads (L-17): the full Equilibrium page, the stage. */
+export const EQUILIBRIUM_HREF = "/equilibrium";
+
+/**
+ * L-17: where the open icon sits. The icon's centre is on the ray from the dial's centre at 5 o'clock (150° clockwise from 12), `OPEN_ICON.gapPx`
+ * beyond the rim plus its own radius. Written as CSS (`calc` on the dial's square, `.bio-clock__open`), so it follows any dial size. Sizes in CSS px.
+ */
+export const OPEN_ICON = {
+  /** What the player sees: an electrum circle. */
+  visualPx: 28,
+  /** What takes the tap (a circle round the visual). */
+  hitPx: 44,
+  /** Air between the rim and the visual circle. */
+  gapPx: 4,
+  /** Hours on the dial, clockwise from 12. */
+  oClock: 5,
+} as const;
+/** The icon's centre, in px beyond the rim along its ray. */
+export const OPEN_ICON_REACH_PX = OPEN_ICON.gapPx + OPEN_ICON.visualPx / 2;
 
 /** `size` as a CSS length: a bare number is pixels. */
 export const clockSizeValue = (size: number | string): string => (typeof size === "number" ? `${size}px` : size);
@@ -1102,9 +1124,25 @@ const CentreText = ({
   );
 };
 
+/**
+ * L-17: the open icon. One small electrum circle (28 px) with a thin «open in full» glyph (an arrow out of a corner), set just outside the rim at about
+ * 5 o'clock; the link round it is 44 px. It opens `/equilibrium`. Quiet at rest; the hover and the keyboard focus light it in the crown's amber.
+ * The label (and the aria) is «Open Equilibrium» in the player's language.
+ */
+const OpenIcon = ({ label }: { label: string }) => (
+  <Link to={EQUILIBRIUM_HREF} className="bio-clock__open" data-open-icon aria-label={label} title={label}>
+    <span className="bio-clock__open-dot" aria-hidden="true">
+      <svg viewBox="0 0 14 14" width="14" height="14" focusable="false">
+        <path d="M6 3H3.2a.7.7 0 0 0-.7.7v7.1a.7.7 0 0 0 .7.7h7.1a.7.7 0 0 0 .7-.7V8" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8 2.5h3.5V6M11.5 2.5 6.6 7.4" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </Link>
+);
+
 export const BiologicClockFace = ({
   cycles, nowMs, birthday, birthdayLoading = false, placement = "inline", onAskBirthday, size, className,
-  finish = DEFAULT_FINISH, onCycleFinish,
+  finish = DEFAULT_FINISH, onCycleFinish, openIcon = true,
 }: BiologicClockFaceProps) => {
   const { t, i18n } = useTranslation();
   const fmt = makeFmt(t);
@@ -1211,7 +1249,7 @@ export const BiologicClockFace = ({
     >
       <div className="bio-clock__watch">
       <div
-        className="bio-clock__stage"
+        className={`bio-clock__stage${openIcon ? " has-open" : ""}`}
         ref={stageRef}
         data-finish={finish}
       >
@@ -1382,12 +1420,8 @@ export const BiologicClockFace = ({
           label={fmt("village.clock.finish", "Clock finish: {{name}}. Tap for next", { name: fmt(`village.clock.finishName.${finish}`, style.name) })}
           onCycle={onCycleFinish}
         />
+        {openIcon && <OpenIcon label={fmt("village.clock.open", "Open Equilibrium")} />}
       </div>
-      {/* The door: one pill under the dial (a >= 44 px target) to the full Equilibrium section. It replaces the old «+ tap» chip (#652). The dial
-          stays the one control for the views; this is a plain link, so it is in the tab order and read as «Open Equilibrium». */}
-      <Link to={EQUILIBRIUM_HREF} className="bio-clock__door" data-door>
-        {fmt("village.clock.open", "Open Equilibrium →")}
-      </Link>
       </div>
     </div>
   );
@@ -1450,7 +1484,7 @@ export const useClockFinishValue = (): Finish => {
 };
 
 /** Which mount the clock sits in. It keeps no state of its own any more (the view toggle is gone, L-11): the same clock everywhere. */
-export type ClockPlace = "village" | "profile";
+export type ClockPlace = "village" | "profile" | "product" | "stage";
 
 /**
  * The connected clock: birthday from the same source Equilibrium uses (`useEquilibriumV2`),
@@ -1458,11 +1492,11 @@ export type ClockPlace = "village" | "profile";
  * A signed-in player with no birthday can tap the dial to get Equilibrium's BirthdayPrompt (the Year ring needs it).
  */
 export const BiologicClock = ({
-  className, placement, size, tickMs,
+  className, placement, size, tickMs, place,
 }: {
   className?: string;
   placement?: "inline" | "card";
-  /** The mount (village or profile). Accepted so every place passes the same props; the clock behaves the same in all of them. */
+  /** The mount. Every place draws the same clock (§0.2); the one difference of the clock itself is L-17: on the stage (`"stage"`) the open icon is not shown. */
   place?: ClockPlace;
   /** The dial's width (number = px, string = CSS length). See `BiologicClockFaceProps.size`. */
   size?: number | string;
@@ -1491,6 +1525,7 @@ export const BiologicClock = ({
         className={className}
         finish={finish}
         onCycleFinish={cycleFinish}
+        openIcon={place !== "stage"}
       />
       {needsBirthday && (
         <BirthdayPrompt

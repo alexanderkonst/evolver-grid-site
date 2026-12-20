@@ -1,0 +1,218 @@
+[
+ {
+  "tag": "frozen-village-390",
+  "dialSvgSha": "8024a048f5",
+  "dialPx": 200,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   44,
+   44
+  ],
+  "visualPx": [
+   28,
+   28
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 18,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "frozen-stage-390",
+  "dialSvgSha": "e5f165e9cd",
+  "dialPx": 323,
+  "pills": 0,
+  "icons": 0,
+  "readableLinks": 0
+ },
+ {
+  "tag": "frozen-product-390",
+  "dialSvgSha": "a659497172",
+  "dialPx": 300,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   44,
+   44
+  ],
+  "visualPx": [
+   28,
+   28
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 18,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "frozen-village-1280",
+  "dialSvgSha": "709f36e671",
+  "dialPx": 200,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   44,
+   44
+  ],
+  "visualPx": [
+   28,
+   28
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 18,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "frozen-stage-1280",
+  "dialSvgSha": "576822b1a0",
+  "dialPx": 768,
+  "pills": 0,
+  "icons": 0,
+  "readableLinks": 0
+ },
+ {
+  "tag": "frozen-product-1280",
+  "dialSvgSha": "021425e2cd",
+  "dialPx": 336,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   49.3,
+   49.3
+  ],
+  "visualPx": [
+   31.4,
+   31.4
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 20.1,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "now-village-390",
+  "dialSvgSha": "4066749f69",
+  "dialPx": 200,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   44,
+   44
+  ],
+  "visualPx": [
+   28,
+   28
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 18,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "now-stage-390",
+  "dialSvgSha": "fa01043a23",
+  "dialPx": 323,
+  "pills": 0,
+  "icons": 0,
+  "readableLinks": 0
+ },
+ {
+  "tag": "now-product-390",
+  "dialSvgSha": "57195c2e51",
+  "dialPx": 300,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   44,
+   44
+  ],
+  "visualPx": [
+   28,
+   28
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 18,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "now-village-1280",
+  "dialSvgSha": "6a7aa15305",
+  "dialPx": 200,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   44,
+   44
+  ],
+  "visualPx": [
+   28,
+   28
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 18,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ },
+ {
+  "tag": "now-stage-1280",
+  "dialSvgSha": "e1601fa692",
+  "dialPx": 768,
+  "pills": 0,
+  "icons": 0,
+  "readableLinks": 0
+ },
+ {
+  "tag": "now-product-1280",
+  "dialSvgSha": "47b52a30f3",
+  "dialPx": 336,
+  "pills": 0,
+  "icons": 1,
+  "readableLinks": 1,
+  "hitPx": [
+   49.3,
+   49.3
+  ],
+  "visualPx": [
+   31.4,
+   31.4
+  ],
+  "angleDeg": 150,
+  "beyondRimPx": 20.1,
+  "href": "/equilibrium",
+  "aria": "Open Equilibrium",
+  "title": "Open Equilibrium",
+  "onScreen": true,
+  "coversDial": false
+ }
+]

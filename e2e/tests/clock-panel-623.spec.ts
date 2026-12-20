@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Biologic clock geometry after #614 / #623, updated for #652 (the text panel is gone; under the dial sits the «Open Equilibrium →» door).
+ * Biologic clock geometry after #614 / #623, updated for #652 (the text panel is gone; the pill under the dial is gone since Clock E, L-17: the open icon sits at its 5 o'clock, not on the stage).
  * Spec docs/specs/equilibrium/biologic_clock_rings_spec.md. Guest view, no sign-in. Sizes: 390×844, 1024×1366, 1920×1200.
  *   PREVIEW_URL=http://127.0.0.1:8080 npx playwright test tests/clock-panel-623.spec.ts
  */
@@ -17,23 +17,16 @@ for (const size of SIZES) {
     test.use({ viewport: size });
 
     {
-      test("/equilibrium: no text panel, the door is fully below the dial, the whole dial is on screen", async ({ page }) => {
+      test("/equilibrium: no text panel, no pill and no open icon (L-17), the whole dial is on screen", async ({ page }) => {
         await page.goto("/equilibrium", { waitUntil: "load" });
         await expect(page.locator(".bio-clock__dial").first()).toBeVisible({ timeout: 20_000 });
         await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
         await page.waitForTimeout(400);
         const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
-        const door = (await page.locator(".bio-clock__door").boundingBox())!;
-        expect(door.y, "the door starts at or below the dial's bottom edge").toBeGreaterThanOrEqual(dial.y + dial.height);
-        expect(door.height, "door >= 44 px").toBeGreaterThanOrEqual(44);
+        await expect(page.locator(".bio-clock__door")).toHaveCount(0);
+        await expect(page.locator(".bio-clock__open")).toHaveCount(0);
         expect(dial.y, "dial top on screen").toBeGreaterThanOrEqual(0);
-        expect(door.y + door.height, "door bottom on screen").toBeLessThanOrEqual(size.height);
-        // nothing of the door lies over the dial's lowest edge: the point at the dial's bottom is the dial, not the door
-        const covered = await page.evaluate(
-          ({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".bio-clock__door"),
-          { x: dial.x + dial.width / 2, y: dial.y + dial.height - 4 },
-        );
-        expect(covered).toBe(false);
+        expect(dial.y + dial.height, "dial bottom on screen").toBeLessThanOrEqual(size.height);
       });
     }
 

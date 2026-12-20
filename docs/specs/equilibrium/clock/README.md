@@ -134,12 +134,12 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 - K-CTL-1 Tap or Enter/Space on the dial: dial ↔ dial + Year and Day (two views; no text panel) [12-04]. live
 - K-CTL-2 Crown: tap, Enter/Space or vertical drag = next clay (Moonlit → Wheel → Dry → Moonlit); light travels 350 ms; vibrate 8 ms; hit rect 44 to 56 × 64 px fully on screen (L-6); aria-label «Clock finish: {name}. Tap for next» in the player's language [11-26, 11-28]. live; hit area and language off (F-7, F-8)
 - K-CTL-3 Remembered: clay (`bioclock-finish`) everywhere; the background picture is not stored on its own, it follows the clay (K-STG-3, L-2; the old `bioclock-stage-bg` key is no longer read or written) [12-04, 12-19, 12-20]. built in Clock D (row 19), judge pending
-- K-CTL-4 Door «Open Equilibrium →» under the dial, ≥ 44 px, focusable, → `/build/equilibrium`, on all three places [12-04]. live
+- K-CTL-4 Open icon (§0 L-17; it replaced the «Open Equilibrium →» pill of [12-04]): one electrum circle (28 px seen, 44 px hit) with a thin «open in full» glyph, centred 18 px beyond the rim at 5 o'clock, hover and focus glow in the crown's amber, aria-label and title «Open Equilibrium» (en/ru/es), focusable, → `/equilibrium`; on every place except the stage (`place="stage"`). built in Clock E (row 19), judge pending
 - K-CTL-5 Reduced motion: no light travel, no breathing, instant switches [11-26]. live
 
 ## 9. Stage `/equilibrium`
 - K-STG-1 Only the clock in full-moon light: shell collapsed, logo hidden, no second pane, no video [11-26, 11-29]. live; header and chat launcher visible on phone (F-9, F-10)
-- K-STG-2 Dial fits its box (menu open or folded), centred, room left for the crown and the door [11-29]. live
+- K-STG-2 Dial fits its box (menu open or folded), centred, room left for the crown (nothing sits under the dial since Clock E: no pill, no icon on the stage, `STAGE_RESERVE_PX` 0) [11-29]. live
 - K-STG-3 Three background **pictures** (`public/assets/equilibrium/stage/`, made by `scripts/bioclock-assets/stage_bg.py`), one per theme (§0 L-2): Moonlit → B full-moon light (the picture's own), Wheel → C pearl, Dry → A moonlit night; the crown that changes the clay changes the picture, 400 ms cross-fade. On the stage `/equilibrium` and the product `/build/equilibrium` only, never on the Village. A tap on empty stage space no longer changes it (it would pull the picture away from its theme) [11-26, 12-19, 12-20]. built in Clock D (row 19), judge pending
 - K-STG-4 Full-screen button (fades after 3 s, back on touch), screen wake lock, 2 px drift every 10 min, «Add to Home Screen» tip [11-26]. live
 

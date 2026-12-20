@@ -1,7 +1,7 @@
 /* BiologicClock v12, Clock B (issue #780, §0 L-11 … L-16): three cycles only (Year on the rim, Moon, Week), no Day ring, no view toggle, no plasma rings or
    labels; the notes below about views 1 / 2 / 3 are history. */
-/* BiologicClock v10 (issue #652): no text panel. The dial toggles dial ↔ dial + Year and Day rings; under it one pill, «Open Equilibrium →»
-   (`.bio-clock__door`, >= 44 px), links to the full Equilibrium section. The card, block and readout rules of v6–v9 are gone with the panel.
+/* BiologicClock v10 (issue #652): no text panel. The dial toggles dial ↔ dial + Year and Day (history). The pill «Open Equilibrium →» under the dial is gone: L-17 (Clock E)
+   replaced it with the open icon, `.bio-clock__open`, at the dial's 5 o'clock. The card, block and readout rules of v6–v9 are gone with the panel.
    Old-iPad safety: the dial's square has a fallback height where `aspect-ratio` is missing (iPadOS < 15), the clay layers use top / right /
    bottom / left next to `inset` (iOS < 14.5), and nothing here needs `:has()`.
    BiologicClock v9 (issue #608): Year and Day are thin plasma rings outside the clay rim (stacked strokes in the SVG, no filter), the clay
@@ -129,16 +129,33 @@
 .bio-clock__dial.is-tappable:hover, .bio-clock__dial.is-tappable:focus-visible {
   filter: drop-shadow(0 0 7px rgba(255, 244, 220, 0.6)) drop-shadow(0 0 16px rgba(255, 244, 220, 0.28));
 }
-/* The door under the dial: «Open Equilibrium →», a pill (the old «+ tap» chip's look: night glass, warm-white hairline) with a >= 44 px target (#652) */
-.bio-clock__door {
-  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none;
-  min-width: 44px; min-height: 44px; margin-top: 8px; padding: 0 18px; border-radius: 999px;
-  font: 700 13px/1 var(--vl-sans, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); letter-spacing: 0.04em; white-space: nowrap;
-  color: #fff4dc; background: rgba(7, 11, 22, 0.82); border: 1px solid rgba(255, 244, 220, 0.5);
-  text-decoration: none; text-shadow: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+/* L-17 (Clock E): the open icon replaces the pill under the dial. An electrum circle, visual 28 px, set just outside the rim at 5 o'clock (150° clockwise from 12);
+   the link round it is a 44 px circle (the hit). Its centre lies on the ray at 5 o'clock, (gap 4 + 14) px beyond the rim; the stage is the dial's square (rim radius = 50%),
+   so the same two lines place it at any dial size. It sticks out of the square below, about 24 px at the smallest dial: the stage keeps that room (.has-open). */
+.bio-clock__stage.has-open { margin-bottom: 24px; }
+.bio-clock__open {
+  --bc-open-reach: 18px; /* gap 4 + half the visual 14: OPEN_ICON_REACH_PX */
+  position: absolute; z-index: 6; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; padding: 0;
+  left: calc(50% + 0.5 * (50% + var(--bc-open-reach)) - 22px);
+  top: calc(50% + 0.8660254 * (50% + var(--bc-open-reach)) - 22px);
+  display: flex; align-items: center; justify-content: center;
+  color: #1d1812; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.bio-clock__door:hover { background: rgba(7, 11, 22, 0.95); border-color: #fff4dc; }
-.bio-clock__door:focus-visible { background: rgba(7, 11, 22, 0.95); border-color: #fff4dc; outline: 2px solid #fff4dc; outline-offset: 2px; }
+.bio-clock__open-dot {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%;
+  /* the crown's electrum (#e9e4cf / #c9c2a4), a little quieter than the crown itself */
+  background: radial-gradient(circle at 36% 30%, #e9e4cf 0, #c9c2a4 62%, #a39a7c 100%);
+  border: 1px solid rgba(29, 24, 18, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  opacity: 0.86; transition: opacity 160ms ease, box-shadow 160ms ease;
+}
+.bio-clock__open-dot svg { display: block; }
+/* hover and keyboard focus glow in the crown's amber (#f9de97 heart, #d9a94c edge) */
+.bio-clock__open:hover .bio-clock__open-dot, .bio-clock__open:focus-visible .bio-clock__open-dot {
+  opacity: 1; box-shadow: 0 0 0 1px #f9de97, 0 0 8px 2px rgba(249, 222, 151, 0.75), 0 0 16px 5px rgba(217, 169, 76, 0.45);
+}
+.bio-clock__open:focus-visible { outline: none; }
+.bio-clock__open:focus-visible .bio-clock__open-dot { outline: 2px solid #f9de97; outline-offset: 2px; }
 /* The ring is for keyboard focus only: a mouse click must leave no frame behind (it did, after a click) */
 .bio-clock__dial:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .bio-clock__dial:focus-visible { outline: 2px solid rgb(var(--bc-silver)); outline-offset: 4px; border-radius: 50%; }
@@ -168,6 +185,7 @@
   .bio-clock__crown-gem { animation: none; }
   .bio-clock__crown-point.is-active .bio-clock__crown-gem { animation: none; }
   .bio-clock__crown-body { transition: none; }
+  .bio-clock__open-dot { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bio-clock__layer.is-entering { animation: none; } }
 
@@ -187,7 +205,7 @@
 .bio-clock__word--name { font-weight: 400; }
 .bio-clock__word--energy { font-weight: 700; }
 
-/* Card placement (the village map): the dial and its door sit at the end of the row. */
+/* Card placement (the village map): the dial sits at the end of the row. */
 .bio-clock--card { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 8px; width: 100%; }
 
 @media (forced-colors: active) {
@@ -204,5 +222,7 @@
   .bio-clock__crown-gem { fill: Highlight; stroke: CanvasText; }
   .bio-clock__crown:focus-visible .bio-clock__crown-focus { stroke: Highlight; }
   .bio-clock__word { fill: CanvasText !important; stroke: none; }
-  .bio-clock__door { color: LinkText; background: ButtonFace; border-color: ButtonText; }
+  .bio-clock__open { color: ButtonText; }
+  .bio-clock__open-dot { background: ButtonFace; border-color: ButtonText; box-shadow: none; opacity: 1; }
+  .bio-clock__open:focus-visible .bio-clock__open-dot { outline-color: Highlight; }
 }

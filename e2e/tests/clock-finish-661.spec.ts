@@ -12,21 +12,27 @@ const open = async (page: Page, path: string) => {
   await page.waitForTimeout(600);
 };
 
-test.describe("/village: the «Open Equilibrium →» pill is fully below the dial (item 5; one view since Clock B, L-11)", () => {
+test.describe("/village: the open icon (L-17, Clock E; it replaced the pill of item 5) sits just outside the rim at 5 o'clock and never covers the dial", () => {
   for (const [width, height] of [[1280, 800], [390, 844]]) {
     test(`${width}×${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await open(page, "/village");
       await page.waitForTimeout(300);
       const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
-      const door = (await page.locator(".bio-clock__door").boundingBox())!;
-      expect(door.y - (dial.y + dial.height), "gap between the dial's outer edge and the pill").toBeGreaterThanOrEqual(8);
-      // the dial's lowest point is the dial, not the pill
-      const hitsDoor = await page.evaluate(
-        ({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".bio-clock__door"),
-        { x: dial.x + dial.width / 2, y: dial.y + dial.height - 4 },
+      await expect(page.locator(".bio-clock__door")).toHaveCount(0); // the pill is gone
+      const dot = (await page.locator(".bio-clock__open-dot").boundingBox())!;
+      const R = dial.width / 2;
+      const cx = dial.x + R;
+      const cy = dial.y + R;
+      const d = Math.hypot(dot.x + dot.width / 2 - cx, dot.y + dot.height / 2 - cy);
+      expect(d - R, "the circle's centre is 18 px beyond the rim").toBeCloseTo(18, 0);
+      expect(Math.atan2(dot.x + dot.width / 2 - cx, -(dot.y + dot.height / 2 - cy)) * (180 / Math.PI), "at 5 o'clock = 150° clockwise from 12").toBeCloseTo(150, 0);
+      // the dial's lowest point is the dial, not the icon
+      const hitsIcon = await page.evaluate(
+        ({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".bio-clock__open"),
+        { x: cx, y: dial.y + dial.height - 4 },
       );
-      expect(hitsDoor, "nothing of the pill lies over the dial").toBe(false);
+      expect(hitsIcon, "nothing of the icon lies over the dial's bottom").toBe(false);
     });
   }
 });
@@ -41,9 +47,9 @@ test.describe("/equilibrium: the background picture follows the theme, a tap on 
       await open(page, "/equilibrium");
       const bg = () => page.locator(".clock-backdrop").getAttribute("data-bg");
       const dial = (await page.locator(".bio-clock__stage").boundingBox())!;
-      const door = (await page.locator(".bio-clock__door").boundingBox())!;
+      await expect(page.locator(".bio-clock__open")).toHaveCount(0); // the stage is the full page: no open icon (L-17)
       const box = (await page.locator(".bio-clock").boundingBox())!;
-      const empty = { x: (box.x + door.x) / 2, y: door.y + door.height / 2 };
+      const empty = { x: box.x + 6, y: dial.y + dial.height + 6 }; // empty stage space under the dial's square
       expect(empty.y, "below the dial's square").toBeGreaterThan(dial.y + dial.height);
       expect(await bg()).toBe("B");
       await page.mouse.click(empty.x, empty.y);

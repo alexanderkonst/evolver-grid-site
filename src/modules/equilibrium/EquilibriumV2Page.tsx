@@ -269,12 +269,12 @@ export const EquilibriumV2Page = () => {
       )}
       {/*
         The clock on its own page (§0.2 c, Clock D · L-2): the same BiologicClock as the Village and the stage, on the picture that goes with
-        its theme (ClockBackdrop: three pictures, one per theme, never on the Village). Group E (Clock E) adds the open-icon and the parity of places here.
+        its theme (ClockBackdrop: three pictures, one per theme, never on the Village). Clock E (L-17, §0.2): the same clock with the open icon, `place="product"`.
       */}
       <section className="eq-clock-hero relative mb-8 flex justify-center overflow-hidden rounded-3xl px-4 py-8" data-clock-product aria-label="Biologic clock">
         <ClockBackdrop place="product" sizes="min(100vw, 672px)" />
         <div className="relative" style={{ zIndex: 1 }}>
-          <BiologicClock place="village" placement="inline" size="min(300px, 78vw)" />
+          <BiologicClock place="product" placement="inline" size="min(300px, 78vw)" />
         </div>
       </section>
       <header className="mb-8 text-center">

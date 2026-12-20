@@ -60,8 +60,8 @@ export const driftOffset = (random: () => number = Math.random): { x: number; y:
 export const STAGE_MARGIN_PX = 16;
 export const STAGE_CROWN_ROOM = 1.11;
 
-/** What the page keeps under the dial: the «Open Equilibrium →» door (44 px) and the 8 px above it (issue #652). */
-export const STAGE_RESERVE_PX = 52;
+/** What the page keeps under the dial. It was 52 px for the «Open Equilibrium →» pill (issue #652); the pill is gone (L-17, Clock E) and the stage shows no open icon, so nothing sits under the dial. */
+export const STAGE_RESERVE_PX = 0;
 
 const FIT_MARGIN = `2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`;
 
@@ -70,7 +70,7 @@ const FIT_MARGIN = `2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`;
  * the margins, divided by `--bc-grow` (1 since Clock B: the Day ring and the view that grew the dial's outer square are gone, L-11; the variable and its fallback of 1 stay so this
  * fit needs no change). The box is `.clock-stage` itself (`container-type: size`, ClockStagePage.css), so `cqw` / `cqh` are the width and height the shell
  * leaves it, with the menu open or folded: not the window (`100vw` ignored the menu, `100dvh` ignored the shell's top bar).
- * `--stage-reserve` is what the page keeps under the dial: the «Open Equilibrium →» door (ClockStagePage.css).
+ * `--stage-reserve` is what the page keeps under the dial (0 since Clock E: no pill, no icon on the stage).
  * Used only inside `@supports (width: 1cqw)` (see `stageSizeRules`): iPadOS < 16 has no container units.
  */
 export const STAGE_SIZE_CSS =

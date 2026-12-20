@@ -8,7 +8,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
-  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, guillocheRose, MOON_SEAM, CENTRE_LINES, DEFAULT_FINISH, SEG_GAP, crownHit, finishDotY, litFinishes, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, MOON_ILLUMINATION,
+  BiologicClockFace, OPEN_ICON, OPEN_ICON_REACH_PX, CROWN, CROWN_BAND, GUILLOCHE, guillocheRose, MOON_SEAM, CENTRE_LINES, DEFAULT_FINISH, SEG_GAP, crownHit, finishDotY, litFinishes, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, MOON_LIVED_BOOST, MOON_LIVED_COLOURS, WEEK_INLAY_COLOURS, YEAR, YEAR_COLOUR_AT, YEAR_GLOW_AT, YEAR_BIRTHDAY_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, daysSinceBirthday, formatTimeLeft, isActivationKey, loadFinish, mixHex, moonIllumination, moonIsUp, moonLivedColour, moonMeaning, moonlight, nextFinish,
   phaseWord, ringStroke, saveFinish,
@@ -437,7 +437,7 @@ describe("BiologicClock v5: two rings from one engine", () => {
     expect(read("BiologicClock.css")).toMatch(/\.bio-clock__word-ring \{[^}]*top: 0; left: 0; width: 100%/s); // fills the dial-sized clay layer
   });
 
-  it("no text card (#652): the dial, the rings and the door are all that is drawn", () => {
+  it("no text card (#652): the dial, the rings and the open icon are all that is drawn", () => {
     const html = render(BIRTHDAY);
     expect(html).not.toContain("bio-clock__readout");
     expect(html).not.toContain("data-readout=");
@@ -514,20 +514,39 @@ describe("three cycles only, no view toggle (L-11, issue #780)", () => {
     expect(html).not.toContain("bio-clock__more");
   });
 
-  it("the door (#652; L-17 turns it into an icon in Clock E): one «Open Equilibrium →» link to /build/equilibrium under the dial, in the tab order, >= 44 px", () => {
+  it("L-17 (Clock E): one quiet open icon replaces the pill: an electrum circle, 28 px seen, 44 px hit, an «Open Equilibrium» link to /equilibrium, in the tab order", () => {
     const html = render(BIRTHDAY);
-    const door = /<a [^>]*class="bio-clock__door"[^>]*>.*?<\/a>/s.exec(html)![0];
-    expect(door).toContain('href="/build/equilibrium"');
-    expect(door).toContain("Open Equilibrium →");
-    expect(door).not.toMatch(/tabindex="-1"|aria-hidden/); // a real link: focusable, read by screen readers
-    expect(html.match(/bio-clock__door/g)).toHaveLength(1); // one door, never two
-    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf("bio-clock__door")); // under the dial
+    const icon = /<a [^>]*class="bio-clock__open"[^>]*>.*?<\/a>/s.exec(html)![0];
+    expect(icon).toContain('href="/equilibrium"');
+    expect(icon).toContain('aria-label="Open Equilibrium"');
+    expect(icon).toContain('title="Open Equilibrium"');
+    expect(icon).not.toMatch(/tabindex="-1"|aria-hidden="true"[^>]*class="bio-clock__open"/); // a real link: focusable, read by screen readers
+    expect(icon).toContain('class="bio-clock__open-dot"'); // the circle with its glyph
+    expect(icon).toContain("<svg"); // the thin glyph
+    expect(icon).not.toContain("Open Equilibrium →"); // no words, no arrow character
+    expect(html.match(/bio-clock__open"/g)).toHaveLength(1); // one icon, never two
+    // the pill is gone, in markup and in CSS
+    expect(html).not.toContain("bio-clock__door");
+    expect(html).not.toContain("data-door");
     expect(html).not.toContain("bio-clock__cue"); // the «+ tap» chip is gone
     expect(html).not.toContain(">tap<");
     const css = read("BiologicClock.css");
-    expect(css).toMatch(/\.bio-clock__door \{[^}]*min-height: 44px/);
-    expect(css).toMatch(/\.bio-clock__door \{[^}]*border-radius: 999px/); // the chip's pill
-    expect(css).toMatch(/\.bio-clock__door:focus-visible \{[^}]*outline: 2px solid/);
+    expect(css).not.toContain("bio-clock__door");
+    expect(OPEN_ICON.visualPx).toBe(28);
+    expect(OPEN_ICON.hitPx).toBeGreaterThanOrEqual(44);
+    expect(OPEN_ICON.oClock).toBe(5);
+    expect(css).toMatch(/\.bio-clock__open \{[^}]*width: 44px; height: 44px; border-radius: 50%/);
+    expect(css).toMatch(/\.bio-clock__open-dot \{[^}]*width: 28px; height: 28px; border-radius: 50%/);
+    // at 5 o'clock: 0.5 of the ray to the right, 0.866 down, (gap 4 + 14) px beyond the rim (rim = 50% of the dial's square)
+    expect(OPEN_ICON_REACH_PX).toBe(18);
+    expect(css).toMatch(/--bc-open-reach: 18px/);
+    expect(css).toMatch(/\.bio-clock__open \{[^}]*left: calc\(50% \+ 0\.5 \* \(50% \+ var\(--bc-open-reach\)\) - 22px\)/);
+    expect(css).toMatch(/\.bio-clock__open \{[^}]*top: calc\(50% \+ 0\.8660254 \* \(50% \+ var\(--bc-open-reach\)\) - 22px\)/);
+    expect(Math.sin((OPEN_ICON.oClock / 12) * 2 * Math.PI)).toBeCloseTo(0.5, 6);
+    expect(-Math.cos((OPEN_ICON.oClock / 12) * 2 * Math.PI)).toBeCloseTo(0.8660254, 6);
+    // hover and keyboard focus glow in the crown's amber; the focus ring is visible
+    expect(css).toMatch(/\.bio-clock__open:hover \.bio-clock__open-dot, \.bio-clock__open:focus-visible \.bio-clock__open-dot \{[^}]*#f9de97[^}]*217, 169, 76/);
+    expect(css).toMatch(/\.bio-clock__open:focus-visible \.bio-clock__open-dot \{[^}]*outline: 2px solid/);
     // the dial keeps its click cue (for the birthday prompt)
     expect(css).toMatch(/\.bio-clock__dial\.is-tappable \{[^}]*cursor: pointer/);
     expect(css).toMatch(/is-tappable:hover[^{]*\{[^}]*drop-shadow/s);
@@ -924,7 +943,7 @@ describe("size prop (#574)", () => {
     expect(render(BIRTHDAY, { size: 320 })).toContain("--bc-size:320px");
     expect(render(BIRTHDAY, { size: 942 })).toContain("--bc-size:942px");
     const src = read("BiologicClock.tsx");
-    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, size, tickMs,\n\}/);
+    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, size, tickMs, place,\n\}/);
     expect(read("ProfileClock.tsx")).toContain("size?: number");
     expect(read("MoonDial.tsx")).toContain("size?: number");
   });
@@ -1059,15 +1078,17 @@ describe("walk-through point fixes (#614)", () => {
     expect(dial).toMatch(/\.moon-dial \.moon-dial__clock \{ --bc-size: 200px; \}/);
   });
 
-  it("4c · issues #623, #626, #652: on /equilibrium the door sits in the flow under the dial, and the dial leaves room for it", () => {
+  it("4c · L-17 (Clock E): on /equilibrium nothing sits under the dial (no pill, no open icon: the stage is the full page), so the dial keeps the whole box", () => {
     const stageCss = readFileSync(new URL("../../../pages/ClockStagePage.css", import.meta.url), "utf8");
-    // the page keeps a reserve under the dial for the door in every view: STAGE_RESERVE_PX (44 px + 8 px above it), set on the stage
-    expect(STAGE_RESERVE_PX).toBeGreaterThanOrEqual(44 + 8);
+    expect(STAGE_RESERVE_PX).toBe(0); // it was 52 px for the pill
     expect(STAGE_SIZE_CSS).toContain("var(--stage-reserve");
     expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-reserve");
-    expect(stageCss).not.toMatch(/bio-clock__readout|--stage-panel-max|:has\(/);
-    // the door is in the column under the dial's square: in the flow, never absolute over the dial
-    expect(rule(".bio-clock__door")).not.toMatch(/position:\s*absolute/);
+    expect(stageCss).not.toMatch(/bio-clock__readout|--stage-panel-max|:has\(|bio-clock__door/);
+    // the stage asks for no icon; every other place gets it
+    const stagePage = readFileSync(new URL("../../../pages/ClockStagePage.tsx", import.meta.url), "utf8");
+    expect(stagePage).toMatch(/<BiologicClock place="stage"/);
+    expect(render(BIRTHDAY, { openIcon: false })).not.toContain("bio-clock__open");
+    expect(render(BIRTHDAY, { openIcon: false })).not.toContain("has-open");
   });
 
   it("4d · issue #626: the stage is the box the dial is sized to (container-type: size), and the square takes the whole box", () => {

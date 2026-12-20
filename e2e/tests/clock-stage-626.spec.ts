@@ -50,12 +50,10 @@ for (const size of SIZES) {
           // no empty second panel: its wrapper is 0 wide and there is no expand strip for it
           expect(await page.evaluate(() => document.querySelector('[data-pane="2"]')?.getBoundingClientRect().width ?? 0)).toBe(0);
           await expect(page.locator('[data-seam="sections"]')).toHaveCount(0);
-          // no text panel; the door «Open Equilibrium →» sits under the dial, on screen
+          // no text panel; no pill under the dial and no open icon on the stage (L-17: it already is the full page)
           await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
-          const door = await box(page, ".bio-clock__door");
-          expect(door.y, "the door starts at or below the dial").toBeGreaterThanOrEqual(dial.y + dial.height);
-          expect(door.y + door.height, "door bottom on screen").toBeLessThanOrEqual(size.height);
-          expect(door.height, "door >= 44 px").toBeGreaterThanOrEqual(44);
+          await expect(page.locator(".bio-clock__door")).toHaveCount(0);
+          await expect(page.locator(".bio-clock__open")).toHaveCount(0);
         });
       }
     });
