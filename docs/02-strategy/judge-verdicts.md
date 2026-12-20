@@ -11,6 +11,22 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 <a id="row-15"></a>
 ## Row 15 · Honest judge
 
+### 2026-12-19 19:28 MST · FAIL (second in a row, same reason)
+Checked: PR [#773](https://github.com/alexanderkonst/evolver-grid-site/pull/773) (merged 19:12 MST), main at the time of judging. Docs only; every acceptance item read in the files themselves.
+
+- **Contract** (Когда строитель говорит «готово» · Было: мог принять его слово · Стало: могу прочитать короткий договор и вердикт отдельного судьи): **FAIL.**
+  - PASS (fixed since 17:15): [row-contracts-2026-12.md](./row-contracts-2026-12.md) now has Rows 17, 18, 19, and the closing line «a row added to the table gets its contract when it is added».
+  - PASS: judge step in [autopilot-button.md](../templates/autopilot-button.md) (A7a, §1.2, Check 12); [AGENTS.md](../../AGENTS.md) points to the router, the Bar and the judge rule; the first real verdict ([row 2c](#row-2c)) is linked from the roadmap.
+  - **FAIL: «contracts exist on all open rows».** The table now has open rows 20 (six cores), 21 (course packaging) and 22 (product card in three lines); the contracts file stops at Row 19 (no «Row 20», «Row 21» or «Row 22» heading). The rule the file states about itself was broken the day it was written: rows 20–22 were added at 18:40–19:10 MST without a contract.
+- **1 · Player path and quests: PASS.** The row is the rule that guards the others; it adds nothing the player sees.
+- **2 · Shifts on the skill tree: PASS.** Its own shift is in rule 11 form in the contracts file.
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check: PASS.** Plain words; one rule per line.
+- **5 · Design to the etalon bar: PASS (docs).**
+- **6 · Live walk: not applicable, docs only.**
+- **Fix:** add contracts (Когда · Было: мог · Стало: могу + acceptance checks, from each row's own text) for rows 20, 21, 22, and make the step that adds a row to the table write its contract in the same commit, so the file cannot fall behind again.
+- **Loop note:** same reason as 17:15 (contracts missing for open rows), so the row goes to [autopilot-pile.md](./autopilot-pile.md) and is not judged again until a person looks.
+
 ### 2026-12-19 17:15 MST · FAIL
 Checked: PR [#768](https://github.com/alexanderkonst/evolver-grid-site/pull/768) (merged 16:42), main at the time of judging. Docs only; every acceptance item read in the files themselves.
 
@@ -102,3 +118,48 @@ Checked: PR [#771](https://github.com/alexanderkonst/evolver-grid-site/pull/771)
 - **4 · Cult check: PASS.** Plain words, short entries, no claim to be a proven theory; the files refuse the name «theory of everything» until it predicts something.
 - **5 · Design to the etalon bar: PASS (docs).** Follows the documentation etalon header and rules 1–7.
 - **6 · Live walk: not applicable, docs only.**
+
+---
+
+<a id="row-18"></a>
+## Row 18 · Knowledge graph: import the 495 concepts and groom
+
+### 2026-12-19 19:28 MST · FAIL
+Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784) (merged 19:12 MST): [graph README](../core/synthesis/graph/README.md), nodes.csv, anchors.csv, edges.csv, build_graph.py, check_graph.py, docs_index line. Docs and data only. Re-ran the builder's link check on main with the 25 home files fetched: `PASS` (495 nodes, 156 anchors, 1,566 edges, 0 orphans). Listed [alexanderkonst/knowledgegraph](https://github.com/alexanderkonst/knowledgegraph) (private, reachable with the judge's access): last commit 2026-12-16 22:23 MST, no import in it.
+
+- **Contract** (Когда ищу понятие в графе знаний · Было: граф не знал 495 понятий · Стало: могу открыть узел понятия в графе, один узел на понятие, ссылка на его дом в корпусе, связи с ToE v1 и пачками): **FAIL.**
+  - PASS: nodes.csv has 495 unique nodes; each has one `homed_in` edge; names equal the inventory cell character for character (script); 0 nodes without an edge; the file is linked from docs_index and the README names the contract and the issue.
+  - **FAIL: «495 nodes present in the graph (alexanderkonst/knowledgegraph)».** The nodes sit as flat files in this repo; the graph repo has no import. The README says it: «the graph itself is untouched, and the row's "present in the graph" is not yet true». The builder's token could not see the repo; it exists and is reachable.
+  - **FAIL: «duplicates merged».** 47 duplicate rows are marked, not merged: all 495 records stay, giving 448 distinct concepts. The README leaves the choice («a decision for Sasha or the judge») open.
+  - Open, not a fail alone: only 182 of 495 nodes have a concept-to-concept or ToE link; 36 ToE links are Evolver's guesses (marked). Row 16 says the graph stays untouched until Sasha's «записано»; the row says import. The contract file flags this order as open.
+- **1 · Player path and quests: n.a.** Research corpus, nothing the player sees.
+- **2 · Shifts on the skill tree: n.a.**
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check: PASS.** Plain README, thin spots listed, nothing hidden.
+- **5 · Design to the etalon bar: PASS (docs).** The honest «what is thin or open» list is the strongest part.
+- **6 · Live walk: not applicable, docs only (the graph is not a page a player sees).**
+- **Fix:** (1) load nodes, anchors and edges into alexanderkonst/knowledgegraph (own folder or branch, so the existing notes and the ToE nodes stay untouched, the row 16 caution) and re-run the check against the graph's own export; (2) decide the merge: Evolver's recommendation is to keep 495 records with `merged_into` and say so in the row text, since both «495» and «merged» cannot be literal; write that choice into the contract.
+
+---
+
+<a id="row-21"></a>
+## Row 21 · Course packaging etalon: Intro and Outro for every course
+
+### 2026-12-19 19:28 MST · PASS (etalon part only; Intro/Outro videos not judged, they wait for the ten courses)
+Checked: PR [#786](https://github.com/alexanderkonst/evolver-grid-site/pull/786) (merged 19:12 MST): [course-packaging.md](../templates/course-packaging.md) (303 lines), edits to template-router, registry, templates README, course-as-app, course-update, `public/etalons.json`. Docs only. The row has no entry in the contracts file; the judge read the contract from the etalon (its own rule 11 line, matching the row's Accept) and says so.
+
+- **Contract** (Когда автор или игрок проходит курс · Было: мог пройти без вступления и итога · Стало: могу получить Intro до курса и Outro после, оценить сдвиг 1–10 и описать своими словами): **PASS for the etalon part.**
+  - PASS: «etalon in the router with its checks»: listed in [template-router.md](../templates/template-router.md) (task row), [registry.md](../templates/registry.md), the templates README; back-links from course-as-app (2 hits), course-update (3 hits); `public/etalons.json` is valid JSON with one `course-packaging` entry; front matter has the etalon/v1 fields, parent, input/output.
+  - PASS: all 31 relative links in the file resolve on main (script, 0 non-200).
+  - PASS: the Intro beats (goal, why, shift in rule 11, named steps, why this order, how to walk) and the Outro (steps again, 1–10 rating, own words) follow Sasha's 18:05 MST message in «Step 21 in detail»; both capped at 1.5–2 min; rating and words saved per person and course; shift placed on the skill tree; §8 gives the judge checks per packaged course; best practices P1–P8 cited, with an honest «what I did not find».
+  - PASS: Sasha's words versus Evolver's: voice quotes checked by script after normalising punctuation: 14 of 15 passages match the roadmap block; the differences are cleaned stammer («чтоб» to «чтобы», one repeated «что он этот») and the proposed question wording, which the file labels as proposals until Sasha signs (§10).
+  - Minor, logged not failed: the file is dated **2026-12-20**, tomorrow; today is 2026-12-19 (status, version line, changelog, «read on»).
+  - Not judged: «every packaged course has Intro + Outro …; ratings saved; shift on the skill tree». No course is packaged yet; those items wait for the ten YouTube courses, as the row says.
+- **1 · Player path and quests: PASS.** Courses are the learning space the player walks; the etalon ends in the skill tree.
+- **2 · Shifts on the skill tree: PASS.** Rule 11 shift line is the heart of it; §6 places it on the tree.
+- **3 · Hidden initiation: PASS.** The word «initiation» is not in the player-facing questions.
+- **4 · Cult check: PASS.** Plain questions: «Насколько ты получил этот сдвиг? От 1 до 10».
+- **5 · Design to the etalon bar: PASS (docs).** Follows template-creation; four fields, library of results stub.
+- **6 · Live walk: not applicable, docs only.**
+- **Row status:** PASS covers the etalon. The row is not «done» until the packaging itself is built and judged.
+- **Fix (minor, optional):** change 2026-12-20 to 2026-12-19; add the row 21 contract to row-contracts-2026-12.md.

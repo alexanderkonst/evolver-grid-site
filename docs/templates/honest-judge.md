@@ -76,5 +76,10 @@ Checked: <links, versions, how walked>
 - 2026-12-19 16:30 MST · row 4b (player path v1) · **FAIL**: content right, but the file was an orphan, linked from nowhere a reader looks. The builder would have called it done. [verdict](../02-strategy/judge-verdicts.md#row-4b)
 - 2026-12-19 16:30 MST · row 8 (shop in the Village) · **FAIL**: live and working by direct link, but a first-time player cannot reach it, the Market door on the map says «NOT OPEN YET». Only the first-time walk caught it. [verdict](../02-strategy/judge-verdicts.md#row-8)
 
+- 2026-12-19 19:28 MST · row 15 (the judge itself) · **FAIL ×2**: the file of contracts fell behind the table within hours, rows 20–22 had none; the judge's own rule was broken by the loop that wrote it. Sent to the pile. [verdict](../02-strategy/judge-verdicts.md#row-15)
+- 2026-12-19 19:28 MST · row 18 (knowledge graph import) · **FAIL**: the checker passes, but the data sits in a folder, not in the graph; a green check on files is not «present in the graph». [verdict](../02-strategy/judge-verdicts.md#row-18)
+- 2026-12-19 19:28 MST · row 21 (course packaging etalon) · **PASS for the etalon part**; the row stays open for the videos; a judge can pass a part and say so. Logged a date one day ahead. [verdict](../02-strategy/judge-verdicts.md#row-21)
+
 ## Changes
 - 0.1.0 · 2026-12-19 · created from roadmap row 15 and autopilot-button §1.2, generalised to any item; cadence rule from the first day (separate loop). Sasha 17:49 CST.
+- 0.1.1 · 2026-12-19 · Library of results extended (rows 15, 18, 21). Lesson added to the practice: a verdict may pass a named part of a row and leave the row open; a check that passes on files does not prove the thing is where the contract says. Same-reason FAIL on the judge's own row goes to the pile like any other.
