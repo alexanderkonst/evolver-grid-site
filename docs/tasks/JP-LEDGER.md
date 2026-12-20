@@ -1,6 +1,6 @@
 # JP-LEDGER · Japanese lesson close
 
-**Status:** draft (2026-12-15, awaiting readback approval)
+**Status:** ready (readback approved 2026-12-19)
 **Serves:** [Generative learning](../06-modules/generative-learning/)
 **Intent:** Preserve lesson continuity without repeated requests. [S1]
 **End state:** One recurring authorization for session 033 and subsequent Japanese lesson closes. [S1]
@@ -23,6 +23,8 @@ No duplicate lessons, external publishing, unrelated edits or claims of persiste
 None beyond approval.
 
 ## Readback log
-2026-12-15 · Codex · Pending Sasha's answer.
+2026-12-15 · Codex · Readback sent below.
+
+2026-12-19 · Sasha · «да».
 
 Понял так. Записываю все шесть фраз урока 033 и план следующего, а дальше по этой же постоянной карточке после каждого урока японского автоматически обновляю журнал и план без новых согласований, проверяя, что запись сохранена один раз.

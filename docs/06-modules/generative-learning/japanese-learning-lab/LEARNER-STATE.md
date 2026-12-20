@@ -185,3 +185,7 @@ See [session 031](sessions/031/record.md). Ongoing nonde iru before tomodachi co
 ## December 7 — session 032 complete
 
 [Session 032](sessions/032/record.md): explanatory n desu applied to iku, agetai and matte iru. First task correct after instruction; later tasks needed role cues and matte reminder. Learner requested particle table. Next: fresh explanatory context, then consider explanatory question if useful.
+
+## December 15 — session 033 complete
+
+[Session 033](sessions/033/record.md) documents six builds using explanatory n desu ka. The learner used dare with o, ni and to, then combined dōshite with desire. Dōshite and sumu needed reminders. Au was introduced. Next: one short exchange pairing a contextual question with an explanation and a follow-up using familiar words.
