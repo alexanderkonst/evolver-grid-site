@@ -34,6 +34,7 @@ import { ACTIVATION_OF_INNER_VISION, AIV_COURSE_PATH } from "@/data/courses/acti
 import { INSPIRITED_LEADERSHIP } from "@/data/courses/inspiritedLeadership";
 import { getRegistryModule } from "@/data/modules";
 import type { Module } from "@/types/module";
+import type { CardCopy } from "@/lib/cardLines";
 
 /**
  * Slug, title, price, promise and SEO text of every course come from the module registry
@@ -102,6 +103,8 @@ export interface CourseSalesData {
     teaser?: { src: string; alt: string };
     /** Version, changelog, level and category from the course data. Omitted for entries with no course data (live/recorded sessions). */
     versioning?: Pick<CourseConfig, "version" | "updatedAt" | "changelog" | "level" | "category">;
+    /** The card's three lines (roadmap row 22): For whom, How it works, The shift (rule 11). English source; ru / es under `courseCard.<slug>`. */
+    card: CardCopy;
     cta: CourseSalesCta;
     seoDescription: string;
 }
@@ -157,6 +160,14 @@ export const COURSE_SALES: CourseSalesData[] = [
             "Science claims are marked as established or as hypothesis, so you always know which is which.",
         ],
         format: `${cmsVideos} short videos · about 2 minutes each · watch at your own pace`,
+        card: {
+            forWhom: "You've had moments you can't explain, and you also trust science.",
+            how: `${cmsVideos} short videos, about 2 minutes each, a short practice after each.`,
+            howVars: { n: cmsVideos },
+            when: "a moment I can't explain meets science",
+            before: "only choose between head and heart",
+            after: "tell what science has established from hypothesis",
+        },
         cta: { kind: "start", label: "Start the course", to: CMS_COURSE_PATH },
     },
     {
@@ -175,6 +186,14 @@ export const COURSE_SALES: CourseSalesData[] = [
             "At the end you write your own Now: four lines and one action that goes with them.",
         ],
         format: `${natureEpisodes} short episodes · about 90 seconds each · watch at your own pace`,
+        card: {
+            forWhom: "Some days nothing moves, and you wonder if something is wrong with you.",
+            how: `${natureEpisodes} short episodes, about 90 seconds each, one question for your AI after each.`,
+            howVars: { n: natureEpisodes },
+            when: "a day feels flat",
+            before: "only push through against my energy",
+            after: "read my four rhythms in under a minute and plan by them",
+        },
         cta: { kind: "start", label: "Start the mini-training", to: NATURE_COURSE_PATH },
     },
     {
@@ -190,6 +209,14 @@ export const COURSE_SALES: CourseSalesData[] = [
         modules: ACTIVATE_YOUR_DORMANT_POTENTIAL.modules,
         practice: ACTIVATE_YOUR_DORMANT_POTENTIAL.practices.map((p) => `${p.title} (${p.duration}), a guided audio practice.`),
         format: `${adpVideos} short videos · ${ACTIVATE_YOUR_DORMANT_POTENTIAL.practices.length} audio practices · watch at your own pace`,
+        card: {
+            forWhom: "You want to grow on purpose, not by accident.",
+            how: `${adpVideos} short videos and ${ACTIVATE_YOUR_DORMANT_POTENTIAL.practices.length} guided audio practices, at your own pace.`,
+            howVars: { n: adpVideos, m: ACTIVATE_YOUR_DORMANT_POTENTIAL.practices.length },
+            when: "I want to grow on purpose",
+            before: "only grow by accident",
+            after: "see five paths of growth on one map and pick mine",
+        },
         cta: { kind: "start", label: "Start the mini-training", to: ADP_COURSE_PATH },
     },
     {
@@ -213,6 +240,13 @@ export const COURSE_SALES: CourseSalesData[] = [
             "One master practice, conscious breath and heart-centering, played as a daily game.",
         ],
         format: "Recorded · 5 sessions, about 2 hours each",
+        card: {
+            forWhom: "You are building something of your own and want to grow as a person as you build.",
+            how: "Recorded: 5 sessions, about 2 hours each, from the first live cohort.",
+            when: "I start building something of my own",
+            before: "only guess at what I am built to do",
+            after: "name it and begin to turn it into work",
+        },
         cta: {
             kind: "telegram",
             label: "Ask on Telegram",
@@ -245,6 +279,13 @@ export const COURSE_SALES: CourseSalesData[] = [
         price: "$111",
         format: "Recorded · 5 sessions, about 2 hours each",
         order: "After Founder Academy",
+        card: {
+            forWhom: "You finished Founder Academy and want to lead from purpose and mission.",
+            how: "Recorded: 5 sessions, about 2 hours each, after Founder Academy.",
+            when: "I want to lead from purpose and mission",
+            before: "hold what I know about myself in pieces",
+            after: "act from one compass, with practical frameworks",
+        },
         cta: {
             kind: "telegram",
             label: "Ask on Telegram",
@@ -269,6 +310,14 @@ export const COURSE_SALES: CourseSalesData[] = [
         format: `${aivVideos} short videos · built on the paper “27-Perspective Vision”`,
         order: "After Integral Mystery School",
         status: aivPublished === 0 ? "Videos in production" : undefined,
+        card: {
+            forWhom: "You have a real situation in front of you and want to see it from every side.",
+            how: `${aivVideos} short videos, each ending in a practice on your own real situation.`,
+            howVars: { n: aivVideos },
+            when: "a real situation sits in front of me",
+            before: "see it from the one side I know",
+            after: "see it whole from 27 positions",
+        },
         cta: {
             kind: "telegram",
             label: "Ask on Telegram",
@@ -294,6 +343,14 @@ export const COURSE_SALES: CourseSalesData[] = [
         format: `${ilEpisodes} short episodes · about 90 seconds each · one question for your AI after each`,
         order: "Integral Mystery School, Level 2 · Training 2",
         status: ilPublished === 0 ? "Videos in production" : undefined,
+        card: {
+            forWhom: "You lead something, or feel called to, and want it to come from spirit.",
+            how: `${ilEpisodes} short episodes, about 90 seconds each, one question for your AI after each.`,
+            howVars: { n: ilEpisodes },
+            when: "I lead something, or feel called to",
+            before: "lead from strategy alone",
+            after: "find my leadership style and what I am here to lead",
+        },
         cta: {
             kind: "waitlist",
             label: "Notify me when ready",
@@ -315,6 +372,13 @@ export const COURSE_SALES: CourseSalesData[] = [
         ],
         practice: ["The practices of both courses, done live with the group."],
         format: "Live group · 1 month",
+        card: {
+            forWhom: "You'd rather learn live, with people, than alone with recordings.",
+            how: "Live with a group and Aleksandr, over one month, through both courses.",
+            when: "I want to take both courses with people",
+            before: "watch recordings alone with my questions",
+            after: "bring my questions into the room live",
+        },
         cta: {
             kind: "waitlist",
             label: "Join the waitlist",

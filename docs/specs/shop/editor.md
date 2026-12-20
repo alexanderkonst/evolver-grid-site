@@ -145,6 +145,17 @@ One page, one flow, **live preview first**.
 3. **Review of the first upload:** who the steward is (Sasha, a Leadership Circle member, or an automatic scan first).
 4. **Real faces in skins** are forbidden in the prompt (no recognisable faces in the picture); the author's face lives in field 3 only. Keep? *(recommended: yes)*
 
+## 9a. The three lines of the listing card *(built, roadmap row 22; law L9 of [concept.md](./concept.md) §5)*
+The first listing in «Open my shop» carries three short fields next to its name; the card in the preview shows them as three lines under it.
+
+| Field | Label (EN · RU · ES) | What goes in | Limit | If empty |
+|---|---|---|---|---|
+| `forWhom` | For whom · Для кого · Para quién | who it is for, in their words | 90 characters, one line | the example in grey: «Who it is for, in their words» |
+| `how` | How it works · Как это устроено · Cómo funciona | the format: length, steps, with whom | 100 characters | the example in grey: «Length, steps, and with whom» |
+| `shift` | The shift · Сдвиг · El cambio | rule 11, one line: *When … · Before: I could … · After: I can …* | 170 characters | the example in grey: the form itself |
+
+The words are the owner's and stay in the owner's language; the labels and the examples follow the visitor's language. A draft saved before this section reads with the three empty, nothing is lost. **Checks:** the card always shows three labelled lines (an empty one shows its example, greyed, so a visitor never sees a bare card); cover the name and a stranger can say who it is for, what the format is and what changes in them (L9 c); the shift has its three parts and promises no outcome (shift-offer §1b rule 6).
+
 ## 10. The price dropdown (Fibonacci integers) *(spec only, no code; issue #744)*
 Sasha, 2026-12-19 05:05 MST: «цифры ставим золотым сечением, то есть дроп даун с интеджер цифрами в порядке fibonacci sequence». Where it lives: the **per-product short form** of each listing ([concept.md](./concept.md) §6.2), opened from group 5 of the editor (§7, «Add listing»). It is a field of the listing, not of the shop's page, so the eight parameters of §6 and the six fields of §3 do not change.
 
@@ -176,5 +187,6 @@ Sasha, 2026-12-19 05:05 MST: «цифры ставим золотым сечен
 - **Cold-agent test:** a fresh agent with only this file lists the six fields, the one added field, the eight parameters, and the limits of the three skin files.
 - **Prompt test:** run the §5.3 prompt in one outside AI; the three returned files pass the editor's check on the first try, or the prompt is revised.
 - **Owner test:** a member with a phone sets name, face, one skin, one listing and publishes in one sitting.
+- **Three-lines test (§9a):** a fresh agent with only this file names the three lines, their limits and what an empty line shows.
 - **Price test (§10):** a fresh agent with only this file and the registry lists the twenty values of the dropdown, says why 14 is refused, and says what happens to a live price of 555.
 - **Cover test** on the proto-landing; **QA pass** at three widths and with reduced motion.

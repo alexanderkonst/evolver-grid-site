@@ -579,7 +579,13 @@
       "keep": "Guardar mi borrador",
       "savedLine": "Guardado en este dispositivo.",
       "failedLine": "Este dispositivo no lo guardó. Copia tus palabras a un lugar seguro.",
-      "draftNote": "Tu borrador se queda en este dispositivo. Publicar aún no está abierto."
+      "draftNote": "Tu borrador se queda en este dispositivo. Publicar aún no está abierto.",
+      "forWhom": "Para quién",
+      "forWhomHint": "A quién va dirigido, con sus palabras. Una línea, hasta {{max}} caracteres.",
+      "how": "Cómo funciona",
+      "howHint": "El formato: duración, pasos, con quién. Hasta {{max}} caracteres.",
+      "shift": "El cambio",
+      "shiftHint": "Tres partes: Cuando … · Antes: podía … · Ahora: puedo … Hasta {{max}} caracteres."
     },
     "preview": {
       "label": "Cómo lo ve un visitante",
@@ -588,7 +594,10 @@
       "listingPlaceholder": "Tu primera oferta",
       "free": "Gratis",
       "opensLater": "Se abre después del 5 de enero",
-      "notOffered": "No se ofrece"
+      "notOffered": "No se ofrece",
+      "forWhomPlaceholder": "A quién va dirigido, con sus palabras",
+      "howPlaceholder": "Cuánto dura, en qué pasos, con quién",
+      "shiftPlaceholder": "Cuando … · Antes: podía … · Ahora: puedo …"
     },
     "price": {
       "ai": {
@@ -10535,5 +10544,71 @@
         "b": "Al lado común solo llegan los etalones de los maestros. Tus datos nunca. Se quedan en tu Control."
       }
     ]
+  },
+  "cardLines": {
+    "label": {
+      "forWhom": "Para quién",
+      "how": "Cómo funciona",
+      "shift": "El cambio"
+    },
+    "shiftForm": "Cuando {{when}} · Antes: podía {{before}} · Ahora: puedo {{after}}"
+  },
+  "courseCard": {
+    "consciousness-meets-science": {
+      "forWhom": "Has vivido momentos que no puedes explicar, y también confías en la ciencia.",
+      "how": "{{n}} videos cortos de unos 2 minutos, con una práctica breve después de cada uno.",
+      "when": "un momento que no puedo explicar se encuentra con la ciencia",
+      "before": "elegir solo entre cabeza y corazón",
+      "after": "distinguir lo establecido por la ciencia de la hipótesis"
+    },
+    "nature": {
+      "forWhom": "Hay días en que nada se mueve, y te preguntas si algo anda mal contigo.",
+      "how": "{{n}} episodios cortos de unos 90 segundos, con una pregunta para tu IA después de cada uno.",
+      "when": "un día se siente plano",
+      "before": "empujarme solo contra mi propia energía",
+      "after": "leer mis cuatro ritmos en menos de un minuto y planear con ellos"
+    },
+    "activate-your-dormant-potential": {
+      "forWhom": "Quieres crecer a propósito, no por accidente.",
+      "how": "{{n}} videos cortos y {{m}} prácticas de audio guiadas, a tu ritmo.",
+      "when": "quiero crecer a propósito",
+      "before": "crecer solo por accidente",
+      "after": "ver cinco caminos de crecimiento en un mapa y elegir el mío"
+    },
+    "founder-academy": {
+      "forWhom": "Estás construyendo algo propio y quieres crecer como persona mientras construyes.",
+      "how": "Grabado: 5 sesiones de unas 2 horas, de la primera cohorte en vivo.",
+      "when": "empiezo a construir algo propio",
+      "before": "solo adivinar para qué estoy hecho",
+      "after": "nombrarlo y empezar a convertirlo en trabajo"
+    },
+    "integral-mystery-school": {
+      "forWhom": "Terminaste Founder Academy y quieres liderar desde el propósito y la misión.",
+      "how": "Grabado: 5 sesiones de unas 2 horas, después de Founder Academy.",
+      "when": "quiero liderar desde el propósito y la misión",
+      "before": "tener lo que sé de mí en piezas sueltas",
+      "after": "actuar desde una brújula, con marcos prácticos de liderazgo"
+    },
+    "activation-of-inner-vision": {
+      "forWhom": "Tienes una situación real delante y quieres verla desde todos los lados.",
+      "how": "{{n}} videos cortos, cada uno termina con una práctica sobre tu propia situación real.",
+      "when": "tengo delante una situación real",
+      "before": "verla solo desde el lado que ya conozco",
+      "after": "verla entera desde 27 posiciones"
+    },
+    "inspirited-leadership": {
+      "forWhom": "Lideras algo, o sientes el llamado, y quieres que nazca del espíritu.",
+      "how": "{{n}} episodios cortos de unos 90 segundos, con una pregunta para tu IA después de cada uno.",
+      "when": "lidero algo, o siento el llamado a hacerlo",
+      "before": "liderar solo desde la estrategia",
+      "after": "encontrar mi estilo de liderazgo y qué estoy aquí para liderar"
+    },
+    "live-group": {
+      "forWhom": "Prefieres aprender en vivo, con gente, y no a solas con grabaciones.",
+      "how": "En vivo, en grupo y con Aleksandr, durante un mes, por los dos cursos.",
+      "when": "quiero hacer los dos cursos con otras personas",
+      "before": "ver grabaciones a solas con mis preguntas",
+      "after": "traer mis preguntas a la sala en vivo"
+    }
   }
 }

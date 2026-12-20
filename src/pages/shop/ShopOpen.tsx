@@ -4,10 +4,15 @@ import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { PLACE_BACK_LINK_CLASS, PLACE_TITLE_CLASS } from "@/components/game/VillagePlaceHeader";
+import CardLines from "@/components/CardLines";
 import PriceSelect from "@/components/shop/PriceSelect";
+import { cardLabel, type CardLine } from "@/lib/cardLines";
 import { SHOP_ROUTE } from "@/data/placeRooms";
 import {
+  FOR_WHOM_MAX,
+  HOW_MAX,
   LISTING_NAME_MAX,
+  SHIFT_MAX,
   SHOP_HEADLINE_MAX,
   SHOP_NAME_MAX,
   loadDraft,
@@ -45,6 +50,14 @@ const ShopOpen = () => {
       ? t("shop.price.errorOrder", { field: t(`shop.price.${way}.short`), other: t(`shop.price.${problem.other}.short`) })
       : t("shop.price.errorLadder", { field: t(`shop.price.${way}.short`) });
   };
+
+  // Row 22: the listing card's three lines. An empty one shows its example in grey, so the card
+  // always reads For whom · How it works · The shift (docs/specs/shop/concept.md law L9).
+  const lines: CardLine[] = [
+    { key: "forWhom", label: cardLabel("forWhom", t), text: draft.forWhom.trim() || t("shop.preview.forWhomPlaceholder"), muted: !draft.forWhom.trim() },
+    { key: "how", label: cardLabel("how", t), text: draft.how.trim() || t("shop.preview.howPlaceholder"), muted: !draft.how.trim() },
+    { key: "shift", label: cardLabel("shift", t), text: draft.shift.trim() || t("shop.preview.shiftPlaceholder"), muted: !draft.shift.trim() },
+  ];
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -128,6 +141,45 @@ const ShopOpen = () => {
                   <p className="shop-field__hint">{t("shop.open.listingHint")}</p>
                 </div>
 
+                <div className="shop-field">
+                  <label className="shop-field__label" htmlFor="shop-for-whom">{t("shop.open.forWhom")}</label>
+                  <input
+                    id="shop-for-whom"
+                    className="shop-input"
+                    type="text"
+                    maxLength={FOR_WHOM_MAX}
+                    autoComplete="off"
+                    value={draft.forWhom}
+                    onChange={(e) => set("forWhom", e.target.value)}
+                  />
+                  <p className="shop-field__hint">{t("shop.open.forWhomHint", { max: FOR_WHOM_MAX })}</p>
+                </div>
+                <div className="shop-field">
+                  <label className="shop-field__label" htmlFor="shop-how">{t("shop.open.how")}</label>
+                  <input
+                    id="shop-how"
+                    className="shop-input"
+                    type="text"
+                    maxLength={HOW_MAX}
+                    autoComplete="off"
+                    value={draft.how}
+                    onChange={(e) => set("how", e.target.value)}
+                  />
+                  <p className="shop-field__hint">{t("shop.open.howHint", { max: HOW_MAX })}</p>
+                </div>
+                <div className="shop-field">
+                  <label className="shop-field__label" htmlFor="shop-shift">{t("shop.open.shift")}</label>
+                  <textarea
+                    id="shop-shift"
+                    className="shop-input shop-input--area"
+                    rows={3}
+                    maxLength={SHIFT_MAX}
+                    value={draft.shift}
+                    onChange={(e) => set("shift", e.target.value)}
+                  />
+                  <p className="shop-field__hint">{t("shop.open.shiftHint", { max: SHIFT_MAX })}</p>
+                </div>
+
                 {PRICE_WAYS.map((way) => (
                   <PriceSelect
                     key={way}
@@ -157,6 +209,14 @@ const ShopOpen = () => {
                 <p className="shop-card__headline">{draft.headline.trim() || t("shop.preview.headlinePlaceholder")}</p>
                 <div className="shop-card__listing">
                   <p className="shop-card__listing-name">{draft.listing.trim() || t("shop.preview.listingPlaceholder")}</p>
+                  <CardLines
+                    lines={lines}
+                    testId="shop-card-lines"
+                    className="shop-card__lines"
+                    rowClassName="shop-card__line"
+                    labelClassName="shop-card__line-label"
+                    textClassName="shop-card__line-text"
+                  />
                   <ul className="shop-card__ways">
                     {PRICE_WAYS.map((way) => (
                       <li key={way} data-way={way}>
