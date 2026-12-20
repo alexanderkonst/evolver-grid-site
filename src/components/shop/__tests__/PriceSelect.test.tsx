@@ -70,7 +70,7 @@ describe("PriceSelect in other languages", () => {
     for (const d of [en, es, ru] as Array<Record<string, any>>) {
       for (const way of ["ai", "author", "container"]) {
         expect(d.shop.hall.ways[way].name.length).toBeGreaterThan(0);
-        expect(d.shop.hall.ways[way].line.length).toBeGreaterThan(0);
+        for (const part of ["forWhom", "how", "when", "before", "after"] as const) expect(d.shop.hall.ways[way][part].length).toBeGreaterThan(0);
       }
       expect(d.village.state.openDoor.market.length).toBeGreaterThan(0);
       expect(d.shop.price.free0).toMatch(/\(0\)$/);

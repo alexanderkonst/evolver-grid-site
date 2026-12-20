@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { PLACE_BACK_LINK_CLASS, PLACE_TITLE_CLASS } from "@/components/game/VillagePlaceHeader";
 import { SHOP_OPEN_ROUTE } from "@/data/placeRooms";
+import CardLines from "@/components/CardLines";
+import { cardLabel, shiftText, type CardLine } from "@/lib/cardLines";
 import { EXAMPLE_PRICES, formatPrice } from "@/lib/shopPrices";
 import "./Shop.css";
 
@@ -17,6 +20,16 @@ import "./Shop.css";
  * The look is read from Sasha's photos (docs/specs/shop/inspiration/): whitewashed arches, blue niches,
  * the last gold light on the wall.
  */
+/** The three lines of an example card (law L9): the words live in the catalog under `shop.hall.ways.<way>.*`. */
+const exampleLines = (way: string, t: TFunction): CardLine[] => {
+  const k = (part: string) => String(t(`shop.hall.ways.${way}.${part}`));
+  return [
+    { key: "forWhom", label: cardLabel("forWhom", t), text: k("forWhom") },
+    { key: "how", label: cardLabel("how", t), text: k("how") },
+    { key: "shift", label: cardLabel("shift", t), text: shiftText({ when: k("when"), before: k("before"), after: k("after") }, t) },
+  ];
+};
+
 const ShopHall = () => {
   const { t } = useTranslation();
   return (
@@ -59,7 +72,14 @@ const ShopHall = () => {
                     <span className="shop-ways__price" data-testid={`shop-example-${way}`}>
                       {EXAMPLE_PRICES[way] === 0 ? t("shop.preview.free") : formatPrice(EXAMPLE_PRICES[way])}
                     </span>
-                    <span className="shop-ways__line">{t(`shop.hall.ways.${way}.line`)}</span>
+                    <CardLines
+                      lines={exampleLines(way, t)}
+                      testId={`shop-example-lines-${way}`}
+                      className="shop-ways__lines"
+                      rowClassName="shop-line"
+                      labelClassName="shop-line__label"
+                      textClassName="shop-line__text"
+                    />
                   </li>
                 ))}
               </ul>

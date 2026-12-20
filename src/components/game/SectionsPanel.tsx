@@ -649,7 +649,7 @@ const buildLearnSections = (t: TFunction): Section[] => {
             // A row with sub-rows only expands on click, so the store (panel 3) is its first sub-row.
             subSections: [
                 { id: "courses-store", label: t("course.allCourses", "All courses"), path: "/game/learn/courses" },
-                ...COURSE_SALES.map((c) => ({ id: `course-${c.slug}`, label: c.title, path: courseSalesPath(c.slug) })),
+                ...COURSE_SALES.map((c) => ({ id: `course-${c.slug}`, label: t(`courseCard.${c.slug}.title`, { defaultValue: c.title }), path: courseSalesPath(c.slug) })),
             ],
         },
         dormantPotentialRow,

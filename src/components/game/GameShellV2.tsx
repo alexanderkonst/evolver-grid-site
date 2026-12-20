@@ -2253,7 +2253,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             space name when the section can't be derived
                             (e.g., paths that aren't section-mapped). */}
                         {(() => {
-                            const spaceLabel = activePlaceData ? activePlaceData.name : t("shell.breadcrumb.spaceFallback");
+                            const spaceLabel = activePlaceData ? villagePlaceName(activePlaceData, t) : t("shell.breadcrumb.spaceFallback");
                             const pathname = location.pathname;
 
                             // Resolve active section label.

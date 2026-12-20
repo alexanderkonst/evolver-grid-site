@@ -76,15 +76,27 @@
       "ways": {
         "ai": {
           "name": "With your AI",
-          "line": "You and your AI go through it on your own."
+          "forWhom": "You like to work at your own pace.",
+          "how": "Your AI leads you through it, step by step.",
+          "when": "I want a first result today",
+          "before": "wait for someone's time",
+          "after": "get it done with my AI"
         },
         "author": {
           "name": "With the author",
-          "line": "A session with the person who made it."
+          "forWhom": "You want the person who made it beside you.",
+          "how": "One live session with the author, just you.",
+          "when": "I am stuck on my own",
+          "before": "go round in circles",
+          "after": "see my next step with the author"
         },
         "container": {
           "name": "In the author's container",
-          "line": "A group or a 1:1 programme run by the author."
+          "forWhom": "You want to go deep and be held while you do.",
+          "how": "A group or 1:1 programme run by the author, over weeks.",
+          "when": "I want a lasting change",
+          "before": "start and stop alone",
+          "after": "finish it with the author's group"
         }
       }
     },
@@ -10625,60 +10637,100 @@
   },
   "courseCard": {
     "consciousness-meets-science": {
-      "forWhom": "You've had moments you can't explain, and you also trust science.",
-      "how": "{{n}} short videos, about 2 minutes each, a short practice after each.",
-      "when": "a moment I can't explain meets science",
-      "before": "only choose between head and heart",
-      "after": "tell what science has established from hypothesis"
+      "title": "Consciousness Meets Science",
+      "name": "Consciousness Meets Science",
+      "tagline": "Inner insight and scientific knowledge are two sides of the same coin.",
+      "forWhom": "You've had moments you can't explain, and you trust science.",
+      "how": "{{n}} short videos, about 2 minutes each, a practice after each.",
+      "when": "a moment I can't explain",
+      "before": "only choose head or heart",
+      "after": "tell fact from hypothesis"
     },
     "nature": {
-      "forWhom": "Some days nothing moves, and you wonder if something is wrong with you.",
-      "how": "{{n}} short episodes, about 90 seconds each, one question for your AI after each.",
+      "title": "Nature",
+      "name": "Nature",
+      "tagline": "Aligns You With Natural Rhythms",
+      "forWhom": "Some days nothing moves, and you wonder why.",
+      "how": "{{n}} short episodes, 90 seconds each, one question for your AI.",
       "when": "a day feels flat",
-      "before": "only push through against my energy",
-      "after": "read my four rhythms in under a minute and plan by them"
+      "before": "only push through",
+      "after": "read my four rhythms and plan"
     },
     "activate-your-dormant-potential": {
-      "forWhom": "You want to grow on purpose, not by accident.",
-      "how": "{{n}} short videos and {{m}} guided audio practices, at your own pace.",
+      "title": "Your Unfolding Potential",
+      "name": "Your Unfolding Potential",
+      "tagline": "You grow first, and then the results follow.",
+      "forWhom": "You want your growth to be a choice.",
+      "how": "{{n}} short videos, {{m}} guided audio practices, at your pace.",
       "when": "I want to grow on purpose",
       "before": "only grow by accident",
-      "after": "see five paths of growth on one map and pick mine"
+      "after": "pick my path on one map"
     },
     "founder-academy": {
-      "forWhom": "You are building something of your own and want to grow as a person as you build.",
-      "how": "Recorded: 5 sessions, about 2 hours each, from the first live cohort.",
-      "when": "I start building something of my own",
-      "before": "only guess at what I am built to do",
-      "after": "name it and begin to turn it into work"
+      "title": "Founder Academy",
+      "name": "Founder Academy",
+      "tagline": "A map of how we grow, so that growth speeds up, and a playbook for building from your genius.",
+      "forWhom": "You are building your own thing and want to grow with it.",
+      "how": "Recorded: 5 sessions, about 2 hours each.",
+      "when": "I start building my own thing",
+      "before": "only guess what I am built for",
+      "after": "name it and turn it into work"
     },
     "integral-mystery-school": {
-      "forWhom": "You finished Founder Academy and want to lead from purpose and mission.",
+      "title": "Integral Mystery School",
+      "name": "Integral Mystery School",
+      "tagline": "Bridging consciousness, technology and business into one.",
+      "forWhom": "You finished Founder Academy and want to lead from purpose.",
       "how": "Recorded: 5 sessions, about 2 hours each, after Founder Academy.",
-      "when": "I want to lead from purpose and mission",
-      "before": "hold what I know about myself in pieces",
-      "after": "act from one compass, with practical frameworks"
+      "when": "I want to lead from purpose",
+      "before": "know myself only in pieces",
+      "after": "act from one compass"
     },
     "activation-of-inner-vision": {
-      "forWhom": "You have a real situation in front of you and want to see it from every side.",
-      "how": "{{n}} short videos, each ending in a practice on your own real situation.",
-      "when": "a real situation sits in front of me",
-      "before": "see it from the one side I know",
+      "title": "Advanced micro-course: Activation of Inner Vision",
+      "name": "Activation of Inner Vision",
+      "tagline": "See any situation whole, from 27 positions, and let the seeing land as one act.",
+      "forWhom": "You face a real situation and want to see all sides.",
+      "how": "{{n}} short videos, each ends in a practice on your situation.",
+      "when": "I face a real situation",
+      "before": "see it from one side",
       "after": "see it whole from 27 positions"
     },
     "inspirited-leadership": {
-      "forWhom": "You lead something, or feel called to, and want it to come from spirit.",
-      "how": "{{n}} short episodes, about 90 seconds each, one question for your AI after each.",
-      "when": "I lead something, or feel called to",
+      "title": "Inspirited Leadership",
+      "name": "Inspirited Leadership",
+      "tagline": "Unites Spirit and Leadership in You",
+      "forWhom": "You lead or feel called to lead, and want spirit in it.",
+      "how": "{{n}} short episodes, 90 seconds each, one question for your AI.",
+      "when": "I lead, or feel called to",
       "before": "lead from strategy alone",
-      "after": "find my leadership style and what I am here to lead"
+      "after": "find my style and what to lead"
     },
     "live-group": {
-      "forWhom": "You'd rather learn live, with people, than alone with recordings.",
-      "how": "Live with a group and Aleksandr, over one month, through both courses.",
-      "when": "I want to take both courses with people",
-      "before": "watch recordings alone with my questions",
-      "after": "bring my questions into the room live"
+      "title": "Live group",
+      "name": "Live group",
+      "tagline": "Founder Academy and Integral Mystery School, live, together.",
+      "forWhom": "You'd rather learn live, with people, than alone.",
+      "how": "Live with a group and Aleksandr, one month, both courses.",
+      "when": "I want to learn with people",
+      "before": "watch recordings alone",
+      "after": "ask my questions in the room"
+    }
+  },
+  "courseStore": {
+    "back": "← Academy",
+    "title": "Courses",
+    "sub": "Each one is an app with one result. Pick the result you want.",
+    "level": "Level",
+    "category": "Category",
+    "all": "All",
+    "empty": "No course matches these filters.",
+    "list": "Courses",
+    "action": {
+      "start": "Start",
+      "startAria": "Start {{name}}",
+      "telegram": "Ask on Telegram",
+      "waitlist": "Join the waitlist"
     }
   }
 }

@@ -8,7 +8,7 @@
  * the store when its entry is added to courseSales.ts, and nowhere else.
  * Template: docs/templates/course-as-app.md (step 2, the app tile).
  */
-import { COURSE_SALES, courseSalesPath } from "@/data/courseSales";
+import { COURSE_SALES, courseSalesPath, type CourseSalesCta } from "@/data/courseSales";
 import type { CourseCategory, CourseLevel } from "@/data/courses/types";
 import { appIconForCourse, type AppIconId } from "@/lib/appIcons";
 import type { CardCopy } from "@/lib/cardLines";
@@ -33,6 +33,8 @@ export interface CourseTile {
     landingPath: string;
     /** The course page, for the secondary "Start". Absent while the course has no page of its own. */
     startPath?: string;
+    /** The tile's one action (Start, Ask on Telegram, Join the waitlist): every tile has one, at the same depth. */
+    cta: CourseSalesCta;
 }
 
 const shortName = (title: string) => (title.includes(":") ? title.slice(title.indexOf(":") + 1).trim() : title);
@@ -49,6 +51,7 @@ export const getCourseTiles = (): CourseTile[] =>
         card: course.card,
         landingPath: courseSalesPath(course.slug),
         startPath: course.cta.kind === "start" ? course.cta.to : undefined,
+        cta: course.cta,
     }));
 
 /** The distinct values present in the tiles, in a stable order, for the filter chips. */

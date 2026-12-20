@@ -24,8 +24,11 @@ export type CardCopy = {
   after: string;
 };
 
-/** One short line each. A test holds every card to these (no card over three short lines). */
-export const CARD_LIMITS = { forWhom: 90, how: 100, when: 45, before: 50, after: 60 } as const;
+/**
+ * One short line each: in the course store (one column, 768 px) For whom and How it works stand on one line,
+ * the shift on two at most. A test holds every card to these (no card over three short lines).
+ */
+export const CARD_LIMITS = { forWhom: 60, how: 64, when: 30, before: 30, after: 36 } as const;
 
 export type CardLineKey = "forWhom" | "how" | "shift";
 /** `muted`: the line is an example standing in for words the owner has not written yet. */

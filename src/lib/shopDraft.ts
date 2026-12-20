@@ -19,9 +19,9 @@ export const SHOP_NAME_MAX = 32;
 export const SHOP_HEADLINE_MAX = 70;
 export const LISTING_NAME_MAX = 48;
 /** The three lines of the listing card: one short line each (docs/specs/shop/concept.md law L9). */
-export const FOR_WHOM_MAX = 90;
-export const HOW_MAX = 100;
-export const SHIFT_MAX = 170;
+export const FOR_WHOM_MAX = 60;
+export const HOW_MAX = 64;
+export const SHIFT_MAX = 130;
 
 export const SHOP_DRAFT_KEY = "evolver.shop.draft.v1";
 
