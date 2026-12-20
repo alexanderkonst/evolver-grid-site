@@ -122,7 +122,7 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 
 ## 7. Material and finish
 - K-MAT-1 Three clays: **Moonlit** (default, dark slate, light ink), **Wheel** (beige, faint throwing lines, thrown lip), **Dry** (beige, chalky, rare hairline cracks, sparkle) [11-26]. **Live tiles have lost the wheel lines, lip and cracks** (F-1); the decision is O-2.
-- K-MAT-2 Clay is texture, geometry is vector: seamless tile ≥ 1024 px drawn 1:1 and repeated, never stretched; no whole-disc image behind the dial; grooves, gaps, rim and seams in SVG [11-28, 12-04 lesson]. live
+- K-MAT-2 Clay is texture, geometry is vector: seamless tile drawn at 512 CSS px and repeated, never stretched, from real pixels at every density (§0 L-3): 1x and 2x screens use the 1024 px tile (1:1 at DPR 2), 3x screens the 1536 px tile (`image-set`, `clay-<finish>-1536.webp`); no whole-disc image behind the dial; grooves, gaps, rim and seams in SVG [11-28, 12-04 lesson, 12-20]. built in Clock D (row 19), judge pending
 - K-MAT-3 Moonlight drives the clay: brightness 0.55 + 0.45 × illumination on Moonlit (beige clays never dimmed, for contrast); glints opacity 0.15 + 0.85 × illumination; sheen on the moon's side [11-26, 11-28]. live
 - K-MAT-4 Guilloché rose on the centre plate: fine, of one constant on-screen pitch at every dial size, over the whole plate, under the words and the emblem; **no plate, mask or dimming under the words** (§0 L-7, L-9) [12-05, 12-06, 12-19]. built in Clock A (row 19), judge pending
 - K-MAT-5 Moonlight seam: one thin moon-blue line (#b8cdff core, #5a78aa glow) **just inside the outer electrum rim**; it stops at the rim (no seam over the crown, L-4); never touches or tints the Year ring [12-05, 12-06, 12-19]. live, position off (F-5)
@@ -133,14 +133,14 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 ## 8. Controls
 - K-CTL-1 Tap or Enter/Space on the dial: dial ↔ dial + Year and Day (two views; no text panel) [12-04]. live
 - K-CTL-2 Crown: tap, Enter/Space or vertical drag = next clay (Moonlit → Wheel → Dry → Moonlit); light travels 350 ms; vibrate 8 ms; hit rect 44 to 56 × 64 px fully on screen (L-6); aria-label «Clock finish: {name}. Tap for next» in the player's language [11-26, 11-28]. live; hit area and language off (F-7, F-8)
-- K-CTL-3 Remembered: clay (`bioclock-finish`) and stage background (`bioclock-stage-bg`) everywhere; the view resets to the dial on load [12-04, by code]. live
+- K-CTL-3 Remembered: clay (`bioclock-finish`) everywhere; the background picture is not stored on its own, it follows the clay (K-STG-3, L-2; the old `bioclock-stage-bg` key is no longer read or written) [12-04, 12-19, 12-20]. built in Clock D (row 19), judge pending
 - K-CTL-4 Door «Open Equilibrium →» under the dial, ≥ 44 px, focusable, → `/build/equilibrium`, on all three places [12-04]. live
 - K-CTL-5 Reduced motion: no light travel, no breathing, instant switches [11-26]. live
 
 ## 9. Stage `/equilibrium`
 - K-STG-1 Only the clock in full-moon light: shell collapsed, logo hidden, no second pane, no video [11-26, 11-29]. live; header and chat launcher visible on phone (F-9, F-10)
 - K-STG-2 Dial fits its box (menu open or folded), centred, room left for the crown and the door [11-29]. live
-- K-STG-3 Tap outside the dial: background A moonlit night → B full-moon light (default) → C pearl → A; 400 ms cross-fade; dial and crown taps never change it [11-26]. live
+- K-STG-3 Three background **pictures** (`public/assets/equilibrium/stage/`, made by `scripts/bioclock-assets/stage_bg.py`), one per theme (§0 L-2): Moonlit → B full-moon light (the picture's own), Wheel → C pearl, Dry → A moonlit night; the crown that changes the clay changes the picture, 400 ms cross-fade. On the stage `/equilibrium` and the product `/build/equilibrium` only, never on the Village. A tap on empty stage space no longer changes it (it would pull the picture away from its theme) [11-26, 12-19, 12-20]. built in Clock D (row 19), judge pending
 - K-STG-4 Full-screen button (fades after 3 s, back on touch), screen wake lock, 2 px drift every 10 min, «Add to Home Screen» tip [11-26]. live
 
 ## 10. Rendering, access, language

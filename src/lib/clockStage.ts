@@ -3,43 +3,44 @@
  * «iPad clock stage on /equilibrium»). The page is `src/pages/ClockStagePage.tsx`.
  */
 
-/** Three moonlit backgrounds: A moonlit night, B full-moon light (default), C pearl. Mockup stage-v1. */
+import type { Finish } from "@/components/game/BiologicClock";
+
+/**
+ * Three background pictures around the dial (Clock D, L-2): A moonlit night, B full-moon light, C pearl. One per theme (the clay finish):
+ * the crown that changes the dial's finish changes the picture round it. They are drawn on the stage `/equilibrium` and the product
+ * `/build/equilibrium` only, never on the Village (its map is the background). Files: `public/assets/equilibrium/stage/`, made by
+ * `scripts/bioclock-assets/stage_bg.py` (replaces the CSS gradients of the first version; same colours, same moonlight field).
+ */
 export type StageBg = "A" | "B" | "C";
 export const STAGE_BGS: readonly StageBg[] = ["A", "B", "C"];
-export const DEFAULT_STAGE_BG: StageBg = "B";
-export const STAGE_BG_KEY = "bioclock-stage-bg";
 
-/** CSS only, no image. Each is a soft radial moonlight field behind the dial. */
-export const STAGE_BG_CSS: Record<StageBg, string> = {
-  A: "radial-gradient(ellipse 85% 85% at 50% 46%, #46537a 0%, #252d4a 42%, #0c101f 100%)",
-  B: "radial-gradient(ellipse 85% 85% at 50% 46%, #f4f0e2 0%, #cfd2d8 38%, #7d88a3 78%, #4a5470 100%)",
-  C: "radial-gradient(ellipse 90% 90% at 50% 46%, #fbf8f3 0%, #ece7df 45%, #cfc9c4 100%)",
-};
+/**
+ * Which picture goes with which theme. Moonlit (the picture's theme, Sasha's etalon) sits on B, the full-moon light of the etalon picture;
+ * Wheel, the potter's beige clay, on the warm pearl C; Dry, the chalky pale clay, on the moonlit night A where its sparkle reads.
+ */
+export const STAGE_BG_FOR_FINISH: Record<Finish, StageBg> = { moonlit: "B", wheel: "C", dry: "A" };
+export const stageBgFor = (finish: Finish): StageBg => STAGE_BG_FOR_FINISH[finish];
 
-export const nextStageBg = (bg: StageBg): StageBg => STAGE_BGS[(STAGE_BGS.indexOf(bg) + 1) % STAGE_BGS.length];
+const STAGE_BG_DIR = "/assets/equilibrium/stage";
+const STAGE_BG_FILE: Record<StageBg, string> = { A: "a", B: "b", C: "c" };
+/** Two widths per shape (a `w` srcset): landscape 8:5, portrait 1:2 (a phone held upright). */
+export const STAGE_BG_WIDTHS = { land: [1600, 2880], port: [800, 1400] } as const;
 
-interface BgStorage {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
+const srcSet = (bg: StageBg, shape: "land" | "port"): string =>
+  STAGE_BG_WIDTHS[shape].map((w) => `${STAGE_BG_DIR}/stage-${STAGE_BG_FILE[bg]}-${shape}-${w}.webp ${w}w`).join(", ");
 
-const isStageBg = (v: string | null): v is StageBg => v === "A" || v === "B" || v === "C";
+/** What `<picture>` needs for one background: a portrait source, a landscape one, and the plain landscape file as the fallback. */
+export const stageBgSources = (bg: StageBg): { portrait: string; landscape: string; fallback: string } => ({
+  portrait: srcSet(bg, "port"),
+  landscape: srcSet(bg, "land"),
+  fallback: `${STAGE_BG_DIR}/stage-${STAGE_BG_FILE[bg]}-land-${STAGE_BG_WIDTHS.land[0]}.webp`,
+});
 
-export const loadStageBg = (storage: Pick<BgStorage, "getItem"> | null): StageBg => {
-  try {
-    const v = storage?.getItem(STAGE_BG_KEY) ?? null;
-    return isStageBg(v) ? v : DEFAULT_STAGE_BG;
-  } catch {
-    return DEFAULT_STAGE_BG; // Safari private mode
-  }
-};
-
-export const saveStageBg = (storage: Pick<BgStorage, "setItem"> | null, bg: StageBg): void => {
-  try {
-    storage?.setItem(STAGE_BG_KEY, bg);
-  } catch {
-    // the choice just won't persist
-  }
+/** Where the picture's colour is while it loads (the first version's gradient, kept as the placeholder behind the picture). */
+export const STAGE_BG_PLACEHOLDER: Record<StageBg, string> = {
+  A: "#252d4a",
+  B: "#9aa3b8",
+  C: "#ece7df",
 };
 
 /** The clock recomputes once a minute and on wake; nothing else polls. */

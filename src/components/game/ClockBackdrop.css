@@ -1,0 +1,7 @@
+/* The picture round the dial (Clock D, L-2): stage and product only, never the Village. One <picture> per theme, stacked, cross-faded: only the
+   theme's own is opaque. The clock itself is not restyled here (K-ONE-3): this is what is behind it. */
+.clock-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
+.clock-backdrop__bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; opacity: 0; transition: opacity 400ms ease; pointer-events: none; }
+.clock-backdrop__bg[data-on="true"] { opacity: 1; }
+.clock-backdrop__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; user-select: none; -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) { .clock-backdrop__bg { transition: none; } }

@@ -21,9 +21,7 @@
 @supports (width: 1cqw) {
   .clock-stage { container-type: size; }
 }
-/* Three background layers, cross-faded: only the chosen one is opaque */
-.clock-stage__bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; transition: opacity 400ms ease; pointer-events: none; }
-.clock-stage__bg[data-on="true"] { opacity: 1; }
+/* The three background pictures (ClockBackdrop, L-2) fill the stage behind the dial; ClockBackdrop.css cross-fades them with the theme. */
 
 /* The column the dial lives in: the dial's square, and under it in the flow the «Open Equilibrium →» door, so nothing lies over the dial
    (issues #623, #626, #652). The stage centres the pair. The drift moves it by whole pixels, no animation.
@@ -67,5 +65,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clock-stage__bg, .clock-stage__control--full { transition: none; }
+  .clock-stage__control--full { transition: none; }
 }
