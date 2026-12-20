@@ -7,10 +7,22 @@ ROOT = "../../../../../.."
 M = {k: Image.open(f"gold-{k}.png").convert("RGBA") for k in ("ya", "i", "yo")}
 LANG = {"ru": "ya", "en": "i", "es": "yo"}
 
+def thicken(im, frac):
+    """Tiny sizes only (<= 48 px): grow the silhouette by frac of its height so the thin stem survives a 16 px grid.
+    Colour is bled outward from the edge (never white), the original gold stays on top."""
+    import cv2
+    a = np.array(im).astype(np.float32); al = a[..., 3] / 255
+    k = max(1, round(im.height * frac)); st = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))
+    pm = a[..., :3] * al[..., None]; sig = k * 1.5
+    col = cv2.GaussianBlur(pm, (0, 0), sig) / np.maximum(cv2.GaussianBlur(al, (0, 0), sig), 1e-4)[..., None]
+    col = np.where(al[..., None] > 0.02, a[..., :3], col)
+    da = cv2.GaussianBlur(cv2.dilate((al > 0.3).astype(np.float32), st), (0, 0), 1.0)
+    return Image.fromarray(np.dstack([col, np.maximum(da, al) * 255]).clip(0, 255).astype(np.uint8), "RGBA")
+
 def square(im, n, pad):
+    if n <= 48: im = thicken(im, 0.022 if n > 16 else 0.03)
     s = n * (1 - 2 * pad); sc = min(s / im.width, s / im.height)
-    r = im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)
-    if n <= 48: r = r.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=0))   # keep the thin parts crisp at 16 px
+    r = im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)   # PIL resizes RGBA premultiplied: no halo
     c = Image.new("RGBA", (n, n), (0, 0, 0, 0)); c.alpha_composite(r, ((n - r.width) // 2, (n - r.height) // 2)); return c
 
 # header marks: transparent, 320 px tall, webp lossless
@@ -28,8 +40,10 @@ square(fav, 512, 0.08).save(f"{ROOT}/public/android-chrome-512x512.png", optimiz
 square(fav, 48, 0.03).save(f"{ROOT}/public/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
                            append_images=[square(fav, 32, 0.03), square(fav, 16, 0.02)])
 
-# share image: three marks, one row, one height, on the theme navy (#041a2f); no text
-W, H, h, gap = 1200, 630, 330, 70
+# share image: the three marks in one row, the site name under them, on the theme navy (#041a2f).
+# It has a background on purpose: platforms paint transparency black or white at random.
+from PIL import ImageDraw, ImageFont
+W, H, h, gap = 1200, 630, 250, 60
 og = Image.new("RGB", (W, H), (4, 26, 47))
 yy, xx = np.mgrid[0:H, 0:W]; d = np.hypot((xx - W / 2) / (W * 0.62), (yy - H / 2) / (H * 0.75))
 shade = np.clip(1.0 - 0.45 * d ** 2, 0.55, 1.0)[..., None]
@@ -37,7 +51,16 @@ og = Image.fromarray((np.array(og) * shade + np.array([6, 18, 30]) * (1 - shade)
 row = [M[k].resize((round(M[k].width * h / M[k].height), h), Image.LANCZOS) for k in ("ya", "i", "yo")]
 x = (W - (sum(r.width for r in row) + gap * 2)) // 2
 for r in row:
-    og.alpha_composite(r, (x, (H - h) // 2)); x += r.width + gap
+    og.alpha_composite(r, (x, 62)); x += r.width + gap
+dr = ImageDraw.Draw(og); FD = f"{ROOT}/public/fonts"
+name = ImageFont.truetype(f"{FD}/CormorantGaramond-Bold.ttf", 84); sub = ImageFont.truetype(f"{FD}/CormorantGaramond-Regular.ttf", 44)
+def centred(txt, font, y, fill, track=0):
+    w = sum(dr.textlength(c, font=font) + track for c in txt) - track; xx0 = (W - w) / 2
+    for c in txt:
+        dr.text((xx0, y), c, font=font, fill=fill); xx0 += dr.textlength(c, font=font) + track
+centred("FIND YOUR TOP TALENT", name, 388, (244, 226, 168, 255), track=4)
+dr.line([(W / 2 - 90, 524), (W / 2 + 90, 524)], fill=(212, 175, 55, 255), width=2)
+centred("Productize it. Find your people.", sub, 540, (214, 205, 180, 255))
 og.convert("RGB").quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).convert("RGB").save(f"{ROOT}/public/opengraph-image-v6.png", optimize=True)   # under the 300 KB share-image budget
 
 # before / after sheet kept in the repo

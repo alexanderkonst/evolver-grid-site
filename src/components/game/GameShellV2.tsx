@@ -2161,10 +2161,11 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             gold (I / Я / YO by language), first in the bar and leading home. */}
                         {__isYouShell ? (
                             <Link to="/" className="flex-shrink-0 grid place-items-center min-h-[44px]" aria-label={`${brandAlt}: ${t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" })}`}>
-                                <img src={goldMark} alt="" aria-hidden="true" className="h-8 w-auto max-w-[56px] object-contain" draggable={false} style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }} />
+                                <img src={goldMark} alt="" aria-hidden="true" className="h-10 w-auto max-w-[60px] object-contain" draggable={false} style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }} />
                             </Link>
                         ) : null}
-                        {__isYouShell ? <MoonMedallion size={44} side="bottom" /> : null}
+                        {/* judge fix 2026-12-20: the mark is the logo and leads; the village medallion is a smaller control beside it */}
+                        {__isYouShell ? <MoonMedallion size={36} side="bottom" /> : null}
                         <button
                             onClick={handleBackToNavigation}
                             className={cn(
