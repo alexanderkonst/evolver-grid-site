@@ -220,3 +220,27 @@ Checked: PR [#762](https://github.com/alexanderkonst/evolver-grid-site/pull/762)
 - **6 · Live walk: FAIL.** Desktop done twice (guest and signed in); phone not done; the guest path to the $37 option does not exist on the assessment route.
 - Not counted against the row: the sidebar item «power-up, $37» leads to a page without the option; `?path=build` is dropped by the app's own redirect; both older.
 - **Fix:** (1) make RU and ES variants of the card (or put the card's words in the page text and keep the picture wordless), (2) make the assessment reveal show the same option and card, or say in the row that it is shown only after sign-in and why, (3) attach phone-width screenshots of both reveal pages to the issue (the e2e phone project can produce them), and make the eyebrow and labels larger so they read at 360 px, (4) then set the row to «merged … waits on the judge» again.
+
+---
+
+<a id="row-14"></a>
+
+## Row 14 · Homes for three design etalons
+
+### 2026-12-19 22:05 MST · PASS
+Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767) on main (docs and `public/etalons.json` only): [door-sign.md](../templates/door-sign.md), [design-process.md](../templates/design-process.md), [lightweight-3d-objects.md](../templates/lightweight-3d-objects.md). Judged as documents, read-only; no browser walk, the row has no screen.
+
+- **Contract: PASS.** Когда делаю вывеску, процесс дизайна или лёгкий 3D-объект · Было: каждый раз заново · Стало: открываю один эталон из роутера.
+  - PASS: three files in `docs/templates/`, each with `protocol: etalon/v1` front matter, `parent: meta-template`, and a `template-creation.md` reference (2 each).
+  - PASS: the router lists all three (lines for design-process, door-sign, lightweight-3d-objects); `registry.md`, `README.md` and `public/etalons.json` list them too. Not orphans.
+  - PASS: `cult-icon.md` and `hand-letters/DECISIONS.md` point to `door-sign.md`; the other references in `hand-letters/RESTORATION.md` and `kit/README.md` were touched too.
+  - PASS: design-process step 2 links `conceptual-architecture.md`; all 15 relative links in the three files resolve (HTTP 200, checked by script).
+  - PASS: Sasha's words are verbatim: 11 quotes (door sign 2026-12-08, design-process six steps and the two later additions, 3D 2026-11-27) found in the files by exact string match.
+  - PASS: the 3D file is written from the code: `ElementCrystal.tsx` and `AirOctahedron.tsx` exist (in `src/components/game/`), and the light vector `[-0.45, 0.6, 0.66]` it describes is in both sources.
+- **1 · Player path and quests: n.a.** Design-process docs for the builder, not a player screen; they serve the path by making its pieces (the door sign, the crystals) repeatable.
+- **2 · Shifts on the skill tree: PASS.** Each file opens with Когда · Было · Стало.
+- **3 · Hidden initiation: PASS (not named).** The door sign is a threshold, nothing says «initiation».
+- **4 · Cult check: PASS.** Plain words; each file states the first run (Я / I / YO letters; the element crystals).
+- **5 · Design to the etalon bar: PASS.** Files follow the etalon template (front matter, wizard, calibration); marked DRAFT v0.1 awaiting Sasha's yes, which is honest.
+- **6 · Live walk: n.a.** Docs only, contract says Bar 6 not applicable.
+- **Notes (not failing):** the 3D file names the components without their folder (`src/components/game/`); worth adding. Row says «two references to the Door Sign»; both point to the file.
