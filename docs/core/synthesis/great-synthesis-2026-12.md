@@ -41,5 +41,5 @@
 | Уникальность / Эталон | 2b Uniqueness line, 4b player path, 2c prices | holonic wizards for AI and human as one system |
 | Модели / Калибрация | 15 honest judge, 1 QA | shifts register as the calibration surface |
 | Мой ИИ / Настройка | 9 console, 13 lenses, 5 AI next thing | ultra fast learning; module builders as audience |
-| Теория всего / Путь | 17 ToE v1, 18 graph, 16 docs | launch sequence for scientists |
+| Теория всего / Путь | 17 ToE v1, 18 graph, 16 docs | launch sequence for scientists ([draft, row 25](../../02-strategy/launch-sequence-players-and-scientists-2026-12.md)) |
 | Игра / Рост | 4 playable loop, 8 shop, 8b–8e, 19 clock | — |

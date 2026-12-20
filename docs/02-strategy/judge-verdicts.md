@@ -11,6 +11,13 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 <a id="row-25"></a>
 ## Row 25 · One launch sequence for players and ToE scientists
 
+### 2026-12-20 10:45 MST · PASS
+Checked: the second pass after the FAIL of 09:50 MST. Docs only; [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) re-read, its 18 relative links fetched (all 200), the fix commit on main.
+- **Contract** (Когда игрок или учёный впервые заходит · Было · Стало): **PASS.** The two items that failed are fixed: the roadmap row 25 now links the file and [great-synthesis-2026-12.md](../core/synthesis/great-synthesis-2026-12.md) §3 links it, so the file's «Linked from» line is true; row 25 has its contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md) and its text is verbatim from the row. Twelve steps, six SHARED and six SPLIT, still match the count; linked from the player path and ToE v1 §7; marked «draft, Evolver»; nothing sent, Wave 1 stays a draft.
+- **1 · Player path and quests: PASS.** **2 · Shifts in rule 11 form: PASS.** **3 · Hidden initiation: PASS** (carried, never named). **4 · Cult check, plain words: PASS** (guesses marked, no promise to scientists). **5 · Design to the etalon bar: PASS with notes** (long, but §2 gives the idea on one screen).
+- **6 · Live walk: not applicable, docs only.**
+- **Fix:** none.
+
 ### 2026-12-20 09:50 MST · FAIL
 Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807) (squash, merged 09:15 MST). Docs only; [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) read in full, its 18 relative links fetched (all exist), the contract text compared to the row, steps counted.
 - **Contract** (Когда игрок или учёный впервые заходит · Было: мог увидеть путь игрока и не видеть, где в нём учёный · Стало: могу пройти один и тот же стартовый путь и в конце выйти в своё): **FAIL on one acceptance item, the rest PASS.**
