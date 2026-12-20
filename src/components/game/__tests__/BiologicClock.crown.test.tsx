@@ -115,16 +115,27 @@ describe("crown: tap, swipe, keyboard", () => {
     expect(crown.getAttribute("aria-label")).toBe("Clock finish: Moonlit clay. Tap for next");
   });
 
-  it("the light and the lit socket follow the finish; the label names it", () => {
+  it("the lit dots follow the finish (the active one and the one just left behind; the third is hollow); the label names it", () => {
+    const litOf = (c: HTMLElement) =>
+      [...c.querySelectorAll(".bio-clock__crown-point")].map((g) => `${g.getAttribute("data-finish-point")}:${g.getAttribute("data-lit")}:${g.classList.contains("is-active")}`);
     const first = setup({ finish: "wheel" });
-    const light = first.container.querySelector<SVGGElement>(".bio-clock__crown-light")!;
-    expect(light.getAttribute("data-finish-light")).toBe("wheel");
-    expect(light.style.transform).toBe(`rotate(${((0.25 + CROWN.firstDeg / 360) * 360).toFixed(1)}deg)`);
+    expect(litOf(first.container)).toEqual(["wheel:true:true", "dry:false:false", "moonlit:true:false"]);
     expect(first.crown.getAttribute("aria-label")).toBe("Clock finish: Wheel clay. Tap for next");
     cleanup();
     const next = setup({ finish: nextFinish("wheel") });
-    expect(next.container.querySelector<SVGGElement>(".bio-clock__crown-light")!.style.transform).toBe(`rotate(${((0.25 + (CROWN.firstDeg + CROWN.stepDeg) / 360) * 360).toFixed(1)}deg)`);
-    expect(next.container.querySelector(".bio-clock__crown-point.is-lit")!.getAttribute("data-finish-point")).toBe("dry");
+    expect(litOf(next.container)).toEqual(["wheel:true:false", "dry:true:true", "moonlit:false:false"]);
+    expect(next.container.querySelector(".bio-clock__crown-point.is-active")!.getAttribute("data-finish-point")).toBe("dry");
+    cleanup();
+    const last = setup({ finish: "moonlit" });
+    expect(litOf(last.container)).toEqual(["wheel:false:false", "dry:true:false", "moonlit:true:true"]); // the picture: top hollow, two lit
+  });
+
+  it("a press on the crown reaches the next finish and the dial's tap is not taken (the hit rect sits on the crown's side of the dial)", () => {
+    const { hit, onCycleFinish, onAskBirthday } = setup();
+    expect(Number(hit.getAttribute("x")) + Number(hit.getAttribute("width"))).toBeGreaterThanOrEqual(CROWN.headX1);
+    fireEvent.click(hit, { detail: 1 });
+    expect(onCycleFinish).toHaveBeenCalledTimes(1);
+    expect(onAskBirthday).not.toHaveBeenCalled();
   });
 
   it("pressing the crown sinks it; letting go brings it back", () => {

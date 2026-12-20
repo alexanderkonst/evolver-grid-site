@@ -98,8 +98,8 @@ describe("clock stage timing and size (spec items 3, 6, 8)", () => {
     expect(rules).toContain(".clock-stage .bio-clock{"); // on the clock itself, where --bc-grow lives
   });
 
-  it("the crown's room: the dial is centred, the crown (3.8% of the dial) sticks out on one side, so the width leaves 2 × that", () => {
-    const CROWN_OUT = 7.6 / 200; // CROWN.headX1 - 200 on the 200-unit dial (BiologicClock.test.tsx pins it)
+  it("the crown's room: the dial is centred, the crown (5% of the dial) sticks out on one side, so the width leaves 2 × that", () => {
+    const CROWN_OUT = 10 / 200; // CROWN.headX1 - 200 on the 200-unit dial (BiologicClock.test.tsx pins it)
     expect(STAGE_CROWN_ROOM).toBeGreaterThanOrEqual(1 + 2 * CROWN_OUT);
     expect(STAGE_SIZE_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
   });

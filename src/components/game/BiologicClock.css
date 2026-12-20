@@ -126,9 +126,9 @@
 /* The ring is for keyboard focus only: a mouse click must leave no frame behind (it did, after a click) */
 .bio-clock__dial:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .bio-clock__dial:focus-visible { outline: 2px solid rgb(var(--bc-silver)); outline-offset: 4px; border-radius: 50%; }
-/* Crown v2: a knurled crown outside the rim at 3 o'clock, three gold sockets above it. The control is a button the size of the dial whose own
-   box takes no taps (the dial keeps them); only the crown's hit box does (`.bio-clock__crown-hit`, >= 44 x 64 px). The crown, the sockets and
-   the travelling light are drawn in the same dial-sized SVG, which may overflow the dial: the crown sits outside the rim. */
+/* The crown of the picture (L-4) outside the rim at 3 o'clock, three dots just left of it (L-5). The control is a button the size of the dial whose own
+   box takes no taps (the dial keeps them); only the crown's hit rect does (`.bio-clock__crown-hit`, 44 … 56 x 64 px, L-6). The crown and the dots
+   are drawn in the same dial-sized SVG, which may overflow the dial: the crown sits outside the rim. */
 .bio-clock__crown {
   position: absolute; z-index: 5; display: block;
   top: calc((1 - var(--bc-k)) * 50%); right: calc((1 - var(--bc-k)) * 50%); bottom: calc((1 - var(--bc-k)) * 50%); left: calc((1 - var(--bc-k)) * 50%); padding: 0; margin: 0; border: 0; border-radius: 50%;
@@ -142,13 +142,15 @@
 /* the press: the crown goes in by 1 unit */
 .bio-clock__crown-body { transition: transform 90ms ease-out; }
 .bio-clock__crown-body.is-pressed { transform: translateX(-1px); }
-/* the light flows along the rim groove (a rotation about the dial's centre) in 350 ms, ease-out; the lit gem breathes (8 s, 0.85 – 1) */
-.bio-clock__crown-light { transition: transform 350ms cubic-bezier(0.22, 0.61, 0.36, 1); }
-.bio-clock__crown-gem { fill: #ffe9b0; stroke: rgba(120, 90, 40, 0.55); stroke-width: 0.5; animation: bc-breathe 8s ease-in-out infinite; }
+/* a lit dot fades in over 350 ms; the active one breathes (8 s, 0.85 – 1); a hollow ring has no glow */
+.bio-clock__crown-glow { opacity: 0; transition: opacity 350ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+.bio-clock__crown-point.is-lit .bio-clock__crown-glow { opacity: 1; }
+.bio-clock__crown-point.is-active .bio-clock__crown-gem { animation: bc-breathe 8s ease-in-out infinite; }
 @keyframes bc-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
 @media (prefers-reduced-motion: reduce) {
-  .bio-clock__crown-light { transition: none; }
+  .bio-clock__crown-glow { transition: none; }
   .bio-clock__crown-gem { animation: none; }
+  .bio-clock__crown-point.is-active .bio-clock__crown-gem { animation: none; }
   .bio-clock__crown-body { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bio-clock__layer.is-entering { animation: none; } }
@@ -180,8 +182,8 @@
   .bio-clock__year-core { stroke: CanvasText; }
   .bio-clock__crown-head, .bio-clock__crown-stem { fill: ButtonFace; stroke: CanvasText; stroke-width: 0.6; }
   .bio-clock__crown-knurl-cut, .bio-clock__crown-knurl-lip { stroke: CanvasText; }
-  .bio-clock__crown-shadow, .bio-clock__crown-strip-glow, .bio-clock__crown-halo { display: none; }
-  .bio-clock__crown-strip { fill: Highlight; }
+  .bio-clock__crown-shadow, .bio-clock__crown-halo { display: none; }
+  .bio-clock__crown-band { fill: Canvas; }
   .bio-clock__crown-socket { fill: Canvas; stroke: CanvasText; }
   .bio-clock__crown-gem { fill: Highlight; stroke: CanvasText; }
   .bio-clock__crown:focus-visible .bio-clock__crown-focus { stroke: Highlight; }

@@ -42,8 +42,8 @@ import "./BiologicClock.css";
  * BiologicClock v9 (issue #608): Year and Day are two thin plasma rings OUTSIDE the clay rim (view 3): four sections each with gaps (Year: the
  * four seasons from the birthday; Day: night, morning, day, evening), lived and ahead the same width (lived dim, ahead glowing), a bright
  * dot at now and a short label (Philosopher) near it. The clay disc stays dial-sized. The side button is gone: a knurled crown sits
- * outside the rim at 3 o'clock (Crown v2, replaces the bezel index) with three gold sockets above it; a tap or a swipe on the crown moves the
- * light to the next socket and switches the finish. The glow is stacked
+ * outside the rim at 3 o'clock (the crown of the picture, L-4) with three dots just left of it (L-5); a tap or a swipe on the crown switches the finish
+ * and the lit dots follow. The glow is stacked
  * strokes (no SVG filter, no canvas), so it renders the same in Safari.
  *
  * BiologicClock v8 (issue #574): Rings v7 item 9 (Year and Day carry the same inlay and «Light flow» as Moon and Week; the four seasons
@@ -662,32 +662,57 @@ const YearRing = ({
   );
 };
 
-// ── Crown v2: a knurled crown outside the rim at 3 o'clock; three gold sockets above it hold the finishes ──
+// ── Crown (L-4, L-5, L-6): the crown of Sasha's picture outside the rim at 3 o'clock, three dots just left of it ──
 /**
- * Geometry in the dial's 200-unit viewBox (the rim's edge is x = 200 at 3 o'clock). The head is a cylinder ≈ 9% of the dial tall and ≈ 3% wide,
- * on a short stem that touches the rim and never enters the clay, centred exactly on y = 100 (3 o'clock). The sockets sit on the rim's centre
- * line (`pointR`) beside the crown (Crown v2 amendment, issue #614): the top, the middle and the bottom one at y = 100 − 6.4, 100, 100 + 6.4,
- * so each socket (r 2.3) lies inside the head's height (y 91 … 109). Clear of the Moon ring (91.5) and of the clay's edge (100).
- * The hit box is ≥ 44 × 64 px.
+ * Geometry in the dial's 200-unit viewBox (the rim's edge is x = 200 at 3 o'clock), read off Sasha's picture (etalon-2026-12-19.jpg, 4.4 px per unit):
+ * a knurled electrum head 7.8 units wide and 18 tall (x 202.2 … 210, ±9 round y = 100) on a short smooth sleeve that touches the rim and never
+ * enters the clay. Two knurled side bands frame a pale smooth band with one white line down its middle; no gem, no seam over it.
+ * The three dots stand in ONE vertical column, x `dotX`, at y = 100 − 6.4, 100, 100 + 6.4 (the middle one on the crown's axis), outer radius
+ * `socketR`; they are constants, so they never move between finishes, places, sizes or themes (L-5).
  */
-const POINT_R = 95.75;
-const POINT_DY = 6.4;
-const POINT_STEP_DEG = (Math.asin(POINT_DY / POINT_R) * 180) / Math.PI;
+const DOT_X = 196.8;
+const DOT_DY = 6.4;
 export const CROWN = {
-  pointR: POINT_R, pointDy: POINT_DY, firstDeg: -POINT_STEP_DEG, stepDeg: POINT_STEP_DEG, socketR: 2.3, travelMs: 350,
-  stemX0: 200, stemX1: 202, stemHalfH: 5.5,
-  headX0: 202, headX1: 207.6, headHalfH: 9, stripW: 1.2,
-  hitPxW: 44, hitPxH: 64, dragStepPx: 18,
+  dotX: DOT_X, pointDy: DOT_DY, socketR: 2.3, travelMs: 350,
+  stemX0: 200, stemX1: 202.2, stemHalfH: 6.5,
+  headX0: 202.2, headX1: 210, headHalfH: 9, sideW: 2.5,
+  /** The hit rect (L-6), in CSS px: 44 … 56 wide (it covers the crown and the dots where the dial is big enough), 64 tall; `hitOutPx` past the crown's end. */
+  hitPxMinW: 44, hitPxMaxW: 56, hitPxH: 64, hitOutPx: 9, dragStepPx: 18,
 } as const;
+/** The dots' y, top → bottom, in finish order: wheel (top), dry (middle, on the crown's axis), moonlit (bottom). */
+export const finishDotY = (finish: Finish): number => 100 + (FINISHES.indexOf(finish) - 1) * CROWN.pointDy;
+/**
+ * Which dots are lit (L-5). Sasha's picture, on Moonlit, shows the top dot a hollow ring and the two below it amber-lit. So the rule is: the active
+ * finish's dot is lit, and so is the dot of the finish just left behind (the trail of the light, in the cycle's order wheel → dry → moonlit → wheel);
+ * the third is a hollow ring. Always two lit, one hollow. Moonlit: dry + moonlit lit, wheel hollow (the picture).
+ */
+export const litFinishes = (finish: Finish): readonly Finish[] => {
+  const i = FINISHES.indexOf(finish);
+  return [FINISHES[(i + FINISHES.length - 1) % FINISHES.length], finish];
+};
+/**
+ * The hit rect of the crown (L-6), in viewBox units: 44 … 56 px wide, 64 px tall, centred on y = 100. It covers the crown and the dots (the span from
+ * the dots' left edge to the crown's end, capped at 56 px on a big dial), ends `hitOutPx` past the crown (so a phone keeps it on screen) and
+ * grows inward over the rim for the rest.
+ */
+export const crownHit = (unitPx: number): { x: number; y: number; w: number; h: number } => {
+  const u = Math.max(0.25, unitPx);
+  const spanPx = (CROWN.headX1 - (CROWN.dotX - CROWN.socketR)) * u;
+  const wPx = Math.min(CROWN.hitPxMaxW, Math.max(CROWN.hitPxMinW, Math.ceil(spanPx + 1)));
+  const outPx = Math.max(0, Math.min(CROWN.hitOutPx, wPx - spanPx));
+  const x1 = CROWN.headX1 + outPx / u;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  return { x: r2(x1 - wPx / u), y: r2(100 - CROWN.hitPxH / u / 2), w: r2(wPx / u), h: r2(CROWN.hitPxH / u) };
+};
 /**
  * Ancient-futurist finish (spec «Ancient-futurist finish», sketch v12). Static; nothing is removed, the clays are untouched.
- * The crown's middle third is a smooth electrum band (the knurl stays at both ends); the moonlight seam runs along it and as one thin ring just
- * inside the outer rim (r 98.8: inside the clay edge at 100, outside the sockets' ring at 95.75 + 2.3), so it flows from the rim into the crown.
- * Cool light (core #d6e4ff, glow #5a78aa) against the warm Year fuel; the glow never reaches the clay's edge, so it cannot tint the Year ring.
+ * The crown's pale centre band is smooth electrum with one white line (L-4, the picture); the knurl is on the two side bands.
+ * The moonlight seam is one thin ring just inside the outer rim (r 98.8: inside the clay edge at 100), and it stops at the rim: it no longer runs over the crown (L-4).
+ * Cool light (core #d6e4ff, glow #5a78aa) against the warm Year; the glow never reaches the clay's edge, so it cannot tint the Year ring.
  */
-export const CROWN_BAND = { halfH: CROWN.headHalfH / 3 } as const;
+export const CROWN_BAND = { halfW: (CROWN.headX1 - CROWN.headX0 - 2 * CROWN.sideW) / 2 } as const;
 export const MOON_SEAM = {
-  core: "#b8cdff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
+  core: "#b8cdff", glow: "#5a78aa", rimR: 98.8,
   /**
    * core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100.
    * Finish fixes (#661): the core is a clear moon-blue (it read white at #d6e4ff) and the #5a78aa glow is about twice as strong, so the blue shows at 200 px.
@@ -730,48 +755,41 @@ export const guillocheRose = (unitPx: number): { pitch: number; width: number; r
   return { pitch, width, rings };
 };
 
-/** Sockets run top → bottom beside the crown: wheel (top), dry (middle), moonlit (bottom). */
-/** The finish's socket, in turns from 12 o'clock: wheel at the top of the crown, dry in the middle (3 o'clock), moonlit at the bottom. */
-export const finishPointTurn = (finish: Finish): number => 0.25 + (CROWN.firstDeg + FINISHES.indexOf(finish) * CROWN.stepDeg) / 360;
-
-const GROOVE_FROM = 0.25 + (CROWN.firstDeg - 2) / 360;
-const GROOVE_TO = 0.25 + (CROWN.firstDeg + 2 * CROWN.stepDeg + 2) / 360;
-/** Knurl grooves along the head's axis: one line every 0.9 unit, clear of the end face where the light strip sits. */
-const KNURL_STEP = 0.9;
-const KNURL_Y0 = 100 - CROWN.headHalfH + 0.9;
-const KNURL_ALL = Math.floor((2 * CROWN.headHalfH - 1.8) / KNURL_STEP) + 1;
-/** The knurl stays at both ends; the middle third (the smooth band) has none. */
-const KNURL_YS = Array.from({ length: KNURL_ALL }, (_, i) => KNURL_Y0 + i * KNURL_STEP).filter((y) => Math.abs(y - 100) > CROWN_BAND.halfH + 0.2);
-const KNURL_GROOVES = KNURL_YS.length;
+/** The knurl: slanted ridges stacked down both side bands of the head, one every `KNURL_STEP` units, clear of the rounded ends. */
+const KNURL_STEP = 1.25;
+const KNURL_Y0 = 100 - CROWN.headHalfH + 1.3;
+const KNURL_ROWS = Math.floor((2 * CROWN.headHalfH - 2.6) / KNURL_STEP) + 1;
+const KNURL_GROOVES = 2 * KNURL_ROWS;
 const crownKnurlPath = (): string => {
   const out: string[] = [];
-  for (const y of KNURL_YS) {
-    out.push(`M${f(CROWN.headX0 + 0.4)} ${f(y)} L${f(CROWN.headX1 - CROWN.stripW - 0.2)} ${f(y)}`);
+  const lx0 = CROWN.headX0 + 0.35, lx1 = CROWN.headX0 + CROWN.sideW - 0.2;
+  const rx0 = CROWN.headX1 - CROWN.sideW + 0.2, rx1 = CROWN.headX1 - 0.35;
+  for (let i = 0; i < KNURL_ROWS; i++) {
+    const y = KNURL_Y0 + i * KNURL_STEP;
+    out.push(`M${f(lx0)} ${f(y)} L${f(lx1)} ${f(y + 0.55)}`); // left band: ridges lean one way …
+    out.push(`M${f(rx0)} ${f(y + 0.55)} L${f(rx1)} ${f(y)}`); // … right band the other way: a herringbone
   }
   return out.join(" ");
 };
 const CROWN_KNURL = crownKnurlPath();
-/** Carved sun-ray ticks in the band, above and below the seam: slightly slanted, four lengths, never a mechanical row of identical bars. */
-const CROWN_MARKS = [203.0, 203.9, 204.8, 205.7]
-  .flatMap((x, i) => {
-    const len = [1.6, 1.0, 1.9, 1.3][i];
-    return [-1, 1].map((sgn) => `M${f(x)} ${f(100 + sgn * 0.95)} L${f(x + 0.25)} ${f(100 + sgn * (0.95 + len))}`);
-  })
+/** Small slanted ticks down the pale band, either side of the white line, as in the picture. */
+const CROWN_MARKS = Array.from({ length: 8 }, (_, i) => KNURL_Y0 + 0.4 + i * 2.1)
+  .flatMap((y) => [-1, 1].map((sgn) => `M${f(CROWN.headX0 + CROWN.sideW + CROWN_BAND.halfW + sgn * 0.85)} ${f(y + 0.5)} L${f(CROWN.headX0 + CROWN.sideW + CROWN_BAND.halfW + sgn * 0.45)} ${f(y)}`))
   .join(" ");
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The crown: a photoreal-style knurled cylinder (gradient shading, a specular band, fine grooves, a thin gold seam, a soft shadow; no filter, no
- * canvas) with a glowing warm-pearl light strip on its end face, and three gold-rimmed sockets above it, one per finish. The lit socket burns
- * with a halo and breathes slowly. The control is the crown itself: a tap, or a swipe up or down it (like turning it), presses it in by 1 unit,
- * switches the finish and sends the light along the rim groove to the next socket (a CSS rotation about the dial's centre). Enter / Space on the
- * button do the same. `prefers-reduced-motion`: no travel, no breathing, no press travel, no haptic. Without `onCycle` it is only a picture.
+ * The crown of Sasha's picture (L-4): a knurled electrum cylinder, two knurled side bands round a pale smooth band with one white line, on a smooth
+ * sleeve; no gem and no seam over it. Beside it three dots in one column (L-5): hollow gold-bronze rings that fill with amber light when lit
+ * (`litFinishes`; the active one breathes). The control is the crown itself: a tap, or a swipe up or down it (like turning it), presses it in by 1 unit
+ * and switches the finish; the lit dots follow (a 350 ms fade). Enter / Space on the button do the same. `prefers-reduced-motion`: no fade, no
+ * breathing, no press travel, no haptic. Without `onCycle` it is only a picture.
  */
 const FinishCrown = ({
-  finish, uid, hitUnitsW, hitUnitsH, label, onCycle,
-}: { finish: Finish; uid: string; hitUnitsW: number; hitUnitsH: number; label: string; onCycle?: () => void }) => {
+  finish, uid, hit, label, onCycle,
+}: { finish: Finish; uid: string; hit: { x: number; y: number; w: number; h: number }; label: string; onCycle?: () => void }) => {
   const gesture = useRef<{ lastY: number; travel: number; steps: number } | null>(null);
   const dragged = useRef(false);
   const [pressed, setPressed] = useState(false);
@@ -788,121 +806,101 @@ const FinishCrown = ({
   };
   const top = 100 - CROWN.headHalfH;
   const headW = CROWN.headX1 - CROWN.headX0;
-  const stripX = CROWN.headX1 - CROWN.stripW;
-  const stripH = 2 * CROWN.headHalfH - 2;
-  const bandW = headW - CROWN.stripW; // the band stops at the end face, where the light strip sits
+  const headH = 2 * CROWN.headHalfH;
+  const bandX0 = CROWN.headX0 + CROWN.sideW;
+  const bandW = 2 * CROWN_BAND.halfW;
+  const midX = bandX0 + CROWN_BAND.halfW;
+  const lit = litFinishes(finish);
   const svg = (
     <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
       <defs>
-        {/* warm pewter, the rim's tone, shaded across the cylinder: dark edge, soft light, specular band, core, shade */}
-        <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4b443a" />
-          <stop offset="16%" stopColor="#8d8576" />
-          <stop offset="30%" stopColor="#efe6d0" />
-          <stop offset="46%" stopColor="#b6ab95" />
-          <stop offset="78%" stopColor="#6d6557" />
-          <stop offset="100%" stopColor="#38322a" />
+        {/* the cylinder, shaded across its width: dark edge, pewter body, dark edge (the picture's knurled sides) */}
+        <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#38342c" />
+          <stop offset="14%" stopColor="#7d7561" />
+          <stop offset="32%" stopColor="#a9a18a" />
+          <stop offset="68%" stopColor="#a9a18a" />
+          <stop offset="86%" stopColor="#6f6858" />
+          <stop offset="100%" stopColor="#34302a" />
         </linearGradient>
         <linearGradient id={`bc-crown-stem-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3a342b" />
-          <stop offset="35%" stopColor="#8a826f" />
-          <stop offset="100%" stopColor="#2f2a23" />
+          <stop offset="0%" stopColor="#4a4438" />
+          <stop offset="38%" stopColor="#b1a88f" />
+          <stop offset="100%" stopColor="#3a352c" />
         </linearGradient>
-        <linearGradient id={`bc-crown-strip-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e8c06a" />
-          <stop offset="50%" stopColor="#fff4dc" />
-          <stop offset="100%" stopColor="#e8c06a" />
+        {/* the pale smooth centre band: electrum, warm cream-grey, a little lighter in the middle */}
+        <linearGradient id={`bc-crown-band-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#c9c2a4" />
+          <stop offset="50%" stopColor="#e9e4cf" />
+          <stop offset="100%" stopColor="#c4bd9f" />
         </linearGradient>
-        {/* the smooth middle band: electrum, softer than the knurled ends (light from the upper left, one soft sheen) */}
-        <linearGradient id={`bc-crown-band-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#7c7465" />
-          <stop offset="28%" stopColor="#e9dfc6" />
-          <stop offset="50%" stopColor="#cfc3a8" />
-          <stop offset="100%" stopColor="#5f574a" />
-        </linearGradient>
-        {/* the moonstone cabochon: milky blue-white, lit from the upper left */}
-        <radialGradient id={`bc-moonstone-${uid}`} cx="0.38" cy="0.34" r="0.75">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="45%" stopColor={MOON_SEAM.stone} />
-          <stop offset="100%" stopColor="#8fa6d4" />
-        </radialGradient>
-        <radialGradient id={`bc-moonstone-glow-${uid}`}>
-          <stop offset="30%" stopColor="#bcd0ff" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#bcd0ff" stopOpacity="0" />
+        <clipPath id={`bc-crown-clip-${uid}`}>
+          <rect x={CROWN.headX0} y={f(top)} width={f(headW)} height={headH} rx={1.6} />
+        </clipPath>
+        {/* a lit dot: pale warm-yellow heart, amber edge (the picture) */}
+        <radialGradient id={`bc-dot-lit-${uid}`}>
+          <stop offset="0%" stopColor="#fdf9bc" />
+          <stop offset="55%" stopColor="#f9de97" />
+          <stop offset="100%" stopColor="#d9a94c" />
         </radialGradient>
         <radialGradient id={`bc-crown-halo-${uid}`}>
-          <stop offset="20%" stopColor="#ffe9b0" stopOpacity="0.8" />
+          <stop offset="25%" stopColor="#ffe9b0" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#ffe9b0" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* the rim groove the light runs in: a dark cut and a light lip, one light from the upper left like the ring grooves */}
-      <g className="bio-clock__crown-groove" fill="none">
-        <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#1d1812" strokeOpacity={0.5} strokeWidth={1.4} strokeLinecap="round" />
-        <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#fff" strokeOpacity={0.2} strokeWidth={0.45} strokeLinecap="round" transform="translate(0.3 0.4)" />
-      </g>
-
-      {/* three gold-rimmed sockets along the crown, inside its height (top, middle, bottom): wheel, dry, moonlit */}
+      {/* three dots in one column just left of the crown: top wheel, middle dry, bottom moonlit. A hollow ring is the socket; a lit dot adds its glow */}
       {FINISHES.map((fin) => {
-        const [x, y] = polar(CROWN.pointR, finishPointTurn(fin));
+        const y = finishDotY(fin);
+        const isLit = lit.includes(fin);
         return (
-          <g key={fin} className={`bio-clock__crown-point${fin === finish ? " is-lit" : ""}`} data-finish-point={fin}>
-            <circle className="bio-clock__crown-socket" cx={f(x)} cy={f(y)} r={f(CROWN.socketR - 0.45)} fill="#1b1712" stroke="#c9a25a" strokeWidth={0.8} />
-            <circle cx={f(x - 0.6)} cy={f(y - 0.7)} r={0.4} fill="#fff" fillOpacity={0.22} />
+          <g
+            key={fin}
+            className={`bio-clock__crown-point${isLit ? " is-lit" : ""}${fin === finish ? " is-active" : ""}`}
+            data-finish-point={fin}
+            data-lit={isLit ? "true" : "false"}
+            data-cx={f(CROWN.dotX)}
+            data-cy={f(y)}
+          >
+            <circle className="bio-clock__crown-socket" cx={f(CROWN.dotX)} cy={f(y)} r={f(CROWN.socketR - 0.25)} fill="#15161a" stroke="#9a8d6a" strokeWidth={0.5} />
+            <g className="bio-clock__crown-glow">
+              <circle className="bio-clock__crown-halo" cx={f(CROWN.dotX)} cy={f(y)} r={3.6} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.45} />
+              <circle className="bio-clock__crown-gem" cx={f(CROWN.dotX)} cy={f(y)} r={f(CROWN.socketR - 0.4)} fill={`url(#bc-dot-lit-${uid})`} stroke="#c9a25a" strokeWidth={0.3} />
+            </g>
           </g>
         );
       })}
-      <g
-        className="bio-clock__crown-light"
-        data-finish-light={finish}
-        style={{ transform: `rotate(${(finishPointTurn(finish) * 360).toFixed(1)}deg)`, transformOrigin: `${C}px ${C}px` }}
-      >
-        <circle className="bio-clock__crown-halo" cx={C} cy={f(C - CROWN.pointR)} r={3.7} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.45} />
-        <circle className="bio-clock__crown-gem" cx={C} cy={f(C - CROWN.pointR)} r={1.5} />
-      </g>
 
-      {/* the crown itself: shadow, stem, gold seam, knurled head, light strip on the end face */}
+      {/* the crown itself: shadow, sleeve, gold seam, knurled head with its pale centre band */}
       <g className={`bio-clock__crown-body${pressed ? " is-pressed" : ""}`}>
         {/* the soft shadow falls to the right only, and grows evenly above and below: nothing pulls the crown off the 3 o'clock axis */}
-        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top - 0.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 0.6)} height={2 * CROWN.headHalfH + 1.2} rx={1.8} fill="#000" fillOpacity={0.12} />
-        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.5)} y={f(top - 0.3)} width={f(headW + 0.4)} height={2 * CROWN.headHalfH + 0.6} rx={1.5} fill="#000" fillOpacity={0.18} />
-        <rect className="bio-clock__crown-stem" x={CROWN.stemX0} y={f(100 - CROWN.stemHalfH)} width={CROWN.stemX1 - CROWN.stemX0} height={2 * CROWN.stemHalfH} fill={`url(#bc-crown-stem-${uid})`} />
-        <rect className="bio-clock__crown-head" x={CROWN.headX0} y={f(top)} width={f(headW)} height={2 * CROWN.headHalfH} rx={1.3} fill={`url(#bc-crown-metal-${uid})`} />
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top - 0.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 0.6)} height={headH + 1.2} rx={1.8} fill="#000" fillOpacity={0.05} />
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.5)} y={f(top - 0.3)} width={f(headW + 0.4)} height={headH + 0.6} rx={1.5} fill="#000" fillOpacity={0.09} />
+        <rect className="bio-clock__crown-stem" x={CROWN.stemX0} y={f(100 - CROWN.stemHalfH)} width={f(CROWN.stemX1 - CROWN.stemX0)} height={2 * CROWN.stemHalfH} fill={`url(#bc-crown-stem-${uid})`} />
+        <rect className="bio-clock__crown-head" x={CROWN.headX0} y={f(top)} width={f(headW)} height={headH} rx={1.6} fill={`url(#bc-crown-metal-${uid})`} />
         <line className="bio-clock__crown-seam" x1={f(CROWN.stemX1)} y1={f(100 - CROWN.stemHalfH)} x2={f(CROWN.stemX1)} y2={f(100 + CROWN.stemHalfH)} stroke="#d9b45f" strokeWidth={0.6} />
-        <g className="bio-clock__crown-knurl" data-grooves={KNURL_GROOVES} fill="none">
-          <path className="bio-clock__crown-knurl-cut" d={CROWN_KNURL} stroke="#1d1812" strokeOpacity={0.5} strokeWidth={0.3} />
-          <path className="bio-clock__crown-knurl-lip" d={CROWN_KNURL} stroke="#fff" strokeOpacity={0.28} strokeWidth={0.22} transform="translate(0 0.38)" />
+        <g clipPath={`url(#bc-crown-clip-${uid})`}>
+          <g className="bio-clock__crown-knurl" data-grooves={KNURL_GROOVES} fill="none">
+            <path className="bio-clock__crown-knurl-cut" d={CROWN_KNURL} stroke="#1d1812" strokeOpacity={0.62} strokeWidth={0.34} strokeLinecap="round" />
+            <path className="bio-clock__crown-knurl-lip" d={CROWN_KNURL} stroke="#fff" strokeOpacity={0.28} strokeWidth={0.22} strokeLinecap="round" transform="translate(0 0.38)" />
+          </g>
+          {/* the pale smooth band down the middle: engraved edges (a dark cut and a light lip), small slanted ticks, one white line */}
+          <rect className="bio-clock__crown-band" x={f(bandX0)} y={f(top)} width={f(bandW)} height={headH} fill={`url(#bc-crown-band-${uid})`} />
+          {[-1, 1].map((sgn) => (
+            <line key={sgn} className="bio-clock__crown-band-edge" x1={f(midX + sgn * CROWN_BAND.halfW)} y1={f(top)} x2={f(midX + sgn * CROWN_BAND.halfW)} y2={f(top + headH)} stroke="#1d1812" strokeOpacity={0.7} strokeWidth={0.34} />
+          ))}
+          <g className="bio-clock__crown-marks" fill="none">
+            <path d={CROWN_MARKS} stroke="#1d1812" strokeOpacity={0.45} strokeWidth={0.22} strokeLinecap="round" />
+          </g>
+          <line className="bio-clock__crown-line" x1={f(midX)} y1={f(top + 1.2)} x2={f(midX)} y2={f(top + headH - 1.2)} stroke="#fff" strokeOpacity={0.9} strokeWidth={0.42} strokeLinecap="round" />
         </g>
-        <g className="bio-clock__crown-strip-glow" fill="none" stroke="#ffe9b0">
-          <rect x={f(stripX - 0.9)} y={f(top + 1 - 0.9)} width={f(CROWN.stripW + 1.8)} height={f(stripH + 1.8)} rx={1.5} strokeWidth={1.2} strokeOpacity={0.16} />
-          <rect x={f(stripX - 0.4)} y={f(top + 1 - 0.4)} width={f(CROWN.stripW + 0.8)} height={f(stripH + 0.8)} rx={1} strokeWidth={0.7} strokeOpacity={0.3} />
-        </g>
-        <rect className="bio-clock__crown-strip" x={f(stripX)} y={f(top + 1)} width={f(CROWN.stripW)} height={f(stripH)} rx={0.6} fill={`url(#bc-crown-strip-${uid})`} />
-        {/* the smooth band over the middle third: thin engraved edges (a dark cut and a light lip), small carved sun-ray ticks, the moonlight seam */}
-        <rect className="bio-clock__crown-band" x={CROWN.headX0} y={f(100 - CROWN_BAND.halfH)} width={f(bandW)} height={f(2 * CROWN_BAND.halfH)} fill={`url(#bc-crown-band-${uid})`} />
-        {[-1, 1].map((sgn) => (
-          <line key={sgn} className="bio-clock__crown-band-edge" x1={CROWN.headX0} y1={f(100 + sgn * CROWN_BAND.halfH)} x2={f(CROWN.headX0 + bandW)} y2={f(100 + sgn * CROWN_BAND.halfH)} stroke="#1d1812" strokeOpacity={0.62} strokeWidth={0.3} />
-        ))}
-        <path className="bio-clock__crown-band-lip" d={`M${CROWN.headX0} ${f(100 - CROWN_BAND.halfH + 0.32)} L${f(CROWN.headX0 + bandW)} ${f(100 - CROWN_BAND.halfH + 0.32)} M${CROWN.headX0} ${f(100 + CROWN_BAND.halfH + 0.32)} L${f(CROWN.headX0 + bandW)} ${f(100 + CROWN_BAND.halfH + 0.32)}`} fill="none" stroke="#fff" strokeOpacity={0.3} strokeWidth={0.2} />
-        <g className="bio-clock__crown-marks" fill="none">
-          <path d={CROWN_MARKS} stroke="#1d1812" strokeOpacity={0.6} strokeWidth={0.26} strokeLinecap="round" />
-        </g>
-        <g className="bio-clock__crown-moonseam" fill="none" strokeLinecap="round">
-          <line x1={f(100 + MOON_SEAM.rimR)} y1={C} x2={f(CROWN.headX0 + bandW - 0.2)} y2={C} stroke={MOON_SEAM.glow} strokeOpacity={MOON_SEAM.glowOpacity[1]} strokeWidth={1.5} />
-          <line className="bio-clock__crown-seam-link" x1={f(100 + MOON_SEAM.rimR)} y1={C} x2={CROWN.headX0} y2={C} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={0.45} />
-          <line x1={CROWN.headX0} y1={C} x2={f(CROWN.headX0 + bandW - 0.2)} y2={C} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={0.45} />
-        </g>
-        <g className="bio-clock__crown-moonstone">
-          <circle cx={f(CROWN.headX1 - 1)} cy={C} r={4.2} fill={`url(#bc-moonstone-glow-${uid})`} fillOpacity={0.5} />
-          <ellipse className="bio-clock__crown-moonstone-body" cx={f(CROWN.headX1 - 1)} cy={C} rx={1.15} ry={2.6} fill={`url(#bc-moonstone-${uid})`} stroke="#6d6557" strokeWidth={0.25} />
-          <ellipse className="bio-clock__crown-moonstone-highlight" cx={f(CROWN.headX1 - 1.35)} cy={f(C - 1.1)} rx={0.32} ry={0.85} fill="#fff" fillOpacity={0.85} />
-        </g>
+        <rect className="bio-clock__crown-outline" x={CROWN.headX0} y={f(top)} width={f(headW)} height={headH} rx={1.6} fill="none" stroke="#26221b" strokeOpacity={0.7} strokeWidth={0.32} />
       </g>
 
       {onCycle && (
-        <rect className="bio-clock__crown-hit" x={CROWN.stemX0} y={f(100 - hitUnitsH / 2)} width={f(hitUnitsW)} height={f(hitUnitsH)} fill="transparent" />
+        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} fill="transparent" />
       )}
-      <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={2 * CROWN.headHalfH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
+      <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={headH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
     </svg>
   );
   if (!onCycle) return <div className="bio-clock__crown" aria-hidden="true">{svg}</div>;
@@ -971,7 +969,7 @@ export interface BiologicClockFaceProps {
   className?: string;
   /** The clay finish; Moonlit by default. */
   finish?: Finish;
-  /** Tap or swipe on the crown → the next finish (the light flows to the next socket). Without it the crown is a picture, not a control. */
+  /** Tap or swipe on the crown → the next finish (the lit dots follow). Without it the crown is a picture, not a control. */
   onCycleFinish?: () => void;
 }
 
@@ -1378,8 +1376,7 @@ export const BiologicClockFace = ({
         <FinishCrown
           finish={finish}
           uid={uid}
-          hitUnitsW={Math.ceil((CROWN.hitPxW / unitPx) * 100) / 100}
-          hitUnitsH={Math.ceil((CROWN.hitPxH / unitPx) * 100) / 100}
+          hit={crownHit(unitPx)}
           label={fmt("village.clock.finish", "Clock finish: {{name}}. Tap for next", { name: fmt(`village.clock.finishName.${finish}`, style.name) })}
           onCycle={onCycleFinish}
         />
