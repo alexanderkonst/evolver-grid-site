@@ -31,21 +31,23 @@ Sasha's hour was a way to give all four. It is one way, and it does not scale.
 - **Name and code lie.** id `webinar`, place Academy, text «Meet Sasha», link «co-working». Three different ideas in one step.
 - **Twin of J9.** Both end in «one step to take» (the open point (d) in §14 «J8 and J9 choices are near-twins»).
 
-## 5. New architecture: «The open fire» *(name: guess)*
+## 5. New architecture: «Before FMF: video, questions, ready?»
+
+Sasha 2026-12-20 13:34 MST: «что за открырый огонь, be real». Name «open fire» dropped as fluff (same fate as the parked «Fire Circle»). Plain name only.
 One-to-many, always open, Sasha appears where one hour serves many.
 
 | Layer | What the player does | Who carries it | Sasha's time |
 |---|---|---|---|
 | A. Hear the story | Watches one short recorded talk: why this game exists and what FMF changes (from his ten trainings) | recording, unlisted video | 0 (once) |
 | B. Ask anything | Asks My AI (Evolver) any question about the method, FMF, price, fit; answers come from the corpus, with the honest «I don't know, it goes to Sasha's pile» | My AI | 0 |
-| C. Sit in on the circle | Joins the **open fire**: a free 45-min group call once per moon cycle, on the FMF Planning day (dates from `fmfSession.ts`), many players at once, cameras optional | Sasha or a host from the collective | 45 min per moon for everyone |
+| C. Group call (optional) | A free 45-min group call once per moon cycle, only if a host other than Sasha exists; without a host this layer is off, on the FMF Planning day (dates from `fmfSession.ts`), many players at once, cameras optional | Sasha or a host from the collective | 45 min per moon for everyone |
 | D. Readiness rite | Answers «Am I ready to commit to FMF?» → **Да** opens J9; **Пока нет** keeps the door, retry once per moon (same mechanic as rite 4.1) | the game | 0 |
 
 - **Done when:** A watched + D answered. B and C are open, not required, so a player is never blocked on a calendar.
 - **Shift (rule 11):** Когда я думаю, вступать ли в круг · Было: мог только поверить сайту или просить час у основателя · Стало: могу сам увидеть, спросить и решить, готов ли я.
 - **Sasha 1:1** stays only as the paid session in the shop. Never a journey step.
 - **J8 ≠ J9:** J8 ends in a decision (ready / not yet); J9 ends in a real step for the week. The twin is gone.
-- **During the leave:** A, B, D work with no Sasha. C shows the next date after 2027-01-05.
+- **During the leave:** A, B, D work with no Sasha. C is off.
 
 ## 6. What changes in the build
 1. `journeyModules.ts` step 8: new headline, silhouette, verb, quest; link to the talk, not to cal.com; done = talk + rite.
