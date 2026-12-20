@@ -6,7 +6,7 @@
  * It answers one question, «where am I and what is next». The picture is hidden from assistive tech and
  * its words are the caption. Slice 4 (spec §6c) makes each station a door: a 44 px button laid over the
  * station that asks the list below to scroll to that row (`onStation`). The doors run nothing; the five
- * real buttons stay in the list. Three shapes, one per state (filled = in hand, ringed with the needle = next, dashed = closed), so
+ * real buttons stay in the list. A door is named by its place («Step 3 of 5: …»), never by the button's label, so a name lookup finds one button, not two. Three shapes, one per state (filled = in hand, ringed with the needle = next, dashed = closed), so
  * colour never carries the meaning alone. No glow, no halo (canon §5): light is shown by fill.
  */
 import { useTranslation } from "react-i18next";
@@ -71,7 +71,7 @@ const ConsoleDial = ({ chain, locale, onStation }: Props) => {
                 key={s.id}
                 type="button"
                 data-testid={`console-dial-station-${s.id}`}
-                aria-label={t("yourAiConsole.dial.go", { label: buttonOf(s.id).label[locale], state: t(`yourAiConsole.dial.state.${s.state}`) })}
+                aria-label={t("yourAiConsole.dial.go", { n: s.id, state: t(`yourAiConsole.dial.state.${s.state}`) })}
                 onClick={() => onStation(s.id)}
                 className="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]"
                 style={{ left: `${(p.x / 120) * 100}%`, top: `${(p.y / 120) * 100}%` }}

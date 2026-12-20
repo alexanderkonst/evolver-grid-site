@@ -10160,7 +10160,7 @@
       "nextMove": "Tu siguiente paso",
       "whole": "La vuelta está completa",
       "wholeLine": "Lo que sobrevivió vuelve al principio.",
-      "go": "{{label}}: {{state}}",
+      "go": "Paso {{n}} de 5: {{state}}",
       "state": {
         "done": "en tu mano",
         "current": "tu siguiente paso",

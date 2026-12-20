@@ -53,15 +53,19 @@ const panel = (language = "en") => {
 const stations = () => screen.getAllByTestId(/^console-dial-station-\d$/);
 
 describe("Console dial, stations as doors", () => {
-  it("five stations are real buttons, in list order, each named by its label and state", () => {
+  it("five stations are real buttons, in list order, each named by its place and state", () => {
     writeChain("u1", chainWith(1, 2));
     panel();
     const found = stations();
     expect(found.map((el) => el.tagName)).toEqual(["BUTTON", "BUTTON", "BUTTON", "BUTTON", "BUTTON"]);
     expect(found.map((el) => el.getAttribute("data-testid"))).toEqual([1, 2, 3, 4, 5].map((n) => `console-dial-station-${n}`));
-    const labels = CONSOLE_BUTTONS.map((b) => b.label.en);
     found.forEach((el, i) => {
-      expect(el.getAttribute("aria-label")).toContain(labels[i]);
+      expect(el.getAttribute("aria-label")).toContain(`Step ${i + 1} of 5`);
+    });
+    // A door is named by its place, never by the button's label: a name lookup must find one button, not two.
+    CONSOLE_BUTTONS.forEach((b, i) => {
+      expect(found[i].getAttribute("aria-label")).not.toContain(b.label.en);
+      expect(screen.queryAllByRole("button", { name: b.label.en }).length).toBeLessThanOrEqual(1);
     });
     expect(found[0].getAttribute("aria-label")).toContain("in hand");
     expect(found[2].getAttribute("aria-label")).toContain("your next move");
@@ -134,7 +138,7 @@ describe("Console dial, stations as doors", () => {
         expect(typeof lookup(d, key)).toBe("string");
         expect(lookup(d, key).length).toBeGreaterThan(2);
       }
-      expect(d.go).toContain("{{label}}");
+      expect(d.go).toContain("{{n}}");
       expect(d.go).toContain("{{state}}");
     }
   });

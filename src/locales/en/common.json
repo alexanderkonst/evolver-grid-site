@@ -10195,7 +10195,7 @@
       "nextMove": "Your next move",
       "whole": "The lap is whole",
       "wholeLine": "What survived goes back to the start.",
-      "go": "{{label}}: {{state}}",
+      "go": "Step {{n}} of 5: {{state}}",
       "state": {
         "done": "in hand",
         "current": "your next move",
