@@ -119,8 +119,8 @@ const useStageBox = (ref: { current: HTMLElement | null }): { top: number; pull:
 
 /**
  * Is a tap on the dial, its crown, its door or a stage control? The dial is its whole SVG square: a tap anywhere in that box (disc, rings, labels, and
- * the transparent corners round the disc) is the dial's own and toggles dial ↔ dial + Year and Day (the dial's own `onClick`, which this page must
- * never take away: e2e clock-redo-656 taps the square's corner). Empty stage space is everything else, including the rest of `.bio-clock`'s box.
+ * the transparent corners round the disc) is the dial's own (its `onClick` opens the birthday prompt for a signed-in player with no birthday; the dial's view toggle is gone since Clock B,
+ * L-11, but this page must still never take the dial's tap away). Empty stage space is everything else, including the rest of `.bio-clock`'s box.
  */
 export const isOnDial = (target: Element): boolean =>
   !!target.closest("[data-stage-control], .bio-clock__crown, .bio-clock__door, .bio-clock__dial");
@@ -184,8 +184,8 @@ export const ClockStage = () => {
     }
   };
 
-  // A tap on empty stage space cycles the background A → B → C → A. «On the dial» is the dial's whole SVG square (so the dial's own tap, dial ↔
-  // dial + Year and Day, is never taken away), the crown, the door and the controls: `.bio-clock` itself is as wide as the stage (issue #661), so
+  // A tap on empty stage space cycles the background A → B → C → A. «On the dial» is the dial's whole SVG square (so the dial's own tap, the birthday
+  // prompt, is never taken away), the crown, the door and the controls: `.bio-clock` itself is as wide as the stage (issue #661), so
   // «inside .bio-clock» says nothing, and a tap there outside the dial is empty stage space. A portalled dialog is not inside the stage in the
   // DOM, so a click in the birthday prompt never reaches here as a stage tap.
   // Capture phase: a bg tap inside `.bio-clock` is stopped here so nothing under it also reacts.

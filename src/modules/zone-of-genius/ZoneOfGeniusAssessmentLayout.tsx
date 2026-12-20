@@ -15,7 +15,7 @@ const ZoneOfGeniusAssessmentLayout = ({
   renderMode = "standalone",
 }: ZoneOfGeniusAssessmentLayoutProps) => {
   const location = useLocation();
-  const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
+  const { mark: brandLogo, alt: brandAlt } = useTaglineLockups(); // row 26: the gold hand-drawn mark
   const basePath = getZogAssessmentBasePath(location.pathname);
   const steps = getZogAssessmentSteps(basePath);
 
@@ -38,7 +38,7 @@ const ZoneOfGeniusAssessmentLayout = ({
       <img
         src={brandLogo}
         alt={brandAlt}
-        className="w-[120px] h-auto mx-auto opacity-85 mb-5"
+        className="h-16 w-auto mx-auto mb-5"
       />
 
       {/* Title — dark navy on light Panel 3 */}

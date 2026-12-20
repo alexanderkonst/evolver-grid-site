@@ -83,6 +83,14 @@ Checked: PR [#752](https://github.com/alexanderkonst/evolver-grid-site/pull/752)
 <a id="row-4b"></a>
 ## Row 4b · Player path v1 and quests
 
+### 2026-12-20 01:20 MST · PASS
+Checked: the file [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md) in place on main and the third pass of links (fetched each file). Docs only, checked as a document. Third pass; the first FAIL (16:30) was the orphan file, the second (22:58) the missing link from the roadmap row.
+
+- **Contract** (Когда открываю доску квестов · Было: мог видеть набор задач без пути · Стало: могу пройти один лунный круг по квестам, где каждый квест это один шаг на линии Уникальности со своим сдвигом): **PASS.** File exists in docs/02-strategy (39 KB), marked «Evolver draft, not canon», Sasha writes the final path after 2027-01-05.
+- **1 · Player path and quests: PASS.** **2 · Shifts: PASS** (unchanged from the earlier passes, quoted from the line). **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design / document bar: PASS.** The file is now linked from the roadmap (row 4b cell, link ./player-path-v1-quests-2026-12.md), from the template router, from the core loop and from the Uniqueness line (each fetched, 1 mention each), and links back to all four in its «Linked from» line. The previous FAIL reason is fixed.
+- **6 · Live walk: not applicable, docs only.**
+
 ### 2026-12-19 22:58 MST · FAIL
 Checked: PR [#792](https://github.com/alexanderkonst/evolver-grid-site/pull/792) (merged 22:46 MST), [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md). Docs only. Second pass; the first FAIL (16:30) was the orphan file.
 
@@ -240,6 +248,23 @@ Checked: PR [#785](https://github.com/alexanderkonst/evolver-grid-site/pull/785)
 <a id="row-6"></a>
 ## Row 6 · $37 upgrade-shift
 
+### 2026-12-20 01:20 MST · FAIL (second pass)
+Checked: PR [#790](https://github.com/alexanderkonst/evolver-grid-site/pull/790) (merged 23:14 MST), live bundle (builds `uniqueness-visibility.${lang}.png`), RU and ES card pictures return 200 at /infographics/zone-of-genius/uniqueness-visibility.ru.png and .es.png. Three independent browser reviews on desktop width: signed-out first-time player (22 taps to the assessment reveal), signed-out direct URLs, signed in with the owner's saved login (appleseed and activate-top-talent in EN, RU, ES). No payment link followed.
+
+- **Fixed since the first FAIL:** the RU and ES card pictures exist and are fully translated (RU «03 · ПРОЯВЛЕННОСТЬ», ES «03 · VISIBILIDAD»); the PR carries 360 px screenshots (e2e/screenshots/759). Price and Stripe link unchanged: «Leverage your top talent — $37» → buy.stripe.com/00w6oH7wo21R41XaDedEs0H.
+- **Contract** (Когда прочитал первое предложение и думаю, что дальше · Было: мог не понять, что даёт апгрейд · Стало: могу увидеть апгрейд как рост проявленности и решить, брать ли его): **FAIL.** The judge could not see the card in any place a person can reach it.
+  - The signed-in appleseed page for an account with a saved result shows «Your pattern is still here», the unique-offer button and no $37 option and no When / Was / Became card, in EN, RU and ES.
+  - The offer page /activate-top-talent shows the $37 link with no card above it; no page the judge reached references uniqueness-visibility.
+  - The guest reveal (/zone-of-genius/assessment/step-4) shows no $37 option and no message about where it appears (the row says this is a funnel call, in the pile; the second fix item allowed that if the row said why: it does, but the player still meets a dead end).
+  - The offer page /ru/ and /es/activate-top-talent keeps the whole offer in English next to a translated rail.
+- **1 · Player path and quests: FAIL.** The $37 option is not reachable by taps for a guest, and for a signed-in player with a saved result the card is not shown.
+- **2 · Shifts: PASS.** **3 · Hidden initiation: PASS** (not named).
+- **4 · Cult check: PASS for the picture** (RU and ES are now in the player's language); the offer page around it stays English in RU and ES.
+- **5 · Design: PASS** for the picture (finished, one accent, real photo). Phone legibility is judged from the builder's 360 px screenshots only.
+- **6 · Live walk: FAIL.** Desktop done three times; the phone width cannot be set in the judge's browser and the card was not seen live, so the walk does not show the contract.
+- **Fix:** (1) show the card where a player sees the $37 option on every path that has one: fresh reveal (signed in), the saved-pattern view of appleseed and /activate-top-talent, with RU and ES; or point the guest and saved-pattern views to the page that has it, in words; (2) translate the /ru/ and /es/ offer text; (3) name in the issue the exact URL and account state where the card shows, so the judge can open it; (4) then set the row to «merged … waits on the judge» again.
+- Note: this is the second FAIL on this row; the first reasons (English picture in RU and ES) are fixed, the new reason is that the card is not found live. A third FAIL for «card not reachable» goes to the pile.
+
 ### 2026-12-19 20:50 MST · FAIL
 Checked: PR [#762](https://github.com/alexanderkonst/evolver-grid-site/pull/762) (merged 19:33 MST, issue #759); live bundle `assets/index-DPITuR_p.js` contains `uniqueness-visibility`; the card image `/infographics/book/see-yourself/uniqueness-visibility.png` returns 200 (1080×1350). Walked in a browser on desktop width only: (a) signed out, first-time player from the home page by taps, 26 taps to the assessment reveal; (b) signed in (the owner's saved login), the reveal page `/zone-of-genius/appleseed`, EN, RU, ES, with a reload. No payment link followed.
 
@@ -281,3 +306,24 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 - **5 · Design to the etalon bar: PASS.** Files follow the etalon template (front matter, wizard, calibration); marked DRAFT v0.1 awaiting Sasha's yes, which is honest.
 - **6 · Live walk: n.a.** Docs only, contract says Bar 6 not applicable.
 - **Notes (not failing):** the 3D file names the components without their folder (`src/components/game/`); worth adding. Row says «two references to the Door Sign»; both point to the file.
+
+---
+
+<a id="row-26"></a>
+## Row 26 · Site logo from our hand-drawn logos, in gold
+
+### 2026-12-20 01:20 MST · FAIL
+Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795) (merged 00:14 MST, 48 files), live site: favicon-32x32, apple-touch-icon and opengraph-image-v6.png on findyourtoptalent.com are byte-identical to the PR's files (md5), the bundle carries gold-mark-en / ru / es. Walked by an independent browser reviewer, signed out, from the home page by taps, EN, RU, ES, desktop width.
+
+- **Contract (Accept):** **FAIL** on four items.
+  - PASS: a gold hand-drawn mark is the hero of the home page in EN, RU, ES, on a transparent background, crisp; the before/after files are kept in the PR.
+  - FAIL «gold logo live in header»: the game shell top bar shows a small round medallion (gold ring, wireframe icosahedron) on a dark disc, soft at ~30 px; it is not the hand-drawn mark. The home page has no header logo.
+  - FAIL «favicon … crisp at 16 px, transparent background»: favicon-32x32.png is a gold glyph on a white square.
+  - FAIL «gold … on EN/RU/ES»: the ES hero mark is two-tone, «Y» gold and «O» silver.
+  - FAIL «share image updated»: opengraph-image-v6.png is a dark rectangle with four gold runes, no name or tagline, unreadable to an outsider.
+  - Not checked: mobile (the judge's browser cannot set phone width; the PR has 360 px screenshots, not walked live).
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS for the hero** (temple, runes, crystal), **FAIL as a system**: the mark changes shape between hero and top bar.
+- **5 · Design: FAIL.** The logo system is not finished: two different marks, a white-box favicon, a half-silver ES mark, an unreadable share image.
+- **6 · Live walk: FAIL.** Desktop done; phone not done.
+- Not counted against the row: untranslated English body text on /ru and /es home and English tab titles are older and belong to other rows.
+- **Fix:** (1) use the hand-drawn gold mark in the shell top bar (or say in DECISIONS.md why the medallion stays and drop «header» from the Accept); (2) favicon and app icon on a transparent background, checked at 16 px; (3) the ES mark all gold; (4) a share image with the mark and the site name; (5) attach phone-width screenshots of the header; (6) then set the row to «merged … waits on the judge» again.

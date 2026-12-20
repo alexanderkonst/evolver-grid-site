@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
-import { BiologicClockFace, labelHeightEm, labelIsSingle, phaseWord } from "../BiologicClock";
+import { BiologicClockFace, phaseWord } from "../BiologicClock";
 
 /**
  * Issue #626 item 3: the week words are the decided ones (spec; commits 7c52860, 69c0924) on every surface.
@@ -76,37 +76,6 @@ describe("week words (issue #626 item 3)", () => {
   });
 
   it("no surface of the clock still says «threshold»", () => {
-    for (let i = 0; i < 7; i++) expect(render(i, { view: 3 }).toLowerCase(), `day ${i}`).not.toContain("threshold");
-  });
-});
-
-describe("Year and Day labels (issue #626 item 5)", () => {
-  it("a label whose name and word are the same string is one line", () => {
-    expect(labelIsSingle("day", "day")).toBe(true);
-    expect(labelIsSingle("Day", " day ")).toBe(true);
-    expect(labelIsSingle("day", "evening")).toBe(false);
-    expect(labelHeightEm("day", "day")).toBeLessThan(labelHeightEm("day", "evening"));
-  });
-
-  it("at 14:52 the part of the day is «day»: view 3 draws it once, with no «day / day» pair", () => {
-    const html = render(6, { view: 3, size: 300 });
-    const label = new RegExp('data-plasma-label="day".*?</g>', "s").exec(html)?.[0] ?? "";
-    expect(label).not.toBe("");
-    const texts = [...label.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].trim());
-    expect(texts).toEqual(["day"]);
-    // the one line is the bold word, in the part-of-day colour
-    expect(label).toMatch(/bio-clock__plasma-label--word/);
-    expect(label).not.toMatch(/bio-clock__plasma-label--name/);
-  });
-
-  it("in the evening the pair stays: «day / evening»", () => {
-    const t = new Date(2026, 10, 29, 19, 30).getTime();
-    const html = renderToStaticMarkup(
-      <MemoryRouter>
-        <BiologicClockFace cycles={getAllCyclesV2(t, "1985-01-04")} nowMs={t} birthday="1985-01-04" view={3} size={300} />
-      </MemoryRouter>,
-    );
-    const label = new RegExp('data-plasma-label="day".*?</g>', "s").exec(html)![0];
-    expect([...label.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].trim())).toEqual(["day", "evening"]);
+    for (let i = 0; i < 7; i++) expect(render(i).toLowerCase(), `day ${i}`).not.toContain("threshold");
   });
 });
