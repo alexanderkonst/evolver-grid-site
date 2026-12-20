@@ -8,6 +8,22 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-9"></a>
+## Row 9 · Console visual design
+
+### 2026-12-19 21:37 MST · PASS for slice 2 (the oracle surface, PR #789); the row is not done, slices 3 to 6 are not built
+Checked: PR #789 ([link](https://github.com/alexanderkonst/evolver-grid-site/pull/789), squash c685ecb), contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md#row-9--console-visual-design), design doc [visual-design-v0.md](../specs/console/visual-design-v0.md) §6a, the six Bar conditions. Live bundle on findyourtoptalent.com carries the slice (`instrument-footer`, `air-arc`, `yourAiInstrument.you` found in assets/index-DC2us1NS.js). Walked by two independent browser reviewers, desktop only: (A) signed out as a first-time player, (B) signed in with a saved account as a tester, read-only, no message sent.
+- Contract (Когда · Было: мог · Стало: могу): PASS for the slice. The panel opens from the My AI pin; header is back, crystal, title, close; the Console tab shows a dial with five stations, «LAP 1 · 0 OF 5», one lit next move and four dashed locked stations with lock lines. The doc order synthesis, design, build is on file (visual-design-v0.md, #763 and #789). Row-level acceptance is NOT met yet: slices 3 to 6 (§7) are unbuilt.
+- 1 · Serves the player path and quests: PASS. It is the player's own AI and Console chain, the place where the next move is shown.
+- 2 · Shift on the skill tree in rule 11 form: PASS. Contract in the doc §0 and in the row contract; the slice shows no new shift of its own.
+- 3 · Hidden initiation without naming it: n.a. for a restyle; nothing named, nothing removed.
+- 4 · Cult check, plain words: PASS. «I'm on every screen. Write to me, or open an app below.» No hype, no emoji; RU and ES panel text complete.
+- 5 · Design to the etalon bar: PASS with notes. One material (glass over the blurred world), engraved arc, unboxed conversation lines, dashed locked stations; legible over dark and bright parts of the world. Notes: the Conversation tab is empty until the player writes; the tab does not remember the last tab; no deep link.
+- 6 · Walked live, tester and first-time player, phone and desktop: PASS on desktop, phone NOT checked (the review browser cannot resize or emulate a phone). First-time guest: the pin answers «Your instrument isn't with you yet» until top talent, mission and assets are saved, so a signed-out newcomer cannot see the panel; this is the existing design gate, not a slice 2 bug. Builder's own phone screenshots (390x844) are in the PR.
+- Walk (tester + first-time person, phone + desktop): partial, as above.
+- Fix (small, none blocks): ES «Vibe Code» left in English; the tab pills, replay icon, back and close look under 44 px in the screenshots (the code says 44; measure on a phone); the moon-dial «Clock finish: Moonlit clay. Tap for next» is English in RU and ES (outside this slice, noted for row 12); accessible names of locked stations run label and state together.
+- Status: the row stays «in progress»; this verdict covers slice 2 only. Each next slice is judged on its own, and the row becomes done after slices 3 to 6 or after a decision to cut them.
+
 <a id="row-15"></a>
 ## Row 15 · Honest judge
 
@@ -204,3 +220,27 @@ Checked: PR [#762](https://github.com/alexanderkonst/evolver-grid-site/pull/762)
 - **6 · Live walk: FAIL.** Desktop done twice (guest and signed in); phone not done; the guest path to the $37 option does not exist on the assessment route.
 - Not counted against the row: the sidebar item «power-up, $37» leads to a page without the option; `?path=build` is dropped by the app's own redirect; both older.
 - **Fix:** (1) make RU and ES variants of the card (or put the card's words in the page text and keep the picture wordless), (2) make the assessment reveal show the same option and card, or say in the row that it is shown only after sign-in and why, (3) attach phone-width screenshots of both reveal pages to the issue (the e2e phone project can produce them), and make the eyebrow and labels larger so they read at 360 px, (4) then set the row to «merged … waits on the judge» again.
+
+---
+
+<a id="row-14"></a>
+
+## Row 14 · Homes for three design etalons
+
+### 2026-12-19 22:05 MST · PASS
+Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767) on main (docs and `public/etalons.json` only): [door-sign.md](../templates/door-sign.md), [design-process.md](../templates/design-process.md), [lightweight-3d-objects.md](../templates/lightweight-3d-objects.md). Judged as documents, read-only; no browser walk, the row has no screen.
+
+- **Contract: PASS.** Когда делаю вывеску, процесс дизайна или лёгкий 3D-объект · Было: каждый раз заново · Стало: открываю один эталон из роутера.
+  - PASS: three files in `docs/templates/`, each with `protocol: etalon/v1` front matter, `parent: meta-template`, and a `template-creation.md` reference (2 each).
+  - PASS: the router lists all three (lines for design-process, door-sign, lightweight-3d-objects); `registry.md`, `README.md` and `public/etalons.json` list them too. Not orphans.
+  - PASS: `cult-icon.md` and `hand-letters/DECISIONS.md` point to `door-sign.md`; the other references in `hand-letters/RESTORATION.md` and `kit/README.md` were touched too.
+  - PASS: design-process step 2 links `conceptual-architecture.md`; all 15 relative links in the three files resolve (HTTP 200, checked by script).
+  - PASS: Sasha's words are verbatim: 11 quotes (door sign 2026-12-08, design-process six steps and the two later additions, 3D 2026-11-27) found in the files by exact string match.
+  - PASS: the 3D file is written from the code: `ElementCrystal.tsx` and `AirOctahedron.tsx` exist (in `src/components/game/`), and the light vector `[-0.45, 0.6, 0.66]` it describes is in both sources.
+- **1 · Player path and quests: n.a.** Design-process docs for the builder, not a player screen; they serve the path by making its pieces (the door sign, the crystals) repeatable.
+- **2 · Shifts on the skill tree: PASS.** Each file opens with Когда · Было · Стало.
+- **3 · Hidden initiation: PASS (not named).** The door sign is a threshold, nothing says «initiation».
+- **4 · Cult check: PASS.** Plain words; each file states the first run (Я / I / YO letters; the element crystals).
+- **5 · Design to the etalon bar: PASS.** Files follow the etalon template (front matter, wizard, calibration); marked DRAFT v0.1 awaiting Sasha's yes, which is honest.
+- **6 · Live walk: n.a.** Docs only, contract says Bar 6 not applicable.
+- **Notes (not failing):** the 3D file names the components without their folder (`src/components/game/`); worth adding. Row says «two references to the Door Sign»; both point to the file.

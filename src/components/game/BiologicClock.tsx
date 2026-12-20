@@ -240,13 +240,14 @@ export const FINISH_STYLE: Record<Finish, { name: string; tile: string; word: st
   dry: { name: "Dry clay", tile: "clay-dry.webp", word: "wordmark-dry.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#998f85", groove: { floor: "#4a423a", shade: "#231d17", lip: "#f4eadb" } },
   moonlit: { name: "Moonlit clay", tile: "clay-moonlit.webp", word: "wordmark-moonlit.webp", ink: "#efe9dc", bg: 0.075, tone: "light", dim: true, base: "#505767", groove: { floor: "#1e222d", shade: "#090c14", lip: "#c4d0ee" } },
 };
-/** The day word's colour per finish: light chakra tone on dark clay (Thursday #c9b6ff), deep chakra tone on beige (Thursday #4a2a78). */
+/** The day word's colour per finish: the same cream-gold as the moon words on Moonlit (L-7, the picture); the deep chakra tone on beige (Thursday #4a2a78). */
 export const dayWordColour = (finish: Finish, day: number): string => {
   const style = FINISH_STYLE[finish];
-  if (finish === "moonlit" && day === 3) return "#c9b6ff"; // Sasha's Thursday, rgb(201, 182, 255)
+  // L-7 (§0, the picture): on Moonlit all four centre lines are one cream-gold, the day words included («saturday / structure» is cream, not yellow)
+  if (finish === "moonlit") return style.ink;
   // beige clay: Sasha's deep Thursday #4a2a78 is 3.7:1 on the measured tile (5.5:1 on the #c4b4a0 he specified it for), so it is
   // darkened just to AA like the other days
-  if (finish !== "moonlit" && day === 3) return reachContrast("#4a2a78", style.bg, "#000000");
+  if (day === 3) return reachContrast("#4a2a78", style.bg, "#000000");
   return reachContrast(WEEK_COLOURS[day], style.bg, style.tone === "light" ? "#ffffff" : "#000000");
 };
 /** The same seven colours for words on the default finish (Moonlit). */
@@ -843,18 +844,40 @@ export const MOON_SEAM = {
   coreW: 1.1, glowW: [2.2, 1.8] as readonly number[], glowOpacity: [0.34, 0.6] as readonly number[], coreOpacity: 0.95,
 } as const;
 /**
- * Guilloché on the centre plate: a rose of fine ellipses turned about the centre (the look of an engine-turned dial), under the words and the
- * emblem. The live dial had no vector guilloché to measure «2× more visible» against, so the baseline is the 0.11 hairline of the sketch before
- * v12; contrast was doubled (0.22, 0.2 unit) and still read as a smooth disc at 200 px. Finish fixes (#661): opacity 0.45 and 0.3 unit so the
- * rose is seen at 200 px and at 1280; under each centre word a mask (`dim`, a share of full strength) takes the lines down, so the words keep
- * their 4.5:1. Ink follows the clay.
+ * Guilloché on the centre plate (L-9, §0): a fine engine-turned rose over the whole plate, under the words and the emblem, as in Sasha's picture.
+ * Rings of one constant ON-SCREEN pitch (`pitchPx` CSS px between neighbouring rings at 200 px and at 716 px alike, `widthPx` thick), each ring
+ * a gentle wave (`lobes` lobes, amplitude `wave` × the pitch) whose phase steps by `phaseStep` per ring, so neighbours weave into the rose.
+ * The pitch stays well above one device pixel, so it never beats against the pixel grid (no moiré). No plate, no mask, no dimming under the
+ * words (L-7): the lines are fine and soft enough for the words to read straight on them. Ink follows the clay.
  */
 export const GUILLOCHE = {
-  lines: 48, rx: 49.5, ry: 27, width: 0.3, baselineOpacity: 0.11, opacity: 0.45, dim: 0.2,
-  /** The dim box round a centre word: a share of the font size above and below the line's centre, and the room the word may take sideways. */
-  boxHalfH: 0.62,
+  /** The rose runs from just inside the emblem out to the Week ring's inner edge (r 51) less the groove, in viewBox units. */
+  rInner: 6, rOuter: 46.5,
+  pitchPx: 2.6, widthPx: 0.55, opacity: 0.3,
+  lobes: 36, wave: 0.5, phaseStep: 1.7, steps: 216,
   ink: { wheel: "#2b2620", dry: "#2b2620", moonlit: "#e4dbc6" } as Record<Finish, string>,
 } as const;
+
+/** The rose's rings for a dial whose one viewBox unit is `unitPx` CSS px: constant pitch on screen, so the line count follows the dial's size. */
+export const guillocheRose = (unitPx: number): { pitch: number; width: number; rings: string[] } => {
+  const u = Math.max(0.25, unitPx);
+  const pitch = Math.round((GUILLOCHE.pitchPx / u) * 20) / 20; // viewBox units, a clean 0.05 step so a resize does not churn
+  const width = Math.round((GUILLOCHE.widthPx / u) * 100) / 100;
+  const n = Math.floor((GUILLOCHE.rOuter - GUILLOCHE.rInner) / pitch);
+  const amp = GUILLOCHE.wave * pitch;
+  const rings: string[] = [];
+  for (let i = 0; i <= n; i++) {
+    const r0 = GUILLOCHE.rInner + i * pitch;
+    const pts: string[] = [];
+    for (let k = 0; k < GUILLOCHE.steps; k++) {
+      const th = (k / GUILLOCHE.steps) * 2 * Math.PI;
+      const r = r0 + amp * Math.sin(GUILLOCHE.lobes * th + i * GUILLOCHE.phaseStep);
+      pts.push(`${k === 0 ? "M" : "L"}${f(C + r * Math.sin(th))} ${f(C - r * Math.cos(th))}`);
+    }
+    rings.push(`${pts.join("")}Z`);
+  }
+  return { pitch, width, rings };
+};
 
 /** Sockets run top → bottom beside the crown: wheel (top), dry (middle), moonlit (bottom). */
 /** The finish's socket, in turns from 12 o'clock: wheel at the top of the crown, dry in the middle (3 o'clock), moonlit at the bottom. */
@@ -1253,6 +1276,7 @@ export const BiologicClockFace = ({
   const unitPx = dialPx / 200; // one viewBox unit, in px
   const centreFont = Math.max(CENTRE_FONT_RATIO * 200, (CENTRE_FONT_MIN_PX * 200) / dialPx);
   const centreMax = (line: number) => centreWidth(line, centreFont);
+  const rose = useMemo(() => guillocheRose(unitPx), [unitPx]);
 
   const moonNow = lunar.segmentIndex; // the engine's index (New Moon = 0): the key of words, colours and icons
   const moonPos = moonDisplayPosition(moonNow); // where it sits on the ring: Fading Half (phase 1) = 0, at 12 o'clock
@@ -1420,20 +1444,6 @@ export const BiologicClockFace = ({
             <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
             {discs.map((d, i) => <circle key={i} cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill="#000" />)}
           </mask>
-          {/* The guilloché is dimmed under the four centre words (full strength everywhere else) */}
-          <mask id={`bc-guilloche-dim-${uid}`} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
-            <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
-            {CENTRE_LINES.map((line, i) => {
-              const w = centreMax(line);
-              const h = 2 * GUILLOCHE.boxHalfH * centreFont;
-              return (
-                <rect
-                  key={i} data-guilloche-dim={i} x={f(C - w / 2)} y={f(C + line * 200 - h / 2)} width={f(w)} height={f(h)} rx={f(h / 2)}
-                  fill={`rgb(${Math.round(GUILLOCHE.dim * 255)},${Math.round(GUILLOCHE.dim * 255)},${Math.round(GUILLOCHE.dim * 255)})`}
-                />
-              );
-            })}
-          </mask>
         </defs>
 
         {/* ── The carved Moon and Week channels: vector arcs in the plain clay, under every ring ── */}
@@ -1446,10 +1456,8 @@ export const BiologicClockFace = ({
           ))}
           <circle cx={C} cy={C} r={MOON_SEAM.rimR} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={MOON_SEAM.coreW} />
         </g>
-        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} mask={`url(#bc-guilloche-dim-${uid})`} aria-hidden="true">
-          {Array.from({ length: GUILLOCHE.lines }, (_, i) => (
-            <ellipse key={i} cx={C} cy={C} rx={GUILLOCHE.rx} ry={GUILLOCHE.ry} transform={`rotate(${f((i * 180) / GUILLOCHE.lines)} ${C} ${C})`} />
-          ))}
+        <g className="bio-clock__guilloche" data-pitch-px={GUILLOCHE.pitchPx} fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={rose.width} aria-hidden="true">
+          {rose.rings.map((d, i) => <path key={i} d={d} />)}
         </g>
 
         {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, one burn-down gradient (yellow → amber) by position, a gap between sections ── */}
