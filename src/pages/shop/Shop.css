@@ -59,7 +59,7 @@
 }
 @keyframes shop-breath { from { opacity: 0.35; } to { opacity: 1; } }
 
-.shop__body { grid-area: body; display: grid; gap: 20px; align-content: start; }
+.shop__body { grid-area: body; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; min-width: 0; }
 .shop__headline {
   margin: 0; font-weight: 400; font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.08; letter-spacing: -0.01em;
   max-width: 16ch; text-wrap: balance;
@@ -67,13 +67,16 @@
 
 /* The three ways to take an offer: plain rows between hairlines, no cards. */
 .shop-ways { list-style: none; margin: 0; padding: 0; display: grid; max-width: 34rem; border-top: 1px solid var(--shop-hair); }
-.shop-ways__item { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: baseline; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--shop-hair); }
-.shop-ways__line { grid-column: 1 / -1; }
+.shop-ways__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; gap: 2px 16px; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--shop-hair); }
+/* Row 22: the three lines of an example card sit under its name and price, the same look as the owner's preview card. */
+.shop-ways__lines { grid-column: 1 / -1; margin: 6px 0 0; display: grid; gap: 8px; }
+.shop-line { display: grid; gap: 2px; }
+.shop-line__label { margin: 0; font-family: var(--shop-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--shop-ink-2); }
+.shop-line__text { margin: 0; font-size: 1.0625rem; line-height: 1.35; color: var(--shop-ink-2); overflow-wrap: anywhere; }
 .shop-ways__price { font-family: var(--shop-mono); font-size: 1rem; letter-spacing: 0.08em; color: var(--shop-gold, var(--shop-ink)); }
 .shop-ways__cap { margin: 0 0 8px; font-family: var(--shop-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--shop-ink-2); }
 .shop__ladder { margin: 8px 0 0; max-width: 34rem; font-size: 1.1rem; line-height: 1.4; color: var(--shop-ink-2); }
 .shop-ways__name { font-size: 1.3rem; line-height: 1.2; color: var(--shop-ink); }
-.shop-ways__line { font-size: 1.05rem; line-height: 1.4; color: var(--shop-ink-2); }
 
 /* The empty bay: a niche, grey and open, with one button (shop-of-shops §5). */
 .shop-bay {
@@ -163,7 +166,7 @@
 /* The viewport is not the page: from 1024px the rails take 560px, so two columns need the content area (880px), not 880px of screen. */
 @media (min-width: 880px) and (max-width: 1023px), (min-width: 1440px) {
   .shop__wrap { padding: 28px 32px calc(var(--chat-clearance, 72px) + 2rem); gap: 32px 56px; }
-  .shop--hall .shop__wrap { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); grid-template-areas: "head head" "arch body"; align-items: center; }
+  .shop--hall .shop__wrap { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); grid-template-areas: "head head" "arch body"; align-items: center; }
   .shop-arch { justify-self: start; }
   .shop__headline { font-size: 3rem; max-width: 18ch; }
   .shop--open .shop__wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); grid-template-areas: "head head" "form preview"; }

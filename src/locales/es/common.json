@@ -553,15 +553,27 @@
       "ways": {
         "ai": {
           "name": "Con tu IA",
-          "line": "Lo recorres con tu IA, a tu ritmo."
+          "forWhom": "Te gusta avanzar a tu propio ritmo.",
+          "how": "Tu IA te guía paso a paso.",
+          "when": "quiero un primer resultado hoy",
+          "before": "esperar el tiempo de otra persona",
+          "after": "lograrlo con mi IA"
         },
         "author": {
           "name": "Con quien lo creó",
-          "line": "Una sesión con la persona que lo creó."
+          "forWhom": "Quieres a tu lado a quien lo creó.",
+          "how": "Una sesión en vivo con el autor, solo tú.",
+          "when": "estoy atascado a solas",
+          "before": "dar vueltas en círculo",
+          "after": "ver mi próximo paso con el autor"
         },
         "container": {
           "name": "En su contenedor",
-          "line": "Un grupo o un programa 1:1 con quien lo creó."
+          "forWhom": "Quieres ir a fondo y que te sostengan.",
+          "how": "Un grupo o programa 1:1 con el autor, durante semanas.",
+          "when": "quiero un cambio duradero",
+          "before": "empezar y parar a solas",
+          "after": "terminarlo con el grupo del autor"
         }
       }
     },
@@ -10555,60 +10567,100 @@
   },
   "courseCard": {
     "consciousness-meets-science": {
-      "forWhom": "Has vivido momentos que no puedes explicar, y también confías en la ciencia.",
-      "how": "{{n}} videos cortos de unos 2 minutos, con una práctica breve después de cada uno.",
-      "when": "un momento que no puedo explicar se encuentra con la ciencia",
-      "before": "elegir solo entre cabeza y corazón",
-      "after": "distinguir lo establecido por la ciencia de la hipótesis"
+      "title": "La conciencia se encuentra con la ciencia",
+      "name": "La conciencia se encuentra con la ciencia",
+      "tagline": "La intuición interior y el conocimiento científico son dos caras de la misma moneda.",
+      "forWhom": "Has vivido momentos inexplicables y confías en la ciencia.",
+      "how": "{{n}} videos cortos de 2 minutos, con una práctica tras cada uno.",
+      "when": "un momento que no puedo explicar",
+      "before": "elegir entre cabeza o corazón",
+      "after": "distinguir hecho de hipótesis"
     },
     "nature": {
-      "forWhom": "Hay días en que nada se mueve, y te preguntas si algo anda mal contigo.",
-      "how": "{{n}} episodios cortos de unos 90 segundos, con una pregunta para tu IA después de cada uno.",
+      "title": "Naturaleza",
+      "name": "Naturaleza",
+      "tagline": "Te alinea con los ritmos naturales",
+      "forWhom": "Hay días en que nada se mueve, y no sabes por qué.",
+      "how": "{{n}} episodios de 90 segundos, con una pregunta para tu IA.",
       "when": "un día se siente plano",
-      "before": "empujarme solo contra mi propia energía",
-      "after": "leer mis cuatro ritmos en menos de un minuto y planear con ellos"
+      "before": "solo empujarme a la fuerza",
+      "after": "leer mis ritmos y planear el día"
     },
     "activate-your-dormant-potential": {
-      "forWhom": "Quieres crecer a propósito, no por accidente.",
-      "how": "{{n}} videos cortos y {{m}} prácticas de audio guiadas, a tu ritmo.",
+      "title": "Tu potencial en despliegue",
+      "name": "Tu potencial en despliegue",
+      "tagline": "Creces primero, y los resultados llegan después.",
+      "forWhom": "Quieres que tu crecimiento sea una elección.",
+      "how": "{{n}} videos cortos y {{m}} prácticas de audio, a tu ritmo.",
       "when": "quiero crecer a propósito",
       "before": "crecer solo por accidente",
-      "after": "ver cinco caminos de crecimiento en un mapa y elegir el mío"
+      "after": "elegir mi camino en un mapa"
     },
     "founder-academy": {
-      "forWhom": "Estás construyendo algo propio y quieres crecer como persona mientras construyes.",
-      "how": "Grabado: 5 sesiones de unas 2 horas, de la primera cohorte en vivo.",
+      "title": "Founder Academy",
+      "name": "Founder Academy",
+      "tagline": "Un mapa de cómo crecemos, para que el crecimiento se acelere, y una guía para construir desde tu genio.",
+      "forWhom": "Construyes algo propio y quieres crecer mientras lo haces.",
+      "how": "Grabado: 5 sesiones de unas 2 horas.",
       "when": "empiezo a construir algo propio",
-      "before": "solo adivinar para qué estoy hecho",
-      "after": "nombrarlo y empezar a convertirlo en trabajo"
+      "before": "solo adivinar para qué sirvo",
+      "after": "nombrarlo y convertirlo en trabajo"
     },
     "integral-mystery-school": {
-      "forWhom": "Terminaste Founder Academy y quieres liderar desde el propósito y la misión.",
-      "how": "Grabado: 5 sesiones de unas 2 horas, después de Founder Academy.",
-      "when": "quiero liderar desde el propósito y la misión",
-      "before": "tener lo que sé de mí en piezas sueltas",
-      "after": "actuar desde una brújula, con marcos prácticos de liderazgo"
+      "title": "Integral Mystery School",
+      "name": "Integral Mystery School",
+      "tagline": "Integra conciencia, tecnología y negocio en uno.",
+      "forWhom": "Terminaste Founder Academy y quieres liderar con propósito.",
+      "how": "Grabado: 5 sesiones de unas 2 horas, tras Founder Academy.",
+      "when": "quiero liderar con propósito y misión",
+      "before": "conocerme solo en piezas sueltas",
+      "after": "actuar desde una sola brújula"
     },
     "activation-of-inner-vision": {
-      "forWhom": "Tienes una situación real delante y quieres verla desde todos los lados.",
-      "how": "{{n}} videos cortos, cada uno termina con una práctica sobre tu propia situación real.",
+      "title": "Microcurso avanzado: Activación de la visión interior",
+      "name": "Activación de la visión interior",
+      "tagline": "Ver cualquier situación completa, desde 27 posiciones, y dejar que la visión aterrice como un solo acto.",
+      "forWhom": "Tienes una situación real y quieres verla entera.",
+      "how": "{{n}} videos cortos, cada uno con práctica sobre tu situación.",
       "when": "tengo delante una situación real",
-      "before": "verla solo desde el lado que ya conozco",
+      "before": "verla desde un solo lado",
       "after": "verla entera desde 27 posiciones"
     },
     "inspirited-leadership": {
-      "forWhom": "Lideras algo, o sientes el llamado, y quieres que nazca del espíritu.",
-      "how": "{{n}} episodios cortos de unos 90 segundos, con una pregunta para tu IA después de cada uno.",
-      "when": "lidero algo, o siento el llamado a hacerlo",
+      "title": "Liderazgo inspirado",
+      "name": "Liderazgo inspirado",
+      "tagline": "Une espíritu y liderazgo en ti",
+      "forWhom": "Lideras o sientes el llamado, y quieres que nazca del espíritu.",
+      "how": "{{n}} episodios de 90 segundos, con una pregunta para tu IA.",
+      "when": "lidero o siento el llamado",
       "before": "liderar solo desde la estrategia",
-      "after": "encontrar mi estilo de liderazgo y qué estoy aquí para liderar"
+      "after": "hallar mi estilo y qué liderar"
     },
     "live-group": {
-      "forWhom": "Prefieres aprender en vivo, con gente, y no a solas con grabaciones.",
-      "how": "En vivo, en grupo y con Aleksandr, durante un mes, por los dos cursos.",
-      "when": "quiero hacer los dos cursos con otras personas",
-      "before": "ver grabaciones a solas con mis preguntas",
-      "after": "traer mis preguntas a la sala en vivo"
+      "title": "Grupo en vivo",
+      "name": "Grupo en vivo",
+      "tagline": "Founder Academy e Integral Mystery School, en vivo, juntos.",
+      "forWhom": "Prefieres aprender en vivo, con gente, y no a solas.",
+      "how": "En vivo, en grupo con Aleksandr, un mes, los dos cursos.",
+      "when": "quiero aprender con otras personas",
+      "before": "ver grabaciones a solas",
+      "after": "preguntar en la sala, en vivo"
+    }
+  },
+  "courseStore": {
+    "back": "← Aprendizaje",
+    "title": "Cursos",
+    "sub": "Cada curso da un resultado. Elige el que quieres.",
+    "level": "Nivel",
+    "category": "Categoría",
+    "all": "Todos",
+    "empty": "Ningún curso coincide con estos filtros.",
+    "list": "Cursos",
+    "action": {
+      "start": "Empezar",
+      "startAria": "Empezar: {{name}}",
+      "telegram": "Escribir por Telegram",
+      "waitlist": "Unirme a la lista de espera"
     }
   }
 }

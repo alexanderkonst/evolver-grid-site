@@ -17,6 +17,7 @@ import es from "@/locales/es/common.json";
 /** Roadmap row 22: every card carries three short lines, For whom · How it works · The shift (rule 11), in EN / RU / ES. */
 const catalogs = { en, ru, es } as const;
 const PARTS = ["forWhom", "how", "when", "before", "after"] as const;
+const WAYS = ["ai", "author", "container"] as const;
 const vars = (s: string) => (s.match(/\{\{(\w+)\}\}/g) ?? []).sort();
 
 describe("course card data (row 22)", () => {
@@ -153,5 +154,73 @@ describe("the shop listing card's three lines (row 22)", () => {
         expect(s.preview[k].trim().length, `${lng} shop.preview.${k}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("judge fix, second pass (row 22)", () => {
+  const counts = (html: string, re: RegExp) => (html.match(re) ?? []).length;
+
+  it("the three example cards of the Shop hall carry the three lines, within the limits, in every language", () => {
+    for (const lng of ["en", "ru", "es"] as const) {
+      const ways = catalogs[lng].shop.hall.ways;
+      const factor = lng === "en" ? 1 : 1.4;
+      for (const way of WAYS) {
+        for (const p of PARTS) {
+          const text = ways[way][p] as string;
+          expect(text.trim().length, `${lng} ${way}.${p}`).toBeGreaterThan(0);
+          expect(text.length, `${lng} ${way}.${p}`).toBeLessThanOrEqual(Math.ceil(CARD_LIMITS[p] * factor));
+        }
+      }
+    }
+  });
+
+  it("every course has a translated title, name and tagline in ru and es", () => {
+    for (const c of COURSE_SALES) {
+      for (const lng of ["en", "ru", "es"] as const) {
+        const row = catalogs[lng].courseCard[c.slug as keyof typeof en.courseCard];
+        for (const k of ["title", "name", "tagline"] as const) expect((row[k] as string).trim().length, `${lng} ${c.slug}.${k}`).toBeGreaterThan(0);
+      }
+      expect(en.courseCard[c.slug as keyof typeof en.courseCard].tagline, c.slug).toBe(c.promise);
+    }
+  });
+
+  for (const [lng, words, english] of [
+    ["ru", ["Курсы", "Уровень", "Раздел", "Все"], ["Level", "Category", ">Courses<", ">All<", "Each one is an app"]],
+    ["es", ["Cursos", "Nivel", "Categoría", "Todos"], ["Level", "Category", ">Courses<", ">All<", "Each one is an app"]],
+  ] as const) {
+    it(`${lng}: the page chrome, the chips, the names and the actions are in the reader's language`, () => {
+      const html = renderIn(lng);
+      for (const w of words) expect(html, `${lng} ${w}`).toContain(w);
+      for (const e of english) expect(html, `${lng} leaks «${e}»`).not.toContain(e);
+      for (const c of COURSE_SALES) {
+        const row = catalogs[lng].courseCard[c.slug as keyof typeof en.courseCard];
+        expect(html, `${lng} ${c.slug} name`).toContain(row.name);
+      }
+      expect(html).not.toContain(">Start<");
+      expect(html).not.toContain("Ask on Telegram");
+      expect(html).not.toContain("Join the waitlist");
+      if (lng === "ru") expect(html).not.toContain("Fundamental"); // es keeps the same word
+      expect(html).not.toContain("Mind &amp; Consciousness");
+    });
+  }
+
+  it("every tile ends in one action: Start, Ask on Telegram or Join the waitlist", () => {
+    const html = renderIn("en");
+    const start = COURSE_SALES.filter((c) => c.cta.kind === "start").length;
+    expect(counts(html, /data-testid="store-start"/g)).toBe(start);
+    expect(counts(html, /data-testid="store-action"/g)).toBe(COURSE_SALES.length - start);
+    expect(counts(html, /data-testid="tile-foot"/g)).toBe(COURSE_SALES.length);
+    expect(html).toContain("Ask on Telegram");
+    expect(html).toContain("Join the waitlist");
+  });
+
+  it("the foot of a tile is pinned to the bottom, so the actions stand at the same depth", () => {
+    const html = renderIn("en");
+    expect(counts(html, /data-testid="tile-foot"/g)).toBe(COURSE_SALES.length);
+    expect(html).toMatch(/class="mt-auto flex[^"]*"[^>]*data-testid="tile-foot"/);
+  });
+
+  it("the store is one column", () => {
+    expect(renderIn("en")).not.toContain("sm:grid-cols-2");
   });
 });
