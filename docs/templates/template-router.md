@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: template-router
 button: "The right template, every time, without asking"
-version: 1.7.0
+version: 1.8.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -28,7 +28,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **What emerges:** artifacts of one shape across all agents; every lesson lands in one template and reaches every future use
 - **As a part of the whole:** the load-bearing joint of the architecture. Templates are the MODULE layer (methodology); the router is the `//` that connects any task to its module, so the methodology reaches the PROMPT layer (agents) without Sasha in the loop
 - **Siblings:** [README.md](./README.md) (full inventory, source of truth for what exists), [holonic-prism.md](./holonic-prism.md) (the prism every template stands on), `CLAUDE.md` §Templates first, Hark specialty `templates-first` (points to this file)
-- **Status · last reviewed:** v1.7 · 2026-12-11 (Rule 1a router and combo first, imperative; rows: new Phase Shift Technology, community mechanic; before: v1.6 · 2026-12-09: template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
+- **Status · last reviewed:** v1.8 · 2026-12-19 (honest-judge row, Sasha 17:49 CST; before: v1.7 · 2026-12-11: Rule 1a router and combo first, imperative; rows: new Phase Shift Technology, community mechanic; before: v1.6 · 2026-12-09: template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
 
 ### Awakened holon: four fields (§6a)
 - **Input:** A task, as the agent or Sasha states it, before the first word of work (Rule 1).
@@ -59,6 +59,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 | Everything after a client session: gather (Fathom, Telegram/WhatsApp, Mac photos) → mirror, Book cards, canvas, client package, testimony → one «да» → sent (combo conductor) | [after-session.md](./after-session.md) draft v0.1 (session-reflection + infographic Session series + unique-business-canvas + testimonial-clips) | The session becomes its products by itself | Craft (nearest 125) |
 | Grant / fellowship / accelerator application | [application-loop.md](./application-loop.md) | An application in your true voice | 93 Vision ↔ Viability Balancing |
 | Кнопка «Автопилот»: follow the roadmap on its own, build the next items by the etalons, document, and write the latest status into each item touched. Requirements: a roadmap file, repo access, agents (builder and checker), driver tasks (one issue per item), approval rules (the hold list: no outbound letters, warm contacts, LinkedIn, Stripe, money beyond Lovable credits, private data) | [autopilot-button.md](./autopilot-button.md) | 🛫 Autopilot: the roadmap, followed by itself |  |
+| Deciding whether anything built is done (a roadmap row, a PR, a feature, a release, a document, an etalon, a button): a separate judge who did not build it checks the contract (Когда · Было: мог · Стало: могу) and the bar, walks it live as a tester and a first-time person, and returns PASS or FAIL with evidence per line | [honest-judge.md](./honest-judge.md) | ⚖️ Honest judge: done only when someone who did not build it says so | Craft (nearest 115) |
 | A change to the Book that reaches several cards, languages or surfaces: a wording, a term, a claim, a card moved to another section (plan, apply, versions, history in `book/changes/`) | [book-change.md](./book-change.md) v1.0 (engine `docs/assets/infographics/kit/book_change.py`) | One change, the whole Book recomputed, in a version | Craft (nearest 115) |
 | Change one modular brand element across the whole site (a tagline, the game title, a name, a lockup, a share image): audit every place incl. images → scope → DoD → rebuild images from their sources → verify → publish. **DRAFT, awaiting Sasha's approval** | [brand-element-change.md](./brand-element-change.md) (DRAFT v0.1; first runs: game title #675 → PR #676, tagline #678) | One element changed, everywhere it lives, nothing left behind (candidate label) | Craft (nearest 115) |
 | Testing and QA of anything (a PR, a feature, a release, a template): check it against its etalon chain, measure with machines, outsiders and people, close every deviation into a correction | [calibration.md](./calibration.md) (children: qa-pass, roasting) | «Сверить с эталоном» | Craft (nearest 115) |

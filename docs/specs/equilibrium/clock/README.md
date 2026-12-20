@@ -1,9 +1,64 @@
 # Biologic Clock: the approved concept (the clock manual)
 
 **This is the one document that says what the clock is.** Every line here is approved by Sasha (date in brackets) or is marked otherwise. Code, tests, mockups and issues follow this file; when they disagree, this file wins and the code is the bug. The decision log, the mockups and every earlier version live in [biologic_clock_rings_spec.md](../biologic_clock_rings_spec.md) (history, not law).
-Owner: this project (Hark, «Упрощение биологических часов»). Changed only after Sasha's yes to the exact change, in the same PR as the code. Version 1.0, 2026-12-07 (from the spec up to commit 16d75d2 and the live check of main `c83d363`).
+Owner: this project (Hark, «Упрощение биологических часов»). Changed only after Sasha's yes to the exact change, in the same PR as the code. Version 2.0, 2026-12-19: **§0 Final etalon (LOCKED) added from Sasha's brief and picture; §0 wins over every line below.** Version 1.0, 2026-12-07 (from the spec up to commit 16d75d2 and the live check of main `c83d363`).
 
 Line IDs (`K-…`) are stable. Each one has a test that names it (see §10). Status words: **live** (built and checked), **approved, to build**, **agreed concept, look not approved**, **open** (Sasha decides).
+
+---
+
+## 0. Final etalon v2.0 (2026-12-19, LOCKED)
+
+**This section wins over every other line of this manual, the old spec, earlier mockups, the code and any agent's memory.** Source: [Sasha's brief, verbatim](sasha-2026-12-19.md) (2026-12-19 17:31 and 17:47 CST) and his picture [etalon/etalon-2026-12-19.jpg](etalon/etalon-2026-12-19.jpg) (dial crop [etalon-2026-12-19-dial.png](etalon/etalon-2026-12-19-dial.png)). He is away until 2027-01-05 and gives no more input: nothing here is reopened, no fork goes to him, no element is «improved» beyond what is written. When something is unclear, the picture decides; when the picture cannot decide, the etalon commit (0.1) decides.
+
+**Why this section exists** (Sasha, 17:31): «ты часто зачемто приносишь старые решения от которых мы уже вроде подвинулись дальше … ты их откатываешь к предыдущим и получается такая бесконечная гонка». Rule from now on: a **LOCKED** item is never changed, reverted, «tidied» or re-designed by any agent. A PR that touches a LOCKED item's look fails the judge unless that PR brings it closer to the picture.
+
+### 0.1 The etalon commit (find it first)
+
+The picture shows Saturday, moon «fading crescent / planning», week word «saturday / structure». That is **Saturday 2026-12-05, evening, America/Mazatlan** (moon age ≈ 26.1 days). Main at that hour was **`64e31f0`** (#656/#657, merged 2026-12-05 09:06 MST); the next clock commit `f6c463e` landed 19:55 MST, `c83d363` on 12-06.
+1. Render `64e31f0`, `f6c463e`, `c83d363` and current main with Playwright, clock frozen at `2026-12-05T17:27:00-07:00`, guest, Moonlit clay, on `/equilibrium` (390×844 and 1280×800) and `/village` (1280×800).
+2. Compare each dial crop with `etalon-2026-12-19-dial.png` (scale to the same diameter; SSIM per element: face, Moon ring, Week ring, Year ring, centre words, emblem, wordmark, crown + dots). The closest commit is **the etalon commit**; write its SHA and scores into `etalon/README.md`.
+3. Where main differs from the etalon commit in a LOCKED element, take the etalon commit's code for that element. Never take anything back from before the etalon commit.
+
+### 0.2 Places (one clock, one component, one config)
+
+Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mechanism of §14 / PR #669): **(a)** the Village map `/village`; **(b)** the stage `/equilibrium` (iPad and any big screen); **(c)** the Equilibrium product `/build/equilibrium`; **(d)** every other mount found by `grep -rn "BiologicClock\|ProfileClock\|MoonDial" src` (e.g. `/game/me/overview`). Allowed differences are only K-ONE-2 plus L-2 (background) and L-17 (open icon not on the stage). The parity test covers all mounts.
+
+### 0.3 LOCKED list (each item is checked on its own; done = matches the picture)
+
+| ID | Element | LOCKED look and behaviour | Check (judge) |
+|---|---|---|---|
+| L-1 | **Three finishes (clays) of the face** | Three themes of the dial: Moonlit (default, as in the picture), Wheel, Dry. The three restored disc clays are kept; no new clay is invented. | Crown cycles 3 → each finish renders; Moonlit matches picture SSIM ≥ 0.9 on the face |
+| L-2 | **Three backgrounds around the dial** | Three background pictures around the dial, one per theme, on the stage and the product only. **Never on the Village**: its map is the background. | Stage + product show 3 backgrounds; Village shows none |
+| L-3 | **Face texture, high resolution** | The clay grain is visible, never blurred or smeared: drawn from the originals at ≥ 1 source pixel per device pixel at every size and DPR 1–3 (w-srcset + sizes, F-2/F-3 method). Sasha: «вроде как текущая версия с этим уже все нормально» → verify, change only if it fails. | At 1280 stage DPR 2 and 390 DPR 3: source px ≥ drawn device px; grain stddev not below the etalon commit |
+| L-4 | **Crown** | Exactly the crown of the picture: right side at 3 o'clock, knurled, same size and metal. Press = next finish. | Pixel crop vs picture; press changes the finish |
+| L-5 | **Three indicator dots by the crown** | Three small round dots just left of the crown, in one vertical column, **centred on the crown's axis**; the active finish lit amber-gold, the others hollow rings, as in the picture. They never move up, down, left or right between finishes, places, sizes or themes. | Dot centres identical (±0.5 unit of the 200 viewBox) across 3 finishes × all places; colours as in the picture |
+| L-6 | **Crown hit area** | Easy to press but not oversized: at least 44×44 CSS px, at most 56×64, covering the crown and its dots, fully inside the viewport, taking no taps from the dial. | Measured hit rect in range at 390 and 1280 on every place |
+| L-7 | **Centre words: text only** | The two word pairs («fading crescent / planning», «saturday / structure») sit **straight on the face**, with **no plate, gel, frosted or glass layer** under them. Remove the four dark plates (rgb 51,51,51) added in `c83d363` and any blur/backdrop behind words. Font, size ratio, weight, cream-gold colour and spacing exactly as in the picture. | No `rect`/backdrop under words in the DOM; crop vs picture |
+| L-8 | **Nothing between the two word groups but the emblem** | No bar, strip, line or indicator in the middle of the face between the Moon words and the Week words («нету полоски посередине … нужно её убрать»). Only the eight-ray emblem in the centre, as in the picture. | DOM has no divider element in the centre; crop vs picture |
+| L-9 | **Guilloché centre and emblem** | The centre stays as it is in the picture: fine guilloché rose under the words, the gold eight-ray emblem in the middle. | Crop vs picture |
+| L-10 | **Wordmark ЭКВИЛИБРИУМ** | Carved dark wordmark on the Moon ring, top right, the colour and placement of the picture, no plate. | Crop vs picture |
+| L-11 | **Three cycles only** | Outer: **solar Year** from the player's birthday; middle: **Moon** (8 inlays); inner: **Week** (7 inlays). **No Day ring.** All share one zero at 12 o'clock and run clockwise. | DOM has exactly these 3 rings |
+| L-12 | **What is lit = what has passed** (decree) | In **all three cycles, Year, Moon and Week**, lit inlays are exactly the parts **already lived since the cycle started**: whole past inlays lit, the current inlay lit for the fraction already lived, filling in the cycle's direction, future inlays dark. Week starts **Monday 00:00** in the player's own time zone (Wednesday noon = Mon + Tue full, Wed half). Moon starts at **Intending** (Fading Half, the phase after Celebrating) at 12 o'clock. **Year** starts at the player's birthday at 12 o'clock: the lit arc is the part of the year lived since the last birthday, never the part left (Sasha, 2026-12-19 17:50 CST: «пусть солннчный год тоже показывает подсвеченным ПРОЙДЕННОЕ, не сколько осталось»). This closes O-1 and F-6: the Week no longer lights the future. | Unit tests at fixed times: Wed 12:00 local, Sun 23:59, Mon 00:01; moon at the start of Intending, mid Planning, end of Celebrating |
+| L-13 | **Moon light of the lived part: a bit brighter** | As the picture, but the lived Moon inlays are filled with moonlight **about 25% brighter** (mean luminance of the lit inlay +20–30% vs the etalon commit), still below the current moon's highlight, words and moons still readable. The only look change vs the picture besides L-7/L-8/L-14. | Luminance measured vs etalon commit in range |
+| L-14 | **Week colours** | Exactly the gamut and brightness of the picture: Mon indigo-violet, Tue red, Wed blue, Thu violet, Fri orange, Sat yellow, Sun (heart) as in the etalon commit; colourful but not loud; planet orbs as in the picture; current day glows as in the picture. | Mean colour per inlay within ΔE ≤ 3 of the picture |
+| L-15 | **Year ring, pixel for pixel** | The outer solar Year track exactly as in the picture: thin track on the rim, birthday dot at 12, its colours and spark at «now», exactly as drawn there, **with one change: the glowing arc shows the part LIVED since the birthday, from 12 clockwise to «now», not what is left** (Sasha, 2026-12-19 17:50 CST: «пусть солннчный год тоже показывает подсвеченным ПРОЙДЕННОЕ, не сколько осталось»; this overrides the «fuel gauge / burn-down» of `f6c463e`). Everything else of the Year: take the etalon commit's code. | Crop vs picture SSIM ≥ 0.9 except the arc's extent; birthday 1985-01-04: on 2026-12-19 the lit arc covers ≈ 95% from 12 clockwise, on 2027-01-05 ≈ 0% |
+| L-16 | **Moon ring drawing** | Eight segments with the small real moons as in the picture; the current moon larger as in the picture; Fading Half at 12 (pinned order). | Crop vs picture; pinned-order test |
+| L-17 | **Open the full page: one quiet icon** | Replace the big «Open Equilibrium» pill/button with **one small symbol**: noticeable, not loud, inviting. Evolver's choice (no fork): a small electrum circle (visual 28 px, hit 44 px) with a thin «open in full» glyph (arrow out of a corner), set just outside the rim at about 5 o'clock, hover/focus glow in the crown's amber, label and aria «Open Equilibrium» (en/ru/es). On the stage itself it is not shown (it already is the full page). | Pill gone; icon present on Village, product, other mounts; 44 px hit; opens `/equilibrium` |
+| L-18 | **All other elements present** | Nothing of the picture may disappear: face, rings, moons, planets, wordmark, emblem, guilloché, crown, dots, rim, door/icon. | Element checklist in the judge verdict, one line per element |
+
+### 0.4 Superseded by §0 (do not bring back)
+
+- F-4 «soft vignette under the words instead of plates» → **no vignette, no plate** (L-7).
+- O-1 ring grammar, F-6 → closed by L-12 (all three light the past).
+- Year «fuel gauge» showing what is left (`f6c463e`) → the Year lights what is lived (L-12, L-15).
+- O-4 door → closed by L-17 (quiet icon; no pill).
+- Any centre divider, text panel, Day ring, three-view toggle or second Moon readout → removed (L-8, L-11).
+- §11 «premium» concept and O-2/O-3/O-5 stay open and are **not** built in this work.
+
+### 0.5 How the work is done (Autopilot)
+
+1. Find the etalon commit (0.1). 2. Review PR #669 (step 1 fixes + parity mechanism) against §0: keep what agrees (rim, crown reach, labels, phone header, chat launcher, srcset, parity test, manual check, single config), drop what disagrees, rebase, merge. 3. One @claude issue per group: (A) words: L-7, L-8, L-9, L-10; (B) cycles: L-11, L-12, L-13, L-14, L-15, L-16; (C) crown: L-4, L-5, L-6, L-1; (D) backgrounds + texture: L-2, L-3; (E) open icon + places: L-17, 0.2. One surface per agent at a time. 4. Each PR shows, for every place, screenshots at 390 and 1280 at the frozen etalon time next to the picture, plus at «now». 5. A separate judge agent fills the §0.3 table with PASS/FAIL per L-item (all 18) and the element checklist (L-18); any FAIL returns the row. 6. When all PASS: this section's status becomes «built», the roadmap row «done», and the §13 rows it fixes «fixed». Sasha checks on 2027-01-05.
 
 ---
 

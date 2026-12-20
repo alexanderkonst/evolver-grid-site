@@ -1,0 +1,197 @@
+# Row contracts: December sequence (2026-12)
+
+`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.1 · Roadmap row 15 (a), issue #766`
+
+One line per open row of the «December sequence» table in [roadmap.md](./roadmap.md), in rule 11 form (**Когда · Было: мог · Стало: могу**), plus the acceptance checks the judge reads. The table cells are not edited; this file sits beside them. The judge ([autopilot-button.md §1.2](../templates/autopilot-button.md)) checks the contract and the six Bar conditions before any row becomes «done». Whoever builds a row never judges it.
+
+- **Source of every row:** the row's own text in the roadmap and its «Step N in detail» block. Contracts below compress that text; they add no new scope. Where the contract's wording is Evolver's reading and no source says it, it is marked *(guess)*.
+- **Rows already done** (0, 2a, 2b, 3) are not listed; they keep the status they have.
+- **Bar 6 (live walk)** applies to everything a person sees. For rows that are docs only, the judge writes «6: not applicable, docs only» and checks the files.
+- **Hold list** ([autopilot-button.md §2](../templates/autopilot-button.md)) holds for every row: nothing sent, no Stripe, no private data copied here.
+
+---
+
+## Row 1 · Unblock: stale PRs and the old QA failures
+**Когда** на пути к игре стоят старые открытые PR и красные проверки · **Было:** мог вливать работу только через чужие конфликты и красные тесты · **Стало:** могу вливать работу, и каждая красная проверка либо чинится, либо названа.
+
+**Acceptance checks**
+- Every PR in the list (#711, #710, #713, #671, #669, #650, #636, #572, #672) is merged, or closed with one line why, or held with the reason written on it.
+- Core-flow PRs #637 and #642 are untouched (held for Sasha's walk).
+- QA runs in three shards; every red test is either fixed or listed as a known failure with its issue.
+- #748 (title screen / Load Game, Jules) and #749 (page transitions, Codex) each have a PR, or went to @claude after 2026-12-20 05:50 MST.
+- Docs-only row for the PR triage; Bar 6 not applicable except for the fixes in #748 and #749, which are walked live.
+
+## Row 2c · Requirements and Fibonacci prices on all buttons and modules
+**Когда** выбираю кнопку или модуль · **Было:** мог видеть, что это, но не видел цены и того, что нужно сделать раньше · **Стало:** могу видеть цену по лестнице Фибоначчи и что нужно пройти до неё.
+
+**Acceptance checks**
+- `Requires` and `Price` columns on all 214 technology rows; `requires` and `price` on all 206 registry modules.
+- The chain map `docs/core/synthesis/button-chains-2026-12.md` is generated from the registry, not typed by hand.
+- Rules and live prices in `docs/modules/prices-2026-12.md`; price dropdown spec in `docs/specs/shop/editor.md` §10.
+- Every price is marked as Evolver's proposal until Sasha confirms (his check stays outside the judge).
+- Judge PASS recorded; the row is «merged» today and waits on the judge (docs and registry deliverable, Bar 6 not applicable).
+
+## Row 4 · Playable loop, build (4.1–4.5 and the 15-minute practice)
+**Когда** прихожу в игру на первый лунный круг · **Было:** мог открывать страницы и выбирать из меню · **Стало:** могу получить зов на луну, взять один вызов на линии Уникальности, увидеть свой сдвиг на линии и дойти до закрытого зала Экскалибура.
+
+**Acceptance checks** (one per mechanic, from «Step 4 in detail»)
+- **4.1 Sword in the stone:** a test player logs signals A–D and sees three cracks, then the open stone and the booking; Sasha gets one notification on D. The readiness rite on a phone: five DNA phrases, two signals prefilled, one email to Sasha word for word, «Ожидайте ответа…» on screen; «Да, готов» opens the stone and the Built | PMF container; a second press in the same moon sends «обновил ответы» only.
+- **4.2 Every level an initiation:** myth and mission each run Вход → Порог → Возвращение, and the «Теперь я могу…» sentence appears on the Uniqueness line.
+- **4.3 The moon call:** with the clock moved through the 8 phases, the test player answers the beats of Intending, Planning (Беру · Позже · Не моё) and Celebrating (the sentence lands on the line); beats 3–7 are optional and never nag.
+- **4.4 The Uniqueness line:** a player with reveal, myth and mission done sees those three lit, stands at «first offer» and reads its «Стало: могу…»; no XP, no comparison.
+- **4.5 One closed hall:** a new player sees the closed Excalibur hall on day one; after signal D the door opens onto the booking.
+- One 15-minute practice a day from the library buttons in Equilibrium opens from the game.
+- Bar 3 (hidden initiation, unnamed) is checked on every screen above; the word «initiation» never appears in player-facing copy. Migrations (PR #756) wait for Sasha's «ok» (pile).
+
+## Row 4b · Player path v1 and quests
+**Когда** открываю доску квестов · **Было:** мог видеть набор задач без пути · **Стало:** могу пройти один лунный круг по квестам, где каждый квест это один шаг на линии Уникальности со своим сдвигом.
+
+**Acceptance checks**
+- `docs/02-strategy/player-path-v1-quests-2026-12.md` exists and is merged (PR #757).
+- Every quest carries its shift in rule 11 (quoted from the Uniqueness line, not rewritten) and the hidden initiation, unnamed.
+- The file is marked an Evolver draft; Sasha writes the final path himself after 2027-01-05.
+- Docs only; Bar 6 not applicable.
+
+## Row 5 · AI one-next-thing card (next part)
+**Когда** открываю доску квестов и не знаю, с чего начать · **Было:** мог выбирать из всего · **Стало:** могу взять одну вещь, которую игра подобрала по моему месту на линии, или сказать «Позже».
+
+**Acceptance checks**
+- v1 live for signed-in players on `/game/journey` (#739).
+- Next part: the card is fed from the Uniqueness line (4.4) and is the moon call (4.3).
+- A rule in code picks the one thing; the model writes one sentence «why now» only.
+- The card stays on the Quest Board until «Взять» or «Позже»; no new card while one hangs.
+- Walked live as a signed-in new player, phone and desktop.
+
+## Row 6 · $37 upgrade-shift
+**Когда** прочитал первое предложение и думаю, что дальше · **Было:** мог не понять, что даёт апгрейд за $37 · **Стало:** могу увидеть апгрейд как рост проявленности и решить, брать ли его.
+
+**Acceptance checks**
+- Refreshed presentation (infographic template), placed after the first offer sentence (PR #762).
+- The live price is untouched (checked in the diff).
+- No promise of faster mastery; the shift reads as growth of visibility (Sasha 05:27).
+- Walked live, phone and desktop; no payment flow touched (hold list: Stripe).
+
+## Row 7 · Форум проекта and forum Phase B
+**Когда** хочу написать в форум проекта · **Было:** мог увидеть пространство под старым названием и без работающего форума · **Стало:** могу открыть «Форум проекта» и оставить запись, которая остаётся после перезагрузки.
+
+**Acceptance checks**
+- The level-1 space is renamed «Форум проекта» in the panel, the page title and the locale files (EN/RU/ES); old routes redirect.
+- Phase B (Cloudflare Worker + KV, PR #723) is live with a valid token; or the forum ships read-only as the pile recommends, and the row says so.
+- A test post survives a reload.
+- The row stays **blocked** (by the Cloudflare token) until it is valid; the judge does not PASS a blocked row.
+
+## Row 8 · Shop opens in the Village
+**Когда** хочу найти, что предлагают в игре · **Было:** мог увидеть предложения только вне игры, на отдельных страницах · **Стало:** могу зайти в магазин в Деревне и увидеть цену по лестнице Фибоначчи.
+
+**Acceptance checks**
+- The shop is a place on the Village map, built from the spec (#732) and the look of the [inspiration photos](../specs/shop/inspiration/).
+- The price dropdown follows `docs/specs/shop/editor.md` §10 and the prices from row 2c.
+- One tap from the map on phone; nothing paid is wired (hold list: Stripe).
+- Design bar met (Bar 5): finished, not AI slop; walked live as tester and as a first-time player.
+
+## Row 8b · Order in the spaces
+**Когда** ищу место в игре · **Было:** мог попасть в место, названное именем продукта (FMF), или в дверь без места · **Стало:** могу по названию понять, что это за место, и дойти до него по любой старой ссылке.
+
+**Acceptance checks** (from «Step 8b in detail»)
+- One inventory table: key · name EN/RU · route · pane · element · what happens there · which product lives inside.
+- One naming rule applied: a space is named for what it is as a place; one name across map, rail, panel, page title, locales and docs.
+- Before/after table of every space; screenshots of the Village map and the level-1 panel.
+- Every changed route redirects; every old link still lands.
+- Anything that changes what a place *is* (merge or remove, including the FMF place) is a pile line, not decided alone.
+- Core-flow copy and meaning untouched.
+
+## Row 8c · Five elements, five addresses
+**Когда** хочу попасть в одно из пяти главных мест · **Было:** мог искать его по карте и меню · **Стало:** могу нажать символ стихии и прийти в своё место одним касанием.
+
+**Acceptance checks**
+- Step one: the five places are defined from the 8b inventory; one recommendation (which element opens which place, by meaning) is in the pile.
+- Each element has one short route (e.g. `/fire`) and one door from its symbol on the Village map and in the rail.
+- Five symbols, each one tap to its place, the same on mobile; old redirects kept.
+
+## Row 8d · Treasure at the waterfall
+**Когда** прихожу к водопаду в Деревне · **Было:** мог увидеть только камень · **Стало:** могу увидеть сундук с сокровищем *(guess: урожай луны на этапе Celebrating)* в лучах солнца сквозь брызги.
+
+**Acceptance checks**
+- Step one: Evolver recommends the place in the Village and what the chest holds; the recommendation is in the pile.
+- The scene is built from [the inspiration photos](../specs/village/treasure-waterfall/inspiration/README.md).
+- The key effect is carried: sun through the spray lights the chest gold from behind, the gorge stays in shadow.
+- Design bar met (Bar 5); walked live, phone and desktop.
+
+## Row 8e · Creating villages
+**Когда** хочу создать свою деревню *(guess: игрок, коллектив или автор с магазином)* · **Было:** мог жить только в одной общей Деревне · **Стало:** могу создать свою из мест, карты, лунного циферблата и магазина существующей.
+
+**Acceptance checks**
+- Step one: a written definition of what a village is, who creates one and how a new village is born from the existing Village; the recommendation is in the pile.
+- The build starts only after that definition and after rows 8b and 8c.
+- Contract wording above is a guess until Sasha reads the definition.
+
+## Row 9 · Console visual design
+**Когда** открываю консоль · **Было:** мог видеть набор кнопок без общего облика · **Стало:** могу найти нужную кнопку по виду консоли и узнать её как одно целое.
+
+**Acceptance checks**
+- Integral synthesis, then design, then build, in that order, each as a file or PR (`docs/specs/console/visual-design-v0.md` is the design doc).
+- Each built slice (the first is the Console dial) is judged on its own.
+- Design bar met (Bar 5); walked live, phone and desktop.
+
+## Row 10 · Guided play script for Sasha's walk
+**Когда** 5 января Саша садится играть · **Было:** мог открыть сайт и не знать, куда идти · **Стало:** могу пройти один лунный круг по сценарию и увидеть до/после каждого изменения.
+
+**Acceptance checks**
+- One script: step · where to tap · what should happen · the link to the live page.
+- Before/after screens for every change from rows 4–8.
+- A judge walks the script as a first-time player, phone and desktop; every step lands as written.
+- Waits on rows 4–8 being done.
+
+## Row 11 · January prep, no sending
+**Когда** приходит январь и пора звать людей на групповые сессии Экскалибура · **Было:** мог не иметь списка и текстов · **Стало:** могу открыть список приглашённых в LinkedIn и черновики писем волны 1.
+
+**Acceptance checks**
+- The list is built from people Sasha invited on LinkedIn, kept where the lane allows (Hark's private ledger); no names, amounts or CRM data copied into this public repo.
+- Wave-1 letters are drafts; each text waits for Sasha's yes.
+- Nothing sent, no LinkedIn action (hold list).
+- Docs only; Bar 6 not applicable.
+
+## Row 12 · Polish layers
+**Когда** все ряды 0–11 готовы · **Было:** мог играть и натыкаться на поломки · **Стало:** могу пройти сайт от старта до Деревни без поломок и тупиков.
+
+**Acceptance checks** (per layer, from «Step 12 in detail»)
+- A full run of the live site as a guest and as a signed-in player at the three widths of [qa-pass.md](../templates/qa-pass.md), with the click-through tool.
+- One findings file `docs/02-strategy/research/qa/layer-N-YYYY-MM-DD.md`, each finding sorted: bug · design · navigation · optimisation.
+- Fixes merged on green, published, touched screens re-run.
+- A layer report with before/after and counts; `qa-pass.md` updated with what the layer taught.
+- Stop rule: a layer with only minor findings closes the polish.
+
+## Row 13 · AI and Uniqueness waves
+**Когда** пора искать людей волнами по двум линзам · **Было:** мог иметь карту волн без имён · **Стало:** могу открыть клетку карты и увидеть 5–7 реальных людей с их частью в одной фразе.
+
+**Acceptance checks**
+- Every cell of the two lenses in [seven-wave-map](./modular_collaboration/seven-wave-map.md) holds 5–7 people from public sources, each with their part in one sentence and the source link.
+- Letters stay drafts; nothing sent; no private data.
+- Docs only; Bar 6 not applicable.
+
+## Row 14 · Homes for three design etalons
+**Когда** делаю вывеску, процесс дизайна или лёгкий 3D-объект · **Было:** мог делать каждый раз заново, из памяти · **Стало:** могу открыть один эталон из роутера и делать по нему.
+
+**Acceptance checks**
+- Three files in `docs/templates/`, created by [template-creation.md](../templates/template-creation.md): Door Sign, Design process (with `conceptual-architecture.md` as its step 2), Lightweight 3D objects (written from `ElementCrystal.tsx` and `AirOctahedron.tsx`).
+- The router lists all three.
+- The two references to the Door Sign (`docs/templates/cult-icon.md`, `docs/assets/infographics/etalon/hand-letters/DECISIONS.md`) point to its file.
+- Sasha's words are quoted, not paraphrased. Docs only; Bar 6 not applicable.
+
+## Row 15 · Honest judge
+**Когда** строитель говорит «готово» · **Было:** мог принять его слово, потому что он сам ставил «done» · **Стало:** могу прочитать короткий договор и вердикт отдельного судьи PASS или FAIL с причиной по каждому условию.
+
+**Acceptance checks**
+- The judge step is written into `docs/templates/autopilot-button.md` (§1.2, step A7a, Check 12).
+- Contracts exist on all open rows (this file).
+- `AGENTS.md` exists at the repo root and points to the router, the Bar and the judge rule.
+- First row judged: one real verdict is linked from a row. **Not yet met**, so the row stays in progress.
+
+## Row 16 · Inventory of the remaining docs, catalogue only
+**Когда** ищу документ среди примерно 660 нераскатанных · **Было:** мог не знать, что он есть, где его дом и чем он дублируется · **Стало:** могу найти его в каталоге: что это, один дом, дубли, какому пространству и ряду служит.
+
+**Acceptance checks**
+- Batches of about 50, one file per batch under `docs/core/synthesis/inventory-batches/`, by `inventory-2026-12.md` §7d.
+- The knowledge graph, the 495-concept import and every ToE entry are untouched until Sasha's «записано»; the graph diff is empty.
+- Feeds row 8b (inventory of spaces).
+- Docs only; Bar 6 not applicable. Judge PASS.
