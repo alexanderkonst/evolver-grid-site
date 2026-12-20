@@ -120,7 +120,7 @@
       "how": "How it works",
       "howHint": "The format: length, steps, with whom. Up to {{max}} characters.",
       "shift": "The shift",
-      "shiftHint": "Three parts: When … · Before: I could … · After: I can … Up to {{max}} characters."
+      "shiftHint": "Three parts: When … · Was: I could … · Now: I can … Up to {{max}} characters."
     },
     "preview": {
       "label": "How a visitor sees it",
@@ -132,7 +132,7 @@
       "notOffered": "Not offered",
       "forWhomPlaceholder": "Who it is for, in their words",
       "howPlaceholder": "Length, steps, and with whom",
-      "shiftPlaceholder": "When … · Before: I could … · After: I can …"
+      "shiftPlaceholder": "When … · Was: I could … · Now: I can …"
     },
     "price": {
       "ai": {
@@ -10639,7 +10639,7 @@
       "how": "How it works",
       "shift": "The shift"
     },
-    "shiftForm": "When {{when}} · Before: I could {{before}} · After: I can {{after}}"
+    "shiftForm": "When {{when}} · Was: I could {{before}} · Now: I can {{after}}"
   },
   "courseCard": {
     "consciousness-meets-science": {
@@ -10738,5 +10738,45 @@
       "telegram": "Ask on Telegram",
       "waitlist": "Join the waitlist"
     }
+  },
+  "academyPath": {
+    "title": "Academy",
+    "sub": "Two courses, one path. Start with either.",
+    "unlocks": "Unlocks after these two · one by one",
+    "nextLabel": "Courses after these two",
+    "step": "Step {{n}}",
+    "elements": {
+      "title": "The five elements",
+      "sub": "Four orbit, one sits in the center. Turn the model and find the fifth."
+    },
+    "book": {
+      "title": "The Book of Psychoactive Infographics",
+      "sub": "The game journey in pictures · {{n}} cards"
+    },
+    "next": {
+      "founder-academy": {
+        "title": "Founder Academy",
+        "note": "$111 · recorded"
+      },
+      "integral-mystery-school": {
+        "title": "Integral Mystery School",
+        "note": "$111 · recorded · after Founder Academy"
+      },
+      "inspirited-leadership": {
+        "title": "Inspirited Leadership",
+        "note": "Mini-training · Integral Mystery School, Level 2 · videos in production"
+      },
+      "activation-of-inner-vision": {
+        "title": "Advanced micro-course",
+        "note": "$27 · unlocks after Integral Mystery School"
+      },
+      "live-group": {
+        "title": "Live group",
+        "note": "1 month · $333 · live version of Founder Academy + Integral Mystery School · Join the waitlist"
+      }
+    }
+  },
+  "pageTitles": {
+    "training": "Training"
   }
 }

@@ -10690,5 +10690,45 @@
       "telegram": "Написать в Telegram",
       "waitlist": "В список ожидания"
     }
+  },
+  "academyPath": {
+    "title": "Обучение",
+    "sub": "Два курса, один путь. Начни с любого.",
+    "unlocks": "Откроется после этих двух · по одному",
+    "nextLabel": "Курсы после этих двух",
+    "step": "Шаг {{n}}",
+    "elements": {
+      "title": "Пять стихий",
+      "sub": "Четыре вращаются, одна стоит в центре. Поверни модель и найди пятую."
+    },
+    "book": {
+      "title": "Книга психоактивных инфографик",
+      "sub": "Путь игры в картинках · карт: {{n}}"
+    },
+    "next": {
+      "founder-academy": {
+        "title": "Founder Academy",
+        "note": "$111 · в записи"
+      },
+      "integral-mystery-school": {
+        "title": "Integral Mystery School",
+        "note": "$111 · в записи · после Founder Academy"
+      },
+      "inspirited-leadership": {
+        "title": "Одухотворённое лидерство",
+        "note": "Мини-тренинг · Integral Mystery School, уровень 2 · видео в работе"
+      },
+      "activation-of-inner-vision": {
+        "title": "Продвинутый микрокурс",
+        "note": "$27 · откроется после Integral Mystery School"
+      },
+      "live-group": {
+        "title": "Живая группа",
+        "note": "1 месяц · $333 · живая версия Founder Academy + Integral Mystery School · В список ожидания"
+      }
+    }
+  },
+  "pageTitles": {
+    "training": "Обучение"
   }
 }

@@ -10668,5 +10668,45 @@
       "telegram": "Escribir por Telegram",
       "waitlist": "Unirme a la lista de espera"
     }
+  },
+  "academyPath": {
+    "title": "Aprendizaje",
+    "sub": "Dos cursos, un solo camino. Empieza por cualquiera.",
+    "unlocks": "Se abre después de estos dos · uno por uno",
+    "nextLabel": "Cursos después de estos dos",
+    "step": "Paso {{n}}",
+    "elements": {
+      "title": "Los cinco elementos",
+      "sub": "Cuatro orbitan, uno está en el centro. Gira el modelo y encuentra el quinto."
+    },
+    "book": {
+      "title": "El libro de infografías psicoactivas",
+      "sub": "El camino del juego en imágenes · {{n}} tarjetas"
+    },
+    "next": {
+      "founder-academy": {
+        "title": "Founder Academy",
+        "note": "$111 · grabado"
+      },
+      "integral-mystery-school": {
+        "title": "Integral Mystery School",
+        "note": "$111 · grabado · después de Founder Academy"
+      },
+      "inspirited-leadership": {
+        "title": "Liderazgo inspirado",
+        "note": "Minientrenamiento · Integral Mystery School, nivel 2 · vídeos en producción"
+      },
+      "activation-of-inner-vision": {
+        "title": "Microcurso avanzado",
+        "note": "$27 · se abre después de Integral Mystery School"
+      },
+      "live-group": {
+        "title": "Grupo en vivo",
+        "note": "1 mes · $333 · versión en vivo de Founder Academy + Integral Mystery School · Unirme a la lista de espera"
+      }
+    }
+  },
+  "pageTitles": {
+    "training": "Aprendizaje"
   }
 }

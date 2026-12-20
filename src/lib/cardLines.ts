@@ -7,7 +7,7 @@ import { tr } from "@/lib/villageCopy";
  *
  *   For whom      who it is for, in their words
  *   How it works  the format: length, steps, with whom
- *   The shift     rule 11 (docs/templates/shift-offer.md §1b): When · Before: I could · After: I can
+ *   The shift     rule 11 (docs/templates/shift-offer.md §1b): When · Was: I could · Now: I can
  *
  * The English is the source and lives in the data (a course's `card` in src/data/courseSales.ts, the
  * shop's placeholders in the catalog); each string is translated at render under a stable key with the
@@ -43,7 +43,7 @@ export const shiftText = (
   parts: { when: string; before: string; after: string },
   t?: TFunction,
 ): string => {
-  const english = "When {{when}} · Before: I could {{before}} · After: I can {{after}}";
+  const english = "When {{when}} · Was: I could {{before}} · Now: I can {{after}}";
   return fill(t ? String(t("cardLines.shiftForm", { defaultValue: english, ...parts })) : english, parts);
 };
 

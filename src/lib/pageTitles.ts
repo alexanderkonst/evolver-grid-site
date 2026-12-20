@@ -90,5 +90,7 @@ export const getPageTitle = (pathname: string, t?: (key: string) => string): str
   if (!match) return "";
   // The Shop reads in the reader's language (roadmap row 8); other tabs keep their English names.
   if (t && match.title === "Shop") return t("shop.title");
+  // The Academy tab (judge pass, row 22): the learning space reads in the reader's language too.
+  if (t && match.title === "Training") return t("pageTitles.training");
   return match.title;
 };
