@@ -55,9 +55,9 @@ export const driftOffset = (random: () => number = Math.random): { x: number; y:
   return { x: axis(), y: axis() };
 };
 
-/** Air between the dial and the edge of the stage's box, each side (px). The crown sticks out 3.8% of the dial on the right: `STAGE_CROWN_ROOM` covers it. */
+/** Air between the dial and the edge of the stage's box, each side (px). The crown sticks out 5% of the dial on the right (10 of 200 units, the picture's crown): `STAGE_CROWN_ROOM` covers it. */
 export const STAGE_MARGIN_PX = 16;
-export const STAGE_CROWN_ROOM = 1.08;
+export const STAGE_CROWN_ROOM = 1.11;
 
 /** What the page keeps under the dial: the «Open Equilibrium →» door (44 px) and the 8 px above it (issue #652). */
 export const STAGE_RESERVE_PX = 52;

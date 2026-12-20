@@ -7,7 +7,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
 import { STAGE_CROWN_ROOM, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS } from "@/lib/clockStage";
 import {
-  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, guillocheRose, MOON_SEAM, CENTRE_LINES, DEFAULT_FINISH, SEG_GAP, finishPointTurn, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, MOON_ILLUMINATION,
+  BiologicClockFace, CROWN, CROWN_BAND, GUILLOCHE, guillocheRose, MOON_SEAM, CENTRE_LINES, DEFAULT_FINISH, SEG_GAP, crownHit, finishDotY, litFinishes, EMBLEM_RATIO, FINISHES, FINISH_KEY, FINISH_STYLE, MOON_ILLUMINATION,
   MOON_SEGMENT_COLOURS, MOON_LIVED_BOOST, MOON_LIVED_COLOURS, WEEK_INLAY_COLOURS, YEAR, YEAR_COLOUR_AT, YEAR_GLOW_AT, YEAR_BIRTHDAY_GLOW, WEEK_TEXT_COLOURS, WORD_RING_LETTER, WORD_RING_R, centreWidth, contrastRatio, dayWordColour,
   daysToBirthday, daysSinceBirthday, formatTimeLeft, isActivationKey, loadFinish, mixHex, moonIllumination, moonIsUp, moonLivedColour, moonMeaning, moonlight, nextFinish,
   phaseWord, ringStroke, saveFinish,
@@ -698,14 +698,10 @@ describe("Craft layer: finishes, moonlight (#574)", () => {
   });
 });
 
-describe("Crown v2: a crown outside the rim, three gold sockets above it (#608)", () => {
+describe("Crown (L-4, L-5, L-6): the crown of the picture outside the rim, three dots just left of it", () => {
   const css = read("BiologicClock.css");
   const src = read("BiologicClock.tsx");
   const withCrown = (extra: Record<string, unknown> = {}) => render(BIRTHDAY, { size: 340, onCycleFinish: () => {}, ...extra });
-  const polarAt = (r: number, turn: number) => {
-    const a = turn * 2 * Math.PI - Math.PI / 2;
-    return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
-  };
   const crownMarkup = (html: string) => html.slice(html.indexOf('<g class="bio-clock__crown-body'), html.indexOf('<rect class="bio-clock__crown-hit"'));
   const attr = (tag: string, name: string) => Number(new RegExp(`\\s${name}="([\\d.-]+)"`).exec(tag)![1]);
 
@@ -721,16 +717,15 @@ describe("Crown v2: a crown outside the rim, three gold sockets above it (#608)"
     expect(/\.bio-clock__watch \{[^}]*\}/s.exec(css)![0]).not.toMatch(/padding-right/);
   });
 
-  it("a prominent crown at 3 o'clock: a knurled cylinder ≈ 9% tall and 3% wide, fully outside the rim, never over the dial", () => {
+  it("L-4 · the crown at 3 o'clock, as in the picture: a knurled cylinder 7.8 × 18 units (≈ 4% × 9% of the dial), fully outside the rim, never over the dial", () => {
     const html = withCrown();
     const body = crownMarkup(html);
     const head = /<rect class="bio-clock__crown-head"[^>]*>/.exec(body)![0];
     const stem = /<rect class="bio-clock__crown-stem"[^>]*>/.exec(body)![0];
-    // the head: 18 units tall (9% of the 200-unit dial), 5–7 wide (≈ 3%), entirely right of the clay circle
     expect(attr(head, "height") / 200).toBeGreaterThanOrEqual(0.085);
     expect(attr(head, "height") / 200).toBeLessThanOrEqual(0.095);
-    expect(attr(head, "width") / 200).toBeGreaterThanOrEqual(0.025);
-    expect(attr(head, "width") / 200).toBeLessThanOrEqual(0.035);
+    expect(attr(head, "width") / 200).toBeGreaterThanOrEqual(0.036); // 8 units: the picture's head is 35 px wide on a 884 px dial
+    expect(attr(head, "width") / 200).toBeLessThanOrEqual(0.044);
     expect(attr(head, "x")).toBeGreaterThanOrEqual(200);
     // the stem joins the rim without entering the clay: the circle's x at the stem's top edge
     const rimX = 100 + Math.sqrt(100 * 100 - (CROWN.stemHalfH) ** 2);
@@ -739,134 +734,177 @@ describe("Crown v2: a crown outside the rim, three gold sockets above it (#608)"
     expect(attr(stem, "height")).toBeLessThan(attr(head, "height"));
     // centred on 3 o'clock
     expect(attr(head, "y") + attr(head, "height") / 2).toBeCloseTo(100, 6);
-    // the crown is clearly visible: a solid shaded cylinder, a specular band and a soft shadow (gradients and stacked shapes: no filter)
     expect(body).toMatch(/fill="url\(#bc-crown-metal-/);
     expect(body).toContain("bio-clock__crown-shadow");
     expect(html).not.toMatch(/<filter|<canvas/);
   });
 
-  it("the grip is knurled: fine grooves along the head, a dark cut with a light lip, a gold seam where it meets the stem", () => {
+  it("L-4 · the grip is knurled on both side bands (a dark cut with a light lip), a pale smooth band between them carries one white line; a gold seam where the head meets the stem", () => {
     const body = crownMarkup(withCrown());
     const knurl = /<g class="bio-clock__crown-knurl"[^>]*>.*?<\/g>/s.exec(body)![0];
     const n = Number(/data-grooves="(\d+)"/.exec(knurl)![1]);
-    expect(n).toBeGreaterThanOrEqual(12); // knurl at both ends only: the smooth band takes the middle third (ancient-futurist finish)
+    expect(n).toBeGreaterThanOrEqual(16);
     const cut = /<path class="bio-clock__crown-knurl-cut" d="([^"]+)"/.exec(knurl)![1];
     expect(cut.match(/M/g)).toHaveLength(n);
     expect(knurl).toContain("bio-clock__crown-knurl-lip");
-    // every groove lies inside the head box, clear of the end face
+    const bandX0 = CROWN.headX0 + CROWN.sideW;
+    const bandX1 = CROWN.headX1 - CROWN.sideW;
+    let left = 0;
+    let right = 0;
     for (const m of cut.matchAll(/M([\d.-]+) ([\d.-]+) L([\d.-]+) ([\d.-]+)/g)) {
       const [x0, y0, x1, y1] = [m[1], m[2], m[3], m[4]].map(Number);
       expect(Math.min(x0, x1)).toBeGreaterThanOrEqual(CROWN.headX0);
-      expect(Math.max(x0, x1)).toBeLessThanOrEqual(CROWN.headX1 - CROWN.stripW);
+      expect(Math.max(x0, x1)).toBeLessThanOrEqual(CROWN.headX1);
       expect(Math.abs(y0 - 100)).toBeLessThanOrEqual(CROWN.headHalfH);
-      expect(y1).toBeCloseTo(y0, 6);
+      expect(Math.abs(y1 - 100)).toBeLessThanOrEqual(CROWN.headHalfH);
+      // every ridge stays on a side band, never on the pale centre band
+      if (Math.max(x0, x1) <= bandX0 + 0.01) left++;
+      else if (Math.min(x0, x1) >= bandX1 - 0.01) right++;
+      else throw new Error(`a ridge crosses the centre band: ${m[0]}`);
     }
+    expect(left).toBe(right);
+    expect(left + right).toBe(n);
+    // the pale band and its white line: centred on the head, the line down the middle, all inside the head
+    const band = /<rect class="bio-clock__crown-band"[^>]*>/.exec(body)![0];
+    expect(attr(band, "x") + attr(band, "width") / 2).toBeCloseTo((CROWN.headX0 + CROWN.headX1) / 2, 6);
+    expect(attr(band, "width")).toBeCloseTo(2 * CROWN_BAND.halfW, 6);
+    const line = /<line class="bio-clock__crown-line"[^>]*>/.exec(body)![0];
+    expect(attr(line, "x1")).toBeCloseTo((CROWN.headX0 + CROWN.headX1) / 2, 6);
+    expect(attr(line, "x2")).toBeCloseTo(attr(line, "x1"), 6); // vertical
+    expect(attr(line, "y1") + attr(line, "y2")).toBeCloseTo(200, 6); // symmetric about the axis
     const seam = /<line class="bio-clock__crown-seam"[^>]*>/.exec(body)![0];
     expect(seam).toMatch(/stroke="#(c|d|e)[0-9a-f]{5}"/); // gold
     expect(attr(seam, "x1")).toBeCloseTo(CROWN.stemX1, 6);
   });
 
-  it("the end face carries a glowing light strip in warm pearl-gold; no red ring", () => {
-    const body = crownMarkup(withCrown());
-    const strip = /<rect class="bio-clock__crown-strip"[^>]*>/.exec(body)![0];
-    expect(attr(strip, "x") + attr(strip, "width")).toBeCloseTo(CROWN.headX1, 6); // flush with the end face
-    expect(attr(strip, "width")).toBeCloseTo(CROWN.stripW, 6);
-    expect(attr(strip, "height")).toBeGreaterThan(CROWN.headHalfH); // runs most of the face
-    expect(body).toContain("bio-clock__crown-strip-glow"); // stacked translucent strokes, no filter
-    // no red anywhere in the crown: no red-dominant hex colour, no word «red»
+  it("L-4 · the picture's crown has no gem, no light strip and no blue seam; no red anywhere in it", () => {
+    const html = withCrown();
+    const body = crownMarkup(html);
+    expect(html).not.toMatch(/moonstone|moonseam|seam-link|crown-strip/);
+    expect(src).not.toMatch(/moonstone|crown-moonseam|seam-link|crown-strip/);
+    expect(css).not.toMatch(/moonstone|crown-strip/);
     expect(body).not.toMatch(/red/i);
     for (const m of body.matchAll(/#([0-9a-f]{6})\b/gi)) {
       const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
       expect(r > 170 && g < 90 && b < 90, `#${m[1]} is red`).toBe(false);
+      expect(b > r + 20, `#${m[1]} is blue`).toBe(false); // electrum: warm, no cool blue stone or seam
     }
   });
 
-  it("three sockets along the crown (issue #614, Crown v2 amendment): top, middle (3 o'clock), bottom of its height; wheel, dry, moonlit; gold-rimmed; the current one burns with a halo", () => {
-    // the middle one is exactly on the 3 o'clock axis, the others one step either side
-    const turns = FINISHES.map(finishPointTurn);
-    expect(turns[1]).toBeCloseTo(0.25, 12);
-    expect(turns[0]).toBeCloseTo(0.25 - CROWN.stepDeg / 360, 12);
-    expect(turns[2]).toBeCloseTo(0.25 + CROWN.stepDeg / 360, 12);
-    // y = 100 − 6.4, 100, 100 + 6.4: inside the head's height with the socket's own radius to spare
-    const ys = turns.map((t) => polarAt(CROWN.pointR, t)[1]);
-    expect(ys[0]).toBeCloseTo(100 - CROWN.pointDy, 6);
-    expect(ys[1]).toBeCloseTo(100, 6);
-    expect(ys[2]).toBeCloseTo(100 + CROWN.pointDy, 6);
-    for (const y of ys) {
-      expect(y - CROWN.socketR).toBeGreaterThanOrEqual(100 - CROWN.headHalfH);
-      expect(y + CROWN.socketR).toBeLessThanOrEqual(100 + CROWN.headHalfH);
+  it("L-5 · three dots in one vertical column on the crown's axis, just left of the crown: wheel (top), dry (middle, y = 100), moonlit (bottom)", () => {
+    expect(FINISHES.map(finishDotY)).toEqual([100 - CROWN.pointDy, 100, 100 + CROWN.pointDy]);
+    // just left of the crown, on the rim band: clear of the Moon ring and of the head, inside the head's height
+    expect(CROWN.dotX + CROWN.socketR).toBeLessThanOrEqual(200);
+    expect(CROWN.dotX - CROWN.socketR).toBeGreaterThan(100 + 91.5);
+    for (const fin of FINISHES) {
+      expect(finishDotY(fin) - CROWN.socketR).toBeGreaterThanOrEqual(100 - CROWN.headHalfH);
+      expect(finishDotY(fin) + CROWN.socketR).toBeLessThanOrEqual(100 + CROWN.headHalfH);
     }
-    // clearly separate at the 200 px village dial (1 unit = 1 px): at least 1.5 px of clay between two sockets
-    expect(CROWN.pointDy - 2 * CROWN.socketR).toBeGreaterThanOrEqual(1.5);
+    expect(CROWN.pointDy - 2 * CROWN.socketR).toBeGreaterThanOrEqual(1.5); // at least 1.5 px of clay between two dots at the 200 px village dial
+    // the same centres in the DOM for every finish (±0.5 of 200), nothing moves
+    const centres = (finish: Finish, size = 340) =>
+      FINISHES.map((fin) => {
+        const html = withCrown({ finish, size });
+        const m = new RegExp(`data-finish-point="${fin}"[^>]*>\\s*<circle class="bio-clock__crown-socket" cx="([\\d.-]+)" cy="([\\d.-]+)"`).exec(html)!;
+        return [Number(m[1]), Number(m[2])];
+      });
+    const base = centres("moonlit");
+    for (const finish of FINISHES) {
+      centres(finish).forEach(([x, y], i) => {
+        expect(Math.abs(x - base[i][0])).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(y - base[i][1])).toBeLessThanOrEqual(0.5);
+      });
+    }
+    expect(new Set(base.map(([x]) => x)).size).toBe(1); // one column
+    // and the same at every dial size: the dots are viewBox constants
+    for (const size of [200, 340, 716]) expect(centres("dry", size)).toEqual(base);
+  });
+
+  it("L-5 · the lit/hollow rule (the picture decides): the active finish and the one just left behind are lit amber, the third is a hollow ring; on Moonlit the top dot is hollow, as in the picture", () => {
+    expect(litFinishes("moonlit")).toEqual(["dry", "moonlit"]); // the picture: top hollow, two lit
+    expect(litFinishes("dry")).toEqual(["wheel", "dry"]);
+    expect(litFinishes("wheel")).toEqual(["moonlit", "wheel"]);
     for (const finish of FINISHES) {
       const html = withCrown({ finish });
       expect(html.match(/data-finish-point=/g)).toHaveLength(3);
-      expect(html.match(/bio-clock__crown-point is-lit/g)).toHaveLength(1);
-      expect(html).toMatch(new RegExp(`bio-clock__crown-point is-lit" data-finish-point="${finish}"`));
-      for (const f of FINISHES) {
-        const m = new RegExp(`data-finish-point="${f}".*?<circle class="bio-clock__crown-socket"[^>]*cx="([\\d.-]+)" cy="([\\d.-]+)"[^>]*stroke="(#[0-9a-f]{6})"`, "s").exec(html)!;
-        const [ex, ey] = polarAt(CROWN.pointR, finishPointTurn(f));
-        expect(Number(m[1])).toBeCloseTo(ex, 1);
-        expect(Number(m[2])).toBeCloseTo(ey, 1);
-        // beside the crown: the whole socket lies inside the head's height
-        expect(Number(m[2]) - CROWN.socketR).toBeGreaterThanOrEqual(100 - CROWN.headHalfH - 0.01);
-        expect(Number(m[2]) + CROWN.socketR).toBeLessThanOrEqual(100 + CROWN.headHalfH + 0.01);
-        // gold rim
-        const [r, g, b] = [1, 3, 5].map((i) => parseInt(m[3].slice(i, i + 2), 16));
-        expect(r).toBeGreaterThan(g);
-        expect(g).toBeGreaterThan(b);
-        expect(r).toBeGreaterThan(170);
-      }
-      // the light (gem + halo) sits on the current socket: rotated to its angle round the dial's centre
-      const deg = (finishPointTurn(finish) * 360).toFixed(1);
-      expect(html).toMatch(new RegExp(`data-finish-light="${finish}"[^>]*style="[^"]*rotate\\(${deg}deg\\)`));
-      expect(/data-finish-light="[^"]*".*?<\/g>/s.exec(html)![0]).toMatch(/bio-clock__crown-halo[\s\S]*bio-clock__crown-gem/);
+      expect(html.match(/bio-clock__crown-point is-lit/g)).toHaveLength(2);
+      expect(html.match(/data-lit="true"/g)).toHaveLength(2);
+      expect(html.match(/data-lit="false"/g)).toHaveLength(1);
+      expect(html.match(/bio-clock__crown-point[^"]*is-active/g)).toHaveLength(1);
+      expect(html).toMatch(new RegExp(`bio-clock__crown-point[^"]*is-active" data-finish-point="${finish}"`));
+      // the active finish is always lit
+      expect(html).toMatch(new RegExp(`bio-clock__crown-point is-lit is-active" data-finish-point="${finish}"`));
     }
-    // the sockets sit in the rim band, on the clay, clear of the Moon ring and of the clay's edge
-    expect(CROWN.pointR - CROWN.socketR).toBeGreaterThan(91.5);
-    expect(CROWN.pointR + CROWN.socketR).toBeLessThan(100);
-    // gem: warm light
-    expect(css).toMatch(/\.bio-clock__crown-gem \{[^}]*fill: #ffe[0-9a-f]{3}/s);
+    const moonlit = withCrown({ finish: "moonlit" });
+    expect(moonlit).toMatch(/data-finish-point="wheel" data-lit="false"/);
+    expect(moonlit).toMatch(/data-finish-point="dry" data-lit="true"/);
+    expect(moonlit).toMatch(/data-finish-point="moonlit" data-lit="true"/);
   });
 
-  it("the light flows along the rim groove in ≈ 350 ms ease-out; the lit gem breathes over 8 s", () => {
-    expect(withCrown()).toContain("bio-clock__crown-groove"); // the channel the light runs in
-    expect(css).toMatch(/\.bio-clock__crown-light \{[^}]*transition: transform 350ms cubic-bezier\(0\.[0-9]+, [^)]*\)/s);
+  it("L-5 · the dot's look: a hollow gold-bronze ring on a dark centre; a lit dot has a pale warm heart, an amber edge and a soft halo smaller than the gap to the next dot", () => {
+    const html = withCrown();
+    const socket = /<circle class="bio-clock__crown-socket"[^>]*>/.exec(html)![0];
+    const stroke = /stroke="(#[0-9a-f]{6})"/.exec(socket)![1];
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(stroke.slice(i, i + 2), 16));
+    expect(r).toBeGreaterThan(g);
+    expect(g).toBeGreaterThan(b);
+    expect(/fill="(#[0-9a-f]{6})"/.exec(socket)![1]).toBe("#15161a");
+    const halo = /<circle class="bio-clock__crown-halo"[^>]*r="([\d.]+)"[^>]*fill-opacity="([\d.]+)"/.exec(html)!;
+    expect(Number(halo[1])).toBeLessThan(CROWN.pointDy - CROWN.socketR); // never reaches the next dot's body
+    expect(Number(halo[2])).toBeLessThanOrEqual(0.5);
+    const gem = Number(/<circle class="bio-clock__crown-gem"[^>]*r="([\d.]+)"/.exec(html)![1]);
+    expect(gem).toBeLessThan(CROWN.socketR);
+    expect(html).toMatch(/<radialGradient id="bc-dot-lit-[^"]*"><stop offset="0%" stop-color="#fdf9bc"/); // the lit heart: pale warm yellow, as in the picture
+    expect(withCrown()).not.toContain("bio-clock__crown-groove"); // the travelling light and its groove are gone: the dots light in place
+    expect(withCrown()).not.toContain("data-finish-light");
+  });
+
+  it("the lit dots fade in ≈ 350 ms ease-out; the active one breathes over 8 s; the press goes in by 1 unit", () => {
+    expect(css).toMatch(/\.bio-clock__crown-glow \{[^}]*opacity: 0; transition: opacity 350ms cubic-bezier\(0\.[0-9]+, [^)]*\)/s);
+    expect(css).toMatch(/\.bio-clock__crown-point\.is-lit \.bio-clock__crown-glow \{[^}]*opacity: 1/s);
     expect(css).toMatch(/@keyframes bc-breathe \{[^@]*opacity: 1;[^@]*opacity: 0\.85;[^@]*\}\s*\}/s);
-    expect(css).toMatch(/\.bio-clock__crown-gem \{[^}]*animation: bc-breathe 8s/s);
-    // the press: the crown goes in by 1 unit
+    expect(css).toMatch(/\.bio-clock__crown-point\.is-active \.bio-clock__crown-gem \{[^}]*animation: bc-breathe 8s/s);
     expect(css).toMatch(/\.bio-clock__crown-body\.is-pressed \{[^}]*translateX\(-1px\)/s);
   });
 
-  it("prefers-reduced-motion: no travel, no breathing, no press travel; the switch is instant", () => {
+  it("prefers-reduced-motion: no fade, no breathing, no press travel; the switch is instant", () => {
     const block = /@media \(prefers-reduced-motion: reduce\) \{[^@]*bio-clock__crown[^@]*\}\s*\}?/s.exec(css)![0];
-    expect(block).toMatch(/\.bio-clock__crown-light \{[^}]*transition: none/s);
+    expect(block).toMatch(/\.bio-clock__crown-glow \{[^}]*transition: none/s);
     expect(block).toMatch(/\.bio-clock__crown-gem \{[^}]*animation: none/s);
+    expect(block).toMatch(/\.bio-clock__crown-point\.is-active \.bio-clock__crown-gem \{[^}]*animation: none/s);
     expect(block).toMatch(/\.bio-clock__crown-body \{[^}]*transition: none/s);
     expect(css).toMatch(/\.bio-clock__layer\.is-entering \{ animation: none; \}/);
   });
 
-  it("the crown is the control: a button after the dial, aria-label names the finish, hit area ≥ 44 × 64 px, not the dial's control", () => {
+  it("L-6 · the crown is the control: a button after the dial, aria-label names the finish, hit rect 44 … 56 × 44 … 64 px, covering the crown and the dots where the dial is big enough", () => {
     const html = withCrown();
     expect(html).toMatch(/<button type="button" class="bio-clock__crown" data-crown="" aria-label="Clock finish: Moonlit clay\. Tap for next"/);
     expect(withCrown({ finish: "wheel" })).toContain('aria-label="Clock finish: Wheel clay. Tap for next"');
     expect(withCrown({ finish: "dry" })).toContain('aria-label="Clock finish: Dry clay. Tap for next"');
-    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf("bio-clock__crown\""));
-    for (const size of [200, 260, 340, 640]) {
-      const hit = /<rect class="bio-clock__crown-hit"[^>]*>/.exec(withCrown({ size }))![0];
-      expect(attr(hit, "width") * (size / 200), `${size}px wide`).toBeGreaterThanOrEqual(44 - 0.01);
-      expect(attr(hit, "height") * (size / 200), `${size}px tall`).toBeGreaterThanOrEqual(64 - 0.01);
-      // the hit box is centred on 3 o'clock and reaches the crown
-      expect(attr(hit, "y") + attr(hit, "height") / 2).toBeCloseTo(100, 1);
-      expect(attr(hit, "x")).toBeLessThanOrEqual(CROWN.headX0);
-      expect(attr(hit, "x") + attr(hit, "width")).toBeGreaterThanOrEqual(CROWN.headX1);
+    expect(html.indexOf("</svg>")).toBeLessThan(html.indexOf('bio-clock__crown"'));
+    // every dial size from the village's 200 px to a 1000 px stage: the px size is in range, centred on 3 o'clock, reaching the crown
+    for (const size of [200, 260, 331, 340, 640, 716, 1000]) {
+      const u = size / 200;
+      const hit = crownHit(u);
+      expect(hit.w * u, `${size}px wide`).toBeGreaterThanOrEqual(44 - 0.05);
+      expect(hit.w * u, `${size}px wide max`).toBeLessThanOrEqual(56 + 0.05);
+      expect(hit.h * u, `${size}px tall`).toBeGreaterThanOrEqual(44 - 0.05);
+      expect(hit.h * u, `${size}px tall max`).toBeLessThanOrEqual(64 + 0.05);
+      expect(hit.y + hit.h / 2).toBeCloseTo(100, 1);
+      expect(hit.x + hit.w).toBeGreaterThanOrEqual(CROWN.headX1 - 0.01); // always reaches the crown's end
+      expect(hit.x + hit.w).toBeLessThanOrEqual(CROWN.headX1 + CROWN.hitOutPx / u + 0.01); // and goes at most hitOutPx past it (a phone keeps it on screen)
+      if (size <= 716) expect(hit.x, `${size}px covers the dots`).toBeLessThanOrEqual(CROWN.dotX - CROWN.socketR + 0.01);
+      // the markup carries the same rect
+      const tag = /<rect class="bio-clock__crown-hit"[^>]*>/.exec(withCrown({ size }))![0];
+      expect(attr(tag, "width") * u).toBeGreaterThanOrEqual(44 - 0.5);
+      expect(attr(tag, "width") * u).toBeLessThanOrEqual(56 + 0.5);
     }
     expect(css).toMatch(/\.bio-clock__crown \{[^}]*pointer-events: none/s); // the button's own box takes no taps: only the crown does
     expect(css).toMatch(/\.bio-clock__crown-hit \{[^}]*pointer-events: all/s);
     expect(css).toMatch(/\.bio-clock__crown-hit \{[^}]*touch-action: none/s);
     expect(css).toMatch(/\.bio-clock__crown:focus-visible \.bio-clock__crown-focus \{[^}]*opacity: 1/s);
     expect(src).toContain("e.stopPropagation()");
-    // without a handler there is no button (the sockets still show the finish)
+    // without a handler there is no button (the dots still show the finish)
     const plain = render(BIRTHDAY, { size: 340 });
     expect(plain).not.toContain("<button");
     expect(plain).toContain('data-finish-point="moonlit"');
@@ -983,7 +1021,7 @@ describe("walk-through point fixes (#614)", () => {
     const crownPx = CROWN.headX1 - 200; // the 200 px village dial: 1 unit = 1 px
     for (const m of dial.matchAll(/\.moon-dial\.vl-watch \{[^}]*right: (\d+)px/g)) expect(Number(m[1]) - crownPx).toBeGreaterThanOrEqual(8);
     expect([...dial.matchAll(/\.moon-dial\.vl-watch \{[^}]*right: (\d+)px/g)].length).toBeGreaterThanOrEqual(2); // desktop and phone
-    // /equilibrium: the dial's size leaves room for the crown (3.8% of the dial, on one side of a centred dial) and air (issue #626: in STAGE_SIZE_CSS)
+    // /equilibrium: the dial's size leaves room for the crown (5% of the dial, on one side of a centred dial) and air (issue #626: in STAGE_SIZE_CSS)
     expect(STAGE_CROWN_ROOM).toBeGreaterThanOrEqual(1 + (2 * (CROWN.headX1 - 200)) / 200);
     expect(STAGE_SIZE_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
   });
@@ -1020,15 +1058,6 @@ describe("walk-through point fixes (#614)", () => {
     expect(/\.clock-stage \{[^}]*container-type:\s*size/s.test(stageCss)).toBe(true);
     expect(/\.clock-stage__square \{[^}]*width:\s*100%/s.test(stageCss)).toBe(true);
     expect(stageCss).not.toMatch(/var\(--stage-size\)/); // the old window-sized square is gone
-  });
-
-  it("5 · the lit light is soft: a small halo that stays inside its neighbours' clay, a gem smaller than its socket", () => {
-    const html = v1();
-    const halo = /<circle class="bio-clock__crown-halo"[^>]*r="([\d.]+)"[^>]*fill-opacity="([\d.]+)"/.exec(html)!;
-    expect(Number(halo[1])).toBeLessThan(CROWN.pointDy - CROWN.socketR); // never reaches the next socket's body
-    expect(Number(halo[2])).toBeLessThanOrEqual(0.5); // about half the v31 brightness (0.75 before)
-    const gem = Number(/<circle class="bio-clock__crown-gem"[^>]*r="([\d.]+)"/.exec(html)![1]);
-    expect(gem).toBeLessThan(CROWN.socketR);
   });
 
   it("7 · the rings' thin lines are cut out under every moon and planet disc (a mask on the ring groups)", () => {
@@ -1190,65 +1219,46 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(GUILLOCHE.ink.moonlit).not.toBe(GUILLOCHE.ink.wheel);
   });
 
-  it("2 · crown: knurl kept at both ends, a smooth band in the middle third with edges, carved marks, a moonlight seam and a moonstone", () => {
+  it("2 · crown (L-4): the pale band is smooth with engraved edges, small slanted ticks and one white line; the knurl is on the two side bands only", () => {
     const body = crownBody(withCrown());
-    // the band: the middle third of the head, centred on 3 o'clock
-    const bandHalf = CROWN.headHalfH / 3;
-    expect(CROWN_BAND.halfH).toBeCloseTo(bandHalf, 6);
+    const midX = (CROWN.headX0 + CROWN.headX1) / 2;
+    expect(CROWN_BAND.halfW).toBeCloseTo((CROWN.headX1 - CROWN.headX0 - 2 * CROWN.sideW) / 2, 6);
     const band = /<rect class="bio-clock__crown-band"[^>]*>/.exec(body)![0];
-    expect(num(band, "y") + num(band, "height") / 2).toBeCloseTo(100, 6);
-    expect(num(band, "height")).toBeCloseTo(2 * bandHalf, 6);
+    expect(num(band, "x") + num(band, "width") / 2).toBeCloseTo(midX, 6);
+    expect(num(band, "height")).toBeCloseTo(2 * CROWN.headHalfH, 6);
     expect(attrOf(band, "fill")).toMatch(/^url\(#bc-crown-band-/);
-    // knurl grooves live only at the two ends: none inside the band, some on both sides
-    const cut = /<path class="bio-clock__crown-knurl-cut" d="([^"]+)"/.exec(body)![1];
-    const ys = [...cut.matchAll(/M[\d.-]+ ([\d.-]+) L/g)].map((m) => Number(m[1]));
-    expect(ys.length).toBeGreaterThanOrEqual(12);
-    expect(ys.every((y) => Math.abs(y - 100) > bandHalf)).toBe(true);
-    expect(ys.filter((y) => y < 100 - bandHalf).length).toBeGreaterThanOrEqual(5);
-    expect(ys.filter((y) => y > 100 + bandHalf).length).toBeGreaterThanOrEqual(5);
-    expect(Number(/data-grooves="(\d+)"/.exec(body)![1])).toBe(ys.length);
-    // thin engraved edges at both sides of the band
+    // thin engraved edges at both sides of the band, running down the head
     const edges = [...body.matchAll(/<line class="bio-clock__crown-band-edge"[^>]*>/g)].map((m) => m[0]);
     expect(edges).toHaveLength(2);
-    expect(edges.map((e) => num(e, "y1")).sort((a, b) => a - b)).toEqual([100 - bandHalf, 100 + bandHalf].map((y) => Number(y.toFixed(2))));
-    // carved marks: sun-ray ticks inside the band, slightly slanted, not a mechanical row of identical bars
+    expect(edges.map((e) => num(e, "x1")).sort((a, b) => a - b)).toEqual([midX - CROWN_BAND.halfW, midX + CROWN_BAND.halfW].map((x) => Number(x.toFixed(2))));
+    // small ticks on the band, slightly slanted
     const marks = /<g class="bio-clock__crown-marks"[^>]*>.*?<\/g>/s.exec(body)![0];
     const ticks = [...marks.matchAll(/M([\d.-]+) ([\d.-]+) L([\d.-]+) ([\d.-]+)/g)].map((m) => m.slice(1).map(Number));
-    expect(ticks.length).toBeGreaterThanOrEqual(6);
+    expect(ticks.length).toBeGreaterThanOrEqual(12);
     for (const [x0, y0, x1, y1] of ticks) {
-      expect(Math.min(x0, x1)).toBeGreaterThanOrEqual(CROWN.headX0);
-      expect(Math.max(x0, x1)).toBeLessThanOrEqual(CROWN.headX1 - CROWN.stripW);
-      expect(Math.abs(y0 - 100)).toBeLessThanOrEqual(bandHalf);
-      expect(Math.abs(y1 - 100)).toBeLessThanOrEqual(bandHalf);
+      expect(Math.min(x0, x1)).toBeGreaterThanOrEqual(midX - CROWN_BAND.halfW);
+      expect(Math.max(x0, x1)).toBeLessThanOrEqual(midX + CROWN_BAND.halfW);
+      expect(Math.abs(y0 - 100)).toBeLessThanOrEqual(CROWN.headHalfH);
+      expect(Math.abs(y1 - 100)).toBeLessThanOrEqual(CROWN.headHalfH);
+      expect(y0).not.toBeCloseTo(y1, 3);
     }
-    expect(new Set(ticks.map(([, y0, , y1]) => (y1 - y0).toFixed(2))).size).toBeGreaterThan(1);
-    // the moonlight seam along the band: cool white-blue core, soft glow
-    const seam = /<g class="bio-clock__crown-moonseam"[^>]*>.*?<\/g>/s.exec(body)![0];
-    expect(seam).toContain(`stroke="${MOON_SEAM.core}"`);
-    expect(seam).toContain(`stroke="${MOON_SEAM.glow}"`);
-    // the moonstone cabochon on the outer face: milky blue-white, one highlight, faint glow
-    const stone = /<g class="bio-clock__crown-moonstone"[^>]*>.*?<\/g>/s.exec(body)![0];
-    expect(stone).toMatch(/<ellipse/);
-    expect(stone.match(/class="bio-clock__crown-moonstone-highlight"/g)).toHaveLength(1);
-    expect(stone).toMatch(/radialGradient|url\(#bc-moonstone-/);
-    const stoneEl = /<ellipse class="bio-clock__crown-moonstone-body"[^>]*>/.exec(stone)![0];
-    expect(num(stoneEl, "cx")).toBeGreaterThan(CROWN.headX1 - 2.5);
-    expect(num(stoneEl, "cx")).toBeLessThanOrEqual(CROWN.headX1);
-    expect(num(stoneEl, "cy")).toBe(100);
-    expect(num(stoneEl, "ry")).toBeLessThanOrEqual(bandHalf); // sits inside the band
-    expect(MOON_SEAM.stone).toMatch(/^#[c-f][0-9a-f][e-f][0-9a-f]f[0-9a-f]$|^#[0-9a-f]{6}$/i);
+    // the white line: the head's own light, cream-white, down the middle
+    const line = /<line class="bio-clock__crown-line"[^>]*>/.exec(body)![0];
+    expect(attrOf(line, "stroke")).toBe("#fff");
+    // the head is clipped to its rounded outline, so no ridge pokes out
+    expect(body).toMatch(/<clipPath id="bc-crown-clip-[^"]*"><rect/);
   });
 
-  it("2b · the crown keeps what it had: strip, seam to the stem, three sockets, hit box, focus ring", () => {
+  it("2b · the crown keeps what it had: seam to the stem, hit rect, focus ring; the three dots; and has dropped the gem, the strip and the travelling light", () => {
     const body = crownBody(withCrown());
-    for (const keep of ["bio-clock__crown-head", "bio-clock__crown-stem", "bio-clock__crown-strip", "bio-clock__crown-seam", "bio-clock__crown-knurl-lip", "bio-clock__crown-hit", "bio-clock__crown-focus"]) {
+    for (const keep of ["bio-clock__crown-head", "bio-clock__crown-stem", "bio-clock__crown-seam", "bio-clock__crown-knurl-lip", "bio-clock__crown-hit", "bio-clock__crown-focus"]) {
       expect(body).toContain(keep);
     }
+    for (const gone of ["crown-strip", "moonstone", "crown-moonseam", "crown-light", "data-finish-light"]) expect(body).not.toContain(gone);
     expect(body.match(/data-finish-point=/g)).toHaveLength(3);
-    expect(body.match(/data-finish-light=/g)).toHaveLength(1);
   });
 
-  it("3 · rim seam: one thin moonlight ring just inside the outer rim, all round, glowing, under the Year ring, flowing into the crown seam", () => {
+  it("3 · rim seam: one thin moonlight ring just inside the outer rim, all round, glowing, under the Year ring; it stops at the rim (L-4: no blue seam over the crown)", () => {
     const dial = dialHtml(render(BIRTHDAY));
     const g = /<g class="bio-clock__rim-seam"[^>]*>.*?<\/g>/s.exec(dial)![0];
     const circles = [...g.matchAll(/<circle [^>]*>/g)].map((m) => m[0]);
@@ -1259,7 +1269,7 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
       expect(num(c, "r")).toBeCloseTo(MOON_SEAM.rimR, 6);
     }
     expect(g).toMatch(/^<g class="bio-clock__rim-seam" fill="none"/); // rings, never discs
-    // inside the clay (r 100), outside the Moon ring's outer edge (91.5), clear of the sockets' ring (95.75 + 2.3)
+    // inside the clay (r 100), outside the Moon ring's outer edge (91.5)
     expect(MOON_SEAM.rimR).toBeGreaterThan(98);
     expect(MOON_SEAM.rimR).toBeLessThan(100);
     // the glow never crosses the clay's edge
@@ -1282,13 +1292,9 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     // drawn before the Year ring, the Moon and Week rings and the centre words
     expect(dial.indexOf("bio-clock__rim-seam")).toBeLessThan(dial.indexOf('data-ring="centre"'));
     expect(dial.indexOf("bio-clock__rim-seam")).toBeLessThan(dial.indexOf('data-ring="year"'));
-    // the crown carries the same seam on to the band: the link starts on the rim seam's radius at 3 o'clock
-    const body = crownBody(withCrown());
-    const link = /<line class="bio-clock__crown-seam-link"[^>]*>/.exec(body)![0];
-    expect(num(link, "x1")).toBeCloseTo(100 + MOON_SEAM.rimR, 6);
-    expect(num(link, "y1")).toBe(100);
-    expect(num(link, "x2")).toBeGreaterThanOrEqual(CROWN.headX0);
-    expect(attrOf(link, "stroke")).toBe(MOON_SEAM.core);
+    // L-4: the seam does not run on over the crown (the picture's crown carries no blue line)
+    expect(crownBody(withCrown())).not.toMatch(MOON_SEAM.core);
+    expect(crownBody(withCrown())).not.toMatch(MOON_SEAM.glow);
   });
 
   it("3b · the rim seam sits in the dial in every finish, and the Year ring is not recoloured by it", () => {
@@ -1303,12 +1309,12 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
 
   it("4 · static: no animation, no sapphire glint, no filter, no new click handler, no clay change", () => {
     const html = withCrown();
-    const added = [dialHtml(html).match(/<g class="bio-clock__(?:guilloche|rim-seam)".*?<\/g>/gs) ?? [], crownBody(html).match(/<(?:g|rect|line|ellipse) class="bio-clock__crown-(?:band|band-edge|marks|moonseam|moonstone|moonstone-body|moonstone-highlight|seam-link)".*?>/gs) ?? []].flat().join("");
+    const added = [dialHtml(html).match(/<g class="bio-clock__(?:guilloche|rim-seam)".*?<\/g>/gs) ?? [], crownBody(html).match(/<(?:g|rect|line|ellipse) class="bio-clock__crown-(?:band|band-edge|marks|line)".*?>/gs) ?? []].flat().join("");
     expect(added.length).toBeGreaterThan(0);
     expect(added).not.toMatch(/<animate|<set |animation|onClick|onclick|<filter|sapphire/i);
     expect(html).not.toMatch(/<filter|<canvas/);
     const css = read("BiologicClock.css");
-    expect(css).not.toMatch(/bio-clock__(guilloche|rim-seam|crown-band|crown-moonseam|crown-moonstone)[^{]*\{[^}]*animation/);
+    expect(css).not.toMatch(/bio-clock__(guilloche|rim-seam|crown-band|crown-line|crown-marks)[^{]*\{[^}]*animation/);
     expect(src).not.toMatch(/sapphire/i);
     // the clay files stay as they are
     for (const f of FINISHES) expect(src).toContain(FINISH_STYLE[f].tile);
@@ -1317,7 +1323,7 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(FINISH_STYLE.dry.tile).toBe("clay-dry.webp");
   });
 
-  it("5 · the words and the rings are as they were: four centre lines, Moon and Week segments, the three crown lights", () => {
+  it("5 · the words and the rings are as they were: four centre lines, Moon and Week segments, the three crown dots", () => {
     const html = withCrown();
     expect(html).toContain('data-ring="centre"');
     expect(html.match(/data-moon-arc="/g)).toHaveLength(8);
