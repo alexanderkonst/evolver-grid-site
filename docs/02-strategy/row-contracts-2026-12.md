@@ -195,3 +195,14 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - The knowledge graph, the 495-concept import and every ToE entry are untouched until Sasha's «записано»; the graph diff is empty.
 - Feeds row 8b (inventory of spaces).
 - Docs only; Bar 6 not applicable. Judge PASS.
+
+## Row 20 · The six cores of the Great Great Synthesis as the roadmap's frame
+**Когда** Саша смотрит дорожную карту · **Было:** мог видеть 26+ строк без общей рамки · **Стало:** могу видеть у каждой строки одно из шести ядер Великого Великого Синтеза, и что ни одно ядро не пустое.
+
+**Acceptance checks**
+- Every row of the December table carries one tag in the column «Core · side»: Мета / Форма, Уникальность / Эталон, Модели / Калибрация, Мой ИИ / Настройка, Теория всего / Путь or Игра / Рост, read from [great-synthesis-2026-12.md](../core/synthesis/great-synthesis-2026-12.md) §3. Tags are Evolver's reading *(guess)* until Sasha confirms.
+- Each of the six cores has at least one row (counts in the PR).
+- Three gap rows exist as Evolver's proposals, each with its contract on the row: 22 shifts register as the calibration surface (Модели / Калибрация), 23 ultra fast learning in Настройка (Мой ИИ / Настройка), 24 one launch sequence for players and ToE scientists (Теория всего / Путь).
+- Wave 1 (910 people) stays a draft; nothing is sent before 2027-01-05 (hold list).
+- No existing status cell is changed; the row is not marked done (the judge does that).
+- Docs only; Bar 6 not applicable.
