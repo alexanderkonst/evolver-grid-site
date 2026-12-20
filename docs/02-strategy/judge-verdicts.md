@@ -83,6 +83,18 @@ Checked: PR [#752](https://github.com/alexanderkonst/evolver-grid-site/pull/752)
 <a id="row-4b"></a>
 ## Row 4b · Player path v1 and quests
 
+### 2026-12-19 22:58 MST · FAIL
+Checked: PR [#792](https://github.com/alexanderkonst/evolver-grid-site/pull/792) (merged 22:46 MST), [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md). Docs only. Second pass; the first FAIL (16:30) was the orphan file.
+
+- **Fixed since the first FAIL:** the file is now linked from the template router, the core loop §5 and the Uniqueness line §6.1 (checked by fetching each file), and it carries a «Linked from» line.
+- **1 · Player path and quests: PASS.** Unchanged: eight quests on the Uniqueness line.
+- **2 · Shifts on the skill tree: PASS.** Unchanged, quoted from the line.
+- **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design / document bar: FAIL.** The first fix list asked to link the file **from row 4b of the roadmap**. `roadmap.md` on main still has 0 mentions of `player-path-v1-quests-2026-12` (grep), and PR #792 touched no roadmap file. The file's own line «Linked from: roadmap row 4b» is therefore not true: a person who starts at the roadmap cannot reach the path. **Fix:** put the link to the file in the row 4b cell (or the «Step 4 in detail» block) of the roadmap table, then set the row to «merged … waits on the judge» again.
+- **6 · Live walk: not applicable, docs only.**
+- Note: the reason is narrowed (3 of 4 links now exist); a third FAIL on the missing roadmap link goes to the pile.
+
+
 ### 2026-12-19 16:30 MST · FAIL
 Checked: PR [#757](https://github.com/alexanderkonst/evolver-grid-site/pull/757) (merged 15:34), [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md). Docs only.
 
@@ -139,6 +151,15 @@ Checked: PR [#771](https://github.com/alexanderkonst/evolver-grid-site/pull/771)
 
 <a id="row-18"></a>
 ## Row 18 · Knowledge graph: import the 495 concepts and groom
+
+### 2026-12-19 22:58 MST · FAIL
+Checked: PR [#793](https://github.com/alexanderkonst/evolver-grid-site/pull/793) (merged 22:46 MST): [graph README](../core/synthesis/graph/README.md). Second pass.
+
+- **Contract:** **FAIL, same reason as 19:28.** «495 nodes present in the graph (alexanderkonst/knowledgegraph)»: still not loaded; the README says «the row's "present in the graph" is still not true», and the builder's token still gets 404 on that repo.
+- **Fixed since the first FAIL:** the duplicates question is decided (logical merge, 47 rows with `merged_into`, 448 distinct concepts) and written into the README; the checker has an export mode.
+- **1–2 · n.a. 3 · PASS. 4 · PASS. 5 · docs bar PASS. 6 · n.a. (docs, data).**
+- **Result:** second FAIL on the same reason, so the row is in `autopilot-pile.md` (line of 22:15 MST: the Claude GitHub app needs access to knowledgegraph) and is not judged again until the load is done.
+
 
 ### 2026-12-19 19:28 MST · FAIL
 Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784) (merged 19:12 MST): [graph README](../core/synthesis/graph/README.md), nodes.csv, anchors.csv, edges.csv, build_graph.py, check_graph.py, docs_index line. Docs and data only. Re-ran the builder's link check on main with the 25 home files fetched: `PASS` (495 nodes, 156 anchors, 1,566 edges, 0 orphans). Listed [alexanderkonst/knowledgegraph](https://github.com/alexanderkonst/knowledgegraph) (private, reachable with the judge's access): last commit 2026-12-16 22:23 MST, no import in it.
