@@ -1,6 +1,6 @@
 # Console visual design v0: one grammar for every Console surface
 
-Status: draft v0, 2026-12-19 (slice 1, merged) and 2026-12-20 (slice 2), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
+Status: draft v0, 2026-12-19 (slice 1, merged), 2026-12-20 (slice 2, merged; slice 3 stopped at a decision, §6b; slice 4 built, §6c), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
 Templates followed (router Rule 1a, a combo): [integral-synthesis](../../templates/integral-synthesis.md) (take the surfaces apart, keep what is proven, put them back as one) · [interface-etalon](../../templates/interface-etalon.md) (node card, one grammar at every level) · [spec-handoff](../../templates/spec-handoff.md) (slices and a Definition of Done) · [qa-pass](../../templates/qa-pass.md) (the browser walk). Etalon from the open feed: the Console skill (`.claude/skills/holonic-console/SKILL.md`) found no etalon for «visual design of one product»; the combo above is the closest, said once.
 Task card: row 9 has no `docs/tasks/` card. The nearest, [D9](../../tasks/D9.md) («Design the AI console and My AI», status draft), is older and design-only; this file stands on the explicit instruction in issue #761 and does not close D9.
 Out of bounds by instruction: the AI holomaps section of `/ai` (PR #713, `public/ai/*`) is read-only here; `supabase/functions/mcp/index.ts` is untouched.
@@ -62,7 +62,7 @@ Verdict: all four pass «a player would miss it if it were gone». C1 and C2 had
 | Type | Cormorant for what the player reads as a title (the lit station, card titles); the body sans for the rest; small caps with `SUBHEAD` for labels | `consoleTheme.ts` |
 | Shape | one shape per state, so colour is never the only signal (WCAG 1.4.1) | qa-pass §5 |
 | Motion | the needle turns 600 ms to the next move; nothing loops; `prefers-reduced-motion` stops it | Bloom B.1; cult synthesis Δ5 |
-| Touch | every control ≥ 44 px; the dial adds no control | existing `PILL` |
+| Touch | every control ≥ 44 px; the dial's five stations are the only controls it carries (doors, slice 4), each 44 px | existing `PILL` |
 | Words | plain, the player's voice, no pomp: «Your next move», «The lap is whole» | module-form §12; Bar 4 |
 | Anti-slop (fails review on sight) | emoji in headings; feature grids with icons; invented stats; decorative gradients and glows; a second competing action; stock imagery | default-design §3.2 |
 
@@ -119,13 +119,54 @@ Etalon underneath: this file · Shift: rule 11 contract in §0
 
 Screenshots (this PR): `screenshots/slice2-phone-{conversation,console}.png` (390×844, 2×) and `screenshots/slice2-desktop-{conversation,console}.png` (1440×900), guest view with a seeded four-line conversation; the model is never called.
 
-## 7. Slices after slice 1 (slice 2 is built in §6a; 3 to 6 are not, each its own issue)
+## 6b. Slice 3 (one landing): not built, stopped at a decision
+
+#713 has merged, so the block in §7 is gone. Reading both looks before touching either turned up three facts the plan did not have:
+
+1. **Production already shows one look.** `vercel.json` and `public/_redirects` rewrite `/ai` and `/ai/` to the static `public/ai/index.html` (Hark prism look, Geist). The React `AiPage.tsx` (Moonlight, Cormorant) at the same path is reached only where the SPA serves it (dev, previews without the rewrite). So «two looks for one page» is two sources for one page, and the player sees the static one.
+2. **They are two different texts, not one text in two skins.** Static: «My AI. Your models already know the world. This one knows you.», the three circles, what activation switches on, the console spells, «Launching January 2027», the holomaps section. React: «Console, your AI friend and colleague», Sasha's 2026-12-17 opening lines and the «Presenting» block, the article synthesis. Choosing the Moonlight look (D1) means choosing which text lives, or writing the order that joins them. The page rule for the React file is «do not add copy that is not in those keys», and the static page's draft lines are marked unapproved in `docs/specs/my-ai/page-spec.md` §9.
+3. **The Hark look is the five prism landings' look.** Each of `/regeneration`, `/network-states`, `/consciousness`, `/metacrisis`, `/business` links «See it» to `/ai`. Moving `/ai` to Moonlight makes it the one page of that family in another register, and the holomaps section (`public/ai/holomaps.{css,js}`, vanilla, built only on Hark tokens) would need a token bridge or a rewrite to live inside React; #713 asked that its section stay untouched.
+
+So slice 3 needs three answers from Sasha before it is built, and the doc recommends one:
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| D4 | Which text is the landing? | (a) the static «My AI» text; (b) the React «Console» text; (c) both, in an order Sasha sets | (c), with the order written by Sasha, because both are his and neither is dead copy |
+| D5 | Which register? | Hark (matches the five prism pages) or Moonlight (matches `/etalon`, D1) | Hark for `/ai`, since five pages send people there; Moonlight stays for `/etalon`. This reverses the D1 recommendation, with the reason above |
+| D6 | One source | delete the shadowed copy, keep one file | after D4 and D5: if Hark, retire `AiPage.tsx` and keep the static file (no holomaps change at all); if Moonlight, retire the static file and bridge the holomaps tokens |
+
+Nothing was edited for slice 3. Slice 4 is built instead because it does not depend on any of these answers.
+
+## 6c. Slice 4 (built in this PR): stations as doors
+
+**Where:** the dial at the top of the Console tab (S3).
+**What:** each of the five stations is a real button laid over its station, 44 px square, transparent, with the same ice-blue focus ring as every control. A tap or Enter moves focus to that row of the list and scrolls it into view (`block: "nearest"`, smooth; instant under `prefers-reduced-motion`). It runs nothing: the row's own button still does the work. A closed station is a door too: it takes the player to the lock line («Opens when… Inside…»), which is the answer to «what is closed and when does it open» (C4). Each door is named by its place and state, `Step 3 of 5: your next move` (en «in hand», «your next move», «closed»; es and ru the same three), never by the button's label: a door named with the label made `getByRole('button', {name: label})` find two buttons (QA pass on #811), so a screen reader hears the same grammar the eye sees.
+**Keyboard:** the doors come before the list in the page order, 1 to 5, so Tab walks them in the order of the list and then into it. The picture itself stays `aria-hidden`.
+**Why this slice:** it needs no answer from Sasha, touches nothing of #713, makes the ring a way to move and not only a picture, and uses no new colour, shape or token.
+**Removed:** nothing. One thing added to the budget: five controls (each ≥ 44 px; on a 104 px phone ring the stations sit 45 px apart, so the targets do not overlap; measured in the browser).
+
+Files: `src/components/game/console/ConsoleDial.tsx` (`onStation`) · `ConsolePanel.tsx` (rows take a ref and `tabIndex={-1}`; `goTo`) · `yourAiConsole.dial.go` and `.state.{done,current,closed}` in `en`, `es`, `ru` · tests `src/components/game/console/__tests__/ConsoleDialDoors.test.tsx` (8 cases, written first, all seen failing) and two lines changed in `ConsolePanel.test.tsx` (the list still has one button on a fresh chain; the dial now adds five doors).
+
+Node card (interface-etalon §2):
+```
+Node: station door · Level: part of the dial (S3) · Parent: dial · Children: none
+Input: a tap or Enter on a station
+Promise: take me to that row
+Lit next move: unchanged, the ringed station; the door to it is one of five
+Proof: the row is focused and in view; the door's name says its state
+Gate: none; closed stations are doors to their lock line
+Etalon underneath: this file · Shift: rule 11 contract in §0
+```
+
+Screenshots (this PR): `screenshots/slice4-phone-{before,after-tap-5}.png` (390×844, 2×) and `screenshots/slice4-desktop-{before,after-tap-5}.png` (1440×900): guest view, a chain with cards 1 and 2 seeded in session storage, the second image after tapping station 5 (closed): the list has scrolled to its lock line and the dial has not moved. The model is never called.
+
+## 7. Slices after slice 1 (2 and 4 are built, §6a and §6c; 3 is stopped at a decision, §6b; 5 and 6 are not, each its own issue)
 
 | # | Slice | What | Depends on | Owner's yes? |
 |---|---|---|---|---|
 | 2 | **Oracle surface** (cult synthesis Δ2, Δ7, Δ8) | **built, see §6a.** The name under the crystal is not built: there is no naming yet, the title stays | slice 1 live and seen | no (platform-fix grant) |
-| 3 | **One landing** | `/ai` in one register (E5): retire the second look, keep the copy and the holomaps section as #713 ships it. **Starts only after #713 merges; rebase on it, no edit to its section** | #713 merged | yes, to the look |
-| 4 | **Stations as doors** | tap a ring station to scroll to its button; keyboard order follows the list | slice 1, QA | no |
+| 3 | **One landing** | `/ai` in one register, one source. **#713 has merged; stopped at D4 to D6 (§6b): the two sources are two texts, and production shows the static one** | D4 to D6 | yes, to the text and the look |
+| 4 | **Stations as doors** | **built, see §6c.** tap a ring station to scroll to its button; keyboard order follows the list | slice 1, QA | no |
 | 5 | **The rite** (Δ6, Δ9) | iris open and close out of the crystal | slice 2 | tone: yes (D1) |
 | 6 | **Authorship and My set** (roadmap C2, C3) | a step from a shared etalon shows its author; the player's own set as a list | row 4 loop, Sasha | yes |
 
@@ -141,14 +182,14 @@ Order rule inherited from the cult synthesis' meta-roast: the pretty parts (rite
 
 ## 9. Bar for every row: the six conditions, checked honestly
 
-| # | Condition | Slices 1 and 2 | Status |
+| # | Condition | Slices 1, 2 and 4 | Status |
 |---|---|---|---|
 | 1 | Serves the player path and the quests | the Console is the player's tool for goal work; the dial tells them the next step of it. Not yet wired to the moon call (row 4.3) or the one-next-thing card (row 5): both are later and named | partial |
 | 2 | Shift sits on the skill tree (rule 11) | the contract in §0. It is **not yet placed on a node**: the tree names an «AI console» line beside the Uniqueness line ([uniqueness-line-2026-12.md §6.2](../../core/synthesis/uniqueness-line-2026-12.md)) but gives it no nodes yet; Sasha or row 4.4 places it | open |
 | 3 | Hidden initiation carried, unnamed | the dial's needle moving from station to station is the crossing made visible (Порог); no screen of the three-beat shape is added or renamed here | partial |
 | 4 | Cult check | plain words; one thing lit; no pomp. «Would a player tell a friend» is not testable by an agent: Sasha's walk | open |
-| 5 | Design finished to the etalon bar | slices 1 and 2: tokens reused (one glass value added), one shape per state, 44 px controls, reduced motion, contrast reused from the tested palette and computed for the glass worst case. The whole Console is not finished: slices 3 to 6 | partial |
-| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards) and slice 2 on the Conversation and Console tabs, guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
+| 5 | Design finished to the etalon bar | slices 1, 2 and 4: tokens reused (one glass value added), one shape per state, 44 px controls (the five doors measured 44×44 on both widths), reduced motion (the needle, the answer fade and the door scroll), contrast reused from the tested palette and computed for the glass worst case. The whole Console is not finished: slice 3 waits on D4 to D6, slices 5 and 6 are not built | partial |
+| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards), slice 2 on the Conversation and Console tabs, and slice 4 (tap on a closed station, Tab order 1 to 5, all five doors 44×44, no overlap on the 390 phone), guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
 
 Screenshots (slice 1, merged): `screenshots/slice1-phone-{0,2,5}-cards.png` (390×844, 2×) and `screenshots/slice1-desktop-{0,2,5}-cards.png` (1440×900). They are the guest view with a chain seeded in session storage; the model is never called.
 
@@ -156,9 +197,12 @@ Screenshots (slice 1, merged): `screenshots/slice1-phone-{0,2,5}-cards.png` (390
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
-| D1 | One register for S1 and S4: Moonlight (E5), retiring the Hark prism look on `/ai` | yes, after #713 merges | one product, one look; slice 3 |
+| D1 | One register for S1 and S4: Moonlight (E5), retiring the Hark prism look on `/ai` | **revised, see D5:** Hark for `/ai`, Moonlight for `/etalon` | five prism pages send people to `/ai`; slice 3 |
 | D2 | Is the dial the Console's face, or one part of it? | one part now; the crystal stays the face (cult synthesis principle) | the object, not a widget, is the interface |
 | D3 | Where does the Console sit on the skill tree (Bar 2)? | the first node of the «AI console» line, next to row 5's card; Sasha names it | the line exists in the tree's outline, its nodes do not |
+| D4 | Which text is the `/ai` landing: static «My AI», React «Console», or both? | both, in an order Sasha writes | §6b: two different texts, both his |
+| D5 | Which register for `/ai`: Hark or Moonlight? | Hark | §6b: five prism pages link to it; the holomaps section is built on Hark tokens |
+| D6 | Which source file survives? | follows D5: Hark keeps `public/ai/index.html` and retires `AiPage.tsx`; Moonlight does the opposite and needs a token bridge for the holomaps | one source, no edit to #713's section either way if Hark |
 
 ## 11. Genealogy and what was enriched
 

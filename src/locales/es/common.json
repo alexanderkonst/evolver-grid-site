@@ -10159,7 +10159,13 @@
       "eyebrow": "Vuelta {{n}} · {{done}} de 5",
       "nextMove": "Tu siguiente paso",
       "whole": "La vuelta está completa",
-      "wholeLine": "Lo que sobrevivió vuelve al principio."
+      "wholeLine": "Lo que sobrevivió vuelve al principio.",
+      "go": "Paso {{n}} de 5: {{state}}",
+      "state": {
+        "done": "en tu mano",
+        "current": "tu siguiente paso",
+        "closed": "cerrado"
+      }
     },
     "closed": "Cerrado",
     "locked": {
