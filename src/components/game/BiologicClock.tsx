@@ -263,7 +263,7 @@ export const nextFinish = (f: Finish): Finish => FINISHES[(FINISHES.indexOf(f) +
 
 /**
  * Per finish: its name (the aria-label), the clay tile and the word ring, the ink of the moon words, and the luminance of the
- * clay under the words (measured on the tile at full moonlight, with the moonlit centre plate) that the day words must beat by 4.5:1.
+ * clay under the words (measured on the tile at full moonlight, no plate under the words since Clock G, L-7) that the day words must beat by 4.5:1.
  * `dim`: the moonlight may dim the disc (CSS brightness 0.55 … 1). Only the dark finish can: dark ink on beige clay is at 4.6:1 already.
  * `base`: the plain clay colour that carries the disc beyond the tile in view 3 (the tile is the 200-unit dial with the Moon and Week grooves baked in).
  */
@@ -1257,7 +1257,6 @@ export const BiologicClockFace = ({
         <ClayLayers finish={finish} brightness={light.brightness} part="disc" />
         <div className="bio-clock__glints" style={{ backgroundImage: `url(${CLAY("clay-glints.webp")})`, opacity: light.glints }} aria-hidden="true" />
         <div className="bio-clock__sheen" style={{ backgroundImage: light.sheen }} aria-hidden="true" />
-        {finish === "moonlit" && <div className="bio-clock__plate" aria-hidden="true" />}
       <svg
         className={`bio-clock__dial${askBirthday ? " is-tappable" : ""}`}
         viewBox="0 0 200 200"

@@ -655,9 +655,8 @@ describe("Craft layer: finishes, moonlight (#574)", () => {
     expect(render(BIRTHDAY, { finish: "wheel" })).toContain("fill:#2b2620");
     expect(render(BIRTHDAY, { finish: "dry" })).toContain("fill:#2b2620");
     expect(render(BIRTHDAY, { finish: "moonlit" })).toContain("fill:#efe9dc");
-    // the dark plate under the words belongs to the dark finish only
-    expect(render(BIRTHDAY, { finish: "wheel" })).not.toContain("bio-clock__plate");
-    expect(render(BIRTHDAY)).toContain("bio-clock__plate");
+    // L-7 (§0, Clock G): no dark plate under the words on any finish (the Moonlit plate of 64e31f0 / #661 is gone)
+    for (const f of FINISHES) expect(render(BIRTHDAY, { finish: f })).not.toContain("bio-clock__plate");
   });
 
   it("the choice is saved under bioclock-finish, the same on the village and the profile; a bad value falls back to Moonlit", () => {
@@ -707,8 +706,8 @@ describe("Craft layer: finishes, moonlight (#574)", () => {
     const html = render(BIRTHDAY);
     expect(html).toMatch(/class="bio-clock__disc" style="[^"]*filter:brightness\(0\.\d+\)/);
     expect(html).toMatch(/class="bio-clock__glints" style="[^"]*opacity:0\.\d+/);
-    // nothing washes the tile out: the plate is a soft dark spot under the centre words only (it ends inside the Week ring), the sheen is faint
-    expect(css).toMatch(/\.bio-clock__plate \{[^}]*rgba\(5, 8, 16, 0\.34\) 34%, rgba\(5, 8, 16, 0\) 52%/s);
+    // nothing washes the tile out and nothing darkens it under the words (L-7): no plate rule in the stylesheet at all
+    expect(css).not.toMatch(/\.bio-clock__plate\s*\{/);
   });
 
   it("craft layer budget: no WebGL, no canvas, no runtime SVG filters", () => {
@@ -1247,6 +1246,17 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(word).not.toMatch(/stroke|paint-order|text-shadow|filter|backdrop|blur/);
     expect(css).not.toMatch(/\[data-finish="(?:wheel|dry)"\] \.bio-clock__word/);
     expect(src).not.toMatch(/boxHalfH|data-guilloche-dim/);
+    // Clock G: the Moonlit finish drew a dark radial «plate» div under the words (rgba 5,8,16,.34); L-7 forbids any layer under them, on any finish
+    expect(src).not.toMatch(/className="bio-clock__plate"/);
+    expect(css).not.toMatch(/bio-clock__plate\s*\{/);
+    for (const f of FINISHES) expect(render(BIRTHDAY, { finish: f })).not.toMatch(/bio-clock__plate/);
+  });
+
+  it("1c · §0.2 (d): the profile's clock has a definite size (a percentage in --bc-size is cyclic in the shrink-to-fit watch: the dial rendered 0 × 0)", () => {
+    const sheet = readFileSync(new URL("../../../pages/spaces/sections/CharacterSheet.css", import.meta.url), "utf8");
+    const rule = /\.cs-hero \.cs-clock \{[^}]*\}/s.exec(sheet)![0];
+    expect(rule).toMatch(/--bc-size:\s*min\(320px, calc\(100vw - 48px\)\)/);
+    expect(rule).not.toMatch(/--bc-size:[^;]*%/);
   });
 
   it("1b · guilloché ink follows the clay: light lines on the dark finish, dark ink lines on the beige ones", () => {

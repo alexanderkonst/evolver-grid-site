@@ -60,6 +60,7 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 ### 0.5 How the work is done (Autopilot)
 
 1. Find the etalon commit (0.1). 2. Review PR #669 (step 1 fixes + parity mechanism) against §0: keep what agrees (rim, crown reach, labels, phone header, chat launcher, srcset, parity test, manual check, single config), drop what disagrees, rebase, merge. 3. One @claude issue per group: (A) words: L-7, L-8, L-9, L-10; (B) cycles: L-11, L-12, L-13, L-14, L-15, L-16; (C) crown: L-4, L-5, L-6, L-1; (D) backgrounds + texture: L-2, L-3; (E) open icon + places: L-17, 0.2. One surface per agent at a time. 4. Each PR shows, for every place, screenshots at 390 and 1280 at the frozen etalon time next to the picture, plus at «now». 5. A separate judge agent fills the §0.3 table with PASS/FAIL per L-item (all 18) and the element checklist (L-18); any FAIL returns the row. 6. When all PASS: this section's status becomes «built», the roadmap row «done», and the §13 rows it fixes «fixed». Sasha checks on 2027-01-05.
+7. **Browser pass of all 18 L-items (2026-12-20, issue #778):** [browser-pass-2026-12-20.md](browser-pass-2026-12-20.md) (every place at 390 and 1280, before/after; two defects found and fixed: the Moonlit plate under the words, the 0 × 0 profile dial). Judge verdicts still pending.
 
 ---
 

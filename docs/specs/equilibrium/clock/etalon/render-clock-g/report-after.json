@@ -1,0 +1,3988 @@
+{
+ "places": [
+  {
+   "tag": "village-390",
+   "url": "/village",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 200,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 345,
+      "right": 389,
+      "top": 264,
+      "bottom": 328
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 16,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 26,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 307,
+      "right": 351,
+      "top": 376,
+      "bottom": 420,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 200,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 345,
+      "right": 389,
+      "top": 264,
+      "bottom": 328
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 16,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 26,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 307,
+      "right": 351,
+      "top": 376,
+      "bottom": 420,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 200,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 345,
+      "right": 389,
+      "top": 264,
+      "bottom": 328
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 16,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 26,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 307,
+      "right": 351,
+      "top": 376,
+      "bottom": 420,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "stage-390",
+   "url": "/equilibrium",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 323,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 337,
+      "right": 381,
+      "top": 420,
+      "bottom": 484
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 26,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 41.9,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "stage",
+      "bg": "B",
+      "finish": "moonlit",
+      "layersOn": [
+       "B"
+      ],
+      "loaded": [
+       "stage-b-port-800.webp"
+      ]
+     },
+     "openIcon": {
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 323,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 337,
+      "right": 381,
+      "top": 420,
+      "bottom": 484
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 26,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 41.9,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "stage",
+      "bg": "C",
+      "finish": "wheel",
+      "layersOn": [
+       "C"
+      ],
+      "loaded": [
+       "stage-b-port-800.webp",
+       "stage-c-port-800.webp"
+      ]
+     },
+     "openIcon": {
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 323,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 337,
+      "right": 381,
+      "top": 420,
+      "bottom": 484
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 26,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 41.9,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "stage",
+      "bg": "A",
+      "finish": "dry",
+      "layersOn": [
+       "A"
+      ],
+      "loaded": [
+       "stage-a-port-800.webp",
+       "stage-b-port-800.webp",
+       "stage-c-port-800.webp"
+      ]
+     },
+     "openIcon": {
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "product-390",
+   "url": "/preview/equilibrium-v2",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 300,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 325,
+      "right": 369,
+      "top": 258,
+      "bottom": 322
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 17
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 17
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 17
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 17
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 24,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 39,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "product",
+      "bg": "B",
+      "finish": "moonlit",
+      "layersOn": [
+       "B"
+      ],
+      "loaded": [
+       "stage-b-port-800.webp"
+      ]
+     },
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 257,
+      "right": 301,
+      "top": 413,
+      "bottom": 457,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 300,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 325,
+      "right": 369,
+      "top": 258,
+      "bottom": 322
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 17
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 17
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 17
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 17
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 24,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 39,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "product",
+      "bg": "C",
+      "finish": "wheel",
+      "layersOn": [
+       "C"
+      ],
+      "loaded": [
+       "stage-b-port-800.webp",
+       "stage-c-port-800.webp"
+      ]
+     },
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 257,
+      "right": 301,
+      "top": 413,
+      "bottom": 457,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 300,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 325,
+      "right": 369,
+      "top": 258,
+      "bottom": 322
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 17
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 17
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 17
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 17
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 24,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 39,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "product",
+      "bg": "A",
+      "finish": "dry",
+      "layersOn": [
+       "A"
+      ],
+      "loaded": [
+       "stage-a-port-800.webp",
+       "stage-b-port-800.webp",
+       "stage-c-port-800.webp"
+      ]
+     },
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 257,
+      "right": 301,
+      "top": 413,
+      "bottom": 457,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "profile-390",
+   "url": "/game/me/overview",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 320,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 336,
+      "right": 380,
+      "top": 836,
+      "bottom": 900
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 18
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 18
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 18
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 18
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 25,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 41.6,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 262,
+      "right": 306,
+      "top": 1000,
+      "bottom": 1044,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 320,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 336,
+      "right": 380,
+      "top": 652,
+      "bottom": 716
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 18
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 18
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 18
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 18
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 25,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 41.6,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 262,
+      "right": 306,
+      "top": 816,
+      "bottom": 860,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 320,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 336,
+      "right": 380,
+      "top": 652,
+      "bottom": 716
+     },
+     "viewport": [
+      390,
+      844
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 18
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 18
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 18
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 18
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 25,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 41.6,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 262,
+      "right": 306,
+      "top": 816,
+      "bottom": 860,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 390
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "village-1280",
+   "url": "/village",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 200,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1235,
+      "right": 1279,
+      "top": 134,
+      "bottom": 198
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 16,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 26,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 1197,
+      "right": 1241,
+      "top": 246,
+      "bottom": 290,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 200,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1235,
+      "right": 1279,
+      "top": 134,
+      "bottom": 198
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 16,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 26,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 1197,
+      "right": 1241,
+      "top": 246,
+      "bottom": 290,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 200,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1235,
+      "right": 1279,
+      "top": 134,
+      "bottom": 198
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 14
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 14
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 16,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 26,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 44,
+      "h": 44,
+      "left": 1197,
+      "right": 1241,
+      "top": 246,
+      "bottom": 290,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "stage-1280",
+   "url": "/equilibrium",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 768,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 56,
+      "h": 64,
+      "left": 1052,
+      "right": 1108,
+      "top": 368,
+      "bottom": 432
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 43
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 43
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 43
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 43
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 60,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 99.8,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "stage",
+      "bg": "B",
+      "finish": "moonlit",
+      "layersOn": [
+       "B"
+      ],
+      "loaded": [
+       "stage-b-land-2880.webp"
+      ]
+     },
+     "openIcon": {
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 768,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 56,
+      "h": 64,
+      "left": 1052,
+      "right": 1108,
+      "top": 368,
+      "bottom": 432
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 43
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 43
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 43
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 43
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 60,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 99.8,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "stage",
+      "bg": "C",
+      "finish": "wheel",
+      "layersOn": [
+       "C"
+      ],
+      "loaded": [
+       "stage-b-land-2880.webp",
+       "stage-c-land-2880.webp"
+      ]
+     },
+     "openIcon": {
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 768,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 56,
+      "h": 64,
+      "left": 1052,
+      "right": 1108,
+      "top": 368,
+      "bottom": 432
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 43
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 43
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 43
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 43
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 60,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 99.8,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "stage",
+      "bg": "A",
+      "finish": "dry",
+      "layersOn": [
+       "A"
+      ],
+      "loaded": [
+       "stage-a-land-2880.webp",
+       "stage-b-land-2880.webp",
+       "stage-c-land-2880.webp"
+      ]
+     },
+     "openIcon": {
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "product-1280",
+   "url": "/preview/equilibrium-v2",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 336,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1070,
+      "right": 1114,
+      "top": 242,
+      "bottom": 306
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 27,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 43.7,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "product",
+      "bg": "B",
+      "finish": "moonlit",
+      "layersOn": [
+       "B"
+      ],
+      "loaded": [
+       "stage-b-land-1600.webp"
+      ]
+     },
+     "openIcon": {
+      "w": 49.3,
+      "h": 49.3,
+      "left": 989,
+      "right": 1039,
+      "top": 412,
+      "bottom": 461,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 336,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1070,
+      "right": 1114,
+      "top": 242,
+      "bottom": 306
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 27,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 43.7,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "product",
+      "bg": "C",
+      "finish": "wheel",
+      "layersOn": [
+       "C"
+      ],
+      "loaded": [
+       "stage-b-land-1600.webp",
+       "stage-c-land-1600.webp"
+      ]
+     },
+     "openIcon": {
+      "w": 49.3,
+      "h": 49.3,
+      "left": 989,
+      "right": 1039,
+      "top": 412,
+      "bottom": 461,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 336,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1070,
+      "right": 1114,
+      "top": 242,
+      "bottom": 306
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 19
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 19
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 27,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 43.7,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": {
+      "place": "product",
+      "bg": "A",
+      "finish": "dry",
+      "layersOn": [
+       "A"
+      ],
+      "loaded": [
+       "stage-a-land-1600.webp",
+       "stage-b-land-1600.webp",
+       "stage-c-land-1600.webp"
+      ]
+     },
+     "openIcon": {
+      "w": 49.3,
+      "h": 49.3,
+      "left": 989,
+      "right": 1039,
+      "top": 412,
+      "bottom": 461,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  },
+  {
+   "tag": "profile-1280",
+   "url": "/game/me/overview",
+   "finishes": {
+    "moonlit": {
+     "finish": "moonlit",
+     "dialPx": 358,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1082,
+      "right": 1126,
+      "top": 893,
+      "bottom": 957
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "false",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 20
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 20
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 20
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(239, 233, 220)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 20
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 28,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 46.6,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "moonlit",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 49.3,
+      "h": 49.3,
+      "left": 995,
+      "right": 1044,
+      "top": 1073,
+      "bottom": 1122,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "wheel": {
+     "finish": "wheel",
+     "dialPx": 358,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1082,
+      "right": 1126,
+      "top": 589,
+      "bottom": 653
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "false",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "true",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 20
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 20
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 20
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 20
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 28,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 46.6,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "wheel",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 49.3,
+      "h": 49.3,
+      "left": 995,
+      "right": 1044,
+      "top": 769,
+      "bottom": 818,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    },
+    "dry": {
+     "finish": "dry",
+     "dialPx": 358,
+     "rings": [
+      "year",
+      "moon",
+      "week",
+      "symbols",
+      "centre"
+     ],
+     "ringCountVisibleCycles": 3,
+     "dayRing": 0,
+     "lit": {
+      "week": [
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "1.000",
+       "0.727",
+       "0.000"
+      ],
+      "moon": [
+       "1.000",
+       "0.253",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000"
+      ],
+      "year": "0.920"
+     },
+     "moonPhasesInOrder": [
+      "6",
+      "7",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "crownHit": {
+      "w": 44,
+      "h": 64,
+      "left": 1082,
+      "right": 1126,
+      "top": 589,
+      "bottom": 653
+     },
+     "viewport": [
+      1280,
+      800
+     ],
+     "crownHitInsideViewport": true,
+     "dotsInDialUnits": [
+      [
+       "wheel",
+       "true",
+       196.8,
+       93.6
+      ],
+      [
+       "dry",
+       "true",
+       196.8,
+       100
+      ],
+      [
+       "moonlit",
+       "false",
+       196.8,
+       106.4
+      ]
+     ],
+     "words": [
+      {
+       "text": "Fading Crescent ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 20
+      },
+      {
+       "text": "Planning ",
+       "fill": "rgb(43, 38, 32)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 20
+      },
+      {
+       "text": "Saturday ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "400",
+       "size": 20
+      },
+      {
+       "text": "Structure ",
+       "fill": "rgb(51, 43, 16)",
+       "fontFamily": "Philosopher",
+       "fontWeight": "700",
+       "size": 20
+      }
+     ],
+     "centreChildren": [
+      "text",
+      "text",
+      "text",
+      "text"
+     ],
+     "plateDivs": [],
+     "centreBackdrops": 0,
+     "guilloche": {
+      "present": true,
+      "rings": 28,
+      "pitchPx": "2.6"
+     },
+     "emblem": true,
+     "emblemPx": 46.6,
+     "wordmark": true,
+     "wordmarkLetters": 0,
+     "rimSeam": 1,
+     "yearTrack": 1,
+     "yearLit": 1,
+     "birthdayDot": 1,
+     "yearSpark": 1,
+     "moons": 15,
+     "currentMoon": 0,
+     "planetsOnPage": 15,
+     "clay": {
+      "tile": "dry",
+      "requested": [],
+      "tileCssPx": 512,
+      "bgSize": "512px 512px"
+     },
+     "backdrop": null,
+     "openIcon": {
+      "w": 49.3,
+      "h": 49.3,
+      "left": 995,
+      "right": 1044,
+      "top": 769,
+      "bottom": 818,
+      "href": "/equilibrium",
+      "aria": "Open Equilibrium",
+      "pills": 0
+     },
+     "pillsByText": 0,
+     "pageScrollW": 1280
+    }
+   },
+   "afterThreeMorePressesFinish": "moonlit",
+   "persistedFinish": "moonlit"
+  }
+ ],
+ "clay": [
+  {
+   "w": 390,
+   "dpr": 1,
+   "finish": "moonlit",
+   "file": "clay-moonlit.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 512,
+   "ratio": 2
+  },
+  {
+   "w": 390,
+   "dpr": 1,
+   "finish": "wheel",
+   "file": "clay-wheel.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 512,
+   "ratio": 2
+  },
+  {
+   "w": 390,
+   "dpr": 1,
+   "finish": "dry",
+   "file": "clay-dry.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 512,
+   "ratio": 2
+  },
+  {
+   "w": 390,
+   "dpr": 2,
+   "finish": "moonlit",
+   "file": "clay-moonlit.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 1024,
+   "ratio": 1
+  },
+  {
+   "w": 390,
+   "dpr": 2,
+   "finish": "wheel",
+   "file": "clay-wheel.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 1024,
+   "ratio": 1
+  },
+  {
+   "w": 390,
+   "dpr": 2,
+   "finish": "dry",
+   "file": "clay-dry.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 1024,
+   "ratio": 1
+  },
+  {
+   "w": 390,
+   "dpr": 3,
+   "finish": "moonlit",
+   "file": "clay-moonlit-1536.webp",
+   "sourcePx": 1536,
+   "drawnDevicePx": 1536,
+   "ratio": 1
+  },
+  {
+   "w": 390,
+   "dpr": 3,
+   "finish": "wheel",
+   "file": "clay-wheel-1536.webp",
+   "sourcePx": 1536,
+   "drawnDevicePx": 1536,
+   "ratio": 1
+  },
+  {
+   "w": 390,
+   "dpr": 3,
+   "finish": "dry",
+   "file": "clay-dry-1536.webp",
+   "sourcePx": 1536,
+   "drawnDevicePx": 1536,
+   "ratio": 1
+  },
+  {
+   "w": 1280,
+   "dpr": 1,
+   "finish": "moonlit",
+   "file": "clay-moonlit.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 512,
+   "ratio": 2
+  },
+  {
+   "w": 1280,
+   "dpr": 1,
+   "finish": "wheel",
+   "file": "clay-wheel.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 512,
+   "ratio": 2
+  },
+  {
+   "w": 1280,
+   "dpr": 1,
+   "finish": "dry",
+   "file": "clay-dry.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 512,
+   "ratio": 2
+  },
+  {
+   "w": 1280,
+   "dpr": 2,
+   "finish": "moonlit",
+   "file": "clay-moonlit.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 1024,
+   "ratio": 1
+  },
+  {
+   "w": 1280,
+   "dpr": 2,
+   "finish": "wheel",
+   "file": "clay-wheel.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 1024,
+   "ratio": 1
+  },
+  {
+   "w": 1280,
+   "dpr": 2,
+   "finish": "dry",
+   "file": "clay-dry.webp",
+   "sourcePx": 1024,
+   "drawnDevicePx": 1024,
+   "ratio": 1
+  },
+  {
+   "w": 1280,
+   "dpr": 3,
+   "finish": "moonlit",
+   "file": "clay-moonlit-1536.webp",
+   "sourcePx": 1536,
+   "drawnDevicePx": 1536,
+   "ratio": 1
+  },
+  {
+   "w": 1280,
+   "dpr": 3,
+   "finish": "wheel",
+   "file": "clay-wheel-1536.webp",
+   "sourcePx": 1536,
+   "drawnDevicePx": 1536,
+   "ratio": 1
+  },
+  {
+   "w": 1280,
+   "dpr": 3,
+   "finish": "dry",
+   "file": "clay-dry-1536.webp",
+   "sourcePx": 1536,
+   "drawnDevicePx": 1536,
+   "ratio": 1
+  }
+ ]
+}

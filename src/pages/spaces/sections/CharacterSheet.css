@@ -97,7 +97,9 @@
 
 /* A9 (#377, v5 #381, #385, v6 #405): the biological clock under the name; the dial is its own
    control; views 2–3 open in place, the card beside or below the dial, pushing content down */
-.cs-hero .cs-clock { --bc-size: min(320px, 100%); margin-top: 24px; text-align: left; }
+.cs-hero .cs-clock { --bc-size: min(320px, calc(100vw - 48px)); margin-top: 24px; text-align: left; }
+/* A percentage here (min(320px, 100%)) is cyclic: the watch shrinks to its content and the stage's width is a percentage of the watch, so the dial
+   rendered 0 x 0 on the profile (found in the Clock G browser pass, 2026-12-20). A viewport-based length is definite. */
 
 /* ---------- Values and the one button ---------- */
 .cs-value {
