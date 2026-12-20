@@ -10194,7 +10194,13 @@
       "eyebrow": "Lap {{n}} · {{done}} of 5",
       "nextMove": "Your next move",
       "whole": "The lap is whole",
-      "wholeLine": "What survived goes back to the start."
+      "wholeLine": "What survived goes back to the start.",
+      "go": "{{label}}: {{state}}",
+      "state": {
+        "done": "in hand",
+        "current": "your next move",
+        "closed": "closed"
+      }
     },
     "closed": "Closed",
     "locked": {
