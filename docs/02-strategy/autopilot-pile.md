@@ -21,3 +21,4 @@ Only what Sasha alone can decide, gathered during an Autopilot run and read by h
 - @codex comment on #749 at 14:28 MST: no reaction, no reply after 1 min. Issues #748/#749 had labels only, no @mention, so nothing ever triggered them.
 - Likely cause: Codex cloud has the repo connected (Sasha 14:27: «конечно подключен») but GitHub @codex mentions / code review not enabled in Codex settings for evolver-grid-site.
 - Route until fixed: QA test fixes go to Claude. Re-check #749 next pass; if Codex answers, Codex lane is live.
+- 2026-12-20 15:12 MST · Row 27 (J8): layer A (the short talk) is a stand-in, the 6-min methodology overview from the Private Session page, in English with English subtitles; pick the real talk from the ten trainings (one constant, `J8_TALK` in `src/data/j8Readiness.ts`), and say who hosts the optional group call (`J8_GROUP_CALL`, off until then).

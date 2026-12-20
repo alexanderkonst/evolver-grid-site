@@ -154,7 +154,7 @@ Offer lines for each cell are in §17 (e.g. J1: "You will see your top talent na
 3. **Craft marked honestly:** yes; QoL Map is kept as a candidate shift, not forced.
 4. **Self-checks:** §17 lists a check for each filled cell; its gaps (missing 1–10 on Outros, real-world quests not built, Mastermind checkout) carry over unchanged.
 
-Not on the map because §17 gives them no shift yet: J3 Spectrum Reading, J13 Town Hall (PST 166 is named there only as a design law), J8 Webinar (waits for Sasha's plan; its tentative PST 53 line is marked not for use in §17), and the frame (Title, Village map, Tutorial lore), which §17 marks Craft with no offer line.
+Not on the map because §17 gives them no shift yet: J3 Spectrum Reading, J13 Town Hall (PST 166 is named there only as a design law), J8 «Know if you are ready for FMF» (formerly Webinar, then «Meet Sasha first»; row 27 of the roadmap; its shift in the rule 11 form: Когда я думаю, вступать ли в круг · Было: мог только поверить сайту или просить час у основателя · Стало: могу сам увидеть, спросить и решить, готов ли я; the PST line in §17 is still to be written, and the old tentative PST 53 line stays marked not for use), and the frame (Title, Village map, Tutorial lore), which §17 marks Craft with no offer line.
 
 ## 7. Open edges
 - Which shifts are **core** for FindYourTopTalent: the founder's.

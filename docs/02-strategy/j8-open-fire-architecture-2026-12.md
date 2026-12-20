@@ -57,6 +57,13 @@ One-to-many, always open, Sasha appears where one hour serves many.
 5. Product map: J8 gets its shift line.
 6. Judge checks the six-check bar: path, shift, hidden initiation, cult check, design, browser walk.
 
+## Built 2026-12-20 (issue #816, Evolver)
+- `src/data/journeyModules.ts` step 8: headline «Know if you are ready for FMF», no link to cal.com; the task is the rite in `src/components/game/ReadyForFmf.tsx`, data in `src/data/j8Readiness.ts`.
+- Done = «I watched it» + «Yes». «Not yet» is kept on the device until the next Planning day, then the question reopens. B (Ask My AI, `/game/your-ai`) is always one tap away; C is coded and off (`J8_GROUP_CALL = null`) until a host other than Sasha exists.
+- `FMF_MEET_FIRST_URL` is deleted. The FMF page bridge «Want to meet me first?» became «Not sure yet?» and points to this step; the page's pending CTA falls back to this step too.
+- Left out on purpose: the id rename `webinar` → `open-fire` (touches the victory rows and six tests; the name «open fire» was dropped anyway), and a server-side «not yet» (device only for now).
+- Layer A is a stand-in: the 6-minute methodology overview already on the Private Session page (English). Which talk is the real one stays in the pile.
+
 ## Open (to pile, not to Sasha during leave)
 - Which recorded talk is layer A (from the ten trainings).
 - Who hosts the open fire when Sasha does not.

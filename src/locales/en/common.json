@@ -3859,7 +3859,7 @@
       "assess-qol": "all eight areas are answered and your level shows.",
       "map-assets": "your skills, experience and network sit in one inventory.",
       "build-business": "your uniqueness phrase and your tagline are both saved.",
-      "webinar": "you met Sasha.",
+      "webinar": "you watched the talk and said yes to FMF.",
       "mastermind": "you took part in FMF, Monday and Wednesday.",
       "mastery-practice": "your twenty-first day of practice is behind you.",
       "first-price": "one real client has heard your price.",
@@ -3931,12 +3931,32 @@
       },
       "webinar": {
         "eyebrow": "Learning · Step 8",
-        "headline": "Meet Sasha first",
-        "silhouette": "You get a conversation with Sasha before you commit, and one step to take.",
-        "verb": "Book a time with Sasha",
-        "task": "Book a time with Sasha. Afterwards, come back and say you met.",
-        "didIt": "I met Sasha",
-        "link": "Book a time with Sasha"
+        "headline": "Know if you are ready for FMF",
+        "silhouette": "You get a short talk and your own answer: ready for FMF, or not yet.",
+        "verb": "Check I'm ready for FMF",
+        "task": "Watch the short talk. Ask My AI what you want to know about FMF. Then answer: are you ready to commit to FMF?",
+        "didIt": "Yes, I am ready for FMF",
+        "ready": {
+          "videoTitle": "Why this game exists and what FMF changes",
+          "play": "Play the talk",
+          "minutes": "{{n}} min",
+          "ask": "Ask My AI anything about FMF",
+          "group": "Free group call with {{host}}, {{minutes}} min, optional",
+          "watched": "I watched it",
+          "question": "Am I ready to commit to FMF?",
+          "no": "Not yet",
+          "notYet": "The door stays open. Come back on {{date}}, when the next moon starts, and answer again.",
+          "changed": "Answer again"
+        },
+        "outro": {
+          "done": "Done · You are ready for FMF",
+          "badge": "Ready for FMF",
+          "livesIn": "It lives at Home, on the shelf of your victories.",
+          "opened": "You said yes. FMF is the next quest.",
+          "fallbackResult": "Ready for FMF",
+          "choiceQuestion": "What do you want FMF to give you?",
+          "choicePlaceholder": "A clear offer for my first clients"
+        }
       },
       "mastermind": {
         "eyebrow": "FMF · Step 9",

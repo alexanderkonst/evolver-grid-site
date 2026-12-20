@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import GuestSaveCard from "@/components/game/GuestSaveCard";
 import ModuleIntro from "@/components/game/ModuleIntro";
 import ModuleOutro from "@/components/game/ModuleOutro";
+import ReadyForFmf from "@/components/game/ReadyForFmf";
 import { JOURNEY_ITEM_COMPLETED_EVENT } from "@/data/journeySequence";
 import {
   RATING_MAX,
@@ -23,7 +24,8 @@ import { tr } from "@/lib/villageCopy";
 import "./ModuleForm.css";
 
 /**
- * QuestModule — a real-world quest of the Quest Board as a Journey module (WP-11, J10–J12).
+ * QuestModule — a real-world quest of the Quest Board as a Journey module (WP-11, J8–J12).
+ * J8 is the readiness rite (ReadyForFmf): «Yes» takes the place of «I did it».
  * Design: docs/02-strategy/game_of_being_you.md §14.2, §14.4, §14.8 row WP-11, §14.12.
  *
  *   ModuleIntro (one button) → the task in the world → «I did it» → ModuleOutro → /village
@@ -130,6 +132,8 @@ const QuestTask = ({ module, onRecorded }: TaskProps) => {
               {note}
             </p>
           </fieldset>
+        ) : quest?.readiness ? (
+          <ReadyForFmf yesLabel={questDidItText(module, t)} onYes={() => setSaid(true)} />
         ) : (
           <button type="button" className="mf__go" disabled={userId === undefined} onClick={() => setSaid(true)}>
             {questDidItText(module, t) || tr(t, "village.quest.didIt", "I did it")} <span aria-hidden="true">→</span>
