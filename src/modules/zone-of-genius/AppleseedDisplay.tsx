@@ -791,6 +791,23 @@ const AppleseedDisplay = ({
                             {t('appleseed.option2Title')}
                         </h3>
 
+                        {/* Roadmap row 6 (issue #759): the $37 upgrade-shift as
+                            one Book card, When / Was / Became (Book id
+                            uniqueness-visibility, section 2.1; the shift line is
+                            docs/core/synthesis/uniqueness-line-2026-12.md §4.3).
+                            Sits right after the offer's first sentence. Picture
+                            only: copy, price and the Stripe link are untouched. */}
+                        <img
+                            src="/infographics/book/see-yourself/uniqueness-visibility.png"
+                            alt={t('appleseed.option2ShiftAlt')}
+                            width={1080}
+                            height={1350}
+                            loading="lazy"
+                            decoding="async"
+                            className="block w-full h-auto rounded-2xl"
+                            style={{ border: '1px solid rgba(26,30,58,0.12)' }}
+                        />
+
                         <a
                             href={STRIPE_ACTIVATE_LINK}
                             target="_blank"
