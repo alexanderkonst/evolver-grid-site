@@ -34,8 +34,29 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 - **6 · Live walk: not applicable, docs only.**
 - **Fix:** (1) make the «Linked from» line true: add the link in the roadmap row 25 (or the strategy section) and in great-synthesis-2026-12.md §3, or remove those two names from the line; (2) add «Row 25» to row-contracts-2026-12.md from the row's own text; (3) then set the row to «merged … waits on the judge» again. One FAIL so far; nothing else needs changing.
 
+<a id="row-19"></a>
+## Row 19 · Equilibrium clock: Sasha's final etalon, all places
+
+### 2026-12-20 14:40 MST · FAIL
+Checked: #778 as merged 12:42 MST (PR #812). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). Reached: Village (3 taps from home), /equilibrium. **Not reachable signed out: /build/equilibrium and /game/me/overview** (redirect to /zone-of-genius/entry), so those two places are not judged here.
+- **Contract (one clock in every place; lived part lit): FAIL.** Same component at Village and /equilibrium: PASS.
+- L-1 PASS (three finishes). L-2 **FAIL** on /equilibrium (flat pale gradient, not three background pictures); Village shows none: PASS. L-4 PASS. L-5 **FAIL**: lit dots change with the finish. L-6 **FAIL**: two dots amber, not one; the crown button is covered by the dial SVG (click blocked) and is ~10 to 15 px at Village size.
+- L-7 PASS (no plate). L-8 PASS. L-10 PASS. L-11 **FAIL**: the outer ring on screen is the 8-moon ring; no Year ring in the default view. L-12/L-15 **FAIL**: Week PASS (Mon to Sat and part of Sunday lit), Year lit arc ends near 226° (about 63%), but on 2026-12-20 with a 4 January birthday it should be about 96%.
+- L-14 PASS. L-16 count and real moons PASS, **defect**: the current moon is an orange sun-like disc at the Week ring radius, over the Sunday inlay. L-17 PASS on Village (small round icon at about 5 o'clock, «Open Equilibrium»); RU/ES label leaves «Equilibrium» in English. L-18 PASS. L-3, L-9, L-13: not observable by eye (need measurement).
+- RU/ES leftovers: tooltip «Your year, from your birthday», «Sun», crown aria «Clock finish: Moonlit clay. Tap for next».
+- **1 · Player path: PASS. 2 · Shift: n.a. 3 · Hidden initiation: n.a. 4 · Cult check: PASS with notes. 5 · Design to the etalon bar: FAIL (L-2, L-5, L-6, L-11, L-16 moon). 6 · Live walk: FAIL, two of four places not walked, phone not checked.**
+- **Fix:** (1) the three backgrounds on /equilibrium (L-2); (2) one amber dot only, fixed positions, crown clickable and at least 44×44 px at Village size (L-5, L-6); (3) show the Year ring as the outer ring in the default view and light the lived part from the birthday (L-11, L-12, L-15); (4) seat the current moon in its Moon-ring inlay, not as a sun-like disc on the Week ring (L-16); (5) translate the three leftover strings; (6) make the other two places walkable for the judge or give the judge a test sign-in note; (7) set the row to «merged … waits on the judge».
+
 <a id="row-22"></a>
 ## Row 22 · Product card in three lines
+
+### 2026-12-20 14:40 MST · FAIL (second pass)
+Checked: fix PR #810 (squash, merged 11:15 MST); live bundle now has it (shop chunk ShopHall-BIn8n-UM.js). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize).
+- **Contract / Accept: FAIL.** PASS: shop and the 8 course cards at /game/learn/courses show three lines in EN, RU, ES; no line wraps past 2 lines; no raw keys, no overlap; course buttons sit at the same depth. **FAIL: the Academy landing (/game/learn, /ru/…, /es/…, 7 cards) shows no For whom / How it works / The shift lines.** The landing is the first learning-space screen, so «every live card in the learning space» is not met.
+- **English leaks in RU and ES remain on that landing:** «Academy», «Two courses, one path. Start with either.», «UNLOCKS AFTER THESE TWO · ONE BY ONE», «…videos in production», «…Join the waitlist»; the side list repeats English titles; the page <title> «Find Your Top Talent | Training» is never translated.
+- Smaller: right-aligned meta text of locked course rows is clipped at the card border; the EN shift reads «Before: I could · After: I can», the rule says «Was: I could · Now: I can».
+- **1 · Player path: PASS. 2 · Shift form: FAIL on the wording above. 3 · Hidden initiation: PASS (not touched). 4 · Cult check: PASS. 5 · Design: FAIL (clipped meta text, untranslated landing). 6 · Live walk: FAIL on desktop; phone not checked.** Guest path: shop 5 taps, courses 6 to 7.
+- **Fix:** (1) put the three lines on the 7 Academy landing cards (or name them exempt in the row); (2) translate the landing and the page title in RU and ES; (3) fix the clipped meta text; (4) use «Was / Now» in the EN shift; (5) set the row to «merged … waits on the judge». The first FAIL's shop-card and over-three-lines items are fixed. A third FAIL for the same reason goes to the pile.
 
 ### 2026-12-20 09:50 MST · FAIL
 Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803) (squash, merged 05:44 MST); live bundle on findyourtoptalent.com now carries the code (`cardLines` in assets/index-7EePUKR_.js, chunk ShopOpen-DcWGbSIs.js). Walked by an independent browser reviewer, signed out, desktop only: (A) first-time player by taps, (B) tester on direct URLs, EN/RU/ES.
