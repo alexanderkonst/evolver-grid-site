@@ -163,3 +163,44 @@ Checked: PR [#786](https://github.com/alexanderkonst/evolver-grid-site/pull/786)
 - **6 · Live walk: not applicable, docs only.**
 - **Row status:** PASS covers the etalon. The row is not «done» until the packaging itself is built and judged.
 - **Fix (minor, optional):** change 2026-12-20 to 2026-12-19; add the row 21 contract to row-contracts-2026-12.md.
+
+<a id="row-20"></a>
+## Row 20 · The six cores of the Great Great Synthesis as the roadmap's frame
+
+### 2026-12-19 20:50 MST · PASS
+Checked: PR [#785](https://github.com/alexanderkonst/evolver-grid-site/pull/785) (merged; 2 files: roadmap.md, row-contracts-2026-12.md), the December table on main, [great-synthesis-2026-12.md](../core/synthesis/great-synthesis-2026-12.md). Docs only, checked as a document and by script.
+
+- **Contract** (Когда Саша смотрит дорожную карту · Было: мог видеть 26+ строк без общей рамки · Стало: могу видеть у каждой строки одно из шести ядер, и что ни одно ядро не пустое): **PASS.** Contract is in [row-contracts-2026-12.md](./row-contracts-2026-12.md) (Row 20).
+  - PASS: every row has one tag. Script: 32 rows (each letter separate), 32 with a tag from the six names, 0 without, 0 with a broken cell count.
+  - PASS: each core has a row: Игра / Рост 11, Мета / Форма 7, Уникальность / Эталон 4, Теория всего / Путь 4, Мой ИИ / Настройка 3, Модели / Калибрация 3. The column header says «guess» (Evolver's reading until Sasha confirms), as the Accept asks.
+  - PASS: gap rows 23 (Модели / Калибрация), 24 (Мой ИИ / Настройка), 25 (Теория всего / Путь) exist as proposals, each with Когда · Было · Стало and Accept on the row.
+  - PASS: wave 1 (910 people) stays a draft; the row says nothing is sent before 2027-01-05; the diff sends nothing.
+  - PASS: the transcription is linked from the row (links resolve, 200) and the file has its place in §3 of the synthesis.
+  - Minor, logged not failed: the synthesis file does not link back to the roadmap row by name (§3 speaks of the December roadmap).
+- **1 · Player path and quests: PASS.** The frame helps place every row on the path.
+- **2 · Shifts on the skill tree: PASS.** Gap rows carry shifts in rule 11 form.
+- **3 · Hidden initiation: PASS (n.a. for a tagging row).** Nothing player-facing.
+- **4 · Cult check: PASS.** Tags are the six plain names from Sasha's sheet.
+- **5 · Design to the etalon bar: PASS (docs).** One column added, no new vocabulary.
+- **6 · Live walk: not applicable, docs only.**
+
+<a id="row-6"></a>
+## Row 6 · $37 upgrade-shift
+
+### 2026-12-19 20:50 MST · FAIL
+Checked: PR [#762](https://github.com/alexanderkonst/evolver-grid-site/pull/762) (merged 19:33 MST, issue #759); live bundle `assets/index-DPITuR_p.js` contains `uniqueness-visibility`; the card image `/infographics/book/see-yourself/uniqueness-visibility.png` returns 200 (1080×1350). Walked in a browser on desktop width only: (a) signed out, first-time player from the home page by taps, 26 taps to the assessment reveal; (b) signed in (the owner's saved login), the reveal page `/zone-of-genius/appleseed`, EN, RU, ES, with a reload. No payment link followed.
+
+- **Contract** (Когда прочитал первое предложение и думаю, что дальше · Было: мог не понять, что даёт апгрейд · Стало: могу увидеть апгрейд как рост проявленности и решить, брать ли его): **FAIL** (three items).
+  - PASS: the card sits between the option's title and the $37 button (reading order checked), in When / Was / Became form: «When your gift barely shows» · Was «general words» · Became «exact words», headline «You say who you are one step more exactly».
+  - PASS: price and link untouched: button «Leverage your top talent — $37», href buy.stripe.com/00w6oH7wo21R41XaDedEs0H, same in EN, RU, ES, after reload; the diff touches no price or link.
+  - PASS: no promise of faster mastery, income or clients in the $37 block.
+  - FAIL: «walked live, phone and desktop»: the phone width was not walked by anyone. The builder says a scripted phone pass was done only for the AI reveal page; the assessment page is typechecked only (row text). The judge's browser cannot resize, so only a resize of the PNG was seen: the headline reads at 340 px wide, the eyebrow and the Was / Became labels become tiny.
+  - FAIL: the second reveal page: a signed-out first-time player who takes the guided assessment reaches `/zone-of-genius/assessment/step-4` and sees no $37 option and no card (the card sits only in the signed-in appleseed page and the AI-route reveal). The PR text says both reveal pages.
+- **1 · Player path and quests: PASS.** The option sits on the reveal page after the free result, reached by taps from the home page when signed in (START, NEW GAME, START GAME, the reveal flow).
+- **2 · Shifts on the skill tree: PASS.** Rule 11 form; the line comes from uniqueness-line §4.3.
+- **3 · Hidden initiation: PASS.** The word is not named.
+- **4 · Cult check: FAIL.** In RU and ES the picture keeps its English text (eyebrow, headline, Was / Became) while everything around it is translated; a Russian or Spanish player reads half the page in English. The alt text is translated, a picture is not.
+- **5 · Design to the etalon bar: PASS.** Finished, plain: serif headline, one acid-green accent, a real macro photo of a fern as the before and after, no stock or emoji. Small text inside the image is the only weak point (see phone).
+- **6 · Live walk: FAIL.** Desktop done twice (guest and signed in); phone not done; the guest path to the $37 option does not exist on the assessment route.
+- Not counted against the row: the sidebar item «power-up, $37» leads to a page without the option; `?path=build` is dropped by the app's own redirect; both older.
+- **Fix:** (1) make RU and ES variants of the card (or put the card's words in the page text and keep the picture wordless), (2) make the assessment reveal show the same option and card, or say in the row that it is shown only after sign-in and why, (3) attach phone-width screenshots of both reveal pages to the issue (the e2e phone project can produce them), and make the eyebrow and labels larger so they read at 360 px, (4) then set the row to «merged … waits on the judge» again.
