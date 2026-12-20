@@ -66,8 +66,8 @@ const FIT_MARGIN = `2 * var(--stage-margin, ${STAGE_MARGIN_PX}px)`;
 
 /**
  * The dial fits the box it lives in (issue #626): the smaller of the box's width and of its height (less what sits under the dial), each less
- * the margins, divided by `--bc-grow` (the dial's outer square is 1× the size in view 1 and 1.38× in view 3, so «the dial» never outgrows
- * the box). The box is `.clock-stage` itself (`container-type: size`, ClockStagePage.css), so `cqw` / `cqh` are the width and height the shell
+ * the margins, divided by `--bc-grow` (1 since Clock B: the Day ring and the view that grew the dial's outer square are gone, L-11; the variable and its fallback of 1 stay so this
+ * fit needs no change). The box is `.clock-stage` itself (`container-type: size`, ClockStagePage.css), so `cqw` / `cqh` are the width and height the shell
  * leaves it, with the menu open or folded: not the window (`100vw` ignored the menu, `100dvh` ignored the shell's top bar).
  * `--stage-reserve` is what the page keeps under the dial: the «Open Equilibrium →» door (ClockStagePage.css).
  * Used only inside `@supports (width: 1cqw)` (see `stageSizeRules`): iPadOS < 16 has no container units.

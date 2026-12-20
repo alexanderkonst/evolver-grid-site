@@ -35,14 +35,14 @@ const setup = (opts: { finish?: Finish; reduced?: boolean; vibrate?: boolean } =
   if (opts.vibrate !== false) Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true });
   window.matchMedia = ((q: string) => ({ matches: !!opts.reduced && q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} })) as never;
   const onCycleFinish = vi.fn();
-  const onCycleView = vi.fn();
+  const onAskBirthday = vi.fn(); // the dial's only tap since the view toggle went (L-11): a signed-in player with no birthday opens the prompt
   const parentClick = vi.fn();
   const view = render(
     <MemoryRouter>
       <div onClick={parentClick}>
         <BiologicClockFace
-          cycles={getAllCyclesV2(NOW, "1985-01-04")} nowMs={NOW} birthday="1985-01-04" size={300}
-          finish={opts.finish ?? "moonlit"} onCycleFinish={onCycleFinish} onCycleView={onCycleView}
+          cycles={getAllCyclesV2(NOW)} nowMs={NOW} birthday={null} size={300}
+          finish={opts.finish ?? "moonlit"} onCycleFinish={onCycleFinish} onAskBirthday={onAskBirthday}
         />
       </div>
     </MemoryRouter>,
@@ -50,7 +50,7 @@ const setup = (opts: { finish?: Finish; reduced?: boolean; vibrate?: boolean } =
   const crown = view.container.querySelector<HTMLButtonElement>("button.bio-clock__crown")!;
   const hit = view.container.querySelector(".bio-clock__crown-hit")!;
   const body = () => view.container.querySelector(".bio-clock__crown-body")!;
-  return { ...view, crown, hit, body, vibrate, onCycleFinish, onCycleView, parentClick };
+  return { ...view, crown, hit, body, vibrate, onCycleFinish, onAskBirthday, parentClick };
 };
 
 afterEach(() => cleanup());
@@ -60,12 +60,12 @@ const X = 205;
 
 describe("crown: tap, swipe, keyboard", () => {
   it("a tap on the crown switches the finish once; it is not the dial's tap and does not reach the page", () => {
-    const { hit, onCycleFinish, onCycleView, parentClick } = setup();
+    const { hit, onCycleFinish, onAskBirthday, parentClick } = setup();
     fireEvent.pointerDown(hit, { clientX: X, clientY: 100, pointerId: 1 });
     fireEvent.pointerUp(hit, { clientX: X, clientY: 100, pointerId: 1 });
     fireEvent.click(hit, { detail: 1 });
     expect(onCycleFinish).toHaveBeenCalledTimes(1);
-    expect(onCycleView).not.toHaveBeenCalled();
+    expect(onAskBirthday).not.toHaveBeenCalled();
     expect(parentClick).not.toHaveBeenCalled();
   });
 
