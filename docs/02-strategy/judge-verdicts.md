@@ -8,6 +8,42 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-25"></a>
+## Row 25 · One launch sequence for players and ToE scientists
+
+### 2026-12-20 09:50 MST · FAIL
+Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807) (squash, merged 09:15 MST). Docs only; [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) read in full, its 18 relative links fetched (all exist), the contract text compared to the row, steps counted.
+- **Contract** (Когда игрок или учёный впервые заходит · Было: мог увидеть путь игрока и не видеть, где в нём учёный · Стало: могу пройти один и тот же стартовый путь и в конце выйти в своё): **FAIL on one acceptance item, the rest PASS.**
+  - PASS: one sequence of twelve steps, each marked SHARED or SPLIT with what is shared and where the audiences part; the count (six and six) matches the steps; the exit table (§4) answers «в конце выйти в своё».
+  - PASS: linked from the player path (new «Launch sequence» line) and from ToE v1 §7; marked «draft, Evolver»; nothing sent, Wave 1 stays a draft (§5), the hold list is cited.
+  - PASS: the contract text is verbatim from the row.
+  - **FAIL: the file's own «Linked from» line is false.** It says it is linked from roadmap row 25 and from the Great Great Synthesis §3. Neither file contains the file name (the roadmap row does not link it; great-synthesis-2026-12.md has no link). A reader coming from the roadmap cannot reach it.
+  - **FAIL: no contract of row 25 in [row-contracts-2026-12.md](./row-contracts-2026-12.md)** (the file stops at Row 20; its own closing rule says a row gets its contract when added). The same gap sank row 15; the contract is inline in the row, so this one is minor but is the same rule.
+- **1 · Player path and quests: PASS.** The sequence is the player path read for a second audience.
+- **2 · Shifts in rule 11 form: PASS.** Each step carries the quest's shift unchanged.
+- **3 · Hidden initiation: PASS.** Carried per step, never named.
+- **4 · Cult check, plain words: PASS.** Guesses marked *(guess)*; no promise to scientists.
+- **5 · Design to the etalon bar: PASS with notes** (docs). Long for a one-screen idea, but §2 gives the idea on one screen.
+- **6 · Live walk: not applicable, docs only.**
+- **Fix:** (1) make the «Linked from» line true: add the link in the roadmap row 25 (or the strategy section) and in great-synthesis-2026-12.md §3, or remove those two names from the line; (2) add «Row 25» to row-contracts-2026-12.md from the row's own text; (3) then set the row to «merged … waits on the judge» again. One FAIL so far; nothing else needs changing.
+
+<a id="row-22"></a>
+## Row 22 · Product card in three lines
+
+### 2026-12-20 09:50 MST · FAIL
+Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803) (squash, merged 05:44 MST); live bundle on findyourtoptalent.com now carries the code (`cardLines` in assets/index-7EePUKR_.js, chunk ShopOpen-DcWGbSIs.js). Walked by an independent browser reviewer, signed out, desktop only: (A) first-time player by taps, (B) tester on direct URLs, EN/RU/ES.
+- **Contract / Accept** (every live card in /shop and the learning space shows all three lines in EN/RU/ES; no card over three short lines; both etalons name the three lines): **FAIL.**
+  - PASS: the 8 course cards at /game/learn/courses show «For whom / How it works / The shift» (RU: ДЛЯ КОГО / КАК ЭТО УСТРОЕНО / СДВИГ; ES: PARA QUIÉN / CÓMO FUNCIONA / EL CAMBIO) with the Когда · Было: мог · Стало: могу form, in all three languages. Etalon files (shop concept/editor, course-as-app) are in the PR.
+  - **FAIL: the shop cards carry none of the three lines.** /game/marketplace/shop shows three example offer cards (With your AI / With the author / In the author's container) with only a title, price and one line, in EN, RU and ES.
+  - **FAIL: «no card over three short lines».** The shift line alone is 24–33 words and wraps to three visual lines; a course card body is 10–14 visual lines. «Three short lines» is read as three lines that fit, not three paragraphs.
+- **1 · Player path and quests: PASS.** It is the place where a course is chosen.
+- **2 · Shift in rule 11 form: PASS.** Each course shift is Когда · Было: мог · Стало: могу.
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check, plain words: PASS** for the lines seen; no hype.
+- **5 · Design to the etalon bar: FAIL.** Cards are calm and readable, but uneven heights, Start buttons at different depths and missing on five cards, and the right-aligned meta text of locked rows runs to the card border.
+- **6 · Live walk: FAIL on desktop; phone NOT checked** (the review browser cannot resize; builder's phone screenshots are in the PR). Guest path to the shop: Start, New game, Village, Market (4 taps); to courses 6 taps; the Market rail button is disabled on learning pages. English leaks into RU and ES on the courses page (heading, subtitle, filters, tags, Start, course titles) and on course detail pages.
+- **Fix:** (1) put the three lines on every shop card, or say in the row which cards are exempt (the example offers); (2) shorten each line so a card is three short lines (cut the shift to the shortest Когда/Было/Стало that still reads); (3) translate the courses page chrome and the card tags in RU and ES; (4) align the locked-row meta text inside the card and give every card a Start or waitlist button at the same depth; (5) then set the row to «merged … waits on the judge» again.
+
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
