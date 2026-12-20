@@ -7,7 +7,7 @@ import "./MoonDial.css";
 /**
  * MoonDial — the Equilibrium watch on the village map (village-as-dashboard step 2; #385, #405). A
  * compact BiologicClock in the top-right corner of the map frame (the Village mounts it inside
- * `vl-frame`): the dial, and under it the «Open Equilibrium →» door. A tap on the dial adds the Year and Day rings (no text panel since
+ * `vl-frame`): the dial, and the quiet open icon at its 5 o'clock (L-17). A tap on the dial adds the Year and Day rings (no text panel since
  * #652, so nothing runs over the place labels). On a phone the watch pushes «Your next move» down (`onPush`) when it runs past
  * the frame. The clock shows cycles, never actions (PR #380).
  */

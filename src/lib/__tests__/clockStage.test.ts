@@ -96,8 +96,8 @@ describe("clock stage timing and size (spec items 3, 6, 8)", () => {
     expect(STAGE_SIZE_FALLBACK_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
     expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-reserve");
     expect(STAGE_SIZE_FALLBACK_CSS).toMatch(/\/ var\(--bc-grow, 1\)\)$/);
-    // the door (44 px) and the air above it are inside the reserve
-    expect(STAGE_RESERVE_PX).toBeGreaterThanOrEqual(44 + 8);
+    // no pill under the dial any more (L-17, Clock E): the reserve is 0
+    expect(STAGE_RESERVE_PX).toBe(0);
   });
 
   it("the size rules: the fallback applies everywhere, the container-unit fit replaces it only inside @supports", () => {

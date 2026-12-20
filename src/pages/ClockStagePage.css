@@ -23,11 +23,10 @@
 }
 /* The three background pictures (ClockBackdrop, L-2) fill the stage behind the dial; ClockBackdrop.css cross-fades them with the theme. */
 
-/* The column the dial lives in: the dial's square, and under it in the flow the «Open Equilibrium →» door, so nothing lies over the dial
-   (issues #623, #626, #652). The stage centres the pair. The drift moves it by whole pixels, no animation.
+/* The column the dial lives in: the dial's square, centred (issues #623, #626, #652; the pill under it is gone, L-17: the stage is the full page and shows no open icon). The drift moves it by whole pixels, no animation.
    The dial's size is set by rules on the clock (clockStage.ts: stageSizeRules, written by ClockStagePage.tsx), not here. */
 .clock-stage {
-  /* --stage-reserve (the door: 44 px + 8 px above it) is set by ClockStagePage.tsx from STAGE_RESERVE_PX; the dial's size takes it off the stage's height. */
+  /* --stage-reserve is set by ClockStagePage.tsx from STAGE_RESERVE_PX (0 since Clock E); the dial's size takes it off the stage's height. */
   --stage-margin: 16px;
 }
 .clock-stage__square {

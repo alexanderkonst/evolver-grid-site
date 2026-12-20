@@ -65,6 +65,6 @@ describe("L-2 · the backgrounds follow the theme and live on the stage and the 
     expect(stage).toMatch(/<BiologicClock /);
     const product = read("../../../modules/equilibrium/EquilibriumV2Page.tsx");
     expect(product.match(/<ClockBackdrop place="product"[^>]*\/>/g)).toHaveLength(1);
-    expect(product).toMatch(/<BiologicClock place="village"/);
+    expect(product).toMatch(/<BiologicClock place="product"/);
   });
 });

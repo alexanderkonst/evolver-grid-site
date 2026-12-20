@@ -37,7 +37,7 @@
   },
   "village": {
     "clock": {
-      "open": "Открыть Equilibrium →",
+      "open": "Открыть Equilibrium",
       "toYear": "Показать год и день",
       "toDial": "Назад к одному циферблату",
       "moonWord": {

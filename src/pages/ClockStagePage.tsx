@@ -7,7 +7,7 @@ import { DRIFT_EVERY_MS, STAGE_RESERVE_PX, STAGE_TICK_MS, driftOffset, stageSize
 import "./ClockStagePage.css";
 
 /**
- * /equilibrium: the iPad clock stage. The same BiologicClock (same engine, dial taps, the «Open Equilibrium →» door under it),
+ * /equilibrium: the iPad clock stage. The same BiologicClock (same engine, dial taps; no open icon here: this already is the full page, L-17),
  * full screen on the picture that goes with the dial's theme (ClockBackdrop, L-2). Spec: docs/specs/equilibrium/biologic_clock_rings_spec.md,
  * «iPad clock stage on /equilibrium». The product page stays at /build/equilibrium.
  */
@@ -181,7 +181,7 @@ export const ClockStage = () => {
       <style>{stageSizeRules()}</style>
 
       <div className="clock-stage__square" role="region" aria-label={t("clockStage.aria", "Biologic clock")}>
-        <BiologicClock place="village" placement="card" tickMs={STAGE_TICK_MS} />
+        <BiologicClock place="stage" placement="card" tickMs={STAGE_TICK_MS} />
       </div>
 
       {fullscreenOk && (
