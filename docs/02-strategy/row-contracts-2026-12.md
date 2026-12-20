@@ -1,6 +1,6 @@
 # Row contracts: December sequence (2026-12)
 
-`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.1 · Roadmap row 15 (a), issue #766`
+`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.2 · Roadmap row 15 (a), issue #766`
 
 One line per open row of the «December sequence» table in [roadmap.md](./roadmap.md), in rule 11 form (**Когда · Было: мог · Стало: могу**), plus the acceptance checks the judge reads. The table cells are not edited; this file sits beside them. The judge ([autopilot-button.md §1.2](../templates/autopilot-button.md)) checks the contract and the six Bar conditions before any row becomes «done». Whoever builds a row never judges it.
 
@@ -183,7 +183,7 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 
 **Acceptance checks**
 - The judge step is written into `docs/templates/autopilot-button.md` (§1.2, step A7a, Check 12).
-- Contracts exist on all open rows (this file).
+- Contracts exist on all open rows (this file; rows 17, 18, 19 added after the judge FAIL of 2026-12-19 17:15 MST).
 - `AGENTS.md` exists at the repo root and points to the router, the Bar and the judge rule.
 - First row judged: one real verdict is linked from a row. **Not yet met**, so the row stays in progress.
 
@@ -195,3 +195,49 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - The knowledge graph, the 495-concept import and every ToE entry are untouched until Sasha's «записано»; the graph diff is empty.
 - Feeds row 8b (inventory of spaces).
 - Docs only; Bar 6 not applicable. Judge PASS.
+
+## Row 17 · Theory of Everything formalised to a milestone
+**Когда** ищу, как в теории связаны её основные понятия · **Было:** мог найти понятия только россыпью по корпусу, без одного места и без пометки, чьи это слова · **Стало:** могу открыть один файл (веха v1): у каждого основного понятия определение, связи с другими и цитата-источник, а открытые вопросы стоят списком.
+
+**Acceptance checks**
+- ToE v1 file(s) in the corpus: every core concept in one place with its definition, its links to the others and its source quote.
+- Glossary of core concepts with sources; Sasha's words verbatim with time, his words and Evolver's guesses marked apart (rule 7 of the documentation etalon).
+- Open questions listed, not guessed.
+- Marked «draft, Evolver» until Sasha's «записано» on 2027-01-05 or later confirms or edits v1.
+- Docs only; Bar 6 not applicable. Judge PASS.
+
+## Row 18 · Knowledge graph: import the 495 concepts and groom
+**Когда** ищу понятие в графе знаний · **Было:** мог найти его только в корпусе, а граф не знал 495 понятий из [inventory](../core/synthesis/inventory-2026-12.md) · **Стало:** могу открыть узел понятия в графе: одно понятие, один узел, ссылка на его единственный дом в корпусе и связи с ToE v1 и пачками документов.
+
+**Acceptance checks**
+- 495 nodes present in the graph (alexanderkonst/knowledgegraph), one node per concept; duplicates merged.
+- Each node points to its one home in the corpus; graph and corpus agree on names.
+- Links come from ToE v1 (row 17) and the doc batches (row 16); no orphan nodes.
+- A link check passes.
+- Depends on rows 17 and 16. Row 16's check «the graph diff is empty until Sasha's «записано»» and this row's import touch the same graph; the roadmap does not say which comes first *(open: Sasha)*.
+- Bar 6: the graph is not a page a player sees, so «not applicable» unless the import changes a live page. Judge PASS.
+
+## Row 19 · Equilibrium clock: Sasha's final etalon, all places
+**Когда** игрок смотрит на часы в Деревне, на /equilibrium или в продукте · **Было:** мог увидеть три разные версии, плашки под словами, полоску в центре, подсвеченное будущее недели и оставшееся в году · **Стало:** могу видеть одни и те же часы, как на эскизе Саши, где во всех трёх циклах (год, луна, неделя) подсвечено прожитое.
+
+**Acceptance checks**
+- All 18 LOCKED items L-1..L-18 of [clock manual §0](../specs/equilibrium/clock/README.md#0-final-etalon-v20-2026-12-19-locked) match the picture in `docs/specs/equilibrium/clock/etalon/`, each checked on its own, side by side with the picture.
+- Walked live at 390 and 1280 on every place (Village, /equilibrium, product).
+- Parity test green; no LOCKED item reverted.
+- Steps by §0.5: find the etalon commit (likely `64e31f0`) by rendering at 2026-12-05 17:27 Mazatlán; review, rebase and merge PR #669 against §0; five @claude issues (words, cycles, crown, backgrounds and texture, open icon and places); one surface per agent.
+- Sasha's words stay [verbatim](../specs/equilibrium/clock/sasha-2026-12-19.md). Depends on row 1 (#669). Judge PASS.
+
+## Row 20 · The six cores of the Great Great Synthesis as the roadmap's frame
+**Когда** Саша смотрит дорожную карту · **Было:** мог видеть 26+ строк без общей рамки · **Стало:** могу видеть у каждой строки одно из шести ядер Великого Великого Синтеза, и что ни одно ядро не пустое.
+
+**Acceptance checks**
+- Every row of the December table carries one tag in the column «Core · side»: Мета / Форма, Уникальность / Эталон, Модели / Калибрация, Мой ИИ / Настройка, Теория всего / Путь or Игра / Рост, read from [great-synthesis-2026-12.md](../core/synthesis/great-synthesis-2026-12.md) §3. Tags are Evolver's reading *(guess)* until Sasha confirms.
+- Each of the six cores has at least one row (counts in the PR).
+- Three gap rows exist as Evolver's proposals, each with its contract on the row: 23 shifts register as the calibration surface (Модели / Калибрация), 24 ultra fast learning in Настройка (Мой ИИ / Настройка), 25 one launch sequence for players and ToE scientists (Теория всего / Путь).
+- Wave 1 (910 people) stays a draft; nothing is sent before 2027-01-05 (hold list).
+- No existing status cell is changed; the row is not marked done (the judge does that).
+- Docs only; Bar 6 not applicable.
+
+---
+
+**New rows.** A row added to the December table gets its contract (Когда · Было: мог · Стало: могу, plus acceptance checks) in this file when it is added, not after it is built.

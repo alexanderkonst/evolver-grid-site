@@ -18,6 +18,7 @@ Line IDs (`K-…`) are stable. Each one has a test that names it (see §10). Sta
 The picture shows Saturday, moon «fading crescent / planning», week word «saturday / structure». That is **Saturday 2026-12-05, evening, America/Mazatlan** (moon age ≈ 26.1 days). Main at that hour was **`64e31f0`** (#656/#657, merged 2026-12-05 09:06 MST); the next clock commit `f6c463e` landed 19:55 MST, `c83d363` on 12-06.
 1. Render `64e31f0`, `f6c463e`, `c83d363` and current main with Playwright, clock frozen at `2026-12-05T17:27:00-07:00`, guest, Moonlit clay, on `/equilibrium` (390×844 and 1280×800) and `/village` (1280×800).
 2. Compare each dial crop with `etalon-2026-12-19-dial.png` (scale to the same diameter; SSIM per element: face, Moon ring, Week ring, Year ring, centre words, emblem, wordmark, crown + dots). The closest commit is **the etalon commit**; write its SHA and scores into `etalon/README.md`.
+**Result (2026-12-20, row 19 step 1): `64e31f0` is the closest commit (whole-disc SSIM 0.386 against 0.329 for `f6c463e`, `c83d363` and main), but none of them is the picture: it is the premium sketch v12 and no commit drew it (Week lights the future, coarse net and plates in the centre, no Year track in the default view). Per-element picks and the method are in [etalon/README.md](etalon/README.md).**
 3. Where main differs from the etalon commit in a LOCKED element, take the etalon commit's code for that element. Never take anything back from before the etalon commit.
 
 ### 0.2 Places (one clock, one component, one config)
