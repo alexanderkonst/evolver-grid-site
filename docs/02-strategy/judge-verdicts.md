@@ -264,6 +264,21 @@ Checked: PR [#785](https://github.com/alexanderkonst/evolver-grid-site/pull/785)
 <a id="row-6"></a>
 ## Row 6 · $37 upgrade-shift
 
+### 2026-12-20 05:10 MST · PASS (third pass)
+Checked: PR [#798](https://github.com/alexanderkonst/evolver-grid-site/pull/798) (merged 04:11 MST) is live (favicon and share image on the site match main byte for byte; bundle carries the card). Two independent browser reviews on desktop width: signed out on /activate-top-talent, /ru/ and /es/; signed in on /zone-of-genius/appleseed in EN, RU, ES. No payment link followed.
+
+- **Contract** (Когда прочитал первое предложение и думаю, что дальше · Было: мог не понять, что даёт апгрейд · Стало: могу увидеть апгрейд как рост проявленности и решить, брать ли его): **PASS.**
+  - PASS: the card sits on the offer page right after the headline and before the $37 button, in EN, RU («03 · ПРОЯВЛЕННОСТЬ»), ES («03 · VISIBILIDAD»); the offer text around it is translated too.
+  - PASS: price and link untouched: «Leverage your top talent — $37» → buy.stripe.com/00w6oH7wo21R41XaDedEs0H in all three languages.
+  - PASS: the saved-pattern view of appleseed points to it in words («See what the $37 upgrade changes»), one tap to the offer page; the guest funnel call stays in the pile.
+  - PASS: no promise of faster income, clients or mastery.
+- **1 · Player path: PASS.** From the home page: START, NEW GAME, SKIP INTRO, START GAME, the $37 button: 5 taps to the offer page with the card.
+- **2 · Shifts: PASS.** **3 · Hidden initiation: PASS** (not named).
+- **4 · Cult check: PASS** for the card and offer. Opaque words elsewhere (not this row): «THE GAME OF BEING ME», «FMF».
+- **5 · Design: PASS** for the card (one accent, readable). Weak, not this row: the «Your Unique Offer» panel on the pattern page is near-white with pale text.
+- **6 · Live walk: PASS with a limit.** Desktop done signed out and in; phone width cannot be set in the judge's browser, so the 360 px screenshots in the PR (e2e/screenshots/759) stand for the phone.
+- Not counted against the row: the left-rail item «power-up, $37» lands on Home and looks struck through; English «Back», «Stage 4 of 7» on RU/ES app pages; picture words are baked in (not real text).
+
 ### 2026-12-20 01:20 MST · FAIL (second pass)
 Checked: PR [#790](https://github.com/alexanderkonst/evolver-grid-site/pull/790) (merged 23:14 MST), live bundle (builds `uniqueness-visibility.${lang}.png`), RU and ES card pictures return 200 at /infographics/zone-of-genius/uniqueness-visibility.ru.png and .es.png. Three independent browser reviews on desktop width: signed-out first-time player (22 taps to the assessment reveal), signed-out direct URLs, signed in with the owner's saved login (appleseed and activate-top-talent in EN, RU, ES). No payment link followed.
 
@@ -327,6 +342,21 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 
 <a id="row-26"></a>
 ## Row 26 · Site logo from our hand-drawn logos, in gold
+
+### 2026-12-20 05:10 MST · FAIL (second, same reasons as the first)
+Checked: PR [#799](https://github.com/alexanderkonst/evolver-grid-site/pull/799) (merged 04:11 MST) is live (favicon-32x32 and opengraph-image-v6.png on the site equal main byte for byte). Independent browser review, signed out, desktop width: home to the game shell in EN, RU, ES by taps; the image files opened directly. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL** on two items that failed the first time too.
+  - PASS: the hand-drawn gold mark is textured, not flattened, in EN, RU, ES; the ES «YO» is all gold now (the silver letter is fixed).
+  - PASS: the share image is readable: mark row, «FIND YOUR TOP TALENT», tagline «Productize it. Find your people.».
+  - FAIL «gold logo live in header»: the shell shows the old gold geometric medallion beside the hand mark, and the medallion is the only mark in the reception top bar; the hand mark sits in the left rail, not a header.
+  - FAIL «favicon … transparent, crisp at 16 px»: favicon-16, -32, .ico and the app icon are gold on an opaque near-white plate; at 16 px the strokes merge.
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.**
+- **4 · Cult check: PASS** for the mark; two marks side by side is still not one logo system.
+- **5 · Design: FAIL.** The medallion and the hand mark both ship; an old «YOU be original.» watermark with a medallion stays bottom right.
+- **6 · Live walk: FAIL.** Desktop done; phone not walked.
+- **Result:** second FAIL for the same reasons (medallion kept, favicon on a white plate). Sent to the pile; the loop stops judging this row.
+- Not counted: English body text and titles on /ru and /es home are older and belong to other rows.
 
 ### 2026-12-20 01:20 MST · FAIL
 Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795) (merged 00:14 MST, 48 files), live site: favicon-32x32, apple-touch-icon and opengraph-image-v6.png on findyourtoptalent.com are byte-identical to the PR's files (md5), the bundle carries gold-mark-en / ru / es. Walked by an independent browser reviewer, signed out, from the home page by taps, EN, RU, ES, desktop width.
