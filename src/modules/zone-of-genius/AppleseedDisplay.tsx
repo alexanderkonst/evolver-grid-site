@@ -605,6 +605,23 @@ const AppleseedDisplay = ({
                                 {t('appleseed.congratsBody')}
                             </p>
                         </div>
+                        {/* Roadmap row 6 (issue #759): the match path hides the $37 option
+                            (2026-06-10 default flip), so this view has no card. A quiet line
+                            in words leads to the page that has the option and the card. */}
+                        <button
+                          type="button"
+                          onClick={() => navigate("/activate-top-talent")}
+                          className="block mx-auto text-base underline underline-offset-4 transition-opacity duration-200 hover:opacity-100"
+                          style={{
+                            fontFamily: "'Source Serif 4', serif",
+                            fontWeight: 500,
+                            color: "var(--skin-text-muted, rgba(11,42,90,0.86))",
+                            textDecorationColor: "rgba(11,42,90,0.35)",
+                            opacity: 0.95,
+                          }}
+                        >
+                          {t('appleseed.upgradeLink')}
+                        </button>
                     </div>
                 )}
 
