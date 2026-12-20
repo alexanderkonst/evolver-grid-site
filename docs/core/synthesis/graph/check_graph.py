@@ -2,6 +2,10 @@
 """Link check for the row-18 graph files. Exit 0 = pass, 1 = fail.
 
 Run from the repo root:  python3 -I docs/core/synthesis/graph/check_graph.py
+Against the graph's own export (nodes.csv, anchors.csv, edges.csv in the same
+columns, dumped from alexanderkonst/knowledgegraph into an empty directory):
+  python3 -I docs/core/synthesis/graph/check_graph.py --export <dir>
+The export is checked against this repo's inventory and corpus files.
 Checks: 495 nodes; ids unique; names equal the inventory cell; each home file
 exists, the home line is inside the file and the home heading is still in it;
 every edge ends at a real node or anchor; no node without an edge; merges point
@@ -22,8 +26,16 @@ def fail(msg):
     fails.append(msg)
 
 
+DATA = HERE
+if len(sys.argv) == 3 and sys.argv[1] == '--export':
+    DATA = os.path.abspath(sys.argv[2])
+    print('checking the graph export in %s' % DATA)
+elif len(sys.argv) != 1:
+    sys.exit('usage: check_graph.py [--export <dir>]')
+
+
 def rd(name):
-    with open(os.path.join(HERE, name), encoding='utf8', newline='') as f:
+    with open(os.path.join(DATA, name), encoding='utf8', newline='') as f:
         return list(csv.DictReader(f))
 
 
