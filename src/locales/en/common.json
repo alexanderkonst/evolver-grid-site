@@ -68,6 +68,8 @@
     "hall": {
       "imageAlt": "A whitewashed arch at sunset frames a white building with domes, arched windows and a balustrade; a blue niche in the wall.",
       "wing": "Shops in the village",
+      "ladder": "Every price sits on one ladder: Free, $1, $2, $3, $5, $8, $13 and on up to $6,765.",
+      "example": "An example, not a real shop",
       "headline": "Three ways to take an offer",
       "empty": "This wing opens with its first shop.",
       "open": "Open my shop",
@@ -3724,6 +3726,12 @@
         "market": "Shop open"
       }
     },
+    "doorLine": {
+      "market": "The Shop is open to everyone. The rest of the Market opens when your offer is saved."
+    },
+    "enterDoor": {
+      "market": "Enter the Shop"
+    },
     "sky": {
       "new": "New moon. A night for letting go.",
       "waxing": "The moon is growing. Build.",
@@ -3942,6 +3950,12 @@
       }
     },
     "room": {
+      "market-ignite": {
+        "closed": "Opens when your offer is saved. Inside: a private session to find your Founder-Market Fit."
+      },
+      "market-public-page": {
+        "closed": "Opens when your offer is saved. Inside: your public page, the one you share."
+      },
       "me-overview": {
         "name": "Character",
         "result": "your crystal, mission and save file",
