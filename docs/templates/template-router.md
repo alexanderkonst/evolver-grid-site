@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: template-router
 button: "The right template, every time, without asking"
-version: 1.7.0
+version: 1.8.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -28,7 +28,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **What emerges:** artifacts of one shape across all agents; every lesson lands in one template and reaches every future use
 - **As a part of the whole:** the load-bearing joint of the architecture. Templates are the MODULE layer (methodology); the router is the `//` that connects any task to its module, so the methodology reaches the PROMPT layer (agents) without Sasha in the loop
 - **Siblings:** [README.md](./README.md) (full inventory, source of truth for what exists), [holonic-prism.md](./holonic-prism.md) (the prism every template stands on), `CLAUDE.md` §Templates first, Hark specialty `templates-first` (points to this file)
-- **Status · last reviewed:** v1.7 · 2026-12-11 (Rule 1a router and combo first, imperative; rows: new Phase Shift Technology, community mechanic; before: v1.6 · 2026-12-09: template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
+- **Status · last reviewed:** v1.8 · 2026-12-19 (honest-judge row, Sasha 17:49 CST; before: v1.7 · 2026-12-11: Rule 1a router and combo first, imperative; rows: new Phase Shift Technology, community mechanic; before: v1.6 · 2026-12-09: template-creation row, draft v0.1; brand-element-change row, DRAFT; before: v1.5 · 2026-11-26: course-landing and course-update rows; site-routing-change and qa-pass rows 2026-11-25; Result + Phase Shift Technology columns since v1.2, 2026-11-19)
 
 ### Awakened holon: four fields (§6a)
 - **Input:** A task, as the agent or Sasha states it, before the first word of work (Rule 1).
@@ -68,9 +68,12 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 | Turn a mini-training into an app with one result, with a teaser and closing infographic and an entry into the game | [course-as-app.md](./course-as-app.md) | Every mini-training becomes an app with one result | 187 The Packaged Shift |
 | Mini-course from a body of work | [course-from-source.md](./course-from-source.md) | A mini-course from your body of work | 57 Campfire Networking |
 | Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it | [course-landing.md](./course-landing.md) | A course page that names the promise and opens the course in one click | 173 Sell the Shift, Not the Content (candidate) |
+| Package a finished course or mini-training: its Intro and Outro videos (≤ 2 min each), the 1–10 shift rating with the person's own words, and its shift on the skill tree | [course-packaging.md](./course-packaging.md) (draft v0.1; the etalon is written, the videos wait for the ten YouTube courses; roadmap row 21) | A course that opens with its promise and closes with your own shift (candidate label) | 187 The Packaged Shift (also 185 The Visible Shift; candidates for Sasha to confirm) |
 | Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump | [course-update.md](./course-update.md) | A mini-training that grows with every source, nothing unsigned | 40 The Recursive Proof (proposed) · also 117, 187, 154 |
 | Design an icon for the game, a course or a product at iconic level, starting from the thing's code | [cult-icon.md](./cult-icon.md) | An icon that is a small art object |  |
+| Design or redesign a page, product, module, brand piece or interface from an input to a built result (the order of the steps; each step's own etalon is in its row) | [design-process.md](./design-process.md) | Redesign anything in seven steps, with your hand on the key moment | Craft (nearest 115) |
 | Initiation Design Wizard: make a digital product an initiation (Power, training, app, game): the seven components as screens, buttons, icons, marks and returns | [digital-initiation.md](./digital-initiation.md) | A product that changes who you are, and shows it | candidate (not yet in the library) |
+| Make the sign for an entrance door of the site (the main word over a door, one per language) or a variation of it for a further door or language | [door-sign.md](./door-sign.md) | A sign for the door: one word, read from the code of its language | Craft (nearest 115) |
 | Proposal to an existing ecosystem | [ecosystem-offer.md](./ecosystem-offer.md) | A proposal that fits their mission | 122 Two Wholes, One Shared Core (candidate) |
 | Build or extend the module rooms / Leadership Circle forum (sub-facets 2.14 Messenger and 2.15 Bulletin board): what a room, a thread and a post are, what v1 and v2 contain | [forum.md](./forum.md) | A room beside each module | The room belongs to the thing (candidate, awaits Sasha) |
 | Design or change how votes are cast, counted and sorted in the forum (Top, New, Hot, Best) and how vote abuse is guarded | [forum.md](./forum.md) | A room beside each module | The room belongs to the thing (candidate, awaits Sasha) |
@@ -83,6 +86,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 | See any system whole (person, venture, platform, partnership, planet; platform work and business work on one map), find its weakest load-bearing module, choose the one shift and its first step, trace, See again; build or read a holomap | [holonavigation.md](./holonavigation.md) | A system seen whole, with its one next shift (candidate label) | 182 The Holo-Trinity: See · Focus · Act · 181 Holomethodology of Phase Shifts |
 | See anything at depth and say it in one sentence; any product / module / prompt | [holonic-prism.md](./holonic-prism.md) | The whole thing in one sentence | 115 Articulation Is the Mechanism of Growth · 8 One Acorn, Every Magnification (candidate) |
 | One unified reading from all positions | [holonic-seeing.md](./holonic-seeing.md) | One reading from every position | 15 Complete Seeing Guaranteed · 66 The 27th Perspective |
+| Deciding whether anything built is done: a roadmap row, a PR, a feature, a release, a document, an etalon, a button, a course. Any time a builder would say «готово» | [honest-judge.md](./honest-judge.md) | ⚖️ Honest judge: done only when someone who did not build it says so |  |
 | Long build: plan → ship → report → retro | [improvement-loop.md](./improvement-loop.md) | Shipped, reported, learned from | 161 The Hexagon Cycle |
 | One insight as one card of the Book of Psychoactive Infographics (a Book card, a course teaser or closing card, a language variant); changing a module of the card constructor | [infographic.md](./infographic.md) v2.5 (modules M1–M7; code in `docs/assets/infographics/kit/`) | One insight, one card, in the Book | Craft (nearest 115) |
 | A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back) | [infographic.md](./infographic.md#session-series-client-work--the-book--v25-2026-12-07) S1–S6, registered etalon | One insight, one card, in the Book | Craft (nearest 115) |
@@ -95,6 +99,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 | Re-rank who comes next after a reply arrives | [invitation-strategy.md](./invitation-strategy.md) | Whom to invite first, and in what order | Recognition before recruitment, wave by wave (Etalon Protocol §5a; candidate, awaits Sasha) |
 | Invite the author of a body of work in the module map to see, confirm, correct or steward their adopted module (Etalon Protocol §5a step 4 «Invite») | [invitation-to-a-respected-author.md](./invitation-to-a-respected-author.md) | Your work, seen as a part of the whole | Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha) |
 | Write any first letter to a respected person (researcher, author, founder) whose work we place inside a larger whole | [invitation-to-a-respected-author.md](./invitation-to-a-respected-author.md) | Your work, seen as a part of the whole | Recognition before recruitment (Etalon Protocol §5a; candidate, awaits Sasha) |
+| Add or change a light-weight 3D object on the site (a rotating solid, a crystal, an element body, a carried object) without a 3D library | [lightweight-3d-objects.md](./lightweight-3d-objects.md) | A 3D object that costs one small canvas | Craft (nearest 115) |
 | Choose or check a name, a term, a tagline; find the living code of a word in RU / EN / ES | [linguistic-etalon.md](./linguistic-etalon.md) | The word whose function still lives | Craft (nearest 115) |
 | Any photo, screenshot, audio, video or file Sasha sends: sort it, name it, catalog it | [media-etalon.md](./media-etalon.md) | Every object in its place, one name, one catalog row |  |
 | Anything else / a new template | [meta-template.md](./meta-template.md) | The template of templates |  |

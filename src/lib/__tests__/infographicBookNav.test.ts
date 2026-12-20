@@ -20,13 +20,13 @@ import {
 describe("the main cut", () => {
   it("places every card of the Book once, in book.yaml order", () => {
     expect(PLACED.map((p) => p.card.id)).toEqual(BOOK_CARDS.map((c) => c.id));
-    expect(PLACED).toHaveLength(148);
+    expect(PLACED).toHaveLength(149);
   });
 
   it("has five parts, and the cards per part add up to the whole", () => {
     expect(PARTS.map((p) => p.number)).toEqual(["1", "2", "3", "4", "5"]);
     const counts = countsByPart();
-    expect(counts.map((c) => c.cards)).toEqual([10, 5, 108, 21, 4]);
+    expect(counts.map((c) => c.cards)).toEqual([10, 6, 108, 21, 4]);
     expect(counts.map((c) => c.chapters)).toEqual([1, 4, 9, 3, 1]);
     expect(counts.reduce((n, c) => n + c.cards, 0)).toBe(BOOK_CARDS.length);
     expect(countUnder("3")).toBe(108);
@@ -103,7 +103,7 @@ describe("where am I", () => {
   it("answers position, slot, prev and next in the main cut", () => {
     const where = locate(viewFromParam("main"), "A02");
     expect(where?.position).toBe(2);
-    expect(where?.total).toBe(148);
+    expect(where?.total).toBe(149);
     expect(where?.slot.key).toBe("part-1");
     expect(where?.prev?.card.id).toBe("A01");
     expect(where?.next?.card.id).toBe("A03");

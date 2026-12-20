@@ -162,7 +162,7 @@ What lint sees: everything drawn through the vocabulary (`card.log`). Raw `c.d.*
 
 ## Book sync
 
-`python3 kit/book_sync.py --check [specs]` (no args: all specs). For a spec whose `id` is a Book id, `title` and `caption` must match `BOOK.md` and `src/data/infographicBook.ts` exactly. A spec whose id is not in the Book is `SKIP`ped. Change the spec first, then BOOK.md and the .ts in the same PR.
+`python3 kit/book_sync.py --check [specs]` (no args: all specs). For a spec whose `id` is a Book id, `title` and `caption` must match `BOOK.md` and `src/data/infographicBook.ts` exactly. A spec whose id is not in the Book is `SKIP`ped. So is a spec in another `book/<dir>/` than the Book card with the same id (Nature `D01`/`D02` vs Doors `D01`/`D02`). Change the spec first, then BOOK.md and the .ts in the same PR.
 
 ## Contact sheet
 
