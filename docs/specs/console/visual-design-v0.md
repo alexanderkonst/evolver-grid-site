@@ -1,6 +1,6 @@
 # Console visual design v0: one grammar for every Console surface
 
-Status: draft v0, 2026-12-19, by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
+Status: draft v0, 2026-12-19 (slice 1, merged) and 2026-12-20 (slice 2), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
 Templates followed (router Rule 1a, a combo): [integral-synthesis](../../templates/integral-synthesis.md) (take the surfaces apart, keep what is proven, put them back as one) · [interface-etalon](../../templates/interface-etalon.md) (node card, one grammar at every level) · [spec-handoff](../../templates/spec-handoff.md) (slices and a Definition of Done) · [qa-pass](../../templates/qa-pass.md) (the browser walk). Etalon from the open feed: the Console skill (`.claude/skills/holonic-console/SKILL.md`) found no etalon for «visual design of one product»; the combo above is the closest, said once.
 Task card: row 9 has no `docs/tasks/` card. The nearest, [D9](../../tasks/D9.md) («Design the AI console and My AI», status draft), is older and design-only; this file stands on the explicit instruction in issue #761 and does not close D9.
 Out of bounds by instruction: the AI holomaps section of `/ai` (PR #713, `public/ai/*`) is read-only here; `supabase/functions/mcp/index.ts` is untouched.
@@ -66,7 +66,7 @@ Verdict: all four pass «a player would miss it if it were gone». C1 and C2 had
 | Words | plain, the player's voice, no pomp: «Your next move», «The lap is whole» | module-form §12; Bar 4 |
 | Anti-slop (fails review on sight) | emoji in headings; feature grids with icons; invented stats; decorative gradients and glows; a second competing action; stock imagery | default-design §3.2 |
 
-## 6. Slice 1 (built in this PR): the Console dial
+## 6. Slice 1 (built, merged in #763): the Console dial
 
 **Where:** top of the Console tab, between the one-line intro and the list of five buttons (S3).
 **What:** a 128 px ring (104 px on phones) with five stations clockwise from the top, a needle on the one lit next move, and a caption: `LAP 1 · 2 OF 5`, the label of the next button in Cormorant, «Your next move». When all five cards exist the needle rests on 5 and the caption reads «The lap is whole. What survived goes back to the start.» The ring is `aria-hidden`: the caption is live text (`aria-live="polite"`), and the five real buttons are unchanged below it.
@@ -94,11 +94,36 @@ Gate: none; closed stations stay visible, dashed
 Etalon underneath: this file · Shift: rule 11 contract in §0
 ```
 
-## 7. Next slices (not built; each its own issue)
+## 6a. Slice 2 (built in this PR): the oracle surface
+
+**Where:** the whole open My AI panel (the air face), both tabs. Three deltas from the cult synthesis: say less, then say it plainly, then let the world show through.
+**What changed:**
+- **Δ7 · header subtraction.** The header keeps back, the crystal, the name («My AI»; the title until the AI is named) and close. The «Powered by…» line, the free-turns line and the tour replay moved into one small footer at the bottom of the panel, visible on both tabs. Back stays: every face has it and it is the way out to the other four bodies.
+- **Δ2 · answers on the surface.** The raised box around the log and every bubble are gone. The AI's text is unboxed, at most 60 characters wide; the player's lines are right-aligned under a small «You» label (en «You», es «Tú», ru «Вы»). Only the latest exchange (the last player line and what follows) is at full ink; older lines step down to the muted ink, a colour already contrast-tested. A new answer arrives with opacity 0→1 and a 6 px rise over 240 ms; reduced motion shows it at once. Not built from Δ2: «starting from under the crystal» (the crystal stays in the header; Δ1 is another slice).
+- **Δ8 · glass over dark.** Panel `rgba(11,14,19,0.86)` over the world the scrim already blurs, one 1 px hairline, one engraved arc at the top (decoration, `aria-hidden`), no shadow. In the worst case (a white world behind the glass) INK and MUTED stay above 4.5:1; a test computes it.
+**Why this slice second:** it is the cult synthesis' own order (P2 right after the dial); every delta is subtraction or a restyle of what exists; no model call, no new colour except the one glass value; nothing under #713 or `supabase/` is touched.
+**Removed:** the log's raised box, the AI's bordered bubble, the player's tinted bubble, the panel's drop shadow, the header's two text lines and the replay button (moved to the footer, not lost).
+
+Files: `src/components/game/YourAiInstrument.tsx` (the air face) · `yourAiInstrument.you` in `en`, `es`, `ru` · tests `src/components/game/__tests__/airFaceSurface.test.tsx` (9 cases, written first; 8 seen failing, the ninth is the contrast arithmetic, which holds before and after).
+
+Node card (interface-etalon §2):
+```
+Node: oracle surface · Level: the open air face (S2, S3) · Parent: the instrument · Children: conversation lines, footer
+Input: the saved conversation and the free-turn count the face already holds
+Promise: the AI's answer is the thing on the screen; everything else is quieter
+Lit next move: the latest answer, at full ink
+Proof: older lines dim when a new player line is sent; the footer still shows the turns left
+Gate: none
+Etalon underneath: this file · Shift: rule 11 contract in §0
+```
+
+Screenshots (this PR): `screenshots/slice2-phone-{conversation,console}.png` (390×844, 2×) and `screenshots/slice2-desktop-{conversation,console}.png` (1440×900), guest view with a seeded four-line conversation; the model is never called.
+
+## 7. Slices after slice 1 (slice 2 is built in §6a; 3 to 6 are not, each its own issue)
 
 | # | Slice | What | Depends on | Owner's yes? |
 |---|---|---|---|---|
-| 2 | **Oracle surface** (cult synthesis Δ2, Δ7, Δ8) | unboxed answers, header subtraction, glass surface, the name under the crystal | slice 1 live and seen | no (platform-fix grant) |
+| 2 | **Oracle surface** (cult synthesis Δ2, Δ7, Δ8) | **built, see §6a.** The name under the crystal is not built: there is no naming yet, the title stays | slice 1 live and seen | no (platform-fix grant) |
 | 3 | **One landing** | `/ai` in one register (E5): retire the second look, keep the copy and the holomaps section as #713 ships it. **Starts only after #713 merges; rebase on it, no edit to its section** | #713 merged | yes, to the look |
 | 4 | **Stations as doors** | tap a ring station to scroll to its button; keyboard order follows the list | slice 1, QA | no |
 | 5 | **The rite** (Δ6, Δ9) | iris open and close out of the crystal | slice 2 | tone: yes (D1) |
@@ -116,16 +141,16 @@ Order rule inherited from the cult synthesis' meta-roast: the pretty parts (rite
 
 ## 9. Bar for every row: the six conditions, checked honestly
 
-| # | Condition | Slice 1 | Status |
+| # | Condition | Slices 1 and 2 | Status |
 |---|---|---|---|
 | 1 | Serves the player path and the quests | the Console is the player's tool for goal work; the dial tells them the next step of it. Not yet wired to the moon call (row 4.3) or the one-next-thing card (row 5): both are later and named | partial |
 | 2 | Shift sits on the skill tree (rule 11) | the contract in §0. It is **not yet placed on a node**: the tree names an «AI console» line beside the Uniqueness line ([uniqueness-line-2026-12.md §6.2](../../core/synthesis/uniqueness-line-2026-12.md)) but gives it no nodes yet; Sasha or row 4.4 places it | open |
 | 3 | Hidden initiation carried, unnamed | the dial's needle moving from station to station is the crossing made visible (Порог); no screen of the three-beat shape is added or renamed here | partial |
 | 4 | Cult check | plain words; one thing lit; no pomp. «Would a player tell a friend» is not testable by an agent: Sasha's walk | open |
-| 5 | Design finished to the etalon bar | slice 1 only: tokens reused, one shape per state, 44 px controls, reduced motion, contrast reused from the tested palette. The whole Console is not finished: slices 2 to 6 | partial |
-| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, three chain states (0, 2, 5 cards), guest view with a seeded session chain: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
+| 5 | Design finished to the etalon bar | slices 1 and 2: tokens reused (one glass value added), one shape per state, 44 px controls, reduced motion, contrast reused from the tested palette and computed for the glass worst case. The whole Console is not finished: slices 3 to 6 | partial |
+| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards) and slice 2 on the Conversation and Console tabs, guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
 
-Screenshots (this PR): `screenshots/slice1-phone-{0,2,5}-cards.png` (390×844, 2×) and `screenshots/slice1-desktop-{0,2,5}-cards.png` (1440×900). They are the guest view with a chain seeded in session storage; the model is never called.
+Screenshots (slice 1, merged): `screenshots/slice1-phone-{0,2,5}-cards.png` (390×844, 2×) and `screenshots/slice1-desktop-{0,2,5}-cards.png` (1440×900). They are the guest view with a chain seeded in session storage; the model is never called.
 
 ## 10. Decisions for Sasha
 
@@ -139,4 +164,4 @@ Screenshots (this PR): `screenshots/slice1-phone-{0,2,5}-cards.png` (390×844, 2
 
 Read: roadmap row 9 and «Bar for every row», `docs/templates/{integral-synthesis,interface-etalon,spec-handoff,qa-pass,console-button,console-buttons-four-fields,cult-icon}.md`, `docs/specs/my-ai/console-v1.md`, `docs/specs/default-design/architecture.md`, `docs/02-strategy/research/your-ai-interface/cult-synthesis-v0.md`, `docs/02-strategy/console_ai_holomaps_section_architecture.md` (read-only), `docs/core/synthesis/{module-map-facet-4-console,plata-cx-spirit-2026-12}.md`; code: `src/components/game/console/*`, `src/lib/console/phoenixChain.ts`, `src/pages/AiPage.tsx` (+ CSS), `public/ai/index.html` head only.
 Enrichment under the Console skill's rule 4: nothing in the etalons was changed; the one gap found (no etalon for «visual design of one product», only the combo) is named in the header for Sasha to decide whether to make it one.
-Humanizer pass: applied to the new player-facing strings (`yourAiConsole.dial.*`, en/es/ru): short, plain, no stacked phrases.
+Humanizer pass: applied to the new player-facing strings (`yourAiConsole.dial.*` and `yourAiInstrument.you`, en/es/ru): short, plain, no stacked phrases.
