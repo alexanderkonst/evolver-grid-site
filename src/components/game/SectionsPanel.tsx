@@ -3,15 +3,15 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLocation } from "react-router-dom";
-import { Check, ChevronRight, ChevronDown, X } from "lucide-react";
+import { Check, ChevronRight, ChevronDown, Lock, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { filterAdminOnlyRows } from "./adminOnlyRows";
 import { supabase } from "@/integrations/supabase/client";
 import { PLAYBOOK_STEPS } from "@/data/playbookSteps";
 import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
 import { journeyStepLine, journeyStepRows } from "@/lib/journeyLabels";
-import { ORACLE_READING } from "@/data/villagePlaces";
-import { placeSaveFromSheet, placeState } from "@/lib/placeState";
+import { ORACLE_READING, VILLAGE_PLACES } from "@/data/villagePlaces";
+import { closedLine, closedRoomLine, placeSaveFromSheet, placeState } from "@/lib/placeState";
 import { FOUNDER_TOOL_OPENS_WHEN } from "@/data/founderTools";
 import { resolveFounderTools } from "@/lib/founderTools";
 import { COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
@@ -388,6 +388,14 @@ const SPACE_SECTIONS: SpaceSections = {
     },
 };
 
+/** What each closed Market row holds, for its own closed line (the keys are `village.room.<key>.closed`). */
+const MARKET_ROW_INSIDE: Record<string, { key: string; result: string }> = {
+    overview: { key: "overview", result: "your shop, and the shops of other residents" },
+    "my-products": { key: "my-products", result: "the products you sell" },
+    ignite: { key: "market-ignite", result: "a private session to find your Founder-Market Fit" },
+    "public-page": { key: "market-public-page", result: "your public page, the one you share" },
+};
+
 /**
  * i18n (Day 96, 2026-06-14): the STATIC SPACE_SECTIONS entries above carry
  * English label / lockedHint strings as the structural source of truth
@@ -609,21 +617,21 @@ const buildLearnSections = (t: TFunction): Section[] => {
     // Free entry course (public). Same path in both scopes: the page is not auth-gated.
     const dormantPotentialRow: Section = {
         id: "activate-your-dormant-potential",
-        label: "Your Unfolding Potential",
+        label: t("courseCard.activate-your-dormant-potential.title", { defaultValue: "Your Unfolding Potential" }),
         path: COURSE_PATH,
     };
 
     // Second free course (public), same player: Consciousness Meets Science.
     const consciousnessMeetsScienceRow: Section = {
         id: "consciousness-meets-science",
-        label: "Consciousness Meets Science",
+        label: t("courseCard.consciousness-meets-science.title", { defaultValue: "Consciousness Meets Science" }),
         path: CMS_COURSE_PATH,
     };
 
     // Third free mini-training (public), same player: Nature (issue #551), listed after Consciousness Meets Science.
     const natureRow: Section = {
         id: "nature",
-        label: "Nature",
+        label: t("courseCard.nature.title", { defaultValue: "Nature" }),
         path: NATURE_COURSE_PATH,
     };
 
@@ -641,7 +649,7 @@ const buildLearnSections = (t: TFunction): Section[] => {
             // A row with sub-rows only expands on click, so the store (panel 3) is its first sub-row.
             subSections: [
                 { id: "courses-store", label: t("course.allCourses", "All courses"), path: "/game/learn/courses" },
-                ...COURSE_SALES.map((c) => ({ id: `course-${c.slug}`, label: c.title, path: courseSalesPath(c.slug) })),
+                ...COURSE_SALES.map((c) => ({ id: `course-${c.slug}`, label: t(`courseCard.${c.slug}.title`, { defaultValue: c.title }), path: courseSalesPath(c.slug) })),
             ],
         },
         dormantPotentialRow,
@@ -987,6 +995,19 @@ const SectionsPanel = ({
         });
     }, []);
 
+    // The Market's own state, read from the same save as the map (placeState), so the pane and the map agree.
+    const marketPlace = VILLAGE_PLACES.find((p) => p.key === "market");
+    const marketClosed =
+        !!marketPlace && !sheet.isLoading && placeState(marketPlace, placeSaveFromSheet(sheet)) === "closed";
+    // Each closed row of the Market says its own line (§25.5: «Opens when <event>. Inside: <this room>.»), never the place's line four times.
+    const marketRowLine = (id: string): string => {
+        if (!marketPlace) return "";
+        const inside = MARKET_ROW_INSIDE[id];
+        return inside
+            ? closedRoomLine(marketPlace, inside.result, t, `village.room.${inside.key}.closed`)
+            : closedLine(marketPlace, t);
+    };
+
     // Build sections with conditional items based on user
     const getSections = () => {
         const rawBaseData = SPACE_SECTIONS[activeSpaceId];
@@ -1015,7 +1036,19 @@ const SectionsPanel = ({
                           },
                       ),
                   }
-                : rawBaseData;
+                : activeSpaceId === "buysell"
+                  ? {
+                        ...rawBaseData,
+                        // The Shop is open to everyone. Every other row of the Market waits on the Market
+                        // itself (the map shows it closed): a row that would only bounce says so, here as
+                        // on the map, with its line, instead of a link that goes back to a closed door.
+                        sections: marketClosed
+                            ? rawBaseData.sections.map((s) =>
+                                  s.id === "shop" ? s : { ...s, locked: true, lockedHint: marketRowLine(s.id) },
+                              )
+                            : rawBaseData.sections,
+                    }
+                  : rawBaseData;
 
         // Café (MEET): Create Event and My RSVPs both sit behind sign-in, so a guest only
         // sees Browse Events. Hidden rather than sent to a sign-up form with no explanation.
@@ -1824,17 +1857,24 @@ const SectionsPanel = ({
                                     textUnderlineOffset: "auto",
                                 }}
                             >
-                                {sectionText}
+                                <span data-testid="rail-row-name">{sectionText}</span>
                                 {/* Issue #250, GoBY §25.5: a closed row says in plain words what opens it,
                                     like the «Done when» lines: always in the row (no hover needed on a
-                                    phone, and a screen reader reads it with the row's name), in every space. */}
+                                    phone, and a screen reader reads it with the row's name), in every space.
+                                    Row 8 judge pass 2: the line has its own line and a lock mark, and a space
+                                    between it and the name, so it is never run together with the name. */}
                                 {isLocked && section.lockedHint && (
-                                    <span
-                                        className="block mt-0.5 text-[13px] italic font-normal leading-snug text-white/75"
-                                        style={{ fontFamily: "'Inter', sans-serif", letterSpacing: 0 }}
-                                    >
-                                        {section.lockedHint}
-                                    </span>
+                                    <>
+                                        {" "}
+                                        <span
+                                            className="flex items-start gap-1.5 mt-0.5 text-[13px] italic font-normal leading-snug text-white/75"
+                                            style={{ fontFamily: "'Inter', sans-serif", letterSpacing: 0 }}
+                                            data-testid="rail-row-lock"
+                                        >
+                                            <Lock aria-hidden="true" className="mt-[3px] h-3 w-3 shrink-0" strokeWidth={1.75} />
+                                            <span>{section.lockedHint}</span>
+                                        </span>
+                                    </>
                                 )}
                             </span>
                             {section.badge && (

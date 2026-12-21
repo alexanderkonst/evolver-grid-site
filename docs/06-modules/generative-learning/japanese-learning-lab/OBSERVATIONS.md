@@ -198,3 +198,11 @@ Session 030 kept one residence description while moving the friend between actor
 ## O43 — December 15 · Explanatory question and role choice
 
 [Session 033](sessions/033/record.md) shows local use of n desu ka with several predicates. The particle after dare depends on its role in the action. Dōshite needed a reminder and an extra o after it was repaired. An unfamiliar word in the sumu mnemonic itself needed explanation. Use familiar words as sound cues and keep unclear dictation separate from learner errors.
+
+## O44 — December 19 · One station, two roles
+
+[Session 034](sessions/034/record.md) used the station first as a destination and then as a place to meet. A cue about where the meeting happens led to de, which the learner retained in the next turn. The learner initially used a valid ordinary why-question, then rebuilt it as an explanatory question after a cue.
+
+## O45 — December 20 · Two roles for ni in one question
+
+In [session 035](sessions/035/record.md), the learner first omitted or substituted the time marker, then used both destination ni and time ni correctly on the first attempt at the transfer task. This establishes transfer within the lesson. Check later retrieval naturally inside another scheduling exchange.

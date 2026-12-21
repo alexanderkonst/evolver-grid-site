@@ -60,6 +60,8 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 ### 0.5 How the work is done (Autopilot)
 
 1. Find the etalon commit (0.1). 2. Review PR #669 (step 1 fixes + parity mechanism) against §0: keep what agrees (rim, crown reach, labels, phone header, chat launcher, srcset, parity test, manual check, single config), drop what disagrees, rebase, merge. 3. One @claude issue per group: (A) words: L-7, L-8, L-9, L-10; (B) cycles: L-11, L-12, L-13, L-14, L-15, L-16; (C) crown: L-4, L-5, L-6, L-1; (D) backgrounds + texture: L-2, L-3; (E) open icon + places: L-17, 0.2. One surface per agent at a time. 4. Each PR shows, for every place, screenshots at 390 and 1280 at the frozen etalon time next to the picture, plus at «now». 5. A separate judge agent fills the §0.3 table with PASS/FAIL per L-item (all 18) and the element checklist (L-18); any FAIL returns the row. 6. When all PASS: this section's status becomes «built», the roadmap row «done», and the §13 rows it fixes «fixed». Sasha checks on 2027-01-05.
+8. **Judge-FAIL fix (2026-12-20 14:40 MST, issue #778):** [judge-fix-2026-12-20.md](judge-fix-2026-12-20.md): the six items of the verdict, what changed per L-item, and how a signed-out judge reaches all four places (`/village`, `/equilibrium`, `/preview/equilibrium-v2`, `/preview/clock-profile`, each with `?clockBirthday=1985-01-04`).
+7. **Browser pass of all 18 L-items (2026-12-20, issue #778):** [browser-pass-2026-12-20.md](browser-pass-2026-12-20.md) (every place at 390 and 1280, before/after; two defects found and fixed: the Moonlit plate under the words, the 0 × 0 profile dial). Judge verdicts still pending.
 
 ---
 
@@ -76,7 +78,7 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
   a) dial size in CSS px (village 200 px desktop and phone; stage = fits its box, K-STG-2; profile up to 320 px) [11-22];
   b) centre words never below 12 px, so on a dial under 240 px they are drawn at 12 px instead of 5% of the dial, and a long name is squeezed sideways to fit inside the Week ring [11-28];
   c) Year and Day labels hidden under a 240 px dial [11-28];
-  d) the crown hit area is a fixed 44×64 px whatever the dial size [11-28];
+  d) the crown hit rect is 44 to 56 px wide and 64 px tall in CSS px, whatever the dial size (L-6, built in Clock C) [11-28];
   e) what is around the clock: the village map and sky moon; the stage background (K-STG-3); the profile header;
   f) the remembered view key per place (K-CTL-3).
 - K-ONE-3 A new difference needs a line in K-ONE-2 first (Sasha's yes). A prop or CSS rule that changes the clock's look for one place only is not allowed.
@@ -102,7 +104,7 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 - K-GEO-5 Word ring ЭКВИЛИБРИУМ: centre radius 68.8, letter height 8.2, tracking 0.30, starts 3.2 clockwise of 12 o'clock; hand-carved v5 letters; moon and planet orbs draw above the letters; the word stays readable where a lit segment crosses it [11-26, 11-28, 12-06]. live
 - K-GEO-6 Centre: Sasha's solar emblem 26/200 at the exact centre; four lowercase lines centred at −15.5%, −10%, +10%, +15.5% of the dial; font 5% of the dial (K-ONE-2b) [11-27, 11-28]. live
 - K-GEO-7 Year and Day rings outside the dial (when shown): Day r 108, Year r 121, stroke 3, four sections each with the dial's gap, a now dot; the viewBox grows by 38 on each side so Moon and Week keep their size [11-28]. live
-- K-GEO-8 Crown at 3 o'clock, centred on y = 100, fully outside the rim, never over the dial; three lights on the rim beside it at y = 100 − 6.4, 100, 100 + 6.4 [11-28]. live
+- K-GEO-8 Crown at 3 o'clock, centred on y = 100, fully outside the rim, never over the dial (head x 202.2 to 210, 18 tall); three dots just left of it in one vertical column at x = 196.8, y = 100 − 6.4, 100, 100 + 6.4 (L-4, L-5, built in Clock C, judge pending) [11-28, 12-19]. live
 - K-GEO-9 The disc outline is a perfect circle; nothing else sticks out [11-28]. live
 
 ## 5. Rings: what is lit (grammar)
@@ -117,30 +119,30 @@ Every place renders the same `BiologicClock` from `src/lib/clock/manual.ts` (mec
 - K-YR-2 Year colour by position on the ring, smooth gradient, never steps: 0 #fff07a · 0.25 #ffd23c · 0.5 #ffb53a · 0.75 #ff9a2a · 0.875 #f57a1c · 1 #e8661a (glow stops in the spec) [12-05]. live
 - K-YR-3 Birthday glow: on the birthday halo 2× radius, opacity +60%; the next 2 days 1.5×, +30%; from day 3 normal [12-05]. live
 - K-YR-4 Day ring: warm amber rgb 245,160,70 → 214,120,60; lived 62%, ahead glows; four parts [11-29]. live
-- K-YR-5 Guest (no birthday): Year = four neutral silver sections, no colour, no glow, no dot, no label [11-28]. live
+- K-YR-5 Guest (no birthday): Year = an empty neutral track, no colour, no glow, no dot, no label; the track is a dark groove with a silver wire drawn at 0.8 opacity so it reads as the outer ring on every clay (12-20). To see a lit Year without an account (tester, judge), add `?clockBirthday=1985-01-04` to the page: read only when no birthday is saved, never stored [11-28, 12-20]. live
 - K-YR-6 Labels: «year» + season, «day» + part of day, Philosopher, ≥ 12 px, ≥ 4.5:1, in the free corner nearest the ring's own dot; when the part of day is «day», one bold word [11-28, 11-29]. live (placement bug at 390 on the stage: F-12)
 
 ## 7. Material and finish
 - K-MAT-1 Three clays: **Moonlit** (default, dark slate, light ink), **Wheel** (beige, faint throwing lines, thrown lip), **Dry** (beige, chalky, rare hairline cracks, sparkle) [11-26]. **Live tiles have lost the wheel lines, lip and cracks** (F-1); the decision is O-2.
-- K-MAT-2 Clay is texture, geometry is vector: seamless tile ≥ 1024 px drawn 1:1 and repeated, never stretched; no whole-disc image behind the dial; grooves, gaps, rim and seams in SVG [11-28, 12-04 lesson]. live
+- K-MAT-2 Clay is texture, geometry is vector: seamless tile drawn at 512 CSS px and repeated, never stretched, from real pixels at every density (§0 L-3): 1x and 2x screens use the 1024 px tile (1:1 at DPR 2), 3x screens the 1536 px tile (`image-set`, `clay-<finish>-1536.webp`); no whole-disc image behind the dial; grooves, gaps, rim and seams in SVG [11-28, 12-04 lesson, 12-20]. built in Clock D (row 19), judge pending
 - K-MAT-3 Moonlight drives the clay: brightness 0.55 + 0.45 × illumination on Moonlit (beige clays never dimmed, for contrast); glints opacity 0.15 + 0.85 × illumination; sheen on the moon's side [11-26, 11-28]. live
-- K-MAT-4 Guilloché rose on the centre plate, clearly seen at 200 px and on the stage, under the words; words fully readable [12-05, 12-06]. live, look off (F-4)
-- K-MAT-5 Moonlight seam: one thin moon-blue line (#b8cdff core, #5a78aa glow) **just inside the outer electrum rim**, flowing into the crown seam; never touches or tints the Year ring [12-05, 12-06]. live, position off (F-5)
-- K-MAT-6 Crown: knurled cylinder with a smooth electrum middle band, engraved edges and sun-ray marks, moonlight seam along the band, a small moonstone cabochon; the three lights beside it are the three clays (lit one = current, breathes 8 s 0.85–1) [11-28, 12-05]. live
-- K-MAT-7 Centre words: Philosopher Regular (names) + Bold (energy), lowercase; moon lines pearl rgb 239,233,220; day lines in the day's planet tint lifted to ≥ 4.5:1 [11-28]. live
+- K-MAT-4 Guilloché rose on the centre plate: fine, of one constant on-screen pitch at every dial size, over the whole plate, under the words and the emblem; **no plate, mask or dimming under the words** (§0 L-7, L-9) [12-05, 12-06, 12-19]. built in Clock A (row 19), judge pending
+- K-MAT-5 Moonlight seam: one thin moon-blue line (#b8cdff core, #5a78aa glow) **just inside the outer electrum rim**; it stops at the rim (no seam over the crown, L-4); never touches or tints the Year ring [12-05, 12-06, 12-19]. live, position off (F-5)
+- K-MAT-6 Crown (the picture's, L-4): a knurled electrum cylinder, two knurled side bands round a pale smooth band with small ticks and one white line, on a smooth sleeve; no gem, no seam over it. The three dots beside it are the three clays (L-5): hollow gold-bronze rings that fill with amber light; **exactly one dot is lit, the active finish's** (the other two stay hollow rings; the first build lit two, the judge failed it 12-20 and L-5's own text says one); the three dots never move, only the light moves; the active one breathes 8 s 0.85–1 [11-28, 12-05, 12-19, 12-20]. built in Clock C, fixed 12-20 (judge fix), judge pending
+- K-MAT-7 Centre words: Philosopher Regular (names) + Bold (energy), lowercase; moon lines pearl rgb 239,233,220; on Moonlit the day lines are the same pearl, as in the picture (§0 L-7; the per-day tint stays on the beige clays) [11-28, 12-19]. live
 - K-MAT-8 No sapphire glint, no rim outline on light clays [12-05, 12-06]. live
 
 ## 8. Controls
 - K-CTL-1 Tap or Enter/Space on the dial: dial ↔ dial + Year and Day (two views; no text panel) [12-04]. live
-- K-CTL-2 Crown: tap, Enter/Space or vertical drag = next clay (Moonlit → Wheel → Dry → Moonlit); light travels 350 ms; vibrate 8 ms; hit area 44×64 px fully on screen; aria-label «Clock finish: {name}. Tap for next» in the player's language [11-26, 11-28]. live; hit area and language off (F-7, F-8)
-- K-CTL-3 Remembered: clay (`bioclock-finish`) and stage background (`bioclock-stage-bg`) everywhere; the view resets to the dial on load [12-04, by code]. live
-- K-CTL-4 Door «Open Equilibrium →» under the dial, ≥ 44 px, focusable, → `/build/equilibrium`, on all three places [12-04]. live
+- K-CTL-2 Crown: tap, Enter/Space or vertical drag = next clay (Moonlit → Wheel → Dry → Moonlit); light travels 350 ms; vibrate 8 ms; the control button IS the hit rect (44 to 56 × 64 px, fully on screen, L-6), above the dial, so a click at its own centre lands on it (judge 12-20: the old dial-sized button was covered by the dial SVG); aria-label «Clock finish: {name}. Tap for next» in the player's language [11-26, 11-28]. live; hit area and language off (F-7, F-8)
+- K-CTL-3 Remembered: clay (`bioclock-finish`) everywhere; the background picture is not stored on its own, it follows the clay (K-STG-3, L-2; the old `bioclock-stage-bg` key is no longer read or written) [12-04, 12-19, 12-20]. built in Clock D (row 19), judge pending
+- K-CTL-4 Open icon (§0 L-17; it replaced the «Open Equilibrium →» pill of [12-04]): one electrum circle (28 px seen, 44 px hit) with a thin «open in full» glyph, centred 18 px beyond the rim at 5 o'clock, hover and focus glow in the crown's amber, aria-label and title «Open Equilibrium» (en/ru/es), focusable, → `/equilibrium`; on every place except the stage (`place="stage"`). built in Clock E (row 19), judge pending
 - K-CTL-5 Reduced motion: no light travel, no breathing, instant switches [11-26]. live
 
 ## 9. Stage `/equilibrium`
 - K-STG-1 Only the clock in full-moon light: shell collapsed, logo hidden, no second pane, no video [11-26, 11-29]. live; header and chat launcher visible on phone (F-9, F-10)
-- K-STG-2 Dial fits its box (menu open or folded), centred, room left for the crown and the door [11-29]. live
-- K-STG-3 Tap outside the dial: background A moonlit night → B full-moon light (default) → C pearl → A; 400 ms cross-fade; dial and crown taps never change it [11-26]. live
+- K-STG-2 Dial fits its box (menu open or folded), centred, room left for the crown (nothing sits under the dial since Clock E: no pill, no icon on the stage, `STAGE_RESERVE_PX` 0) [11-29]. live
+- K-STG-3 Three background **pictures** (`public/assets/equilibrium/stage/`, made by `scripts/bioclock-assets/stage_bg.py`; each a sky, a light source and layered ridges, redrawn 12-20 after the judge read the first smooth gradients as one flat one), one per theme (§0 L-2): Moonlit → B full-moon light (the picture's own), Wheel → C pearl, Dry → A moonlit night; the crown that changes the clay changes the picture, 400 ms cross-fade. On the stage `/equilibrium` and the product `/build/equilibrium` only, never on the Village. A tap on empty stage space no longer changes it (it would pull the picture away from its theme) [11-26, 12-19, 12-20]. built in Clock D (row 19), judge pending
 - K-STG-4 Full-screen button (fades after 3 s, back on touch), screen wake lock, 2 px drift every 10 min, «Add to Home Screen» tip [11-26]. live
 
 ## 10. Rendering, access, language

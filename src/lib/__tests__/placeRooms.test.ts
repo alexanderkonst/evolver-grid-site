@@ -119,8 +119,8 @@ describe("second pane contracts (source pins)", () => {
     expect(read("src/pages/Village.tsx")).toMatch(/<PlaceRoomsPane key=\{lastPlace\.key\}/);
   });
 
-  it("the pane starts open on a wide screen and on the quest order, closed on a phone otherwise", () => {
-    expect(read("src/components/game/PlaceRoomsPane.tsx")).toMatch(/useState\(!mobile \|\| questOrder\)/);
+  it("the pane starts open on a wide screen, on the quest order and where a door stands open for everyone (the Market's Shop), closed on a phone otherwise", () => {
+    expect(read("src/components/game/PlaceRoomsPane.tsx")).toMatch(/useState\(!mobile \|\| questOrder \|\| openDoor\)/);
   });
 
   it("a closed pane is inert and the closed rows are aria-disabled, never links", () => {
@@ -138,7 +138,7 @@ describe("second pane contracts (source pins)", () => {
   it("a closed place gives one enabled «Your next move» that leads where the map's card leads (§25.4)", () => {
     const src = read("src/pages/Village.tsx");
     expect(src).toMatch(/<ClosedNextMove[\s\S]*?to=\{move\.to\}/);
-    expect(src).toMatch(/lastState === "closed" && !lastPending && move && moveCopy/);
+    expect(src).toMatch(/lastState === "closed" && !lastDoor && !lastPending && move && moveCopy/);
     expect(src).not.toMatch(/NewcomerPath/);
   });
 
@@ -289,6 +289,13 @@ describe("the Shop's door in the Market (roadmap row 8)", () => {
 
   it("is the Market's first room", () => {
     expect(PLACE_ROOMS.market?.[0]).toMatchObject({ id: "shop", alwaysOpen: true });
+  });
+
+  it("is first in the pane a guest sees, above the locked quest the Market holds (judge, row 8)", () => {
+    const { rooms } = placeRooms(at("market"), guest());
+    expect(rooms[0]).toMatchObject({ id: "shop", state: "open" });
+    expect(rooms.slice(1).every((r) => r.state === "closed")).toBe(true);
+    expect(rooms.every((r) => r.name.trim().length > 0), "every room, locked or not, has a name").toBe(true);
   });
 });
 

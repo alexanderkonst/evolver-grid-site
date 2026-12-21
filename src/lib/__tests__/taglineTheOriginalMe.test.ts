@@ -21,7 +21,7 @@ const catalogs = { en, es, ru } as const;
 /** Every component that renders a tagline lockup and picks it by language: {path: number of lockup <img> tags}. */
 const LOCKUP_COMPONENTS: Record<string, number> = {
   "src/components/SiteLogo.tsx": 1,
-  "src/components/game/SpacesRail.tsx": 2,
+  "src/components/game/SpacesRail.tsx": 3,
   "src/modules/zone-of-genius/ZoneOfGeniusAssessmentLayout.tsx": 1,
   "src/modules/transition-quiz/TransitionQuizPage.tsx": 1,
   "src/pages/spaces/profile/ZoneOfGeniusOverview.tsx": 1,
@@ -162,20 +162,22 @@ describe("tagline «as I am» / ES / RU · share preview", () => {
     return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), bytes: buf.length };
   };
 
-  it("index.html and SEO.tsx both point at opengraph-image-v5.png", () => {
+  it("index.html and SEO.tsx both point at opengraph-image-v6.png (row 26: the gold hand marks)", () => {
     const html = source("index.html");
-    expect(html).toContain('property="og:image" content="https://findyourtoptalent.com/opengraph-image-v5.png"');
-    expect(html).toContain('name="twitter:image" content="https://findyourtoptalent.com/opengraph-image-v5.png"');
-    expect(source("src/components/SEO.tsx")).toContain("/opengraph-image-v5.png");
+    expect(html).toContain('property="og:image" content="https://findyourtoptalent.com/opengraph-image-v6.png"');
+    expect(html).toContain('name="twitter:image" content="https://findyourtoptalent.com/opengraph-image-v6.png"');
+    expect(source("src/components/SEO.tsx")).toContain("/opengraph-image-v6.png");
     expect(html).not.toContain("opengraph-image-v4");
+    expect(html).not.toContain("opengraph-image-v5");
     expect(source("src/components/SEO.tsx")).not.toContain("opengraph-image-v4");
   });
 
-  it("v5 is a 1200×630 PNG under ~300 KB; v4 stays so old shares keep resolving", () => {
-    const v5 = png("public/opengraph-image-v5.png");
-    expect([v5.width, v5.height]).toEqual([1200, 630]);
-    expect(v5.bytes).toBeLessThanOrEqual(300 * 1024);
+  it("v6 is a 1200×630 PNG under ~300 KB; v4 stays so old shares keep resolving", () => {
+    const v6 = png("public/opengraph-image-v6.png");
+    expect([v6.width, v6.height]).toEqual([1200, 630]);
+    expect(v6.bytes).toBeLessThanOrEqual(300 * 1024);
     expect(existsSync(resolve(process.cwd(), "public/opengraph-image-v4.png"))).toBe(true);
+    expect(existsSync(resolve(process.cwd(), "public/opengraph-image-v5.png"))).toBe(true);
   });
 });
 

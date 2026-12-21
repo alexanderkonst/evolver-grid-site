@@ -210,10 +210,11 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 **Когда** ищу понятие в графе знаний · **Было:** мог найти его только в корпусе, а граф не знал 495 понятий из [inventory](../core/synthesis/inventory-2026-12.md) · **Стало:** могу открыть узел понятия в графе: одно понятие, один узел, ссылка на его единственный дом в корпусе и связи с ToE v1 и пачками документов.
 
 **Acceptance checks**
-- 495 nodes present in the graph (alexanderkonst/knowledgegraph), one node per concept; duplicates merged.
+- 495 nodes present in the graph (alexanderkonst/knowledgegraph), one node per concept, in its own folder or branch; existing notes and ToE nodes untouched (row 16 caution).
+- **Merge decision (judge fix, 2026-12-20):** «duplicates merged» means **logically merged**: all 495 records stay, 47 duplicate rows carry `merged_into` (their canonical node) and a `duplicate_of` edge, giving 448 distinct concepts. 18 rows marked duplicate name no twin inside the 495 and stay unmerged, listed in the graph README. Both «495 nodes» and «448 distinct» are true under this reading; nothing is deleted.
 - Each node points to its one home in the corpus; graph and corpus agree on names.
 - Links come from ToE v1 (row 17) and the doc batches (row 16); no orphan nodes.
-- A link check passes.
+- A link check passes: `check_graph.py` on the files, then again on the graph's own export (`check_graph.py --export <dir>`).
 - Depends on rows 17 and 16. Row 16's check «the graph diff is empty until Sasha's «записано»» and this row's import touch the same graph; the roadmap does not say which comes first *(open: Sasha)*.
 - Bar 6: the graph is not a page a player sees, so «not applicable» unless the import changes a live page. Judge PASS.
 
@@ -237,6 +238,17 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - Wave 1 (910 people) stays a draft; nothing is sent before 2027-01-05 (hold list).
 - No existing status cell is changed; the row is not marked done (the judge does that).
 - Docs only; Bar 6 not applicable.
+
+## Row 25 · One launch sequence for players and Theory-of-Everything scientists
+**Когда** игрок или учёный, работающий над Теорией Всего, впервые заходит в проект · **Было:** мог увидеть путь игрока и не видеть, где в нём учёный · **Стало:** могу пройти один и тот же стартовый путь и в конце выйти в своё: игрок на линию Уникальности, учёный в модули Теории Всего.
+
+**Acceptance checks**
+- One sequence file ([launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md)) where each step says what is shared and where the two audiences (player, ToE scientist) split.
+- Linked from the player path ([player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md)) and from ToE v1 ([toe_v1.md](../01-vision/toe_v1.md)); the file's own «Linked from» line is true (roadmap row 25 and [great-synthesis-2026-12.md §3](../core/synthesis/great-synthesis-2026-12.md) also link it).
+- Marked «draft, Evolver»; Sasha's words verbatim with time, Evolver's readings marked *(guess)*.
+- Nothing sent (hold list): the Wave 1 invitation (910 people) stays a draft, the sequence is not published to anyone, nothing before 2027-01-05.
+- `supabase/functions/mcp/index.ts` untouched; the roadmap status cell is written by the autopilot, not by the builder.
+- Gap row of row 20, Evolver's proposal *(guess)* until Sasha confirms. Depends on rows 4b and 17 (and 18). Docs only; Bar 6 not applicable. Judge PASS.
 
 ---
 

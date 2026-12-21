@@ -68,9 +68,37 @@
     "hall": {
       "imageAlt": "A whitewashed arch at sunset frames a white building with domes, arched windows and a balustrade; a blue niche in the wall.",
       "wing": "Shops in the village",
-      "headline": "Your shop, open in the Shop.",
+      "ladder": "Every price sits on one ladder: Free, $1, $2, $3, $5, $8, $13 and on up to $6,765.",
+      "example": "An example, not a real shop",
+      "headline": "Three ways to take an offer",
       "empty": "This wing opens with its first shop.",
-      "open": "Open my shop"
+      "open": "Open my shop",
+      "ways": {
+        "ai": {
+          "name": "With your AI",
+          "forWhom": "You like to work at your own pace.",
+          "how": "Your AI leads you through it, step by step.",
+          "when": "I want a first result today",
+          "before": "wait for someone's time",
+          "after": "get it done with my AI"
+        },
+        "author": {
+          "name": "With the author",
+          "forWhom": "You want the person who made it beside you.",
+          "how": "One live session with the author, just you.",
+          "when": "I am stuck on my own",
+          "before": "go round in circles",
+          "after": "see my next step with the author"
+        },
+        "container": {
+          "name": "In the author's container",
+          "forWhom": "You want to go deep and be held while you do.",
+          "how": "A group or 1:1 programme run by the author, over weeks.",
+          "when": "I want a lasting change",
+          "before": "start and stop alone",
+          "after": "finish it with the author's group"
+        }
+      }
     },
     "open": {
       "title": "Open my shop",
@@ -86,7 +114,13 @@
       "keep": "Keep my draft",
       "savedLine": "Saved on this device.",
       "failedLine": "This device would not keep it. Copy your words somewhere safe.",
-      "draftNote": "Your draft stays on this device. Publishing is not open yet."
+      "draftNote": "Your draft stays on this device. Publishing is not open yet.",
+      "forWhom": "For whom",
+      "forWhomHint": "Who it is for, in their words. One line, up to {{max}} characters.",
+      "how": "How it works",
+      "howHint": "The format: length, steps, with whom. Up to {{max}} characters.",
+      "shift": "The shift",
+      "shiftHint": "Three parts: When … · Was: I could … · Now: I can … Up to {{max}} characters."
     },
     "preview": {
       "label": "How a visitor sees it",
@@ -95,7 +129,10 @@
       "listingPlaceholder": "Your first offer",
       "free": "Free",
       "opensLater": "Opens after 5 January",
-      "notOffered": "Not offered"
+      "notOffered": "Not offered",
+      "forWhomPlaceholder": "Who it is for, in their words",
+      "howPlaceholder": "Length, steps, and with whom",
+      "shiftPlaceholder": "When … · Was: I could … · Now: I can …"
     },
     "price": {
       "ai": {
@@ -118,7 +155,8 @@
       "legacy": "Current price {{price}} (not on the ladder)",
       "chooseStep": "Choose a step",
       "errorOrder": "Raise “{{field}}”: it cannot cost less than “{{other}}”.",
-      "errorLadder": "“{{field}}” must be one of the steps in the list."
+      "errorLadder": "“{{field}}” must be one of the steps in the list.",
+      "free0": "Free (0)"
     }
   },
   "errors": {
@@ -1492,6 +1530,8 @@
     "option2Cta": "Leverage your top talent — $37",
     "option2Detail": "7 min of understanding the value you bring + 6 min of guided meditation to connect with your talent somatically",
     "option2ShiftAlt": "When your gift is named and barely shows in how you speak. Before: general words about yourself. After: you find where your gift already shows in your work, feel it in your body in a short practice, and say who you are one step more exactly.",
+    "activatePageBack": "Back",
+    "upgradeLink": "See what the $37 upgrade changes",
     "haveCode": "Have a code?",
     "couponPlaceholder": "Code",
     "couponAriaLabel": "Activation code",
@@ -3607,7 +3647,7 @@
   },
   "village": {
     "clock": {
-      "open": "Open Equilibrium →",
+      "open": "Open Equilibrium",
       "toYear": "Show Year and day",
       "toDial": "Back to the dial only",
       "moonWord": {
@@ -3628,6 +3668,29 @@
         "4": "Fun & beauty",
         "5": "Structure",
         "6": "Renewal"
+      },
+      "finish": "Clock finish: {{name}}. Tap for next",
+      "finishName": {
+        "moonlit": "Moonlit clay",
+        "wheel": "Wheel clay",
+        "dry": "Dry clay"
+      },
+      "yearFrom": "Your year, from your birthday",
+      "yearEmpty": "Add your birthday to see your year",
+      "planet": {
+        "Moon": "Moon",
+        "Mars": "Mars",
+        "Mercury": "Mercury",
+        "Jupiter": "Jupiter",
+        "Venus": "Venus",
+        "Saturn": "Saturn",
+        "Sun": "Sun"
+      },
+      "season": {
+        "Seeding": "Seeding",
+        "Sprouting": "Sprouting",
+        "Fruiting": "Fruiting",
+        "Harvest": "Harvest"
       }
     },
     "quarter": {
@@ -3704,7 +3767,16 @@
       "gated": "Opens when your top talent is saved to your account",
       "next": "Next",
       "done": "Done",
-      "live": "Live"
+      "live": "Live",
+      "openDoor": {
+        "market": "Shop open"
+      }
+    },
+    "doorLine": {
+      "market": "The Shop is open to everyone. The rest of the Market opens when your offer is saved."
+    },
+    "enterDoor": {
+      "market": "Enter the Shop"
     },
     "sky": {
       "new": "New moon. A night for letting go.",
@@ -3810,7 +3882,7 @@
       "assess-qol": "all eight areas are answered and your level shows.",
       "map-assets": "your skills, experience and network sit in one inventory.",
       "build-business": "your uniqueness phrase and your tagline are both saved.",
-      "webinar": "you met Sasha.",
+      "webinar": "you watched the talk and said yes to FMF.",
       "mastermind": "you took part in FMF, Monday and Wednesday.",
       "mastery-practice": "your twenty-first day of practice is behind you.",
       "first-price": "one real client has heard your price.",
@@ -3882,12 +3954,32 @@
       },
       "webinar": {
         "eyebrow": "Learning · Step 8",
-        "headline": "Meet Sasha first",
-        "silhouette": "You get a conversation with Sasha before you commit, and one step to take.",
-        "verb": "Book a time with Sasha",
-        "task": "Book a time with Sasha. Afterwards, come back and say you met.",
-        "didIt": "I met Sasha",
-        "link": "Book a time with Sasha"
+        "headline": "Know if you are ready for FMF",
+        "silhouette": "You get a short talk and your own answer: ready for FMF, or not yet.",
+        "verb": "Check I'm ready for FMF",
+        "task": "Watch the short talk. Ask My AI what you want to know about FMF. Then answer: are you ready to commit to FMF?",
+        "didIt": "Yes, I am ready for FMF",
+        "ready": {
+          "videoTitle": "Why this game exists and what FMF changes",
+          "play": "Play the talk",
+          "ask": "Ask My AI anything about FMF",
+          "group": "Free group call with {{host}}, {{minutes}} min, optional",
+          "watched": "I watched it",
+          "question": "Am I ready to commit to FMF?",
+          "no": "Not yet",
+          "notYet": "The door stays open. Come back on {{date}}, when the next moon starts, and answer again.",
+          "changed": "Answer again"
+        },
+        "outro": {
+          "done": "Done · You are ready for FMF",
+          "badge": "Ready for FMF",
+          "livesIn": "It lives at Home, on the shelf of your victories.",
+          "opened": "You said yes. FMF is the next quest.",
+          "fallbackResult": "Ready for FMF",
+          "choiceQuestion": "What do you want FMF to give you?",
+          "choicePlaceholder": "A clear offer for my first clients",
+          "nextLink": "Open FMF"
+        }
       },
       "mastermind": {
         "eyebrow": "FMF · Step 9",
@@ -3924,6 +4016,12 @@
       }
     },
     "room": {
+      "market-ignite": {
+        "closed": "Opens when your offer is saved. Inside: a private session to find your Founder-Market Fit."
+      },
+      "market-public-page": {
+        "closed": "Opens when your offer is saved. Inside: your public page, the one you share."
+      },
       "me-overview": {
         "name": "Character",
         "result": "your crystal, mission and save file",
@@ -4070,6 +4168,16 @@
       "back": "Back to the village",
       "badgeLabel": "Badge: {{name}}",
       "moreBelow": "More below"
+    },
+    "guestSave": {
+      "title": "Save your character",
+      "body": "Keep your badge and your choice, and go on from here. We send you a link; there is no password.",
+      "emailLabel": "Your email",
+      "save": "Save",
+      "saving": "Saving...",
+      "sent": "Check your inbox at {{email}}. Open the link and your badge will be waiting.",
+      "error": "It did not go through just now. Check the address and try again.",
+      "notNow": "Not now, back to the village"
     }
   },
   "chatLauncher": {
@@ -10035,6 +10143,7 @@
     "open": "Open My AI",
     "close": "Close My AI",
     "title": "My AI",
+    "you": "You",
     "powered": "Powered by My AI OS",
     "replay": "Replay the tour",
     "greeting": "I'm on every screen. Write to me, or open an app below.",
@@ -10138,7 +10247,13 @@
       "eyebrow": "Lap {{n}} · {{done}} of 5",
       "nextMove": "Your next move",
       "whole": "The lap is whole",
-      "wholeLine": "What survived goes back to the start."
+      "wholeLine": "What survived goes back to the start.",
+      "go": "Step {{n}} of 5: {{state}}",
+      "state": {
+        "done": "in hand",
+        "current": "your next move",
+        "closed": "closed"
+      }
     },
     "closed": "Closed",
     "locked": {
@@ -10570,5 +10685,202 @@
     "labelNow": "After",
     "take": "Take",
     "later": "Later"
+  },
+  "cardLines": {
+    "label": {
+      "forWhom": "For whom",
+      "how": "How it works",
+      "shift": "The shift"
+    },
+    "shiftForm": "When {{when}} · Was: I could {{before}} · Now: I can {{after}}"
+  },
+  "courseCard": {
+    "consciousness-meets-science": {
+      "title": "Consciousness Meets Science",
+      "name": "Consciousness Meets Science",
+      "tagline": "Inner insight and scientific knowledge are two sides of the same coin.",
+      "forWhom": "You've had moments you can't explain, and you trust science.",
+      "how": "{{n}} short videos, about 2 minutes each, a practice after each.",
+      "when": "a moment I can't explain",
+      "before": "only choose head or heart",
+      "after": "tell fact from hypothesis"
+    },
+    "nature": {
+      "title": "Nature",
+      "name": "Nature",
+      "tagline": "Aligns You With Natural Rhythms",
+      "forWhom": "Some days nothing moves, and you wonder why.",
+      "how": "{{n}} short episodes, 90 seconds each, one question for your AI.",
+      "when": "a day feels flat",
+      "before": "only push through",
+      "after": "read my four rhythms and plan"
+    },
+    "activate-your-dormant-potential": {
+      "title": "Your Unfolding Potential",
+      "name": "Your Unfolding Potential",
+      "tagline": "You grow first, and then the results follow.",
+      "forWhom": "You want your growth to be a choice.",
+      "how": "{{n}} short videos, {{m}} guided audio practices, at your pace.",
+      "when": "I want to grow on purpose",
+      "before": "only grow by accident",
+      "after": "pick my path on one map"
+    },
+    "founder-academy": {
+      "title": "Founder Academy",
+      "name": "Founder Academy",
+      "tagline": "A map of how we grow, so that growth speeds up, and a playbook for building from your genius.",
+      "forWhom": "You are building your own thing and want to grow with it.",
+      "how": "Recorded: 5 sessions, about 2 hours each.",
+      "when": "I start building my own thing",
+      "before": "only guess what I am built for",
+      "after": "name it and turn it into work"
+    },
+    "integral-mystery-school": {
+      "title": "Integral Mystery School",
+      "name": "Integral Mystery School",
+      "tagline": "Bridging consciousness, technology and business into one.",
+      "forWhom": "You finished Founder Academy and want to lead from purpose.",
+      "how": "Recorded: 5 sessions, about 2 hours each, after Founder Academy.",
+      "when": "I want to lead from purpose",
+      "before": "know myself only in pieces",
+      "after": "act from one compass"
+    },
+    "activation-of-inner-vision": {
+      "title": "Advanced micro-course: Activation of Inner Vision",
+      "name": "Activation of Inner Vision",
+      "tagline": "See any situation whole, from 27 positions, and let the seeing land as one act.",
+      "forWhom": "You face a real situation and want to see all sides.",
+      "how": "{{n}} short videos, each ends in a practice on your situation.",
+      "when": "I face a real situation",
+      "before": "see it from one side",
+      "after": "see it whole from 27 positions"
+    },
+    "inspirited-leadership": {
+      "title": "Inspirited Leadership",
+      "name": "Inspirited Leadership",
+      "tagline": "Unites Spirit and Leadership in You",
+      "forWhom": "You lead or feel called to lead, and want spirit in it.",
+      "how": "{{n}} short episodes, 90 seconds each, one question for your AI.",
+      "when": "I lead, or feel called to",
+      "before": "lead from strategy alone",
+      "after": "find my style and what to lead"
+    },
+    "live-group": {
+      "title": "Live group",
+      "name": "Live group",
+      "tagline": "Founder Academy and Integral Mystery School, live, together.",
+      "forWhom": "You'd rather learn live, with people, than alone.",
+      "how": "Live with a group and Aleksandr, one month, both courses.",
+      "when": "I want to learn with people",
+      "before": "watch recordings alone",
+      "after": "ask my questions in the room"
+    }
+  },
+  "courseStore": {
+    "back": "← Academy",
+    "title": "Courses",
+    "sub": "Each one is an app with one result. Pick the result you want.",
+    "level": "Level",
+    "category": "Category",
+    "all": "All",
+    "empty": "No course matches these filters.",
+    "list": "Courses",
+    "action": {
+      "start": "Start",
+      "startAria": "Start {{name}}",
+      "telegram": "Ask on Telegram",
+      "waitlist": "Join the waitlist"
+    }
+  },
+  "academyPath": {
+    "title": "Academy",
+    "sub": "Two courses, one path. Start with either.",
+    "unlocks": "Unlocks after these two · one by one",
+    "nextLabel": "Courses after these two",
+    "step": "Step {{n}}",
+    "elements": {
+      "title": "The five elements",
+      "sub": "Four orbit, one sits in the center. Turn the model and find the fifth."
+    },
+    "book": {
+      "title": "The Book of Psychoactive Infographics",
+      "sub": "The game journey in pictures · {{n}} cards"
+    },
+    "next": {
+      "founder-academy": {
+        "title": "Founder Academy",
+        "note": "$111 · recorded"
+      },
+      "integral-mystery-school": {
+        "title": "Integral Mystery School",
+        "note": "$111 · recorded · after Founder Academy"
+      },
+      "inspirited-leadership": {
+        "title": "Inspirited Leadership",
+        "note": "Mini-training · Integral Mystery School, Level 2 · videos in production"
+      },
+      "activation-of-inner-vision": {
+        "title": "Advanced micro-course",
+        "note": "$27 · unlocks after Integral Mystery School"
+      },
+      "live-group": {
+        "title": "Live group",
+        "note": "1 month · $333 · live version of Founder Academy + Integral Mystery School · Join the waitlist"
+      }
+    }
+  },
+  "pageTitles": {
+    "training": "Training"
+  },
+  "fmfPage": {
+    "tagline": "Discover Founder-Market Fit in Three Days, Guaranteed",
+    "promise": "Three days in a small group, live on Monday and Wednesday. You find where your gift meets the people who need it, and leave with a clear offer for your first clients.",
+    "formatLabel": "Format",
+    "format": [
+      "Small group, 3 days, $222",
+      "2 × 90 min live: Monday and Wednesday",
+      "7 days of integration in the group",
+      "Recording of both sessions included."
+    ],
+    "datesLabel": "Next dates",
+    "datesNote": "One FMF per lunar cycle: it opens on the first Monday after the Last Quarter moon, when a new cycle begins. Mexico City time.",
+    "nextTag": "Next",
+    "provisionalTag": "provisional",
+    "forLabel": "Who it's for",
+    "forWho": "Healers, coaches, builders, hosts and storytellers who carry a gift and have no sharp offer yet. Founders too.",
+    "flowLabel": "How it flows",
+    "flow": [
+      {
+        "name": "Uniqueness",
+        "text": "Articulate the layers."
+      },
+      {
+        "name": "Fit",
+        "text": "What lights up."
+      },
+      {
+        "name": "Focus and strategy"
+      },
+      {
+        "name": "Action",
+        "text": "Offer and first contacts."
+      },
+      {
+        "name": "Integration",
+        "text": "One week in the group."
+      }
+    ],
+    "priceLabel": "Group",
+    "priceNote": "Small group · 2 live sessions · recording included.",
+    "ctaLabel": "Reserve my place",
+    "ctaLabelPending": "Am I ready?",
+    "pendingNote": "Registration opens soon.",
+    "distinction": "This is the group (small group, 3 days, $222). Prefer 1:1? The Private Founder-Market Fit Session is 1:1, 2 hours, $555.",
+    "distinctionLink": "See the Private Session",
+    "bridgeLead": "Not sure yet?",
+    "bridgeLink": "Watch the short talk, ask My AI, and decide",
+    "circlesHeading": "Peer circles in the Café",
+    "seoTitle": "FMF: {{tagline}} | Find Your Top Talent",
+    "seoDescription": "{{tagline}}. Next: {{dates}}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients."
   }
 }

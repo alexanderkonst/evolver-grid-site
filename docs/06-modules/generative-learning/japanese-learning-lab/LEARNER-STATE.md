@@ -189,3 +189,11 @@ See [session 031](sessions/031/record.md). Ongoing nonde iru before tomodachi co
 ## December 15 — session 033 complete
 
 [Session 033](sessions/033/record.md) documents six builds using explanatory n desu ka. The learner used dare with o, ni and to, then combined dōshite with desire. Dōshite and sumu needed reminders. Au was introduced. Next: one short exchange pairing a contextual question with an explanation and a follow-up using familiar words.
+
+## December 19 — session 034 complete
+
+[Session 034](sessions/034/record.md): three linked turns with explanatory question, explanatory answer and time follow-up. Dōshite and eki were requested. Au needed a mnemonic, and itsu and ka were supplied for the last question. Eki de was repaired after a location cue and carried into the final turn. Next: ask for the hour of a meeting in a familiar plan.
+
+## December 20 — session 035 complete
+
+[Session 035](sessions/035/record.md): asked for an exact hour, answered with sanji ni, then independently combined destination ni and time ni in a new question within the session. Earlier turns needed cues for time ni. San was requested. Next: specify until what time someone will wait.

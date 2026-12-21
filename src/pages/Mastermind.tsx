@@ -10,8 +10,8 @@
  * live in the constants block so the swap touches nothing else.
  *
  * The CTA goes to the Stripe payment link (MASTERMIND_CTA_URL). If that is ever emptied, the CTA
- * falls back to the "meet me first" booking page (the same link as the bridge line) and the price
- * block says "Registration opens soon".
+ * falls back to the J8 step «Know if you are ready for FMF» (the same link as the bridge line) and
+ * the price block says "Registration opens soon". No link to Sasha's personal calendar (row 27).
  */
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -24,7 +24,6 @@ import { cn } from "@/lib/utils";
 import { tr } from "@/lib/villageCopy";
 import {
   FMF_DATES,
-  FMF_MEET_FIRST_URL,
   FMF_PAGE_PATH,
   FMF_TAGLINE,
   formatFmfDates,
@@ -39,7 +38,7 @@ const MASTERMIND_CIRCLE_KINDS: CircleKind[] = ["mastermind", "weekly_circle"];
 
 /* ─── Constants: copy, price, CTA (single source of truth) ─── */
 const MASTERMIND_PRICE = "$222";
-/** Set to the checkout URL once decided. Empty → the "meet me first" booking page. */
+/** Set to the checkout URL once decided. Empty → the J8 readiness step. */
 // Stripe payment link from Sasha, 2026-10-30 (made for the Founder-Market Fit Mastermind, now FMF; $222, live mode).
 const MASTERMIND_CTA_URL = "https://buy.stripe.com/14AcN5aIAbCr8idh1CdEs0I";
 
@@ -81,20 +80,22 @@ const MASTERMIND_COPY = {
   priceNote: "Small group · 2 live sessions · recording included.",
   ctaLabel: "Reserve my place",
   /** Shown on the CTA while MASTERMIND_CTA_URL is empty. */
-  ctaLabelPending: "Book a time with me",
+  ctaLabelPending: "Am I ready?",
   pendingNote: "Registration opens soon.",
   distinction:
     "This is the group (small group, 3 days, $222). Prefer 1:1? The Private Founder-Market Fit Session is 1:1, 2 hours, $555.",
   distinctionLink: "See the Private Session",
-  bridgeLead: "Want to meet me first?",
-  bridgeLink: "Book a time with me",
+  bridgeLead: "Not sure yet?",
+  bridgeLink: "Watch the short talk, ask My AI, and decide",
   seoTitle: `FMF: ${FMF_TAGLINE} | Find Your Top Talent`,
   seoDescription: `${FMF_TAGLINE}. Next: ${formatFmfDates(NEXT_FMF)}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients.`,
 } as const;
 
-const MASTERMIND_CTA_HREF = MASTERMIND_CTA_URL || FMF_MEET_FIRST_URL;
+/** The J8 step: a short talk, questions to My AI, «ready for FMF?». Nobody books Sasha to enter. */
+const READY_STEP_PATH = "/game/journey/quest/webinar";
+const MASTERMIND_CTA_HREF = MASTERMIND_CTA_URL || READY_STEP_PATH;
 const CTA_IS_PENDING = !MASTERMIND_CTA_URL;
-const CTA_OPENS_NEW_TAB = true;
+const CTA_OPENS_NEW_TAB = !!MASTERMIND_CTA_URL;
 
 const SERIF = { fontFamily: "'Cormorant Garamond', serif" } as const;
 const BODY_SERIF = {
@@ -118,8 +119,48 @@ const SectionLabel = ({ children }: { children: string }) => (
   </p>
 );
 
+/**
+ * The page's words in the reader's language. The English above is the source and the fallback;
+ * `fmfPage.*` in src/locales/<lng>/common.json carries RU and ES (row 27: the body of this page was English in both).
+ */
+const useFmfCopy = () => {
+  const { t, i18n } = useTranslation();
+  const en = MASTERMIND_COPY;
+  const f = (key: string, english: string, params?: Record<string, string>): string =>
+    String(t(`fmfPage.${key}`, { defaultValue: english, ...params }));
+  const tagline = f("tagline", FMF_TAGLINE);
+  const dates = (d: (typeof FMF_DATES)[number]) => formatFmfDates(d, i18n.language);
+  return {
+    dates,
+    eyebrow: `FMF · ${tagline}`,
+    title: `FMF: ${tagline}`,
+    productName: en.productName,
+    promise: f("promise", en.promise),
+    formatLabel: f("formatLabel", en.formatLabel),
+    format: en.format.map((item, i) => f(`format.${i}`, item)),
+    datesLabel: f("datesLabel", en.datesLabel),
+    datesNote: f("datesNote", en.datesNote),
+    nextTag: f("nextTag", en.nextTag),
+    provisionalTag: f("provisionalTag", en.provisionalTag),
+    forLabel: f("forLabel", en.forLabel),
+    forWho: f("forWho", en.forWho),
+    flowLabel: f("flowLabel", en.flowLabel),
+    flow: en.flow.map((step, i) => ({ name: f(`flow.${i}.name`, step.name), text: step.text ? f(`flow.${i}.text`, step.text) : "" })),
+    priceLabel: f("priceLabel", en.priceLabel),
+    priceNote: f("priceNote", en.priceNote),
+    pendingNote: f("pendingNote", en.pendingNote),
+    distinction: f("distinction", en.distinction),
+    distinctionLink: f("distinctionLink", en.distinctionLink),
+    bridgeLead: f("bridgeLead", en.bridgeLead),
+    bridgeLink: f("bridgeLink", en.bridgeLink),
+    circlesHeading: f("circlesHeading", "Peer circles in the Café"),
+    seoTitle: f("seoTitle", en.seoTitle, { tagline }),
+    seoDescription: f("seoDescription", en.seoDescription, { tagline, dates: dates(NEXT_FMF) }),
+  };
+};
+
 const Mastermind = () => {
-  const c = MASTERMIND_COPY;
+  const c = useFmfCopy();
   const { t } = useTranslation();
 
   return (
@@ -215,7 +256,7 @@ const Mastermind = () => {
                       className="text-sm sm:text-base leading-relaxed"
                       style={{ color: "var(--skin-text-primary, #0a1628)" }}
                     >
-                      {formatFmfDates(d)}
+                      {c.dates(d)}
                       {d.monday === NEXT_FMF.monday ? (
                         <strong className="font-semibold"> · {c.nextTag}</strong>
                       ) : (
@@ -298,19 +339,14 @@ const Mastermind = () => {
             </p>
 
             {/* Circles hosted by villagers: the Café's mastermind-kind and Weekly circles (circles spec §9.1). Renders nothing until one exists. */}
-            <KindCircles kinds={MASTERMIND_CIRCLE_KINDS} heading="Peer circles in the Café" />
+            <KindCircles kinds={MASTERMIND_CIRCLE_KINDS} heading={c.circlesHeading} />
 
             {/* BRIDGE */}
             <p className="text-center text-sm italic leading-relaxed" style={BODY_SERIF}>
               {c.bridgeLead}{" "}
-              <a
-                href={FMF_MEET_FIRST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4"
-              >
+              <Link to={READY_STEP_PATH} className="underline underline-offset-4">
                 {c.bridgeLink}
-              </a>
+              </Link>
               .
             </p>
           </div>
@@ -321,7 +357,9 @@ const Mastermind = () => {
 };
 
 /* Same classes/styles as IgniteSession's primary CTA anchor. */
-const MastermindCta = ({ id }: { id: string }) => (
+const MastermindCta = ({ id }: { id: string }) => {
+  const { t } = useTranslation();
+  return (
   <a
     href={MASTERMIND_CTA_HREF}
     id={id}
@@ -346,13 +384,16 @@ const MastermindCta = ({ id }: { id: string }) => (
     }}
   >
     <span style={{ textTransform: "uppercase", letterSpacing: "0.12em", fontSize: "0.88em" }}>
-      {CTA_IS_PENDING ? MASTERMIND_COPY.ctaLabelPending : MASTERMIND_COPY.ctaLabel}
+      {CTA_IS_PENDING
+        ? tr(t, "fmfPage.ctaLabelPending", MASTERMIND_COPY.ctaLabelPending)
+        : tr(t, "fmfPage.ctaLabel", MASTERMIND_COPY.ctaLabel)}
     </span>
     <ArrowRight
       className="w-4 h-4 ml-0.5 transition-transform duration-300 group-hover:translate-x-0.5"
       aria-hidden="true"
     />
   </a>
-);
+  );
+};
 
 export default Mastermind;

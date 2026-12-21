@@ -14,3 +14,6 @@ Sasha's hand-drawn letters (black paper, gold paint, electrum white, soft UV neo
 
 ## Etalon rule (Sasha, 2026-12-10)
 A hand word for a language is a reading of that language's civilizational code, not a translation. Я, I and YO are three readings of three civilizations; each door word in a new language is drawn by Sasha by hand as such a reading (see ART-OBJECTS.md, «Why three»).
+
+## Gold logo (row 26, 2026-12-20)
+`gold-logo/`: the three marks re-rendered in gold (`build_gold.py` → `gold-ya/i/yo.png`) and cut into the site files (`export_site.py` → `src/assets/brand/`, `public/` favicon set, `opengraph-image-v6.png`). Before / after and the browser walk are kept there. Placement and its *(guess)* log: DECISIONS.md, 2026-12-20.

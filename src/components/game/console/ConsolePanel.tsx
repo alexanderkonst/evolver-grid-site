@@ -134,12 +134,31 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
     );
   };
 
+  // Slice 4: a station on the dial is a door to its row. Focus goes to the row (so a screen reader reads it,
+  // lock line included), then the list scrolls to it; reduced motion jumps instead of gliding.
+  const rows = useRef<Partial<Record<ButtonId, HTMLLIElement | null>>>({});
+  const goTo = (id: ButtonId) => {
+    const row = rows.current[id];
+    if (!row) return;
+    row.focus({ preventScroll: true });
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  };
+  const rowProps = (id: ButtonId) => ({
+    ref: (el: HTMLLIElement | null) => {
+      rows.current[id] = el;
+    },
+    tabIndex: -1,
+    "data-testid": `console-button-${id}`,
+  });
+  const rowRing = "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]";
+
   const action = `${PILL} !min-h-11`;
 
   return (
     <section aria-label={t("yourAiInstrument.console")} className="flex min-h-0 flex-1 flex-col gap-2" data-testid="console-panel">
       <p className="text-[13px] leading-snug" style={{ color: MUTED }}>{t("yourAiConsole.intro")}</p>
-      <ConsoleDial chain={chain} locale={locale} />
+      <ConsoleDial chain={chain} locale={locale} onStation={goTo} />
 
       <ol className="m-0 min-h-0 flex-1 list-none space-y-2 overflow-y-auto p-0" aria-label={t("yourAiInstrument.console")}>
         {BUTTON_IDS.map((id) => {
@@ -150,7 +169,7 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
           const busy = running === id;
           if (!open) {
             return (
-              <li key={id} data-testid={`console-button-${id}`} data-state="locked">
+              <li key={id} {...rowProps(id)} data-state="locked" className={rowRing}>
                 <div role="group" aria-label={label} className="rounded-xl px-3 py-2.5" style={{ border: `1px dashed ${HAIRLINE}`, color: MUTED }}>
                   <p className="inline-flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: INK }}>
                     <Lock aria-hidden="true" className="h-3.5 w-3.5" />
@@ -163,7 +182,7 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
             );
           }
           return (
-            <li key={id} data-testid={`console-button-${id}`} data-state={rec ? "done" : "open"} className="space-y-2">
+            <li key={id} {...rowProps(id)} data-state={rec ? "done" : "open"} className={`space-y-2 ${rowRing}`}>
               {id === 1 && !rec && (
                 <label className="block space-y-1 text-[13px]" style={{ color: INK }}>
                   <span>{t("yourAiConsole.goalInput")}</span>

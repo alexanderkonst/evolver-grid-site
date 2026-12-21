@@ -102,6 +102,8 @@ export type JourneyModuleDef = {
     doneWhen?: string;
     /** The label of the button that says it is done. */
     didIt: string;
+    /** Only J8: the task is the readiness rite (talk, questions to My AI, «ready?»), not one «I did it» button. */
+    readiness?: boolean;
     /** Where the task happens, when it has an address: an external page (https) or a route of the site. */
     link?: { to: string; label: string };
     /** What the quest waits on. Absent = always open. */
@@ -221,30 +223,32 @@ export const JOURNEY_MODULES: JourneyModuleDef[] = [
     },
   },
 
-  // Real-world quests (WP-11, §14.2 J8–J12; J8 is meeting Sasha first, J9 is FMF, formerly the Mastermind).
+  // Real-world quests (WP-11, §14.2 J8–J12; J8 is «Before FMF: video, questions, ready?», no Sasha in the loop
+  // (docs/02-strategy/j8-open-fire-architecture-2026-12.md), J9 is FMF, formerly the Mastermind).
   // The task happens outside the game; «I did it» is the player's own word, recorded as a
-  // victory with its 1–10 (src/components/game/QuestModule.tsx).
+  // victory with its 1–10 (src/components/game/QuestModule.tsx). J8's «I did it» is the answer
+  // «Yes» to «Am I ready to commit to FMF?» (src/components/game/ReadyForFmf.tsx).
   {
     id: "webinar",
     place: "academy",
     eyebrow: "Academy · Step 8",
-    headline: "Meet Sasha first",
-    silhouette: "You get a conversation with Sasha before you commit, and one step to take.",
-    verb: "Book a time with Sasha",
+    headline: "Know if you are ready for FMF",
+    silhouette: "You get a short talk and your own answer: ready for FMF, or not yet.",
+    verb: "Check I'm ready for FMF",
     startPath: "/game/journey/quest/webinar",
     quest: {
       journey: "J8",
-      doneWhen: "you met Sasha.",
-      task: "Book a time with Sasha. Afterwards, come back and say you met.",
-      didIt: "I met Sasha",
-      link: { to: "https://cal.com/aleksandrkonstantinov/1-hour-co-working", label: "Book a time with Sasha" },
+      doneWhen: "you watched the talk and said yes to FMF.",
+      task: "Watch the short talk. Ask My AI what you want to know about FMF. Then answer: are you ready to commit to FMF?",
+      didIt: "Yes, I am ready for FMF",
+      readiness: true,
     },
     outro: {
-      done: "Done · You met Sasha",
-      badge: "Met Sasha",
+      done: "Done · You are ready for FMF",
+      badge: "Ready for FMF",
       livesIn: { text: "It lives at Home, on the shelf of your victories.", to: "/game/me/overview" },
-      opened: "You met Sasha. FMF is the next quest.",
-      fallbackResult: "Meeting Sasha",
+      opened: "You said yes. FMF is the next quest.",
+      fallbackResult: "Ready for FMF",
     },
   },
   {

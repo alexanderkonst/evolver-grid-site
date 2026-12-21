@@ -136,7 +136,7 @@ describe("the opens line is read from the registry, not typed per module", () =>
     );
     expect(moduleOpensText(MODULES.find((m) => m.id === "first-sale")!)).toBe("Opens: Town Hall.");
     expect(moduleOpensText(MODULES.find((m) => m.id === "tagline")!)).toBe(
-      "Opens: Market. Next on your path: Academy · Meet Sasha first.",
+      "Opens: Market. Next on your path: Academy · Know if you are ready for FMF.",
     );
     // A place that already starts the step's name is not said twice.
     expect(moduleOpensText(MODULES.find((m) => m.id === "webinar")!)).toBe(
@@ -185,6 +185,13 @@ describe("moduleOpensDoor (#639)", () => {
       expect(d.label, lng).toBe(moduleText(JOURNEY_MODULES.find((m) => m.id === "discover-mission")!, "headline", t));
       expect(d.before + d.label + d.after, lng).toBe(moduleOpensText(top, t));
     }
+  });
+
+  it("step 8 names FMF as next on the path, and the name is a door to step 9 (row 27)", () => {
+    const j8 = MODULES.find((m) => m.id === "webinar")!;
+    const door = moduleOpensDoor(j8)!;
+    expect(door.to).toBe("/game/journey/quest/mastermind");
+    expect(door.before + door.label + door.after).toBe(moduleOpensText(j8));
   });
 
   it("no other next step gets a door", () => {

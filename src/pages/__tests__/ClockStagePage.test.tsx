@@ -11,6 +11,7 @@ vi.mock("react-i18next", () => ({
 
 // One clock, same component as the village: here a probe that prints the props the stage hands it.
 vi.mock("@/components/game/BiologicClock", () => ({
+  useClockFinishValue: () => "moonlit",
   default: (p: { size?: string; tickMs?: number; placement?: string }) => (
     <div className="bio-clock" data-probe data-size={p.size ?? "none"} data-tick={p.tickMs} data-placement={p.placement} />
   ),
@@ -56,12 +57,15 @@ describe("ClockStagePage (spec «iPad clock stage», architecture)", () => {
     expect(rules.slice(0, rules.indexOf("@supports"))).not.toMatch(/cq[wh]/);
   });
 
-  it("opens on background B, with all three layers present", () => {
+  it("L-2: opens on Moonlit's picture B (the etalon picture's full-moon light), with the three picture layers, no gradient", () => {
     const html = stage();
+    expect(html).toContain('data-place="stage"');
     expect(html).toContain('data-bg="B"');
     expect(html).toMatch(/data-bg-layer="B" data-on="true"/);
     expect(html).toMatch(/data-bg-layer="A" data-on="false"/);
     expect(html).toMatch(/data-bg-layer="C" data-on="false"/);
+    expect(html).toMatch(/<img src="\/assets\/equilibrium\/stage\/stage-b-land-1600\.webp"/);
+    expect(html).not.toMatch(/radial-gradient/);
   });
 
   it("has the full-screen button, and no second «Equilibrium →» link: the door is the clock's own pill under the dial (#652)", () => {
@@ -85,9 +89,9 @@ describe("ClockStagePage (spec «iPad clock stage», architecture)", () => {
     expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-reserve");
   });
 
-  it("cross-fades in 400 ms, and not with reduced motion", () => {
-    const css = readFileSync(new URL("../ClockStagePage.css", import.meta.url), "utf8");
-    expect(css).toMatch(/\.clock-stage__bg \{[^}]*transition: opacity 400ms/s);
+  it("the pictures cross-fade in 400 ms, and not with reduced motion", () => {
+    const css = readFileSync(new URL("../../components/game/ClockBackdrop.css", import.meta.url), "utf8");
+    expect(css).toMatch(/\.clock-backdrop__bg \{[^}]*transition: opacity 400ms/s);
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[^}]*transition: none/s);
   });
 });

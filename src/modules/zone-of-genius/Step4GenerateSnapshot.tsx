@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { localizedOrigin } from "@/i18n/localeScope";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { upgradeShiftCardSrc } from "@/lib/upgradeShiftCard";
 import { useZoneOfGenius } from "./ZoneOfGeniusContext";
 import { TALENTS } from "./talents";
 import { supabase } from "@/integrations/supabase/client";
@@ -941,6 +942,23 @@ ${snapshotText}`;
                         {t("appleseed.congratsBody")}
                       </p>
                     </div>
+                    {/* Roadmap row 6 (issue #759): the match path hides the $37 option
+                        (2026-06-10 default flip), so this view has no card. A quiet line
+                        in words leads to the page that has the option and the card. */}
+                    <button
+                      type="button"
+                      onClick={() => navigate("/activate-top-talent")}
+                      className="block mx-auto text-base underline underline-offset-4 transition-opacity duration-200 hover:opacity-100"
+                      style={{
+                        fontFamily: "'Source Serif 4', serif",
+                        fontWeight: 500,
+                        color: "var(--skin-text-muted, rgba(11,42,90,0.86))",
+                        textDecorationColor: "rgba(11,42,90,0.35)",
+                        opacity: 0.95,
+                      }}
+                    >
+                      {t("appleseed.upgradeLink")}
+                    </button>
                   </div>
                   <MatchFlowCta step="top-talent" />
                 </>
@@ -1085,9 +1103,9 @@ ${snapshotText}`;
 
                   {/* Roadmap row 6 (issue #759): the $37 upgrade-shift as one
                       Book card, When / Was / Became, same as AppleseedDisplay.
-                      Picture only: copy, price and the Stripe link are untouched. */}
+                      Picture only, in the page language (Book variants .ru / .es): copy, price and the Stripe link are untouched. */}
                   <img
-                    src="/infographics/book/see-yourself/uniqueness-visibility.png"
+                    src={upgradeShiftCardSrc(i18n.resolvedLanguage)}
                     alt={t("appleseed.option2ShiftAlt")}
                     width={1080}
                     height={1350}

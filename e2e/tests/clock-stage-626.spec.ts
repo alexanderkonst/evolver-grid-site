@@ -17,7 +17,6 @@ const SIZES = [
 
 const DECIDED = ["Envisioning", "Action", "Clarity & comms", "Expansion", "Fun & beauty", "Structure", "Renewal"];
 
-const tapDial = (page: Page) => page.locator(".bio-clock__dial").first().click({ force: true, position: { x: 8, y: 8 } });
 const open = async (page: Page) => {
   await page.goto("/equilibrium", { waitUntil: "load" });
   await expect(page.locator(".bio-clock__dial").first()).toBeVisible({ timeout: 20_000 });
@@ -30,14 +29,13 @@ for (const size of SIZES) {
     test.describe(`${size.width}×${size.height}, menu ${menu}`, () => {
       test.use({ viewport: { width: size.width, height: size.height } });
 
-      for (const view of [1, 3] as const) {
-        test(`view ${view}: the whole dial is inside the stage and on screen, centred; no second panel`, async ({ page }) => {
+      {
+        test("the whole dial is inside the stage and on screen, centred; no second panel", async ({ page }) => {
           await open(page);
           if (menu === "open") {
             await page.locator('[data-seam="rail"]').click();
             await page.waitForTimeout(400);
           }
-          if (view === 3) await tapDial(page);
           await page.waitForTimeout(400);
           const stage = await box(page, ".clock-stage");
           const dial = await box(page, ".bio-clock__stage");
@@ -52,12 +50,10 @@ for (const size of SIZES) {
           // no empty second panel: its wrapper is 0 wide and there is no expand strip for it
           expect(await page.evaluate(() => document.querySelector('[data-pane="2"]')?.getBoundingClientRect().width ?? 0)).toBe(0);
           await expect(page.locator('[data-seam="sections"]')).toHaveCount(0);
-          // no text panel; the door «Open Equilibrium →» sits under the dial, on screen
+          // no text panel; no pill under the dial and no open icon on the stage (L-17: it already is the full page)
           await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
-          const door = await box(page, ".bio-clock__door");
-          expect(door.y, "the door starts at or below the dial").toBeGreaterThanOrEqual(dial.y + dial.height);
-          expect(door.y + door.height, "door bottom on screen").toBeLessThanOrEqual(size.height);
-          expect(door.height, "door >= 44 px").toBeGreaterThanOrEqual(44);
+          await expect(page.locator(".bio-clock__door")).toHaveCount(0);
+          await expect(page.locator(".bio-clock__open")).toHaveCount(0);
         });
       }
     });
@@ -86,17 +82,7 @@ test.describe("words and labels", () => {
     await open(page);
     const centre = (await page.locator('[data-ring="centre"] text').allTextContents()).map((t) => t.trim());
     expect(DECIDED.some((w) => centre.includes(w)), centre.join(" / ")).toBe(true);
-    await tapDial(page);
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
     expect((await page.locator(".clock-stage").textContent())!.toLowerCase()).not.toContain("threshold");
-  });
-
-  test("view 3: the Day label never repeats its word («day / day»)", async ({ page }) => {
-    await open(page);
-    await tapDial(page);
-    await page.waitForTimeout(300);
-    const day = page.locator('[data-plasma-label="day"] text');
-    const lines = (await day.allTextContents()).map((t) => t.trim());
-    expect(new Set(lines).size, lines.join(" / ")).toBe(lines.length);
   });
 });

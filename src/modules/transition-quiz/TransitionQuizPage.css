@@ -185,9 +185,10 @@
 .tq-corridor-logo {
   grid-area: logo;
   display: block;
-  /* +30% (Sasha, Day 143) — the lockup was reading as a footnote above a
-     ceremonial page. */
-  width: 120px;
+  /* Row 26: the gold hand-drawn mark (I is tall and narrow, YO wide), so it is sized
+     by height, not width. */
+  height: 64px;
+  width: auto;
   line-height: 0;
   justify-self: center;
   border-radius: 6px;
@@ -195,8 +196,8 @@
 
 .tq-corridor-logo img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 100%;
   filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.18));
 }
 
@@ -1277,7 +1278,7 @@
   }
 
   .tq-corridor-logo {
-    width: 107px;
+    height: 56px;
   }
 
   .tq-card {

@@ -4,9 +4,9 @@ Issue [#728](https://github.com/alexanderkonst/evolver-grid-site/issues/728). Sa
 
 | File | What it holds |
 |---|---|
-| [concept.md](./concept.md) | five product types, the value ladder, what sets transformation apart (Sasha's question), the App Store laws, one architecture per type, the five spaces, the settlements' entry |
+| [concept.md](./concept.md) | five product types, the value ladder, what sets transformation apart (Sasha's question), the App Store laws (L9, row 22: the three lines under every listing's name), one architecture per type, the five spaces, the settlements' entry |
 | [shop-of-shops.md](./shop-of-shops.md) | the Shop: the place where people's shops stand; levels, states, laws; the interior brief as a reading protocol (waits for the photos) |
-| [editor.md](./editor.md) | the shop editor: six fields + one, skins and «Upload mine», the ready prompt for the owner's AI with the size limits, the first eight parameters, build phases |
+| [editor.md](./editor.md) | the shop editor: six fields + one, skins and «Upload mine», the ready prompt for the owner's AI with the size limits, the first eight parameters, build phases, the three lines of the listing card (§9a), the price dropdown (§10) |
 | [trainings-bundles.md](./trainings-bundles.md) | the ten YouTube trainings as two bundles of five: what is decided, the working reading, the open half-sentence |
 | [inspiration/](./inspiration/README.md) | Sasha's photos for the interior (empty until he sends them) |
 

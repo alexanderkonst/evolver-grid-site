@@ -8,16 +8,24 @@ export type ShopDraft = {
   name: string;
   headline: string;
   listing: string;
+  /** The listing card's three lines (roadmap row 22): For whom, How it works, The shift (rule 11). */
+  forWhom: string;
+  how: string;
+  shift: string;
 } & ListingPrices;
 
 /** Limits from editor.md §3 and §4. */
 export const SHOP_NAME_MAX = 32;
 export const SHOP_HEADLINE_MAX = 70;
 export const LISTING_NAME_MAX = 48;
+/** The three lines of the listing card: one short line each (docs/specs/shop/concept.md law L9). */
+export const FOR_WHOM_MAX = 60;
+export const HOW_MAX = 64;
+export const SHIFT_MAX = 130;
 
 export const SHOP_DRAFT_KEY = "evolver.shop.draft.v1";
 
-export const emptyDraft = (): ShopDraft => ({ name: "", headline: "", listing: "", ...DEFAULT_PRICES });
+export const emptyDraft = (): ShopDraft => ({ name: "", headline: "", listing: "", forWhom: "", how: "", shift: "", ...DEFAULT_PRICES });
 
 const asText = (v: unknown, max: number): string => (typeof v === "string" ? v.slice(0, max) : "");
 const asPrice = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null);
@@ -31,6 +39,10 @@ export const parseDraft = (raw: string | null): ShopDraft => {
       name: asText(o.name, SHOP_NAME_MAX),
       headline: asText(o.headline, SHOP_HEADLINE_MAX),
       listing: asText(o.listing, LISTING_NAME_MAX),
+      // Drafts saved before row 22 have no three lines: they read as empty, nothing is lost.
+      forWhom: asText(o.forWhom, FOR_WHOM_MAX),
+      how: asText(o.how, HOW_MAX),
+      shift: asText(o.shift, SHIFT_MAX),
       // The AI way is always offered (free by default).
       price_ai: asPrice(o.price_ai) ?? 0,
       price_author: asPrice(o.price_author),

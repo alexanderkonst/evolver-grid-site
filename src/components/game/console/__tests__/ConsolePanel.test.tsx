@@ -54,7 +54,8 @@ describe("Console panel", () => {
     expect(html).toContain("Opens when you have your goal. Inside: the case for it, with its risks.");
     for (const n of ["3", "4", "5"]) expect(html).toContain(locales("en").yourAiConsole.locked[n]);
     // A locked button is not a button: nothing to press before its time.
-    expect((html.match(/<button/g) ?? []).length).toBe(1);
+    // (The five doors on the dial sit above the list; slice 4. Inside the list, only button 1.)
+    expect((html.slice(html.indexOf("<ol")).match(/<button/g) ?? []).length).toBe(1);
   });
 
   it("DoD 4 · after a fresh mount with card 1 saved in the session, button 2 opens and 3 to 5 stay locked; card 1 shows with copy, re-run and Next", () => {
@@ -101,7 +102,7 @@ describe("Console panel", () => {
     expect((html.match(/data-station-state="closed"/g) ?? []).length).toBe(2);
   });
 
-  it("dial · all five cards: the lap is whole and says where the survivor goes; the dial adds no button", () => {
+  it("dial · all five cards: the lap is whole and says where the survivor goes; the dial adds five doors, no more", () => {
     stubStorage();
     writeChain("u1", chainWith(1, 2, 3, 4, 5));
     const html = decode(render("en"));

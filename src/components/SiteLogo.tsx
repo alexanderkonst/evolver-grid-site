@@ -16,7 +16,7 @@ import { useTaglineLockups } from "@/lib/taglineLockups"; // #678: the lockup ca
  */
 const SiteLogo = () => {
     const location = useLocation();
-    const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
+    const { mark: brandLogo, alt: brandAlt } = useTaglineLockups(); // row 26: the gold hand-drawn mark, one per language (I / Я / YO)
 
     // Village-as-dashboard step 1 (Sasha 2026-11-03): in the village (map and every place)
     // the logo is its emblem, the moon medallion, at the same top-centre spot; it leads back
@@ -165,7 +165,7 @@ const SiteLogo = () => {
             <img
                 src={brandLogo}
                 alt={brandAlt}
-                className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+                className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
                 style={{
                     filter: "drop-shadow(0 0 14px rgba(244, 212, 114, 0.3))",
                 }}

@@ -129,6 +129,7 @@ The formal record is the one home of the mathematics and physics (10,733 lines, 
 - **Its bibliography:** [living-bibliography.md](living-bibliography.md) (draft, not published): the modules of other authors that the chain joins. v1 names no author a source did not name.
 - **Its release order and name in sends:** [toe_release_sequence.md](toe_release_sequence.md) (Sasha, 2026-12-19). v1 sends nothing.
 - **Its application:** [phase_shift_technology_library.md](phase_shift_technology_library.md) and [technology-buttons-2026-12.md](../core/synthesis/technology-buttons-2026-12.md).
+- **Its launch sequence for scientists:** [launch-sequence-players-and-scientists-2026-12.md](../02-strategy/launch-sequence-players-and-scientists-2026-12.md) (draft, Evolver, roadmap row 25): the player path's one lunar round read for a scientist of the Theory of Everything, each step marked shared or split, ending in the modules (the glossary keys A1–F5 are its «which step is my work»). Sends nothing.
 - **Next row:** row 18 imports the 495 inventory concepts into the knowledge graph «links from ToE v1 (row 17)». The 51 IDs here (A1–F5) are the links *(Evolver, guess: recommended as stable keys, see §8)*.
 
 ## 8. Open for the owner (≤5; each with a recommendation, marked as a guess)
@@ -157,3 +158,4 @@ The formal record is the one home of the mathematics and physics (10,733 lines, 
 ## 10. changes
 
 - v1 (2026-12-19, Evolver, issue #770): first version of the three files: this file, [toe_v1_glossary.md](toe_v1_glossary.md), [toe_v1_open_questions.md](toe_v1_open_questions.md). One pointer line added to [docs_index.md](../docs_index.md) and to [README.md](README.md) of this folder. No other file was changed; the roadmap row was not touched.
+- 2026-12-20 (Evolver, issue #805): one pointer line added to §7 for the launch sequence of row 25. No concept, quote or question changed.

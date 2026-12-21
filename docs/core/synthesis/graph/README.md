@@ -5,9 +5,9 @@
 > **Contract (row 18):** Когда игрок или агент ищет связь между понятиями Теории Всего · Было: 495 понятий лежат списком в inventory, без связей · Стало: каждое понятие — узел графа с одной ссылкой на свой дом в корпусе и связями из ToE v1.
 > **Issue:** [#774](https://github.com/alexanderkonst/evolver-grid-site/issues/774). The builder does not mark the row done; a separate judge does.
 
-## Blocker: the graph repo
+## Blocker: the graph repo (still open, 2026-12-20)
 
-`alexanderkonst/knowledgegraph` is not reachable from the job that built this (GitHub reports no such repository for its token). So the import is staged here as three flat files plus a builder and a checker. Loading them into the graph is one mechanical step for whoever has access (see "Load it" below). Until then the graph itself is **untouched**, and the row's "present in the graph" is not yet true.
+`alexanderkonst/knowledgegraph` exists (the judge reached it, private, last commit 2026-12-16), but the job that builds this still gets «Not Found» from GitHub with its token (rechecked 2026-12-20 02:30 UTC: API 404, `git ls-remote` asks for a login). So the import is staged here as three flat files plus a builder and a checker, and **the row's «present in the graph» is still not true**. Loading is one mechanical step for whoever has access (see "Load it"). The judge's fix list asks for it in its own folder or branch of the graph, so existing notes and ToE nodes stay untouched; the "Load it" steps say so.
 
 ## What is in this folder
 
@@ -23,12 +23,14 @@
 
 The inventory table now has **2,274 rows**, not 495. The 495 are the rows whose permalink is pinned to commit `88f8b11`: the first run (issue #695), sources M, E, H, G, MT, HM, N, X, U, S, GB, A plus the first rows of O, P, T, R. The other 1,779 rows were added later by #701 and #702 (formalization steps O19–O1544, technologies P37–P189, T, R) and pinned to `bcce373`. They are **not** imported here: the row says 495, and [roadmap-through-map §7d](../roadmap-through-map-2026-12.md) says new concepts join "after the 495". If Sasha wants all 2,274, run the builder with `SCOPE_COMMIT` widened; the checker's `495` is the one line to change.
 
-## Duplicates: merged how
+## Duplicates: merged how (decision, judge 2026-12-19)
+
+**Reading chosen: logical merge. All 495 records stay; duplicates are merged by `merged_into`, not deleted.** This is the reading the judge recommended, because «495 nodes» and «duplicates merged» cannot both be literal. It is written into the row text in the roadmap and into the row contract.
 
 73 of the 495 rows are marked `duplicate` in the inventory. The builder reads the row ids each one names and merges them with union-find, the earliest row in inventory order becoming the canonical node.
 
-- 47 rows carry `merged_into` (their canonical node), in 33 clusters. **Distinct concepts after the merge: 448.**
-- All 495 node records stay in `nodes.csv`, so "495 nodes present" holds and no id is lost; every merged row also has a `duplicate_of` edge. To get the 448-node form, drop the rows where `merged_into` is non-empty and repoint their edges to it. **This is a decision for Sasha or the judge:** the row asks for both "495 nodes" and "duplicates merged", and both cannot be literally true. I kept 495 records plus a logical merge.
+- 47 rows carry `merged_into` (their canonical node), in 33 clusters, and a `duplicate_of` edge. **Distinct concepts after the merge: 448.** Count them as `nodes.csv` rows with empty `merged_into`.
+- No id is lost, so every inventory row still resolves to a node.
 - 18 rows are marked `duplicate` but name nothing inside the 495 (the twin is a PST technology, a playbook part, or «HN L169»): G28, G30, MT35, MT36, HM44, HM55, N01, N06, N19, N20, N23, N24, X05, X12, S05, S20, S27, S35. They stay unmerged. Not guessed.
 
 ## Edge types
@@ -70,8 +72,11 @@ It checks: 495 unique nodes; each name equals the inventory cell, character for 
 
 ## Load it
 
-1. Create one graph node per `nodes.csv` row (key `id`, label `name`, property `home_path#home_line`), one per `anchors.csv` row.
-2. Create one edge per `edges.csv` row (`from`, `to`, `type`).
-3. Re-run `check_graph.py` against the graph's own export of names.
+1. In `alexanderkonst/knowledgegraph`, work in **its own folder or branch** (for example `row-18-concepts/`). Do not edit existing notes or the ToE nodes.
+2. Create one graph node per `nodes.csv` row (key `id`, label `name`, property `home_path#home_line`, property `merged_into`), one per `anchors.csv` row.
+3. Create one edge per `edges.csv` row (`from`, `to`, `type`).
+4. Dump the graph's own nodes, anchors and edges back to three CSVs with the same columns (`nodes.csv`, `anchors.csv`, `edges.csv`) into an empty directory and run:
+   `python3 -I docs/core/synthesis/graph/check_graph.py --export <that directory>`
+   It checks the export against this repo's inventory and corpus (names, homes, edges, orphans, merges). Exit 0 = the graph and the corpus agree.
 
 To rebuild after the inventory changes: `python3 -I docs/core/synthesis/graph/build_graph.py`, then the checker.

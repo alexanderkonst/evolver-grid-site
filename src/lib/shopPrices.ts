@@ -43,8 +43,14 @@ export const isPriceStep = (n: unknown): n is PriceStep =>
 /** «Free» for 0, otherwise «$13» (thousands with a comma: «$1,597»). USD, one time. */
 export const formatPrice = (n: number): string => (n === 0 ? "Free" : `$${n.toLocaleString("en-US")}`);
 
-/** The option text of the dropdown: «Free (0)», «$1», «$13» … */
-export const optionLabel = (n: PriceStep): string => (n === 0 ? "Free (0)" : formatPrice(n));
+/**
+ * One example of the ladder, shown on the Shop hall's first screen (roadmap row 8): a price on each way, all three on the
+ * Fibonacci list and in the order of rule 2. The hall labels it an example; it is no shop's price (law S2: no invented shops).
+ */
+export const EXAMPLE_PRICES: Record<PriceWay, number> = { ai: 0, author: 55, container: 233 };
+
+/** The option text of the dropdown: «Free (0)», «$1», «$13» … `free` is the reader's word for the first step. */
+export const optionLabel = (n: PriceStep, free = "Free (0)"): string => (n === 0 ? free : formatPrice(n));
 
 export type PriceProblem =
   | { ok: true }

@@ -82,19 +82,18 @@ test.describe("1 · the glyph and «Chat with us» never overlap", () => {
 });
 
 test.describe("2 · the Moon dial and the ink line", () => {
-  test("WP8-2 · the village dial opens collapsed (dial only) even when another view was remembered", async ({ page }) => {
+  test("WP8-2 · the village dial is the same three-ring dial whatever view was remembered (the view toggle is gone, L-11), and a reload keeps it", async ({ page }) => {
     await openVillage(page, "/village", { "bioclock:view": "3", "bioclock:view:village": "3", "bioclock:expanded": "1" });
-    const dial = page.locator(".moon-dial .bio-clock");
-    await expect(dial).toHaveAttribute("data-view", "1");
+    const rings = () => page.locator('.moon-dial .bio-clock__dial [data-ring]:not([data-ring="symbols"]):not([data-ring="centre"])').evaluateAll((els) => els.map((e) => e.getAttribute("data-ring")));
+    expect(await rings()).toEqual(["year", "moon", "week"]);
     await expect(page.locator(".moon-dial .bio-clock__readout")).toHaveCount(0);
-    // The player can still open it, and a reload starts collapsed again.
     await page.locator(".moon-dial .bio-clock__watch").first().click();
-    await expect(dial).not.toHaveAttribute("data-view", "1");
+    expect(await rings()).toEqual(["year", "moon", "week"]);
     await page.reload({ waitUntil: "load" });
-    await expect(page.locator(".moon-dial .bio-clock")).toHaveAttribute("data-view", "1");
+    expect(await rings()).toEqual(["year", "moon", "week"]);
   });
 
-  test("WP8-2 · collapsed, the dial leaves the Collective and Co-working labels and markers clear", async ({ page }, info) => {
+  test("WP8-2 · the dial leaves the Collective and Co-working labels and markers clear", async ({ page }, info) => {
     test.skip(info.project.use.viewport!.width < 768, "a phone draws dots, the list below names the places");
     await openVillage(page);
     // The dial itself (the ring and its centre words) for both places; the whole watch, with its «+ tap» chip, for Collective.

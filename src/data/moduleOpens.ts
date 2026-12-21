@@ -100,9 +100,10 @@ export type OpensDoor = { before: string; label: string; after: string; to: stri
 
 /**
  * The next steps that get a door in the «Next on your path» line. #639 asked for the mission
- * (the Top Talent screens named it and gave no way in); the other lines are left as they were.
+ * (the Top Talent screens named it and gave no way in); FMF (row 27, the line under step 8) is the second;
+ * the other lines are left as they were.
  */
-const DOOR_STEPS: readonly string[] = ["discover-mission"];
+const DOOR_STEPS: readonly string[] = ["discover-mission", "mastermind"];
 
 export const moduleOpensDoor = (module: JourneyModuleDef, t?: TFunction): OpensDoor | null => {
   const { places, next } = moduleOpens(module);

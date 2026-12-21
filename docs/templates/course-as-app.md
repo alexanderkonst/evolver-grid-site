@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: course-as-app
 button: "Every mini-training becomes an app with one result"
-version: 0.1.0
+version: 0.2.2
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -18,6 +18,7 @@ summary: "A mini-training as an app with one result: tile (before/after icon, bo
 status: "v0 (2026-11-25)"
 when:
   - task: "Turn a mini-training into an app with one result, with a teaser and closing infographic and an entry into the game"
+changes: "0.2.2 (2026-12-20, issue #802, second judge-FAIL fix of row 22, add-only): step 2a now also covers the Academy landing (/game/learn: the two big cards and the five quiet rows carry the three lines from the same `card`), with check 9 (every surface that lists a course shows the three lines and speaks the reader's language: title, sub, notes, side list, tab title) and check 10 (the meta line of a row stands under the name, never to its right, so it cannot be clipped); the EN shift form reads Was: I could / Now: I can; 0.2.1 (2026-12-20, issue #802, judge-FAIL fix of row 22, add-only): step 2a checks (2) tightened to For whom ≤ 60 / How ≤ 64 / shift parts 30 / 30 / 36 so the card is three short lines, and two checks added (7 the page chrome, chips, names and taglines in the reader's language, 8 one action at the foot of every tile at the same depth); the store is one column; 0.2.0 (2026-12-20, issue #802, roadmap row 22, add-only): new step 2a, the three lines under every tile (For whom, How it works, The shift in rule 11) with six checks; applied to the eight tiles of /game/learn/courses in EN/RU/ES; steps and fields otherwise untouched"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Course as App (the shift loop)
@@ -67,6 +68,12 @@ The Training Center splits into the **Academy of Human Development** and the **M
 ## The steps
 1. **Result.** Name the before → after in one line. This is the app.
 2. **App tile** (third panel): icon (square infographic, before → after); **name** (one word, bold); tagline (the result, same size as the name, regular).
+2a. **The three lines** *(Sasha, 2026-12-19 18:57 MST, roadmap row 22; read from dmitryfalaleev.ru, where each format card reads «Для кого · Формат · Результат»)*. Under the name and tagline, every tile carries three short lines, in this order:
+   - **For whom**: who it is for, in their words. Taken from the course's own «Who it's for» list in `src/data/courseSales.ts`, one line.
+   - **How it works**: the format, with its length, its steps and with whom (recorded or live, how many videos or sessions, how long, who guides). The numbers are counted from the course data, never typed.
+   - **The shift**: rule 11 of [shift-offer.md](./shift-offer.md) §1b, said as *When [situation] · Was: I could … · Now: I can …* (RU: Когда · Было: мог · Стало: могу; ES: Cuando · Antes: podía · Ahora: puedo). The Before comes from the course's own text, the After names what the person can now do, and no outcome is promised.
+   Where it lives: the `card` of the course's entry in `src/data/courseSales.ts` (English source, five parts: `forWhom`, `how`, `when`, `before`, `after`); RU and ES under `courseCard.<slug>` in `src/locales/<lang>/common.json`; drawn by `src/components/CardLines.tsx` on the tile of `CourseStore.tsx` and on the seven cards of the Academy landing (`AcademyPath.tsx`, `/game/learn`). A new course gets its three lines when its entry is added, nothing else.
+   **Checks (all ten hold before a tile ships):** (1) the tile shows the three labels in order, in the reader's language; (2) For whom ≤ 60, How it works ≤ 64, each shift part within 30 / 30 / 36 characters, so on a wide card the first two stand on one line, the shift on two at most, and the card is three short lines and no more (`CARD_LIMITS`, tested); (3) cover the name and the tagline: a stranger says who it is for, what the format is and what changes in them; (4) the shift has its three parts, no part ends with a full stop, no number the course does not give; (5) RU and ES carry every part, with the same numbers in the same slots (`src/lib/__tests__/cardLines.test.tsx`); (6) phone and desktop walk, no line cut off or pushed off the card; (7) the page words, the level and category chips, the name and the tagline are in the reader's language too, so no English stands on a RU or ES tile; (8) every tile ends in one action (Start, Ask on Telegram or Join the waitlist), pinned to the bottom so the actions stand at the same depth; (9) every other surface that lists a course (the Academy landing, `/game/learn`: two big cards, five quiet rows) shows the same three lines from the same `card`, and its title, sub-line, notes, side list and tab title are in the reader's language; (10) a meta line (price, order, status) stands under the name, never right-aligned beside it, so it cannot run past the card's edge. The same three lines stand on the shop's listing card: [docs/specs/shop/concept.md](../specs/shop/concept.md) §5, law L9.
 3. **Infographic series.** Every course has its own series on the kit ([infographic.md](./infographic.md)).
 4. **Teaser.** A piece of the series works as a lead magnet and leads to the course.
 5. **Course.** Built by [course-from-source.md](./course-from-source.md).
@@ -76,7 +83,7 @@ The Training Center splits into the **Academy of Human Development** and the **M
 9. **Update this template** after each app.
 
 ## Where the store lives
-*(2026-11-26, issue #524.)* The app store is the **third panel** of the Learn space: `/game/learn/courses` (`src/components/game/CourseStore.tsx`). The **second panel** lists the same courses under a "Courses" row (`SectionsPanel`, `buildLearnSections`). Tiles carry icon, bold short name, tagline, level + category chips, version, with level/category filters (client-side). Tile → `/academy/<slug>`; "Start" → the course page. **A new course appears there by adding data, nothing else:** its entry in `src/data/courseSales.ts` (list, name, promise, Start door, and `versioning`, which carries level, category and version from the course's own `CourseConfig`, #535). Level, category and version are not restated anywhere in the store. Icon: the course's app in `src/lib/appIcons.ts` (`APP_BY_COURSE_SLUG`); without one the tile shows a neutral placeholder.
+*(2026-11-26, issue #524.)* The app store is the **third panel** of the Learn space: `/game/learn/courses` (`src/components/game/CourseStore.tsx`). The **second panel** lists the same courses under a "Courses" row (`SectionsPanel`, `buildLearnSections`). Tiles carry icon, bold short name, tagline, the three lines of step 2a, level + category chips, version, with level/category filters (client-side). Tile → `/academy/<slug>`; "Start" → the course page. **A new course appears there by adding data, nothing else:** its entry in `src/data/courseSales.ts` (list, name, promise, Start door, and `versioning`, which carries level, category and version from the course's own `CourseConfig`, #535). Level, category and version are not restated anywhere in the store. Icon: the course's app in `src/lib/appIcons.ts` (`APP_BY_COURSE_SLUG`); without one the tile shows a neutral placeholder.
 
 ## Run it with AI: one button
 *(Sasha, 2026-11-25: «обогати конкретикой того как его применить с помощью ИИ, облегчив человеку задачу вплоть до исчезновения всего кроме одной кнопки».)*

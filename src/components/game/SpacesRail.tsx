@@ -267,7 +267,7 @@ const SpacesRail = ({
     soulColorSeed,
 }: SpacesRailProps) => {
     const { t } = useTranslation();
-    const { main: brandLogo, alt: brandAlt } = useTaglineLockups();
+    const { mark: brandLogo, alt: brandAlt } = useTaglineLockups(); // row 26: the gold hand-drawn mark (I / Я / YO)
     // The shell mounts this rail twice (desktop + phone), so ids need a per-instance prefix.
     const uid = useId();
     const { hasSoulColors, ringGradient, glowColor } = useSoulColors(soulColors, soulColorSeed);
@@ -525,29 +525,48 @@ const SpacesRail = ({
                 phone drawer: the emblem itself, in the medallion. Partner skins keep their logos. */}
             <div className={cn(compact ? "p-[6px]" : "px-3 pt-2 pb-0", isDefaultYouSkin && "relative")}>
                 {isDefaultYouSkin && compact ? (
-                    <div className="grid place-items-center w-[48px] h-[48px] mx-auto">
-                        <MoonMedallion size={42} side="right" />
-                    </div>
-                ) : null}
-                {isDefaultYouSkin && !compact ? (
-                    <div className="lg:hidden flex justify-center py-1">
-                        <MoonMedallion size={44} side="right" />
-                    </div>
-                ) : null}
-                {isDefaultYouSkin && !compact ? (
-                    <div className="hidden lg:flex absolute z-10 left-3 right-3 top-2 h-[104px] items-center justify-center pointer-events-none">
-                        <div className="relative w-[304px] shrink-0" style={{ aspectRatio: "856 / 641" }}>
-                            <MoonMedallion
-                                overlay
-                                size={82}
-                                side="right"
-                                className="pointer-events-auto"
-                                style={{ position: "absolute", left: "25.53%", top: "49.3%", transform: "translate(-50%, -50%)" }}
+                    /* Row 26 judge fix (2026-12-20): the minimized rail showed only the round medallion as the logo.
+                       The logo is the gold hand-drawn mark (I / Я / YO) leading home; the village medallion stays
+                       under it as its own, smaller control. */
+                    <div className="flex flex-col items-center gap-1 w-[48px] mx-auto">
+                        <Link
+                            to="/"
+                            className="grid place-items-center w-[48px] h-[52px]"
+                            aria-label={t("spacesRail.homeAria", { brand: homeBrand, defaultValue: "{{brand}} home" })}
+                        >
+                            <img
+                                src={brandLogo}
+                                alt={brandAlt}
+                                className="h-[48px] w-auto max-w-[48px] object-contain"
+                                draggable={false}
+                                style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }}
                             />
-                        </div>
+                        </Link>
+                        <MoonMedallion size={34} side="right" />
                     </div>
                 ) : null}
-                {isDefaultYouSkin && compact ? null : (
+                {isDefaultYouSkin && !compact ? (
+                    /* Row 26 (Sasha 2026-12-19): the logo is the hand-drawn mark in gold, one per language
+                       (I / Я / YO). The village medallion stays beside it as its own control, at every width
+                       (it used to be laid over the orb of the old lockup, which is gone). */
+                    <div className="flex items-center justify-center gap-3 py-1 lg:h-[104px]">
+                        <MoonMedallion size={44} side="right" />
+                        <Link
+                            to="/"
+                            className="block group transition-all hover:opacity-90"
+                            aria-label={t("spacesRail.homeAria", { brand: homeBrand, defaultValue: "{{brand}} home" })}
+                        >
+                            <img
+                                src={brandLogo}
+                                alt={brandAlt}
+                                className="h-14 lg:h-[84px] w-auto max-w-[150px] object-contain"
+                                draggable={false}
+                                style={{ filter: "drop-shadow(0 0 10px rgba(244, 212, 114, 0.28))" }}
+                            />
+                        </Link>
+                    </div>
+                ) : null}
+                {isDefaultYouSkin ? null : (
                 <Link
                     to="/"
                     className={cn(
@@ -768,25 +787,12 @@ const SpacesRail = ({
                                 This viewport preserves the canonical artwork and
                                 crops around the visible sphere + wordmark. */}
                             <div className="hidden lg:flex h-[104px] w-full items-center justify-center overflow-hidden">
-                                {isDefaultYouSkin ? (
                                     <img
                                         src={brandLogo}
                                         alt={brandAlt}
-                                        className="w-[304px] max-w-none h-auto object-contain opacity-[0.82]"
-                                        draggable={false}
-                                        style={{
-                                            filter:
-                                                "saturate(0.72) contrast(1.08) brightness(0.92) drop-shadow(0 1px 0 rgba(255, 236, 165, 0.28)) drop-shadow(0 -1px 0 rgba(1, 8, 28, 0.82))",
-                                        }}
-                                    />
-                                ) : (
-                                    <img
-                                        src={brandLogo}
-                                        alt={brandAlt}
-                                        className="w-[304px] max-w-none h-auto object-contain brand-breath"
+                                        className="h-[84px] w-auto max-w-[150px] object-contain brand-breath"
                                         draggable={false}
                                     />
-                                )}
                             </div>
                         </>
                     )}

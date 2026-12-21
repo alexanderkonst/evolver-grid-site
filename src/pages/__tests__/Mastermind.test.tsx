@@ -7,9 +7,12 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invo
 vi.mock("@/components/game/GameShellV2", () => ({ default: ({ children }: { children: unknown }) => <>{children}</> }));
 vi.mock("@/components/SEO", () => ({ default: () => null }));
 vi.mock("@/components/circles/KindCircles", () => ({ default: () => null }));
-vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (_k: string, d?: string) => d ?? _k }) }));
-
-const MEET_FIRST_URL = "https://cal.com/aleksandrkonstantinov/1-hour-co-working";
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (k: string, d?: string | { defaultValue?: string }) => (typeof d === "string" ? d : d?.defaultValue ?? k),
+    i18n: { language: "en" },
+  }),
+}));
 
 describe("/build/fmf: Next dates (Sasha 2026-11-25)", () => {
   let html = "";
@@ -51,10 +54,11 @@ describe("/build/fmf: Next dates (Sasha 2026-11-25)", () => {
     expect((html.match(/data-testid="fmf-provisional"/g) ?? []).length).toBe(2);
   });
 
-  it("keeps «Want to meet me first?» but points it at the undated booking page, with no Nov 4 and no «free»", () => {
-    expect(html).toContain("Want to meet me first?");
-    expect(html).toContain(`href="${MEET_FIRST_URL}"`);
-    expect(html).toContain("Book a time with me");
+  it("sends the doubter to the J8 readiness step, never to Sasha's personal calendar (row 27)", () => {
+    expect(html).toContain("Not sure yet?");
+    expect(html).toContain('href="/game/journey/quest/webinar"');
+    expect(html).not.toContain("cal.com");
+    expect(html).not.toContain("Want to meet me first?");
     expect(html).not.toContain("lu.ma");
     expect(html).not.toMatch(/Nov(ember)? 4|free/i);
   });

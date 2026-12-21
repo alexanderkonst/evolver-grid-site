@@ -4,6 +4,7 @@ import ResonanceRating from "@/components/ui/ResonanceRating";
 import { AppleseedData } from "./appleseedGenerator";
 import { useState, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { upgradeShiftCardSrc } from "@/lib/upgradeShiftCard";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -196,7 +197,7 @@ const AppleseedDisplay = ({
     onResonanceRating,
     preview = false,
 }: AppleseedDisplayProps) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { toast } = useToast();
     const { skin } = useSkin();
     const navigate = useNavigate();
@@ -604,6 +605,23 @@ const AppleseedDisplay = ({
                                 {t('appleseed.congratsBody')}
                             </p>
                         </div>
+                        {/* Roadmap row 6 (issue #759): the match path hides the $37 option
+                            (2026-06-10 default flip), so this view has no card. A quiet line
+                            in words leads to the page that has the option and the card. */}
+                        <button
+                          type="button"
+                          onClick={() => navigate("/activate-top-talent")}
+                          className="block mx-auto text-base underline underline-offset-4 transition-opacity duration-200 hover:opacity-100"
+                          style={{
+                            fontFamily: "'Source Serif 4', serif",
+                            fontWeight: 500,
+                            color: "var(--skin-text-muted, rgba(11,42,90,0.86))",
+                            textDecorationColor: "rgba(11,42,90,0.35)",
+                            opacity: 0.95,
+                          }}
+                        >
+                          {t('appleseed.upgradeLink')}
+                        </button>
                     </div>
                 )}
 
@@ -796,9 +814,10 @@ const AppleseedDisplay = ({
                             uniqueness-visibility, section 2.1; the shift line is
                             docs/core/synthesis/uniqueness-line-2026-12.md §4.3).
                             Sits right after the offer's first sentence. Picture
-                            only: copy, price and the Stripe link are untouched. */}
+                            only, in the page language (Book variants .ru / .es):
+                            copy, price and the Stripe link are untouched. */}
                         <img
-                            src="/infographics/book/see-yourself/uniqueness-visibility.png"
+                            src={upgradeShiftCardSrc(i18n.resolvedLanguage)}
                             alt={t('appleseed.option2ShiftAlt')}
                             width={1080}
                             height={1350}

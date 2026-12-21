@@ -14,7 +14,7 @@ const open = async (page: Page, path: string) => {
 };
 
 test.describe("/equilibrium", () => {
-  test("the dial is drawn, inside the stage, centred; no text panel; one door", async ({ page }) => {
+  test("the dial is drawn, inside the stage, centred; no text panel; no pill, no open icon", async ({ page }) => {
     await open(page, "/equilibrium");
     const vp = page.viewportSize()!;
     const stage = (await page.locator(".clock-stage").boundingBox())!;
@@ -25,10 +25,10 @@ test.describe("/equilibrium", () => {
     expect(dial.x + dial.width).toBeLessThanOrEqual(stage.x + stage.width + 0.5);
     expect(dial.y).toBeGreaterThanOrEqual(0);
     expect(Math.abs(dial.x + dial.width / 2 - (stage.x + stage.width / 2)), "centred").toBeLessThanOrEqual(3);
-    const door = (await page.locator(".bio-clock__door").boundingBox())!;
-    expect(door.y + door.height, "door on screen").toBeLessThanOrEqual(vp.height);
+    expect(dial.y + dial.height, "dial on screen").toBeLessThanOrEqual(vp.height);
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
-    await expect(page.locator(".bio-clock__door")).toHaveCount(1);
+    await expect(page.locator(".bio-clock__door")).toHaveCount(0);
+    await expect(page.locator(".bio-clock__open")).toHaveCount(0);
     await expect(page.locator(".clock-stage__control--link")).toHaveCount(0);
   });
 
@@ -56,29 +56,23 @@ test.describe("/equilibrium", () => {
     expect(Math.abs(dial.x + dial.width / 2 - (stage.x + stage.width / 2))).toBeLessThanOrEqual(3);
   });
 
-  test("a tap on the dial toggles dial ↔ dial + Year and Day, and never opens text", async ({ page }) => {
+  test("L-11: exactly three rings (Year, Moon, Week), no Day ring and no view toggle: a tap on the dial changes nothing and opens no text", async ({ page }) => {
     await open(page, "/equilibrium");
+    const rings = () => page.locator(".bio-clock__dial [data-ring]:not([data-ring='symbols']):not([data-ring='centre'])").evaluateAll((els) => els.map((e) => e.getAttribute("data-ring")));
+    expect(await rings()).toEqual(["year", "moon", "week"]);
     const clock = page.locator(".bio-clock").first();
-    await expect(clock).toHaveAttribute("data-view", "1");
+    await expect(clock).not.toHaveAttribute("data-view", /.*/);
+    const before = await page.locator(".bio-clock__dial").first().innerHTML();
     await page.locator(".bio-clock__dial").first().click({ force: true, position: { x: 8, y: 8 } });
-    await expect(clock).toHaveAttribute("data-view", "3");
-    await expect(page.locator('[data-ring="year"], [data-ring="day"]').first()).toBeAttached();
+    expect(await rings()).toEqual(["year", "moon", "week"]);
+    expect(await page.locator(".bio-clock__dial").first().innerHTML()).toBe(before);
+    await expect(page.locator('[data-ring="day"]')).toHaveCount(0);
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
-    await page.locator(".bio-clock__dial").first().click({ force: true, position: { x: 8, y: 8 } });
-    await expect(clock).toHaveAttribute("data-view", "1");
   });
 
-  test("the door: «Open Equilibrium →», >= 44 px, focusable, goes to /build/equilibrium", async ({ page }) => {
+  test("L-17: the stage shows no link to itself", async ({ page }) => {
     await open(page, "/equilibrium");
-    const door = page.getByRole("link", { name: /Open Equilibrium/ });
-    await expect(door).toBeVisible();
-    await expect(door).toHaveAttribute("href", "/build/equilibrium");
-    expect((await door.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    await door.focus();
-    await expect(door).toBeFocused();
-    await door.click();
-    // /build/equilibrium sits behind the player gate: a guest lands on the gate's entry. Either way the stage is left through the link.
-    await expect(page).not.toHaveURL(/\/equilibrium$/);
+    await expect(page.getByRole("link", { name: "Open Equilibrium" })).toHaveCount(0);
   });
 
   test("the clay is unchanged: the plain 1024 px tile repeated at 512 CSS px, no disc image, moonlit brightness 0.55 … 1 (#656 hard rule)", async ({ page }) => {
@@ -99,15 +93,22 @@ test.describe("/equilibrium", () => {
 });
 
 for (const path of ["/village"]) {
-  test(`${path}: the dial is drawn, no text panel, the door is there and >= 44 px`, async ({ page }) => {
+  test(`${path}: the dial is drawn, no text panel, no pill, the open icon is there (L-17: hit >= 44 px, opens /equilibrium)`, async ({ page }) => {
     await open(page, path);
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
-    const door = page.locator(".moon-dial .bio-clock__door");
-    await expect(door).toBeVisible();
-    await expect(door).toHaveAttribute("href", "/build/equilibrium");
-    expect((await door.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(page.locator(".bio-clock__door")).toHaveCount(0);
+    const icon = page.locator(".moon-dial .bio-clock__open");
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveAttribute("href", "/equilibrium");
+    await expect(icon).toHaveAttribute("aria-label", "Open Equilibrium");
+    const hit = (await icon.boundingBox())!;
+    expect(hit.width).toBeGreaterThanOrEqual(44);
+    expect(hit.height).toBeGreaterThanOrEqual(44);
+    await icon.focus();
+    await expect(icon).toBeFocused();
+    await expect(icon.locator(".bio-clock__open-dot")).toHaveCSS("outline-style", "solid"); // the keyboard focus is visible
     await page.locator(".moon-dial .bio-clock__dial").first().click({ force: true });
-    await expect(page.locator(".moon-dial .bio-clock")).toHaveAttribute("data-view", "3");
+    await expect(page.locator('.moon-dial [data-ring="day"]')).toHaveCount(0); // L-11: no Day ring, no view to switch to
     await expect(page.locator(".bio-clock__readout")).toHaveCount(0);
   });
 }

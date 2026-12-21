@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
  * Your AI Console v1, the Phoenix chain (docs/specs/my-ai/console-v1.md), guest view.
@@ -80,11 +80,13 @@ test.describe("phone, 390x844", () => {
     expect(overflow).toBeLessThanOrEqual(0);
     const panel = await page.getByTestId("console-panel").boundingBox();
     expect(panel && panel.x >= 0 && panel.x + panel.width <= 390).toBe(true);
-    const first = await page.getByRole("button", { name: LABELS[0] }).boundingBox();
-    expect(first?.height ?? 0).toBeGreaterThanOrEqual(44);
+    // The face scales in on open (scale 0.78 to 1): measure once it has settled, or a slow runner reads 44 px as 35.
+    const heightOf = async (locator: Locator) => (await locator.boundingBox())?.height ?? 0;
+    const first = page.getByRole("button", { name: LABELS[0] });
+    await expect.poll(() => heightOf(first)).toBeGreaterThanOrEqual(44);
     for (const tab of ["Conversation", "Console"]) {
-      const b = await page.getByRole("tab", { name: tab }).boundingBox();
-      expect(b?.height ?? 0).toBeGreaterThanOrEqual(44);
+      const b = page.getByRole("tab", { name: tab });
+      await expect.poll(() => heightOf(b)).toBeGreaterThanOrEqual(44);
     }
     await page.screenshot({ path: `artifacts/screenshots/${info.project.name}/console-v1-390.png` });
   });

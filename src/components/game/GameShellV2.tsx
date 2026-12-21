@@ -55,6 +55,7 @@ import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import { OPEN_CHAT_EVENT } from "@/components/ChatLauncher";
 import SiteLogo from "@/components/SiteLogo";
 import MoonMedallion from "@/components/game/MoonMedallion";
+import { useTaglineLockups } from "@/lib/taglineLockups"; // row 26: the gold hand-drawn mark in the phone top bar
 import YourAiInstrument from "@/components/game/YourAiInstrument";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { placeName as villagePlaceName, placeTagline } from "@/lib/villageCopy";
@@ -470,6 +471,7 @@ export const GameShellV2 = (props: GameShellV2Props) => {
  */
 const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showNavigation: forceShowNavigation, focusMode = false, hideLogo, defaultRailMinimized = false, defaultSectionsPanelClosed = false, hideSectionsPane = false, spaceOverride }: GameShellV2Props) => {
     const { t } = useTranslation();
+    const { mark: goldMark, alt: brandAlt } = useTaglineLockups();
     const { toast } = useToast();
     const location = useLocation();
     const isAuthRoute = location.pathname === "/auth" || location.pathname.startsWith("/auth/");
@@ -1557,6 +1559,8 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     // fix. All other routes keep the historical document-scroll layout
     // because they rely on it (e.g. /playbook 7-step spine sticky).
     const isYourAiRoute = /^\/game\/your-ai\/?$/i.test(path);
+    // Step 8 (J8, row 27) sends the player to ask My AI; the instrument is on that page for a guest too.
+    const isReadyForFmfRoute = /^\/game\/journey\/quest\/webinar\/?$/i.test(path);
     const isAiOsRoute = path === "/ai-os" || path.startsWith("/ai-os/");
 
     return (
@@ -2155,7 +2159,15 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                         {/* Village-as-dashboard step 1 (Sasha 2026-11-03): on a phone the logo's
                             emblem in the top bar is the moon medallion, back to the village; the
                             pill beside it keeps only ☰. Partner skins keep their mark in the pill. */}
-                        {__isYouShell ? <MoonMedallion size={44} side="bottom" /> : null}
+                        {/* Row 26 (Sasha 2026-12-19): the site logo on a phone is Sasha's hand-drawn mark in
+                            gold (I / Я / YO by language), first in the bar and leading home. */}
+                        {__isYouShell ? (
+                            <Link to="/" className="flex-shrink-0 grid place-items-center min-h-[44px]" aria-label={`${brandAlt}: ${t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" })}`}>
+                                <img src={goldMark} alt="" aria-hidden="true" className="h-10 w-auto max-w-[60px] object-contain" draggable={false} style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }} />
+                            </Link>
+                        ) : null}
+                        {/* judge fix 2026-12-20: the mark is the logo and leads; the village medallion is a smaller control beside it */}
+                        {__isYouShell ? <MoonMedallion size={36} side="bottom" /> : null}
                         <button
                             onClick={handleBackToNavigation}
                             className={cn(
@@ -2243,7 +2255,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             space name when the section can't be derived
                             (e.g., paths that aren't section-mapped). */}
                         {(() => {
-                            const spaceLabel = activePlaceData ? activePlaceData.name : t("shell.breadcrumb.spaceFallback");
+                            const spaceLabel = activePlaceData ? villagePlaceName(activePlaceData, t) : t("shell.breadcrumb.spaceFallback");
                             const pathname = location.pathname;
 
                             // Resolve active section label.
@@ -2423,7 +2435,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                 face (docs/specs/my-ai/instrument-sow.md): the existing AI OS gate (T+M+A complete, or the AI OS
                 ever visited) decides who carries it. */}
             <YourAiInstrument
-                enabled={tmaComplete || aiOsEverVisited || isYourAiRoute}
+                enabled={tmaComplete || aiOsEverVisited || isYourAiRoute || isReadyForFmfRoute}
                 openAt={isYourAiRoute ? location.key : undefined}
                 ownerId={user?.id ?? null}
                 lit={instrumentLit}

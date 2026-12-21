@@ -38,6 +38,8 @@ describe("the price ladder", () => {
     expect(formatPrice(0)).toBe("Free");
     expect(optionLabel(0)).toBe("Free (0)");
     expect(optionLabel(6765)).toBe("$6,765");
+    expect(optionLabel(0, "Бесплатно (0)")).toBe("Бесплатно (0)");
+    expect(optionLabel(13, "Бесплатно (0)")).toBe("$13");
   });
 });
 

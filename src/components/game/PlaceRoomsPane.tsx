@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { PLACE_ROOMS } from "@/data/placeRooms";
 import type { VillagePlace } from "@/data/villagePlaces";
 import { journeyOptionalWord } from "@/lib/journeyLabels";
 import { placeRooms, QUEST_BOARD_KEY, type PlaceRoomRow } from "@/lib/placeRooms";
@@ -54,6 +56,7 @@ const RoomRow = ({ row, t }: { row: Row; t: ReturnType<typeof useTranslation>["t
           {row.name}
           {row.optional ? <>{" "}<span className="vl-rooms__opt">({journeyOptionalWord(t)})</span></> : null}
         </span>
+        {row.state === "closed" ? <Lock aria-hidden="true" className="vl-rooms__lock" size={13} strokeWidth={1.75} data-testid="room-lock" /> : null}
         {word ? <span className="vl-rooms__state">{word}</span> : null}
       </span>
       {row.line ? <span className="vl-rooms__line">{row.line}</span> : null}
@@ -73,7 +76,10 @@ const RoomRow = ({ row, t }: { row: Row; t: ReturnType<typeof useTranslation>["t
 const PlaceRoomsPane = ({ place, save, signedIn, mobile, move = null, ready = true }: Props) => {
   const { t } = useTranslation();
   const questOrder = place.key === QUEST_BOARD_KEY;
-  const [open, setOpen] = useState(!mobile || questOrder);
+  // A place with a door anyone may walk through (the Market's Shop) opens its pane on a phone too:
+  // the tap on the map must end one tap from that door, not behind a «Rooms» control.
+  const openDoor = (PLACE_ROOMS[place.key] ?? []).some((r) => r.alwaysOpen);
+  const [open, setOpen] = useState(!mobile || questOrder || openDoor);
   const view = placeRooms(place, save, { t, signedIn, move });
 
   const rooms: Row[] = view.rooms.map((r: PlaceRoomRow) => ({ ...r }));

@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import GuestSaveCard from "@/components/game/GuestSaveCard";
 import ModuleIntro from "@/components/game/ModuleIntro";
 import ModuleOutro from "@/components/game/ModuleOutro";
+import ReadyForFmf from "@/components/game/ReadyForFmf";
 import { JOURNEY_ITEM_COMPLETED_EVENT } from "@/data/journeySequence";
+import { isGuestStep } from "@/lib/guestModule";
 import {
   RATING_MAX,
   RATING_MIN,
@@ -23,7 +25,8 @@ import { tr } from "@/lib/villageCopy";
 import "./ModuleForm.css";
 
 /**
- * QuestModule — a real-world quest of the Quest Board as a Journey module (WP-11, J10–J12).
+ * QuestModule — a real-world quest of the Quest Board as a Journey module (WP-11, J8–J12).
+ * J8 is the readiness rite (ReadyForFmf): «Yes» takes the place of «I did it».
  * Design: docs/02-strategy/game_of_being_you.md §14.2, §14.4, §14.8 row WP-11, §14.12.
  *
  *   ModuleIntro (one button) → the task in the world → «I did it» → ModuleOutro → /village
@@ -59,7 +62,8 @@ const QuestTask = ({ module, onRecorded }: TaskProps) => {
   const [pending, setPending] = useState<number | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const quest = module.quest;
-  const guest = userId === null;
+  // A guest-playable step (J8) records in this browser; every other quest needs the account.
+  const guest = userId === null && !isGuestStep(module.id);
 
   const record = async (value: number) => {
     if (pending !== null) return;
@@ -130,6 +134,8 @@ const QuestTask = ({ module, onRecorded }: TaskProps) => {
               {note}
             </p>
           </fieldset>
+        ) : quest?.readiness ? (
+          <ReadyForFmf yesLabel={questDidItText(module, t)} onYes={() => setSaid(true)} />
         ) : (
           <button type="button" className="mf__go" disabled={userId === undefined} onClick={() => setSaid(true)}>
             {questDidItText(module, t) || tr(t, "village.quest.didIt", "I did it")} <span aria-hidden="true">→</span>
@@ -144,6 +150,8 @@ const QuestFlow = ({ module }: { module: JourneyModuleDef }) => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const victory = useJourneyVictory(module.id);
+  const userId = useSessionUserId();
+  const { t } = useTranslation();
   const [stage, setStage] = useState<Stage>("pending");
 
   // Decide once, when the saved victory (if any) has been read.
@@ -167,7 +175,21 @@ const QuestFlow = ({ module }: { module: JourneyModuleDef }) => {
       />
     );
   }
-  return <ModuleOutro module={module} />;
+  // J8: «Yes» opens FMF whether or not the player has an account. The account is offered after, not before.
+  const readiness = !!module.quest?.readiness;
+  const offerSave = userId === null && isGuestStep(module.id);
+  const extra =
+    readiness || offerSave ? (
+      <>
+        {readiness ? (
+          <p className="mf__fact" data-testid="j8-next-fmf">
+            <Link to={questRoute("mastermind")}>{tr(t, "village.module.webinar.outro.nextLink", "Open FMF")} →</Link>
+          </p>
+        ) : null}
+        {offerSave ? <GuestSaveCard next={questRoute(module.id)} /> : null}
+      </>
+    ) : undefined;
+  return <ModuleOutro module={module} extra={extra} />;
 };
 
 const QuestModule = () => {

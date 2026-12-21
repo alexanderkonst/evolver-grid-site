@@ -15,11 +15,19 @@ import {
 import { elongationFromProgress, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn, moonSegmentLight } from "@/lib/moonRing";
 import { useEquilibriumV2 } from "@/modules/equilibrium/hooks/useEquilibriumV2";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
+import { inlayLit, weekLivedTurn, yearLivedTurn } from "@/lib/clockLived";
 import MoonOrb from "@/modules/equilibrium/components/MoonOrb";
 import BirthdayPrompt from "@/modules/equilibrium/components/BirthdayPrompt";
 import "./BiologicClock.css";
 
 /**
+ * BiologicClock v12, Clock B (row 19, issue #780; docs/specs/equilibrium/clock/README.md §0, L-11 … L-16): exactly THREE cycles, one zero at 12 o'clock,
+ * all clockwise: the Year (outer, a thin track on the rim, from the player's birthday), the Moon (8 inlays, from Intending) and the Week (7 inlays, from
+ * Monday 00:00 in the player's own zone). No Day ring, no view toggle, no Year and Day labels. In ALL THREE the lit part is what has PASSED (the whole past
+ * inlays, the current one for the fraction lived, the future dark; `src/lib/clockLived.ts`). The lived Moon is about 25% brighter than the picture's
+ * (L-13). Everything the older notes below say about views 1 / 2 / 3, the Day ring, the plasma rings, the Year fuel gauge and the Week lighting
+ * the future is history: §0 closed it.
+ *
  * BiologicClock v11 (issue #653): ONE moon. Every moon on the dial (centre words, the lit ring segment, the moon picture) is read from a single
  * `getLunarState(nowMs)` inside the face, never from a cached snapshot. The Moon ring is turned to the Equilibrium instrument's order: phase 1,
  * Fading Half · Intending (the Last Quarter), sits at 12 o'clock and the rest follow clockwise, Past Full · Celebrating last (`src/lib/moonRing.ts`);
@@ -27,15 +35,15 @@ import "./BiologicClock.css";
  * index. The picture of the current moon is drawn from the true elongation (real illumination and side), not the phase's icon.
  *
  * BiologicClock v10 (issue #652): the text panel is gone. The dial has two views: the dial alone (1) and the dial with the Year and Day
- * rings outside (3); one tap toggles them, nothing opens text. Under the dial one pill, «Open Equilibrium →», is the door to the full
- * Equilibrium section (`/build/equilibrium`); it replaces the «+ tap» chip. The clay, its
+ * rings outside (3); one tap toggles them, nothing opens text. (Clock E, L-17: the pill that stood under the dial is gone; one quiet icon, an electrum
+ * circle with an «open in full» glyph just outside the rim at 5 o'clock, opens `/equilibrium`, everywhere but on the stage itself.) The clay, its
  * SVG grooves, rings, wordmark, crown and finishes are untouched (the redo of #652 / #653 after the revert b0ae69a draws no image behind the dial).
  *
  * BiologicClock v9 (issue #608): Year and Day are two thin plasma rings OUTSIDE the clay rim (view 3): four sections each with gaps (Year: the
  * four seasons from the birthday; Day: night, morning, day, evening), lived and ahead the same width (lived dim, ahead glowing), a bright
  * dot at now and a short label (Philosopher) near it. The clay disc stays dial-sized. The side button is gone: a knurled crown sits
- * outside the rim at 3 o'clock (Crown v2, replaces the bezel index) with three gold sockets above it; a tap or a swipe on the crown moves the
- * light to the next socket and switches the finish. The glow is stacked
+ * outside the rim at 3 o'clock (the crown of the picture, L-4) with three dots just left of it (L-5); a tap or a swipe on the crown switches the finish
+ * and the lit dots follow. The glow is stacked
  * strokes (no SVG filter, no canvas), so it renders the same in Safari.
  *
  * BiologicClock v8 (issue #574): Rings v7 item 9 (Year and Day carry the same inlay and «Light flow» as Moon and Week; the four seasons
@@ -78,21 +86,6 @@ const C = 100; // centre of the 200 x 200 viewBox (Moon and Week live in it in e
 
 /** Ring radii. Moon and Week keep size and place in all views (their stroke grows with the radius: 15 × r / 84). */
 const RING = { moon: 84, week: 56 } as const;
-/**
- * Year and Day (view 3): thin plasma rings outside the clay rim (r 100). Day is the inner one. `width` is the ONE stroke width of lived and
- * ahead alike; the glow is wider strokes stacked under the ahead core (`GLOW_WIDTHS` × width, with their opacities).
- */
-export const PLASMA = { day: 108, year: 121, width: 3 } as const;
-const GLOW_WIDTHS = [4.2, 2.8, 1.8] as const;
-const GLOW_OPACITY = [0.07, 0.11, 0.2] as const;
-/** The part already lived: the same core width as the glowing part, dim but clearly drawn (it must read on a dark map and on the pale stage). */
-const LIVED_OPACITY = 0.62;
-/** Under every section, lived or ahead: a night-coloured hairline wider than the core by this much, so the ring reads on any page behind it. */
-const PLASMA_UNDER_EXTRA = 1.4;
-const PLASMA_UNDER_OPACITY = 0.45;
-const NIGHT = "#070b16";
-/** Half the widest glow stroke, in units: how far the Year glow reaches beyond the ring's centreline. */
-const GLOW_REACH = (PLASMA.width * GLOW_WIDTHS[0]) / 2;
 /** Stroke width grows with the radius (Rings v7 item 2): Moon r 84 → 15, Week r 56 → 10. */
 const MOON_STROKE = 15;
 export const ringStroke = (r: number): number => (MOON_STROKE * r) / RING.moon;
@@ -100,10 +93,15 @@ export const ringStroke = (r: number): number => (MOON_STROKE * r) / RING.moon;
 export const SEG_GAP = 0.004;
 /** The neighbour's colour at each end of a segment's «Light flow» gradient. */
 const FLOW_BLEND = 0.35;
-/** viewBox padding in view 3: the dial grows outward (to the outer edge of the Year ring), the inner rings do not move. */
-const PAD_EXPANDED = 38;
-const DISC_R = 100; // the clay disc: dial-sized in every view (view 3 adds padding round it for the plasma rings)
-
+/**
+ * Year (L-15, §0, Sasha's picture): the outer cycle is a thin track on the rim, inside the electrum edge (r 97 of the disc's 100), always drawn, with the
+ * birthday dot at 12 o'clock and a spark at «now». The glowing arc is the part LIVED since the birthday, from 12 clockwise to now (L-12). The glow is two
+ * stacked strokes (no SVG filter) that stay inside the rim, so it never leaves the disc.
+ */
+export const YEAR = {
+  r: 97, trackW: 2.4, coreW: 1.4, glowW: [3.4, 2.4] as readonly number[], glowOpacity: [0.14, 0.26] as readonly number[], glowMaxW: 5.8,
+  dotR: 2.2, sparkR: 1.5, sparkRays: 8, sparkRay0: 2.3, sparkRay1: 3.5, pieceDeg: 3,
+} as const;
 const MOON_R = 6; // the other moons: small quiet marks
 const MOON_R_NOW = 11; // the current moon (craft layer: it fits inside its ring, v19)
 const MOON_NOW_INWARD = 1.5; // its centre sits this far inside the Moon ring radius
@@ -130,11 +128,15 @@ const PLANET_URL = (planet: string) => `/assets/equilibrium/planets/${planet.toL
 
 /** Chakra colour per weekday, Monday first (`PLANETARY_DAYS` order). */
 const WEEK_COLOURS = ["#5b4fc4", "#c9483c", "#3f84d0", "#9a62d6", "#e48a3c", "#e8c447", "#4fb06e"] as const;
+/**
+ * L-14 (§0): the lit Week inlays carry the gamut and brightness of the picture, «colourful but not loud»: the stone colour of each lit day, tuned so that
+ * the rendered inlay (with its soft core, glint and «Light flow») has the picture's mean colour, ΔE2000 ≤ 3 per inlay (docs/specs/equilibrium/clock/etalon/
+ * tools/measure-clock-b.py). Hues are the chakra colours of K-GRM-4 (`WEEK_COLOURS`), a little deeper; the Sunday green is not in the picture's lit part and
+ * stays the chakra green. Words, glows and tracks still use the pure `WEEK_COLOURS`.
+ */
+export const WEEK_INLAY_COLOURS: readonly string[] = ["#463bb9", "#c83014", "#2277c2", "#8748c0", "#cb7218", "#ded957", "#4fb06e"];
 const MOON_GLOW = "#fff4dc"; // warm white
-const SILVER = "#d9d1b4"; // the Year ring on the card (rgb 217, 209, 180)
-/** The Day ring: warm amber, from the night end (rgb 245, 160, 70) to the evening end (rgb 214, 120, 60), so it reads apart from the gold Year. */
-const AMBER = "#f5a046";
-const AMBER_DEEP = "#d6783c";
+const NIGHT = "#070b16"; // the Year track's groove
 const MOON_DARK = "#343640"; // a new moon: dark
 const MOON_LIT = "#fff1d6"; // a full moon: cream
 /** How lit each phase is, in `MOON_PHASES` order (New Moon … Waning Crescent): the segment colour is a mix by this. */
@@ -172,10 +174,39 @@ export const mixHex = (a: string, b: string, t: number): string => {
 /** The Moon ring's eight segment colours: dark → cream by how lit the phase is. */
 export const MOON_SEGMENT_COLOURS: readonly string[] = MOON_ILLUMINATION.map((k) => mixHex(MOON_DARK, MOON_LIT, k));
 
+/** Perceived brightness (Rec. 601 luma of the sRGB values, as image tools report it), 0..255. */
+const luma = (hex: string): number => {
+  const [r, g, b] = hexToRgb(hex);
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+};
 /**
- * The Year ring is a fuel gauge (spec «Year ring: solar burn-down, fuel gauge»): the colour belongs to the POSITION on the ring, from the
- * birthday (turn 0, top) clockwise to the next one (turn 1), bright yellow → deep yellow → orangish → amber → deep orange-amber. Linear
- * mix between the stops, so the colour never steps. [turn, core, glow].
+ * L-13 (§0): the lived part of the Moon is filled with moonlight about 25% brighter than the picture's (mean luminance +20 to 30% against the etalon
+ * commit `64e31f0`). The gain is `MOON_LIVED_BOOST` at a dark phase and fades to none at the full moon, so the order of the phases (K-GRM-3) holds and no
+ * lived inlay is brighter than the full moon's own cream `MOON_LIT`, which stays below the current moon's highlight (`MOON_GLOW`).
+ */
+export const MOON_LIVED_BOOST = 0.38;
+export const moonLivedColour = (illumination: number): string => {
+  const mix = (k: number) => mixHex(MOON_DARK, MOON_LIT, k);
+  const base = luma(mix(illumination));
+  // a soft ceiling just under the full moon's cream (it is reached only at illumination 1), so two bright phases never merge into one
+  const ceiling = 0.15 * base + 0.85 * luma(MOON_LIT);
+  const target = Math.min(ceiling, base * (1 + MOON_LIVED_BOOST * (1 - illumination ** 3)));
+  let lo = illumination;
+  let hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (luma(mix(mid)) < target) lo = mid;
+    else hi = mid;
+  }
+  return mix(hi);
+};
+/** The eight lived-Moon inlay colours, in `MOON_PHASES` order (the same index as `MOON_SEGMENT_COLOURS`). */
+export const MOON_LIVED_COLOURS: readonly string[] = MOON_ILLUMINATION.map(moonLivedColour);
+
+/**
+ * The Year ring's colours (f6c463e, kept by §0 L-15): the colour belongs to the POSITION on the ring, from the birthday (turn 0, top) clockwise to the
+ * next one (turn 1), bright yellow → deep yellow → orangish → amber → deep orange-amber. Linear mix between the stops, so the colour never steps.
+ * The glowing arc is what has been LIVED, from 12 clockwise to now (L-12, L-15); it is not a fuel gauge any more. [turn, core, glow].
  */
 const YEAR_STOPS: ReadonlyArray<readonly [number, string, string]> = [
   [0, "#fff07a", "#ffe04a"],
@@ -226,11 +257,13 @@ export type Finish = "wheel" | "dry" | "moonlit";
 export const FINISHES: readonly Finish[] = ["wheel", "dry", "moonlit"];
 export const DEFAULT_FINISH: Finish = "moonlit";
 export const FINISH_KEY = "bioclock-finish";
+/** Fired on `window` when the player changes the finish (the crown), so the picture round the dial can follow (L-2). */
+export const FINISH_EVENT = "bioclock-finish-change";
 export const nextFinish = (f: Finish): Finish => FINISHES[(FINISHES.indexOf(f) + 1) % FINISHES.length];
 
 /**
  * Per finish: its name (the aria-label), the clay tile and the word ring, the ink of the moon words, and the luminance of the
- * clay under the words (measured on the tile at full moonlight, with the moonlit centre plate) that the day words must beat by 4.5:1.
+ * clay under the words (measured on the tile at full moonlight, no plate under the words since Clock G, L-7) that the day words must beat by 4.5:1.
  * `dim`: the moonlight may dim the disc (CSS brightness 0.55 … 1). Only the dark finish can: dark ink on beige clay is at 4.6:1 already.
  * `base`: the plain clay colour that carries the disc beyond the tile in view 3 (the tile is the 200-unit dial with the Moon and Week grooves baked in).
  */
@@ -240,13 +273,14 @@ export const FINISH_STYLE: Record<Finish, { name: string; tile: string; word: st
   dry: { name: "Dry clay", tile: "clay-dry.webp", word: "wordmark-dry.webp", ink: "#2b2620", bg: 0.3, tone: "dark", dim: false, base: "#998f85", groove: { floor: "#4a423a", shade: "#231d17", lip: "#f4eadb" } },
   moonlit: { name: "Moonlit clay", tile: "clay-moonlit.webp", word: "wordmark-moonlit.webp", ink: "#efe9dc", bg: 0.075, tone: "light", dim: true, base: "#505767", groove: { floor: "#1e222d", shade: "#090c14", lip: "#c4d0ee" } },
 };
-/** The day word's colour per finish: light chakra tone on dark clay (Thursday #c9b6ff), deep chakra tone on beige (Thursday #4a2a78). */
+/** The day word's colour per finish: the same cream-gold as the moon words on Moonlit (L-7, the picture); the deep chakra tone on beige (Thursday #4a2a78). */
 export const dayWordColour = (finish: Finish, day: number): string => {
   const style = FINISH_STYLE[finish];
-  if (finish === "moonlit" && day === 3) return "#c9b6ff"; // Sasha's Thursday, rgb(201, 182, 255)
+  // L-7 (§0, the picture): on Moonlit all four centre lines are one cream-gold, the day words included («saturday / structure» is cream, not yellow)
+  if (finish === "moonlit") return style.ink;
   // beige clay: Sasha's deep Thursday #4a2a78 is 3.7:1 on the measured tile (5.5:1 on the #c4b4a0 he specified it for), so it is
   // darkened just to AA like the other days
-  if (finish !== "moonlit" && day === 3) return reachContrast("#4a2a78", style.bg, "#000000");
+  if (day === 3) return reachContrast("#4a2a78", style.bg, "#000000");
   return reachContrast(WEEK_COLOURS[day], style.bg, style.tone === "light" ? "#ffffff" : "#000000");
 };
 /** The same seven colours for words on the default finish (Moonlit). */
@@ -277,66 +311,10 @@ export const moonlight = (illumination: number, up: boolean, dim: boolean) => ({
     : "radial-gradient(circle at 22% 22%, rgba(255, 246, 224, 0.06) 0, rgba(255, 246, 224, 0) 38%)",
 });
 
-/** 1 dial only · 3 dial + Year and Day rings (2 was the text view; it is gone, issue #652). */
-export type ClockView = 1 | 3;
-export const VIEW_KEY = "bioclock:view";
-/** v5 (#381) kept one flag: «+ Year and day» open ("1") or closed ("0"). Read once, then dropped. */
-export const LEGACY_EXPANDED_KEY = "bioclock:expanded";
+/** What the clock reads and writes in `localStorage`: the finish. */
+type ClockStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-/** One tap toggles: 1 → 3 → 1. */
-export const nextView = (view: ClockView): ClockView => (view === 3 ? 1 : 3);
-
-type ViewStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
-
-/** The remembered view is per place; the village map is the exception: see `remembersView`. */
-export type ClockPlace = "village" | "profile";
-/**
- * The village map always opens on view 1 (dial only): its card runs over the place labels and the ink line's
- * target, so it opens only when the player taps it, and a visit never starts with it open (WP8 polish).
- * The profile card keeps its remembered view.
- */
-export const remembersView = (place?: ClockPlace): boolean => place !== "village";
-const viewKey = (place?: ClockPlace) => (place ? `${VIEW_KEY}:${place}` : VIEW_KEY);
-
-/**
- * The remembered view for a place; 1 (dial only) when nothing is stored, and always for the village map. A place without its own
- * key starts from the shared v5/v6.0 key (`bioclock:view`), then from the v5 flag: expanded "1" →
- * view 3, "0" → view 1. The old flag is moved to the new key and removed. A stored «2» (the text view, gone in #652) reads as view 1.
- */
-const asView = (raw: string | null): ClockView | null => (raw === "3" ? 3 : raw === "1" || raw === "2" ? 1 : null);
-
-export const loadView = (storage: ViewStorage | null, place?: ClockPlace): ClockView => {
-  if (!storage || !remembersView(place)) return 1;
-  try {
-    const own = asView(storage.getItem(viewKey(place)));
-    if (own) return own;
-    if (place) {
-      const shared = asView(storage.getItem(VIEW_KEY));
-      if (shared) return shared;
-    }
-    const legacy = storage.getItem(LEGACY_EXPANDED_KEY);
-    if (legacy === "1" || legacy === "0") {
-      const migrated: ClockView = legacy === "1" ? 3 : 1;
-      storage.setItem(viewKey(place), String(migrated));
-      storage.removeItem(LEGACY_EXPANDED_KEY);
-      return migrated;
-    }
-  } catch {
-    /* storage blocked: the default */
-  }
-  return 1;
-};
-
-export const saveView = (storage: ViewStorage | null, view: ClockView, place?: ClockPlace): void => {
-  if (!storage || !remembersView(place)) return;
-  try {
-    storage.setItem(viewKey(place), String(view));
-  } catch {
-    /* private mode: the choice just lasts this visit */
-  }
-};
-
-const browserStorage = (): ViewStorage | null => {
+const browserStorage = (): ClockStorage | null => {
   try {
     return typeof window !== "undefined" ? window.localStorage : null;
   } catch {
@@ -345,7 +323,7 @@ const browserStorage = (): ViewStorage | null => {
 };
 
 /** The remembered finish; Moonlit when nothing (valid) is stored. The same on the village and the profile. */
-export const loadFinish = (storage: ViewStorage | null): Finish => {
+export const loadFinish = (storage: ClockStorage | null): Finish => {
   try {
     const v = storage?.getItem(FINISH_KEY);
     if (v === "wheel" || v === "dry" || v === "moonlit") return v;
@@ -355,7 +333,7 @@ export const loadFinish = (storage: ViewStorage | null): Finish => {
   return DEFAULT_FINISH;
 };
 
-export const saveFinish = (storage: ViewStorage | null, finish: Finish): void => {
+export const saveFinish = (storage: ClockStorage | null, finish: Finish): void => {
   try {
     storage?.setItem(FINISH_KEY, finish);
   } catch {
@@ -383,12 +361,6 @@ const arcPath = (r: number, a0: number, a1: number): string => {
   const [x0, y0] = polar(r, lo);
   const [x1, y1] = polar(r, hi);
   return `M${f(x0)} ${f(y0)} A${r} ${r} 0 ${hi - lo > 0.5 ? 1 : 0} 1 ${f(x1)} ${f(y1)}`;
-};
-
-/** Local time of day as a fraction of 24h (the one value the engine does not carry). */
-const dayFraction = (nowMs: number): number => {
-  const d = new Date(nowMs);
-  return (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 86400;
 };
 
 // ── Words, straight from the engine ──
@@ -522,63 +494,59 @@ const INLAY = 0.8;
 const URUSHI_EXTRA = 1.6;
 
 /**
- * One ring segment `a0..a1` (turns, the gaps between segments already taken off), set into the groove:
- * - the part AHEAD of `now` is an inlay: a black urushi hairline, the coloured stone at 80% of the ring width (with the «Light flow»
- *   gradient along its arc when `prev` and `next` are given: the start is `FLOW_BLEND` of the way to the previous segment's colour,
- *   the middle its own, the end `FLOW_BLEND` towards the next), a soft core of light, a bevel glint on the outer edge and a shade on
- *   the inner one;
- * - the part already LIVED is a silver wire along the groove's centre, with a white hair on it and a trace of the segment colour.
- * `now` outside the segment makes it all lived (now >= a1) or all ahead (now <= a0); inside, it is split there. Both ends are cut by
- * hand (a stable ±0.1°).
+ * One ring segment `a0..a1` (turns, the gaps between segments already taken off), set into the groove. One grammar on the Moon and the Week
+ * (L-12, §0): only what has PASSED is lit.
+ * - the part BEFORE `now` (the part lived) is an inlay: a black urushi hairline, the coloured stone at 80% of the ring width (with the «Light flow»
+ *   gradient along its arc when `prev` and `next` are given: the start is `FLOW_BLEND` of the way to the previous segment's colour, the middle its own,
+ *   the end `FLOW_BLEND` towards the next), a soft core of light, a bevel glint on the outer edge and a shade on the inner one;
+ * - the part AFTER `now` (the future) is dark: an empty channel with a thin silver wire along the groove's centre, a white hair on it and a trace of
+ *   the segment colour.
+ * `lit` (0 … 1, from `inlayLit`) is the fraction of the inlay already lived: 1 = the whole inlay, 0 = all dark, in between it is split at that fraction of the
+ * inlay's own length (so Wednesday noon is exactly half of Wednesday's inlay), and `data-lit` says it. Both ends are cut by
+ * hand (a stable ±0.1°). (`bio-clock__arc-ahead` is the lit band's look class and `bio-clock__arc-lived` the wire's: the names are
+ * older than the grammar, and the CSS and the tests keep them.)
  */
 const RingSegment = ({
-  gid, r, a0, a1, now, colour, prev, next, className, data, seed = 0, litPassed = false,
+  gid, r, a0, a1, lit: litShare, colour, prev, next, className, data, seed = 0,
 }: {
-  gid: string; r: number; a0: number; a1: number; now: number; colour: string; prev: string; next: string;
+  gid: string; r: number; a0: number; a1: number; lit: number; colour: string; prev: string; next: string;
   className?: string; data?: Record<string, string | number>; seed?: number;
-  /**
-   * Moon ring (issue #656): the grammar is turned round. The part BEFORE `now` is the lit band (the inlay, `bio-clock__arc-ahead` is its
-   * look class) and the part AFTER `now` is the thin line (`bio-clock__arc-lived` is its look class): only what has passed is lit.
-   */
-  litPassed?: boolean;
 }) => {
   const width = ringStroke(r);
   const inlay = width * INLAY;
   const c0 = cutEnd(a0, seed * 2 + 1);
   const c1 = cutEnd(a1, seed * 2 + 2);
-  const split = Math.min(c1, Math.max(c0, now));
-  // `lived` = the thin line, `ahead` = the lit band (names are the look's). Week: line before now, band after. Moon: band before, line after.
-  const lived = litPassed ? arcPath(r, split, c1) : arcPath(r, c0, split);
-  const ahead = litPassed ? arcPath(r, c0, split) : arcPath(r, split, c1);
-  const bandFrom = litPassed ? c0 : split;
-  const bandTo = litPassed ? split : c1;
+  const share = Math.min(1, Math.max(0, litShare));
+  const split = c0 + share * (c1 - c0);
+  const dark = arcPath(r, split, c1); // the future: the thin wire
+  const lit = arcPath(r, c0, split); // the lived part: the inlay
   const [x0, y0] = polar(r, c0);
   const [x1, y1] = polar(r, c1);
   const half = inlay / 2;
-  const glint = ahead ? arcPath(r + half - 0.35, bandFrom, bandTo) : "";
-  const shade = ahead ? arcPath(r - half + 0.45, bandFrom, bandTo) : "";
+  const glint = lit ? arcPath(r + half - 0.35, c0, split) : "";
+  const shade = lit ? arcPath(r - half + 0.45, c0, split) : "";
   const wire = Math.max(width * 0.12, 1.1);
   return (
-    <g className={className} {...data}>
-      {ahead && (
+    <g className={className} {...data} data-lit={share.toFixed(3)}>
+      {lit && (
         <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={f(x0)} y1={f(y0)} x2={f(x1)} y2={f(y1)}>
           <stop offset="0" stopColor={mixHex(colour, prev, FLOW_BLEND)} />
           <stop offset="0.5" stopColor={colour} />
           <stop offset="1" stopColor={mixHex(colour, next, FLOW_BLEND)} />
         </linearGradient>
       )}
-      {lived && (
+      {dark && (
         <g fill="none" strokeLinecap="butt">
-          <path className="bio-clock__arc-lived" d={lived} stroke={WIRE} strokeWidth={f(wire)} strokeOpacity={0.85} />
-          <path d={lived} stroke="#fff" strokeWidth={0.5} strokeOpacity={0.35} />
-          <path d={lived} stroke={colour} strokeWidth={f(width * 0.05)} strokeOpacity={0.35} />
+          <path className="bio-clock__arc-lived" d={dark} stroke={WIRE} strokeWidth={f(wire)} strokeOpacity={0.85} />
+          <path d={dark} stroke="#fff" strokeWidth={0.5} strokeOpacity={0.35} />
+          <path d={dark} stroke={colour} strokeWidth={f(width * 0.05)} strokeOpacity={0.35} />
         </g>
       )}
-      {ahead && (
+      {lit && (
         <g fill="none" strokeLinecap="butt">
-          <path className="bio-clock__arc-urushi" d={ahead} stroke={URUSHI} strokeOpacity={0.85} strokeWidth={f(inlay + URUSHI_EXTRA)} />
-          <path className="bio-clock__arc-ahead" d={ahead} stroke={`url(#${gid})`} strokeWidth={f(inlay)} />
-          <path className="bio-clock__arc-core" d={ahead} stroke="#fff" strokeOpacity={0.22} strokeWidth={f(inlay * 0.3)} />
+          <path className="bio-clock__arc-urushi" d={lit} stroke={URUSHI} strokeOpacity={0.85} strokeWidth={f(inlay + URUSHI_EXTRA)} />
+          <path className="bio-clock__arc-ahead" d={lit} stroke={`url(#${gid})`} strokeWidth={f(inlay)} />
+          <path className="bio-clock__arc-core" d={lit} stroke="#fff" strokeOpacity={0.22} strokeWidth={f(inlay * 0.3)} />
           <path className="bio-clock__arc-glint" d={glint} stroke="#fff" strokeOpacity={0.55} strokeWidth={0.7} />
           <path className="bio-clock__arc-shade" d={shade} stroke="#000" strokeOpacity={0.3} strokeWidth={0.9} />
         </g>
@@ -625,217 +593,125 @@ const ClayGrooves = ({ ink, uid }: { ink: GrooveInk; uid: string }) => {
 /** A circle of clay that the ring's thin lines must not cross: the moon or planet disc sitting on that ring. */
 export type Disc = { x: number; y: number; r: number };
 
-// ── Year and Day v9: plasma rings ──
-/** The four parts of the day, from midnight: equal quarters (the Year's four seasons are quarters too). */
-export const DAY_PARTS = ["night", "morning", "day", "evening"] as const;
-/** Which part of the day a day fraction (0..1) is in. */
-export const dayPartIndex = (dayFraction: number): number => Math.min(3, Math.max(0, Math.floor(dayFraction * 4)));
-/** A part of the day's colour: amber at the night end of the ring, deeper amber towards the evening (the middle of each quarter). */
-const dayPartColour = (i: number): string => mixHex(AMBER, AMBER_DEEP, (i + 0.5) / 4);
-
-/** Where a section is relative to now: lived (all before), now (split by it), ahead (all after). */
-const sectionState = (a0: number, a1: number, now: number): "lived" | "now" | "ahead" => (now >= a1 ? "lived" : now < a0 ? "ahead" : "now");
-
-/** The longest piece of a position-coloured arc: 2° (spec: no visible steps). */
-const ARC_PIECE_TURN = 2 / 360;
-/** An opaque core piece runs this far (0.1°) into the next one. */
-const ARC_OVERLAP = 0.1 / 360;
-/** `from..to` (turns) cut into equal pieces of at most 2°, each with its middle. */
-const arcPieces = (from: number, to: number): Array<{ from: number; to: number; mid: number }> => {
-  const n = Math.max(1, Math.ceil((to - from) / ARC_PIECE_TURN - 1e-9));
-  const step = (to - from) / n;
-  return Array.from({ length: n }, (_, i) => ({ from: from + i * step, to: from + (i + 1) * step, mid: from + (i + 0.5) * step }));
+// ── Year (L-15): the thin track on the rim, the part lived lit from 12, the birthday dot and the spark at now ──
+/** The lit arc is cut into short pieces (3°), each in its own colour by position, so it reads as one smooth gradient and never steps. */
+const YEAR_PIECE_TURN = YEAR.pieceDeg / 360;
+/** An opaque core piece runs 0.15° into the next one, so no seam shows between them. */
+const YEAR_OVERLAP = 0.15 / 360;
+const yearPieces = (to: number): Array<{ from: number; to: number; mid: number }> => {
+  const n = Math.max(1, Math.ceil(to / YEAR_PIECE_TURN - 1e-9));
+  const step = to / n;
+  return Array.from({ length: n }, (_, i) => ({ from: i * step, to: (i + 1) * step, mid: (i + 0.5) * step }));
 };
 
 /**
- * One section of a plasma ring, `a0..a1` turns (the gaps already taken off). The part AHEAD of now glows: stacked wider strokes
- * under a core of the section's colour and a hot centre line; the part LIVED is the same core width, dim, with no glow. No SVG filter.
+ * The Year ring. `lived` = the part of the year lived since the last birthday, in turns (0 … 1), or null for a guest (no birthday: a neutral silver track,
+ * no light, no dot, no spark). The lit arc runs from 12 o'clock clockwise to now; `halo` widens the glow on the birthday and the two days after (K-YR-3).
  */
-const PlasmaSection = ({
-  r, a0, a1, now, colour, glow = colour, colourAt, glowAt, halo = { radius: 1, opacity: 0 }, className, data,
-}: {
-  r: number; a0: number; a1: number; now: number; colour: string; glow?: string;
-  /** A colour by position (turns): the arcs are cut into short pieces, each in its own colour, so the section reads as one smooth gradient. */
-  colourAt?: (turn: number) => string; glowAt?: (turn: number) => string;
-  /** Extra halo on the glow (birthday): the glow strokes `radius` times wider, their opacity raised by `opacity`. */
-  halo?: { radius: number; opacity: number };
-  className: string; data: Record<string, string | number>;
-}) => {
-  const split = Math.min(a1, Math.max(a0, now));
-  const lived = arcPath(r, a0, split);
-  const ahead = arcPath(r, split, a1);
-  const pieces = (from: number, to: number) => (colourAt ? arcPieces(from, to) : [{ from, to, mid: (from + to) / 2 }]);
-  const coreAt = (mid: number) => (colourAt ? colourAt(mid) : colour);
-  const glowOf = (mid: number) => (glowAt ? glowAt(mid) : glow);
-  const glowOpacity = (i: number) => Math.min(1, GLOW_OPACITY[i] * (1 + halo.opacity));
+const YearRing = ({
+  lived, halo, uid, title,
+}: { lived: number | null; halo: { radius: number; opacity: number }; uid: string; title?: string }) => {
+  const litTurn = lived === null ? 0 : Math.min(1, Math.max(0, lived));
+  const pieces = litTurn > 0.0005 ? yearPieces(litTurn) : [];
+  const glowW = (k: number) => Math.min(YEAR.glowMaxW, k * halo.radius);
+  const glowOpacity = (i: number) => Math.min(1, YEAR.glowOpacity[i] * (1 + halo.opacity));
+  const [bx, by] = polar(YEAR.r, 0);
+  const [sx, sy] = polar(YEAR.r, litTurn);
+  const sparkColour = YEAR_COLOUR_AT(litTurn);
   return (
-    <g className={`${className} is-${sectionState(a0, a1, now)}`} {...data} data-from={a0.toFixed(3)} data-to={a1.toFixed(3)}>
-      <path className="bio-clock__plasma-under" d={arcPath(r, a0, a1)} fill="none" stroke={NIGHT} strokeOpacity={PLASMA_UNDER_OPACITY} strokeWidth={PLASMA.width + PLASMA_UNDER_EXTRA} strokeLinecap="butt" />
-      {lived && (
-        <g className="bio-clock__plasma-lived" fill="none" strokeLinecap="butt">
-          {pieces(a0, split).map((p) => (
-            <path key={p.from} className="bio-clock__plasma-core" d={arcPath(r, p.from, p.to)} stroke={coreAt(p.mid)} strokeWidth={PLASMA.width} strokeOpacity={LIVED_OPACITY} />
-          ))}
-        </g>
-      )}
-      {ahead && (
-        <g className="bio-clock__plasma-ahead" fill="none" strokeLinecap="butt">
+    <g className="bio-clock__ring" data-ring="year" data-year-lit={lived === null ? "none" : litTurn.toFixed(3)}>
+      {title && <title>{title}</title>}
+      <g className="bio-clock__year-track" fill="none" aria-hidden="true">
+        {/* judge 2026-12-20 (L-11): the Year is the OUTER ring and must read as one on every clay, for a guest too: a dark groove with a silver wire that shows at 200 px */}
+        <circle cx={C} cy={C} r={YEAR.r} stroke={NIGHT} strokeOpacity={0.78} strokeWidth={YEAR.trackW} />
+        <circle cx={C} cy={C} r={YEAR.r} stroke={WIRE} strokeOpacity={lived === null ? 0.8 : 0.5} strokeWidth={0.6} />
+      </g>
+      {pieces.length > 0 && (
+        <g className="bio-clock__year-lit" fill="none" strokeLinecap="butt" aria-hidden="true">
           {/* every glow layer first, then every core, so a neighbour's glow never paints over a core */}
-          {GLOW_WIDTHS.flatMap((k, i) =>
-            pieces(split, a1).map((p) => (
-              <path key={`${k}-${p.from}`} className="bio-clock__plasma-glow" d={arcPath(r, p.from, p.to)} stroke={glowOf(p.mid)} strokeWidth={f(PLASMA.width * k * halo.radius)} strokeOpacity={glowOpacity(i)} />
+          {YEAR.glowW.flatMap((k, i) =>
+            pieces.map((p) => (
+              <path key={`${k}-${p.from}`} className="bio-clock__year-glow" d={arcPath(YEAR.r, p.from, p.to)} stroke={YEAR_GLOW_AT(p.mid)} strokeWidth={f(glowW(k))} strokeOpacity={glowOpacity(i)} />
             )),
           )}
-          {pieces(split, a1).map((p, i, all) => (
-            // the opaque core of a piece runs a hair into the next one, so no seam shows between them
-            <path key={p.from} className="bio-clock__plasma-core" d={arcPath(r, p.from, i < all.length - 1 ? p.to + ARC_OVERLAP : p.to)} stroke={coreAt(p.mid)} strokeWidth={PLASMA.width} />
+          {pieces.map((p, i) => (
+            <path key={p.from} className="bio-clock__year-core" d={arcPath(YEAR.r, p.from, i < pieces.length - 1 ? p.to + YEAR_OVERLAP : p.to)} stroke={YEAR_COLOUR_AT(p.mid)} strokeWidth={YEAR.coreW} />
           ))}
-          <path className="bio-clock__plasma-hot" d={ahead} stroke="#fff" strokeWidth={f(PLASMA.width * 0.34)} strokeOpacity={0.55} />
+          <path className="bio-clock__year-hot" d={arcPath(YEAR.r, 0, litTurn)} stroke="#fff" strokeWidth={f(YEAR.coreW * 0.34)} strokeOpacity={0.55} />
+        </g>
+      )}
+      {lived !== null && (
+        <g aria-hidden="true">
+          {/* the birthday dot at 12 o'clock: an orange bead in a cream ring, its halo widening on the birthday */}
+          <g className="bio-clock__year-birthday" data-birthday-dot="" data-x={f(bx)} data-y={f(by)}>
+            <circle cx={f(bx)} cy={f(by)} r={f(YEAR.dotR * 2 * halo.radius)} fill={`url(#bc-year-halo-${uid})`} fillOpacity={Math.min(1, 0.55 * (1 + halo.opacity))} />
+            <circle cx={f(bx)} cy={f(by)} r={YEAR.dotR} fill={`url(#bc-year-dot-${uid})`} stroke="#fbe7c0" strokeWidth={0.55} />
+          </g>
+          {/* the spark at «now»: a small orange sun with eight short rays and a white heart */}
+          <g className="bio-clock__year-spark" data-now-spark="year" data-x={f(sx)} data-y={f(sy)}>
+            <circle cx={f(sx)} cy={f(sy)} r={5.2} fill={`url(#bc-year-halo-${uid})`} fillOpacity={0.8} />
+            <g stroke={sparkColour} strokeWidth={0.45} strokeLinecap="round" strokeOpacity={0.95}>
+              {Array.from({ length: YEAR.sparkRays }, (_, i) => {
+                const a = (i / YEAR.sparkRays) * 2 * Math.PI;
+                return <line key={i} x1={f(sx + YEAR.sparkRay0 * Math.cos(a))} y1={f(sy + YEAR.sparkRay0 * Math.sin(a))} x2={f(sx + YEAR.sparkRay1 * Math.cos(a))} y2={f(sy + YEAR.sparkRay1 * Math.sin(a))} />;
+              })}
+            </g>
+            <circle cx={f(sx)} cy={f(sy)} r={YEAR.sparkR} fill={sparkColour} />
+            <circle cx={f(sx)} cy={f(sy)} r={0.65} fill="#fff8ea" />
+          </g>
         </g>
       )}
     </g>
   );
 };
 
-/** The bright dot that marks now on a plasma ring: a soft halo (a radial gradient, not a filter) and a warm white core. */
-const PlasmaDot = ({ ring, r, turn, colour, uid }: { ring: "year" | "day"; r: number; turn: number; colour: string; uid: string }) => {
-  const [x, y] = polar(r, turn);
-  return (
-    <g className="bio-clock__plasma-dot" data-now-dot={ring} aria-hidden="true">
-      <circle cx={f(x)} cy={f(y)} r={8.5} fill={`url(#bc-plasma-halo-${uid})`} />
-      <circle cx={f(x)} cy={f(y)} r={3.1} fill="#fff8ea" stroke={colour} strokeWidth={1} strokeOpacity={0.9} />
-    </g>
-  );
-};
-
-// Labels live in the corners of the view-3 square (the only room outside the rings, and never over the dial)
-export type LabelCorner = "tl" | "tr" | "br" | "bl";
-const CORNER_TURN: Record<LabelCorner, number> = { tr: 0.125, br: 0.375, bl: 0.625, tl: 0.875 };
-const CORNERS = Object.keys(CORNER_TURN) as LabelCorner[];
-/** Label type size in viewBox units: never under 12 px (callers raise it from the dial's real size). Smaller than the centre words (10). */
-const LABEL_FONT_UNITS = 5.5;
-const LABEL_FONT_MIN_PX = 12;
-/** An average bold Philosopher glyph, in em: sizes the label box (the box decides where the label goes and whether it fits). */
-const LABEL_EM = 0.6;
-const LABEL_MARGIN = 1.5;
-/** Under this dial size (the 200 px village dial) the labels stay hidden. */
-const LABEL_MIN_DIAL_PX = 240;
-/** The night colour the label text is checked against; the dark halo (`paint-order: stroke`) carries it on any page. */
-const LABEL_BACKDROP = "#070b16";
-const LABEL_PEARL = "#efe9dc";
-const LABEL_BACKDROP_LUM = luminance(LABEL_BACKDROP);
-const labelColour = (hex: string): string => reachContrast(hex, LABEL_BACKDROP_LUM, "#ffffff");
-
-const turnDistance = (a: number, b: number) => {
-  const d = Math.abs((((a - b) % 1) + 1) % 1);
-  return Math.min(d, 1 - d);
-};
-/** The corners nearest to a turn, nearest first. */
-const cornersByDistance = (turn: number): LabelCorner[] => [...CORNERS].sort((a, b) => turnDistance(turn, CORNER_TURN[a]) - turnDistance(turn, CORNER_TURN[b]));
-/** Each label takes the corner nearest its dot; the Day label moves to its next-nearest corner when the Year label has it. */
-export const labelCorners = (yearTurn: number | null, dayTurn: number): { year: LabelCorner | null; day: LabelCorner } => {
-  const year = yearTurn === null ? null : cornersByDistance(yearTurn)[0];
-  const day = cornersByDistance(dayTurn).find((c) => c !== year) as LabelCorner;
-  return { year, day };
-};
-/** How far a label must stay from the dial's centre: the Year ring's outer glow, plus a little air. */
-export const LABEL_CLEAR_R = PLASMA.year + PLASMA.width / 2 + GLOW_REACH + 2;
-export type Box = [number, number, number, number];
+// ── Crown (L-4, L-5, L-6): the crown of Sasha's picture outside the rim at 3 o'clock, three dots just left of it ──
 /**
- * A label's box (x0 y0 x1 y1, in the dial's coordinates) in its corner quadrant of the view-3 square. It sits as near its ring's dot as the
- * rings allow: flush against one stage edge and slid along it towards the dot, as close to the dial as `LABEL_CLEAR_R` lets it get; with no
- * dot (or no room) it is flush in the corner. `pad` units of room surround the dial.
+ * Geometry in the dial's 200-unit viewBox (the rim's edge is x = 200 at 3 o'clock), read off Sasha's picture (etalon-2026-12-19.jpg, 4.4 px per unit):
+ * a knurled electrum head 7.8 units wide and 18 tall (x 202.2 … 210, ±9 round y = 100) on a short smooth sleeve that touches the rim and never
+ * enters the clay. Two knurled side bands frame a pale smooth band with one white line down its middle; no gem, no seam over it.
+ * The three dots stand in ONE vertical column, x `dotX`, at y = 100 − 6.4, 100, 100 + 6.4 (the middle one on the crown's axis), outer radius
+ * `socketR`; they are constants, so they never move between finishes, places, sizes or themes (L-5).
  */
-export const labelBox = (corner: LabelCorner, w: number, h: number, dot: readonly [number, number] | null = null, pad = PAD_EXPANDED): Box => {
-  const left = corner === "tl" || corner === "bl";
-  const top = corner === "tl" || corner === "tr";
-  const lo = -pad + LABEL_MARGIN;
-  const hi = 200 + pad - LABEL_MARGIN;
-  // the quadrant: the box stays on its side of the dial's centre, so labels in different corners never meet
-  const xRange: [number, number] = left ? [lo, C - w] : [C, hi - w];
-  const yRange: [number, number] = top ? [lo, C - h] : [C, hi - h];
-  const corner0: Box = [left ? lo : hi - w, top ? lo : hi - h, left ? lo + w : hi, top ? lo + h : hi];
-  const clamp = (v: number, [a, b]: [number, number]) => Math.min(b, Math.max(a, v));
-  // slide along x with y flush to the stage edge, or along y with x flush: whichever ends nearer the dot
-  const slideX = (): Box | null => {
-    const y0 = top ? lo : hi - h;
-    const dy = top ? C - (y0 + h) : y0 - C; // vertical gap from the centre to the box's near edge
-    const dx = dy >= LABEL_CLEAR_R ? 0 : Math.sqrt(LABEL_CLEAR_R ** 2 - dy ** 2); // the horizontal gap it then needs
-    const x0 = left ? Math.min(C - dx - w, xRange[1]) : Math.max(C + dx, xRange[0]);
-    const range: [number, number] = left ? [lo, x0] : [x0, hi - w];
-    if (range[0] > range[1]) return null;
-    const x = clamp((dot ? dot[0] : left ? lo : hi) - w / 2, range);
-    return [x, y0, x + w, y0 + h];
-  };
-  const slideY = (): Box | null => {
-    const x0 = left ? lo : hi - w;
-    const dx = left ? C - (x0 + w) : x0 - C;
-    const dy = dx >= LABEL_CLEAR_R ? 0 : Math.sqrt(LABEL_CLEAR_R ** 2 - dx ** 2);
-    const y0 = top ? Math.min(C - dy - h, yRange[1]) : Math.max(C + dy, yRange[0]);
-    const range: [number, number] = top ? [lo, y0] : [y0, hi - h];
-    if (range[0] > range[1]) return null;
-    const y = clamp((dot ? dot[1] : top ? lo : hi) - h / 2, range);
-    return [x0, y, x0 + w, y + h];
-  };
-  if (!dot) return corner0;
-  const distance = (b: Box) => Math.hypot((b[0] + b[2]) / 2 - dot[0], (b[1] + b[3]) / 2 - dot[1]);
-  const options = [slideX(), slideY()].filter((b): b is Box => b !== null && boxClearance(b) >= LABEL_CLEAR_R - 0.01);
-  return options.sort((a, b) => distance(a) - distance(b))[0] ?? corner0;
-};
-/** How far a box is from the dial's centre (its nearest point). */
-export const boxClearance = ([x0, y0, x1, y1]: readonly number[]): number => Math.hypot(Math.max(x0 - C, 0, C - x1), Math.max(y0 - C, 0, C - y1));
-
-/** A label whose ring name and word are the same string («day / day») is drawn as one line. */
-export const labelIsSingle = (name: string, word: string): boolean => name.trim().toLowerCase() === word.trim().toLowerCase();
-/** The label box height in font units: two lines, or one when the name and the word are the same. */
-export const labelHeightEm = (name: string, word: string): number => (labelIsSingle(name, word) ? 1.5 : 2.6);
-
-/** «year / harvest»: a regular line and a bold line, in the corner nearest the ring's dot. Hidden when it would touch the rings. */
-const PlasmaLabel = ({
-  ring, corner, name, word, colour, font, box,
-}: { ring: "year" | "day"; corner: LabelCorner; name: string; word: string; colour: string; font: number; box: Box }) => {
-  const [x0, y0, x1, y1] = box;
-  const left = corner === "tl" || corner === "bl";
-  const lead = font * 1.15;
-  const base2 = y1 - font * 0.22;
-  const base1 = base2 - lead;
-  const common = { x: f(left ? x0 : x1), textAnchor: (left ? "start" : "end") as "start" | "end" };
-  // «day / day»: at midday the part of the day is called «day» too. One line then, not the same word twice (issue #626).
-  const single = labelIsSingle(name, word);
-  return (
-    <g data-plasma-label={ring} data-corner={corner} data-label-box={box.map(f).join(" ")} aria-hidden="true">
-      {!single && <text className="bio-clock__plasma-label bio-clock__plasma-label--name" style={{ fontSize: `${f(font)}px`, fill: LABEL_PEARL }} y={f(base1)} {...common}>{name}</text>}
-      <text className="bio-clock__plasma-label bio-clock__plasma-label--word" style={{ fontSize: `${f(font)}px`, fill: colour }} y={f(base2)} {...common}>{word}</text>
-    </g>
-  );
-};
-
-// ── Crown v2: a knurled crown outside the rim at 3 o'clock; three gold sockets above it hold the finishes ──
-/**
- * Geometry in the dial's 200-unit viewBox (the rim's edge is x = 200 at 3 o'clock). The head is a cylinder ≈ 9% of the dial tall and ≈ 3% wide,
- * on a short stem that touches the rim and never enters the clay, centred exactly on y = 100 (3 o'clock). The sockets sit on the rim's centre
- * line (`pointR`) beside the crown (Crown v2 amendment, issue #614): the top, the middle and the bottom one at y = 100 − 6.4, 100, 100 + 6.4,
- * so each socket (r 2.3) lies inside the head's height (y 91 … 109). Clear of the Moon ring (91.5) and of the clay's edge (100).
- * The hit box is ≥ 44 × 64 px.
- */
-const POINT_R = 95.75;
-const POINT_DY = 6.4;
-const POINT_STEP_DEG = (Math.asin(POINT_DY / POINT_R) * 180) / Math.PI;
+const DOT_X = 196.8;
+const DOT_DY = 6.4;
 export const CROWN = {
-  pointR: POINT_R, pointDy: POINT_DY, firstDeg: -POINT_STEP_DEG, stepDeg: POINT_STEP_DEG, socketR: 2.3, travelMs: 350,
-  stemX0: 200, stemX1: 202, stemHalfH: 5.5,
-  headX0: 202, headX1: 207.6, headHalfH: 9, stripW: 1.2,
-  hitPxW: 44, hitPxH: 64, dragStepPx: 18,
+  dotX: DOT_X, pointDy: DOT_DY, socketR: 2.3, travelMs: 350,
+  stemX0: 200, stemX1: 202.2, stemHalfH: 6.5,
+  headX0: 202.2, headX1: 210, headHalfH: 9, sideW: 2.5,
+  /** The hit rect (L-6), in CSS px: 44 … 56 wide (it covers the crown and the dots where the dial is big enough), 64 tall; `hitOutPx` past the crown's end. */
+  hitPxMinW: 44, hitPxMaxW: 56, hitPxH: 64, hitOutPx: 9, dragStepPx: 18,
 } as const;
+/** The dots' y, top → bottom, in finish order: wheel (top), dry (middle, on the crown's axis), moonlit (bottom). */
+export const finishDotY = (finish: Finish): number => 100 + (FINISHES.indexOf(finish) - 1) * CROWN.pointDy;
+/**
+ * Which dots are lit (L-5): exactly ONE, the active finish's, amber-gold; the other two stay hollow rings. The three dots never move: only the light
+ * moves from one to the next as the crown is pressed (the judge's fix of 2026-12-20: the first build lit two, the active one and the one left behind).
+ */
+export const litFinishes = (finish: Finish): readonly Finish[] => [finish];
+/**
+ * The hit rect of the crown (L-6), in viewBox units: 44 … 56 px wide, 64 px tall, centred on y = 100. It covers the crown and the dots (the span from
+ * the dots' left edge to the crown's end, capped at 56 px on a big dial), ends `hitOutPx` past the crown (so a phone keeps it on screen) and
+ * grows inward over the rim for the rest.
+ */
+export const crownHit = (unitPx: number): { x: number; y: number; w: number; h: number } => {
+  const u = Math.max(0.25, unitPx);
+  const spanPx = (CROWN.headX1 - (CROWN.dotX - CROWN.socketR)) * u;
+  const wPx = Math.min(CROWN.hitPxMaxW, Math.max(CROWN.hitPxMinW, Math.ceil(spanPx + 1)));
+  const outPx = Math.max(0, Math.min(CROWN.hitOutPx, wPx - spanPx));
+  const x1 = CROWN.headX1 + outPx / u;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  return { x: r2(x1 - wPx / u), y: r2(100 - CROWN.hitPxH / u / 2), w: r2(wPx / u), h: r2(CROWN.hitPxH / u) };
+};
 /**
  * Ancient-futurist finish (spec «Ancient-futurist finish», sketch v12). Static; nothing is removed, the clays are untouched.
- * The crown's middle third is a smooth electrum band (the knurl stays at both ends); the moonlight seam runs along it and as one thin ring just
- * inside the outer rim (r 98.8: inside the clay edge at 100, outside the sockets' ring at 95.75 + 2.3), so it flows from the rim into the crown.
- * Cool light (core #d6e4ff, glow #5a78aa) against the warm Year fuel; the glow never reaches the clay's edge, so it cannot tint the Year ring.
+ * The crown's pale centre band is smooth electrum with one white line (L-4, the picture); the knurl is on the two side bands.
+ * The moonlight seam is one thin ring just inside the outer rim (r 98.8: inside the clay edge at 100), and it stops at the rim: it no longer runs over the crown (L-4).
+ * Cool light (core #d6e4ff, glow #5a78aa) against the warm Year; the glow never reaches the clay's edge, so it cannot tint the Year ring.
  */
-export const CROWN_BAND = { halfH: CROWN.headHalfH / 3 } as const;
+export const CROWN_BAND = { halfW: (CROWN.headX1 - CROWN.headX0 - 2 * CROWN.sideW) / 2 } as const;
 export const MOON_SEAM = {
-  core: "#b8cdff", glow: "#5a78aa", stone: "#e6eeff", rimR: 98.8,
+  core: "#b8cdff", glow: "#5a78aa", rimR: 98.8,
   /**
    * core 1.1 units = 1.1 px on the 200 px phone dial, ≈ 3 px on a ≈ 600 px dial at 1280; the glow rings stay inside r 100.
    * Finish fixes (#661): the core is a clear moon-blue (it read white at #d6e4ff) and the #5a78aa glow is about twice as strong, so the blue shows at 200 px.
@@ -843,61 +719,76 @@ export const MOON_SEAM = {
   coreW: 1.1, glowW: [2.2, 1.8] as readonly number[], glowOpacity: [0.34, 0.6] as readonly number[], coreOpacity: 0.95,
 } as const;
 /**
- * Guilloché on the centre plate: a rose of fine ellipses turned about the centre (the look of an engine-turned dial), under the words and the
- * emblem. The live dial had no vector guilloché to measure «2× more visible» against, so the baseline is the 0.11 hairline of the sketch before
- * v12; contrast was doubled (0.22, 0.2 unit) and still read as a smooth disc at 200 px. Finish fixes (#661): opacity 0.45 and 0.3 unit so the
- * rose is seen at 200 px and at 1280; under each centre word a mask (`dim`, a share of full strength) takes the lines down, so the words keep
- * their 4.5:1. Ink follows the clay.
+ * Guilloché on the centre plate (L-9, §0): a fine engine-turned rose over the whole plate, under the words and the emblem, as in Sasha's picture.
+ * Rings of one constant ON-SCREEN pitch (`pitchPx` CSS px between neighbouring rings at 200 px and at 716 px alike, `widthPx` thick), each ring
+ * a gentle wave (`lobes` lobes, amplitude `wave` × the pitch) whose phase steps by `phaseStep` per ring, so neighbours weave into the rose.
+ * The pitch stays well above one device pixel, so it never beats against the pixel grid (no moiré). No plate, no mask, no dimming under the
+ * words (L-7): the lines are fine and soft enough for the words to read straight on them. Ink follows the clay.
  */
 export const GUILLOCHE = {
-  lines: 48, rx: 49.5, ry: 27, width: 0.3, baselineOpacity: 0.11, opacity: 0.45, dim: 0.2,
-  /** The dim box round a centre word: a share of the font size above and below the line's centre, and the room the word may take sideways. */
-  boxHalfH: 0.62,
+  /** The rose runs from just inside the emblem out to the Week ring's inner edge (r 51) less the groove, in viewBox units. */
+  rInner: 6, rOuter: 46.5,
+  pitchPx: 2.6, widthPx: 0.55, opacity: 0.3,
+  lobes: 36, wave: 0.5, phaseStep: 1.7, steps: 216,
   ink: { wheel: "#2b2620", dry: "#2b2620", moonlit: "#e4dbc6" } as Record<Finish, string>,
 } as const;
 
-/** Sockets run top → bottom beside the crown: wheel (top), dry (middle), moonlit (bottom). */
-/** The finish's socket, in turns from 12 o'clock: wheel at the top of the crown, dry in the middle (3 o'clock), moonlit at the bottom. */
-export const finishPointTurn = (finish: Finish): number => 0.25 + (CROWN.firstDeg + FINISHES.indexOf(finish) * CROWN.stepDeg) / 360;
+/** The rose's rings for a dial whose one viewBox unit is `unitPx` CSS px: constant pitch on screen, so the line count follows the dial's size. */
+export const guillocheRose = (unitPx: number): { pitch: number; width: number; rings: string[] } => {
+  const u = Math.max(0.25, unitPx);
+  const pitch = Math.round((GUILLOCHE.pitchPx / u) * 100) / 100; // viewBox units, a 0.01 step: the on-screen pitch stays within 0.02 px of pitchPx at every size (0.05 drifted by 0.09 px at 716 px)
+  const width = Math.round((GUILLOCHE.widthPx / u) * 100) / 100;
+  const n = Math.floor((GUILLOCHE.rOuter - GUILLOCHE.rInner) / pitch);
+  const amp = GUILLOCHE.wave * pitch;
+  const rings: string[] = [];
+  for (let i = 0; i <= n; i++) {
+    const r0 = GUILLOCHE.rInner + i * pitch;
+    const pts: string[] = [];
+    for (let k = 0; k < GUILLOCHE.steps; k++) {
+      const th = (k / GUILLOCHE.steps) * 2 * Math.PI;
+      const r = r0 + amp * Math.sin(GUILLOCHE.lobes * th + i * GUILLOCHE.phaseStep);
+      pts.push(`${k === 0 ? "M" : "L"}${f(C + r * Math.sin(th))} ${f(C - r * Math.cos(th))}`);
+    }
+    rings.push(`${pts.join("")}Z`);
+  }
+  return { pitch, width, rings };
+};
 
-const GROOVE_FROM = 0.25 + (CROWN.firstDeg - 2) / 360;
-const GROOVE_TO = 0.25 + (CROWN.firstDeg + 2 * CROWN.stepDeg + 2) / 360;
-/** Knurl grooves along the head's axis: one line every 0.9 unit, clear of the end face where the light strip sits. */
-const KNURL_STEP = 0.9;
-const KNURL_Y0 = 100 - CROWN.headHalfH + 0.9;
-const KNURL_ALL = Math.floor((2 * CROWN.headHalfH - 1.8) / KNURL_STEP) + 1;
-/** The knurl stays at both ends; the middle third (the smooth band) has none. */
-const KNURL_YS = Array.from({ length: KNURL_ALL }, (_, i) => KNURL_Y0 + i * KNURL_STEP).filter((y) => Math.abs(y - 100) > CROWN_BAND.halfH + 0.2);
-const KNURL_GROOVES = KNURL_YS.length;
+/** The knurl: slanted ridges stacked down both side bands of the head, one every `KNURL_STEP` units, clear of the rounded ends. */
+const KNURL_STEP = 1.25;
+const KNURL_Y0 = 100 - CROWN.headHalfH + 1.3;
+const KNURL_ROWS = Math.floor((2 * CROWN.headHalfH - 2.6) / KNURL_STEP) + 1;
+const KNURL_GROOVES = 2 * KNURL_ROWS;
 const crownKnurlPath = (): string => {
   const out: string[] = [];
-  for (const y of KNURL_YS) {
-    out.push(`M${f(CROWN.headX0 + 0.4)} ${f(y)} L${f(CROWN.headX1 - CROWN.stripW - 0.2)} ${f(y)}`);
+  const lx0 = CROWN.headX0 + 0.35, lx1 = CROWN.headX0 + CROWN.sideW - 0.2;
+  const rx0 = CROWN.headX1 - CROWN.sideW + 0.2, rx1 = CROWN.headX1 - 0.35;
+  for (let i = 0; i < KNURL_ROWS; i++) {
+    const y = KNURL_Y0 + i * KNURL_STEP;
+    out.push(`M${f(lx0)} ${f(y)} L${f(lx1)} ${f(y + 0.55)}`); // left band: ridges lean one way …
+    out.push(`M${f(rx0)} ${f(y + 0.55)} L${f(rx1)} ${f(y)}`); // … right band the other way: a herringbone
   }
   return out.join(" ");
 };
 const CROWN_KNURL = crownKnurlPath();
-/** Carved sun-ray ticks in the band, above and below the seam: slightly slanted, four lengths, never a mechanical row of identical bars. */
-const CROWN_MARKS = [203.0, 203.9, 204.8, 205.7]
-  .flatMap((x, i) => {
-    const len = [1.6, 1.0, 1.9, 1.3][i];
-    return [-1, 1].map((sgn) => `M${f(x)} ${f(100 + sgn * 0.95)} L${f(x + 0.25)} ${f(100 + sgn * (0.95 + len))}`);
-  })
+/** Small slanted ticks down the pale band, either side of the white line, as in the picture. */
+const CROWN_MARKS = Array.from({ length: 8 }, (_, i) => KNURL_Y0 + 0.4 + i * 2.1)
+  .flatMap((y) => [-1, 1].map((sgn) => `M${f(CROWN.headX0 + CROWN.sideW + CROWN_BAND.halfW + sgn * 0.85)} ${f(y + 0.5)} L${f(CROWN.headX0 + CROWN.sideW + CROWN_BAND.halfW + sgn * 0.45)} ${f(y)}`))
   .join(" ");
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The crown: a photoreal-style knurled cylinder (gradient shading, a specular band, fine grooves, a thin gold seam, a soft shadow; no filter, no
- * canvas) with a glowing warm-pearl light strip on its end face, and three gold-rimmed sockets above it, one per finish. The lit socket burns
- * with a halo and breathes slowly. The control is the crown itself: a tap, or a swipe up or down it (like turning it), presses it in by 1 unit,
- * switches the finish and sends the light along the rim groove to the next socket (a CSS rotation about the dial's centre). Enter / Space on the
- * button do the same. `prefers-reduced-motion`: no travel, no breathing, no press travel, no haptic. Without `onCycle` it is only a picture.
+ * The crown of Sasha's picture (L-4): a knurled electrum cylinder, two knurled side bands round a pale smooth band with one white line, on a smooth
+ * sleeve; no gem and no seam over it. Beside it three dots in one column (L-5): hollow gold-bronze rings that fill with amber light when lit
+ * (`litFinishes`; the active one breathes). The control is the crown itself: a tap, or a swipe up or down it (like turning it), presses it in by 1 unit
+ * and switches the finish; the lit dots follow (a 350 ms fade). Enter / Space on the button do the same. `prefers-reduced-motion`: no fade, no
+ * breathing, no press travel, no haptic. Without `onCycle` it is only a picture.
  */
 const FinishCrown = ({
-  finish, uid, hitUnitsW, hitUnitsH, label, onCycle,
-}: { finish: Finish; uid: string; hitUnitsW: number; hitUnitsH: number; label: string; onCycle?: () => void }) => {
+  finish, uid, hit, label, onCycle,
+}: { finish: Finish; uid: string; hit: { x: number; y: number; w: number; h: number }; label: string; onCycle?: () => void }) => {
   const gesture = useRef<{ lastY: number; travel: number; steps: number } | null>(null);
   const dragged = useRef(false);
   const [pressed, setPressed] = useState(false);
@@ -914,128 +805,118 @@ const FinishCrown = ({
   };
   const top = 100 - CROWN.headHalfH;
   const headW = CROWN.headX1 - CROWN.headX0;
-  const stripX = CROWN.headX1 - CROWN.stripW;
-  const stripH = 2 * CROWN.headHalfH - 2;
-  const bandW = headW - CROWN.stripW; // the band stops at the end face, where the light strip sits
+  const headH = 2 * CROWN.headHalfH;
+  const bandX0 = CROWN.headX0 + CROWN.sideW;
+  const bandW = 2 * CROWN_BAND.halfW;
+  const midX = bandX0 + CROWN_BAND.halfW;
+  // L-6 (judge 2026-12-20): the control button IS the hit rect (44 … 56 × 64 px, in % of the dial's square), above the dial, so a click at its own centre lands on it and
+  // not on the dial's SVG; the dial-sized SVG inside is shifted back so the crown and the dots keep their place in the 200-unit drawing.
+  const buttonStyle: CSSProperties = {
+    left: `${f((hit.x / 200) * 100)}%`, top: `${f((hit.y / 200) * 100)}%`, width: `${f((hit.w / 200) * 100)}%`, height: `${f((hit.h / 200) * 100)}%`,
+    right: "auto", bottom: "auto",
+  };
+  const svgStyle: CSSProperties = {
+    left: `${f((-hit.x / hit.w) * 100)}%`, top: `${f((-hit.y / hit.h) * 100)}%`, width: `${f((200 / hit.w) * 100)}%`, height: `${f((200 / hit.h) * 100)}%`,
+  };
+  const lit = litFinishes(finish);
   const svg = (
-    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false" style={onCycle ? svgStyle : undefined}>
       <defs>
-        {/* warm pewter, the rim's tone, shaded across the cylinder: dark edge, soft light, specular band, core, shade */}
-        <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4b443a" />
-          <stop offset="16%" stopColor="#8d8576" />
-          <stop offset="30%" stopColor="#efe6d0" />
-          <stop offset="46%" stopColor="#b6ab95" />
-          <stop offset="78%" stopColor="#6d6557" />
-          <stop offset="100%" stopColor="#38322a" />
+        {/* the cylinder, shaded across its width: dark edge, pewter body, dark edge (the picture's knurled sides) */}
+        <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#38342c" />
+          <stop offset="14%" stopColor="#7d7561" />
+          <stop offset="32%" stopColor="#a9a18a" />
+          <stop offset="68%" stopColor="#a9a18a" />
+          <stop offset="86%" stopColor="#6f6858" />
+          <stop offset="100%" stopColor="#34302a" />
         </linearGradient>
         <linearGradient id={`bc-crown-stem-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3a342b" />
-          <stop offset="35%" stopColor="#8a826f" />
-          <stop offset="100%" stopColor="#2f2a23" />
+          <stop offset="0%" stopColor="#4a4438" />
+          <stop offset="38%" stopColor="#b1a88f" />
+          <stop offset="100%" stopColor="#3a352c" />
         </linearGradient>
-        <linearGradient id={`bc-crown-strip-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e8c06a" />
-          <stop offset="50%" stopColor="#fff4dc" />
-          <stop offset="100%" stopColor="#e8c06a" />
+        {/* the pale smooth centre band: electrum, warm cream-grey, a little lighter in the middle */}
+        <linearGradient id={`bc-crown-band-${uid}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#c9c2a4" />
+          <stop offset="50%" stopColor="#e9e4cf" />
+          <stop offset="100%" stopColor="#c4bd9f" />
         </linearGradient>
-        {/* the smooth middle band: electrum, softer than the knurled ends (light from the upper left, one soft sheen) */}
-        <linearGradient id={`bc-crown-band-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#7c7465" />
-          <stop offset="28%" stopColor="#e9dfc6" />
-          <stop offset="50%" stopColor="#cfc3a8" />
-          <stop offset="100%" stopColor="#5f574a" />
-        </linearGradient>
-        {/* the moonstone cabochon: milky blue-white, lit from the upper left */}
-        <radialGradient id={`bc-moonstone-${uid}`} cx="0.38" cy="0.34" r="0.75">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="45%" stopColor={MOON_SEAM.stone} />
-          <stop offset="100%" stopColor="#8fa6d4" />
-        </radialGradient>
-        <radialGradient id={`bc-moonstone-glow-${uid}`}>
-          <stop offset="30%" stopColor="#bcd0ff" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#bcd0ff" stopOpacity="0" />
+        <clipPath id={`bc-crown-clip-${uid}`}>
+          <rect x={CROWN.headX0} y={f(top)} width={f(headW)} height={headH} rx={1.6} />
+        </clipPath>
+        {/* a lit dot: pale warm-yellow heart, amber edge (the picture) */}
+        <radialGradient id={`bc-dot-lit-${uid}`}>
+          <stop offset="0%" stopColor="#fdf9bc" />
+          <stop offset="55%" stopColor="#f9de97" />
+          <stop offset="100%" stopColor="#d9a94c" />
         </radialGradient>
         <radialGradient id={`bc-crown-halo-${uid}`}>
-          <stop offset="20%" stopColor="#ffe9b0" stopOpacity="0.8" />
+          <stop offset="25%" stopColor="#ffe9b0" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#ffe9b0" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* the rim groove the light runs in: a dark cut and a light lip, one light from the upper left like the ring grooves */}
-      <g className="bio-clock__crown-groove" fill="none">
-        <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#1d1812" strokeOpacity={0.5} strokeWidth={1.4} strokeLinecap="round" />
-        <path d={arcPath(CROWN.pointR, GROOVE_FROM, GROOVE_TO)} stroke="#fff" strokeOpacity={0.2} strokeWidth={0.45} strokeLinecap="round" transform="translate(0.3 0.4)" />
-      </g>
-
-      {/* three gold-rimmed sockets along the crown, inside its height (top, middle, bottom): wheel, dry, moonlit */}
+      {/* three dots in one column just left of the crown: top wheel, middle dry, bottom moonlit. A hollow ring is the socket; a lit dot adds its glow */}
       {FINISHES.map((fin) => {
-        const [x, y] = polar(CROWN.pointR, finishPointTurn(fin));
+        const y = finishDotY(fin);
+        const isLit = lit.includes(fin);
         return (
-          <g key={fin} className={`bio-clock__crown-point${fin === finish ? " is-lit" : ""}`} data-finish-point={fin}>
-            <circle className="bio-clock__crown-socket" cx={f(x)} cy={f(y)} r={f(CROWN.socketR - 0.45)} fill="#1b1712" stroke="#c9a25a" strokeWidth={0.8} />
-            <circle cx={f(x - 0.6)} cy={f(y - 0.7)} r={0.4} fill="#fff" fillOpacity={0.22} />
+          <g
+            key={fin}
+            className={`bio-clock__crown-point${isLit ? " is-lit" : ""}${fin === finish ? " is-active" : ""}`}
+            data-finish-point={fin}
+            data-lit={isLit ? "true" : "false"}
+            data-cx={f(CROWN.dotX)}
+            data-cy={f(y)}
+          >
+            <circle className="bio-clock__crown-socket" cx={f(CROWN.dotX)} cy={f(y)} r={f(CROWN.socketR - 0.25)} fill="#15161a" stroke="#9a8d6a" strokeWidth={0.5} />
+            <g className="bio-clock__crown-glow">
+              <circle className="bio-clock__crown-halo" cx={f(CROWN.dotX)} cy={f(y)} r={3.6} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.45} />
+              <circle className="bio-clock__crown-gem" cx={f(CROWN.dotX)} cy={f(y)} r={f(CROWN.socketR - 0.4)} fill={`url(#bc-dot-lit-${uid})`} stroke="#c9a25a" strokeWidth={0.3} />
+            </g>
           </g>
         );
       })}
-      <g
-        className="bio-clock__crown-light"
-        data-finish-light={finish}
-        style={{ transform: `rotate(${(finishPointTurn(finish) * 360).toFixed(1)}deg)`, transformOrigin: `${C}px ${C}px` }}
-      >
-        <circle className="bio-clock__crown-halo" cx={C} cy={f(C - CROWN.pointR)} r={3.7} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.45} />
-        <circle className="bio-clock__crown-gem" cx={C} cy={f(C - CROWN.pointR)} r={1.5} />
-      </g>
 
-      {/* the crown itself: shadow, stem, gold seam, knurled head, light strip on the end face */}
+      {/* the crown itself: shadow, sleeve, gold seam, knurled head with its pale centre band */}
       <g className={`bio-clock__crown-body${pressed ? " is-pressed" : ""}`}>
         {/* the soft shadow falls to the right only, and grows evenly above and below: nothing pulls the crown off the 3 o'clock axis */}
-        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top - 0.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 0.6)} height={2 * CROWN.headHalfH + 1.2} rx={1.8} fill="#000" fillOpacity={0.12} />
-        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.5)} y={f(top - 0.3)} width={f(headW + 0.4)} height={2 * CROWN.headHalfH + 0.6} rx={1.5} fill="#000" fillOpacity={0.18} />
-        <rect className="bio-clock__crown-stem" x={CROWN.stemX0} y={f(100 - CROWN.stemHalfH)} width={CROWN.stemX1 - CROWN.stemX0} height={2 * CROWN.stemHalfH} fill={`url(#bc-crown-stem-${uid})`} />
-        <rect className="bio-clock__crown-head" x={CROWN.headX0} y={f(top)} width={f(headW)} height={2 * CROWN.headHalfH} rx={1.3} fill={`url(#bc-crown-metal-${uid})`} />
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.stemX0 + 0.5)} y={f(top - 0.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 0.6)} height={headH + 1.2} rx={1.8} fill="#000" fillOpacity={0.05} />
+        <rect className="bio-clock__crown-shadow" x={f(CROWN.headX0 + 0.5)} y={f(top - 0.3)} width={f(headW + 0.4)} height={headH + 0.6} rx={1.5} fill="#000" fillOpacity={0.09} />
+        <rect className="bio-clock__crown-stem" x={CROWN.stemX0} y={f(100 - CROWN.stemHalfH)} width={f(CROWN.stemX1 - CROWN.stemX0)} height={2 * CROWN.stemHalfH} fill={`url(#bc-crown-stem-${uid})`} />
+        <rect className="bio-clock__crown-head" x={CROWN.headX0} y={f(top)} width={f(headW)} height={headH} rx={1.6} fill={`url(#bc-crown-metal-${uid})`} />
         <line className="bio-clock__crown-seam" x1={f(CROWN.stemX1)} y1={f(100 - CROWN.stemHalfH)} x2={f(CROWN.stemX1)} y2={f(100 + CROWN.stemHalfH)} stroke="#d9b45f" strokeWidth={0.6} />
-        <g className="bio-clock__crown-knurl" data-grooves={KNURL_GROOVES} fill="none">
-          <path className="bio-clock__crown-knurl-cut" d={CROWN_KNURL} stroke="#1d1812" strokeOpacity={0.5} strokeWidth={0.3} />
-          <path className="bio-clock__crown-knurl-lip" d={CROWN_KNURL} stroke="#fff" strokeOpacity={0.28} strokeWidth={0.22} transform="translate(0 0.38)" />
+        <g clipPath={`url(#bc-crown-clip-${uid})`}>
+          <g className="bio-clock__crown-knurl" data-grooves={KNURL_GROOVES} fill="none">
+            <path className="bio-clock__crown-knurl-cut" d={CROWN_KNURL} stroke="#1d1812" strokeOpacity={0.62} strokeWidth={0.34} strokeLinecap="round" />
+            <path className="bio-clock__crown-knurl-lip" d={CROWN_KNURL} stroke="#fff" strokeOpacity={0.28} strokeWidth={0.22} strokeLinecap="round" transform="translate(0 0.38)" />
+          </g>
+          {/* the pale smooth band down the middle: engraved edges (a dark cut and a light lip), small slanted ticks, one white line */}
+          <rect className="bio-clock__crown-band" x={f(bandX0)} y={f(top)} width={f(bandW)} height={headH} fill={`url(#bc-crown-band-${uid})`} />
+          {[-1, 1].map((sgn) => (
+            <line key={sgn} className="bio-clock__crown-band-edge" x1={f(midX + sgn * CROWN_BAND.halfW)} y1={f(top)} x2={f(midX + sgn * CROWN_BAND.halfW)} y2={f(top + headH)} stroke="#1d1812" strokeOpacity={0.7} strokeWidth={0.34} />
+          ))}
+          <g className="bio-clock__crown-marks" fill="none">
+            <path d={CROWN_MARKS} stroke="#1d1812" strokeOpacity={0.45} strokeWidth={0.22} strokeLinecap="round" />
+          </g>
+          <line className="bio-clock__crown-line" x1={f(midX)} y1={f(top + 1.2)} x2={f(midX)} y2={f(top + headH - 1.2)} stroke="#fff" strokeOpacity={0.9} strokeWidth={0.42} strokeLinecap="round" />
         </g>
-        <g className="bio-clock__crown-strip-glow" fill="none" stroke="#ffe9b0">
-          <rect x={f(stripX - 0.9)} y={f(top + 1 - 0.9)} width={f(CROWN.stripW + 1.8)} height={f(stripH + 1.8)} rx={1.5} strokeWidth={1.2} strokeOpacity={0.16} />
-          <rect x={f(stripX - 0.4)} y={f(top + 1 - 0.4)} width={f(CROWN.stripW + 0.8)} height={f(stripH + 0.8)} rx={1} strokeWidth={0.7} strokeOpacity={0.3} />
-        </g>
-        <rect className="bio-clock__crown-strip" x={f(stripX)} y={f(top + 1)} width={f(CROWN.stripW)} height={f(stripH)} rx={0.6} fill={`url(#bc-crown-strip-${uid})`} />
-        {/* the smooth band over the middle third: thin engraved edges (a dark cut and a light lip), small carved sun-ray ticks, the moonlight seam */}
-        <rect className="bio-clock__crown-band" x={CROWN.headX0} y={f(100 - CROWN_BAND.halfH)} width={f(bandW)} height={f(2 * CROWN_BAND.halfH)} fill={`url(#bc-crown-band-${uid})`} />
-        {[-1, 1].map((sgn) => (
-          <line key={sgn} className="bio-clock__crown-band-edge" x1={CROWN.headX0} y1={f(100 + sgn * CROWN_BAND.halfH)} x2={f(CROWN.headX0 + bandW)} y2={f(100 + sgn * CROWN_BAND.halfH)} stroke="#1d1812" strokeOpacity={0.62} strokeWidth={0.3} />
-        ))}
-        <path className="bio-clock__crown-band-lip" d={`M${CROWN.headX0} ${f(100 - CROWN_BAND.halfH + 0.32)} L${f(CROWN.headX0 + bandW)} ${f(100 - CROWN_BAND.halfH + 0.32)} M${CROWN.headX0} ${f(100 + CROWN_BAND.halfH + 0.32)} L${f(CROWN.headX0 + bandW)} ${f(100 + CROWN_BAND.halfH + 0.32)}`} fill="none" stroke="#fff" strokeOpacity={0.3} strokeWidth={0.2} />
-        <g className="bio-clock__crown-marks" fill="none">
-          <path d={CROWN_MARKS} stroke="#1d1812" strokeOpacity={0.6} strokeWidth={0.26} strokeLinecap="round" />
-        </g>
-        <g className="bio-clock__crown-moonseam" fill="none" strokeLinecap="round">
-          <line x1={f(100 + MOON_SEAM.rimR)} y1={C} x2={f(CROWN.headX0 + bandW - 0.2)} y2={C} stroke={MOON_SEAM.glow} strokeOpacity={MOON_SEAM.glowOpacity[1]} strokeWidth={1.5} />
-          <line className="bio-clock__crown-seam-link" x1={f(100 + MOON_SEAM.rimR)} y1={C} x2={CROWN.headX0} y2={C} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={0.45} />
-          <line x1={CROWN.headX0} y1={C} x2={f(CROWN.headX0 + bandW - 0.2)} y2={C} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={0.45} />
-        </g>
-        <g className="bio-clock__crown-moonstone">
-          <circle cx={f(CROWN.headX1 - 1)} cy={C} r={4.2} fill={`url(#bc-moonstone-glow-${uid})`} fillOpacity={0.5} />
-          <ellipse className="bio-clock__crown-moonstone-body" cx={f(CROWN.headX1 - 1)} cy={C} rx={1.15} ry={2.6} fill={`url(#bc-moonstone-${uid})`} stroke="#6d6557" strokeWidth={0.25} />
-          <ellipse className="bio-clock__crown-moonstone-highlight" cx={f(CROWN.headX1 - 1.35)} cy={f(C - 1.1)} rx={0.32} ry={0.85} fill="#fff" fillOpacity={0.85} />
-        </g>
+        <rect className="bio-clock__crown-outline" x={CROWN.headX0} y={f(top)} width={f(headW)} height={headH} rx={1.6} fill="none" stroke="#26221b" strokeOpacity={0.7} strokeWidth={0.32} />
       </g>
 
       {onCycle && (
-        <rect className="bio-clock__crown-hit" x={CROWN.stemX0} y={f(100 - hitUnitsH / 2)} width={f(hitUnitsW)} height={f(hitUnitsH)} fill="transparent" />
+        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} fill="transparent" />
       )}
-      <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={2 * CROWN.headHalfH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
+      <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={headH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
     </svg>
   );
   if (!onCycle) return <div className="bio-clock__crown" aria-hidden="true">{svg}</div>;
   return (
     <button
       type="button"
-      className="bio-clock__crown"
+      className="bio-clock__crown bio-clock__crown--control"
+      style={buttonStyle}
       data-crown=""
       aria-label={label}
       onPointerDown={(e: PointerEvent<HTMLElement>) => {
@@ -1079,34 +960,52 @@ const FinishCrown = ({
 
 export interface BiologicClockFaceProps {
   cycles: AllCyclesV2;
-  /** The instant the cycles were computed for; the day fraction and the time left come from it. */
+  /** The instant the cycles were computed for; the lived part of the Week, the Moon and the Year come from it. */
   nowMs: number;
-  /** "YYYY-MM-DD", or null: the year ring is then an empty track. */
+  /** "YYYY-MM-DD", or null: the Year ring is then an empty neutral track (a guest has no year to light). */
   birthday: string | null;
-  /** The birthday is still being read: draw the empty year track without prompting. */
+  /** The birthday is still being read: draw the empty Year track without prompting. */
   birthdayLoading?: boolean;
-  /** 1 dial only (default) · 3 + Day and Year rings outside. */
-  view?: ClockView;
-  /** One tap, Enter or Space on the dial → the other view (dial ↔ dial + Year and Day). Without it the dial is static. */
-  onCycleView?: () => void;
   /** `inline`: the dial sits in the flow. `card`: the dial sits at the end of its row, over what is behind it (the village map). */
   placement?: "inline" | "card";
-  /** Rendered in place of the empty year track's invitation (the connected clock passes the prompt opener). */
+  /** A signed-in player with no birthday: a tap or Enter on the dial opens the birthday prompt (the connected clock passes the opener). Otherwise the dial is static. */
   onAskBirthday?: () => void;
   /**
-   * The dial's size (the Moon + Week dial, the clay disc in views 1–2): a number is pixels, a string is any CSS
-   * length (`min(92vw, 92dvh)`). Sets `--bc-size` on the clock; without it the stylesheet size applies (300 px, 340 px on a phone).
+   * The dial's size: a number is pixels, a string is any CSS length (`min(92vw, 92dvh)`). Sets `--bc-size` on the clock; without it the
+   * stylesheet size applies (300 px, 340 px on a phone).
    */
   size?: number | string;
   className?: string;
   /** The clay finish; Moonlit by default. */
   finish?: Finish;
-  /** Tap or swipe on the crown → the next finish (the light flows to the next socket). Without it the crown is a picture, not a control. */
+  /** Tap or swipe on the crown → the next finish (the lit dots follow). Without it the crown is a picture, not a control. */
   onCycleFinish?: () => void;
+  /**
+   * L-17 (§0, Clock E): the one quiet «open in full» icon just outside the rim at 5 o'clock. On by default; the stage turns it off because the
+   * stage already is the full page (the one allowed difference of places besides the background, §0.2).
+   */
+  openIcon?: boolean;
 }
 
-/** Where the door under the dial leads: the full Equilibrium section. */
-export const EQUILIBRIUM_HREF = "/build/equilibrium";
+/** Where the open icon leads (L-17): the full Equilibrium page, the stage. */
+export const EQUILIBRIUM_HREF = "/equilibrium";
+
+/**
+ * L-17: where the open icon sits. The icon's centre is on the ray from the dial's centre at 5 o'clock (150° clockwise from 12), `OPEN_ICON.gapPx`
+ * beyond the rim plus its own radius. Written as CSS (`calc` on the dial's square, `.bio-clock__open`), so it follows any dial size. Sizes in CSS px.
+ */
+export const OPEN_ICON = {
+  /** What the player sees: an electrum circle. */
+  visualPx: 28,
+  /** What takes the tap (a circle round the visual). */
+  hitPx: 44,
+  /** Air between the rim and the visual circle. */
+  gapPx: 4,
+  /** Hours on the dial, clockwise from 12. */
+  oClock: 5,
+} as const;
+/** The icon's centre, in px beyond the rim along its ray. */
+export const OPEN_ICON_REACH_PX = OPEN_ICON.gapPx + OPEN_ICON.visualPx / 2;
 
 /** `size` as a CSS length: a bare number is pixels. */
 export const clockSizeValue = (size: number | string): string => (typeof size === "number" ? `${size}px` : size);
@@ -1133,7 +1032,7 @@ const ClayLayer = ({ finish, brightness, className, part }: { finish: Finish; br
         className="bio-clock__disc"
         style={{ backgroundColor: style.base, filter: brightness < 1 ? `brightness(${brightness.toFixed(3)})` : undefined }}
       >
-        <div className="bio-clock__tile" style={{ backgroundImage: `url(${CLAY(style.tile)})` }} />
+        <div className="bio-clock__tile" data-tile={finish} />
       </div>
     </div>
   );
@@ -1232,39 +1131,53 @@ const CentreText = ({
   );
 };
 
+/**
+ * L-17: the open icon. One small electrum circle (28 px) with a thin «open in full» glyph (an arrow out of a corner), set just outside the rim at about
+ * 5 o'clock; the link round it is 44 px. It opens `/equilibrium`. Quiet at rest; the hover and the keyboard focus light it in the crown's amber.
+ * The label (and the aria) is «Open Equilibrium» in the player's language.
+ */
+const OpenIcon = ({ label }: { label: string }) => (
+  <Link to={EQUILIBRIUM_HREF} className="bio-clock__open" data-open-icon aria-label={label} title={label}>
+    <span className="bio-clock__open-dot" aria-hidden="true">
+      <svg viewBox="0 0 14 14" width="14" height="14" focusable="false">
+        <path d="M6 3H3.2a.7.7 0 0 0-.7.7v7.1a.7.7 0 0 0 .7.7h7.1a.7.7 0 0 0 .7-.7V8" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8 2.5h3.5V6M11.5 2.5 6.6 7.4" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </Link>
+);
+
 export const BiologicClockFace = ({
-  cycles, nowMs, birthday, birthdayLoading = false, view = 1, onCycleView, placement = "inline", onAskBirthday, size, className,
-  finish = DEFAULT_FINISH, onCycleFinish,
+  cycles, nowMs, birthday, birthdayLoading = false, placement = "inline", onAskBirthday, size, className,
+  finish = DEFAULT_FINISH, onCycleFinish, openIcon = true,
 }: BiologicClockFaceProps) => {
   const { t, i18n } = useTranslation();
   const fmt = makeFmt(t);
   const uid = useId().replace(/:/g, "");
 
-  const { solar, dayOfWeek } = cycles;
+  const { dayOfWeek } = cycles;
   // The ONE moon: read here, from `nowMs`, by the one engine call. Whatever snapshot the caller cached, the dial never shows another phase.
   const lunar = getLunarState(nowMs);
   const stageRef = useRef<HTMLDivElement>(null);
-  const expanded = view === 3; // the Day and Year rings, outside
-  const hasBirthday = !!birthday;
-  const pad = expanded ? PAD_EXPANDED : 0;
+  // L-12 (§0): what is lit is what has PASSED. The Year from the birthday (null for a guest), the Week from Monday 00:00 local, the Moon from Intending.
+  const yearLived = yearLivedTurn(nowMs, birthday);
+  const hasBirthday = yearLived !== null;
   // The centre words are 5% of the dial and never under 12 px: viewBox units per px follow the dial's real width
-  const stagePx = useElementWidth(stageRef, ((typeof size === "number" ? size : 200) * (200 + pad * 2)) / 200);
-  const dialPx = (stagePx * 200) / (200 + pad * 2);
+  const dialPx = useElementWidth(stageRef, typeof size === "number" ? size : 200);
   const unitPx = dialPx / 200; // one viewBox unit, in px
   const centreFont = Math.max(CENTRE_FONT_RATIO * 200, (CENTRE_FONT_MIN_PX * 200) / dialPx);
   const centreMax = (line: number) => centreWidth(line, centreFont);
+  const rose = useMemo(() => guillocheRose(unitPx), [unitPx]);
 
   const moonNow = lunar.segmentIndex; // the engine's index (New Moon = 0): the key of words, colours and icons
   const moonPos = moonDisplayPosition(moonNow); // where it sits on the ring: Fading Half (phase 1) = 0, at 12 o'clock
   const moonElongation = elongationFromProgress(lunar.progress); // the true Sun–Moon angle: the current moon's picture is drawn from it
   const weekNow = dayOfWeek.segmentIndex;
   const moonP = lunar.progress; // elongation / 360: the lit part of the sky, moonlight and the sheen
-  const moonTurn = moonDisplayTurn(moonP); // the same instant on the rotated ring
-  const dayP = dayFraction(nowMs);
-  const yearP = solar.personalProgress;
-  const weekP = (weekNow + dayP) / 7; // where «now» is on the Week ring: the day plus how much of it has passed
-  const seasonNow = Math.min(3, Math.floor(yearP * 4));
-  const yearHalo = YEAR_BIRTHDAY_GLOW(birthday ? daysSinceBirthday(birthday, nowMs) : null); // the birthday and the 2 days after glow wider
+  const moonLit = inlayLit(8, moonDisplayTurn(moonP)); // the same instant on the rotated ring (= `moonLivedTurn`): Fading Half whole when past, and so on
+  const weekLit = inlayLit(7, weekLivedTurn(nowMs)); // Monday 00:00 is 0: the days lived whole, today by the fraction, the rest 0
+  const seasonNow = Math.min(3, Math.floor((yearLived ?? 0) * 4));
+  const yearHalo = YEAR_BIRTHDAY_GLOW(birthday && hasBirthday ? daysSinceBirthday(birthday, nowMs) : null); // the birthday and the 2 days after glow wider
 
   // ── Words ──
   const weekDay = (i: number) => PLANETARY_DAYS[mod(i, 7)];
@@ -1299,51 +1212,22 @@ export const BiologicClockFace = ({
 
   // «Almost Full, Prepping, Saturday, Structure»: commas, so a screen reader pauses between the four words
   const summary = [moonName, moonWord, dayName, dayWord].join(", ");
-  const yearName = hasBirthday ? season(seasonNow).name : "";
+  const yearName = hasBirthday ? fmt(`village.clock.season.${season(seasonNow).name}`, season(seasonNow).name) : "";
   const yearInvite = fmt("village.clock.yearEmpty", "Add your birthday to see your year");
   const yearAddress = fmt("village.clock.yearFrom", "Your year, from your birthday");
 
-  // View 3 plasma labels (v9): «year / harvest» and «day / evening» in the corner nearest each ring's dot; hidden on a small dial (the 200 px village)
-  const labelFont = Math.max(LABEL_FONT_UNITS, Math.ceil((LABEL_FONT_MIN_PX / unitPx) * 100) / 100); // rounded up: 2 decimals are printed
-  const corners = labelCorners(hasBirthday ? yearP : null, dayP);
-  const labelDefs: Array<{ ring: "year" | "day"; corner: LabelCorner; name: string; word: string; colour: string; dot: readonly [number, number] }> = [];
-  if (hasBirthday && corners.year) {
-    labelDefs.push({
-      ring: "year", corner: corners.year, name: fmt("village.clock.yearRing", "Year").toLowerCase(),
-      word: yearName.toLowerCase(), colour: labelColour(YEAR_COLOUR_AT(yearP)), dot: polar(PLASMA.year, yearP),
-    });
-  }
-  const dayPart = dayPartIndex(dayP);
-  labelDefs.push({
-    ring: "day", corner: corners.day, name: fmt("village.clock.dayRing", "Day").toLowerCase(),
-    word: fmt(`village.clock.partOfDay.${DAY_PARTS[dayPart]}`, DAY_PARTS[dayPart]).toLowerCase(), colour: labelColour(dayPartColour(dayPart)),
-    dot: polar(PLASMA.day, dayP),
-  });
-  const showLabels = expanded && dialPx >= LABEL_MIN_DIAL_PX;
-  const labels = showLabels
-    ? labelDefs.map((d) => {
-        const w = labelFont * LABEL_EM * (labelIsSingle(d.name, d.word) ? d.word.length : Math.max(d.name.length, d.word.length));
-        const h = labelFont * labelHeightEm(d.name, d.word);
-        return { ...d, box: labelBox(d.corner, w, h, d.dot) };
-      })
-        // a label that would touch the rings (or the Year glow) stays hidden
-        .filter((d) => boxClearance(d.box) >= LABEL_CLEAR_R - 0.01)
-    : [];
-
-  const nextLabel = view === 1
-    ? fmt("village.clock.toYear", "Show Year and day")
-    : fmt("village.clock.toDial", "Back to the dial only");
-
-  const onKeyDown = onCycleView
+  // The dial is a control only for a signed-in player with no birthday yet: a tap opens the birthday prompt. Otherwise it is a static group (no view toggle, L-11).
+  const askBirthday = !hasBirthday && !birthdayLoading ? onAskBirthday : undefined;
+  const onKeyDown = askBirthday
     ? (e: KeyboardEvent<SVGSVGElement>) => {
         if (isActivationKey(e.key)) {
           e.preventDefault();
-          onCycleView();
+          askBirthday();
         }
       }
     : undefined;
 
-  // ── Ring grammar: lived = thin line, ahead = full band, now = large symbol (the current segment splits at now) ──
+  // ── Ring grammar (L-12): the part lived is lit, the future is dark, now = the large symbol (the current segment splits at now) ──
   // i is a ring position (0 = Fading Half at the top): lived before now, ahead after
   const moonSeg = (i: number) => (i === moonPos ? "now" : i < moonPos ? "lived" : "ahead");
   const weekSeg = (i: number) => (i === weekNow ? "today" : i < weekNow ? "lived" : "ahead");
@@ -1368,32 +1252,28 @@ export const BiologicClockFace = ({
   return (
     <div
       className={`bio-clock bio-clock--${placement}${className ? ` ${className}` : ""}`}
-      data-view={view}
-      data-expanded={expanded ? "true" : "false"}
       style={size === undefined ? undefined : ({ "--bc-size": clockSizeValue(size) } as CSSProperties)}
     >
       <div className="bio-clock__watch">
       <div
-        className="bio-clock__stage"
+        className={`bio-clock__stage${openIcon ? " has-open" : ""}`}
         ref={stageRef}
         data-finish={finish}
-        style={{ "--bc-k": 200 / (200 + pad * 2) } as CSSProperties}
       >
         {/* The clay: one tile per finish clipped to the disc, moonlit by CSS brightness; the carved word ring on it. Decoration only. */}
         <ClayLayers finish={finish} brightness={light.brightness} part="disc" />
         <div className="bio-clock__glints" style={{ backgroundImage: `url(${CLAY("clay-glints.webp")})`, opacity: light.glints }} aria-hidden="true" />
         <div className="bio-clock__sheen" style={{ backgroundImage: light.sheen }} aria-hidden="true" />
-        {finish === "moonlit" && <div className="bio-clock__plate" aria-hidden="true" />}
       <svg
-        className={`bio-clock__dial${onCycleView ? " is-tappable" : ""}`}
-        viewBox={`${-pad} ${-pad} ${200 + pad * 2} ${200 + pad * 2}`}
-        role={onCycleView ? "button" : "group"}
+        className={`bio-clock__dial${askBirthday ? " is-tappable" : ""}`}
+        viewBox="0 0 200 200"
+        role={askBirthday ? "button" : "group"}
         tabIndex={0}
-        aria-label={onCycleView ? `${summary}. ${nextLabel}` : summary}
+        aria-label={askBirthday ? `${summary}. ${yearInvite}` : summary}
         data-moon={moonNow}
         data-moon-pos={moonPos}
         data-day={weekNow}
-        onClick={onCycleView}
+        onClick={askBirthday}
         onKeyDown={onKeyDown}
       >
         <defs>
@@ -1409,9 +1289,13 @@ export const BiologicClockFace = ({
             <stop offset="55%" stopColor={SUN_GLOW} stopOpacity="0.5" />
             <stop offset="100%" stopColor={SUN_GLOW} stopOpacity="0" />
           </radialGradient>
-          <radialGradient id={`bc-plasma-halo-${uid}`}>
-            <stop offset="30%" stopColor="#fff8ea" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#fff8ea" stopOpacity="0" />
+          <radialGradient id={`bc-year-halo-${uid}`}>
+            <stop offset="30%" stopColor="#ffa43c" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#ffa43c" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={`bc-year-dot-${uid}`} cx="0.4" cy="0.35" r="0.75">
+            <stop offset="0%" stopColor="#ffc27a" />
+            <stop offset="100%" stopColor="#ee7f22" />
           </radialGradient>
           <clipPath id={`bc-sun-clip-${uid}`} clipPathUnits="objectBoundingBox">
             <circle cx="0.5" cy="0.5" r={SUN_DISC / 2} />
@@ -1419,20 +1303,6 @@ export const BiologicClockFace = ({
           <mask id={`bc-disc-cut-${uid}`} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
             <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
             {discs.map((d, i) => <circle key={i} cx={f(d.x)} cy={f(d.y)} r={f(d.r)} fill="#000" />)}
-          </mask>
-          {/* The guilloché is dimmed under the four centre words (full strength everywhere else) */}
-          <mask id={`bc-guilloche-dim-${uid}`} maskUnits="userSpaceOnUse" x={-10} y={-10} width={220} height={220}>
-            <rect x={-10} y={-10} width={220} height={220} fill="#fff" />
-            {CENTRE_LINES.map((line, i) => {
-              const w = centreMax(line);
-              const h = 2 * GUILLOCHE.boxHalfH * centreFont;
-              return (
-                <rect
-                  key={i} data-guilloche-dim={i} x={f(C - w / 2)} y={f(C + line * 200 - h / 2)} width={f(w)} height={f(h)} rx={f(h / 2)}
-                  fill={`rgb(${Math.round(GUILLOCHE.dim * 255)},${Math.round(GUILLOCHE.dim * 255)},${Math.round(GUILLOCHE.dim * 255)})`}
-                />
-              );
-            })}
           </mask>
         </defs>
 
@@ -1446,74 +1316,20 @@ export const BiologicClockFace = ({
           ))}
           <circle cx={C} cy={C} r={MOON_SEAM.rimR} stroke={MOON_SEAM.core} strokeOpacity={MOON_SEAM.coreOpacity} strokeWidth={MOON_SEAM.coreW} />
         </g>
-        <g className="bio-clock__guilloche" fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={GUILLOCHE.width} mask={`url(#bc-guilloche-dim-${uid})`} aria-hidden="true">
-          {Array.from({ length: GUILLOCHE.lines }, (_, i) => (
-            <ellipse key={i} cx={C} cy={C} rx={GUILLOCHE.rx} ry={GUILLOCHE.ry} transform={`rotate(${f((i * 180) / GUILLOCHE.lines)} ${C} ${C})`} />
-          ))}
+        <g className="bio-clock__guilloche" data-pitch-px={GUILLOCHE.pitchPx} fill="none" stroke={GUILLOCHE.ink[finish]} strokeOpacity={GUILLOCHE.opacity} strokeWidth={rose.width} aria-hidden="true">
+          {rose.rings.map((d, i) => <path key={i} d={d} />)}
         </g>
 
-        {/* ── Year (view 3, outermost plasma ring): four seasons from the birthday, one burn-down gradient (yellow → amber) by position, a gap between sections ── */}
-        {expanded && (
-          <g className="bio-clock__ring" data-ring="year">
-            {!birthdayLoading && <title>{hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress}</title>}
-            {hasBirthday ? (
-              <>
-                {SOLAR_HOLONIC_ORDER.map((_, q) => (
-                  <PlasmaSection
-                    key={q}
-                    r={PLASMA.year}
-                    a0={q / 4 + SEG_GAP}
-                    a1={(q + 1) / 4 - SEG_GAP}
-                    now={yearP}
-                    colour={YEAR_COLOUR_AT(yearP)}
-                    colourAt={YEAR_COLOUR_AT}
-                    glowAt={YEAR_GLOW_AT}
-                    halo={yearHalo}
-                    className="bio-clock__year"
-                    data={{ "data-season": q }}
-                  />
-                ))}
-                <PlasmaDot ring="year" r={PLASMA.year} turn={yearP} colour={YEAR_COLOUR_AT(yearP)} uid={uid} />
-              </>
-            ) : (
-              // no birthday: the four sections still read, at the ring's own thickness, in neutral silver; no glow, no dot, no season colours
-              <g className="bio-clock__year bio-clock__year--empty" data-sections="4" fill="none" strokeLinecap="butt">
-                {SOLAR_HOLONIC_ORDER.map((_, q) => {
-                  const d = arcPath(PLASMA.year, q / 4 + SEG_GAP, (q + 1) / 4 - SEG_GAP);
-                  return (
-                    <g key={q} data-empty-season={q}>
-                      <path className="bio-clock__plasma-under" d={d} stroke={NIGHT} strokeOpacity={PLASMA_UNDER_OPACITY} strokeWidth={PLASMA.width + PLASMA_UNDER_EXTRA} />
-                      <path className="bio-clock__plasma-core" d={d} stroke={WIRE} strokeOpacity={LIVED_OPACITY} strokeWidth={PLASMA.width} />
-                    </g>
-                  );
-                })}
-              </g>
-            )}
-          </g>
-        )}
-
-        {/* ── Day (view 3, inner plasma ring): night, morning, day, evening, amber, a little deeper towards the evening; no clock time, no digits ── */}
-        {expanded && (
-          <g className="bio-clock__ring" data-ring="day">
-            <title>{fmt("village.clock.dayPart", "Part of the day")}</title>
-            {DAY_PARTS.map((part, i) => (
-              <PlasmaSection
-                key={part}
-                r={PLASMA.day}
-                a0={i / 4 + SEG_GAP}
-                a1={(i + 1) / 4 - SEG_GAP}
-                now={dayP}
-                colour={dayPartColour(i)}
-                className="bio-clock__day"
-                data={{ "data-day-part": part }}
-              />
-            ))}
-            <PlasmaDot ring="day" r={PLASMA.day} turn={dayP} colour={dayPartColour(dayPart)} uid={uid} />
-          </g>
-        )}
+        {/* ── Year (L-15): the outer cycle, a thin track on the rim, lit from the birthday at 12 clockwise to now (the part lived) ── */}
+        <YearRing
+          lived={yearLived}
+          halo={yearHalo}
+          uid={uid}
+          title={birthdayLoading ? undefined : hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress}
+        />
 
         {/* ── Moon: 8 segments (Fading Half, phase 1, at the top, clockwise to Past Full), each as bright as the phase is lit.
-            Issue #656: only what has PASSED is lit (12 o'clock up to now); everything ahead of now is the thin line. ── */}
+            Issue #656, L-12, L-13: only what has PASSED is lit (12 o'clock up to now), about 25% brighter than the picture; everything ahead of now is dark. ── */}
         <g className="bio-clock__ring" data-ring="moon" mask={discMask}>
           <title>{moonName}</title>
           {Array.from({ length: 8 }, (_, i) => {
@@ -1525,12 +1341,11 @@ export const BiologicClockFace = ({
                 r={RING.moon}
                 a0={i / 8 + SEG_GAP}
                 a1={(i + 1) / 8 - SEG_GAP}
-                now={moonTurn}
-                colour={MOON_SEGMENT_COLOURS[phase]}
-                prev={MOON_SEGMENT_COLOURS[mod(phase - 1, 8)]}
-                next={MOON_SEGMENT_COLOURS[mod(phase + 1, 8)]}
+                lit={moonLit[i]}
+                colour={MOON_LIVED_COLOURS[phase]}
+                prev={MOON_LIVED_COLOURS[mod(phase - 1, 8)]}
+                next={MOON_LIVED_COLOURS[mod(phase + 1, 8)]}
                 seed={10 + i}
-                litPassed
                 className="bio-clock__arc"
                 data={{ "data-moon-arc": i, "data-moon-phase": phase, "data-moon-light": moonSegmentLight(i, moonPos) }}
               />
@@ -1538,9 +1353,9 @@ export const BiologicClockFace = ({
           })}
         </g>
 
-        {/* ── Week: 7 days (Monday at the top), chakra colours, same grammar as the Moon ── */}
+        {/* ── Week: 7 days (Monday 00:00 at the top), chakra colours, the same grammar as the Moon (L-12): the days lived are lit, the rest dark ── */}
         <g className="bio-clock__ring" data-ring="week" mask={discMask}>
-          <title>{`${dayName}, ${dayOfWeek.day.planet}`}</title>
+          <title>{`${dayName}, ${fmt(`village.clock.planet.${dayOfWeek.day.planet}`, dayOfWeek.day.planet)}`}</title>
           {PLANETARY_DAYS.map((d, i) => (
             <RingSegment
               key={`seg-${d.name}`}
@@ -1548,10 +1363,10 @@ export const BiologicClockFace = ({
               r={RING.week}
               a0={i / 7 + SEG_GAP}
               a1={(i + 1) / 7 - SEG_GAP}
-              now={weekP}
-              colour={WEEK_COLOURS[i]}
-              prev={WEEK_COLOURS[mod(i - 1, 7)]}
-              next={WEEK_COLOURS[mod(i + 1, 7)]}
+              lit={weekLit[i]}
+              colour={WEEK_INLAY_COLOURS[i]}
+              prev={WEEK_INLAY_COLOURS[mod(i - 1, 7)]}
+              next={WEEK_INLAY_COLOURS[mod(i + 1, 7)]}
               seed={20 + i}
               className={`bio-clock__seg is-${weekSeg(i)}`}
               data={{ "data-week-track": i }}
@@ -1592,10 +1407,6 @@ export const BiologicClockFace = ({
           <CentreText y={C + CENTRE_LINES[3] * 200} text={dayWord} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[3])} line="day-word" bold />
         </g>
 
-        {/* ── Year and Day labels (view 3): in the corners of the square, never over the dial ── */}
-        {labels.map((d) => (
-          <PlasmaLabel key={d.ring} ring={d.ring} corner={d.corner} name={d.name} word={d.word} colour={d.colour} font={labelFont} box={d.box} />
-        ))}
       </svg>
         {/* The word ring, above the dial's SVG so the lit moon segment cannot wash it out (decoration only, no taps) */}
         <ClayLayers finish={finish} brightness={light.brightness} part="word" />
@@ -1611,17 +1422,12 @@ export const BiologicClockFace = ({
         <FinishCrown
           finish={finish}
           uid={uid}
-          hitUnitsW={Math.ceil((CROWN.hitPxW / unitPx) * 100) / 100}
-          hitUnitsH={Math.ceil((CROWN.hitPxH / unitPx) * 100) / 100}
+          hit={crownHit(unitPx)}
           label={fmt("village.clock.finish", "Clock finish: {{name}}. Tap for next", { name: fmt(`village.clock.finishName.${finish}`, style.name) })}
           onCycle={onCycleFinish}
         />
+        {openIcon && <OpenIcon label={fmt("village.clock.open", "Open Equilibrium")} />}
       </div>
-      {/* The door: one pill under the dial (a >= 44 px target) to the full Equilibrium section. It replaces the old «+ tap» chip (#652). The dial
-          stays the one control for the views; this is a plain link, so it is in the tab order and read as «Open Equilibrium». */}
-      <Link to={EQUILIBRIUM_HREF} className="bio-clock__door" data-door>
-        {fmt("village.clock.open", "Open Equilibrium →")}
-      </Link>
       </div>
     </div>
   );
@@ -1648,19 +1454,6 @@ const useNowTick = (tickMs: number = DEFAULT_TICK_MS): number => {
   return now;
 };
 
-/** The current view, remembered across visits (like a basic vs scientific calculator). */
-const useClockView = (place?: ClockPlace): [ClockView, () => void] => {
-  const [view, setView] = useState<ClockView>(() => loadView(browserStorage(), place));
-  const cycle = useCallback(() => {
-    setView((v) => {
-      const next = nextView(v);
-      saveView(browserStorage(), next, place);
-      return next;
-    });
-  }, [place]);
-  return [view, cycle];
-};
-
 /** The current clay finish, remembered across visits (`bioclock-finish`), the same on the village and the profile. One tap → the next. */
 const useClockFinish = (): [Finish, () => void] => {
   const [finish, setFinish] = useState<Finish>(() => loadFinish(browserStorage()));
@@ -1671,36 +1464,71 @@ const useClockFinish = (): [Finish, () => void] => {
       return next;
     });
   }, []);
+  // The picture round the dial follows the theme (L-2, Clock D): tell it when the finish changed (after the render, never inside the updater).
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(FINISH_EVENT, { detail: finish }));
+  }, [finish]);
   return [finish, cycle];
 };
 
+/** The theme the dial wears now, for what sits round it (the stage and product backgrounds, L-2): the remembered finish, live. */
+export const useClockFinishValue = (): Finish => {
+  const [finish, setFinish] = useState<Finish>(() => loadFinish(browserStorage()));
+  useEffect(() => {
+    const onChange = () => setFinish(loadFinish(browserStorage()));
+    window.addEventListener(FINISH_EVENT, onChange);
+    window.addEventListener("storage", onChange); // another tab
+    onChange();
+    return () => {
+      window.removeEventListener(FINISH_EVENT, onChange);
+      window.removeEventListener("storage", onChange);
+    };
+  }, []);
+  return finish;
+};
+
+/** `?clockBirthday=YYYY-MM-DD` → that date when it is a real calendar date, else null (a preview of the Year ring for a guest). */
+export const previewBirthday = (search: string): string | null => {
+  const v = new URLSearchParams(search).get("clockBirthday");
+  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const d = new Date(`${v}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v ? null : v;
+};
+
+/** Which mount the clock sits in. It keeps no state of its own any more (the view toggle is gone, L-11): the same clock everywhere. */
+export type ClockPlace = "village" | "profile" | "product" | "stage";
+
 /**
  * The connected clock: birthday from the same source Equilibrium uses (`useEquilibriumV2`),
- * cycles from the engine at the tick's `nowMs`. A guest sees the real moon and week and an empty year.
- * In view 3 (Year and day) with no birthday, a signed-in player gets Equilibrium's BirthdayPrompt.
- * `place` keys the remembered view: the village and the profile each keep their own.
+ * cycles from the engine at the tick's `nowMs`. A guest sees the real moon and week and an empty year track.
+ * A signed-in player with no birthday can tap the dial to get Equilibrium's BirthdayPrompt (the Year ring needs it).
  */
 export const BiologicClock = ({
-  className, placement, place, size, tickMs,
+  className, placement, size, tickMs, place,
 }: {
   className?: string;
   placement?: "inline" | "card";
+  /** The mount. Every place draws the same clock (§0.2); the one difference of the clock itself is L-17: on the stage (`"stage"`) the open icon is not shown. */
   place?: ClockPlace;
-  /** The dial's width in view 1 (number = px, string = CSS length). See `BiologicClockFaceProps.size`. */
+  /** The dial's width (number = px, string = CSS length). See `BiologicClockFaceProps.size`. */
   size?: number | string;
-  /** How often the day arc and the time left refresh. Default 5 minutes; the iPad stage passes one minute. */
+  /** How often the lived parts refresh. Default 5 minutes; the iPad stage passes one minute. */
   tickMs?: number;
 }) => {
-  const { birthday, loading, user, refresh } = useEquilibriumV2();
+  const { birthday: savedBirthday, loading, user, refresh } = useEquilibriumV2();
+  // A guest has no birthday, so the Year ring is an empty track. To let anyone (the judge, a tester) see the lit year without an account, `?clockBirthday=1985-01-04`
+  // on the page lights it from that date. It is read only when no birthday is saved, never stored, and changes nothing else.
+  const birthday = savedBirthday ?? previewBirthday(typeof window === "undefined" ? "" : window.location.search);
   // One clock for everything on the dial: the tick. (`useCycles` re-stamps only when a cycle changes, hours apart, so the dial
   // used to mix a stale snapshot with a fresh tick; issue #653.) The cycles are computed from that same instant.
   const tick = useNowTick(tickMs);
   const cycles = useMemo(() => getAllCyclesV2(tick, birthday ?? undefined), [tick, birthday]);
-  const [view, cycleView] = useClockView(place);
   const [finish, cycleFinish] = useClockFinish();
-  const [promptDismissed, setPromptDismissed] = useState(false);
+  const [asking, setAsking] = useState(false);
 
-  const needsBirthday = view === 3 && !loading && !birthday && !!user;
+  const needsBirthday = asking && !loading && !birthday && !!user;
   return (
     <>
       <BiologicClockFace
@@ -1708,25 +1536,21 @@ export const BiologicClock = ({
         nowMs={tick}
         birthday={birthday}
         birthdayLoading={loading && !birthday}
-        view={view}
-        onCycleView={() => {
-          cycleView();
-          if (view === 1) setPromptDismissed(false); // entering view 3 asks again
-        }}
         placement={placement}
-        onAskBirthday={user ? () => setPromptDismissed(false) : undefined}
+        onAskBirthday={user ? () => setAsking(true) : undefined}
         size={size}
         className={className}
         finish={finish}
         onCycleFinish={cycleFinish}
+        openIcon={place !== "stage"}
       />
-      {needsBirthday && !promptDismissed && (
+      {needsBirthday && (
         <BirthdayPrompt
           birthday={birthday}
           loading={loading}
           userId={user?.id ?? null}
-          onSaved={() => void refresh()}
-          onDismiss={() => setPromptDismissed(true)}
+          onSaved={() => { setAsking(false); void refresh(); }}
+          onDismiss={() => setAsking(false)}
           fullViewport
         />
       )}

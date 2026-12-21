@@ -685,6 +685,7 @@
 .vl-rooms__no { font-family: var(--vl-mono); font-size: var(--vl-text-micro); color: var(--vl-ink-2); min-width: 1.4em; }
 .vl-rooms__label { min-width: 0; }
 .vl-rooms__opt { font-size: var(--vl-text-small); color: var(--vl-ink-2); font-style: italic; }
+.vl-rooms__lock { flex: none; margin-left: auto; color: var(--vl-ink-2); }
 .vl-rooms__state { margin-left: auto; font-family: var(--vl-mono); font-size: var(--vl-text-micro); letter-spacing: 0.2em; text-transform: uppercase; color: var(--vl-ink-2); }
 .vl-rooms__row[data-room-state="next"] .vl-rooms__state { color: var(--open-accent); }
 .vl-rooms__row[data-room-state="live"] .vl-rooms__state { color: var(--live-accent); }

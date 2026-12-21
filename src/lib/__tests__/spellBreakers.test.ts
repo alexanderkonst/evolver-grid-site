@@ -85,7 +85,7 @@ describe("W1 · the code that used to show them", () => {
     expect(layout).not.toMatch(/ignite-logo/);
     expect(layout).not.toMatch(/alt="Genius Business"/);
     // the main lockup, now chosen by language (#678: src/lib/taglineLockups.ts serves you-be-original-main-lockup per language)
-    expect(layout).toMatch(/const \{ main: brandLogo[^}]*\} = useTaglineLockups\(\)/);
+    expect(layout).toMatch(/const \{ (main|mark): brandLogo[^}]*\} = useTaglineLockups\(\)/);
   });
 
   it("Reception no longer reads the «profile for matching» preamble", () => {

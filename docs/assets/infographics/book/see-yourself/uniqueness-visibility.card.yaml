@@ -1,4 +1,4 @@
-# Book chapter 2.1 (See yourself · Uniqueness). Draft v1, roadmap row 6 (issue #759): the $37 upgrade-shift, growth of visibility. Words: docs/core/synthesis/uniqueness-line-2026-12.md §4.3 (Когда · Было · Стало), generic, no price on the card. Extends the 2.1 claim (W1 default). No RU variant yet.
+# Book chapter 2.1 (See yourself · Uniqueness). Draft v1, roadmap row 6 (issue #759): the $37 upgrade-shift, growth of visibility. Words: docs/core/synthesis/uniqueness-line-2026-12.md §4.3 (Когда · Было · Стало), generic, no price on the card. Extends the 2.1 claim (W1 default). Language variants: .ru and .es (judge pass 2026-12-19, fix 1).
 id: uniqueness-visibility
 chapter: '2.1'
 number: 3
@@ -6,9 +6,10 @@ of: 6
 title: You say who you are one step more exactly
 caption: "Find where it shows. Feel it in your body."
 skin: v4
-caption_size: 28
+caption_size: 38
 text:
-  eyebrow: Visibility · When your gift barely shows
+  eyebrow: Visibility
+  when: When your gift barely shows
   photo: s1219-fiddlehead.jpg
   was: Was
   wases: general words
@@ -17,3 +18,4 @@ text:
 sources:
 - 'docs/core/synthesis/uniqueness-line-2026-12.md §4.3: Когда: the gift is named and barely shows in how you speak and show up. Было: know your offer in the head and speak about yourself in general words. Стало: find where the gift already shows in your work, live it in the body in a short practice, say who you are one step more exactly. Frame: growth of visibility, no mastery promise (Sasha, 2026-12-19 05:27 MST).'
 - 'photos/s1219-fiddlehead.jpg (a copy of path/photos/s1217-fiddlehead.jpg, Hark, generate_image 2026-12-18; a photo of its own is open, see the PR)'
+- 'Judge pass 2026-12-19 20:50 MST, row 6: Russian and Spanish variants, and larger labels for a 360 px phone (the kit eyebrow is a fixed 17 px invariant, so the When words moved to a large line under the caption).'

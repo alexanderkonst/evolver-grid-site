@@ -74,7 +74,7 @@ Read as Evolver's synthesis of what the App Store does, not as Apple's own text 
 
 | # | Law | Test |
 |---|---|---|
-| L1 | **One listing = a picture, a name, one line, one button.** Four things on the card. | cover everything but the picture and the button: can the person still tell what it is and act? |
+| L1 | **One listing = a picture, a name, one line, one button.** Four things on the card; the three lines of L9 sit under the name. | cover everything but the picture and the button: can the person still tell what it is and act? |
 | L2 | **The button names the act or the result, in the buyer's voice**, never «Start», «Learn more», «Submit». | read the button alone: does it say what happens? |
 | L3 | **One price on the button or beside it.** For a shift: the cheapest format's price; the other formats open one tap behind. | one number in sight |
 | L4 | **Depth is one tap, as a sheet over the grid, not a new page.** Three screens in all: shop front → space → listing sheet. | a listing is reached in two taps from the shop front |
@@ -82,6 +82,7 @@ Read as Evolver's synthesis of what the App Store does, not as Apple's own text 
 | L6 | **Five spaces, no sixth.** A thing that fits none is not yet defined; the seller picks the nearest and the line says the rest. | no «Other» |
 | L7 | **Nothing unearned.** An empty proof slot stays empty (hidden), never filled with a placeholder. | no invented proof |
 | L8 | **The word is earned.** «Transformation», «shift» and «change in you» appear only on listings that pass the five tests of §4.2. | a grep of listings in the other four spaces finds neither word |
+| L9 | **Three short lines under the name** *(Sasha, 2026-12-19 18:57 MST, roadmap row 22; read from dmitryfalaleev.ru, where each format card reads «Для кого · Формат · Результат»)*. **For whom**: who it is for, in the buyer's words. **How it works**: the format, with its length, its steps and with whom. **The shift**: rule 11 of [shift-offer.md](../../templates/shift-offer.md) §1b, *When · Was: I could · Now: I can*, with the Before taken from the product's own text and no promised outcome. One line each, never a paragraph. | **(a)** the card shows all three labels, in the reader's language (EN / RU / ES); **(b)** For whom ≤ 60, How it works ≤ 64, the shift ≤ 130 characters (its parts ≤ 30 / 30 / 36), so on a wide card each of the first two stands on one line, the shift on two at most, and the card is three short lines and not more; **(c)** cover the name: a stranger says who it is for, what the format is and what changes in them; **(d)** the shift has its three parts and no number the source does not give; **(e)** the three example cards of the hall (With your AI · With the author · In the author's container) carry the three lines too, marked as an example; the owner's preview card is the only other product card until a real shop stands; **(f)** in the owner's preview an empty line shows its example in grey, so the owner sees all three; on a visitor's card an empty line stays hidden (L7), no example stands in for it. *Open for Sasha: L8 keeps the word «shift» for transformation listings, while row 22 puts «The shift» on every card; until he decides, the label stays as the row names it.* |
 
 ## 6. One conceptual architecture per type
 ### 6.1 The five spaces of a shop

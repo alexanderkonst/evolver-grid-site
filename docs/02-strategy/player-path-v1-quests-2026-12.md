@@ -2,7 +2,7 @@
 
 `Template: game-level + game-action-chain + shift-offer §1b (rule 11) + initiation / digital-initiation (the seven components, carried, never named) · Version: v0.1 · Shift check: unknown`
 
-> **Status: Evolver draft, not canon.** Written 2026-12-19 for roadmap row 4b (issue #754). **Sasha writes the final path himself after 2027-01-05** (decided 2026-12-19 02:55 MST); until then this is a proposal he can cut, reorder or throw away. Every reading is Evolver's; *(guess)* marks what no source says. Docs only: nothing here touches `src/` or `supabase/`.
+> **Status: Evolver draft, not canon.** Written 2026-12-19 for [roadmap row 4b](./roadmap.md) (issue #754). **Sasha writes the final path himself after 2027-01-05** (decided 2026-12-19 02:55 MST); until then this is a proposal he can cut, reorder or throw away. Every reading is Evolver's; *(guess)* marks what no source says. Docs only: nothing here touches `src/` or `supabase/`.
 >
 > **Task, verbatim (roadmap row 4b):** «Player path v1 and quests: Evolver drafts the path (D2) through one lunar round and the quests on the Quest Board that walk it, each quest one step on the Uniqueness line with its shift and hidden initiation».
 >
@@ -11,6 +11,10 @@
 > **Stands on:** [the Uniqueness line](../core/synthesis/uniqueness-line-2026-12.md) (nodes U1–U12, E1–E8, B1–B9; every shift below is quoted from it, not rewritten) · [the core loop](../core/synthesis/game-core-loop-2026-12.md) (the four clocks, the three-screen shape, levels 3.1–3.3) · the roadmap «Step 4 in detail» (4.1 stone, 4.2 three beats, 4.3 the moon call, 4.4 the line, 4.5 the closed hall) · [game-level.md](../templates/game-level.md) · [initiation.md](../templates/initiation.md).
 >
 > **Relation to the older draft:** [player-path-v1-draft.md](./player-path-v1-draft.md) (Hark, 2026-11-24) folds three old ladders (Player One, Gift Path, Journey) into one spine. This file does something narrower and later: it takes the December canon (the Uniqueness line, the moon call, the closed hall) and writes **the first round a player plays**. Joining the two is Sasha's call when he writes the final path (§8, question 6).
+
+**Linked from:** [roadmap row 4b](./roadmap.md) · [the Uniqueness line §6.1](../core/synthesis/uniqueness-line-2026-12.md) · [the core loop §5](../core/synthesis/game-core-loop-2026-12.md) · [the template router](../templates/template-router.md).
+
+**Launch sequence (same path for ToE scientists):** [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) (draft, Evolver, roadmap row 25) reads this path step by step and marks where a Theory-of-Everything scientist walks the same quest and where they split. It changes nothing in the eight quests above.
 
 **changes:** v0.1 (2026-12-19, issue #754) first version: §1 the path on one screen, §2 the rules of the board, §3 the eight quests, §4 what stays in sight all round, §5 after the first round, §6 the cult check, §7 what the build needs, §8 open for Sasha, §9 limits.
 

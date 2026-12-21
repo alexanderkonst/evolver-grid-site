@@ -67,13 +67,19 @@ describe("journey modules (WP-5 module form)", () => {
     for (const id of QUEST_STEP_IDS) expect(getJourneyChoice(id), id).toBeDefined();
   });
 
-  it("J8 sends the player to the booking page (undated) and J9 to the FMF page", () => {
-    expect(getJourneyModule("webinar")?.quest?.link?.to).toBe("https://cal.com/aleksandrkonstantinov/1-hour-co-working");
-    expect(getJourneyModule("mastermind")?.quest?.link?.to).toBe("/build/fmf");
-    expect(getJourneyModule("webinar")?.headline).toBe("Meet Sasha first");
+  it("J8 is the readiness rite with no Sasha in the loop, and J9 goes to the FMF page (row 27)", () => {
     const j8 = getJourneyModule("webinar");
-    expect([j8?.headline, j8?.quest?.task, j8?.quest?.doneWhen].join(" ")).not.toMatch(/Nov|free/i);
+    expect(j8?.quest?.readiness).toBe(true);
+    expect(j8?.quest?.link).toBeUndefined();
+    expect(getJourneyModule("mastermind")?.quest?.link?.to).toBe("/build/fmf");
+    expect(j8?.headline).toBe("Know if you are ready for FMF");
+    const words = [j8?.eyebrow, j8?.headline, j8?.silhouette, j8?.verb, j8?.quest?.task, j8?.quest?.doneWhen, j8?.quest?.didIt, ...Object.values(j8?.outro ?? {}).map((v) => (typeof v === "string" ? v : v.text))].join(" ");
+    expect(words).not.toMatch(/Nov|free|Sasha|book|cal\.com|call/i);
     expect(getJourneyModule("mastermind")?.headline).toBe("FMF: Discover Founder-Market Fit in Three Days");
+  });
+
+  it("no module of the journey links to a personal calendar", () => {
+    for (const m of JOURNEY_MODULES) expect(m.quest?.link?.to ?? "", m.id).not.toMatch(/cal\.com/i);
   });
 
   it("the button is the result as a verb, never «Continue»", () => {

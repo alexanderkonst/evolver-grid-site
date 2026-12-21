@@ -9,6 +9,9 @@
  * `module_choices` (the same rows a signed-in player writes at the Outro) and empties the
  * browser copy. First answer stands: a row the account already has is never overwritten.
  *
+ * J8 («Know if you are ready for FMF», id `webinar`, row 27) is guest-playable: the player answers
+ * «Yes» and rates it without an account, FMF opens, and the account is offered after.
+ *
  * Only steps listed in `GUEST_STEP_IDS` are ever stored here; every other module still needs
  * the account, exactly as before.
  */
@@ -18,7 +21,7 @@ import { isValidRating } from "@/data/journeyModules";
 import { cleanChoiceText } from "@/data/journeyChoices";
 
 /** Steps a guest may play start to finish. Ids are `journey_victories` / `module_choices` step ids. */
-export const GUEST_STEP_IDS = ["academy-welcome"] as const;
+export const GUEST_STEP_IDS = ["academy-welcome", "webinar"] as const;
 export type GuestStepId = (typeof GUEST_STEP_IDS)[number];
 
 export const isGuestStep = (stepId: string | null | undefined): stepId is GuestStepId =>

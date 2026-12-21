@@ -264,7 +264,7 @@ The product's information is a stream (brief row 1b); Sasha's ask is that it be 
 
 ### 6.1 How the Uniqueness line looks to the player
 
-*Where it lives: the line on `/path` ([roadmap 4.4](../../02-strategy/roadmap.md)); the hall on the Village map (4.5). This section specifies the look; the build is row 4 of the December order.*
+*Where it lives: the line on `/path` ([roadmap 4.4](../../02-strategy/roadmap.md)); the hall on the Village map (4.5). This section specifies the look; the build is row 4 of the December order. The quests that walk this line through one lunar round (each quest one node, its shift quoted from here): [player-path-v1-quests-2026-12.md](../../02-strategy/player-path-v1-quests-2026-12.md) (Evolver draft, roadmap row 4b).*
 
 1. **One line, left to right** (top to bottom on a phone), the five stretches of §1 as five segments, each segment named in plain words: **Увидеть себя · Очистить и согласовать · Собрать предложение · Excalibur · Построить**. The player sees the whole line at once.
 2. **Three states of a node, no more.**

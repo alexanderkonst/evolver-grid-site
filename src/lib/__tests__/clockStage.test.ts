@@ -1,44 +1,57 @@
 import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
 import {
-  DEFAULT_STAGE_BG, DRIFT_EVERY_MS, DRIFT_MAX_PX, STAGE_BG_KEY, STAGE_CROWN_ROOM, STAGE_MARGIN_PX, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS, STAGE_TICK_MS,
-  driftOffset, loadStageBg, nextStageBg, saveStageBg, stageSizeRules, type StageBg,
+  DRIFT_EVERY_MS, DRIFT_MAX_PX, STAGE_BGS, STAGE_BG_FOR_FINISH, STAGE_BG_WIDTHS, STAGE_CROWN_ROOM, STAGE_MARGIN_PX, STAGE_RESERVE_PX, STAGE_SIZE_CSS, STAGE_SIZE_FALLBACK_CSS, STAGE_TICK_MS,
+  driftOffset, stageBgFor, stageBgSources, stageSizeRules,
 } from "../clockStage";
+// the three finishes (the clock's own list is not imported here: its module reaches Supabase, which needs a browser)
+const FINISHES = ["wheel", "dry", "moonlit"] as const;
 
-const memory = (initial: Record<string, string> = {}) => {
-  const data = { ...initial };
-  return {
-    getItem: (k: string) => (k in data ? data[k] : null),
-    setItem: (k: string, v: string) => { data[k] = v; },
-    data,
-  };
+const stageFile = (name: string) => new URL(`../../../public/assets/equilibrium/stage/${name}`, import.meta.url);
+const webpSize = (name: string): [number, number] => {
+  const buf = readFileSync(stageFile(name));
+  expect(buf.subarray(0, 4).toString()).toBe("RIFF");
+  expect(buf.subarray(8, 12).toString()).toBe("WEBP");
+  const kind = buf.subarray(12, 16).toString();
+  if (kind === "VP8X") return [1 + buf.readUIntLE(24, 3), 1 + buf.readUIntLE(27, 3)];
+  if (kind === "VP8 ") return [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
+  throw new Error(`unexpected webp kind ${kind}`);
 };
 
-describe("clock stage backgrounds (spec «iPad clock stage», item 3)", () => {
-  it("defaults to B, full-moon light", () => {
-    expect(DEFAULT_STAGE_BG).toBe("B");
-    expect(loadStageBg(memory())).toBe("B");
-    expect(loadStageBg(null)).toBe("B");
+describe("L-2 · three background pictures, one per theme (§0 L-2, Clock D)", () => {
+  it("there are three: A moonlit night, B full-moon light, C pearl", () => {
+    expect(STAGE_BGS).toEqual(["A", "B", "C"]);
   });
 
-  it("a tap outside the dial cycles A → B → C → A", () => {
-    expect(nextStageBg("A")).toBe("B");
-    expect(nextStageBg("B")).toBe("C");
-    expect(nextStageBg("C")).toBe("A");
+  it("one per theme: each of the three finishes has its own picture, and all three are used", () => {
+    expect(Object.keys(STAGE_BG_FOR_FINISH).sort()).toEqual([...FINISHES].sort());
+    expect(new Set(FINISHES.map(stageBgFor)).size).toBe(3);
+    // Moonlit is the picture's theme and sits on the etalon picture's full-moon light
+    expect(stageBgFor("moonlit")).toBe("B");
   });
 
-  it("remembers the choice under bioclock-stage-bg and ignores junk", () => {
-    expect(STAGE_BG_KEY).toBe("bioclock-stage-bg");
-    const store = memory();
-    saveStageBg(store, "C");
-    expect(store.data[STAGE_BG_KEY]).toBe("C");
-    expect(loadStageBg(store)).toBe("C");
-    expect(loadStageBg(memory({ [STAGE_BG_KEY]: "Z" }))).toBe("B");
+  it("each background is a picture file (a w-srcset, portrait and landscape), not a CSS gradient", () => {
+    for (const bg of STAGE_BGS) {
+      const src = stageBgSources(bg);
+      for (const set of [src.portrait, src.landscape]) {
+        expect(set).not.toMatch(/gradient/);
+        for (const entry of set.split(", ")) {
+          const [url, w] = entry.split(" ");
+          expect(url).toMatch(/^\/assets\/equilibrium\/stage\/stage-[abc]-(land|port)-\d+\.webp$/);
+          expect(existsSync(new URL(`../../../public${url}`, import.meta.url))).toBe(true);
+          // the `w` descriptor is the file's real width, so the browser's choice is honest
+          expect(webpSize(url.split("/").pop()!)[0]).toBe(parseInt(w, 10));
+        }
+      }
+      expect(existsSync(new URL(`../../../public${src.fallback}`, import.meta.url))).toBe(true);
+    }
+    expect(STAGE_BG_WIDTHS.land.length).toBeGreaterThan(1);
+    expect(STAGE_BG_WIDTHS.port.length).toBeGreaterThan(1);
   });
 
-  it("survives a storage that throws (Safari private mode)", () => {
-    const broken = { getItem: () => { throw new Error("denied"); }, setItem: () => { throw new Error("denied"); } };
-    expect(loadStageBg(broken)).toBe("B");
-    expect(() => saveStageBg(broken, "A" as StageBg)).not.toThrow();
+  it("the old CSS-only gradients and the tap-to-cycle are gone (the picture follows the theme, not a stage tap)", () => {
+    const src = readFileSync(new URL("../clockStage.ts", import.meta.url), "utf8");
+    expect(src).not.toMatch(/STAGE_BG_CSS|radial-gradient|nextStageBg|loadStageBg|saveStageBg/);
   });
 });
 
@@ -83,8 +96,8 @@ describe("clock stage timing and size (spec items 3, 6, 8)", () => {
     expect(STAGE_SIZE_FALLBACK_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
     expect(STAGE_SIZE_FALLBACK_CSS).toContain("var(--stage-reserve");
     expect(STAGE_SIZE_FALLBACK_CSS).toMatch(/\/ var\(--bc-grow, 1\)\)$/);
-    // the door (44 px) and the air above it are inside the reserve
-    expect(STAGE_RESERVE_PX).toBeGreaterThanOrEqual(44 + 8);
+    // no pill under the dial any more (L-17, Clock E): the reserve is 0
+    expect(STAGE_RESERVE_PX).toBe(0);
   });
 
   it("the size rules: the fallback applies everywhere, the container-unit fit replaces it only inside @supports", () => {
@@ -98,8 +111,8 @@ describe("clock stage timing and size (spec items 3, 6, 8)", () => {
     expect(rules).toContain(".clock-stage .bio-clock{"); // on the clock itself, where --bc-grow lives
   });
 
-  it("the crown's room: the dial is centred, the crown (3.8% of the dial) sticks out on one side, so the width leaves 2 × that", () => {
-    const CROWN_OUT = 7.6 / 200; // CROWN.headX1 - 200 on the 200-unit dial (BiologicClock.test.tsx pins it)
+  it("the crown's room: the dial is centred, the crown (5% of the dial) sticks out on one side, so the width leaves 2 × that", () => {
+    const CROWN_OUT = 10 / 200; // CROWN.headX1 - 200 on the 200-unit dial (BiologicClock.test.tsx pins it)
     expect(STAGE_CROWN_ROOM).toBeGreaterThanOrEqual(1 + 2 * CROWN_OUT);
     expect(STAGE_SIZE_CSS).toContain(`/ ${STAGE_CROWN_ROOM}`);
   });

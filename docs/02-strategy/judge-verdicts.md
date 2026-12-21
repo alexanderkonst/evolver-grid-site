@@ -8,6 +8,134 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-27"></a>
+## Row 27 · J8 without a 1:1 with Sasha: «before FMF: video, questions, ready?»
+
+### 2026-12-20 23:20 MST · PASS
+Checked: the second pass after the FAIL of 20:50 MST; fix PR [#818](https://github.com/alexanderkonst/evolver-grid-site/pull/818) is live (main bundle carries «Know if you are ready for FMF» and the 5:50 label). Independent browser review, signed out, desktop width, walk A from the home page and walk B on direct URLs, EN, RU, ES. Phone not walked by me (the browser cannot resize).
+
+- **Contract (Accept):** **PASS.** No cal.com or personal-calendar link in the journey, step 8 or the FMF page in any language. Step 8 completes with no Sasha in the loop: «Yes» opens step 9 signed out and the save-character card comes after. «Not yet» shows a retry-later line. The talk plays. RU and ES: the save card and the FMF page body are translated.
+- **1 · Player path: PASS with notes.** Step 8 is now on /game/learn. My AI is not a rail item on step 8 but one tap deeper in «Your instrument». On step 9 the line «Next on your path» is plain text, not a link (step 9 belongs to another row).
+- **2 · Shifts: PASS.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design: PASS with notes.** Label 5:50 against a real 5:51; the video title does not match the card (stand-in, already in the pile); the «Not yet» line hard-codes «December 30» and will go stale; RU/ES tab titles stay English.
+- **6 · Live walk: PASS with notes.** Desktop walked end to end; phone not walked by me. A tap-only first player reaches step 8 only through the «In the world» list on /game/journey, because steps 1-7 are locked behind saving the character.
+- **Notes for later rows (not blocking):** link «Next on your path» on step 9; replace the hard-coded date; translate tab titles.
+
+### 2026-12-20 20:50 MST · FAIL
+Checked: PR [#817](https://github.com/alexanderkonst/evolver-grid-site/pull/817) is live (the main bundle carries «Know if you are ready for FMF»). Independent browser review, signed out, desktop width: walk A from the home page by taps (13 taps to step 8), walk B on direct URLs (/game/journey, /game/learn, /fmf, /game/your-ai, /game/journey/quest/webinar), EN, RU, ES. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL** on two items.
+  - PASS: no cal.com or personal-calendar link anywhere in the journey, step 8 or the FMF page, in EN, RU, ES. The FMF bridge «Not sure yet?» points to step 8.
+  - PASS: the talk loads and plays; My AI opens signed out; «Not yet» works and shows a retry-later line.
+  - FAIL «RU/ES»: after «Yes» the card «Save your character» (email, Save, Not now) is English-only in RU and ES; the body of the FMF page in RU/ES is English too.
+  - FAIL «step 8 completes»: signed out, «Yes» does not open step 9 / FMF; it swaps the question for the email card. Completion through an account was not walked, so «step 8 completes with no Sasha in the loop» is not shown.
+- **1 · Player path: FAIL.** Step 8 is missing from the /game/learn path; the line «Next on your path: FMF…» is not a link; numbering jumps 5 to J8 with J8-J10 open while 2-5 are locked; My AI is absent from the rail on step 8.
+- **2 · Shifts: PASS.** The contract shift is on the page in the doc and the step reads as «see, ask, decide».
+- **3 · Hidden initiation: PASS.**
+- **4 · Cult check: PASS.** Not pushy, no founder worship.
+- **5 · Design: FAIL (minor).** Label «6 MIN» against a 5:50 video; the video is a stand-in (English, from the Private Session page), already in the pile.
+- **6 · Live walk: FAIL.** Desktop done; phone not walked; the walk ends at the capture card.
+- **Fix list:** translate the «Save your character» card (RU, ES) and the FMF page body; let «Yes» open step 9 signed out, or show the card only after step 9 opens; add step 8 to /game/learn; make «Next on your path» a link; fix the «6 MIN» label; then set the row to «merged … waits on the judge» again.
+
+<a id="row-25"></a>
+## Row 25 · One launch sequence for players and ToE scientists
+
+### 2026-12-20 10:45 MST · PASS
+Checked: the second pass after the FAIL of 09:50 MST. Docs only; [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) re-read, its 18 relative links fetched (all 200), the fix commit on main.
+- **Contract** (Когда игрок или учёный впервые заходит · Было · Стало): **PASS.** The two items that failed are fixed: the roadmap row 25 now links the file and [great-synthesis-2026-12.md](../core/synthesis/great-synthesis-2026-12.md) §3 links it, so the file's «Linked from» line is true; row 25 has its contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md) and its text is verbatim from the row. Twelve steps, six SHARED and six SPLIT, still match the count; linked from the player path and ToE v1 §7; marked «draft, Evolver»; nothing sent, Wave 1 stays a draft.
+- **1 · Player path and quests: PASS.** **2 · Shifts in rule 11 form: PASS.** **3 · Hidden initiation: PASS** (carried, never named). **4 · Cult check, plain words: PASS** (guesses marked, no promise to scientists). **5 · Design to the etalon bar: PASS with notes** (long, but §2 gives the idea on one screen).
+- **6 · Live walk: not applicable, docs only.**
+- **Fix:** none.
+
+### 2026-12-20 09:50 MST · FAIL
+Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807) (squash, merged 09:15 MST). Docs only; [launch-sequence-players-and-scientists-2026-12.md](./launch-sequence-players-and-scientists-2026-12.md) read in full, its 18 relative links fetched (all exist), the contract text compared to the row, steps counted.
+- **Contract** (Когда игрок или учёный впервые заходит · Было: мог увидеть путь игрока и не видеть, где в нём учёный · Стало: могу пройти один и тот же стартовый путь и в конце выйти в своё): **FAIL on one acceptance item, the rest PASS.**
+  - PASS: one sequence of twelve steps, each marked SHARED or SPLIT with what is shared and where the audiences part; the count (six and six) matches the steps; the exit table (§4) answers «в конце выйти в своё».
+  - PASS: linked from the player path (new «Launch sequence» line) and from ToE v1 §7; marked «draft, Evolver»; nothing sent, Wave 1 stays a draft (§5), the hold list is cited.
+  - PASS: the contract text is verbatim from the row.
+  - **FAIL: the file's own «Linked from» line is false.** It says it is linked from roadmap row 25 and from the Great Great Synthesis §3. Neither file contains the file name (the roadmap row does not link it; great-synthesis-2026-12.md has no link). A reader coming from the roadmap cannot reach it.
+  - **FAIL: no contract of row 25 in [row-contracts-2026-12.md](./row-contracts-2026-12.md)** (the file stops at Row 20; its own closing rule says a row gets its contract when added). The same gap sank row 15; the contract is inline in the row, so this one is minor but is the same rule.
+- **1 · Player path and quests: PASS.** The sequence is the player path read for a second audience.
+- **2 · Shifts in rule 11 form: PASS.** Each step carries the quest's shift unchanged.
+- **3 · Hidden initiation: PASS.** Carried per step, never named.
+- **4 · Cult check, plain words: PASS.** Guesses marked *(guess)*; no promise to scientists.
+- **5 · Design to the etalon bar: PASS with notes** (docs). Long for a one-screen idea, but §2 gives the idea on one screen.
+- **6 · Live walk: not applicable, docs only.**
+- **Fix:** (1) make the «Linked from» line true: add the link in the roadmap row 25 (or the strategy section) and in great-synthesis-2026-12.md §3, or remove those two names from the line; (2) add «Row 25» to row-contracts-2026-12.md from the row's own text; (3) then set the row to «merged … waits on the judge» again. One FAIL so far; nothing else needs changing.
+
+<a id="row-19"></a>
+## Row 19 · Equilibrium clock: Sasha's final etalon, all places
+
+### 2026-12-20 18:10 MST · FAIL (third pass, same reasons as the second)
+Checked: PR [#813](https://github.com/alexanderkonst/evolver-grid-site/pull/813) (merged 16:45 MST); live bundle carries it (`Your year, from your birthday`, `Moonlit clay`, `Clock finish` in assets/index-BOAmfRyW.js). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). /build/equilibrium and /game/me/overview redirect signed out, not judged.
+- **Contract (one clock in every place; lived part lit): FAIL.** Three finishes cycle from the crown: PASS. Three different backgrounds on /equilibrium: **PASS now** (cool blue-grey, warm sand, starfield). Open-Equilibrium icon at the Village: PASS.
+- **FAIL: exactly one amber dot.** One dark and two amber dots, in all locales. (Lit dots do not change with the finish: PASS.)
+- **FAIL: Year ring.** On 2026-12-20 the year should be nearly full; the ring shows about three of twelve segments dark and no labels.
+- **FAIL: week ring.** No Monday-to-Sunday lit boundary, no day labels.
+- **FAIL: current moon.** An orange sun-like disc sits on the Week ring at about 10:40; the photographic Moon ring has no marker (EN, RU, ES, Village).
+- **FAIL: crown size.** About 40×90 px at /equilibrium and 16×16 px at the Village; under 44 px.
+- **FAIL: year tooltip.** Hovering «Your year, from your birthday» shows «TOWN HALL / Opens with your first sale.» at the far left edge.
+- **FAIL: RU/ES leftovers.** Crown aria «Clock finish: Dry clay. Tap for next», «Your year, from your birthday», «воскресенье, Sun», «Открыть Equilibrium», finish names; dial word is Cyrillic on EN/ES.
+- **1 · Player path: PASS. 2 · Shift: n.a. 3 · Hidden initiation: n.a. 4 · Cult check: PASS. 5 · Design to the etalon bar: FAIL. 6 · Live walk: FAIL, desktop; phone not checked; two places not reachable for the judge.**
+- **Second FAIL in a row for the same reasons (amber dots, moon, year ring, crown): the row goes to the pile and is not judged again.** Improvement since the last pass: backgrounds.
+
+### 2026-12-20 14:40 MST · FAIL
+Checked: #778 as merged 12:42 MST (PR #812). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). Reached: Village (3 taps from home), /equilibrium. **Not reachable signed out: /build/equilibrium and /game/me/overview** (redirect to /zone-of-genius/entry), so those two places are not judged here.
+- **Contract (one clock in every place; lived part lit): FAIL.** Same component at Village and /equilibrium: PASS.
+- L-1 PASS (three finishes). L-2 **FAIL** on /equilibrium (flat pale gradient, not three background pictures); Village shows none: PASS. L-4 PASS. L-5 **FAIL**: lit dots change with the finish. L-6 **FAIL**: two dots amber, not one; the crown button is covered by the dial SVG (click blocked) and is ~10 to 15 px at Village size.
+- L-7 PASS (no plate). L-8 PASS. L-10 PASS. L-11 **FAIL**: the outer ring on screen is the 8-moon ring; no Year ring in the default view. L-12/L-15 **FAIL**: Week PASS (Mon to Sat and part of Sunday lit), Year lit arc ends near 226° (about 63%), but on 2026-12-20 with a 4 January birthday it should be about 96%.
+- L-14 PASS. L-16 count and real moons PASS, **defect**: the current moon is an orange sun-like disc at the Week ring radius, over the Sunday inlay. L-17 PASS on Village (small round icon at about 5 o'clock, «Open Equilibrium»); RU/ES label leaves «Equilibrium» in English. L-18 PASS. L-3, L-9, L-13: not observable by eye (need measurement).
+- RU/ES leftovers: tooltip «Your year, from your birthday», «Sun», crown aria «Clock finish: Moonlit clay. Tap for next».
+- **1 · Player path: PASS. 2 · Shift: n.a. 3 · Hidden initiation: n.a. 4 · Cult check: PASS with notes. 5 · Design to the etalon bar: FAIL (L-2, L-5, L-6, L-11, L-16 moon). 6 · Live walk: FAIL, two of four places not walked, phone not checked.**
+- **Fix:** (1) the three backgrounds on /equilibrium (L-2); (2) one amber dot only, fixed positions, crown clickable and at least 44×44 px at Village size (L-5, L-6); (3) show the Year ring as the outer ring in the default view and light the lived part from the birthday (L-11, L-12, L-15); (4) seat the current moon in its Moon-ring inlay, not as a sun-like disc on the Week ring (L-16); (5) translate the three leftover strings; (6) make the other two places walkable for the judge or give the judge a test sign-in note; (7) set the row to «merged … waits on the judge».
+
+<a id="row-22"></a>
+## Row 22 · Product card in three lines
+
+### 2026-12-20 18:10 MST · PASS (third pass)
+Checked: PR [#814](https://github.com/alexanderkonst/evolver-grid-site/pull/814) (merged 16:11 MST, fix for the second FAIL); live bundle carries it (`Unlocks after these two`, `Courses after these two` in assets/index-BOAmfRyW.js). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize; builder's phone screenshots at 360 and 390 are in the PR under docs/specs/shop/qa/).
+- **Contract / Accept: PASS.** All 3 shop example cards, all 7 Academy landing cards and all 8 course cards show For whom / How it works / The shift in EN, RU, ES (Для кого / Как это устроено / Сдвиг; Para quién / Cómo funciona / El cambio). The shift reads «When … · Was: I could … · Now: I can …» (RU Когда · Было: мог · Стало: могу) everywhere. No raw keys, no overlap, no card over three short lines. Both etalons name the three lines (in the PR).
+- **1 · Player path: PASS.** Shop 5 taps from home, Academy 5, courses 6, by taps only. **2 · Shift: PASS. 3 · Hidden initiation: PASS (not touched). 4 · Cult check: PASS. 5 · Design: PASS with notes. 6 · Live walk: PASS on desktop; phone only from builder's screenshots.**
+- **Notes (not blockers):** locked Academy rows run the shift line close to the right border; 3 of 8 course cards have no chip row so the button floats; the destination has three names (rail «LEARNING», H1 «Academy», tab «Training»); leftover English course names and image alt text in RU/ES.
+
+### 2026-12-20 14:40 MST · FAIL (second pass)
+Checked: fix PR #810 (squash, merged 11:15 MST); live bundle now has it (shop chunk ShopHall-BIn8n-UM.js). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize).
+- **Contract / Accept: FAIL.** PASS: shop and the 8 course cards at /game/learn/courses show three lines in EN, RU, ES; no line wraps past 2 lines; no raw keys, no overlap; course buttons sit at the same depth. **FAIL: the Academy landing (/game/learn, /ru/…, /es/…, 7 cards) shows no For whom / How it works / The shift lines.** The landing is the first learning-space screen, so «every live card in the learning space» is not met.
+- **English leaks in RU and ES remain on that landing:** «Academy», «Two courses, one path. Start with either.», «UNLOCKS AFTER THESE TWO · ONE BY ONE», «…videos in production», «…Join the waitlist»; the side list repeats English titles; the page <title> «Find Your Top Talent | Training» is never translated.
+- Smaller: right-aligned meta text of locked course rows is clipped at the card border; the EN shift reads «Before: I could · After: I can», the rule says «Was: I could · Now: I can».
+- **1 · Player path: PASS. 2 · Shift form: FAIL on the wording above. 3 · Hidden initiation: PASS (not touched). 4 · Cult check: PASS. 5 · Design: FAIL (clipped meta text, untranslated landing). 6 · Live walk: FAIL on desktop; phone not checked.** Guest path: shop 5 taps, courses 6 to 7.
+- **Fix:** (1) put the three lines on the 7 Academy landing cards (or name them exempt in the row); (2) translate the landing and the page title in RU and ES; (3) fix the clipped meta text; (4) use «Was / Now» in the EN shift; (5) set the row to «merged … waits on the judge». The first FAIL's shop-card and over-three-lines items are fixed. A third FAIL for the same reason goes to the pile.
+
+### 2026-12-20 09:50 MST · FAIL
+Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803) (squash, merged 05:44 MST); live bundle on findyourtoptalent.com now carries the code (`cardLines` in assets/index-7EePUKR_.js, chunk ShopOpen-DcWGbSIs.js). Walked by an independent browser reviewer, signed out, desktop only: (A) first-time player by taps, (B) tester on direct URLs, EN/RU/ES.
+- **Contract / Accept** (every live card in /shop and the learning space shows all three lines in EN/RU/ES; no card over three short lines; both etalons name the three lines): **FAIL.**
+  - PASS: the 8 course cards at /game/learn/courses show «For whom / How it works / The shift» (RU: ДЛЯ КОГО / КАК ЭТО УСТРОЕНО / СДВИГ; ES: PARA QUIÉN / CÓMO FUNCIONA / EL CAMBIO) with the Когда · Было: мог · Стало: могу form, in all three languages. Etalon files (shop concept/editor, course-as-app) are in the PR.
+  - **FAIL: the shop cards carry none of the three lines.** /game/marketplace/shop shows three example offer cards (With your AI / With the author / In the author's container) with only a title, price and one line, in EN, RU and ES.
+  - **FAIL: «no card over three short lines».** The shift line alone is 24–33 words and wraps to three visual lines; a course card body is 10–14 visual lines. «Three short lines» is read as three lines that fit, not three paragraphs.
+- **1 · Player path and quests: PASS.** It is the place where a course is chosen.
+- **2 · Shift in rule 11 form: PASS.** Each course shift is Когда · Было: мог · Стало: могу.
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check, plain words: PASS** for the lines seen; no hype.
+- **5 · Design to the etalon bar: FAIL.** Cards are calm and readable, but uneven heights, Start buttons at different depths and missing on five cards, and the right-aligned meta text of locked rows runs to the card border.
+- **6 · Live walk: FAIL on desktop; phone NOT checked** (the review browser cannot resize; builder's phone screenshots are in the PR). Guest path to the shop: Start, New game, Village, Market (4 taps); to courses 6 taps; the Market rail button is disabled on learning pages. English leaks into RU and ES on the courses page (heading, subtitle, filters, tags, Start, course titles) and on course detail pages.
+- **Fix:** (1) put the three lines on every shop card, or say in the row which cards are exempt (the example offers); (2) shorten each line so a card is three short lines (cut the shift to the shortest Когда/Было/Стало that still reads); (3) translate the courses page chrome and the card tags in RU and ES; (4) align the locked-row meta text inside the card and give every card a Start or waitlist button at the same depth; (5) then set the row to «merged … waits on the judge» again.
+
+<a id="row-9"></a>
+## Row 9 · Console visual design
+
+### 2026-12-19 21:37 MST · PASS for slice 2 (the oracle surface, PR #789); the row is not done, slices 3 to 6 are not built
+Checked: PR #789 ([link](https://github.com/alexanderkonst/evolver-grid-site/pull/789), squash c685ecb), contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md#row-9--console-visual-design), design doc [visual-design-v0.md](../specs/console/visual-design-v0.md) §6a, the six Bar conditions. Live bundle on findyourtoptalent.com carries the slice (`instrument-footer`, `air-arc`, `yourAiInstrument.you` found in assets/index-DC2us1NS.js). Walked by two independent browser reviewers, desktop only: (A) signed out as a first-time player, (B) signed in with a saved account as a tester, read-only, no message sent.
+- Contract (Когда · Было: мог · Стало: могу): PASS for the slice. The panel opens from the My AI pin; header is back, crystal, title, close; the Console tab shows a dial with five stations, «LAP 1 · 0 OF 5», one lit next move and four dashed locked stations with lock lines. The doc order synthesis, design, build is on file (visual-design-v0.md, #763 and #789). Row-level acceptance is NOT met yet: slices 3 to 6 (§7) are unbuilt.
+- 1 · Serves the player path and quests: PASS. It is the player's own AI and Console chain, the place where the next move is shown.
+- 2 · Shift on the skill tree in rule 11 form: PASS. Contract in the doc §0 and in the row contract; the slice shows no new shift of its own.
+- 3 · Hidden initiation without naming it: n.a. for a restyle; nothing named, nothing removed.
+- 4 · Cult check, plain words: PASS. «I'm on every screen. Write to me, or open an app below.» No hype, no emoji; RU and ES panel text complete.
+- 5 · Design to the etalon bar: PASS with notes. One material (glass over the blurred world), engraved arc, unboxed conversation lines, dashed locked stations; legible over dark and bright parts of the world. Notes: the Conversation tab is empty until the player writes; the tab does not remember the last tab; no deep link.
+- 6 · Walked live, tester and first-time player, phone and desktop: PASS on desktop, phone NOT checked (the review browser cannot resize or emulate a phone). First-time guest: the pin answers «Your instrument isn't with you yet» until top talent, mission and assets are saved, so a signed-out newcomer cannot see the panel; this is the existing design gate, not a slice 2 bug. Builder's own phone screenshots (390x844) are in the PR.
+- Walk (tester + first-time person, phone + desktop): partial, as above.
+- Fix (small, none blocks): ES «Vibe Code» left in English; the tab pills, replay icon, back and close look under 44 px in the screenshots (the code says 44; measure on a phone); the moon-dial «Clock finish: Moonlit clay. Tap for next» is English in RU and ES (outside this slice, noted for row 12); accessible names of locked stations run label and state together.
+- Status: the row stays «in progress»; this verdict covers slice 2 only. Each next slice is judged on its own, and the row becomes done after slices 3 to 6 or after a decision to cut them.
+
 <a id="row-15"></a>
 ## Row 15 · Honest judge
 
@@ -67,6 +195,26 @@ Checked: PR [#752](https://github.com/alexanderkonst/evolver-grid-site/pull/752)
 <a id="row-4b"></a>
 ## Row 4b · Player path v1 and quests
 
+### 2026-12-20 01:20 MST · PASS
+Checked: the file [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md) in place on main and the third pass of links (fetched each file). Docs only, checked as a document. Third pass; the first FAIL (16:30) was the orphan file, the second (22:58) the missing link from the roadmap row.
+
+- **Contract** (Когда открываю доску квестов · Было: мог видеть набор задач без пути · Стало: могу пройти один лунный круг по квестам, где каждый квест это один шаг на линии Уникальности со своим сдвигом): **PASS.** File exists in docs/02-strategy (39 KB), marked «Evolver draft, not canon», Sasha writes the final path after 2027-01-05.
+- **1 · Player path and quests: PASS.** **2 · Shifts: PASS** (unchanged from the earlier passes, quoted from the line). **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design / document bar: PASS.** The file is now linked from the roadmap (row 4b cell, link ./player-path-v1-quests-2026-12.md), from the template router, from the core loop and from the Uniqueness line (each fetched, 1 mention each), and links back to all four in its «Linked from» line. The previous FAIL reason is fixed.
+- **6 · Live walk: not applicable, docs only.**
+
+### 2026-12-19 22:58 MST · FAIL
+Checked: PR [#792](https://github.com/alexanderkonst/evolver-grid-site/pull/792) (merged 22:46 MST), [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md). Docs only. Second pass; the first FAIL (16:30) was the orphan file.
+
+- **Fixed since the first FAIL:** the file is now linked from the template router, the core loop §5 and the Uniqueness line §6.1 (checked by fetching each file), and it carries a «Linked from» line.
+- **1 · Player path and quests: PASS.** Unchanged: eight quests on the Uniqueness line.
+- **2 · Shifts on the skill tree: PASS.** Unchanged, quoted from the line.
+- **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design / document bar: FAIL.** The first fix list asked to link the file **from row 4b of the roadmap**. `roadmap.md` on main still has 0 mentions of `player-path-v1-quests-2026-12` (grep), and PR #792 touched no roadmap file. The file's own line «Linked from: roadmap row 4b» is therefore not true: a person who starts at the roadmap cannot reach the path. **Fix:** put the link to the file in the row 4b cell (or the «Step 4 in detail» block) of the roadmap table, then set the row to «merged … waits on the judge» again.
+- **6 · Live walk: not applicable, docs only.**
+- Note: the reason is narrowed (3 of 4 links now exist); a third FAIL on the missing roadmap link goes to the pile.
+
+
 ### 2026-12-19 16:30 MST · FAIL
 Checked: PR [#757](https://github.com/alexanderkonst/evolver-grid-site/pull/757) (merged 15:34), [player-path-v1-quests-2026-12.md](./player-path-v1-quests-2026-12.md). Docs only.
 
@@ -82,6 +230,38 @@ Checked: PR [#757](https://github.com/alexanderkonst/evolver-grid-site/pull/757)
 
 <a id="row-8"></a>
 ## Row 8 · Shop opens in the Village
+
+### 2026-12-20 02:35 MST · PASS (third pass)
+Checked: PR [#796](https://github.com/alexanderkonst/evolver-grid-site/pull/796) (merged 02:09 MST); live bundle on findyourtoptalent.com serves the new `ShopHall` chunk (three ways with example prices). Walked live in a browser, signed out, desktop width, as a first-time player (taps only after the home page) and as a tester (direct URLs). Phone: the browser cannot resize; the judge looked at the builder's phone screenshots in `docs/specs/shop/qa/` (round3-phone-*) and saw no clipping, but did not walk the phone live.
+
+- **Contract** (Когда хочу найти, что предлагают в игре · Было: мог увидеть предложения только вне игры · Стало: могу зайти в магазин в Деревне и увидеть цену по лестнице Фибоначчи): **met.**
+  - PASS: one tap from the Village map (MARKET, «SHOP OPEN») lands in the Shop hall; the first screen shows the ladder line (Free, $1 … $6,765) and three example prices (Free / $55 / $233, marked «An example, not a real shop»).
+  - PASS: «Open my shop» gives three dropdowns with the 20-step ladder, «Бесплатно (0)» / «Gratis (0)» in RU and ES, no payment step.
+  - PASS: «NOT OPEN YET» appears only under the five truly locked doors on the map; not on the Shop hall; locked side-pane doors each have their own line and a lock mark.
+  - PASS: both direct URLs `/game/marketplace/shop` and `/shop/open` load signed out.
+- **1 · Player path and quests: PASS.** Home → START → NEW GAME → SKIP INTRO → ← VILLAGE → MARKET: shop in one tap from the map.
+- **2 · Shifts on the skill tree: PASS.** No new shift claimed.
+- **3 · Hidden initiation: PASS (not named).**
+- **4 · Cult check: PASS.** A new player finds the door, sees a price at once, no dead door under an «open» label.
+- **5 · Design to the etalon bar: PASS.** Photo, serif headings, consistent spacing; judged finished.
+- **6 · Live walk: PASS with a limit.** Desktop done as player and tester; phone checked from the builder's screenshots only.
+- **Not counted against the row (polish):** SKIP INTRO leaves the player at Entry Portal, one extra «← Village» tap; «open» used in two senses («Shop open» vs «This wing opens with its first shop»); screen-reader names run label and description together; some English strings on the ES map; «Founder-Market Fit» untranslated in RU/ES; RU «Занятие» for a session.
+
+### 2026-12-20 00:00 MST · FAIL (second pass)
+Checked: PR [#791](https://github.com/alexanderkonst/evolver-grid-site/pull/791) (fix, merged 23:11 MST 2026-12-19); live site findyourtoptalent.com walked in a browser, signed out, **desktop width only** (the browser cannot resize; the builder's phone screenshots in `docs/specs/shop/qa/` were not independently checked). First-time player by taps: Home → START → NEW GAME → SKIP INTRO → Village map → MARKET door → Shop door → Shop hall → OPEN MY SHOP. Tester on direct URLs `/game/marketplace/shop` and `/game/marketplace/shop/open`: both load signed out.
+
+- **Contract** (Когда хочу найти, что предлагают в игре · Было: мог увидеть предложения только вне игры · Стало: могу зайти в магазин в Деревне и увидеть цену по лестнице Фибоначчи): **partly met, fails on two points.**
+  - PASS: the Market door on the map is now open («SHOP OPEN»); the Shop door is first in the Market pane; the three dropdowns hold the 20-step ladder, «Free (0)» reads «Бесплатно (0)» / «Gratis (0)» in RU and ES; the hall headline is now «Three ways to take an offer»; no payment step.
+  - FAIL: acceptance says «one tap from the map»; the walk takes **two** taps (map → Market hall → Shop door). The row text itself says «two taps».
+  - FAIL: the Market hall body contradicts its own open door: heading «MARKET», «Opens when your offer is saved. Inside: your shop, and the shops of other residents.», «NOT OPEN YET». The same sentence is copied onto four disabled side-pane doors (Overview / My Products / Private Founder-Market Fit Session / My Public Page), run together with the door names («My ProductsOpens when…»). Locked doors carry no lock mark.
+- **1 · Player path and quests: PASS.** The shop is now reachable by taps from the Village map.
+- **2 · Shifts on the skill tree: PASS.** No new shift claimed.
+- **3 · Hidden initiation: PASS (not named).**
+- **4 · Cult check: FAIL.** A player who enters Market meets «NOT OPEN YET» under a door marked open; the first screen of the Shop shows no price at all, the ladder appears only one tap later.
+- **5 · Design to the etalon bar: PASS.** Finished look: a real photograph per hall, serif headings, consistent spacing; weak points are the stub Market body and the repeated door text (counted in 4).
+- **6 · Live walk: FAIL.** Desktop done as player and as tester; phone not walked by the judge (no resize); the row needs a phone pass.
+- **Not counted against the row:** Escape leaves the hall to /village; tab titles mix two patterns («Find Your Top Talent | Shop»).
+- **Fix for @claude:** (1) put the Shop door on the Village map itself (one tap), or open Market straight into the Shop hall; (2) replace the Market hall body so it does not say «NOT OPEN YET»; give each disabled door its own line and a visible lock mark; (3) show one Fibonacci price example on the Shop hall's first screen; (4) re-attach the phone screenshots after the change. Then set the row to «merged … waits on the judge» again.
 
 ### 2026-12-19 16:30 MST · FAIL
 Checked: PR [#764](https://github.com/alexanderkonst/evolver-grid-site/pull/764) (merged 16:11); live bundle on findyourtoptalent.com contains `ShopHall` and `ShopOpen` (published). Walked live, signed out, desktop (~1280 px), as a first-time player and as a tester.
@@ -123,6 +303,15 @@ Checked: PR [#771](https://github.com/alexanderkonst/evolver-grid-site/pull/771)
 
 <a id="row-18"></a>
 ## Row 18 · Knowledge graph: import the 495 concepts and groom
+
+### 2026-12-19 22:58 MST · FAIL
+Checked: PR [#793](https://github.com/alexanderkonst/evolver-grid-site/pull/793) (merged 22:46 MST): [graph README](../core/synthesis/graph/README.md). Second pass.
+
+- **Contract:** **FAIL, same reason as 19:28.** «495 nodes present in the graph (alexanderkonst/knowledgegraph)»: still not loaded; the README says «the row's "present in the graph" is still not true», and the builder's token still gets 404 on that repo.
+- **Fixed since the first FAIL:** the duplicates question is decided (logical merge, 47 rows with `merged_into`, 448 distinct concepts) and written into the README; the checker has an export mode.
+- **1–2 · n.a. 3 · PASS. 4 · PASS. 5 · docs bar PASS. 6 · n.a. (docs, data).**
+- **Result:** second FAIL on the same reason, so the row is in `autopilot-pile.md` (line of 22:15 MST: the Claude GitHub app needs access to knowledgegraph) and is not judged again until the load is done.
+
 
 ### 2026-12-19 19:28 MST · FAIL
 Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784) (merged 19:12 MST): [graph README](../core/synthesis/graph/README.md), nodes.csv, anchors.csv, edges.csv, build_graph.py, check_graph.py, docs_index line. Docs and data only. Re-ran the builder's link check on main with the 25 home files fetched: `PASS` (495 nodes, 156 anchors, 1,566 edges, 0 orphans). Listed [alexanderkonst/knowledgegraph](https://github.com/alexanderkonst/knowledgegraph) (private, reachable with the judge's access): last commit 2026-12-16 22:23 MST, no import in it.
@@ -187,6 +376,38 @@ Checked: PR [#785](https://github.com/alexanderkonst/evolver-grid-site/pull/785)
 <a id="row-6"></a>
 ## Row 6 · $37 upgrade-shift
 
+### 2026-12-20 05:10 MST · PASS (third pass)
+Checked: PR [#798](https://github.com/alexanderkonst/evolver-grid-site/pull/798) (merged 04:11 MST) is live (favicon and share image on the site match main byte for byte; bundle carries the card). Two independent browser reviews on desktop width: signed out on /activate-top-talent, /ru/ and /es/; signed in on /zone-of-genius/appleseed in EN, RU, ES. No payment link followed.
+
+- **Contract** (Когда прочитал первое предложение и думаю, что дальше · Было: мог не понять, что даёт апгрейд · Стало: могу увидеть апгрейд как рост проявленности и решить, брать ли его): **PASS.**
+  - PASS: the card sits on the offer page right after the headline and before the $37 button, in EN, RU («03 · ПРОЯВЛЕННОСТЬ»), ES («03 · VISIBILIDAD»); the offer text around it is translated too.
+  - PASS: price and link untouched: «Leverage your top talent — $37» → buy.stripe.com/00w6oH7wo21R41XaDedEs0H in all three languages.
+  - PASS: the saved-pattern view of appleseed points to it in words («See what the $37 upgrade changes»), one tap to the offer page; the guest funnel call stays in the pile.
+  - PASS: no promise of faster income, clients or mastery.
+- **1 · Player path: PASS.** From the home page: START, NEW GAME, SKIP INTRO, START GAME, the $37 button: 5 taps to the offer page with the card.
+- **2 · Shifts: PASS.** **3 · Hidden initiation: PASS** (not named).
+- **4 · Cult check: PASS** for the card and offer. Opaque words elsewhere (not this row): «THE GAME OF BEING ME», «FMF».
+- **5 · Design: PASS** for the card (one accent, readable). Weak, not this row: the «Your Unique Offer» panel on the pattern page is near-white with pale text.
+- **6 · Live walk: PASS with a limit.** Desktop done signed out and in; phone width cannot be set in the judge's browser, so the 360 px screenshots in the PR (e2e/screenshots/759) stand for the phone.
+- Not counted against the row: the left-rail item «power-up, $37» lands on Home and looks struck through; English «Back», «Stage 4 of 7» on RU/ES app pages; picture words are baked in (not real text).
+
+### 2026-12-20 01:20 MST · FAIL (second pass)
+Checked: PR [#790](https://github.com/alexanderkonst/evolver-grid-site/pull/790) (merged 23:14 MST), live bundle (builds `uniqueness-visibility.${lang}.png`), RU and ES card pictures return 200 at /infographics/zone-of-genius/uniqueness-visibility.ru.png and .es.png. Three independent browser reviews on desktop width: signed-out first-time player (22 taps to the assessment reveal), signed-out direct URLs, signed in with the owner's saved login (appleseed and activate-top-talent in EN, RU, ES). No payment link followed.
+
+- **Fixed since the first FAIL:** the RU and ES card pictures exist and are fully translated (RU «03 · ПРОЯВЛЕННОСТЬ», ES «03 · VISIBILIDAD»); the PR carries 360 px screenshots (e2e/screenshots/759). Price and Stripe link unchanged: «Leverage your top talent — $37» → buy.stripe.com/00w6oH7wo21R41XaDedEs0H.
+- **Contract** (Когда прочитал первое предложение и думаю, что дальше · Было: мог не понять, что даёт апгрейд · Стало: могу увидеть апгрейд как рост проявленности и решить, брать ли его): **FAIL.** The judge could not see the card in any place a person can reach it.
+  - The signed-in appleseed page for an account with a saved result shows «Your pattern is still here», the unique-offer button and no $37 option and no When / Was / Became card, in EN, RU and ES.
+  - The offer page /activate-top-talent shows the $37 link with no card above it; no page the judge reached references uniqueness-visibility.
+  - The guest reveal (/zone-of-genius/assessment/step-4) shows no $37 option and no message about where it appears (the row says this is a funnel call, in the pile; the second fix item allowed that if the row said why: it does, but the player still meets a dead end).
+  - The offer page /ru/ and /es/activate-top-talent keeps the whole offer in English next to a translated rail.
+- **1 · Player path and quests: FAIL.** The $37 option is not reachable by taps for a guest, and for a signed-in player with a saved result the card is not shown.
+- **2 · Shifts: PASS.** **3 · Hidden initiation: PASS** (not named).
+- **4 · Cult check: PASS for the picture** (RU and ES are now in the player's language); the offer page around it stays English in RU and ES.
+- **5 · Design: PASS** for the picture (finished, one accent, real photo). Phone legibility is judged from the builder's 360 px screenshots only.
+- **6 · Live walk: FAIL.** Desktop done three times; the phone width cannot be set in the judge's browser and the card was not seen live, so the walk does not show the contract.
+- **Fix:** (1) show the card where a player sees the $37 option on every path that has one: fresh reveal (signed in), the saved-pattern view of appleseed and /activate-top-talent, with RU and ES; or point the guest and saved-pattern views to the page that has it, in words; (2) translate the /ru/ and /es/ offer text; (3) name in the issue the exact URL and account state where the card shows, so the judge can open it; (4) then set the row to «merged … waits on the judge» again.
+- Note: this is the second FAIL on this row; the first reasons (English picture in RU and ES) are fixed, the new reason is that the card is not found live. A third FAIL for «card not reachable» goes to the pile.
+
 ### 2026-12-19 20:50 MST · FAIL
 Checked: PR [#762](https://github.com/alexanderkonst/evolver-grid-site/pull/762) (merged 19:33 MST, issue #759); live bundle `assets/index-DPITuR_p.js` contains `uniqueness-visibility`; the card image `/infographics/book/see-yourself/uniqueness-visibility.png` returns 200 (1080×1350). Walked in a browser on desktop width only: (a) signed out, first-time player from the home page by taps, 26 taps to the assessment reveal; (b) signed in (the owner's saved login), the reveal page `/zone-of-genius/appleseed`, EN, RU, ES, with a reload. No payment link followed.
 
@@ -204,3 +425,63 @@ Checked: PR [#762](https://github.com/alexanderkonst/evolver-grid-site/pull/762)
 - **6 · Live walk: FAIL.** Desktop done twice (guest and signed in); phone not done; the guest path to the $37 option does not exist on the assessment route.
 - Not counted against the row: the sidebar item «power-up, $37» leads to a page without the option; `?path=build` is dropped by the app's own redirect; both older.
 - **Fix:** (1) make RU and ES variants of the card (or put the card's words in the page text and keep the picture wordless), (2) make the assessment reveal show the same option and card, or say in the row that it is shown only after sign-in and why, (3) attach phone-width screenshots of both reveal pages to the issue (the e2e phone project can produce them), and make the eyebrow and labels larger so they read at 360 px, (4) then set the row to «merged … waits on the judge» again.
+
+---
+
+<a id="row-14"></a>
+
+## Row 14 · Homes for three design etalons
+
+### 2026-12-19 22:05 MST · PASS
+Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767) on main (docs and `public/etalons.json` only): [door-sign.md](../templates/door-sign.md), [design-process.md](../templates/design-process.md), [lightweight-3d-objects.md](../templates/lightweight-3d-objects.md). Judged as documents, read-only; no browser walk, the row has no screen.
+
+- **Contract: PASS.** Когда делаю вывеску, процесс дизайна или лёгкий 3D-объект · Было: каждый раз заново · Стало: открываю один эталон из роутера.
+  - PASS: three files in `docs/templates/`, each with `protocol: etalon/v1` front matter, `parent: meta-template`, and a `template-creation.md` reference (2 each).
+  - PASS: the router lists all three (lines for design-process, door-sign, lightweight-3d-objects); `registry.md`, `README.md` and `public/etalons.json` list them too. Not orphans.
+  - PASS: `cult-icon.md` and `hand-letters/DECISIONS.md` point to `door-sign.md`; the other references in `hand-letters/RESTORATION.md` and `kit/README.md` were touched too.
+  - PASS: design-process step 2 links `conceptual-architecture.md`; all 15 relative links in the three files resolve (HTTP 200, checked by script).
+  - PASS: Sasha's words are verbatim: 11 quotes (door sign 2026-12-08, design-process six steps and the two later additions, 3D 2026-11-27) found in the files by exact string match.
+  - PASS: the 3D file is written from the code: `ElementCrystal.tsx` and `AirOctahedron.tsx` exist (in `src/components/game/`), and the light vector `[-0.45, 0.6, 0.66]` it describes is in both sources.
+- **1 · Player path and quests: n.a.** Design-process docs for the builder, not a player screen; they serve the path by making its pieces (the door sign, the crystals) repeatable.
+- **2 · Shifts on the skill tree: PASS.** Each file opens with Когда · Было · Стало.
+- **3 · Hidden initiation: PASS (not named).** The door sign is a threshold, nothing says «initiation».
+- **4 · Cult check: PASS.** Plain words; each file states the first run (Я / I / YO letters; the element crystals).
+- **5 · Design to the etalon bar: PASS.** Files follow the etalon template (front matter, wizard, calibration); marked DRAFT v0.1 awaiting Sasha's yes, which is honest.
+- **6 · Live walk: n.a.** Docs only, contract says Bar 6 not applicable.
+- **Notes (not failing):** the 3D file names the components without their folder (`src/components/game/`); worth adding. Row says «two references to the Door Sign»; both point to the file.
+
+---
+
+<a id="row-26"></a>
+## Row 26 · Site logo from our hand-drawn logos, in gold
+
+### 2026-12-20 05:10 MST · FAIL (second, same reasons as the first)
+Checked: PR [#799](https://github.com/alexanderkonst/evolver-grid-site/pull/799) (merged 04:11 MST) is live (favicon-32x32 and opengraph-image-v6.png on the site equal main byte for byte). Independent browser review, signed out, desktop width: home to the game shell in EN, RU, ES by taps; the image files opened directly. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL** on two items that failed the first time too.
+  - PASS: the hand-drawn gold mark is textured, not flattened, in EN, RU, ES; the ES «YO» is all gold now (the silver letter is fixed).
+  - PASS: the share image is readable: mark row, «FIND YOUR TOP TALENT», tagline «Productize it. Find your people.».
+  - FAIL «gold logo live in header»: the shell shows the old gold geometric medallion beside the hand mark, and the medallion is the only mark in the reception top bar; the hand mark sits in the left rail, not a header.
+  - FAIL «favicon … transparent, crisp at 16 px»: favicon-16, -32, .ico and the app icon are gold on an opaque near-white plate; at 16 px the strokes merge.
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.**
+- **4 · Cult check: PASS** for the mark; two marks side by side is still not one logo system.
+- **5 · Design: FAIL.** The medallion and the hand mark both ship; an old «YOU be original.» watermark with a medallion stays bottom right.
+- **6 · Live walk: FAIL.** Desktop done; phone not walked.
+- **Result:** second FAIL for the same reasons (medallion kept, favicon on a white plate). Sent to the pile; the loop stops judging this row.
+- Not counted: English body text and titles on /ru and /es home are older and belong to other rows.
+
+### 2026-12-20 01:20 MST · FAIL
+Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795) (merged 00:14 MST, 48 files), live site: favicon-32x32, apple-touch-icon and opengraph-image-v6.png on findyourtoptalent.com are byte-identical to the PR's files (md5), the bundle carries gold-mark-en / ru / es. Walked by an independent browser reviewer, signed out, from the home page by taps, EN, RU, ES, desktop width.
+
+- **Contract (Accept):** **FAIL** on four items.
+  - PASS: a gold hand-drawn mark is the hero of the home page in EN, RU, ES, on a transparent background, crisp; the before/after files are kept in the PR.
+  - FAIL «gold logo live in header»: the game shell top bar shows a small round medallion (gold ring, wireframe icosahedron) on a dark disc, soft at ~30 px; it is not the hand-drawn mark. The home page has no header logo.
+  - FAIL «favicon … crisp at 16 px, transparent background»: favicon-32x32.png is a gold glyph on a white square.
+  - FAIL «gold … on EN/RU/ES»: the ES hero mark is two-tone, «Y» gold and «O» silver.
+  - FAIL «share image updated»: opengraph-image-v6.png is a dark rectangle with four gold runes, no name or tagline, unreadable to an outsider.
+  - Not checked: mobile (the judge's browser cannot set phone width; the PR has 360 px screenshots, not walked live).
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS for the hero** (temple, runes, crystal), **FAIL as a system**: the mark changes shape between hero and top bar.
+- **5 · Design: FAIL.** The logo system is not finished: two different marks, a white-box favicon, a half-silver ES mark, an unreadable share image.
+- **6 · Live walk: FAIL.** Desktop done; phone not done.
+- Not counted against the row: untranslated English body text on /ru and /es home and English tab titles are older and belong to other rows.
+- **Fix:** (1) use the hand-drawn gold mark in the shell top bar (or say in DECISIONS.md why the medallion stays and drop «header» from the Accept); (2) favicon and app icon on a transparent background, checked at 16 px; (3) the ES mark all gold; (4) a share image with the mark and the site name; (5) attach phone-width screenshots of the header; (6) then set the row to «merged … waits on the judge» again.

@@ -26,14 +26,14 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **Lens:** Ideal Forms (one sign per thing, made once, right) with Unity (meaning, geometry, material and light say one thing).
 - **Shift carried:** **was:** icons drawn as tidy silhouettes by family rules (v3: one shape, one line weight, ~70% fill), good enough for a mid-quality RPG. **now:** every icon is a small art object: the reading of the thing's code, carried in layers, in real materials, with a living hand. **check:** Sasha, seeing it cold, says «культово» (or a word of that weight); and a stranger can name one layer of meaning without being told.
 - **What emerges:** one visual language for every Skill Tree node, app, power and element across the game and the site, at the level of the exemplars.
-- **As a part of the whole:** the icon layer of the design etalons; siblings [infographic.md](./infographic.md) (cards), the Door Sign etalon (hand words), [digital-initiation.md](./digital-initiation.md) (icons as initiation marks), [course-as-app.md](./course-as-app.md) (app icons).
+- **As a part of the whole:** the icon layer of the design etalons; siblings [infographic.md](./infographic.md) (cards), [door-sign.md](./door-sign.md) (hand words), [digital-initiation.md](./digital-initiation.md) (icons as initiation marks), [course-as-app.md](./course-as-app.md) (app icons).
 - **Status:** draft, not yet run on a real job.
 
 ### Awakened holon: four fields (§6a)
 - **Input:** Sasha's reading of the thing's code in his words (W1), and either his own hand sketch (way A) or his pick among three AI sketches (way B), measured against the frozen exemplars E1 to E4.
 - **Output:** One icon per thing (RGBA 1024 and @128, per theme) with its DNA card: one visual language for every Skill Tree node, app, power and element across the game and the site.
 - **Examples:** pending (two real anonymized results of completed runs, anonymous by default)
-- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); born by [template-creation.md](./template-creation.md); the icon layer of the design etalons, beside [infographic.md](./infographic.md), the Door Sign etalon, [digital-initiation.md](./digital-initiation.md) and [course-as-app.md](./course-as-app.md).
+- **Place:** L2 · Content & Transmission, parent [meta-template.md](./meta-template.md); born by [template-creation.md](./template-creation.md); the icon layer of the design etalons, beside [infographic.md](./infographic.md), [door-sign.md](./door-sign.md), [digital-initiation.md](./digital-initiation.md) and [course-as-app.md](./course-as-app.md).
 
 ## 1 · Exemplars (frozen, the measure)
 Every new icon is compared with these, side by side. Sheet: `etalon/cult-icons/exemplars-sheet.jpg`.
