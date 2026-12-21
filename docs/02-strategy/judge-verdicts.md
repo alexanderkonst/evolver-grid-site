@@ -8,6 +8,25 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-27"></a>
+## Row 27 · J8 without a 1:1 with Sasha: «before FMF: video, questions, ready?»
+
+### 2026-12-20 20:50 MST · FAIL
+Checked: PR [#817](https://github.com/alexanderkonst/evolver-grid-site/pull/817) is live (the main bundle carries «Know if you are ready for FMF»). Independent browser review, signed out, desktop width: walk A from the home page by taps (13 taps to step 8), walk B on direct URLs (/game/journey, /game/learn, /fmf, /game/your-ai, /game/journey/quest/webinar), EN, RU, ES. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL** on two items.
+  - PASS: no cal.com or personal-calendar link anywhere in the journey, step 8 or the FMF page, in EN, RU, ES. The FMF bridge «Not sure yet?» points to step 8.
+  - PASS: the talk loads and plays; My AI opens signed out; «Not yet» works and shows a retry-later line.
+  - FAIL «RU/ES»: after «Yes» the card «Save your character» (email, Save, Not now) is English-only in RU and ES; the body of the FMF page in RU/ES is English too.
+  - FAIL «step 8 completes»: signed out, «Yes» does not open step 9 / FMF; it swaps the question for the email card. Completion through an account was not walked, so «step 8 completes with no Sasha in the loop» is not shown.
+- **1 · Player path: FAIL.** Step 8 is missing from the /game/learn path; the line «Next on your path: FMF…» is not a link; numbering jumps 5 to J8 with J8-J10 open while 2-5 are locked; My AI is absent from the rail on step 8.
+- **2 · Shifts: PASS.** The contract shift is on the page in the doc and the step reads as «see, ask, decide».
+- **3 · Hidden initiation: PASS.**
+- **4 · Cult check: PASS.** Not pushy, no founder worship.
+- **5 · Design: FAIL (minor).** Label «6 MIN» against a 5:50 video; the video is a stand-in (English, from the Private Session page), already in the pile.
+- **6 · Live walk: FAIL.** Desktop done; phone not walked; the walk ends at the capture card.
+- **Fix list:** translate the «Save your character» card (RU, ES) and the FMF page body; let «Yes» open step 9 signed out, or show the card only after step 9 opens; add step 8 to /game/learn; make «Next on your path» a link; fix the «6 MIN» label; then set the row to «merged … waits on the judge» again.
+
 <a id="row-25"></a>
 ## Row 25 · One launch sequence for players and ToE scientists
 
