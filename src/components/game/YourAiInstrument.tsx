@@ -77,9 +77,10 @@ const HAIRLINE = "rgba(188,215,230,0.18)";
 const SERIF = "'Cormorant Garamond', serif";
 const EASE = "cubic-bezier(0.22, 0.8, 0.24, 1)";
 
-/** Tour zoom, by scale and light: the lit group grows a little, the rest recede and dim. Groups span the
- *  panel width, so growing one past ~1.06 would clip it; the contrast between the two does the zooming. */
-const TOUR_SCALE_IN = 1.06;
+/** Tour zoom, by scale and light: the lit group holds its size, the rest recede and dim. A group spans the
+ *  panel (or its scroll box) edge to edge, so any growth clips its first and last letters (judge 2026-12-21
+ *  06:20 MST: «CONSOLE» read «QSOLE»); the contrast between the lit and the receded does the zooming. */
+const TOUR_SCALE_IN = 1;
 const TOUR_SCALE_OUT = 0.92;
 
 /** The raised crystal's size, CSS px: from the shorter viewport side, clamped (`crystalPx`), live on resize and rotation. */
@@ -532,6 +533,7 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const lastFaceRef = useRef<ElementKey>("air");
   const wasRaisedRef = useRef(false);
+  const closedFromFaceRef = useRef(false);
 
   const moveMs = reduced ? OPEN_REDUCED_MS : OPEN_MS;
 
@@ -689,6 +691,10 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
   const bodies = VILLAGE_ELEMENTS.filter((e) => e.key !== "air");
   const FaceComponent = getFace(model.face ?? lastFaceRef.current);
   const inFace = model.state === "face";
+  // Judge 2026-12-21 06:20 MST, fix 2: a close from a face is the iris closing into the crystal (Δ9). The stage
+  // (the crystal, its label, the arc) must not fade back in under it, or it shows as a blurred ghost that then pops.
+  if (raised) closedFromFaceRef.current = inFace;
+  const irisClose = !raised && closedFromFaceRef.current;
   const airFace = (model.face ?? lastFaceRef.current) === "air";
   const bodyStyle = (i: number, locked: boolean): React.CSSProperties => {
     const { x, y } = bodyAnchor(i, locked, arcRadius, airPx, window.innerHeight);
@@ -767,7 +773,7 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
                 left: -airPx / 2,
                 top: -airPx / 2,
                 width: airPx,
-                opacity: inFace ? 0 : 1,
+                opacity: inFace || irisClose ? 0 : 1,
                 transformOrigin: "center",
                 // The crystal rises from the glyph and turns one face to the player.
                 transform: shown || reduced ? "none" : `translate(${rise.dx}px, ${rise.dy}px) scale(0.78) rotate(-40deg)`,

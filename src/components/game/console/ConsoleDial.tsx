@@ -14,11 +14,13 @@ import { dialModel, stationAngle, stationPoint } from "@/lib/console/dial";
 import { buttonOf, type ButtonId, type ChainState, type ConsoleLocale } from "@/lib/console/phoenixChain";
 import { ACCENT, HAIRLINE, INK, MUTED, PANEL, SERIF, SUBHEAD } from "./consoleTheme";
 
-const SIZE = "h-[104px] w-[104px] sm:h-[128px] sm:w-[128px]";
+// Judge 2026-12-21 06:20 MST, fix 4: the drawn station is about the size of its 44 px door (148 px dial: 1 unit = 1.23 px,
+// so r 15 = 37 px and r 17 = 42 px; on desktop 160 px: 40 and 45 px). What is drawn is what is pressed.
+const SIZE = "h-[148px] w-[148px] sm:h-[160px] sm:w-[160px]";
 
 const C = 60; // centre of the 120 × 120 viewBox
 const RING = 44; // radius the stations sit on
-const NEEDLE = 29; // the needle stops short of the lit station's ring
+const NEEDLE = 24; // the needle stops short of the lit station's ring (44 - 17 = 27 from the centre, minus a gap)
 
 type Props = { chain: ChainState; locale: ConsoleLocale; onStation?: (id: ButtonId) => void; flash?: ButtonId | null };
 
@@ -39,15 +41,15 @@ const ConsoleDial = ({ chain, locale, onStation, flash = null }: Props) => {
             const p = stationPoint(s.id, C, C, RING);
             return (
               <g key={s.id} data-station-state={s.state}>
-                {s.state === "done" && <circle cx={p.x} cy={p.y} r={6.5} fill={ACCENT} />}
+                {s.state === "done" && <circle cx={p.x} cy={p.y} r={15} fill={ACCENT} />}
                 {s.state === "current" && (
                   <>
-                    <circle cx={p.x} cy={p.y} r={9} fill={PANEL} stroke={ACCENT} strokeWidth={2} />
-                    <circle cx={p.x} cy={p.y} r={3} fill={ACCENT} />
+                    <circle cx={p.x} cy={p.y} r={16.5} fill={PANEL} stroke={ACCENT} strokeWidth={2} />
+                    <circle cx={p.x} cy={p.y} r={5} fill={ACCENT} />
                   </>
                 )}
                 {s.state === "closed" && (
-                  <circle cx={p.x} cy={p.y} r={6} fill="none" stroke={MUTED} strokeWidth={1.25} strokeDasharray="2 2.6" />
+                  <circle cx={p.x} cy={p.y} r={15} fill="none" stroke={MUTED} strokeWidth={1.25} strokeDasharray="3 3.4" />
                 )}
               </g>
             );
@@ -61,7 +63,7 @@ const ConsoleDial = ({ chain, locale, onStation, flash = null }: Props) => {
               data-station={flash}
               cx={stationPoint(flash, C, C, RING).x}
               cy={stationPoint(flash, C, C, RING).y}
-              r={13}
+              r={20}
               fill="none"
               stroke={ACCENT}
               strokeWidth={1.5}

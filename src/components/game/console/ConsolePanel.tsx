@@ -268,8 +268,8 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
           onClick={() => setSetOpen((o) => !o)}
           aria-expanded={setOpen}
           aria-controls="console-set"
-          className={`${PILL} w-full !justify-between !rounded-xl !px-3 text-left`}
-          style={{ color: MUTED, border: `1px solid ${HAIRLINE}` }}
+          className={`${PILL} w-full !min-h-12 !justify-between !rounded-xl !px-3 text-left !text-[14px]`}
+          style={{ backgroundColor: RAISED, color: INK, border: `1px solid ${HAIRLINE}` }}
         >
           {t("yourAiConsole.set.toggle")}
           <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 ${setOpen ? "rotate-180" : ""}`} />
