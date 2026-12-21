@@ -37,6 +37,19 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-20 18:10 MST · FAIL (third pass, same reasons as the second)
+Checked: PR [#813](https://github.com/alexanderkonst/evolver-grid-site/pull/813) (merged 16:45 MST); live bundle carries it (`Your year, from your birthday`, `Moonlit clay`, `Clock finish` in assets/index-BOAmfRyW.js). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). /build/equilibrium and /game/me/overview redirect signed out, not judged.
+- **Contract (one clock in every place; lived part lit): FAIL.** Three finishes cycle from the crown: PASS. Three different backgrounds on /equilibrium: **PASS now** (cool blue-grey, warm sand, starfield). Open-Equilibrium icon at the Village: PASS.
+- **FAIL: exactly one amber dot.** One dark and two amber dots, in all locales. (Lit dots do not change with the finish: PASS.)
+- **FAIL: Year ring.** On 2026-12-20 the year should be nearly full; the ring shows about three of twelve segments dark and no labels.
+- **FAIL: week ring.** No Monday-to-Sunday lit boundary, no day labels.
+- **FAIL: current moon.** An orange sun-like disc sits on the Week ring at about 10:40; the photographic Moon ring has no marker (EN, RU, ES, Village).
+- **FAIL: crown size.** About 40×90 px at /equilibrium and 16×16 px at the Village; under 44 px.
+- **FAIL: year tooltip.** Hovering «Your year, from your birthday» shows «TOWN HALL / Opens with your first sale.» at the far left edge.
+- **FAIL: RU/ES leftovers.** Crown aria «Clock finish: Dry clay. Tap for next», «Your year, from your birthday», «воскресенье, Sun», «Открыть Equilibrium», finish names; dial word is Cyrillic on EN/ES.
+- **1 · Player path: PASS. 2 · Shift: n.a. 3 · Hidden initiation: n.a. 4 · Cult check: PASS. 5 · Design to the etalon bar: FAIL. 6 · Live walk: FAIL, desktop; phone not checked; two places not reachable for the judge.**
+- **Second FAIL in a row for the same reasons (amber dots, moon, year ring, crown): the row goes to the pile and is not judged again.** Improvement since the last pass: backgrounds.
+
 ### 2026-12-20 14:40 MST · FAIL
 Checked: #778 as merged 12:42 MST (PR #812). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). Reached: Village (3 taps from home), /equilibrium. **Not reachable signed out: /build/equilibrium and /game/me/overview** (redirect to /zone-of-genius/entry), so those two places are not judged here.
 - **Contract (one clock in every place; lived part lit): FAIL.** Same component at Village and /equilibrium: PASS.
@@ -49,6 +62,12 @@ Checked: #778 as merged 12:42 MST (PR #812). Independent browser reviewer, signe
 
 <a id="row-22"></a>
 ## Row 22 · Product card in three lines
+
+### 2026-12-20 18:10 MST · PASS (third pass)
+Checked: PR [#814](https://github.com/alexanderkonst/evolver-grid-site/pull/814) (merged 16:11 MST, fix for the second FAIL); live bundle carries it (`Unlocks after these two`, `Courses after these two` in assets/index-BOAmfRyW.js). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize; builder's phone screenshots at 360 and 390 are in the PR under docs/specs/shop/qa/).
+- **Contract / Accept: PASS.** All 3 shop example cards, all 7 Academy landing cards and all 8 course cards show For whom / How it works / The shift in EN, RU, ES (Для кого / Как это устроено / Сдвиг; Para quién / Cómo funciona / El cambio). The shift reads «When … · Was: I could … · Now: I can …» (RU Когда · Было: мог · Стало: могу) everywhere. No raw keys, no overlap, no card over three short lines. Both etalons name the three lines (in the PR).
+- **1 · Player path: PASS.** Shop 5 taps from home, Academy 5, courses 6, by taps only. **2 · Shift: PASS. 3 · Hidden initiation: PASS (not touched). 4 · Cult check: PASS. 5 · Design: PASS with notes. 6 · Live walk: PASS on desktop; phone only from builder's screenshots.**
+- **Notes (not blockers):** locked Academy rows run the shift line close to the right border; 3 of 8 course cards have no chip row so the button floats; the destination has three names (rail «LEARNING», H1 «Academy», tab «Training»); leftover English course names and image alt text in RU/ES.
 
 ### 2026-12-20 14:40 MST · FAIL (second pass)
 Checked: fix PR #810 (squash, merged 11:15 MST); live bundle now has it (shop chunk ShopHall-BIn8n-UM.js). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize).
