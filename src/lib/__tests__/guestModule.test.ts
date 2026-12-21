@@ -14,8 +14,9 @@ const STEP = "academy-welcome" as const;
 describe("guest module progress (issue #186)", () => {
   beforeEach(() => window.localStorage.clear());
 
-  it("knows only the Academy lesson as guest-playable", () => {
-    expect([...GUEST_STEP_IDS]).toEqual([STEP]);
+  it("knows only the Academy lesson and J8 (row 27) as guest-playable", () => {
+    expect([...GUEST_STEP_IDS]).toEqual([STEP, "webinar"]);
+    expect(isGuestStep("webinar")).toBe(true);
     expect(isGuestStep(STEP)).toBe(true);
     expect(isGuestStep("find-top-talent")).toBe(false);
     expect(isGuestStep(null)).toBe(false);

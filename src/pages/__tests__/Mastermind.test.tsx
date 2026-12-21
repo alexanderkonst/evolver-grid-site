@@ -7,7 +7,12 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invo
 vi.mock("@/components/game/GameShellV2", () => ({ default: ({ children }: { children: unknown }) => <>{children}</> }));
 vi.mock("@/components/SEO", () => ({ default: () => null }));
 vi.mock("@/components/circles/KindCircles", () => ({ default: () => null }));
-vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (_k: string, d?: string) => d ?? _k }) }));
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (k: string, d?: string | { defaultValue?: string }) => (typeof d === "string" ? d : d?.defaultValue ?? k),
+    i18n: { language: "en" },
+  }),
+}));
 
 describe("/build/fmf: Next dates (Sasha 2026-11-25)", () => {
   let html = "";

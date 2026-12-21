@@ -13,6 +13,8 @@ import { BODY_STYLE, EYEBROW_STYLE, TITLE_STYLE } from "@/pages/Library";
 import { PLACE_BACK_LINK_CLASS } from "@/components/game/VillagePlaceHeader";
 import AppIcon from "@/components/AppIcon";
 import { appIconForCourse } from "@/lib/appIcons";
+import { getJourneyModule, moduleText } from "@/data/journeyModules";
+import { questRoute } from "@/lib/questBoard";
 
 /**
  * AcademyPath — the Academy (/game/learn): the two courses we have, shown as one path
@@ -76,6 +78,8 @@ const CourseLines = ({ slug, t, compact }: { slug: string; t: TFunction; compact
     />
   );
 };
+
+const J8 = getJourneyModule("webinar");
 
 const AcademyPath = () => {
   const { t } = useTranslation();
@@ -157,6 +161,26 @@ const AcademyPath = () => {
           {String(t("academyPath.book.sub", { defaultValue: "The game journey in pictures · {{n}} cards", n: BOOK_CARDS.length }))}
         </div>
       </Link>
+
+      {/* Step 8 of the path (row 27): the short talk, My AI, and «Am I ready to commit to FMF?». No booking with anyone. */}
+      {J8 ? (
+        <Link
+          to={questRoute(J8.id)}
+          data-testid="academy-j8"
+          className="block mt-3.5 rounded-2xl p-5 text-left transition-all duration-300 liquid-glass-strong hover:scale-[1.012] hover:shadow-[0_12px_36px_-14px_rgba(10,22,40,0.25)] motion-reduce:transition-none motion-reduce:hover:scale-100"
+          style={cardStyle}
+        >
+          <div className="text-[10.5px] mb-1" style={EYEBROW_STYLE}>
+            {moduleText(J8, "eyebrow", t)}
+          </div>
+          <div className="text-lg font-semibold mb-1 leading-snug" style={{ ...TITLE_STYLE, fontWeight: 600 }}>
+            {moduleText(J8, "headline", t)}
+          </div>
+          <div className="text-sm italic" style={BODY_STYLE}>
+            {moduleText(J8, "silhouette", t)}
+          </div>
+        </Link>
+      ) : null}
 
       <section className="mt-10" aria-label={tr(t, "academyPath.nextLabel", "Courses after these two")}>
         <p className="text-[10.5px] text-center mb-3" style={EYEBROW_STYLE}>

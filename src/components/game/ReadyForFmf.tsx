@@ -69,7 +69,7 @@ const ReadyForFmf = ({ yesLabel, onYes }: Props) => {
         )}
       </div>
       <p className="mf__video-cap">
-        {title} · {t(`${KEY}.minutes`, { n: J8_TALK.minutes, defaultValue: "{{n}} min" })}
+        {title} · {J8_TALK.length}
       </p>
 
       <p className="mf__fact">

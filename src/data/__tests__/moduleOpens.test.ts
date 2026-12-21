@@ -187,6 +187,13 @@ describe("moduleOpensDoor (#639)", () => {
     }
   });
 
+  it("step 8 names FMF as next on the path, and the name is a door to step 9 (row 27)", () => {
+    const j8 = MODULES.find((m) => m.id === "webinar")!;
+    const door = moduleOpensDoor(j8)!;
+    expect(door.to).toBe("/game/journey/quest/mastermind");
+    expect(door.before + door.label + door.after).toBe(moduleOpensText(j8));
+  });
+
   it("no other next step gets a door", () => {
     expect(moduleOpensDoor(MODULES.find((m) => m.id === "discover-mission")!)).toBeNull();
     expect(moduleOpensDoor(MODULES.find((m) => m.id === "assess-qol")!)).toBeNull();
