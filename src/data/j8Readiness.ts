@@ -18,7 +18,7 @@ import { FMF_DATES } from "@/data/fmfSession";
  * the Private FMF Session page (src/pages/IgniteSession.tsx). Sasha picks the real talk from the
  * ten trainings (autopilot-pile.md); swapping it touches this constant only.
  */
-export const J8_TALK = { youtubeId: "afWWcXUqnLI", minutes: 6 } as const;
+export const J8_TALK = { youtubeId: "afWWcXUqnLI", length: "5:50" } as const;
 
 /** Layer B: where the player asks anything about the method, FMF, price, fit. */
 export const J8_ASK_PATH = "/game/your-ai";

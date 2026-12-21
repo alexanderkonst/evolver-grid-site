@@ -119,8 +119,48 @@ const SectionLabel = ({ children }: { children: string }) => (
   </p>
 );
 
+/**
+ * The page's words in the reader's language. The English above is the source and the fallback;
+ * `fmfPage.*` in src/locales/<lng>/common.json carries RU and ES (row 27: the body of this page was English in both).
+ */
+const useFmfCopy = () => {
+  const { t, i18n } = useTranslation();
+  const en = MASTERMIND_COPY;
+  const f = (key: string, english: string, params?: Record<string, string>): string =>
+    String(t(`fmfPage.${key}`, { defaultValue: english, ...params }));
+  const tagline = f("tagline", FMF_TAGLINE);
+  const dates = (d: (typeof FMF_DATES)[number]) => formatFmfDates(d, i18n.language);
+  return {
+    dates,
+    eyebrow: `FMF · ${tagline}`,
+    title: `FMF: ${tagline}`,
+    productName: en.productName,
+    promise: f("promise", en.promise),
+    formatLabel: f("formatLabel", en.formatLabel),
+    format: en.format.map((item, i) => f(`format.${i}`, item)),
+    datesLabel: f("datesLabel", en.datesLabel),
+    datesNote: f("datesNote", en.datesNote),
+    nextTag: f("nextTag", en.nextTag),
+    provisionalTag: f("provisionalTag", en.provisionalTag),
+    forLabel: f("forLabel", en.forLabel),
+    forWho: f("forWho", en.forWho),
+    flowLabel: f("flowLabel", en.flowLabel),
+    flow: en.flow.map((step, i) => ({ name: f(`flow.${i}.name`, step.name), text: step.text ? f(`flow.${i}.text`, step.text) : "" })),
+    priceLabel: f("priceLabel", en.priceLabel),
+    priceNote: f("priceNote", en.priceNote),
+    pendingNote: f("pendingNote", en.pendingNote),
+    distinction: f("distinction", en.distinction),
+    distinctionLink: f("distinctionLink", en.distinctionLink),
+    bridgeLead: f("bridgeLead", en.bridgeLead),
+    bridgeLink: f("bridgeLink", en.bridgeLink),
+    circlesHeading: f("circlesHeading", "Peer circles in the Café"),
+    seoTitle: f("seoTitle", en.seoTitle, { tagline }),
+    seoDescription: f("seoDescription", en.seoDescription, { tagline, dates: dates(NEXT_FMF) }),
+  };
+};
+
 const Mastermind = () => {
-  const c = MASTERMIND_COPY;
+  const c = useFmfCopy();
   const { t } = useTranslation();
 
   return (
@@ -216,7 +256,7 @@ const Mastermind = () => {
                       className="text-sm sm:text-base leading-relaxed"
                       style={{ color: "var(--skin-text-primary, #0a1628)" }}
                     >
-                      {formatFmfDates(d)}
+                      {c.dates(d)}
                       {d.monday === NEXT_FMF.monday ? (
                         <strong className="font-semibold"> · {c.nextTag}</strong>
                       ) : (
@@ -299,7 +339,7 @@ const Mastermind = () => {
             </p>
 
             {/* Circles hosted by villagers: the Café's mastermind-kind and Weekly circles (circles spec §9.1). Renders nothing until one exists. */}
-            <KindCircles kinds={MASTERMIND_CIRCLE_KINDS} heading="Peer circles in the Café" />
+            <KindCircles kinds={MASTERMIND_CIRCLE_KINDS} heading={c.circlesHeading} />
 
             {/* BRIDGE */}
             <p className="text-center text-sm italic leading-relaxed" style={BODY_SERIF}>
@@ -317,7 +357,9 @@ const Mastermind = () => {
 };
 
 /* Same classes/styles as IgniteSession's primary CTA anchor. */
-const MastermindCta = ({ id }: { id: string }) => (
+const MastermindCta = ({ id }: { id: string }) => {
+  const { t } = useTranslation();
+  return (
   <a
     href={MASTERMIND_CTA_HREF}
     id={id}
@@ -342,13 +384,16 @@ const MastermindCta = ({ id }: { id: string }) => (
     }}
   >
     <span style={{ textTransform: "uppercase", letterSpacing: "0.12em", fontSize: "0.88em" }}>
-      {CTA_IS_PENDING ? MASTERMIND_COPY.ctaLabelPending : MASTERMIND_COPY.ctaLabel}
+      {CTA_IS_PENDING
+        ? tr(t, "fmfPage.ctaLabelPending", MASTERMIND_COPY.ctaLabelPending)
+        : tr(t, "fmfPage.ctaLabel", MASTERMIND_COPY.ctaLabel)}
     </span>
     <ArrowRight
       className="w-4 h-4 ml-0.5 transition-transform duration-300 group-hover:translate-x-0.5"
       aria-hidden="true"
     />
   </a>
-);
+  );
+};
 
 export default Mastermind;

@@ -64,6 +64,14 @@ One-to-many, always open, Sasha appears where one hour serves many.
 - Left out on purpose: the id rename `webinar` → `open-fire` (touches the victory rows and six tests; the name «open fire» was dropped anyway), and a server-side «not yet» (device only for now).
 - Layer A is a stand-in: the 6-minute methodology overview already on the Private Session page (English). Which talk is the real one stays in the pile.
 
+### Fix after the judge FAIL 2026-12-20 20:50 MST ([verdict](./judge-verdicts.md#row-27))
+- **Signed out, «Yes» opens FMF.** J8 (`webinar`) is a guest-playable step (`GUEST_STEP_IDS` in `src/lib/guestModule.ts`): «Yes» and the 1–10 are kept in this browser, the step's outro shows, and its «Open FMF →» link goes to step 9. The «Save your character» card comes after, under the outro, and carries the answer into the account when the link is opened.
+- **RU/ES.** The card (`village.guestSave.*`) and the FMF page body (`fmfPage.*`, dates through `formatFmfDates(d, lng)`) are translated; `src/data/__tests__/j8Locales.test.ts` fails if a key is missing or still English.
+- **Learn path.** `/game/learn` carries a card for step 8 under the book card (`data-testid="academy-j8"`).
+- **«Next on your path: FMF…»** on the step 8 Intro is a link to step 9 (`DOOR_STEPS` in `src/data/moduleOpens.ts`).
+- **Label.** The caption reads the real length, `5:50` (`J8_TALK.length`), not «6 min».
+- **My AI on step 8.** The instrument (the rail's «Open your instrument») is on for `/game/journey/quest/webinar`, for a guest too (`GameShellV2`).
+
 ## Open (to pile, not to Sasha during leave)
 - Which recorded talk is layer A (from the ten trainings).
 - Who hosts the open fire when Sasha does not.

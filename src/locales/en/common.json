@@ -3962,7 +3962,6 @@
         "ready": {
           "videoTitle": "Why this game exists and what FMF changes",
           "play": "Play the talk",
-          "minutes": "{{n}} min",
           "ask": "Ask My AI anything about FMF",
           "group": "Free group call with {{host}}, {{minutes}} min, optional",
           "watched": "I watched it",
@@ -3978,7 +3977,8 @@
           "opened": "You said yes. FMF is the next quest.",
           "fallbackResult": "Ready for FMF",
           "choiceQuestion": "What do you want FMF to give you?",
-          "choicePlaceholder": "A clear offer for my first clients"
+          "choicePlaceholder": "A clear offer for my first clients",
+          "nextLink": "Open FMF"
         }
       },
       "mastermind": {
@@ -4168,6 +4168,16 @@
       "back": "Back to the village",
       "badgeLabel": "Badge: {{name}}",
       "moreBelow": "More below"
+    },
+    "guestSave": {
+      "title": "Save your character",
+      "body": "Keep your badge and your choice, and go on from here. We send you a link; there is no password.",
+      "emailLabel": "Your email",
+      "save": "Save",
+      "saving": "Saving...",
+      "sent": "Check your inbox at {{email}}. Open the link and your badge will be waiting.",
+      "error": "It did not go through just now. Check the address and try again.",
+      "notNow": "Not now, back to the village"
     }
   },
   "chatLauncher": {
@@ -10821,5 +10831,56 @@
   },
   "pageTitles": {
     "training": "Training"
+  },
+  "fmfPage": {
+    "tagline": "Discover Founder-Market Fit in Three Days, Guaranteed",
+    "promise": "Three days in a small group, live on Monday and Wednesday. You find where your gift meets the people who need it, and leave with a clear offer for your first clients.",
+    "formatLabel": "Format",
+    "format": [
+      "Small group, 3 days, $222",
+      "2 × 90 min live: Monday and Wednesday",
+      "7 days of integration in the group",
+      "Recording of both sessions included."
+    ],
+    "datesLabel": "Next dates",
+    "datesNote": "One FMF per lunar cycle: it opens on the first Monday after the Last Quarter moon, when a new cycle begins. Mexico City time.",
+    "nextTag": "Next",
+    "provisionalTag": "provisional",
+    "forLabel": "Who it's for",
+    "forWho": "Healers, coaches, builders, hosts and storytellers who carry a gift and have no sharp offer yet. Founders too.",
+    "flowLabel": "How it flows",
+    "flow": [
+      {
+        "name": "Uniqueness",
+        "text": "Articulate the layers."
+      },
+      {
+        "name": "Fit",
+        "text": "What lights up."
+      },
+      {
+        "name": "Focus and strategy"
+      },
+      {
+        "name": "Action",
+        "text": "Offer and first contacts."
+      },
+      {
+        "name": "Integration",
+        "text": "One week in the group."
+      }
+    ],
+    "priceLabel": "Group",
+    "priceNote": "Small group · 2 live sessions · recording included.",
+    "ctaLabel": "Reserve my place",
+    "ctaLabelPending": "Am I ready?",
+    "pendingNote": "Registration opens soon.",
+    "distinction": "This is the group (small group, 3 days, $222). Prefer 1:1? The Private Founder-Market Fit Session is 1:1, 2 hours, $555.",
+    "distinctionLink": "See the Private Session",
+    "bridgeLead": "Not sure yet?",
+    "bridgeLink": "Watch the short talk, ask My AI, and decide",
+    "circlesHeading": "Peer circles in the Café",
+    "seoTitle": "FMF: {{tagline}} | Find Your Top Talent",
+    "seoDescription": "{{tagline}}. Next: {{dates}}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients."
   }
 }

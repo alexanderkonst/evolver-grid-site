@@ -44,9 +44,16 @@ export const FMF_DATES: readonly FmfDates[] = [
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** "Mon Dec 7 + Wed Dec 9, 2026", read straight from the date strings (no timezone shift). */
-export const formatFmfDates = (d: FmfDates): string => {
+export const formatFmfDates = (d: FmfDates, locale = "en"): string => {
   const [y1, m1, d1] = d.monday.split("-").map(Number);
   const [y2, m2, d2] = d.wednesday.split("-").map(Number);
+  if (locale.split("-")[0] !== "en") {
+    // «пн, 7 дек. + ср, 9 дек. 2026»: weekday and month from Intl, the date itself never shifted by a timezone.
+    const day = (y: number, m: number, n: number, opts: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...opts }).format(new Date(Date.UTC(y, m - 1, n)));
+    const part = (y: number, m: number, n: number) => day(y, m, n, { weekday: "short", day: "numeric", month: "short" });
+    return y1 === y2 ? `${part(y1, m1, d1)} + ${part(y2, m2, d2)}, ${y2}` : `${part(y1, m1, d1)}, ${y1} + ${part(y2, m2, d2)}, ${y2}`;
+  }
   const mon = `Mon ${MONTHS[m1 - 1]} ${d1}`;
   const wed = `Wed ${MONTHS[m2 - 1]} ${d2}`;
   return y1 === y2 ? `${mon} + ${wed}, ${y2}` : `${mon}, ${y1} + ${wed}, ${y2}`;

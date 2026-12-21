@@ -1559,6 +1559,8 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     // fix. All other routes keep the historical document-scroll layout
     // because they rely on it (e.g. /playbook 7-step spine sticky).
     const isYourAiRoute = /^\/game\/your-ai\/?$/i.test(path);
+    // Step 8 (J8, row 27) sends the player to ask My AI; the instrument is on that page for a guest too.
+    const isReadyForFmfRoute = /^\/game\/journey\/quest\/webinar\/?$/i.test(path);
     const isAiOsRoute = path === "/ai-os" || path.startsWith("/ai-os/");
 
     return (
@@ -2433,7 +2435,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                 face (docs/specs/my-ai/instrument-sow.md): the existing AI OS gate (T+M+A complete, or the AI OS
                 ever visited) decides who carries it. */}
             <YourAiInstrument
-                enabled={tmaComplete || aiOsEverVisited || isYourAiRoute}
+                enabled={tmaComplete || aiOsEverVisited || isYourAiRoute || isReadyForFmfRoute}
                 openAt={isYourAiRoute ? location.key : undefined}
                 ownerId={user?.id ?? null}
                 lit={instrumentLit}

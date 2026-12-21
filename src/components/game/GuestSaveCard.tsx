@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { localizedOrigin } from "@/i18n/localeScope";
+import { tr } from "@/lib/villageCopy";
 
 /**
  * GuestSaveCard — «Save your character», inline, for a guest who has just played a module.
@@ -25,6 +27,7 @@ type Props = {
 type Status = "idle" | "saving" | "sent" | "error";
 
 const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -45,14 +48,24 @@ const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) 
       setStatus("sent");
     } catch {
       setStatus("error");
-      setError("It did not go through just now. Check the address and try again.");
+      setError(tr(t, "village.guestSave.error", "It did not go through just now. Check the address and try again."));
     }
   };
+
+  const heading = title ?? tr(t, "village.guestSave.title", "Save your character");
+  // The address is set in bold inside the sentence; the sentence itself is translated.
+  const [sentBefore, sentAfter] = String(
+    t("village.guestSave.sent", {
+      email: "\u0001",
+      interpolation: { escapeValue: false },
+      defaultValue: "Check your inbox at {{email}}. Open the link and your badge will be waiting.",
+    }),
+  ).split("\u0001");
 
   return (
     <div className={`flex items-center justify-center px-4 py-6${className ? ` ${className}` : ""}`}>
       <section
-        aria-label={title ?? "Save your character"}
+        aria-label={heading}
         className="w-full max-w-xl rounded-3xl px-6 py-8 sm:px-8 sm:py-10 text-center space-y-5"
         style={{
           background: "var(--skin-card-fill, rgba(255,255,255,0.88))",
@@ -67,13 +80,18 @@ const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) 
 
         <div className="space-y-3">
           <h2 className="text-3xl leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600 }}>
-            {title ?? "Save your character"}
+            {heading}
           </h2>
           <p
             className="text-sm sm:text-base leading-relaxed"
             style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}
           >
-            {body ?? "Keep your badge and your choice, and go on from here. We send you a link; there is no password."}
+            {body ??
+              tr(
+                t,
+                "village.guestSave.body",
+                "Keep your badge and your choice, and go on from here. We send you a link; there is no password.",
+              )}
           </p>
         </div>
 
@@ -83,7 +101,9 @@ const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) 
             className="rounded-2xl px-5 py-4 text-sm leading-relaxed"
             style={{ background: "rgba(16,185,129,0.10)", border: "1px solid rgba(16,185,129,0.20)" }}
           >
-            Check your inbox at <strong>{email.trim()}</strong>. Open the link and your badge will be waiting.
+            {sentBefore}
+            <strong>{email.trim()}</strong>
+            {sentAfter}
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-3">
@@ -99,7 +119,7 @@ const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                aria-label="Your email"
+                aria-label={tr(t, "village.guestSave.emailLabel", "Your email")}
                 autoComplete="email"
                 className="min-w-0 flex-1 bg-transparent text-sm outline-none"
                 style={{ color: "var(--skin-text-primary, #0a1628)" }}
@@ -114,7 +134,7 @@ const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) 
                   fontFamily: "'DM Sans', system-ui, sans-serif",
                 }}
               >
-                {status === "saving" ? "Saving..." : "Save"}
+                {status === "saving" ? tr(t, "village.guestSave.saving", "Saving...") : tr(t, "village.guestSave.save", "Save")}
               </button>
             </div>
             {status === "error" ? (
@@ -136,7 +156,7 @@ const GuestSaveCard = ({ next = "/game/learn", className, title, body }: Props) 
               opacity: 0.9,
             }}
           >
-            Not now, back to the village
+            {tr(t, "village.guestSave.notNow", "Not now, back to the village")}
           </Link>
         </p>
       </section>
