@@ -1073,13 +1073,13 @@
       "meta": "Habilidades base",
       "clarity": "Claridad",
       "iteration": "Mejorar",
-      "deployment": "Vibe Code",
+      "deployment": "Programar con IA",
       "design": "Diseño"
     },
     "suiteTitle": {
       "clarity": "Pack Claridad",
       "iteration": "Pack Mejorar",
-      "deployment": "Pack Vibe Code",
+      "deployment": "Pack Programar con IA",
       "design": "Pack Diseño"
     },
     "suite": {
@@ -1162,7 +1162,7 @@
         "description": "Habilidades de IA gratuitas y seleccionadas para iterar y pulir resultados."
       },
       "deployment": {
-        "title": "Mi IA: habilidades de Vibe Code",
+        "title": "Mi IA: habilidades para programar con IA",
         "description": "Habilidades de IA gratuitas y seleccionadas para llevar un proyecto a producción. La biblioteca Holonic Commons."
       },
       "design": {
@@ -2356,7 +2356,7 @@
         "label": "Iterar"
       },
       "vibeCode": {
-        "label": "Vibe Code"
+        "label": "Programar con IA"
       },
       "design": {
         "label": "Diseño"
@@ -10825,5 +10825,9 @@
     "circlesHeading": "Círculos de pares en el Café",
     "seoTitle": "FMF: {{tagline}} | Find Your Top Talent",
     "seoDescription": "{{tagline}}. Próximo: {{dates}}. Dos sesiones en vivo de 90 minutos y una semana de integración. Descubre dónde tu unicidad se cruza con el mercado y sal con una oferta clara para tus primeros clientes."
+  },
+  "consolePreview": {
+    "title": "Vista previa de la Consola",
+    "body": "Una muestra de la Consola con dos tarjetas de ejemplo. No son tus resultados y aquí nada llama al modelo. Toca el cristal y luego la pestaña Consola."
   }
 }

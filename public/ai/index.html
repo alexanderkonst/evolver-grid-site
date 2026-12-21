@@ -66,12 +66,18 @@
         color: var(--text-primary);
         max-width: 18ch;
       }
+      .lang-note {
+        margin: 0 0 16px;
+        font: var(--type-small);
+        color: var(--text-secondary);
+      }
     </style>
   </head>
   <body>
     <div class="page" id="top">
       <header class="nav glass" data-auto></header>
       <main class="main">
+        <p class="lang-note" id="lang-note" role="note" hidden></p>
         <section class="hero">
           <img class="hero__img" src="/ai/hero.webp" alt="A glowing ring console of rune buttons with a sword of light at its centre, over an ancient stone table at dusk" />
           <div class="hero__copy">
@@ -290,6 +296,21 @@
         <nav aria-label="Back to sections" data-auto></nav>
       </footer>
     </div>
+    <script>
+      // /ru/ai and /es/ai land here with ?lang=. The page is English for now; say so in the visitor's language.
+      (function () {
+        var notes = {
+          ru: "Эта страница пока только на английском.",
+          es: "Esta página está solo en inglés por ahora."
+        };
+        var m = /[?&]lang=(ru|es)\b/.exec(location.search);
+        var el = document.getElementById("lang-note");
+        if (!m || !el) return;
+        el.textContent = notes[m[1]];
+        el.lang = m[1];
+        el.hidden = false;
+      })();
+    </script>
     <script src="/prisms/hark.js"></script>
     <script src="/ai/holomaps.js"></script>
   </body>

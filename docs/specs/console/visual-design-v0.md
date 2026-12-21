@@ -250,6 +250,17 @@ Etalon underneath: console-v1.md «Button format» (author and tier in the recor
 
 Screenshots (this PR): `screenshots/slice6-phone-{closed,set}.png` (390×844, 2×) and `screenshots/slice6-desktop-{closed,set}.png` (1280×800), guest view with cards 1 and 2 seeded in session storage, My set closed and open. The model is never called. Measured in the browser: two marks, «Etalon by Evolver»; the toggle 44 px tall on both widths; the open list sits inside the panel; Enter on the toggle closes it; no sideways scroll at 390 (390/390) or 1280 (1280/1280); the only console message was the «Permissions policy: unload» notice, not from this code.
 
+## 6g. Judge FAIL fixes (built in this PR, 2026-12-21)
+
+Source: the verdict in [judge-verdicts.md](../../02-strategy/judge-verdicts.md#row-9). Six items, one by one:
+
+1. **See the mark and the rite live, no model call.** `/console/preview` (public, no sign-in) opens the real My AI instrument over a guest chain seeded with two sample cards (`src/lib/console/previewSeed.ts`, labelled «Sample»). Tap the crystal, then Air, then the Console tab: the rite (iris) runs on open and close, and two steps in hand each show «Etalon by Evolver». The seed writes only into an empty guest chain; a guest cannot call the model, so a guest chain is never real. This is a preview of the shipped components, not a copy.
+2. **44 px, measured.** In a browser at 390 and at 1280 the five station doors are 44×44 px each and the My set row is 44 px tall (356 px wide on the phone, 768 px on desktop). The judge's 15 to 21 px is the painted dot (the door is transparent, so a screenshot shows only the dot). The shape now says what the hit area is: a tap puts a ring on the station (item 5), and My set is a full-width bordered row, so what you see is what you press. Numbers are in the PR.
+3. **/ru/ai and /es/ai.** The static page is English only, so the honest route is a redirect with a note: `/ru/ai` and `/es/ai` go to `/ai/index.html?lang=ru|es`, and the page shows one line in that language above the hero («Эта страница пока только на английском.» / «Esta página está solo en inglés por ahora.»). The page text itself is not translated (it is Sasha's locked text; translating it is his call). ES «Vibe Code» became «Programar con IA» in the four es strings that carried it. RU keeps «Vibe Code» (not flagged).
+4. **Closed-step name.** The group is named «title. Closed» (es «. Cerrado», ru «. Закрыто»), once, with the separator.
+5. **A tap on a station shows something.** The station gets one accent ring and its row gets one accent ring for 1.4 s, then both let go. No new colour or shape; the ring uses the accent of the dial. It holds under reduced motion (it is a ring, not a movement).
+6. **Roadmap row.** Set back to «waits on the judge» with the fixes listed. Slices 3 to 6 each still need their own verdict; that is the judge's step, not this PR's.
+
 ## 7. Slices after slice 1 (2 to 6 are built, §6a, §6d, §6c, §6e and §6f)
 
 | # | Slice | What | Depends on | Owner's yes? |
