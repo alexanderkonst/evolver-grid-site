@@ -72,8 +72,8 @@ export const JOURNEY_CHOICES: JourneyChoicePrompt[] = [
   {
     stepId: "webinar",
     journey: "J8",
-    question: "What step do you choose before the day ends?",
-    placeholder: "Book the call I keep postponing",
+    question: "What do you want FMF to give you?",
+    placeholder: "A clear offer for my first clients",
   },
   {
     stepId: "mastermind",

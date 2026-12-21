@@ -269,7 +269,7 @@
       "assess-qol": "las ocho áreas están respondidas y aparece tu nivel.",
       "map-assets": "tus habilidades, experiencia y red están en un solo inventario.",
       "build-business": "tu frase de singularidad y tu eslogan están guardados.",
-      "webinar": "conociste a Sasha.",
+      "webinar": "viste la charla y dijiste que sí a FMF.",
       "mastermind": "participaste en FMF, lunes y miércoles.",
       "mastery-practice": "ya quedó atrás tu día veintiuno de práctica.",
       "first-price": "un cliente real ya escuchó tu precio.",
@@ -341,12 +341,32 @@
       },
       "webinar": {
         "eyebrow": "Aprendizaje · Paso 8",
-        "headline": "Conoce primero a Sasha",
-        "silhouette": "Obtienes una conversación con Sasha antes de comprometerte, y un paso por dar.",
-        "verb": "Reservar un horario con Sasha",
-        "task": "Reserva un horario con Sasha. Después vuelve y di que se conocieron.",
-        "didIt": "Conocí a Sasha",
-        "link": "Reservar un horario con Sasha"
+        "headline": "Decide si entras a FMF",
+        "silhouette": "Obtienes una charla corta y tu propia respuesta: entras a FMF, o todavía no.",
+        "verb": "Decidir sobre FMF",
+        "task": "Mira la charla corta. Pregúntale a Mi IA lo que quieras saber de FMF. Luego responde: ¿te comprometes con FMF?",
+        "didIt": "Sí, entro a FMF",
+        "ready": {
+          "videoTitle": "Por qué existe este juego y qué cambia FMF",
+          "play": "Ver la charla",
+          "minutes": "{{n}} min",
+          "ask": "Pregunta a Mi IA lo que quieras de FMF",
+          "group": "Llamada grupal gratis con {{host}}, {{minutes}} min, opcional",
+          "watched": "La vi",
+          "question": "¿Me comprometo con FMF?",
+          "no": "Todavía no",
+          "notYet": "La puerta sigue abierta. Vuelve el {{date}}, cuando empiece la próxima luna, y responde otra vez.",
+          "changed": "Responder otra vez"
+        },
+        "outro": {
+          "done": "Listo · Entras a FMF",
+          "badge": "Entro a FMF",
+          "livesIn": "Vive en Casa, en el estante de tus victorias.",
+          "opened": "Dijiste que sí. FMF es la siguiente misión.",
+          "fallbackResult": "Entro a FMF",
+          "choiceQuestion": "¿Qué quieres que te dé FMF?",
+          "choicePlaceholder": "Una oferta clara para mis primeros clientes"
+        }
       },
       "mastermind": {
         "eyebrow": "FMF · Paso 9",

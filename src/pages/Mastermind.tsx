@@ -10,8 +10,8 @@
  * live in the constants block so the swap touches nothing else.
  *
  * The CTA goes to the Stripe payment link (MASTERMIND_CTA_URL). If that is ever emptied, the CTA
- * falls back to the "meet me first" booking page (the same link as the bridge line) and the price
- * block says "Registration opens soon".
+ * falls back to the J8 step «Know if you are ready for FMF» (the same link as the bridge line) and
+ * the price block says "Registration opens soon". No link to Sasha's personal calendar (row 27).
  */
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -24,7 +24,6 @@ import { cn } from "@/lib/utils";
 import { tr } from "@/lib/villageCopy";
 import {
   FMF_DATES,
-  FMF_MEET_FIRST_URL,
   FMF_PAGE_PATH,
   FMF_TAGLINE,
   formatFmfDates,
@@ -39,7 +38,7 @@ const MASTERMIND_CIRCLE_KINDS: CircleKind[] = ["mastermind", "weekly_circle"];
 
 /* ─── Constants: copy, price, CTA (single source of truth) ─── */
 const MASTERMIND_PRICE = "$222";
-/** Set to the checkout URL once decided. Empty → the "meet me first" booking page. */
+/** Set to the checkout URL once decided. Empty → the J8 readiness step. */
 // Stripe payment link from Sasha, 2026-10-30 (made for the Founder-Market Fit Mastermind, now FMF; $222, live mode).
 const MASTERMIND_CTA_URL = "https://buy.stripe.com/14AcN5aIAbCr8idh1CdEs0I";
 
@@ -81,20 +80,22 @@ const MASTERMIND_COPY = {
   priceNote: "Small group · 2 live sessions · recording included.",
   ctaLabel: "Reserve my place",
   /** Shown on the CTA while MASTERMIND_CTA_URL is empty. */
-  ctaLabelPending: "Book a time with me",
+  ctaLabelPending: "Am I ready?",
   pendingNote: "Registration opens soon.",
   distinction:
     "This is the group (small group, 3 days, $222). Prefer 1:1? The Private Founder-Market Fit Session is 1:1, 2 hours, $555.",
   distinctionLink: "See the Private Session",
-  bridgeLead: "Want to meet me first?",
-  bridgeLink: "Book a time with me",
+  bridgeLead: "Not sure yet?",
+  bridgeLink: "Watch the short talk, ask My AI, and decide",
   seoTitle: `FMF: ${FMF_TAGLINE} | Find Your Top Talent`,
   seoDescription: `${FMF_TAGLINE}. Next: ${formatFmfDates(NEXT_FMF)}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients.`,
 } as const;
 
-const MASTERMIND_CTA_HREF = MASTERMIND_CTA_URL || FMF_MEET_FIRST_URL;
+/** The J8 step: a short talk, questions to My AI, «ready for FMF?». Nobody books Sasha to enter. */
+const READY_STEP_PATH = "/game/journey/quest/webinar";
+const MASTERMIND_CTA_HREF = MASTERMIND_CTA_URL || READY_STEP_PATH;
 const CTA_IS_PENDING = !MASTERMIND_CTA_URL;
-const CTA_OPENS_NEW_TAB = true;
+const CTA_OPENS_NEW_TAB = !!MASTERMIND_CTA_URL;
 
 const SERIF = { fontFamily: "'Cormorant Garamond', serif" } as const;
 const BODY_SERIF = {
@@ -303,14 +304,9 @@ const Mastermind = () => {
             {/* BRIDGE */}
             <p className="text-center text-sm italic leading-relaxed" style={BODY_SERIF}>
               {c.bridgeLead}{" "}
-              <a
-                href={FMF_MEET_FIRST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4"
-              >
+              <Link to={READY_STEP_PATH} className="underline underline-offset-4">
                 {c.bridgeLink}
-              </a>
+              </Link>
               .
             </p>
           </div>
