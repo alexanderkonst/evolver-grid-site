@@ -36,7 +36,6 @@ const EtalonForumBoard = lazy(() => import("./pages/etalon/EtalonForumPages").th
 const EtalonForumThread = lazy(() => import("./pages/etalon/EtalonForumPages").then((m) => ({ default: m.EtalonForumThread })));
 import HolomapView from "./pages/HolomapView";
 import EssayLivingBlockchain from "./pages/EssayLivingBlockchain";
-import AiPage from "./pages/AiPage";
 import CockpitDashboard from "./pages/CockpitDashboard";
 import CockpitOffersBoard from "./pages/CockpitOffersBoard";
 import PreviewBanner from "@/components/skin/PreviewBanner";
@@ -203,6 +202,7 @@ import NextStep, { NEXT_STEP_PATH } from "./pages/NextStep";
 import ProfileMissionSection from "./pages/spaces/sections/ProfileMissionSection";
 import ProfileAssetsSection from "./pages/spaces/sections/ProfileAssetsSection";
 import ProfileOverview from "./pages/spaces/sections/ProfileOverview";
+import ClockProfilePreview from "./pages/ClockProfilePreview";
 import ProfileSpaceHome from "./pages/spaces/sections/ProfileSpaceHome";
 import GeniusBusiness from "./pages/spaces/profile/GeniusBusiness";
 import GeniusBusinessAudience from "./pages/spaces/profile/GeniusBusinessAudience";
@@ -616,7 +616,9 @@ const App = () => (
                   {/* Sasha 2026-12-17: mandala navigation v0, reads /holomaps.json. Unlisted. */}
                   <Route path="/holomaps" element={<HolomapView />} />
                   <Route path="/essays/living-blockchain" element={<EssayLivingBlockchain />} />
-                  <Route path="/ai" element={<AiPage />} />
+                  {/* Row 9 slice 3 (Sasha's D4-D6, 2026-12-20): one /ai landing, the static public/ai/index.html (Hark
+                      register). Production rewrites /ai to it; this route covers in-app navigation and dev. */}
+                  <Route path="/ai" element={<ExternalRedirect to="/ai/index.html" />} />
                   {/* Sasha 2026-12-09: /metaetalon is an alias of /etalon. */}
                   <Route path="/metaetalon" element={<Navigate to="/etalon" replace />} />
                   <Route path="/meta-etalon" element={<Navigate to="/etalon" replace />} />
@@ -1180,6 +1182,8 @@ const App = () => (
                   <Route path="/karime/bluelotus/*" element={<ExternalRedirect to="/karime/bluelotus/index.html" />} />
                   {/* TEMP: unguarded preview route for visual verification — REMOVE or convert to auth-gated after Sasha sign-off */}
                   <Route path="/preview/equilibrium-v2" element={<GameShellV2 hideLogo><EquilibriumV2Page /></GameShellV2>} />
+                  {/* Row 19 (judge 2026-12-20): the profile's clock, signed out, because /game/me/overview is gated */}
+                  <Route path="/preview/clock-profile" element={<ClockProfilePreview />} />
                   {/* MDLS Preview · /mdls-preview · 2026-05-18 · ungated.
                       Shows every MDLS primitive in isolation per the
                       equilibrium_mdls_style_guide.md spec. Dev-only — remove

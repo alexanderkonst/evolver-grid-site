@@ -622,8 +622,9 @@ const YearRing = ({
     <g className="bio-clock__ring" data-ring="year" data-year-lit={lived === null ? "none" : litTurn.toFixed(3)}>
       {title && <title>{title}</title>}
       <g className="bio-clock__year-track" fill="none" aria-hidden="true">
-        <circle cx={C} cy={C} r={YEAR.r} stroke={NIGHT} strokeOpacity={0.5} strokeWidth={YEAR.trackW} />
-        <circle cx={C} cy={C} r={YEAR.r} stroke={WIRE} strokeOpacity={lived === null ? 0.5 : 0.18} strokeWidth={0.3} />
+        {/* judge 2026-12-20 (L-11): the Year is the OUTER ring and must read as one on every clay, for a guest too: a dark groove with a silver wire that shows at 200 px */}
+        <circle cx={C} cy={C} r={YEAR.r} stroke={NIGHT} strokeOpacity={0.78} strokeWidth={YEAR.trackW} />
+        <circle cx={C} cy={C} r={YEAR.r} stroke={WIRE} strokeOpacity={lived === null ? 0.8 : 0.5} strokeWidth={0.6} />
       </g>
       {pieces.length > 0 && (
         <g className="bio-clock__year-lit" fill="none" strokeLinecap="butt" aria-hidden="true">
@@ -684,14 +685,10 @@ export const CROWN = {
 /** The dots' y, top → bottom, in finish order: wheel (top), dry (middle, on the crown's axis), moonlit (bottom). */
 export const finishDotY = (finish: Finish): number => 100 + (FINISHES.indexOf(finish) - 1) * CROWN.pointDy;
 /**
- * Which dots are lit (L-5). Sasha's picture, on Moonlit, shows the top dot a hollow ring and the two below it amber-lit. So the rule is: the active
- * finish's dot is lit, and so is the dot of the finish just left behind (the trail of the light, in the cycle's order wheel → dry → moonlit → wheel);
- * the third is a hollow ring. Always two lit, one hollow. Moonlit: dry + moonlit lit, wheel hollow (the picture).
+ * Which dots are lit (L-5): exactly ONE, the active finish's, amber-gold; the other two stay hollow rings. The three dots never move: only the light
+ * moves from one to the next as the crown is pressed (the judge's fix of 2026-12-20: the first build lit two, the active one and the one left behind).
  */
-export const litFinishes = (finish: Finish): readonly Finish[] => {
-  const i = FINISHES.indexOf(finish);
-  return [FINISHES[(i + FINISHES.length - 1) % FINISHES.length], finish];
-};
+export const litFinishes = (finish: Finish): readonly Finish[] => [finish];
 /**
  * The hit rect of the crown (L-6), in viewBox units: 44 … 56 px wide, 64 px tall, centred on y = 100. It covers the crown and the dots (the span from
  * the dots' left edge to the crown's end, capped at 56 px on a big dial), ends `hitOutPx` past the crown (so a phone keeps it on screen) and
@@ -812,9 +809,18 @@ const FinishCrown = ({
   const bandX0 = CROWN.headX0 + CROWN.sideW;
   const bandW = 2 * CROWN_BAND.halfW;
   const midX = bandX0 + CROWN_BAND.halfW;
+  // L-6 (judge 2026-12-20): the control button IS the hit rect (44 … 56 × 64 px, in % of the dial's square), above the dial, so a click at its own centre lands on it and
+  // not on the dial's SVG; the dial-sized SVG inside is shifted back so the crown and the dots keep their place in the 200-unit drawing.
+  const buttonStyle: CSSProperties = {
+    left: `${f((hit.x / 200) * 100)}%`, top: `${f((hit.y / 200) * 100)}%`, width: `${f((hit.w / 200) * 100)}%`, height: `${f((hit.h / 200) * 100)}%`,
+    right: "auto", bottom: "auto",
+  };
+  const svgStyle: CSSProperties = {
+    left: `${f((-hit.x / hit.w) * 100)}%`, top: `${f((-hit.y / hit.h) * 100)}%`, width: `${f((200 / hit.w) * 100)}%`, height: `${f((200 / hit.h) * 100)}%`,
+  };
   const lit = litFinishes(finish);
   const svg = (
-    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false" style={onCycle ? svgStyle : undefined}>
       <defs>
         {/* the cylinder, shaded across its width: dark edge, pewter body, dark edge (the picture's knurled sides) */}
         <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="1" y2="0">
@@ -909,7 +915,8 @@ const FinishCrown = ({
   return (
     <button
       type="button"
-      className="bio-clock__crown"
+      className="bio-clock__crown bio-clock__crown--control"
+      style={buttonStyle}
       data-crown=""
       aria-label={label}
       onPointerDown={(e: PointerEvent<HTMLElement>) => {
@@ -1205,7 +1212,7 @@ export const BiologicClockFace = ({
 
   // «Almost Full, Prepping, Saturday, Structure»: commas, so a screen reader pauses between the four words
   const summary = [moonName, moonWord, dayName, dayWord].join(", ");
-  const yearName = hasBirthday ? season(seasonNow).name : "";
+  const yearName = hasBirthday ? fmt(`village.clock.season.${season(seasonNow).name}`, season(seasonNow).name) : "";
   const yearInvite = fmt("village.clock.yearEmpty", "Add your birthday to see your year");
   const yearAddress = fmt("village.clock.yearFrom", "Your year, from your birthday");
 
@@ -1348,7 +1355,7 @@ export const BiologicClockFace = ({
 
         {/* ── Week: 7 days (Monday 00:00 at the top), chakra colours, the same grammar as the Moon (L-12): the days lived are lit, the rest dark ── */}
         <g className="bio-clock__ring" data-ring="week" mask={discMask}>
-          <title>{`${dayName}, ${dayOfWeek.day.planet}`}</title>
+          <title>{`${dayName}, ${fmt(`village.clock.planet.${dayOfWeek.day.planet}`, dayOfWeek.day.planet)}`}</title>
           {PLANETARY_DAYS.map((d, i) => (
             <RingSegment
               key={`seg-${d.name}`}
@@ -1482,6 +1489,14 @@ export const useClockFinishValue = (): Finish => {
   return finish;
 };
 
+/** `?clockBirthday=YYYY-MM-DD` → that date when it is a real calendar date, else null (a preview of the Year ring for a guest). */
+export const previewBirthday = (search: string): string | null => {
+  const v = new URLSearchParams(search).get("clockBirthday");
+  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const d = new Date(`${v}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v ? null : v;
+};
+
 /** Which mount the clock sits in. It keeps no state of its own any more (the view toggle is gone, L-11): the same clock everywhere. */
 export type ClockPlace = "village" | "profile" | "product" | "stage";
 
@@ -1502,7 +1517,10 @@ export const BiologicClock = ({
   /** How often the lived parts refresh. Default 5 minutes; the iPad stage passes one minute. */
   tickMs?: number;
 }) => {
-  const { birthday, loading, user, refresh } = useEquilibriumV2();
+  const { birthday: savedBirthday, loading, user, refresh } = useEquilibriumV2();
+  // A guest has no birthday, so the Year ring is an empty track. To let anyone (the judge, a tester) see the lit year without an account, `?clockBirthday=1985-01-04`
+  // on the page lights it from that date. It is read only when no birthday is saved, never stored, and changes nothing else.
+  const birthday = savedBirthday ?? previewBirthday(typeof window === "undefined" ? "" : window.location.search);
   // One clock for everything on the dial: the tick. (`useCycles` re-stamps only when a cycle changes, hours apart, so the dial
   // used to mix a stale snapshot with a fresh tick; issue #653.) The cycles are computed from that same instant.
   const tick = useNowTick(tickMs);

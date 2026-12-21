@@ -55,6 +55,8 @@ const sameClock = (html: string) =>
     .replace(/<text\b[^>]*>.*?<\/text>/gs, "") // b) the centre words (size, squeeze)
     .replace(/<g class="bio-clock__guilloche"[^>]*>.*?<\/g>/s, "") // the rose: constant on-screen pitch, so its line count follows the size
     .replace(/<rect class="bio-clock__crown-hit"[^>]*\/?>(<\/rect>)?/g, "") // d) the crown's hit rect
+    .replace(/(class="bio-clock__crown bio-clock__crown--control") style="[^"]*"/, "$1") // d) … and the button that is that rect (its box in % of the dial)
+    .replace(/(<svg class="bio-clock__crown-svg"[^>]*?) style="[^"]*"/, "$1")
     .replace(/<a [^>]*class="bio-clock__open"[^>]*>.*?<\/a>/s, "") // L-17: no icon on the stage
     .replace(/ has-open/g, "")
     .replace(/-?\d+\.\d{3,}/g, (n) => String(Math.round(Number(n) * 100) / 100));

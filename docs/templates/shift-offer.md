@@ -57,7 +57,7 @@ A **primitive** names the mechanism (e.g. split → wholeness). It is not yet th
 
 **The final form (rule 11): three parts: Когда · Было · Стало.**
 - **Когда [ситуация]** (EN: "When [situation]"): the situation the person is in, so a stranger can tell what the shift is about.
-- **Было: мог …** / **Стало: могу …** (EN: "Before: I could … / After: I can …").
+- **Было: мог …** / **Стало: могу …** (EN: "Was: I could … / Now: I can …").
 - Each of the Было / Стало parts is one concrete ability in the person's reality. The Стало names the *so-what*: what the new ability gets them, so the value is visible.
 - The Было comes from the technology's own text (the stuck state it names), never invented. No number the source does not give.
 
