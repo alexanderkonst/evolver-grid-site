@@ -28,6 +28,7 @@ import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
 import CockpitLanding from "./pages/CockpitLanding";
 import CollectiveLanding from "./pages/CollectiveLanding";
 import EtalonPage from "./pages/EtalonPage";
+const ConsolePreview = lazy(() => import("./pages/ConsolePreview")); // /console/preview: the Console with a sample chain (row 9, judge 2026-12-21)
 // Issue #714: /etalon sub-pages (six facets, lead, read-only forum), lazy so /etalon stays light.
 const EtalonFacetPage = lazy(() => import("./pages/etalon/EtalonFacetPage"));
 const EtalonLeadPage = lazy(() => import("./pages/etalon/EtalonLeadPage"));
@@ -347,6 +348,13 @@ const PageLoader = () => (
 // microsite (public/karime/bluelotus). When the SPA fallback serves this app
 // for /karime/bluelotus, bounce to the real static file so the clean URL works
 // even where host _redirects directory rules are not honored.
+// Row 9, judge 2026-12-21: the static /ai page is English only. /ru/ai and /es/ai pass the language on, and the page
+// says in that language that it is in English for now (honest redirect, public/ai/index.html #lang-note).
+function aiLandingUrl() {
+  const lng = initialLocaleScope?.lng;
+  return lng && lng !== "en" ? `/ai/index.html?lang=${lng}` : "/ai/index.html";
+}
+
 function ExternalRedirect({ to }: { to: string }) {
   useEffect(() => {
     window.location.replace(to);
@@ -606,6 +614,7 @@ const App = () => (
                   <Route path="/collective" element={<CollectiveLanding />} />
                   {/* Issue #663: public static Etalon page, English only, no auth/DB/AI, no shell. */}
                   <Route path="/etalon" element={<EtalonPage />} />
+                  <Route path="/console/preview" element={<ConsolePreview />} />
                   {/* Issue #714 (Phase A, no DB): Lead, the read-only module forum, then the six facet
                       pages. Static paths are registered before the :facet param; unknown facet → /etalon. */}
                   <Route path="/etalon/lead" element={<EtalonLeadPage />} />
@@ -618,7 +627,7 @@ const App = () => (
                   <Route path="/essays/living-blockchain" element={<EssayLivingBlockchain />} />
                   {/* Row 9 slice 3 (Sasha's D4-D6, 2026-12-20): one /ai landing, the static public/ai/index.html (Hark
                       register). Production rewrites /ai to it; this route covers in-app navigation and dev. */}
-                  <Route path="/ai" element={<ExternalRedirect to="/ai/index.html" />} />
+                  <Route path="/ai" element={<ExternalRedirect to={aiLandingUrl()} />} />
                   {/* Sasha 2026-12-09: /metaetalon is an alias of /etalon. */}
                   <Route path="/metaetalon" element={<Navigate to="/etalon" replace />} />
                   <Route path="/meta-etalon" element={<Navigate to="/etalon" replace />} />

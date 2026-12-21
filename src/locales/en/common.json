@@ -10895,5 +10895,9 @@
     "circlesHeading": "Peer circles in the Café",
     "seoTitle": "FMF: {{tagline}} | Find Your Top Talent",
     "seoDescription": "{{tagline}}. Next: {{dates}}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients."
+  },
+  "consolePreview": {
+    "title": "Console preview",
+    "body": "A sample of the Console with two example cards. They are not your results, and nothing here calls the model. Tap the crystal, then the Console tab."
   }
 }

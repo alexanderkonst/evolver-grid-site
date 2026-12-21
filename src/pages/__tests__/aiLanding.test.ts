@@ -76,7 +76,19 @@ describe("/ai: one landing, one source", () => {
     expect(existsSync(resolve(root, "src/pages/AiPage.tsx"))).toBe(false);
     expect(existsSync(resolve(root, "src/pages/AiPage.css"))).toBe(false);
     expect(app).not.toMatch(/AiPage/);
-    expect(app).toMatch(/path="\/ai"\s+element=\{<ExternalRedirect to="\/ai\/index\.html"\s*\/>\}/);
+    expect(app).toMatch(/path="\/ai"\s+element=\{<ExternalRedirect to=\{aiLandingUrl\(\)\}\s*\/>\}/);
+  });
+
+  // Judge 2026-12-21, fix 3: /ru/ai and /es/ai must not pass off the English page as their own.
+  it("/ru/ai and /es/ai land on the static page with ?lang, and the page says in that language that it is English for now", () => {
+    expect(app).toMatch(/\/ai\/index\.html\?lang=/);
+    const note = html.match(/<p class="lang-note" id="lang-note"[^>]*hidden[^>]*>/);
+    expect(note).not.toBeNull();
+    for (const [lang, needle] of [["ru", "только на английском"], ["es", "solo en inglés"]]) {
+      expect(html, lang).toContain(needle);
+    }
+    // The note sits outside every section, so the section order and the holomaps hash stay as they were.
+    expect(html.indexOf('id="lang-note"')).toBeLessThan(html.indexOf('<section class="hero">'));
   });
 
   it("keeps the aiLanding keys: /etalon reuses loop and honest, and the static page has no RU/ES yet", () => {

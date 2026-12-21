@@ -20,9 +20,9 @@ const C = 60; // centre of the 120 × 120 viewBox
 const RING = 44; // radius the stations sit on
 const NEEDLE = 29; // the needle stops short of the lit station's ring
 
-type Props = { chain: ChainState; locale: ConsoleLocale; onStation?: (id: ButtonId) => void };
+type Props = { chain: ChainState; locale: ConsoleLocale; onStation?: (id: ButtonId) => void; flash?: ButtonId | null };
 
-const ConsoleDial = ({ chain, locale, onStation }: Props) => {
+const ConsoleDial = ({ chain, locale, onStation, flash = null }: Props) => {
   const { t } = useTranslation();
   const m = dialModel(chain);
   const label = buttonOf(m.current).label[locale];
@@ -54,6 +54,20 @@ const ConsoleDial = ({ chain, locale, onStation }: Props) => {
           })}
 
           {/* The needle turns to the next move; it holds still under reduced motion. */}
+          {/* Judge 2026-12-21, fix 5: the tapped station wears one accent ring for a moment, the size of its door. */}
+          {flash !== null && (
+            <circle
+              data-testid="console-dial-flash"
+              data-station={flash}
+              cx={stationPoint(flash, C, C, RING).x}
+              cy={stationPoint(flash, C, C, RING).y}
+              r={13}
+              fill="none"
+              stroke={ACCENT}
+              strokeWidth={1.5}
+            />
+          )}
+
           <g
             className="transition-transform duration-[600ms] ease-out motion-reduce:transition-none"
             style={{ transform: `rotate(${stationAngle(m.current)}deg)`, transformOrigin: `${C}px ${C}px` }}
@@ -71,6 +85,7 @@ const ConsoleDial = ({ chain, locale, onStation }: Props) => {
                 key={s.id}
                 type="button"
                 data-testid={`console-dial-station-${s.id}`}
+                {...(flash === s.id ? { "data-flash": "true" } : {})}
                 aria-label={t("yourAiConsole.dial.go", { n: s.id, state: t(`yourAiConsole.dial.state.${s.state}`) })}
                 onClick={() => onStation(s.id)}
                 className="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]"
