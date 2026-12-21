@@ -419,6 +419,46 @@
       "key": "nanji ni and hour + ni",
       "state": "built with cues, then transferred independently within the session alongside destination ni",
       "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "hour + made and nanji made",
+      "state": "end-time statement after model, independent question within lesson, exact-time ni needed a cue in combined task",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "time range with kara and made",
+      "state": "built range question on first attempt and retained range on transfer with location-verb cues",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "polite proposal with mash\u014d",
+      "state": "locally demonstrated with independent travel proposal and cues for the preceding clause",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "polite invitation with masen ka",
+      "state": "built in three tasks with place, te-form and particle repairs as recorded",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "wa d\u014d desu ka for an alternative",
+      "state": "hour and place with cues, time range correct on first attempt",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "yokattara as an invitation opener",
+      "state": "used with polite invitation and proposal after ending and sequencing cues",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "de ii desu ka to confirm a choice",
+      "state": "built with an hour, a place and a time interval",
+      "evidence": "sessions/035/record.md"
+    },
+    {
+      "key": "ni shimash\u014d to settle on a choice",
+      "state": "hour and place on the first attempt, tea after an origin-phrase cue",
+      "evidence": "sessions/035/record.md"
     }
   ],
   "pronunciation": "unassessed",
@@ -433,7 +473,7 @@
   "proposed_not_taught": [
     "-te kuremasu ka as a possible next key; verify register and prerequisites first"
   ],
-  "next_lesson": "Introduce made after an end time and reuse known verb forms in three short turns about waiting at the station.",
+  "next_lesson": "Elicit a proposed option, confirmation and a settled choice in three linked prompts with fresh familiar details.",
   "session_count_note": "Archival records, not verified distinct learning days; 006 includes catch-up material",
   "latest_reflection": "Learner expects rapid compounding from grammar, high-value words, foundational principles and real response patterns; near-error-free common construction within a month is learner forecast, unverified",
   "evolution_map": "JAPANESE-EVOLUTION-MAP.md",

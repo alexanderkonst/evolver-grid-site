@@ -206,3 +206,31 @@ Session 030 kept one residence description while moving the friend between actor
 ## O45 — December 20 · Two roles for ni in one question
 
 In [session 035](sessions/035/record.md), the learner first omitted or substituted the time marker, then used both destination ni and time ni correctly on the first attempt at the transfer task. This establishes transfer within the lesson. Check later retrieval naturally inside another scheduling exchange.
+
+## O46 — December 20 · End time and exact hour
+
+In the extra set of [session 035](sessions/035/record.md), the learner needed an explicit model for hour + made, then transferred it to a question on the first attempt. In a two-clause task, the end time was correct initially and the exact departure hour needed a cue for ni. The learner requested an English mnemonic for made.
+
+## O47 — December 20 · Time range survives change of action
+
+In the third set of [session 035](sessions/035/record.md), the learner independently built the question with nanji kara and nanji made. When the prompt switched from waiting to being somewhere, the time range carried through and the location construction needed explicit support.
+
+## O48 — December 20 · Proposing a plan with mashō
+
+[Session 035](sessions/035/record.md) shows independent use of ikimashō after instruction and later repair of the earlier clause with an analogy and a kara cue. The learner requested mnemonics with new keys and supplied the preferred “my show” sound hook.
+
+## O49 — December 20 · Familiar parts in a new invitation
+
+In [session 035](sessions/035/record.md), the learner recognized masen + ka as a familiar combination and explicitly declined a mnemonic. The invitation ending held across three tasks. Adding the earlier purchase action required katte and object-marker repair.
+
+## O50 — December 20 · A time range as an option
+
+[Session 035](sessions/035/record.md) shows a progression from a cued hour and station option to placing an entire familiar time range before wa dō desu ka on the first attempt. Jā was explicitly forgotten and dō needed a meaning reminder.
+
+## O51 — December 20 · Invitation opener survives changes in the main action
+
+In the final three tasks of [session 035](sessions/035/record.md), yokattara was carried into both masen ka and mashō. The learner needed cues to select invitation rather than explanatory question endings. Retrieving nonde via nonde miru was effective, then required a cue to keep only the form needed for the intended sequence.
+
+## O52 — December 20 · Confirmation and decision across options
+
+In the last six tasks of [session 035](sessions/035/record.md), the learner retained de ii desu ka after a complete time range and transferred ni shimashō from an hour to a place and a drink. The drink required an origin-phrase cue. Correct formulation from dictation is evidence about construction and does not establish pronunciation or literacy.
