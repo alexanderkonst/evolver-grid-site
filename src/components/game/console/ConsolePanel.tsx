@@ -6,10 +6,11 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, Copy, Lock, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Copy, Lock, RotateCcw } from "lucide-react";
 import type { PlayerCard } from "@/modules/zone-of-genius/yourAiCard";
 import type { DialogueMessage } from "@/modules/zone-of-genius/yourAiTurn";
 import { runConsoleButton } from "@/lib/console/consoleClient";
+import { authorName, mySet } from "@/lib/console/consoleSet";
 import { runStep, type Problem as StepProblem } from "@/lib/console/runStep";
 import {
   BUTTON_IDS,
@@ -51,6 +52,7 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
   const [goal, setGoal] = useState("");
   const goalInput = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState<ButtonId | null>(null);
+  const [setOpen, setSetOpen] = useState(false);
   const runningRef = useRef(false);
 
   const commit = useCallback(
@@ -199,7 +201,12 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
               )}
               {rec ? (
                 <div className="space-y-3 rounded-xl p-3" style={{ backgroundColor: RAISED, border: `1px solid ${HAIRLINE}` }}>
-                  <h4 className="text-[17px] leading-tight" style={{ fontFamily: SERIF, fontWeight: 600, color: INK }}>{label}</h4>
+                  <div className="space-y-0.5">
+                    <h4 className="text-[17px] leading-tight" style={{ fontFamily: SERIF, fontWeight: 600, color: INK }}>{label}</h4>
+                    <p data-testid="console-author-mark" className="text-[12px]" style={{ color: MUTED }}>
+                      {t("yourAiConsole.author.mark", { name: authorName(b.author) })}
+                    </p>
+                  </div>
                   <ConsoleCardView id={id} record={rec} />
                   <div className="flex flex-wrap gap-2">
                     <button type="button" onClick={() => void copy(id)} className={action} style={{ border: `1px solid ${HAIRLINE}`, color: INK }}>
@@ -241,6 +248,31 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
           );
         })}
       </ol>
+
+      <div className="shrink-0">
+        <button
+          type="button"
+          onClick={() => setSetOpen((o) => !o)}
+          aria-expanded={setOpen}
+          aria-controls="console-set"
+          className={`${PILL} !px-1 text-left`}
+          style={{ color: MUTED }}
+        >
+          {t("yourAiConsole.set.toggle")}
+          <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 ${setOpen ? "rotate-180" : ""}`} />
+        </button>
+        {setOpen && (
+          <ul id="console-set" data-testid="console-set" aria-label={t("yourAiConsole.set.intro")} className="m-0 list-none space-y-1 p-0 pb-1 text-[13px]" style={{ color: MUTED }}>
+            {mySet().map((m) => (
+              <li key={m.id}>
+                <span className="text-[15px]" style={{ fontFamily: SERIF, fontWeight: 600, color: INK }}>{t(`yourAiConsole.set.module.${m.id}`)}</span>
+                <br />
+                {t("yourAiConsole.author.mark", { name: authorName(m.author) })} · {t("yourAiConsole.set.steps", { n: m.steps.length })} · {t(`yourAiConsole.set.${m.tier}`)}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 };
