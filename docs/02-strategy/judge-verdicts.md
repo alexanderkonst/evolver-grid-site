@@ -9,6 +9,19 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 ---
 
 <a id="row-27"></a>
+## Row 1 Also · The 11 old QA failures (title screen / Load Game, page transitions)
+<a id="row-1-also"></a>
+
+### 2026-12-21 01:35 MST · PASS
+
+Judged as a code-and-tests change by reading PR #820 and its checks; no browser (the row ships only end-to-end specs, no screen a player sees).
+
+- Contract («Когда запускаю QA · Было: мог видеть 11 старых красных тестов · Стало: могу видеть их зелёными»): PASS. PR #820 changed 3 spec files (+56/−10); the three QA shards (qa 1, 2, 3) all completed with success on the PR head; #748 and #749 are closed.
+- Honest tests, not hidden ones: PASS. The diff skips nothing and loosens no assertion. The specs now press START first, because the title is the door etalon (START / СТАРТ / INICIO), and the contrast and overlap checks still run on the START control.
+- Bar 1–5: PASS / n.a. as a tests-only change; nothing a player sees changed, no price, no new page.
+- Bar 6 (seen by a person on phone and desktop): not applicable, tests only.
+- Left over, not part of this contract: stale PRs #671, #669, #636 stay open by design (held for screenshots / a fix).
+
 ## Row 27 · J8 without a 1:1 with Sasha: «before FMF: video, questions, ready?»
 
 ### 2026-12-20 23:20 MST · PASS
@@ -122,6 +135,16 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 
 <a id="row-9"></a>
 ## Row 9 · Console visual design
+
+### 2026-12-21 04:20 MST · FAIL (whole row; slices 3 to 6 merged, PR #823 is the last)
+Checked: live bundle on findyourtoptalent.com carries slice 6 (`console-author-mark` in assets/index-CNuCFKMq.js), contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md#row-9--console-visual-design), design doc [visual-design-v0.md](../specs/console/visual-design-v0.md) §6a to §6f, the six Bar conditions. One independent browser reviewer, desktop only: signed out as a first-time player, then signed in as a tester, read-only, no message sent.
+- Contract (find the right button by the look of the Console and know it as one whole): PASS on what could be seen. Dial with five stations, one lit, four dashed; «My set» closed at the foot, opens to one read-only line «The Phoenix chain · Etalon by Evolver · 5 steps · free» in EN, RU, ES; Enter toggles it; no mark on open or closed steps.
+- Acceptance «each built slice judged on its own»: FAIL. Only slice 2 has a verdict; slices 3 (one landing), 4 (stations as doors), 5 (the rite, iris) and 6 (authorship mark) have none of their own.
+- Slice 6, the mark «Etalon by Evolver» under a card in hand: NOT SEEN. It shows only after a result exists, and a read-only reviewer cannot make one. The row cannot be called done on a feature nobody saw live; slice 5 (the rite) has the same gap.
+- 1 · Player path and quests: PASS. 2 · Shift in rule 11 form: PASS (§0). 3 · Hidden initiation: n.a. 4 · Cult check, plain words: PASS.
+- 5 · Design to the etalon bar: FAIL on touch targets and one honest craft note. Dial stations look 15 to 21 px, «My set» row about 24 px (both below 44 px, though §6f says 44 px); the closed-step accessible name runs title and state together; a station tap moves focus but shows nothing (no flash or scroll); ~350 px empty band in the Console tab at desktop height.
+- 6 · Walked live, tester and first-time player, phone and desktop: FAIL. Desktop walked; phone NOT checked (browser cannot resize). First-time guest: the pin only says «Your instrument isn't with you yet» (known gate), 5 taps from home. Found: /ru/ai and /es/ai serve the English page; ES «Vibe Code» left in English.
+- Fix list: (1) a way to see the mark live without sending a message to the model (e.g. the guest/tester preview with a seeded card, or the test route used for the screenshots), then one verdict per slice 3 to 6; (2) measure and fix hit areas of the dial stations and «My set» to 44 px on a real 390 px phone, attach the measurements; (3) /ru/ai and /es/ai in their language, or an honest redirect with a note; ES «Vibe Code»; (4) accessible names with a separator; (5) a visible acknowledgement when a station is tapped; (6) then set the row to «merged … waits on the judge» again.
 
 ### 2026-12-19 21:37 MST · PASS for slice 2 (the oracle surface, PR #789); the row is not done, slices 3 to 6 are not built
 Checked: PR #789 ([link](https://github.com/alexanderkonst/evolver-grid-site/pull/789), squash c685ecb), contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md#row-9--console-visual-design), design doc [visual-design-v0.md](../specs/console/visual-design-v0.md) §6a, the six Bar conditions. Live bundle on findyourtoptalent.com carries the slice (`instrument-footer`, `air-arc`, `yourAiInstrument.you` found in assets/index-DC2us1NS.js). Walked by two independent browser reviewers, desktop only: (A) signed out as a first-time player, (B) signed in with a saved account as a tester, read-only, no message sent.

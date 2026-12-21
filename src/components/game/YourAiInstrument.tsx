@@ -62,6 +62,8 @@ import { useGlints } from "@/hooks/useGlints";
 /** Open: about 600 ms; reduced motion: a 150 ms crossfade. */
 const OPEN_MS = 600;
 const OPEN_REDUCED_MS = 150;
+// Δ6/Δ9: the air panel opens as an iris out of the crystal and closes the same way back.
+const IRIS_MS = 450;
 const DIM = "rgba(0,0,0,0.55)";
 
 const ACCENT = "#bcd7e6";
@@ -115,7 +117,7 @@ const FOCUSABLE =
   "a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 /** The air face: Your AI (#458). It registers itself in the faces registry below. */
-const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigate }: FaceProps) => {
+const AirFace = ({ ownerId, reduced, active, onBack, onClose, onNavigate }: FaceProps) => {
   const { t, i18n } = useTranslation();
   const titleId = useId();
 
@@ -251,6 +253,7 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
       aria-labelledby={titleId}
       tabIndex={-1}
       data-face-root="air"
+      data-iris={active ? "open" : "closed"}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       className="pointer-events-auto relative flex h-dvh w-full min-h-0 flex-col overflow-hidden outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] sm:h-[calc(100dvh-4rem)] sm:w-[min(72rem,calc(100vw-4rem))] sm:rounded-2xl sm:p-0"
@@ -258,10 +261,14 @@ const AirFace = ({ ownerId, reduced, closeMs, active, onBack, onClose, onNavigat
         backgroundColor: GLASS,
         border: `1px solid ${HAIRLINE}`,
         color: INK,
-        transformOrigin: "center",
-        opacity: active ? 1 : 0,
-        transform: active || reduced ? "none" : "translate(var(--your-ai-rise-x), var(--your-ai-rise-y)) scale(0.12)",
-        transition: `opacity ${closeMs}ms ${EASE}, transform ${closeMs}ms ${EASE}`,
+        // Δ6: the panel is a circle that opens from the crystal's place (the offsets the instrument sets); Δ9: the same circle closes back into it.
+        // Reduced motion: no clip, no movement, a 150 ms crossfade.
+        ...(reduced
+          ? { opacity: active ? 1 : 0, transition: `opacity ${OPEN_REDUCED_MS}ms ${EASE}` }
+          : {
+              clipPath: `circle(${active ? "150%" : "0px"} at calc(50% + var(--your-ai-rise-x)) calc(50% + var(--your-ai-rise-y)))`,
+              transition: `clip-path ${IRIS_MS}ms ${EASE}`,
+            }),
       }}
     >
               {/* Δ8: one engraved arc at the top, echoing the water ring. Decoration only. */}

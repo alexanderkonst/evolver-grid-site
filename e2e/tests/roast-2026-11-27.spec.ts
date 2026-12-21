@@ -1,6 +1,7 @@
 import { expect, intersects, launcher, box, seriousAxe, shot, test } from "../helpers/guest";
 import type { Locator, Page } from "@playwright/test";
 import { signInWithTopTalent } from "../helpers/signedInTalent";
+import { pressStart, startButton } from "../helpers/title";
 
 /**
  * Roast fixes 2026-11-27 (issue #562; findings: docs/02-strategy/research/qa/roast-2026-11-27.md).
@@ -59,13 +60,15 @@ const bigEnough = async (loc: Locator, px = 44) => {
   expect(b!.height).toBeGreaterThanOrEqual(px - 0.5);
 };
 
-test.describe("1 · title: PRESS START is the primary action", () => {
+// Title door etalon (Sasha, 2026-12-09, src/pages/GameTitle.tsx): the control reads START (СТАРТ, INICIO), «PRESS START»
+// only in a language without a door. helpers/title.ts matches both.
+test.describe("1 · title: START is the primary action", () => {
   test("AA on any art, 44px, never under the Chat bubble", async ({ page }, info) => {
     await page.goto("/", { waitUntil: "load" });
-    const start = page.getByRole("button", { name: "PRESS START" });
+    const start = startButton(page);
     await expect(start).toBeVisible();
     await page.waitForTimeout(600);
-    expect(await worstContrast(start), "PRESS START text contrast, worst case behind it").toBeGreaterThanOrEqual(AA);
+    expect(await worstContrast(start), "START text contrast, worst case behind it").toBeGreaterThanOrEqual(AA);
     await bigEnough(start);
     // Full strength at every moment of its pulse: no opacity dip that reads as disabled.
     for (const wait of [0, 600, 1200]) {
@@ -75,14 +78,15 @@ test.describe("1 · title: PRESS START is the primary action", () => {
     }
     const chat = launcher(page);
     await expect(chat).toBeVisible();
-    expect(intersects(await box(start), await box(chat)), "PRESS START and the Chat bubble do not overlap").toBe(false);
+    expect(intersects(await box(start), await box(chat)), "START and the Chat bubble do not overlap").toBe(false);
     await shot(page, info, "title");
   });
 });
 
-/** Starts NEW GAME from the title: the first visit plays the intro on the way to the Entry Portal. */
+/** Starts NEW GAME from the title: the first visit plays the intro on the way to the Entry Portal. START opens the menu first (door etalon). */
 async function startIntro(page: Page) {
   await page.goto("/", { waitUntil: "load" });
+  await pressStart(page);
   await page.getByRole("link", { name: /New Game/i }).click();
   await expect(page.getByRole("dialog", { name: "Intro" })).toBeVisible({ timeout: 20_000 });
 }

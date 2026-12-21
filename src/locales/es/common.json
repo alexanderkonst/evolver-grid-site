@@ -10239,6 +10239,19 @@
     "capLine": "Has usado los turnos de hoy de la Consola. Vuelven mañana.",
     "signInLine": "Inicia sesión para usar la Consola. Funciona a partir de tu perfil.",
     "goalInput": "Tu meta",
+    "author": {
+      "mark": "Etalon de {{name}}"
+    },
+    "set": {
+      "toggle": "Mi conjunto",
+      "intro": "Los módulos de tu Consola y quién hizo cada uno.",
+      "module": {
+        "phoenix": "La cadena del Fénix"
+      },
+      "steps": "{{n}} pasos",
+      "free": "gratis",
+      "paid": "de pago"
+    },
     "field": {
       "why": "Por qué esta meta",
       "notThis": "Lo que no es",

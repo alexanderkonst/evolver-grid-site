@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { expectSeen, signInAsMock } from "../helpers/signedIn";
+import { pressStart, START_NAME } from "../helpers/title";
 
 /**
  * Issue #497 (P0): pages rendered only the moon background (plus the instrument, «Chat with us» and the
@@ -13,18 +14,29 @@ import { expectSeen, signInAsMock } from "../helpers/signedIn";
  * Mastermind /build/fmf (the FMF page) · Town Hall /game/coop.
  */
 
+type View = {
+  path: RegExp;
+  /** A page-specific heading, per view. A gated route sends a guest to the sign-in page. */
+  heading: RegExp;
+  /**
+   * What the player sees instead of a heading. The title screen is the door etalon (GameTitle.tsx, Sasha 2026-12-09):
+   * its h1 is clipped to 1px for readers and the one visible control is START, so a seen START is the page.
+   */
+  seenButton?: RegExp;
+};
+
 type Case = {
   name: string;
   route: string;
-  /** A page-specific heading, per view. A gated route sends a guest to the sign-in page. */
-  guest: { path: RegExp; heading: RegExp };
-  signedIn: { path: RegExp; heading: RegExp };
+  guest: View;
+  signedIn: View;
 };
 
+const TITLE: View = { path: /^\/$/, heading: /The Game of Being Me/, seenButton: START_NAME };
 const SIGN_IN = { path: /^\/auth/, heading: /Create your account/ };
 
 const CASES: Case[] = [
-  { name: "title screen", route: "/", guest: { path: /^\/$/, heading: /The Game of Being Me/ }, signedIn: { path: /^\/$/, heading: /The Game of Being Me/ } },
+  { name: "title screen", route: "/", guest: TITLE, signedIn: TITLE },
   { name: "village map", route: "/village", guest: { path: /^\/village$/, heading: /The Digital Village/ }, signedIn: { path: /^\/village$/, heading: /The Digital Village/ } },
   { name: "reception", route: "/village/reception", guest: { path: /^\/village\/reception$/, heading: /Entry Portal/ }, signedIn: { path: /^\/village\/reception$/, heading: /Entry Portal/ } },
   { name: "Café", route: "/game/meet", guest: { path: /^\/game\/meet$/, heading: /Café/ }, signedIn: { path: /^\/game\/meet$/, heading: /Café/ } },
@@ -47,10 +59,16 @@ test.afterEach(() => {
   expect(fail, "no uncaught runtime error while the route renders").toEqual([]);
 });
 
-async function expectRoute(page: Page, c: Case["guest"], route: string, label: string) {
+async function expectRoute(page: Page, c: View, route: string, label: string) {
   const res = await page.goto(route, { waitUntil: "load" });
   expect(res?.status(), `${route} should answer 200`).toBeLessThan(400);
   await expect.poll(() => new URL(page.url()).pathname, { message: `${label}: ${route} should land where the router sends it` }).toMatch(c.path);
+  if (c.seenButton) {
+    // The h1 is there for readers (clipped, so «seen» does not apply to it); the START control is what the player sees.
+    await expect(page.getByRole("heading", { name: c.heading }), `${label}: the h1 stays in the page for readers`).toHaveCount(1);
+    await expectSeen(page.getByRole("button", { name: c.seenButton }), `${label}: the START control`);
+    return;
+  }
   await expectSeen(page.getByRole("heading", { name: c.heading }), `${label}: the heading ${c.heading}`);
 }
 
@@ -75,6 +93,7 @@ test.describe("navigating inside the app keeps the page on screen", () => {
   test("DoD 2 · signed in: title screen → Load Game → the village map with its places", async ({ page }) => {
     await signInAsMock(page);
     await page.goto("/", { waitUntil: "load" });
+    await pressStart(page); // the menu opens on START (door etalon)
     const load = page.getByRole("link", { name: /Load Game/ });
     await expect(load).toBeVisible({ timeout: 20_000 });
     // The title screen decides the destination once it has read the session.
@@ -91,6 +110,7 @@ test.describe("navigating inside the app keeps the page on screen", () => {
 
   test("DoD 2 · guest: Load Game still goes to the sign-in page, login tab", async ({ page }) => {
     await page.goto("/", { waitUntil: "load" });
+    await pressStart(page);
     const load = page.getByRole("link", { name: /Load Game/ });
     await expect(load).toHaveAttribute("href", "/auth?mode=login", { timeout: 10_000 });
     await load.click();
@@ -107,6 +127,7 @@ test.describe("navigating inside the app keeps the page on screen", () => {
     await page.goto("/", { waitUntil: "load" });
     // The fade runs and ends, and the event is swallowed before React can hear it.
     await page.evaluate(() => document.addEventListener("animationend", (e) => e.stopImmediatePropagation(), true));
+    await pressStart(page);
     const load = page.getByRole("link", { name: /Load Game/ });
     await expect(load).toHaveAttribute("href", "/village", { timeout: 10_000 });
     await load.click();
