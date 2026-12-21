@@ -1,6 +1,6 @@
 # Console visual design v0: one grammar for every Console surface
 
-Status: draft v0, 2026-12-19 (slice 1, merged), 2026-12-20 (slice 2, merged; slice 3 stopped at a decision, §6b; slice 4 built, §6c; slice 3 built after Sasha's go-by-recommendation, §6d), 2026-12-21 (slice 5, the iris, §6e), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
+Status: draft v0, 2026-12-19 (slice 1, merged), 2026-12-20 (slice 2, merged; slice 3 stopped at a decision, §6b; slice 4 built, §6c; slice 3 built after Sasha's go-by-recommendation, §6d), 2026-12-21 (slice 5, the iris, §6e, merged; slice 6, authorship and My set, §6f), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
 Templates followed (router Rule 1a, a combo): [integral-synthesis](../../templates/integral-synthesis.md) (take the surfaces apart, keep what is proven, put them back as one) · [interface-etalon](../../templates/interface-etalon.md) (node card, one grammar at every level) · [spec-handoff](../../templates/spec-handoff.md) (slices and a Definition of Done) · [qa-pass](../../templates/qa-pass.md) (the browser walk). Etalon from the open feed: the Console skill (`.claude/skills/holonic-console/SKILL.md`) found no etalon for «visual design of one product»; the combo above is the closest, said once.
 Task card: row 9 has no `docs/tasks/` card. The nearest, [D9](../../tasks/D9.md) («Design the AI console and My AI», status draft), is older and design-only; this file stands on the explicit instruction in issue #761 and does not close D9.
 Out of bounds by instruction: the AI holomaps section of `/ai` (PR #713, `public/ai/*`) is read-only here; `supabase/functions/mcp/index.ts` is untouched.
@@ -222,7 +222,35 @@ Etalon underneath: this file · Shift: rule 11 contract in §0
 
 Screenshots (this PR): `screenshots/slice5-desktop-iris-mid.png` (1280×800, a frame in the middle of the opening, transitions slowed to 5 % through the browser's animation clock), `slice5-desktop-open.png` and `slice5-phone-open.png` (390×844, 2×), guest view on `/village`. Measured in the browser: phone clip values mid-open `circle(40.5%)` and mid-close `circle(47%)`, no sideways scroll at 390 (390/390) or 1280 (1280/1280), reduced motion `clip-path: none` with the panel at opacity 1, the dialog gone after close. **Not captured:** a phone image in the middle of the iris (the screenshot call lands after the 450 ms) and a mid-close image on either width; the numbers above are the evidence for those.
 
-## 7. Slices after slice 1 (2 to 5 are built, §6a, §6d, §6c and §6e; 6 is not, its own issue)
+## 6f. Slice 6 (built in this PR): authorship mark and My set
+
+**Where:** the Console tab of the air face (S3). Roadmap C2 (authorship mark) and C3 (My set). Sasha asked for this slice on 2026-12-21 (after #819), which is the «Sasha's yes» the §7 table named; the row-4 loop is still not built, so the slice is cut to what the data already carries.
+**What:**
+- **C2 · the mark.** A step with a card in hand shows one muted line under the card title: «Etalon by Evolver» (es «Etalon de Evolver», ru «Эталон: Evolver»). The name is read from the button record's `author` (`authorName()` maps the id; an id not in the registry shows as written). A step that is open or closed carries no mark: nothing is said before there is something to credit. No control, no switch.
+- **C3 · My set.** One closed disclosure at the foot of the Console tab, «My set» (es «Mi conjunto», ru «Мой набор»), a 44 px control with `aria-expanded`. Open, it lists the modules in the player's Console: today one line, «The Phoenix chain · Etalon by Evolver · 5 steps · free». It is the only place the shared layer shows as a list. Author and tier come from the button records (`mySet()`), so a button by another author appears with no rewrite.
+**Not built, on purpose:**
+- **Face, thanks and tip** of C2: a tip is money (Sasha approves any money), and there is no author face asset. The mark is a name only.
+- **Add and remove** of C3: the Console has one module and removing it would empty the Console, so the list is read-only and carries no control. This needs a second module, a store of the player's set, and Sasha's yes.
+- **Row 4 loop.** Nothing here calls the moon call or the one-next-thing card.
+**Why this slice last:** it carries the least shift for a first-time player (a credit line and a quiet list), and it is the only slice that touches the registry of who made what; the other five were the cult synthesis' order (position, answer, door, rite).
+**Added:** one line per card in hand, one closed disclosure. No colour, token, shape or animation: the muted ink and the 44 px `PILL` are the existing ones.
+
+Files: `src/lib/console/consoleSet.ts` (new) · `src/components/game/console/ConsolePanel.tsx` · `yourAiConsole.author.mark` and `yourAiConsole.set.*` in `en`, `es`, `ru` · tests `src/lib/console/__tests__/consoleSet.test.ts` (3 cases) and `src/components/game/console/__tests__/ConsoleAuthorSet.test.tsx` (13 cases), written first, 12 of 13 and 3 of 3 seen failing (the thirteenth, «a fresh chain shows no mark», holds before and after). One existing line changed in `ConsolePanel.test.tsx`: «a fresh chain has one button» now counts buttons between `<ol` and `</ol>`, since My set sits below the list. That is the intended new behaviour.
+
+Node card (interface-etalon §2):
+```
+Node: authorship mark and My set · Level: the Console tab (S3) · Parent: Console panel · Children: none (no control inside; the toggle opens it)
+Input: the button records (author, tier) and the chain the panel already holds
+Promise: the player knows whose step this is and which modules are in their Console
+Lit next move: unchanged, the ringed station; the mark and the set stay quiet
+Proof: the mark appears when a card exists and names the record's author; the set lists one module with its author, step count and price
+Gate: none; read-only
+Etalon underneath: console-v1.md «Button format» (author and tier in the record) · Shift: rule 11 contract in §0
+```
+
+Screenshots (this PR): `screenshots/slice6-phone-{closed,set}.png` (390×844, 2×) and `screenshots/slice6-desktop-{closed,set}.png` (1280×800), guest view with cards 1 and 2 seeded in session storage, My set closed and open. The model is never called. Measured in the browser: two marks, «Etalon by Evolver»; the toggle 44 px tall on both widths; the open list sits inside the panel; Enter on the toggle closes it; no sideways scroll at 390 (390/390) or 1280 (1280/1280); the only console message was the «Permissions policy: unload» notice, not from this code.
+
+## 7. Slices after slice 1 (2 to 6 are built, §6a, §6d, §6c, §6e and §6f)
 
 | # | Slice | What | Depends on | Owner's yes? |
 |---|---|---|---|---|
@@ -230,7 +258,7 @@ Screenshots (this PR): `screenshots/slice5-desktop-iris-mid.png` (1280×800, a f
 | 3 | **One landing** | `/ai` in one register, one source. **built, see §6d, by Evolver's recommendation on D4 to D6 (Sasha, 2026-12-20): both texts, Hark, `AiPage.tsx` retired** | D4 to D6 (answered by «by your recommendation») | order of the two texts is still Sasha's to change |
 | 4 | **Stations as doors** | **built, see §6c.** tap a ring station to scroll to its button; keyboard order follows the list | slice 1, QA | no |
 | 5 | **The rite** (Δ6, Δ9) | **built, see §6e (the iris only).** The air tone is not built: D1 of the cult synthesis is Sasha's | slice 2 | tone only: yes (D1) |
-| 6 | **Authorship and My set** (roadmap C2, C3) | a step from a shared etalon shows its author; the player's own set as a list | row 4 loop, Sasha | yes |
+| 6 | **Authorship and My set** (roadmap C2, C3) | **built, see §6f (the mark and the read-only list).** A step with a card shows its author; My set lists the modules. Face, thanks, tip, add and remove are not built: money, a second module and Sasha's yes | Sasha's yes (given 2026-12-21) | add / remove, tip: yes |
 
 Order rule inherited from the cult synthesis' meta-roast: the pretty parts (rite, tone) never come before the parts that carry the shift (position, one next move, the answer surface).
 
@@ -244,14 +272,14 @@ Order rule inherited from the cult synthesis' meta-roast: the pretty parts (rite
 
 ## 9. Bar for every row: the six conditions, checked honestly
 
-| # | Condition | Slices 1 to 5 | Status |
+| # | Condition | Slices 1 to 6 | Status |
 |---|---|---|---|
 | 1 | Serves the player path and the quests | the Console is the player's tool for goal work; the dial tells them the next step of it. Not yet wired to the moon call (row 4.3) or the one-next-thing card (row 5): both are later and named | partial |
 | 2 | Shift sits on the skill tree (rule 11) | the contract in §0. It is **not yet placed on a node**: the tree names an «AI console» line beside the Uniqueness line ([uniqueness-line-2026-12.md §6.2](../../core/synthesis/uniqueness-line-2026-12.md)) but gives it no nodes yet; Sasha or row 4.4 places it | open |
 | 3 | Hidden initiation carried, unnamed | the dial's needle moving from station to station is the crossing made visible (Порог); no screen of the three-beat shape is added or renamed here | partial |
 | 4 | Cult check | plain words; one thing lit; no pomp. «Would a player tell a friend» is not testable by an agent: Sasha's walk | open |
-| 5 | Design finished to the etalon bar | slices 1, 2, 3, 4 and 5 (the iris: no colour or token added, reduced motion a 150 ms crossfade): tokens reused (one glass value added), one shape per state, 44 px controls (the five doors measured 44×44 on both widths), reduced motion (the needle, the answer fade and the door scroll), contrast reused from the tested palette and computed for the glass worst case. Slice 3 adds no CSS (Hark classes only), no sideways scroll at 390, nav targets ≥ 44 px on the phone. The whole Console is not finished: slice 6 is not built, and the air tone of slice 5 waits for D1 | partial |
-| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards), slice 2 on the Conversation and Console tabs, slice 3 (`/ai` at 390×844 and 1440×900: the in-app route bounced to the static file, one h1, the nine sections in order, no sideways scroll, no console error), slice 5 (the iris at 390×844 and 1280×800, reduced motion too), and slice 4 (tap on a closed station, Tab order 1 to 5, all five doors 44×44, no overlap on the 390 phone), guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
+| 5 | Design finished to the etalon bar | slices 1, 2, 3, 4 and 5 (the iris: no colour or token added, reduced motion a 150 ms crossfade): tokens reused (one glass value added), one shape per state, 44 px controls (the five doors measured 44×44 on both widths), reduced motion (the needle, the answer fade and the door scroll), contrast reused from the tested palette and computed for the glass worst case. Slice 3 adds no CSS (Hark classes only), no sideways scroll at 390, nav targets ≥ 44 px on the phone. Slice 6 adds a name line and a closed disclosure with the existing muted ink and 44 px control, and no colour, token or motion. The whole Console is not finished: the air tone of slice 5 waits for D1, and the tip, face, add and remove of slice 6 wait for Sasha | partial |
+| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards), slice 2 on the Conversation and Console tabs, slice 3 (`/ai` at 390×844 and 1440×900: the in-app route bounced to the static file, one h1, the nine sections in order, no sideways scroll, no console error), slice 5 (the iris at 390×844 and 1280×800, reduced motion too), slice 6 (the mark and My set at 390×844 and 1280×800: toggle 44 px, keyboard Enter, no sideways scroll), and slice 4 (tap on a closed station, Tab order 1 to 5, all five doors 44×44, no overlap on the 390 phone), guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
 
 Screenshots (slice 1, merged): `screenshots/slice1-phone-{0,2,5}-cards.png` (390×844, 2×) and `screenshots/slice1-desktop-{0,2,5}-cards.png` (1440×900). They are the guest view with a chain seeded in session storage; the model is never called.
 

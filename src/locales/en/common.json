@@ -10274,6 +10274,19 @@
     "capLine": "You've used today's Console turns. They come back tomorrow.",
     "signInLine": "Sign in to use the Console. It works from your profile.",
     "goalInput": "Your goal",
+    "author": {
+      "mark": "Etalon by {{name}}"
+    },
+    "set": {
+      "toggle": "My set",
+      "intro": "The modules in your Console, and who made each.",
+      "module": {
+        "phoenix": "The Phoenix chain"
+      },
+      "steps": "{{n}} steps",
+      "free": "free",
+      "paid": "paid"
+    },
     "field": {
       "why": "Why this goal",
       "notThis": "What it is not",
