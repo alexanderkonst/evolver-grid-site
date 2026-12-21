@@ -1,6 +1,6 @@
 # Console visual design v0: one grammar for every Console surface
 
-Status: draft v0, 2026-12-19 (slice 1, merged), 2026-12-20 (slice 2, merged; slice 3 stopped at a decision, §6b; slice 4 built, §6c; slice 3 built after Sasha's go-by-recommendation, §6d), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
+Status: draft v0, 2026-12-19 (slice 1, merged), 2026-12-20 (slice 2, merged; slice 3 stopped at a decision, §6b; slice 4 built, §6c; slice 3 built after Sasha's go-by-recommendation, §6d), 2026-12-21 (slice 5, the iris, §6e), by Evolver (Claude Code) for roadmap row 9 (issue #761). **Every choice below is Evolver's proposal until Sasha confirms it.** The row is not marked done: the judge step (row 15) and Sasha's walk come first.
 Templates followed (router Rule 1a, a combo): [integral-synthesis](../../templates/integral-synthesis.md) (take the surfaces apart, keep what is proven, put them back as one) · [interface-etalon](../../templates/interface-etalon.md) (node card, one grammar at every level) · [spec-handoff](../../templates/spec-handoff.md) (slices and a Definition of Done) · [qa-pass](../../templates/qa-pass.md) (the browser walk). Etalon from the open feed: the Console skill (`.claude/skills/holonic-console/SKILL.md`) found no etalon for «visual design of one product»; the combo above is the closest, said once.
 Task card: row 9 has no `docs/tasks/` card. The nearest, [D9](../../tasks/D9.md) («Design the AI console and My AI», status draft), is older and design-only; this file stands on the explicit instruction in issue #761 and does not close D9.
 Out of bounds by instruction: the AI holomaps section of `/ai` (PR #713, `public/ai/*`) is read-only here; `supabase/functions/mcp/index.ts` is untouched.
@@ -199,14 +199,37 @@ Etalon underneath: the five prism pages' Hark look · Shift: rule 11 contract in
 
 Screenshots (this PR): `screenshots/slice3-phone-{top,matters,presenting,help}.png` (390×844, 2×) and `screenshots/slice3-desktop-{top,matters,presenting,help}.png` (1440×900), the static page served by the dev server via `/ai` (the in-app route bounced to `/ai/index.html`).
 
-## 7. Slices after slice 1 (2, 3 and 4 are built, §6a, §6d and §6c; 5 and 6 are not, each its own issue)
+## 6e. Slice 5 (built in this PR): the rite, the iris
+
+**Where:** the air face (My AI), opening and closing. Cult synthesis Δ6 (open) and Δ9 (close folds into the crystal).
+**What:** the panel was a box that scaled up from the crystal (`translate` + `scale(0.12)`, 600 ms). It is now a circle: `clip-path: circle(0px at <crystal>)` opens to `circle(150% at <crystal>)` over 450 ms on the existing `EASE`, and closes the same way back. «The crystal» is the offset the instrument already computes from the glyph (`--your-ai-rise-x/y`), added to the panel's own centre, so the circle opens from where the glyph sits on a phone and on a desktop. Reduced motion: no clip and no movement, a 150 ms crossfade (opacity only). The iris is paint only: the panel is interactive while it opens, and nothing waits for it (the instrument still unmounts at 600 ms, after the 450 ms iris).
+**Not built, on purpose:** the **one air tone** (Δ6's optional part) is **D1 of the cult synthesis, a decision that is Sasha's**: sound on by default or silent. No sound was added. The one-frame glint of Δ9 is deferred in the cult synthesis itself.
+**Why this slice:** slice 6 needs the row-4 loop and Sasha's yes; this one is the cult synthesis' own next package (P3 Rite), it is motion only, it adds no colour, token, control or copy, and it touches nothing of #713 or `supabase/`.
+**Removed:** the panel's scale-down into the crystal and its opacity ramp (the circle hides it).
+
+Files: `src/components/game/YourAiInstrument.tsx` (`IRIS_MS`; the air panel's style; `data-iris`; the unused `closeMs` prop no longer read) · tests `src/components/game/__tests__/airFaceIris.test.tsx` (5 cases, written first; 4 seen failing, the fifth, the panel staying interactive, holds before and after).
+
+Node card (interface-etalon §2):
+```
+Node: the rite (iris) · Level: the open air face (S2) · Parent: the instrument · Children: none
+Input: the player opens or closes My AI (glyph, I, Esc, close, scrim)
+Promise: a set-apart moment that frames the question, and never a wait
+Lit next move: the open panel, with the write line
+Proof: data-iris is closed or open; the clip circle runs 0 to 150% from the crystal in 450 ms; reduced motion crossfades in 150 ms
+Gate: none; same gestures as before
+Etalon underneath: this file · Shift: rule 11 contract in §0
+```
+
+Screenshots (this PR): `screenshots/slice5-desktop-iris-mid.png` (1280×800, a frame in the middle of the opening, transitions slowed to 5 % through the browser's animation clock), `slice5-desktop-open.png` and `slice5-phone-open.png` (390×844, 2×), guest view on `/village`. Measured in the browser: phone clip values mid-open `circle(40.5%)` and mid-close `circle(47%)`, no sideways scroll at 390 (390/390) or 1280 (1280/1280), reduced motion `clip-path: none` with the panel at opacity 1, the dialog gone after close. **Not captured:** a phone image in the middle of the iris (the screenshot call lands after the 450 ms) and a mid-close image on either width; the numbers above are the evidence for those.
+
+## 7. Slices after slice 1 (2 to 5 are built, §6a, §6d, §6c and §6e; 6 is not, its own issue)
 
 | # | Slice | What | Depends on | Owner's yes? |
 |---|---|---|---|---|
 | 2 | **Oracle surface** (cult synthesis Δ2, Δ7, Δ8) | **built, see §6a.** The name under the crystal is not built: there is no naming yet, the title stays | slice 1 live and seen | no (platform-fix grant) |
 | 3 | **One landing** | `/ai` in one register, one source. **built, see §6d, by Evolver's recommendation on D4 to D6 (Sasha, 2026-12-20): both texts, Hark, `AiPage.tsx` retired** | D4 to D6 (answered by «by your recommendation») | order of the two texts is still Sasha's to change |
 | 4 | **Stations as doors** | **built, see §6c.** tap a ring station to scroll to its button; keyboard order follows the list | slice 1, QA | no |
-| 5 | **The rite** (Δ6, Δ9) | iris open and close out of the crystal | slice 2 | tone: yes (D1) |
+| 5 | **The rite** (Δ6, Δ9) | **built, see §6e (the iris only).** The air tone is not built: D1 of the cult synthesis is Sasha's | slice 2 | tone only: yes (D1) |
 | 6 | **Authorship and My set** (roadmap C2, C3) | a step from a shared etalon shows its author; the player's own set as a list | row 4 loop, Sasha | yes |
 
 Order rule inherited from the cult synthesis' meta-roast: the pretty parts (rite, tone) never come before the parts that carry the shift (position, one next move, the answer surface).
@@ -221,14 +244,14 @@ Order rule inherited from the cult synthesis' meta-roast: the pretty parts (rite
 
 ## 9. Bar for every row: the six conditions, checked honestly
 
-| # | Condition | Slices 1 to 4 | Status |
+| # | Condition | Slices 1 to 5 | Status |
 |---|---|---|---|
 | 1 | Serves the player path and the quests | the Console is the player's tool for goal work; the dial tells them the next step of it. Not yet wired to the moon call (row 4.3) or the one-next-thing card (row 5): both are later and named | partial |
 | 2 | Shift sits on the skill tree (rule 11) | the contract in §0. It is **not yet placed on a node**: the tree names an «AI console» line beside the Uniqueness line ([uniqueness-line-2026-12.md §6.2](../../core/synthesis/uniqueness-line-2026-12.md)) but gives it no nodes yet; Sasha or row 4.4 places it | open |
 | 3 | Hidden initiation carried, unnamed | the dial's needle moving from station to station is the crossing made visible (Порог); no screen of the three-beat shape is added or renamed here | partial |
 | 4 | Cult check | plain words; one thing lit; no pomp. «Would a player tell a friend» is not testable by an agent: Sasha's walk | open |
-| 5 | Design finished to the etalon bar | slices 1, 2, 3 and 4: tokens reused (one glass value added), one shape per state, 44 px controls (the five doors measured 44×44 on both widths), reduced motion (the needle, the answer fade and the door scroll), contrast reused from the tested palette and computed for the glass worst case. Slice 3 adds no CSS (Hark classes only), no sideways scroll at 390, nav targets ≥ 44 px on the phone. The whole Console is not finished: slices 5 and 6 are not built | partial |
-| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards), slice 2 on the Conversation and Console tabs, slice 3 (`/ai` at 390×844 and 1440×900: the in-app route bounced to the static file, one h1, the nine sections in order, no sideways scroll, no console error), and slice 4 (tap on a closed station, Tab order 1 to 5, all five doors 44×44, no overlap on the 390 phone), guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
+| 5 | Design finished to the etalon bar | slices 1, 2, 3, 4 and 5 (the iris: no colour or token added, reduced motion a 150 ms crossfade): tokens reused (one glass value added), one shape per state, 44 px controls (the five doors measured 44×44 on both widths), reduced motion (the needle, the answer fade and the door scroll), contrast reused from the tested palette and computed for the glass worst case. Slice 3 adds no CSS (Hark classes only), no sideways scroll at 390, nav targets ≥ 44 px on the phone. The whole Console is not finished: slice 6 is not built, and the air tone of slice 5 waits for D1 | partial |
+| 6 | Walked live in the browser, phone and desktop | done by an agent on a local dev server at 390×844 and 1440×900, slice 1 in three chain states (0, 2, 5 cards), slice 2 on the Conversation and Console tabs, slice 3 (`/ai` at 390×844 and 1440×900: the in-app route bounced to the static file, one h1, the nine sections in order, no sideways scroll, no console error), slice 5 (the iris at 390×844 and 1280×800, reduced motion too), and slice 4 (tap on a closed station, Tab order 1 to 5, all five doors 44×44, no overlap on the 390 phone), guest view with a seeded session chain and conversation: no sideways scroll, no console error; screenshots below. **Not done:** a signed-in run with a live model call (spends money; needs Sasha's yes), the user-testing pass with a first-time player, axe in CI beyond the existing `e2e/tests/console.spec.ts` | partial |
 
 Screenshots (slice 1, merged): `screenshots/slice1-phone-{0,2,5}-cards.png` (390×844, 2×) and `screenshots/slice1-desktop-{0,2,5}-cards.png` (1440×900). They are the guest view with a chain seeded in session storage; the model is never called.
 
