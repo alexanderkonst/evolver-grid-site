@@ -70,6 +70,8 @@ const ConsoleCardView = ({ id, record }: { id: ButtonId; record: CardRecord }) =
               items={c.mistakes.map((m) => (
                 <>
                   <Md inline>{m.mistake}</Md>
+                  {/* Judge 2026-12-21 06:20 MST, fix 3: a screen reader hears two phrases, not «one» glued to «Sign». */}
+                  <span className="sr-only">. </span>
                   <span className="block text-[13px]" style={{ color: MUTED }}>{f("sign")}: <Md inline>{m.sign}</Md></span>
                 </>
               ))}
