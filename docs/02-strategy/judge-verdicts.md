@@ -9,6 +9,19 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 ---
 
 <a id="row-27"></a>
+## Row 1 Also · The 11 old QA failures (title screen / Load Game, page transitions)
+<a id="row-1-also"></a>
+
+### 2026-12-21 01:35 MST · PASS
+
+Judged as a code-and-tests change by reading PR #820 and its checks; no browser (the row ships only end-to-end specs, no screen a player sees).
+
+- Contract («Когда запускаю QA · Было: мог видеть 11 старых красных тестов · Стало: могу видеть их зелёными»): PASS. PR #820 changed 3 spec files (+56/−10); the three QA shards (qa 1, 2, 3) all completed with success on the PR head; #748 and #749 are closed.
+- Honest tests, not hidden ones: PASS. The diff skips nothing and loosens no assertion. The specs now press START first, because the title is the door etalon (START / СТАРТ / INICIO), and the contrast and overlap checks still run on the START control.
+- Bar 1–5: PASS / n.a. as a tests-only change; nothing a player sees changed, no price, no new page.
+- Bar 6 (seen by a person on phone and desktop): not applicable, tests only.
+- Left over, not part of this contract: stale PRs #671, #669, #636 stay open by design (held for screenshots / a fix).
+
 ## Row 27 · J8 without a 1:1 with Sasha: «before FMF: video, questions, ready?»
 
 ### 2026-12-20 23:20 MST · PASS
