@@ -11,6 +11,16 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 <a id="row-27"></a>
 ## Row 27 · J8 without a 1:1 with Sasha: «before FMF: video, questions, ready?»
 
+### 2026-12-20 23:20 MST · PASS
+Checked: the second pass after the FAIL of 20:50 MST; fix PR [#818](https://github.com/alexanderkonst/evolver-grid-site/pull/818) is live (main bundle carries «Know if you are ready for FMF» and the 5:50 label). Independent browser review, signed out, desktop width, walk A from the home page and walk B on direct URLs, EN, RU, ES. Phone not walked by me (the browser cannot resize).
+
+- **Contract (Accept):** **PASS.** No cal.com or personal-calendar link in the journey, step 8 or the FMF page in any language. Step 8 completes with no Sasha in the loop: «Yes» opens step 9 signed out and the save-character card comes after. «Not yet» shows a retry-later line. The talk plays. RU and ES: the save card and the FMF page body are translated.
+- **1 · Player path: PASS with notes.** Step 8 is now on /game/learn. My AI is not a rail item on step 8 but one tap deeper in «Your instrument». On step 9 the line «Next on your path» is plain text, not a link (step 9 belongs to another row).
+- **2 · Shifts: PASS.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design: PASS with notes.** Label 5:50 against a real 5:51; the video title does not match the card (stand-in, already in the pile); the «Not yet» line hard-codes «December 30» and will go stale; RU/ES tab titles stay English.
+- **6 · Live walk: PASS with notes.** Desktop walked end to end; phone not walked by me. A tap-only first player reaches step 8 only through the «In the world» list on /game/journey, because steps 1-7 are locked behind saving the character.
+- **Notes for later rows (not blocking):** link «Next on your path» on step 9; replace the hard-coded date; translate tab titles.
+
 ### 2026-12-20 20:50 MST · FAIL
 Checked: PR [#817](https://github.com/alexanderkonst/evolver-grid-site/pull/817) is live (the main bundle carries «Know if you are ready for FMF»). Independent browser review, signed out, desktop width: walk A from the home page by taps (13 taps to step 8), walk B on direct URLs (/game/journey, /game/learn, /fmf, /game/your-ai, /game/journey/quest/webinar), EN, RU, ES. Phone not walked (browser cannot resize).
 
