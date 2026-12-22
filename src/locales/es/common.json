@@ -568,6 +568,22 @@
       "sent": "Revisa tu bandeja en {{email}}. Abre el enlace y tu insignia estará esperando.",
       "error": "No salió bien. Revisa la dirección e inténtalo otra vez.",
       "notNow": "Ahora no, volver a la aldea"
+    },
+    "hall": {
+      "name": "Círculo Excalibur",
+      "inside": "Tu sesión con Sasha, en grupo o individual.",
+      "open": "La puerta está abierta. Reserva tu sesión con Sasha.",
+      "tagOpen": "Puerta abierta",
+      "signsTitle": "Tus cuatro señales",
+      "marked": "Marcada",
+      "notYet": "Aún no",
+      "markThem": "Marcarlas en la página de Excalibur",
+      "signIn": "Entra para marcarlas",
+      "book": "Reservar la sesión",
+      "close": "Cerrar",
+      "loading": "Leyendo tus señales…",
+      "failed": "Ahora no se pudieron leer tus señales.",
+      "retry": "Intentar de nuevo"
     }
   },
   "courseCms": {
