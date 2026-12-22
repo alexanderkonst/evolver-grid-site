@@ -11,7 +11,7 @@
 - **Left out of the population:** the 12 files under `docs/core/synthesis/inventory-batches/` (the outputs of this inventory, not inputs). The key docs of `inventory-2026-12.md` that sit in these folders (`docs/core/project-map.md`, `docs/core/etalon.md`) are included, as batch 12 did for `docs/templates/holonavigation.md`.
 - **Space** = the address on the project map (`docs/core/project-map.md`: six sectors, layers like 5.6; layer names given in English). **Roadmap row** = the row number in the December sequence of `docs/02-strategy/roadmap.md`; `none` + reason when no row is served. «Orphan» = fits no layer; the nearest layer is named.
 - **One home** = the single path the doc should live at, plus one disposition: `keep` (this path is the home), `merge into`, `superseded by ... (archive)`, or `move to`. Nothing is moved or deleted in this PR; dispositions are proposals for whoever does row 8b / the grooming pass. A `move to` target may not exist yet.
-- **Disagreements** are flagged `DISAGREES`, not resolved. BI-01 ([`bearing-instructions.md`](../bearing-instructions.md)): a real contradiction is settled by timestamp (newer wins, unless the older is clearly deeper); different numeric prisms on one object are not a contradiction.
+- **Disagreements** are flagged `DISAGREES`, not resolved. BI-01 ([`bearing-instructions.md`](../../bearing-instructions.md)): a real contradiction is settled by timestamp (newer wins, unless the older is clearly deeper); different numeric prisms on one object are not a contradiction.
 - **Dates** come from the docs' own text and issue or verdict stamps: every file in this checkout carries the same commit date, so git history gives no age.
 
 ## Result
