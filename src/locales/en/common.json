@@ -3243,6 +3243,21 @@
     "backToGameButton": "Back to Game"
   },
   "pathPage": {
+    "line": {
+      "heading": "Your line",
+      "intro": "Where you stand, from the first reveal to a product that sells.",
+      "youAreHere": "You are here",
+      "becomes": "Becomes:",
+      "iCan": "I can",
+      "next": "Take the next step",
+      "hallClosed": "Opens when the sword is drawn",
+      "stateShown": "done",
+      "stateHere": "you are here",
+      "stateAhead": "ahead",
+      "loading": "Reading your save…",
+      "failed": "Could not read your save just now.",
+      "retry": "Try again"
+    },
     "hero": {
       "h1": "Your career is capped by how well you know yourself.",
       "subhead": "Articulate your unique value, monetize it, and build a scalable business structure around it. In 6-8 weeks.",

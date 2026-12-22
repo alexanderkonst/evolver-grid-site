@@ -1,0 +1,135 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+/**
+ * Roadmap 4.4. A player with reveal, myth and mission done sees those three lit, stands at «first
+ * offer», and reads its «Стало: могу…». Nothing is counted: no percent, no XP, no streak.
+ */
+
+const sheet = vi.hoisted(() => ({
+  value: {} as Record<string, unknown>,
+  lang: "ru",
+}));
+
+vi.mock("@/hooks/useCharacterSheet", () => ({ useCharacterSheet: () => sheet.value }));
+// The real locale files, so the test reads what a player reads (RU/ES/EN), not the English fallback.
+vi.mock("react-i18next", async () => {
+  const [ru, es, en] = await Promise.all([
+    import("@/locales/ru/common.json"),
+    import("@/locales/es/common.json"),
+    import("@/locales/en/common.json"),
+  ]);
+  const files: Record<string, Record<string, unknown>> = { ru: ru.default, es: es.default, en: en.default };
+  const pick = (key: string): string | undefined =>
+    key.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], files[sheet.lang]) as
+      | string
+      | undefined;
+  return {
+    useTranslation: () => ({
+      t: (key: string, opts?: { defaultValue?: string }) => pick(key) ?? opts?.defaultValue ?? key,
+      i18n: { resolvedLanguage: sheet.lang },
+    }),
+  };
+});
+
+import UniquenessLine from "@/components/path/UniquenessLine";
+
+const base = {
+  isLoading: false,
+  loadFailed: false,
+  retry: vi.fn(),
+  topTalent: null,
+  uniquenessPhrase: null,
+  missionTitle: null,
+  offerSaved: false,
+  tagline: null,
+};
+
+const renderLine = (over: Record<string, unknown> = {}, lang = "ru") => {
+  sheet.value = { ...base, ...over };
+  sheet.lang = lang;
+  return render(
+    <MemoryRouter>
+      <UniquenessLine />
+    </MemoryRouter>,
+  );
+};
+
+afterEach(cleanup);
+
+describe("UniquenessLine", () => {
+  it("lights reveal, myth and mission, stands at the first offer and reads its Стало", () => {
+    const { container } = renderLine({
+      topTalent: "Алхимик",
+      uniquenessPhrase: "Я зажигаю первую искру",
+      missionTitle: "Основатели, которые ждут",
+    });
+    const shown = container.querySelectorAll(".ul__node--shown");
+    expect(shown).toHaveLength(3);
+    expect(within(shown[0] as HTMLElement).getByText("Алхимик")).toBeTruthy();
+    expect(within(shown[1] as HTMLElement).getByText("Я зажигаю первую искру")).toBeTruthy();
+
+    const here = container.querySelectorAll(".ul__node--here");
+    expect(here).toHaveLength(1);
+    expect(here[0].getAttribute("aria-current")).toBe("step");
+    expect(within(here[0] as HTMLElement).getByText(/Предложение одним дыханием/)).toBeTruthy();
+
+    const panel = container.querySelector(".ul__here") as HTMLElement;
+    expect(within(panel).getByText("Предложение одним дыханием")).toBeTruthy();
+    expect(panel.textContent).toContain(
+      "могу сказать одним дыханием, кому, какой сдвиг и в какой форме, и почувствовать «это моё»",
+    );
+  });
+
+  it("shows the whole line: five segments, eight nodes", () => {
+    const { container } = renderLine();
+    expect(container.querySelectorAll(".ul__seg")).toHaveLength(5);
+    expect(container.querySelectorAll(".ul__node")).toHaveLength(8);
+  });
+
+  it("counts nothing: no percent, no XP, no streak, no level", () => {
+    const { container } = renderLine({ topTalent: "Алхимик" });
+    const text = container.textContent ?? "";
+    expect(text).not.toMatch(/%|XP|streak|серия|уровень|level|очк/i);
+  });
+
+  it("never names the hidden initiation", () => {
+    const { container } = renderLine({ topTalent: "x", uniquenessPhrase: "y", missionTitle: "z", offerSaved: true });
+    expect(container.textContent ?? "").not.toMatch(/инициаци|посвящени|обряд|ритуал|initiation|ritual/i);
+  });
+
+  it("stands at Excalibur with the closed-hall line once the offer is saved", () => {
+    const { container } = renderLine({ topTalent: "a", uniquenessPhrase: "b", missionTitle: "c", offerSaved: true });
+    const panel = container.querySelector(".ul__here") as HTMLElement;
+    expect(within(panel).getByText("Excalibur вытащен")).toBeTruthy();
+    expect(panel.textContent).toContain("Открывается, когда меч вынут");
+    expect(panel.querySelector("a")).toBeNull();
+  });
+
+  it("points the next step at the page that does it", () => {
+    const { container } = renderLine({ topTalent: "a", uniquenessPhrase: "b" });
+    const link = container.querySelector(".ul__here a") as HTMLAnchorElement;
+    expect(link.getAttribute("href")).toBe("/mission-discovery");
+  });
+
+  it("speaks Spanish and English from the same line", () => {
+    const es = renderLine({ topTalent: "a", uniquenessPhrase: "b", missionTitle: "c" }, "es");
+    expect(es.container.querySelector(".ul__here")?.textContent).toContain("puedo decir en un solo aliento");
+    cleanup();
+    const en = renderLine({ topTalent: "a", uniquenessPhrase: "b", missionTitle: "c" }, "en");
+    expect(en.container.querySelector(".ul__here")?.textContent).toContain("I can say in one breath");
+  });
+
+  it("claims nothing while the save is unread", () => {
+    const failed = renderLine({ loadFailed: true });
+    expect(failed.container.querySelector(".ul__here")).toBeNull();
+    expect(failed.container.querySelectorAll(".ul__node")).toHaveLength(0);
+    expect(screen.getByRole("button")).toBeTruthy();
+    cleanup();
+    const loading = renderLine({ isLoading: true });
+    expect(loading.container.querySelector("[aria-busy='true']")).not.toBeNull();
+    expect(loading.container.querySelector(".ul__here")).toBeNull();
+  });
+});
