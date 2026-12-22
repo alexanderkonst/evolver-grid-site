@@ -7,6 +7,8 @@ let mockState: { rows: unknown[]; status: string } = { rows: [], status: "ready"
 vi.mock("@/hooks/useExcaliburSignals", () => ({
   useExcaliburSignals: () => ({ ...mockState, reload: () => {}, save: async () => {}, remove: async () => {} }),
 }));
+// The readiness button has its own tests (ExcaliburReadiness.test.tsx); here the section counts only its four signals.
+vi.mock("@/components/excalibur/ReadinessEntry", () => ({ default: () => <div data-testid="readiness-stub" /> }));
 let mockLang = "ru";
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: mockLang } }) }));
 
@@ -43,6 +45,13 @@ describe("ExcaliburStoneSection", () => {
     expect(html).toContain('data-signal="A" data-logged="true"');
     expect(html).toContain('data-signal="C" data-logged="false"');
     expect(html).toContain("Отметить");
+  });
+  it("carries the readiness button under the four signals", () => {
+    mockLang = "ru";
+    mockState = { rows: [], status: "ready" };
+    const html = renderToStaticMarkup(<ExcaliburStoneSection />);
+    expect(html).toContain('data-testid="readiness-stub"');
+    expect(html.indexOf('data-signal="D"')).toBeLessThan(html.indexOf('data-testid="readiness-stub"'));
   });
   it("says the stone is open, and the sword still waits for the rite, once D is logged", () => {
     mockState = { rows: ["A", "B", "C", "D"].map((s) => row(s)), status: "ready" };

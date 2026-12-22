@@ -224,6 +224,8 @@ Roadmap 4.2 gave the shape; these are the rules it asked this etalon for. Plain 
 
 **Built nuance (2026-12-22, #860, first build).** An empty Вход answer writes nothing and the player still steps through; the step through is remembered, so the door does not ask again. «Сделал» writes the act, and the row's own date is the date of the crossing. The return keeps only what follows «Теперь я могу…» (a player who types the stem again does not get it twice on the line). A rite passed counts as the node passed on the line. Built with one act (no three sizes yet: decision 2 still waits for Sasha) and no failure return (decision 3).
 
+**Built nuance (2026-12-22, #864, the readiness rite).** The Вход shape also carries a rite of five questions (`src/components/excalibur/ReadinessRite.tsx`): one phrase per screen, each required, so «Дальше» stays shut until the phrase is written, and a sixth screen for optional evidence and «why now». With five screens the counter is dropped (rule 1), «Назад» stays as a quiet link, and «Не сейчас» keeps what was typed. The state after sending is one plain sentence, no cheer.
+
 ## 10. Subtraction: what we cut and why (phase 9)
 | Cut | Reason (the invariant it failed or the canon it broke) | Fate |
 |---|---|---|
@@ -337,4 +339,5 @@ Roadmap 4.2 gave the shape; these are the rules it asked this etalon for. Plain 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
 | 2026-12-22 | Myth and mission as rites, `/rite/myth` and `/rite/mission` (`src/data/initiationRites.ts`, `src/components/rite/InitiationRite.tsx`; issue #860, roadmap 4.2) | novelty: the first build of the three-screen grammar; the return sentence lands on the Uniqueness line as the node's shift | Examples: first built level. Wizard: the nuance under §9 |
+| 2026-12-22 | The readiness rite «Я готов вытащить меч» on the Excalibur page (`src/components/excalibur/ReadinessRite.tsx`; issue #864, roadmap 4.1) | novelty: the Вход shape stretched to five required questions in one sitting, one phrase per Business DNA artifact | Examples (Built nuance under §9) |
 | (next: the three worked levels of [game-core-loop-2026-12.md](../core/synthesis/game-core-loop-2026-12.md) §3) | | | |

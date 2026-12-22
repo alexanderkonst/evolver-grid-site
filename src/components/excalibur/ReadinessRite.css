@@ -1,0 +1,46 @@
+/*
+ * The readiness rite on the Excalibur page (roadmap 4.1): the quiet full screen of InitiationRite.css,
+ * laid over the page. Only what the overlay and the evidence screen add lives here; every other class
+ * (.rite, .rite__q, .rite__field, .rite__go, ...) is the 4.2 «Вход» shape as built there.
+ */
+
+.readiness {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--scene-bg, #07080a);
+}
+
+/* the evidence screen holds five fields: tighter than the one-question screens, same hairline */
+.readiness__signal {
+  margin: 0 0 14px;
+}
+
+.readiness__signal .rite__cap {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.readiness__small {
+  min-height: 2.8em;
+  font-size: 16px; /* 16px keeps iOS from zooming the page on focus */
+}
+
+/* «Назад» and «Не сейчас» are buttons here, not links: same look as .rite__leave */
+.readiness__link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.readiness__link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ExcaliburStone from "@/components/excalibur/ExcaliburStone";
+import ReadinessEntry from "@/components/excalibur/ReadinessEntry";
 import { SIGNAL_ORDER, copyFor, type SignalKey, type StoneCopy } from "@/data/excaliburSignalsCopy";
 import { useExcaliburSignals } from "@/hooks/useExcaliburSignals";
 import { EVIDENCE_MAX, bySignal, cleanEvidence, stoneView, type SignalRecord } from "@/lib/excaliburSignals";
+import { toLineLang } from "@/lib/uniquenessLine";
 
 /**
  * The stone and the four signals on the Excalibur page (roadmap Step 4, 4.1 step 1).
- * Phone first: one column, tap targets 44px or more, plain words. Stops before the rite
- * («Я готов вытащить меч») and delivery: those are a later issue.
+ * Phone first: one column, tap targets 44px or more, plain words. Under the four signals sits the one
+ * button «Я готов вытащить меч» (the readiness rite, ReadinessEntry). Delivery to Sasha is a later issue.
  */
 const BTN =
   "min-h-[44px] px-4 rounded-md text-sm font-medium border transition-colors motion-reduce:transition-none";
@@ -219,6 +221,12 @@ const ExcaliburStoneSection = () => {
         </ul>
       )}
       <p className="text-xs text-[rgba(44,49,80,0.6)] mt-3">{copy.noIsNotFailure}</p>
+      <ReadinessEntry
+        lang={toLineLang(language.slice(0, 2).toLowerCase())}
+        dateLocale={language}
+        signals={rows}
+        signalsReady={status === "ready"}
+      />
     </section>
   );
 };
