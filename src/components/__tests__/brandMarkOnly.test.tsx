@@ -50,6 +50,24 @@ describe("row 26 · one logo: the gold hand mark, no medallion", () => {
     expect(links(html)[0]).toContain('aria-current="page"');
   });
 
+  it("a shell that owns its own page (/start, /equilibrium, /build/karime) still sends the rail mark to the village", () => {
+    for (const path of ["/start", "/equilibrium", "/build/karime"]) {
+      const html = at(path, <BrandLockup height={40} toVillage />);
+      expect(links(html), path).toHaveLength(1);
+      expect(links(html)[0], path).toContain('href="/village"');
+      expect(links(html)[0], path).toContain('aria-label="Back to village"');
+    }
+  });
+
+  it("the shell passes toVillage to its marks (rail, compact rail, phone top bar)", () => {
+    for (const path of ["src/components/game/SpacesRail.tsx", "src/components/game/GameShellV2.tsx"]) {
+      const code = readFileSync(resolve(process.cwd(), path), "utf8");
+      const marks = code.match(/<BrandLockup\b[^>]*>/g) ?? [];
+      expect(marks.length, path).toBeGreaterThan(0);
+      for (const m of marks) expect(m, path).toMatch(/\btoVillage\b/);
+    }
+  });
+
   it("the reception top bar (SiteLogo in the village) shows the gold mark, not the medallion", () => {
     const html = at("/village/reception", <SiteLogo />);
     expect(html).not.toContain("moon-medallion");

@@ -22,15 +22,20 @@ type BrandLockupProps = {
   /** Tooltip side (game screens only). */
   side?: "top" | "right" | "bottom" | "left";
   className?: string;
+  /**
+   * The shell (rail, phone top bar) sets this: its mark always leads to the village, even on pages that mount
+   * their own shell and are not classed as game screens by path (/start, /equilibrium, /build/karime).
+   */
+  toVillage?: boolean;
   /** Needed where the logo is the page's only brand name (aria-label of the home link). */
   homeLabel?: string;
 };
 
-export const BrandLockup = ({ height, side = "bottom", className, homeLabel }: BrandLockupProps) => {
+export const BrandLockup = ({ height, side = "bottom", className, toVillage, homeLabel }: BrandLockupProps) => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const { mark, alt } = useTaglineLockups();
-  const inGame = isGameScreen(pathname);
+  const inGame = toVillage ?? isGameScreen(pathname);
   const villageLabel = tr(t, "village.medallionBack", "Back to village");
   const homeName = homeLabel ?? t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" });
   const link = (

@@ -2158,7 +2158,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             way back to the village; the pill beside it keeps only ☰. Partner skins keep their mark in the pill. */}
                         {/* Row 26 round 4 (judge FAIL round 3): on a phone the logo is Sasha's gold hand mark alone;
                             on game screens it is the way back to the village (BrandLockup). The medallion is gone. */}
-                        {__isYouShell ? <BrandLockup height={40} side="bottom" className="flex-shrink-0 min-h-[44px]" /> : null}
+                        {__isYouShell ? <BrandLockup height={40} side="bottom" className="flex-shrink-0 min-h-[44px]" toVillage /> : null}
                         <button
                             onClick={handleBackToNavigation}
                             className={cn(

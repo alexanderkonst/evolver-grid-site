@@ -10914,5 +10914,17 @@
   "consolePreview": {
     "title": "Console preview",
     "body": "A sample of the Console with two example cards. They are not your results, and nothing here calls the model. Tap the crystal, then the Console tab."
+  },
+  "moonCall": {
+    "eyebrow": "This moon's call",
+    "whyNow": "Why now",
+    "take": "I'll take it",
+    "later": "Later",
+    "open": "Open",
+    "taken": "You took this call.",
+    "putOff": "You put this call off.",
+    "done": "Done this moon.",
+    "next": "The next call comes with the next moon, on {{date}}.",
+    "allQuests": "All quests"
   }
 }

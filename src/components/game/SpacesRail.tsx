@@ -525,12 +525,12 @@ const SpacesRail = ({
                 {isDefaultYouSkin && compact ? (
                     /* Row 26 round 4 (judge FAIL round 3): the gold hand mark alone; on game screens it is the way
                        back to the village (BrandLockup), so the old medallion is gone. */
-                    <BrandLockup height={40} side="right" className="mx-auto" />
+                    <BrandLockup height={40} side="right" className="mx-auto" toVillage />
                 ) : null}
                 {isDefaultYouSkin && !compact ? (
                     /* Row 26: the gold hand mark of the language is the only logo (round 4: medallion gone). */
                     <div className="flex items-center justify-center py-1 lg:h-[104px]">
-                        <BrandLockup height={56} side="right" />
+                        <BrandLockup height={56} side="right" toVillage />
                     </div>
                 ) : null}
                 {isDefaultYouSkin ? null : (
