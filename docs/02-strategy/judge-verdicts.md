@@ -8,6 +8,35 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-23"></a>
+## Row 23 · Shifts register as the calibration surface
+
+### 2026-12-22 03:58 MST · PASS
+Checked: PR [#846](https://github.com/alexanderkonst/evolver-grid-site/pull/846) (merged 03:45 MST) and [shifts-register-2026-12.md](./shifts-register-2026-12.md) on main. Docs only; checked by script, no browser.
+- **Contract (open one register, see each shift's formula, row, judge and verdict): PASS.** One file, 210 lines. Register A lists 35 entries; every row of the December table is there (script diff against the table: none missing, none extra). Each has a rule 11 line, its source, its status and a verdict («PASS … verdict link» or «not judged»).
+- **Accept · named in the router: PASS.** template-router.md has the row (line 140); also linked from docs_index.md, AGENTS.md and row-contracts-2026-12.md.
+- **Accept · no shift without a rule 11 line: PASS.** 32 itemised entries in §4 and all 35 in §3 hold Когда, Было and Стало (script). Verdict anchors used (`#row-2c`, `#row-4b`, … `#row-1-also`) exist in judge-verdicts.md. Every relative file link I tried resolves on main.
+- **1 · Player path: n.a.** (tooling for the judge). **2 · Shift: PASS** (rule 11 form). **3 · Hidden initiation: n.a.** **4 · Cult check: PASS** (plain words). **5 · Design bar: PASS (docs).** **6 · Live walk: n.a., docs only.**
+- Notes (not blockers, for the next edit): (a) §3 shows rows 23 and 24 as «not started», which was true before the PR merged; (b) the header says «linked from roadmap row 23», but the roadmap row text does not link the file (the router and index do); (c) the register's verdict column is written by the loop, not yet automated (§8 asks Sasha; it acts as a recommendation until 5 Jan).
+
+---
+
+<a id="row-24"></a>
+## Row 24 · Ultra fast learning in Настройка
+
+### 2026-12-22 03:58 MST · PASS
+Checked: PR [#847](https://github.com/alexanderkonst/evolver-grid-site/pull/847) (merged 03:45 MST) and [ultra-fast-learning-my-ai-2026-12.md](./ultra-fast-learning-my-ai-2026-12.md) on main. Docs only; no browser.
+- **Contract (tune My AI in a few answers and see what it kept): PASS.** The file defines ultra fast learning in four parts with a number (three answers, ceiling five), and proposes one smallest slice (three questions, a «What my AI kept» card that is the prompt section).
+- **Accept · Sasha's sheet words quoted: PASS.** The quote «НАСТРОЙКА: "ultra fast learning". "Люди, которые строят модули такого ИИ".» matches line 27 of great-synthesis-2026-12.md word for word; the January quote matches the roadmap capture.
+- **Accept · Evolver's reading marked *(guess)*: PASS.** 11 *(guess)* marks; the definition, the number, reading A/B and the placement are all marked.
+- **Accept · second audience named: PASS.** §4.2, module builders, with a reading B parked.
+- **Accept · smallest slice with acceptance check: PASS.** §5 has eight checks, each runnable by a judge who did not build it, with «few» as a number; a baseline is to be measured first, none invented.
+- **Findable: PASS.** Linked from docs/specs/my-ai/README.md (the My AI hub, changed in the PR). All relative links I tried resolve on main.
+- **1 · Player path: PASS** (placed after T1, before the one-next-thing card). **2 · Shift: PASS.** **3 · Hidden initiation: PASS** (seven components mapped, lint words listed). **4 · Cult check: PASS.** **5 · Design: n.a. (stated honestly).** **6 · Live walk: n.a., docs only;** the file carries the walk forward as the build's acceptance (§6).
+- Notes (not blockers): the header says «linked from roadmap row 24», but the roadmap row does not link the file; the hub does. The open questions in §7 are decided by Evolver's recommendation until 5 Jan.
+
+---
+
 <a id="row-16"></a>
 ## Row 16 · Inventory of the remaining docs, catalogue only
 
