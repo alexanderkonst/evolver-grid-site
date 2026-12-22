@@ -17,8 +17,8 @@ import { useTranslation } from "react-i18next";
 //   overridden when the social hook differs from the SEO hook.
 
 const PROD_ORIGIN = "https://findyourtoptalent.com";
-const DEFAULT_OG_IMAGE = `${PROD_ORIGIN}/opengraph-image-v6.png`;
-const DEFAULT_OG_IMAGE_ALT = "Find Your Top Talent. Productize It. Find Your People.";
+const DEFAULT_OG_IMAGE = `${PROD_ORIGIN}/opengraph-image-v7.png`;
+const DEFAULT_OG_IMAGE_ALT = "Find your top talent. Productize it. Find your people.";
 
 // i18n: hreflang + og:locale alternates; canonical/og:url follow the active
 // locale prefix (/ru, /es). NOTE: full first-paint localization (the static

@@ -20,8 +20,8 @@ const catalogs = { en, es, ru } as const;
 
 /** Every component that renders a tagline lockup and picks it by language: {path: number of lockup <img> tags}. */
 const LOCKUP_COMPONENTS: Record<string, number> = {
-  "src/components/SiteLogo.tsx": 1,
-  "src/components/game/SpacesRail.tsx": 3,
+  "src/components/BrandLockup.tsx": 0, // row 26: the lockup image is decorative (alt=""), the home link carries the word
+  "src/components/game/SpacesRail.tsx": 1,
   "src/modules/zone-of-genius/ZoneOfGeniusAssessmentLayout.tsx": 1,
   "src/modules/transition-quiz/TransitionQuizPage.tsx": 1,
   "src/pages/spaces/profile/ZoneOfGeniusOverview.tsx": 1,
@@ -162,22 +162,30 @@ describe("tagline «as I am» / ES / RU · share preview", () => {
     return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), bytes: buf.length };
   };
 
-  it("index.html and SEO.tsx both point at opengraph-image-v6.png (row 26: the gold hand marks)", () => {
+  it("index.html and SEO.tsx both point at opengraph-image-v7.png (row 26: one gold I, the name in flat cream)", () => {
     const html = source("index.html");
-    expect(html).toContain('property="og:image" content="https://findyourtoptalent.com/opengraph-image-v6.png"');
-    expect(html).toContain('name="twitter:image" content="https://findyourtoptalent.com/opengraph-image-v6.png"');
-    expect(source("src/components/SEO.tsx")).toContain("/opengraph-image-v6.png");
-    expect(html).not.toContain("opengraph-image-v4");
-    expect(html).not.toContain("opengraph-image-v5");
-    expect(source("src/components/SEO.tsx")).not.toContain("opengraph-image-v4");
+    expect(html).toContain('property="og:image" content="https://findyourtoptalent.com/opengraph-image-v7.png"');
+    expect(html).toContain('name="twitter:image" content="https://findyourtoptalent.com/opengraph-image-v7.png"');
+    expect(source("src/components/SEO.tsx")).toContain("/opengraph-image-v7.png");
+    for (const old of ["v4", "v5", "v6"]) {
+      expect(html).not.toContain(`opengraph-image-${old}`);
+      expect(source("src/components/SEO.tsx")).not.toContain(`opengraph-image-${old}`);
+    }
   });
 
-  it("v6 is a 1200×630 PNG under ~300 KB; v4 stays so old shares keep resolving", () => {
-    const v6 = png("public/opengraph-image-v6.png");
-    expect([v6.width, v6.height]).toEqual([1200, 630]);
-    expect(v6.bytes).toBeLessThanOrEqual(300 * 1024);
-    expect(existsSync(resolve(process.cwd(), "public/opengraph-image-v4.png"))).toBe(true);
-    expect(existsSync(resolve(process.cwd(), "public/opengraph-image-v5.png"))).toBe(true);
+  it("og:title and twitter:title are in sentence case, not Title Case", () => {
+    const html = source("index.html");
+    const sentence = "Find your top talent. Productize it. Find your people.";
+    expect(html).toContain(`property="og:title" content="${sentence}"`);
+    expect(html).toContain(`name="twitter:title" content="${sentence}"`);
+    expect(html).not.toContain("Productize It.");
+  });
+
+  it("v7 is a 1200×630 PNG under ~300 KB; v4, v5, v6 stay so old shares keep resolving", () => {
+    const v7 = png("public/opengraph-image-v7.png");
+    expect([v7.width, v7.height]).toEqual([1200, 630]);
+    expect(v7.bytes).toBeLessThanOrEqual(300 * 1024);
+    for (const old of ["v4", "v5", "v6"]) expect(existsSync(resolve(process.cwd(), `public/opengraph-image-${old}.png`))).toBe(true);
   });
 });
 
