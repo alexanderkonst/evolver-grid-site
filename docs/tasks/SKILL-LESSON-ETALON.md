@@ -1,6 +1,6 @@
 # SKILL-LESSON-ETALON · Plan lessons around real outcomes
 
-**Status:** draft (awaiting readback approval)
+**Status:** ready (approved December 21, 2026)
 **Serves:** [Generative learning](../06-modules/generative-learning/)
 **Intent:** Make the lesson 035 pattern usable across skills. [S1]
 **End state:** The portable master explains the principle and illustrates it in Japanese and business relations. [S1]
@@ -29,6 +29,8 @@ None beyond readback approval.
 
 ## Readback log
 
-December 20, 2026 (workspace date) · Codex · Approval pending.
+December 20, 2026 · Codex · Readback sent.
+
+December 21, 2026 · Sasha · Explicitly confirmed the shared principle, both examples and synchronization of both tutor variants.
 
 Добавляю в общий мастер-промпт принцип «от реального результата к цепочке простых, часто используемых действий». Сохраняю урок 035 со ссылкой на 27 заданий и добавляю пример первой встречи с потенциальным партнёром, которая ведёт к конкретному следующему шагу. Обновляю общий текст в двух готовых версиях, сохраняя их тематические инструкции.

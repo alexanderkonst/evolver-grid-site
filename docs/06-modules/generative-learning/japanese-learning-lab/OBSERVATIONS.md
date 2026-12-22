@@ -234,3 +234,11 @@ In the final three tasks of [session 035](sessions/035/record.md), yokattara was
 ## O52 — December 20 · Confirmation and decision across options
 
 In the last six tasks of [session 035](sessions/035/record.md), the learner retained de ii desu ka after a complete time range and transferred ni shimashō from an hour to a place and a drink. The drink required an origin-phrase cue. Correct formulation from dictation is evidence about construction and does not establish pronunciation or literacy.
+
+## O53 — December 21 · Retrieval across connected turns
+
+In [session 036](sessions/036/record.md), the learner retrieved wa dō desu ka without support. The confirmation frame held while koko needed a meaning cue. The closing action was more effortful and required different cues for aimashō and ni shimashō.
+
+## O54 — December 22 · Politely changing a plan
+
+In [session 037](sessions/037/record.md), the learner used the new reservation pattern after instruction. The alternative and proposal constructions carried through with a number reminder and a cue for exact-time ni. A short reply led naturally to a new option and a complete plan.
