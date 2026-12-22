@@ -193,3 +193,8 @@ The Gemini API key is on the free tier (429 at small sizes). Gemini's main road 
 - Onboarding done and checked: docs/agents/gemini-onboarding.md (PR #859).
 - Codex reviews Gemini's PR; the Autopilot merges. If the weekly quota runs out, Gemini's next docs go to Claude or Codex and a line goes to the pile.
 - `@gemini-cli` stays for very small edits only.
+
+
+## Counting rule (2026-12-22, after two different counts in one hour)
+
+The status of a row is the Status cell of the December table, and that cell always starts with one status word: done · in progress · v1 live · merged · blocked · not started · dropped. Whoever writes a status keeps that word first («done 2026-12-19 13:05 MST (…)», never «v0.1 done …»). The count reads only that first word, one row per row id (2a, 2b … counted separately). Row 3 was missed at 12:07 MST because its cell began «v0.1 done»; fixed in 9213bb4.
