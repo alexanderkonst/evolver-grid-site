@@ -1,7 +1,7 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import OneNextThingCard from "@/components/game/OneNextThingCard";
+import MoonCallCard from "@/components/game/MoonCallCard";
 import PlaceState from "@/components/game/PlaceState";
 import ReflectionQuests from "@/components/game/ReflectionQuests";
 import SaveCharacterCta from "@/components/game/SaveCharacterCta";
@@ -10,6 +10,7 @@ import { getJourneyModule, moduleText } from "@/data/journeyModules";
 import { getVillagePlace, sceneObjectPosition } from "@/data/villagePlaces";
 import { useAcceptedMicroQuest } from "@/hooks/useAcceptedMicroQuest";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
+import { useMoonCall } from "@/hooks/useMoonCall";
 import { usePlayerMetricHistory } from "@/hooks/usePlayerMetricHistory";
 import { measureMonthQuest } from "@/lib/playerMetrics";
 import { hasGuestTopTalentResult, readGuestTalentName } from "@/lib/firstVisit";
@@ -26,6 +27,12 @@ import "./QuestBoard.css";
  *
  *   the Quest Board scene · the one next quest · the Journey (J1–J7) · in the world (J8–J12)
  *   · «What happened» (A16: the feed of real deeds, signed-in players)
+ *
+ * Roadmap 4.3 (the moon call): when the rule has a call for this moon, the call stands where the
+ * next quest was, and the menu (this month, the micro-quest, the Journey, in the world) folds under
+ * one closed «All quests». One call per moon; answered, it goes quiet until the next moon. The call
+ * is My AI's one next thing (row 5, #739) read through the Uniqueness line (4.4), so the separate
+ * one-next-thing card is no longer mounted here.
  *
  * It replaces the next-move hub and Today (`/game/next-move*` and `/today` redirect here).
  * Every row is a real event in the save in one of the five states of `placeState`; no points,
@@ -58,6 +65,11 @@ const QuestBoard = () => {
   const nextResult = next?.kind === "journey" ? journeyResultText(next.row.id, t) : "";
   // #241: a signed-in player with no measurement this calendar month gets «Measure your month».
   const monthQuest = measureMonthQuest(metrics);
+  const allId = useId();
+  const moon = useMoonCall(sheet, !sheet.isLoading && !sheet.loadFailed && !saveFirst);
+  const call = moon.state.status === "ready" ? moon.state.call : null;
+  // While the call is being read the header holds still, so the menu does not flash and fold.
+  const callPending = !saveFirst && moon.state.status === "loading";
 
   return (
     <section className="mf mf--fill qb" aria-labelledby={headingId} aria-busy={sheet.isLoading || undefined}>
@@ -82,7 +94,9 @@ const QuestBoard = () => {
           <h1 id={headingId} className="mf__headline">
             {tr(t, "village.quest.heading", "Your next quest")}
           </h1>
-          {sheet.isLoading ? null : saveFirst ? (
+          {sheet.isLoading || callPending ? null : call ? (
+            <MoonCallCard call={call} busy={moon.busy} onAnswer={(a) => void moon.answer(a)} />
+          ) : saveFirst ? (
             <>
               {guestTalent ? (
                 <p className="mf__silhouette">
@@ -113,8 +127,13 @@ const QuestBoard = () => {
           )}
         </header>
 
-        {sheet.isLoading ? null : (
+        {sheet.isLoading || callPending ? null : (
           <>
+            {/* Share card slice 2: a visitor's answer comes back as a quest. Renders nothing
+                while the database part is missing or nothing is unread, so the board is unchanged. */}
+            {sheet.userId ? <ReflectionQuests /> : null}
+
+            <Fold folded={!!call} id={allId} label={tr(t, "moonCall.allQuests", "All quests")}>
             {monthQuest ? (
               <section className="qb__group qb__group--month" aria-labelledby={monthId}>
                 <h2 id={monthId} className="qb__h">
@@ -133,14 +152,6 @@ const QuestBoard = () => {
                 </ol>
               </section>
             ) : null}
-
-            {/* #739: My AI's one next thing (infographic, course, practice, button), chosen by the growth tree.
-                Renders nothing while there is nothing to offer or the database part is missing. */}
-            {sheet.userId && !saveFirst ? <OneNextThingCard sheet={sheet} /> : null}
-
-            {/* Share card slice 2: a visitor's answer comes back as a quest. Renders nothing
-                while the database part is missing or nothing is unread, so the board is unchanged. */}
-            {sheet.userId ? <ReflectionQuests /> : null}
 
             {/* A4: the micro-quest accepted after the reveal. Renders nothing until one is accepted. */}
             {microQuest ? (
@@ -207,6 +218,7 @@ const QuestBoard = () => {
                 ))}
               </ol>
             </section>
+            </Fold>
 
             {/* A16: «What happened», below the open quests. Renders nothing while the database part
                 is missing, so the board is unchanged until the migration is deployed. */}
@@ -217,5 +229,16 @@ const QuestBoard = () => {
     </section>
   );
 };
+
+/** The menu under the call: one closed disclosure while a call stands; the plain board otherwise. */
+const Fold = ({ folded, id, label, children }: { folded: boolean; id: string; label: string; children: ReactNode }) =>
+  folded ? (
+    <details className="qb__all" id={id}>
+      <summary className="qb__all-summary">{label}</summary>
+      {children}
+    </details>
+  ) : (
+    <>{children}</>
+  );
 
 export default QuestBoard;

@@ -1,0 +1,105 @@
+// @vitest-environment jsdom
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { CharacterSheetData } from "@/hooks/useCharacterSheet";
+import type { CallRow } from "@/lib/moonCall";
+
+/**
+ * Roadmap 4.3 on a guest's device: one call per moon, the same record edited by a second answer,
+ * no second call in the same moon, and a fresh call when the moon turns.
+ */
+
+vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({ t: (k: string) => k, i18n: { resolvedLanguage: "ru" } }),
+}));
+
+import { GUEST_KEY, useMoonCall } from "@/hooks/useMoonCall";
+
+const guest = {
+  userId: null,
+  profileId: null,
+  topTalent: null,
+  missionTitle: null,
+  qol: null,
+  assets: { count: 0, top: [] },
+  offerSaved: false,
+  uniquenessPhrase: null,
+  tagline: null,
+  victories: [],
+  isLoading: false,
+} as unknown as CharacterSheetData & { isLoading: boolean };
+
+const stored = (): CallRow[] => JSON.parse(window.localStorage.getItem(GUEST_KEY) ?? "[]");
+
+const mount = async () => {
+  const hook = renderHook(() => useMoonCall(guest, true));
+  await waitFor(() => expect(hook.result.current.state.status).toBe("ready"));
+  return hook;
+};
+
+beforeEach(() => window.localStorage.clear());
+afterEach(cleanup);
+
+describe("useMoonCall (guest)", () => {
+  it("a new player gets one call: name the gift, with the «why now» in their language", async () => {
+    const { result } = await mount();
+    const s = result.current.state;
+    if (s.status !== "ready") throw new Error("no call");
+    expect(s.call.item.id).toBe("button-top-talent");
+    expect(s.call.step.id).toBe("reveal");
+    expect(s.call.step.now).toMatch(/назвать свой дар/);
+    expect(s.call.answer).toBeNull();
+    expect(s.call.nextMoon).toBeGreaterThan(Date.now());
+    expect(stored()).toHaveLength(1);
+  });
+
+  it("a second visit in the same moon shows the same call and mints nothing", async () => {
+    const first = await mount();
+    const id = first.result.current.state.status === "ready" ? first.result.current.state.call.rowId : "";
+    first.unmount();
+    const second = await mount();
+    const s = second.result.current.state;
+    expect(s.status === "ready" && s.call.rowId).toBe(id);
+    expect(stored()).toHaveLength(1);
+  });
+
+  it("answers edit the same record; the answer holds on the next visit; no second call", async () => {
+    const first = await mount();
+    await act(async () => first.result.current.answer("later"));
+    expect(stored()).toHaveLength(1);
+    expect(stored()[0].status).toBe("later");
+    await act(async () => first.result.current.answer("taken"));
+    expect(stored()).toHaveLength(1);
+    expect(stored()[0].status).toBe("taken");
+    first.unmount();
+
+    const second = await mount();
+    const s = second.result.current.state;
+    expect(s.status === "ready" && s.call.answer).toBe("taken");
+    expect(stored()).toHaveLength(1);
+  });
+
+  it("a new moon brings a new call and lets last moon's unanswered one pass", async () => {
+    const forty = new Date(Date.now() - 40 * 86_400_000).toISOString();
+    window.localStorage.setItem(
+      GUEST_KEY,
+      JSON.stringify([
+        { id: "old", item_id: "button-top-talent", kind: "button", node: "T1", status: "open", offered_at: forty, resolved_at: null },
+      ]),
+    );
+    const { result } = await mount();
+    const s = result.current.state;
+    if (s.status !== "ready") throw new Error("no call");
+    expect(s.call.rowId).not.toBe("old");
+    const rows = stored();
+    expect(rows).toHaveLength(2);
+    expect(rows.find((r) => r.id === "old")?.status).toBe("expired");
+  });
+
+  it("disabled (saving first, or the save unread): no call, the board keeps its menu", () => {
+    const { result } = renderHook(() => useMoonCall(guest, false));
+    expect(result.current.state.status).toBe("none");
+    expect(stored()).toHaveLength(0);
+  });
+});

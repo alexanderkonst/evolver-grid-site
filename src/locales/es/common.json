@@ -10844,5 +10844,32 @@
   "consolePreview": {
     "title": "Vista previa de la Consola",
     "body": "Una muestra de la Consola con dos tarjetas de ejemplo. No son tus resultados y aquí nada llama al modelo. Toca el cristal y luego la pestaña Consola."
+  },
+  "moonCall": {
+    "eyebrow": "La llamada de esta luna",
+    "whyNow": "Por qué ahora",
+    "take": "La tomo",
+    "later": "Más tarde",
+    "open": "Abrir",
+    "taken": "Tomaste esta llamada.",
+    "putOff": "Dejaste esta llamada para más tarde.",
+    "done": "Hecho en esta luna.",
+    "next": "La próxima llamada llega con la próxima luna, el {{date}}.",
+    "allQuests": "Todas las misiones"
+  },
+  "oneNextThing": {
+    "heading": "Una próxima cosa",
+    "kind": {
+      "infographic": "Infografía",
+      "course": "Curso",
+      "practice": "Práctica",
+      "button": "Botón",
+      "person": "Persona"
+    },
+    "labelWhen": "Cuándo",
+    "labelWas": "Antes: podía",
+    "labelNow": "Ahora: puedo",
+    "take": "Tomar",
+    "later": "Más tarde"
   }
 }
