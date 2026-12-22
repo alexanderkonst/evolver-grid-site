@@ -1247,6 +1247,34 @@ export type Database = {
         }
         Relationships: []
       }
+      excalibur_signals: {
+        Row: {
+          evidence: string
+          id: string
+          logged_at: string
+          signal: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          evidence: string
+          id?: string
+          logged_at?: string
+          signal: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          evidence?: string
+          id?: string
+          logged_at?: string
+          signal?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       first_time_actions: {
         Row: {
           action_id: string
