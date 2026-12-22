@@ -495,6 +495,13 @@ const Village = () => {
   // player's four signals (4.1) and opens with D. No other place's state depends on it.
   const hall = useExcaliburHall(signedIn);
   const [hallOpen, setHallOpen] = useState(false);
+  const hallOpener = useRef<HTMLElement | null>(null);
+  // Until the village has read the save, the hall says nothing about its state either (WP8-5).
+  const hallShown = useMemo(() => (ready ? hall : { ...hall, status: "loading" as const }), [ready, hall]);
+  const openHall = useCallback((opener: HTMLElement) => {
+    hallOpener.current = opener;
+    setHallOpen(true);
+  }, []);
 
   // Fonts, scoped to this page.
   useEffect(() => {
@@ -729,7 +736,7 @@ const Village = () => {
                       </PlaceState>
                     );
                   })}
-                  <ExcaliburHallPin hall={hall} mobile={mobile} onOpen={() => setHallOpen(true)} />
+                  <ExcaliburHallPin hall={hallShown} mobile={mobile} onOpen={openHall} />
                 </ul>
                 {pinCrystal ? (
                   // One crystal, above the active building. It fades in on mount and out when the pin is no longer active.
@@ -831,7 +838,7 @@ const Village = () => {
                   )}
                 </PlaceState>
               ))}
-              <ExcaliburHallRow hall={hall} onOpen={() => setHallOpen(true)} />
+              <ExcaliburHallRow hall={hallShown} onOpen={openHall} />
             </ul>
           </nav>
         </section>
@@ -939,7 +946,7 @@ const Village = () => {
         )}
       </main>
       {/* The hall's door (4.5): a dialog over the map, opened from its pin or its row. */}
-      {!place ? <ExcaliburHallDoor hall={hall} open={hallOpen} onOpenChange={setHallOpen} /> : null}
+      {!place ? <ExcaliburHallDoor hall={hall} open={hallOpen} onOpenChange={setHallOpen} returnFocusTo={hallOpener} /> : null}
       {introOn ? <IntroSequence anchorSelector='[data-intro-anchor="start"]' onDone={endIntro} /> : null}
       {/* The navigation instrument, carried onto the map (the map has no shell). Same gate as in the shell. */}
       <YourAiInstrument

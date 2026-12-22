@@ -57,7 +57,8 @@ const useHallWords = () => {
   };
 };
 
-const stateOf = (hall: HallState) => (hall.view.open ? "open" : "closed");
+/** No state at all until the read is done: a pin never says «closed» before the village knows the player (WP8-5). */
+const stateOf = (hall: HallState) => (hall.status === "loading" ? undefined : hall.view.open ? "open" : "closed");
 
 /** The state word beside the name: «Not open yet» or «Door open». Nothing until the signals are read. */
 const HallTag = ({ hall, words }: { hall: HallState; words: ReturnType<typeof useHallWords> }) => {
@@ -69,7 +70,8 @@ const HallTag = ({ hall, words }: { hall: HallState; words: ReturnType<typeof us
   );
 };
 
-type OpenProps = { hall: HallState; onOpen: () => void };
+/** `onOpen` receives the button that was pressed, so the door can hand focus back to it on close. */
+type OpenProps = { hall: HallState; onOpen: (opener: HTMLElement) => void };
 
 /** The pin, in the map's `.vl-pins` list. Desktop: a 44×44 door that opens the dialog. Phone: a dot only. */
 export const ExcaliburHallPin = ({ hall, onOpen, mobile }: OpenProps & { mobile: boolean }) => {
@@ -82,7 +84,7 @@ export const ExcaliburHallPin = ({ hall, onOpen, mobile }: OpenProps & { mobile:
           <span className="vl-dot vl-hall-dot" />
         </span>
       ) : (
-        <button type="button" className="vl-pin__link vl-hall-pin__door" aria-haspopup="dialog" onClick={onOpen} data-testid="hall-door">
+        <button type="button" className="vl-pin__link vl-hall-pin__door" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)} data-testid="hall-door">
           <span className="vl-dot vl-hall-dot" aria-hidden="true" />
           <span className="vl-pin__name">{words.name}</span>
           <HallTag hall={hall} words={words} />
@@ -97,10 +99,10 @@ export const ExcaliburHallRow = ({ hall, onOpen }: OpenProps) => {
   const words = useHallWords();
   return (
     <li className="vl-hall-row" data-place-state={stateOf(hall)} data-testid="hall-row">
-      <button type="button" className="vl-hall-row__door" aria-haspopup="dialog" onClick={onOpen}>
+      <button type="button" className="vl-hall-row__door" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)}>
         <span className="vl-list__name">{words.name}</span>
         <HallTag hall={hall} words={words} />
-        <span className="vl-list__line">{hall.view.open ? words.open : words.closed}</span>
+        {hall.status === "loading" ? null : <span className="vl-list__line">{hall.view.open ? words.open : words.closed}</span>}
       </button>
     </li>
   );
@@ -111,10 +113,13 @@ export const ExcaliburHallDoor = ({
   hall,
   open,
   onOpenChange,
+  returnFocusTo,
 }: {
   hall: HallState;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** The pin or row that opened the door. Neither is a Dialog.Trigger, so focus is handed back by hand. */
+  returnFocusTo?: { current: HTMLElement | null };
 }) => {
   const words = useHallWords();
   const isOpen = hall.view.open;
@@ -122,7 +127,15 @@ export const ExcaliburHallDoor = ({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       {/* No portal: the dialog stays inside the village root, so it reads the village's colours and skin. */}
       <Dialog.Overlay className="vl-hall-veil" />
-      <Dialog.Content className="vl-hall" data-hall-state={isOpen ? "open" : "closed"} data-testid="hall-dialog">
+      <Dialog.Content className="vl-hall" data-hall-state={isOpen ? "open" : "closed"} data-testid="hall-dialog"
+        onCloseAutoFocus={(e) => {
+          const opener = returnFocusTo?.current;
+          if (opener?.isConnected) {
+            e.preventDefault();
+            opener.focus();
+          }
+        }}
+      >
         <Dialog.Title className="vl-hall__name">{words.name}</Dialog.Title>
         <p className="vl-hall__inside">{words.inside}</p>
         <Dialog.Description className="vl-hall__line">{isOpen ? words.open : words.closed}</Dialog.Description>

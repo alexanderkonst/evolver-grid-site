@@ -1,5 +1,6 @@
+import { useState } from "react";
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import en from "@/locales/en/common.json";
@@ -112,6 +113,49 @@ describe("the hall on the map", () => {
       </ul>,
     );
     expect(screen.getByTestId("hall-pin").textContent).not.toContain("Not open yet");
+  });
+
+  it("carries no place state while loading, on the pin or the row (WP8-5)", () => {
+    render(
+      <ul>
+        <ExcaliburHallPin hall={hall([], { status: "loading" })} mobile={false} onOpen={() => {}} />
+        <ExcaliburHallRow hall={hall([], { status: "loading" })} onOpen={() => {}} />
+      </ul>,
+    );
+    expect(screen.getByTestId("hall-pin").hasAttribute("data-place-state")).toBe(false);
+    expect(screen.getByTestId("hall-row").hasAttribute("data-place-state")).toBe(false);
+    expect(screen.getByTestId("hall-row").textContent).not.toContain("Opens when the sword is drawn");
+  });
+
+  it("hands the pressed button to onOpen", () => {
+    const onOpen = vi.fn();
+    render(
+      <ul>
+        <ExcaliburHallRow hall={hall([])} onOpen={onOpen} />
+      </ul>,
+    );
+    const row = screen.getByRole("button", { name: /Excalibur circle/ });
+    fireEvent.click(row);
+    expect(onOpen).toHaveBeenCalledWith(row);
+  });
+});
+
+describe("focus on close", () => {
+  it("returns to the opener when the door closes", async () => {
+    const opener = document.createElement("button");
+    document.body.appendChild(opener);
+    const Harness = () => {
+      const [open, setOpen] = useState(true);
+      return (
+        <MemoryRouter>
+          <ExcaliburHallDoor hall={hall([])} open={open} onOpenChange={setOpen} returnFocusTo={{ current: opener }} />
+        </MemoryRouter>
+      );
+    };
+    render(<Harness />);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(document.activeElement).toBe(opener));
+    opener.remove();
   });
 });
 
