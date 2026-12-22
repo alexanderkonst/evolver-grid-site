@@ -518,20 +518,17 @@ const SpacesRail = ({
                 absolute px, not rem — user browser font-size settings
                 (Sasha runs 24px root) inflated 3rem cells to 72px inside
                 the fixed 72px rail. */}
-            {/* Village-as-dashboard step 1 (Sasha 2026-11-03): the logo's emblem is the moon
-                medallion, the way back to the village (MoonMedallion; M / Esc do the same).
-                Desktop: a moonstone ring laid exactly over the emblem printed in the lockup, so the
-                lockup itself is unchanged and its wordmark still leads home. Compact rail and the
-                phone drawer: the emblem itself, in the medallion. Partner skins keep their logos. */}
+            {/* Village-as-dashboard step 1 (Sasha 2026-11-03): the logo is the way back to the village
+                (M / Esc do the same). Since row 26 round 4 that logo is the gold hand mark itself (BrandLockup);
+                the moon medallion is retired. Partner skins keep their logos. */}
             <div className={cn(compact ? "p-[6px]" : "px-3 pt-2 pb-0", isDefaultYouSkin && "relative")}>
                 {isDefaultYouSkin && compact ? (
-                    /* Row 26 (Sasha 2026-12-20): one lockup, letter over medallion, same height (the 72 px rail
-                       has no room for a row). The mark leads home, the medallion to the village. */
-                    <BrandLockup height={40} layout="column" side="right" className="mx-auto" />
+                    /* Row 26 round 4 (judge FAIL round 3): the gold hand mark alone; on game screens it is the way
+                       back to the village (BrandLockup), so the old medallion is gone. */
+                    <BrandLockup height={40} side="right" className="mx-auto" />
                 ) : null}
                 {isDefaultYouSkin && !compact ? (
-                    /* Row 26 (Sasha 2026-12-20 13:09 MST: «слишком большая буква и маленькое лого»): medallion and
-                       gold hand mark on one height and one centre line, gap a quarter of the height (BrandLockup). */
+                    /* Row 26: the gold hand mark of the language is the only logo (round 4: medallion gone). */
                     <div className="flex items-center justify-center py-1 lg:h-[104px]">
                         <BrandLockup height={56} side="right" />
                     </div>

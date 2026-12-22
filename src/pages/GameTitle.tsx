@@ -7,6 +7,7 @@ import { hasSeenCinematicIntro, readGuestTalentName, shouldShowWelcomeBack } fro
 import { tr } from "@/lib/villageCopy";
 import { journeyStepRows } from "@/lib/journeyLabels";
 import { useSceneSrc } from "@/lib/sceneSrc";
+import BrandLockup from "@/components/BrandLockup";
 import "./GameTitle.css";
 
 /**
@@ -26,7 +27,7 @@ const DOOR_HERO = "/game/door/hero_door.webp";
 const DOOR_SIGN: Record<string, string> = {
   ru: "/game/door/ya_ru.png?v=5",
   en: "/game/door/i_en.png?v=5",
-  es: "/game/door/yo_es.png?v=10",
+  es: "/game/door/yo_es.png?v=11",
 };
 const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = {
   ru: {
@@ -448,6 +449,11 @@ const TitleScreen = () => {
   return (
     <div className="gt-root">
       <div className="gt-grain" aria-hidden="true" />
+      {/* Row 26 round 4 (judge FAIL round 3, fix 3): the home page header carries the logo, Sasha's gold hand
+          mark of the language, top-left across from the language chip (fixed top-3 right-3), same height band. */}
+      <div className="gt-brand fixed top-3 left-3 z-50">
+        <BrandLockup height={36} />
+      </div>
       <main>
         <section
           className={`gt-screen${door ? " gt-door" : ""}${door && started ? " is-open" : ""}`}

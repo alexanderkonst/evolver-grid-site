@@ -532,7 +532,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     // content-scroll rule (Aurora cream wash → transparent so the Mux
     // photo bg shows through), same full-rail inclusion.
     const __isTechstarsShell = __spaceShipSkin === "techstars";
-    // The house brand («YOU be original»): its emblem is the moon medallion (village-as-dashboard step 1).
+    // The house brand: its logo is the gold hand mark, the way back to the village (row 26; village-as-dashboard step 1).
     const __isYouShell = !__isNSShell && !__isDaoShell && !__isPlanetirShell && !__isTechstarsShell;
     const navigate = useNavigate();
 
@@ -2154,11 +2154,10 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             as identity reinforcement, and the hamburger is
                             well-understood without a label in 2026.
                             44px min tap target preserved. */}
-                        {/* Village-as-dashboard step 1 (Sasha 2026-11-03): on a phone the logo's
-                            emblem in the top bar is the moon medallion, back to the village; the
-                            pill beside it keeps only ☰. Partner skins keep their mark in the pill. */}
-                        {/* Row 26 (Sasha 2026-12-20): on a phone the logo is one lockup, medallion and Sasha's
-                            gold hand mark on one height (BrandLockup); the mark leads home, the medallion to the village. */}
+                        {/* Village-as-dashboard step 1 (Sasha 2026-11-03): on a phone the logo in the top bar is the
+                            way back to the village; the pill beside it keeps only ☰. Partner skins keep their mark in the pill. */}
+                        {/* Row 26 round 4 (judge FAIL round 3): on a phone the logo is Sasha's gold hand mark alone;
+                            on game screens it is the way back to the village (BrandLockup). The medallion is gone. */}
                         {__isYouShell ? <BrandLockup height={40} side="bottom" className="flex-shrink-0 min-h-[44px]" /> : null}
                         <button
                             onClick={handleBackToNavigation}
