@@ -1,0 +1,71 @@
+name: Gemini agent
+# Trigger: write "@gemini-cli" in a new issue or an issue comment (owner/collaborators only).
+# Gemini CLI edits the repo, then the workflow opens a PR on a gemini/ branch.
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency:
+  group: gemini-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  gemini:
+    if: >-
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+       contains(github.event.comment.body, '@gemini-cli') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'issues' &&
+       contains(github.event.issue.body, '@gemini-cli') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run Gemini CLI
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          {
+            printf 'You are working on GitHub issue #%s in this repository.\n\n' "$N"
+            printf 'Title: %s\n\nIssue body:\n%s\n\n' "$ISSUE_TITLE" "$ISSUE_BODY"
+            printf 'Latest instruction (comment):\n%s\n\n' "$COMMENT_BODY"
+            printf 'Rules:\n- Complete the task by editing files in the working tree.\n- Follow AGENTS.md or CLAUDE.md if present.\n- Never edit supabase/functions/mcp/index.ts.\n- Do not commit, push, or open PRs yourself.\n- At the end write a short plain summary of what you changed to /tmp/summary.md.\n'
+          } > /tmp/prompt.txt
+          npx -y @google/gemini-cli@latest --yolo -m "$GEMINI_MODEL" -p "$(cat /tmp/prompt.txt)"
+      - name: Open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          N: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config user.name "gemini-cli[bot]"
+          git config user.email "gemini-cli@users.noreply.github.com"
+          SUMMARY="$(cat /tmp/summary.md 2>/dev/null || echo 'no summary')"
+          if [ -z "$(git status --porcelain)" ]; then
+            gh issue comment "$N" --body "Gemini finished without changes. $SUMMARY"
+            exit 0
+          fi
+          B="gemini/issue-$N-$RUN_ID"
+          git checkout -b "$B"
+          git add -A
+          git commit -m "Gemini: issue #$N"
+          git push origin "$B"
+          gh pr create --base main --head "$B" --title "Gemini: #$N $ISSUE_TITLE" --body "$(printf 'Refs #%s\n\n%s\n' "$N" "$SUMMARY")"
+          gh issue comment "$N" --body "Gemini opened a PR from branch $B."
