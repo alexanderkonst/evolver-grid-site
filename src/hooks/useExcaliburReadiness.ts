@@ -1,12 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { SignalRecord } from "@/lib/excaliburSignals";
 import {
   cycleStartIso,
   draftFrom,
   emptyDraft,
+  loadAllReadiness,
   loadCanvasPhrases,
-  loadReadiness,
+  needsNotice,
+  notifyReadiness,
+  readinessView,
   saveReadiness,
   type DnaKey,
   type ReadinessDraft,
@@ -29,11 +32,14 @@ interface Options {
   signals: readonly SignalRecord[];
   /** False until the stone's read has finished: the rite must not open before the signals are known. */
   signalsReady: boolean;
+  /** The player's language, passed to the notice so Sasha's answer can come back in it. */
+  lang?: string;
 }
 
-export function useExcaliburReadiness({ signals, signalsReady }: Options) {
+export function useExcaliburReadiness({ signals, signalsReady, lang = "ru" }: Options) {
   const [status, setStatus] = useState<ReadinessStatus>("loading");
-  const [saved, setSaved] = useState<ReadinessRecord | null>(null);
+  const [rows, setRows] = useState<ReadinessRecord[]>([]);
+  const noticed = useRef(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [canvas, setCanvas] = useState<Partial<Record<DnaKey, string>>>({});
   const [draft, setDraftState] = useState<ReadinessDraft>(emptyDraft);
@@ -46,12 +52,12 @@ export function useExcaliburReadiness({ signals, signalsReady }: Options) {
       const id = data.user?.id ?? null;
       setUserId(id);
       if (!id) {
-        setSaved(null);
+        setRows([]);
         setStatus("ready");
         return;
       }
-      const [row, phrases] = await Promise.all([loadReadiness(id, cycleStartIso(Date.now())), loadCanvasPhrases(id)]);
-      setSaved(row);
+      const [all, phrases] = await Promise.all([loadAllReadiness(id), loadCanvasPhrases(id)]);
+      setRows(all);
       setCanvas(phrases);
       setStatus("ready");
     } catch {
@@ -63,11 +69,24 @@ export function useExcaliburReadiness({ signals, signalsReady }: Options) {
     void load();
   }, [load]);
 
+  const cycle = cycleStartIso(Date.now());
+  const view = useMemo(() => readinessView(rows, cycle), [rows, cycle]);
+  const saved = view.current;
+  // The draft starts from this moon's answers; after a «Пока нет» in an earlier moon, from the answers Sasha read.
+  const basis = saved ?? view.verdict;
+
+  // A notice that did not go out (offline when the player pressed «Отправить») goes out on the next open, once.
+  useEffect(() => {
+    if (status !== "ready" || noticed.current || !saved || !needsNotice(saved)) return;
+    noticed.current = true;
+    void notifyReadiness(saved.cycle_start, lang);
+  }, [status, saved, lang]);
+
   /** The screens start from what was sent this moon, else from the signals and the canvas. Never over the player's typing. */
   const begin = useCallback(() => {
     if (touched.current) return;
-    setDraftState(draftFrom({ saved, signals, canvas }));
-  }, [saved, signals, canvas]);
+    setDraftState(draftFrom({ saved: basis, signals, canvas }));
+  }, [basis, signals, canvas]);
 
   const setDraft = useCallback((next: ReadinessDraft) => {
     touched.current = true;
@@ -76,12 +95,26 @@ export function useExcaliburReadiness({ signals, signalsReady }: Options) {
 
   const send = useCallback(async (): Promise<ReadinessRecord> => {
     if (!userId) throw new Error("not signed in");
-    const row = await saveReadiness(userId, cycleStartIso(Date.now()), draft);
-    setSaved(row);
+    const moon = cycleStartIso(Date.now());
+    const row = await saveReadiness(userId, moon, draft);
+    setRows((prev) => [...prev.filter((r) => Date.parse(r.cycle_start) !== Date.parse(row.cycle_start)), row]);
     touched.current = false;
     setDraftState(draftFrom({ saved: row, signals, canvas }));
+    // Sasha's email: best effort, the answers are saved either way.
+    noticed.current = true;
+    void notifyReadiness(moon, lang);
     return row;
-  }, [userId, draft, signals, canvas]);
+  }, [userId, draft, signals, canvas, lang]);
 
-  return { status, ready: status === "ready" && signalsReady && !!userId, saved, draft, setDraft, begin, send, reload: load };
+  return {
+    status,
+    ready: status === "ready" && signalsReady && !!userId,
+    saved,
+    view,
+    draft,
+    setDraft,
+    begin,
+    send,
+    reload: load,
+  };
 }
