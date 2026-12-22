@@ -53,3 +53,5 @@ How we spend:
 ## When an agent is silent
 
 24 h without a PR: check the app is installed and the trigger is right, then hand the row to the next free agent and write what was missing into [autopilot-pile.md](./autopilot-pile.md).
+
+Gemini agent connected 2026-12-21.
