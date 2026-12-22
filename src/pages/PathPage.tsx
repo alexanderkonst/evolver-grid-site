@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
 import GameShellV2 from "@/components/game/GameShellV2";
 import { markJourneyVisited } from "@/lib/journeyVisits";
+import UniquenessLine from "@/components/path/UniquenessLine";
 
 /**
  * PathPage — a one-page view of the full 7-step path, commercial layer included.
@@ -196,6 +197,10 @@ const PathPage = () => {
                 {t("pathPage.quickTest.body")}
               </p>
             </section>
+
+            {/* ─── The Uniqueness line (roadmap 4.4): where the player stands on the
+                real milestones, read from the save. Never points or comparison. */}
+            <UniquenessLine />
 
             {/* ─── The Ladder — Day 47 late pass (Sasha):
                 Flipped from dark-glass-light-text to light-glass-dark-text.

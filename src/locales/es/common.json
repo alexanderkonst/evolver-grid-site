@@ -6595,6 +6595,21 @@
     "celebrateResultText_other": "{{count}} activos mapeados"
   },
   "pathPage": {
+    "line": {
+      "heading": "Tu línea",
+      "intro": "Dónde estás, desde la primera revelación hasta un producto que se vende.",
+      "youAreHere": "Estás aquí",
+      "becomes": "Ahora:",
+      "iCan": "puedo",
+      "next": "Dar el siguiente paso",
+      "hallClosed": "Se abre cuando se saca la espada",
+      "stateShown": "hecho",
+      "stateHere": "estás aquí",
+      "stateAhead": "por delante",
+      "loading": "Leyendo tu progreso…",
+      "failed": "Ahora mismo no se pudo leer tu progreso.",
+      "retry": "Reintentar"
+    },
     "hero": {
       "h1": "Tu carrera está limitada por cuánto te conoces a ti mismo.",
       "subhead": "Articula tu valor único, monetízalo y construye a su alrededor una estructura de negocio escalable. En 6-8 semanas.",

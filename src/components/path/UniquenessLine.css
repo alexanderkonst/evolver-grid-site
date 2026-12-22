@@ -1,0 +1,253 @@
+/*
+ * UniquenessLine (roadmap 4.4): the player's place on the line, on /path.
+ * Spec: docs/core/synthesis/uniqueness-line-2026-12.md §6.1.
+ *
+ * Phone first: one column, a vertical rule at the left, a dot per node. From 600px of the
+ * component's own width (container query, so the shell's rails do not matter) the five segments
+ * sit side by side under one horizontal rule. Three node states only: shown (a filled dot and the
+ * player's own words), here (a ringed dot, the only accent), ahead (a hollow dot, its «Когда»).
+ * Colour is carried by the page's skin tokens with the same fallbacks PathPage uses. Nothing glows,
+ * pulses or counts; motion is a colour change only, off under prefers-reduced-motion.
+ */
+
+.ul {
+  container-type: inline-size;
+  margin: 0 0 40px;
+  padding: 24px 20px 28px;
+  border-radius: 16px;
+  font-family: "DM Sans", sans-serif;
+  color: var(--skin-text-primary, #1a1e3a);
+  --ul-accent: var(--skin-selected-text, #5b21b6);
+  --ul-muted: var(--skin-text-muted, rgba(26, 30, 58, 0.72));
+  --ul-faint: var(--skin-text-muted-soft, rgba(26, 30, 58, 0.62));
+  --ul-rule: var(--skin-rule-hairline, rgba(26, 30, 58, 0.18));
+}
+
+.ul__h {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: clamp(24px, 6vw, 32px);
+  line-height: 1.2;
+}
+
+.ul__intro,
+.ul__quiet {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ul-muted);
+}
+
+.ul__quiet { margin: 8px 0 0; }
+
+/* where I stand, and the next shift in one sentence */
+.ul__here {
+  margin: 0 0 28px;
+  padding: 16px 16px 18px;
+  border-left: 2px solid var(--ul-accent);
+  background: rgba(132, 96, 234, 0.06);
+}
+
+.ul__cap {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ul-accent);
+}
+
+.ul__here-title {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.ul__shift {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ul__shift-label {
+  font-weight: 600;
+}
+
+.ul__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 20px;
+  border: 1px solid var(--ul-accent);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ul-accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.ul__go:hover,
+.ul__go:focus-visible {
+  background: var(--ul-accent);
+  color: #fff;
+  outline: none;
+}
+
+/* the line */
+.ul__segments,
+.ul__nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ul__segments {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ul__seg-label {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ul-faint);
+}
+
+.ul__nodes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* a short connector from each dot to the next, never through a dot */
+.ul__node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 21px;
+  bottom: -11px;
+  width: 1px;
+  background: var(--ul-rule);
+}
+
+.ul__node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+
+.ul__dot {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ul-faint);
+  background: transparent;
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.ul__node--shown .ul__dot {
+  border-color: var(--ul-accent);
+  background: var(--ul-accent);
+}
+
+.ul__node--here .ul__dot {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  margin-left: -1px;
+  border-width: 2px;
+  border-color: var(--ul-accent);
+  background: radial-gradient(circle, var(--ul-accent) 0 3px, transparent 3.5px);
+}
+
+.ul__node-body { min-width: 0; }
+
+.ul__node-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.ul__node--ahead .ul__node-title { color: var(--ul-muted); font-weight: 400; }
+.ul__node--here .ul__node-title { font-weight: 700; }
+
+.ul__own,
+.ul__when {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.ul__own { font-family: "Cormorant Garamond", serif; font-size: 16px; font-style: italic; color: var(--ul-accent); }
+.ul__when { color: var(--ul-faint); }
+
+.ul__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* wide enough: five segments side by side on one rule */
+@container (min-width: 600px) {
+  .ul { padding: 28px 28px 32px; }
+
+  .ul__segments {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 14px;
+    position: relative;
+  }
+
+  .ul__seg { padding-top: 18px; position: relative; }
+
+  /* the one horizontal rule */
+  .ul__seg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: -14px;
+    height: 1px;
+    background: var(--ul-rule);
+  }
+  .ul__seg:last-child::before { right: 0; }
+
+  .ul__node:not(:last-child)::after { display: none; }
+  .ul__node { grid-template-columns: 14px minmax(0, 1fr); column-gap: 9px; }
+  .ul__node-title { font-size: 14px; }
+  .ul__own { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ul__go,
+  .ul__dot { transition: none; }
+}
