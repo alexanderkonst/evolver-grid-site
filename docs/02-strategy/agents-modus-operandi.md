@@ -1,4 +1,4 @@
-# Agents modus operandi: who builds what (Claude, Codex, Jules, Lovable)
+# Agents modus operandi: who builds what (Claude, Codex, Gemini, Lovable)
 
 Status: in force from 2026-12-20 13:00 CST. Kind: Evolver's rule on Sasha's ask. One home: this file; the Autopilot etalon ([autopilot-button.md](../templates/autopilot-button.md), A4) links here.
 
@@ -8,6 +8,12 @@ Status: in force from 2026-12-20 13:00 CST. Kind: Evolver's rule on Sasha's ask.
 - 2026-12-20 12:59 CST: «И в лавабл у нас 150 кредитов, тоже можно. Только надо разобраться как оптимально их леверкджить. Сделаешь? И запишешь чтобы у нас было как модус операнди?»
 
 Fact at that moment: the last 40 PRs (#745 to #812) were all Claude. Codex (#749) and Jules (#748) had a task for 24 h and gave nothing. Lovable was used only to publish.
+
+## Update 2026-12-21 17:15 MST
+
+- Jules removed: Google shut it down (read-only from 2026-11-11, gone 2026-12-31). Gemini replaces it.
+- Codex: GitHub link re-made by Sasha 2026-12-21; `@codex review` on PR #840 answered in a minute. Codex is back in routing.
+- Gemini: key saved by Sasha 2026-12-21, repo secret `GEMINI_API_KEY`, default model `gemini-flash-latest` (repo variable `GEMINI_MODEL` overrides). Test issue #841.
 
 ## The rule in one line
 
@@ -19,7 +25,7 @@ Every free agent works on its own surface at the same time; nobody waits for Cla
 |---|---|---|---|
 | Claude (@claude) | Site code in `src/`, core flows, features across many files, fixes after a judge FAIL | Lovable-only backend steps | `@claude` in the issue |
 | Codex | Failing tests, QA failures (row 1), small typed fixes, refactors in one folder | Core flows, design decisions | `@codex` in the issue or PR comment (Codex GitHub app) |
-| Jules | Docs batches (row 16 inventory), dependency bumps, isolated scripts, test writing | Anything a person sees | label `jules` on the issue |
+| Gemini (@gemini-cli) | Docs batches (row 16 inventory), dependency bumps, isolated scripts, test writing | Anything a person sees, core flows | `@gemini-cli` in a new issue body or an issue comment; workflow `.github/workflows/gemini-agent.yml` opens a PR on a `gemini/` branch (CI does not auto-run on it: re-run checks or push an empty commit) |
 | Lovable | Backend in Lovable Cloud: migrations, edge-function deploys, secrets; one live visual polish of a single screen when seeing it live matters; Publish | Work Claude can do through GitHub | Lovable project d60f1762, one session at a time |
 
 One agent per surface (file or folder). The judge is never the builder.
