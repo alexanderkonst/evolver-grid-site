@@ -550,6 +550,18 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 ## Row 26 · Site logo from our hand-drawn logos, in gold
 
 
+### 2026-12-22 12:50 MST · FAIL (round 4, one reason left)
+Checked: PR [#856](https://github.com/alexanderkonst/evolver-grid-site/pull/856) is live. Independent browser review, signed out, desktop; file checks by script. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL**, one item.
+  - PASS: one gold hand-drawn mark in the header on home, game shell, village, reception, investor room and 404; the old medallion is gone from every header. Favicon 16, 32, .ico and the 512 px app icon are transparent (checked by pixel: corners alpha 0). Share image `opengraph-image-v7.png` shows the hand mark and «FIND YOUR TOP TALENT». ES hero is gold-filled with no black outline and no green glow.
+  - FAIL «all gold»: the RU hero «Я» (`/game/door/ya_ru.png?v=5`) and the EN hero «I» still have a heavy black outline and a pale green halo around the thin gold cord. ES was fixed, RU and EN were not.
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design: FAIL** only for the RU/EN hero, same system as ES is the bar.
+- **6 · Live walk: FAIL** for the phone width (not walked) and the hero above.
+- **Fix:** redraw the RU and EN hero marks in the same all-gold treatment as ES (no black outline, no green halo); attach phone-width screenshots.
+- **Notes (not failing):** header mark sits top-left on home but centred on other pages; /investor still says the next version is expected by December 8, 2026 and runs value and label together in the live numbers.
+
 ### 2026-12-22 09:58 MST · FAIL (round 3, same reasons as rounds 1 and 2)
 Checked: PR [#848](https://github.com/alexanderkonst/evolver-grid-site/pull/848) is live (og:image is opengraph-image-v7.png on findyourtoptalent.com). Independent browser review, signed out, desktop width: home to the game shell by 4 taps in EN, RU, ES; icon files opened directly. Phone not walked (browser cannot resize).
 
