@@ -87,7 +87,7 @@ import latamPyramid from "@/assets/latam-impact-pyramid.png";
 // lockup is small enough horizontally to read on the 72px column.
 import planetirLogo from "@/assets/planetir-logo.png";
 import techstarsLogo from "@/assets/techstars-logo.png";
-import MoonMedallion from "@/components/game/MoonMedallion";
+import BrandLockup from "@/components/BrandLockup";
 
 /**
  * WP-4 (game_of_being_you.md §14.1.2, §14.6): the rail is the village map folded.
@@ -525,45 +525,15 @@ const SpacesRail = ({
                 phone drawer: the emblem itself, in the medallion. Partner skins keep their logos. */}
             <div className={cn(compact ? "p-[6px]" : "px-3 pt-2 pb-0", isDefaultYouSkin && "relative")}>
                 {isDefaultYouSkin && compact ? (
-                    /* Row 26 judge fix (2026-12-20): the minimized rail showed only the round medallion as the logo.
-                       The logo is the gold hand-drawn mark (I / Я / YO) leading home; the village medallion stays
-                       under it as its own, smaller control. */
-                    <div className="flex flex-col items-center gap-1 w-[48px] mx-auto">
-                        <Link
-                            to="/"
-                            className="grid place-items-center w-[48px] h-[52px]"
-                            aria-label={t("spacesRail.homeAria", { brand: homeBrand, defaultValue: "{{brand}} home" })}
-                        >
-                            <img
-                                src={brandLogo}
-                                alt={brandAlt}
-                                className="h-[48px] w-auto max-w-[48px] object-contain"
-                                draggable={false}
-                                style={{ filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }}
-                            />
-                        </Link>
-                        <MoonMedallion size={34} side="right" />
-                    </div>
+                    /* Row 26 (Sasha 2026-12-20): one lockup, letter over medallion, same height (the 72 px rail
+                       has no room for a row). The mark leads home, the medallion to the village. */
+                    <BrandLockup height={40} layout="column" side="right" className="mx-auto" />
                 ) : null}
                 {isDefaultYouSkin && !compact ? (
-                    /* Row 26 (Sasha 2026-12-19): the logo is the hand-drawn mark in gold, one per language
-                       (I / Я / YO). The village medallion stays beside it as its own control, at every width
-                       (it used to be laid over the orb of the old lockup, which is gone). */
-                    <div className="flex items-center justify-center gap-3 py-1 lg:h-[104px]">
-                        <MoonMedallion size={44} side="right" />
-                        <Link
-                            to="/"
-                            className="block group transition-all hover:opacity-90"
-                            aria-label={t("spacesRail.homeAria", { brand: homeBrand, defaultValue: "{{brand}} home" })}
-                        >
-                            <img
-                                src={brandLogo}
-                                alt={brandAlt}
-                                className="h-14 lg:h-[84px] w-auto max-w-[150px] object-contain"
-                                draggable={false}
-                                style={{ filter: "drop-shadow(0 0 10px rgba(244, 212, 114, 0.28))" }}
-                            />
-                        </Link>
+                    /* Row 26 (Sasha 2026-12-20 13:09 MST: «слишком большая буква и маленькое лого»): medallion and
+                       gold hand mark on one height and one centre line, gap a quarter of the height (BrandLockup). */
+                    <div className="flex items-center justify-center py-1 lg:h-[104px]">
+                        <BrandLockup height={56} side="right" />
                     </div>
                 ) : null}
                 {isDefaultYouSkin ? null : (
