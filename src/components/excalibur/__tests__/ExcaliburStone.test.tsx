@@ -7,6 +7,8 @@ let mockState: { rows: unknown[]; status: string } = { rows: [], status: "ready"
 vi.mock("@/hooks/useExcaliburSignals", () => ({
   useExcaliburSignals: () => ({ ...mockState, reload: () => {}, save: async () => {}, remove: async () => {} }),
 }));
+// The readiness button and rite have their own test (ExcaliburReadiness.test.tsx); here the stone and its four rows.
+vi.mock("@/components/excalibur/ExcaliburReadiness", () => ({ default: () => null }));
 let mockLang = "ru";
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: mockLang } }) }));
 

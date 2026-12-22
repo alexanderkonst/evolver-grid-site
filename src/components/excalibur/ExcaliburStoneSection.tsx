@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import ExcaliburReadiness from "@/components/excalibur/ExcaliburReadiness";
 import ExcaliburStone from "@/components/excalibur/ExcaliburStone";
 import { SIGNAL_ORDER, copyFor, type SignalKey, type StoneCopy } from "@/data/excaliburSignalsCopy";
 import { useExcaliburSignals } from "@/hooks/useExcaliburSignals";
 import { EVIDENCE_MAX, bySignal, cleanEvidence, stoneView, type SignalRecord } from "@/lib/excaliburSignals";
+import { toLineLang } from "@/lib/uniquenessLine";
 
 /**
  * The stone and the four signals on the Excalibur page (roadmap Step 4, 4.1 step 1).
- * Phone first: one column, tap targets 44px or more, plain words. Stops before the rite
- * («Я готов вытащить меч») and delivery: those are a later issue.
+ * Phone first: one column, tap targets 44px or more, plain words. Carries the one button
+ * «Я готов вытащить меч» and its rite (step 2–3); delivery to Sasha is a later issue.
  */
 const BTN =
   "min-h-[44px] px-4 rounded-md text-sm font-medium border transition-colors motion-reduce:transition-none";
@@ -168,6 +170,7 @@ const ExcaliburStoneSection = () => {
   const { i18n } = useTranslation();
   const language = i18n?.language ?? "en";
   const copy = copyFor(language);
+  const lineLang = toLineLang(i18n?.resolvedLanguage ?? language.slice(0, 2).toLowerCase());
   const { rows, status, reload, save, remove } = useExcaliburSignals();
   const view = stoneView(rows);
   const records = bySignal(rows);
@@ -194,6 +197,8 @@ const ExcaliburStoneSection = () => {
           {stateLine}
         </p>
       </div>
+
+      <ExcaliburReadiness lang={lineLang} signals={rows} signalsReady={status === "ready"} saveSignal={save} />
 
       {status === "error" ? (
         <div className="mt-4 text-center" role="alert">
