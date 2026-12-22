@@ -8,6 +8,30 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-16"></a>
+## Row 16 · Inventory of the remaining docs, catalogue only
+
+### 2026-12-21 18:20 MST · FAIL
+Checked: PR [#840](https://github.com/alexanderkonst/evolver-grid-site/pull/840) (merged 17:30 MST) and batches 01-20 on main, [inventory-batches/](../core/synthesis/inventory-batches/). Docs only; every item read by script against the tree of main.
+
+- **Contract (find a doc: what it is, one home, duplicates, space and row): FAIL.**
+  - PASS: 20 batch files; items 1-1012 each once, no gaps, no duplicate paths (1,012 rows); every path exists on main.
+  - PASS: every row has the seven columns and one home with a disposition (keep / merge into / superseded / move to).
+  - PASS: the knowledge graph is untouched by this row: the only commit since 19 Dec is the kg-bot's automatic clusters refresh (12:53 MST); no concept import, no ToE edit.
+  - PASS: the row says it feeds row 18 and 8b; batch 20 states the cut-off (6 key docs and the batch files themselves left out).
+  - **FAIL: findable.** The row's Стало is «могу найти его в каталоге». No file a reader opens points to the batches: docs_index.md, the synthesis README, template-router.md, project-map.md, inventory-2026-12.md and roadmap-through-map-2026-12.md carry 0 mentions of `inventory-batches`; the roadmap names the folder only as plain text, no link to a batch; code search for a batch file name finds nothing. There is also no single index («doc → batch»), so with 1,012 rows over 20 files a reader cannot tell which file holds a doc. Same kind of orphan as row 4b.
+  - **FAIL: broken links.** `../bearing-instructions.md` in batch 13 and batch 14 points to a file that does not exist; it is `docs/core/bearing-instructions.md` (244 relative links checked, 2 broken).
+  - Note (not a blocker): two docs added after the basis commit are not listed: `docs/tasks/JP-LESSON-ETALON.md` and `docs/tasks/SKILL-LESSON-ETALON.md` (committed 21 Dec 16:57 MST). The fix can list them in the new index as «added after the basis».
+- **1 · Player path and quests: n.a.** Corpus catalogue; the player sees nothing.
+- **2 · Shifts on the skill tree: PASS.** The row's shift is in rule 11 form in the contracts file.
+- **3 · Hidden initiation: PASS (not touched).**
+- **4 · Cult check: PASS.** Plain words in the cells.
+- **5 · Design to the etalon bar: PASS (docs)** apart from the missing way in (above).
+- **6 · Live walk: n.a., docs only.**
+- **To fix:** (a) one index file (for example `inventory-batches/README.md`): batch → folder and item range, plus a search line «doc path → batch»; (b) link it from docs_index.md, the synthesis README, inventory-2026-12.md and the roadmap row; (c) fix the two `bearing-instructions` links; (d) list the two late docs. Then set the row to «merged … waits on the judge» again.
+
+---
+
 <a id="row-27"></a>
 ## Row 1 Also · The 11 old QA failures (title screen / Load Game, page transitions)
 <a id="row-1-also"></a>
