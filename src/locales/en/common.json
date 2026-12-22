@@ -4194,6 +4194,22 @@
       "sent": "Check your inbox at {{email}}. Open the link and your badge will be waiting.",
       "error": "It did not go through just now. Check the address and try again.",
       "notNow": "Not now, back to the village"
+    },
+    "hall": {
+      "name": "Excalibur circle",
+      "inside": "Your session with Sasha, group or one to one.",
+      "open": "The door is open. Book your session with Sasha.",
+      "tagOpen": "Door open",
+      "signsTitle": "Your four signals",
+      "marked": "Marked",
+      "notYet": "Not yet",
+      "markThem": "Mark them on the Excalibur page",
+      "signIn": "Sign in to mark them",
+      "book": "Book the session",
+      "close": "Close",
+      "loading": "Reading your signals…",
+      "failed": "Could not read your signals just now.",
+      "retry": "Try again"
     }
   },
   "chatLauncher": {

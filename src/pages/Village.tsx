@@ -63,6 +63,8 @@ import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import MoonDial from "@/components/game/MoonDial";
 import PlaceRoomsPane from "@/components/game/PlaceRoomsPane";
 import { placeLight, placeSignalKey, type PlaceLight } from "@/lib/placeLight";
+import { ExcaliburHallDoor, ExcaliburHallPin, ExcaliburHallRow } from "@/components/game/ExcaliburHall";
+import { useExcaliburHall } from "@/hooks/useExcaliburHall";
 import "./Village.css";
 
 /**
@@ -489,6 +491,10 @@ const Village = () => {
     [activePlace, activeCrystal, activePlace ? quarterLit[activePlace.element] : false],
   );
   const pinCrystal = useLingeringCrystal(crystalTarget);
+  // Roadmap 4.5: the one closed hall (the Excalibur circle with Sasha). Not a village place: its door reads the
+  // player's four signals (4.1) and opens with D. No other place's state depends on it.
+  const hall = useExcaliburHall(signedIn);
+  const [hallOpen, setHallOpen] = useState(false);
 
   // Fonts, scoped to this page.
   useEffect(() => {
@@ -541,6 +547,7 @@ const Village = () => {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (hallOpen && !place) return; // the hall's door is open over the map: its dialog owns the keys
       if (place) {
         if (e.key === "Escape") {
           const el = document.activeElement;
@@ -571,7 +578,7 @@ const Village = () => {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [place, mobile, active, select, navigate]);
+  }, [place, mobile, active, select, navigate, hallOpen]);
 
   if (placeKey && (!place || place.key === "oracle")) return <Navigate to="/village" replace />;
 
@@ -722,6 +729,7 @@ const Village = () => {
                       </PlaceState>
                     );
                   })}
+                  <ExcaliburHallPin hall={hall} mobile={mobile} onOpen={() => setHallOpen(true)} />
                 </ul>
                 {pinCrystal ? (
                   // One crystal, above the active building. It fades in on mount and out when the pin is no longer active.
@@ -823,6 +831,7 @@ const Village = () => {
                   )}
                 </PlaceState>
               ))}
+              <ExcaliburHallRow hall={hall} onOpen={() => setHallOpen(true)} />
             </ul>
           </nav>
         </section>
@@ -929,6 +938,8 @@ const Village = () => {
           </section>
         )}
       </main>
+      {/* The hall's door (4.5): a dialog over the map, opened from its pin or its row. */}
+      {!place ? <ExcaliburHallDoor hall={hall} open={hallOpen} onOpenChange={setHallOpen} /> : null}
       {introOn ? <IntroSequence anchorSelector='[data-intro-anchor="start"]' onDone={endIntro} /> : null}
       {/* The navigation instrument, carried onto the map (the map has no shell). Same gate as in the shell. */}
       <YourAiInstrument
