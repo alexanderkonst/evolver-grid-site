@@ -1,0 +1,106 @@
+import { useId } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import type { MoonCallView } from "@/hooks/useMoonCall";
+import { callTitle, isLineDoor, type CallAnswer } from "@/lib/moonCall";
+import { toLineLang } from "@/lib/uniquenessLine";
+import { tr } from "@/lib/villageCopy";
+
+/**
+ * MoonCallCard: the one call of this moon on the Quest Board (roadmap 4.3), where the menu was.
+ *
+ * One step on the player's Uniqueness line, one door, one phrase «why now» (the step's «Стало:
+ * могу…»), two answers: Take · Later. Answered, the card goes quiet: it says what was answered and
+ * when the next call comes; the other answer edits the same record. No count, no streak, no badge.
+ */
+
+const KIND_EN: Record<string, string> = {
+  infographic: "Infographic",
+  course: "Course",
+  practice: "Practice",
+  person: "Person",
+};
+
+interface Props {
+  call: MoonCallView;
+  busy: boolean;
+  onAnswer: (a: CallAnswer) => void;
+}
+
+const MoonCallCard = ({ call, busy, onAnswer }: Props) => {
+  const { t, i18n } = useTranslation();
+  const headingId = useId();
+  const lang = toLineLang(i18n.resolvedLanguage);
+  const { item, step, answer } = call;
+  const done = step.state === "shown";
+  const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" }).format(new Date(call.nextMoon));
+  const nextLine = String(
+    t("moonCall.next", { date, defaultValue: "The next call comes with the next moon, on {{date}}." }),
+  );
+  const take = tr(t, "moonCall.take", "I'll take it");
+  const later = tr(t, "moonCall.later", "Later");
+
+  const takeLink = (label: string, record: boolean) => (
+    <Link className="mf__go" to={item.route} onClick={record ? () => onAnswer("taken") : undefined}>
+      {label} <span aria-hidden="true">→</span>
+    </Link>
+  );
+  const laterButton = (
+    <button type="button" className="qb__close" disabled={busy} onClick={() => onAnswer("later")}>
+      {later}
+    </button>
+  );
+
+  return (
+    <section className="qb__call" aria-labelledby={headingId} data-moon-call={done ? "done" : (answer ?? "open")} lang={lang}>
+      <p className="qb__h qb__call-eyebrow">{tr(t, "moonCall.eyebrow", "This moon's call")}</p>
+      <h2 id={headingId} className="qb__call-step">
+        {step.title}
+      </h2>
+      {isLineDoor(item) ? null : (
+        <p className="qb__call-item">
+          {/* «Button» is our word, not the player's: only a real kind (infographic, course, practice) is named. */}
+          {item.kind === "button" ? null : (
+            <span className="qb__done-when-label">{tr(t, `oneNextThing.kind.${item.kind}`, KIND_EN[item.kind] ?? item.kind)}</span>
+          )}
+          {callTitle(item, lang)}
+        </p>
+      )}
+      <p className="qb__call-why">
+        <span className="qb__done-when-label">{tr(t, "moonCall.whyNow", "Why now")}</span>
+        {tr(t, "pathPage.line.becomes", "Becomes:")} {tr(t, "pathPage.line.iCan", "I can")} {step.now}
+      </p>
+
+      {done || answer ? (
+        <p className="qb__call-answered" role="status">
+          {done
+            ? tr(t, "moonCall.done", "Done this moon.")
+            : answer === "taken"
+              ? tr(t, "moonCall.taken", "You took this call.")
+              : tr(t, "moonCall.putOff", "You put this call off.")}{" "}
+          {nextLine}
+        </p>
+      ) : null}
+
+      {done ? null : (
+        <div className="qb__call-actions">
+          {answer === "taken" ? (
+            <>
+              {takeLink(tr(t, "moonCall.open", "Open"), false)}
+              {laterButton}
+            </>
+          ) : answer === "later" ? (
+            takeLink(take, true)
+          ) : (
+            <>
+              {takeLink(take, true)}
+              {laterButton}
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default MoonCallCard;

@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import {
+  LINE_TO_TREE,
+  callItemFor,
+  callTitle,
+  moonCycle,
+  pickMoonCall,
+  type CallRow,
+} from "../moonCall";
+import { EMPTY_LINE_KNOWN, buildLine, type LineKnown } from "@/lib/uniquenessLine";
+import { EMPTY_KNOWN } from "@/lib/nextThing";
+import { NEXT_THING_CATALOG } from "@/data/nextThingCatalog";
+import { cycleStartMs } from "@/modules/equilibrium/phasePlan";
+
+const DAY = 86_400_000;
+// 2026-12-22 10:00 MST: inside the cycle that opened 2026-11-30 (the next one opens 2026-12-30).
+const NOW = Date.parse("2026-12-22T17:00:00Z");
+const START = cycleStartMs(NOW);
+
+const line = (over: Partial<LineKnown> = {}, lang: "ru" | "en" | "es" = "en") =>
+  buildLine({ ...EMPTY_LINE_KNOWN, ...over }, lang);
+const iso = (ms: number) => new Date(ms).toISOString();
+const row = (over: Partial<CallRow> & Pick<CallRow, "item_id" | "status">): CallRow => ({
+  id: over.item_id,
+  kind: "button",
+  node: "T1",
+  offered_at: iso(START + DAY),
+  resolved_at: null,
+  ...over,
+});
+
+const MYTH_DONE: Partial<LineKnown> = { topTalent: "The Weaver", uniquenessPhrase: "I light coherence" };
+
+describe("moonCycle: one call per moon, on the real sky", () => {
+  it("starts at Intending and ends at the next Intending, about one synodic month later", () => {
+    const c = moonCycle(NOW);
+    expect(c.start).toBe(START);
+    expect(c.start).toBeLessThanOrEqual(NOW);
+    expect(c.next).toBeGreaterThan(NOW);
+    const days = (c.next - c.start) / DAY;
+    expect(days).toBeGreaterThan(29);
+    expect(days).toBeLessThan(30.1);
+  });
+
+  it("the next cycle opens on 2026-12-30 (roadmap 4.3)", () => {
+    expect(iso(moonCycle(NOW).next).slice(0, 10)).toBe("2026-12-30");
+  });
+});
+
+describe("pickMoonCall: the rule reads the Uniqueness line, then the one-next-thing catalog", () => {
+  it("a new player is called to name their gift (the line's first node, the catalog's button)", () => {
+    const pick = pickMoonCall({ line: line(), known: EMPTY_KNOWN, history: [], now: NOW });
+    expect(pick.status).toBe("new");
+    if (pick.status !== "new") return;
+    expect(pick.step.id).toBe("reveal");
+    expect(pick.item.id).toBe("button-top-talent");
+    expect(pick.item.node).toBe("T1");
+  });
+
+  it("a player at «mission» is called through the line's own door to the mission", () => {
+    const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [], now: NOW });
+    expect(pick.status).toBe("new");
+    if (pick.status !== "new") return;
+    expect(pick.step.id).toBe("mission");
+    expect(pick.item.id).toBe("line-mission");
+    expect(pick.item.route).toBe("/mission-discovery");
+    expect(pick.item.node).toBe(LINE_TO_TREE.mission);
+  });
+
+  it("a door taken in an earlier moon gives way to the next item of the same node", () => {
+    const history = [row({ item_id: "line-mission", node: "T5", status: "taken", offered_at: iso(START - 20 * DAY), resolved_at: iso(START - 20 * DAY) })];
+    const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history, now: NOW });
+    expect(pick.status).toBe("new");
+    if (pick.status !== "new") return;
+    expect(pick.step.id).toBe("mission");
+    expect(pick.item.id).toBe("info-S02");
+  });
+
+  it("when everything of the node was taken, the line's own door comes back (a door never expires)", () => {
+    const history = ["line-mission", "info-S02", "info-ideal-client-01"].map((id) =>
+      row({ item_id: id, node: "T5", status: "taken", offered_at: iso(START - 40 * DAY), resolved_at: iso(START - 40 * DAY) }),
+    );
+    const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history, now: NOW });
+    expect(pick.status).toBe("new");
+    if (pick.status === "new") expect(pick.item.id).toBe("line-mission");
+  });
+
+  it("one per moon: a call already offered this moon is the call, nothing new is picked", () => {
+    const history = [row({ item_id: "button-top-talent", status: "open" })];
+    const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history, now: NOW });
+    expect(pick.status).toBe("this-moon");
+    if (pick.status !== "this-moon") return;
+    expect(pick.row.item_id).toBe("button-top-talent");
+    expect(pick.answer).toBeNull();
+  });
+
+  it("an answered call stays this moon's call with its answer: no second call in the same moon", () => {
+    for (const status of ["taken", "later"] as const) {
+      const history = [row({ item_id: "line-mission", node: "T5", status, resolved_at: iso(START + 2 * DAY) })];
+      const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history, now: NOW });
+      expect(pick.status).toBe("this-moon");
+      if (pick.status === "this-moon") expect(pick.answer).toBe(status);
+    }
+  });
+
+  it("a new moon brings a new call; last moon's unanswered call passes without guilt (it is closed, not carried)", () => {
+    const old = row({ id: "old", item_id: "line-mission", node: "T5", status: "open", offered_at: iso(START - 3 * DAY) });
+    const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [old], now: NOW });
+    expect(pick.status).toBe("new");
+    if (pick.status !== "new") return;
+    expect(pick.close.map((r) => r.id)).toEqual(["old"]);
+  });
+
+  it("at Excalibur (no free door on the line) the call comes from the one-next-thing rule", () => {
+    const k = { ...EMPTY_KNOWN, topTalent: true, mythSaved: true, missionSaved: true };
+    const pick = pickMoonCall({
+      line: line({ ...MYTH_DONE, missionTitle: "For founders", offerSaved: true }),
+      known: k,
+      history: [],
+      now: NOW,
+    });
+    expect(pick.status).toBe("new");
+    if (pick.status !== "new") return;
+    expect(pick.step.id).toBe("excalibur");
+    expect(NEXT_THING_CATALOG.some((c) => c.id === pick.item.id)).toBe(true);
+  });
+
+  it("same inputs, same call", () => {
+    const a = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [], now: NOW });
+    const b = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [], now: NOW });
+    expect(a).toEqual(b);
+  });
+});
+
+describe("callItemFor / callTitle: every call item speaks EN, RU and ES", () => {
+  it("finds line doors and catalog items by id, and nothing else", () => {
+    expect(callItemFor("line-myth")?.route).toBe("/ubb");
+    expect(callItemFor("button-top-talent")?.route).toBe("/zone-of-genius/entry");
+    expect(callItemFor("nope")).toBeUndefined();
+  });
+
+  it("every catalog item and line door has a Spanish title", () => {
+    for (const c of NEXT_THING_CATALOG) {
+      expect(c.title.es, c.id).toBeTruthy();
+    }
+    for (const id of ["line-myth", "line-mission", "line-offer"]) {
+      const item = callItemFor(id)!;
+      for (const l of ["ru", "en", "es"] as const) expect(callTitle(item, l), `${id} ${l}`).toBeTruthy();
+    }
+  });
+});
