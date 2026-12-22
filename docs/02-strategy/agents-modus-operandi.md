@@ -1,5 +1,8 @@
 # Agents modus operandi: who builds what (Claude, Codex, Gemini, Lovable)
 
+> **Strategy:** how the agents are engaged together (lanes, cross-review, stall rule, metrics) lives in [agent-engagement-strategy.md](./agent-engagement-strategy.md) (v1, 2026-12-22). This file keeps the routing table.
+
+
 Status: in force from 2026-12-20 13:00 CST. Kind: Evolver's rule on Sasha's ask. One home: this file; the Autopilot etalon ([autopilot-button.md](../templates/autopilot-button.md), A4) links here.
 
 ## Why (Sasha's words)
