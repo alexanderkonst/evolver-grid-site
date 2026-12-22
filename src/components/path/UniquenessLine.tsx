@@ -20,6 +20,8 @@ import "./UniquenessLine.css";
  * Top: where the player stands and the next shift in one sentence (the «Стало: могу…» of the node
  * they are on). Below: the whole line, five segments, each node in one of three states: shown
  * (done, with the player's own words when the save holds them), here, ahead (name and «Когда»).
+ * A node whose rite was walked (4.2: myth, mission) carries the player's own «Теперь я могу…» sentence
+ * and its date: the shift, in their words.
  * Read from the save (reveal, myth, mission, offer), never from points: no XP, no percent, no
  * streak, no comparison, no glow. Phone first: one column; from 600px the five segments sit side
  * by side on one rule. Public page: a visitor with nothing saved stands at the first node.
@@ -31,7 +33,14 @@ const LINE_KNOWN_FROM = (s: ReturnType<typeof useCharacterSheet>): LineKnown => 
   missionTitle: s.missionTitle,
   offerSaved: s.offerSaved,
   tagline: s.tagline,
+  shifts: s.riteShifts,
 });
+
+/** The date a shift was kept, «22 декабря». */
+const shiftDate = (iso: string, lang: string): string => {
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? "" : new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" }).format(new Date(ms));
+};
 
 const UniquenessLine = () => {
   const { t, i18n } = useTranslation();
@@ -119,6 +128,12 @@ const UniquenessLine = () => {
                         </span>
                       </p>
                       {n.state === "shown" && n.own && <p className="ul__own">{n.own}</p>}
+                      {n.shift && (
+                        <p className="ul__said">
+                          {tr(t, "pathPage.line.nowICan", "Now I can")} {n.shift.text}
+                          {shiftDate(n.shift.at, lang) && <span className="ul__said-date">{shiftDate(n.shift.at, lang)}</span>}
+                        </p>
+                      )}
                       {n.state === "ahead" && <p className="ul__when">{n.when}</p>}
                       {n.state === "ahead" && n.id === "excalibur" && (
                         <p className="ul__when">{tr(t, "pathPage.line.hallClosed", "Opens when the sword is drawn")}</p>

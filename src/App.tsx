@@ -171,6 +171,7 @@ import KarimeIntroductionV09 from "./pages/KarimeIntroductionV09";
 import KarimeIntake from "./pages/KarimeIntake";
 import PlaybookPage from "./pages/PlaybookPage";
 import PathPage from "./pages/PathPage";
+import RitePage from "./pages/RitePage";
 import MyArtifactsPage from "./pages/MyArtifactsPage";
 import GeniusOfferIntake from "./pages/GeniusOfferIntake";
 import AdminMissionParticipants from "./pages/AdminMissionParticipants";
@@ -921,6 +922,8 @@ const App = () => (
                   <Route path="/playbook/:slug" element={<PlaybookPage />} />
                   {/* THE PATH — fully public one-page value ladder. No auth or ZoG prerequisite. */}
                   <Route path="/path" element={<PathPage />} />
+                  {/* Roadmap 4.2: myth and mission as a rite (Вход · Порог · Возвращение). No shell: the screen is the door. */}
+                  <Route path="/rite/:level" element={<RequireAuth><RitePage /></RequireAuth>} />
                   {/* MY ARTIFACTS — user's unique-business artifacts grouped by step. RLS-scoped. */}
                   <Route path="/my-artifacts" element={<RequireAuth><MyArtifactsPage /></RequireAuth>} />
                   {/* LEARN Space (was Transformation) */}

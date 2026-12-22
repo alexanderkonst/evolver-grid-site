@@ -13,6 +13,7 @@ import { fetchTopTalentSnapshot } from "@/lib/topTalentSnapshot";
 import { slicePhrase } from "@/modules/unique-business-builder/journeySlices";
 import { LOAD_TIMEOUT_MS, withTimeout } from "@/lib/withTimeout";
 import { awaitGuestResultSync } from "@/lib/postAuthSideEffects";
+import { lineShiftsFrom, RITE_RETURN_STEP_IDS, type LineShifts } from "@/lib/initiationRite";
 
 /**
  * useCharacterSheet — read-only data layer for the Character Sheet
@@ -67,6 +68,11 @@ export type CharacterSheetData = {
      * Empty while the table is missing or unreadable.
      */
     victories: string[];
+    /**
+     * The player's «Теперь я могу…» sentences from the rites of myth and mission (roadmap 4.2),
+     * keyed by the Uniqueness line node they land on. Empty while `module_choices` is unreadable.
+     */
+    riteShifts: LineShifts;
 };
 
 const EMPTY: CharacterSheetData = {
@@ -83,6 +89,7 @@ const EMPTY: CharacterSheetData = {
     uniquenessPhrase: null,
     tagline: null,
     victories: [],
+    riteShifts: {},
 };
 
 const TOP_ASSETS = 3;
@@ -159,6 +166,12 @@ async function loadSheet(): Promise<CharacterSheetData> {
             .order("created_at", { ascending: false })
             .limit(20),
         supabase.from("journey_victories").select("step_id").eq("user_id", user.id),
+        // Roadmap 4.2: the return sentence of each rite (own rows only, RLS).
+        supabase
+            .from("module_choices")
+            .select("step_id, choice_text, created_at")
+            .eq("user_id", user.id)
+            .in("step_id", [...RITE_RETURN_STEP_IDS]),
     ]);
     // If the profile read throws below, this promise is abandoned: keep its rejection quiet.
     userReads.catch(() => {});
@@ -182,7 +195,7 @@ async function loadSheet(): Promise<CharacterSheetData> {
         mission_statement?: string | null;
     };
 
-    const [zog, qol, [assets, mission, offer, phrases, victories]] = await Promise.all([
+    const [zog, qol, [assets, mission, offer, phrases, victories, rites]] = await Promise.all([
         // Same read as Reception: the pointer's snapshot, newest only as fallback. The pointer
         // is already on the profile row above, so it is not read a second time.
         profileId
@@ -234,6 +247,7 @@ async function loadSheet(): Promise<CharacterSheetData> {
         uniquenessPhrase: newestPhrase("uniqueness"),
         tagline: newestPhrase("promise"),
         victories: victories.error ? [] : (victories.data ?? []).map((v) => v.step_id),
+        riteShifts: rites.error ? {} : lineShiftsFrom(rites.data ?? []),
     };
 }
 

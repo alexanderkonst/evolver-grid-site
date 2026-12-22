@@ -109,6 +109,7 @@ export const lineKnownFromSheet = (s: CharacterSheetData): LineKnown => ({
   missionTitle: s.missionTitle,
   offerSaved: s.offerSaved,
   tagline: s.tagline,
+  shifts: s.riteShifts,
 });
 
 export interface MoonCallView {
@@ -212,7 +213,7 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
     if (!step) return { status: "none" };
     return { status: "ready", call: { rowId: held.rowId, item: held.item, step, answer: held.answer, nextMoon: held.nextMoon } };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, sheet.isLoading, status, held, lang, sheet.topTalent, sheet.uniquenessPhrase, sheet.missionTitle, sheet.offerSaved, sheet.tagline]);
+  }, [enabled, sheet.isLoading, status, held, lang, sheet.topTalent, sheet.uniquenessPhrase, sheet.missionTitle, sheet.offerSaved, sheet.tagline, sheet.riteShifts]);
 
   return { state, busy, answer };
 }

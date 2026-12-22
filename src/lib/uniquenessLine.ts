@@ -14,6 +14,9 @@
  * Never on the line: XP, levels, percent, streaks, a rank, anyone else (§6.1.6).
  */
 
+import { ritePath } from "@/data/initiationRites";
+import type { LineShift, LineShifts } from "@/lib/initiationRite";
+
 export type LineLang = "ru" | "en" | "es";
 export type SegmentId = "see" | "cleanse" | "offer" | "excalibur" | "build";
 export type LineNodeId =
@@ -121,7 +124,8 @@ export const LINE: readonly NodeDef[] = [
       en: "say in one sentence what I light in the world and check my decisions by it",
       es: "decir en una frase qué enciendo en el mundo y contrastar mis decisiones con ella",
     },
-    to: "/ubb",
+    // Roadmap 4.2: the myth is walked as a rite (Вход · Порог · Возвращение), not as a form.
+    to: ritePath("myth"),
     provable: true,
   },
   {
@@ -139,7 +143,8 @@ export const LINE: readonly NodeDef[] = [
       en: "name the person, in their situation, who needs my gift most, and look for them there",
       es: "nombrar a la persona, en su situación, a quien mi don le hace más falta, y buscarla ahí",
     },
-    to: "/mission-discovery",
+    // Roadmap 4.2: the mission is walked as a rite too.
+    to: ritePath("mission"),
     provable: true,
   },
   {
@@ -209,6 +214,11 @@ export interface LineKnown {
   offerSaved: boolean;
   /** The saved tagline, when there is one: the offer's own words. */
   tagline: string | null;
+  /**
+   * The player's own «Теперь я могу…» sentences, one per rite passed (roadmap 4.2), keyed by node.
+   * A node with a sentence is passed: the rite is the level.
+   */
+  shifts?: LineShifts;
 }
 
 export const EMPTY_LINE_KNOWN: LineKnown = {
@@ -229,6 +239,8 @@ export interface LineNodeView {
   now: string;
   /** The player's own words, on a shown node, when the save holds them. */
   own: string | null;
+  /** The player's «Теперь я могу…» sentence and its date, when they passed this node's rite (4.2). */
+  shift: LineShift | null;
   to?: string;
 }
 
@@ -244,6 +256,9 @@ function proof(k: LineKnown): Partial<Record<LineNodeId, string | null>> {
   if (clean(k.uniquenessPhrase)) done.myth = clean(k.uniquenessPhrase);
   if (clean(k.missionTitle)) done.mission = clean(k.missionTitle);
   if (k.offerSaved) done.offer = clean(k.tagline);
+  for (const [id, shift] of Object.entries(k.shifts ?? {}) as [LineNodeId, LineShift | undefined][]) {
+    if (shift && clean(shift.text) && !(id in done)) done[id] = null;
+  }
   return done;
 }
 
@@ -265,6 +280,7 @@ export function buildLine(known: LineKnown, lang: LineLang): LineNodeView[] {
     when: n.when[lang],
     now: n.now[lang],
     own: done[n.id] ?? null,
+    shift: known.shifts?.[n.id] ?? null,
     to: n.to,
   }));
 }
