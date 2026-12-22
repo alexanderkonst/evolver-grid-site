@@ -11,6 +11,14 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 <a id="row-16"></a>
 ## Row 16 · Inventory of the remaining docs, catalogue only
 
+### 2026-12-21 19:50 MST · PASS (second pass)
+Checked: PR [#843](https://github.com/alexanderkonst/evolver-grid-site/pull/843) (merged 19:12 MST, fix for the 18:20 FAIL) and batches 01-20 on main, [inventory-batches/](../core/synthesis/inventory-batches/). Docs only; checked by script against the tree of main.
+- **Contract (find a doc: what it is, one home, duplicates, space and row): PASS.** 20 batch files; 1,012 items, each once, every path exists on main. All 1,012 lines of the lookup «doc path → batch» in [README.md](../core/synthesis/inventory-batches/README.md) match the batch and item number found in the batch files (0 mismatches). Part 1 lists the 20 batches with item ranges. The two late docs (`JP-LESSON-ETALON.md`, `SKILL-LESSON-ETALON.md`) are named in the index.
+- **Findable (the previous FAIL): PASS.** The folder is linked from docs_index.md, the synthesis README, inventory-2026-12.md and the roadmap row; code search for `inventory-batches` finds 6 files, no longer an orphan.
+- **Broken links (the previous FAIL): PASS.** 1,279 relative links in the 20 batches and the index resolve on main, 0 broken; the bearing-instructions links in batches 13 and 14 now point to `../../bearing-instructions.md`.
+- **1 · Player path and quests: n.a.** Corpus catalogue. **2 · Shift: PASS** (rule 11 form in the contracts file). **3 · Hidden initiation: PASS (not touched).** **4 · Cult check: PASS** (plain words). **5 · Design to the etalon bar: PASS (docs).** **6 · Live walk: n.a., docs only.**
+- Note (not a blocker): the index is 1,067 lines because it holds the whole lookup; Part 1 at the top is the quick way in.
+
 ### 2026-12-21 18:20 MST · FAIL
 Checked: PR [#840](https://github.com/alexanderkonst/evolver-grid-site/pull/840) (merged 17:30 MST) and batches 01-20 on main, [inventory-batches/](../core/synthesis/inventory-batches/). Docs only; every item read by script against the tree of main.
 
