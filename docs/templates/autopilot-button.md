@@ -163,3 +163,12 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 | 2026-12-19 | 0.3.0 | Design gate in A6 and Check 10: cult-level, no AI slop, every detail, then a live browser walk along QA and user-testing pathways (Sasha 06:46 MST) |
 | 2026-12-19 | 0.2.0 | After the first button pass (Sasha 06:30 MST: «обнови все что считаешь нужным»): A0 orient and clock, A4 no idle rows, A12 the two numbers on every button pass; Checks 7–9 |
 | 2026-12-19 | 0.1.0 | First card (issue #743): the pass A1–A11, status vocabulary, hold list, Requirements |
+
+
+## No idle passes (2026-12-22 08:15 CST, after a night of ~5 «nothing to do» passes)
+
+Sasha asked why the night of 21→22 Dec closed 2 rows (about 6%) when earlier nights closed 6. Answer: easy docs rows ran out, the heavy rows sat waiting, and the free agents (Gemini, Codex) were idle. Rule from now:
+1. A pass that only says «waiting» is a failed pass. Before writing «nothing to do», check every row not done and act on at least one.
+2. Three lanes in parallel, every pass: Claude for site code and core flows; Codex (`@codex` in an issue or PR) for tests and small fixes; Gemini (`@gemini-cli` in a new issue body) for docs batches and scripts. A lane with no task gets the next row whose dependencies allow it. Gemini PRs do not run CI by themselves: re-run checks or push an empty commit.
+3. Pile items Evolver can clear itself are cleared, not parked: row 4 database migration (apply through Lovable, credits allowed for roadmap work); row 18 loading the 495 concepts into the knowledge graph. Only what truly needs Sasha stays in the pile (row 7 Cloudflare token).
+4. A row with no movement for 6 hours gets a ping to its builder or a new builder (row 26 sat two days because Sasha's notes never reached the builder).
