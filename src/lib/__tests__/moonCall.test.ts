@@ -125,6 +125,28 @@ describe("pickMoonCall: the rule reads the Uniqueness line, then the one-next-th
     expect(NEXT_THING_CATALOG.some((c) => c.id === pick.item.id)).toBe(true);
   });
 
+  it("a fallback call at Excalibur keeps its originating step when the board is revisited", () => {
+    const k = { ...EMPTY_KNOWN, topTalent: true, mythSaved: true, missionSaved: true, qolDone: true, resourcesDone: true, practiceCount: 7 };
+    const input = {
+      line: line({ ...MYTH_DONE, missionTitle: "For founders", offerSaved: true }),
+      known: k,
+      now: NOW,
+    };
+    const first = pickMoonCall({ ...input, history: [] });
+    expect(first.status).toBe("new");
+    if (first.status !== "new") return;
+    expect(first.step.id).toBe("excalibur");
+    // The row as the hook stores it, and the same board visited again later in the moon.
+    const stored = row({ id: "fallback", item_id: first.item.id, node: first.item.node, status: "open", offered_at: iso(START + DAY) });
+    const again = pickMoonCall({ ...input, history: [stored] });
+    expect(again.status).toBe("this-moon");
+    if (again.status !== "this-moon") return;
+    expect(again.item.id).toBe(first.item.id);
+    expect(again.step.id).toBe("excalibur");
+    expect(again.step.state).not.toBe("shown");
+    expect(again.answer).toBeNull();
+  });
+
   it("same inputs, same call", () => {
     const a = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [], now: NOW });
     const b = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [], now: NOW });
