@@ -174,3 +174,13 @@ Sasha asked why the night of 21→22 Dec closed 2 rows (about 6%) when earlier n
 4. A row with no movement for 6 hours gets a ping to its builder or a new builder (row 26 sat two days because Sasha's notes never reached the builder).
 
 5. Follow [agent-engagement-strategy.md](../02-strategy/agent-engagement-strategy.md) (v1, 2026-12-22) every pass: split rows by kind of work across Claude, Codex, Gemini; never merge code without a review by a different agent (`@codex review` on Claude PRs); write which agent holds which part into the row status; log the four strategy metrics once a day.
+
+
+## Player first (2026-12-22, Evolver; Sasha asked 11:56 MST «Считаешь нужным обновить наши эталоны и автопилот?»)
+
+Why: at 51% done, most finished rows were documents, while the playable loop (row 4) had been in progress since 2026-12-19. The percentage flattered.
+
+1. **Critical path = row 4 (playable loop).** Until the judge gives row 4 PASS, Claude's lane in every pass works on row 4 or its sub-rows (4.1–4.5, its migration, fixes after judge FAIL) before anything else. Codex reviews and tests row 4 work first. Gemini (and Claude's spare capacity) keeps docs rows moving.
+2. **Second count: what the player sees.** Player-visible rows (*Evolver's guess, v1*): 2b, 4, 4b, 5, 6, 7, 8, 8b, 8c, 8d, 8e, 9, 10, 12, 19, 24, 26, 27. Every status line gets a second line: «Игрок видит: P из Q (Y%).» P = player-visible rows marked done by the judge, Q = all player-visible rows in the table. Count by script.
+3. A row from the list counts only after a live browser walk as a new player (Bar condition 6). Docs-only rows never enter this count.
+4. Revisit the list when a row is added: if a person will see its result on findyourtoptalent.com, it joins.
