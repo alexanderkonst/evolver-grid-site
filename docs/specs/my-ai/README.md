@@ -16,6 +16,7 @@ One entry point to everything about My AI (Мой ИИ / Tu IA). This file only 
 - [`my-ai/console-v1.md`](../my-ai/console-v1.md): console v1, the Phoenix chain. Note: since 2026-12-06 the site is the console (Technology 190); read this spec through that lens.
 
 - [`my-ai/one-next-thing.md`](../my-ai/one-next-thing.md): the recommender, one next thing chosen by the growth tree (infographic, course, practice, button, person), waits until taken or dismissed.
+- [`ultra-fast-learning-my-ai-2026-12.md`](../../02-strategy/ultra-fast-learning-my-ai-2026-12.md): what «ultra fast learning» means for My AI (НАСТРОЙКА), the two audiences (players, module builders) and the smallest first slice; draft, Evolver (roadmap row 24).
 
 ## Page and positioning
 - [`my-ai/page-spec.md`](../my-ai/page-spec.md): page spec v1.0, route `/ai`, five segment variants.
