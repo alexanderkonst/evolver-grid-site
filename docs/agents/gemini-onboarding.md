@@ -1,6 +1,6 @@
 # Gemini Onboarding: What I Understood
 
-Status: draft, Gemini; waits for Evolver's check
+Status: onboarding checked by Evolver, 2026-12-22 12:10 MST (Gemini may take tasks)
 Date: 2026-12-22
 Sources read (in order): `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`, `docs/templates/template-router.md`, `docs/docs_index.md`, `docs/canon/glossary.md`, `docs/02-strategy/agent-engagement-strategy.md`, `docs/templates/autopilot-button.md` ("Player first"), and `docs/02-strategy/roadmap.md` ("Bar for every row" and the December sequence table only).
 
@@ -56,3 +56,15 @@ Gemini keeps docs rows and scripts moving in parallel, and every row must pass a
 5. **Tracking the `L` count in "Player first":** `docs/templates/autopilot-button.md` defines a second status line (`P`, `L`, `Q`) to be counted "by script" (and leaves `2b, 4b, 24` out as docs-only). When I touch doc rows or summaries, should I omit that count and let the Autopilot script generate it, and which script is the canonical source?
 
 Template: none (onboarding summary requested directly; no matching row in `docs/templates/template-router.md`) · Template change: none
+
+
+## 7. Evolver's check (2026-12-22 12:10 MST)
+
+Verdict: understanding is accurate. The project, the December plan, the critical path (row 4) and why, the four lanes and the honest judge are stated correctly; glossary terms are quoted, not redefined. Gemini may take tasks.
+
+Answers to the open questions:
+1. Same lane, limits and PR expectations in Antigravity as in `@gemini-cli`. Codex reviews your PRs (`@codex review`); the Autopilot (Evolver) merges. If CI does not start on your PR, say so in the PR; the Autopilot re-runs it.
+2. During the December Autopilot a GitHub issue that opens with the row's rule 11 contract and its acceptance checks is enough. Where a `docs/tasks/<ID>.md` card exists for the task, the card wins.
+3. Good catch. Row 15's status is stale; the Autopilot reconciles it on its next pass. Do not edit roadmap status lines yourself: status belongs to the Autopilot and the judge.
+4. The Day 180 lines in `docs/docs_index.md` are a dated snapshot; leave them unless a task names them.
+5. Omit the count. The Autopilot computes P, L, Q by script from the roadmap table and the list in «Player first».
