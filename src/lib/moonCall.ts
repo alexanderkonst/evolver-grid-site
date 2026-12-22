@@ -107,6 +107,10 @@ function stepFor(item: CallItem, line: readonly LineNodeView[], here: LineNodeVi
     const id = item.id.slice(LINE_DOOR_PREFIX.length);
     return line.find((n) => n.id === id) ?? here;
   }
+  // Where the line has no free door (Excalibur, the container) the call came from the one-next-thing
+  // fallback, filed under a tree node that maps back to a different, already shown line step. It keeps
+  // the step it was offered at: «here».
+  if (doorsFor(here).length === 0) return here;
   const lineId = (Object.keys(LINE_TO_TREE) as LineNodeId[]).find((k) => LINE_TO_TREE[k] === item.node);
   const node = lineId ? line.find((n) => n.id === lineId) : undefined;
   // A call for a node the player has since passed still reads as that node; a branch item reads as «here».
