@@ -184,3 +184,12 @@ Why: at 51% done, most finished rows were documents, while the playable loop (ro
 2. **Second count: what the player sees.** Player-visible rows (*Evolver's guess, v1*): 4, 5, 6, 7, 8, 8b, 8c, 8d, 8e, 9, 10, 12, 19, 26, 27 (15 rows; 2b, 4b, 24 left out: their deliverable was docs). Baseline 2026-12-22 12:05 MST: 3 of 15 (rows 6, 8, 27). Every status line gets a second line: «Для игрока: принято P, живёт на сайте и ждёт приёмки L, всего Q.» P = player-visible rows marked done by the judge; L = player-visible rows not done whose work is already live on findyourtoptalent.com (merged and published, or «v1 live»); Q = all player-visible rows. Count by script. No percentage on this line. Sasha, 2026-12-22 11:59 MST, after «Честная стартовая точка: 3 из 15 (20%), а не 51%» was dropped as a last line: «ты понимаешь психологический эффект на меня такого заявления?… последней строчкой и между делом?» Rule: a new, stricter measure is never introduced as a bare number in a status line; it comes with what is already live and what moves next.
 3. A row from the list counts only after a live browser walk as a new player (Bar condition 6). Docs-only rows never enter this count.
 4. Revisit the list when a row is added: if a person will see its result on findyourtoptalent.com, it joins.
+
+
+## Gemini lane through Antigravity (2026-12-22, Evolver)
+
+The Gemini API key is on the free tier (429 at small sizes). Gemini's main road is now Google Antigravity remote agents, free with a weekly quota: browser session «google-antigravity» (signed in as alexanderkonst@gmail.com), https://antigravity.google.com/remote, project 505e5e64-9b38-4ab5-b88d-d461ee3f277d (repo alexanderkonst/evolver-grid-site), New Conversation in a separate cloud environment on main, model «Gemini Helium High».
+- One conversation per issue. First message: the issue URL, its rule 11 contract and acceptance checks, «Follow GEMINI.md. One PR, do not merge.»
+- Onboarding done and checked: docs/agents/gemini-onboarding.md (PR #859).
+- Codex reviews Gemini's PR; the Autopilot merges. If the weekly quota runs out, Gemini's next docs go to Claude or Codex and a line goes to the pile.
+- `@gemini-cli` stays for very small edits only.
