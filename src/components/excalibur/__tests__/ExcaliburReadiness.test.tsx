@@ -208,6 +208,54 @@ describe("the readiness rite", () => {
   });
 });
 
+describe("the rite stands above the shell (Codex P2 on #866)", () => {
+  /** Stands in for GameShellV2: a header outside, and the page-transition wrapper (a stacking context) around the page. */
+  const Shell = () => (
+    <div id="root">
+      <header data-testid="shell-header">
+        <a href="/game/me">Home</a>
+        <button type="button">Menu</button>
+      </header>
+      <div className="page-transition-enter" style={{ opacity: 1 }}>
+        <ExcaliburStoneSection />
+      </div>
+    </div>
+  );
+
+  it("renders the dialog on <body>, outside every wrapper that could trap its z-index", async () => {
+    render(<Shell />);
+    const button = await screen.findByRole("button", { name: "Я готов вытащить меч" });
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(button);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.parentElement).toBe(document.body);
+    expect(document.querySelector(".page-transition-enter")!.contains(dialog)).toBe(false);
+    expect(screen.getByTestId("shell-header").contains(dialog)).toBe(false);
+  });
+
+  it("makes the shell header unreachable while the rite is open, and gives it back on «Не сейчас»", async () => {
+    render(<Shell />);
+    const button = await screen.findByRole("button", { name: "Я готов вытащить меч" });
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+    const header = screen.getByTestId("shell-header");
+    expect(header.closest("[inert]")).toBeNull();
+
+    button.focus();
+    fireEvent.click(button);
+    // the header sits inside the inert page: no click, no Tab; the rite itself is not inert
+    expect(header.closest("[inert]")).not.toBeNull();
+    expect(document.body.contains(header.closest("[inert]"))).toBe(true);
+    expect(screen.getByRole("dialog").closest("[inert]")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Не сейчас" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByTestId("shell-header").closest("[inert]")).toBeNull();
+    // focus goes back to the button that opened the rite
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Я готов вытащить меч" }));
+  });
+});
+
 describe("English and Spanish", () => {
   it("reads the same rite in English", async () => {
     db.lang = "en";

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { SIGNAL_ORDER } from "@/data/excaliburSignalsCopy";
 import type { ReadinessCopy } from "@/data/excaliburReadinessCopy";
 import { useFocusMode } from "@/lib/focusMode";
@@ -48,6 +49,25 @@ const ReadinessRite = ({ copy, lang, draft, onDraft, alreadySent, onSend, onClos
   const [failed, setFailed] = useState(false);
   // Everything that is not the rite steps aside (the floating chat launcher), as on the reveal and the rites.
   useFocusMode(true);
+  // Where the player was when the rite opened (the stone's button): focus goes back there on close.
+  const opener = useRef<Element | null>(typeof document === "undefined" ? null : document.activeElement);
+
+  // The rite is a layer of its own on <body>, outside the shell's stacking contexts, and while it is open
+  // everything else on the page is inert: the shell header and its navigation can be neither clicked nor
+  // reached by Tab, so the player cannot leave mid-answer and lose what was typed.
+  useEffect(() => {
+    const shut: Element[] = [];
+    for (const el of Array.from(document.body.children)) {
+      if (el.classList.contains("readiness") || el.hasAttribute("inert")) continue;
+      el.setAttribute("inert", "");
+      shut.push(el);
+    }
+    const back = opener.current;
+    return () => {
+      for (const el of shut) el.removeAttribute("inert");
+      if (back instanceof HTMLElement && back.isConnected) back.focus();
+    };
+  }, []);
 
   // A new screen starts at its heading, for the screen reader and the keyboard.
   useEffect(() => {
@@ -62,13 +82,17 @@ const ReadinessRite = ({ copy, lang, draft, onDraft, alreadySent, onSend, onClos
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const shell = (beat: string, children: React.ReactNode) => (
-    <div className="readiness" role="dialog" aria-modal="true" aria-label={copy.dialogLabel}>
-      <main className="rite" data-beat={beat} lang={lang}>
-        {children}
-      </main>
-    </div>
-  );
+  // Portalled to <body>: the shell's page-transition wrapper makes a stacking context, so inside it
+  // z-index 60 could not rise above the mobile header (z-modal, 50) or the desktop panes.
+  const shell = (beat: string, children: React.ReactNode) =>
+    createPortal(
+      <div className="readiness" role="dialog" aria-modal="true" aria-label={copy.dialogLabel}>
+        <main className="rite" data-beat={beat} lang={lang}>
+          {children}
+        </main>
+      </div>,
+      document.body,
+    );
 
   if (sent) {
     return shell(
