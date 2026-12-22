@@ -42,6 +42,12 @@ Everything about AI itself (AI OS, benchmark, the Hark leap, self-awareness map,
 
 ---
 
+## Catalogue of every doc
+
+Find any doc by path, folder or item number in **[core/synthesis/inventory-batches/README.md](./core/synthesis/inventory-batches/README.md)**: 20 batches, 1,012 docs, each with its one home, duplicates, space and roadmap row (roadmap row 16). The key docs are in [core/synthesis/inventory-2026-12.md](./core/synthesis/inventory-2026-12.md); the folder map is [core/synthesis/README.md](./core/synthesis/README.md).
+
+---
+
 ## Generative learning module
 
 [Generative learning](./06-modules/generative-learning/README.md) contains the reusable skill tutor, language tutor, Japanese learning records and route to C2. [Agent handoff and file taxonomy](./06-modules/generative-learning/AGENT-HANDOFF.md) provides the entry points.

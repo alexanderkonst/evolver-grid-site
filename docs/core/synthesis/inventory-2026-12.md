@@ -5,6 +5,8 @@
 > **Templates followed:** integral-synthesis (inventory step: fixed schema, one reader per source, check each dossier on arrival) + conceptual-architecture (W2: source table, every load-bearing claim has a source). Router: `docs/templates/template-router.md`.
 > **Basis:** every link is a permalink to commit `88f8b11` (sources as they stood when this was written). No source file was edited.
 
+> **Sister catalogue:** this inventory covers the key docs. Every other doc under `docs/` (1,012 docs, 20 batches) is in [`inventory-batches/README.md`](inventory-batches/README.md): batch index and lookup «doc path → batch» (roadmap row 16).
+
 ## The primitive and the grammar (the lens for every row)
 
 - **Primitive** (approved by Sasha, 2026-12-14 19:12 MST; Technology 205): **a whole returning to its etalon**. Etalon = the true measure of a thing's own selfhood; deviation = how far it drifted; return = moving back; a shift = one step of return ([`etalon.md` L29](https://github.com/alexanderkonst/evolver-grid-site/blob/88f8b1178c3afb84834f04e1c927c50034e4eebc/docs/core/etalon.md#L29)).
