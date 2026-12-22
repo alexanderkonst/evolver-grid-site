@@ -1247,6 +1247,64 @@ export type Database = {
         }
         Relationships: []
       }
+      excalibur_readiness: {
+        Row: {
+          created_at: string
+          crossing: string
+          cycle_start: string
+          edit_count: number
+          id: string
+          myth: string
+          shift: string
+          signal_a: string
+          signal_b: string
+          signal_c: string
+          signal_d: string
+          tribe: string
+          uniqueness: string
+          updated_at: string
+          user_id: string
+          why_now: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          crossing: string
+          cycle_start: string
+          edit_count?: number
+          id?: string
+          myth: string
+          shift: string
+          signal_a?: string
+          signal_b?: string
+          signal_c?: string
+          signal_d?: string
+          tribe: string
+          uniqueness: string
+          updated_at?: string
+          user_id: string
+          why_now?: string
+        }
+        Update: {
+          created_at?: string
+          crossing?: string
+          cycle_start?: string
+          edit_count?: number
+          id?: string
+          myth?: string
+          shift?: string
+          signal_a?: string
+          signal_b?: string
+          signal_c?: string
+          signal_d?: string
+          tribe?: string
+          uniqueness?: string
+          updated_at?: string
+          user_id?: string
+          why_now?: string
+        }
+        Relationships: []
+      }
       excalibur_signals: {
         Row: {
           evidence: string
