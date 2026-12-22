@@ -56,6 +56,26 @@ describe("ExcaliburStoneSection", () => {
     expect(html).toContain("Ещё раз");
     expect(html).not.toContain("data-signal=");
   });
+  it("does not let the player edit, and says so, until the first read is ready", () => {
+    mockLang = "en";
+    mockState = { rows: [], status: "loading" };
+    const loading = renderToStaticMarkup(<ExcaliburStoneSection />);
+    expect(loading).toContain("Opening your marks…");
+    expect(loading).not.toContain("The stone is whole.");
+    expect(loading).toContain('aria-busy="true"');
+    const loadingButtons = loading.match(/<button[^>]*>/g) ?? [];
+    expect(loadingButtons).toHaveLength(4);
+    // the class list also holds "disabled:opacity-40", so match the attribute itself
+    for (const b of loadingButtons) expect(b).toContain(' disabled=""');
+
+    mockState = { rows: [], status: "ready" };
+    const ready = renderToStaticMarkup(<ExcaliburStoneSection />);
+    expect(ready).not.toContain("Opening your marks…");
+    expect(ready).toContain("The stone is whole.");
+    const readyButtons = ready.match(/<button[^>]*>/g) ?? [];
+    expect(readyButtons).toHaveLength(4);
+    for (const b of readyButtons) expect(b).not.toContain(' disabled=""');
+  });
   it("keeps tap targets at 44px and uses no celebration words", () => {
     mockLang = "en";
     mockState = { rows: [], status: "ready" };

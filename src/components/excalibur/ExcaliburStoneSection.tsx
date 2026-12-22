@@ -18,11 +18,13 @@ interface RowProps {
   record: SignalRecord | null;
   copy: StoneCopy;
   language: string;
+  /** False until the first read has finished: a row must not be edited before the player sees what is saved. */
+  ready: boolean;
   onSave: (signal: SignalKey, evidence: string) => Promise<void>;
   onRemove: (signal: SignalKey) => Promise<void>;
 }
 
-const SignalRow = ({ signalKey, record, copy, language, onSave, onRemove }: RowProps) => {
+const SignalRow = ({ signalKey, record, copy, language, ready, onSave, onRemove }: RowProps) => {
   const text = copy.signals[signalKey];
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
@@ -148,7 +150,12 @@ const SignalRow = ({ signalKey, record, copy, language, onSave, onRemove }: RowP
         </div>
       ) : (
         <div className="mt-3">
-          <button type="button" onClick={begin} className={`${BTN} border-[#2c3150]/40 text-[#2c3150]`}>
+          <button
+            type="button"
+            onClick={begin}
+            disabled={!ready}
+            className={`${BTN} border-[#2c3150]/40 text-[#2c3150] disabled:opacity-40`}
+          >
             {record ? copy.edit : copy.logIt}
           </button>
         </div>
@@ -166,7 +173,13 @@ const ExcaliburStoneSection = () => {
   const records = bySignal(rows);
 
   const stateLine =
-    view.state === "open" ? copy.stateOpen : view.state === "cracked" ? copy.stateSome(view.cracks) : copy.stateNone;
+    status === "loading"
+      ? copy.loading
+      : view.state === "open"
+        ? copy.stateOpen
+        : view.state === "cracked"
+          ? copy.stateSome(view.cracks)
+          : copy.stateNone;
 
   return (
     <section aria-labelledby="excalibur-stone-title" className="px-4 pt-6 pb-2 max-w-xl mx-auto" data-testid="excalibur-stone">
@@ -198,6 +211,7 @@ const ExcaliburStoneSection = () => {
               record={records[key]}
               copy={copy}
               language={language}
+              ready={status === "ready"}
               onSave={save}
               onRemove={remove}
             />

@@ -35,6 +35,7 @@ export interface StoneCopy {
   letters: Record<SignalKey, string>;
   loggedOn: (date: string) => string;
   notLogged: string;
+  loading: string;
   loadFailed: string;
   saveFailed: string;
   retry: string;
@@ -61,6 +62,7 @@ const RU: StoneCopy = {
   letters: { A: "А", B: "Б", C: "В", D: "Г" },
   loggedOn: (d) => `Отмечено ${d}`,
   notLogged: "Пока нет",
+  loading: "Открываю твои записи…",
   loadFailed: "Не удалось открыть записи. Попробуй ещё раз.",
   saveFailed: "Не сохранилось. Попробуй ещё раз.",
   retry: "Ещё раз",
@@ -110,6 +112,7 @@ const EN: StoneCopy = {
   letters: { A: "A", B: "B", C: "C", D: "D" },
   loggedOn: (d) => `Marked ${d}`,
   notLogged: "Not yet",
+  loading: "Opening your marks…",
   loadFailed: "Could not open your marks. Try again.",
   saveFailed: "Not saved. Try again.",
   retry: "Try again",
