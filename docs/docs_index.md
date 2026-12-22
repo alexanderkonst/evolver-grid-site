@@ -87,6 +87,7 @@ Find any doc by path, folder or item number in **[core/synthesis/inventory-batch
 | Doc | Purpose |
 |-----|---------|
 | [roadmap.md](./02-strategy/roadmap.md) | Product roadmap & milestones |
+| [shifts-register-2026-12.md](./02-strategy/shifts-register-2026-12.md) | **Shifts register** (roadmap row 23, Evolver proposal): every shift of the December rows in rule 11, with its row, the file that owns its wording and the latest judge verdict or «not judged»; read by the judge and the checks, beside [row-contracts](./02-strategy/row-contracts-2026-12.md) and [judge-verdicts](./02-strategy/judge-verdicts.md) |
 | [non_equity_programs.md](./02-strategy/non_equity_programs.md) | Non-equity grants, fellowships and residencies ranked by fit, with deadlines and status; run one at a time through templates/application-loop.md (2026-11-03) |
 | [sacred_space_map.md](./02-strategy/sacred_space_map.md) | **Third navigation instrument** (sibling to roadmap + morphogenetic_holomap) — full read of the 5-year "My Sacred Space" Telegram journal (2021–2026). Taxonomy · evolution/eras · idea-flow/book architecture · mind-mirror · lexicon · gems. Where Sasha's mind has actually been |
 | [module_taxonomy.md](./02-strategy/module_taxonomy.md) | GROW·LEARN·MEET·COLLABORATE·BUILD·BUYSELL |

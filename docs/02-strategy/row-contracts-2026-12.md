@@ -252,4 +252,4 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 
 ---
 
-**New rows.** A row added to the December table gets its contract (Когда · Было: мог · Стало: могу, plus acceptance checks) in this file when it is added, not after it is built.
+**New rows.** A row added to the December table gets its contract (Когда · Было: мог · Стало: могу, plus acceptance checks) in this file when it is added, not after it is built. Its shift goes into the [shifts register](./shifts-register-2026-12.md) at the same time (roadmap row 23, Evolver proposal): the register lists every shift of the December rows with its row and its latest verdict.
