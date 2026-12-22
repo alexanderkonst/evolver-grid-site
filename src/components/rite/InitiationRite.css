@@ -1,0 +1,269 @@
+/*
+ * InitiationRite (roadmap 4.2): Вход · Порог · Возвращение, three quiet screens.
+ * Rules: docs/templates/game-level.md §9 (one screen, no navigation, no counters, no confetti).
+ *
+ * The night scene of the village and the module form (--scene-* tokens from src/styles/theme-tokens.css),
+ * so every skin renders it. One column, phone first: the question high on the screen, the field and the
+ * one button under the thumb; on a desktop the same column, centred, a little larger. The only motion is a
+ * slow fade between beats, off under prefers-reduced-motion. Nothing glows, pulses or counts.
+ */
+
+.rite {
+  --rite-ink: rgba(var(--scene-ink-rgb, 238, 234, 226), 0.94);
+  --rite-ink-2: rgba(var(--scene-ink-rgb, 238, 234, 226), 0.8);
+  --rite-ink-3: rgba(var(--scene-ink-rgb, 238, 234, 226), 0.68);
+  --rite-hair: rgba(var(--scene-ink-rgb, 238, 234, 226), 0.22);
+  --rite-accent: var(--scene-accent, #bcd7e6);
+  --rite-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --rite-sans: "DM Sans", system-ui, sans-serif;
+  --rite-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(14vh, 56px) 24px calc(32px + env(safe-area-inset-bottom, 0px));
+  background: var(--scene-bg, #07080a);
+  color: var(--rite-ink);
+  font-family: var(--rite-sans);
+}
+
+.rite *,
+.rite *::before,
+.rite *::after {
+  box-sizing: border-box;
+}
+
+.rite__col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  animation: rite-in 0.7s ease both;
+}
+
+@media (min-width: 768px) {
+  .rite { padding: 48px 40px; }
+  .rite__col { margin: auto; }
+}
+
+@keyframes rite-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rite__col { animation: none; }
+}
+
+/* the promise above the door */
+.rite__opens {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--rite-ink-3);
+}
+
+/* the one question, the act, the stem */
+.rite__q,
+.rite__act {
+  margin: 0 0 24px;
+  font-family: var(--rite-serif);
+  font-weight: 600;
+  font-size: clamp(28px, 7.4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--rite-ink);
+  overflow-wrap: anywhere;
+}
+
+.rite__act {
+  font-size: clamp(24px, 6.2vw, 34px);
+  line-height: 1.22;
+}
+
+.rite__q label { cursor: text; }
+
+.rite__q:focus,
+.rite__act:focus,
+.rite__quiet--head:focus { outline: none; }
+
+/* the one field: a line to write on, not a box to fill */
+.rite__field {
+  display: block;
+  width: 100%;
+  min-height: 3.6em;
+  margin: 0 0 12px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--rite-hair);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--rite-ink);
+  resize: none;
+  transition: border-color 0.4s ease;
+}
+
+.rite__field::placeholder { color: var(--rite-ink-3); opacity: 1; }
+
+.rite__field:focus,
+.rite__field:focus-visible {
+  outline: none;
+  border-bottom-color: var(--rite-accent);
+}
+
+.rite__cost,
+.rite__quiet {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--rite-ink-2);
+}
+
+.rite__quiet--head {
+  margin-bottom: 28px;
+  font-family: var(--rite-serif);
+  font-weight: 600;
+  font-size: clamp(24px, 6.2vw, 32px);
+  line-height: 1.2;
+  color: var(--rite-ink);
+}
+
+.rite__failed {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rite-ink);
+}
+
+/* the one button, and the way out beside it */
+.rite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 28px;
+}
+
+.rite__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid var(--rite-accent);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--rite-accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.4s ease, color 0.4s ease, opacity 0.4s ease;
+}
+
+.rite__go:hover,
+.rite__go:focus-visible {
+  outline: none;
+  background: var(--rite-accent);
+  color: var(--scene-bg, #07080a);
+}
+
+.rite__go:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+  color: var(--rite-accent);
+}
+
+.rite__leave {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--rite-ink-3);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 0.4s ease;
+}
+
+.rite__leave:hover,
+.rite__leave:focus-visible {
+  outline: none;
+  color: var(--rite-ink);
+  text-decoration: underline;
+}
+
+/* the player's own words, carried from the door to the crossing, and the kept sentence */
+.rite__theirs,
+.rite__said {
+  margin: 0 0 28px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--rite-accent);
+}
+
+.rite__theirs blockquote,
+.rite__said blockquote {
+  margin: 0;
+  font-family: var(--rite-serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--rite-ink);
+  overflow-wrap: anywhere;
+}
+
+.rite__said blockquote { font-size: clamp(22px, 5.8vw, 28px); }
+
+.rite__cap,
+.rite__date {
+  margin: 0 0 6px;
+  font-family: var(--rite-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rite-ink-3);
+}
+
+.rite__said .rite__cap { margin: 10px 0 0; }
+
+.rite__date {
+  margin-bottom: 20px;
+  color: var(--rite-accent);
+}
+
+/* the rule-11 line beside the stem: the author's frame to compare with */
+.rite__frame {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 32px;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--rite-hair);
+}
+
+.rite__frame div { margin: 0; }
+
+.rite__frame dt {
+  margin: 0 0 2px;
+  font-family: var(--rite-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rite-ink-3);
+}
+
+.rite__frame dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rite-ink-2);
+}
+
+.rite__stem { margin-bottom: 8px; }

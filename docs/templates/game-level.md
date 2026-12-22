@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: game-level
 button: "One door, one crossing, one return: a level that changes the player"
-version: 0.1.0
+version: 0.1.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -16,7 +16,7 @@ feeds: [game-action-chain]
 shift: "Когда проектируешь шаг игры. Было: мог сделать экран с контентом и кнопкой «дальше». Стало: могу построить шаг как порог (дверь, переход, возвращение), после которого игрок называет, что теперь может (candidate, awaits Sasha)"
 summary: "The game level etalon by deep integral synthesis of 21 sources (Miyamoto/Hayashida, Wright, Meier, Chen, Miyazaki, Blow, Koster, Schell, flow, Suits, MDA, Cook, SDT, McGonigal, loop games, and our initiation research): 8 invariants, one principle (the level is a threshold), the Вход · Порог · Возвращение grammar with copy rules, the initiation built in, ethics, anti-patterns, a Wizard"
 status: "draft v0.1 (2026-12-19; issue #742; synthesis in compact mode; first application: docs/core/synthesis/game-core-loop-2026-12.md)"
-changes: "0.1.0 (2026-12-19, issue #742, Evolver): first version"
+changes: "0.1.0 (2026-12-19, issue #742, Evolver): first version · 0.1.1 (2026-12-22, issue #860, Claude Code): first result in the Library (myth and mission built as Вход · Порог · Возвращение); a nuance in the Wizard note under §9 (an empty door answer writes nothing and still lets the player through)"
 when:
   - task: "Design or review one level / episode / step of the game (a myth step, a mission step, a moon, the Excalibur rite): what it must contain, in what order, in what words, so that it is a game level and an initiation at once"
   - task: "Write the Вход · Порог · Возвращение screens of a module (shape and copy rules for roadmap step 4.2)"
@@ -222,6 +222,8 @@ Roadmap 4.2 gave the shape; these are the rules it asked this etalon for. Plain 
 12. The dip is named in advance, in one line: «Через пару дней это может показаться обычным. Это нормально, мы встретимся с этим на луне.» *(draft copy, Evolver's; Sasha rewrites.)*
 13. One next door, as a call and not a menu: one sentence built from the player's own sentence and their place on the line (roadmap 4.3; the AI one-next-thing, #739). **No product is sold on this screen** (ethics 5).
 
+**Built nuance (2026-12-22, #860, first build).** An empty Вход answer writes nothing and the player still steps through; the step through is remembered, so the door does not ask again. «Сделал» writes the act, and the row's own date is the date of the crossing. The return keeps only what follows «Теперь я могу…» (a player who types the stem again does not get it twice on the line). A rite passed counts as the node passed on the line. Built with one act (no three sizes yet: decision 2 still waits for Sasha) and no failure return (decision 3).
+
 ## 10. Subtraction: what we cut and why (phase 9)
 | Cut | Reason (the invariant it failed or the canon it broke) | Fate |
 |---|---|---|
@@ -334,4 +336,5 @@ Roadmap 4.2 gave the shape; these are the rules it asked this etalon for. Plain 
 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
-| (none yet; first three planned in [game-core-loop-2026-12.md](../core/synthesis/game-core-loop-2026-12.md) §3) | | | |
+| 2026-12-22 | Myth and mission as rites, `/rite/myth` and `/rite/mission` (`src/data/initiationRites.ts`, `src/components/rite/InitiationRite.tsx`; issue #860, roadmap 4.2) | novelty: the first build of the three-screen grammar; the return sentence lands on the Uniqueness line as the node's shift | Examples: first built level. Wizard: the nuance under §9 |
+| (next: the three worked levels of [game-core-loop-2026-12.md](../core/synthesis/game-core-loop-2026-12.md) §3) | | | |

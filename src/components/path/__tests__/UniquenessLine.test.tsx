@@ -111,7 +111,21 @@ describe("UniquenessLine", () => {
   it("points the next step at the page that does it", () => {
     const { container } = renderLine({ topTalent: "a", uniquenessPhrase: "b" });
     const link = container.querySelector(".ul__here a") as HTMLAnchorElement;
-    expect(link.getAttribute("href")).toBe("/mission-discovery");
+    expect(link.getAttribute("href")).toBe("/rite/mission"); // roadmap 4.2: the mission is walked as a rite
+  });
+
+  it("roadmap 4.2: the sentence from the return sits on its node, in the player's words, with its date", () => {
+    const { container } = renderLine({
+      topTalent: "Мост",
+      riteShifts: { myth: { text: "сказать, ради чего я работаю", at: "2026-12-22T10:00:00.000Z" } },
+    });
+    const myth = [...container.querySelectorAll(".ul__node")].find((n) => n.textContent?.includes("Известно, ради чего"))!;
+    expect(myth.className).toContain("ul__node--shown");
+    expect(myth.querySelector(".ul__said")?.textContent).toBe("Теперь я могу сказать, ради чего я работаю22 декабря");
+    // The rite passed is the level passed: the player now stands at the mission, whose door is its rite.
+    expect(container.querySelector(".ul__here")?.textContent).toContain("Известно, для кого");
+    expect((container.querySelector(".ul__here a") as HTMLAnchorElement).getAttribute("href")).toBe("/rite/mission");
+    expect(container.textContent ?? "").not.toMatch(/инициаци|посвящени|обряд|ритуал/i);
   });
 
   it("speaks Spanish and English from the same line", () => {

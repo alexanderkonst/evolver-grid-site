@@ -63,7 +63,7 @@ describe("pickMoonCall: the rule reads the Uniqueness line, then the one-next-th
     if (pick.status !== "new") return;
     expect(pick.step.id).toBe("mission");
     expect(pick.item.id).toBe("line-mission");
-    expect(pick.item.route).toBe("/mission-discovery");
+    expect(pick.item.route).toBe("/rite/mission"); // roadmap 4.2: the mission is walked as a rite
     expect(pick.item.node).toBe(LINE_TO_TREE.mission);
   });
 
@@ -156,7 +156,7 @@ describe("pickMoonCall: the rule reads the Uniqueness line, then the one-next-th
 
 describe("callItemFor / callTitle: every call item speaks EN, RU and ES", () => {
   it("finds line doors and catalog items by id, and nothing else", () => {
-    expect(callItemFor("line-myth")?.route).toBe("/ubb");
+    expect(callItemFor("line-myth")?.route).toBe("/rite/myth"); // roadmap 4.2
     expect(callItemFor("button-top-talent")?.route).toBe("/zone-of-genius/entry");
     expect(callItemFor("nope")).toBeUndefined();
   });

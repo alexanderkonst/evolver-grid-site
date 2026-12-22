@@ -55,7 +55,7 @@ describe("MoonCallCard", () => {
     expect(screen.getByText("Why now")).toBeTruthy();
     expect(screen.getByText(new RegExp(mission.now.slice(0, 30)))).toBeTruthy();
     const take = screen.getByRole("link", { name: /I'll take it/ });
-    expect(take.getAttribute("href")).toBe("/mission-discovery");
+    expect(take.getAttribute("href")).toBe("/rite/mission"); // roadmap 4.2: the rite is the door
     expect(screen.getByRole("button", { name: "Later" })).toBeTruthy();
     expect(screen.queryByRole("status")).toBeNull();
   });

@@ -138,6 +138,7 @@ const SiteLogo = () => {
         // top-center puts Sasha's brand on her personal introduction and
         // reframes it as a company page. Same suppression as /build/karime.
         "/karima",
+        "/rite", // roadmap 4.2: the rite screen is the door; nothing else on it
     ];
     // Day 138 (Sasha 2026-07-29): /home lives inside GameShellV2 (SmartShellLayout),
     // whose rail already carries the full "YOU be original" lockup. The global
