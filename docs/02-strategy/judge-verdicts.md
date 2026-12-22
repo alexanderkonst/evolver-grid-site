@@ -549,6 +549,22 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 <a id="row-26"></a>
 ## Row 26 · Site logo from our hand-drawn logos, in gold
 
+
+### 2026-12-22 09:58 MST · FAIL (round 3, same reasons as rounds 1 and 2)
+Checked: PR [#848](https://github.com/alexanderkonst/evolver-grid-site/pull/848) is live (og:image is opengraph-image-v7.png on findyourtoptalent.com). Independent browser review, signed out, desktop width: home to the game shell by 4 taps in EN, RU, ES; icon files opened directly. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL**.
+  - PASS: the hand-drawn gold mark is textured, not flattened; the ES mark in the rail is all gold; the share image v7 is readable (mark, «FIND YOUR TOP TALENT»).
+  - FAIL «one balanced lockup / logo in header»: the shell, village, 404 and investor room still show the old gold geometric medallion beside the hand mark; on /village/reception the medallion alone is the top bar; the home page has no logo in the header in any language.
+  - FAIL «transparent favicon, crisp at 16 px»: favicon-16, -32, .ico and the app icon are on an opaque off-white plate; at 16 px the strokes collapse; no 512 px app icon exists.
+  - FAIL «share image»: no tagline on it (fine only if the contract is changed).
+  - ES home hero mark has a heavy black outline and green glow, not all gold.
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.**
+- **4 · Cult check: PASS** for the mark; two marks are not one system.
+- **5 · Design: FAIL.** The hand mark is strong craft, but the medallion still ships beside it.
+- **6 · Live walk: FAIL.** Desktop done, phone not walked.
+- **Fix:** (1) remove the old medallion everywhere (shell rail, reception top bar, 404, investor room) or write in DECISIONS.md why it stays and drop it from Accept; (2) favicon, .ico and app icon on a transparent background, a 512 px icon added, checked at 16 px; (3) put the lockup in the home header; (4) ES hero mark all gold; (5) add the tagline to the share image or drop it from Accept; (6) attach phone-width screenshots.
+
 ### 2026-12-20 05:10 MST · FAIL (second, same reasons as the first)
 Checked: PR [#799](https://github.com/alexanderkonst/evolver-grid-site/pull/799) (merged 04:11 MST) is live (favicon-32x32 and opengraph-image-v6.png on the site equal main byte for byte). Independent browser review, signed out, desktop width: home to the game shell in EN, RU, ES by taps; the image files opened directly. Phone not walked (browser cannot resize).
 
