@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { dnaCopy } from "@/data/businessDnaCopy";
 import { deliveryState } from "../../../supabase/functions/_shared/businessDna";
@@ -26,6 +26,37 @@ it("offers another send when the lease expires and stops polling", async () => {
     expect(screen.getByRole("button", { name: dnaCopy.en.send }).hasAttribute("disabled")).toBe(false);
     await advance(30_000);
     expect(invoke).toHaveBeenCalledTimes(3);
+  } finally {
+    card.unmount();
+    vi.useRealTimers();
+  }
+});
+
+it.each([true, false])("revalidates an edited page only with a saved upload (saved=%s)", async (saved) => {
+  vi.useFakeTimers();
+  const status = {
+    state: "allowed", linkedin: "", page: "https://example.org/",
+    ...(saved && { filename: "resume.pdf", revision: "old" }),
+  };
+  const page = "https://example.org/about";
+  invoke.mockReset()
+    .mockResolvedValueOnce({ data: status })
+    .mockResolvedValueOnce({ data: { ...status, page, revision: "new" } });
+  const card = render(<BusinessDnaCard lang="en" answered={false} />);
+  try {
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    const build = screen.getByRole("button", { name: dnaCopy.en.build });
+    fireEvent.change(screen.getByLabelText(dnaCopy.en.page), { target: { value: page } });
+    expect(build.hasAttribute("disabled")).toBe(true);
+    await act(async () => { await vi.advanceTimersByTimeAsync(600); });
+    if (saved) {
+      expect(invoke).toHaveBeenLastCalledWith("generate-business-dna", {
+        body: expect.objectContaining({ action: "validate", revision: "old", page }),
+      });
+    } else {
+      expect(invoke).toHaveBeenCalledTimes(1);
+    }
+    expect(build.hasAttribute("disabled")).toBe(!saved);
   } finally {
     card.unmount();
     vi.useRealTimers();

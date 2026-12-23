@@ -114,10 +114,25 @@ Deno.serve(async (req) => {
     if (await budget()) return json({ state: "cap" });
     const profiles = () => db.from("business_dna_sources");
     if (body.action === "validate" && !existing?.page_text) {
-      if (!(body.file instanceof File) || !validInputs(body)) return json({ state: "invalid" });
-      let page_text, extracted;
+      if (!validInputs(body)) return json({ state: "invalid" });
+      const file = body.file instanceof File ? body.file : undefined;
+      let page_text, extracted, upload_name;
       try {
-        extracted = await uploadText(body.file);
+        if (file) {
+          extracted = await uploadText(file);
+          upload_name = file.name;
+        } else {
+          if (!body.revision) return json({ state: "invalid" });
+          const { data: source } = await profiles()
+            .select("upload_name,pasted")
+            .eq("profile_id", profile.id)
+            .eq("revision", body.revision)
+            .maybeSingle()
+            .throwOnError();
+          if (!source?.upload_name) return json({ state: "invalid" });
+          extracted = source.pasted;
+          upload_name = source.upload_name;
+        }
         if (!extracted) return json({ state: "invalid" });
         page_text = await pageText(body.page);
       } catch {
@@ -131,7 +146,7 @@ Deno.serve(async (req) => {
           linkedin: body.linkedin,
           page: body.page,
           pasted: extracted,
-          upload_name: body.file.name,
+          upload_name,
         })
         .throwOnError();
     }

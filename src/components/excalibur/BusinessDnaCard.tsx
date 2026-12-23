@@ -71,6 +71,7 @@ export default function BusinessDnaCard({
   const editing = reply?.state === "allowed" || reply?.state === "payment";
   const picker = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File>();
+  const savedRevision = reply?.filename ? reply.revision : undefined;
   const verified = !!reply?.revision && inputs.linkedin === reply.linkedin && inputs.page === reply.page;
   function selectFile(next?: File) {
     if (!next) return;
@@ -79,11 +80,11 @@ export default function BusinessDnaCard({
     setFile(next);
   }
   useEffect(() => {
-    if (!editing || verified || !file || !validUpload(file) || !validInputs(inputs)) return;
+    if (!editing || verified || (file ? !validUpload(file) : !savedRevision) || !validInputs(inputs)) return;
     let active = true;
     const timer = window.setTimeout(async () => {
       try {
-        const r = await request("validate", lang, inputs, file);
+        const r = await request("validate", lang, { ...inputs, revision: savedRevision }, file);
         if (!active) return;
         if (r.state === "invalid") setInvalid(true);
         else setReply(r);
@@ -95,7 +96,7 @@ export default function BusinessDnaCard({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [editing, verified, inputs, lang, file]);
+  }, [editing, verified, inputs, lang, file, savedRevision]);
   const c = dnaCopy[lang];
   useEffect(() => {
     let active = true;
