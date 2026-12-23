@@ -1,14 +1,20 @@
-import { validInputs, type Inputs } from "../../../supabase/functions/_shared/businessDna";
-import { useEffect, useState } from "react";
+import { validInputs, validUpload, type Inputs } from "../../../supabase/functions/_shared/businessDna";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { dnaCopy, labels, type DnaResult } from "@/data/businessDnaCopy";
 import type { LineLang } from "@/lib/uniquenessLine";
 
-type Reply = Partial<DnaResult> & { state: string; link?: string; revision?: string; pasted?: string; step?: number };
-async function request(action: string, lang: LineLang, fields: object = {}): Promise<Reply> {
+type Reply = Partial<DnaResult> & { state: string; link?: string; revision?: string; filename?: string; step?: number };
+async function request(action: string, lang: LineLang, fields: object = {}, file?: File): Promise<Reply> {
   const session = new URLSearchParams(location.search).get("dna_session");
+  const params = { action, lang, session, ...fields };
+  const form = new FormData();
+  if (file) {
+    for (const [key, value] of Object.entries(params)) if (value != null) form.set(key, value);
+    form.set("file", file);
+  }
   const { data, error } = await supabase.functions.invoke("generate-business-dna", {
-    body: { action, lang, session, ...fields },
+    body: file ? form : params,
   });
   if (error || !data?.state) throw Error("DNA unavailable");
   return data;
@@ -38,7 +44,9 @@ export function Artifacts({
           <p className="whitespace-pre-wrap">{text}</p>
           <small>
             {dna.sources?.[i]
-              ?.map((k) => (k === "page" ? dnaCopy[lang].page : k === "linkedin" ? "LinkedIn" : dnaCopy[lang].profile))
+              ?.map((k) =>
+                k === "page" ? dnaCopy[lang].page : k === "linkedin" ? dnaCopy[lang].upload : dnaCopy[lang].profile,
+              )
               .join(" · ")}
           </small>
         </article>
@@ -58,20 +66,24 @@ export default function BusinessDnaCard({
   const [reply, setReply] = useState<Reply>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [inputs, setInputs] = useState<Inputs>({ linkedin: "", page: "", pasted: "" });
+  const [inputs, setInputs] = useState<Inputs>({ linkedin: "", page: "" });
   const [invalid, setInvalid] = useState(false);
   const editing = reply?.state === "allowed" || reply?.state === "payment";
-  const verified =
-    !!reply?.revision &&
-    inputs.linkedin === reply.linkedin &&
-    inputs.page === reply.page &&
-    inputs.pasted.trim() === reply.pasted;
+  const picker = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File>();
+  const verified = !!reply?.revision && inputs.linkedin === reply.linkedin && inputs.page === reply.page;
+  function selectFile(next?: File) {
+    if (!next) return;
+    setReply((prev) => prev && { ...prev, revision: undefined, filename: undefined });
+    setInvalid(!validUpload(next));
+    setFile(next);
+  }
   useEffect(() => {
-    if (!editing || verified || !validInputs(inputs)) return;
+    if (!editing || verified || !file || !validUpload(file) || !validInputs(inputs)) return;
     let active = true;
     const timer = window.setTimeout(async () => {
       try {
-        const r = await request("validate", lang, inputs);
+        const r = await request("validate", lang, inputs, file);
         if (!active) return;
         if (r.state === "invalid") setInvalid(true);
         else setReply(r);
@@ -83,14 +95,15 @@ export default function BusinessDnaCard({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [editing, verified, inputs, lang]);
+  }, [editing, verified, inputs, lang, file]);
   const c = dnaCopy[lang];
   useEffect(() => {
     let active = true;
     request("status", lang)
       .then((r) => {
         if (active) {
-          if (r.revision) setInputs({ linkedin: r.linkedin!, page: r.page!, pasted: r.pasted! });
+          setFile(undefined);
+          setInputs({ linkedin: r.linkedin ?? "", page: r.page ?? "" });
           setReply(r);
         }
       })
@@ -158,26 +171,58 @@ export default function BusinessDnaCard({
       )}
       {editing && (
         <fieldset disabled={busy} className="grid gap-3 mt-3 min-w-0">
-          {(["linkedin", "page", "pasted"] as const).map((key) => {
-            const Field = key === "pasted" ? "textarea" : "input";
-            return (
-              <label key={key}>
-                {key === "linkedin" ? "LinkedIn URL" : c[key]}
-                <Field
-                  required
-                  type={key === "pasted" ? undefined : "url"}
-                  maxLength={key === "pasted" ? 20000 : 2048}
-                  placeholder={key === "pasted" ? undefined : "https://"}
-                  className="block w-full min-h-[44px] rounded border p-2 bg-background"
-                  value={inputs[key]}
-                  onChange={(e) => {
-                    setInvalid(false);
-                    setInputs({ ...inputs, [key]: e.target.value });
-                  }}
-                />
-              </label>
-            );
-          })}
+          {(["linkedin", "page"] as const).map((key) => (
+            <label key={key}>
+              {key === "linkedin" ? `LinkedIn URL (${c.optional})` : c.page}
+              <input
+                required={key === "page"}
+                type="url"
+                maxLength={2048}
+                placeholder="https://"
+                className="block w-full min-h-[44px] rounded border p-2 bg-background"
+                value={inputs[key]}
+                onChange={(e) => {
+                  setInvalid(false);
+                  setInputs({ ...inputs, [key]: e.target.value });
+                }}
+              />
+            </label>
+          ))}
+          <label
+            className="cursor-pointer rounded border border-dashed p-4 text-center focus-within:ring-2 [overflow-wrap:anywhere]"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (!busy) selectFile(e.dataTransfer.files[0]);
+            }}
+          >
+            <strong>{c.upload}</strong> · PDF / DOCX ≤ 10 MB
+            <input
+              className="sr-only"
+              ref={picker}
+              type="file"
+              accept=".pdf,.docx"
+              aria-label={c.upload}
+              onChange={(e) => {
+                selectFile(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+            <span className="block">{file?.name ?? reply?.filename}</span>
+          </label>
+          <div>
+            <a className={button} href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer">
+              {c.open}
+            </a>
+            <ol className="list-decimal pl-5 my-2">
+              <li>{c.more}</li>
+              <li>{c.save}</li>
+              <li>{c.drop}</li>
+            </ol>
+            <button type="button" className="underline min-h-[44px]" onClick={() => picker.current?.click()}>
+              {c.resume}
+            </button>
+          </div>
           {invalid && <p role="alert">{c.invalid}</p>}
         </fieldset>
       )}

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   validInputs,
+  validUpload,
   deliveryState,
   reservationAdjustment,
   estimate,
@@ -60,13 +61,19 @@ it("offers retry only for interrupted sends, including old claims without a leas
   expect(deliveryState("sent", null)).toBe("sent");
 });
 
-it("requires LinkedIn, a public HTTPS hostname and 200 pasted characters", () => {
-  const fields = { linkedin: "https://www.linkedin.com/in/test", page: "https://example.org", pasted: "x".repeat(200) };
+it("requires a public HTTPS hostname and validates optional LinkedIn", () => {
+  const fields = { linkedin: "https://www.linkedin.com/in/test", page: "https://example.org" };
+  expect(validInputs({ ...fields, linkedin: "" })).toBe(true);
   expect(validInputs(fields)).toBe(true);
-  for (const change of [
-    { linkedin: "https://linkedin.com.example.org" },
-    { page: "https://127.0.0.1" },
-    { pasted: "x".repeat(199) },
-  ])
+  for (const change of [{ linkedin: "https://linkedin.com.example.org" }, { page: "https://127.0.0.1" }])
     expect(validInputs({ ...fields, ...change })).toBe(false);
+});
+
+it("accepts only nonempty PDF and DOCX uploads within 10 MB", () => {
+  for (const name of ["profile.PDF", "resume.docx"]) {
+    expect(validUpload({ name, size: 100 })).toBe(true);
+    expect(validUpload({ name, size: 0 })).toBe(false);
+    expect(validUpload({ name, size: 10485761 })).toBe(false);
+  }
+  expect(validUpload({ name: "resume.txt", size: 100 })).toBe(false);
 });

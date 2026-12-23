@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { dnaCopy, labels, doorNames } from "../../src/data/businessDnaCopy";
 import { test, expect, type Locator } from "@playwright/test";
 import { signInAsMock } from "../helpers/signedIn";
@@ -20,6 +21,8 @@ const EXCALIBUR = {
 };
 for (const lang of ["en", "ru", "es"] as const) {
   test(`${lang} profile gate, six drafts, review, comparison and Sasha's door`, async ({ page }, info) => {
+    const desktop = info.project.name === "desktop";
+    if (desktop) await page.setViewportSize({ width: 1280, height: 900 });
     const prefix = lang === "en" ? "" : "/" + lang;
     const path = prefix + "/zone-of-genius/excalibur";
     const copy = dnaCopy[lang];
@@ -84,7 +87,7 @@ for (const lang of ["en", "ru", "es"] as const) {
       ],
     }[lang];
     const line = { en: "Try a workshop", ru: "Попробуй практикум", es: "Prueba un taller" }[lang];
-    const fields = { linkedin: "https://linkedin.com/in/test", page: "https://example.org", pasted: "x".repeat(200) };
+    const fields = { linkedin: "https://linkedin.com/in/test", page: "https://example.org" };
     const dna = { ...fields, sources: Array(6).fill(["page"]), artifacts, scores: [5, 6, 7, 8, 9, 10] };
     await page.route("**/rest/v1/game_profiles?*", (r) =>
       r.fulfill({
@@ -101,13 +104,26 @@ for (const lang of ["en", "ru", "es"] as const) {
       r.fulfill({ json: { id: SNAPSHOT_ID, profile_id: PROFILE_ID, excalibur_data: EXCALIBUR } }),
     );
     await page.route("**/rest/v1/excalibur_readiness?*", (r) => r.fulfill({ json: [row] }));
-    await page.route("**/functions/v1/generate-business-dna", (r) => {
+    await page.route("**/functions/v1/generate-business-dna", async (r) => {
       if (complete && capped) return r.fulfill({ json: { state: "cap" } });
-      const body = r.request().postDataJSON();
-      if (body.action === "validate") {
-        expect(body).toMatchObject(fields);
-        return r.fulfill({ json: { ...fields, revision: "verified", state: "allowed" } });
+      const req = r.request();
+      if (req.headers()["content-type"].includes("multipart/form-data")) {
+        const data = await new Response(req.postDataBuffer(), { headers: req.headers() }).formData();
+        const file = data.get("file") as File;
+        expect(data.get("action")).toBe("validate");
+        expect(data.get("page")).toBe(fields.page);
+        expect(data.get("linkedin")).toBe(file.name === "profile.pdf" ? fields.linkedin : "");
+        return r.fulfill({
+          json: {
+            ...fields,
+            linkedin: data.get("linkedin"),
+            filename: file.name,
+            revision: file.name,
+            state: "allowed",
+          },
+        });
       }
+      const body = req.postDataJSON();
       if (body.action === "step") step++;
       return r.fulfill({
         json: !complete
@@ -136,11 +152,32 @@ for (const lang of ["en", "ru", "es"] as const) {
     await expect(build).toBeDisabled();
     await card.getByLabel("LinkedIn URL").fill(fields.linkedin);
     await card.getByLabel(copy.page).fill(fields.page);
-    await card.getByLabel(copy.pasted).fill(fields.pasted.slice(1));
+    await expect(card.locator("textarea")).toHaveCount(0);
     await expect(build).toBeDisabled();
-    await card.getByLabel(copy.pasted).fill(fields.pasted);
+    await expect(card.getByText(copy.open)).toHaveAttribute("href", "https://www.linkedin.com/in/me/");
+    const pdf = new URL("../fixtures/profile.pdf", import.meta.url);
+    if (desktop) {
+      const transfer = await page.evaluateHandle(
+        (bytes) => {
+          const dt = new DataTransfer();
+          dt.items.add(new File([new Uint8Array(bytes)], "profile.pdf", { type: "application/pdf" }));
+          return dt;
+        },
+        [...readFileSync(pdf)],
+      );
+      await card.getByText(copy.upload, { exact: true }).dispatchEvent("drop", { dataTransfer: transfer });
+    } else {
+      await card.getByLabel(copy.upload).setInputFiles(pdf.pathname);
+    }
     await expect(build).toBeEnabled();
-    await capture("button", card);
+    await capture("pdf", card);
+    await card.getByLabel("LinkedIn URL").clear();
+    await expect(build).toBeDisabled();
+    const chooser = page.waitForEvent("filechooser");
+    await card.getByText(copy.resume).click();
+    await (await chooser).setFiles(new URL("../fixtures/resume.docx", import.meta.url).pathname);
+    await expect(build).toBeEnabled();
+    await capture("docx", card);
     await build.click();
     await expect(card.locator("article")).toHaveCount(6);
     expect(step).toBe(7);
