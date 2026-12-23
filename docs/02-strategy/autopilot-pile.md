@@ -38,3 +38,4 @@ Only what Sasha alone can decide, gathered during an Autopilot run and read by h
 - 2026-12-22 21:50 MST · Row 30 (#877): no model key needed (live UBB on Lovable gateway, cents a run). Closed.
 - 2026-12-22 21:46 MST · Codex builder: workflow .github/workflows/codex-builder.yml is in; needs secret CODEX_AUTH_JSON_B64 (Sasha's codex login, ~3 min). Then Evolver gives Codex tasks by label «codex».
 - 2026-12-22 21:52 MST · Row 30 (#877): price $3 a run decided by Sasha. Charging needs Stripe (untouched during leave) and a frontier-model key with a spend cap: both his go-ahead, January. Button built for test accounts meanwhile.
+- 2026-12-22 22:45 MST · Row 30 (#877) stands: Codex refuses to build without a `ready` task card (docs/tasks/R30.md is `draft`, the readback waits for Sasha's «Да»). One word from Sasha unblocks the main code builder; until then Codex has no ready card, Gemini #854/#875 gave no PR yet, Claude is out until 12-25 19:00 MST.
