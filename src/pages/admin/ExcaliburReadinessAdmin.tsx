@@ -1,3 +1,5 @@
+import { Artifacts } from "@/components/excalibur/BusinessDnaCard";
+import { dnaCopy, doors, doorNames, labels, type Door } from "@/data/businessDnaCopy";
 import { useCallback, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AdminGate } from "./AdminGate";
@@ -5,12 +7,7 @@ import BackButton from "@/components/BackButton";
 import { adminCopyFor, type AdminCopy } from "@/data/excaliburAdminCopy";
 import { SIGNAL_ORDER, type SignalKey } from "@/data/excaliburSignalsCopy";
 import { DNA_KEYS, type Verdict } from "@/lib/excaliburReadiness";
-import {
-  VERDICT_LINE_MAX,
-  loadReadinessList,
-  sendVerdict,
-  type ReadinessListItem,
-} from "@/lib/excaliburVerdict";
+import { VERDICT_LINE_MAX, loadReadinessList, sendVerdict, type ReadinessListItem } from "@/lib/excaliburVerdict";
 import { toLineLang } from "@/lib/uniquenessLine";
 
 /**
@@ -37,6 +34,8 @@ const Phrase = ({ label, text, empty }: { label: string; text: string; empty: st
 );
 
 const ReadinessCard = ({ row, copy, dateLocale, onChanged }: CardProps) => {
+  const lang = toLineLang(dateLocale);
+  const [door, setDoor] = useState<Door>("fmf");
   const [open, setOpen] = useState(false);
   const [line, setLine] = useState("");
   const [signal, setSignal] = useState<SignalKey | null>(null);
@@ -57,7 +56,7 @@ const ReadinessCard = ({ row, copy, dateLocale, onChanged }: CardProps) => {
     setBusy(true);
     setProblem("");
     try {
-      const res = await sendVerdict({ id: row.id, verdict, line, signal, resend });
+      const res = await sendVerdict({ id: row.id, verdict, line, signal, door, resend });
       if (!res.emailed) setProblem("email");
       await onChanged();
     } catch (e) {
@@ -71,7 +70,7 @@ const ReadinessCard = ({ row, copy, dateLocale, onChanged }: CardProps) => {
 
   return (
     <li
-      className="rounded-lg border border-[#2c3150]/15 bg-white/70 p-4"
+      className="rounded-lg border border-[#2c3150]/15 bg-background p-4"
       data-testid="readiness-row"
       data-answered={answered ? "true" : "false"}
       data-verdict={row.verdict ?? undefined}
@@ -90,7 +89,9 @@ const ReadinessCard = ({ row, copy, dateLocale, onChanged }: CardProps) => {
           <span className="text-xs text-[rgba(44,49,80,0.65)]">{copy.updatedNote}</span>
         ) : null}
       </div>
-      <p className="text-xs text-[rgba(44,49,80,0.55)] mt-0.5">{copy.sentOn(new Date(row.created_at).toLocaleDateString(dateLocale))}</p>
+      <p className="text-xs text-[rgba(44,49,80,0.55)] mt-0.5">
+        {copy.sentOn(new Date(row.created_at).toLocaleDateString(dateLocale))}
+      </p>
 
       <button
         type="button"
@@ -112,6 +113,8 @@ const ReadinessCard = ({ row, copy, dateLocale, onChanged }: CardProps) => {
           ))}
           <Phrase label={copy.why} text={row.why_now} empty={copy.empty_answer} />
 
+          {row.business_dna_runs?.status === "sent" && <Artifacts lang={lang} dna={row.business_dna_runs} />}
+          {row.door && <p>{doorNames[lang][doors.indexOf(row.door)]}</p>}
           {answered ? (
             <div className="mt-4" data-testid="given-verdict">
               {row.verdict_line ? (
@@ -150,6 +153,20 @@ const ReadinessCard = ({ row, copy, dateLocale, onChanged }: CardProps) => {
                 placeholder={copy.linePlaceholder}
                 className="w-full rounded-md border border-[#2c3150]/30 bg-white p-3 text-base text-[#2c3150]"
               />
+              <label className="block mt-3">
+                {copy.verdictNo} · {dnaCopy[lang].door}
+                <select
+                  className="block min-h-[44px] w-full border rounded-md bg-background text-foreground"
+                  value={door}
+                  onChange={(e) => setDoor(e.target.value as Door)}
+                >
+                  {doors.map((key, i) => (
+                    <option key={key} value={key}>
+                      {doorNames[lang][i]}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <fieldset className="mt-3">
                 <legend className="text-sm text-[rgba(44,49,80,0.75)] mb-1">{copy.signalLabel}</legend>
                 <div className="flex flex-wrap gap-2">
@@ -219,11 +236,46 @@ const List = () => {
     void load();
   }, [load]);
 
+  const lang = toLineLang(language);
+  const founders = rows.filter((r) => r.business_dna_runs?.status === "sent");
   return (
     <main className="min-h-dvh bg-background px-4 py-6 max-w-2xl mx-auto" data-testid="excalibur-readiness-admin">
       <BackButton to="/admin" />
       <h1 className="text-2xl font-semibold text-[#2c3150] mt-4">{copy.title}</h1>
       <p className="text-sm text-[rgba(44,49,80,0.75)] mt-1">{copy.lead}</p>
+      {new Set(founders.map((r) => r.user_id)).size >= 2 && (
+        <details className="mt-4">
+          <summary className="min-h-[44px] cursor-pointer">{dnaCopy[lang].compare}</summary>
+          <div className="overflow-x-auto">
+            <table className="text-sm">
+              <thead>
+                <tr>
+                  <th />
+                  {founders.map((r) => (
+                    <th key={r.id} className="min-w-48">
+                      {r.player_name || r.user_id.slice(0, 8)} · {new Date(r.cycle_start).toLocaleDateString(language)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {labels[lang].map((label, i) => (
+                  <tr key={label}>
+                    <th scope="row" className="border p-2">
+                      {label}
+                    </th>
+                    {founders.map((r) => (
+                      <td key={r.id} className="align-top p-2 border break-words max-w-64">
+                        <strong>{r.business_dna_runs!.scores[i]}/10</strong> {r.business_dna_runs!.artifacts[i]}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
       {status === "loading" ? <p className="mt-6 text-sm">{copy.loading}</p> : null}
       {status === "error" ? (
         <div role="alert" className="mt-6">

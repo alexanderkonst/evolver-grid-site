@@ -64,6 +64,7 @@ export interface ReadinessRecord {
   /** Delivery and Sasha's verdict (migration 20261222230000). Written by the edge functions, never by the player. */
   notified_edit_count?: number | null;
   verdict?: Verdict | null;
+  door?: import("@/data/businessDnaCopy").Door | null;
   verdict_line?: string;
   verdict_signal?: SignalKey | null;
   verdict_at?: string | null;
@@ -77,7 +78,7 @@ export type ReadinessRow = Omit<
 > & { user_id: string };
 
 const COLUMNS =
-  "cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, notified_edit_count, verdict, verdict_line, verdict_signal, verdict_at";
+  "cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, notified_edit_count, verdict, door, verdict_line, verdict_signal, verdict_at";
 
 /** One phrase as it is saved: spaces folded, trimmed. Null when empty or longer than the limit (never cut short). */
 export function cleanPhrase(raw: string): string | null {

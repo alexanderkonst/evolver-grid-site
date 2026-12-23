@@ -17,12 +17,13 @@ const USER = {
   created_at: "2026-01-01T00:00:00.000Z",
 };
 
-export async function signInAsMock(page: Page): Promise<void> {
+export async function signInAsMock(page: Page, email = USER.email): Promise<void> {
+  const user = { ...USER, email };
   const exp = Math.floor(Date.now() / 1000) + 24 * 3600;
-  const jwt = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: USER.id, exp, role: "authenticated", aud: "authenticated", email: USER.email })}.sig`;
-  const session = { access_token: jwt, refresh_token: "mock", token_type: "bearer", expires_in: 24 * 3600, expires_at: exp, user: USER };
+  const jwt = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: USER.id, exp, role: "authenticated", aud: "authenticated", email })}.sig`;
+  const session = { access_token: jwt, refresh_token: "mock", token_type: "bearer", expires_in: 24 * 3600, expires_at: exp, user };
   await page.addInitScript((s) => window.localStorage.setItem("evolver-auth-token", JSON.stringify(s)), session);
-  await page.route(/\.supabase\.co\/auth\/v1\/user/, (route) => route.fulfill({ json: USER }));
+  await page.route(/\.supabase\.co\/auth\/v1\/user/, (route) => route.fulfill({ json: user }));
   await page.route(/\.supabase\.co\/rest\/v1\//, (route) =>
     route.fulfill({ status: 200, contentType: "application/json", headers: { "content-range": "*/0" }, body: "[]" }),
   );

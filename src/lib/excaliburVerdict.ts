@@ -19,6 +19,7 @@ export const VERDICT_LINE_MAX = 1000;
 export interface ReadinessListItem {
   id: string;
   user_id: string;
+  business_dna_runs?: import("@/data/businessDnaCopy").DnaResult | null;
   player_name: string;
   cycle_start: string;
   uniqueness: string;
@@ -35,6 +36,7 @@ export interface ReadinessListItem {
   created_at: string;
   updated_at: string;
   verdict: Verdict | null;
+  door?: import("@/data/businessDnaCopy").Door | null;
   verdict_line: string;
   verdict_signal: SignalKey | null;
   verdict_at: string | null;
@@ -42,7 +44,7 @@ export interface ReadinessListItem {
 }
 
 const COLUMNS =
-  "id, user_id, player_name, cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, verdict, verdict_line, verdict_signal, verdict_at, verdict_emailed_at";
+  "id, user_id, player_name, cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, verdict, door, verdict_line, verdict_signal, verdict_at, verdict_emailed_at, business_dna_runs(status, artifacts, scores)";
 
 /** Unanswered first (the newest edit on top), then the answered ones, newest first. */
 export function sortReadiness(rows: readonly ReadinessListItem[]): ReadinessListItem[] {
@@ -76,12 +78,14 @@ export async function sendVerdict(input: {
   verdict: Verdict;
   line: string;
   signal: SignalKey | null;
+  door?: import("@/data/businessDnaCopy").Door;
   resend?: boolean;
 }): Promise<VerdictResult> {
   const line = input.line.trim();
   if (line.length > VERDICT_LINE_MAX) throw new Error("the line is too long");
   const { data, error } = await db.functions.invoke("send-excalibur-verdict", {
     body: {
+      ...(input.verdict === "not_yet" && input.door ? {door:input.door} : {}),
       readiness_id: input.id,
       verdict: input.verdict,
       line,
