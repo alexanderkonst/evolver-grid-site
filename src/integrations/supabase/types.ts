@@ -1255,6 +1255,9 @@ export type Database = {
           edit_count: number
           id: string
           myth: string
+          notified_edit_count: number | null
+          player_lang: string
+          player_name: string
           shift: string
           signal_a: string
           signal_b: string
@@ -1264,6 +1267,11 @@ export type Database = {
           uniqueness: string
           updated_at: string
           user_id: string
+          verdict: string | null
+          verdict_at: string | null
+          verdict_emailed_at: string | null
+          verdict_line: string
+          verdict_signal: string | null
           why_now: string
         }
         ComputedFields: never
@@ -1274,6 +1282,9 @@ export type Database = {
           edit_count?: number
           id?: string
           myth: string
+          notified_edit_count?: number | null
+          player_lang?: string
+          player_name?: string
           shift: string
           signal_a?: string
           signal_b?: string
@@ -1283,6 +1294,11 @@ export type Database = {
           uniqueness: string
           updated_at?: string
           user_id: string
+          verdict?: string | null
+          verdict_at?: string | null
+          verdict_emailed_at?: string | null
+          verdict_line?: string
+          verdict_signal?: string | null
           why_now?: string
         }
         Update: {
@@ -1292,6 +1308,9 @@ export type Database = {
           edit_count?: number
           id?: string
           myth?: string
+          notified_edit_count?: number | null
+          player_lang?: string
+          player_name?: string
           shift?: string
           signal_a?: string
           signal_b?: string
@@ -1301,6 +1320,11 @@ export type Database = {
           uniqueness?: string
           updated_at?: string
           user_id?: string
+          verdict?: string | null
+          verdict_at?: string | null
+          verdict_emailed_at?: string | null
+          verdict_line?: string
+          verdict_signal?: string | null
           why_now?: string
         }
         Relationships: []
