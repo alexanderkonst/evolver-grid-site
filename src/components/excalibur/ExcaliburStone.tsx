@@ -10,6 +10,8 @@ import type { StoneView } from "@/lib/excaliburSignals";
 interface Props {
   view: StoneView;
   alt: string;
+  /** Sasha said «Да, готов»: the stone is open and the sword lies beside it, out of the stone (roadmap 4.1 5b). */
+  drawn?: boolean;
 }
 
 const CRACK_A = "M158 82 L146 106 L151 126 L131 152 L135 178";
@@ -24,15 +26,15 @@ const crack = (on: boolean) => ({
   strokeDasharray: on ? undefined : "3 6",
 });
 
-const ExcaliburStone = ({ view, alt }: Props) => {
-  const { open } = view;
+const ExcaliburStone = ({ view, alt, drawn = false }: Props) => {
+  const open = drawn ? { ...view.open, D: true } : view.open;
   return (
     <svg
       viewBox="0 0 320 220"
       role="img"
       aria-label={alt}
       className="w-full h-auto max-w-[360px] mx-auto block"
-      data-stone-state={view.state}
+      data-stone-state={drawn ? "drawn" : view.state}
       data-cracks={view.cracks}
     >
       {/* ground shadow */}
@@ -69,8 +71,8 @@ const ExcaliburStone = ({ view, alt }: Props) => {
       <path d={CRACK_A} fill="none" strokeLinejoin="round" strokeLinecap="round" {...crack(open.A)} data-crack="A" data-open={open.A} />
       <path d={CRACK_B} fill="none" strokeLinejoin="round" strokeLinecap="round" {...crack(open.B)} data-crack="B" data-open={open.B} />
       <path d={CRACK_C} fill="none" strokeLinejoin="round" strokeLinecap="round" {...crack(open.C)} data-crack="C" data-open={open.C} />
-      {/* the sword, point down in the stone */}
-      <g>
+      {/* the sword: point down in the stone, or lying on the ground once it is drawn */}
+      <g transform={drawn ? "translate(0 142) rotate(-90 160 50)" : undefined} data-sword={drawn ? "out" : "in"}>
         <polygon points="155,36 165,36 163,86 160,92 157,86" fill="#aeb3b8" />
         <polygon points="160,36 165,36 163,86 160,92" fill="#8c9298" />
         <rect x="138" y="28" width="44" height="8" rx="2" fill="#8a7a4e" />

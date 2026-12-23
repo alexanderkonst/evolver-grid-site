@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import ExcaliburStone from "@/components/excalibur/ExcaliburStone";
 import ReadinessEntry from "@/components/excalibur/ReadinessEntry";
 import { SIGNAL_ORDER, copyFor, type SignalKey, type StoneCopy } from "@/data/excaliburSignalsCopy";
+import { readinessCopyFor } from "@/data/excaliburReadinessCopy";
+import { useExcaliburReadiness } from "@/hooks/useExcaliburReadiness";
 import { useExcaliburSignals } from "@/hooks/useExcaliburSignals";
 import { EVIDENCE_MAX, bySignal, cleanEvidence, stoneView, type SignalRecord } from "@/lib/excaliburSignals";
 import { toLineLang } from "@/lib/uniquenessLine";
@@ -10,7 +12,7 @@ import { toLineLang } from "@/lib/uniquenessLine";
 /**
  * The stone and the four signals on the Excalibur page (roadmap Step 4, 4.1 step 1).
  * Phone first: one column, tap targets 44px or more, plain words. Under the four signals sits the one
- * button «Я готов вытащить меч» (the readiness rite, ReadinessEntry). Delivery to Sasha is a later issue.
+ * button «Я готов вытащить меч» (the readiness rite, ReadinessEntry). Sasha gets the answers by email and replies «Да, готов» / «Пока нет»; the verdict shows here (4.1 items 4 and 5b).
  */
 const BTN =
   "min-h-[44px] px-4 rounded-md text-sm font-medium border transition-colors motion-reduce:transition-none";
@@ -20,13 +22,15 @@ interface RowProps {
   record: SignalRecord | null;
   copy: StoneCopy;
   language: string;
+  /** Sasha's «Пока нет» points here: the mark is outlined until the next moon's try. */
+  pointed?: boolean;
   /** False until the first read has finished: a row must not be edited before the player sees what is saved. */
   ready: boolean;
   onSave: (signal: SignalKey, evidence: string) => Promise<void>;
   onRemove: (signal: SignalKey) => Promise<void>;
 }
 
-const SignalRow = ({ signalKey, record, copy, language, ready, onSave, onRemove }: RowProps) => {
+const SignalRow = ({ signalKey, record, copy, language, pointed = false, ready, onSave, onRemove }: RowProps) => {
   const text = copy.signals[signalKey];
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
@@ -79,9 +83,12 @@ const SignalRow = ({ signalKey, record, copy, language, ready, onSave, onRemove 
 
   return (
     <li
-      className="rounded-lg border border-[#2c3150]/15 bg-white/60 p-4"
+      className={`rounded-lg border bg-white/60 p-4 ${
+        pointed ? "border-[#2c3150] ring-2 ring-[#2c3150]/60" : "border-[#2c3150]/15"
+      }`}
       data-signal={signalKey}
       data-logged={record ? "true" : "false"}
+      data-pointed={pointed ? "true" : undefined}
     >
       <div className="flex items-start gap-3">
         <span
@@ -173,11 +180,20 @@ const ExcaliburStoneSection = () => {
   const { rows, status, reload, save, remove } = useExcaliburSignals();
   const view = stoneView(rows);
   const records = bySignal(rows);
+  const lineLang = toLineLang(language.slice(0, 2).toLowerCase());
+  const readiness = useExcaliburReadiness({ signals: rows, signalsReady: status === "ready", lang: lineLang });
+  const verdictCopy = readinessCopyFor(lineLang).verdict;
+  const { passed, verdict } = readiness.view;
+  // Sasha's «Пока нет» may point at one signal: it stays outlined until a newer readiness is sent.
+  const pointedSignal =
+    !passed && verdict?.verdict === "not_yet" && !(readiness.saved && !readiness.saved.verdict) ? verdict.verdict_signal ?? null : null;
 
   const stateLine =
     status === "loading"
       ? copy.loading
-      : view.state === "open"
+      : passed
+        ? verdictCopy.stateDrawn
+        : view.state === "open"
         ? copy.stateOpen
         : view.state === "cracked"
           ? copy.stateSome(view.cracks)
@@ -191,7 +207,7 @@ const ExcaliburStoneSection = () => {
       <p className="text-sm text-[rgba(44,49,80,0.75)] mt-1">{copy.lead}</p>
 
       <div className="mt-4">
-        <ExcaliburStone view={view} alt={copy.stoneAlt} />
+        <ExcaliburStone view={view} alt={passed ? verdictCopy.stoneAltDrawn : copy.stoneAlt} drawn={passed} />
         <p className="text-center text-sm text-[#2c3150] mt-2" aria-live="polite">
           {stateLine}
         </p>
@@ -213,6 +229,7 @@ const ExcaliburStoneSection = () => {
               record={records[key]}
               copy={copy}
               language={language}
+              pointed={pointedSignal === key}
               ready={status === "ready"}
               onSave={save}
               onRemove={remove}
@@ -221,12 +238,7 @@ const ExcaliburStoneSection = () => {
         </ul>
       )}
       <p className="text-xs text-[rgba(44,49,80,0.6)] mt-3">{copy.noIsNotFailure}</p>
-      <ReadinessEntry
-        lang={toLineLang(language.slice(0, 2).toLowerCase())}
-        dateLocale={language}
-        signals={rows}
-        signalsReady={status === "ready"}
-      />
+      <ReadinessEntry lang={lineLang} dateLocale={language} readiness={readiness} />
     </section>
   );
 };

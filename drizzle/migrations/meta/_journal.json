@@ -162,6 +162,13 @@
       "when": 1798000000001,
       "tag": "0022_apply_pending_excalibur_readiness",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798000000002,
+      "tag": "0023_excalibur_readiness_delivery",
+      "breakpoints": true
     }
   ]
 }

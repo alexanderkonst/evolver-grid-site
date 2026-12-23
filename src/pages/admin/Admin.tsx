@@ -1701,6 +1701,7 @@ const SPECIALIZED_ADMINS: { path: string; label: string; hint: string }[] = [
   { path: "/admin/genius-offers", label: "Genius offers", hint: "Founder offer review" },
   { path: "/admin/mission-participants", label: "Mission participants", hint: "Mission roster" },
   { path: "/admin/mission-sync", label: "Mission sync", hint: "Sync mission data" },
+  { path: "/admin/excalibur-readiness", label: "Excalibur readiness", hint: "«Я готов вытащить меч»: answers and the verdict" },
 ];
 
 function SpecializedAdminLinksSection() {

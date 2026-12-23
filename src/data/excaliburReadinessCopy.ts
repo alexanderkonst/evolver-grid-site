@@ -57,6 +57,25 @@ export interface ReadinessCopy {
   failed: string;
   done: string;
   dialogLabel: string;
+  /** Sasha's verdict, as the stone shows it (roadmap 4.1 item 5b). */
+  verdict: VerdictCopy;
+}
+
+export interface VerdictCopy {
+  /** «Да, готов»: the sword is out, the Built | PMF container is open. */
+  yesTitle: string;
+  yesBody: string;
+  yesCta: string;
+  stateDrawn: string;
+  stoneAltDrawn: string;
+  /** «Пока нет»: the stone stays. */
+  noTitle: string;
+  noBody: string;
+  /** Held for this moon: no button, one line on when the next try comes. */
+  noWait: string;
+  /** Sasha's own line, word for word, with its caption. */
+  fromSasha: string;
+  pointed: (signal: string) => string;
 }
 
 const RU: ReadinessCopy = {
@@ -124,6 +143,18 @@ const RU: ReadinessCopy = {
   failed: "Не отправилось. Попробуй ещё раз.",
   done: "К камню",
   dialogLabel: "Готовность вытащить меч",
+  verdict: {
+    yesTitle: "Да, готов.",
+    yesBody: "Меч вышел из камня. Для тебя открыт контейнер Built | PMF.",
+    yesCta: "Открыть Built | PMF",
+    stateDrawn: "Меч вынут.",
+    stoneAltDrawn: "Старый замшелый камень раскрыт, меч лежит рядом",
+    noTitle: "Пока нет.",
+    noBody: "Камень остаётся. Это место, где ты стоишь.",
+    noWait: "Попробовать снова можно в новую луну.",
+    fromSasha: "Слова Саши",
+    pointed: (n) => `Саша смотрит на знак «${n}».`,
+  },
 };
 
 const EN: ReadinessCopy = {
@@ -191,6 +222,18 @@ const EN: ReadinessCopy = {
   failed: "Not sent. Try again.",
   done: "Back to the stone",
   dialogLabel: "Ready to pull the sword",
+  verdict: {
+    yesTitle: "Yes, ready.",
+    yesBody: "The sword came out of the stone. The Built | PMF container is open for you.",
+    yesCta: "Open Built | PMF",
+    stateDrawn: "The sword is out.",
+    stoneAltDrawn: "An old mossy stone, opened, with the sword lying beside it",
+    noTitle: "Not yet.",
+    noBody: "The stone stays. This is the place where you stand.",
+    noWait: "You can try again in the new moon.",
+    fromSasha: "Sasha's words",
+    pointed: (n) => `Sasha is looking at the sign «${n}».`,
+  },
 };
 
 const ES: ReadinessCopy = {
@@ -258,6 +301,18 @@ const ES: ReadinessCopy = {
   failed: "No se envió. Inténtalo otra vez.",
   done: "A la piedra",
   dialogLabel: "Listo para sacar la espada",
+  verdict: {
+    yesTitle: "Sí, listo.",
+    yesBody: "La espada salió de la piedra. Para ti se abrió el contenedor Built | PMF.",
+    yesCta: "Abrir Built | PMF",
+    stateDrawn: "La espada está fuera.",
+    stoneAltDrawn: "Una vieja piedra con musgo, abierta, con la espada a su lado",
+    noTitle: "Todavía no.",
+    noBody: "La piedra se queda. Este es el lugar donde estás.",
+    noWait: "Puedes intentarlo de nuevo en la próxima luna.",
+    fromSasha: "Palabras de Sasha",
+    pointed: (n) => `Sasha mira la señal «${n}».`,
+  },
 };
 
 const COPY: Record<LineLang, ReadinessCopy> = { ru: RU, en: EN, es: ES };

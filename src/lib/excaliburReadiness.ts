@@ -61,12 +61,23 @@ export interface ReadinessRecord {
   edit_count: number;
   created_at: string;
   updated_at: string;
+  /** Delivery and Sasha's verdict (migration 20261222230000). Written by the edge functions, never by the player. */
+  notified_edit_count?: number | null;
+  verdict?: Verdict | null;
+  verdict_line?: string;
+  verdict_signal?: SignalKey | null;
+  verdict_at?: string | null;
 }
 
-export type ReadinessRow = Omit<ReadinessRecord, "edit_count" | "created_at" | "updated_at"> & { user_id: string };
+export type Verdict = "yes" | "not_yet";
+
+export type ReadinessRow = Omit<
+  ReadinessRecord,
+  "edit_count" | "created_at" | "updated_at" | "notified_edit_count" | "verdict" | "verdict_line" | "verdict_signal" | "verdict_at"
+> & { user_id: string };
 
 const COLUMNS =
-  "cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at";
+  "cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, notified_edit_count, verdict, verdict_line, verdict_signal, verdict_at";
 
 /** One phrase as it is saved: spaces folded, trimmed. Null when empty or longer than the limit (never cut short). */
 export function cleanPhrase(raw: string): string | null {
@@ -210,6 +221,59 @@ export async function saveReadiness(userId: string, cycleStart: string, draft: R
     .single();
   if (error) throw error;
   return data as ReadinessRecord;
+}
+
+/** Every readiness the player has sent, in any moon (own rows only): the stone reads the verdict from them. */
+export async function loadAllReadiness(userId: string): Promise<ReadinessRecord[]> {
+  const { data, error } = await db.from(TABLE).select(COLUMNS).eq("user_id", userId);
+  if (error) throw error;
+  return (data ?? []) as ReadinessRecord[];
+}
+
+/** What the player's rows say about the stone: this moon's row, the open door, and the last word of Sasha's. */
+export interface ReadinessView {
+  /** This moon's row, when the player already sent. */
+  current: ReadinessRecord | null;
+  /** True once Sasha answered «Да, готов» on any row: the sword is out and the Built | PMF container is open. */
+  passed: boolean;
+  /** The newest answered row: «Да» wins; otherwise the newest «Пока нет». */
+  verdict: ReadinessRecord | null;
+  /** «Пока нет» holds the stone for this moon only: the next moon the player may try once more. */
+  waitsForMoon: boolean;
+}
+
+export function readinessView(rows: readonly ReadinessRecord[], cycleStart: string): ReadinessView {
+  const moon = Date.parse(cycleStart);
+  const current = rows.find((r) => Date.parse(r.cycle_start) === moon) ?? null;
+  const answered = rows
+    .filter((r) => r.verdict)
+    .sort((a, b) => Date.parse(b.cycle_start) - Date.parse(a.cycle_start));
+  const yes = answered.find((r) => r.verdict === "yes") ?? null;
+  return {
+    current,
+    passed: yes !== null,
+    verdict: yes ?? answered[0] ?? null,
+    waitsForMoon: !yes && current?.verdict === "not_yet",
+  };
+}
+
+/** True when Sasha has not yet been told about this row's latest answers (the first send, or an edit since). */
+export function needsNotice(row: Pick<ReadinessRecord, "edit_count" | "notified_edit_count">): boolean {
+  return row.notified_edit_count == null || row.edit_count > row.notified_edit_count;
+}
+
+/**
+ * Tell Sasha (edge function send-excalibur-readiness: one email, word for word; a second press in the
+ * same moon is «обновил ответы» only). Best effort: the answers are already saved, and the stone asks
+ * again on its next open if the notice did not go. Never throws.
+ */
+export async function notifyReadiness(cycleStart: string, lang: string): Promise<boolean> {
+  try {
+    const { error } = await db.functions.invoke("send-excalibur-readiness", { body: { cycle_start: cycleStart, lang } });
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 /** The player's canvas phrases, from their locked artifacts (own rows only). A failed read gives none. */
