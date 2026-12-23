@@ -49,7 +49,9 @@ How we spend:
 3. **Multi-screen change: one Plan (1 credit), then one Build** with the full spec. A plan is cheaper than a wrong build plus its undo.
 4. **One focused Build per task**, with exact files and the done check written in; no «build me X» and walk away.
 5. **Free first on errors:** «Try to fix» before a new Build message.
-6. **Budget:** the 150 cover the leave to 2027-01-05. Paid spend at most 10 credits a day; above that, the task goes to Claude.
+6. **Budget:** the 150 cover the leave to 2027-01-05. Paid spend at most 10 credits a day; above that, the task goes to Claude. Exception (Sasha, 2026-12-22 22:15 CST: «В лавабл 150 кредитов, давай использовать. Только умно!»): while Claude is out (to 2026-12-25 19:00 MST) and Codex cannot take tasks, Lovable is the row 4 builder, up to 25 paid credits a day; keep at least 60 for 2026-12-26 to 2027-01-05.
+9. **Size: one screen or one feature per Build, not one giant task.** Build is billed by work done, so a giant vague task costs the most and fails into repair loops. A medium slice with the exact spec, files and done check is the cheapest unit.
+10. **Stop the loop:** after two failed fixes on one thing, stop and hand it to Claude, or paste the exact console error instead of «it is broken». Never use `/goal` (it keeps going and costs more). Small fixes are collected into one list and sent as one Build.
 7. **Ledger:** every Lovable message is logged in `docs/02-strategy/lovable-credits-log.md` (date, row, mode, credits used as Lovable shows them, result).
 8. Lovable writes to the same repo: before a Lovable Build, no open agent PR may touch the same files.
 
