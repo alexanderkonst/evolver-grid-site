@@ -1,7 +1,17 @@
+import { labels } from "../_shared/businessDna.ts";
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { SASHA_EMAIL, SITE, corsHeaders, escapeHtml, json, sendMail, shell, verbatim } from "../_shared/excaliburMail.ts";
+import {
+  SASHA_EMAIL,
+  SITE,
+  corsHeaders,
+  escapeHtml,
+  json,
+  sendMail,
+  shell,
+  verbatim,
+} from "../_shared/excaliburMail.ts";
 
 /**
  * send-excalibur-readiness — roadmap Step 4, 4.1 item 4 (issue #869).
@@ -64,8 +74,10 @@ const handler = async (req: Request): Promise<Response> => {
     if (rowErr) throw rowErr;
     if (!row) return json({ error: "No readiness for this moon" }, 404);
 
+    const sendingDna = body.dna === true;
+    if (sendingDna && row.verdict) return json({ error: "Already reviewed" }, 409);
     const first = row.notified_edit_count === null || row.notified_edit_count === undefined;
-    if (!first && row.edit_count <= row.notified_edit_count) return json({ sent: "none" });
+    if (!sendingDna && !first && row.edit_count <= row.notified_edit_count) return json({ sent: "none" });
 
     // The name: the game profile, else the sign-up metadata, else the part of the address before the @.
     const { data: profile } = await admin
@@ -80,30 +92,53 @@ const handler = async (req: Request): Promise<Response> => {
       "Игрок";
 
     // Claim this edit before sending, so two presses at once cannot send two emails. A failed send gives the claim back.
-    let claim = admin
-      .from("excalibur_readiness")
-      .update({ notified_edit_count: row.edit_count, player_name: name, player_lang: lang })
-      .eq("id", row.id);
-    claim = first ? claim.is("notified_edit_count", null) : claim.lt("notified_edit_count", row.edit_count);
-    const { data: claimed, error: claimErr } = await claim.select("id");
-    if (claimErr) throw claimErr;
-    if (!claimed || claimed.length === 0) return json({ sent: "none" });
+    let dna;
+    if (sendingDna) {
+      const { data, error } = await admin
+        .from("business_dna_runs")
+        .update({ status: "sending", readiness_id: row.id })
+        .eq("user_id", user.id)
+        .eq("cycle_start", cycleStart)
+        .eq("status", "ready")
+        .select("id,artifacts,scores")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) return json({ error: "DNA unavailable" }, 409);
+      dna = data;
+    } else {
+      let claim = admin
+        .from("excalibur_readiness")
+        .update({ notified_edit_count: row.edit_count, player_name: name, player_lang: lang })
+        .eq("id", row.id);
+      claim = first ? claim.is("notified_edit_count", null) : claim.lt("notified_edit_count", row.edit_count);
+      const { data: claimed, error: claimErr } = await claim.select("id");
+      if (claimErr) throw claimErr;
+      if (!claimed || claimed.length === 0) return json({ sent: "none" });
+    }
 
     const link = `${SITE}/admin/excalibur-readiness`;
     const open = `<p style="margin-top:24px"><a href="${link}" style="color:#2c3150">Открыть список и ответить →</a></p>`;
-    const subject = first
-      ? `Экскалибур: ${name} готов вытащить меч`
-      : `Экскалибур: ${name} обновил ответы`;
-    const html = first
-      ? shell(
-          `<h1 style="font-size:20px;font-weight:400;margin:0 0 4px">${escapeHtml(name)} готов вытащить меч</h1>` +
-            LABELS.map(([k, l]) => block(l, String(row[k] ?? ""))).join("") +
-            `<p style="margin:22px 0 0;font-size:13px;opacity:.6">Знаки, как их записал игрок</p>` +
-            SIGNALS.map(([k, l]) => block(l, String(row[k] ?? ""))).join("") +
-            block("Почему готов сейчас", String(row.why_now ?? "")) +
-            open,
-        )
-      : shell(`<h1 style="font-size:20px;font-weight:400;margin:0 0 4px">${escapeHtml(name)} обновил ответы</h1>${open}`);
+    const subject = dna
+      ? `Экскалибур: ${name} · ДНК бизнеса`
+      : first
+        ? `Экскалибур: ${name} готов вытащить меч`
+        : `Экскалибур: ${name} обновил ответы`;
+    const html =
+      first || dna
+        ? shell(
+            `<h1 style="font-size:20px;font-weight:400;margin:0 0 4px">${escapeHtml(name)} готов вытащить меч</h1>` +
+              LABELS.map(([k, l]) => block(l, String(row[k] ?? ""))).join("") +
+              `<p style="margin:22px 0 0;font-size:13px;opacity:.6">Знаки, как их записал игрок</p>` +
+              SIGNALS.map(([k, l]) => block(l, String(row[k] ?? ""))).join("") +
+              block("Почему готов сейчас", String(row.why_now ?? "")) +
+              (dna
+                ? labels.ru.map((label, i) => block(label + " · " + dna.scores[i] + "/10", dna.artifacts[i])).join("")
+                : "") +
+              open,
+          )
+        : shell(
+            `<h1 style="font-size:20px;font-weight:400;margin:0 0 4px">${escapeHtml(name)} обновил ответы</h1>${open}`,
+          );
 
     // A refusal and a thrown network or TLS failure both give the claim back, so the next open retries.
     let ok = false;
@@ -111,6 +146,21 @@ const handler = async (req: Request): Promise<Response> => {
       ok = await sendMail(SASHA_EMAIL, subject, html);
     } catch (sendErr) {
       console.error("[send-excalibur-readiness] send failed", sendErr);
+    }
+    if (dna) {
+      await admin
+        .from("business_dna_runs")
+        .update(ok ? { status: "sent", sent_at: new Date().toISOString() } : { status: "ready", readiness_id: null })
+        .eq("id", dna.id)
+        .throwOnError();
+      if (!ok) return json({ error: "Email was not sent" }, 502);
+      await admin
+        .from("excalibur_readiness")
+        .update({ player_name: name, player_lang: lang, notified_edit_count: row.edit_count })
+        .eq("id", row.id)
+        .eq("edit_count", row.edit_count)
+        .throwOnError();
+      return json({ sent: "dna" });
     }
     if (!ok) {
       await admin

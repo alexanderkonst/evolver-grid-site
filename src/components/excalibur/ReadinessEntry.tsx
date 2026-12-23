@@ -1,3 +1,5 @@
+import BusinessDnaCard from "./BusinessDnaCard";
+import { dnaCopy, doors, doorNames } from "@/data/businessDnaCopy";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ReadinessRite from "@/components/excalibur/ReadinessRite";
@@ -17,8 +19,7 @@ import type { LineLang } from "@/lib/uniquenessLine";
 /** Where «Да, готов» leads: the Built | PMF container (its door and enrolment). */
 export const PMF_HREF = "/products/pmf";
 
-const BTN =
-  "min-h-[44px] px-4 rounded-md text-sm font-medium border transition-colors motion-reduce:transition-none";
+const BTN = "min-h-[44px] px-4 rounded-md text-sm font-medium border transition-colors motion-reduce:transition-none";
 
 interface Props {
   lang: LineLang;
@@ -72,13 +73,20 @@ const ReadinessEntry = ({ lang, dateLocale, readiness }: Props) => {
                 <div aria-live="polite" data-sent="true">
                   <p className="text-[15px] font-semibold text-[#2c3150]">{copy.waitTitle}</p>
                   <p className="text-sm text-[rgba(44,49,80,0.75)]">{copy.waitBody}</p>
-                  <p className="text-xs text-[rgba(44,49,80,0.55)] mt-1">{copy.sentOn(new Date(saved.created_at).toLocaleDateString(dateLocale))}</p>
+                  <p className="text-xs text-[rgba(44,49,80,0.55)] mt-1">
+                    {copy.sentOn(new Date(saved.created_at).toLocaleDateString(dateLocale))}
+                  </p>
                 </div>
               ) : view.verdict?.verdict === "not_yet" ? (
                 <div aria-live="polite" data-verdict="not_yet" className="mb-3">
                   <p className="text-[15px] font-semibold text-[#2c3150]">{v.noTitle}</p>
                   <p className="text-sm text-[rgba(44,49,80,0.75)]">{v.noBody}</p>
                   {line ? <SashaLine caption={v.fromSasha} line={line} /> : null}
+                  {view.verdict.door && (
+                    <p className="mt-2 font-medium">
+                      {dnaCopy[lang].door} · {doorNames[lang][doors.indexOf(view.verdict.door)]}
+                    </p>
+                  )}
                   {pointed ? <p className="text-sm text-[#2c3150] mt-1">{v.pointed(pointed)}</p> : null}
                   {view.waitsForMoon ? <p className="text-sm text-[rgba(44,49,80,0.75)] mt-1">{v.noWait}</p> : null}
                 </div>
@@ -102,6 +110,7 @@ const ReadinessEntry = ({ lang, dateLocale, readiness }: Props) => {
           )}
         </>
       )}
+      {ready && <BusinessDnaCard lang={lang} cycle={saved?.cycle_start} answered={!!saved?.verdict || view.passed} />}
       {open ? (
         <ReadinessRite
           copy={copy}
