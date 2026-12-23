@@ -1022,7 +1022,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
         </defs>
       </svg>
       <section class="x-intro" id="intro" aria-label="Animated explainer: one act, self-relation, repeated">
-        <canvas id="x-anim" role="img" aria-label="Twelve scenes: a point folds into a loop, breathes, sends out a ray, builds triangle, hexagram, octahedron and stella octangula, splits light into a spectrum, branches into growth, links as a Hopf pair, and ends in a row of every stage beside the words One Act"></canvas>
+        <canvas id="x-anim" role="img" aria-label="Twelve scenes: a point; the act equal to its own inverse stepping 1, i, −1, −i, 1, then only its shadow oscillating 1, 0, −1, 0, 1 on the line; four beats closing one sine cycle; a pulse going out and back, leaving a ray of length L and period T; ticks of time; a triangle whose three unit rays sum to zero; the hexagram; three perpendicular axes carrying the octahedron, then two tetrahedra in a cube; light as a helix along the ray, one full turn of 360° per wavelength; branching growth; a single trefoil knot breathing in size; and a closing row of every stage beside the words One Act"></canvas>
         <div class="x-intro__bar">
           <p class="x-intro__cap" id="x-cap" aria-live="polite"></p>
           <div class="x-intro__ctl">
@@ -1133,7 +1133,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
               <article class="x-formula">
                 <div class="x-formula__top"><span>(1) Self-relation</span><em><span><span class="x-reg">M</span> formula</span><span><span class="x-reg">O</span> reading</span></em></div>
                 <div class="x-eq"><p class="x-eq__line" role="math" aria-label="x equals minus one over x, therefore x equals plus or minus i"><i>x</i> = −<span class="x-frac"><span>1</span><span><i>x</i></span></span><span class="x-eq__op">⇒</span><i>x</i> = ±<i>i</i></p></div>
-                <p>A mark that re-enters itself: the act that equals its own inverse is ±<i>i</i>, a unit turned off the line of amounts, a direction rather than more or less. The point gave the unit; self-relation gives the first turn.</p>
+                <p>A mark that re-enters itself: the act that equals its own inverse is ±<i>i</i>; repeated, it returns (1, <i>i</i>, −1, −<i>i</i>, 1), and return gives oscillation. The point gave the unit; self-relation gives the first return.</p>
               </article>
               <article class="x-formula">
                 <div class="x-formula__top"><span>(2) The triad</span><em><span><span class="x-reg">M</span> formula</span><span><span class="x-reg">O</span> reading</span></em></div>
@@ -1217,7 +1217,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
                   </thead>
                   <tbody>
                     <tr><th scope="row"><span class="x-num">0</span>Point</th><td>Something from nothing (0 → 1)</td><td class="x-mono">the unit</td></tr>
-                    <tr><th scope="row"><span class="x-num">1</span>Self-relation</th><td>The mark re-enters itself (x = −1/x)</td><td class="x-mono">±i: the first turn, a unit off the line of amounts</td></tr>
+                    <tr><th scope="row"><span class="x-num">1</span>Self-relation</th><td>The mark re-enters itself (x = −1/x)</td><td class="x-mono">±i: the act equal to its own inverse; repeated, it returns and oscillates</td></tr>
                     <tr><th scope="row"><span class="x-num">2</span>Oscillation</th><td>Return into oneself (×i four times)</td><td class="x-mono">four beats close a cycle</td></tr>
                     <tr><th scope="row"><span class="x-num">3</span>Pulse and ray</th><td>Out and back at once; a wave both ways</td><td class="x-mono">one length and one period, born together; their ratio is the speed of light</td></tr>
                     <tr><th scope="row"><span class="x-num">4</span>Time</th><td>The order of events</td><td class="x-mono">before and after; with the ray&#39;s beat as unit, counting becomes measuring</td></tr>
@@ -1566,55 +1566,6 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
             ln(a[0], a[1], a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
           });
         }
-        /* rotate a 3D point: returns [x, y, z] with +z toward the viewer */
-        function rot(v, ay, ax) {
-          var x1 = v[0] * C(ay) + v[2] * S(ay), z1 = -v[0] * S(ay) + v[2] * C(ay);
-          return [x1, v[1] * C(ax) - z1 * S(ax), v[1] * S(ax) + z1 * C(ax)];
-        }
-        function sub3(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
-        function cross3(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
-        /* octahedron (g = 0) growing into the stella octangula (g = 1): tips at the cube corners (±1,±1,±1),
-           each joined to the three axis points on its side. k = share of octahedron edges drawn. Back edges dim. */
-        function star(g, k, ay, ax, x, y, s) {
-          var pts = {}, em = {}, order = [];
-          function P(n, v) { if (!pts[n]) pts[n] = rot(v, ay, ax); return pts[n]; }
-          function add(a, b, front, spike) {
-            var kk = a < b ? a + "|" + b : b + "|" + a;
-            if (!em[kk]) { em[kk] = { a: a, b: b, front: false, spike: spike }; order.push(kk); }
-            if (front) em[kk].front = true;
-          }
-          var h = 1 / 3 + (2 / 3) * g;
-          for (var i = 0; i < 8; i++) {
-            var sx = i & 1 ? 1 : -1, sy = i & 2 ? 1 : -1, sz = i & 4 ? 1 : -1;
-            var X = "x" + sx, Y = "y" + sy, Z = "z" + sz, T = "t" + i;
-            P(X, [sx, 0, 0]); P(Y, [0, sy, 0]); P(Z, [0, 0, sz]); P(T, [sx * h, sy * h, sz * h]);
-            [[X, Y], [Y, Z], [Z, X]].forEach(function (e) {
-              var a = pts[T], b = pts[e[0]], d = pts[e[1]], n = cross3(sub3(b, a), sub3(d, a));
-              var cen = [a[0] + b[0] + d[0], a[1] + b[1] + d[1], a[2] + b[2] + d[2]];
-              if (n[0] * cen[0] + n[1] * cen[1] + n[2] * cen[2] < 0) n = [-n[0], -n[1], -n[2]];
-              var front = n[2] > 1e-6;
-              add(T, e[0], front, true); add(T, e[1], front, true); add(e[0], e[1], front, false);
-            });
-          }
-          function seg2(e, f) {
-            var a = pts[e.a], b = pts[e.b];
-            ln(x + a[0] * s, y - a[1] * s, x + (a[0] + (b[0] - a[0]) * f) * s, y - (a[1] + (b[1] - a[1]) * f) * s);
-          }
-          var octa = order.filter(function (kk) { return !em[kk].spike; }), spikes = order.filter(function (kk) { return em[kk].spike; });
-          [false, true].forEach(function (front) {
-            octa.forEach(function (kk, j) {
-              var e = em[kk], f = M(1, k * octa.length - j); if (f <= 0 || e.front !== front) return;
-              if (front) st(1.6); else { st(0.8, INK, 0.35); c.setLineDash([4 * K, 4 * K]); }
-              seg2(e, f);
-            });
-            if (g > 0) spikes.forEach(function (kk) {
-              var e = em[kk]; if (e.front !== front) return;
-              if (front) st(1.6, INK, M(1, g * 3)); else { st(0.8, INK, 0.35 * M(1, g * 3)); c.setLineDash([4 * K, 4 * K]); }
-              seg2(e, 1);
-            });
-          });
-          c.setLineDash([]);
-        }
         function pairs(idx, ok) { var o = []; idx.forEach(function (a, i) { idx.forEach(function (b, j) { if (j > i && ok(a, b)) o.push([a, b]); }); }); return o; }
         var OCT = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
         var OCT_E = pairs([0, 1, 2, 3, 4, 5], function (a, b) { return (a >> 1) !== (b >> 1); });
@@ -1630,26 +1581,69 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
             st(1, INK, (1 - f) * 0.35 * E(p * 3)); ci(x, y, r * 0.15 + r * 0.6 * f);
             dot(x, y, r * 0.07 * E(p * 2.5));
           }],
-          ["M", "Loop", "The act turns back on itself: a loop returning into itself.", function (p, t, x, y, r) {
-            var k = seg(p, 0.05, 0.8), a = PI / 2 - 2 * PI * k, rr = r * 0.55;
-            st(1.3); c.beginPath(); c.arc(x, y, rr, PI / 2, a, true); c.stroke();
-            if (k > 0.02 && k < 1) head(x + rr * C(a), y + rr * S(a), a - PI / 2, r * 0.1);
-            var g = seg(p, 0.8, 0.95);
-            dot(x, y + rr, r * 0.06, g > 0 ? RED : INK);
-            if (g > 0 && g < 1) { st(1, RED, 1 - g); ci(x, y + rr, r * 0.06 + r * 0.25 * g); }
+          ["M", "Return", "The act equal to its own inverse, x = −1/x, is ±i. Repeated, it returns: 1, i, −1, −i, 1. Return gives oscillation.", function (p, t, x, y, r) {
+            /* beats 1, i, −1, −i on the line and a faint perpendicular tick; the dot steps between them (no path drawn),
+               then only its shadow on the line moves 1, 0, −1, 0, 1 */
+            var u = r * 0.7, lab = r > 70, fs = Math.round(M(14, Math.max(12, r * 0.08))), A0 = A;
+            var B = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 0]], NM = ["1", "i", "−1", "−i"];
+            st(1.3); ln(x - r * 1.05, y, x + r * 1.05, y);
+            st(1, INK, 0.3); ln(x, y - u * 1.2, x, y + u * 1.2);
+            c.font = "italic 400 " + fs + "px Cousine, monospace"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = INK;
+            for (var i = 0; i < 4; i++) {
+              var bx = x + B[i][0] * u, by = y - B[i][1] * u, tk = r * 0.06, im = i % 2;
+              st(1.2, INK, im ? 0.45 : 1);
+              if (im) ln(bx - tk, by, bx + tk, by); else ln(bx, by - tk, bx, by + tk);
+              if (lab) { c.globalAlpha = A * (im ? 0.6 : 1); c.fillText(NM[i], bx + (im ? r * 0.17 : 0), by + (im ? 0 : r * 0.17)); }
+            }
+            var fade = seg(p, 0.5, 0.58);
+            if (fade < 1) {
+              var bt = Math.max(0, M(4.99, (p - 0.05) / 0.1)), j = M(4, Math.floor(bt)), f = bt - Math.floor(bt);
+              A = A0 * (1 - fade); dot(x + B[j][0] * u, y - B[j][1] * u, r * 0.06, p > 0.05 && f < 0.4 ? RED : INK); A = A0;
+            }
+            if (fade > 0) {
+              var lin = Math.max(0, M(1, (p - 0.55) / 0.4)), sx = x + u * C(2 * PI * lin);
+              A = A0 * fade; dot(sx, y, r * 0.06, RED); A = A0;
+              if (lab) {
+                var seq = ["1", "0", "−1", "0", "1"], shown = M(5, Math.floor(lin * 4 + 1e-6) + 1);
+                c.globalAlpha = A * fade; c.fillStyle = RED;
+                c.fillText(seq.slice(0, shown).join(", "), x, y + u * 1.2 + r * 0.12);
+              }
+            }
           }],
-          ["M", "Ring", "Self-relation repeated becomes rhythm: the ring breathes.", function (p, t, x, y, r) {
-            var b = S(t * 2.4) * E(p * 3);
-            for (var i = 2; i >= 1; i--) { st(1, INK, 0.18 * i); ci(x, y, r * 0.55 * (1 + 0.18 * b) * (1 + (3 - i) * 0.18 * Math.abs(b))); }
-            st(1.6); ci(x, y, r * 0.55 * (1 + 0.18 * b));
+          ["M", "Cycle", "Four beats close one cycle: the first rhythm.", function (p, t, x, y, r) {
+            var w = r * 1.6, x0 = x - w / 2, a = r * 0.28, yc = y + r * 0.2, ty = y - r * 0.42, n = 96, pts = [], k = seg(p, 0.05, 0.85);
+            for (var i = 0; i <= n; i++) pts.push([x0 + w * i / n, yc - a * S(2 * PI * i / n)]);
+            st(0.8, INK, 0.35); ln(x0, yc, x0 + w, yc);
+            for (var b = 0; b <= 4; b++) { st(1, INK, 0.5); ln(x0 + w * b / 4, yc - r * 0.05, x0 + w * b / 4, yc + r * 0.05); }
+            st(1.6); if (k > 0) path(pts, k);
+            if (k > 0 && k < 1) dot(x0 + w * k, yc - a * S(2 * PI * k), r * 0.045, RED);
+            var cnt = k * 4, lab = r > 70;
+            c.font = "italic 400 " + Math.round(M(18, Math.max(12, r * 0.11))) + "px Cousine, monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+            for (var j = 0; j < 4; j++) {
+              var cx = x0 + w * (j + 0.5) / 4, on = cnt > j || k >= 1, now = cnt > j && cnt < j + 1;
+              if (lab) { c.globalAlpha = A * (on ? 1 : 0.25); c.fillStyle = now ? RED : INK; c.fillText(String(j + 1), cx, ty); }
+              else { var A0 = A; A = A0 * (on ? 1 : 0.25); dot(cx, ty, r * 0.06, now ? RED : INK); A = A0; }
+              if (j < 3) dot(x0 + w * (j + 1) / 4, ty, r * 0.018, INK);
+            }
           }],
-          ["M", "Pulse", "A sphere pulses out and back; its path leaves a ray.", function (p, t, x, y, r) {
-            var ox = x - r * 0.5, rad = r * (0.14 + 0.46 * S(PI * E(p)));
-            st(1.3); ci(ox, y, rad);
-            st(0.8, INK, 0.6); c.beginPath(); c.ellipse(ox, y, rad, rad * 0.28, 0, 0, 2 * PI); c.stroke();
-            var L = r * 1.6 * seg(p, 0.1, 0.9);
-            st(1.4, RED); ln(ox, y, ox + L, y); if (L > r * 0.15) head(ox + L, y, 0, r * 0.12);
-            dot(ox, y, r * 0.05);
+          ["O", "Ray", "The pulse goes out and back and leaves a ray: one length and one period, born together. Their ratio is c.", function (p, t, x, y, r) {
+            var x0 = x - r * 0.8, Lw = r * 1.6, yy = y - r * 0.05, out = seg(p, 0.05, 0.4), bk = seg(p, 0.42, 0.77), far = x0 + Lw * out;
+            st(1.6); ln(x0, yy, far, yy);
+            if (out >= 1) { st(1.2); ln(far, yy - r * 0.05, far, yy + r * 0.05); }
+            dot(x0, yy, r * 0.05);
+            dot(far - Lw * bk, yy, r * 0.055, RED);
+            var m = seg(p, 0.78, 0.95), lab = r > 70;
+            if (m > 0) {
+              var ly = yy - r * 0.26, t1 = yy + r * 0.24, t2 = yy + r * 0.38, tk = r * 0.05;
+              st(1, INK, m); ln(x0, ly, x0 + Lw, ly); ln(x0, ly - tk, x0, ly + tk); ln(x0 + Lw, ly - tk, x0 + Lw, ly + tk);
+              st(1, RED, m); ln(x0, t1, x0 + Lw, t1); ln(x0 + Lw, t2, x0, t2);
+              if (m > 0.5) { head(x0 + Lw, t1, 0, r * 0.08); head(x0, t2, PI, r * 0.08); }
+              if (lab) {
+                c.font = "italic 400 " + Math.round(M(16, Math.max(12, r * 0.09))) + "px Cousine, monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+                c.globalAlpha = A * m; c.fillStyle = INK; c.fillText("L", x, ly - r * 0.12);
+                c.fillStyle = RED; c.fillText("T", x, t2 + r * 0.13);
+              }
+            }
           }],
           ["O", "Ticks", "Time: the order of events. The ray's out-and-back gives the first equal beat, and counting becomes measuring.", function (p, t, x, y, r) {
             y -= r * 0.12;
@@ -1667,23 +1661,45 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
           ["M", "Triangle", "Three rays at 120° close into a triangle: the triad.", function (p, t, x, y, r) {
             var pts = ngon(x, y + r * 0.12, r * 0.75, 3, -PI / 2), k = seg(p, 0, 0.4);
             st(1, INK, 1 - 0.6 * seg(p, 0.5, 0.9));
-            pts.forEach(function (q) { ln(x, y + r * 0.12, x + (q[0] - x) * k, y + r * 0.12 + (q[1] - y - r * 0.12) * k); });
+            pts.forEach(function (q) {
+              var ex = x + (q[0] - x) * k, ey = y + r * 0.12 + (q[1] - y - r * 0.12) * k;
+              ln(x, y + r * 0.12, ex, ey);
+              if (k > 0.2) head(ex, ey, Math.atan2(q[1] - y - r * 0.12, q[0] - x), r * 0.1);
+            });
             st(1.6); path(pts, seg(p, 0.42, 0.9), true);
             pts.forEach(function (q) { if (k > 0.98) dot(q[0], q[1], r * 0.045); });
             dot(x, y + r * 0.12, r * 0.04, RED);
+            var z = seg(p, 0.8, 0.95);
+            if (z > 0 && r > 70) {
+              c.font = "italic 400 " + Math.round(M(15, Math.max(12, r * 0.08))) + "px Cousine, monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+              c.globalAlpha = A * z; c.fillStyle = RED; c.fillText("1 + ω + ω² = 0", x, y + r * 0.8);
+            }
           }],
-          ["M", "Hexagram", "The triangle and its inverse interlace: the hexagram.", function (p, t, x, y, r) {
+          ["M", "Hexagram", "The triangle and its inverse, equal, interlace: the hexagram.", function (p, t, x, y, r) {
             var k = seg(p, 0.1, 0.8);
             st(1.6); path(ngon(x, y, r * 0.72, 3, -PI / 2), 1, true);
             st(1.6, RED, M(1, k * 2)); path(ngon(x, y, r * 0.72, 3, -PI / 2 + PI / 3 * k), 1, true);
             st(0.8, INK, 0.5 * seg(p, 0.75, 1)); path(ngon(x, y, r * 0.72 / Math.sqrt(3), 6, 0), 1, true);
           }],
-          ["M", "Solids", "Into space: the octahedron, then the stella octangula grown from its eight faces.", function (p, t, x, y, r) {
-            star(seg(p, 0.45, 0.9), seg(p, 0, 0.4), t * 0.45 + 0.6, 0.42, x, y, r * 0.46);
+          ["O", "Space", "Seeing itself again, at 90°: three perpendicular axes. On them, the octahedron; around it, two tetrahedra in a cube.", function (p, t, x, y, r) {
+            /* axes first, then the octahedron with its six vertices on them, then the two tetrahedra in their cube */
+            var ay = t * 0.45 + 0.6, ax = 0.42, s = r * 0.44, ka = seg(p, 0, 0.25), ko = seg(p, 0.27, 0.52), kt = seg(p, 0.55, 0.9);
+            var o = P3([0, 0, 0], ay, ax, x, y, s);
+            st(1, INK, 0.6 - 0.25 * kt);
+            OCT.forEach(function (v) { var q = P3([v[0] * 1.35 * ka, v[1] * 1.35 * ka, v[2] * 1.35 * ka], ay, ax, x, y, s); ln(o[0], o[1], q[0], q[1]); });
+            if (ko > 0) {
+              st(1.5); edges(OCT, OCT_E, ko, ay, ax, x, y, s);
+              OCT.forEach(function (v) { var q = P3(v, ay, ax, x, y, s); dot(q[0], q[1], r * 0.035); });
+            }
+            if (kt > 0) {
+              st(0.8, INK, 0.35 * kt); edges(CUBE, CUBE_E, 1, ay, ax, x, y, s);
+              st(1.4, INK, kt); edges(CUBE, TA_E, kt, ay, ax, x, y, s);
+              st(1.4, RED, kt); edges(CUBE, TB_E, kt, ay, ax, x, y, s);
+            }
           }],
-          ["P", "Light", "A beam meets a prism and splits into a spectrum; its wave turns as a helix.", function (p, t, x, y, r) {
-            var x0 = x - r * 1.15, x1 = x - r * 0.16, bl = (x1 - x0) * seg(p, 0, 0.3), a = r * 0.14, NT = 4, ph0 = -t * 4, NS = 160;
-            st(0.8, INK, 0.45); ln(x0, y, x0 + bl, y);
+          ["P", "Light", "Light: a turn of ±1 carried along the ray; one full return at 360°.", function (p, t, x, y, r) {
+            var x0 = x - r * 1.15, x1 = x + r * 1.15, bl = (x1 - x0) * seg(p, 0, 0.5), a = r * 0.2, NT = 4, ph0 = -t * 4, NS = 200;
+            st(0.8, INK, 0.45); ln(x0, y, x0 + bl, y); if (bl > r * 0.2) head(x0 + bl + r * 0.08, y, 0, r * 0.08);
             /* the helix around the ray: a sine in projection, thicker and darker where it faces the viewer */
             for (var i = 0; i < NS; i++) {
               var u0 = i / NS, u1 = (i + 1) / NS; if (u1 * (x1 - x0) > bl) break;
@@ -1691,25 +1707,21 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
               st(0.6 + 1.2 * dz, INK, 0.18 + 0.82 * dz);
               ln(x0 + u0 * (x1 - x0), y - a * S(q0), x0 + u1 * (x1 - x0), y - a * S(q1));
             }
-            var mk = seg(p, 0.3, 0.45);
+            /* one bracket per wavelength: the helix is back at the same phase at every boundary */
+            var mk = seg(p, 0.5, 0.7), yb = y + a + r * 0.12, tk = r * 0.04;
             if (mk > 0) {
-              var xa = x0, xb = x0 + (x1 - x0) * 1 / NT, yb = y + a + r * 0.1, tk = r * 0.04;
-              st(1, RED, mk); ln(xa, yb, xb, yb); ln(xa, yb - tk, xa, yb + tk); ln(xb, yb - tk, xb, yb + tk);
-              c.globalAlpha = A * mk; dot(xa, y - a * S(ph0), r * 0.035, RED); dot(xb, y - a * S(ph0), r * 0.035, RED);
-              if (r > 70) {
-                c.globalAlpha = A * mk; c.fillStyle = RED; c.textAlign = "center";
-                c.font = "italic 400 " + Math.round(M(15, Math.max(12, r * 0.07))) + "px Cousine, monospace";
-                c.fillText("360°: full return", (xa + xb) / 2, yb + r * 0.15);
+              c.font = "italic 400 " + Math.round(M(15, Math.max(12, r * 0.07))) + "px Cousine, monospace"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+              for (var w = 0; w < NT; w++) {
+                var xa = x0 + (x1 - x0) * w / NT, xb = x0 + (x1 - x0) * (w + 1) / NT;
+                st(1, RED, mk); ln(xa + tk, yb, xb - tk, yb); ln(xa, yb - tk, xa, yb + tk); ln(xb, yb - tk, xb, yb + tk);
+                if (r > 70) { c.globalAlpha = A * mk; c.fillStyle = RED; c.fillText("360°", (xa + xb) / 2, yb + r * 0.16); }
               }
-            }
-            st(1.4); path(ngon(x, y + r * 0.05, r * 0.3, 3, -PI / 2), 1, true);
-            var L = r * 1.05 * seg(p, 0.35, 0.8);
-            for (var j = 0; j < 7; j++) {
-              var an = -0.32 + j * 0.64 / 6; st(1.5, "hsl(" + (j * 45) + ",62%,44%)");
-              ln(x + r * 0.12, y, x + r * 0.12 + L * C(an), y + L * S(an));
+              var A0 = A; A = A0 * mk;
+              for (var b = 0; b <= NT; b++) dot(x0 + (x1 - x0) * b / NT, y - a * S(ph0), r * 0.035, RED);
+              A = A0;
             }
           }],
-          ["O", "Growth", "Life: the same act, branching into growth.", function (p, t, x, y, r) {
+          ["O", "Growth", "Life: the same act, growing (Ωₖ > 0).", function (p, t, x, y, r) {
             var D = 7;
             (function br(bx, by, a, len, d, k) {
               if (d > D || k <= 0) return;
@@ -1721,40 +1733,36 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
               br(x2, y2, a - 0.42 + sw, len * 0.74, d + 1, k - 1); br(x2, y2, a + 0.38 + sw, len * 0.74, d + 1, k - 1);
             })(x, y + r * 0.63, -PI / 2, r * 0.42, 1, p * 1.15 * D);
           }],
-          ["P", "Hopf link", "Matter: a knot of light held by breathing.", function (p, t, x, y, r) {
-            /* ring A: xy-plane, centre (-0.5,0,0); ring B: xz-plane, centre (0.5,0,0); radius 1.
-               Where the rings cross on screen, the farther ring gets a small gap. */
-            var N = 160, k = seg(p, 0, 0.5) * N, ay = t * 0.35 + 0.5, ax = 0.55, s = r * 0.5, rings = [[], []];
-            for (var g = 0; g < 2; g++) for (var i = 0; i <= N; i++) {
-              var u = i / N * 2 * PI, q = rot(g ? [0.5 + C(u), 0, S(u)] : [-0.5 + C(u), S(u), 0], ay, ax);
-              rings[g].push([x + q[0] * s, y - q[1] * s, q[2]]);
+          ["P", "Matter", "Matter: a knot of light held by breathing; its mass is its breathing frequency, m ∝ ν.", function (p, t, x, y, r) {
+            /* one closed trefoil: (sin u + 2 sin 2u, cos u − 2 cos 2u, −sin 3u), seen along z.
+               At each of its three crossings the lower strand gets a gap, so the crossings alternate over and under.
+               Breathing: the whole knot swells and shrinks once every 1.5 s. */
+            var br = (1 - C(t * 2 * PI / 1.5)) / 2, s = r * 0.23 * (0.9 + 0.2 * br), N = 240, k = seg(p, 0, 0.5) * N, P = [];
+            for (var i = 0; i <= N; i++) {
+              var u = i / N * 2 * PI;
+              P.push([x + (S(u) + 2 * S(2 * u)) * s, y - (C(u) - 2 * C(2 * u) + 0.47) * s, -S(3 * u)]);
             }
-            var gap = 2.6 * K + 3;
-            function near(px, py, pz, o) {
+            var gap = M(2.6 * K + 3, s * 0.4);
+            function under(i) {
+              var a = P[i], b = P[i + 1], px = (a[0] + b[0]) / 2, py = (a[1] + b[1]) / 2, pz = (a[2] + b[2]) / 2;
               for (var j = 0; j < N && j < k; j++) {
-                var a = o[j], b = o[j + 1]; if ((a[2] + b[2]) / 2 <= pz + 0.02) continue;
-                var dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
-                var f = Math.max(0, M(1, ((px - a[0]) * dx + (py - a[1]) * dy) / l2));
-                if (Math.hypot(px - a[0] - f * dx, py - a[1] - f * dy) < gap) return true;
+                var d = Math.abs(j - i); if (d < 16 || d > N - 16) continue;
+                var q = P[j], w = P[j + 1]; if ((q[2] + w[2]) / 2 <= pz + 0.05) continue;
+                var dx = w[0] - q[0], dy = w[1] - q[1], l2 = dx * dx + dy * dy || 1;
+                var f = Math.max(0, M(1, ((px - q[0]) * dx + (py - q[1]) * dy) / l2));
+                if (Math.hypot(px - q[0] - f * dx, py - q[1] - f * dy) < gap) return true;
               }
               return false;
             }
-            /* breathing: one slow pulse every 1.5 s brightens the strokes and swells a soft halo */
-            var br = (1 - C(t * 2 * PI / 1.5)) / 2;
             c.lineCap = "round";
-            for (var h = 0; h < 2; h++) for (var g1 = 0; g1 < 2; g1++) {
-              st((h ? 5 : 10) * (0.6 + 0.6 * br), g1 ? RED : INK, (h ? 0.1 : 0.05) * (0.3 + 0.7 * br));
-              c.beginPath(); c.moveTo(rings[g1][0][0], rings[g1][0][1]);
-              for (var i1 = 1; i1 <= N && i1 <= k; i1++) c.lineTo(rings[g1][i1][0], rings[g1][i1][1]);
-              c.stroke();
-            }
-            for (var g2 = 0; g2 < 2; g2++) {
-              st(1.6 + 0.4 * br, g2 ? RED : INK, 0.6 + 0.4 * br);
-              for (var i2 = 0; i2 < N && i2 < k; i2++) {
-                var a2 = rings[g2][i2], b2 = rings[g2][i2 + 1];
-                if (near((a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, (a2[2] + b2[2]) / 2, rings[1 - g2])) continue;
-                ln(a2[0], a2[1], b2[0], b2[1]);
-              }
+            st(9 * (0.6 + 0.6 * br), RED, 0.06 * (0.3 + 0.7 * br));
+            c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+            for (var i1 = 1; i1 <= N && i1 <= k; i1++) c.lineTo(P[i1][0], P[i1][1]);
+            c.stroke();
+            st(1.8);
+            for (var i2 = 0; i2 < N && i2 < k; i2++) {
+              if (under(i2)) continue;
+              ln(P[i2][0], P[i2][1], P[i2 + 1][0], P[i2 + 1][1]);
             }
             c.lineCap = "butt";
           }],
