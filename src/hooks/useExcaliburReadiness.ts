@@ -39,7 +39,8 @@ interface Options {
 export function useExcaliburReadiness({ signals, signalsReady, lang = "ru" }: Options) {
   const [status, setStatus] = useState<ReadinessStatus>("loading");
   const [rows, setRows] = useState<ReadinessRecord[]>([]);
-  const noticed = useRef(false);
+  // Moons whose notice was already tried this session (a notice is retried once per moon, not in a loop).
+  const noticed = useRef<Set<number>>(new Set());
   const [userId, setUserId] = useState<string | null>(null);
   const [canvas, setCanvas] = useState<Partial<Record<DnaKey, string>>>({});
   const [draft, setDraftState] = useState<ReadinessDraft>(emptyDraft);
@@ -75,12 +76,17 @@ export function useExcaliburReadiness({ signals, signalsReady, lang = "ru" }: Op
   // The draft starts from this moon's answers; after a «Пока нет» in an earlier moon, from the answers Sasha read.
   const basis = saved ?? view.verdict;
 
-  // A notice that did not go out (offline when the player pressed «Отправить») goes out on the next open, once.
+  // A notice that did not go out (offline when the player pressed «Отправить») goes out on the next open, once
+  // per moon. Every loaded row is checked, not only this moon's: answers sent in an earlier moon still reach Sasha.
   useEffect(() => {
-    if (status !== "ready" || noticed.current || !saved || !needsNotice(saved)) return;
-    noticed.current = true;
-    void notifyReadiness(saved.cycle_start, lang);
-  }, [status, saved, lang]);
+    if (status !== "ready") return;
+    for (const row of rows) {
+      const moon = Date.parse(row.cycle_start);
+      if (noticed.current.has(moon) || !needsNotice(row)) continue;
+      noticed.current.add(moon);
+      void notifyReadiness(row.cycle_start, lang);
+    }
+  }, [status, rows, lang]);
 
   /** The screens start from what was sent this moon, else from the signals and the canvas. Never over the player's typing. */
   const begin = useCallback(() => {
@@ -101,7 +107,7 @@ export function useExcaliburReadiness({ signals, signalsReady, lang = "ru" }: Op
     touched.current = false;
     setDraftState(draftFrom({ saved: row, signals, canvas }));
     // Sasha's email: best effort, the answers are saved either way.
-    noticed.current = true;
+    noticed.current.add(Date.parse(row.cycle_start));
     void notifyReadiness(moon, lang);
     return row;
   }, [userId, draft, signals, canvas, lang]);

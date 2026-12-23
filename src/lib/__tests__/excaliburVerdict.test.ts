@@ -1,9 +1,23 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
+const calls = vi.hoisted(() => ({ order: [] as [string, unknown][], limit: 0 }));
+
+vi.mock("@/integrations/supabase/client", () => {
+  const b: Record<string, unknown> = {};
+  b.select = () => b;
+  b.order = (col: string, opts: unknown) => {
+    calls.order.push([col, opts]);
+    return b;
+  };
+  b.limit = (n: number) => {
+    calls.limit = n;
+    return Promise.resolve({ data: [], error: null });
+  };
+  return { supabase: { from: () => b } };
+});
 
 import { needsNotice, readinessView, type ReadinessRecord } from "@/lib/excaliburReadiness";
-import { sortReadiness, type ReadinessListItem } from "@/lib/excaliburVerdict";
+import { loadReadinessList, sortReadiness, type ReadinessListItem } from "@/lib/excaliburVerdict";
 
 const MOON = "2026-12-20T00:00:00.000Z";
 const row = (extra: Partial<ReadinessRecord> = {}): ReadinessRecord => ({
@@ -65,5 +79,14 @@ describe("sortReadiness", () => {
       item("open-new", "2026-12-21T00:00:00Z", null),
     ]);
     expect(sorted.map((r) => r.id)).toEqual(["open-new", "open-old", "answered-new"]);
+  });
+});
+
+describe("loadReadinessList", () => {
+  it("orders the unanswered first in the query itself, before the limit can cut anything off", async () => {
+    await loadReadinessList();
+    expect(calls.order[0]).toEqual(["verdict", { ascending: false, nullsFirst: true }]);
+    expect(calls.order[1]).toEqual(["updated_at", { ascending: false }]);
+    expect(calls.limit).toBe(300);
   });
 });

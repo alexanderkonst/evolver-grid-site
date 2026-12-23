@@ -53,7 +53,13 @@ export function sortReadiness(rows: readonly ReadinessListItem[]): ReadinessList
 }
 
 export async function loadReadinessList(): Promise<ReadinessListItem[]> {
-  const { data, error } = await db.from("excalibur_readiness").select(COLUMNS).order("updated_at", { ascending: false }).limit(300);
+  // Unanswered first in the query itself, so the limit can never cut a pending submission off behind answered ones.
+  const { data, error } = await db
+    .from("excalibur_readiness")
+    .select(COLUMNS)
+    .order("verdict", { ascending: false, nullsFirst: true })
+    .order("updated_at", { ascending: false })
+    .limit(300);
   if (error) throw error;
   return sortReadiness((data ?? []) as ReadinessListItem[]);
 }

@@ -105,7 +105,13 @@ const handler = async (req: Request): Promise<Response> => {
         )
       : shell(`<h1 style="font-size:20px;font-weight:400;margin:0 0 4px">${escapeHtml(name)} обновил ответы</h1>${open}`);
 
-    const ok = await sendMail(SASHA_EMAIL, subject, html);
+    // A refusal and a thrown network or TLS failure both give the claim back, so the next open retries.
+    let ok = false;
+    try {
+      ok = await sendMail(SASHA_EMAIL, subject, html);
+    } catch (sendErr) {
+      console.error("[send-excalibur-readiness] send failed", sendErr);
+    }
     if (!ok) {
       await admin
         .from("excalibur_readiness")

@@ -151,6 +151,13 @@ describe("the notice to Sasha", () => {
     expect(db.invoked[0].name).toBe("send-excalibur-readiness");
   });
 
+  it("is asked for again for an earlier moon whose notice never went out", async () => {
+    db.tables.excalibur_readiness = [sent({ notified_edit_count: null }, EARLIER)];
+    await stone();
+    await waitFor(() => expect(db.invoked).toHaveLength(1));
+    expect(db.invoked[0]).toEqual({ name: "send-excalibur-readiness", body: { cycle_start: EARLIER, lang: "ru" } });
+  });
+
   it("is not asked for when Sasha already has these answers", async () => {
     db.tables.excalibur_readiness = [sent({ notified_edit_count: 0, edit_count: 0 })];
     await stone();
