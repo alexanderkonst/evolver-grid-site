@@ -8,6 +8,23 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-30"></a>
+## Row 30 · One-button UBB business artifacts beside the readiness answers
+
+### 2026-12-23 06:50 MST · FAIL (first verdict)
+Checked: PR [#881](https://github.com/alexanderkonst/evolver-grid-site/pull/881) code is in the live bundle (`data-testid="business-dna"` present in `assets/index-DQMjeptO.js`); issue [#877](https://github.com/alexanderkonst/evolver-grid-site/issues/877). Independent browser review, signed out, desktop. Not walked signed in: the button shows only after a full profile and the row says it is built for test accounts only until Sasha's model-key and Stripe decision, so a judge cannot reach it without writing profile data.
+
+- **Contract (Accept):** **FAIL**, not verifiable live. The reviewer walked 27 taps from home and never saw the readiness rite, the button or the artifacts; the Excalibur door says «NOT OPEN YET» / «Открывается, когда меч вынут» and sends a guest to sign-in. No evidence in the issue of a signed-in run: button after full profile, six artifacts saved, admin compare of two founders, the «Пока нет» door line.
+- **1 · Player path: FAIL** no path for a first-time player (locked door, sign-in wall); the button is off by design until January.
+- **2 · Shifts: PASS** the issue carries Когда · Было · Стало.
+- **3 · Hidden initiation: PASS (not named).** **4 · Cult check: n.a.** until the copy is seen.
+- **5 · Design: FAIL (unseen)** nothing of the card was seen live, desktop or phone.
+- **6 · Live walk: FAIL** guest walk done, signed-in walk and phone not possible for the judge.
+- **Fix:** the builder runs the e2e on a test account against the live site and attaches screenshots to #877 (button after full profile, six artifacts in RU/EN/ES, admin compare with two founders, «Пока нет» with a door, phone width 390); also say in the row how a judge gets a test account. Then set the row to «merged … waits on the judge» again.
+- **Notes (not failing):** the code, migration and 3 functions are deployed; the row waits on Sasha for the key and Stripe, so a full PASS needs the test-account evidence.
+
+---
+
 <a id="row-23"></a>
 ## Row 23 · Shifts register as the calibration surface
 
@@ -548,6 +565,20 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 
 <a id="row-26"></a>
 ## Row 26 · Site logo from our hand-drawn logos, in gold
+
+
+### 2026-12-23 06:50 MST · FAIL (round 4b, same reason as round 4)
+Checked: PR [#862](https://github.com/alexanderkonst/evolver-grid-site/pull/862) is live (bundle references `ya_ru.png?v=6`, `i_en.png?v=6`, `yo_es.png?v=11`). Independent browser review, signed out, desktop; the RU hero file downloaded and measured by pixel. Phone not walked (browser cannot resize).
+
+- **Contract (Accept):** **FAIL**, one item.
+  - PASS: one gold hand-drawn mark in the header on EN, RU, ES, village and 404; no medallion beside it; the header mark is clean gold, no black outline, no green halo.
+  - PASS: the EN hero «I» (`i_en.png?v=6`) reads gold on a dark brown base, no black ring, no green halo.
+  - FAIL «all gold»: the RU hero «Я» (`/game/door/ya_ru.png?v=6`) still has a heavy dark contour: 4334 of 19536 opaque pixels (22%) are near-black. The ES «YO» has a medium brown outline and a pale mint glow where it meets the crystal. This is the round 4 reason, not fixed.
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.**
+- **5 · Design: FAIL** for the RU hero (and ES contour), same bar as the header.
+- **6 · Live walk: FAIL** for phone width (not walked) and the hero above.
+- **Fix:** redraw ya_ru.png in the all-gold treatment (no near-black contour; check by pixel that dark pixels are a small share), look at ES contour too; attach phone-width screenshots.
+- **Notes (not failing):** the /ru/ and /es/ home hero H1 and kicker are English; root «/» shows the RU header letter while «/en/» is a 404.
 
 
 ### 2026-12-22 12:50 MST · FAIL (round 4, one reason left)
