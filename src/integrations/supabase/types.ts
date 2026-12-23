@@ -216,6 +216,91 @@ export type Database = {
           },
         ]
       }
+      business_dna_budget: {
+        Row: {
+          month: string
+          notified: boolean
+          spent: number
+        }
+        ComputedFields: never
+        Insert: {
+          month: string
+          notified?: boolean
+          spent?: number
+        }
+        Update: {
+          month?: string
+          notified?: boolean
+          spent?: number
+        }
+        Relationships: []
+      }
+      business_dna_runs: {
+        Row: {
+          artifacts: NonNullable<Json>
+          cost_usd: number
+          created_at: string
+          cycle_start: string
+          door: string | null
+          id: string
+          lease_until: string | null
+          model_a: string
+          model_b: string
+          readiness_id: string | null
+          scores: NonNullable<Json>
+          sent_at: string | null
+          status: string
+          tokens_in: number
+          tokens_out: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          artifacts?: NonNullable<Json>
+          cost_usd?: number
+          created_at?: string
+          cycle_start: string
+          door?: string | null
+          id?: string
+          lease_until?: string | null
+          model_a: string
+          model_b: string
+          readiness_id?: string | null
+          scores?: NonNullable<Json>
+          sent_at?: string | null
+          status?: string
+          tokens_in?: number
+          tokens_out?: number
+          user_id: string
+        }
+        Update: {
+          artifacts?: NonNullable<Json>
+          cost_usd?: number
+          created_at?: string
+          cycle_start?: string
+          door?: string | null
+          id?: string
+          lease_until?: string | null
+          model_a?: string
+          model_b?: string
+          readiness_id?: string | null
+          scores?: NonNullable<Json>
+          sent_at?: string | null
+          status?: string
+          tokens_in?: number
+          tokens_out?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_dna_runs_readiness_id_fkey"
+            columns: ["readiness_id"]
+            isOneToOne: true
+            referencedRelation: "excalibur_readiness"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       canvas_snapshots: {
         Row: {
           artifact_status: Json | null
@@ -1252,6 +1337,7 @@ export type Database = {
           created_at: string
           crossing: string
           cycle_start: string
+          door: string | null
           edit_count: number
           id: string
           myth: string
@@ -1279,6 +1365,7 @@ export type Database = {
           created_at?: string
           crossing: string
           cycle_start: string
+          door?: string | null
           edit_count?: number
           id?: string
           myth: string
@@ -1305,6 +1392,7 @@ export type Database = {
           created_at?: string
           crossing?: string
           cycle_start?: string
+          door?: string | null
           edit_count?: number
           id?: string
           myth?: string
@@ -4081,6 +4169,15 @@ export type Database = {
         }[]
       }
       deed_first_name: { Args: { p_name: string }; Returns: string }
+      dna_budget: {
+        Args: {
+          p_adjust?: number
+          p_cap: number
+          p_month: string
+          p_reserve: number
+        }
+        Returns: Json
+      }
       eq_complete_task: { Args: { p_task_id: string }; Returns: undefined }
       eq_promote_do_now: {
         Args: { p_item_id: string; p_item_type: string; p_owner: string }

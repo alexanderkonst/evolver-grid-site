@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { cycleStartMs } from "../../../src/modules/equilibrium/phasePlan.ts";
+import { cycleStartMs } from "./phasePlan.ts";
 import { AI_GATEWAY_URL, ARTIFACT_CONFIGS, MODEL } from "../_shared/ubb-prompts.ts";
 import { corsHeaders, json, SASHA_EMAIL, sendMail } from "../_shared/excaliburMail.ts";
 import { deliveryState, reservationAdjustment, gate, monthlyCap, estimate, labels, result } from "../_shared/businessDna.ts";
