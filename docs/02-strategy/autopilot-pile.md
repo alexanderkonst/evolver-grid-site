@@ -37,3 +37,4 @@ Only what Sasha alone can decide, gathered during an Autopilot run and read by h
 - 2026-12-22 21:43 MST · Codex on Sasha's Mac: checked. CLI broken (binary removed by macOS), no shell channel from Hark. Closed for December; channel to Codex on the Mac goes to the January list (~10 min of Sasha's time). *(no action from Sasha now)*
 - 2026-12-22 21:50 MST · Row 30 (#877): no model key needed (live UBB on Lovable gateway, cents a run). Closed.
 - 2026-12-22 21:46 MST · Codex builder: workflow .github/workflows/codex-builder.yml is in; needs secret CODEX_AUTH_JSON_B64 (Sasha's codex login, ~3 min). Then Evolver gives Codex tasks by label «codex».
+- 2026-12-22 21:52 MST · Row 30 (#877): price $3 a run decided by Sasha. Charging needs Stripe (untouched during leave) and a frontier-model key with a spend cap: both his go-ahead, January. Button built for test accounts meanwhile.
