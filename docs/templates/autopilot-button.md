@@ -39,6 +39,7 @@ Derived from how the Autopilot run on #724 went (read the roadmap, take the next
 
 | # | Step | What happens | Gate |
 |---|---|---|---|
+| 2026-12-22 | 0.6.x | «Spec first, code is the last mile» section, linking modus operandi rule 12 (Sasha 22:21 CST) |
 | A0 | **Orient and clock** | Take the time from the clock in MST before anything (never from a browser or from memory). Read the WHOLE «December sequence» table (every row, dependencies, status), every «Step N in detail» block, and `docs/02-strategy/autopilot-pile.md` (Sasha, 2026-12-19 05:54 MST: «ЭТО АРХИВАЖНО!!!»). Check the Hark limit: above 85% only cheap steps | every row has a fresh status at the end of the pass; no status carries a time later than the clock |
 | A1 | **Read** | Read `docs/02-strategy/roadmap.md` (This Week's Scope, Active Backlog, Waiting On) and the entries' own latest-status lines. With the corpus tools, look at the whole before the part (strategic chair, not only hands) | the list of candidate items exists, each with its current status |
 | A2 | **Pick** | Pick by leverage. Scope = what is in the roadmap + what Evolver recommends creating inside this work (Sasha, 2026-12-19 01:35). Never ask Sasha to decide a fork: take the recommendation and mark it *(guess)* | one item or a small set, named in one line |
@@ -153,6 +154,9 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
 | 2026-12-19 | First button pass (run_now 06:26 MST): merged this etalon (#745), stamped every December row | nuance: statuses were stamped 06:40 at 06:29 (clock), Claude's limit left three rows waiting, the button reply lacked % and limit | Wizard: A0, A4 no-idle rule, A12; Checks 7–9 |
+
+## Spec first, code is the last mile
+Sasha, 2026-12-22 22:21 CST: «Это важный инсайт», on «think the task through to the bone for free, so coding is the last mile». Before any paid build (Lovable credits, a builder's quota), Evolver writes the slice spec in the repo to the level of files, components, states and every copy line, with the done check. A builder that knows exactly which files to change does not search the code, and search is what costs most. A spec as exact as code is coded by Evolver itself. Stop where only a live look can answer. The rule lives in `docs/02-strategy/agents-modus-operandi.md`, rule 12; this is a link to it.
 
 ## Changes
 | Date | Version | Change |
