@@ -13,15 +13,22 @@ async function expectUncovered(dialog: Locator) {
 
 test("guest opens the closed Village hall and returns to its door", async ({ page, hasTouch }) => {
   await openGuest(page, "/ru/village");
-  const door = hasTouch ? page.getByTestId("hall-row").getByRole("button") : page.getByTestId("hall-door");
   await expect(page.getByTestId("hall-pin")).toHaveAttribute("data-place-state", "closed");
+  const rowDoor = page.getByTestId("hall-row").getByRole("button");
+  const inRow = await rowDoor.isVisible();
+  const door = inRow ? rowDoor : page.getByTestId("hall-door");
   await expect(door).toBeVisible();
   await expect(door).toContainText("Круг Экскалибура");
-  if (hasTouch) await door.tap();
-  else {
+  if (inRow) {
+    if (hasTouch) await door.tap();
+    else await door.click();
+  } else {
     // The map drifts continuously. Click the visible pin at its current position.
     const box = (await door.boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    if (hasTouch) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
   }
 
   const hall = page.getByTestId("hall-dialog");
