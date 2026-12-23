@@ -58,11 +58,23 @@ export function result(text: string) {
     !Array.isArray(items) ||
     items.length !== 6 ||
     items.some(
-      (x) => typeof x?.text !== "string" || !x.text.trim() || !Number.isFinite(x.score) || x.score < 0 || x.score > 10,
+      (x) =>
+        typeof x?.text !== "string" ||
+        !x.text.trim() ||
+        !Number.isFinite(x.score) ||
+        x.score < 0 ||
+        x.score > 10 ||
+        !Array.isArray(x.sources) ||
+        !x.sources.every((v: string) => ["page", "linkedin", "profile"].includes(v)) ||
+        !x.sources.some((v: string) => v === "page" || v === "linkedin"),
     )
   )
     throw Error("Invalid DNA");
-  return { artifacts: items.map((x) => x.text), scores: items.map((x) => x.score) };
+  return {
+    sources: items.map((x) => x.sources),
+    artifacts: items.map((x) => x.text),
+    scores: items.map((x) => x.score),
+  };
 }
 
 export function reservationAdjustment(hold: number, measuredCost?: number) {
@@ -71,4 +83,33 @@ export function reservationAdjustment(hold: number, measuredCost?: number) {
 
 export function deliveryState(status: string, lease: string | null, now = Date.now()) {
   return status === "sending" && (!lease || Date.parse(lease) <= now) ? "ready" : status;
+}
+
+export type Inputs = { linkedin: string; page: string; pasted: string };
+export function sourceUrl(value: string) {
+  try {
+    const url = new URL(value);
+    if (
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      value.length <= 2048 &&
+      /\.[a-z]{2,}$/i.test(url.hostname)
+    )
+      return url;
+  } catch {
+    /* incomplete form */
+  }
+}
+export function validInputs({ linkedin, page, pasted }: Inputs) {
+  const host = sourceUrl(linkedin)?.hostname;
+  return (
+    !!host &&
+    (host === "linkedin.com" || host.endsWith(".linkedin.com")) &&
+    !!sourceUrl(page) &&
+    typeof pasted === "string" &&
+    Array.from(pasted.trim()).length >= 200 &&
+    pasted.length <= 20000
+  );
 }

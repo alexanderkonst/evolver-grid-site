@@ -44,7 +44,7 @@ export interface ReadinessListItem {
 }
 
 const COLUMNS =
-  "id, user_id, player_name, cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, verdict, door, verdict_line, verdict_signal, verdict_at, verdict_emailed_at, business_dna_runs(status, artifacts, scores)";
+  "id, user_id, player_name, cycle_start, uniqueness, myth, tribe, shift, crossing, signal_a, signal_b, signal_c, signal_d, why_now, edit_count, created_at, updated_at, verdict, door, verdict_line, verdict_signal, verdict_at, verdict_emailed_at, business_dna_runs(status, artifacts, scores, linkedin, page, sources)";
 
 /** Unanswered first (the newest edit on top), then the answered ones, newest first. */
 export function sortReadiness(rows: readonly ReadinessListItem[]): ReadinessListItem[] {
