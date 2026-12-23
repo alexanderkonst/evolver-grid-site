@@ -44,7 +44,7 @@
  * and shown on the readiness strip as a count or a calm dot.
  */
 
-import { getLunarState } from "@/lib/equilibrium-cycles";
+import { getLunarState } from "../../lib/equilibrium-cycles/index.ts";
 
 // ─── Layers (the 8 write surfaces, in cycle order) ──────────────────────
 

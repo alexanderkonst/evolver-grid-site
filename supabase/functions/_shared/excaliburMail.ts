@@ -36,7 +36,7 @@ export const shell = (inner: string): string => `<!DOCTYPE html>
 </body></html>`;
 
 /** Sends one email through Resend. Returns true when Resend accepted it. */
-export async function sendMail(to: string, subject: string, html: string): Promise<boolean> {
+export async function sendMail(to: string, subject: string, html: string, idempotencyKey?: string): Promise<boolean> {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) {
     console.error("[excalibur-mail] RESEND_API_KEY not configured");
@@ -44,7 +44,11 @@ export async function sendMail(to: string, subject: string, html: string): Promi
   }
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+    },
     body: JSON.stringify({ from: FROM_NOTIFICATIONS, to: [to], subject, html }),
   });
   if (!res.ok) console.error("[excalibur-mail] Resend refused", res.status);
