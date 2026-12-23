@@ -6,6 +6,7 @@ import BiologicClock from "@/components/game/BiologicClock";
 import ClockBackdrop from "@/components/game/ClockBackdrop";
 import { InfoPopover } from "./components/InfoPopover";
 import { BirthdayPrompt } from "./components/BirthdayPrompt";
+import { DailyPracticeCard } from "./components/DailyPracticeCard";
 import { useMdlsFlag } from "./useMdlsFlag";
 import { EquilibriumMDLSPage } from "./EquilibriumMDLSPage";
 import { useCycles, formatPhaseEndsAt } from "./hooks/useCycles";
@@ -128,6 +129,14 @@ export const EquilibriumV2Page = () => {
   const [mode, setMode] = useWatchMode();
   const [exportingPdf, setExportingPdf] = useState(false);
   const [birthdayDismissed, setBirthdayDismissed] = useState(false);
+  const [dailyPracticeVisible, setDailyPracticeVisible] = useState(false);
+  useEffect(() => {
+    const card = document.getElementById("daily-practice");
+    if (!card) return;
+    const observer = new IntersectionObserver(([entry]) => setDailyPracticeVisible(entry.isIntersecting));
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [eq.user?.id, eq.loading]);
   const isAttune = mode === "attune";
 
   const activeWorkstream =
@@ -299,7 +308,13 @@ export const EquilibriumV2Page = () => {
         </div>
       </header>
 
-      <SectionAnchorNav mode={mode} />
+      {(eq.user || !eq.loading) && (
+        <DailyPracticeCard key={eq.user?.id ?? "guest"} userId={eq.user?.id} nowMs={nowMs} />
+      )}
+
+      <div className={dailyPracticeVisible ? "hidden" : undefined}>
+        <SectionAnchorNav mode={mode} />
+      </div>
 
       {/*
         Two modes, binary toggle. Spine §11 (round 5 clean binary):
