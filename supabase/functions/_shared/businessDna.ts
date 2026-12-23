@@ -85,7 +85,7 @@ export function deliveryState(status: string, lease: string | null, now = Date.n
   return status === "sending" && (!lease || Date.parse(lease) <= now) ? "ready" : status;
 }
 
-export type Inputs = { linkedin: string; page: string; pasted: string };
+export type Inputs = { linkedin: string; page: string };
 export function sourceUrl(value: string) {
   try {
     const url = new URL(value);
@@ -102,14 +102,11 @@ export function sourceUrl(value: string) {
     /* incomplete form */
   }
 }
-export function validInputs({ linkedin, page, pasted }: Inputs) {
+export function validInputs({ linkedin, page }: Inputs) {
   const host = sourceUrl(linkedin)?.hostname;
-  return (
-    !!host &&
-    (host === "linkedin.com" || host.endsWith(".linkedin.com")) &&
-    !!sourceUrl(page) &&
-    typeof pasted === "string" &&
-    Array.from(pasted.trim()).length >= 200 &&
-    pasted.length <= 20000
-  );
+  return !!sourceUrl(page) && (linkedin === "" || host === "linkedin.com" || !!host?.endsWith(".linkedin.com"));
+}
+
+export function validUpload(file: Pick<File, "name" | "size">) {
+  return /\.(pdf|docx)$/i.test(file.name) && file.size > 0 && file.size <= 10 * 1024 * 1024;
 }
