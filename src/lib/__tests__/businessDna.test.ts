@@ -1,5 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { deliveryState, reservationAdjustment, estimate, gate, monthlyCap, result } from "../../../supabase/functions/_shared/businessDna";
+import {
+  validInputs,
+  deliveryState,
+  reservationAdjustment,
+  estimate,
+  gate,
+  monthlyCap,
+  result,
+} from "../../../supabase/functions/_shared/businessDna";
 
 describe("Business DNA gate", () => {
   const link = "https://buy.stripe.com/test_abc";
@@ -25,10 +33,17 @@ describe("monthly cost cap", () => {
   });
 });
 it("requires exactly six scores and discards any verdict", () => {
-  const items = Array(6).fill({ text: "Draft", score: 10, verdict: "yes" });
-  expect(result(JSON.stringify(items))).toEqual({ artifacts: Array(6).fill("Draft"), scores: Array(6).fill(10) });
+  const items = Array(6).fill({ text: "Draft", score: 10, sources: ["page"], verdict: "yes" });
+  expect(() => result(JSON.stringify(items.map((x) => ({ ...x, sources: ["profile"] }))))).toThrow();
+  expect(result(JSON.stringify(items))).toEqual({
+    sources: Array(6).fill(["page"]),
+    artifacts: Array(6).fill("Draft"),
+    scores: Array(6).fill(10),
+  });
   expect(() => result(JSON.stringify(items.slice(1)))).toThrow();
-  expect(() => result(JSON.stringify([...items.slice(1), { text: "Bad", score: 11 }]))).toThrow();
+  expect(() =>
+    result(JSON.stringify([...items.slice(1), { text: "Bad", sources: ["linkedin"], score: 11 }])),
+  ).toThrow();
 });
 
 it("keeps the reservation on timeout or missing usage until cost is known", () => {
@@ -43,4 +58,15 @@ it("offers retry only for interrupted sends, including old claims without a leas
   expect(deliveryState("sending", lease, 1000)).toBe("ready");
   expect(deliveryState("sending", null)).toBe("ready");
   expect(deliveryState("sent", null)).toBe("sent");
+});
+
+it("requires LinkedIn, a public HTTPS hostname and 200 pasted characters", () => {
+  const fields = { linkedin: "https://www.linkedin.com/in/test", page: "https://example.org", pasted: "x".repeat(200) };
+  expect(validInputs(fields)).toBe(true);
+  for (const change of [
+    { linkedin: "https://linkedin.com.example.org" },
+    { page: "https://127.0.0.1" },
+    { pasted: "x".repeat(199) },
+  ])
+    expect(validInputs({ ...fields, ...change })).toBe(false);
 });

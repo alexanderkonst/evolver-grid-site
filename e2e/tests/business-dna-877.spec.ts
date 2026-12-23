@@ -84,7 +84,8 @@ for (const lang of ["en", "ru", "es"] as const) {
       ],
     }[lang];
     const line = { en: "Try a workshop", ru: "Попробуй практикум", es: "Prueba un taller" }[lang];
-    const dna = { artifacts, scores: [5, 6, 7, 8, 9, 10] };
+    const fields = { linkedin: "https://linkedin.com/in/test", page: "https://example.org", pasted: "x".repeat(200) };
+    const dna = { ...fields, sources: Array(6).fill(["page"]), artifacts, scores: [5, 6, 7, 8, 9, 10] };
     await page.route("**/rest/v1/game_profiles?*", (r) =>
       r.fulfill({
         json: {
@@ -102,7 +103,12 @@ for (const lang of ["en", "ru", "es"] as const) {
     await page.route("**/rest/v1/excalibur_readiness?*", (r) => r.fulfill({ json: [row] }));
     await page.route("**/functions/v1/generate-business-dna", (r) => {
       if (complete && capped) return r.fulfill({ json: { state: "cap" } });
-      if (r.request().postDataJSON().action === "step") step++;
+      const body = r.request().postDataJSON();
+      if (body.action === "validate") {
+        expect(body).toMatchObject(fields);
+        return r.fulfill({ json: { ...fields, revision: "verified", state: "allowed" } });
+      }
+      if (body.action === "step") step++;
       return r.fulfill({
         json: !complete
           ? { state: "hidden" }
@@ -127,6 +133,12 @@ for (const lang of ["en", "ru", "es"] as const) {
     capped = false;
     await page.reload();
     const build = card.getByRole("button", { name: copy.build });
+    await expect(build).toBeDisabled();
+    await card.getByLabel("LinkedIn URL").fill(fields.linkedin);
+    await card.getByLabel(copy.page).fill(fields.page);
+    await card.getByLabel(copy.pasted).fill(fields.pasted.slice(1));
+    await expect(build).toBeDisabled();
+    await card.getByLabel(copy.pasted).fill(fields.pasted);
     await expect(build).toBeEnabled();
     await capture("button", card);
     await build.click();

@@ -101,8 +101,10 @@ const handler = async (req: Request): Promise<Response> => {
         .update({ status: "sending", readiness_id: row.id, lease_until: lease })
         .eq("user_id", user.id)
         .eq("cycle_start", cycleStart)
-        .or(`status.eq.ready,and(status.eq.sending,or(lease_until.is.null,lease_until.lte.${new Date(now).toISOString()}))`)
-        .select("id,artifacts,scores,lease_until")
+        .or(
+          `status.eq.ready,and(status.eq.sending,or(lease_until.is.null,lease_until.lte.${new Date(now).toISOString()}))`,
+        )
+        .select("id,artifacts,scores,linkedin,page,lease_until")
         .maybeSingle();
       if (error) throw error;
       if (!data) return json({ error: "DNA unavailable" }, 409);
@@ -134,7 +136,11 @@ const handler = async (req: Request): Promise<Response> => {
               SIGNALS.map(([k, l]) => block(l, String(row[k] ?? ""))).join("") +
               block("Почему готов сейчас", String(row.why_now ?? "")) +
               (dna
-                ? labels.ru.map((label, i) => block(label + " · " + dna.scores[i] + "/10", dna.artifacts[i])).join("")
+                ? [dna.linkedin, dna.page]
+                    .filter(Boolean)
+                    .map((url) => `<p><a href="${escapeHtml(url)}">${escapeHtml(url)}</a></p>`)
+                    .join("") +
+                  labels.ru.map((label, i) => block(label + " · " + dna.scores[i] + "/10", dna.artifacts[i])).join("")
                 : "") +
               open,
           )
