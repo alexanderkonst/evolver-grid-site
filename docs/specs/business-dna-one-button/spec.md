@@ -10,13 +10,15 @@ Six artifacts (*Sasha*, 22:57 CST): **Uniqueness/Shadow · Myth · Tribe (unique
 
 ## 2. Flow
 1. On the Excalibur page, under the readiness rite (`src/components/excalibur/ReadinessEntry.tsx`), a card «ДНК бизнеса одной кнопкой» appears only when the profile is complete (same gate as readiness today).
-2. Button «Собрать мою ДНК бизнеса · $3» (*Sasha*: $3). Payment: Stripe Payment Link URL from setting `UBB_DNA_PAYMENT_LINK`; while unset (Stripe hold), the button works only for accounts in `UBB_DNA_TEST_EMAILS`, others see «Скоро».
+2. Sources first (*Sasha*, 2026-12-23 10:45 CST: «нам нужно убедиться что они линкдин и личную страницу дадут, и ИИ их возьмет в расчет»). Before the button, two required fields, saved to the profile: LinkedIn URL and personal page URL. LinkedIn blocks robots, so a third required field: «Вставь свой LinkedIn: заголовок и раздел About» (paste, ≥200 chars) *(Evolver, inferred)*. The button stays disabled until all three are filled and the page URL answers.
+2a. Button «Собрать мою ДНК бизнеса · $13» (*Sasha*, 2026-12-23 10:45 CST: «13 долларов норм»; was $3). Payment: Stripe Payment Link URL from setting `UBB_DNA_PAYMENT_LINK` (Stripe hold lifted 2026-12-23); while unset, the button works only for accounts in `UBB_DNA_TEST_EMAILS`, others see «Скоро».
 3. Run: progress line with six steps («Уникальность и тень… Миф… Племя… Переход… Сдвиг… Слоган»), ~2–4 min.
 4. Result screen: six cards, each with its score; button «Отправить Саше на проверку».
 5. Sent → the six go with the readiness answers into Sasha's email (`_shared/excaliburMail.ts`) and the admin list (`src/pages/admin/ExcaliburReadinessAdmin.tsx`); the player sees «На проверке у Саши».
 6. Verdict (existing): «Да, готов» opens the stone. «Пока нет» now carries one door chosen by Sasha: group online FMF / Excalibur session (default, *Sasha* 22:53) · quiz · Uniqueness session · AI training · build · their modules. Player sees the door and his line. Re-run allowed once per moon.
 
 ## 3. Model (Evolver's recommendation)
+- Inputs to both steps: profile + personal page text (server fetch, HTML stripped, ≤20k chars) + pasted LinkedIn text. Each artifact names which sources it used (`sources: [profile, page, linkedin]`); step B rejects and rewrites any artifact that ignores both page and LinkedIn. Sasha's mail and admin show the two links beside the six.
 - Step A: cheap model (current gateway model used by UBB, prompts from `supabase/functions/_shared/ubb-prompts.ts` for these six) drafts all six in order, each seeing the previous.
 - Step B: one flagship call (Claude Opus 5.6, `ANTHROPIC_API_KEY` in Supabase secrets) reads profile + six drafts together, returns improved six + score each, as JSON.
 - No key set → step B uses the gateway's strongest available model; the run still completes.
@@ -41,4 +43,4 @@ Six artifacts (*Sasha*, 22:57 CST): **Uniqueness/Shadow · Myth · Tribe (unique
 - Soon (no payment yet): «Скоро» · «Soon» · «Pronto»
 
 ## 6. Done when
-Incomplete profile → no card · test account → run → six cards with scores saved · send → Sasha's mail and admin show them, compare view ≥2 founders · «Пока нет» + door → player sees door and line · cap reached → «Скоро снова» + one email · RU/EN/ES · six Bar checks of the roadmap.
+Incomplete profile → no card · missing LinkedIn, page or pasted LinkedIn text → button disabled · every artifact lists page or linkedin in its sources · test account → run → six cards with scores saved · send → Sasha's mail and admin show them, compare view ≥2 founders · «Пока нет» + door → player sees door and line · cap reached → «Скоро снова» + one email · RU/EN/ES · six Bar checks of the roadmap.
