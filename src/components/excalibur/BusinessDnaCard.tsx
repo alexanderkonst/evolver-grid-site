@@ -50,6 +50,26 @@ export default function BusinessDnaCard({
       active = false;
     };
   }, [lang]);
+  useEffect(() => {
+    if (reply?.state !== "sending") return;
+    let active = true;
+    let timer = window.setTimeout(refresh, 15_000);
+    async function refresh() {
+      try {
+        const next = await request("status", lang);
+        if (!active) return;
+        setReply(next);
+        if (next.state !== "sending") return;
+      } catch {
+        // A missed status check says nothing about delivery. Try again next tick.
+      }
+      if (active) timer = window.setTimeout(refresh, 15_000);
+    }
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [lang, reply?.state]);
   async function act() {
     setBusy(true);
     setFailed(false);
