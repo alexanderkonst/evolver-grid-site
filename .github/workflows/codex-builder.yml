@@ -50,7 +50,15 @@ jobs:
           git checkout -b "codex/issue-$ISSUE-${{ github.run_id }}"
           gh issue comment "$ISSUE" --body "Codex started: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Codex builds
-        run: codex exec --full-auto --skip-git-repo-check "$(cat /tmp/task.md)" | tee /tmp/codex.log
+        run: |
+          set -o pipefail
+          codex exec --help | head -60
+          if codex exec --help | grep -q -- '--dangerously-bypass-approvals-and-sandbox'; then
+            MODE="--dangerously-bypass-approvals-and-sandbox"
+          else
+            MODE="--sandbox danger-full-access"
+          fi
+          codex exec $MODE --skip-git-repo-check "$(cat /tmp/task.md)" 2>&1 | tee /tmp/codex.log
       - name: Open the PR
         run: |
           git config user.name "codex-builder"
