@@ -27,7 +27,9 @@ Every free agent works on its own surface at the same time; nobody waits for Cla
 | Agent | Takes | Never takes | How to call |
 |---|---|---|---|
 | Claude (@claude) | Site code in `src/`, core flows, features across many files, fixes after a judge FAIL | Lovable-only backend steps | `@claude` in the issue |
-| Codex | Failing tests, QA failures (row 1), small typed fixes, refactors in one folder | Core flows, design decisions | `@codex` in the issue or PR comment (Codex GitHub app) |
+| Codex (GitHub) | `@codex review` on a PR | Sasha's ChatGPT plan | builds unavailable from issues and from PR comments (bot replies, tested 2026-12-22 22:29 CST on draft PR #876) | reviews of PRs |
+| Codex (CLI on Sasha's Mac) | `codex` CLI through OpenClaw on «Sasha's MacBook Air», signed in with his ChatGPT plan | Sasha's ChatGPT plan, no extra cost | only while the Mac is awake and connected; CLI install and sign-in not yet checked | code slices, tests |
+| Codex (web) | chatgpt.com/codex | Sasha's ChatGPT plan | Hark's browser is blocked there | code slices, when Sasha starts one |
 | Gemini (@gemini-cli) | Docs batches (row 16 inventory), dependency bumps, isolated scripts, test writing | Anything a person sees, core flows | `@gemini-cli` in a new issue body or an issue comment; workflow `.github/workflows/gemini-agent.yml` opens a PR on a `gemini/` branch (CI does not auto-run on it: re-run checks or push an empty commit) |
 | Lovable | Backend in Lovable Cloud: migrations, edge-function deploys, secrets; one live visual polish of a single screen when seeing it live matters; Publish | Work Claude can do through GitHub | Lovable project d60f1762, one session at a time |
 
