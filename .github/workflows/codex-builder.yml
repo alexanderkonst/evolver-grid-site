@@ -60,13 +60,15 @@ jobs:
           if git diff --cached --quiet; then gh issue comment "$ISSUE" --body "Codex finished with no changes. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; exit 0; fi
           git commit -m "Codex: issue #$ISSUE"
           git push -u origin HEAD
-          tail -c 3000 /tmp/codex.log > /tmp/summary.md
-          gh pr create --title "Codex: #$ISSUE $(gh issue view $ISSUE --json title --jq .title)" --body "Closes #$ISSUE. Built by Codex (ChatGPT plan) via the Codex builder workflow.
-
-Last lines of the Codex log:
-\`\`\`
-$(cat /tmp/summary.md)
-\`\`\`"
+          {
+            echo "Closes #$ISSUE. Built by Codex (ChatGPT plan) via the Codex builder workflow."
+            echo
+            echo "Last lines of the Codex log:"
+            echo '```'
+            tail -c 3000 /tmp/codex.log
+            echo '```'
+          } > /tmp/pr-body.md
+          gh pr create --title "Codex: #$ISSUE $(gh issue view $ISSUE --json title --jq .title)" --body-file /tmp/pr-body.md
       - name: Warn if sign-in lapsed
         if: failure()
         run: gh issue comment "$ISSUE" --body "Codex run failed. If the log says the sign-in expired, CODEX_AUTH_JSON_B64 needs a fresh codex login. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
