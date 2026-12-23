@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { estimate, gate, monthlyCap, result } from "../../../supabase/functions/_shared/businessDna";
+import { deliveryState, reservationAdjustment, estimate, gate, monthlyCap, result } from "../../../supabase/functions/_shared/businessDna";
 
 describe("Business DNA gate", () => {
   const link = "https://buy.stripe.com/test_abc";
@@ -29,4 +29,18 @@ it("requires exactly six scores and discards any verdict", () => {
   expect(result(JSON.stringify(items))).toEqual({ artifacts: Array(6).fill("Draft"), scores: Array(6).fill(10) });
   expect(() => result(JSON.stringify(items.slice(1)))).toThrow();
   expect(() => result(JSON.stringify([...items.slice(1), { text: "Bad", score: 11 }]))).toThrow();
+});
+
+it("keeps the reservation on timeout or missing usage until cost is known", () => {
+  expect(reservationAdjustment(0.8)).toBe(0);
+  expect(reservationAdjustment(0.8, 0.6)).toBeCloseTo(-0.2);
+  expect(reservationAdjustment(0.8, 0)).toBe(-0.8);
+});
+
+it("offers retry only for interrupted sends, including old claims without a lease", () => {
+  const lease = new Date(1000).toISOString();
+  expect(deliveryState("sending", lease, 999)).toBe("sending");
+  expect(deliveryState("sending", lease, 1000)).toBe("ready");
+  expect(deliveryState("sending", null)).toBe("ready");
+  expect(deliveryState("sent", null)).toBe("sent");
 });

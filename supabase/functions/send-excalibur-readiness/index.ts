@@ -94,13 +94,15 @@ const handler = async (req: Request): Promise<Response> => {
     // Claim this edit before sending, so two presses at once cannot send two emails. A failed send gives the claim back.
     let dna;
     if (sendingDna) {
+      const now = Date.now();
+      const lease = new Date(now + 120_000).toISOString();
       const { data, error } = await admin
         .from("business_dna_runs")
-        .update({ status: "sending", readiness_id: row.id })
+        .update({ status: "sending", readiness_id: row.id, lease_until: lease })
         .eq("user_id", user.id)
         .eq("cycle_start", cycleStart)
-        .eq("status", "ready")
-        .select("id,artifacts,scores")
+        .or(`status.eq.ready,and(status.eq.sending,or(lease_until.is.null,lease_until.lte.${new Date(now).toISOString()}))`)
+        .select("id,artifacts,scores,lease_until")
         .maybeSingle();
       if (error) throw error;
       if (!data) return json({ error: "DNA unavailable" }, 409);
@@ -143,15 +145,22 @@ const handler = async (req: Request): Promise<Response> => {
     // A refusal and a thrown network or TLS failure both give the claim back, so the next open retries.
     let ok = false;
     try {
-      ok = await sendMail(SASHA_EMAIL, subject, html);
+      ok = await sendMail(SASHA_EMAIL, subject, html, dna ? `business-dna/${dna.id}` : undefined);
     } catch (sendErr) {
       console.error("[send-excalibur-readiness] send failed", sendErr);
     }
     if (dna) {
       await admin
         .from("business_dna_runs")
-        .update(ok ? { status: "sent", sent_at: new Date().toISOString() } : { status: "ready", readiness_id: null })
+        .update({
+          lease_until: null,
+          ...(ok ? { status: "sent", sent_at: new Date().toISOString() } : { status: "ready", readiness_id: null }),
+        })
         .eq("id", dna.id)
+        .eq("status", "sending")
+        .eq("lease_until", dna.lease_until)
+        .select("id")
+        .single()
         .throwOnError();
       if (!ok) return json({ error: "Email was not sent" }, 502);
       await admin

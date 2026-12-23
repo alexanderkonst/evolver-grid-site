@@ -64,3 +64,11 @@ export function result(text: string) {
     throw Error("Invalid DNA");
   return { artifacts: items.map((x) => x.text), scores: items.map((x) => x.score) };
 }
+
+export function reservationAdjustment(hold: number, measuredCost?: number) {
+  return measuredCost === undefined ? 0 : measuredCost - hold;
+}
+
+export function deliveryState(status: string, lease: string | null, now = Date.now()) {
+  return status === "sending" && (!lease || Date.parse(lease) <= now) ? "ready" : status;
+}

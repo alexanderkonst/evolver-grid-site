@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { cycleStartMs } from "../../../src/modules/equilibrium/phasePlan.ts";
 import { AI_GATEWAY_URL, ARTIFACT_CONFIGS, MODEL } from "../_shared/ubb-prompts.ts";
 import { corsHeaders, json, SASHA_EMAIL, sendMail } from "../_shared/excaliburMail.ts";
-import { gate, monthlyCap, estimate, labels, result } from "../_shared/businessDna.ts";
+import { deliveryState, reservationAdjustment, gate, monthlyCap, estimate, labels, result } from "../_shared/businessDna.ts";
 
 const env = (key: string) => Deno.env.get(key) ?? "";
 const prompts = ["uniqueness", "myth", "tribe", "session_bridge", "promise", "packaging"] as const;
@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       .maybeSingle()
       .throwOnError();
     if (existing && existing.status !== "drafting")
-      return json({ state: existing.status, artifacts: existing.artifacts, scores: existing.scores });
+      return json({ state: deliveryState(existing.status, existing.lease_until), artifacts: existing.artifacts, scores: existing.scores });
     if (access === "soon") return json({ state: access });
     const month = new Date().toISOString().slice(0, 7) + "-01";
     async function budget(reserve = 0, adjust = 0) {
@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
       .throwOnError();
     if (!lock) return json({ error: "Busy" }, 409);
     let reserved = false,
-      cost = 0,
+      cost: number | undefined,
       input = 0,
       output = 0;
     try {
@@ -167,14 +167,13 @@ Deno.serve(async (req) => {
       });
       if (!response.ok) throw Error("Provider failed");
       const data = await response.json();
-      input = data.usage.input_tokens ?? data.usage.prompt_tokens;
-      output = data.usage.output_tokens ?? data.usage.completion_tokens;
-      if (!Number.isSafeInteger(input) || !Number.isSafeInteger(output)) {
+      input = data.usage?.input_tokens ?? data.usage?.prompt_tokens;
+      output = data.usage?.output_tokens ?? data.usage?.completion_tokens;
+      if (!Number.isSafeInteger(input) || !Number.isSafeInteger(output) || input < 0 || output < 0) {
         input = output = 0;
-        cost = hold;
         throw Error("Missing usage");
       }
-      cost = typeof data.usage.cost === "number" ? data.usage.cost : estimate(input, output, step, anthropic);
+      cost = Number.isFinite(data.usage?.cost) && data.usage.cost >= 0 ? data.usage?.cost : estimate(input, output, step, anthropic);
       const text = (
         anthropic
           ? data.content.find((x: { type: string }) => x.type === "text")?.text
@@ -191,13 +190,13 @@ Deno.serve(async (req) => {
         .update({
           tokens_in: run.tokens_in + input,
           tokens_out: run.tokens_out + output,
-          cost_usd: Number(run.cost_usd) + cost,
+          cost_usd: Number(run.cost_usd) + (cost ?? (reserved ? hold : 0)),
           lease_until: null,
         })
         .eq("id", run.id)
         .eq("lease_until", lease)
         .throwOnError();
-      if (reserved) await budget(0, cost - hold);
+      if (reserved) await budget(0, reservationAdjustment(hold, cost));
     }
   } catch {
     return json({ error: "Business DNA unavailable" }, 502);
