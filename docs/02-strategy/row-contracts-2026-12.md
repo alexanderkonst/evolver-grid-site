@@ -1,6 +1,6 @@
 # Row contracts: December sequence (2026-12)
 
-`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.2 · Roadmap row 15 (a), issue #766`
+`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.3 · Roadmap row 15 (a), issue #766`
 
 One line per open row of the «December sequence» table in [roadmap.md](./roadmap.md), in rule 11 form (**Когда · Было: мог · Стало: могу**), plus the acceptance checks the judge reads. The table cells are not edited; this file sits beside them. The judge ([autopilot-button.md §1.2](../templates/autopilot-button.md)) checks the contract and the six Bar conditions before any row becomes «done». Whoever builds a row never judges it.
 
@@ -109,7 +109,7 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - Five symbols, each one tap to its place, the same on mobile; old redirects kept.
 
 ## Row 8d · Treasure at the waterfall
-**Когда** прихожу к водопаду в Деревне · **Было:** мог увидеть только камень · **Стало:** могу увидеть сундук с сокровищем *(guess: урожай луны на этапе Celebrating)* в лучах солнца сквозь брызги.
+**Когда** прихожу к водопаду в Деревне · **Было:** мог увидеть только камень · **Стало:** могу увидеть сундук с сокровищем *(Sasha, 2026-12-22 15:00 MST, row 29: одно предложение уникальности человека, кристалл; the earlier guess «урожай луны на этапе Celebrating» is dropped)* в лучах солнца сквозь брызги.
 
 **Acceptance checks**
 - Step one: Evolver recommends the place in the Village and what the chest holds; the recommendation is in the pile.
@@ -183,7 +183,7 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 
 **Acceptance checks**
 - The judge step is written into `docs/templates/autopilot-button.md` (§1.2, step A7a, Check 12).
-- Contracts exist on all open rows (this file; rows 17, 18, 19 added after the judge FAIL of 2026-12-19 17:15 MST).
+- Contracts exist on all open rows (this file; rows 17, 18, 19 added after the judge FAIL of 2026-12-19 17:15 MST; rows 21, 22, 23, 24, 26, 27, 28, 29, 30 added 2026-12-23 after the judge FAIL of 2026-12-19 19:28 MST, so every row of the December table now has a contract here, done rows included from 20 on).
 - `AGENTS.md` exists at the repo root and points to the router, the Bar and the judge rule.
 - First row judged: one real verdict is linked from a row. **Not yet met**, so the row stays in progress.
 
@@ -239,6 +239,51 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - No existing status cell is changed; the row is not marked done (the judge does that).
 - Docs only; Bar 6 not applicable.
 
+## Row 21 · Course packaging etalon: Intro and Outro for every course
+**Когда** автор или игрок проходит курс · **Было:** мог пройти курс без вступления и без итога, не зная его цели и своего сдвига · **Стало:** могу получить Intro до курса и Outro после, оценить свой сдвиг от 1 до 10 и описать его своими словами, а сдвиг встаёт на дерево навыков.
+
+**Acceptance checks**
+- **Part 1, etalon (judged PASS 2026-12-19 19:28 MST, [verdict](./judge-verdicts.md#row-21)):** `docs/templates/course-packaging.md` exists, is listed in the template router and registry with its checks, and links back from course-as-app and course-update.
+- **Part 2, packaging** starts only after the ten YouTube-training courses are built ([trainings-bundles.md](../specs/shop/trainings-bundles.md)), then all courses are packaged in one wave: first the courses already on the platform (Nature and the recent ones), then each new one.
+- Every packaged course has an Intro and an Outro video, each ≤ 2 min (target 1.5–2).
+- The Intro names the goal, the shift in rule 11 (Когда · Было: мог · Стало: могу), the named steps and why the modules go in this order.
+- The Outro repeats them, asks the 1–10 shift rating and «how the shift happened, in your words».
+- A test player's rating and words are saved (one record per person and course) and the course's shift shows on the skill tree.
+- Bar 6 applies to part 2: one packaged course walked live, phone and desktop.
+- **Judge:** a separate judge agent that did not build the packaging; part 2 is judged per wave, the row is «done» only when part 2 passes.
+
+## Row 22 · Product card in three lines
+**Когда** выбираю продукт в магазине или курс · **Было:** мог видеть название и цену, но не понимал, для кого это, как это устроено и что изменится · **Стало:** могу прочитать на карточке три короткие строки: для кого, как это устроено и какой сдвиг.
+
+**Acceptance checks**
+- Both etalons (shop and course-as-app) name the three lines (For whom · How it works · The shift) with their checks.
+- Every live card in /shop and in the learning space (Academy landing, course list) shows all three lines in EN, RU and ES (Для кого / Как это устроено / Сдвиг; Para quién / Cómo funciona / El cambio).
+- The shift line is in rule 11 form (EN «When … · Was: I could … · Now: I can …»).
+- No card runs over three short lines; no raw keys, no English leaks in RU/ES on those cards.
+- Not in scope (Sasha, 2026-12-19 18:57 MST): personal board of directors, paid channel, accelerator.
+- Bar 6: walked live, phone and desktop, EN/RU/ES.
+- **Judge:** a separate judge agent with an independent browser reviewer. *(Contract written 2026-12-23 after the row was judged PASS on 2026-12-20 18:10 MST, from the row's own text and its [verdicts](./judge-verdicts.md#row-22); it changes nothing in that verdict.)*
+
+## Row 23 · Shifts register as the calibration surface
+**Когда** я или судья хотим сверить сделанное с эталоном · **Было:** мог найти сдвиги только россыпью по строкам, модулям и курсам · **Стало:** могу открыть один реестр сдвигов и увидеть у каждого сдвига его формулу, строку, судью и вердикт.
+
+**Acceptance checks**
+- One register file ([shifts-register-2026-12.md](./shifts-register-2026-12.md)) named in the router.
+- Every shift of the December rows is listed with its row and its verdict link, or «not judged».
+- No shift without a rule 11 line.
+- Gap row of row 20, Evolver's proposal *(guess)* until Sasha confirms. Docs only; Bar 6 not applicable.
+- **Judge:** a separate judge agent. *(Contract copied 2026-12-23 from the row, where it was written when the row was added; row judged PASS 2026-12-22 03:58 MST.)*
+
+## Row 24 · Ultra fast learning in Настройка
+**Когда** я или строитель модуля настраиваю моего ИИ · **Было:** мог настраивать его долго и заново на каждом шаге · **Стало:** могу получить настройку за несколько ответов и увидеть, что ИИ запомнил.
+
+**Acceptance checks**
+- One definition file ([ultra-fast-learning-my-ai-2026-12.md](./ultra-fast-learning-my-ai-2026-12.md)) with Sasha's sheet words quoted and Evolver's reading marked *(guess)*.
+- The second audience (module builders) is named.
+- One smallest slice is proposed with its own acceptance check; no build before the definition.
+- Docs only; Bar 6 not applicable.
+- **Judge:** a separate judge agent. *(Contract copied 2026-12-23 from the row; row judged PASS 2026-12-22 03:58 MST.)*
+
 ## Row 25 · One launch sequence for players and Theory-of-Everything scientists
 **Когда** игрок или учёный, работающий над Теорией Всего, впервые заходит в проект · **Было:** мог увидеть путь игрока и не видеть, где в нём учёный · **Стало:** могу пройти один и тот же стартовый путь и в конце выйти в своё: игрок на линию Уникальности, учёный в модули Теории Всего.
 
@@ -249,6 +294,60 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - Nothing sent (hold list): the Wave 1 invitation (910 people) stays a draft, the sequence is not published to anyone, nothing before 2027-01-05.
 - `supabase/functions/mcp/index.ts` untouched; the roadmap status cell is written by the autopilot, not by the builder.
 - Gap row of row 20, Evolver's proposal *(guess)* until Sasha confirms. Depends on rows 4b and 17 (and 18). Docs only; Bar 6 not applicable. Judge PASS.
+
+## Row 26 · Site logo from our hand-drawn logos, in gold
+**Когда** открываю сайт или вижу ссылку на него · **Было:** мог видеть геометрический медальон и мутный значок на вкладке · **Стало:** могу узнать проект по нашему рисованному знаку в золоте: в шапке, на вкладке, на иконке приложения и в превью ссылки.
+
+**Acceptance checks**
+- The gold hand-drawn mark is live in the header on EN, RU and ES and on mobile, and it is the only logo (no medallion beside it).
+- Favicon, app icon and share image are updated; the share image is v7 (mark + name, no tagline; Sasha, 2026-12-20 13:11).
+- Transparent background; crisp at 16 px and 512 px; no dark outline or plate around the mark in any language version.
+- The hand-drawn shape is not flattened (originals kept, per RESTORATION.md and DECISIONS.md); which mark goes where is logged in DECISIONS.md as *(guess)*.
+- Before/after kept; cult check; Bar 6 walked live, phone and desktop.
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 27 · J8 without a 1:1 with Sasha
+**Когда** я думаю, вступать ли в круг · **Было:** мог только поверить сайту или просить час у основателя · **Стало:** могу сам увидеть, спросить и решить, готов ли я.
+
+**Acceptance checks**
+- No link to Sasha's personal calendar anywhere in the journey; Sasha 1:1 exists only as the paid session in the shop.
+- Step 8 completes with no Sasha in the loop: short recorded video, questions to My AI, «ready for FMF?» (Да opens FMF, Пока нет retries next moon); the group call shows only if a host exists.
+- RU/ES; the six Bar checks, walked live.
+- **Judge:** a separate judge agent. *(Contract copied 2026-12-23 from the row; row judged PASS 2026-12-20 23:20 MST.)*
+
+## Row 28 · One stone: pyramid stone + neon stone
+**Когда** подхожу к камню Экскалибура на сайте · **Было:** мог видеть нарисованный, сказочный камень · **Стало:** могу видеть один настоящий камень, в котором соединены камень-пирамида и неоновый камень, а меч, трещины и кнопка работают как раньше.
+
+**Acceptance checks**
+- On phone and desktop the stone reads as one real, photographic stone with the pyramid in it, not a fantasy render (references: mossy stone in [excalibur-stone/inspiration](../specs/excalibur-stone/inspiration/README.md), pyramid and neon stone photos per [Sasha's note](../specs/village/treasure-waterfall/sasha-note-2026-12-22/README.md)).
+- The sword, the three cracks and the button of 4.1 still work (signals A–D, open stone, booking).
+- Before/after kept; the six Bar checks, walked live.
+- Waits on the pyramid photo from Sasha.
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 29 · Treasure ritual at the waterfall: map place + close-up
+**Когда** моя уникальность найдена *(guess: top talent saved)* и я прихожу в Деревню · **Было:** мог прочитать её только в профиле · **Стало:** могу найти место ритуала на карте Деревни, открыть водопад крупным планом, открыть сундук и прочитать своё одно предложение, кристалл.
+
+**Acceptance checks**
+- (a) The ritual place is marked on the shared Village map, at the place row 8d chose ([place.md](../specs/village/treasure-waterfall/place.md)), on every light of the map.
+- (b) Opening it shows the waterfall close-up from [the photos](../specs/village/treasure-waterfall/inspiration/README.md), with a chest instead of the stone, lit gold from behind through the spray, the gorge in shadow (the 8d effect).
+- (c) Inside the chest is the player's Uniqueness in one sentence (the crystal), the player's own sentence, not a stock one.
+- A test player finds the place on the map, opens the close-up, opens the chest and reads their sentence; phone and desktop.
+- The six Bar checks. Waits on 8d and the chest photo from Sasha.
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 30 · One-button UBB business artifacts beside the readiness answers
+**Когда** я прошёл профиль и нажал «Я готов вытащить меч» · **Было:** мог только ответить на вопросы готовности · **Стало:** могу одной кнопкой собрать свои бизнес-артефакты (UBB), и Саша видит их рядом с моими ответами, сравнивает с другими фаундерами и выносит вердикт.
+
+**Acceptance checks** (from issue [#877](https://github.com/alexanderkonst/evolver-grid-site/issues/877) and [the spec](../specs/business-dna-one-button/spec.md))
+- Profile incomplete → no button; full profile → one button.
+- Button → the artifacts are saved to the player's record and appear in the readiness email and admin list beside the answers.
+- Admin compare view shows at least two founders side by side.
+- Sasha's «Пока нет» with one chosen door (quiz · Uniqueness session · AI training · Excalibur session · build · their modules) → the player sees that door and his line.
+- The model never gives a verdict; Sasha's verdict stays the check. RU/EN/ES copy.
+- The model run stays off for real players until Sasha's model-key and money decision; until then it is checked on a test account, and the row says how a judge gets one.
+- Evidence for a judge who cannot write profile data: an e2e run on a test account against the live site with screenshots (desktop and phone 390) on #877.
+- **Judge:** a separate judge agent; the build is accepted by evidence on a test account, Sasha's verdict on real founders stays outside the judge.
 
 ---
 
