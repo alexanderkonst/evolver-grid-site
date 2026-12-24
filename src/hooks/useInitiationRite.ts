@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { riteStepId, type RiteBeat, type RiteId } from "@/data/initiationRites";
+import { RITE_STEP_PREFIX, riteStepId, type RiteBeat, type RiteId } from "@/data/initiationRites";
 import { cleanRiteText, marksFrom, returnSentence, riteStage, type RiteMarks, type RiteRow, type RiteStage } from "@/lib/initiationRite";
 
 /**
@@ -8,7 +8,7 @@ import { cleanRiteText, marksFrom, returnSentence, riteStage, type RiteMarks, ty
  *
  * Where the beats live: the existing `module_choices` table, one row per beat (`rite-<id>-door`,
  * `rite-<id>-act`, `rite-<id>-return`). Own rows only (RLS); a row is written once and stays as written,
- * like a choice. No migration. The act's row is written when the player presses «Сделал»: its
+ * like a choice. No migration. The act's row is written when the player presses «Сделано»: its
  * `created_at` is the date the act was marked done.
  *
  * An empty door answer writes nothing (the table needs at least one character). That the player stepped
@@ -40,6 +40,8 @@ const writeEntered = (userId: string, rite: RiteId) => {
 };
 
 export interface InitiationRiteApi {
+  guest: boolean;
+  savePlan: (act: string) => Promise<boolean>;
   status: "loading" | "ready" | "failed";
   stage: RiteStage;
   marks: RiteMarks;
@@ -49,7 +51,7 @@ export interface InitiationRiteApi {
   writeFailed: boolean;
   /** Вход: the answer may be empty. */
   enter: (answer: string) => Promise<boolean>;
-  /** Порог: «Сделал». `actText` is the act as the player read it. */
+  /** Порог: «Сделано». `actText` is the act as the player wrote it. */
   markDone: (actText: string) => Promise<boolean>;
   /** Возвращение: the sentence after «Теперь я могу…» (the stem is stripped if typed). Must not be empty. */
   keepReturn: (sentence: string) => Promise<boolean>;
@@ -72,14 +74,15 @@ export function useInitiationRite(rite: RiteId): InitiationRiteApi {
       const { data } = await supabase.auth.getSession();
       const uid = data.session?.user.id ?? null;
       if (!live) return;
-      if (!uid) return setStatus("failed"); // the route is behind RequireAuth; a lost session reads as «try again»
+      if (!uid) return setStatus("ready");
       setUserId(uid);
       setEntered(readEntered(uid, rite));
       const { data: found, error } = await supabase
         .from("module_choices")
         .select(COLUMNS)
         .eq("user_id", uid)
-        .in("step_id", (["door", "act", "return"] as const).map((b) => riteStepId(rite, b)));
+        .like("step_id", `${RITE_STEP_PREFIX}${rite}-%`)
+        .order("created_at", { ascending: false });
       if (!live) return;
       if (error) return setStatus("failed");
       setRows((found ?? []) as RiteRow[]);
@@ -95,7 +98,9 @@ export function useInitiationRite(rite: RiteId): InitiationRiteApi {
   const write = useCallback(
     async (beat: RiteBeat, text: string): Promise<boolean> => {
       if (!userId) return false;
-      const stepId = riteStepId(rite, beat);
+      // Choices are insert-only. A revised plan gets a new row, never a completion date.
+      const key = riteStepId(rite, beat);
+      const stepId = beat === "plan" ? `${key}-${Date.now()}` : key;
       setBusy(true);
       setWriteFailed(false);
       try {
@@ -121,7 +126,7 @@ export function useInitiationRite(rite: RiteId): InitiationRiteApi {
           setWriteFailed(true);
           return false;
         }
-        setRows((prev) => [...prev.filter((r) => r.step_id !== stepId), data as RiteRow]);
+        setRows((prev) => [data as RiteRow, ...prev.filter((r) => r.step_id !== stepId)]);
         return true;
       } catch {
         setWriteFailed(true);
@@ -158,6 +163,11 @@ export function useInitiationRite(rite: RiteId): InitiationRiteApi {
 
   const marks = marksFrom(rite, rows);
   return {
+    guest: !userId,
+    savePlan: async (act) => {
+      const text = cleanRiteText(act);
+      return !text || text === marks.plan?.text || write("plan", text);
+    },
     status,
     stage: riteStage(marks, entered),
     marks,

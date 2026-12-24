@@ -549,7 +549,7 @@ const GlobalChrome = () => {
   return (
     <>
       {!isHeroQuiz && <SiteLogo />}
-      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
+      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && !location.pathname.startsWith("/rite/") && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
 
       <TitleManager />
       <ScrollRestoration />
@@ -925,7 +925,7 @@ const App = () => (
                   {/* THE PATH — fully public one-page value ladder. No auth or ZoG prerequisite. */}
                   <Route path="/path" element={<PathPage />} />
                   {/* Roadmap 4.2: myth and mission as a rite (Вход · Порог · Возвращение). No shell: the screen is the door. */}
-                  <Route path="/rite/:level" element={<RequireAuth><RitePage /></RequireAuth>} />
+                  <Route path="/rite/:level" element={<RitePage />} />
                   {/* MY ARTIFACTS — user's unique-business artifacts grouped by step. RLS-scoped. */}
                   <Route path="/my-artifacts" element={<RequireAuth><MyArtifactsPage /></RequireAuth>} />
                   {/* LEARN Space (was Transformation) */}

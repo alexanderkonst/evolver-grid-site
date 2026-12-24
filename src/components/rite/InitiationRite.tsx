@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { RITE_COPY, type RiteDef } from "@/data/initiationRites";
+import { Link, useNavigate } from "react-router-dom";
+import { RITE_COPY, ritePath, type RiteDef } from "@/data/initiationRites";
 import type { InitiationRiteApi } from "@/hooks/useInitiationRite";
 import { useFocusMode } from "@/lib/focusMode";
-import { RITE_TEXT_MAX } from "@/lib/initiationRite";
+import { RITE_TEXT_MAX, returnSentence } from "@/lib/initiationRite";
 import type { LineLang } from "@/lib/uniquenessLine";
 import "./InitiationRite.css";
 
@@ -12,7 +12,7 @@ import "./InitiationRite.css";
  * Grammar and copy rules: docs/templates/game-level.md §9.
  *
  *   Вход         the promise («Откроется: могу …»), one question, one field, what it costs. Empty is fine.
- *   Порог        one act in life. «Сделал» marks it with today's date. Nothing on the screen while the player is in life.
+ *   Порог        one act in life. «Сделано» marks it with today's date. Nothing on the screen while the player is in life.
  *   Возвращение  the date of the act, the rule-11 line as the frame, the stem «Теперь я могу…», one field.
  *   (passed)     the sentence as it now sits on the line, and one next door.
  *
@@ -54,8 +54,20 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
   const headingId = useId();
   const fieldId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
-  const [door, setDoor] = useState("");
-  const [said, setSaid] = useState("");
+  const navigate = useNavigate();
+  const draftKey = "rite-entry:" + rite.id;
+  const [door, setDoor] = useState(() => {
+    try {
+      const draft = sessionStorage.getItem(draftKey);
+      return draft ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const [signIn, setSignIn] = useState(false);
+  const [plan, setPlan] = useState<string>();
+  const act = plan ?? api.marks.plan?.text ?? "";
+  const [said, setSaid] = useState(c("stem"));
   const stage = api.status === "ready" ? api.stage : api.status;
   // Everything that is not the rite steps aside (the floating chat launcher), as on the reveal (#605 A3).
   useFocusMode(true);
@@ -107,7 +119,17 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
   if (stage === "door") {
     const submit = (e: FormEvent) => {
       e.preventDefault();
-      if (!api.busy) void api.enter(door);
+      if (api.busy) return;
+      if (api.guest) {
+        setSignIn(true);
+        try { sessionStorage.setItem(draftKey, door); } catch { /* storage disabled */ }
+        return;
+      }
+      void api.enter(door).then((saved) => {
+        if (saved) {
+          try { sessionStorage.removeItem(draftKey); } catch { /* storage disabled */ }
+        }
+      });
     };
     return (
       <main className="rite" data-beat="door" lang={lang}>
@@ -125,14 +147,20 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
             maxLength={RITE_TEXT_MAX}
             placeholder={rite.placeholder[lang]}
             value={door}
-            onChange={(e) => setDoor(e.target.value)}
+            onChange={(e) => { setDoor(e.target.value); setSignIn(false); }}
           />
           <p className="rite__cost">{c("doorCost")}</p>
           {failedLine}
           <div className="rite__actions">
-            <button type="submit" className="rite__go" disabled={api.busy}>
-              {c("enter")}
-            </button>
+            {signIn ? (
+              <Link className="rite__go" to={`/auth?redirect=${encodeURIComponent(ritePath(rite.id))}`}>
+                {c("signIn")}
+              </Link>
+            ) : (
+              <button type="submit" className="rite__go" disabled={api.busy}>
+                {c("enter")}
+              </button>
+            )}
             {leave(c("notNow"))}
           </div>
         </form>
@@ -152,21 +180,33 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
             </figure>
           ) : null}
           <h1 id={headingId} className="rite__act" ref={heading} tabIndex={-1}>
-            {rite.act[lang]}
+            <label htmlFor={fieldId}>{rite.act[lang]}</label>
           </h1>
-          <p className="rite__cost">{rite.actCost[lang]}</p>
+          <input
+            id={fieldId}
+            className="rite__field"
+            value={act}
+            maxLength={RITE_TEXT_MAX}
+            onChange={(e) => setPlan(e.target.value)}
+          />
           <p className="rite__quiet">{c("inLife")}</p>
           {failedLine}
           <div className="rite__actions">
             <button
               type="button"
               className="rite__go"
-              disabled={api.busy}
-              onClick={() => void api.markDone(rite.act[lang])}
+              disabled={api.busy || !act.trim()}
+              onClick={() => void api.markDone(act)}
             >
               {c("did")}
             </button>
-            {leave(c("notNowWaits"))}
+            <button type="button" className="rite__leave" disabled={api.busy}
+              onClick={async () => {
+                if (await api.savePlan(act)) navigate(home);
+              }}
+            >
+              {c("notNowWaits")}
+            </button>
           </div>
         </div>
       </main>
@@ -176,7 +216,7 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
   if (stage === "return") {
     const submit = (e: FormEvent) => {
       e.preventDefault();
-      if (!api.busy && said.trim()) void api.keepReturn(said);
+      if (!api.busy && returnSentence(said)) void api.keepReturn(said);
     };
     const doneAt = api.marks.act ? dateOf(api.marks.act.at, lang) : "";
     return (
@@ -202,8 +242,9 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
             </div>
           </dl>
           <h1 id={headingId} className="rite__q rite__stem" ref={heading} tabIndex={-1}>
-            <label htmlFor={fieldId}>{c("stem")}</label>
+            {api.marks.act?.text}
           </h1>
+          <label className="sr-only" htmlFor={fieldId}>{c("stem")}</label>
           <textarea
             id={fieldId}
             className="rite__field"
@@ -215,7 +256,7 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
           <p className="rite__cost">{c("dip")}</p>
           {failedLine}
           <div className="rite__actions">
-            <button type="submit" className="rite__go" disabled={api.busy || !said.trim()}>
+            <button type="submit" className="rite__go" disabled={api.busy || !returnSentence(said)}>
               {c("keep")}
             </button>
             {leave(c("notNow"))}
