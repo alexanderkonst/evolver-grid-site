@@ -19,7 +19,7 @@ Sasha 2026-12-24 15:03 CST asked for «строгость, четкая посл
 | X | centre both stillness and source | Steps 162, 170; vision §25 | [O] beyond physics; time-split form [E] | simultaneity (HX) |
 
 ## Queue (nearest to a number first)
-1. H10: cell size R from the act (the first own number).
+1. H10: reframed by Step 172: the act has no ruler, so the first own number is a ratio of sizes (mass ratio or coupling), rule written before computing.
 2. HC: one pure ratio (W&vdM-style check of charge from a confined photon).
 3. H7: why the lift happens (dynamics of the cycle).
 4. H6, H5, H3, H2, H4, H8, H9 in that order.

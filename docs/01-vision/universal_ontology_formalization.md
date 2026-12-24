@@ -10864,6 +10864,16 @@ Source: Sasha 16:01 CST: «А это может быть гораздо важн
 **171.5 Limits.** Which ripple the cell actually has is not derived (seam S_hold); a radial-only ripple fails (171.1). The held forms do not depend on Ω; the strength of holding does (∝ 1/Ω²).
 
 
+### Step 172 — The act has no ruler: the first own number must be a ratio (2026-12-24 16:35 CST, draft, Evolver) ⚖
+
+Source: hole map H10 (docs/01-vision/toe_hole_map.md), Sasha 16:28 «Ок, идем дальше».
+
+**172.1 [E] Dimensional count.** Self-relation brings no outside scale (Step 169.1). The constants the chain uses so far are c (the ray, L3) and h (E = hν, Step 169.2). From c and h alone no length can be built: [h/c] = kg·m, a length needs a mass. With G added, one length exists, the Planck length √(ħG/c³) ≈ 1.6 × 10⁻³⁵ m.
+**172.2 [E] Fit with the record.** The early steps read the act as conformal (inversion, Steps 21–23, 87–89: SU(2, 2)), and conformal laws have no preferred size. So the absence of a ruler is not a gap of our derivation; it is a property of the act as formalised.
+**172.3 [M] Consequence.** The size R of one cell cannot come from the act alone; only ratios can: R₁/R₂ of two cell kinds, mode ratios (Step 164: √2), and so mass ratios (Step 169: m ∝ 1/R). An absolute mass needs either G (Planck scale, then the hierarchy problem: the proton is about 10¹⁹ times lighter) or a broken symmetry, which the act must then supply.
+**172.4 Decision.** H10 is reframed: not «why this size» but «which ratio of sizes». The first own number we aim at is a dimensionless ratio. Candidates already on the table: mode ratios of one cell (164), the antiprism numbers k = √2, φ², 2√2 (168). Next: which physical ratio a cell could fix (a mass ratio such as m_p/m_e ≈ 1836.15, or a coupling such as α ≈ 1/137.036), with the rule written before any computing (no coincidence search).
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
