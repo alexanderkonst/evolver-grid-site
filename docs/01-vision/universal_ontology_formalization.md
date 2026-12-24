@@ -10818,6 +10818,8 @@ Source: Sasha, 2026-12-24 14:20 CST, verbatim: «Погоди, зачем „з�
 **167.4 [E] Prior art and the right physics.** (a) Time-averaged patterns of moving systems: standing waves (nodes fixed while all moves; a wave and its reflection make the pattern), Chladni figures, caustics. (b) Sasha's fence and wheel are stroboscopic/aliasing effects (Nyquist sampling, the wagon-wheel effect): a pattern appears when the observer samples a cycle at a rate commensurate with it. This is a second, observer-side mechanism, distinct from 167.2: in 167.2 the form is in the time-average of the process itself; in aliasing it is in the sampling. Both are measurable.
 **167.5 Consequence for S_hold.** The question «what holds the cell at 90°?» changes: nothing needs to hold it if the cell keeps cycling; the octahedron is the cycle's stationary point of volume and therefore its most frequent shape. What remains open: what keeps the cycle going (S_breath, the drive) and why φ would run uniformly (a dynamics, not yet derived). Grade unchanged.
 
+**167.6 Consistency check: the isotropic sky (2026-12-24 14:55 CST, Evolver) ⚖.** [E] The cosmic microwave background is the same in all directions to about 1 part in 10⁵ after the motion dipole is removed (no preferred cosmic axis). This rules out the simplest reading «the universe is one giant dipole with one axis». [M] It does not rule out the vision's reading: dipoles at every point and every scale, each with its own axis, average to an isotropic sky. Status: a test the chain survives, not a result of it; listed so a reviewer sees it was checked. Sasha, 14:52 CST: «Именно!!»
+
 **Seam S_hold (updated by 167):** reframed from «what holds the form» to «what drives the cycle and at what rate».
 
 
