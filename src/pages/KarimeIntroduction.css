@@ -513,3 +513,96 @@
 .karime-introduction .ki-thread path { fill: none; stroke: #f2b8cf; stroke-width: 1.2; vector-effect: none; filter: drop-shadow(0 0 3px rgba(255,140,200,.9)) drop-shadow(0 0 10px rgba(255,120,190,.45)); }
 .ki-footer { position: relative; z-index: 1; }
 @media (max-width: 760px) { .karime-introduction .ki-thread { opacity: .45; } }
+
+/* ===================================================================
+   v1.6 (2026-12-23, Christmas polish): warmer night in her heart-chakra
+   palette (rose and metallic green, as in her session infographics),
+   real neon, a manifesto line, the thread that lights as you descend,
+   the fire that answers the invitation.
+   =================================================================== */
+.karime-introduction {
+  --ki-sage: #a9c9b5; --ki-sage-d: #6f9a83; --ki-muted: #c4b5ae;
+  background:
+    radial-gradient(ellipse 1000px 760px at 0% 16%, rgba(214,150,165,.28), transparent 70%),
+    radial-gradient(ellipse 900px 820px at 100% 30%, rgba(120,175,145,.27), transparent 70%),
+    radial-gradient(ellipse 1000px 820px at 0% 50%, rgba(120,175,145,.24), transparent 70%),
+    radial-gradient(ellipse 1000px 820px at 100% 66%, rgba(214,150,165,.22), transparent 70%),
+    radial-gradient(ellipse 900px 700px at 0% 82%, rgba(120,175,145,.22), transparent 70%),
+    radial-gradient(ellipse 1200px 700px at 40% 98%, rgba(214,150,165,.22), transparent 70%),
+    #342a29;
+}
+.karime-introduction { overflow-x: clip; }
+.karime-introduction p { color: #ece2dc; }
+.ki-healing-components p, .ki-coaching-component p, .ki-steps p, .ki-formats p { color: #e3d7d1; }
+
+/* Numbers and hairlines carry a metallic rose-to-green sheen. */
+.karime-introduction .ki-section-heading .ki-eyebrow, .karime-introduction .ki-contact .ki-eyebrow {
+  background: linear-gradient(90deg, #f0cfd0 0%, #e7c3c4 35%, #b9d6c3 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent;
+}
+#ki-threshold .ki-prose p, .ki-healing-components > div, .ki-container-types li, .ki-coaching-component { border-image: linear-gradient(90deg, rgba(231,195,196,.55), rgba(169,201,181,.35)) 1; }
+
+/* 1. Menu: the underline hugs the word, a thin rose neon thread. */
+.ki-hero-night .ki-nav a::after { bottom: 13px; right: .14em; height: 1px; background: #ffd3e3; box-shadow: 0 0 4px rgba(255,140,200,.9), 0 0 10px rgba(255,120,190,.5); }
+
+/* 3. Contrast. */
+.ki-hero-lead { color: #eee3dd !important; font-size: 18px; text-shadow: 0 1px 14px rgba(20,14,14,.55); }
+.ki-photo figcaption, .ki-portrait figcaption span:last-child { color: #cdbdb6 !important; font-size: 11px; }
+.ki-portrait figcaption span:first-child { color: var(--ki-bone); }
+.ki-credentials small { color: #cdbdb6 !important; }
+
+/* 4–6. Rhythm: tighter sections, the threshold in two columns, quotes on the left edge. */
+.ki-section { padding-block: 96px; }
+.ki-conviction { margin-top: 48px; margin-inline: 0; }
+@media (min-width: 1000px) {
+  #ki-threshold .ki-container { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 72px; align-items: start; }
+  #ki-threshold .ki-section-heading, #ki-threshold .ki-conviction { grid-column: 1 / -1; }
+  #ki-threshold .ki-prose { grid-column: 1; }
+  #ki-threshold figure.ki-photo { grid-column: 2; margin-top: 64px; }
+}
+.ki-smoke { right: -46px; bottom: auto; top: -74px; width: 120px !important; opacity: .5; }
+.ki-work-pair { align-items: center; }
+
+/* 7. The scroll cue: a small glass pill, off the fire. */
+.ki-hero-night .ki-scroll-link { padding: 4px 16px; border-radius: 999px; border: 1px solid rgba(231,195,196,.3); background: rgba(43,37,35,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ki-bone); }
+.ki-hero-night .ki-scroll-link:hover { text-decoration: none; box-shadow: 0 0 18px rgba(231,195,196,.3); }
+
+/* 9 + 11. The neon thread: dim when unwalked, a real neon tube (white core, rose bloom) where the reader has passed. */
+.karime-introduction .ki-thread { opacity: 1; }
+.karime-introduction .ki-thread path { fill: none; vector-effect: none; filter: none; stroke-linecap: round; }
+.karime-introduction .ki-thread .ki-thread-base { stroke: rgba(242,184,207,.28); stroke-width: 1.1; }
+.karime-introduction .ki-thread .ki-thread-glow { stroke: #ff7fbf; stroke-width: 4; opacity: .75; filter: blur(4px) drop-shadow(0 0 14px rgba(255,110,185,.9)); }
+.karime-introduction .ki-thread .ki-thread-core { stroke: #fff2f8; stroke-width: 1.4; filter: drop-shadow(0 0 2px #ffd6ea) drop-shadow(0 0 6px rgba(255,140,200,.95)); }
+@media (prefers-reduced-motion: reduce) { .karime-introduction .ki-thread-lit { stroke-dashoffset: 0 !important; } }
+
+/* 12. The manifesto: one line across the page, with the rose. */
+.ki-manifesto { position: relative; padding-block: 72px 88px; text-align: center; }
+.ki-manifesto::before { content: ""; position: absolute; inset: -120px 0; background: radial-gradient(closest-side, rgba(231,175,185,.26), transparent) 50% 55% / 820px 380px no-repeat, radial-gradient(closest-side, rgba(150,195,168,.14), transparent) 50% 70% / 1200px 300px no-repeat; pointer-events: none; }
+.ki-manifesto-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ki-manifesto-rose { width: 132px; height: auto; filter: drop-shadow(0 0 28px rgba(231,150,170,.45)); }
+.karime-introduction .ki-manifesto-line { margin-top: 18px; font-family: var(--ki-serif); font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 100; font-size: clamp(44px, 6.4vw, 96px); line-height: 1.02; letter-spacing: -.02em; color: var(--ki-bone); text-shadow: 0 0 40px rgba(231,195,196,.25); }
+.ki-manifesto-line em { color: var(--ki-rose-l); }
+
+/* 3. The invitation: the warmest place on the page. */
+.ki-contact::before { background: linear-gradient(180deg, rgba(49,40,39,1) 0%, rgba(49,40,39,.25) 28%, rgba(49,40,39,.3) 72%, rgba(49,40,39,1) 100%), radial-gradient(ellipse 760px 420px at 50% 58%, rgba(231,175,185,.32), transparent 70%), radial-gradient(ellipse 1100px 360px at 50% 92%, rgba(169,201,181,.14), transparent 70%); }
+.ki-contact .ki-atmosphere { background: #312827; }
+.ki-contact .ki-atmosphere :is(img, video) { filter: saturate(.8) brightness(1); opacity: .7; }
+.ki-contact h2 { text-shadow: 0 0 30px rgba(231,195,196,.3); }
+.ki-manifesto-close { color: #f3d9da !important; font-size: 24px !important; }
+.karime-introduction.ki-arrived .ki-contact .ki-button { box-shadow: 0 0 0 1px rgba(255,190,215,.5), 0 0 22px rgba(255,130,195,.55), 0 0 60px rgba(255,120,190,.3), inset 0 1px 0 rgba(255,255,255,.12); transition: box-shadow 900ms ease; }
+
+/* 13. The fire answers: reach for "Cross the fire with me" and the flames flare, sparks fly up. */
+.ki-burst { position: absolute; left: 63%; width: 13%; bottom: 24%; height: 10%; pointer-events: none; }
+.ki-burst span { position: absolute; bottom: 0; width: 3px; height: 3px; border-radius: 50%; background: #ffd29a; box-shadow: 0 0 8px 2px rgba(255,160,80,.85); opacity: 0; }
+.ki-hero-night:has(.ki-hero-content .ki-button:hover) .ki-burst span, .ki-hero-night:has(.ki-hero-content .ki-button:focus-visible) .ki-burst span { animation: ki-spark 1.4s ease-out both; }
+.ki-hero-night:has(.ki-hero-content .ki-button:hover) .ki-layer-fire { filter: brightness(1.55) saturate(1.15); animation-duration: 1.1s, .45s; }
+.ki-layer-fire { transition: filter 400ms ease; }
+@keyframes ki-spark { 0% { transform: translate(0, 0) scale(1.2); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--ki-drift, 0), calc(-1 * var(--ki-rise, 300px))) scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ki-burst { display: none; } }
+
+@media (max-width: 760px) {
+  .ki-section { padding-block: 64px; }
+  .ki-manifesto { padding-block: 48px 64px; }
+  .ki-manifesto-rose { width: 96px; }
+  .ki-burst { left: 52%; width: 26%; bottom: 22%; }
+  .ki-smoke { display: none; }
+}

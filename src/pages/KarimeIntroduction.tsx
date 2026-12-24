@@ -1,3 +1,4 @@
+// v1.6 (2026-12-23): Christmas polish: mightier phoenix rising from the fire, real neon, heart-chakra palette, manifesto, thread lit by scroll, fire answers the CTA.
 // v1.0 (2026-12-18): upgraded from the Unique Business sessions of 2026-12-12 and 2026-12-17
 // (myth v3.0, ideal client v3.0, the threshold). Previous version frozen at /karima/v0.9.
 import { useEffect, useRef, useState } from "react";
@@ -48,6 +49,14 @@ const EMBERS = Array.from({ length: 16 }, (_, i) => ({
   "--ki-drift": `${((i * 29) % 60) - 30}px`,
 }) as React.CSSProperties);
 
+// A handful of sparks that fly up when the reader reaches for "Cross the fire with me" (v1.6).
+const BURST = Array.from({ length: 22 }, (_, i) => ({
+  left: `${(i * 41) % 100}%`,
+  animationDelay: `${(i % 7) * 0.09}s`,
+  "--ki-drift": `${((i * 29) % 120) - 60}px`,
+  "--ki-rise": `${220 + ((i * 53) % 220)}px`,
+}) as React.CSSProperties);
+
 // The neon thread: it leaves the phoenix's ring (8 o'clock), slips behind the cannabis, sinks into the moss,
 // and re-emerges here, running down the left side of the whole page as a long, quiet sinusoid to the very end.
 const NeonThread = () => {
@@ -83,9 +92,38 @@ const NeonThread = () => {
       y += step * 2; k++;
     }
   }
+  // v1.6: the thread lights up as the reader descends, as if they were crossing the fire; at the end the light reaches the invitation.
+  const litRef = useRef<SVGGElement>(null);
+  useEffect(() => {
+    const lit = litRef.current; const svg = ref.current;
+    const path = lit?.querySelector("path");
+    if (!lit || !svg || !path) return;
+    const len = path.getTotalLength();
+    lit.style.strokeDasharray = `${len}`;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const top = svg.getBoundingClientRect().top + window.scrollY;
+      const reach = window.scrollY + window.innerHeight * 0.8 - top; // how far down the page the light has come
+      const p = Math.max(0, Math.min(1, reach / Math.max(1, h)));
+      lit.style.strokeDashoffset = `${len * (1 - p)}`;
+      svg.closest(".karime-introduction")?.classList.toggle("ki-arrived", window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, [d, h]);
   return (
     <svg ref={ref} className="ki-thread" aria-hidden="true" width={w || 1} height={h || 1} viewBox={`0 0 ${w || 1} ${h || 1}`}>
-      {d && <path d={d} />}
+      {d && <path className="ki-thread-base" d={d} />}
+      {d && (
+        <g ref={litRef} className="ki-thread-lit">
+          <path className="ki-thread-glow" d={d} />
+          <path className="ki-thread-core" d={d} />
+        </g>
+      )}
     </svg>
   );
 };
@@ -120,6 +158,7 @@ const KarimeIntroduction = () => {
               <div className="ki-mist" />
             </div>
             <div className="ki-embers">{EMBERS.map((e, i) => <span key={i} style={e} />)}</div>
+            <div className="ki-burst">{BURST.map((e, i) => <span key={i} style={e} />)}</div>
           </div>
           <header className="ki-header ki-container">
             <div className="ki-brand">
@@ -148,7 +187,7 @@ const KarimeIntroduction = () => {
 
           <div className="ki-hero-bottom ki-container">
             <p>15+ years in international policy and systems change.<br /><span>Twenty-two years in healing arts and ceremony.</span></p>
-            <a href="#ki-about" className="ki-scroll-link">
+            <a href="#ki-threshold" className="ki-scroll-link">
               <span>The introduction</span><ArrowDown size={18} aria-hidden="true" />
             </a>
           </div>
@@ -191,7 +230,7 @@ const KarimeIntroduction = () => {
             <div className="ki-container ki-audience-layout">
               <div className="ki-section-heading">
                 <p className="ki-eyebrow">02 · Who I serve</p>
-                <h2 id="ki-for-you-heading">Who I{" "}<br /><em>work with</em></h2>
+                <h2 id="ki-for-you-heading">Who I <em>work with</em></h2>
               </div>
               <figure className="ki-audience-portrait">
                 <img src="/karime/introduction/karima-open-ceremony.jpg" alt="Karima seated with her arms raised, surrounded by flowers, candles and tropical greenery" width="2829" height="4241" loading="lazy" decoding="async" />
@@ -233,6 +272,13 @@ const KarimeIntroduction = () => {
                 <blockquote>“The way we lead ourselves through pain and confusion is the way we will lead others through chaos and uncertainty.”</blockquote>
                 <p>My work is to assist people through life’s difficult passages: tending to the deeper layers of the hurt, shedding false identities that block connection to Spirit, and making room for a more loving way of living and leading.</p>
               </div>
+            </div>
+          </section>
+
+          <section className="ki-manifesto" aria-label="Manifesto">
+            <div className="ki-container ki-manifesto-inner">
+              <img className="ki-manifesto-rose" src="/karime/introduction/rose.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              <p className="ki-manifesto-line">I turn venom <em>into medicine</em></p>
             </div>
           </section>
 
@@ -283,7 +329,7 @@ const KarimeIntroduction = () => {
             <KarimeIntroductionBackground />
             <div className="ki-container ki-contact-inner">
               <p className="ki-eyebrow">06 · An invitation</p>
-              <p className="ki-manifesto-close">I turn venom into medicine<br />For those ready to cross the fire, not put it out</p>
+              <p className="ki-manifesto-close">For those ready to cross the fire, not put it out</p>
               <h2 id="ki-contact-heading">Book a free 30-min <em>chemistry call</em></h2>
               <a className="ki-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 Arrange my free chemistry call <ArrowUpRight size={18} aria-hidden="true" />
