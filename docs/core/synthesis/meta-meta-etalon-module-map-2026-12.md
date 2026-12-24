@@ -2,6 +2,8 @@
 
 `Template: integral-synthesis + source-integration + holonavigation (combo, router Rule 1a) · Version: v0.2 · Shift check: unknown`
 
+> **Deepest core v1 (Sasha, 2026-12-24 17:08 CST):** the key (the uniqueness of the human) and the six faces Калибрация → Путь → Настройка → Рост → Форма → Эталон, with the module of each face, now live in [deepest-core.md](../deepest-core.md). It supersedes the core · side pairing read from the Great Great Synthesis (Evolver's guess of 2026-12-19), pending Sasha's check of three uncertain readings there (§6). The six facets used below stay valid; each maps to one face (deepest-core §3).
+
 > Sasha, 2026-12-18 15:37 MST, verbatim: «But that is linked to the Meta-Meta-Etalon. Which btw is now the name of the entire whole thing.» And: «I invite people to bring their module. And people have probably created each part of this, they just haven't brought them together.»
 > Asked for in [integration-moment-2026-12-18.md §8](./integration-moment-2026-12-18.md) (Sasha: «ABSOLUTELY!!!»).
 > **Status:** research by Evolver, 2026-12-18. Every source below was opened on 2026-12-18 unless marked otherwise. A claim with no link is Evolver's reading and is marked *(guess)*. A year or fact marked † comes from Evolver's memory, not from the opened page. No outreach was made to anyone.

@@ -2,6 +2,8 @@
 
 > **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. (§7, v1.4)
 
+> **Deepest core v1 (Sasha, 2026-12-24 17:08 CST):** the key (the uniqueness of the human) and the six faces Калибрация → Путь → Настройка → Рост → Форма → Эталон, with the module of each face, now live in [deepest-core.md](deepest-core.md). It supersedes the core · side pairing read from the Great Great Synthesis (Evolver's guess of 2026-12-19), pending Sasha's check of three uncertain readings there (§6). The six facets used below stay valid; each maps to one face (deepest-core §3).
+
 > **One line:** a shared form for an etalon, so that people who don't know each other can build modules that plug into each other and into any Console without a middleman.
 > Born 2026-12-17 from Sasha's question (with Hark, then Claude Code): «если всю нашу систему Мета-эталон рассмотреть как протокол, какой вид открывается?» v0 the same day; v1 on his word: «Work on v1. This is important! … we have been de facto using a protocol without even realizing it.»
 > **The finding behind v1:** the protocol already existed. 45 of 49 templates carried the same four fields in prose (meta-template §6a). v1 makes that hidden protocol explicit and machine-readable, and adds nothing on top of it.

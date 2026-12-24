@@ -1,0 +1,101 @@
+# Deepest core v1 (Sasha, 2026-12-24 17:08 CST)
+
+> **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
+
+`Kind: Sasha's own synthesis (hand drawing), transcribed by Evolver · Status: his drawing and words verbatim; readings marked «reading uncertain» wait for his check; Evolver's interpretation marked *(Evolver, interpretation)* · Template: documentation_etalon rules 1–7 + integral-synthesis (transcription of a sheet, as great-synthesis-2026-12.md) · Version: v1.0 · Shift check: unknown`
+
+> Sasha, 2026-12-24 17:08 CST, verbatim: «И добавим когерентности проекту. У меня собралось понимание самого глубокого ядра. Разбирай, документируй.»
+
+**One home.** This file is the one home of the deepest core: the key, the six faces, their order and what sits in each face. Everywhere else carries a link here. It **supersedes the core and side pairing** of the Great Great Synthesis reading ([great-synthesis-2026-12.md §2](synthesis/great-synthesis-2026-12.md), which was Evolver's guess, used as roadmap row 20's «Core · side» column), pending Sasha's check of the three uncertain readings in §6.
+
+![Deepest core v1, the full sheet](deepest-core/sheet-full.jpeg)
+
+Close-up of the centre: [sheet-closeup.jpeg](deepest-core/sheet-closeup.jpeg).
+
+## 1. Transcription (verbatim, Russian as written)
+
+**The figure.** Concentric hexagons growing outward from one centre, crossed by six spokes: a web that grows from the middle out (a holonic web). Only the innermost hexagon is written on. The faces are drawn in coloured pencil, the words in blue ink.
+
+**Bottom of the sheet, in capitals:** «КЛЮЧ: УНИКАЛЬНОСТЬ ЧЕЛОВЕКА».
+
+**Inner hexagon: six faces, arrows clockwise.** Each face carries its name in capitals on the rim and its module written inside the segment.
+
+| # | Face (rim) | Module inside the segment (verbatim) | Reading |
+|---|---|---|---|
+| 1 | КАЛИБРАЦИЯ | «Объединённая Теория Всего» | clear |
+| 2 | ПУТЬ | «Эталоны: библиотека технологий и рынок трансформационных продуктов» | «Эталоны: библиотека технологий и рынок» clear; «трансформационных продуктов» reading uncertain (written in short broken lines near the centre) |
+| 3 | НАСТРОЙКА | «Пульт, мой ПРО ИИ» | «Пульт, мой … ИИ» clear; «ПРО» is written in capitals between «мой» and «ИИ» (reading uncertain: «мой ПРО ИИ» or «мой проИИ») |
+| 4 | РОСТ | «Я, обучающая игра …» | «Я, обучающая игра» readable; one more word after it is crossed out (reading uncertain: the crossed word is not readable, so it is left out) |
+| 5 | ФОРМА | «Мета-Мета-Эталон, живой симбиоз человека и ИИ» | «Мета-Мета-Эталон» clear; «живой» is written small above the line; «симбиоз» reading uncertain; «человека и ИИ» clear |
+| 6 | ЭТАЛОН | «Коллектив строителей личных бизнесов» | clear |
+
+**The cycle (arrows):** КАЛИБРАЦИЯ → ПУТЬ → НАСТРОЙКА → РОСТ → ФОРМА → ЭТАЛОН → back to КАЛИБРАЦИЯ.
+
+## 2. The core in one picture (English)
+
+```
+                 KEY (centre): the uniqueness of the human
+   Calibration ─► Path ─► Attunement ─► Growth ─► Form ─► Etalon ─► (Calibration)
+   Unified       Etalons:   Console,     I, the     Meta-Meta-   Collective of
+   Theory of     library of my PRO AI    learning   Etalon:      builders of
+   Everything    technologies            game       living       personal
+                 + market of                        symbiosis of businesses
+                 transformational                   human and AI
+                 products
+```
+
+## 3. Before and after: the pairing
+
+**Before** = the pairing read from the Great Great Synthesis sheet of 2026-12-19 (Evolver's guess, [great-synthesis-2026-12.md §2](synthesis/great-synthesis-2026-12.md); roadmap row 20 «Core · side» column). **After** = this sheet.
+
+| Face (side) | Before: core on this face (guess, 2026-12-19) | After: module on this face (Sasha, 2026-12-24) | Project-map facet it matches *(Evolver, interpretation)* |
+|---|---|---|---|
+| Калибрация | Модели (Models) | Объединённая Теория Всего | 1 Theory of Everything |
+| Путь | Теория всего | Эталоны: библиотека технологий и рынок трансформационных продуктов | 6 Etalons, technologies, products |
+| Настройка | Мой ИИ | Пульт, мой ПРО ИИ | 4 My AI / Console |
+| Рост | Игра | Я, обучающая игра | 2 I / the Game |
+| Форма | Мета (Мета-эталон) | Мета-Мета-Эталон, живой симбиоз человека и ИИ | 3 Meta-Etalon (now named as the Meta-Meta-Etalon) |
+| Эталон | Уникальность | Коллектив строителей личных бизнесов | 5 Uniqueness, business, collective (its collective and business part) |
+| **Centre (key)** | (the centre was «GREAT GREAT SYNTHESIS») | **Уникальность человека** | 5 (its uniqueness part, lifted out of the ring) |
+
+**What moved:**
+1. **Uniqueness leaves the ring and becomes the key at the centre.** It is no longer one face among six; every face turns around it.
+2. **The Collective of builders of personal businesses enters as the Etalon face.** The face that was Uniqueness is now the collective that lives from it.
+3. **The Theory of Everything moves to Calibration.** It is what everything is checked against.
+4. **Etalons return.** On the 2026-12-19 sheet «Эталоны» was crossed out and replaced by «Models». Here the etalons (library of technologies plus market of transformational products) take the Path face, and «Models» is gone from the ring.
+5. **Form names the whole:** the Meta-Meta-Etalon, the name of the entire project since 2026-12-18, sits on the Form face as «a living symbiosis of human and AI».
+6. **Order of two faces changes.** The old outer order, read from Calibration, was Калибрация → Настройка → Путь → Рост → Форма → Эталон; the new one is Калибрация → **Путь → Настройка** → Рост → Форма → Эталон (Path and Attunement swap).
+
+## 4. What it means, in plain words *(Evolver, interpretation, until Sasha confirms)*
+- **One key opens every door.** The project is about one thing: a person's uniqueness. The theory, the etalons, the AI, the game, the whole system and the collective are six ways that one thing gets seen, walked, tuned, grown, given form and shared.
+- **The six faces are one turn of a cycle, not six departments.** Calibrate against the whole (the theory), take the path (the etalons, the shop), tune your instrument (your AI), grow (the game), take a form (the whole system, human and AI together), become an etalon for others (the collective of builders). Then calibrate again, one ring further out: that is why the hexagons grow outward.
+- **The six faces match the six facets of the project map one to one** (table above, right column). The sheet does not invent a new map; it gives each facet its verb and puts uniqueness in the middle. This is the coherence Sasha asked for.
+- **For the roadmap:** every row can be read as «which face does it turn, for whose uniqueness». The old «Core · side» tags in the December table stay as written (not rewritten); new rows use these faces.
+
+## 5. Places in the corpus that still use the old pairing (listed, not rewritten)
+Found by grep on 2026-12-24 17:15 CST (strings «Модели / Калибрация», «Теория всего / Путь», «Уникальность / Эталон», «Мета / Форма», «Мой ИИ / Настройка», «Игра / Рост» and the arrow form):
+| File | What it holds | Action |
+|---|---|---|
+| [docs/core/synthesis/great-synthesis-2026-12.md](synthesis/great-synthesis-2026-12.md) | §2 and §3: the old pairing as Evolver's reading | pointer note added at the top (2026-12-24) |
+| [docs/02-strategy/roadmap.md](../02-strategy/roadmap.md) | December table, column «Core · side (row 20, guess)»: one tag per row | left as written (the December table is not touched); new rows use the new faces |
+| [docs/02-strategy/row-contracts-2026-12.md](../02-strategy/row-contracts-2026-12.md) | row contracts carry the same tags | left as written |
+| [docs/02-strategy/judge-verdicts.md](../02-strategy/judge-verdicts.md) | the row 20 verdict quotes the six tags | left as written (a verdict is history) |
+| [docs/core/synthesis/inventory-batches/batch-06-modules-251-300.md](synthesis/inventory-batches/batch-06-modules-251-300.md), [batch-07-modules-301-350.md](synthesis/inventory-batches/batch-07-modules-301-350.md) | inventory snapshots that quote the tags | left as written (snapshots) |
+| [docs/core/synthesis/meta-meta-etalon-module-map-2026-12.md](synthesis/meta-meta-etalon-module-map-2026-12.md) and [docs/core/etalon-protocol.md](etalon-protocol.md) | use the six facets of the project map (numbers 1–6, no side pairing) | pointer note added at the top (2026-12-24): the faces and the key live here |
+
+Related but **not** superseded: the Phase Shift Technology library tags each technology with one of three facets (Form, Path, Growth). That is a triad of kinds of movement, not this hexagon of faces.
+
+## 6. Open: three readings for Sasha
+1. **Рост:** «Я, обучающая игра», and one word after it is crossed out. Is the face just «Я, обучающая игра»?
+2. **Форма:** «Мета-Мета-Эталон, живой симбиоз человека и ИИ». Is «симбиоз» right?
+3. **Путь and Настройка tails:** «рынок трансформационных продуктов» and «мой ПРО ИИ». Both right?
+
+Until he answers, the readings above stand as written here, marked.
+
+## 7. Where the core is used
+- **The Book Etalon** is organised by this core: the key first, then the six faces in the cycle order ([book-etalon.md](../templates/book-etalon.md), Sasha 2026-12-24 17:05 CST: «книга ТОЖЕ организована по тем же шести граням»).
+- **Autopilot of autopilots:** one sub-autopilot per face is Evolver's guess for the next rung ([autopilot-of-autopilots.md](../templates/autopilot-of-autopilots.md)); the first one is the Theory of Everything, the Calibration face.
+- Roadmap entry: «2026-12-24 17:08 CST: Deepest core v1» in [roadmap.md](../02-strategy/roadmap.md).
+
+## changes
+- v1.0 · 2026-12-24 17:15 CST · born from Sasha's sheet (17:08 CST); transcription, before/after, list of old-pairing places, three open readings. Evolver.

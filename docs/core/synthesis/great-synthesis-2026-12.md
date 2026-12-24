@@ -2,6 +2,8 @@
 
 `Kind: Sasha's own synthesis (hand drawing), transcribed by Evolver · Status: his words verbatim; Evolver's reading marked *(guess)* · Received 2026-12-19 18:40 CST: «Вот какой новый синтез собрался за последнюю неделю. Транскрибируй все, и дай мне свой вердикт - как нам это полезно для следующих шагов?»`
 
+> **Superseded pairing (2026-12-24):** the core ↔ side pairing in §2 and §3 below was Evolver's guess. Sasha's sheet of 2026-12-24 17:08 CST sets the deepest core: the key (uniqueness of the human) at the centre and the six faces with their modules in [deepest-core.md](../deepest-core.md). §2 and §3 stay as history.
+
 ![Great Great Synthesis, Sasha's sheet](./great-synthesis-2026-12.jpg)
 
 ## 1. Transcription (verbatim; RU / EN / ES as written)
