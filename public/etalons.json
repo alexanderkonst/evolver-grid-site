@@ -71,7 +71,7 @@
       "protocol": "etalon/v1",
       "id": "autopilot-button",
       "button": "🛫 Autopilot: the roadmap, followed by itself",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "console-button",
