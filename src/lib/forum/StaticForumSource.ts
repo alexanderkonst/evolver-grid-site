@@ -1,9 +1,8 @@
 import { ALL_MODULES } from "@/data/etalonFacets";
 import { LEADERSHIP_CIRCLE_BOARD, forumBoards } from "@/data/forumBoards";
 import { forumReplies, forumThreads } from "@/data/forumThreads";
-import type { ForumBoard, ForumReply, ForumSource, ForumThread } from "./ForumSource";
-
-const newestFirst = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+import { ForumError, type ForumBoard, type ForumReply, type ForumSource, type ForumThread } from "./ForumSource";
+import { byBestReply, byBestThread, newestFirst } from "./order";
 
 /**
  * Phase A forum storage: static files, read-only (issue #714). Only this file and
@@ -54,18 +53,36 @@ export function createStaticForumSource(
     async getBoard(slug) {
       return boards.find((b) => b.slug === slug) ?? null;
     },
-    async listThreads(boardSlug) {
-      return threadsWithActivity
-        .filter((t) => t.boardSlug === boardSlug)
-        .sort((a, b) => newestFirst(a.lastActivityAt, b.lastActivityAt));
+    async listThreads(boardSlug, order) {
+      const own = threadsWithActivity.filter((t) => t.boardSlug === boardSlug);
+      return order === "best"
+        ? own.sort(byBestThread)
+        : own.sort((a, b) => newestFirst(a.lastActivityAt, b.lastActivityAt));
     },
-    async getThread(id) {
+    async getThread(id, replyOrder) {
       const thread = threadsWithActivity.find((t) => t.id === id);
       if (!thread) return null;
-      const own = replies
-        .filter((r) => r.threadId === id)
-        .sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
+      const own = replies.filter((r) => r.threadId === id);
+      if (replyOrder === "best") own.sort(byBestReply);
+      else if (replyOrder === "newest") own.sort((a, b) => newestFirst(a.createdAt, b.createdAt));
+      else own.sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
       return { thread, replies: own };
+    },
+    // Read-only: the UI shows the composer and ▲/▼ disabled with «Opens soon».
+    capabilities() {
+      return { canPost: false, canVote: false };
+    },
+    async createThread() {
+      throw new ForumError("read-only");
+    },
+    async reply() {
+      throw new ForumError("read-only");
+    },
+    async vote() {
+      throw new ForumError("read-only");
+    },
+    async saveLeadChoice() {
+      throw new ForumError("read-only");
     },
   };
 }
