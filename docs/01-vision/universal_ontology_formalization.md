@@ -10692,6 +10692,22 @@ Checked numerically: h/r = 0, 0.5, 1/√2, 1, 3 give 120°, 101.5°, 90°, 75.5�
 
 **Seam S_null (updated):** geometry and the 120° → 90° motion closed [E]; open: what stops or holds the lift at 90° (dynamics, link to §22.8).
 
+### Step 161 — Seam of light: vision step 3 vs ladder L8, both true (2026-12-24 00:05 CST, draft, Evolver) ⚖
+
+Source: vision §19.1 (step 3: «пульс превращается в луч который режет сферу ровно пополам, свет»), §19.4 («Есть концепт света но он тоже появляется… Первый пульс, колебание, которые прото-геометрически луч в беск малой точке»; «И прошлое, и это верно»), §15.5–15.6; ladder L3, L8 (Step 156).
+
+**161.1 The seam.** The vision names light at step 3 (the ray); the ladder names light at L8 (the ocean, Maxwell field, helicity ±1), after space (L7). Read alone, these disagree.
+
+**161.2 [E] What 1+1 already has.** At L3 the formal content is 1+1 order with d'Alembert solutions f(t − x) + g(t + x) (Step 80). Each part moves along a null line at the one speed: that is a light ray in the strict sense (a null geodesic), and it cuts the line into two halves, left and right. So the vision's step 3 is formally present at L3: ray, null, halving.
+
+**161.3 [E] What 1+1 lacks.** The photon as physics knows it is a carrier of a turn: two helicities ±1, transverse to the ray. In 1+1 the field F has one component and no transverse direction: no propagating photon at all. In 2+1 there is one transverse polarization and no helicity pair. Only in 3+1 do the two helicities ±1 appear (standard count: d − 2 transverse states in d spacetime dimensions; 0, 1, 2 for d = 2, 3, 4).
+
+**161.4 [M] Reconciliation.** Light appears twice, as the vision itself says (§19.4, «both are true»): as the ray (L3: null line, pulse carried at one speed, the sphere halved) and as the field that carries the turn (L8: needs the transverse plane of L5 and the third direction of L7). The order of the ladder is forced by 161.3: the turn-carrying light cannot come before the angle and the volume. Proposed labels: L3 «Pulse, ray, proto-light»; L8 «Light as field (carrier of the turn)». Vision text unchanged.
+
+**161.5 Tautology check.** No number fitted; d − 2 is textbook.
+
+**Seam S_light: closed as a labelling seam** (two registers of one light), pending Sasha's reading only if he sees the two appearances differently.
+
 
 ## Open seams (next tasks)
 
