@@ -127,7 +127,7 @@ interface Held {
 }
 
 /** Mount once the sheet has loaded; `enabled` false (saving first, load failed) gives `none`. */
-export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, enabled: boolean) {
+export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, enabled: boolean, preview = false) {
   const { i18n } = useTranslation();
   const lang = toLineLang(i18n.resolvedLanguage);
   const [held, setHeld] = useState<Held | null>(null);
@@ -165,6 +165,11 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
         return setStatus("ready");
       }
 
+      // Navigation can show the pick, but only opening the board makes an offer.
+      if (preview) {
+        setHeld({ rowId: "", item: pick.item, stepId: pick.step.id, answer: null, nextMoon: next });
+        return setStatus("ready");
+      }
       const row = await store.insert(pick.item);
       if (cancelled) return;
       if (!row) return setStatus("none"); // e.g. another tab minted the call first; the next visit reads it
@@ -181,11 +186,11 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
     };
     // The pick runs once per mounted sheet; a later change of language only re-words it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, userId, profileId]);
+  }, [enabled, userId, profileId, preview]);
 
   const answer = useCallback(
     async (a: CallAnswer) => {
-      if (!held || held.answer === a) return;
+      if (preview || !held || held.answer === a) return;
       setBusy(true);
       const store = userId ? dbStore(userId) : guestStore;
       // Same record, edited: one call per moon, never a second one.
@@ -196,12 +201,12 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
         setBusy(false);
       }
     },
-    [held, userId],
+    [held, userId, preview],
   );
 
   const [reason, setReason] = useState<{ rowId: string; lang: string; text: string }>();
   useEffect(() => {
-    if (!enabled || !held || held.answer) return;
+    if (preview || !userId || !enabled || !held || held.answer) return;
     const { item, rowId, stepId } = held;
     const catalog = NEXT_THING_CATALOG.find((c) => c.id === item.id);
     const step = buildLine(lineKnownFromSheet(sheet), lang).find((n) => n.id === stepId);
@@ -215,7 +220,7 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
     return () => { cancelled = true; };
     // Only the selected item's static copy is sent.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, held, lang]);
+  }, [preview, userId, enabled, held, lang]);
 
   const state: MoonCallState = useMemo(() => {
     if (!enabled) return { status: sheet.isLoading ? "loading" : "none" };

@@ -45,6 +45,18 @@ beforeEach(() => window.localStorage.clear());
 afterEach(cleanup);
 
 describe("useMoonCall (guest)", () => {
+  it("navigation previews the board pick without minting a row or calling the model for a guest", async () => {
+    invoke.mockClear();
+    const preview = renderHook(() => useMoonCall(guest, true, true));
+    await waitFor(() => expect(preview.result.current.state.status).toBe("ready"));
+    const state = preview.result.current.state;
+    expect(stored()).toEqual([]);
+    const board = (await mount()).result.current.state;
+    if (state.status !== "ready" || board.status !== "ready") throw new Error("no call");
+    expect(state.call.item).toEqual(board.call.item);
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
   it("a new player gets one call: name the gift, with the «why now» in their language", async () => {
     const { result } = await mount();
     const s = result.current.state;

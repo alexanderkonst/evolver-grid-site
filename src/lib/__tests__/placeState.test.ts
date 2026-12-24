@@ -314,6 +314,14 @@ describe("nextMove: one next move (§14.6)", () => {
   const move = (done: JourneyItemId[], opts: Parameters<typeof saveWith>[1] = {}) =>
     nextMove(VILLAGE_PLACES, saveWith(done, opts));
 
+  it("keeps the call title and route even when the Journey would offer another move", () => {
+    const call = { id: "info-S01", title: "Ты не потерян. Ты не назван.", route: "/book", result: "Дар" };
+    const m = nextMove(VILLAGE_PLACES, saveWith(["find-top-talent"]), call);
+    expect(m).toMatchObject({
+      place: { key: "quest-board" }, step: null, callId: call.id, title: call.title, to: call.route,
+    });
+  });
+
   it("a guest is sent to Reception, with the result of the test and the real route", () => {
     const m = move([]);
     expect(m?.kind).toBe("step");

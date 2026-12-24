@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { VILLAGE_PLACES } from "@/data/villagePlaces";
 import { usePlaceSave } from "@/hooks/usePlaceStates";
-import { nextMove, nextMoveCopy, type NextMove } from "@/lib/placeState";
+import { nextMoveCopy } from "@/lib/placeState";
 
 /**
  * The one next move: the same `nextMove(VILLAGE_PLACES, save)` the map card (`/village`), the
@@ -11,7 +10,6 @@ import { nextMove, nextMoveCopy, type NextMove } from "@/lib/placeState";
  */
 export function usePlayerNextMove() {
   const { t } = useTranslation();
-  const { save, ready } = usePlaceSave();
-  const move: NextMove | null = ready ? nextMove(VILLAGE_PLACES, save) : null;
+  const { move, ready } = usePlaceSave();
   return { move, copy: move ? nextMoveCopy(move, t) : null, ready };
 }
