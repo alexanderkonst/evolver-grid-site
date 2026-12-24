@@ -566,6 +566,12 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 <a id="row-26"></a>
 ## Row 26 · Site logo from our hand-drawn logos, in gold
 
+### 2026-12-24 12:15 MST · PASS (round 5)
+Checked: PR [#907](https://github.com/alexanderkonst/evolver-grid-site/pull/907) is live (bundle carries `ya_ru.png?v=7` and `yo_es.png?v=12`). Independent browser review, signed out, desktop; the RU and ES hero files downloaded and measured by pixel. Phone NOT walked (the review browser cannot resize).
+- **Contract (Accept): PASS.** RU «Я» (`ya_ru.png?v=7`): 0 near-black pixels of 20126 opaque (round 4b: 22%), no green tint; seen live: flat gold, no outline, no halo. ES «YO» (`yo_es.png?v=12`): 0 near-black of 20817, no green tint; seen live: gold, no outline, no mint halo. Header mark, favicons, share image: unchanged from the round 4b PASS items.
+- **1 · Player path: n.a.** **2 · Shifts: n.a.** **3 · Hidden initiation: PASS.** **4 · Cult check: PASS.** **5 · Design: PASS with notes.** **6 · Live walk: PASS on desktop** (the mark is on the title screen at 0 taps; 2 taps per language switch); phone width not walked, as in every round for this row.
+- **Notes (not failing):** the EN «I» (`i_en.png?v=6`) is textured gold on a dark brown base, with about 21% near-black pixels, so it looks heavier than the flat RU and ES marks; round 4b accepted it, a later builder may make the three consistent. The /ru and /es pages still show English title, H1 and sections.
+
 
 ### 2026-12-23 06:50 MST · FAIL (round 4b, same reason as round 4)
 Checked: PR [#862](https://github.com/alexanderkonst/evolver-grid-site/pull/862) is live (bundle references `ya_ru.png?v=6`, `i_en.png?v=6`, `yo_es.png?v=11`). Independent browser review, signed out, desktop; the RU hero file downloaded and measured by pixel. Phone not walked (browser cannot resize).
