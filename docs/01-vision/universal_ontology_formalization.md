@@ -10806,6 +10806,19 @@ Source: breakthroughs review 2024–2026 (project file work/breakthroughs_2024_2
 **166.4 Status.** First falsifiable external check of the chain, dated in advance. Grade unchanged (C for R99).
 
 
+### Step 167 — The octahedron as a lingering instant of a continuing cycle (2026-12-24 14:25 CST, draft, Evolver) 🌱
+
+Source: Sasha, 2026-12-24 14:20 CST, verbatim: «Погоди, зачем „замирать“ движению? Мне кажется происходит следующее: точка мгновенного замирания по сути создает эту форму, так как после этой точки происходит то же самое, только вывернуто, но так как сфера сама к себе безотносительна, то процесс по сути просто продолжается далее бесконечно как цикл, то есть форма тоже начинает дышать, не? Как если быстро идти вдол забора, становится видно сквозь, или если крутить колесо, спицы образуют разные устойчивые формы, а затем исчезают. Думаю здесь что-то вроде таких процессов. То есть октаэдр есть только на бесконечно малое мгновение, то его по сути то и нет. Но он есть! Что-то вроде оптической иллюзии.» Correction of my Step 163 wording («замирание»): the motion does not stop; only the volume is stationary there.
+
+**167.1 [E] The full cycle.** Let the lift angle φ run on without end (triangles at heights ±R sinφ, in-plane radius R cosφ). Past φ = 90° the triangles pass through each other and come out mirrored («то же самое, только вывернуто»). One turn of φ: flat star → octahedron → line → mirrored octahedron → mirrored flat star → … The regular octahedron occurs 4 times per turn (φ = 35.26°, 144.74°, 215.26°, 324.74°), alternating orientation.
+**167.2 [E] Lingering (the caustic / arcsine law).** For any smooth cycle, the time spent near a value of an observable is ∝ 1/|rate of change|, so values where the observable is stationary are seen most (the same law makes a pendulum seem to rest at its ends and makes a caustic bright). With φ uniform: the time-density of volume diverges as 1/√(V_max − V) at the octahedron. Numbers (script, uniform φ): volume within 1% of its maximum for 7.4% of the cycle, within 10% for 23.6%; the density of volume values near the top is ≈ 8 times its mid-range value. The angle between axes does not linger: it sweeps through 90° at ≈ 81° per radian of φ.
+**167.3 [M] Reading.** The octahedron exists for no finite time, yet it is the most present form of the cycle, as measured by volume (fullness): a form made by passing, not by resting. It is «present» to anything that responds to the averaged volume, not to a snapshot of the angle. This answers Sasha's «его по сути то и нет. Но он есть!» exactly, with one honest limit: what is held is the fullness, not the right angle.
+**167.4 [E] Prior art and the right physics.** (a) Time-averaged patterns of moving systems: standing waves (nodes fixed while all moves; a wave and its reflection make the pattern), Chladni figures, caustics. (b) Sasha's fence and wheel are stroboscopic/aliasing effects (Nyquist sampling, the wagon-wheel effect): a pattern appears when the observer samples a cycle at a rate commensurate with it. This is a second, observer-side mechanism, distinct from 167.2: in 167.2 the form is in the time-average of the process itself; in aliasing it is in the sampling. Both are measurable.
+**167.5 Consequence for S_hold.** The question «what holds the cell at 90°?» changes: nothing needs to hold it if the cell keeps cycling; the octahedron is the cycle's stationary point of volume and therefore its most frequent shape. What remains open: what keeps the cycle going (S_breath, the drive) and why φ would run uniformly (a dynamics, not yet derived). Grade unchanged.
+
+**Seam S_hold (updated by 167):** reframed from «what holds the form» to «what drives the cycle and at what rate».
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
