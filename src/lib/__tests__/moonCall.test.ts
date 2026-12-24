@@ -5,6 +5,7 @@ import {
   callTitle,
   moonCycle,
   pickMoonCall,
+  pickNextThing,
   type CallRow,
 } from "../moonCall";
 import { EMPTY_LINE_KNOWN, buildLine, type LineKnown } from "@/lib/uniquenessLine";
@@ -103,12 +104,10 @@ describe("pickMoonCall: the rule reads the Uniqueness line, then the one-next-th
     }
   });
 
-  it("a new moon brings a new call; last moon's unanswered call passes without guilt (it is closed, not carried)", () => {
+  it("an unanswered card survives the change of moon", () => {
     const old = row({ id: "old", item_id: "line-mission", node: "T5", status: "open", offered_at: iso(START - 3 * DAY) });
     const pick = pickMoonCall({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [old], now: NOW });
-    expect(pick.status).toBe("new");
-    if (pick.status !== "new") return;
-    expect(pick.close.map((r) => r.id)).toEqual(["old"]);
+    expect(pick).toMatchObject({ row: old, answer: null });
   });
 
   it("at Excalibur (no free door on the line) the call comes from the one-next-thing rule", () => {
@@ -169,5 +168,32 @@ describe("callItemFor / callTitle: every call item speaks EN, RU and ES", () => 
       const item = callItemFor(id)!;
       for (const l of ["ru", "en", "es"] as const) expect(callTitle(item, l), `${id} ${l}`).toBeTruthy();
     }
+  });
+});
+
+describe("pickNextThing", () => {
+  const state = { line: line(MYTH_DONE), now: NOW, known: EMPTY_KNOWN, history: [] };
+
+  it("reuses the current open call before the line and breaks timestamp ties by row id", () => {
+    const a = row({ id: "a", item_id: "button-top-talent", status: "open" });
+    const b = row({ id: "b", item_id: "line-mission", status: "open" });
+    expect(pickNextThing({ ...state, history: [b, a] })).toMatchObject({ row: a, answer: null });
+  });
+
+  it("takes the unfinished step, preferring lower Fibonacci prices then line order", () => {
+    const mission = state.line.find((n) => n.state === "here")!;
+    const reveal = line()[0];
+    expect(pickNextThing(state)).toMatchObject({ source: "line", step: mission });
+    for (const price of [3, 5]) {
+      const tied = [{ ...reveal, price: 5 }, { ...mission, price }];
+      expect(pickNextThing({ ...state, line: tied })).toMatchObject({
+        step: { id: price === 3 ? "mission" : "reveal" },
+      });
+    }
+  });
+
+  it("uses v1 when the next line node has no door", () => {
+    const atEnd = line({ ...MYTH_DONE, missionTitle: "Teach", offerSaved: true });
+    expect(pickNextThing({ ...state, line: atEnd })).toMatchObject({ source: "v1", item: { id: "button-top-talent" } });
   });
 });

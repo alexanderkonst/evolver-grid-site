@@ -10961,6 +10961,13 @@
     "body": "A sample of the Console with two example cards. They are not your results, and nothing here calls the model. Tap the crystal, then the Console tab."
   },
   "moonCall": {
+    "fallback": {
+      "button": "This step gives you a concrete action you can take now.",
+      "infographic": "This overview helps you see what to focus on next.",
+      "course": "This course breaks your next step into lessons you can follow.",
+      "practice": "This practice lets you try your next step today.",
+      "person": "A conversation can help you decide what to try next."
+    },
     "eyebrow": "This moon's call",
     "whyNow": "Why now",
     "take": "I'll take it",

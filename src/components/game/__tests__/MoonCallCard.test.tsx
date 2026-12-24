@@ -50,10 +50,10 @@ afterEach(cleanup);
 
 describe("MoonCallCard", () => {
   it("shows one step, one «why now» phrase from the line, and two answers", () => {
-    renderCard(view());
+    renderCard(view({ why: "Your gift points to a mission." }));
     expect(screen.getByRole("heading", { name: mission.title })).toBeTruthy();
     expect(screen.getByText("Why now")).toBeTruthy();
-    expect(screen.getByText(new RegExp(mission.now.slice(0, 30)))).toBeTruthy();
+    expect(screen.getByText("Your gift points to a mission.")).toBeTruthy();
     const take = screen.getByRole("link", { name: /I'll take it/ });
     expect(take.getAttribute("href")).toBe("/rite/mission"); // roadmap 4.2: the rite is the door
     expect(screen.getByRole("button", { name: "Later" })).toBeTruthy();
@@ -103,7 +103,7 @@ describe("MoonCallCard", () => {
     const done = buildLine({ ...EMPTY_LINE_KNOWN, topTalent: "W", uniquenessPhrase: "x", missionTitle: "y" }, "en").find(
       (n) => n.id === "mission",
     )!;
-    renderCard(view({ step: done }));
+    renderCard(view({ step: done, answer: "taken" }));
     expect(screen.getByRole("status").textContent).toMatch(/Done this moon/);
     expect(screen.queryByRole("link")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
@@ -121,12 +121,16 @@ describe("MoonCallCard", () => {
 
 describe("moonCall copy: EN, RU and ES carry the same keys", () => {
   it("every key exists in all three languages", () => {
-    const keys = Object.keys(en.moonCall).sort();
+    const keys = Object.keys(en.moonCall).sort() as (keyof typeof en.moonCall)[];
     expect(Object.keys(ru.moonCall).sort()).toEqual(keys);
     expect(Object.keys(es.moonCall).sort()).toEqual(keys);
     for (const k of keys) {
-      expect((ru.moonCall as Record<string, string>)[k], `ru ${k}`).toBeTruthy();
-      expect((es.moonCall as Record<string, string>)[k], `es ${k}`).toBeTruthy();
+      expect(ru.moonCall[k], `ru ${k}`).toBeTruthy();
+      expect(es.moonCall[k], `es ${k}`).toBeTruthy();
+    }
+    for (const { moonCall } of [en, ru, es]) {
+      expect(Object.keys(moonCall.fallback).sort()).toEqual(["button", "course", "infographic", "person", "practice"]);
+      for (const sentence of Object.values(moonCall.fallback)) expect(sentence).toMatch(/^[^.!?]+[.]$/);
     }
     expect(ru.moonCall.next).toContain("{{date}}");
     expect(es.moonCall.next).toContain("{{date}}");
