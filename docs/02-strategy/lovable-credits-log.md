@@ -6,3 +6,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 |---|---|---|---|---|
 | 2026-12-22 ~20:30 | 19 / Equilibrium | Build | not recorded | daily 15-min practice card, commit d060a7501, published |
 | 2026-12-23 05:19 | 30 / UBB one button | Build | 136 → 134 | applied migration 20261223090000_business_dna.sql + deployed 3 edge functions, commit fa43875b5; publish started |
+| 2026-12-24 11:40 | 35 / chest keys migration | Chat then Build | 131 → 131 (0.90 used) | migration NOT applied (rejected MCP), no site change; publish of row 26 done |
