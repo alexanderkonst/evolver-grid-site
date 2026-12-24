@@ -1,3 +1,4 @@
+import { ChestAIPath } from "@/components/game/ChestPath";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { localizedOrigin } from "@/i18n/localeScope";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -272,7 +273,7 @@ const Step4GenerateSnapshot = () => {
 
   useEffect(() => {
     if (orderedTalentIds.length === 0) {
-      navigate(getZogStepPath(basePath, 3));
+      navigate(getZogStepPath(basePath, 3, location.search));
       return;
     }
 
@@ -743,13 +744,13 @@ ${snapshotText}`;
   };
 
   const handleBack = () => {
-    navigate(getZogStepPath(basePath, 3));
+    navigate(getZogStepPath(basePath, 3, location.search));
   };
 
   const handleStartNew = () => {
     if (confirm("Are you sure you want to start a new assessment? Your current progress will be lost.")) {
       resetAssessment();
-      navigate(getZogStepPath(basePath, 0));
+      navigate(getZogStepPath(basePath, 0, location.search));
     }
   };
 
@@ -874,7 +875,9 @@ ${snapshotText}`;
               ) : (
               <>
               {/* WP-7a: the one primary way on from the reveal, into the village. */}
-              <EnterVillageButton />
+              {searchParams.has("chest")
+                ? <ChestAIPath mode="guided" talent={cleanedArchetypeTitle} />
+                : <EnterVillageButton />}
 
               {/* Issue #52 item 9: "Generated in {language}" transparency
                   label. The guided lane stamps output_language =

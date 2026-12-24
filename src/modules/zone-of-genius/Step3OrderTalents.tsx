@@ -18,13 +18,13 @@ const Step3OrderTalents = () => {
 
   useEffect(() => {
     if (top3CoreTalentIds.length === 0) {
-      navigate(getZogStepPath(basePath, 2));
+      navigate(getZogStepPath(basePath, 2, location.search));
       return;
     }
     if (orderedTalentIds.length === 0) {
       setLocalOrdered(top3CoreTalentIds);
     }
-  }, [top3CoreTalentIds, orderedTalentIds, navigate, basePath]);
+  }, [top3CoreTalentIds, orderedTalentIds, navigate, basePath, location.search]);
 
   const localizedTalents = useLocalizedTalents();
   const orderedTalents = localOrdered.map(id => localizedTalents.find(t => t.id === id)!).filter(Boolean);
@@ -45,11 +45,11 @@ const Step3OrderTalents = () => {
 
   const handleContinue = () => {
     setOrderedTalentIds(localOrdered);
-    navigate(getZogStepPath(basePath, 4));
+    navigate(getZogStepPath(basePath, 4, location.search));
   };
 
   const handleBack = () => {
-    navigate(getZogStepPath(basePath, 2));
+    navigate(getZogStepPath(basePath, 2, location.search));
   };
 
   const handleDragStart = (index: number) => {

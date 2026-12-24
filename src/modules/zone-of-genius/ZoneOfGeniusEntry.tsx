@@ -1,3 +1,4 @@
+import { ChestAIPath } from "@/components/game/ChestPath";
 import GuidedConfirmDialog from "./GuidedConfirmDialog";
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -698,7 +699,9 @@ const ZoneOfGeniusEntry = () => {
     };
 
     const proceedToManualAssessment = () => {
-        navigate(`/zone-of-genius/assessment?return=${encodeURIComponent(returnPath)}`);
+        const params = new URLSearchParams({ return: returnPath });
+        if (searchParams.get("chest") === "1") params.set("chest", "1");
+        navigate(`/zone-of-genius/assessment?${params}`);
     };
 
     const handleStartManualAssessment = () => {
@@ -1077,7 +1080,9 @@ const ZoneOfGeniusEntry = () => {
             <>
             {seo}
             <GameShellV2 key={focus ? "focus" : "shell"} hideNavigation={hideNav} focusMode={focus} hideLogo>
-                {outroOpen ? (
+                {outroOpen && searchParams.has("chest") ? (
+                    <ChestAIPath mode="faster" talent={appleseed.vibrationalKey?.name} />
+                ) : outroOpen ? (
                     <RevealOutro appleseed={appleseed} justSaved={justSaved} onAccepted={setAppleseed} />
                 ) : (
                     <>

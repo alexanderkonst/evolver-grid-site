@@ -49,7 +49,7 @@ const Step1SelectTop10Talents = () => {
 
   const handleContinue = () => {
     setSelectedTop10TalentIds(localSelected);
-    navigate(getZogStepPath(basePath, 2));
+    navigate(getZogStepPath(basePath, 2, location.search));
   };
 
   const handleBack = () => {

@@ -11,5 +11,6 @@ export const getZogAssessmentSteps = (basePath: string) => [
   { number: 4, label: "Your Top Talent", path: `${basePath}/step-4` },
 ];
 
-export const getZogStepPath = (basePath: string, step: number) => `${basePath}/step-${step}`;
+export const getZogStepPath = (basePath: string, step: number, search = "") =>
+  `${basePath}/step-${step}${new URLSearchParams(search).has("chest") ? "?chest=1" : ""}`;
 
