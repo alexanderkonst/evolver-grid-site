@@ -10731,6 +10731,15 @@ Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/te
 - [E] The horn-torus figure is the point dipole (162.1): every line passes through the centre.
 - [M] So the pair fits: photon ↔ spine–fan frame (still point, field zero at the centre); horn torus ↔ dipole (source point, field unbounded at the centre). The two figures carry the two centres of 162.3, which is one candidate reading of «paradoxical but resolvable in the centre» (§23.3). [O] Not derived: a plane wave has no centre, so «architecture of the photon» here is the local frame of travel and turn, not a point object.
 
+**162.9 Prior art (one search, 2026-12-24 13:32 CST; excerpts, not full reads).** Photon and torus at the root are not new ideas:
+- Williamson & van der Mark, «Is the electron a photon with toroidal topology?», Ann. Fond. L. de Broglie 22:133 (1997): a photon confined to one wavelength in a toroidal loop gives charge of order e and half-integer spin. Directly bears on S_bind/S_breath (matter as knotted light).
+- R. Gauthier (2013): the very early universe as one closed-loop photon, a «cosmic quantum».
+- Rom. J. Phys. 51 (2006) «cyclic universes from torus geometry»: a horn torus pictures an oscillating universe with Big Bang (singularity) and crunch.
+- W. Daeumler, horn torus model (horntorus.com; Zenodo 10.5281/zenodo.7270383): all particles on one horn-torus coordinate, all entities nested in a common centre; self-described as not a consistent theory.
+- D. Joó (IJISET 2020, 2023): horn torus with the cosmic inflection point at its centre.
+- Haramein (horn torus): foil only, per standing rule.
+What we have not found: the pair «light's travel–turn frame (spine–fan, still centre) + dipole horn torus (source centre)» as the two centres of one point, reached from self-relation through the triad and the 90° lift. To our knowledge that pairing is ours; the parts are not.
+
 **Seam S_centre (new):** source point or still point (162.3); a claim here would be the first that could go beyond accepted physics.
 
 ### Step 163 — Why at 90° and not along the way: the octahedron is a stationary point (2026-12-24 13:25 CST, draft, Evolver) 🌱
