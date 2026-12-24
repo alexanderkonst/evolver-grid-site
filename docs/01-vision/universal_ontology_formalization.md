@@ -10823,6 +10823,16 @@ Source: Sasha, 2026-12-24 14:20 CST, verbatim: «Погоди, зачем „з�
 **Seam S_hold (updated by 167):** reframed from «what holds the form» to «what drives the cycle and at what rate».
 
 
+### Step 168 — Fuller's jitterbug and our lift: one family, approached from opposite sides (2026-12-24 15:35 CST, draft, Evolver) 🔗
+
+Source: meta-study seam table, Sasha 2026-12-24 15:29 CST: «Отлично, прорабатывай.»
+
+**168.1 [E] Common family.** Take two equal, parallel triangles on one axis, turned 60° to each other (an antiprism pair). Its shape has one number: k = (distance between the triangles) / (circumradius of a triangle). Our lift (Step 161) runs k from 0 (flat hexagram) to ∞ (line). In Fuller's jitterbug every pair of opposite triangular faces is such a pair (the motion keeps central symmetry), with edges fixed, so each pair also moves along k.
+**168.2 [E] Values (script).** Cuboctahedron (vector equilibrium): k = 2√2 ≈ 2.828. Icosahedron: k = φ² ≈ 2.618. Octahedron: k = √2 ≈ 1.414. The jitterbug runs each face pair from 2√2 down to √2 and stops at the octahedron.
+**168.3 [M] Reading.** The jitterbug is the segment of our lift beyond the octahedron, walked inward. Our lift reaches the octahedron from the flat side (k rising from 0), the jitterbug from the tall side (k falling from 2√2); both end or linger at the same form, the volume maximum of Step 163 and the most present shape of Step 167. Fuller's mechanism (twist opens, touch closes) and ours (lift through 90°) are two halves of one path through one point.
+**168.4 Limits.** Only one face pair is compared; the jitterbug moves four pairs at once with a twist that our lift lacks. φ² at the icosahedron is a geometric fact, not a sought coincidence. Seam S_hold: unchanged in kind; gains a second approach route.
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
