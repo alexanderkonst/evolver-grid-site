@@ -10672,6 +10672,26 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 
 **159.11 [E] S_null, geometric part, closed.** Split each axis vector into its part along the diagonal d = (1,1,1)/√3 and its part in the plane x + y + z = 0: ±eᵢ = (±eᵢ in the plane) ± (1/√3) d. The in-plane parts of the six vectors ±eᵢ are the hexagram (two triangles at 120°, one the inverse of the other); the d-parts alternate +1/√3, −1/√3. That is exactly the antiprism lift of Step 154.3: the hexagram lies in the fan, the lift runs along the spine, up and down by the same height, and the result is the octahedron with the three axes. The tilt of each axis out of the fan is arctan(1/√2) ≈ 35.26°. So the 2D → 3D step and the null of 159.9 share one frame: fan = where the triad and hexagram live, spine = the direction of the 90° look into the centre. [O] Whether a flow through the null performs the lift (a dynamics) stays open: seam S_null now reads «dynamics of the lift», geometry done.
 
+### Step 160 — The lift as one motion: 120° → 90° → 0° (2026-12-23 23:50 CST, draft, Evolver) 🔗
+
+Source: seam S_null («dynamics of the lift», 159.11); vision §22.1, §22.4, §23.1. Etalon: docs/templates/theory-formalization.md.
+
+**160.1 [E] One family.** Take the hexagram T ∪ (−T) in the fan (vertices at radius r) and lift T by +h, −T by −h along the spine d (the only lift that keeps the centre a centre: v ↦ −v must still map the figure to itself, so the two triangles go opposite ways). The three lines joining each vertex to its opposite make an angle θ with cos θ = (h² − r²/2)/(h² + r²).
+- h = 0: θ = 120° (the triad in the plane, §22.1).
+- h/r = 1/√2: θ = 90° exactly (three orthogonal axes).
+- h → ∞: θ → 0° (all three fold onto the spine).
+Checked numerically: h/r = 0, 0.5, 1/√2, 1, 3 give 120°, 101.5°, 90°, 75.5°, 31.8°.
+
+**160.2 [E] The 90° moment is singled out three ways at once.** At h/r = 1/√2 and only there: (a) the axes are orthogonal; (b) all twelve edges are equal (√3 for r = 1), the regular octahedron; (c) for six vertices kept at one distance from the centre, the enclosed volume is maximal along the family (numerical maximum at h/r = 0.7075, volume 4/3 for R = 1; the regular octahedron is also the known global maximum for six points on a sphere, Berman & Hanes 1970). So the 90° turn is not chosen: it is where orthogonality, equality of all relations and fullest volume coincide.
+
+**160.3 [M] Reading.** The «turn by 90°» of §22.4 and §23.1 is the passage of this one continuous motion through its single balanced point: 120° (2D) → 90° (3D) → 0° (spine). Vision §22.4 «октаэдр как максимальное место которое такая фигура может занять» matches 160.2(c) [E for the geometry, M for the match].
+
+**160.4 [M] A flow that performs it.** In the null of 159.1 with the field reversed, E ∝ (−x, −y, 2z): the fan is invariant but unstable; any opposite ±ε offset of T and −T (forced by v ↦ −v) grows as e^{2t} while the plane part shrinks as e^{−t}, so h/r grows as e^{3t} and runs through 1/√2. The flow passes the octahedron; it does not stop there. What holds the figure at 90° is open: candidate [O] is the breathing of §22.8 (continuing self-relation) as a restoring oscillation around the balanced point. Not derived.
+
+**160.5 Tautology check.** Angles and volume come from the family alone; no number was fitted. 1/√2 is the octahedron's own ratio, not an input.
+
+**Seam S_null (updated):** geometry and the 120° → 90° motion closed [E]; open: what stops or holds the lift at 90° (dynamics, link to §22.8).
+
 
 ## Open seams (next tasks)
 
