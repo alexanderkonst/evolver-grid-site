@@ -303,6 +303,14 @@ The noosphere (3, chapter 5):
 - [Most Venture Funds Lose to an Index Fund](book/noosphere/noosphere-3.png) · status: draft v4
 <!-- book:end cards-noosphere -->
 
+
+### One Act: Theory of Everything (chapter pending, 4 draft cards, 2026-12-24)
+Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Not yet in book.yaml; wiring and the full series are roadmap row 36. Source text: [universal_ontology_plain.md](../../01-vision/universal_ontology_plain.md).
+- [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
+- [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
+- [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
+- [Two Kinds of Centre](book/one-act/toe-04.png) · stillness (field zero) and source (field unbounded); is the centre both? · status: draft
+
 Private, not in this book (evolver-private-ledger): client book "The Crossing" (Gleb, 62 cards), Gleb's gains (3), cash-flow card.
 
 ## Content
@@ -379,6 +387,7 @@ Private, not in this book (evolver-private-ledger): client book "The Crossing" (
 - Status: draft v6 · File: [book/laws/VII.01.png](book/laws/VII.01.png)
 
 ## Changelog
+- v0.16.1 (2026-12-24): four draft cards of the One Act (Theory of Everything) series saved in book/one-act/, listed by hand; chapter wiring is roadmap row 36.
 - v0.16 (2026-12-19): one draft card, uniqueness-visibility, in 2.1 after uniqueness-outgrown (the $37 upgrade-shift, issue #759). Chapter 2 renumbered 1–6 of 6 (S02 to S04 move one place). Statuses unchanged.
 - v0.15 (2026-12-10): four draft cards from Sasha's Unique Business session of 2026-12-10 (generic, client not named), each placed in the section whose claim it extends (infographic.md W1 default): uniqueness-outgrown in 2.1, P08 in 3.6 after P04, R05 and R06 in 3.9 before R04. Sections 3.8 and 3.9 stay where the Session series S4 put them. Numbers renumbered: chapter 2 now 1–5 of 5, 3.6 1–8 of 8 (RU variants too), 3.9 1–6 of 6. Statuses unchanged.
 - v0.14.1 (2026-11-29): the change engine (issue #580, W2): `kit/book_change.py`, history in `book/changes/`, runbook `docs/templates/book-change.md` v1.0; one sentence under the reader paragraph. No card, contents or data change.
