@@ -1,0 +1,27 @@
+# One Act: map of holes (draft, Evolver, 2026-12-24 16:25 CST)
+
+Sasha 2026-12-24 15:03 CST asked for «строгость, четкая последовательность слоев луковицы без дыр»; 16:17 «дальше ты получаешь способность идти более самостоятельно». This file is the work queue: each transition of the onion (L0–L10, plain layer Steps 156–157) with what carries it and what is missing. Registers: [E] proven or measured, [M] derived from our assumptions, [P] prediction, [O] vision. A hole is any transition not carried by [E]. Statuses are a first pass from the record; each line is verified link by link as it is worked.
+
+| # | Transition | Carried by | Status | Hole |
+|---|---|---|---|---|
+| 0 | the point (L0) | vision | [O] postulate | none (axiom) |
+| 1 | point relates to itself (L1) | vision; Spencer-Brown, Kauffman | [O] postulate | none (axiom) |
+| 2 | self-relation → oscillation (L2) | Kauffman iterant, Step 170 | [E] form, [M] reading | why the re-entry must alternate (H2) |
+| 3 | oscillation → ray, distance (L3) | wave both ways (d'Alembert); Step 161 | [M] | why the oscillation propagates (H3) |
+| 4 | events → time (L4) | causal order (Sorkin); Steps 78–80 | [M] | one-time order assumed (H4) |
+| 5 | gradient → turn, angle (L5) | vision §13.3, §17.4–17.5 | [M] | why the potential bends (H5) |
+| 6 | three rays at 120° (L6) | vision §9; Peirce; Penrose (angles from spins) | [M] | S_why3: why three (H6) |
+| 7 | star lifted → three axes, space (L7) | Steps 154–155, 161, 163, 167, 168 | [E] given the lift | why the lift happens (H7) |
+| 8 | space filled with oscillation → light (L8) | Steps 81, 161 | [E] given P81 | P81 assumptions (H8) |
+| 9 | rays multiply and branch (L9) | vision | [O] | not formalised (H9) |
+| 10 | knot of light held by breathing → matter (L10) | Steps 157, 162–165, 169–171 | [M] | S5 knots do not hold (Rañada); S_hold (171: fullness ripple holds, which ripple?); S_breath; cell size R (169) (H10) |
+| C | constants from the act | Steps 157, 169 | open | S6: no constant derived (HC) |
+| X | centre both stillness and source | Steps 162, 170; vision §25 | [O] beyond physics; time-split form [E] | simultaneity (HX) |
+
+## Queue (nearest to a number first)
+1. H10: cell size R from the act (the first own number).
+2. HC: one pure ratio (W&vdM-style check of charge from a confined photon).
+3. H7: why the lift happens (dynamics of the cycle).
+4. H6, H5, H3, H2, H4, H8, H9 in that order.
+
+When a hole closes: update its row, link the step, add the plain-layer paragraph and a card (etalon theory-formalization rule 11).
