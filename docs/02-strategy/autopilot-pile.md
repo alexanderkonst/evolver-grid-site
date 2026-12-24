@@ -16,6 +16,15 @@ Only what Sasha alone can decide, gathered during an Autopilot run and read by h
 - 2026-12-20 12:58 CST Sasha: «Используешь кодекс жуля и клода?» Fact: last 40 PRs all Claude; Codex (#749) and Jules (#748) gave no PR in 24 h. Autopilot: check why Codex and Jules are silent (app installed, trigger word, label); if they work, route independent docs/test surfaces to them, one agent per surface; Claude keeps site code. If not wired, write here what is missing.
 
 
+
+## PACE RULE (Sasha 2026-12-24 09:23 CST, verbatim: «Почему так медленно продвигаемся? Лавабл использовал? Джеминай?»)
+Diagnosis: night 23→24 only Codex built, one slice at a time on row 35; Lovable idle since 2026-12-23 05:19 (134 credits, floor 15); Gemini no commits; Claude off to 25.12 19:00 MST; 5 rows wait on the judge.
+Every Autopilot pass from now:
+1. Judge first: run the judge on every row waiting for it, so finished rows count.
+2. Keep at least 3 builders busy in parallel on different rows: Codex (up to 2 issues on non-overlapping files), Lovable (one build row per pass while credits > 15: village layer wiring, pins, Town Hall, migrations), Gemini (contracts, cards, copy, or one scoped code row).
+3. Do not slice one row into many sequential pieces while other rows wait.
+4. A builder idle at the end of a pass is named in the pass log as a miss.
+
 ## 2026-12-20 14:30 MST · Codex not wired (diagnosis)
 - Hark browser cannot open chatgpt.com/codex (site blocks it).
 - @codex comment on #749 at 14:28 MST: no reaction, no reply after 1 min. Issues #748/#749 had labels only, no @mention, so nothing ever triggered them.
