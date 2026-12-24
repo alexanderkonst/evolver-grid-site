@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: theory-formalization
 button: "One more step of the theory, written, checked and plain"
-version: 1.1.0
+version: 1.2.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -33,9 +33,10 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 8. **Corrections.** When Sasha corrects: fix first, record the withdrawal in the record, turn the lesson into a standing rule (here and in the project brief), then answer.
 9. **Plain answer.** In chat: Russian, «ты», plain words, ≤50 words per bubble, the answer first, the commit link from the tool result. A brief (Hark Brief) when he asks for one.
 10. **Readings stay readings.** His yes adopts a reading as a working reading; it stays mixed until derived or measured. Anything public (sends, posts) needs his fresh yes.
-11. **On the fingers, every step.** Each step gets a plain-words paragraph in Russian in `docs/01-vision/universal_ontology_plain.md`, the same day: one everyday picture, no formulas (at most one), «доказано / наше прочтение / открытый вопрос» said in words, the step number. Basis for short teaching videos. (Sasha, 2026-12-24 13:51 CST: «Такого рода объяснения хочу чтобы у нас были на каждый шаг, чтобы объединенную теорию всего можно было понять каждому.»)
+11. **On the fingers, every step.** Each step gets a plain-words paragraph in Russian in `docs/01-vision/universal_ontology_plain.md`, the same day: one everyday picture, no formulas (at most one), «доказано / наше прочтение / открытый вопрос» said in words, the step number. Basis for short teaching videos. The same day the step also gets one infographic card from that paragraph (grey lunar v4 engine; book chapter «One Act», `docs/assets/infographics/book/one-act/`; roadmap row 36), saying in words what is proved, what is our reading, what is open (Sasha, 2026-12-24 14:30 CST: «И создание по каждому инфографики - туда же пожалуйста»). (Sasha, 2026-12-24 13:51 CST: «Такого рода объяснения хочу чтобы у нас были на каждый шаг, чтобы объединенную теорию всего можно было понять каждому.»)
 
 ## Changes
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
 - v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
 - v1.1.0 · 2026-12-24 13:55 CST · rule 11 (plain-words layer per step), on Sasha's direct request.
+- v1.2.0 · 2026-12-24 14:32 CST · rule 11: one infographic card per step, on Sasha's direct request.
