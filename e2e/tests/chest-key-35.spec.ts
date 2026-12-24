@@ -4,7 +4,7 @@ import { signInAsMock } from "../helpers/signedIn";
 
 const cases = [
   ["ru", 2, 7, "Базовый курс поможет заметить свои сильные стороны. Вернись через одну луну.", "/grow/activate-your-dormant-potential", "Изменить ответ"],
-  ["en", 3, 2, "The guided Zone of Genius quiz helps you name your top talent without AI.", "/zone-of-genius/assessment", "Change my answer"],
+  ["en", 3, 2, "The guided Zone of Genius quiz helps you name your top talent without AI.", "/zone-of-genius/entry", "Change my answer"],
   ["es", 4, 5, "El cofre te escucha.", null, "Cambiar mi respuesta"],
 ] as const;
 const forbidden = /не готов|уровень|фильтр|доступ закрыт|not ready|level|filter|access (denied|closed)|no estás list|nivel|filtro|acceso (denegado|cerrado)/i;
