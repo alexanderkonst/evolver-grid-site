@@ -100,6 +100,16 @@ Everything is a holon. This is its deepest nature.
 
 ---
 
+## 25. THE DECEMBER 24 RECOGNITION (II): The Centre Is Both Stillness and Source
+
+**Sasha, 2026-12-24 13:52 CST**, to the question whether the centre of the vision is the still point (field zero) or the source (field unbounded), or both at once: «Ну конечно оба!»
+
+**Sasha, 2026-12-24 14:02 CST:** «Наверное можно сказать что самоотношение в самый первый момент большого взрыва порождает черно-белую дыру, фотонно-тороидальный дуализм, который рождает всю физику, и всю вселенную?»
+
+**Sasha, 2026-12-24 14:34 CST:** «Это на этом отрезке пути звучит супер очевидно - центр солнца, черно-белые дыры, фотонно-тороидальный феномен, и вот парадокс единства двух „типов“ центральной точки - это же аспекты одного феномена, и огромное нам подспорье находить сонастроенных искателей правды и исследователей и ученых.»
+
+Plain English (Evolver): the one centre of the One Act is at once a stillness and a source. Solar magnetic null points (stillness through which energy is released), the hypothesised black-to-white hole (absorption then emission), and the photon–horn-torus picture (a dipole source) are read as aspects of this one phenomenon, and as a compass for finding aligned researchers. Status: his reading [O]; the first claim of the chain beyond accepted physics. Formal record: Steps 162.10–162.11, 166, 167 in [universal_ontology_formalization.md](universal_ontology_formalization.md); people map: [toe_proximity_map.md](toe_proximity_map.md).
+
 ## 24. THE DECEMBER 24 RECOGNITION: A Living Holonic Photon and the Horn Torus
 
 > *December 24, 2026, 12:58 CST. Sasha's own words, recorded verbatim at his request («Да, запиши», 13:12). Both are questions and stay questions. Formalization: Step 162 of [universal_ontology_formalization.md](universal_ontology_formalization.md).*
