@@ -10761,6 +10761,18 @@ Source: Step 163.5(c) (second mode of the same cell). Script /workspace/work/for
 
 **Seam S_hold (updated):** principle (volume vs equal edges) and the physical meaning of the cell's modes.
 
+### Step 165 — Breathing proper is the radial mode; relations as springs (2026-12-24 13:35 CST, draft, Evolver) 🌱
+
+Source: seam S_hold (Step 164: volume vs equal-edge principle). Vision §13.3 (pulse goes out and returns), §21 (the whole breathes through its cells), §22.8 (breathing = continuing self-relation).
+
+**165.1 [E] Fixed reach forbids breathing proper.** Step 164.1 kept every vertex at radius 1; the in-and-out motion of all vertices together (the symmetric expansion, called the «breathing mode» in molecular spectroscopy) is then excluded by construction. A pulse that goes out and returns (§13.3) is exactly that motion, so the volume-at-fixed-reach model describes shape modes only.
+**165.2 [E] Relations as springs.** Treat the twelve edges (the relations between vertices, all equal) as equal springs. Then: the octahedron is rigid as a framework (Cauchy, 1813: a convex polyhedron with triangular faces cannot flex), so every non-trivial motion stretches some relation; the 12 internal modes have stiffnesses 1 (×5), 2 (×3), 3 (×3), 4 (×1); the single top mode is the radial breathing (overlap with pure radial motion = 1.000). Frequencies 1 : √2 : √3 : 2, breathing at twice the lowest.
+**165.3 [E] Prior art.** These are the classic stretch-only normal modes of an octahedral molecule (e.g. SF₆-type, in any vibrational spectroscopy text); the numbers are not ours. What is ours is the reading: the cell of L7 breathes, and mass = breathing frequency (R157mass).
+**165.4 [M] Reading.** Under «relations as springs», the breathing proper (the pulse of the whole cell) is the stiffest mode, and the cell's other motions sit below it at 1/2, 1/√2·..., i.e. frequencies 1/2, √2/2, √3/2 of the breathing. Under «volume at fixed reach» (164) only shape modes exist (ratio √2). Both models share the equilibrium (Step 160) and differ in dynamics; the vision's «pulse out and back» favours including the radial mode.
+**165.5 Status.** Still conditional and unmapped: the chain does not yet say what a single «cell» is physically (one knot? one quantum of space?), nor why springs are linear. No coincidence search (Sasha 2026-12-19). Grade D+.
+
+**Seam S_hold (updated):** physical identity of the cell; the vision favours the radial breathing as the holding motion.
+
 
 ## Open seams (next tasks)
 
