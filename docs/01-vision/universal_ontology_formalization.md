@@ -10796,6 +10796,8 @@ Source: seam S_hold (Step 164: volume vs equal-edge principle). Vision §13.3 (p
 **Seam S_hold (updated):** physical identity of the cell; the vision favours the radial breathing as the holding motion.
 
 
+**165.6 Correction (2026-12-24 14:38 CST, Evolver).** «Breathing is the top mode» holds only in the edge-spring model of 165. In real SF₆ the breathing mode ν₁ (~775 cm⁻¹) is below the asymmetric stretch ν₃ (~948 cm⁻¹), where sulfur moves against the fluorines (values from memory, to be rechecked). Which mode is highest depends on the holding principle (seam S_hold), not on the geometry alone. Read 165.4 with this limit.
+
 ### Step 166 — Link F under test: what DESI DR3 would count as failure (2026-12-24 14:00 CST, draft, Evolver) ⚖
 
 Source: breakthroughs review 2024–2026 (project file work/breakthroughs_2024_2026.md, items 10–11); R99 (w = −1); the chain's reading of an open universe (Ω_k > 0).
