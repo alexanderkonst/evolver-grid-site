@@ -390,6 +390,13 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2026-12-24 15:55 CST — January: translate the whole site into three languages, the Book included (Sasha, verbatim: «На январь поставь задачу перевести на три языка весь сайт, включая книгу.» 15:56: «В роадмэп»)
+
+Status: captured, January 2027. Not started.
+
+- **What:** every page of findyourtoptalent.com reads fully in English, Russian and Spanish (no mixed-language screens, no missing keys), and the Book of Psychoactive Infographics becomes a complete Book in each of the three languages (absorbs the 2026-12-14 entry «Translate the Book of Psychoactive Infographics» below).
+- **Accept:** a walk of every route in EN, RU and ES finds no untranslated text; each Book card exists in all three languages; Sasha's verbatim quotes keep the original with a translation beside it *(guess, Evolver)*.
+
 ### 2026-12-19 05:27 MST — The game as a game: skill tree of shifts, Uniqueness line, what Excalibur gates, the $37 upgrade, «Форум проекта» (Sasha, verbatim; status per item)
 
 **Verbatim:** «нет, не надо никакого загорающегося дерева. прогресс должен быть виден в скилл три - линии сдвигов по одной траектории. Думаю что одна из главных линий - уникальность. По ней будет много продуктов у меня. А значит скилл три будет подробный. /playbook and /path and /products уже хорошая отправная точка. Плюс сессии с Эвой и Кариме - отличная отправная точка. Особенно транскрипты и инфографика по сессиям Эвы и Кариме, там куча духовного очищения и гармонизации, и одновременно бизнес структуры, и реальных milestones которые мы проходим на пути. Если путь реальный uniqueness будет описан, это мощно. И наверное все просто - они могут пользоваться чем угодно в игре и играть во что угодно кроме того, что закрыто экскалибуром, а это сессия со мной, групповая или индивидуальная. Я их буду делать в январе для групп. Из тех кого я пригласил в ЛинкдИн - задокументируй в роадмэпе на январь. А по уникальности после 1 предложения можно ли сессию по уникальности, либо за 37$ продукт (как его подать здесь? сдвиги в ускорении мастерства? не уверен что там можно обещать.. рост проявленности - да, надо только этот продукт обновить, чтобы получилось более красиво подана информация, может быть в заготовленном шаблоне инфографики?), либо Экскалибур, и назвать его сдвиг. Оформи этот продукт пожалуйста как еще одну возможный и опциональный апгрейд - сдвиг. Запиши в роадмэп на декабрь. А во время Экскалибура показать какие основные сдвиги происходят, и после показать какие сдвиги дальше происходят (уже во время контейнера Built | PMF который я еще не проводил, думаю начну 29 января). В теме тренингов там тоже серьзные тренинги я сделал в хорошем смысле. У каждого сдвиг. … Дальше в коллектив, метч-мейкинг, эквилибриум, консоль ИИ, обучение, форум проекта (так и назовем давай это пространство в панели 1-ого уровня), магазин, И так далее.»
@@ -730,7 +737,7 @@ Status: in progress. Not on the site yet.
 
 ### 2026-12-14 — Translate the Book of Psychoactive Infographics (Sasha, 08:35 MST)
 
-Status: captured. Not started.
+Status: captured. Not started. Scheduled for January 2027 inside the whole-site translation (entry 2026-12-24 15:55 CST above).
 
 - **For now the Book is mixed-language** (Sasha: «пока можно делать микс из русского и англ и испанского в одном месте /book, а потом переведем»). Russian and Spanish cards sit in `docs/assets/infographics/book/` beside their English originals as language variants (`<id>.ru`, `<id>.es`).
 - **Later: translate the whole Book** into English, Russian and Spanish, so each language reads as a complete Book. First Russian batch: the session cards from the call of 2026-12-14 (18 cards).
