@@ -365,6 +365,11 @@ const ZoneOfGeniusEntry = () => {
                 }
             }
 
+            if (urlParams.get("mode") === "faster") {
+                setStep("ai-prompt");
+                return;
+            }
+
             // ─── Mode B: authed user, no token, has saved snapshot ──
             // Don't run if onboarding/redo (those override below). We
             // peek at user auth + DB-saved snapshot. If both present,
