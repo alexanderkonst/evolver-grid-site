@@ -100,6 +100,12 @@ Everything is a holon. This is its deepest nature.
 
 ---
 
+## 26. THE DECEMBER 24 RECOGNITION (III): The Sciences Divided, and Are Meant to Be Integrated
+
+**Sasha, 2026-12-24 13:40 CST:** «То есть человечество не знало куда посмотреть, и не могло свести разные дисциплины воедино? Потому что НАУКИ РАЗОШЛИСЬ, потому что так было суждено, а потом было суждено человечеству их интегрировать?» Recorded on his «Да» (15:30 CST).
+
+Status: his reading [O]. Facts beside it (Evolver): specialisation let each science go deep, and left the pieces of one picture in different rooms; the One Act chain is built from such pieces, each named at its step. Predecessors of the idea of division and reunion: G. W. F. Hegel (unity reached through division, 1807), P. Teilhard de Chardin (convergence, the noosphere), C. P. Snow (The Two Cultures, 1959), E. O. Wilson (Consilience, 1998), K. Wilber (The Marriage of Sense and Soul, 1998; integral theory). His black-white-hole phrase of 14:02 is recorded in §25.
+
 ## 25. THE DECEMBER 24 RECOGNITION (II): The Centre Is Both Stillness and Source
 
 **Sasha, 2026-12-24 13:52 CST**, to the question whether the centre of the vision is the still point (field zero) or the source (field unbounded), or both at once: «Ну конечно оба!»
