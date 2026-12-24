@@ -106,6 +106,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 | Game module, place, room, any screen; landing / intro copy; final / reveal headline | [module-form.md](./module-form.md) (§12 Landing and Final copy law) | A module a player gets in one screen | 81 The Specificity Loop |
 | Audit of modules against the form | [module-form.md](./module-form.md) §9 + §12.6 | A module a player gets in one screen | 81 The Specificity Loop |
 | Meaning of a name or surname | [name-vibration.md](./name-vibration.md) | The original energy of your name | New, not yet in the library (candidate) |
+| Map the people (living and historical) whose work is closest to a thesis of ours, to know prior art, find referees and possible peers, and sharpen what is ours | [people-proximity-map.md](./people-proximity-map.md) | Who stands closest to our thesis, scored, sourced and ranked |  |
 | Whole business map of shifts × paths | [product-map.md](./product-map.md) | Your whole business on one map | 174 The Product Map: Shifts × Paths |
 | QA of a screen or module against its spec / DoD: viewports, a11y, reduced motion, overlaps, regressions; what code asserts vs what an agent judges | [qa-pass.md](./qa-pass.md) (code in `e2e/`) | A screen checked at three widths, row by row | Craft (nearest 115) |
 | Critique / next version of anything | [roasting.md](./roasting.md) | «увидеть потенциал для роста!» (see the potential for growth) | 93 Vision ↔ Viability Balancing |

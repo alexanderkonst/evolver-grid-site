@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 72,
+  "count": 73,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -1276,6 +1276,32 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "people-proximity-map",
+      "button": "Who stands closest to our thesis, scored, sourced and ranked",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "when": "Map the people (living and historical) whose work is closest to a thesis of ours, to know prior art, find referees and possible peers, and sharpen what is ours",
+      "etalon": "Every person in the map is the right person (no namesake), scored on the thesis's own axes 0–2 with a source per cell, rigor and reachability kept apart from closeness, ranked, with one next step each and every gap named",
+      "calibration": "Sasha corrects no misattributed person, no score without a source, no private contact detail, no claim read from an abstract presented as read in full; the map says plainly how many new close people were found and why not more",
+      "attunement": "Define the axes from the thesis before reading anyone; read the closest work in full; score only what was opened",
+      "input": "A thesis chain (steps of the formalization record) and a start set of names, works or DOIs",
+      "output": "A reading file for the closest work, a ranked table with notes per person, a list of what could not be verified; no commits and no contact unless Sasha asks",
+      "examples": [
+        "One Act thesis, 2026-12-24: 25 people on 5 axes; Pretorius read in full (Treatises I, II, VI); PRETOS-10 found to be Preece & Batenin, not Pretorius"
+      ],
+      "feeds": [
+        "theory-formalization"
+      ],
+      "summary": "How to build a proximity map of people to a thesis: axes first, identity check, 0–2 scores with sources, rigor and reachability separate, rank, next step per person, gaps named",
+      "status": "draft, Evolver (2026-12-24); meaning not yet approved by Sasha",
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/people-proximity-map.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "product-map",
       "button": "Your whole business on one map",
       "version": "0.1.0",
@@ -1756,7 +1782,7 @@
       "protocol": "etalon/v1",
       "id": "theory-formalization",
       "button": "One more step of the theory, written, checked and plain",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -1776,7 +1802,9 @@
       "status": "v1.0 (2026-12-19), meaning approved by Sasha 01:59 MST («да»)",
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/theory-formalization.md",
-      "fed_by": []
+      "fed_by": [
+        "people-proximity-map"
+      ]
     },
     {
       "protocol": "etalon/v1",
