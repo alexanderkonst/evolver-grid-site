@@ -42,9 +42,32 @@ A step is one numbered entry in the formal record (`docs/01-vision/universal_ont
 8. **Corrections.** When Sasha corrects: fix first, record the withdrawal in the record, turn the lesson into a standing rule (here and in the project brief), then answer.
 9. **Plain answer.** In chat: Russian, «ты», plain words, ≤50 words per bubble, the answer first, the commit link from the tool result. A brief (Hark Brief) when he asks for one.
 10. **Readings stay readings.** His yes adopts a reading as a working reading; it stays mixed until derived or measured. Anything public (sends, posts) needs his fresh yes.
-11. **On the fingers, every step.** Each step gets a plain-words paragraph in Russian in `docs/01-vision/universal_ontology_plain.md`, the same day: one everyday picture, no formulas (at most one), «доказано / наше прочтение / открытый вопрос» said in words, the step number. Basis for short teaching videos. No per-step card (Sasha, 2026-12-24 16:55 CST: «такие карточки трата ресурсов, они ни к чему!»). A real infographic, with a drawing, is made only when a hole of the map closes or a whole onion layer is done (roadmap row 36). (Sasha, 2026-12-24 13:51 CST: «Такого рода объяснения хочу чтобы у нас были на каждый шаг, чтобы объединенную теорию всего можно было понять каждому.»)
+11. **On the fingers, every step.** Each step gets a plain-words paragraph in Russian in `docs/01-vision/universal_ontology_plain.md`, the same day: one everyday picture, no formulas (at most one), the confidence word of rule 14 said in words («уверенность высокая / средняя / низкая», with «наше прочтение» or «открыто» when the kind is a reading or open), the step number. Basis for short teaching videos. No per-step card (Sasha, 2026-12-24 16:55 CST: «такие карточки трата ресурсов, они ни к чему!»). A real infographic, with a drawing, is made only when a hole of the map closes or a whole onion layer is done (roadmap row 36). (Sasha, 2026-12-24 13:51 CST: «Такого рода объяснения хочу чтобы у нас были на каждый шаг, чтобы объединенную теорию всего можно было понять каждому.»)
 12. **Core and belt (Lakatos 1970).** [O] lines are the hard core: only Sasha adds or changes them, by his verbatim words. [E] lines are outside support: each names its source. [M] and [P] lines are the protective belt and the predictions: Evolver adds, rewrites and retires them on its own, step after step, without asking, as long as each carries its register, its source and the core line it rests on. Every [P] carries its failure condition written before the check. When a [P] fails, the [M] lines under it are marked «refuted» in the record and in `docs/01-vision/toe_hole_map.md`, and the core stays; only a run of failures goes to Sasha as a question about the core. (Sasha, 2026-12-24 16:38 CST: «Как это имплементируем? Как это развязывает руки ИИ?»)
 13. **Hole map as the work queue.** `docs/01-vision/toe_hole_map.md` lists every transition of the onion (L0–L10, plus constants and the centre) with what carries it, its register, and its hole. Loop: take the top hole of the queue → close it with a step (rules 1–12) or mark it an honest dead end → update its row, link the step → take the next. Order: nearest to an own number first. Questions to Sasha only where a hole is closed by the vision, not by physics. The map is the progress view: holes left = what remains. (Sasha, 2026-12-24 16:41 CST: «Кайф!! Давай это оформим в эталон наш.»; made by template-creation step 2: an etalon exists, so a new version, not a new etalon.)
+14. **Claim tag on every line (v2.0).** Each claim line keeps its register letter and adds one tag line in backticks, by the codebook below: `kind · proof · data · test · confidence · source · circle`, plus `deps:` the step ids it stands on. The plain layer says the confidence word, not «доказано». A step is green only when its proof is ≥ checked and all its deps are green (Lean blueprint). Every number goes into `docs/01-vision/toe_preregistration.md` before it is compared. Every autopilot report ends with the programme line: «растём» (the pass produced a pre-registered number or closed a hole without a new free parameter) or «латаем» (it only patched a failure). (Sasha, 2026-12-24 17:07 CST: «Да» to the claim-status taxonomy, docs/01-vision/toe_claim_status_taxonomy.md, after «Берем категории принятые в ТОП исследовательских проектах… Это важно!» 16:59.)
+
+## Claim tag codebook (rule 14)
+
+Built from 16 schemes of top research programmes (math practice, Lean blueprint, HEP significance, PDG, IPCC, GRADE, pre-registration, Lakatos, Popper, TRL…); full synthesis in `docs/01-vision/toe_claim_status_taxonomy.md`.
+
+| Field | Values | Meaning |
+|---|---|---|
+| kind | DEF · AX · THM · CND · CNJ · INT · OBS · VIS | definition · postulate · derived · conditional («if M then») · conjecture · reading · measured fact · vision core |
+| proof | open · sketch · hand · code · lean | not closed · outline · checked by hand · checked by sympy/numerics · formally verified |
+| data | none · fits · tension · 3σ · 5σ/textbook · refuted | what measurement says; «evidence» only at ≥3σ, «discovery» only at ≥5σ |
+| test | post · prereg(hash) · hit · miss | number known before / rule committed first / matched / failed |
+| confidence | VL · L · M · H · VH | IPCC word, set by the downgrade rule below |
+| source | cited(author year) · rediscovered · our-synthesis · our-result | provenance; novelty always «to our knowledge» |
+| circle | clean · tautology · fitted | output not in input / restatement / free parameter used |
+
+Register letter from the tag: VIS → [O]; OBS or THM with cited source → [E]; INT, CND, CNJ → [M]; anything with test prereg/hit/miss → [P].
+
+**Downgrade rule (GRADE-style).** Start: THM/OBS = VH, CND = H, CNJ/INT = M, VIS = not graded (core). One step down for each: proof below hand; a value taken from memory, not a source; analogy only (indirectness); two live readings (inconsistency); data tension. Tautology or fitted → at most L for any predictive use. Never upgrade by enthusiasm; upgrade only by a hit on a pre-registered test.
+
+**Readiness of a hole or of the whole theory (TRL-style).** R1 idea in vision · R2 in math · R3 derived · R4 number produced · R5 number pre-registered · R6 matched data · R7 reproduced by others · R8 expert review · R9 used by others.
+
+**Stars for named objects (PDG-style).** **** derived, checked, deps green · *** derived, one dep open · ** conditional · * suggestive only.
 
 ## Changing this etalon
 Before any change to this file, open [template-creation.md](./template-creation.md) and run its four steps (notice, place, write, live); log the change below with its source. (Lesson of 2026-12-24: rules 12–13 were first written without it; Sasha, 16:47 CST: «проверь есть ли какое-то улучшение которое напрашивается».)
@@ -53,6 +76,7 @@ Before any change to this file, open [template-creation.md](./template-creation.
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
 - v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
 - v1.1.0 · 2026-12-24 13:55 CST · rule 11 (plain-words layer per step), on Sasha's direct request.
+- v2.0.0 · 2026-12-24 17:15 CST · rule 14 + claim tag codebook (9-axis taxonomy from 16 research schemes); rule 11 plain layer uses the confidence word; on Sasha's «Да» 17:07. Template-creation step 2: etalon exists → new major version.
 - v1.7.0 · 2026-12-24 17:00 CST · rule 11: per-step text cards dropped (waste); a drawn infographic only per closed hole or finished layer.
 - v1.6.1 · 2026-12-24 17:05 CST · «Changing this etalon»: template-creation first.
 - v1.6.0 · 2026-12-24 16:53 CST · «What a step is», on Sasha's question.
