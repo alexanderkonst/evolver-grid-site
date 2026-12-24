@@ -10726,6 +10726,11 @@ Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/te
 
 **162.7 Tautology check.** No number fitted. Haramein also uses the horn torus; per the standing rule, foil only, not support.
 
+**162.8 Sasha's question (2026-12-24 13:13 CST, reply to his §23.3 question):** «Насколько укладывается в нашу теорию идея что одна из этих фигур - архитектура фотона, а вторая - рогового торуса света?»
+- [E] A light wave has one direction of travel and, at 90° to it, a plane in which its field turns (helicity ±1, Step 161): a line and a plane meeting at 90°, the same frame as the spine and fan of 159.1.
+- [E] The horn-torus figure is the point dipole (162.1): every line passes through the centre.
+- [M] So the pair fits: photon ↔ spine–fan frame (still point, field zero at the centre); horn torus ↔ dipole (source point, field unbounded at the centre). The two figures carry the two centres of 162.3, which is one candidate reading of «paradoxical but resolvable in the centre» (§23.3). [O] Not derived: a plane wave has no centre, so «architecture of the photon» here is the local frame of travel and turn, not a point object.
+
 **Seam S_centre (new):** source point or still point (162.3); a claim here would be the first that could go beyond accepted physics.
 
 
