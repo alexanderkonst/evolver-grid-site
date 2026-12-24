@@ -46,10 +46,14 @@ A step is one numbered entry in the formal record (`docs/01-vision/universal_ont
 12. **Core and belt (Lakatos 1970).** [O] lines are the hard core: only Sasha adds or changes them, by his verbatim words. [E] lines are outside support: each names its source. [M] and [P] lines are the protective belt and the predictions: Evolver adds, rewrites and retires them on its own, step after step, without asking, as long as each carries its register, its source and the core line it rests on. Every [P] carries its failure condition written before the check. When a [P] fails, the [M] lines under it are marked «refuted» in the record and in `docs/01-vision/toe_hole_map.md`, and the core stays; only a run of failures goes to Sasha as a question about the core. (Sasha, 2026-12-24 16:38 CST: «Как это имплементируем? Как это развязывает руки ИИ?»)
 13. **Hole map as the work queue.** `docs/01-vision/toe_hole_map.md` lists every transition of the onion (L0–L10, plus constants and the centre) with what carries it, its register, and its hole. Loop: take the top hole of the queue → close it with a step (rules 1–12) or mark it an honest dead end → update its row, link the step → take the next. Order: nearest to an own number first. Questions to Sasha only where a hole is closed by the vision, not by physics. The map is the progress view: holes left = what remains. (Sasha, 2026-12-24 16:41 CST: «Кайф!! Давай это оформим в эталон наш.»; made by template-creation step 2: an etalon exists, so a new version, not a new etalon.)
 
+## Changing this etalon
+Before any change to this file, open [template-creation.md](./template-creation.md) and run its four steps (notice, place, write, live); log the change below with its source. (Lesson of 2026-12-24: rules 12–13 were first written without it; Sasha, 16:47 CST: «проверь есть ли какое-то улучшение которое напрашивается».)
+
 ## Changes
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
 - v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
 - v1.1.0 · 2026-12-24 13:55 CST · rule 11 (plain-words layer per step), on Sasha's direct request.
+- v1.6.1 · 2026-12-24 17:05 CST · «Changing this etalon»: template-creation first.
 - v1.6.0 · 2026-12-24 16:53 CST · «What a step is», on Sasha's question.
 - v1.5.0 · 2026-12-24 16:50 CST · Target section: two senses of ToE as the optimisation goal, on Sasha's request.
 - v1.4.0 · 2026-12-24 16:46 CST · rule 13: hole map as the work queue, on Sasha's request.
