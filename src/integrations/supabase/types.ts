@@ -1619,6 +1619,12 @@ export type Database = {
         }
         Relationships: []
       }
+      chest_keys: {
+        Row: { profile_id: string; self: number; ai: number; answered_at: string }
+        Insert: { profile_id: string; self: number; ai: number; answered_at?: string }
+        Update: { profile_id?: string; self?: number; ai?: number; answered_at?: string }
+        Relationships: [{ foreignKeyName: "chest_keys_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: true; referencedRelation: "game_profiles"; referencedColumns: ["id"] }]
+      }
       game_profiles: {
         Row: {
           access_token: string | null

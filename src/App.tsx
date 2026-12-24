@@ -92,6 +92,7 @@ import Destiny from "./pages/Destiny";
 import MensCircle from "./pages/MensCircle";
 import MensCircleThankYou from "./pages/MensCircleThankYou";
 import VentureDashboard from "./pages/VentureDashboard";
+const ChestKey = lazy(() => import("./components/game/ChestKey"));
 import GameShellV2 from "./components/game/GameShellV2";
 import ChoiceFollowUp from "./components/game/ChoiceFollowUp";
 import { pathUsesLayoutShell, pathHidesLogo, zogEntryRedirectTarget, ZOG_ENTRY_PATH } from "./lib/shellRoutes";
@@ -1062,6 +1063,7 @@ const App = () => (
                   <Route path="/events" element={<Navigate to="/game/meet" replace />} />
                   <Route path="/events/:id" element={<RequireAuth><EventDetail /></RequireAuth>} />
                   <Route path="/events/community/:communityId" element={<RequireAuth><CommunityEvents /></RequireAuth>} />
+                  <Route path="/game/chest" element={<RequireAuth><ChestKey /></RequireAuth>} />
                   <Route path="/game/snapshot" element={<RequireAuth><CharacterSnapshot /></RequireAuth>} />
                   <Route path="/game/path/:pathId" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/game/test-nav" element={<RequireAuth><TestNavigation /></RequireAuth>} />

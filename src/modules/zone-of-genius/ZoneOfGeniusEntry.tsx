@@ -1,3 +1,4 @@
+import GuidedConfirmDialog from "./GuidedConfirmDialog";
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { trackPageView, trackFunnelEvent } from "@/lib/funnelAnalytics";
@@ -363,6 +364,11 @@ const ZoneOfGeniusEntry = () => {
                     console.error("[ZoneOfGeniusEntry] token lookup failed", err);
                     // Fall through to live-funnel behavior
                 }
+            }
+
+            if (urlParams.get("mode") === "faster") {
+                setStep("ai-prompt");
+                return;
             }
 
             // ─── Mode B: authed user, no token, has saved snapshot ──
@@ -1734,22 +1740,8 @@ const ZoneOfGeniusEntry = () => {
                 dialog copy — "This replaces your current Top Talent with a new
                 reveal. Your saved result stays until you finish and save the new
                 one." */}
-            <AlertDialog open={guidedConfirmOpen} onOpenChange={setGuidedConfirmOpen}>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>{t("zogEntry.retakeDialogTitle")}</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            {t("zogEntry.retakeDialogDesc")}
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogCancel>{t("zogEntry.retakeDialogKeep")}</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleGuidedConfirm}>
-                            {t("zogEntry.retakeDialogConfirm")}
-                        </AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
+            <GuidedConfirmDialog open={guidedConfirmOpen} onOpenChange={setGuidedConfirmOpen}
+                onConfirm={handleGuidedConfirm} />
         </GameShellV2>
         </>
     );
