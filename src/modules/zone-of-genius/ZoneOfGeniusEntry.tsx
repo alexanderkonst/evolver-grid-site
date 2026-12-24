@@ -166,7 +166,7 @@ const ZoneOfGeniusEntry = () => {
     // below. Mode A (?result=token) and Mode B (authed with saved
     // snapshot) overrides in the loadExisting effect still jump straight
     // to the appleseed-result step — unaffected.
-    const [step, setStep] = useState<Step>("choice-route");
+    const [step, setStep] = useState<Step>(searchParams.get("mode") === "faster" ? "ai-prompt" : "choice-route");
     // #605 A3 focus mode: from the copy-prompt screen through the reveal to the outro, the shell nav,
     // counters, chat launcher and sales blocks step aside. One quiet «← Back» is the way out.
     // #605 A6/A9: a reveal made in this visit runs as the initiation (one sentence, the landing, the

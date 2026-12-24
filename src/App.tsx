@@ -22,6 +22,7 @@ import { SkinProvider } from "@/contexts/SkinContext";
 import SkinPreview from "./pages/SkinPreview";
 import OAuthConsent from "./pages/OAuthConsent";
 import HeroQuiz from "./pages/HeroQuiz";
+const ChestKey = lazy(() => import("./components/game/ChestKey"));
 const TransitionQuizPage = lazy(() => import("./modules/transition-quiz/TransitionQuizPage"));
 const TransitionQuizResultPage = lazy(() => import("./modules/transition-quiz/TransitionQuizResultPage"));
 import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
@@ -592,6 +593,7 @@ const App = () => (
                       <Outlet/> otherwise. Routes below are UNCHANGED — same
                       paths, same auth wrappers, same order — only the shell is
                       lifted out of per-page mounts so it persists across nav. */}
+                  <Route path="/game/chest" element={<RequireAuth><ChestKey /></RequireAuth>} />
                   <Route element={<SmartShellLayout />}>
                   {/* ══════ PUBLIC ROUTES (no login required) ══════ */}
                   {/* Issue #127 (Sasha 2026-10-27): THE GAME OF BEING ME title screen is
