@@ -10843,6 +10843,16 @@ Source: Sasha 14:20 «сфера сама к себе безотноситель
 **169.4 Next.** Kauffman's time-split «both» (Step 167.1: the octahedron alternates with its mirror) as the drive of the cycle; then what fixes R (seams S_hold, S_breath, S6).
 
 
+### Step 170 — The mirror pair as Kauffman's «both»: the cycle carries the imaginary unit (2026-12-24 16:05 CST, draft, Evolver) 🔗
+
+Source: Sasha 14:20 «то же самое, только вывернуто»; 13:52 «Ну конечно оба!»; meta-study seam S1.
+
+**170.1 [E] Kauffman's iterant.** L. H. Kauffman (from 1985; «Imaginary values in mathematical logic», 1987; later «iterants») writes an alternation between two states as [a, b] read in time: a, b, a, b, … With the shift η that swaps the order (η² = 1) and e = [1, −1], the product i = eη satisfies i² = −1. The imaginary unit is an oscillation seen as one object: both values, one after the other. (From memory of his papers; citations to be rechecked.)
+**170.2 [E] Our cycle.** Step 167.1: the octahedron O alternates with its mirror O′ every half turn of the lift. Read as a two-state alternation [O, O′], it is exactly Kauffman's form.
+**170.3 [M] Reading.** The «both» of the centre is a time-split: never both in one instant, always both in one cycle. The cycle of the cell then carries a phase with i² = −1, the same structure as the quantum phase e^{iωt}. Consistent with the standing rule «oscillation ≠ turn»: i here is an alternation in time, not a rotation in space.
+**170.4 Limits.** This gives the form of the drive (a two-state alternation with a phase), not its strength: it does not fix the frequency or the size R (Step 169). Seam S_centre: from «open» to «form found, simultaneity not reached»; Sasha's «at once» stays [O] beyond it.
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
