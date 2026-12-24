@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { StoneView } from "@/lib/excaliburSignals";
 
 /**
@@ -16,7 +17,7 @@ interface Props {
 
 const CRACK_A = "M158 82 L146 106 L151 126 L131 152 L135 178";
 const CRACK_B = "M162 82 L176 108 L170 130 L192 154 L188 180";
-const CRACK_C = "M166 92 L200 98 L230 91 L264 112";
+const CRACK_C = "M166 92 L200 98 L230 91 L245 107";
 const SEAM = "M154 64 L166 64 L172 200 L148 200 Z";
 
 const crack = (on: boolean) => ({
@@ -27,6 +28,7 @@ const crack = (on: boolean) => ({
 });
 
 const ExcaliburStone = ({ view, alt, drawn = false }: Props) => {
+  const id = useId();
   const open = drawn ? { ...view.open, D: true } : view.open;
   return (
     <svg
@@ -39,25 +41,29 @@ const ExcaliburStone = ({ view, alt, drawn = false }: Props) => {
     >
       {/* ground shadow */}
       <ellipse cx="160" cy="203" rx="140" ry="9" fill="#1f211d" fillOpacity="0.28" />
-      {/* the boulder */}
-      <path
-        d="M20 192 C8 130 50 72 130 64 C190 57 272 72 301 130 C315 160 311 188 290 197 C230 207 90 207 20 192 Z"
-        fill="#6a6d65"
-      />
-      <path
-        d="M20 192 C90 207 230 207 290 197 C311 188 315 160 301 130 C300 150 290 176 260 186 C200 198 100 198 40 184 Z"
-        fill="#4c4f48"
-      />
-      {/* moss on top */}
-      <path
-        d="M46 114 C68 80 118 66 160 64 C222 61 272 78 294 120 C272 102 246 98 220 106 C200 94 170 102 148 96 C120 104 80 100 46 114 Z"
-        fill="#5d7a3c"
-      />
-      <path
-        d="M60 108 C90 92 130 86 160 86 C190 86 232 90 270 106 C240 96 210 100 190 96 C160 104 120 96 60 108 Z"
-        fill="#4a6330"
-        fillOpacity="0.8"
-      />
+      {/* Trace the lichen and carved relief in the photo's 320 × 426 coordinate space. */}
+      <g transform="translate(16 -8) scale(.9 .56)">
+        <defs>
+          <clipPath id={`${id}-stone`}>
+            <path d="M9 263 L17 201 44 153 Q46 146 58 143 L86 134 198 128 223 129 Q232 129 235 147 L247 181 270 217 299 289 304 305 286 320 263 360 231 377 187 384 112 385 91 380 46 351 28 320 Z" />
+          </clipPath>
+          <radialGradient id={`${id}-fade`} cx="50%" cy="40%" r="62%">
+            <stop offset="65%" stopOpacity="0" />
+            <stop offset="100%" stopColor="white" />
+          </radialGradient>
+          <mask id={`${id}-rim`}>
+            <rect y="128" width="320" height="260" fill={`url(#${id}-fade)`} />
+          </mask>
+        </defs>
+        <g clipPath={`url(#${id}-stone)`} style={{ isolation: "isolate" }}>
+          <image href="/excalibur/pyramid-stone.webp" width="320" height="426" />
+          <image
+            href="/excalibur/neon-stone.webp" y="33" width="320" height="426"
+            mask={`url(#${id}-rim)`}
+            style={{ mixBlendMode: "hard-light", filter: "saturate(2)" }}
+          />
+        </g>
+      </g>
       {/* seam (D): dark opening when the fourth mark is logged, a faint scratch before */}
       {open.D ? (
         <g>
