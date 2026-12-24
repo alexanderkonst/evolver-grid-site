@@ -6,7 +6,7 @@
 
 **What it is.** One file per module in this folder, each with YAML front matter. A module is an etalon, a product, a button, an app, a document that does a job, or a place in the map (a facet or a sub-facet). Every module has exactly one parent, so the files form a tree (a holarchy: whole → facet → sub-facet → module); `also_in` records the other sub-facets a module serves. This folder is the single home of the inventory: other documents link here and do not copy the list.
 
-**Counts** (from the files): 206 modules · 49 sub-facets · 6 facets · 157 leaves · 110 with a stage, 96 not yet rated · 38 with a route · prism filled on 0 (the prism column is empty until Sasha reads it per module; the 213 technologies carry theirs in [technology-buttons-2026-12.md](../../core/synthesis/technology-buttons-2026-12.md)) · prices: 53 proposed, 2 live, 49 free, 102 not sold (map places, texts) · 2 live prices off the Fibonacci ladder: FMF Session $555, PMF (formerly Build Container / BUILT) $1111.
+**Counts** (from the files): 208 modules · 49 sub-facets · 6 facets · 159 leaves · 110 with a stage, 98 not yet rated · 39 with a route · prism filled on 0 (the prism column is empty until Sasha reads it per module; the 213 technologies carry theirs in [technology-buttons-2026-12.md](../../core/synthesis/technology-buttons-2026-12.md)) · prices: 53 proposed, 2 live, 49 free, 104 not sold (map places, texts) · 2 live prices off the Fibonacci ladder: FMF Session $555, PMF (formerly Build Container / BUILT) $1111.
 
 ## The map (whole → facets → sub-facets; the number after a sub-facet = modules under it)
 
@@ -40,7 +40,7 @@ flowchart LR
   n_f2_i_game --> n_f2_15_bulletin_board("Bulletin board · 0")
   n_meta_meta_etalon --> n_f3_meta_etalon["3. Meta-Etalon"]
   n_f3_meta_etalon --> n_f3_1_scale_ladder("Me → couple → village → region → network · 3")
-  n_f3_meta_etalon --> n_f3_2_holon_path_growth_form("Etalon of the holon · of building etalons ·… · 5")
+  n_f3_meta_etalon --> n_f3_2_holon_path_growth_form("Etalon of the holon · of building etalons ·… · 6")
   n_f3_meta_etalon --> n_f3_3_catalog_router("Catalog and router · 3")
   n_f3_meta_etalon --> n_f3_4_shift_shop("Holonic app store: The Shift Shop · 3")
   n_f3_meta_etalon --> n_f3_5_shift_product_button("Shift = etalon = product = button = app etalon · 1")
@@ -64,7 +64,7 @@ flowchart LR
   n_meta_meta_etalon --> n_f6_etalons_technologies["6. Etalons, technologies, products"]
   n_f6_etalons_technologies --> n_f6_1_technology_library("Library of phase-shift technologies · 3")
   n_f6_etalons_technologies --> n_f6_2_living_etalons("Living fractal etalons: wizards and templates… · 10")
-  n_f6_etalons_technologies --> n_f6_3_infographics("Infographics, iconography · 1")
+  n_f6_etalons_technologies --> n_f6_3_infographics("Infographics, iconography · 2")
   n_f6_etalons_technologies --> n_f6_4_interface_design("Interface design · 7")
   n_f6_etalons_technologies --> n_f6_5_insight_to_catalog("Insight → form → infographic → shift →… · 5")
   n_f6_etalons_technologies --> n_f6_6_equilibrium("Equilibrium: improvements · 6")
@@ -217,6 +217,7 @@ flowchart LR
   n_f3_1_scale_ladder --> n_resilient_ecosystems_etalon["resilient-ecosystems-etalon"]
   n_f3_1_scale_ladder --> n_self_organize_octave_2["self-organize octave 2"]
   n_f3_meta_etalon --> n_f3_2_holon_path_growth_form("Etalon of the holon · of building etalons ·…")
+  n_f3_2_holon_path_growth_form --> n_autopilot_of_autopilots["🛫🛫 Autopilot of autopilots: every part of…"]
   n_f3_2_holon_path_growth_form --> n_holomap["Holomap"]
   n_f3_2_holon_path_growth_form --> n_holonavigation["A system seen whole, with its one next shift"]
   n_f3_2_holon_path_growth_form --> n_holonavigation_self_improvement_2026_12_15["holonavigation self-improvement"]
@@ -245,7 +246,8 @@ flowchart LR
 | Me → couple → village → region → network | [priroda synthesis](../../02-strategy/priroda_synthesis.md) | doc-module | · | meta-module |  | · | · |
 |  | [resilient-ecosystems-etalon](../../core/synthesis/resilient-ecosystems-etalon.md) | doc-module | · | meta-module |  | · | · |
 |  | [self-organize octave 2](../../core/synthesis/self-organize-octave-2.md) | doc-module | · | meta-module |  | · | · |
-| Etalon of the holon · of building etalons · holonavigation (Form · Growth · Path) | [Holomap](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/holomap` | free | `unique-gift` |
+| Etalon of the holon · of building etalons · holonavigation (Form · Growth · Path) | [🛫🛫 Autopilot of autopilots: every part of the project follows its own road, and the whole rolls up by itself](../../templates/autopilot-of-autopilots.md) | etalon | · | meta-module |  | · | · |
+|  | [Holomap](../../02-strategy/module_taxonomy.md) | product | 4 | game | `/holomap` | free | `unique-gift` |
 |  | [A system seen whole, with its one next shift](../../templates/holonavigation.md) | etalon | 2 | meta-module |  | 8 | · |
 |  | [holonavigation self-improvement](../../core/synthesis/holonavigation-self-improvement-2026-12-15.md) | doc-module | · | meta-module |  | · | · |
 |  | [morphogenetic holomap](../../02-strategy/morphogenetic_holomap.md) | doc-module | · | meta-module |  | · | · |
@@ -429,6 +431,7 @@ flowchart LR
   n_f6_2_living_etalons --> n_media_etalon["Every object in its place, one name, one…"]
   n_f6_2_living_etalons --> n_roasting["«увидеть потенциал для роста!» 'see the…"]
   n_f6_etalons_technologies --> n_f6_3_infographics("Infographics, iconography")
+  n_f6_3_infographics --> n_book_etalon["📖 The Book Etalon: meet the whole project in…"]
   n_f6_3_infographics --> n_infographic["One insight, one card, in the Book"]
   n_f6_etalons_technologies --> n_f6_4_interface_design("Interface design")
   n_f6_4_interface_design --> n_brand_element_change["One element changed, everywhere it lives,…"]
@@ -468,7 +471,8 @@ flowchart LR
 |  | [The word whose function still lives](../../templates/linguistic-etalon.md) | etalon | 4 | meta-module |  | 3 | · |
 |  | [Every object in its place, one name, one catalog row](../../templates/media-etalon.md) | etalon | 2 | meta-module |  | 3 | · |
 |  | [«увидеть потенциал для роста!» (see the potential for growth)](../../templates/roasting.md) | etalon | 4 | meta-module |  | free | · |
-| Infographics, iconography | [One insight, one card, in the Book](../../templates/infographic.md) | etalon | 4 | meta-module |  | 5 | · |
+| Infographics, iconography | [📖 The Book Etalon: meet the whole project in pictures, key first, then the six faces](../../templates/book-etalon.md) | etalon | · | meta-module | `/game/learn/book` | · | · |
+|  | [One insight, one card, in the Book](../../templates/infographic.md) | etalon | 4 | meta-module |  | 5 | · |
 | Interface design | [One element changed, everywhere it lives, nothing left behind](../../templates/brand-element-change.md) | etalon | 2 | meta-module |  | 3 | · |
 |  | [The education store as one tree](../../templates/interface-etalon-example-education.md) | etalon | 2 | meta-module |  | 3 | · |
 |  | [A module a player gets in one screen](../../templates/module-form.md) | etalon | 2 | meta-module |  | 5 | · |

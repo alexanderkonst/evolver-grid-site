@@ -6,7 +6,7 @@
 
 **Reading.** An arrow `A → B` means *B requires A*: solid = hard (B cannot run without A's result), dotted = soft (the usual way in). Price = USD, one-time, an integer step of the Fibonacci ladder (0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, …); `free` = 0. The free tier is whole (roadmap D11): a free item never hard-requires a paid one, and the generator fails if one does. The price rules and the list of live prices that are **not** on the ladder: [prices-2026-12.md](../../modules/prices-2026-12.md).
 
-**Counts (from the data).** 214 technology buttons: 46 requirement edges (21 hard, 25 soft) join 64 of them into 19 chains; the other 150 are single presses. 206 modules: 21 hard and 6 soft module requirements; 55 modules carry a price above 0 (2 live prices kept from the product brief, 53 proposed). All 214 technology buttons together cost $765 at the proposed prices; 2 are free.
+**Counts (from the data).** 214 technology buttons: 46 requirement edges (21 hard, 25 soft) join 64 of them into 19 chains; the other 150 are single presses. 208 modules: 21 hard and 6 soft module requirements; 55 modules carry a price above 0 (2 live prices kept from the product brief, 53 proposed). All 214 technology buttons together cost $765 at the proposed prices; 2 are free.
 
 ## 1. The trunk: T1 to T9 (the growth tree)
 
@@ -215,7 +215,7 @@ flowchart LR
 
 ## 3. Module requirements (the registry's `requires` and `requires_soft`)
 
-Only edges with evidence are written: the trunk's **Needs** column of the growth tree, the Excalibur order of ④, the product brief's ladder (PMF's «Я знаю, кто я и что даю» is the result of FMF) and the console-button register (conceptual architecture follows the one-sentence prism). A trunk edge that would make a free module wait for a paid one is written as **soft** (free tier is whole). All other 180 modules have no requirement.
+Only edges with evidence are written: the trunk's **Needs** column of the growth tree, the Excalibur order of ④, the product brief's ladder (PMF's «Я знаю, кто я и что даю» is the result of FMF) and the console-button register (conceptual architecture follows the one-sentence prism). A trunk edge that would make a free module wait for a paid one is written as **soft** (free tier is whole). All other 182 modules have no requirement.
 
 ```mermaid
 flowchart LR

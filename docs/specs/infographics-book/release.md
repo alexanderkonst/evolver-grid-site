@@ -39,6 +39,8 @@ Full table: [inventory.md](./inventory.md) (every card: id, title, language vers
 
 ### 2.2 The main cut (proposal: keep the Book's own)
 
+> **Superseded 2026-12-24:** Sasha set the Book's frame (17:05 CST: «книга ТОЖЕ организована по тем же шести граням»). The main cut becomes the key plus the six faces of the deepest core: [book-etalon.md §3](../../templates/book-etalon.md). The five-part cut below stays as the view «Game journey».
+
 **Proposal: the main cut stays the Book's own, five parts in the order of the game journey.** Why: BOOK.md states the principle («the book is the game journey in pictures», contents v0.4 from Sasha, 2026-11-17); the cards' chapter numbers, claims and `relates:` links are built on it; a new main cut would renumber all 148 cards' places for no reader gain. What changes is not the cut but how it is *walked* (§4) and what else can be seen beside it (§3).
 
 Two things to place in the main cut, as proposals for Sasha (they change `book.yaml`, so they go through [book-change.md](../../templates/book-change.md), not this PR): see §7.
