@@ -5,7 +5,7 @@ import type { LineNodeId } from "@/lib/uniquenessLine";
  * Where a player is in one rite (roadmap 4.2). Pure and synchronous: the caller passes the rows it read.
  *
  *   door      Вход: one question, one field. An empty answer is allowed: it writes no row, the player moves on.
- *   threshold Порог: one act in life. «Сделал» writes the act with today's date.
+ *   threshold Порог: one act in life. «Сделано» writes the act with today's date.
  *   return    Возвращение: «Теперь я могу…». The sentence is saved as the shift on the Uniqueness line.
  *   done      the sentence is on the line; the screen shows it and one next door.
  *
@@ -32,6 +32,9 @@ export interface RiteRow {
 /** The marks of one rite, from the player's rows (any rows: the others are ignored). */
 export function marksFrom(rite: RiteId, rows: readonly RiteRow[]): RiteMarks {
   const out: RiteMarks = {};
+  // Plans are append-only. The hook reads newest first.
+  const plan = rows.find((r) => r.step_id.startsWith(riteStepId(rite, "plan") + "-"));
+  if (plan) out.plan = { text: plan.choice_text, at: plan.created_at };
   for (const beat of ["door", "act", "return"] as const) {
     const row = rows.find((r) => r.step_id === riteStepId(rite, beat));
     if (row) out[beat] = { text: row.choice_text, at: row.created_at };
@@ -46,7 +49,7 @@ export function marksFrom(rite: RiteId, rows: readonly RiteRow[]): RiteMarks {
 export function riteStage(marks: RiteMarks, entered = false): RiteStage {
   if (marks.return) return "done";
   if (marks.act) return "return";
-  if (marks.door || entered) return "threshold";
+  if (marks.door || marks.plan || entered) return "threshold";
   return "door";
 }
 

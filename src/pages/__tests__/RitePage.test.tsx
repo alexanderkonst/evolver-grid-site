@@ -41,7 +41,8 @@ vi.mock("@/integrations/supabase/client", () => {
     const q = {
       select: () => q,
       eq: (col: keyof Row, v: string) => (filters.push((r) => r[col] === v), q),
-      in: (col: keyof Row, vs: string[]) => (filters.push((r) => vs.includes(r[col])), q),
+      like: (col: keyof Row, prefix: string) => (filters.push((r) => r[col].startsWith(prefix.slice(0, -1))), q),
+      order: () => q,
       limit: (n: number) => ((limitN = n), q),
       insert: (r: Omit<Row, "created_at">) => ((insertRow = r), q),
       single: () => q,
@@ -114,35 +115,38 @@ describe("/rite/myth: Вход → Порог → Возвращение", () =>
     const door = document.querySelector("main")!;
     quiet(door);
     expect(door.textContent).toContain("Откроется: могу сказать одной фразой, что я зажигаю в мире");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Во что ты веришь, хотя большинство вокруг считает иначе?");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Во что ты веришь вразрез с общим мнением?");
     expect(door.querySelectorAll("textarea, input")).toHaveLength(1);
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(screen.getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Не сейчас", "/path"]]);
-    fireEvent.change(screen.getByLabelText("Во что ты веришь, хотя большинство вокруг считает иначе?"), {
+    fireEvent.change(screen.getByLabelText("Во что ты веришь вразрез с общим мнением?"), {
       target: { value: "  Деньги приходят к тем, кто   отдаёт " },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Войти" }));
+    fireEvent.click(screen.getByRole("button", { name: "Дальше" }));
 
-    // Порог: their words carried over, one act in life, «Сделал».
+    // Порог: their words carried over, one act in life, «Сделано».
     await beat("threshold");
     quiet(document.querySelector("main"));
     expect(db.rows.find((r) => r.step_id === "rite-myth-door")?.choice_text).toBe("Деньги приходят к тем, кто отдаёт");
     expect(screen.getByText("Деньги приходят к тем, кто отдаёт")).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^Скажи эту фразу вслух одному человеку/);
-    expect(screen.getByRole("link", { name: "Не сейчас, дверь подождёт" }).getAttribute("href")).toBe("/path");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^Что одно ты сделаешь в жизни/);
+    expect(screen.getByRole("button", { name: "Вернуться позже" })).toBeTruthy();
+    expect((screen.getByRole("button", { name: "Сделано" }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Помогу соседу" } });
     expect(document.querySelectorAll("textarea")).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: "Сделал" }));
+    fireEvent.click(screen.getByRole("button", { name: "Сделано" }));
 
     // Возвращение: the date of the act, the rule-11 frame, the stem, one field.
     await beat("return");
     const ret = document.querySelector("main")!;
     quiet(ret);
     expect(db.rows.find((r) => r.step_id === "rite-myth-act")?.created_at).toBe(db.now);
+    expect(db.rows.find((r) => r.step_id === "rite-myth-act")?.choice_text).toBe("Помогу соседу");
     expect(ret.textContent).toContain("Сделано 22 декабря");
     expect(ret.textContent).toContain("Было: мог");
     expect(ret.textContent).toContain("объяснять себя через биографию");
     expect(ret.textContent).toContain("Стало: могу");
-    const keep = screen.getByRole("button", { name: "Положить на линию" }) as HTMLButtonElement;
+    const keep = screen.getByRole("button", { name: "Сохранить сдвиг" }) as HTMLButtonElement;
     expect(keep.disabled).toBe(true); // the return needs the player's own sentence
     fireEvent.change(screen.getByLabelText("Теперь я могу…"), { target: { value: "Теперь я могу сказать, ради чего я работаю" } });
     expect(keep.disabled).toBe(false);
@@ -173,7 +177,7 @@ describe("/rite/myth: Вход → Порог → Возвращение", () =>
     open("myth");
     await beat("door");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "что-то" } });
-    fireEvent.click(screen.getByRole("button", { name: "Войти" }));
+    fireEvent.click(screen.getByRole("button", { name: "Дальше" }));
     await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/не получилось/));
     expect(document.querySelector("main")?.getAttribute("data-beat")).toBe("door");
   });
@@ -185,9 +189,9 @@ describe("/rite/mission: the same three screens", () => {
     db.sheet = { ...SHEET, uniquenessPhrase: "My myth" };
     const first = open("mission");
     await beat("door");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Who needs your gift most right now?");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("What in the world do you want to change?");
     expect(document.querySelector("main")?.textContent).toContain("This opens: I can name the person, in their situation");
-    fireEvent.click(screen.getByRole("button", { name: "Enter" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await beat("threshold");
     expect(db.rows).toHaveLength(0); // nothing written for an empty answer
     expect(screen.queryByText("Your words")).toBeNull();
@@ -195,13 +199,14 @@ describe("/rite/mission: the same three screens", () => {
 
     open("mission");
     await beat("threshold");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^Find one such person and send them one message/);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^What one step will you take/);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Ask a friend" } });
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     await beat("return");
     expect(document.querySelector("main")?.textContent).toContain("Before: I could");
     expect(document.querySelector("main")?.textContent).toContain("help anyone who came along");
     fireEvent.change(screen.getByLabelText("Now I can…"), { target: { value: "name the one person my gift is for" } });
-    fireEvent.click(screen.getByRole("button", { name: "Put it on my line" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save the shift" }));
     await beat("done");
     expect(db.rows.find((r) => r.step_id === "rite-mission-return")?.choice_text).toBe("name the one person my gift is for");
     expect(screen.getByText("Now I can name the one person my gift is for")).toBeTruthy();
@@ -213,8 +218,8 @@ describe("/rite/mission: the same three screens", () => {
     db.lang = "es";
     open("mission");
     await beat("door");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("¿A quién le hace más falta tu don ahora mismo?");
-    expect(screen.getByRole("button", { name: "Entrar" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("¿Qué quieres cambiar en el mundo?");
+    expect(screen.getByRole("button", { name: "Siguiente" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Ahora no" })).toBeTruthy();
   });
 });

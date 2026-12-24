@@ -21,7 +21,7 @@ export const RITE_IDS: readonly RiteId[] = ["myth", "mission"];
 
 export const isRiteId = (v: string | undefined | null): v is RiteId => !!v && (RITE_IDS as readonly string[]).includes(v);
 
-export type RiteBeat = "door" | "act" | "return";
+export type RiteBeat = "door" | "plan" | "act" | "return";
 
 /** `module_choices.step_id` of one beat (≤ 40 chars). The prefix keeps these rows out of the module follow-up. */
 export const RITE_STEP_PREFIX = "rite-";
@@ -43,8 +43,6 @@ export interface RiteDef {
   placeholder: Words;
   /** Порог: one act in life, one sentence. */
   act: Words;
-  /** What the act asks, in real terms. */
-  actCost: Words;
 }
 
 export const RITES: Record<RiteId, RiteDef> = {
@@ -58,9 +56,9 @@ export const RITES: Record<RiteId, RiteDef> = {
     },
     // Sasha, 2026-12-19 06:17 MST: «MYTH поясним как убеждение вразрез общепринятому».
     question: {
-      ru: "Во что ты веришь, хотя большинство вокруг считает иначе?",
-      en: "What do you believe that most people around you do not?",
-      es: "¿En qué crees, aunque la mayoría a tu alrededor piense distinto?",
+      ru: "Во что ты веришь вразрез с общим мнением?",
+      en: "What do you believe that most people don't?",
+      es: "¿Qué crees tú que la mayoría no cree?",
     },
     placeholder: {
       ru: "Одна фраза, своими словами",
@@ -68,14 +66,9 @@ export const RITES: Record<RiteId, RiteDef> = {
       es: "Una frase, con tus palabras",
     },
     act: {
-      ru: "Скажи эту фразу вслух одному человеку, который тебя знает, и послушай, что он ответит.",
-      en: "Say this sentence out loud to one person who knows you, and listen to what they say back.",
-      es: "Di esta frase en voz alta a una persona que te conoce y escucha qué te responde.",
-    },
-    actCost: {
-      ru: "Один разговор, минут пять. Можно по телефону.",
-      en: "One conversation, about five minutes. A call is fine.",
-      es: "Una conversación, unos cinco minutos. Por teléfono vale.",
+      ru: "Что одно ты сделаешь в жизни, чтобы это проверить?",
+      en: "What one thing will you do in life to test it?",
+      es: "¿Qué una cosa harás en la vida para ponerlo a prueba?",
     },
   },
   mission: {
@@ -87,24 +80,19 @@ export const RITES: Record<RiteId, RiteDef> = {
       es: "ayudar a cualquiera que llegara",
     },
     question: {
-      ru: "Кому твой дар нужнее всего прямо сейчас?",
-      en: "Who needs your gift most right now?",
-      es: "¿A quién le hace más falta tu don ahora mismo?",
+      ru: "Что в мире ты хочешь изменить?",
+      en: "What in the world do you want to change?",
+      es: "¿Qué quieres cambiar en el mundo?",
     },
     placeholder: {
-      ru: "Кто этот человек и что он сейчас проходит",
-      en: "Who they are and what they are going through",
-      es: "Quién es y qué está viviendo ahora",
+      ru: "Одна фраза, своими словами",
+      en: "One sentence, in your own words",
+      es: "Una frase, con tus palabras",
     },
     act: {
-      ru: "Найди одного такого человека и напиши ему одно сообщение: спроси, как у него с этим сейчас.",
-      en: "Find one such person and send them one message: ask how it is going for them with this right now.",
-      es: "Encuentra a una persona así y mándale un mensaje: pregúntale cómo le va con esto ahora.",
-    },
-    actCost: {
-      ru: "Одно сообщение, минут десять.",
-      en: "One message, about ten minutes.",
-      es: "Un mensaje, unos diez minutos.",
+      ru: "Какой один шаг ты сделаешь в жизни для этого?",
+      en: "What one step will you take in life for it?",
+      es: "¿Qué un paso darás en la vida por ello?",
     },
   },
 };
@@ -120,16 +108,17 @@ export const RITE_COPY = {
     en: "One sentence. Only you see it. You can leave it empty.",
     es: "Una frase. Solo tú la ves. Puedes dejarla vacía.",
   },
-  enter: { ru: "Войти", en: "Enter", es: "Entrar" },
+  enter: { ru: "Дальше", en: "Next", es: "Siguiente" },
   notNow: { ru: "Не сейчас", en: "Not now", es: "Ahora no" },
-  notNowWaits: { ru: "Не сейчас, дверь подождёт", en: "Not now, the door will wait", es: "Ahora no, la puerta espera" },
+  notNowWaits: { ru: "Вернуться позже", en: "Come back later", es: "Volver más tarde" },
+  signIn: { ru: "Войти, чтобы продолжить", en: "Sign in to continue", es: "Inicia sesión para continuar" },
   yourWords: { ru: "Твои слова", en: "Your words", es: "Tus palabras" },
   inLife: {
     ru: "Это делается в жизни, не здесь. Когда сделаешь, вернись и отметь.",
     en: "This happens in your life, not here. When it is done, come back and mark it.",
     es: "Esto pasa en tu vida, no aquí. Cuando esté hecho, vuelve y márcalo.",
   },
-  did: { ru: "Сделал", en: "Done", es: "Hecho" },
+  did: { ru: "Сделано", en: "Done", es: "Hecho" },
   doneOn: { ru: "Сделано", en: "Done on", es: "Hecho el" },
   when: { ru: "Когда", en: "When", es: "Cuando" },
   was: { ru: "Было: мог", en: "Before: I could", es: "Antes: podía" },
@@ -140,7 +129,7 @@ export const RITE_COPY = {
     en: "In a couple of days this may feel ordinary. That is normal.",
     es: "En un par de días puede parecerte algo corriente. Es normal.",
   },
-  keep: { ru: "Положить на линию", en: "Put it on my line", es: "Ponerlo en mi línea" },
+  keep: { ru: "Сохранить сдвиг", en: "Save the shift", es: "Guardar el cambio" },
   onLine: { ru: "Теперь это на твоей линии.", en: "This is on your line now.", es: "Esto ya está en tu línea." },
   nextDoor: { ru: "Следующая дверь", en: "The next door", es: "La siguiente puerta" },
   seeLine: { ru: "Моя линия", en: "My line", es: "Mi línea" },

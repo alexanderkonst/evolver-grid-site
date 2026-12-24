@@ -14,7 +14,7 @@ import { buildLine, EMPTY_LINE_KNOWN, LINE } from "@/lib/uniquenessLine";
 
 /**
  * Roadmap 4.2: every level is an initiation. Three beats, in order: Вход (one question, one field,
- * empty allowed) → Порог (one act in life, «Сделал» with its date) → Возвращение (one sentence
+ * empty allowed) → Порог (one act in life, «Сделано» with its date) → Возвращение (one sentence
  * «Теперь я могу…», saved as the shift on the Uniqueness line).
  */
 
@@ -32,6 +32,13 @@ describe("the three beats, in order", () => {
   it("a door answer, or an empty step through the door, leads to the crossing", () => {
     expect(riteStage(marksFrom("myth", [row("rite-myth-door")]))).toBe("threshold");
     expect(riteStage({}, true)).toBe("threshold");
+  });
+
+  it("a saved plan resumes at the threshold without dating a completed act or lighting the line", () => {
+    const rows = [row("rite-mission-plan-2", "Ask a neighbour"), row("rite-mission-plan-1", "Ask a friend")];
+    expect(marksFrom("mission", rows).plan?.text).toBe("Ask a neighbour");
+    expect(riteStage(marksFrom("mission", rows))).toBe("threshold");
+    expect(lineShiftsFrom(rows)).toEqual({});
   });
 
   it("the act marked done leads to the return, even without a door answer", () => {
@@ -69,7 +76,7 @@ describe("what is saved", () => {
 
   it("each beat is one `module_choices` row with a step id the table accepts (≤ 40) and the follow-up skips", () => {
     for (const id of RITE_IDS) {
-      for (const beat of ["door", "act", "return"] as const) {
+      for (const beat of ["door", "plan", "act", "return"] as const) {
         const step = riteStepId(id, beat);
         expect(step.length).toBeLessThanOrEqual(40);
         expect(isRiteStepId(step)).toBe(true);
@@ -114,7 +121,7 @@ describe("the copy: plain words, three languages", () => {
     ...Object.values(RITE_COPY),
     ...RITE_IDS.flatMap((id) => {
       const r = RITES[id];
-      return [r.was, r.question, r.placeholder, r.act, r.actCost];
+      return [r.was, r.question, r.placeholder, r.act];
     }),
   ];
 
