@@ -10708,6 +10708,26 @@ Source: vision §19.1 (step 3: «пульс превращается в луч �
 
 **Seam S_light: closed as a labelling seam** (two registers of one light), pending Sasha's reading only if he sees the two appearances differently.
 
+### Step 162 — The horn torus and the living photon (2026-12-24 13:20 CST, draft, Evolver) 🔗
+
+Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/templates/theory-formalization.md.
+
+**162.1 [E] The horn torus has an exact field counterpart.** The field lines of a point dipole are r = C sin²θ (θ from the axis). Every line leaves the centre along the axis, swings around and returns to the centre along the axis; rotated about the axis, each line sweeps a closed surface pinched at the centre, a horn-torus topology (the horn torus proper has the circle profile r = 2R sinθ; same topology and the same tangency to the axis at the centre, different profile). One surface for every C > 0: nested at every size.
+
+**162.2 [E] The nesting has no preferred scale.** The dipole field falls as r⁻³ and has no length of its own, so the picture at size C and at size kC is the same picture enlarged. «Infinite degrees of nesting» is exact for this field; «growing» nesting would need a time dependence not in this picture.
+
+**162.3 [E] The centre.** At the centre the dipole field is not zero but singular (it grows without bound); at the spine–fan null of 159.1 the field is zero. Two different centres: a source point (dipole) and a still point (null). [O] Whether the vision's centre is one, the other, or both at once is open (§23.3 asks whether two figures resolve in the centre).
+
+**162.4 [M] «Everything is light».** Light as field and 3+1 are derived in the record (Steps 80–100, 161). Matter as a knot of light held by breathing is a reading (Steps 156–157, R156bind, R156breath); measured physics does not build the electron from photons. So «field from light» is [E/M]; «centre and matter from light» is [M/O].
+
+**162.5 [O] «A living holonic photon».** A photon in physics has no rest frame and no centre; a universe as one photon is not a physical photon but a reading of the vision's «light = self-relation» (§15.6). Kept as [O].
+
+**162.6 [M] Imperfect forms.** Step 160: the lift passes through the ideal octahedron and does not stop there, so real forms near the balanced point are generically imperfect. Projection into 3D of the nested surfaces of 162.1 is not yet a derivation of any form.
+
+**162.7 Tautology check.** No number fitted. Haramein also uses the horn torus; per the standing rule, foil only, not support.
+
+**Seam S_centre (new):** source point or still point (162.3); a claim here would be the first that could go beyond accepted physics.
+
 
 ## Open seams (next tasks)
 
