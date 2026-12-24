@@ -10637,6 +10637,28 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 
 **158.3 Ledger (T155).** Inputs 13 → 13. Seams: S_breath now has a concrete route (spectrum of the L7 cell). Contradictions 0. Own number: not yet; the route can give dimensionless ratios once cell, boundary and mode rule are fixed by the chain. Grade D, route to C or better.
 
+## Step 159. The 90° turn at the null point; the triangle from the axes (Sasha 2026-12-23 21:12 and 21:15 CST, vision §23)
+
+🔗 Words: «это на 90 градусов если повернуть чаши грааля! Значит это перемычка между измерениями так выглядит… именно сам поворот на 90 градусов» (21:12); «Вот так треугольник получается из осей координат - через 9 треугольничков» (21:15). Draft, Evolver.
+
+**159.1 [E] The image is a spine–fan null.** Two equal sources on the z-axis at ±a. At the midpoint the field vanishes, and to first order E ∝ (x, y, −2z) (checked numerically: (2x, 2y, −4z) for a = 1). Lines come in along the axis (the spine) and leave in the plane z = 0 (the fan), at exactly 90° to it. Terms: spine and fan of a 3D null (Priest & Titov 1996); such nulls are observed in the solar corona.
+
+**159.2 [E] Why 90° and why «one in, two out».** A source-free field has zero divergence, so the eigenvalues of its linear part sum to zero: −2 + 1 + 1 = 0. Flow squeezed along one direction must open along the two others; a potential (curl-free) null has a symmetric linear part, so the spine is orthogonal to the fan. A line becomes a plane at one point.
+
+**159.3 [M] It is Step 20 in volume.** Step 20 read the centre of the Grail drawing as an X-point (Dungey 1953; Petschek's four outflow wedges): the plane section. Turning the Grail bowls by 90° puts them on the spine; the fan is the plane between them. The Step 23 section of F (saddle at the centre) is the same structure in the field we already built.
+
+**159.4 [E] What changes at a null.** Field lines from different domains exchange partners there (reconnection at nulls); it is the only place where the connectivity of the field can change. [O] Reading: «what connects everyone» = the null, where connections are re-made.
+
+**159.5 [O] «Bridge between dimensions».** Physics gives: a 1D set (spine) and a 2D set (fan) meeting at a point, inside one 3D space, at 90°. Not an exit into a 4th dimension. The vision's claim (§22.4: the 90° look into the centre adds a dimension) and this picture share the move «90° out of the centre turns n directions into n+1». Candidate test (seam S_null): does the antiprism lift of Step 154.3 (2D → 3D) have the same linear form (in along one, out at 90°, trace zero)? Not checked.
+
+**159.6 [E] The triangle from the three axes.** The plane x + y + z = 1 cuts the three axes at their unit points: an equilateral triangle of side √2 (the standard 2-simplex). Seen along the diagonal (1,1,1), the three perpendicular axes project to three rays at exactly 120° (cos = −½, checked). So the 90° axes and the 120° triad are one structure seen across or along the diagonal: this is the exact bridge between Step 5 (1 + ω + ω² = 0, 120°) and Step 7 (three axes, 90°) that the landing page left marked as a reading.
+
+**159.7 [E] Why nine.** The plane x + y + z = n meets the non-negative integer lattice in (n+1)(n+2)/2 points, cutting the triangle into n² small triangles. n = 3 gives 10 points and 9 triangles (6 up, 3 down). It is the first layer with an interior lattice point, and that point is (1,1,1), on the diagonal, at the centre (the centroid (n/3, n/3, n/3) is a lattice point only when 3 divides n; checked: interior points of n = 3 = {(1,1,1)}). The six triangles around it form a hexagon (3 up, 3 inverted); three corner triangles remain. [M] Sasha's «through nine triangles» = the n = 3 layer of the cubic lattice; the bright centre of his image = (1,1,1).
+
+**159.8 [O] Direction.** Step 154 went triad → axes; 159.6–159.7 go axes → triad. Together a loop: neither is first; they are one object, seen two ways.
+
+**Not claimed.** No number. 159.1–159.2, 159.4, 159.6–159.7 are standard facts; the readings are ours. Images from others' visions found so far: the spine–fan diagram in «Magnetic nulls in interacting dipolar fields» (J. Plasma Phys. 2021, fig. 6); mystical parallels (e.g. Walter Russell's paired cones) still to be sourced from originals. Grade D. Seam S_null (159.5).
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.

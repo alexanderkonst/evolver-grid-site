@@ -100,6 +100,28 @@ Everything is a holon. This is its deepest nature.
 
 ---
 
+## 23. THE DECEMBER 23 RECOGNITION: The 90° Turn Is the Bridge Between Dimensions
+
+> *December 23, 2026, 21:12–21:15 CST. Sasha's own words, recorded verbatim at his request («Да», 21:15, to «Записать твои слова в видение дословно и оформить новый шаг?»). Each came with an image he found; formalization: Step 159 of [universal_ontology_formalization.md](universal_ontology_formalization.md).*
+
+### 23.1 The bridge is the turn itself (21:12)
+
+Image: field lines of two equal glowing sources on one vertical axis, drawn together into a narrow waist with a bright point at the centre, lines leaving that point sideways (shared by Namaste1234, «The Distant Symphony» on Instagram).
+
+> «Вот, здесь посмотри силовые линии. Это ровно то что мне пришло, это на 90 градусов если повернуть чаши грааля! Значит это перемычка между измерениями так выглядит, значит это то связывает всех - именно сам поворот на 90 градусов. Выход на новые измерения, переход между ними «выглядит» так. И в мистических инсайтах, и в формализации, и в видениях других людей (надо найти другие фото которые именно эти функции показывают).»
+
+Plain English: these field lines are what came to him: the bowls of the Grail, turned by 90°. So this is how the bridge between dimensions looks, and what connects everyone is the 90° turn itself. The way out into new dimensions, the passage between them, «looks» like this, in mystical insight, in the formalization, and in other people's visions; other images showing exactly these functions are to be found.
+
+### 23.2 The triangle from the axes, through nine triangles (21:15)
+
+Image: an equilateral triangle with an inscribed circle and a bright point at its centre, ringed by interwoven star polygons (shared by Luminita Chelmus).
+
+> «Вот так треугольник получается из осей координат - через 9 треугольничков»
+
+Plain English: this is how the triangle comes out of the coordinate axes: through nine small triangles. The converse of §22.1: there the triad gives the three axes; here the three axes give the triangle.
+
+---
+
 ## 22. THE DECEMBER 18–19 RECOGNITION: From Self-Relation to Space
 
 > *December 18, 2026, 23:57 MST, to December 19, 2026, 00:30 MST. Sasha's own words, recorded verbatim at his request («запиши последние находки в универсальную онтологию, и в том числе мистические инсайты… дословно»). Continues §9 «From Triangle to Three Axes» (2026-12-18, 23:23 MST). Recorded as a dated addendum; existing sections stand untouched. Formal readings: formalization record, Steps 154–155.*
@@ -1623,6 +1645,7 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 ---
 
 *Universal Ontology v3.0*
+*Updated: December 23, 2026, 21:20 CST (§23 The December 23 Recognition: the 90° turn as the bridge between dimensions, the Grail bowls turned 90°; the triangle from the three axes through nine triangles; recorded verbatim; Step 159)*
 *Updated: December 19, 2026, 00:45 MST (§22 The December 18–19 Recognition: from self-relation to space; the triad, the angle, the 2D merkaba as self-relation repeated, the 90° turn as seeing oneself, octahedron, 3D merkaba, cube; recorded verbatim; release sequence in toe_release_sequence.md)*
 *Updated: December 16, 2026, 23:30 CST (§21 The December 16 Recognition: a living whole exists by breathing, touching the world and returning to itself; the whole breathes through the breaths of its cells; extends §2c; linked to Technology 211)*
 *Updated: December 14, 2026, 21:00 CST (§20 The December 14 Recognition: the sacred mechanics of the holon, Form → Calibration → Path → Tuning → Growth as a six-step cycle of two interlocked trinities; merkaba, hexagon, cube, octahedron, 3D space, light; recorded verbatim, linked to docs/core/etalon.md)*
