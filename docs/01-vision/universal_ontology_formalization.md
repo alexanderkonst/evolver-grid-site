@@ -10794,6 +10794,16 @@ Source: seam S_hold (Step 164: volume vs equal-edge principle). Vision §13.3 (p
 **Seam S_hold (updated):** physical identity of the cell; the vision favours the radial breathing as the holding motion.
 
 
+### Step 166 — Link F under test: what DESI DR3 would count as failure (2026-12-24 14:00 CST, draft, Evolver) ⚖
+
+Source: breakthroughs review 2024–2026 (project file work/breakthroughs_2024_2026.md, items 10–11); R99 (w = −1); the chain's reading of an open universe (Ω_k > 0).
+
+**166.1 [E] The data now.** DESI DR2 (2025-03-18, PRD 112, 083515): w₀wₐ preferred over ΛCDM at 3.1σ (DESI+CMB), 2.8–4.2σ with supernovae; w₀ > −1, wₐ < 0. The Ω_k > 0 hint (Wang et al., 2025-12) appears with w = −1 and disappears when w is free (Wu, 2026-04-26).
+**166.2 [M] The tension inside the chain.** Our two cosmological claims, constant dark energy and slight openness, are coupled in the data: the second is seen only if the first holds. They stand or fall together.
+**166.3 Pre-stated criteria (written before DR3).** (a) If a DESI DR3 combined analysis prefers evolving dark energy over w = −1 at ≥ 5σ, R99 fails and the openness reading loses its support; we record the failure, not a rescue. (b) If DR3 brings w back to −1 within 2σ and keeps Ω_k > 0 at ≥ 2σ, link F gains its first external support (still not a prediction until Ω_k's value is derived). (c) Anything in between: no verdict, record and wait.
+**166.4 Status.** First falsifiable external check of the chain, dated in advance. Grade unchanged (C for R99).
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
