@@ -128,6 +128,10 @@ Images: a glowing cube seen from its corner inside a curved six-pointed star; an
 
 Plain English: is the main answer that these two figures go together? That, geometrically, they are a paradox, yet one that resolves in the centre of the Universe?
 
+> «А «главный ответ» - это конечно просто вырвалось.» (21:55)
+
+Plain English (21:55): «the main answer» simply slipped out; it was a question, not a claim.
+
 ---
 
 ## 22. THE DECEMBER 18–19 RECOGNITION: From Self-Relation to Space
