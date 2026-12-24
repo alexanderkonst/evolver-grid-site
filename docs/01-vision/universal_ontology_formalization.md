@@ -10749,6 +10749,18 @@ Source: seam S_null («what holds the form at 90°», Step 160); Sasha 2026-12-2
 
 **Seam S_null → S_hold:** inertia of the breathing and the second mode to compare against.
 
+### Step 164 — The breathing modes of the octahedron: a first own ratio, conditional (2026-12-24 13:40 CST, draft, Evolver) 🌱
+
+Source: Step 163.5(c) (second mode of the same cell). Script /workspace/work/form164/modes.py (finite-difference Hessian on the sphere).
+
+**164.1 [E] Volume principle.** Six vertices on the sphere of radius 1 (equal reach), potential U = −V (fuller volume = lower). Hessian of U at the regular octahedron on the 12 tangential degrees of freedom: eigenvalues 0 (×3, rigid rotations), 2/3 (×6), 4/3 (×3). Check: the lift of Steps 160/163 (V'' = −8 for φ, collective coordinate √6 φ) has stiffness 8/6 = 4/3, so it belongs to the three-fold family (one lift per choice of axis pair).
+**164.2 [E] With equal inertia at every vertex** (no vertex preferred), frequencies go as √stiffness: two breathing families with frequency ratio √2, the six-fold one lower.
+**164.3 [E] Robustness check, other principle.** Equal edges held by equal springs (12 edges, no sphere): stiffnesses 1 (×5), 2 (×3), 3 (×3), 4 (×1), frequencies 1 : √2 : √3 : 2. The spectrum depends on the holding principle; the ratio √2 appears in both, but the counts and the other levels differ.
+**164.4 [M] Reading.** If mass = breathing frequency (Step 157, R157mass) and the cell breathes about its volume maximum (163.4), the chain gives its first own dimensionless number: two levels in ratio √2. Conditional on three [M] inputs: equal reach, volume as the holding measure, equal vertex inertia.
+**164.5 Honest status.** Not a prediction yet: nothing in the chain says which measured quantities these two modes are, and per Sasha's 2026-12-19 decision no search for numerical coincidences is made. Next: derive the holding principle (volume vs edges) from the vision (§22.4–22.5 point to volume), and what in physics a «mode of the L7 cell» is. Grade D → D+ (own number exists, no mapped measurement).
+
+**Seam S_hold (updated):** principle (volume vs equal edges) and the physical meaning of the cell's modes.
+
 
 ## Open seams (next tasks)
 
