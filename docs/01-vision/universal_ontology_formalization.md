@@ -10733,6 +10733,22 @@ Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/te
 
 **Seam S_centre (new):** source point or still point (162.3); a claim here would be the first that could go beyond accepted physics.
 
+### Step 163 — Why at 90° and not along the way: the octahedron is a stationary point (2026-12-24 13:25 CST, draft, Evolver) 🌱
+
+Source: seam S_null («what holds the form at 90°», Step 160); Sasha 2026-12-24 13:18 CST: «пойдя по дороге, мы легко поймем почему в этой точке происходит что-то именно в ней (или на подступах и в ней, увидим), а не на протяжении всего преобразования… берись!». Vision §17.4 (the limit point is a ball), §22.4 («октаэдр как максимальное место»), §22.8 (breathing).
+
+**163.1 [E] Volume along the lift.** Keep the six vertices at one distance R from the centre (equal reach in every direction: the ball of §17.4) and write h = R sin φ, r = R cos φ. The antiprism's volume (prismatoid formula; midsection a regular hexagon of circumradius r√3/2) is V(φ) = 2√3 R³ sin φ cos² φ. Checked symbolically: V' = 0 at tan φ = 1/√2 (the 90° point of Step 160), V = 4/3 R³ there, V'' = −8 R³.
+
+**163.2 [E] Why there and not along the way.** At the 90° point dV/dφ = 0: volume stops changing to first order. Everywhere else along the lift the volume changes at a finite rate; there it is stationary, and near it it changes only quadratically. So «in the point and on its approaches» (Sasha's words) is exact: the neighbourhood of the octahedron is where the form changes least for a given motion. Any rule that selects by volume, or any oscillation that spends longest where change is slowest, singles out this point and its surroundings.
+
+**163.3 [E] Stiffness.** V''/V = −6 at the maximum. General result (checked symbolically): for V ∝ sinᵃφ cosᵇφ, V''/V at the maximum is −2(a + b). Here a = 1 (the one lifted direction) and b = 2 (the plane), so 6 = 2 × 3 = 2 × number of dimensions. Tautology check: 6 carries d = 3 and nothing new; no free constant entered.
+
+**163.4 [M] Breathing as the holding.** If the form oscillates around the volume maximum (R154turn, §22.8: ongoing self-relation), the octahedron is held as the centre of a breathing, not as a frozen shape: the motion passes through 90° (Step 160) and is pulled back to it. Restoring strength ∝ 6 in units set by the energy scale of the breathing. Under this reading, imperfect forms (§24) are the breathing's momentary shapes around the ideal one.
+
+**163.5 Open, honestly.** (a) Principle [M]: why the world would maximise volume at equal reach (candidate: §22.4 «максимальное место», §22.5 «куб… и есть объем»). (b) Inertia of the breathing: the frequency ω² = stiffness / inertia needs the inertia, which the chain does not yet give. (c) A number becomes a prediction only as a ratio: e.g. the breathing frequency of this mode against another mode of the same cell (route of Step 158.3, spectrum of the L7 cell). No own number yet; grade D → route to C sharpened: the cell's breathing modes about the volume maximum.
+
+**Seam S_null → S_hold:** inertia of the breathing and the second mode to compare against.
+
 
 ## Open seams (next tasks)
 
