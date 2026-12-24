@@ -83,6 +83,21 @@ describe("VillageMapArt: one render at a time, the crystal on every day render",
     expect(crystal.getAttribute("aria-hidden")).toBe("true");
   });
 
+  it.each([
+    ["morning", "/game/village/haze/morning.webp"],
+    ["day", null],
+    ["golden", "/game/village/haze/golden.webp"],
+    ["night", null],
+  ] as const)("%s: selects only the matching decorative haze", (light, src) => {
+    const { container } = render(<VillageMapArt light={light} {...props} />);
+    const haze = container.querySelectorAll<HTMLImageElement>(".vl-map-haze");
+    expect([...haze].map((img) => img.getAttribute("src"))).toEqual(src ? [src] : []);
+    if (src) {
+      expect(haze[0].getAttribute("aria-hidden")).toBe("true");
+      expect(haze[0].style.pointerEvents).toBe("none");
+    }
+  });
+
   it("the first paint shows at once (no fade on load)", () => {
     const { container } = render(<VillageMapArt light="day" {...props} />);
     expect(container.querySelector(".vl-light-layer")!.getAttribute("data-shown")).toBe("true");
@@ -108,6 +123,8 @@ describe("VillageMapArt: a change of light cross-fades 1.5 s, then the old rende
     expect(layer("day")).not.toBeNull();
 
     fireEvent.load(layer("golden")!.querySelector("img.vl-map-img")!);
+    expect(layer("golden")!.getAttribute("data-shown")).toBe("false");
+    fireEvent.load(layer("golden")!.querySelector(".vl-map-haze")!);
     expect(layer("golden")!.getAttribute("data-shown")).toBe("true");
     act(() => void vi.advanceTimersByTime(LIGHT_FADE_MS - 1));
     expect(layer("day")).not.toBeNull();
@@ -129,6 +146,7 @@ describe("VillageMapArt: a change of light cross-fades 1.5 s, then the old rende
     reduced(true);
     const { container } = swap("day", "golden");
     fireEvent.load(container.querySelector(`.vl-light-layer[data-light="golden"] img.vl-map-img`)!);
+    fireEvent.error(container.querySelector(".vl-map-haze")!);
     act(() => void vi.advanceTimersByTime(0));
     expect(container.querySelector(`.vl-light-layer[data-light="day"]`)).toBeNull();
   });

@@ -58,14 +58,17 @@ type LayerProps = {
 };
 
 const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: LayerProps) => {
-  const [shown, setShown] = useState(!fade);
+  const haze = light === "morning" || light === "golden" ? `/game/village/haze/${light}.webp` : null;
+  const [mapReady, setMapReady] = useState(false);
+  const [hazeReady, setHazeReady] = useState(false);
+  const shown = !fade || (mapReady && (!haze || hazeReady));
   const imgRef = useRef<HTMLImageElement>(null);
   const layerRef = useRef<HTMLSpanElement>(null);
   const reveal = useCallback(() => {
     // A cached image can load before the browser has painted the layer at opacity 0, and then there is nothing to fade
     // from. Reading the layout flushes that first style, so the change to "shown" always transitions.
     layerRef.current?.getBoundingClientRect();
-    setShown(true);
+    setMapReady(true);
   }, []);
   useEffect(() => {
     const img = imgRef.current;
@@ -91,6 +94,19 @@ const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: Laye
         onLoad={reveal}
         onError={reveal}
       />
+      {haze && (
+        <img
+          className="vl-map-haze"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+          src={haze}
+          alt=""
+          aria-hidden="true"
+          width={width}
+          height={height}
+          onLoad={() => setHazeReady(true)}
+          onError={() => setHazeReady(true)}
+        />
+      )}
       {light !== "night" ? (
         <img
           className="vl-map-crystal"
