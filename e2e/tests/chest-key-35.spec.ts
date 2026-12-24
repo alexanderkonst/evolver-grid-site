@@ -56,28 +56,34 @@ for (const [lang, self, ai, door, target] of [
     await tap(copy.change);
     await tap(copy.self[4]);
     await tap(copy.ai[4]);
-    await expect(screen.getByRole("link")).toHaveAttribute("href", /\/zone-of-genius\/entry\?mode=faster$/);
     await expect(screen).toContainText(copy.faster[0]);
     await expect(screen).not.toContainText(forbidden);
+    await tap(copy.faster[1]);
+    await expect(page).toHaveURL(/\/zone-of-genius\/entry\?mode=faster$/);
   });
 }
 
-test("Guided protects a saved Zone of Genius result until confirmed", async ({ page }) => {
-  await signInAsMock(page);
-  const profile = { id: "profile", last_zog_snapshot_id: "existing" };
-  await page.route("**/rest/v1/game_profiles?*", r => r.fulfill({ json: profile }));
-  await page.route("**/rest/v1/chest_keys*", r => r.fulfill({
-    json: { profile_id: profile.id, self: 4, ai: 2, answered_at: new Date().toISOString() },
-  }));
-  await page.goto("/game/chest");
-  const guided = page.getByText(chestKeyCopy.en.guided[1], { exact: true });
-  await guided.click();
-  const dialog = page.getByRole("alertdialog");
-  await expect(dialog).toBeVisible();
-  await dialog.getByText("Keep my current result").click();
-  await expect(dialog).toBeHidden();
-  await expect(page).toHaveURL(/\/game\/chest$/);
-  await guided.click();
-  await dialog.getByText("Yes, start fresh").click();
-  await expect(page).toHaveURL(/\/zone-of-genius\/assessment/);
-});
+for (const [name, door, ai, target] of [
+  ["Guided", "guided", 2, /\/zone-of-genius\/assessment/],
+  ["Faster", "faster", 4, /\/zone-of-genius\/entry\?mode=faster$/],
+] as const) {
+  test(`${name} protects a saved Zone of Genius result until confirmed`, async ({ page }) => {
+    await signInAsMock(page);
+    const profile = { id: "profile", last_zog_snapshot_id: "existing" };
+    await page.route("**/rest/v1/game_profiles?*", r => r.fulfill({ json: profile }));
+    await page.route("**/rest/v1/chest_keys*", r => r.fulfill({
+      json: { profile_id: profile.id, self: 4, ai, answered_at: new Date().toISOString() },
+    }));
+    await page.goto("/game/chest");
+    const start = page.getByText(chestKeyCopy.en[door][1], { exact: true });
+    await start.click();
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toBeVisible();
+    await dialog.getByText("Keep my current result").click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/\/game\/chest$/);
+    await start.click();
+    await dialog.getByText("Yes, start fresh").click();
+    await expect(page).toHaveURL(target);
+  });
+}
