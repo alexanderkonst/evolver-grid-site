@@ -46,7 +46,12 @@ for (const [lang, self, ai, door, target] of [
     expect(saved).toMatchObject({ profile_id: id, self, ai, answered_at: expect.any(String) });
     await page.reload();
     await expect(screen.getByText(copy[door][0])).toBeVisible();
-    if (target) await expect(screen.getByRole("link")).toHaveAttribute("href", target);
+    if (door === "guided") {
+      await tap(copy.guided[1]);
+      await expect(page).toHaveURL(/\/zone-of-genius\/assessment$/);
+      await page.goBack();
+      await expect(screen.getByText(copy.guided[0])).toBeVisible();
+    } else if (target) await expect(screen.getByRole("link")).toHaveAttribute("href", target);
     else await expect(screen.getByRole("button", { name: copy.open[1] })).toBeDisabled();
     await tap(copy.change);
     await tap(copy.self[4]);
@@ -56,3 +61,23 @@ for (const [lang, self, ai, door, target] of [
     await expect(screen).not.toContainText(forbidden);
   });
 }
+
+test("Guided protects a saved Zone of Genius result until confirmed", async ({ page }) => {
+  await signInAsMock(page);
+  const profile = { id: "profile", last_zog_snapshot_id: "existing" };
+  await page.route("**/rest/v1/game_profiles?*", r => r.fulfill({ json: profile }));
+  await page.route("**/rest/v1/chest_keys*", r => r.fulfill({
+    json: { profile_id: profile.id, self: 4, ai: 2, answered_at: new Date().toISOString() },
+  }));
+  await page.goto("/game/chest");
+  const guided = page.getByText(chestKeyCopy.en.guided[1], { exact: true });
+  await guided.click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toBeVisible();
+  await dialog.getByText("Keep my current result").click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/\/game\/chest$/);
+  await guided.click();
+  await dialog.getByText("Yes, start fresh").click();
+  await expect(page).toHaveURL(/\/zone-of-genius\/assessment/);
+});

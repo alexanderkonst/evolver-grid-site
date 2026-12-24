@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import GuidedConfirmDialog from "@/modules/zone-of-genius/GuidedConfirmDialog";
+import { Link, useNavigate } from "react-router-dom";
 import { chestKeyCopy } from "@/data/chestKeyCopy";
 import { supabase } from "@/integrations/supabase/client";
 import { chestDoor, expired } from "@/lib/chestKey";
@@ -25,6 +26,8 @@ export default function ChestKey() {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const navigate = useNavigate();
+  const [confirmGuided, setConfirmGuided] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -42,6 +45,17 @@ export default function ChestKey() {
   }, [attempt]);
 
   useEffect(() => { heading.current?.focus(); }, [profile, self, door]);
+
+  async function startGuided() {
+    if (!profile || busy) return;
+    setBusy(true);
+    const { data, error } = await supabase.from("game_profiles")
+      .select("last_zog_snapshot_id").eq("id", profile).single();
+    setBusy(false);
+    // A failed read must never silently bypass the overwrite confirmation.
+    if (error || !data || data.last_zog_snapshot_id) setConfirmGuided(true);
+    else navigate(destinations.guided);
+  }
 
   async function choose(value: number) {
     if (!profile || busy) return;
@@ -77,8 +91,10 @@ export default function ChestKey() {
               <>
                 {door === "open"
                   ? <button disabled className={action + " opacity-70"}>{copy.open[1]}</button>
+                  : door === "guided"
+                  ? <button className={action} disabled={busy} onClick={startGuided}>{copy.guided[1]}</button>
                   : <Link className={action} to={destinations[door]}>{copy[door][1]}</Link>}
-                <button className="min-h-[44px] underline underline-offset-4"
+                <button disabled={busy} className="min-h-[44px] underline underline-offset-4"
                   onClick={() => { setSelf(undefined); setDoor(undefined); }}>{copy.change}</button>
               </>
             ) : choices.map((choice, index) => (
@@ -91,6 +107,8 @@ export default function ChestKey() {
           </>
         )}
       </section>
+      <GuidedConfirmDialog open={confirmGuided} onOpenChange={setConfirmGuided}
+        onConfirm={() => navigate(destinations.guided)} />
     </main>
   );
 }
