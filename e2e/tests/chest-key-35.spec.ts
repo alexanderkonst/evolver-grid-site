@@ -115,12 +115,27 @@ test("Faster continues with the talent and updated answers open the chest", asyn
   await expect(page).toHaveURL(/\/game\/chest$/);
 });
 
-test("Guided carries the chest route through all four steps to the AI prompt", async ({ page }) => {
+test("Faster fallback keeps the chest and return path after a failed reveal", async ({ page }) => {
+  await mockBackend(page);
+  await page.route("**/functions/v1/generate-appleseed", r => r.fulfill({ status: 500, json: {} }));
+  await page.goto("/zone-of-genius/entry?mode=faster&chest=1&return=%2Fgame%2Fchest%3Fedit%3D1");
+  await page.getByRole("button", { name: "I've got my AI's answer" }).click({ force: true });
+  await page.getByPlaceholder(/Paste your AI/i).fill(PASTE);
+  await page.getByRole("button", { name: /Reveal my top talent/i }).click({ force: true });
+  await page.getByRole("button", { name: "Take the guided test instead" }).click();
+  await expect(page).toHaveURL(url => url.pathname === "/zone-of-genius/assessment"
+    && url.searchParams.get("chest") === "1" && url.searchParams.get("return") === "/game/chest?edit=1");
+});
+
+test("Faster to Guided carries the chest route through all four steps to the AI prompt", async ({ page }) => {
   await mockBackend(page);
   await page.route("**/functions/v1/generate-zog-snapshot", r => r.fulfill({
     json: { generatedText: "Archetype Title: Storyteller\n\nYour Top Talent Description: Making stories." },
   }));
-  await page.goto("/zone-of-genius/assessment?chest=1");
+  await page.goto("/zone-of-genius/entry?mode=faster&chest=1");
+  await page.getByRole("button", { name: /guided assessment instead/i }).click();
+  await expect(page).toHaveURL(url => url.pathname === "/zone-of-genius/assessment"
+    && url.searchParams.get("chest") === "1");
   for (const count of [10, 3]) {
     const talents = page.locator(".grid.grid-cols-1 > button.text-left");
     for (let i = 0; i < count; i++) await talents.nth(i).click();

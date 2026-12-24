@@ -699,7 +699,9 @@ const ZoneOfGeniusEntry = () => {
     };
 
     const proceedToManualAssessment = () => {
-        navigate(`/zone-of-genius/assessment?return=${encodeURIComponent(returnPath)}`);
+        const params = new URLSearchParams({ return: returnPath });
+        if (searchParams.get("chest") === "1") params.set("chest", "1");
+        navigate(`/zone-of-genius/assessment?${params}`);
     };
 
     const handleStartManualAssessment = () => {
