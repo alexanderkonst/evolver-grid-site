@@ -10853,6 +10853,17 @@ Source: Sasha 14:20 «то же самое, только вывернуто»; 1
 **170.4 Limits.** This gives the form of the drive (a two-state alternation with a phase), not its strength: it does not fix the frequency or the size R (Step 169). Seam S_centre: from «open» to «form found, simultaneity not reached»; Sasha's «at once» stays [O] beyond it.
 
 
+### Step 171 — Does the ripple hold the cycle? A Kapitza test (2026-12-24 16:10 CST, draft, Evolver) 🔗
+
+Source: Sasha 16:01 CST: «А это может быть гораздо важнее? Может быть это первичный механизм обратной связи в этой замкнутой системе?» (about the small ripple around the octahedron).
+
+**171.1 [E] Radial ripple alone holds nothing.** Six vertices on a sphere of radius R(t), lift angle φ: kinetic energy T = 3m(Ṙ² + R²φ̇²) up to a constant factor; a pure radial ripple R(t) = R₀(1 + ε cos Ωt) enters no φ-dependent term, so it exerts no force on the lift. (Exact separation.)
+**171.2 [E] Kapitza rule.** A fast force F(φ) cos Ωt adds to slow motion the effective potential U_eff = F(φ)² / (4 m Ω²) (Kapitza 1951; Landau & Lifshitz, Mechanics §30). It is zero exactly where F vanishes, and positive elsewhere: the slow motion is drawn to the zeros of F.
+**171.3 [E] Ripple that touches the shape.** If the ripple modulates the volume term (the holding principle of Steps 163–164 trembling), F ∝ dV/dφ = cos φ (cos²φ − 2 sin²φ). Its zeros in 0 < φ ≤ 90°: tan φ = 1/√2 (the octahedron) and φ = 90° (the triangles collapsed to the axis).
+**171.4 [M] Reading.** A fast tremble of the fullness holds the slow cycle at two forms: the octahedron (space, three axes) and the axis (the ray). Sasha's guess has a known mechanism behind it: the ripple can be the feedback that holds the form, if it touches the shape and not only the size. It also returns the ray (L3) as the second held form.
+**171.5 Limits.** Which ripple the cell actually has is not derived (seam S_hold); a radial-only ripple fails (171.1). The held forms do not depend on Ω; the strength of holding does (∝ 1/Ω²).
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
