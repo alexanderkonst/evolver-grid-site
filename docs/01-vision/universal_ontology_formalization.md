@@ -10659,6 +10659,13 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 
 **Not claimed.** No number. 159.1–159.2, 159.4, 159.6–159.7 are standard facts; the readings are ours. Images from others' visions found so far: the spine–fan diagram in «Magnetic nulls in interacting dipolar fields» (J. Plasma Phys. 2021, fig. 6); mystical parallels (e.g. Walter Russell's paired cones) still to be sourced from originals. Grade D. Seam S_null (159.5).
 
+**159.9 Addendum (Sasha 2026-12-23 21:22 CST, vision §23.3).** Words: «это две фигуры вместе - самый главный ответ? Что именно они геометрически парадоксально но разрешимо в центре Вселенной?» (with a cube-in-a-star image and his hand-made model: three axes in a cord cage).
+- [E] The paradox: three axes meet at 90°, the triad at 120°; in one plane both cannot hold. The resolution: they are one figure seen along the diagonal through the centre (159.6). The corner of a cube is three edges at 90°; seen from that corner it is a «Y» at 120°, and the cube's outline is a hexagon.
+- [E] The same centre is a spine–fan null. Take M = I − 3ddᵀ, d = (1,1,1)/√3, i.e. Mx = x − (x+y+z)(1,1,1): eigenvalues −2 on the diagonal, +1, +1 on the plane x + y + z = 0, trace 0 (159.2). Its spine is the cube's diagonal; its fan is exactly the plane in which the three axes appear as the 120° triad.
+- [M] So 159.1 (the turn at the null) and 159.6 (axes ↔ triad) are one structure: the spine is the line of sight that turns 90° into 120°; the fan is where the triad lives; the centre is the point where both hold at once.
+- [O] «The main answer at the centre of the Universe»: carried as Sasha's reading; what is exact is that the two figures are one, joined only at the centre and only along the diagonal. Not upgraded.
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.

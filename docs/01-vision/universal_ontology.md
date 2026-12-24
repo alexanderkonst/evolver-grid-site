@@ -120,6 +120,14 @@ Image: an equilateral triangle with an inscribed circle and a bright point at it
 
 Plain English: this is how the triangle comes out of the coordinate axes: through nine small triangles. The converse of §22.1: there the triad gives the three axes; here the three axes give the triangle.
 
+### 23.3 Two figures together, resolved in the centre (21:22)
+
+Images: a glowing cube seen from its corner inside a curved six-pointed star; and his own hand-made model: a golden centre with six arms (three axes) inside a cage of twisted white-and-gold cords.
+
+> «Погоди ка. Не получается ли следующее - что это две фигуры вместе - самый главный ответ? Что именно они геометрически парадоксально но разрешимо в центре Вселенной?»
+
+Plain English: is the main answer that these two figures go together? That, geometrically, they are a paradox, yet one that resolves in the centre of the Universe?
+
 ---
 
 ## 22. THE DECEMBER 18–19 RECOGNITION: From Self-Relation to Space
@@ -1645,7 +1653,7 @@ Asking "which came first, creation or evolution?" is like asking "which came fir
 ---
 
 *Universal Ontology v3.0*
-*Updated: December 23, 2026, 21:20 CST (§23 The December 23 Recognition: the 90° turn as the bridge between dimensions, the Grail bowls turned 90°; the triangle from the three axes through nine triangles; recorded verbatim; Step 159)*
+*Updated: December 23, 2026, 21:20 CST (§23 The December 23 Recognition: the 90° turn as the bridge between dimensions, the Grail bowls turned 90°; the triangle from the three axes through nine triangles; two figures resolved in the centre; recorded verbatim; Step 159)*
 *Updated: December 19, 2026, 00:45 MST (§22 The December 18–19 Recognition: from self-relation to space; the triad, the angle, the 2D merkaba as self-relation repeated, the 90° turn as seeing oneself, octahedron, 3D merkaba, cube; recorded verbatim; release sequence in toe_release_sequence.md)*
 *Updated: December 16, 2026, 23:30 CST (§21 The December 16 Recognition: a living whole exists by breathing, touching the world and returning to itself; the whole breathes through the breaths of its cells; extends §2c; linked to Technology 211)*
 *Updated: December 14, 2026, 21:00 CST (§20 The December 14 Recognition: the sacred mechanics of the holon, Form → Calibration → Path → Tuning → Growth as a six-step cycle of two interlocked trinities; merkaba, hexagon, cube, octahedron, 3D space, light; recorded verbatim, linked to docs/core/etalon.md)*
