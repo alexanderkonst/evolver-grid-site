@@ -28,6 +28,9 @@ Sasha, 2026-12-24 16:43 CST: «Кайф! Задокументируй это к�
 2. **Integral sense (Wilber, «A Theory of Everything», 2000).** Matter, life and consciousness placed in one chain from one act, with no break between the layers. Progress measure: holes left in `docs/01-vision/toe_hole_map.md`.
 Wording guard: we do not call it a theory of everything until sense 1 has at least one own number matched (Sasha, 2026-12-24 13:56 CST).
 
+## What a step is
+A step is one numbered entry in the formal record (`docs/01-vision/universal_ontology_formalization.md`), like one page of a lab notebook. It holds one thought: what is claimed; what it rests on (its source and the core line under it); its register [E]/[M]/[P]/[O] per line; whose brick it is (predecessors named); the tautology check for any number; and what stays open (its seams). Each step has its plain paragraph and its card the same day (rule 11). Sub-items are numbered N.1, N.2, …; a later correction is a new sub-item, never a silent edit. (Sasha, 2026-12-24 16:44 CST: «Этому место в эталоне?»)
+
 ## The cycle (what worked, 2026-12-18/19)
 1. **Words first.** Sasha's words go verbatim into the vision (`docs/01-vision/universal_ontology.md`), with date, time and zone, a plain-English line, and a link to the formal step (documentation etalon, rule 7). Insights he calls mystical are kept word for word.
 2. **Read before asking.** Before naming a gap or questioning the vision, read the relevant vision sections in full and the physics. A gap the docs already answer is not a gap. (Lesson 2026-12-19 00:51: «разбирайся в физике сначала, потом ставь под вопрос».)
@@ -47,6 +50,7 @@ Wording guard: we do not call it a theory of everything until sense 1 has at lea
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
 - v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
 - v1.1.0 · 2026-12-24 13:55 CST · rule 11 (plain-words layer per step), on Sasha's direct request.
+- v1.6.0 · 2026-12-24 16:53 CST · «What a step is», on Sasha's question.
 - v1.5.0 · 2026-12-24 16:50 CST · Target section: two senses of ToE as the optimisation goal, on Sasha's request.
 - v1.4.0 · 2026-12-24 16:46 CST · rule 13: hole map as the work queue, on Sasha's request.
 - v1.3.0 · 2026-12-24 16:42 CST · rule 12: core (Sasha) and belt (Evolver), failure propagation, on Sasha's question.
