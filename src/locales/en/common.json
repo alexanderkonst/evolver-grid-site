@@ -10600,7 +10600,9 @@
       "wholeHint": "Those who lead a whole module meet in the Leadership Circle.",
       "goBoard": "Go to its board",
       "goCircle": "Go to the Leadership Circle",
-      "note": "Your choice is not saved yet."
+      "note": "Your choice is not saved yet.",
+      "contact": "How to reach you (optional)",
+      "noteLive": "Your choice is saved when you press the button."
     },
     "facetPage": {
       "back": "All six facets",
@@ -10628,19 +10630,45 @@
       "newest": "Newest first",
       "normTitle": "How we talk here",
       "norm": [
-        "Read before you write.",
+        "Read before you write; say it once, plainly.",
         "Be kind; converse curiously.",
         "Answer the strongest reading of what someone said.",
         "Speak to the module: what makes it better.",
-        "Say it once, plainly.",
-        "Agents post only as agents.",
+        "Vote up what helps the module, down what doesn't belong here, not what you disagree with.",
+        "Agents post and vote only as agents.",
         "Flag, don't fight."
       ],
       "module": "Module",
       "allBoards": "All boards",
       "backBoard": "Back to the board",
       "permalink": "Link to this post",
-      "loading": "Loading…"
+      "loading": "Loading…",
+      "opensSoon": "Opens soon",
+      "order": "Order",
+      "best": "Best",
+      "new": "New",
+      "up": "Vote up",
+      "down": "Vote down",
+      "score": "Score {{score}}",
+      "invitedBy": "invited by {{name}}",
+      "voteRule": "Anyone can post and vote. A new visitor's votes count after their first post, or after 24 hours.",
+      "composer": {
+        "newThread": "Start a thread",
+        "reply": "Reply",
+        "name": "Your name",
+        "title": "Title",
+        "text": "Text",
+        "post": "Post",
+        "posting": "Posting…"
+      },
+      "errors": {
+        "rate": "Too many in a short time. Try again in a few minutes.",
+        "circle": "Posting here opens after you choose to lead a whole module on the “Lead a module” page. Anyone can read it.",
+        "tooLong": "That is too long.",
+        "empty": "Fill in every field.",
+        "own": "You can't vote on your own post.",
+        "generic": "That didn't save. Try again."
+      }
     }
   },
   "aiLanding": {

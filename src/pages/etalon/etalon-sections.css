@@ -126,3 +126,38 @@ button.et-btn { cursor: pointer; border: 0; }
 
 /* Intro line under a section heading (new sections only; `.et p` resets margins). */
 .et .et-intro { margin-top: 16px; }
+
+/* Forum, Phase B: votes, order toggle, composer (issue #714). Tap targets >= 44 px. */
+.et-row-scored { border-bottom: 1px solid var(--et-line); }
+.et-row-scored .et-row { border-bottom: 0; padding-bottom: 4px; }
+.et-vote { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; margin-left: -10px; }
+.et-vote button {
+  min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 2px; background: transparent;
+  font-size: 14px; color: var(--et-dim); cursor: pointer;
+}
+.et-vote button:hover:not(:disabled) { color: var(--et-ink); background: rgba(var(--et-moon-glow-rgb), 0.05); }
+.et-vote button[aria-pressed="true"] { color: var(--et-moon); }
+.et-vote button:disabled { opacity: 0.45; cursor: not-allowed; }
+.et-vote button:focus-visible { outline: 2px solid var(--et-moon); outline-offset: 1px; }
+.et-vote-score { min-width: 24px; text-align: center; font-family: var(--et-mono); font-size: 14px; color: var(--et-ink); font-variant-numeric: tabular-nums; }
+.et .et-vote-error { margin-left: 8px; font-size: 13px; color: var(--et-dim); }
+.et-order { margin-top: 28px; display: inline-flex; gap: 4px; padding: 2px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--et-line); }
+.et-order button {
+  min-height: 44px; min-width: 72px; padding: 0 14px; border: 0; border-radius: 2px; background: transparent; cursor: pointer;
+  font-family: var(--et-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--et-mute);
+}
+.et-order button[aria-pressed="true"] { background: rgba(var(--et-moon-glow-rgb), 0.08); color: var(--et-ink); }
+.et-order button:focus-visible { outline: 2px solid var(--et-moon); outline-offset: 1px; }
+.et-composer { margin-top: 36px; display: grid; gap: 12px; }
+.et-composer fieldset { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.et-composer label, .et-form label { font-size: 15px; color: var(--et-mute); }
+.et-input {
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 2px; border: 0;
+  background: #0f151e; color: var(--et-ink); font: inherit; font-size: 16px; line-height: 1.5;
+  box-shadow: inset 0 0 0 1px rgba(var(--et-moon-deep-rgb), 0.55);
+}
+textarea.et-input { resize: vertical; }
+.et-input:focus-visible { outline: 2px solid var(--et-moon); outline-offset: 2px; }
+.et-composer fieldset:disabled .et-input { opacity: 0.5; }
+.et .et-error { color: var(--et-ink); }
+.et-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

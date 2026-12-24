@@ -296,14 +296,17 @@ describe("routes and pages", () => {
   });
 
   it.each([
-    ["en", en.etalonPage.forum.empty],
-    ["ru", ru.etalonPage.forum.empty],
-    ["es", es.etalonPage.forum.empty],
-  ])("empty board in %s shows the opening line and the norm, no composer", async (lng, line) => {
+    ["en", en.etalonPage.forum.empty, "Opens soon"],
+    ["ru", ru.etalonPage.forum.empty, "Скоро откроется"],
+    ["es", es.etalonPage.forum.empty, "Abre pronto"],
+  ])("empty board in %s shows the opening line, the norm and a disabled composer («Opens soon»)", async (lng, line, soon) => {
     await renderAt("/etalon/forum/messenger", lng);
     expect(await screen.findByText(line)).toBeTruthy();
     expect(document.querySelectorAll(".et-norm li")).toHaveLength(7);
-    expect(document.querySelector("textarea, form, input[type=text]")).toBeNull();
+    // Phase B: the composer renders, wired to capabilities(); the static source is read-only.
+    const submit = screen.getByRole("button", { name: soon }) as HTMLButtonElement;
+    expect(submit.disabled).toBe(true);
+    expect((document.querySelector(".et-composer fieldset") as HTMLFieldSetElement).disabled).toBe(true);
   });
 
   it("unknown board → /etalon/forum; unknown thread → its board", async () => {
