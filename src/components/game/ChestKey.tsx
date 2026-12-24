@@ -27,7 +27,7 @@ export default function ChestKey() {
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const navigate = useNavigate();
-  const [confirmGuided, setConfirmGuided] = useState(false);
+  const [pendingDestination, setPendingDestination] = useState<string>();
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -46,15 +46,15 @@ export default function ChestKey() {
 
   useEffect(() => { heading.current?.focus(); }, [profile, self, door]);
 
-  async function startGuided() {
+  async function startAssessment(destination: string) {
     if (!profile || busy) return;
     setBusy(true);
     const { data, error } = await supabase.from("game_profiles")
       .select("last_zog_snapshot_id").eq("id", profile).single();
     setBusy(false);
     // A failed read must never silently bypass the overwrite confirmation.
-    if (error || !data || data.last_zog_snapshot_id) setConfirmGuided(true);
-    else navigate(destinations.guided);
+    if (error || !data || data.last_zog_snapshot_id) setPendingDestination(destination);
+    else navigate(destination);
   }
 
   async function choose(value: number) {
@@ -91,8 +91,8 @@ export default function ChestKey() {
               <>
                 {door === "open"
                   ? <button disabled className={action + " opacity-70"}>{copy.open[1]}</button>
-                  : door === "guided"
-                  ? <button className={action} disabled={busy} onClick={startGuided}>{copy.guided[1]}</button>
+                  : door === "guided" || door === "faster"
+                  ? <button className={action} disabled={busy} onClick={() => startAssessment(destinations[door])}>{copy[door][1]}</button>
                   : <Link className={action} to={destinations[door]}>{copy[door][1]}</Link>}
                 <button disabled={busy} className="min-h-[44px] underline underline-offset-4"
                   onClick={() => { setSelf(undefined); setDoor(undefined); }}>{copy.change}</button>
@@ -107,8 +107,9 @@ export default function ChestKey() {
           </>
         )}
       </section>
-      <GuidedConfirmDialog open={confirmGuided} onOpenChange={setConfirmGuided}
-        onConfirm={() => navigate(destinations.guided)} />
+      <GuidedConfirmDialog open={!!pendingDestination}
+        onOpenChange={open => { if (!open) setPendingDestination(undefined); }}
+        onConfirm={() => { if (pendingDestination) navigate(pendingDestination); }} />
     </main>
   );
 }
