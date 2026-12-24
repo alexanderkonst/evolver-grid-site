@@ -1,6 +1,6 @@
 export const chestPaths = {
   preparation: "/grow/activate-your-dormant-potential",
-  guided: "/zone-of-genius/assessment",
+  guided: "/zone-of-genius/entry",
   faster: "/zone-of-genius/entry?mode=faster",
   open: null,
 };
