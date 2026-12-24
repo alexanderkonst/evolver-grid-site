@@ -10876,6 +10876,16 @@ Source: hole map H10 (docs/01-vision/toe_hole_map.md), Sasha 16:28 «Ок, ид�
 **172.4 Decision.** H10 is reframed: not «why this size» but «which ratio of sizes». The first own number we aim at is a dimensionless ratio. Candidates already on the table: mode ratios of one cell (164), the antiprism numbers k = √2, φ², 2√2 (168). Next: which physical ratio a cell could fix (a mass ratio such as m_p/m_e ≈ 1836.15, or a coupling such as α ≈ 1/137.036), with the rule written before any computing (no coincidence search).
 
 
+### Step 173 — Rule for the nesting factor q, written before any computing (2026-12-24 17:00 CST, draft, Evolver) ⚖
+
+Source: 172.5 (Sasha 16:40: size = level of nesting from the first pulsation); etalon rules 12–13.
+
+**173.1 Rule.** q is admitted only if all hold: (a) it follows from one mechanism by which a cell produces the next level, named from Steps 156–171 (inversion point 170.5, fullness ripple 171, lift 161, jitterbug 168), not from a list of candidate numbers; (b) the mechanism is chosen by a principle already in the record (volume principle 163–164, or the Kapitza hold 171), not by its result; (c) no free parameter is tuned; (d) the comparison with measured ratios (m_p/m_e = 1836.152673…, α⁻¹ = 137.035999…, the ratio of lepton masses) is made only after q is fixed and logged with a commit before the comparison.
+**173.2 [P] Failure condition, stated now.** If the derived q, raised to a whole power n, matches no measured mass ratio within 1% for n ≤ 30, the hypothesis «sizes go as R₀ · q^n» (172.5, [M]) is marked refuted; the reading of 172.5 ([O]) stays.
+**173.3 Pre-logged mechanisms (not yet chosen).** M1 inversion in the cell's sphere maps out ↔ in, but needs a second scale to give a ratio; M2 the next cell fills the inscribed sphere of the octahedron; M3 the next cell fills the midsphere (through the edge midpoints); M4 the jitterbug step (168) from vector equilibrium to octahedron. Their q values are not computed in this step.
+**173.4 Next.** Choose among M1–M4 by 173.1(b) only, then compute q, then compare (173.1(d)).
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
