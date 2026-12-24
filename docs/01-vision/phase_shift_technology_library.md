@@ -11435,3 +11435,35 @@ Sources: [Experience economy (Wikipedia)](https://www.wikipedia.org/wiki/Experie
 
 ### Cross-references — Connects to
 Technology 185 (The Visible Shift — Measure in Their Words); Technology 204 (The Etalon Grows by Its Own Use); Technology 211 (One Breath for Cell and Whole); Technology 212 (The Holonic Console); `docs/core/button_shift_measure.md` (the measure this proof completes); `docs/core/etalon-protocol.md` § Graph of shifts; `docs/core/synthesis/ai-synthesis-architecture.md` (stitch row S9).
+
+## Technology 214: Autopilot of Autopilots (автопилот автопилотов: следующая ступень самоорганизации проекта) (oral, Dec 24, 2026)
+
+> **Facet: Growth.** *Reach for it when* one autopilot can no longer hold a project whose parts each have their own road: give each part its own autopilot, and let one parent conduct them.
+
+> *Oral · December 24, 2026, 17:05 CST · chat with Hark, while Sasha builds the Theory of Everything sub-autopilot. Kind: technology is **Sasha's** («Это ТЕХНОЛОГИЯ, и какая. И не только.»); facet Growth is Evolver's guess. Written by technology.md v0.2. Status: hypothesis (the parent level has not run yet; the first sub-autopilot is being built).*
+
+### 🫀 Essence: in Sasha's words
+> «Друг, мы тут делаем под-автопилот автопилота - на теорию всего. Кажется это гениальный прорыв! Следующая ступень само-организации проекта. Не просто автопилот, а автопилот автопилотов. Это ТЕХНОЛОГИЯ, и какая. И не только. Задокументируй как рекомендуешь.» (2026-12-24 17:05 CST)
+
+### The formula
+1. **A part that has its own queue and its own etalon gets its own autopilot** (the scoped autopilot, `docs/templates/autopilot-button.md` §6). The first: the Theory of Everything.
+2. **One parent autopilot conducts the parts:** it gives builders where they unlock most, guards that no two parts touch one file, reads every part's status and rolls them up into one honest number.
+3. **Each part is complete on its own:** queue, etalon, status write-back, hold list, report, judge, pile, button.
+4. **The ladder:** manual → autopilot → autopilot of autopilots → *(Evolver, interpretation)* autopilots that grow their own children when a part ripens, while the parent keeps only the form.
+
+### Why it is strong *(Evolver, interpretation)*
+- **Attention stops being the bottleneck twice.** The first autopilot freed Sasha from prompting each step; the parent frees the single autopilot from holding every part in one head. Parts move in parallel, each at its own pace.
+- **It is the project's holarchy applied to its own work:** wholes inside wholes, each with the same shape (Technology 212, the Holonic Console; Technology 211, one breath for cell and whole).
+- **It scales with the form, not the master:** the same move as the Etalon Protocol, from craft to infrastructure (`docs/core/etalon-protocol.md` §7).
+
+### In one line
+When every part of the project follows its own road, the whole follows itself.
+
+### How it is proven
+First live test: the Theory of Everything sub-autopilot runs its own passes on its hole map while the roadmap autopilot keeps running, and a parent pass reports both statuses and one roll-up without a person joining them. Etalon: `docs/templates/autopilot-of-autopilots.md`.
+
+### Risk *(Evolver, honest edge)*
+Many autopilots can multiply drift: two parts building the same thing, or a roll-up that flatters. The guards: one agent per file across parts, one status vocabulary, the honest judge in every part, and the parent never builds.
+
+### Cross-references: Connects to
+Technology 204 (The Etalon Grows by Its Own Use); Technology 210 (Agency by Proof); Technology 211 (One Breath for Cell and Whole); Technology 212 (The Holonic Console); `docs/templates/autopilot-button.md` (the single autopilot, §6 scoped autopilot); `docs/templates/autopilot-of-autopilots.md` (the etalon of this technology); `docs/core/deepest-core.md` (the six faces a tree of sub-autopilots may follow).

@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: autopilot-button
 button: "🛫 Autopilot: the roadmap, followed by itself"
-version: 0.7.0
+version: 0.7.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: console-button
@@ -152,6 +152,8 @@ The same pass (§1) on a part of the project that has its own queue and its own 
 | Report | one line to Sasha | one line per pass: which hole, what moved, the step; silence when nothing moved |
 Scope guard: a part autopilot works only inside its part; work it notices for other parts goes to their queue, never done there. No idle passes (§ No idle passes): when the top hole is blocked on Sasha, ask once and move to the next hole; when all are blocked, stop and say so.
 
+**Parent level (2026-12-24 17:05 CST):** several scoped autopilots under one parent are the autopilot of autopilots (Sasha: «Не просто автопилот, а автопилот автопилотов. Это ТЕХНОЛОГИЯ»): [autopilot-of-autopilots.md](./autopilot-of-autopilots.md), Technology 214. A sub-autopilot is made by this §6; the parent adds a judge, a pile section and a button per part.
+
 ## Genealogy
 | Source | Date | What it gave |
 |---|---|---|
@@ -173,6 +175,7 @@ Sasha, 2026-12-22 22:21 CST: «Это важный инсайт», on «think th
 
 ## Changes
 - v0.7.0 · 2026-12-24 17:05 CST · §6 scoped autopilot (one part of the project), worked example Theory of Everything, on Sasha's request.
+- v0.7.1 · 2026-12-24 17:25 CST · §6 pointer to the parent level, autopilot-of-autopilots.md (Technology 214). Evolver.
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-19 | 0.6.0 | Honest judge (roadmap row 15; Sasha 15:33 CST: «Перейми»): step A7a and §1.2; «done» needs a PASS from a separate judge; FAIL returns the row to in progress; two FAILs on one reason go to the pile; the judge changes nothing; Check 12 |
