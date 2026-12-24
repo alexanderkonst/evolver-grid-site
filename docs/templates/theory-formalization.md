@@ -22,6 +22,12 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 
 > Button (= the result): **One more step of the theory, written, checked and plain.** Source: Sasha, 2026-12-19 01:11 MST («настал момент твои действия успешные записать в эталон соотвествующий, и его успешно создать»). Template: meta-template. Router Rule 1a applies: look for a combo first (integral-synthesis, subtraction-loop, holonic-prism, linguistic-etalon).
 
+## Target (what we optimise for)
+Sasha, 2026-12-24 16:43 CST: «Кайф! Задокументируй это как рекомендуешь. Это задает нашу оптимизационную цель, так?» Two senses of «theory of everything», both aimed at:
+1. **Physics sense.** One chain from which the four forces follow (gravity together with the quantum) and which gives the free constants of physics (about two dozen, today only measured) as numbers that match measurement. Progress measure: own numbers derived and matched, each with its failure condition written before the check (rules 12–13).
+2. **Integral sense (Wilber, «A Theory of Everything», 2000).** Matter, life and consciousness placed in one chain from one act, with no break between the layers. Progress measure: holes left in `docs/01-vision/toe_hole_map.md`.
+Wording guard: we do not call it a theory of everything until sense 1 has at least one own number matched (Sasha, 2026-12-24 13:56 CST).
+
 ## The cycle (what worked, 2026-12-18/19)
 1. **Words first.** Sasha's words go verbatim into the vision (`docs/01-vision/universal_ontology.md`), with date, time and zone, a plain-English line, and a link to the formal step (documentation etalon, rule 7). Insights he calls mystical are kept word for word.
 2. **Read before asking.** Before naming a gap or questioning the vision, read the relevant vision sections in full and the physics. A gap the docs already answer is not a gap. (Lesson 2026-12-19 00:51: «разбирайся в физике сначала, потом ставь под вопрос».)
@@ -41,6 +47,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
 - v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
 - v1.1.0 · 2026-12-24 13:55 CST · rule 11 (plain-words layer per step), on Sasha's direct request.
+- v1.5.0 · 2026-12-24 16:50 CST · Target section: two senses of ToE as the optimisation goal, on Sasha's request.
 - v1.4.0 · 2026-12-24 16:46 CST · rule 13: hole map as the work queue, on Sasha's request.
 - v1.3.0 · 2026-12-24 16:42 CST · rule 12: core (Sasha) and belt (Evolver), failure propagation, on Sasha's question.
 - v1.2.0 · 2026-12-24 14:32 CST · rule 11: one infographic card per step, on Sasha's direct request.
