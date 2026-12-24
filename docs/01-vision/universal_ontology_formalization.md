@@ -10833,6 +10833,16 @@ Source: meta-study seam table, Sasha 2026-12-24 15:29 CST: «Отлично, п�
 **168.4 Limits.** Only one face pair is compared; the jitterbug moves four pairs at once with a twist that our lift lacks. φ² at the icosahedron is a geometric fact, not a sought coincidence. Seam S_hold: unchanged in kind; gains a second approach route.
 
 
+### Step 169 — No outer clock: the cell sets its own beat (2026-12-24 15:40 CST, draft, Evolver) 🔗
+
+Source: Sasha 14:20 «сфера сама к себе безотносительна»; go: 15:35 «Ок!!! Двигайся».
+
+**169.1 [M] Premise.** Self-relation has no outside, so no outer clock (Sasha's words). The only scales the cell has are its size R and the speed of light c (L3, the ray). So its one natural period is the light-crossing time, T = κ·R/c, with κ a pure number fixed by the cell's geometry and the mode (Steps 164–165 give the mode ratios).
+**169.2 [E] Consequence.** With E = hν (Planck) and E = mc² (Einstein): m = κ'·h/(R·c). Mass is inverse to size. This is exactly the Compton relation of known physics (λ_C = h/(mc)).
+**169.3 Tautology check.** 169.2 is not a prediction: it restates de Broglie–Compton in the cell's language. It moves the question «why this mass» to «why this size». Gained: (a) mass ratios of modes of one cell are pure numbers from geometry (Step 164: √2 under the volume principle); (b) the open seam is now one number per cell kind, its size in its own units, which must come from the act, not from data.
+**169.4 Next.** Kauffman's time-split «both» (Step 167.1: the octahedron alternates with its mirror) as the drive of the cycle; then what fixes R (seams S_hold, S_breath, S6).
+
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
