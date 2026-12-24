@@ -16,11 +16,11 @@ const Step2SelectTop3CoreTalents = () => {
 
   useEffect(() => {
     if (selectedTop10TalentIds.length === 0) {
-      navigate(getZogStepPath(basePath, 1));
+      navigate(getZogStepPath(basePath, 1, location.search));
       return;
     }
     setLocalSelected(top3CoreTalentIds);
-  }, [selectedTop10TalentIds, top3CoreTalentIds, navigate, basePath]);
+  }, [selectedTop10TalentIds, top3CoreTalentIds, navigate, basePath, location.search]);
 
   const localizedTalents = useLocalizedTalents();
   const top10Talents = localizedTalents.filter(t => selectedTop10TalentIds.includes(t.id));
@@ -42,11 +42,11 @@ const Step2SelectTop3CoreTalents = () => {
 
   const handleContinue = () => {
     setTop3CoreTalentIds(localSelected);
-    navigate(getZogStepPath(basePath, 3));
+    navigate(getZogStepPath(basePath, 3, location.search));
   };
 
   const handleBack = () => {
-    navigate(getZogStepPath(basePath, 1));
+    navigate(getZogStepPath(basePath, 1, location.search));
   };
 
   const canContinue = localSelected.length === 3;

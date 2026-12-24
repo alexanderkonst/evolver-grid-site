@@ -1,3 +1,4 @@
+import { mockBackend, PASTE } from "../helpers/revealMock";
 import { expect, test } from "@playwright/test";
 import { signInAsMock } from "../helpers/signedIn";
 import { chestKeyCopy } from "../../src/data/chestKeyCopy";
@@ -5,13 +6,13 @@ import { chestKeyCopy } from "../../src/data/chestKeyCopy";
 const forbidden = /не готов|уровень|фильтр|доступ закрыт|not ready|level|filter|access (closed|denied)|no estás list[oa]|nivel|filtro|acceso (cerrado|denegado)/i;
 
 for (const [lang, self, ai, door, target] of [
-  ["ru", 2, 6, "prep", "/ru/grow/activate-your-dormant-potential"],
-  ["en", 3, 2, "guided", "/zone-of-genius/assessment"],
+  ["ru", 3, 6, "prep", "/ru/game/chest?prepare=1"],
+  ["en", 4, 2, "guided", "/zone-of-genius/assessment"],
   ["es", 5, 5, "open", null],
 ] as const) {
   test(`chest key · ${lang} · ${door}`, async ({ page, hasTouch }, info) => {
-    const width = info.project.name === "desktop" ? 1280 : page.viewportSize()!.width;
-    await page.setViewportSize({ width, height: 844 });
+    const width = page.viewportSize()!.width;
+
     const copy = chestKeyCopy[lang];
     const id = `profile-${lang}`;
     await signInAsMock(page, `${lang}@example.com`);
@@ -26,8 +27,8 @@ for (const [lang, self, ai, door, target] of [
     const check = async (title: string, step: string) => {
       await expect(screen.getByRole("heading", { name: title, exact: true })).toBeVisible();
       await expect(screen).not.toContainText(forbidden);
-      if (["phone", "desktop"].includes(info.project.name)) {
-        await page.screenshot({ path: `../docs/specs/chest-key/qa/${lang}-${width}-${step}.png` });
+      if (["phone", "tablet", "desktop"].includes(info.project.name) && ["prep", "preparation"].includes(step)) {
+        await page.screenshot({ path: `artifacts/chest-904/${lang}-${width}-${step}.png` });
       }
     };
     const tap = async (name: string) => {
@@ -48,10 +49,19 @@ for (const [lang, self, ai, door, target] of [
     await expect(screen.getByText(copy[door][0])).toBeVisible();
     if (door === "guided") {
       await tap(copy.guided[1]);
-      await expect(page).toHaveURL(/\/zone-of-genius\/assessment$/);
+      await expect(page).toHaveURL(/\/zone-of-genius\/assessment\?chest=1$/);
       await page.goBack();
       await expect(screen.getByText(copy.guided[0])).toBeVisible();
-    } else if (target) await expect(screen.getByRole("link")).toHaveAttribute("href", target);
+    } else if (target) {
+      const link = screen.getByRole("link");
+      await expect(link).toHaveAttribute("href", target);
+      await link.click();
+      await check("Подготовка", "preparation");
+      await expect(screen.getByRole("link")).toHaveCount(6);
+      await expect(screen.getByRole("link").first()).toHaveAttribute("href", "/ru/grow/activate-your-dormant-potential");
+      await expect(screen.getByRole("link").nth(4)).toHaveAttribute("href", "/ru/quality-of-life-map/assessment");
+      await screen.getByRole("link").last().click();
+    }
     else await expect(screen.getByRole("button", { name: copy.open[1] })).toBeDisabled();
     await tap(copy.change);
     await tap(copy.self[4]);
@@ -59,13 +69,13 @@ for (const [lang, self, ai, door, target] of [
     await expect(screen).toContainText(copy.faster[0]);
     await expect(screen).not.toContainText(forbidden);
     await tap(copy.faster[1]);
-    await expect(page).toHaveURL(/\/zone-of-genius\/entry\?mode=faster$/);
+    await expect(page).toHaveURL(/\/zone-of-genius\/entry\?mode=faster&chest=1$/);
   });
 }
 
 for (const [name, door, ai, target] of [
   ["Guided", "guided", 2, /\/zone-of-genius\/assessment/],
-  ["Faster", "faster", 4, /\/zone-of-genius\/entry\?mode=faster$/],
+  ["Faster", "faster", 4, /\/zone-of-genius\/entry\?mode=faster&chest=1$/],
 ] as const) {
   test(`${name} protects a saved Zone of Genius result until confirmed`, async ({ page }) => {
     await signInAsMock(page);
@@ -87,3 +97,36 @@ for (const [name, door, ai, target] of [
     await expect(page).toHaveURL(target);
   });
 }
+
+test("Faster continues with the talent and updated answers open the chest", async ({ page }) => {
+  await mockBackend(page);
+  await page.goto("/zone-of-genius/entry?mode=faster&chest=1");
+  await page.getByRole("button", { name: "I've got my AI's answer" }).click({ force: true });
+  await page.getByPlaceholder(/Paste your AI/i).fill(PASTE);
+  await page.getByRole("button", { name: /Reveal my top talent/i }).click({ force: true });
+  await page.getByRole("button", { name: "8", exact: true }).click();
+  await page.getByTestId("reveal-continue").click();
+  await expect(page.locator("blockquote")).toContainText("Signal-to-Form Forging");
+  await page.getByRole("link", { name: "Update my answers" }).click();
+  const copy = chestKeyCopy.en;
+  await page.getByText(copy.self[4], { exact: true }).click();
+  await page.getByText(copy.ai[5], { exact: true }).click();
+  await expect(page.getByText(copy.open[0])).toBeVisible();
+  await expect(page).toHaveURL(/\/game\/chest$/);
+});
+
+test("Guided carries the chest route through all four steps to the AI prompt", async ({ page }) => {
+  await mockBackend(page);
+  await page.route("**/functions/v1/generate-zog-snapshot", r => r.fulfill({
+    json: { generatedText: "Archetype Title: Storyteller\n\nYour Top Talent Description: Making stories." },
+  }));
+  await page.goto("/zone-of-genius/assessment?chest=1");
+  for (const count of [10, 3]) {
+    const talents = page.locator(".grid.grid-cols-1 > button.text-left");
+    for (let i = 0; i < count; i++) await talents.nth(i).click();
+    await page.getByRole("button", { name: /^Continue/ }).first().click();
+  }
+  await page.getByRole("button", { name: /Generate My/ }).first().click();
+  await expect(page.locator("blockquote")).toContainText("My top talent is Storyteller");
+  await expect(page.getByRole("link", { name: "Update my answers" })).toHaveAttribute("href", "/game/chest?edit=1");
+});
