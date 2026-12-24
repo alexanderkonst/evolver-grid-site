@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: autopilot-button
 button: "🛫 Autopilot: the roadmap, followed by itself"
-version: 0.6.0
+version: 0.7.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: console-button
@@ -139,6 +139,19 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 |---|---|---|---|---|---|---|
 | Autopilot | Superpower | 🛫 | **the roadmap, followed by itself**, with the latest status in every item touched | the roadmap + repo access + agents + driver tasks + approval rules | open (Sasha's console) | this file |
 
+## 6. Scoped autopilot: one part of the project (v0.7, 2026-12-24)
+Sasha, 2026-12-24 16:52 CST: «получается мы можем сделать автопилот конкретно по теории всего? И затем запустить его автоматический прогон? … Давай создадим / улучшим эталон автопилота по конкретной части проекта? На примере автопилота теории всего.»
+
+The same pass (§1) on a part of the project that has its own queue and its own etalon. Five slots to fill:
+| Slot | Whole project | Part (worked example: Theory of Everything) |
+|---|---|---|
+| Queue (what is next) | `docs/02-strategy/roadmap.md` | `docs/01-vision/toe_hole_map.md`, top open hole first (nearest to an own number) |
+| Etalon (how to build) | the router per item | `docs/templates/theory-formalization.md` (rules 1–13, Target) |
+| Status write-back | each roadmap item touched | the hole's row (closed / dead end / narrowed) with the step number |
+| Hold list (never alone) | §2 | [O] core and the vision text (Sasha's words only); anything public beyond the repo; the landing publish rules; coincidence search |
+| Report | one line to Sasha | one line per pass: which hole, what moved, the step; silence when nothing moved |
+Scope guard: a part autopilot works only inside its part; work it notices for other parts goes to their queue, never done there. No idle passes (§ No idle passes): when the top hole is blocked on Sasha, ask once and move to the next hole; when all are blocked, stop and say so.
+
 ## Genealogy
 | Source | Date | What it gave |
 |---|---|---|
@@ -159,6 +172,7 @@ Buttons and shifts that must be done before this one: the **Requirements** field
 Sasha, 2026-12-22 22:21 CST: «Это важный инсайт», on «think the task through to the bone for free, so coding is the last mile». Before any paid build (Lovable credits, a builder's quota), Evolver writes the slice spec in the repo to the level of files, components, states and every copy line, with the done check. A builder that knows exactly which files to change does not search the code, and search is what costs most. A spec as exact as code is coded by Evolver itself. Stop where only a live look can answer. The rule lives in `docs/02-strategy/agents-modus-operandi.md`, rule 12; this is a link to it.
 
 ## Changes
+- v0.7.0 · 2026-12-24 17:05 CST · §6 scoped autopilot (one part of the project), worked example Theory of Everything, on Sasha's request.
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-19 | 0.6.0 | Honest judge (roadmap row 15; Sasha 15:33 CST: «Перейми»): step A7a and §1.2; «done» needs a PASS from a separate judge; FAIL returns the row to in progress; two FAILs on one reason go to the pile; the judge changes nothing; Check 12 |
