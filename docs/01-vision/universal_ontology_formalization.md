@@ -10751,6 +10751,8 @@ What we have not found: the pair «light's travel–turn frame (spine–fan, sti
 
 **Seam S_centre (new):** source point or still point (162.3); a claim here would be the first that could go beyond accepted physics.
 
+**162.10 Sasha's answer on S_centre (2026-12-24 13:52 CST).** To the question «центр твоего видения один из них или оба сразу»: «Ну конечно оба!» Recorded as his reading [O]: the centre of the One Act is at once the still point (spine–fan null, field zero) and the source (point dipole, field unbounded). Not derivable in linear field theory, where a point is one or the other; this is where the chain first claims beyond accepted physics. Task opened: find a field configuration (likely nonlinear, cf. the missing self-interaction in links D→E) whose centre has both properties, or a measurable consequence of the claim.
+
 ### Step 163 — Why at 90° and not along the way: the octahedron is a stationary point (2026-12-24 13:25 CST, draft, Evolver) 🌱
 
 Source: seam S_null («what holds the form at 90°», Step 160); Sasha 2026-12-24 13:18 CST: «пойдя по дороге, мы легко поймем почему в этой точке происходит что-то именно в ней (или на подступах и в ней, увидим), а не на протяжении всего преобразования… берись!». Vision §17.4 (the limit point is a ball), §22.4 («октаэдр как максимальное место»), §22.8 (breathing).
