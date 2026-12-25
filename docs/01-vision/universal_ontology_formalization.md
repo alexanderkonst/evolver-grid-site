@@ -10870,10 +10870,15 @@ Source: Sasha 16:01 CST: «А это может быть гораздо важн
 Source: hole map H10 (docs/01-vision/toe_hole_map.md), Sasha 16:28 «Ок, идем дальше».
 
 **172.1 [E] Dimensional count.** Self-relation brings no outside scale (Step 169.1). The constants the chain uses so far are c (the ray, L3) and h (E = hν, Step 169.2). From c and h alone no length can be built: [h/c] = kg·m, a length needs a mass. With G added, one length exists, the Planck length √(ħG/c³) ≈ 1.6 × 10⁻³⁵ m.
+`kind THM · proof hand · data 5σ/textbook · test post · confidence H · source cited(Planck 1899; standard dimensional analysis) · circle clean` `deps: 169.1, 169.2`
 **172.2 [E] Fit with the record.** The early steps read the act as conformal (inversion, Steps 21–23, 87–89: SU(2, 2)), and conformal laws have no preferred size. So the absence of a ruler is not a gap of our derivation; it is a property of the act as formalised.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 21–23, 87–89, 172.1`
 **172.3 [M] Consequence.** The size R of one cell cannot come from the act alone; only ratios can: R₁/R₂ of two cell kinds, mode ratios (Step 164: √2), and so mass ratios (Step 169: m ∝ 1/R). An absolute mass needs either G (Planck scale, then the hierarchy problem: the proton is about 10¹⁹ times lighter) or a broken symmetry, which the act must then supply.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 172.1, 172.2, 164, 169`
 **172.5 Sasha's answer to H10 (2026-12-24 16:40 CST):** «В смысле? Не текущая пульсация от самой первой? И значит соответствующий уровень вложенности?» [O] Reading: the size of a cell is its level of nesting, counted from the first pulsation. [M] With Step 172.3 this gives the form of the answer: R_n = R₀ · q^n, where R₀ is free (no ruler) and the factor q between neighbouring levels must come from the act. The first own number is then q, a pure ratio. Rule before computing: q is to be derived from how one level of the onion produces the next (Steps 156–157, 167–171), not chosen from candidate numbers; only after q is derived is it compared with measured ratios.
+`kind VIS · proof open · data none · test post · confidence not graded (core) for the reading; M for R_n = R₀·q^n · source our-synthesis · circle clean` `deps: 172.3`
 **172.4 Decision.** H10 is reframed: not «why this size» but «which ratio of sizes». The first own number we aim at is a dimensionless ratio. Candidates already on the table: mode ratios of one cell (164), the antiprism numbers k = √2, φ², 2√2 (168). Next: which physical ratio a cell could fix (a mass ratio such as m_p/m_e ≈ 1836.15, or a coupling such as α ≈ 1/137.036), with the rule written before any computing (no coincidence search).
+`kind CNJ · proof open · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 172.3, 172.5`
 
 
 ### Step 173 — Rule for the nesting factor q, written before any computing (2026-12-24 17:00 CST, draft, Evolver) ⚖
@@ -10881,8 +10886,11 @@ Source: hole map H10 (docs/01-vision/toe_hole_map.md), Sasha 16:28 «Ок, ид�
 Source: 172.5 (Sasha 16:40: size = level of nesting from the first pulsation); etalon rules 12–13.
 
 **173.1 Rule.** q is admitted only if all hold: (a) it follows from one mechanism by which a cell produces the next level, named from Steps 156–171 (inversion point 170.5, fullness ripple 171, lift 161, jitterbug 168), not from a list of candidate numbers; (b) the mechanism is chosen by a principle already in the record (volume principle 163–164, or the Kapitza hold 171), not by its result; (c) no free parameter is tuned; (d) the comparison with measured ratios (m_p/m_e = 1836.152673…, α⁻¹ = 137.035999…, the ratio of lepton masses) is made only after q is fixed and logged with a commit before the comparison.
+`kind DEF · proof hand · data none · test prereg(commit 07eb784) · confidence H · source our-synthesis · circle clean` `deps: 172.5, etalon rules 12–13`
 **173.2 [P] Failure condition, stated now.** If the derived q, raised to a whole power n, matches no measured mass ratio within 1% for n ≤ 30, the hypothesis «sizes go as R₀ · q^n» (172.5, [M]) is marked refuted; the reading of 172.5 ([O]) stays.
+`kind CND · proof hand · data none · test prereg(commit 07eb784) · confidence M · source our-synthesis · circle clean` `deps: 172.5, 173.1`
 **173.3 Pre-logged mechanisms (not yet chosen).** M1 inversion in the cell's sphere maps out ↔ in, but needs a second scale to give a ratio; M2 the next cell fills the inscribed sphere of the octahedron; M3 the next cell fills the midsphere (through the edge midpoints); M4 the jitterbug step (168) from vector equilibrium to octahedron. Their q values are not computed in this step.
+`kind CNJ · proof open · data none · test post · confidence VL · source our-synthesis · circle clean` `deps: 168, 170.5, 171, 161`
 **173.4 Next.** Choose among M1–M4 by 173.1(b) only, then compute q, then compare (173.1(d)).
 
 
