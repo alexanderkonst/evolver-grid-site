@@ -41,7 +41,7 @@ for (const size of SIZES) {
       await expect(call).toHaveAttribute("data-moon-call", "open");
       await expect(call.getByRole("heading", { level: 2 })).toHaveText("Gift named");
       await expect(call.getByText("Why now")).toBeVisible();
-      await expect(call.getByText(/Becomes: I can name my gift/)).toBeVisible();
+      await expect(call.getByText("This step gives you a concrete action you can take now.")).toBeVisible();
       const take = call.getByRole("link", { name: /I'll take it/ });
       await expect(take).toHaveAttribute("href", "/zone-of-genius/entry");
       const later = call.getByRole("button", { name: "Later" });
