@@ -101,7 +101,7 @@ const PlaceRoomsPane = ({ place, save, signedIn, mobile, move = null, ready = tr
   }));
 
   if (move?.callId && move.place.key === place.key) {
-    const row: Row = { id: move.callId, name: move.title, line: move.result, state: "next", to: move.to };
+    const row: Row = { id: move.callId, name: placeName(place, t), line: move.title, state: "next", to: move.to };
     const index = rooms.findIndex(r => r.id === move.step);
     if (index >= 0) rooms[index] = row;
     else journey.unshift(row);

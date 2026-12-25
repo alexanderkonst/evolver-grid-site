@@ -35,7 +35,7 @@ export const stateWordText = (state: PlaceStateName, t?: TFunction): string | nu
 
 /** The name of a village place: «Reception», «Home» … */
 export const placeName = (p: { key: string; name: string }, t?: TFunction): string =>
-  tr(t, `village.place.${p.key}.name`, p.name);
+  tr(t, p.key === "quest-board" ? "moonCall.eyebrow" : `village.place.${p.key}.name`, p.name);
 
 /**
  * The place's own line: «You're welcome here. Discover your uniqueness.» A place with a
@@ -48,6 +48,7 @@ export const placeTagline = (
   /** The one `displayName()`; null or absent for a guest and for a player with no name. */
   name: string | null = null,
 ): string => {
+  if (p.key === "quest-board") return tr(t, "village.place.quest-board.name", p.line);
   if (signedIn && name && p.lineReturningNamed) {
     const key = p.key ? `village.place.${p.key}.lineReturningNamed` : undefined;
     return t && key
