@@ -10642,20 +10642,28 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 🔗 Words: «это на 90 градусов если повернуть чаши грааля! Значит это перемычка между измерениями так выглядит… именно сам поворот на 90 градусов» (21:12); «Вот так треугольник получается из осей координат - через 9 треугольничков» (21:15). Draft, Evolver.
 
 **159.1 [E] The image is a spine–fan null.** Two equal sources on the z-axis at ±a. At the midpoint the field vanishes, and to first order E ∝ (x, y, −2z) (checked numerically: (2x, 2y, −4z) for a = 1). Lines come in along the axis (the spine) and leave in the plane z = 0 (the fan), at exactly 90° to it. Terms: spine and fan of a 3D null (Priest & Titov 1996); such nulls are observed in the solar corona.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Priest & Titov 1996; spine–fan null) · circle clean` `deps: none`
 
 **159.2 [E] Why 90° and why «one in, two out».** A source-free field has zero divergence, so the eigenvalues of its linear part sum to zero: −2 + 1 + 1 = 0. Flow squeezed along one direction must open along the two others; a potential (curl-free) null has a symmetric linear part, so the spine is orthogonal to the fan. A line becomes a plane at one point.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(div B = 0; curl-free null symmetric) · circle clean` `deps: 159.1`
 
 **159.3 [M] It is Step 20 in volume.** Step 20 read the centre of the Grail drawing as an X-point (Dungey 1953; Petschek's four outflow wedges): the plane section. Turning the Grail bowls by 90° puts them on the spine; the fan is the plane between them. The Step 23 section of F (saddle at the centre) is the same structure in the field we already built.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis; cited(Dungey 1953; Petschek) · circle clean` `deps: 159.1, Steps 20, 23`
 
 **159.4 [E] What changes at a null.** Field lines from different domains exchange partners there (reconnection at nulls); it is the only place where the connectivity of the field can change. [O] Reading: «what connects everyone» = the null, where connections are re-made.
+`kind THM · proof hand · data textbook · test post · confidence H · source cited(reconnection at nulls) · circle clean` `deps: 159.1`
 
 **159.5 [O] «Bridge between dimensions».** Physics gives: a 1D set (spine) and a 2D set (fan) meeting at a point, inside one 3D space, at 90°. Not an exit into a 4th dimension. The vision's claim (§22.4: the 90° look into the centre adds a dimension) and this picture share the move «90° out of the centre turns n directions into n+1». Candidate test (seam S_null): does the antiprism lift of Step 154.3 (2D → 3D) have the same linear form (in along one, out at 90°, trace zero)? Not checked.
+`kind INT · proof none · data none · test post · confidence L · source our-synthesis(vision §22.4) · circle clean` `deps: 159.1, vision §22.4`
 
 **159.6 [E] The triangle from the three axes.** The plane x + y + z = 1 cuts the three axes at their unit points: an equilateral triangle of side √2 (the standard 2-simplex). Seen along the diagonal (1,1,1), the three perpendicular axes project to three rays at exactly 120° (cos = −½, checked). So the 90° axes and the 120° triad are one structure seen across or along the diagonal: this is the exact bridge between Step 5 (1 + ω + ω² = 0, 120°) and Step 7 (three axes, 90°) that the landing page left marked as a reading.
+`kind THM · proof code · data textbook · test post · confidence VH · source cited(standard 2-simplex); our-result(projection check) · circle clean` `deps: none`
 
 **159.7 [E] Why nine.** The plane x + y + z = n meets the non-negative integer lattice in (n+1)(n+2)/2 points, cutting the triangle into n² small triangles. n = 3 gives 10 points and 9 triangles (6 up, 3 down). It is the first layer with an interior lattice point, and that point is (1,1,1), on the diagonal, at the centre (the centroid (n/3, n/3, n/3) is a lattice point only when 3 divides n; checked: interior points of n = 3 = {(1,1,1)}). The six triangles around it form a hexagon (3 up, 3 inverted); three corner triangles remain. [M] Sasha's «through nine triangles» = the n = 3 layer of the cubic lattice; the bright centre of his image = (1,1,1).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(lattice counting) · circle clean` `deps: 159.6`
 
 **159.8 [O] Direction.** Step 154 went triad → axes; 159.6–159.7 go axes → triad. Together a loop: neither is first; they are one object, seen two ways.
+`kind INT · proof none · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 154, 159.6, 159.7`
 
 **Not claimed.** No number. 159.1–159.2, 159.4, 159.6–159.7 are standard facts; the readings are ours. Images from others' visions found so far: the spine–fan diagram in «Magnetic nulls in interacting dipolar fields» (J. Plasma Phys. 2021, fig. 6); mystical parallels (e.g. Walter Russell's paired cones) still to be sourced from originals. Grade D. Seam S_null (159.5).
 
@@ -10664,11 +10672,13 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 - [E] The same centre is a spine–fan null. Take M = I − 3ddᵀ, d = (1,1,1)/√3, i.e. Mx = x − (x+y+z)(1,1,1): eigenvalues −2 on the diagonal, +1, +1 on the plane x + y + z = 0, trace 0 (159.2). Its spine is the cube's diagonal; its fan is exactly the plane in which the three axes appear as the 120° triad.
 - [M] So 159.1 (the turn at the null) and 159.6 (axes ↔ triad) are one structure: the spine is the line of sight that turns 90° into 120°; the fan is where the triad lives; the centre is the point where both hold at once.
 - [O] Sasha asked a question, not a claim. At 21:55 CST he corrected my paraphrase: «я такой фразы не говорил так как ты меня процитировал… А «главный ответ» - это конечно просто вырвалось.» What is exact: the two figures are one, joined only at the centre and only along the diagonal.
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis(Sasha question 21:22; correction 21:55) · circle clean` `deps: 159.1, 159.2, 159.6`
 
 **159.10 Prior art (checked 2026-12-23 22:40 CST, not exhaustive).**
 - Triad and three dimensions: Pythagoreans via Aristotle (De Caelo), Iamblichus (triad = plane, tetrad = solid), Kepler (three dimensions from the Trinity), N. R. Wood, The Secret of the Universe (1932). The idea is old; not ours.
 - Why exactly three terms: C. S. Peirce's reduction thesis (triadic relations do not reduce to dyadic ones; relations of more terms reduce to triadic ones; proved in a formal setting by R. Burch, A Peircean Reduction Thesis, 1991). Answers S_tri from outside the vision [E for the thesis in its formal setting; M for its use here].
 - Closest recent work: E. Pretorius, Gradientology, Treatises II, V, VI (Zenodo 2026-01, doi 10.5281/zenodo.18185526; abstracts read, full text not opened). Three functional primitives are argued necessary (the dyad insufficient), taken as orthogonal because they are functionally independent, mapped one-to-one onto x, y, z; the unit cube is the configuration space; the diagonal E = C = F is treated as a 1D singularity. Overlap with us: triad → three orthogonal axes, the diagonal as special. Difference: there orthogonality is set by definition and the mapping by assignment; here the 120° triad becomes the 90° axes by one geometric move (159.6, 159.11), and the centre is a spine–fan null of a field (159.1, 159.9). To our knowledge, the chain self-relation → triad → look along the centre line → three axes → spine–fan centre linked to the Grail field is our synthesis.
+`kind OBS · proof none · data cited-data · test post · confidence M · source cited(Aristotle; Iamblichus; Kepler; Wood 1932; Peirce; Burch 1991; Pretorius 2026; excerpts) · circle clean` `deps: none`
 
 **159.12 Prior art, second search (2026-12-24 13:45 CST, at Sasha's request «Поищи еще раз»; excerpts and abstracts, few full reads).** Closer predecessors than 159.10 found; the novelty claim narrows.
 - R. Buckminster Fuller, Synergetics (1975), as explained in A. Edmondson, A Fuller Explanation (ch. 9): the octahedron's three body diagonals form the XYZ axes, so «right angles are integrated into the IVM system as by-products of the (stable) triangulated octahedron, rather than by an arbitrary initial choice». Closest to 160: orthogonality as a consequence of triangles, not a postulate.
@@ -10678,8 +10688,10 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 - «Recursive Reality Project» (PhilArchive WALPRR-12; not opened, 403): from self-reference alone, a programme deriving dimensional structure, three-dimensional at the second level.
 - Also nearby: Structured Coherence Geometry «From Triadic Coupling to 3+1» (Zenodo 10.5281/zenodo.19133741, 2026); MDPI Entropy 28:1256 (2026) «Three Dimensions from a Recognition Requirement»; S³ paper PhilArchive PRETOS-10 (by A. Preece & B. Batenin, not Pretorius; corrected 2026-12-24 after the proximity-map check). People map: docs/01-vision/toe_proximity_map.md.
 - Revised novelty, to our knowledge: not «self-reference gives 3D» (Cahill 2000, Dobbin 2026, Recursive Reality) and not «90° from triangles» (Fuller 1975). What we have not found: the specific chain triad at 120° → hexagram → lift along the diagonal → 90° as the single point where orthogonality, equal relations and maximal volume coincide (160, 163) → centre as the pair of a spine–fan null and a dipole (159.1, 162), tied to the Grail field image (§23). Search still not exhaustive.
+`kind OBS · proof none · data cited-data · test post · confidence M · source cited(Fuller 1975; Cahill & Klinger 2000; Dobbin 2026; Teia 2016; others; abstracts, few full reads) · circle clean` `deps: 159.10`
 
 **159.11 [E] S_null, geometric part, closed.** Split each axis vector into its part along the diagonal d = (1,1,1)/√3 and its part in the plane x + y + z = 0: ±eᵢ = (±eᵢ in the plane) ± (1/√3) d. The in-plane parts of the six vectors ±eᵢ are the hexagram (two triangles at 120°, one the inverse of the other); the d-parts alternate +1/√3, −1/√3. That is exactly the antiprism lift of Step 154.3: the hexagram lies in the fan, the lift runs along the spine, up and down by the same height, and the result is the octahedron with the three axes. The tilt of each axis out of the fan is arctan(1/√2) ≈ 35.26°. So the 2D → 3D step and the null of 159.9 share one frame: fan = where the triad and hexagram live, spine = the direction of the 90° look into the centre. [O] Whether a flow through the null performs the lift (a dynamics) stays open: seam S_null now reads «dynamics of the lift», geometry done.
+`kind THM · proof hand · data none · test post · confidence H · source our-result · circle clean` `deps: 159.6, 159.9`
 
 ### Step 160 — The lift as one motion: 120° → 90° → 0° (2026-12-23 23:50 CST, draft, Evolver) 🔗
 
@@ -10690,14 +10702,19 @@ Source: seam S_null («dynamics of the lift», 159.11); vision §22.1, §22.4, �
 - h/r = 1/√2: θ = 90° exactly (three orthogonal axes).
 - h → ∞: θ → 0° (all three fold onto the spine).
 Checked numerically: h/r = 0, 0.5, 1/√2, 1, 3 give 120°, 101.5°, 90°, 75.5°, 31.8°.
+`kind THM · proof code · data none · test post · confidence VH · source our-result(numeric check) · circle clean` `deps: 159.11`
 
 **160.2 [E] The 90° moment is singled out three ways at once.** At h/r = 1/√2 and only there: (a) the axes are orthogonal; (b) all twelve edges are equal (√3 for r = 1), the regular octahedron; (c) for six vertices kept at one distance from the centre, the enclosed volume is maximal along the family (numerical maximum at h/r = 0.7075, volume 4/3 for R = 1; the regular octahedron is also the known global maximum for six points on a sphere, Berman & Hanes 1970). So the 90° turn is not chosen: it is where orthogonality, equality of all relations and fullest volume coincide.
+`kind THM · proof code · data cited-data · test post · confidence VH · source our-result; cited(Berman & Hanes 1970) · circle clean` `deps: 160.1`
 
 **160.3 [M] Reading.** The «turn by 90°» of §22.4 and §23.1 is the passage of this one continuous motion through its single balanced point: 120° (2D) → 90° (3D) → 0° (spine). Vision §22.4 «октаэдр как максимальное место которое такая фигура может занять» matches 160.2(c) [E for the geometry, M for the match].
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis(vision §22.4, §23.1) · circle clean` `deps: 160.1, 160.2`
 
 **160.4 [M] A flow that performs it.** In the null of 159.1 with the field reversed, E ∝ (−x, −y, 2z): the fan is invariant but unstable; any opposite ±ε offset of T and −T (forced by v ↦ −v) grows as e^{2t} while the plane part shrinks as e^{−t}, so h/r grows as e^{3t} and runs through 1/√2. The flow passes the octahedron; it does not stop there. What holds the figure at 90° is open: candidate [O] is the breathing of §22.8 (continuing self-relation) as a restoring oscillation around the balanced point. Not derived.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis; vision §22.8 · circle clean` `deps: 159.1, 160.1`
 
 **160.5 Tautology check.** Angles and volume come from the family alone; no number was fitted. 1/√2 is the octahedron's own ratio, not an input.
+`kind OBS · proof hand · data none · test post · confidence H · source our-result · circle clean` `deps: 160.1, 160.2`
 
 **Seam S_null (updated):** geometry and the 120° → 90° motion closed [E]; open: what stops or holds the lift at 90° (dynamics, link to §22.8).
 
