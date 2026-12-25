@@ -687,12 +687,12 @@ Status: captured; page copy goes live only with Sasha's yes.
 | 1 | Protocol: 49 etalons carded, router and feeds generated, CI rebuilds on push | ✅ live | done |
 | 2 | Open cards, closed running (public `/etalons.json`, `/holomaps.json`) | ✅ decided + live | done |
 | 3 | Maker door: `/etalon` → «Bring your module» → card form | ✅ live | done |
-| 4 | Holomap view v1 at `/holomaps` (shocks, nesting, 11-step walk, your stage) | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); ✅ live | done |
-| 5 | Essay «A living blockchain of evolution», `/essays/living-blockchain`, dated | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); ✅ live; Sasha reads once | Sasha |
+| 4 | Holomap view v1 at `/holomaps` (shocks, nesting, 11-step walk, your stage) | ✅ live | done |
+| 5 | Essay «A living blockchain of evolution», `/essays/living-blockchain`, dated | ✅ live; Sasha reads once | Sasha |
 | 6 | Holonic Console skill v0 + enrichment rule | ✅ in repo | done |
-| 7 | **«How was the shift for you?» asked after every shift, answers stored per person** | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); ❌ **not built: the one gap that blocks the January proof** (needs a table → one Lovable prompt) | Evolver drafts, Sasha runs the prompt |
+| 7 | **«How was the shift for you?» asked after every shift, answers stored per person** | ❌ **not built: the one gap that blocks the January proof** (needs a table → one Lovable prompt) | Evolver drafts, Sasha runs the prompt |
 | 8 | Prior-art check on the living blockchain | ✅ done 2026-12-18: [Technology 213](../01-vision/phase_shift_technology_library.md) + [module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md) (45 works; none takes the person's own etalon as the yardstick; «not found», not «doesn't exist») | Evolver |
-| 9 | First-wave list: 10–15 makers, by name ([launch_plan.md § First wave](./modular_collaboration/launch_plan.md)) | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); ❌ open | Sasha |
+| 9 | First-wave list: 10–15 makers, by name ([launch_plan.md § First wave](./modular_collaboration/launch_plan.md)) | ❌ open | Sasha |
 | 10 | Draft cards for each first-wave maker (Card flow v2, step 2) | waits on 9 | Evolver |
 | 11 | Invites go out (Sasha's words, his yes per message) | waits on 9–10 | Sasha |
 | 12 | Database Tiny → Mini before invites land | parked until 11 | Sasha |
@@ -1102,13 +1102,13 @@ A unique face of eternity.
 | 1 | Oyi Mexico intensive (Apr 14-20) | Build | 🔴 |
 | 2 | ~~Oluwa Adams livestream (Wed Apr 16, 10:30am)~~ — delivered April 15 impromptu (3-way transmission) | Build + Distribution | ✅ Done Apr 15 |
 | 3 | Karime: score Myth + Tribe v1.2 → tracked under *Other Founders' Canvases* (held by default) | Build | 🔴 |
-| 4 | Patricia Reed: ZoG result follow-up | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); Sales | 🔴 |
-| 5 | José da Veiga: guide to ZoG quiz | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); Sales | 🔴 |
+| 4 | Patricia Reed: ZoG result follow-up | Sales | 🔴 |
+| 5 | José da Veiga: guide to ZoG quiz | Sales | 🔴 |
 | **REVENUE** |
 | 6 | First $555 Productize Yourself Session | Growth | 🔴 |
-| 7 | Sandra revenue share agreement (33% from first $10K) | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); Business | 🔴 |
+| 7 | Sandra revenue share agreement (33% from first $10K) | Business | 🔴 |
 | 8 | Taylor & Tracy checkpoint conversation | Business | 🔴 |
-| 9 | Sergey — communicate Build boundary (3 paid sessions) | site published 2026-12-25 07:50 MST (Lovable «Your website was updated», live site loads); Business | 🔴 |
+| 9 | Sergey — communicate Build boundary (3 paid sessions) | Business | 🔴 |
 | **DISTRIBUTION** |
 | 10 | ~~Instagram bio + first post + FB + X~~ | Distribution | ✅ Done Apr 8 |
 | 11 | Infographic Episodes — visual production (43 slides) | Content | 🟡 ~60% done |
