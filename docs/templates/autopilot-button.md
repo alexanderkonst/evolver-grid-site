@@ -176,6 +176,7 @@ Sasha, 2026-12-22 22:21 CST: «Это важный инсайт», on «think th
 
 ## Changes
 - v0.7.0 · 2026-12-24 17:05 CST · §6 scoped autopilot (one part of the project), worked example Theory of Everything, on Sasha's request.
+- v0.8.1 · 2026-12-25 09:35 CST · «His words, not my paraphrase»: guesses never remove or touch his etalon surfaces; judge checks against his verbatim first (Sasha: «Как подучилось такое своеволие?»).
 - v0.8.0 · 2026-12-25 09:30 CST · Anti-stall: status «stalled» with reason, judge never skips on Vercel status, pile never freezes, builders always loaded (Sasha: «Учти этот баг в автопилоте»).
 - v0.7.1 · 2026-12-24 17:25 CST · §6 pointer to the parent level, autopilot-of-autopilots.md (Technology 214). Evolver.
 | Date | Version | Change |
@@ -206,6 +207,15 @@ The bug: 13 rows read «in progress» for days while one was being built. Four c
 2. **The judge slept on a false signal.** It read Vercel «Account is blocked» as «site not live» and skipped every pass for two days; 7 finished rows waited. The live host is Lovable. Rule: Vercel status is never a reason to skip; a judge pass with rows waiting and no verdict is a failed pass; the Autopilot restarts the judge (run_now) after two such passes.
 3. **The pile froze rows.** Rows sent to the pile after two FAILs never moved, though Sasha answers nothing until 2027-01-05. Rule: the pile records, it never freezes; Evolver decides by its recommendation and moves the row.
 4. **Builders waited between passes.** Codex idle after each run, Lovable one row per pass with credits above the floor, whole-row dependencies (8c, 8e waited for all of 8b). Rule: every stalled row gets a move every pass (unblock, slice, other builder, or a decision); Codex always has 2–3 ready issues queued; Lovable up to 3 slices a pass while above the 15-credit floor; slice past a dependency instead of waiting for all of it.
+
+## His words, not my paraphrase (2026-12-25, Sasha: «Как подучилось такое своеволие?»)
+
+Two of my additions reached the live site as if they were his: «the hand mark the only logo, no medallion» (row 26: the orb and wordmark vanished) and «a practice in Equilibrium» (row 4: a practice card on his Equilibrium). His words were «давай лого сделаем с нашими рисованными лого, можно их просто в золотой формат перевести» and «15 мин трансформационных практик в день (у нас есть библиотека с кнопками прикольная!)». The chain: Evolver paraphrased the row → a builder's spec marked the place «(guess)» → the code was built → the judge checked against the paraphrase, so nobody compared it to his words.
+Rules:
+1. Every row quotes Sasha verbatim. Whatever is not in his words (a place, a removal, an «only», a new screen) is marked *(guess, Evolver)* in the row and in the contract.
+2. A guess never removes something that exists (a logo, a screen, a button) and never adds to a surface he owns as his etalon (Equilibrium, the practices library, core flows) without his words for it. Such a guess goes to the pile and is not built.
+3. The judge checks a row first against his verbatim quote, then against the contract; a contract line with no source in his words fails as «своеволие».
+4. Practices live only in the library of transformational practices, nowhere else (Sasha, 2026-12-25 09:28 CST).
 
 ## Player first (2026-12-22, Evolver; Sasha asked 11:56 MST «Считаешь нужным обновить наши эталоны и автопилот?»)
 
