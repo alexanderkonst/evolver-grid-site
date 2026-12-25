@@ -11147,6 +11147,24 @@ Source: Flower of Life drawings (docs/01-vision/toe_prior_art_flower_of_life.md 
 
 **Seam S_equal (new, from 179):** the drawings and the tables give the order of the steps (whole/half), not their sizes; equal temperament is imported. What in the act would fix the sizes is open (with S_rate).
 
+### Step 180 — Why the lift: is the flat hexagram frustrated, and does leaving the plane relax it? Rule and failure written before the computation (2026-12-25 09:35 CST, draft, Evolver, autopilot) ⚖
+
+Source: vision §22.1 (the «lift» is really the creation of the third dimension), §22.3–22.4 (the triangle repeats self-relation: 2D merkaba; the 90° turn is looking into one's own centre), Steps 154.2, 154.11, 155.1, 155.6; hole H7 (why the lift happens); ledger row 8. Previous passes spent eight rounds on H10 without a step; H10 waits on S_rate/S_equal, so this step takes the next hole.
+
+**180.1 [O] Input from the vision.** The vision says what the lift is (one more self-relation, seen through the centre, §22.4) and that it creates the third dimension (§22.1); it does not say why the flat figure cannot stay flat. Hole H7 asks exactly this. The record so far (Step 154.11) shows only that, given equal-kind links (I154eq), there are exactly two regular lifts.
+`kind DEF · proof none · data none · test none · confidence VH · source cited(vision §22.1, §22.4) · circle clean` `deps: 155.1, 154.11`
+**180.2 [M] Claim C180 (reading to test).** The flat hexagram (two equal triangles, radius 1, in one plane) carries twelve links of one kind (six triangle sides, six links between the two triangles) but they have two different lengths, √3 and 1. In the plane no twist of one triangle against the other makes the twelve equal. Leaving the plane relaxes this: with the two triangles at heights +h and −h (the inverse ℐ of P88 maps one to the other) the twelve links become equal at one height, h = 1/√2, which is the octahedron, and the flat figure is an unstable point of that relaxation (a small push off the plane already lowers the mismatch). So the lift is the relief of a mismatch the plane cannot relieve; the sign of h (up or down) is a free two-fold choice.
+`kind CND · proof none · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 180.1, 154.11, I154eq`
+**180.3 [M] Rule (written first, no free parameter).** Mismatch function V = (variance of the twelve link lengths) / (mean length)², scale-free. Family: triangle T at radius 1, angles 90° + 120°k, height +h; triangle U at radius 1, angles 90° + φ + 120°k, height −h; φ = 60° is the hexagram (U = ℐT). The twelve links: the six sides, plus the six smallest of the nine T–U distances taken by the three symmetry classes (two nearest classes). Script q180.py computes: (i) V(60°, h) for h = 0, 0.01, 0.05, 0.1, 0.2; (ii) the minimum of V(60°, h) over h in [0, 3] on a step of 0.0005; (iii) the minimum over φ in [0°, 120°] of V(φ, 0) (planar twist only), step 0.05°; (iv) all zeros of V (V < 10⁻⁹ after local refinement from every grid point with V < 2·10⁻³) on φ in [0°, 120°], h in [0, 3].
+`kind DEF · proof code · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: 180.2, 154.11`
+**180.4 [M] Failure condition (written first).** C180 is refuted if any of these holds: (a) V(60°, h) for h = 0.01, 0.05, 0.1 is not smaller than V(60°, 0) (the flat figure is not a local maximum along h); (b) the minimum in (ii) is not at h = 1/√2 within 10⁻³, or is not zero within 10⁻⁹; (c) the planar minimum in (iii) is below 10⁻⁶ (the plane can equalise by twisting); (d) (iv) finds a zero with h > 0 other than the octahedron (φ = 60° mod 120°, h = 1/√2), because then the lift is not unique. No measured number is compared; this is a statement about a mismatch function of our choosing, not about nature, and not yet a dynamics.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 180.3`
+**180.5 Tautology check.** The twelve links of one kind and the equal-length requirement are I154eq, already used in 154.11, so that two lengths differ in the flat hexagram and agree in the octahedron is a restatement of known geometry (√3 against 1; octahedron edges all √3). What is new if the run passes: the flat figure is a local maximum of V (an instability, not just a mismatch), no planar twist helps, and the zeros of V are listed. V itself (variance of lengths) is my choice of «energy»: nothing in the act yet says that links relax toward equal length.
+
+**180.6 Ledger (T155, before the run).** Inputs: vision §22.1–22.4, I154eq. Own number: none; the content is a yes/no on four conditions plus h = 1/√2 (already known from 154.11, so not a prediction). Not derived: what in the act plays the role of V (S_frust), why one sign of h.
+
+**Seam S_frust (new, from 180):** what in the act makes equal-kind links pull toward equal length, so that the mismatch V acts as a drive and not only as a description.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11242,6 +11260,7 @@ Source: Flower of Life drawings (docs/01-vision/toe_prior_art_flower_of_life.md 
 91. S_shape (Step 177): what in the act sets how quickly the pulse of a level smooths from near-discrete to a sine with the level number (the law of d_n, hence of q_n); the vision gives only the direction.
 92. S_octave (Step 178): whether the non-uniform octave pattern of the drawings and the vision fixes a sequence q_n; q = 2 as pump is tested in 178, the sequence is not; rule to be written first.
 93. S_equal (Step 179): the order of whole and half steps is given by the drawings, their sizes are not; equal temperament is imported, the act would have to fix them; rule for the octave-pattern test written first in Step 179, result pending.
+94. S_frust (Step 180): what in the act makes equal-kind links pull toward equal length, so the mismatch of the flat hexagram acts as a drive to leave the plane (rule and failure written first, result pending).
 
 ## Sources
 
