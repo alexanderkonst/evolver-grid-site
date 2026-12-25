@@ -8,6 +8,47 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-10"></a>
+## Row 10 · Guided play script for Sasha's walk
+### 2026-12-25 10:10 MST · FAIL
+Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read in full against the row 10 contract; statuses of rows 4–9 in the roadmap table. Docs only, no browser walk.
+- Contract (Когда 5 января · Было: мог открыть сайт и не знать, куда идти · Стало: могу пройти один лунный круг по сценарию): FAIL. The script exists, has 8 steps, each with where to tap, what should happen, a live link and a до → после line. But «Waits on rows 4–8 being done» is not met: rows 4, 5, 7 are «in progress»/«stalled» (judge-FAIL fixes queued as #922, #923, #924), so some steps (rite in Myth, call card, forum replies) cannot land as written yet.
+- Accept «a judge walks the script as a first-time player, phone and desktop; every step lands as written»: FAIL. Steps 3 and 4 (stone, Myth rite) cannot be walked as written: today the live Excalibur page shows «No unique offer yet» instead of the stone (see row 28). Step 7 itself says «not live yet».
+- 1 · serves the player path: PASS. 2 · skill-tree shift: PASS, each step carries Когда · Было · Стало. 3 · hidden initiation: PASS, nothing named. 4 · cult check: PASS, plain words. 5 · design: n.a., docs only. 6 · live walk: FAIL, not walkable (above).
+- Fix: re-submit to the judge when rows 4, 5, 7 are done and the stone step shows the stone; no change to the script text needed now.
+
+---
+
+<a id="row-28"></a>
+## Row 28 · One stone: pyramid stone + neon stone
+### 2026-12-25 10:10 MST · FAIL
+Checked: PR #895 (files: ExcaliburStone.tsx, neon-stone.webp, pyramid-stone.webp, before/after screenshots); live site findyourtoptalent.com (assets neon-stone.webp and pyramid-stone.webp return 200, so the build is live); independent browser reviewer signed out and signed in (Sasha's account), EN and RU. Phone width not walked (browser cannot resize).
+- Contract (Когда подхожу к камню · Было: нарисованный камень · Стало: один настоящий камень с пирамидой, меч, трещины и кнопка работают): FAIL. Signed in, /zone-of-genius/excalibur shows a flat sword glyph, «No unique offer yet», «Craft your unique offer to view it here.», buttons «Create Offer» and «Back». No stone, no pyramid, no cracks. Signed out it redirects to the sign-up form. The player cannot see the stone, so «reads as a real stone» cannot be PASS.
+- 1 · serves path: FAIL, the stone is behind an offer the player does not yet have. 2 · skill-tree shift: n.a. 3 · hidden initiation: n.a. (not seen). 4 · cult check: FAIL, the Village dialog promises «opens when the sword is drawn» and leads to a page with no sword. 5 · design: FAIL, not visible; the builder's before/after PNGs are not accepted as evidence. 6 · live walk: FAIL. From /village a signed-in player reaches the page in 2 taps; a first-time guest cannot reach it. On /ru/ the page body stays English.
+- Fix: show the stone (photographic, with the pyramid) on the Excalibur page for every signed-in player, with the offer state beside it, not instead of it; link it from the Village dialog for guests as a preview; translate the empty-state text to RU/ES; then attach phone screenshots from the live site.
+
+---
+
+<a id="row-31"></a>
+## Row 31 · Violet haze: Ether's breath at threshold hours
+### 2026-12-25 10:10 MST · FAIL (partial: the shipped part passes)
+Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live /village, /ru/village, /es/village by an independent signed-out browser reviewer (desktop only; no phone).
+- Contract (lavender haze behind the village, morning and golden, faint on Lunar night, never at full day): FAIL for the whole row, PASS for the shipped part. A faint lilac haze sits low in the jungle toward the crystal, hides no marker, the map is otherwise unchanged. The Lunar night layer is not painted (the row says so). The site has no light switch, so morning vs golden vs «no haze at day» could not be told apart live.
+- 1 · serves path: PASS (Village atmosphere). 2 · skill-tree shift: n.a. 3 · hidden initiation: PASS, nothing named. 4 · cult check: PASS, it adds depth without words. 5 · design: PASS for desktop, craft reads as photographic and calm. 6 · live walk: FAIL, desktop only, one light state, no phone.
+- Fix: Evolver paints the Lunar night layer and wires it; judge again with the clock in each light (or phone screenshots per light attached by the builder).
+
+---
+
+<a id="row-35"></a>
+## Row 35 · Two doors at the Entry Portal
+### 2026-12-25 10:10 MST · FAIL
+Checked: PR #905 (ChestKey.tsx, ChestPath.tsx, chestKey.ts, ZoG steps); live site: the ChestKey chunk is in the live bundle; independent browser reviewer, signed out and signed in (Sasha's account), EN and RU.
+- Contract (two one-tap questions, seven choices each, routing to Preparation / ZoG test + AI path / chest): FAIL. /game/chest signed in: empty navy screen with one button «Попробовать снова»; three loads (open, retry, reload) all the same; no questions, no choices. Signed out: redirected to the sign-up form. The roadmap row says the migration 20261224090000_chest_keys.sql is not applied in Lovable, which fits this.
+- 1 · serves path: FAIL, no one can pass the door. 2 · skill-tree shift: n.a. 3 · hidden initiation: n.a. (not seen). 4 · cult check: FAIL, a bare error button with no words. 5 · design: FAIL, not visible. 6 · live walk: FAIL; no link to /game/chest from the Village, Entry Portal, House or Quest Board.
+- Fix: apply the migration in Lovable (needs a publish: noted in autopilot-pile.md); make the error state say what happened; link the chest from the Entry Portal; re-submit.
+
+---
+
 <a id="row-30"></a>
 ## Row 30 · One-button UBB business artifacts beside the readiness answers
 
