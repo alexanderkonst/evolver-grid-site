@@ -10848,10 +10848,15 @@ Source: Sasha 14:20 «сфера сама к себе безотноситель
 Source: Sasha 14:20 «то же самое, только вывернуто»; 13:52 «Ну конечно оба!»; meta-study seam S1.
 
 **170.1 [E] Kauffman's iterant.** L. H. Kauffman (from 1985; «Imaginary values in mathematical logic», 1987; later «iterants») writes an alternation between two states as [a, b] read in time: a, b, a, b, … With the shift η that swaps the order (η² = 1) and e = [1, −1], the product i = eη satisfies i² = −1. The imaginary unit is an oscillation seen as one object: both values, one after the other. (From memory of his papers; citations to be rechecked.)
+`kind THM · proof hand · data textbook-cited · test post · confidence M · source cited(Kauffman 1987) · circle clean` `deps: none (cited from memory, recheck)`
 **170.2 [E] Our cycle.** Step 167.1: the octahedron O alternates with its mirror O′ every half turn of the lift. Read as a two-state alternation [O, O′], it is exactly Kauffman's form.
+`kind THM · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 167.1, 170.1`
 **170.3 [M] Reading.** The «both» of the centre is a time-split: never both in one instant, always both in one cycle. The cycle of the cell then carries a phase with i² = −1, the same structure as the quantum phase e^{iωt}. Consistent with the standing rule «oscillation ≠ turn»: i here is an alternation in time, not a rotation in space.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 170.1, 170.2`
 **170.5 Name (2026-12-24 16:34 CST).** The one phenomenon behind the horn-torus throat, the black-to-white hole, the solar null and the mirror alternation of the cell: the **inversion point** («точка выворачивания»), where flow inward becomes flow outward; self-relation seen at a point. Proposed by Evolver, Sasha: «Именно!!!» Status [O] as a unifying reading; each instance keeps its own register.
+`kind VIS · proof open · data none · test post · confidence M · source our-synthesis · circle clean` `deps: Sasha 16:34 «Именно!!!», 170.2`
 **170.4 Limits.** This gives the form of the drive (a two-state alternation with a phase), not its strength: it does not fix the frequency or the size R (Step 169). Seam S_centre: from «open» to «form found, simultaneity not reached»; Sasha's «at once» stays [O] beyond it.
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 167, 169, 170.2`
 
 
 ### Step 171 — Does the ripple hold the cycle? A Kapitza test (2026-12-24 16:10 CST, draft, Evolver) 🔗
@@ -10859,10 +10864,15 @@ Source: Sasha 14:20 «то же самое, только вывернуто»; 1
 Source: Sasha 16:01 CST: «А это может быть гораздо важнее? Может быть это первичный механизм обратной связи в этой замкнутой системе?» (about the small ripple around the octahedron).
 
 **171.1 [E] Radial ripple alone holds nothing.** Six vertices on a sphere of radius R(t), lift angle φ: kinetic energy T = 3m(Ṙ² + R²φ̇²) up to a constant factor; a pure radial ripple R(t) = R₀(1 + ε cos Ωt) enters no φ-dependent term, so it exerts no force on the lift. (Exact separation.)
+`kind THM · proof hand · data none · test post · confidence H · source our-result · circle clean` `deps: 163–164`
 **171.2 [E] Kapitza rule.** A fast force F(φ) cos Ωt adds to slow motion the effective potential U_eff = F(φ)² / (4 m Ω²) (Kapitza 1951; Landau & Lifshitz, Mechanics §30). It is zero exactly where F vanishes, and positive elsewhere: the slow motion is drawn to the zeros of F.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Kapitza 1951; Landau-Lifshitz §30) · circle clean` `deps: none`
 **171.3 [E] Ripple that touches the shape.** If the ripple modulates the volume term (the holding principle of Steps 163–164 trembling), F ∝ dV/dφ = cos φ (cos²φ − 2 sin²φ). Its zeros in 0 < φ ≤ 90°: tan φ = 1/√2 (the octahedron) and φ = 90° (the triangles collapsed to the axis).
+`kind CND · proof hand · data none · test post · confidence M · source our-result · circle clean` `deps: 163–164, 171.2`
 **171.4 [M] Reading.** A fast tremble of the fullness holds the slow cycle at two forms: the octahedron (space, three axes) and the axis (the ray). Sasha's guess has a known mechanism behind it: the ripple can be the feedback that holds the form, if it touches the shape and not only the size. It also returns the ray (L3) as the second held form.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 171.2, 171.3`
 **171.5 Limits.** Which ripple the cell actually has is not derived (seam S_hold); a radial-only ripple fails (171.1). The held forms do not depend on Ω; the strength of holding does (∝ 1/Ω²).
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 171.1, 171.2`
 
 
 ### Step 172 — The act has no ruler: the first own number must be a ratio (2026-12-24 16:35 CST, draft, Evolver) ⚖
