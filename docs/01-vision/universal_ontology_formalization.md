@@ -10953,6 +10953,22 @@ Source: Step 171 (Kapitza hold by a fast ripple), 169.1 (period T = κR/c), 174.
 
 **Seam S_rate (new, from 176):** what in the act sets the ratio of rates of neighbouring levels, and why it should be ≥ 3; the volume principle alone gives √3 and is excluded as a holding ratio.
 
+### Step 177 — Sharp pulses at inner levels: does a pulse shape that smooths toward a sine with level change the hold window? Rule and failure written before the computation (2026-12-24 22:55 CST, draft, Evolver, autopilot) ⚖
+
+Source: Sasha's reading [O] of 2026-12-24 22:28 CST (hole map, H10: «от квази-дискретных пульсов идут все более похожими на синусоиду»), already in vision §15.3 and Steps 106–107, Step 176 (window q ≳ 3 for a sine ripple), Step 171 (Kapitza hold), 172.5; hole H10, seam S_rate (90). Landau & Lifshitz, *Mechanics* §27, §30; Meissner (1918) for the rectangular-modulation case of the Hill equation. Ledger row 5.
+
+**177.1 [O] Input from the vision, taken as said.** The inner pulsations are near-discrete jumps; with growing level the pulse becomes ever closer to a sine. The vision gives no fixed ratio between levels and no formula for the shape.
+`kind DEF · proof none · data none · test none · confidence VH · source Sasha(2026-12-24 22:28) · circle clean` `deps: 172.5`
+**177.2 [M] Reading and the claim to be tested.** A near-discrete pulse train carries many harmonics (a rectangular train of duty d has amplitudes ∝ sin(kπd)/(kπ)). Claim C177: the sharper the pulse of the holding level, the lower the rate ratio q at which a slow level is held, compared with a sine ripple of the same strength; so q_n need not be one constant but may grow with n as the pulse smooths. This is the reading of Sasha's sentence, not a derivation of any q.
+`kind CND · proof none · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 177.1, 176.1, 176.2`
+**177.3 [M] Rule (written first, no free parameter beyond the two listed).** The slow level is x'' + (1 + m(t)) x = 0 (ω = 1), with m(t) a zero-mean modulation of period 2π/q, equal root-mean-square strength σ for every shape. Shapes: a rectangular pulse train with duty d ∈ {0.02, 0.05, 0.1, 0.2, 0.3, 0.5} and a sine (the Mathieu case of Step 176). Strength σ ∈ {1.5, 0.75}: σ = 1.5 gives a Kapitza shift of 25% at q = 3 (the larger case of 176.3). Scan q from 1 to 10 in steps of 0.01 (sine 0.02). Hold threshold q_h(shape) = the smallest q such that every q′ ≥ q up to 10 is stable (|trace of the monodromy| < 2). Stability is exact for pulses (piecewise constant, closed-form matrices) and RK4 for the sine (script q177.py).
+`kind DEF · proof code · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: 177.2, 176.3`
+**177.4 [M] Failure condition (written first).** C177 is refuted if, at either σ, the sharpest pulses (d = 0.02 and d = 0.05) give q_h not smaller than 0.9 · q_h(sine). It is confirmed in the weak sense of «sharpness lowers the threshold» only if q_h(d = 0.05) ≤ 0.9 · q_h(sine) at both σ and q_h rises monotonically (within one grid step) as d grows toward 0.5. No measured number is compared; the output is a threshold, and it is a statement about a model of the vision, not about nature.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 177.3`
+**177.5 Tautology check.** No measured ratio enters. The result depends only on the Hill equation and on the equal-strength normalisation, which is fixed here before the scan; the shape family is Sasha's reading, the duty values are listed above and not tuned.
+
+**Seam S_shape (new, from 177):** what in the act sets how fast the pulse smooths toward a sine with level (the law q_n, d_n); without it the vision's reading gives a direction, not a number.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11045,6 +11061,7 @@ Source: Step 171 (Kapitza hold by a fast ripple), 169.1 (period T = κR/c), 174.
 88. S_q (Step 174): nesting as pure scaling R₀·q^n with q = √3 (volume principle, M2) pre-registered and refuted (no power within 1% of a measured ratio); what else makes the next level (broken conformal symmetry, 172.3) is open.
 89. S_cavity (Step 175): why the confined-photon cavity has diameter λ_C, effective radius λ/4π and a uniform field (borrowed from Williamson–van der Mark 1997, not derived from the chain); rule to be written before any new cavity is compared with e.
 90. S_rate (Step 176): what in the act fixes the ratio of rates of neighbouring nesting levels and why it is ≥ 3 (a Kapitza hold is stable only for Ω/ω ≳ 3, Step 176); rule to be written before any such ratio is computed.
+91. S_shape (Step 177): what in the act sets how quickly the pulse of a level smooths from near-discrete to a sine with the level number (the law of d_n, hence of q_n); the vision gives only the direction.
 
 ## Sources
 
