@@ -11009,6 +11009,22 @@ Source: Flower of Life drawings (docs/01-vision/toe_prior_art_flower_of_life.md,
 
 **Seam S_octave (new, from 178):** whether the drawings' non-uniform octave pattern (whole, whole, half, flip, …) fixes a sequence of ratios q_n for the nested levels; it needs its own rule before any computation (ledger row to come).
 
+### Step 179 — Non-uniform octave steps: do the half steps of the octave couple levels more strongly than the whole steps? Rule and failure written before the computation (2026-12-25 01:20 CST, draft, Evolver, autopilot) ⚖
+
+Source: Flower of Life drawings (docs/01-vision/toe_prior_art_flower_of_life.md rows «H10, non-uniform steps», Sasha's file of 2026-12-24 22:37 CST), octave p.43: 8 notes, half steps at 3–4 and 7–8, flip at 4–5; vision octave tables (Gurdjieff, Law of One); Steps 177–178; hole H10; seam S_octave (92); ledger row 7.
+
+**179.1 [O] Input, prior art and vision.** The octave of the drawings has seven steps between eight levels in the pattern whole, whole, half, whole, whole, whole, half (3–4 and 7–8 are the half steps; the flip sits at 4–5). The vision's tables give unequal steps with the shocks at the half steps. Prior art in mystical insight, not physical support.
+`kind DEF · proof none · data none · test none · confidence VH · source cited(FOL drawings p.43; vision octave tables) · circle clean` `deps: 178.1`
+**179.2 [M] Claim C179 (reading to test).** Take the seven neighbouring-level rate ratios of the equal-tempered octave: whole step q_w = 2^(2/12) = 1.12246, half step q_h = 2^(1/12) = 1.05946; their product over the pattern is 2 exactly (a check, not a result: five whole and two half steps give 2^(12/12)). Reading: the half step, being closer to the 1:1 resonance of the Hill equation, couples the neighbouring levels more strongly than the whole step does. Stated narrowly: for every shape and strength in the grid below the growth exponent at q_h is at least that at q_w, in at least 7 of the 9 (shape, σ) pairs.
+`kind CND · proof none · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 179.1, 178.3, 177.3`
+**179.3 [M] Rule (written first, no free parameter).** Same oscillator as 177.3 and 178.3, x'' + (1 + m(t)) x = 0, ω = 1, drive period 2π/q, with q = q_w and q = q_h as above (equal temperament; just intonation 9/8 and 16/15 is NOT used for the verdict). Shapes: sine, rectangular pulse train d = 0.05 and d = 0.5; equal RMS strength σ ∈ {0.3, 0.75, 1.5}; 18 cells. For each cell compute the trace of the monodromy and the growth exponent per drive period μ (zero when |trace| ≤ 2), script q179.py reusing q177.py. Code check, fixed now: the run of q178.py must still give 0.1110 for the sine at q = 2, σ = 0.1 (within 15% of 0.1111), else the run is void.
+`kind DEF · proof code · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: 179.2, 177.3`
+**179.4 [M] Failure condition (written first).** Per pair (shape, σ) compare μ(q_h) with μ(q_w) per drive period. C179 is refuted if μ(q_h) < μ(q_w) in more than 2 of the 9 pairs. If both are zero in a pair (both stable), the pair is a tie and counts for C179. If all 18 cells are stable, the claim is vacuous (no coupling at these ratios in this grid): reported as «no coupling», not as confirmation. No measured number is compared; this is a statement about a model of the vision and the drawings, not about nature.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 179.3`
+**179.5 Tautology check.** No measured ratio enters. The ratios come from equal temperament, a human convention, not from the act: even a pass would say only something about the pattern of the drawings under this oscillator, not that the act chooses these ratios. The product 2 is an identity of the pattern. The «closer to 1:1 couples more» expectation is the weak-strength textbook picture; the content is whether it survives strong strength and sharp pulses, where the Kapitza shift moves the level.
+
+**Seam S_equal (new, from 179):** the drawings and the tables give the order of the steps (whole/half), not their sizes; equal temperament is imported. What in the act would fix the sizes is open (with S_rate).
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11103,6 +11119,7 @@ Source: Flower of Life drawings (docs/01-vision/toe_prior_art_flower_of_life.md,
 90. S_rate (Step 176): what in the act fixes the ratio of rates of neighbouring nesting levels and why it is ≥ 3 (a Kapitza hold is stable only for Ω/ω ≳ 3, Step 176); rule to be written before any such ratio is computed.
 91. S_shape (Step 177): what in the act sets how quickly the pulse of a level smooths from near-discrete to a sine with the level number (the law of d_n, hence of q_n); the vision gives only the direction.
 92. S_octave (Step 178): whether the non-uniform octave pattern of the drawings and the vision fixes a sequence q_n; q = 2 as pump is tested in 178, the sequence is not; rule to be written first.
+93. S_equal (Step 179): the order of whole and half steps is given by the drawings, their sizes are not; equal temperament is imported, the act would have to fix them; rule for the octave-pattern test written first in Step 179, result pending.
 
 ## Sources
 
