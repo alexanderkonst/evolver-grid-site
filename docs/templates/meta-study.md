@@ -15,7 +15,7 @@ examples: []
 feeds: [theory-formalization]
 shift: "Craft (nearest 98 Prime Invariant Branding: find the invariant, everything else is a derivation)"
 summary: "Integral synthesis applied to one theory question: frame the question and what is tested → corpus of ≥12 answers (science, mathematics, mystical traditions, plus foils) → one dossier schema → tautology check on every answer → facets, best-of, primitive core (Sasha's three questions) → ranked rules, each with a failure condition, for pre-registration → study file + hole-map note"
-status: "draft v0.1 (2026-12-25, Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)"
+status: "v0.1, in the etalon map by Sasha's yes 2026-12-25 13:38 CST (Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)"
 changes: "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels)"
 when:
   - task: "Meta-study for the theory: one open question of the universal ontology (a hole or seam) answered across many thinkers and schools (science, mathematics, mystical traditions, plus foils); facets, best-of, primitive core, and candidate rules with failure conditions for pre-registration"
@@ -40,7 +40,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **As a part of the whole:** the theory's way of listening before speaking: it meets the field before it adds a step
 - **Siblings / repeats:** [integral-synthesis.md](./integral-synthesis.md) (parent: a product domain across exemplars), [people-proximity-map.md](./people-proximity-map.md) (who stands near a thesis; this etalon asks what they answered), [source-integration.md](./source-integration.md) (one source; here many sources on one question), [theory-formalization.md](./theory-formalization.md) (where the rules are stepped)
 - **Version:** draft v0.1 · last changed 2026-12-25 · change log: v0.1 = born with its first run (the scale question, H10)
-- **Status · applied in · last reviewed:** DRAFT (written by an agent; not run cold; not approved by Sasha) · applied in `docs/01-vision/toe_meta_study_scale.md` · 2026-12-25
+- **Status · applied in · last reviewed:** v0.1, admitted to the etalon map by Sasha (2026-12-25 13:38 CST, verbatim: «Да, вносим.»); written by an agent, not run cold · applied in `docs/01-vision/toe_meta_study_scale.md` · 2026-12-25
 
 ### Awakened holon: four fields (§6a)
 - **Input:** one open question of the theory, stated as a hole or seam of the hole map, with what is already tested (steps, results) and the target numbers named (not compared).
