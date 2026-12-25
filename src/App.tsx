@@ -545,11 +545,12 @@ const GlobalChrome = () => {
   // #460: inside the game (village and /game/*; the router basename already strips /ru, /es and skins)
   // the chip's accessible name carries its visible code. The title screen at `/` is left as it was.
   const isInGame = /^\/(village|game)(\/|$)/.test(location.pathname);
+  const isRite = location.pathname.startsWith("/rite/");
 
   return (
     <>
-      <SiteLogo />
-      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && !location.pathname.startsWith("/rite/") && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
+      {!isRite && <SiteLogo />}
+      {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && !isRite && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
 
       <TitleManager />
       <ScrollRestoration />
