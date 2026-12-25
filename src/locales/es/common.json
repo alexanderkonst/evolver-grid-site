@@ -9021,15 +9021,6 @@
     "backToData": "Volver a Tus Datos, con Claridad",
     "viewPrivacy": "Ver Política de Privacidad"
   },
-  "todaysPractice": {
-    "title": "Práctica de hoy",
-    "subtitle": "Tu recomendación de práctica personalizada",
-    "goToNextMove": "Ir a mi próximo paso",
-    "loading": "Buscando tu práctica...",
-    "emptyState": "Todavía no tenemos una coincidencia exacta — explora la biblioteca completa.",
-    "heroEyebrow": "Elección de hoy",
-    "alternatesTitle": "También vale la pena"
-  },
   "quiz": {
     "back": "Atrás",
     "progressLabel": "Pregunta {{current}} de {{total}}",

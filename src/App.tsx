@@ -246,7 +246,6 @@ import MissionLocked from "./pages/MissionLocked";
 import MyResult from "./pages/MyResult";
 import OnboardingPage from "./pages/OnboardingPage";
 // Space pages for the Game Shell
-import TodaysPractice from "./pages/spaces/transformation/TodaysPractice";
 import TransformationGrowthPaths from "./pages/spaces/transformation/GrowthPaths";
 import PathSection from "./pages/spaces/transformation/PathSection";
 import TransformationPracticeLibrary from "./pages/spaces/transformation/PracticeLibrary";
@@ -939,7 +938,7 @@ const App = () => (
                   <Route path="/game/learn/book" element={<InfographicBook />} />
                   {/* Book Wizard W3 (#646): read-only; not linked from the game, intro, reveal, themes, quiz or map. */}
                   <Route path="/book/wizard" element={<BookWizard />} />
-                  <Route path="/game/learn/today" element={<RequireAuth><TodaysPractice /></RequireAuth>} />
+                  <Route path="/game/learn/today" element={<Navigate to="/game/learn/library" replace />} />
                   <Route path="/game/learn/paths" element={<RequireAuth><TransformationGrowthPaths /></RequireAuth>} />
                   <Route path="/game/learn/path/:pathId" element={<RequireAuth><PathSection /></RequireAuth>} />
                   <Route path="/game/learn/library" element={<RequireAuth><TransformationPracticeLibrary /></RequireAuth>} />

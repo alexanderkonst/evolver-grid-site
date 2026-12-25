@@ -1,12 +1,9 @@
 /**
  * TODAY Screen — Single source of daily action
  * 
- * Shows up to 3 actions:
+ * Shows up to 2 actions:
  * 1. Main Quest (Storyline) — current step
- * 2. Side Quest (Practice) — AI-recommended practice
- * 3. Upgrade (Growth Path) — next available node
- * 
- * If all done: Done for Today state with optional bonus practice
+ * 2. Upgrade (Growth Path) — next available node
  */
 
 import { useState, useEffect, useCallback } from "react";
@@ -20,8 +17,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import {
-    Sparkles, Target, Zap, CheckCircle2, Flame, Trophy, ChevronRight,
-    BookOpen, Gift, Lock, Upload, Link as LinkIcon, X
+    Sparkles, Zap, CheckCircle2, Flame, Trophy, ChevronRight,
+    BookOpen, Lock, Upload, Link as LinkIcon, X
 } from "lucide-react";
 import { PremiumLoader } from "@/components/ui/PremiumLoader";
 import {
@@ -34,7 +31,6 @@ import {
     type MainQuestStage,
 } from "@/lib/mainQuest";
 import { advanceMainQuestIfEligible, markMainQuestProgress } from "@/lib/mainQuestApi";
-import { completeSideQuest, getRecentQuestRuns, type QuestRun } from "@/lib/questRunsApi";
 import {
     getPlayerUpgrades,
     isUpgradeUnlocked,
@@ -44,9 +40,9 @@ import {
     type ProfileXp,
     type UnlockEffects,
 } from "@/lib/upgradeSystem";
+import { getRecentQuestRuns, type QuestRun } from "@/lib/questRunsApi";
 import { completeAction } from "@/lib/completeAction";
 import { logActionEvent } from "@/lib/actionEvents";
-import { LIBRARY_ITEMS } from "@/modules/library/libraryContent";
 
 // Types
 interface TodayProfile {
@@ -67,22 +63,10 @@ interface TodayProfile {
     zone_of_genius_completed: boolean | null;
 }
 
-interface SideQuestRecommendation {
-    domain: string;
-    practice: {
-        id: string;
-        title: string;
-        duration_min: number;
-        tags: string[];
-        source: string;
-    };
-    why: string[];
-}
-
 export default function TodayPage() {
     const navigate = useNavigate();
     const { toast } = useToast();
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const { level } = usePlayerLevel();
 
     const logSelection = (payload: Omit<Parameters<typeof logActionEvent>[0], "profileId">) => {
@@ -93,11 +77,9 @@ export default function TodayPage() {
     // State
     const [isLoading, setIsLoading] = useState(true);
     const [profile, setProfile] = useState<TodayProfile | null>(null);
-    const [sideQuest, setSideQuest] = useState<SideQuestRecommendation | null>(null);
     const [nextUpgrade, setNextUpgrade] = useState<Upgrade | null>(null);
     const [upgradeUnlockStatus, setUpgradeUnlockStatus] = useState<{ unlocked: boolean; missingPrereqs: string[] }>({ unlocked: true, missingPrereqs: [] });
     const [prereqTitles, setPrereqTitles] = useState<Record<string, string>>({});
-    const [unlockedPracticeTags, setUnlockedPracticeTags] = useState<string[]>([]);
     const [completedUpgradeCodes, setCompletedUpgradeCodes] = useState<Set<string>>(new Set());
     const [todayQuestRuns, setTodayQuestRuns] = useState<QuestRun[]>([]);
 
@@ -108,12 +90,7 @@ export default function TodayPage() {
     const [artifactNote, setArtifactNote] = useState("");
     const [savingArtifact, setSavingArtifact] = useState(false);
 
-    // First visit detection for entry screen
-    const [showFirstVisitIntro, setShowFirstVisitIntro] = useState(false);
-
     // Loading states
-    const [loadingSideQuest, setLoadingSideQuest] = useState(false);
-    const [completingSideQuest, setCompletingSideQuest] = useState(false);
     const [completingUpgrade, setCompletingUpgrade] = useState(false);
     const [completingMainQuest, setCompletingMainQuest] = useState(false);
 
@@ -128,8 +105,6 @@ export default function TodayPage() {
     ) : null;
 
     const mainQuestComplete = playerStats ? isStageComplete(mainQuestStage, profile, playerStats) : false;
-    const sideQuestDoneToday = todayQuestRuns.length > 0;
-    const allDoneForToday = mainQuestComplete && sideQuestDoneToday;
 
     // Check if artifact already submitted
     const artifactSubmitted = profile?.main_quest_progress?.real_world_output_done === true;
@@ -159,11 +134,6 @@ export default function TodayPage() {
             }
 
             setProfile(profileData as TodayProfile);
-
-            // First visit detection: show intro if no practices done yet
-            if ((profileData.practice_count || 0) === 0) {
-                setShowFirstVisitIntro(true);
-            }
 
             // Fetch completed upgrades
             const playerUpgrades = await getPlayerUpgrades(profileData.id);
@@ -199,10 +169,6 @@ export default function TodayPage() {
             const today = new Date().toDateString();
             const todayRuns = runs.filter(r => new Date(r.completed_at).toDateString() === today);
             setTodayQuestRuns(todayRuns);
-
-            // Fetch side quest recommendation
-            await fetchSideQuestRecommendation();
-
         } catch (err) {
             toast({ title: t('today.toastErrorTitle'), description: t('today.toastLoadFailed'), variant: "destructive" });
         } finally {
@@ -210,82 +176,11 @@ export default function TodayPage() {
         }
     }, [navigate, toast]);
 
-    const fetchSideQuestRecommendation = async (practiceTags?: string[]) => {
-        try {
-            setLoadingSideQuest(true);
-
-            const practices = LIBRARY_ITEMS.slice(0, 20).map(item => ({
-                id: item.id,
-                title: item.title,
-                type: item.categoryId,
-                duration_minutes: item.durationMinutes || 10,
-                primary_path: item.primaryPath,
-                tags: [item.categoryId],
-            }));
-
-            const { data, error } = await supabase.functions.invoke('suggest-next-quest', {
-                body: {
-                    target_language: i18n.resolvedLanguage,
-                    intention: "personal growth and transformation",
-                    practices,
-                    context: {
-                        // Pass unlocked practice tags to influence recommendations
-                        unlocked_practice_tags: practiceTags || unlockedPracticeTags,
-                    },
-                },
-            });
-
-            if (error) throw error;
-            setSideQuest(data);
-        } catch (err) {
-        } finally {
-            setLoadingSideQuest(false);
-        }
-    };
-
     useEffect(() => {
         loadTodayData();
     }, [loadTodayData]);
 
     // Handlers
-    const handleCompleteSideQuest = async () => {
-        if (!profile || !sideQuest) return;
-
-        try {
-            setCompletingSideQuest(true);
-            logSelection({
-                actionId: `quest:${sideQuest.practice.id}`,
-                source: "src/pages/Today.tsx",
-                loop: "transformation",
-                growthPath: sideQuest.domain,
-                selectedAt: new Date().toISOString(),
-                metadata: { intent: "complete_side_quest" },
-            });
-
-            const result = await completeSideQuest({
-                profileId: profile.id,
-                practiceId: sideQuest.practice.id,
-                practiceTitle: sideQuest.practice.title,
-                domain: sideQuest.domain as any,
-                durationMin: sideQuest.practice.duration_min,
-            });
-
-            if (result.success) {
-                toast({
-                    title: t('today.toastXpEarned', { xp: result.xpAwarded }),
-                    description: t('today.toastStreak', { days: result.newStreak }),
-                });
-                await loadTodayData();
-            } else {
-                throw new Error(result.error);
-            }
-        } catch (err: any) {
-            toast({ title: t('today.toastErrorTitle'), description: err.message, variant: "destructive" });
-        } finally {
-            setCompletingSideQuest(false);
-        }
-    };
-
     const handleCompleteUpgrade = async () => {
         if (!profile || !nextUpgrade) return;
 
@@ -388,42 +283,6 @@ export default function TodayPage() {
         );
     }
 
-    // UX Playbook: First visit entry screen
-    if (showFirstVisitIntro) {
-        return (
-            <div
-                className="min-h-dvh flex flex-col items-center justify-center px-6"
-                style={{
-                    background:
-                        "var(--skin-page-wash, linear-gradient(to bottom right, #eef2ff 0%, #ffffff 50%, #faf5ff 100%))",
-                }}
-            >
-                <div className="text-center max-w-md space-y-8">
-                    <div className="w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center mx-auto">
-                        <Sparkles className="w-8 h-8 text-white" />
-                    </div>
-                    <div>
-                        <p className="text-sm uppercase tracking-wide text-indigo-600 mb-3">
-                            {t('today.introEyebrow')}
-                        </p>
-                        <h1 className="text-4xl font-bold text-[#2c3150] mb-4">
-                            {t('today.introTitle')}
-                        </h1>
-                        <p className="text-lg text-[rgba(44,49,80,0.7)]">
-                            {t('today.introSubtitle')}
-                        </p>
-                    </div>
-                    <button
-                        onClick={() => setShowFirstVisitIntro(false)}
-                        className="px-8 py-4 text-base font-semibold rounded-full bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-lg"
-                    >
-                        {t('today.introCta')}
-                    </button>
-                </div>
-            </div>
-        );
-    }
-
     return (
         <div className="today-page min-h-dvh bg-[var(--skin-page-bg,#f8f9fc)]">
             <div className="max-w-2xl mx-auto px-4 py-8">
@@ -445,27 +304,11 @@ export default function TodayPage() {
                 </header>
 
                 {/* Done for Today State */}
-                {allDoneForToday && (
+                {mainQuestComplete && (
                     <div className="rounded-3xl border-2 border-emerald-200 bg-emerald-50 p-8 text-center mb-6">
                         <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
                         <h2 className="text-2xl font-bold text-[#2c3150] mb-2">{t('today.doneTitle')}</h2>
-                        <p className="text-[rgba(44,49,80,0.7)] mb-6">{t('today.doneSubtitle')}</p>
-                        <Button
-                            variant="outline"
-                            onClick={() => {
-                                logSelection({
-                                    actionId: "side-quest-bonus",
-                                    source: "src/pages/Today.tsx",
-                                    loop: "transformation",
-                                    selectedAt: new Date().toISOString(),
-                                    metadata: { intent: "bonus_side_quest" },
-                                });
-                                fetchSideQuestRecommendation();
-                            }}
-                        >
-                            <Gift className="w-4 h-4 mr-2" />
-                            {t('today.bonusSideQuest')}
-                        </Button>
+                        <p className="text-[rgba(44,49,80,0.7)]">{t('today.doneSubtitle')}</p>
                     </div>
                 )}
 
@@ -533,97 +376,7 @@ export default function TodayPage() {
                         )}
                     </div>
 
-                    {/* 2. Side Quest (Practice) */}
-                    <div className={`rounded-2xl border-2 p-5 ${sideQuestDoneToday
-                        ? 'border-emerald-200 bg-emerald-50'
-                        : 'border-[#a4a3d0]/20 bg-[var(--skin-card-fill,rgba(255,255,255,0.85))] backdrop-blur-sm'
-                        }`}>
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className={`w-8 h-8 rounded-full flex items-center justify-center ${sideQuestDoneToday ? 'bg-emerald-500' : 'bg-emerald-600'
-                                }`}>
-                                {sideQuestDoneToday
-                                    ? <CheckCircle2 className="w-4 h-4 text-white" />
-                                    : <Target className="w-4 h-4 text-white" />
-                                }
-                            </div>
-                            <span className="text-xs font-semibold uppercase  text-emerald-600">
-                                {t('today.sideQuestLabel')}
-                            </span>
-                        </div>
-
-                        {sideQuestDoneToday ? (
-                            <>
-                                <div className="flex items-center gap-2 text-emerald-600 mb-3">
-                                    <CheckCircle2 className="w-4 h-4" />
-                                    <span className="text-sm font-medium">
-                                        {t('today.completedLabel', { title: todayQuestRuns[0]?.title })}
-                                    </span>
-                                </div>
-                                <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => {
-                                        logSelection({
-                                            actionId: "side-quest-bonus",
-                                            source: "src/pages/Today.tsx",
-                                            loop: "transformation",
-                                            selectedAt: new Date().toISOString(),
-                                            metadata: { intent: "bonus_side_quest" },
-                                        });
-                                        fetchSideQuestRecommendation();
-                                    }}
-                                    disabled={loadingSideQuest}
-                                >
-                                    {loadingSideQuest ? <span className="premium-spinner w-4 h-4 mr-2" /> : null}
-                                    {t('today.bonusPractice')}
-                                </Button>
-                            </>
-                        ) : loadingSideQuest ? (
-                            <div className="flex items-center gap-2 text-[#2c3150]/60">
-                                <span className="premium-spinner w-4 h-4" />
-                                <span className="text-sm">{t('today.findingPractice')}</span>
-                            </div>
-                        ) : sideQuest ? (
-                            <>
-                                <h3 className="text-lg font-bold text-[#2c3150] mb-1">
-                                    {sideQuest.practice.title}
-                                </h3>
-                                <p className="text-sm text-[#2c3150]/60 mb-1">
-                                    {t('today.practiceMeta', { minutes: sideQuest.practice.duration_min, domain: sideQuest.domain })}
-                                </p>
-                                <p className="text-sm text-[rgba(44,49,80,0.7)] mb-4">
-                                    {sideQuest.why?.[0] || t('today.recommendedFallback')}
-                                </p>
-                                <Button
-                                    onClick={handleCompleteSideQuest}
-                                    disabled={completingSideQuest}
-                                    className="w-full"
-                                >
-                                    {completingSideQuest ? <span className="premium-spinner w-4 h-4 mr-2" /> : null}
-                                    {t('today.markAsDone')}
-                                </Button>
-                            </>
-                        ) : (
-                            <Button
-                                onClick={() => {
-                                    logSelection({
-                                        actionId: "side-quest-recommendation",
-                                        source: "src/pages/Today.tsx",
-                                        loop: "transformation",
-                                        selectedAt: new Date().toISOString(),
-                                        metadata: { intent: "request_recommendation" },
-                                    });
-                                    fetchSideQuestRecommendation();
-                                }}
-                                variant="outline"
-                                className="w-full"
-                            >
-                                {t('today.getRecommendation')}
-                            </Button>
-                        )}
-                    </div>
-
-                    {/* 3. Upgrade (Growth Path) */}
+                    {/* 2. Upgrade (Growth Path) */}
                     <div className={`rounded-2xl border-2 p-5 ${!upgradeUnlockStatus.unlocked
                         ? 'border-[#a4a3d0]/30 bg-[var(--skin-card-fill,rgba(240,244,255,0.5))]'
                         : 'border-[#a4a3d0]/20 bg-[var(--skin-card-fill,rgba(255,255,255,0.85))] backdrop-blur-sm'
