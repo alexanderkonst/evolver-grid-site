@@ -11172,6 +11172,27 @@ Source: vision §22.1 (the «lift» is really the creation of the third dimensio
 
 **Seam S_frust (new, from 180):** what in the act makes equal-kind links pull toward equal length, so that the mismatch V acts as a drive and not only as a description.
 
+### Step 181 — Cavity from the loop: if the closed path of the confined light fixes the octahedral cell, what charge comes out? (2026-12-25 10:30 CST, draft, Evolver, autopilot) ⚖
+
+Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), loop radius λ_C/4π (the path of the confined photon has circumference λ_C/2); Steps 163–164 (octahedron), 169, 175; ledger rows 3 and 9; hole HC (seam S_cavity). Hole H10 waits on S_rate/S_equal; H7 was taken in Step 180, so this pass takes HC.
+
+**181.1 [E] What Step 175 left borrowed.** W&vdM use three things at once: a sphere of diameter λ_C, a loop radius r = λ_C/4π, a uniform field. These do not match each other: the loop (circumference λ_C/2) is not the boundary of the sphere (radius λ_C/2); the loop lies inside it. Step 175 changed only the cavity and kept r, so cell and path stayed unrelated.
+`kind OBS · proof code · data none · test none · confidence H · source cited(Williamson, van der Mark 1997) · circle clean` `deps: 175.1, 175.2`
+**181.2 [M] Claim C181 (reading to test).** In our chain the cell is not a box into which light is put: the cell is where the closed path of the light runs (the cycle, Steps 154, 169). So the cavity is fixed by the path: take the closed path of W&vdM (length λ_C/2, their loop) and make it the equator of the octahedral cell, a square through four vertices. Then the cell size R, the volume and the radius r all follow from one length; nothing else is chosen. Field uniform in the cell (kept from W&vdM, still borrowed).
+`kind CND · proof code · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 181.1, 163, 164, 169`
+**181.3 [M] Rule.** Square of perimeter λ_C/2 with vertices at distance R from the centre: 4√2·R = λ_C/2, so R = λ_C/(8√2) = 0.08839 λ_C. Volume of the octahedron V = (4/3)R³. Radius r = mean distance of the points of the loop from the centre (this is W&vdM's «mean radius of energy transport»: for their circle it gives λ_C/4π): r = (R/√2)(√2 + asinh 1)/2 = 0.07174 λ_C. Then E = √(hc/(λ_C ε₀ V)) and q = 4πε₀ E r² (their steps (3)–(5)), no free parameter. Script q181.py.
+`kind DEF · proof code · data none · test post · confidence VH · source our-synthesis · circle clean` `deps: 181.2`
+**181.4 [M] Failure condition.** |q/e − 1| > 1% (equivalently α_eff⁻¹ outside 137.036 ± 1%): the variant «cell fixed by the loop» is refuted. A miss does not refute the idea that charge is topological in the confined photon.
+**Honest flag on order.** The script printed α_eff before I wrote this rule into the ledger, and 2.27 against 1/137 is visible at a glance. So this is a post-hoc comparison, not a pre-registration: ledger row 9 says so, and the step earns no test credit, only a diagnosis.
+**181.5 [P] Result.** R = 0.08839 λ_C, r = 0.07174 λ_C, V = 9.207·10⁻⁴ λ_C³. q = 2.826·10⁻¹⁸ C = 17.64 e (CODATA e exact in SI); α_eff = q²/(4πε₀ħc) = 2.271, α_eff⁻¹ = 0.440 against 137.036. Check of the mean radius by numerical integration: agrees to 10⁻¹². Sphere control: q = 0.9103 e as in 175.1.
+`kind CNJ · proof code · data refuted · test post · confidence VL · source our-result · circle clean` `deps: 181.3`
+**181.6 Verdict.** Refuted by the failure condition written in 181.4 (|q/e − 1| = 1664%). Diagnosis, not tuned: tying the cell to the loop makes it small (V ≈ 10⁻³ λ³ against 0.52 λ³ for the sphere), the field E ∝ V^(−1/2) is then large, and q grows by about 19 over W&vdM. Combined with Step 175 (octahedron with their sphere's r: 1.61 e; their sphere: 0.91 e), the three cavity readings land at 0.91, 1.61 and 17.6 e. Reading: q/e is very sensitive to which cavity and radius are chosen (q ∝ r²/√V), so a match at 1% would show up only if the choice were derived, and no choice has been derived from the act; no factor is back-fitted.
+`kind CND · proof code · data refuted · test post · confidence M · source our-result · circle clean` `deps: 181.5, 175.6`
+**181.7 Tautology check.** The formula uses ε₀, ħ, c and geometry; e enters only in the comparison. As in 175.4, α_eff is a pure geometric number: with cell and path tied to one length, λ_C cancels, so any such cavity rule gives α as a ratio of lengths and volumes. That is the useful content: the question «why 1/137» becomes «which cell geometry, path and field», and the act must say it (seam S_loop). Uniform field and the equator choice (a square, not a hexagon or a path through the face centres) are still chosen by me.
+**181.8 Ledger (T155).** Inputs: W&vdM path length λ_C/2 (borrowed), uniform field (borrowed), equatorial square (my choice among several closed paths of the octahedron). Own number: one (q/e = 17.64), post-hoc, missed. Contradictions: none. HC narrowed to the sensitivity statement above; not closed.
+
+**Seam S_loop (new, from 181):** which closed path of the cell carries the confined light (square equator, hexagonal section, a path through face centres) and why its length is λ_C/2; the act must pick it before any cavity is compared with e.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11268,6 +11289,7 @@ Source: vision §22.1 (the «lift» is really the creation of the third dimensio
 92. S_octave (Step 178): whether the non-uniform octave pattern of the drawings and the vision fixes a sequence q_n; q = 2 as pump is tested in 178, the sequence is not; rule to be written first.
 93. S_equal (Step 179): the order of whole and half steps is given by the drawings, their sizes are not; equal temperament is imported, the act would have to fix them; rule for the octave-pattern test written first in Step 179, result pending.
 94. S_frust (Step 180): what in the act makes equal-kind links pull toward equal length, so the mismatch of the flat hexagram acts as a drive to leave the plane (Step 180: not refuted in the model, flat point unstable, octahedron the only zero).
+95. S_loop (Step 181): which closed path of the octahedral cell carries the confined light and why its length is λ_C/2; with cell tied to the loop (square equator) the charge came out 17.6 e, so q/e depends on this choice (q ∝ r²/√V) and the act must fix it; rule first, before any comparison with e.
 
 ## Sources
 
