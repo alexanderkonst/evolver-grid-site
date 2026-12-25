@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { isProductLandingRoute } from "@/lib/shellRoutes";
 import MoonMedallion from "@/components/game/MoonMedallion";
@@ -16,13 +17,48 @@ import BrandLockup from "@/components/BrandLockup";
  */
 const SiteLogo = () => {
     const location = useLocation();
+    const [hasLocalMedallion, setHasLocalMedallion] = useState(false);
+
+    // A page-owned header wins only while its medallion is actually visible.
+    // This also covers drawers, responsive rails and asynchronously mounted shells.
+    useEffect(() => {
+        let frame = 0;
+        const check = () => {
+            frame = 0;
+            const visible = Array.from(document.querySelectorAll<HTMLElement>("[data-medallion]")).some(el => {
+                if (el.closest("[data-site-logo]")) return false;
+                const rect = el.getBoundingClientRect();
+                if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= window.innerHeight || rect.right <= 0 || rect.left >= window.innerWidth) return false;
+                for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+                    const style = getComputedStyle(node);
+                    if (node.hidden || style.visibility === "hidden" || style.display === "none" || style.opacity === "0") return false;
+                }
+                return true;
+            });
+            setHasLocalMedallion(visible);
+        };
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+        const observer = new MutationObserver(schedule);
+        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"] });
+        window.addEventListener("resize", schedule);
+        window.addEventListener("scroll", schedule, true);
+        check();
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+            window.removeEventListener("resize", schedule);
+            window.removeEventListener("scroll", schedule, true);
+        };
+    }, [location.pathname]);
+
+    if (hasLocalMedallion) return null;
 
     // Village-as-dashboard step 1 (Sasha 2026-11-03): in the village (map and every place)
     // the logo is its emblem, the moon medallion, at the same top-centre spot; it leads back
     // to the village map. The lockup stays everywhere else.
     if (location.pathname === "/village" || location.pathname.startsWith("/village/")) {
         return (
-            <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
+            <div data-site-logo="" className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
                 <MoonMedallion size={44} side="bottom" />
             </div>
         );
@@ -154,11 +190,13 @@ const SiteLogo = () => {
     // flag) ships its own in-page wordmark too — suppress the global FYTT
     // mark so it doesn't double up at top-center.
     const exactHidden = ["/", "/ignite", "/my-result", "/path", "/auth", "/dashboard", "/ai-os", "/library", "/prompt", "/ubb", "/mdls-preview", "/build/equilibrium", "/equilibrium", "/preview/equilibrium-v2", "/build/karime", "/build/karime/intake", "/karima", "/proposalforwegoodovahere", "/build/cockpit", "/1-pager", "/landing", "/you", "/home"];
-    if (isProductLandingRoute(location.pathname) || hidden.some(p => location.pathname.startsWith(p)) || exactHidden.includes(location.pathname)) return null;
+    if (isProductLandingRoute(location.pathname) || hidden.some(p => location.pathname.startsWith(p)) || exactHidden.includes(location.pathname) || location.pathname === "/hero") {
+        return <div data-site-logo="" className="fixed top-3 left-3 z-50"><BrandLockup height={36} side="bottom" /></div>;
+    }
 
     // Row 26 (Sasha 2026-12-20): one balanced lockup, medallion and gold hand mark on one height.
     return (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
+        <div data-site-logo="" className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
             <BrandLockup height={48} side="bottom" />
         </div>
     );

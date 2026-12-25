@@ -29,6 +29,8 @@ const DOOR_SIGN: Record<string, string> = {
   en: "/game/door/i_en.png?v=6",
   es: "/game/door/yo_es.png?v=12",
 };
+// Optical stem axes in the original 512px artwork, not the alpha bounding boxes.
+const DOOR_SIGN_AXIS: Record<string, number> = { en: 239, ru: 323, es: 201 };
 const DOOR_MENU: Record<string, { start: string; items: [string, string][] }> = {
   ru: {
     start: "СТАРТ",
@@ -466,7 +468,8 @@ const TitleScreen = () => {
             decoding="async"
             style={reduceMotion ? { animation: "none" } : undefined}
           />
-          {door && <img className="gt-door__sign" src={DOOR_SIGN[door]} alt="" aria-hidden="true" decoding="async" />}
+          {door && <img className="gt-door__sign" src={DOOR_SIGN[door]} alt="" aria-hidden="true" decoding="async"
+            style={{ "--gt-sign-axis": `${DOOR_SIGN_AXIS[door] / 512 * 100}%` } as CSSProperties} />}
           {/* Lunar: an iridescent shimmer in the crystal's own light rays (lunar-world.css). */}
           <div
             className="gt-iris"

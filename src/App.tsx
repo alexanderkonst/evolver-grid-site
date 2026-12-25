@@ -549,7 +549,7 @@ const GlobalChrome = () => {
 
   return (
     <>
-      {!isHeroQuiz && <SiteLogo />}
+      <SiteLogo />
       {!isHeroQuiz && !isYouPage && !isAlexanderPage && !isKarimeIntroduction && !location.pathname.startsWith("/rite/") && <GlobalLanguageSwitcher always={isQuiz || isInGame} inGame={isInGame} />}
 
       <TitleManager />
