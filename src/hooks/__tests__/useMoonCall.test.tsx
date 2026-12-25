@@ -6,10 +6,13 @@ import type { CallRow } from "@/lib/moonCall";
 
 /**
  * Roadmap 4.3 on a guest's device: one call per moon, the same record edited by a second answer,
- * no second call in the same moon, and a fresh call when the moon turns.
+ * no second call in the same moon, and an unanswered call carries across moons.
  */
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
+const invoke = vi.hoisted(() => vi.fn());
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke } } }));
+import { phrase } from "@/hooks/useOneNextThing";
+import { callItemFor } from "@/lib/moonCall";
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (k: string) => k, i18n: { resolvedLanguage: "ru" } }),
 }));
@@ -42,6 +45,18 @@ beforeEach(() => window.localStorage.clear());
 afterEach(cleanup);
 
 describe("useMoonCall (guest)", () => {
+  it("navigation previews the board pick without minting a row or calling the model for a guest", async () => {
+    invoke.mockClear();
+    const preview = renderHook(() => useMoonCall(guest, true, true));
+    await waitFor(() => expect(preview.result.current.state.status).toBe("ready"));
+    const state = preview.result.current.state;
+    expect(stored()).toEqual([]);
+    const board = (await mount()).result.current.state;
+    if (state.status !== "ready" || board.status !== "ready") throw new Error("no call");
+    expect(state.call.item).toEqual(board.call.item);
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
   it("a new player gets one call: name the gift, with the «why now» in their language", async () => {
     const { result } = await mount();
     const s = result.current.state;
@@ -80,7 +95,7 @@ describe("useMoonCall (guest)", () => {
     expect(stored()).toHaveLength(1);
   });
 
-  it("a new moon brings a new call and lets last moon's unanswered one pass", async () => {
+  it("keeps the hanging card across moons until Take or Later", async () => {
     const forty = new Date(Date.now() - 40 * 86_400_000).toISOString();
     window.localStorage.setItem(
       GUEST_KEY,
@@ -91,15 +106,45 @@ describe("useMoonCall (guest)", () => {
     const { result } = await mount();
     const s = result.current.state;
     if (s.status !== "ready") throw new Error("no call");
-    expect(s.call.rowId).not.toBe("old");
+    expect(s.call.rowId).toBe("old");
     const rows = stored();
-    expect(rows).toHaveLength(2);
-    expect(rows.find((r) => r.id === "old")?.status).toBe("expired");
+    expect(rows).toHaveLength(1);
+    expect(rows.find((r) => r.id === "old")?.status).toBe("open");
   });
 
   it("disabled (saving first, or the save unread): no call, the board keeps its menu", () => {
     const { result } = renderHook(() => useMoonCall(guest, false));
     expect(result.current.state.status).toBe("none");
     expect(stored()).toHaveLength(0);
+  });
+});
+
+describe("why now", () => {
+  const item = callItemFor("line-mission")!;
+  const shift = { when: "When ready", was: "", now: "Name a mission" };
+
+  it("requests only the chosen item and accepts a single sentence", async () => {
+    invoke.mockResolvedValueOnce({ data: { why: "Tu don señala una misión." } });
+    expect(await phrase(item, shift, "es")).toBe("Tu don señala una misión.");
+    expect(invoke).toHaveBeenLastCalledWith("suggest-next-quest", { body: {
+      mode: "one-next-thing-why", item: { title: item.title.es, kind: item.kind }, shift, target_language: "es",
+    } });
+    invoke.mockResolvedValueOnce({ data: { why: "First. Second." } });
+    expect(await phrase(item, shift, "en")).toBe("");
+    invoke.mockRejectedValueOnce(new Error("offline"));
+    expect(await phrase(item, shift, "ru")).toBe("");
+  });
+
+  it("keeps the fallback after three seconds", async () => {
+    vi.useFakeTimers();
+    try {
+      invoke.mockReturnValueOnce(new Promise(() => {}));
+      const pending = phrase(item, shift, "ru");
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(await pending).toBe("");
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

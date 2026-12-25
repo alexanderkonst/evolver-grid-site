@@ -32,7 +32,7 @@ const MoonCallCard = ({ call, busy, onAnswer }: Props) => {
   const headingId = useId();
   const lang = toLineLang(i18n.resolvedLanguage);
   const { item, step, answer } = call;
-  const done = step.state === "shown";
+  const done = step.state === "shown" && answer !== null;
   const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" }).format(new Date(call.nextMoon));
   const nextLine = String(
     t("moonCall.next", { date, defaultValue: "The next call comes with the next moon, on {{date}}." }),
@@ -68,7 +68,7 @@ const MoonCallCard = ({ call, busy, onAnswer }: Props) => {
       )}
       <p className="qb__call-why">
         <span className="qb__done-when-label">{tr(t, "moonCall.whyNow", "Why now")}</span>
-        {tr(t, "pathPage.line.becomes", "Becomes:")} {tr(t, "pathPage.line.iCan", "I can")} {step.now}
+        {call.why || t(`moonCall.fallback.${item.kind}`)}
       </p>
 
       {done || answer ? (

@@ -10891,6 +10891,13 @@
     "body": "Una muestra de la Consola con dos tarjetas de ejemplo. No son tus resultados y aquí nada llama al modelo. Toca el cristal y luego la pestaña Consola."
   },
   "moonCall": {
+    "fallback": {
+      "button": "Este paso te da una acción concreta que puedes realizar ahora.",
+      "infographic": "Este esquema te ayuda a ver en qué centrarte ahora.",
+      "course": "Este curso divide tu próximo paso en lecciones fáciles de seguir.",
+      "practice": "Esta práctica te permite probar tu próximo paso hoy.",
+      "person": "Una conversación puede ayudarte a decidir qué probar ahora."
+    },
     "eyebrow": "La llamada de esta luna",
     "whyNow": "Por qué ahora",
     "take": "La tomo",

@@ -20,11 +20,11 @@ import {
  * does not show (`card = null`): the Quest Board is unchanged.
  *
  * Mount it for a signed-in player with a loaded sheet. No XP, no comparison, nothing is sent
- * beyond the player's own named gift and mission title (the sentence the model phrases).
+ * beyond the selected item and its shift.
  */
 
 const TABLE = "next_thing_recommendations";
-const WHY_TIMEOUT_MS = 6000;
+const WHY_TIMEOUT_MS = 3000;
 
 export interface NextThingCard {
   rowId: string;
@@ -53,28 +53,30 @@ export function knownFromSheet(sheet: CharacterSheetData, practiceCount: number)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const table = () => (supabase as any).from(TABLE);
 
-async function phrase(
-  item: CatalogItem,
+export async function phrase(
+  item: Pick<CatalogItem, "kind" | "title">,
   shift: { when: string; was: string; now: string },
-  sheet: CharacterSheetData,
-  language: string,
+  language: "ru" | "en" | "es",
 ): Promise<string> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const call = supabase.functions.invoke("suggest-next-quest", {
       body: {
         mode: "one-next-thing-why",
-        item: { title: item.title.en, kind: item.kind },
+        item: { title: item.title[language] ?? item.title.en, kind: item.kind },
         shift,
-        known: { topTalent: sheet.topTalent, missionTitle: sheet.missionTitle },
         target_language: language,
       },
     });
-    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), WHY_TIMEOUT_MS));
+    const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), WHY_TIMEOUT_MS); });
     const { data, error } = await Promise.race([call, timeout]);
     if (error) return "";
-    return typeof data?.why === "string" ? data.why : "";
+    const why = typeof data?.why === "string" ? data.why.trim() : "";
+    return /^[^.!?\n]+[.!?]$/u.test(why) ? why : "";
   } catch {
     return "";
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -134,7 +136,7 @@ export function useOneNextThing(sheet: CharacterSheetData, enabled: boolean) {
       const lang = i18n.resolvedLanguage === "ru" ? "ru" : "en";
       const shift = shiftLineFor(result.item, lang);
       if (!shift) return;
-      const why = await phrase(result.item, shift, sheet, i18n.resolvedLanguage ?? "en");
+      const why = await phrase(result.item, shift, i18n.resolvedLanguage === "es" ? "es" : lang);
       if (!why || cancelled) return;
       await table().update({ why_text: why }).eq("id", inserted.id);
       if (!cancelled) setCard((c) => (c && c.rowId === inserted.id ? { ...c, why } : c));

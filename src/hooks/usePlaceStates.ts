@@ -1,8 +1,13 @@
+import { useTranslation } from "react-i18next";
+import { useMoonCall } from "@/hooks/useMoonCall";
+import { callTitle } from "@/lib/moonCall";
+import { toLineLang } from "@/lib/uniquenessLine";
 import { useEffect, useState } from "react";
 import { VILLAGE_PLACES } from "@/data/villagePlaces";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import { hasGuestTopTalentResult } from "@/lib/firstVisit";
 import {
+  awaitingSave,
   nextMove,
   oneNextStates,
   placeSaveFromSheet,
@@ -17,7 +22,7 @@ import {
  * (WP-7b), so the rail, the top bar and `/village` see one and the same save. `ready` is false
  * until the sheet has loaded.
  */
-export const usePlaceSave = (): { save: PlaceSave; ready: boolean } => {
+export const usePlaceSave = () => {
   const sheet = useCharacterSheet();
   // A live window (webinar, Mastermind) opens and closes while the page is up.
   const [now, setNow] = useState(() => new Date());
@@ -28,7 +33,21 @@ export const usePlaceSave = (): { save: PlaceSave; ready: boolean } => {
 
   const ready = !sheet.isLoading;
   const guestResult = ready && !sheet.userId && hasGuestTopTalentResult();
-  return { save: placeSaveFromSheet(sheet, now, { "guest-result": guestResult }), ready };
+  const save = placeSaveFromSheet(sheet, now, { "guest-result": guestResult });
+  const move = useVillageMove(sheet, save, ready);
+  return { save, ready: ready && move !== undefined, move: move ?? null };
+};
+
+export const useVillageMove = (sheet: ReturnType<typeof useCharacterSheet>, save: PlaceSave, ready: boolean) => {
+  const { i18n } = useTranslation();
+  const enabled = ready && !sheet.loadFailed && !awaitingSave(save);
+  const { state } = useMoonCall(sheet, enabled, true);
+  if (!ready || (enabled && state.status === "loading")) return undefined;
+  const call = state.status === "ready" && !state.call.answer ? state.call : null;
+  return nextMove(VILLAGE_PLACES, save, call ? {
+    id: call.item.id, route: call.item.route,
+    title: callTitle(call.item, toLineLang(i18n.resolvedLanguage)), result: call.step.now,
+  } : undefined);
 };
 
 /**
@@ -45,11 +64,10 @@ export const usePlaceSave = (): { save: PlaceSave; ready: boolean } => {
  * carries `next` only on its place (`oneNextStates`, §25.4 step 1): one glow, the same everywhere.
  */
 export const usePlaceStates = (): { states: PlaceStateName[]; ready: boolean; move: NextMove | null } => {
-  const { save, ready } = usePlaceSave();
+  const { save, ready, move } = usePlaceSave();
   const raw = VILLAGE_PLACES.map((p): PlaceStateName => {
     const s = placeState(p, save);
     return !ready && s === "closed" ? "open" : s;
   });
-  const move = ready ? nextMove(VILLAGE_PLACES, save) : null;
   return { states: oneNextStates(VILLAGE_PLACES, raw, move), ready, move };
 };

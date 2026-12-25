@@ -26,12 +26,12 @@ import {
   useVillagePresencePrefs,
 } from "@/hooks/useVillagePresence";
 import { useSoulColors } from "@/hooks/useSoulColors";
+import { useVillageMove } from "@/hooks/usePlaceStates";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import {
   awaitingSave,
   gatedByUnsavedTalent,
   houseLit,
-  nextMove,
   nextMoveCopy,
   oneNextStates,
   placeLine,
@@ -406,7 +406,7 @@ const Village = () => {
   const guestTalent = signedIn === false && guestResult ? readGuestTalentName() : null;
   // One next move and what changed since the last visit (WP-6, §14.6). Both wait for the save;
   // the move also waits for the session, so a guest never sees Reception flash before Save.
-  const move = ready && signedIn !== null ? nextMove(VILLAGE_PLACES, save) : null;
+  const move = useVillageMove(sheet, save, ready && signedIn !== null) ?? null;
   const moveCopy = move ? nextMoveCopy(move, t) : null;
   // §25.4 step 1: one glow. Only the move's place reads `next`, the same as the rail and the pane row.
   const states: PlaceStateName[] = oneNextStates(VILLAGE_PLACES, VILLAGE_PLACES.map((p) => placeState(p, save)), move);

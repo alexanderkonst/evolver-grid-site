@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import type { CharacterSheetData } from "@/hooks/useCharacterSheet";
-import { knownFromSheet } from "@/hooks/useOneNextThing";
+import { knownFromSheet, phrase } from "@/hooks/useOneNextThing";
+import { NEXT_THING_CATALOG } from "@/data/nextThingCatalog";
+import { shiftLineFor } from "@/lib/nextThing";
 import { moonCycle, pickMoonCall, type CallAnswer, type CallItem, type CallRow } from "@/lib/moonCall";
 import { buildLine, toLineLang, type LineKnown, type LineNodeId, type LineNodeView } from "@/lib/uniquenessLine";
 
@@ -27,7 +29,6 @@ interface CallStore {
   list(): Promise<CallRow[] | null>;
   insert(item: CallItem): Promise<CallRow | null>;
   answer(id: string, status: CallAnswer): Promise<void>;
-  close(ids: string[]): Promise<void>;
 }
 
 // The table is not in the generated types until Lovable applies the migration.
@@ -52,10 +53,6 @@ const dbStore = (userId: string): CallStore => ({
   },
   async answer(id, status) {
     await table().update({ status, resolved_at: new Date().toISOString() }).eq("id", id);
-  },
-  async close(ids) {
-    if (ids.length === 0) return;
-    await table().update({ status: "expired", resolved_at: new Date().toISOString() }).in("id", ids);
   },
 });
 
@@ -97,10 +94,6 @@ export const guestStore: CallStore = {
     const at = new Date().toISOString();
     writeGuest(readGuest().map((r) => (r.id === id ? { ...r, status, resolved_at: at } : r)));
   },
-  async close(ids) {
-    const at = new Date().toISOString();
-    writeGuest(readGuest().map((r) => (ids.includes(r.id) ? { ...r, status: "expired", resolved_at: at } : r)));
-  },
 };
 
 export const lineKnownFromSheet = (s: CharacterSheetData): LineKnown => ({
@@ -113,6 +106,7 @@ export const lineKnownFromSheet = (s: CharacterSheetData): LineKnown => ({
 });
 
 export interface MoonCallView {
+  why?: string;
   rowId: string;
   item: CallItem;
   /** The line node the call is for, in the player's language. */
@@ -133,7 +127,7 @@ interface Held {
 }
 
 /** Mount once the sheet has loaded; `enabled` false (saving first, load failed) gives `none`. */
-export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, enabled: boolean) {
+export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, enabled: boolean, preview = false) {
   const { i18n } = useTranslation();
   const lang = toLineLang(i18n.resolvedLanguage);
   const [held, setHeld] = useState<Held | null>(null);
@@ -171,7 +165,11 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
         return setStatus("ready");
       }
 
-      await store.close(pick.close.map((r) => r.id));
+      // Navigation can show the pick, but only opening the board makes an offer.
+      if (preview) {
+        setHeld({ rowId: "", item: pick.item, stepId: pick.step.id, answer: null, nextMoon: next });
+        return setStatus("ready");
+      }
       const row = await store.insert(pick.item);
       if (cancelled) return;
       if (!row) return setStatus("none"); // e.g. another tab minted the call first; the next visit reads it
@@ -188,11 +186,11 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
     };
     // The pick runs once per mounted sheet; a later change of language only re-words it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, userId, profileId]);
+  }, [enabled, userId, profileId, preview]);
 
   const answer = useCallback(
     async (a: CallAnswer) => {
-      if (!held || held.answer === a) return;
+      if (preview || !held || held.answer === a) return;
       setBusy(true);
       const store = userId ? dbStore(userId) : guestStore;
       // Same record, edited: one call per moon, never a second one.
@@ -203,17 +201,36 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
         setBusy(false);
       }
     },
-    [held, userId],
+    [held, userId, preview],
   );
+
+  const [reason, setReason] = useState<{ rowId: string; lang: string; text: string }>();
+  useEffect(() => {
+    if (preview || !userId || !enabled || !held || held.answer) return;
+    const { item, rowId, stepId } = held;
+    const catalog = NEXT_THING_CATALOG.find((c) => c.id === item.id);
+    const step = buildLine(lineKnownFromSheet(sheet), lang).find((n) => n.id === stepId);
+    const shift = catalog ? shiftLineFor(catalog, lang === "ru" ? "ru" : "en")
+      : step && { when: step.when, was: "", now: step.now };
+    if (!shift) return;
+    let cancelled = false;
+    void phrase(item, shift, lang).then((text) => {
+      if (!cancelled && text) setReason({ rowId, lang, text });
+    });
+    return () => { cancelled = true; };
+    // Only the selected item's static copy is sent.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preview, userId, enabled, held, lang]);
 
   const state: MoonCallState = useMemo(() => {
     if (!enabled) return { status: sheet.isLoading ? "loading" : "none" };
     if (status !== "ready" || !held) return status === "ready" ? { status: "none" } : { status };
     const step = buildLine(lineKnownFromSheet(sheet), lang).find((n) => n.id === held.stepId);
     if (!step) return { status: "none" };
-    return { status: "ready", call: { rowId: held.rowId, item: held.item, step, answer: held.answer, nextMoon: held.nextMoon } };
+    const why = reason?.rowId === held.rowId && reason.lang === lang ? reason.text : undefined;
+    return { status: "ready", call: { why, rowId: held.rowId, item: held.item, step, answer: held.answer, nextMoon: held.nextMoon } };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, sheet.isLoading, status, held, lang, sheet.topTalent, sheet.uniquenessPhrase, sheet.missionTitle, sheet.offerSaved, sheet.tagline, sheet.riteShifts]);
+  }, [enabled, sheet.isLoading, status, held, lang, reason, sheet.topTalent, sheet.uniquenessPhrase, sheet.missionTitle, sheet.offerSaved, sheet.tagline, sheet.riteShifts]);
 
   return { state, busy, answer };
 }
