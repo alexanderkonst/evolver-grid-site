@@ -40,6 +40,7 @@ type Props = {
   glints?: Glints;
   /** The crystal is in the glyph (false while it is raised in the open instrument). */
   carried: boolean;
+  haze?: boolean;
   open: boolean;
   reduced?: boolean;
   label: string;
@@ -56,7 +57,7 @@ const CHAT_SELECTOR = "[data-chat-launcher]";
 /** Everything the glyph keeps clear of: the screen's own `avoid` plus the chat pill. */
 const avoidSelector = (avoid?: string): string => (avoid ? `${avoid}, ${CHAT_SELECTOR}` : CHAT_SELECTOR);
 
-const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLINTS, carried, open, label, avoid, onToggle, onSwipeUp }, ref) => {
+const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLINTS, carried, haze = true, open, label, avoid, onToggle, onSwipeUp }, ref) => {
   const svgId = useId();
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const setButton = useCallback(
@@ -180,7 +181,7 @@ const InstrumentGlyph = forwardRef<HTMLButtonElement, Props>(({ glints = NO_GLIN
       }}
       className="fixed right-2 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] z-[81] isolate grid place-items-center rounded-full outline-none transition-transform duration-300 focus-visible:ring-2 focus-visible:ring-[#bcd7e6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e13] motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:bottom-[5.5rem] sm:right-5"
     >
-      {carried && <span aria-hidden="true" className="instrument-glyph-haze" />}
+      {carried && haze && <span aria-hidden="true" className="instrument-glyph-haze" />}
       <svg
         aria-hidden="true"
         data-testid="instrument-glyph-svg"

@@ -29,11 +29,11 @@ const Field = ({ label, children }: { label: string; children: React.ReactNode }
   </div>
 );
 
-const List = ({ items, ordered = true }: { items: React.ReactNode[]; ordered?: boolean }) => {
+const List = ({ items, labels, ordered = true }: { items: React.ReactNode[]; labels?: string[]; ordered?: boolean }) => {
   const Tag = ordered ? "ol" : "ul";
   return (
     <Tag className={`space-y-2 pl-5 text-[14px] leading-relaxed ${ordered ? "list-decimal" : "list-disc"}`}>
-      {items.map((x, i) => <li key={i} className="pl-1">{typeof x === "string" ? <Md inline>{x}</Md> : x}</li>)}
+      {items.map((x, i) => <li key={i} aria-label={labels?.[i]} className="pl-1">{typeof x === "string" ? <Md inline>{x}</Md> : x}</li>)}
     </Tag>
   );
 };
@@ -67,6 +67,7 @@ const ConsoleCardView = ({ id, record }: { id: ButtonId; record: CardRecord }) =
           <Field label={f("risks")}><List items={c.risks} /></Field>
           <Field label={f("mistakes")}>
             <List
+              labels={c.mistakes.map((m) => `${m.mistake} — ${f("sign")}: ${m.sign}`)}
               items={c.mistakes.map((m) => (
                 <>
                   <Md inline>{m.mistake}</Md>

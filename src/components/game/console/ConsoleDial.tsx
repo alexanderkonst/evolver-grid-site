@@ -22,7 +22,7 @@ const C = 60; // centre of the 120 × 120 viewBox
 const RING = 44; // radius the stations sit on
 const NEEDLE = 24; // the needle stops short of the lit station's ring (44 - 17 = 27 from the centre, minus a gap)
 
-type Props = { chain: ChainState; locale: ConsoleLocale; onStation?: (id: ButtonId) => void; flash?: ButtonId | null };
+type Props = { chain: ChainState; locale: ConsoleLocale; onStation?: (id: ButtonId, pointer: boolean) => void; flash?: ButtonId | null };
 
 const ConsoleDial = ({ chain, locale, onStation, flash = null }: Props) => {
   const { t } = useTranslation();
@@ -89,7 +89,7 @@ const ConsoleDial = ({ chain, locale, onStation, flash = null }: Props) => {
                 data-testid={`console-dial-station-${s.id}`}
                 {...(flash === s.id ? { "data-flash": "true" } : {})}
                 aria-label={t("yourAiConsole.dial.go", { n: s.id, state: t(`yourAiConsole.dial.state.${s.state}`) })}
-                onClick={() => onStation(s.id)}
+                onClick={(event) => onStation(s.id, event.detail > 0)}
                 className="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[#bcd7e6]"
                 style={{ left: `${(p.x / 120) * 100}%`, top: `${(p.y / 120) * 100}%` }}
               />

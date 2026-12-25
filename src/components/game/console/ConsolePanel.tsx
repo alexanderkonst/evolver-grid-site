@@ -150,11 +150,20 @@ const ConsolePanel = ({ ownerId, language, messages, getPlayerCard }: Props) => 
   // Slice 4: a station on the dial is a door to its row. Focus goes to the row (so a screen reader reads it,
   // lock line included), then the list scrolls to it; reduced motion jumps instead of gliding.
   const rows = useRef<Partial<Record<ButtonId, HTMLLIElement | null>>>({});
-  const goTo = (id: ButtonId) => {
+  const pendingMove = useRef<number>();
+  useEffect(() => () => window.clearTimeout(pendingMove.current), []);
+
+  const goTo = (id: ButtonId, pointer: boolean) => {
+    window.clearTimeout(pendingMove.current);
+    setFlash(id);
+    // Let the station ring paint before moving focus and scrolling the list.
+    if (pointer) pendingMove.current = window.setTimeout(() => focusRow(id), 150);
+    else focusRow(id);
+  };
+  const focusRow = (id: ButtonId) => {
     const row = rows.current[id];
     if (!row) return;
     row.focus({ preventScroll: true });
-    setFlash(id);
     const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
   };

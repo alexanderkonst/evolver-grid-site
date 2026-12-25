@@ -24,7 +24,7 @@ const ConsolePreview = () => {
         {t("consolePreview.title")}
       </h1>
       <p className="mt-2 max-w-prose text-[14px]" style={{ color: "#9fb2bd" }}>{t("consolePreview.body")}</p>
-      {seededFor === language && <YourAiInstrument key={language} enabled ownerId={null} lit={LIT} />}
+      {seededFor === language && <YourAiInstrument key={language} preview enabled ownerId={null} lit={LIT} />}
     </main>
   );
 };
