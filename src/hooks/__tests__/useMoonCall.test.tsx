@@ -57,6 +57,20 @@ describe("useMoonCall (guest)", () => {
     expect(invoke).not.toHaveBeenCalled();
   });
 
+  it("keeps a mounted navigation preview in sync with both board answers", async () => {
+    const preview = renderHook(() => useMoonCall(guest, true, true));
+    await waitFor(() => expect(preview.result.current.state).toMatchObject({ call: { answer: null, rowId: "" } }));
+    const board = await mount();
+
+    for (const answer of ["later", "taken"] as const) {
+      await act(async () => board.result.current.answer(answer));
+      preview.rerender();
+      expect(preview.result.current.state).toMatchObject({ status: "ready", call: { answer } });
+      expect(preview.result.current.state).toEqual(board.result.current.state);
+    }
+    expect(stored()).toHaveLength(1);
+  });
+
   it("a new player gets one call: name the gift, with the «why now» in their language", async () => {
     const { result } = await mount();
     const s = result.current.state;
