@@ -6,7 +6,7 @@
 
 > Sasha, 2026-12-24 17:08 CST, verbatim: «И добавим когерентности проекту. У меня собралось понимание самого глубокого ядра. Разбирай, документируй.»
 
-**One home.** This file is the one home of the deepest core: the key, the six faces, their order and what sits in each face. Everywhere else carries a link here. It **supersedes the core and side pairing** of the Great Great Synthesis reading ([great-synthesis-2026-12.md §2](synthesis/great-synthesis-2026-12.md), which was Evolver's guess, used as roadmap row 20's «Core · side» column), pending Sasha's check of the three uncertain readings in §6.
+**One home.** This file is the one home of the deepest core: the key, the six faces, their order and what sits in each face. Everywhere else carries a link here. It **supersedes the core and side pairing** of the Great Great Synthesis reading ([great-synthesis-2026-12.md §2](synthesis/great-synthesis-2026-12.md), which was Evolver's guess, used as roadmap row 20's «Core · side» column), pending Sasha's check of the one remaining uncertain reading in §6 (Путь).
 
 ![Deepest core v1, the full sheet](deepest-core/sheet-full.jpeg)
 
@@ -24,9 +24,9 @@ Close-up of the centre: [sheet-closeup.jpeg](deepest-core/sheet-closeup.jpeg).
 |---|---|---|---|
 | 1 | КАЛИБРАЦИЯ | «Объединённая Теория Всего» | clear |
 | 2 | ПУТЬ | «Эталоны: библиотека технологий и рынок трансформационных продуктов» | «Эталоны: библиотека технологий и рынок» clear; «трансформационных продуктов» reading uncertain (written in short broken lines near the centre) |
-| 3 | НАСТРОЙКА | «Пульт, мой ПРО ИИ» | «Пульт, мой … ИИ» clear; «ПРО» is written in capitals between «мой» and «ИИ» (reading uncertain: «мой ПРО ИИ» or «мой проИИ») |
-| 4 | РОСТ | «Я, обучающая игра …» | «Я, обучающая игра» readable; one more word after it is crossed out (reading uncertain: the crossed word is not readable, so it is left out) |
-| 5 | ФОРМА | «Мета-Мета-Эталон, живой симбиоз человека и ИИ» | «Мета-Мета-Эталон» clear; «живой» is written small above the line; «симбиоз» reading uncertain; «человека и ИИ» clear |
+| 3 | НАСТРОЙКА | «Пульт, мой про ИИ» | confirmed by Sasha 2026-12-24 22:17 CST |
+| 4 | РОСТ | «Я, игра обучающая жизни» | confirmed by Sasha 2026-12-24 22:17 CST (the drawing reads «Я, обучающая игра» with a crossed word; his wording is canon) |
+| 5 | ФОРМА | «Мета-мета-эталон, живой симбиоз человека и ИИ» | confirmed by Sasha 2026-12-24 22:17 CST |
 | 6 | ЭТАЛОН | «Коллектив строителей личных бизнесов» | clear |
 
 **The cycle (arrows):** КАЛИБРАЦИЯ → ПУТЬ → НАСТРОЙКА → РОСТ → ФОРМА → ЭТАЛОН → back to КАЛИБРАЦИЯ.
@@ -52,8 +52,8 @@ Close-up of the centre: [sheet-closeup.jpeg](deepest-core/sheet-closeup.jpeg).
 |---|---|---|---|
 | Калибрация | Модели (Models) | Объединённая Теория Всего | 1 Theory of Everything |
 | Путь | Теория всего | Эталоны: библиотека технологий и рынок трансформационных продуктов | 6 Etalons, technologies, products |
-| Настройка | Мой ИИ | Пульт, мой ПРО ИИ | 4 My AI / Console |
-| Рост | Игра | Я, обучающая игра | 2 I / the Game |
+| Настройка | Мой ИИ | Пульт, мой про ИИ | 4 My AI / Console |
+| Рост | Игра | Я, игра обучающая жизни | 2 I / the Game |
 | Форма | Мета (Мета-эталон) | Мета-Мета-Эталон, живой симбиоз человека и ИИ | 3 Meta-Etalon (now named as the Meta-Meta-Etalon) |
 | Эталон | Уникальность | Коллектив строителей личных бизнесов | 5 Uniqueness, business, collective (its collective and business part) |
 | **Centre (key)** | (the centre was «GREAT GREAT SYNTHESIS») | **Уникальность человека** | 5 (its uniqueness part, lifted out of the ring) |
@@ -86,9 +86,9 @@ Found by grep on 2026-12-24 17:15 CST (strings «Модели / Калибрац
 Related but **not** superseded: the Phase Shift Technology library tags each technology with one of three facets (Form, Path, Growth). That is a triad of kinds of movement, not this hexagon of faces.
 
 ## 6. Open: three readings for Sasha
-1. **Рост:** «Я, обучающая игра», and one word after it is crossed out. Is the face just «Я, обучающая игра»?
-2. **Форма:** «Мета-Мета-Эталон, живой симбиоз человека и ИИ». Is «симбиоз» right?
-3. **Путь and Настройка tails:** «рынок трансформационных продуктов» and «мой ПРО ИИ». Both right?
+Sasha, 2026-12-24 22:17 CST, verbatim: «Пульт, мой про ИИ / Я, игра обучающая жизни / Мета-мета-эталон, живой симбиоз человека и ИИ». Рост, Настройка and Форма are confirmed.
+
+1. **Путь tail:** «рынок трансформационных продуктов». Still waiting for his check.
 
 Until he answers, the readings above stand as written here, marked.
 
