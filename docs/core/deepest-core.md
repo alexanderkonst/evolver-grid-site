@@ -6,7 +6,7 @@
 
 > Sasha, 2026-12-24 17:08 CST, verbatim: «И добавим когерентности проекту. У меня собралось понимание самого глубокого ядра. Разбирай, документируй.»
 
-**One home.** This file is the one home of the deepest core: the key, the six faces, their order and what sits in each face. Everywhere else carries a link here. It **supersedes the core and side pairing** of the Great Great Synthesis reading ([great-synthesis-2026-12.md §2](synthesis/great-synthesis-2026-12.md), which was Evolver's guess, used as roadmap row 20's «Core · side» column), pending Sasha's check of the one remaining uncertain reading in §6 (Путь).
+**One home.** This file is the one home of the deepest core: the key, the six faces, their order and what sits in each face. Everywhere else carries a link here. It **supersedes the core and side pairing** of the Great Great Synthesis reading ([great-synthesis-2026-12.md §2](synthesis/great-synthesis-2026-12.md), which was Evolver's guess, used as roadmap row 20's «Core · side» column), all readings confirmed by Sasha 2026-12-24 22:23 CST.
 
 ![Deepest core v1, the full sheet](deepest-core/sheet-full.jpeg)
 
@@ -23,7 +23,7 @@ Close-up of the centre: [sheet-closeup.jpeg](deepest-core/sheet-closeup.jpeg).
 | # | Face (rim) | Module inside the segment (verbatim) | Reading |
 |---|---|---|---|
 | 1 | КАЛИБРАЦИЯ | «Объединённая Теория Всего» | clear |
-| 2 | ПУТЬ | «Эталоны: библиотека технологий и рынок трансформационных продуктов» | «Эталоны: библиотека технологий и рынок» clear; «трансформационных продуктов» reading uncertain (written in short broken lines near the centre) |
+| 2 | ПУТЬ | «Эталоны: библиотека технологий и рынок трансформационных продуктов» | confirmed by Sasha 2026-12-24 22:23 CST |
 | 3 | НАСТРОЙКА | «Пульт, мой про ИИ» | confirmed by Sasha 2026-12-24 22:17 CST |
 | 4 | РОСТ | «Я, игра обучающая жизни» | confirmed by Sasha 2026-12-24 22:17 CST (the drawing reads «Я, обучающая игра» with a crossed word; his wording is canon) |
 | 5 | ФОРМА | «Мета-мета-эталон, живой симбиоз человека и ИИ» | confirmed by Sasha 2026-12-24 22:17 CST |
@@ -88,7 +88,7 @@ Related but **not** superseded: the Phase Shift Technology library tags each tec
 ## 6. Open: three readings for Sasha
 Sasha, 2026-12-24 22:17 CST, verbatim: «Пульт, мой про ИИ / Я, игра обучающая жизни / Мета-мета-эталон, живой симбиоз человека и ИИ». Рост, Настройка and Форма are confirmed.
 
-1. **Путь tail:** «рынок трансформационных продуктов». Still waiting for his check.
+Sasha, 2026-12-24 22:23 CST: «Да» to the Путь reading. All six faces and the key are confirmed; no open readings.
 
 Until he answers, the readings above stand as written here, marked.
 
