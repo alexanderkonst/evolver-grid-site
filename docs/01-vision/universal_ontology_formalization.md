@@ -10776,10 +10776,15 @@ Source: seam S_null («what holds the form at 90°», Step 160); Sasha 2026-12-2
 Source: Step 163.5(c) (second mode of the same cell). Script /workspace/work/form164/modes.py (finite-difference Hessian on the sphere).
 
 **164.1 [E] Volume principle.** Six vertices on the sphere of radius 1 (equal reach), potential U = −V (fuller volume = lower). Hessian of U at the regular octahedron on the 12 tangential degrees of freedom: eigenvalues 0 (×3, rigid rotations), 2/3 (×6), 4/3 (×3). Check: the lift of Steps 160/163 (V'' = −8 for φ, collective coordinate √6 φ) has stiffness 8/6 = 4/3, so it belongs to the three-fold family (one lift per choice of axis pair).
+`kind THM · proof code · data none · test post · confidence VH · source our-result(script form164/modes.py) · circle clean` `deps: 160, 163`
 **164.2 [E] With equal inertia at every vertex** (no vertex preferred), frequencies go as √stiffness: two breathing families with frequency ratio √2, the six-fold one lower.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(normal modes, ω∝√stiffness) · circle clean` `deps: 164.1`
 **164.3 [E] Robustness check, other principle.** Equal edges held by equal springs (12 edges, no sphere): stiffnesses 1 (×5), 2 (×3), 3 (×3), 4 (×1), frequencies 1 : √2 : √3 : 2. The spectrum depends on the holding principle; the ratio √2 appears in both, but the counts and the other levels differ.
+`kind THM · proof code · data none · test post · confidence H · source our-result · circle clean` `deps: 164.1`
 **164.4 [M] Reading.** If mass = breathing frequency (Step 157, R157mass) and the cell breathes about its volume maximum (163.4), the chain gives its first own dimensionless number: two levels in ratio √2. Conditional on three [M] inputs: equal reach, volume as the holding measure, equal vertex inertia.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 157, 163.4, 164.1, 164.2`
 **164.5 Honest status.** Not a prediction yet: nothing in the chain says which measured quantities these two modes are, and per Sasha's 2026-12-19 decision no search for numerical coincidences is made. Next: derive the holding principle (volume vs edges) from the vision (§22.4–22.5 point to volume), and what in physics a «mode of the L7 cell» is. Grade D → D+ (own number exists, no mapped measurement).
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 164.4`
 
 **Seam S_hold (updated):** principle (volume vs equal edges) and the physical meaning of the cell's modes.
 
@@ -10788,24 +10793,34 @@ Source: Step 163.5(c) (second mode of the same cell). Script /workspace/work/for
 Source: seam S_hold (Step 164: volume vs equal-edge principle). Vision §13.3 (pulse goes out and returns), §21 (the whole breathes through its cells), §22.8 (breathing = continuing self-relation).
 
 **165.1 [E] Fixed reach forbids breathing proper.** Step 164.1 kept every vertex at radius 1; the in-and-out motion of all vertices together (the symmetric expansion, called the «breathing mode» in molecular spectroscopy) is then excluded by construction. A pulse that goes out and returns (§13.3) is exactly that motion, so the volume-at-fixed-reach model describes shape modes only.
+`kind THM · proof hand · data none · test post · confidence VH · source our-result · circle clean` `deps: 164.1, vision §13.3`
 **165.2 [E] Relations as springs.** Treat the twelve edges (the relations between vertices, all equal) as equal springs. Then: the octahedron is rigid as a framework (Cauchy, 1813: a convex polyhedron with triangular faces cannot flex), so every non-trivial motion stretches some relation; the 12 internal modes have stiffnesses 1 (×5), 2 (×3), 3 (×3), 4 (×1); the single top mode is the radial breathing (overlap with pure radial motion = 1.000). Frequencies 1 : √2 : √3 : 2, breathing at twice the lowest.
+`kind THM · proof code · data textbook · test post · confidence H · source cited(Cauchy 1813; spring normal modes) · circle clean` `deps: 165.1`
 **165.3 [E] Prior art.** These are the classic stretch-only normal modes of an octahedral molecule (e.g. SF₆-type, in any vibrational spectroscopy text); the numbers are not ours. What is ours is the reading: the cell of L7 breathes, and mass = breathing frequency (R157mass).
+`kind OBS · proof hand · data textbook · test post · confidence H · source cited(octahedral molecule vibrations, e.g. SF6; from memory, recheck) · circle clean` `deps: 165.2`
 **165.4 [M] Reading.** Under «relations as springs», the breathing proper (the pulse of the whole cell) is the stiffest mode, and the cell's other motions sit below it at 1/2, 1/√2·..., i.e. frequencies 1/2, √2/2, √3/2 of the breathing. Under «volume at fixed reach» (164) only shape modes exist (ratio √2). Both models share the equilibrium (Step 160) and differ in dynamics; the vision's «pulse out and back» favours including the radial mode.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 164, 165.2`
 **165.5 Status.** Still conditional and unmapped: the chain does not yet say what a single «cell» is physically (one knot? one quantum of space?), nor why springs are linear. No coincidence search (Sasha 2026-12-19). Grade D+.
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 165.4`
 
 **Seam S_hold (updated):** physical identity of the cell; the vision favours the radial breathing as the holding motion.
 
 
 **165.6 Correction (2026-12-24 14:38 CST, Evolver).** «Breathing is the top mode» holds only in the edge-spring model of 165. In real SF₆ the breathing mode ν₁ (~775 cm⁻¹) is below the asymmetric stretch ν₃ (~948 cm⁻¹), where sulfur moves against the fluorines (values from memory, to be rechecked). Which mode is highest depends on the holding principle (seam S_hold), not on the geometry alone. Read 165.4 with this limit.
+`kind OBS · proof hand · data textbook · test post · confidence M · source cited(SF6 spectroscopy, values from memory, recheck) · circle clean` `deps: 165.2, 165.4`
 
 ### Step 166 — Link F under test: what DESI DR3 would count as failure (2026-12-24 14:00 CST, draft, Evolver) ⚖
 
 Source: breakthroughs review 2024–2026 (project file work/breakthroughs_2024_2026.md, items 10–11); R99 (w = −1); the chain's reading of an open universe (Ω_k > 0).
 
 **166.1 [E] The data now.** DESI DR2 (2025-03-18, PRD 112, 083515): w₀wₐ preferred over ΛCDM at 3.1σ (DESI+CMB), 2.8–4.2σ with supernovae; w₀ > −1, wₐ < 0. The Ω_k > 0 hint (Wang et al., 2025-12) appears with w = −1 and disappears when w is free (Wu, 2026-04-26).
+`kind OBS · proof hand · data cited-data · test pre · confidence H · source cited(DESI DR2, PRD 112 083515; Wang 2025-12; Wu 2026-04) · circle clean` `deps: none`
 **166.2 [M] The tension inside the chain.** Our two cosmological claims, constant dark energy and slight openness, are coupled in the data: the second is seen only if the first holds. They stand or fall together.
+`kind INT · proof sketch · data cited-data · test pre · confidence M · source our-synthesis · circle clean` `deps: 166.1, R99`
 **166.3 Pre-stated criteria (written before DR3).** (a) If a DESI DR3 combined analysis prefers evolving dark energy over w = −1 at ≥ 5σ, R99 fails and the openness reading loses its support; we record the failure, not a rescue. (b) If DR3 brings w back to −1 within 2σ and keeps Ω_k > 0 at ≥ 2σ, link F gains its first external support (still not a prediction until Ω_k's value is derived). (c) Anything in between: no verdict, record and wait.
+`kind CND · proof hand · data none · test pre · confidence H · source our-synthesis · circle clean` `deps: 166.1, R99`
 **166.4 Status.** First falsifiable external check of the chain, dated in advance. Grade unchanged (C for R99).
+`kind CND · proof hand · data none · test pre · confidence H · source our-synthesis · circle clean` `deps: 166.3`
 
 
 ### Step 167 — The octahedron as a lingering instant of a continuing cycle (2026-12-24 14:25 CST, draft, Evolver) 🌱
