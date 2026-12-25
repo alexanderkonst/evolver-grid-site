@@ -10515,22 +10515,27 @@ Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три �
 - 𝒮³: the triangle related to itself: its links form its point inverse (154.2, [E]); hexagram, 2D merkaba.
 - 𝒮⁴: the hexagram related to itself through its centre, 90° (vision §22.4): exactly two regular lifts (154.11, [E] under I154eq): octahedron (core, 3 orthogonal axes) and stella octangula (3D merkaba, the octahedron's only stellation, hull = cube) (154.15, [E]).
 - General [E] (154.4): a relation of n equal terms with its inverse gives exactly n orthogonal axes. So 3 axes ⇔ triad.
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis(vision §9, §22); cited(154.4, 154.11, 154.15 [E]) · circle clean` `deps: 154.2, 154.4, 154.11, 154.15`
 
 **155.2 What changes in the record (ledger).**
 - S_three («why no 4th axis»): no longer needs I111assoc (Cayley–Dickson stop rule) for the count; it rests on P154-tri, which has a vision ground (§22.1, mixed). I111assoc stays named, not adopted, now unnecessary for the count 3.
 - R109three (octahedron = three axes, from §13.4) gains an origin: the octahedron is born from the triad, not assumed.
 - P88-ℐ (inversion) gains a second, geometric role: it makes the counter-triangle (154.2) and the counter-tetrahedron (154.9). Same postulate, no new input.
 - Inputs count unchanged (13); P154-tri named as candidate 14th, mixed; I154eq tied to R111stat.
+`kind INT · proof none · data none · test post · confidence H · source our-result(ledger bookkeeping) · circle clean` `deps: 155.1`
 
 **155.3 Mathematics, standard (prior art).** Medial triangle = −½ about the centroid; orthoplex as simplex + its inverse (Coxeter, Regular Polytopes); the octahedron's single stellation (Kepler, Harmonices Mundi, 1619); cube the only regular solid tiling space; tetrahedral-octahedral honeycomb; rotation group of the cube, order 24 (48 with mirrors); 90° about an axis swaps the two tetrahedra, 180° keeps each (checked).
+`kind OBS · proof none · data cited-data · test post · confidence H · source cited(Coxeter; Kepler 1619) · circle clean` `deps: none`
 
 **155.4 Physics, what it meets and what it does not.**
 - Meets: three spatial dimensions (observed; here retrodicted, not predicted). Spin double cover: octahedral half-turns lift to the quaternion group, a full return needs 720° (Step 111; matches spin ½, measured).
 - Meets as structure only: the cubic/octahedral symmetry group and the FCC packing appear in crystals (measured, but nothing here derives a crystal).
 - Discrete vs smooth turning: geometry gives 24 discrete coinciding orientations and smooth motion between them; the vision's time line (§15.3) reads in full: first static (no process, no time), then quasi-discrete, then ever more fluid, accelerating to infinity in the limit; fluidity is the essence of time itself. No physical measurement tests this; not tested. Sasha 2026-12-19 00:32 MST on this reading: «о, кайф, звучит как глубокая правда та же но на более приземленном языке. Включай в работу.» → R154turn adopted as working reading (mixed: his yes + exact geometry); physics status unchanged (not tested). Sasha 00:44 MST: «да, это наша гипотеза которую хотим проверить тестом на дельту элегантности и связности физической формализации по этой гипотезе». Test T155 (delta of elegance and coherence), defined: run the record with and without R154turn and compare (1) number of inputs (fewer = more elegant), (2) seams closed or theorems newly grounded in the vision (more = more coherent), (3) contradictions introduced (must be 0), (4) any new checkable number (decisive). First reading, before any new derivation: inputs 13 → 13, seams closed 0, contradictions 0, numbers 0: delta ≈ 0 so far. Where it could pay: (a) WITHDRAWN (Sasha 00:51, see 155.6): oscillation and the turn are different; (b) the time line of §15.3 read in full (static, quasi-discrete, ever more fluid, accelerating to infinity in the limit) against the 24 discrete orientations; (c) time as presence of process (§13.3, §22.7).
 - Time direction (the «+1» in 3+1) still comes from P88-ℐ and Steps 80/88, not from this chain.
+`kind OBS · proof none · data cited-data · test post · confidence M · source our-synthesis(vision §15.3); cited(spin double cover) · circle clean` `deps: 155.1, 111`
 
 **155.5 Grade.** D (no number). Structural gain: the count of space dimensions now follows from the triad in one line of exact geometry plus one mixed postulate. Open seams: S_tri (why the first relation is a triad: answered by the vision, not derived), S_lift (is the 90° turn one more 𝒮 or a new act: answered by the vision §22.4 as one more 𝒮, [O]), S_turn (discrete/smooth, reading only).
+`kind INT · proof none · data none · test post · confidence H · source our-result(grade D) · circle clean` `deps: 155.1-155.4`
 
 **155.6 Corrections (Sasha 2026-12-19 00:51 MST; vision §22.7).** Standing rule for this record: **oscillation ≠ turn.**
 - Oscillation = a consequence of self-relation (return into oneself; vision §19.3; the four-beat cycle 1 → i → −1 → −i of §19 note §7).
@@ -10540,12 +10545,14 @@ Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три �
 - Measure: pulse, oscillation and waves, their presence and differences (§22.7). Reading [M]: the first unit of length is a wavelength, of time a period; the distance d of seam S_etalon (Step 153) is a difference of oscillations. Candidate, mixed.
 - After three: the vision says rays multiply (two: 2D, three: 3D) and then branch (§13.4), fractal radial multiplication (§15.4), «три, и просто повторяется» (R118rep). So the next repetition gives branching, not a 4th dimension. Hark's «eight-step cycle = next dimension» (§20 note) is not supported by the vision as a dimension; kept only as «next octave of the cycle», [O].
 - Matter: the best place is §15.4 («устойчивые эквилибриумы движения энергии, и кристаллизацию во все более организованную материю») with §19.2 (constants as stable variants) and §15.5 (ocean of light): matter = stable equilibria of the motion of light. Formal counterparts already in the record: knotted field solutions (Hopfion, Step 81) and the etalon as invariant set (Step 153). A multi-step programme, not one step.
+`kind DEF · proof none · data none · test post · confidence VH · source Sasha 2026-12-19 00:51 MST (vision §22.7) · circle clean` `deps: none`
 
 **155.7 Oscillation and turn: analysis (Sasha 00:59: «разбери»).** Result: two motions, one shared piece of mathematics, one meeting place.
 - [E] Both use the quarter-turn i (i⁴ = 1). Oscillation: i acts on the phase, an internal plane (1 → i → −1 → −i, return into oneself). Turn: a rotation of direction in space, driven by a potential difference (§13.3). Same symbol, different spaces; identifying them would erase the difference between «inside» (phase) and «where» (direction), which the vision forbids (§22.7).
 - [E] Meeting place: circularly polarised light. As the phase advances, the field's direction turns in space; the photon carries helicity ±1 (measured). There the oscillation is carried as a turn without being the same thing.
 - [M] Link: this is where Step 108's seam S_one sits (photon spin 1 vs spacetime ripple spin 2): the turn carried by light is spin 1. Candidate route, not a derivation.
 - T155 for «identify them»: would remove one concept but contradict the vision → rejected. For «keep both, name the meeting place»: inputs 13 → 13, seams closed 0, contradictions 0, one new link (to S_one). Grade D.
+`kind THM · proof hand · data cited-data · test post · confidence M · source our-result; cited(helicity ±1 of light) · circle clean` `deps: 155.6`
 
 ## Step 156. The cascade, top to bottom, re-formalized; matter as a stable knot of light (Sasha 2026-12-19 01:04 MST)
 
@@ -10554,24 +10561,34 @@ Answered (Sasha 2026-12-19 00:35 MST): «Во втором случае три �
 One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision → formal object → register → steps it gathers. Standing rule: oscillation ≠ turn (155.6).
 
 **L0. Nothing and the point.** Vision §15.1, §19.1 step 0: something in nothing, a point without directions. Formal: the empty order and its first element; no metric (Def 73, order before geometry). [M] mixed. Gathers: Steps 1–3, R104pt.
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis(vision §15.1, §19.1) · circle clean` `deps: none`
 
 **L1. Self-relation.** §19.1 step 1, Def 71: the point relates to itself. Formal: re-entry of the mark (Spencer-Brown, Kauffman: re-entry gives the imaginary value). [M]. Gathers: Steps 4–12, C15.
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis(vision §19.1; Spencer-Brown; Kauffman) · circle clean` `deps: L0`
 
 **L2. Oscillation.** Consequence of self-relation, the return into oneself (§19.3, §22.7). Formal: the four-beat cycle 1 → i → −1 → −i, a phase in an internal plane. [E] as mathematics; [M] as reading. Gathers: Kauffman re-entry, Step 111 (÷2, double cover 720°).
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis(vision §19.3, §22.7) · circle clean` `deps: L1`
 
 **L3. Pulse, ray, first measure.** §13.3, §17.1–17.5: the pulse goes out and returns in no time; the diameter; proto-distance. Measure = pulses, oscillations, waves, their presence and differences (§22.7). Formal: 1+1 order freedom, d'Alembert f(t−x)+g(t+x) (Step 80); wave equation as continuum limit of the causal counting operator (Steps 83, 93, 107). First unit of length = wavelength, of time = period ([M], 155.6). Gathers: Steps 80, 83, 93, 107, seam S_etalon.
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis(vision §13.3, §17; Steps 80, 83, 93, 107) · circle clean` `deps: L2`
 
 **L4. Time.** Presence (existence) of process; proto-process gives proto-time (§13.3, §22.7). Line: static → quasi-discrete → ever more fluid → accelerating to infinity in the limit; fluidity is time's essence (§15.3). Formal: the causal order's growth (P104-grow); light-clock reading (Step 106). [M] mixed. Gathers: Steps 88, 104–106, P88-ℐ as the formal counterpart of the «+1».
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis(vision §15.3, §22.7) · circle clean` `deps: L3`
 
 **L5. Turn and the angle.** Spin = bending of the potential: what a system does when a potential difference exists (§13.3, §17.4–17.5, §22.7). The ray related to itself: pole, pole, the line between: triangle, the angle, 2D (§22.1, 154.14 confirmed). Formal: equilateral triangle (154.12), three terms ⇔ three axes (154.4). [E] geometry + [M]. Gathers: Steps 111, 154.
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis(vision §22.1; Step 154) · circle clean` `deps: L3, 154.4`
 
 **L6. 2D merkaba.** The triangle related to itself: its links = its inverse (−½); hexagram (§22.3; 154.2, 154.10). [E].
+`kind THM · proof hand · data none · test post · confidence H · source our-result(154.2, 154.10) · circle clean` `deps: L5`
 
 **L7. Space.** Looking into one's centre as in a mirror, 90° (§22.4): exactly two regular lifts, octahedron (core, three axes) and stella octangula (two mirrored tetrahedra), hull cube; cube alone fills space; octahedra + tetrahedra fill it together (154.9–154.15). Turning: 24 coinciding orientations, smooth motion between (R154turn, adopted as working reading, T155 delta ≈ 0). Formal 3+1: Lorentz, light cone from 13 inputs (Steps 80–100), 4+1 excluded (Step 113). Gathers: Steps 109, 113, 154–155.
+`kind THM · proof hand · data none · test post · confidence M · source our-result(154.9-154.15); vision §22.4 · circle clean` `deps: L6`
 
 **L8. Light, the ocean.** Light is space; processes are time (Sasha, Step 107); the ocean of light (§15.5). Formal: Maxwell field; photon helicity ±1 = where oscillation is carried as a turn (155.7). Open: photon spin 1 vs spacetime ripple spin 2 (S_one, Step 108). Gathers: Steps 107–108.
+`kind INT · proof none · data cited-data · test post · confidence M · source our-synthesis(vision §15.5); cited(Maxwell) · circle clean` `deps: L7, 108`
 
 **L9. Growth and branching.** Rays multiply (two: 2D, three: 3D), then branch (§13.4); fractal radial multiplication (§15.4); «три, и просто повторяется». Formal: branching ⇒ homogeneity via same law at every point (Steps 112, R111stat); one root + same state ⇒ open universe, sign Ω_k > 0 (Step 110, grade C, the record's only own sign; size free). Gathers: Steps 110–112.
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis(vision §13.4, §15.4) · circle clean` `deps: L7, 110, 112`
 
 **L10. Matter: stable knots of light.** Vision §15.4: «устойчивые эквилибриумы движения энергии, и кристаллизацию во все более организованную материю»; §19.2: constants as stable variants. Formal, step by step:
 - [E] Knotted light exists in Maxwell's equations: Rañada 1989; Kedia, Bode, Dennis, Irvine 2013 («Tying knots in light fields»). Every field line closed, every two linked once (Hopf fibration). The linking number (Hopf invariant) is an integer and, for null fields, conserved as the knot moves (Step 81).
@@ -10580,14 +10597,17 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 - [M] Reading R156bind: the binding is self-relation itself. A field that does not act on itself is linear and its knots spread; a field that relates to itself has a nonlinear term, and that term is what can hold a knot whole. So matter = light that relates to itself strongly enough to keep its knot: a stable equilibrium of the motion of light (§15.4). In measured physics light acts on light only through quantum effects (light-by-light scattering, measured at ATLAS 2017), far too weak to bind a free knot; the record does not say what the stronger self-relation is. Open, seam S_bind.
 - [M] Reading R156int: integers of matter (how many particles, charge counts) = topological counts of knots (linking numbers), which cannot change smoothly. This fits the vision's «quasi-discrete» stage (§15.3) and the discrete orientations of L7. Candidate only.
 - Gathers: Steps 81, 116–117 (tetrahedra, flavour, U(1); colour absent from chain), 120 (torus, vesica). Grade D: no number.
+`kind INT · proof none · data cited-data · test post · confidence M · source our-synthesis(vision §15.4, §19.2); cited(Rañada 1989; Kedia et al. 2013; Skyrme 1961; Faddeev-Niemi 1997) · circle clean` `deps: L8`
 
 **Cascade ledger.** Inputs 13 (unchanged). New readings: R156bind, R156int (mixed). New seam: S_bind (what self-relation of light is strong enough to hold a knot). Contradictions found: 0. Own number: none; own sign: Ω_k > 0 (Step 110). Strongest next move toward a number: S_bind, since it would fix a scale (the knot's size) from the chain.
+`kind INT · proof none · data none · test post · confidence H · source our-result(ledger bookkeeping) · circle clean` `deps: L0-L10`
 
 **156.1 What holds the knot (Sasha 2026-12-19 01:08 MST; vision §22.8).** Words: «продолжающиеся колебания и волны? то есть дыхание вселенной, то есть продолжающееся самоотношение.»
 - [E] Prior art, measured: a structure that cannot stand still can be held by fast oscillation. Kapitza 1951: an inverted pendulum stands when its pivot vibrates fast enough. Paul trap (Nobel 1989): an oscillating field holds an ion no static field can hold. Optical lattices: standing light waves hold atoms. Oscillons and breathers: localized lumps of a nonlinear field that live long because they oscillate.
 - [M] Reading R156breath (Sasha's, adopted as the answer to S_bind's «what»): the knot is held not by a static force but by ongoing oscillation, self-relation that does not stop. Matter = a knot of light (turn, topology) held by breathing (oscillation). The two motions of 155.6 meet here without becoming one: the turn gives the knot, the oscillation holds it.
 - [E] Where a number could come from: dynamic holding works only when the oscillation is fast compared with the spreading (Kapitza condition), so the held size is set by the holding wave's length and strength. If the chain fixes the breathing's frequency, it fixes the knot's size. Not done; seam S_bind narrows to S_breath: what fixes the breathing's frequency and strength.
 - Status: mixed (his words + prior-art mechanism). Grade D. Inputs 13. Sasha 2026-12-19 01:37 MST on the reading «the turn ties the knot, the breathing holds it; the knot's size is set by the breathing's frequency»: «круто, берем» → R156breath adopted as working reading.
+`kind INT · proof none · data cited-data · test post · confidence M · source Sasha 2026-12-19 01:08 MST (vision §22.8); cited(Kapitza 1951; Paul trap) · circle clean` `deps: L10, 155.6`
 
 ## Step 157. Re-formalized through the breathing: matter = a knot held by breathing (Sasha 2026-12-19 01:11 MST: «ре-формализуй через это разрешение»)
 
