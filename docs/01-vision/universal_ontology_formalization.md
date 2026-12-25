@@ -10908,6 +10908,20 @@ Source: Step 173 (rule 173.1, mechanisms M1–M4); ledger row 1 (docs/01-vision/
 
 **Seam S_q (new, from 174):** what, besides pure geometric scaling, makes one nesting level from the previous (symmetry breaking, 172.3); the R₀·q^n route with the volume principle is refuted.
 
+### Step 175 — Charge from a confined photon: the Williamson–van der Mark check, our cell in place of their sphere, logged before comparison (2026-12-24 19:15 CST, draft, Evolver, autopilot) ⚖
+
+Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), §3 Eq. (3)–(5); Steps 163–164 (volume principle, octahedron), 169 (Compton size), 172.5; ledger row 3 (docs/01-vision/toe_preregistration.md); hole HC.
+
+**175.1 [E] Prior art, read from the paper.** W&vdM confine a photon of wavelength λ = λ_C to a sphere of diameter λ (V = (4π/3)(λ/2)³), take half its energy as electric (W_E = U/2V = ½ε₀E²), so ⟨E⟩ = √(6hc/(πε₀λ⁴)); they compare this with the Coulomb field of a point charge at the mean radius of energy transport r = λ/4π and get q = (1/2π)√(3ε₀ħc) ≈ 0.91 e, independent of the photon's energy. They state it depends on the field distribution and on the chosen radius. Recomputed here (q175.py): q/e = 0.91032. Equivalent form: q = e would need α⁻¹ = 16π³/3 = 165.4, against the measured 137.036.
+`kind THM · proof code · data fits · test post · confidence M · source cited(Williamson, van der Mark 1997) · circle clean` `deps: none`
+**175.2 [M] Our variant, chosen by a recorded principle, not by result.** The W&vdM sphere is their stated simplification («for simplicity we assume a sphere»). In our chain the cell is the one of greatest volume at fixed reach: the octahedron (163–164). Keep everything else of W&vdM unchanged (cavity diameter λ_C, so reach R = λ/2; r = λ/4π; uniform field; E = cB), and replace only the cavity: the octahedron inscribed in the same sphere (edge a = R√2) has V = (√2/3)a³ = (4/3)R³, which is 1/π of the sphere's volume. Since ⟨E⟩ ∝ V^(−1/2) and q ∝ ⟨E⟩ at fixed r, q_oct = √π · q_sph. No free parameter enters.
+`kind CND · proof code · data none · test prereg(this commit) · confidence L · source our-synthesis · circle clean` `deps: 163, 164, 169, 175.1`
+**175.3 [P] Pre-registered number.** q_oct/e = √π × 0.91032 = 1.6135 (script q175.py); equivalent α⁻¹ = 16π²/3 = 52.64. Failure condition (ledger row 3, written before comparison): the variant is refuted if |q/e − 1| > 1% (equivalently α⁻¹ outside 137.036 ± 1%). The comparison, made after this commit, takes one number, e (CODATA 2018, exact in SI). Strict reading: a miss here refutes the variant «octahedral cavity, W&vdM otherwise», not the idea that charge is a topological property of the confined photon.
+`kind CNJ · proof code · data none · test prereg(this commit) · confidence L · source our-result · circle clean` `deps: 175.2`
+**175.4 Tautology check.** The formula uses only ε₀, ħ, c and geometry; e and α enter only in the comparison. Note what the check shows: the Coulomb energy at the Compton radius over rest energy is α by definition, so «charge from a photon in a cavity» carries content only through a geometric factor; here that factor is the cavity's shape and the choice r = λ/4π, and both are borrowed from W&vdM, not derived from our chain (seam S_cavity). Clean as to inputs, thin as to meaning.
+
+**Seam S_cavity (new, from 175):** why the cavity's diameter is one Compton wavelength, why the effective radius is λ/4π, and why the field is uniform, all taken from W&vdM without derivation from the one act.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -10998,6 +11012,7 @@ Source: Step 173 (rule 173.1, mechanisms M1–M4); ledger row 1 (docs/01-vision/
 86. S_breath (Step 157): what fixes each knot's breathing frequency (mass = Compton frequency, R157mass); size ≈ ħ/mc fits the proton (ratio 4.00, Haramein coincidence flagged, foil only), fails for the electron as a radius.
 87. S_cell (Step 158): which cell (cube, octahedron, tetrahedron, stella pieces), boundary and mode rule the chain fixes for the breathing knots; to be written before any comparison with masses.
 88. S_q (Step 174): nesting as pure scaling R₀·q^n with q = √3 (volume principle, M2) pre-registered and refuted (no power within 1% of a measured ratio); what else makes the next level (broken conformal symmetry, 172.3) is open.
+89. S_cavity (Step 175): why the confined-photon cavity has diameter λ_C, effective radius λ/4π and a uniform field (borrowed from Williamson–van der Mark 1997, not derived from the chain); rule to be written before any new cavity is compared with e.
 
 ## Sources
 
