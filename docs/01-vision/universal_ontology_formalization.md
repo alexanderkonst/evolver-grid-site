@@ -10706,12 +10706,16 @@ Checked numerically: h/r = 0, 0.5, 1/√2, 1, 3 give 120°, 101.5°, 90°, 75.5�
 Source: vision §19.1 (step 3: «пульс превращается в луч который режет сферу ровно пополам, свет»), §19.4 («Есть концепт света но он тоже появляется… Первый пульс, колебание, которые прото-геометрически луч в беск малой точке»; «И прошлое, и это верно»), §15.5–15.6; ladder L3, L8 (Step 156).
 
 **161.1 The seam.** The vision names light at step 3 (the ray); the ladder names light at L8 (the ocean, Maxwell field, helicity ±1), after space (L7). Read alone, these disagree.
+`kind OBS · proof hand · data none · test post · confidence H · source our-synthesis(vision §19.1, §19.4; ladder L3, L8) · circle clean` `deps: Step 156, vision §19`
 
 **161.2 [E] What 1+1 already has.** At L3 the formal content is 1+1 order with d'Alembert solutions f(t − x) + g(t + x) (Step 80). Each part moves along a null line at the one speed: that is a light ray in the strict sense (a null geodesic), and it cuts the line into two halves, left and right. So the vision's step 3 is formally present at L3: ray, null, halving.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(d'Alembert; null geodesic); Step 80 · circle clean` `deps: Step 80`
 
 **161.3 [E] What 1+1 lacks.** The photon as physics knows it is a carrier of a turn: two helicities ±1, transverse to the ray. In 1+1 the field F has one component and no transverse direction: no propagating photon at all. In 2+1 there is one transverse polarization and no helicity pair. Only in 3+1 do the two helicities ±1 appear (standard count: d − 2 transverse states in d spacetime dimensions; 0, 1, 2 for d = 2, 3, 4).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(d−2 transverse states in d spacetime dims) · circle clean` `deps: 161.2`
 
 **161.4 [M] Reconciliation.** Light appears twice, as the vision itself says (§19.4, «both are true»): as the ray (L3: null line, pulse carried at one speed, the sphere halved) and as the field that carries the turn (L8: needs the transverse plane of L5 and the third direction of L7). The order of the ladder is forced by 161.3: the turn-carrying light cannot come before the angle and the volume. Proposed labels: L3 «Pulse, ray, proto-light»; L8 «Light as field (carrier of the turn)». Vision text unchanged.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 161.2, 161.3, vision §19.4`
 
 **161.5 Tautology check.** No number fitted; d − 2 is textbook.
 
@@ -10722,16 +10726,22 @@ Source: vision §19.1 (step 3: «пульс превращается в луч �
 Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/templates/theory-formalization.md.
 
 **162.1 [E] The horn torus has an exact field counterpart.** The field lines of a point dipole are r = C sin²θ (θ from the axis). Every line leaves the centre along the axis, swings around and returns to the centre along the axis; rotated about the axis, each line sweeps a closed surface pinched at the centre, a horn-torus topology (the horn torus proper has the circle profile r = 2R sinθ; same topology and the same tangency to the axis at the centre, different profile). One surface for every C > 0: nested at every size.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(point dipole field lines r=C sin²θ) · circle clean` `deps: none`
 
 **162.2 [E] The nesting has no preferred scale.** The dipole field falls as r⁻³ and has no length of its own, so the picture at size C and at size kC is the same picture enlarged. «Infinite degrees of nesting» is exact for this field; «growing» nesting would need a time dependence not in this picture.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(dipole field ∝ r⁻³, scale-free) · circle clean` `deps: 162.1`
 
 **162.3 [E] The centre.** At the centre the dipole field is not zero but singular (it grows without bound); at the spine–fan null of 159.1 the field is zero. Two different centres: a source point (dipole) and a still point (null). [O] Whether the vision's centre is one, the other, or both at once is open (§23.3 asks whether two figures resolve in the centre).
+`kind OBS · proof hand · data textbook · test post · confidence H · source cited(dipole singular at centre); our-result(159.1 null) · circle clean` `deps: 162.1, 159.1`
 
 **162.4 [M] «Everything is light».** Light as field and 3+1 are derived in the record (Steps 80–100, 161). Matter as a knot of light held by breathing is a reading (Steps 156–157, R156bind, R156breath); measured physics does not build the electron from photons. So «field from light» is [E/M]; «centre and matter from light» is [M/O].
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis; cited(Williamson & van der Mark 1997 as related) · circle clean` `deps: Steps 80–100, 156–157, 161`
 
 **162.5 [O] «A living holonic photon».** A photon in physics has no rest frame and no centre; a universe as one photon is not a physical photon but a reading of the vision's «light = self-relation» (§15.6). Kept as [O].
+`kind INT · proof sketch · data none · test post · confidence L · source our-synthesis(vision §15.6) · circle clean` `deps: vision §15.6`
 
 **162.6 [M] Imperfect forms.** Step 160: the lift passes through the ideal octahedron and does not stop there, so real forms near the balanced point are generically imperfect. Projection into 3D of the nested surfaces of 162.1 is not yet a derivation of any form.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: Step 160, 162.1`
 
 **162.7 Tautology check.** No number fitted. Haramein also uses the horn torus; per the standing rule, foil only, not support.
 
@@ -10739,6 +10749,7 @@ Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/te
 - [E] A light wave has one direction of travel and, at 90° to it, a plane in which its field turns (helicity ±1, Step 161): a line and a plane meeting at 90°, the same frame as the spine and fan of 159.1.
 - [E] The horn-torus figure is the point dipole (162.1): every line passes through the centre.
 - [M] So the pair fits: photon ↔ spine–fan frame (still point, field zero at the centre); horn torus ↔ dipole (source point, field unbounded at the centre). The two figures carry the two centres of 162.3, which is one candidate reading of «paradoxical but resolvable in the centre» (§23.3). [O] Not derived: a plane wave has no centre, so «architecture of the photon» here is the local frame of travel and turn, not a point object.
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis(Sasha question 13:13) · circle clean` `deps: 161, 159.1, 162.1, 162.3`
 
 **162.9 Prior art (one search, 2026-12-24 13:32 CST; excerpts, not full reads).** Photon and torus at the root are not new ideas:
 - Williamson & van der Mark, «Is the electron a photon with toroidal topology?», Ann. Fond. L. de Broglie 22:133 (1997): a photon confined to one wavelength in a toroidal loop gives charge of order e and half-integer spin. Directly bears on S_bind/S_breath (matter as knotted light).
@@ -10748,26 +10759,34 @@ Source: vision §24 (Sasha 2026-12-24 12:58 CST, two questions). Etalon: docs/te
 - D. Joó (IJISET 2020, 2023): horn torus with the cosmic inflection point at its centre.
 - Haramein (horn torus): foil only, per standing rule.
 What we have not found: the pair «light's travel–turn frame (spine–fan, still centre) + dipole horn torus (source centre)» as the two centres of one point, reached from self-relation through the triad and the 90° lift. To our knowledge that pairing is ours; the parts are not.
+`kind OBS · proof hand · data cited-data · test post · confidence M · source cited(WvdM 1997; Gauthier 2013; Rom. J. Phys. 51; Daeumler; Joó; excerpts, not full reads) · circle clean` `deps: none`
 
 **Seam S_centre (new):** source point or still point (162.3); a claim here would be the first that could go beyond accepted physics.
 
 **162.10 Sasha's answer on S_centre (2026-12-24 13:52 CST).** To the question «центр твоего видения один из них или оба сразу»: «Ну конечно оба!» Recorded as his reading [O]: the centre of the One Act is at once the still point (spine–fan null, field zero) and the source (point dipole, field unbounded). Not derivable in linear field theory, where a point is one or the other; this is where the chain first claims beyond accepted physics. Task opened: find a field configuration (likely nonlinear, cf. the missing self-interaction in links D→E) whose centre has both properties, or a measurable consequence of the claim.
+`kind INT · proof none · data none · test post · confidence L · source Sasha-verbatim(13:52, [O]) · circle clean` `deps: 162.3`
 
 **162.11 Prior art and data for «both at once» (2026-12-24 14:05 CST, prompted by Sasha's question «черно-белая дыра?»).** (a) [E] Solar Orbiter spine–fan nulls (Li, Solanki, Wiegelmann et al., A&A 702, A201, 2025; arXiv 2509.06792): field zero at the point and energy release concentrated there, but the energy flows in from the surrounding field; still point plus site of action, not a field source. Half of 162.10, measured. (b) [O→prior art] Black-to-white hole transition: H. M. Haggard & C. Rovelli, PRD 92, 104020 (2015), arXiv 1407.0989: collapse into a black hole, quantum tunnelling, emergence from a white hole. Absorption and emission in sequence, not at once; hypothetical, not observed. Nearest known physics to 162.10.
+`kind OBS · proof hand · data cited-data · test post · confidence M · source cited(Li, Solanki et al. A&A 702 A201 2025; Haggard & Rovelli PRD 92 104020) · circle clean` `deps: 162.10`
 
 ### Step 163 — Why at 90° and not along the way: the octahedron is a stationary point (2026-12-24 13:25 CST, draft, Evolver) 🌱
 
 Source: seam S_null («what holds the form at 90°», Step 160); Sasha 2026-12-24 13:18 CST: «пойдя по дороге, мы легко поймем почему в этой точке происходит что-то именно в ней (или на подступах и в ней, увидим), а не на протяжении всего преобразования… берись!». Vision §17.4 (the limit point is a ball), §22.4 («октаэдр как максимальное место»), §22.8 (breathing).
 
 **163.1 [E] Volume along the lift.** Keep the six vertices at one distance R from the centre (equal reach in every direction: the ball of §17.4) and write h = R sin φ, r = R cos φ. The antiprism's volume (prismatoid formula; midsection a regular hexagon of circumradius r√3/2) is V(φ) = 2√3 R³ sin φ cos² φ. Checked symbolically: V' = 0 at tan φ = 1/√2 (the 90° point of Step 160), V = 4/3 R³ there, V'' = −8 R³.
+`kind THM · proof code · data none · test post · confidence VH · source our-result(symbolic check) · circle clean` `deps: 160, vision §17.4`
 
 **163.2 [E] Why there and not along the way.** At the 90° point dV/dφ = 0: volume stops changing to first order. Everywhere else along the lift the volume changes at a finite rate; there it is stationary, and near it it changes only quadratically. So «in the point and on its approaches» (Sasha's words) is exact: the neighbourhood of the octahedron is where the form changes least for a given motion. Any rule that selects by volume, or any oscillation that spends longest where change is slowest, singles out this point and its surroundings.
+`kind THM · proof hand · data none · test post · confidence H · source our-result · circle clean` `deps: 163.1`
 
 **163.3 [E] Stiffness.** V''/V = −6 at the maximum. General result (checked symbolically): for V ∝ sinᵃφ cosᵇφ, V''/V at the maximum is −2(a + b). Here a = 1 (the one lifted direction) and b = 2 (the plane), so 6 = 2 × 3 = 2 × number of dimensions. Tautology check: 6 carries d = 3 and nothing new; no free constant entered.
+`kind THM · proof code · data none · test post · confidence VH · source our-result(symbolic check) · circle clean` `deps: 163.1`
 
 **163.4 [M] Breathing as the holding.** If the form oscillates around the volume maximum (R154turn, §22.8: ongoing self-relation), the octahedron is held as the centre of a breathing, not as a frozen shape: the motion passes through 90° (Step 160) and is pulled back to it. Restoring strength ∝ 6 in units set by the energy scale of the breathing. Under this reading, imperfect forms (§24) are the breathing's momentary shapes around the ideal one.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 163.2, R154turn, vision §22.8`
 
 **163.5 Open, honestly.** (a) Principle [M]: why the world would maximise volume at equal reach (candidate: §22.4 «максимальное место», §22.5 «куб… и есть объем»). (b) Inertia of the breathing: the frequency ω² = stiffness / inertia needs the inertia, which the chain does not yet give. (c) A number becomes a prediction only as a ratio: e.g. the breathing frequency of this mode against another mode of the same cell (route of Step 158.3, spectrum of the L7 cell). No own number yet; grade D → route to C sharpened: the cell's breathing modes about the volume maximum.
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 163.1–163.4`
 
 **Seam S_null → S_hold:** inertia of the breathing and the second mode to compare against.
 
