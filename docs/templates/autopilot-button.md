@@ -65,7 +65,8 @@ Every roadmap item carries one status line in this form, at the top of its entry
 | State | Meaning | What follows the state |
 |---|---|---|
 | **not started** | decided or asked, no work yet | (nothing) |
-| **in progress** | someone is on it | the issue or PR link (`#NNN`) |
+| **in progress** | a builder is on it **right now** (live run, or a PR younger than 6 h) | the issue or PR link (`#NNN`) |
+| **stalled** | nobody is building it right now | **on what**: dependency N / no builder / waits for content / waits for the judge; plus the move this pass made |
 | **blocked** | cannot move | **by what**: a person's yes, a date, a service, another item |
 | **done** | finished and checked, **and the judge wrote PASS** (§1.2) | the link to the result (file, PR, live page) and the link to the PASS verdict |
 | **dropped** | will not be done | **why** (in one line; Sasha's words if he said it) |
@@ -175,6 +176,7 @@ Sasha, 2026-12-22 22:21 CST: «Это важный инсайт», on «think th
 
 ## Changes
 - v0.7.0 · 2026-12-24 17:05 CST · §6 scoped autopilot (one part of the project), worked example Theory of Everything, on Sasha's request.
+- v0.8.0 · 2026-12-25 09:30 CST · Anti-stall: status «stalled» with reason, judge never skips on Vercel status, pile never freezes, builders always loaded (Sasha: «Учти этот баг в автопилоте»).
 - v0.7.1 · 2026-12-24 17:25 CST · §6 pointer to the parent level, autopilot-of-autopilots.md (Technology 214). Evolver.
 | Date | Version | Change |
 |---|---|---|
@@ -196,6 +198,14 @@ Sasha asked why the night of 21→22 Dec closed 2 rows (about 6%) when earlier n
 
 5. Follow [agent-engagement-strategy.md](../02-strategy/agent-engagement-strategy.md) (v1, 2026-12-22) every pass: split rows by kind of work across Claude, Codex, Gemini; never merge code without a review by a different agent (`@codex review` on Claude PRs); write which agent holds which part into the row status; log the four strategy metrics once a day.
 
+
+## Anti-stall (2026-12-25, after Sasha: «Почему давно в работе куча строк, уже несколько дней?… Почему мы застряли?» and «Учти этот баг в автопилоте»)
+
+The bug: 13 rows read «in progress» for days while one was being built. Four causes, each now a rule:
+1. **Status lied.** «In progress» covered rows that were parked. Rule: «in progress» only while a builder works on it now; everything else is **stalled** with the reason (§1.1). The brief counts «строится сейчас» and «стоят» apart.
+2. **The judge slept on a false signal.** It read Vercel «Account is blocked» as «site not live» and skipped every pass for two days; 7 finished rows waited. The live host is Lovable. Rule: Vercel status is never a reason to skip; a judge pass with rows waiting and no verdict is a failed pass; the Autopilot restarts the judge (run_now) after two such passes.
+3. **The pile froze rows.** Rows sent to the pile after two FAILs never moved, though Sasha answers nothing until 2027-01-05. Rule: the pile records, it never freezes; Evolver decides by its recommendation and moves the row.
+4. **Builders waited between passes.** Codex idle after each run, Lovable one row per pass with credits above the floor, whole-row dependencies (8c, 8e waited for all of 8b). Rule: every stalled row gets a move every pass (unblock, slice, other builder, or a decision); Codex always has 2–3 ready issues queued; Lovable up to 3 slices a pass while above the 15-credit floor; slice past a dependency instead of waiting for all of it.
 
 ## Player first (2026-12-22, Evolver; Sasha asked 11:56 MST «Считаешь нужным обновить наши эталоны и автопилот?»)
 
