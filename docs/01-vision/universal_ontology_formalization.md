@@ -10986,6 +10986,22 @@ Source: Sasha's reading [O] of 2026-12-24 22:28 CST (hole map, H10: «от кв�
 
 **Seam S_shape (new, from 177):** what in the act sets how fast the pulse smooths toward a sine with level (the law q_n, d_n); without it the vision's reading gives a direction, not a number.
 
+### Step 178 — The octave step q = 2 as a pump, not a hold: does a drive at twice the rate always feed the next level? Rule and failure written before the computation (2026-12-25 00:20 CST, draft, Evolver, autopilot) ⚖
+
+Source: Flower of Life drawings (docs/01-vision/toe_prior_art_flower_of_life.md, Sasha's file of 2026-12-24 22:37 CST: «Проработай и посмотри есть ли здесь важные ответы»), doubling of circles p.35–36, octave p.43; Steps 176–177 (hold window), 171; hole H10; ledger row 6. Landau & Lifshitz, *Mechanics* §27 (parametric resonance at Ω = 2ω).
+
+**178.1 [O] Input, prior art and vision.** The drawings halve the size of the circles at each inner level, so q = 2 per level (the octave); they also read a row of discrete circles as a sine. The vision's octave tables (Gurdjieff, Law of One) give unequal steps, not one q. This is prior art in mystical insight, not physical support.
+`kind DEF · proof none · data none · test none · confidence VH · source cited(FOL drawings; vision octave tables) · circle clean` `deps: 177.1`
+**178.2 [M] Claim C178 (reading to test).** A level driven by the next one at exactly twice its own rate (Ω/ω = q = 2) is not held still (Steps 176–177) but pumped: its amplitude grows. So the octave step is a birth or feeding step, and holds belong to ratios outside the band. Stated narrowly: at q = 2 the monodromy has |trace| > 2 for every shape and strength in the grid below.
+`kind CND · proof none · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 178.1, 176.1, 177.3`
+**178.3 [M] Rule (written first, no free parameter).** Same oscillator as 177.3, x'' + (1 + m(t)) x = 0, ω = 1, drive period 2π/q with q = 2 exactly. Shapes: sine, rectangular pulse train duty d = 0.05, and d = 0.5; equal RMS strength σ ∈ {0.1, 0.3, 0.75, 1.5}. For each of the 12 cells compute the trace of the monodromy (script q178.py, reusing the exact pulse matrices and RK4 of q177.py) and the growth exponent per drive period μ = ln of the larger |multiplier|. Code check, fixed now: for the sine at σ = 0.1 the small-strength theory (Landau–Lifshitz) gives μ ≈ πσ/(2√2) = 0.1111 per drive period; the script is trusted only if it lands within 15% of that.
+`kind DEF · proof code · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: 178.2, 177.3`
+**178.4 [M] Failure condition (written first).** C178 is refuted for a cell if |trace| ≤ 2 there (stable at q = 2); if any of the 12 cells is stable, «q = 2 always pumps» is refuted as stated and narrows to the cells that pump. If all 12 pump, C178 survives in the grid, with the exponents as its content. No measured number is compared; this is a statement about a model of the vision and the drawings, not about nature.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 178.3`
+**178.5 Tautology check.** No measured ratio enters. The result depends only on the Hill equation, the equal-RMS normalisation of 177.3 and the grid above, all fixed before the run. That a sine drive at 2ω pumps for weak strength is the textbook result, so a pass for the sine at σ = 0.1 is not news: the content is the strong-strength and sharp-pulse cells, where the Kapitza shift can detune the level out of the band.
+
+**Seam S_octave (new, from 178):** whether the drawings' non-uniform octave pattern (whole, whole, half, flip, …) fixes a sequence of ratios q_n for the nested levels; it needs its own rule before any computation (ledger row to come).
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11079,6 +11095,7 @@ Source: Sasha's reading [O] of 2026-12-24 22:28 CST (hole map, H10: «от кв�
 89. S_cavity (Step 175): why the confined-photon cavity has diameter λ_C, effective radius λ/4π and a uniform field (borrowed from Williamson–van der Mark 1997, not derived from the chain); rule to be written before any new cavity is compared with e.
 90. S_rate (Step 176): what in the act fixes the ratio of rates of neighbouring nesting levels and why it is ≥ 3 (a Kapitza hold is stable only for Ω/ω ≳ 3, Step 176); rule to be written before any such ratio is computed.
 91. S_shape (Step 177): what in the act sets how quickly the pulse of a level smooths from near-discrete to a sine with the level number (the law of d_n, hence of q_n); the vision gives only the direction.
+92. S_octave (Step 178): whether the non-uniform octave pattern of the drawings and the vision fixes a sequence q_n; q = 2 as pump is tested in 178, the sequence is not; rule to be written first.
 
 ## Sources
 
