@@ -117,7 +117,7 @@ The new village is a **copy of the template, not a clone of the data**:
 
 ### 2.5 What this does not decide
 
-- The data model (a `villages` table, residents, stewards): a build step, after Sasha's yes and a task card; no `supabase/` change here.
+- The data model (a `villages` table, residents, stewards): doc-to-data schema drafted in [create-schema.md](../specs/village/create-schema.md) (v0.1, docs only; no `supabase/` migration yet, awaits Sasha's yes and a task card).
 - Whether the five main places are fixed or a village can swap them: in the pile.
 - What a village is called to a player (the word «деревня» stays; the 8b rule bans grand names).
 
