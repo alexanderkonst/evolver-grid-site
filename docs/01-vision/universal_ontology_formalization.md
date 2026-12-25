@@ -11254,6 +11254,12 @@ Source: Steps 175, 181 (S_loop, ledger rows 3 and 9); vision L6–L7 (the star h
 **184.5 Tautology check.** No measured number enters the rule; e enters only in the comparison. α_eff is again a pure ratio of lengths and volumes.
 **184.6 Ledger (T155, before the run).** Inputs: Petrie-hexagon rule (my reading of L6–L7), perimeter λ_C/2 and uniform field (borrowed). Own number: one, q/e for N = 6, to be logged in commit A, compared in commit B.
 
+**184.7 [P] Result.** Code check: sphere control 0.91032 e reproduced; family law holds to 4·10⁻¹⁶ relative (N = 3, 4, 6). N = 6 (the rule): R = 0.058926 λ_C, r = 0.047825 λ_C, V = 2.728·10⁻⁴ λ_C³, q = 14.404 e, α_eff⁻¹ = 0.661 against 137.036. Family: N = 3 gives 20.371 e, N = 4 gives 17.642 e (Step 181), N = 6 gives 14.404 e. Numeric check of the mean distance along an edge: agrees to 10⁻¹⁰.
+`kind CNJ · proof code · data refuted · test pre · confidence VL · source our-result · circle clean` `deps: 184.2`
+**184.8 Verdict.** C184 refuted by the failure condition written in 184.3 (|q/e − 1| = 1340%); the run is valid (control and law checks pass). A pre-registered miss, as expected in 184.4. Diagnosis: with perimeter fixed at λ_C/2, q/e falls only as N^(−1/2); equality with e would need N ≈ 1245 edges (4·17.64²), not one cell with its 6, 4 or 3 edges. So the family «one octahedral cell, edge circuit, perimeter λ_C/2, uniform field» is closed as a route to e: the choice of path moves the answer by a factor of 1.4 only, the gap is a factor 14 to 20. Together with Steps 175 and 181 (cavity readings 0.91, 1.61, 17.6 e and now path readings 14.4–20.4 e) the remaining free parts are the borrowed perimeter λ_C/2 and the uniform field, not the path.
+`kind CND · proof code · data refuted · test pre · confidence M · source our-result · circle clean` `deps: 184.7, 181.6`
+**184.9 Ledger (T155) and what the step gives.** Own number: q/e = 14.404 (N = 6), pre-registered (rule in commit dbaf6cc), missed. Contradictions: none. New content: the scaling law q ∝ N^(−1/2) for the family (a known-law step, built into our chain), and the narrowing of HC to S_perimeter. Not closed.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
