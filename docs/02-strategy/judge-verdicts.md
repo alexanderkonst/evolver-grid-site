@@ -475,6 +475,15 @@ Checked: PR [#771](https://github.com/alexanderkonst/evolver-grid-site/pull/771)
 <a id="row-18"></a>
 ## Row 18 · Knowledge graph: import the 495 concepts and groom
 
+### 2026-12-25 09:40 MST · PASS
+Checked: [alexanderkonst/knowledgegraph](https://github.com/alexanderkonst/knowledgegraph) folder `row-18-concepts/` (commit 141c2cf, 4 files, 496 added lines, nothing else touched), against [graph files in this repo](../core/synthesis/graph/README.md). Docs and data only. Third pass; the two earlier FAILs were about the load, which is now done.
+
+- **Contract** (Когда ищу понятие в графе знаний · Было: граф не знал 495 понятий · Стало: могу открыть узел понятия в графе, один узел на понятие, ссылка на его дом в корпусе): **PASS.** `nodes.csv` in the graph repo has 495 rows, 495 unique ids; each has a home path and one `homed_in` edge; all 25 home files exist on main (tree check). The three CSV files are byte-identical to the ones the checker passed in this repo (`cmp`).
+- **Accept: 495 nodes present: PASS.** Counted in the graph repo itself. **No orphan nodes: PASS.** 0 of 495 without an edge; 0 edges point to an unknown id (1,566 edges, 156 anchors). **Link check passes: PASS** (endpoints resolve; the 47 `merged_into` targets all exist). **Graph and corpus agree on names: PASS** (same files as the verified export; names matched the inventory in the 19:28 pass). **Duplicates merged:** logical merge, 47 rows marked, 448 distinct concepts, decision written in the README; accepted.
+- **Existing notes and ToE nodes untouched: PASS.** The commit adds only the new folder.
+- **1 · n.a. 2 · n.a. 3 · PASS (not touched). 4 · PASS** (plain README with thin spots: 36 ToE links are marked guesses). **5 · docs bar PASS. 6 · not applicable, docs and data only.**
+- Note (not a fail): the load was done by Evolver itself, not by the builder; the judge did not build it. Only 182 of 495 nodes have a concept-to-concept or ToE link; the README says so.
+
 ### 2026-12-19 22:58 MST · FAIL
 Checked: PR [#793](https://github.com/alexanderkonst/evolver-grid-site/pull/793) (merged 22:46 MST): [graph README](../core/synthesis/graph/README.md). Second pass.
 
