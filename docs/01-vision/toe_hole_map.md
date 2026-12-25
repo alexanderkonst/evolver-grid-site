@@ -14,12 +14,12 @@ Sasha 2026-12-24 15:03 CST asked for «строгость, четкая посл
 | 7 | star lifted → three axes, space (L7) | Steps 154–155, 161, 163, 167, 168 | [E] given the lift | why the lift happens (H7) |
 | 8 | space filled with oscillation → light (L8) | Steps 81, 161 | [E] given P81 | P81 assumptions (H8) |
 | 9 | rays multiply and branch (L9) | vision | [O] | not formalised (H9) |
-| 10 | knot of light held by breathing → matter (L10) | Steps 157, 162–165, 169–174 | [M] | S5 knots do not hold (Rañada); S_hold (171: fullness ripple holds, which ripple?); S_breath; cell size → nesting level (172.5); narrowed by Step 174: q = √3 by the volume principle pre-registered and missed, pure scaling R₀·q^n refuted; open S_q: what breaks the scale (172.3). Readiness R5, test miss (H10) |
+| 10 | knot of light held by breathing → matter (L10) | Steps 157, 162–165, 169–174 | [M] | S5 knots do not hold (Rañada); S_hold (171: fullness ripple holds, which ripple?); S_breath; cell size → nesting level (172.5); narrowed by Step 174: q = √3 by the volume principle pre-registered and missed, pure scaling R₀·q^n refuted; narrowed again by Step 176: a ripple hold between levels needs a rate ratio q ≳ 3 (√3 sits in the resonance band Ω ≈ 2ω); open S_q, S_rate: what breaks the scale (172.3) and sets a ratio ≥ 3. Readiness R5, test miss (H10) |
 | C | constants from the act | Steps 157, 169, 175 | open | S6: no constant derived; Step 175: W&vdM charge ratio with octahedral cavity pre-registered and missed (q/e = 1.61; their sphere 0.91); open S_cavity: derive cavity size, radius, field shape from the act. Readiness R5, test miss (HC) |
 | X | centre both stillness and source | Steps 162, 170; vision §25 | [O] beyond physics; time-split form [E] | simultaneity (HX) |
 
 ## Queue (nearest to a number first)
-1. H10: Step 174 refuted pure geometric nesting (q = √3, miss); next route: what breaks the conformal scale between levels (S_q, 172.3), rule written before computing.
+1. H10: Step 174 refuted pure geometric nesting (q = √3, miss); Step 176 stated the window for q (≥ 3 for a ripple hold). Next route: what breaks the conformal scale and gives a ratio in that window (S_q, S_rate, 172.3); the act or the vision must supply it, rule written before computing.
 2. HC: Step 175 closed the octahedral-cavity W&vdM route (miss); next: derive cavity size, radius and field shape from the act (S_cavity), rule written before computing.
 3. H7: why the lift happens (dynamics of the cycle).
 4. H6, H5, H3, H2, H4, H8, H9 in that order.

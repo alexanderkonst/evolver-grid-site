@@ -10928,6 +10928,23 @@ Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), §3 Eq. (3)–(5); Steps 
 
 **Seam S_cavity (new, from 175):** why the cavity's diameter is one Compton wavelength, why the effective radius is λ/4π, and why the field is uniform, all taken from W&vdM without derivation from the one act.
 
+### Step 176 — What a hold between nesting levels needs: the rate ratio must be well above 2, so q = √3 sat inside a resonance band (2026-12-24 20:10 CST, draft, Evolver, autopilot) ⚖
+
+Source: Step 171 (Kapitza hold by a fast ripple), 169.1 (period T = κR/c), 174.7 and seam S_q (88); hole H10; Landau & Lifshitz, *Mechanics* §27 (parametric resonance) and §30 (Kapitza). Not a number: a bound on any q that the act may later give.
+
+**176.1 [M] Setting.** If the level n+1 holds the level n through a fast ripple (Step 171), the outer cycle is a slow oscillator of frequency ω and the inner ripple has frequency Ω. By 169.1 both periods are κR/c with the same geometry factor κ, so Ω/ω = R_n/R_(n+1) = q. The mapping is a reading, not derived.
+`kind INT · proof hand · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 169.1, 171, 172.5`
+**176.2 [E] The model that carries it.** The slow oscillator with a modulated stiffness, x'' + (ω² + ε cos Ωt) x = 0 (Mathieu equation), is the standard case of both effects: for Ω ≫ ω the averaged frequency is ω_eff² = ω² + ε²/(2Ω²) (Kapitza), and near Ω = 2ω/k (k = 1, 2, …) the motion grows without bound (parametric resonance, L&L §27).
+`kind THM · proof code · data 5σ/textbook · test post · confidence VH · source cited(Kapitza 1951; Landau, Lifshitz 1976) · circle clean` `deps: none`
+**176.3 [E] Numbers (script q176.py, one-period monodromy by RK4).** Slow frequency ω = 1, ripple strength set so that the Kapitza shift of ω² is 5% or 30%. Ω/ω = √3 ≈ 1.732: unstable (trace 2.02 and 3.25, limit 2); Ω/ω = 2: unstable; Ω/ω = 3: stable, error of the Kapitza formula +2.1% and +24.7%; Ω/ω = 5: +0.5% and +2.9%; Ω/ω = 10: +0.1% and +0.6%; Ω/ω = 30: ≤0.1%.
+`kind OBS · proof code · data none · test post · confidence H · source our-result · circle clean` `deps: 176.2`
+**176.4 [M] Consequence for q.** Under 176.1 the hold needs q ≳ 3 to be stable at all and q ≳ 5 to be well described by the averaged force. The factor √3 of Step 174 lies in the first resonance band: even before the comparison, M2 as a holding mechanism between levels was not viable at that strength. So S_q gets a sharper form: the act must supply a ratio of sizes of at least about 3 between neighbouring levels, or levels that are not neighbours in this sense. Caution, not a choice: taking every second level of M2 gives q = 3, exactly at the edge (error +25% at the larger ripple); that would be a number picked after seeing the window, so it is not taken.
+`kind CND · proof code · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 176.1, 176.3, 174.7`
+**176.5 Tautology check.** No measured ratio entered; the bound comes from the oscillator and from 169.1. Post-hoc: it was found after the M2 miss, so it earns no test credit (ledger row 4: test post) and it is not claimed as an explanation of the miss, only as a constraint on what may be tried next.
+**176.6 Ledger (T155).** Inputs: none new; the one new reading is 176.1 (rate ratio = size ratio, same κ). Own number: none; a bound (q ≳ 3). Contradictions: none. H10 narrowed again: the allowed window for q is now stated. Not derived: which mechanism of the act gives a ratio in the window (needs the symmetry breaking of 172.3), and whether levels hold each other by a ripple at all (S_hold).
+
+**Seam S_rate (new, from 176):** what in the act sets the ratio of rates of neighbouring levels, and why it should be ≥ 3; the volume principle alone gives √3 and is excluded as a holding ratio.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11019,6 +11036,7 @@ Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), §3 Eq. (3)–(5); Steps 
 87. S_cell (Step 158): which cell (cube, octahedron, tetrahedron, stella pieces), boundary and mode rule the chain fixes for the breathing knots; to be written before any comparison with masses.
 88. S_q (Step 174): nesting as pure scaling R₀·q^n with q = √3 (volume principle, M2) pre-registered and refuted (no power within 1% of a measured ratio); what else makes the next level (broken conformal symmetry, 172.3) is open.
 89. S_cavity (Step 175): why the confined-photon cavity has diameter λ_C, effective radius λ/4π and a uniform field (borrowed from Williamson–van der Mark 1997, not derived from the chain); rule to be written before any new cavity is compared with e.
+90. S_rate (Step 176): what in the act fixes the ratio of rates of neighbouring nesting levels and why it is ≥ 3 (a Kapitza hold is stable only for Ω/ω ≳ 3, Step 176); rule to be written before any such ratio is computed.
 
 ## Sources
 
