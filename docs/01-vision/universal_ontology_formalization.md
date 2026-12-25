@@ -10920,6 +10920,12 @@ Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), §3 Eq. (3)–(5); Steps 
 `kind CNJ · proof code · data none · test prereg(this commit) · confidence L · source our-result · circle clean` `deps: 175.2`
 **175.4 Tautology check.** The formula uses only ε₀, ħ, c and geometry; e and α enter only in the comparison. Note what the check shows: the Coulomb energy at the Compton radius over rest energy is α by definition, so «charge from a photon in a cavity» carries content only through a geometric factor; here that factor is the cavity's shape and the choice r = λ/4π, and both are borrowed from W&vdM, not derived from our chain (seam S_cavity). Clean as to inputs, thin as to meaning.
 
+**175.5 [P] Comparison (made after commit 2d63580 logged q_oct/e).** e is the CODATA value; q_oct/e = 1.6135 (+61.3%); the unchanged W&vdM sphere gives 0.9103 (−9.0%). Neither is within 1%. In α⁻¹ terms: octahedral cavity 52.64, sphere 165.37, measured 137.036 (script q175.py).
+`kind CNJ · proof code · data refuted · test miss · confidence VL · source our-result · circle clean` `deps: 175.3`
+**175.6 Verdict, by the rule written first.** The variant «W&vdM with the octahedral cavity of the volume principle» is refuted (|q/e − 1| = 61% > 1%). It is also farther from e than the sphere they chose, so the volume principle does not repair their 9% gap; it widens it. Not tested: the idea that charge is a topological property of a confined photon, and any other cavity. No cavity factor is back-fitted to reach 1 (that would be a fitted number, circle = fitted). Strength: a single ratio with a 1% window has a chance of about 2% of a random hit, so the miss is expected, not surprising.
+`kind CND · proof code · data refuted · test miss · confidence H · source our-result · circle clean` `deps: 175.5, 175.3`
+**175.7 Ledger (T155).** Inputs: no new free parameter; borrowed unmotivated choices: cavity diameter λ_C, r = λ/4π, uniform field. Own number: one (q_oct/e), pre-registered, missed. Contradictions: none inside the chain. H C narrowed, not closed: the route «field ratio in a cavity» needs the three borrowed choices derived from the one act first (S_cavity, 89).
+
 **Seam S_cavity (new, from 175):** why the cavity's diameter is one Compton wavelength, why the effective radius is λ/4π, and why the field is uniform, all taken from W&vdM without derivation from the one act.
 
 ## Open seams (next tasks)
