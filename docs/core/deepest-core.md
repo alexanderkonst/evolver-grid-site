@@ -2,7 +2,7 @@
 
 > **Enrichment command:** Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`. ([etalon-protocol.md §7](etalon-protocol.md))
 
-`Kind: Sasha's own synthesis (hand drawing), transcribed by Evolver · Status: his drawing and words verbatim; readings marked «reading uncertain» wait for his check; Evolver's interpretation marked *(Evolver, interpretation)* · Template: documentation_etalon rules 1–7 + integral-synthesis (transcription of a sheet, as great-synthesis-2026-12.md) · Version: v1.0 · Shift check: unknown`
+`Kind: Sasha's own synthesis (hand drawing), transcribed by Evolver · Status: his drawing and words verbatim; all readings confirmed by Sasha 2026-12-24 22:23 CST; Evolver's interpretation marked *(Evolver, interpretation)* · Template: documentation_etalon rules 1–7 + integral-synthesis (transcription of a sheet, as great-synthesis-2026-12.md) · Version: v1.2 · Shift check: unknown`
 
 > Sasha, 2026-12-24 17:08 CST, verbatim: «И добавим когерентности проекту. У меня собралось понимание самого глубокого ядра. Разбирай, документируй.»
 
