@@ -49,6 +49,28 @@ test.describe("DoD 1 · one next-move glow", () => {
 });
 
 test.describe("DoD 2 · map, rail chip and pane row name the same move", () => {
+  test("after Later the mounted rail agrees with the map and pane", async ({ page }, info) => {
+    await openGuest(page, "/game/journey");
+    const chips = page.locator('nav[aria-label="Village"] button[data-place-state="next"]');
+    await expect(chips.first()).toBeAttached();
+    const call = page.locator(".qb__call");
+    await call.getByRole("button", { name: "Later" }).click();
+    await expect(call).toHaveAttribute("data-moon-call", "later");
+    // Read the persistent rail before loading a fresh map from the saved answer.
+    const rail = await chips.evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")?.toLowerCase()));
+    await openGuest(page, "/village");
+    const move = await mapMove(page);
+    expect([...new Set(rail)]).toEqual([move.place.toLowerCase()]);
+    await shot(page, info, "map-after-later");
+
+    const href = await page.locator('nav[aria-label="Places"] [data-place-state="next"] a').first().getAttribute("href");
+    await openGuest(page, href!);
+    await openPane(page);
+    const row = page.locator('#vl-rooms .vl-rooms__row[data-room-state="next"]');
+    await expect(row).toHaveCount(1);
+    expect((await row.innerText()).replace(/\s+/g, " ").toLowerCase()).toContain(move.title.toLowerCase());
+  });
+
   test("map card, rail chip and pane row agree", async ({ page }, info) => {
     await openGuest(page, "/village");
     const move = await mapMove(page);
