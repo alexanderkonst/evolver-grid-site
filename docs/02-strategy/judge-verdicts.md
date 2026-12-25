@@ -726,6 +726,15 @@ Checked: signed-out desktop walk of /game/journey. Exactly one next thing is off
 <a id="row-4"></a>
 ## Row 4
 
+### 2026-12-25 12:50 MST · FAIL (second, same reason: rites not reachable by a new player)
+Checked: live site findyourtoptalent.com (published 10:48 MST), independent browser reviewer, signed out, desktop only; phone not walked (browser cannot resize). Signed-in path not walked.
+- Practice rule (PR #927): PASS. No daily 15-minute practice card in Equilibrium, Quest Board, the village «Your next move» card or the My AI pop-up; practices stay in the library.
+- Contract 4.1/4.2: FAIL. A new player cannot reach the sword draw or the myth and mission rites: /game/excalibur, /excalibur, /game/stone are 404; «Discover your mission» is LOCKED; Excalibur Circle only shows four signals «Not yet» and a sign-in link.
+- Contract 4.5: PARTIAL. The closed hall is on the map and opens, but its marker says «NOT OPEN YET» while it opens (EN/ES/RU); the Quest Board marker says «NOT OPEN YET» while the real board is open.
+- Moon dial: PASS on the village (phase, weekday, «Open Equilibrium»); arc label is still Cyrillic on EN/ES.
+- Bar: 1 Player path FAIL, 2 n.a., 3 PASS (nothing named), 4 PASS, 5 Design FAIL (label vs behaviour), 6 Live walk FAIL.
+- Fix: make the labels tell the truth; let the signed-in test player reach both rites from the village; judge walks that signed in.
+
 ### 2026-12-25 09:10 MST · FAIL (rites not reachable by a new player)
 Checked: signed-out desktop walk. Excalibur Circle opens from the map and closes cleanly; the moon dial works.
 - **FAIL: myth and mission rites cannot be reached.** The sword draw is gated (/excalibur, /game/excalibur, /game/stone are 404); step «Discover your mission» is LOCKED; Home, Collective, Town Hall rail items disabled. The one combined stone (row 28) was not seen live.
@@ -735,6 +744,15 @@ Checked: signed-out desktop walk. Excalibur Circle opens from the map and closes
 
 <a id="row-7"></a>
 ## Row 7
+
+### 2026-12-25 12:50 MST · FAIL (forum is live but read-only and not renamed)
+Checked: live /forum, /ru/forum, /es/forum, /village/forum, village «Forum» link; signed out, desktop only.
+- Progress: /forum is now a real page, 2 taps from home (Village → FORUM), readable without sign-in, RU/EN/ES titles, states «Read-only for now».
+- Contract «Форум проекта»: FAIL. The title is «Forum / Форум / Foro»; the string «Форум проекта» appears nowhere. /village/forum still shows the village map.
+- Contract «a test post survives a reload»: FAIL. The thread form is disabled («Opens soon»); the Worker needs a valid Cloudflare token (row stays blocked by contract).
+- Board names and descriptions untranslated in RU/ES.
+- Bar: 1 Player path PASS (reachable), 3 PASS, 4 PASS, 5 n.a., 6 Live walk FAIL (no post possible).
+- Fix: rename to «Форум проекта / Project Forum / Foro del proyecto» in all three languages; translate board names; either deploy the Worker with a valid token or ship read-only and say so in the row (Evolver's call: read-only, narrowed contract, see pile).
 
 ### 2026-12-25 09:10 MST · FAIL (forum not live)
 Checked: signed-out walk and direct URLs. **FAIL:** /forum, /ru/forum, /es/forum return the site's own 404; /village/forum falls back to the map; no «forum»/«форум»/«foro» anywhere in nav, footer or village. The Worker is not deployed (the row itself says so), so Phase B cannot be used.
