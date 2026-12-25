@@ -11239,6 +11239,21 @@ Source: docs/01-vision/toe_meta_study_scale.md §R3 (KAM / Douady–Couder: surv
 
 **Seam S_circle (new, from 183):** whether the KAM reason (golden ratio most robust) shows up when the levels are coupled nonlinearly (circle map or coupled Hill chain) instead of one linear level; needs its own rule first, and the coupling must come from the act (S_equal, S_rate).
 
+
+### Step 184 — Cavity path from the act: which closed path of the octahedral cell carries the confined light? Rule and failure written before the computation (2026-12-25 13:10 CST, draft, Evolver, autopilot) ⚖
+
+Source: Steps 175, 181 (S_loop, ledger rows 3 and 9); vision L6–L7 (the star has six rays, the lift gives three axes); hole HC. H10 was taken in Steps 182–183, so this pass rotates to HC (queue item 2, S_loop). Link kind: «выведено из акта» for the path choice (if the claim stands), «known law built into the chain» for the W&vdM charge formula.
+
+**184.1 [M] Claim C184 (reading to test).** In Step 181 the closed path of the light was chosen by me (a square equator, one of several). The act has a candidate rule of its own: the star has six rays (L6) and the lift keeps all six as the vertices of the cell (L7, Step 163), so the light that «relates the whole figure to itself» must visit every ray tip once and return: a Hamiltonian circuit of the octahedron along its edges, the Petrie hexagon, N = 6 edges. Triangle (N = 3, one face) and square equator (N = 4, two axes only) visit only part of the six tips and are excluded by this rule. Only the path is changed from Step 181; the borrowed parts (perimeter λ_C/2, uniform field, E = √(hc/(λ_C ε₀ V)), q = 4πε₀Er²) stay as they were, and are flagged as borrowed.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 181.2, 163, vision L6–L7`
+**184.2 [M] Rule (written first, no free parameter).** Edge a = R√2 (R = vertex distance from the centre), perimeter 6a = λ_C/2, so R = λ_C/(12√2). V = (4/3)R³. r = mean distance from the centre of the points of the path (every edge has the same mean, so r/R is that of Step 181). Then q = 4πε₀Er² with E as above. Script q184.py. Also fixed now, as a family statement: for an N-edge edge circuit of one octahedron with perimeter λ_C/2, q ∝ √N⁻¹, i.e. q/e = (q/e)₁₈₁·√(4/N); reported for N = 3, 4, 6.
+`kind DEF · proof code · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: 184.1, 181.3`
+**184.3 [M] Failure condition (written first).** |q/e − 1| > 1% (α_eff⁻¹ outside 137.036 ± 1%) for N = 6: C184 is refuted. The family statement is refuted if any N-edge circuit with N ∈ {3, 4, 6} breaks the √(4/N) law by more than 10⁻⁹ relative (code check). Code check also: the sphere control of Step 181 (0.9103 e) must reproduce, else the run is void.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 184.2`
+**184.4 Honest expectation, stated before the run.** From Step 181 the scaling is already visible by hand: q ∝ r²/√V ∝ R²/R^(3/2) = √R, and R shrinks from λ_C/(8√2) to λ_C/(12√2), so I expect q/e ≈ 17.64·√(4/6) ≈ 14.4, a miss. The number is therefore not a surprise test; the step is worth running because it closes the whole family «one cell, edges only, perimeter λ_C/2» in one sentence and shows how far this family is from e (about a factor 14 to 20), which tells the next step that the borrowed perimeter or the one-cell assumption has to go, not the choice of path.
+**184.5 Tautology check.** No measured number enters the rule; e enters only in the comparison. α_eff is again a pure ratio of lengths and volumes.
+**184.6 Ledger (T155, before the run).** Inputs: Petrie-hexagon rule (my reading of L6–L7), perimeter λ_C/2 and uniform field (borrowed). Own number: one, q/e for N = 6, to be logged in commit A, compared in commit B.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11338,6 +11353,7 @@ Source: docs/01-vision/toe_meta_study_scale.md §R3 (KAM / Douady–Couder: surv
 95. S_loop (Step 181): which closed path of the octahedral cell carries the confined light and why its length is λ_C/2; with cell tied to the loop (square equator) the charge came out 17.6 e, so q/e depends on this choice (q ∝ r²/√V) and the act must fix it; rule first, before any comparison with e.
 96. S_ruler2 (Step 182): if adjacent terms of the 2–3 table (Plato) do not hold, which spacing (every k-th term) would be the ratio of neighbouring layers, k from the act; rule first.
 97. S_circle (Step 183): do the golden recursion and the KAM reason show up when levels are coupled nonlinearly (circle map, coupled Hill chain), with the coupling from the act (S_equal, S_rate); rule first.
+98. S_perimeter (Step 184): why the path of the confined light has length λ_C/2 (borrowed from W&vdM) and why a single cell carries it; the family «one cell, edge circuit, perimeter λ_C/2» is checked in 184, the perimeter and the one-cell assumption are the open parts; rule first.
 
 ## Sources
 
