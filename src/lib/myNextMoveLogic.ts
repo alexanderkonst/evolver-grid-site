@@ -5,7 +5,7 @@
  * 
  * Sequence:
  * 1. GROW → Profile completion first (ZoG → ZoG Profile Read → QoL → Resources → Mission)
- * 2. LEARN → Ongoing forever (Library → Growth Paths → Skill Trees)
+ * 2. LEARN → Ongoing forever (Growth Paths → Skill Trees)
  * 3. One-time nudges: ZoG Profile read → nudge BUILD, Resources done → nudge COLLABORATE
  */
 
@@ -48,13 +48,13 @@ export interface NudgeState {
  * 
  * Logic (from module_taxonomy.md):
  * 1. GROW first: ZoG → QoL → Resources → Mission
- * 2. LEARN forever: Library → Growth Paths → Skill Trees
+ * 2. LEARN forever: Growth Paths → Skill Trees
  * 3. One-time nudges when milestones hit
  */
 export function getNextRecommendation(
     completion: ProfileCompletionState,
     nudges: NudgeState
-): { primary: Recommendation; nudge?: Recommendation } {
+): { primary: Recommendation | null; nudge?: Recommendation } {
     // Phase 1: GROW (Profile Completion)
     if (!completion.hasZoG) {
         return {
@@ -186,20 +186,7 @@ export function getNextRecommendation(
         };
     }
 
-    // Default: Explore Practice Library (infinite rabbit hole)
-    return {
-        primary: {
-            id: 'library',
-            type: 'learn',
-            space: 'learn',
-            title: 'Explore Practice Library',
-            description: 'Discover practices, frameworks, and growth paths tailored to your genius',
-            path: '/game/learn/library',
-            ctaLabel: 'Explore Library',
-            icon: 'book',
-            priority: 'primary',
-        },
-    };
+    return { primary: null };
 }
 
 /**

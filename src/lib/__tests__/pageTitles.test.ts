@@ -29,7 +29,6 @@ describe("getPageTitle", () => {
     expect(getPageTitle("/game/journey")).toBe("Quest Board");
     expect(getPageTitle("/game/learn/genius-assessment/step-1")).toBe("Character Creation");
     expect(getPageTitle("/game/learn/qol-results")).toBe("Save Point / Level");
-    expect(getPageTitle("/game/learn/today")).toBe("Daily Quests");
     expect(getPageTitle("/game/learn/paths")).toBe("Skill Tree");
     expect(getPageTitle("/game/learn")).toBe("Training");
     expect(getPageTitle("/game/marketplace")).toBe("Market");

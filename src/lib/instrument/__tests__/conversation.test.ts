@@ -11,7 +11,7 @@ it("restores the same player's conversation and chips after a reload", async () 
   try {
     const messages: DialogueMessage[] = [
       { role: "player", text: "Launch a cohort.", buttons: [] },
-      { role: "ai", text: "Start with a short practice.", buttons: validateButtons(["practice:breathwork"]) },
+      { role: "ai", text: "Open your journey.", buttons: validateButtons(["route:journey"]) },
     ];
     const beforeReload = await import("../conversation");
     beforeReload.writeConversation("player", messages);

@@ -2,7 +2,7 @@
  * Your AI button catalog (ai-familiar_tracker.md §20.2 c, §20.4 step 1).
  *
  * The model proposes; this fixed catalog executes. Your AI may only answer with ids from
- * this list. Every id maps to something that already exists in the app: a route, a practice,
+ * this list. Every id maps to something that already exists in the app: a route,
  * or the nearest in-app doorway of a Phase Shift Library technology. Unknown ids are dropped
  * by `validateButtons`. Labels are the catalog's, never the model's.
  *
@@ -67,27 +67,6 @@ export const YOUR_AI_CATALOG: YourAiCatalogEntry[] = [
     label: "Open my journey",
     when: "the player asks where they are overall or what the whole path looks like",
     to: "/game/journey",
-  },
-  {
-    id: "route:library",
-    kind: "route",
-    label: "Open the library",
-    when: "the player wants to learn, watch or read before going further",
-    to: "/library",
-  },
-  {
-    id: "practice:todays-practice",
-    kind: "practice",
-    label: "Today's practice",
-    when: "the player feels stuck, drained or scattered and needs one small thing to do now",
-    to: "/game/learn/today",
-  },
-  {
-    id: "practice:breathwork",
-    kind: "practice",
-    label: "Breathwork and activations",
-    when: "the player is tense, overthinking or asks for a way to settle before answering",
-    to: "/library/foundational-videos",
   },
   {
     id: "pst:15-complete-seeing",

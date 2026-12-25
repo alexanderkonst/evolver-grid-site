@@ -4,7 +4,7 @@ import { validateButtons } from "@/data/yourAiCatalog";
 import { ConversationSuggestion } from "../ConversationSuggestion";
 
 it("a suggestion click replies with its label and only Go navigates", () => {
-  const [suggestion] = validateButtons(["practice:breathwork"]);
+  const [suggestion] = validateButtons(["route:journey"]);
   const onReply = vi.fn();
   const onGo = vi.fn();
   const chip = ConversationSuggestion({
@@ -12,10 +12,10 @@ it("a suggestion click replies with its label and only Go navigates", () => {
   });
   const [reply, go] = chip.props.children as ReactElement<{ onClick: () => void }>[];
   reply.props.onClick();
-  expect(onReply).toHaveBeenCalledWith("Breathwork and activations");
+  expect(onReply).toHaveBeenCalledWith("Open my journey");
   expect(onGo).not.toHaveBeenCalled();
 
   go.props.onClick();
-  expect(onGo).toHaveBeenCalledWith("/library/foundational-videos", suggestion);
+  expect(onGo).toHaveBeenCalledWith("/game/journey", suggestion);
   expect(onReply).toHaveBeenCalledTimes(1);
 });

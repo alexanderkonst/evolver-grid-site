@@ -9189,15 +9189,6 @@
     "backToData": "Back to Your Data, Plainly",
     "viewPrivacy": "View Privacy Policy"
   },
-  "todaysPractice": {
-    "title": "Daily Quests",
-    "subtitle": "Today's practice: your personalized recommendation",
-    "goToNextMove": "Go to My Next Move",
-    "loading": "Finding your practice...",
-    "emptyState": "We don't have a specific match yet — browse the full library instead.",
-    "heroEyebrow": "Today's pick",
-    "alternatesTitle": "Also worth a look"
-  },
   "quiz": {
     "back": "Back",
     "progressLabel": "Question {{current}} of {{total}}",

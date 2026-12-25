@@ -57,8 +57,6 @@ export const NEXT_THING_CATALOG: readonly CatalogItem[] = [
     title: { ru: "Твой идеальный клиент — это ты", en: "Your Ideal Client Is You", es: "Tu cliente ideal eres tú" } },
 
   // T6 Свой ритм
-  { id: "practice-today", kind: "practice", node: "T6", rank: 1, live: true, route: "/game/learn/today",
-    title: { ru: "Практика на сегодня", en: "Today's practice", es: "La práctica de hoy" } },
   { id: "course-activate-dormant-potential", kind: "course", node: "T6", rank: 2, live: true,
     route: "/grow/activate-your-dormant-potential",
     title: { ru: "Пробуди дремлющий потенциал", en: "Activate Your Dormant Potential", es: "Activa tu potencial dormido" } },
@@ -77,9 +75,6 @@ export const NEXT_THING_CATALOG: readonly CatalogItem[] = [
   { id: "info-ideal-client-07", kind: "infographic", node: "T9", rank: 1, live: true, route: BOOK,
     title: { ru: "Твой метод уже существует", en: "Your Method Already Exists", es: "Tu método ya existe" } },
 
-  // Branch ②.1 Одна практика
-  { id: "practice-library", kind: "practice", node: "B2.1", rank: 1, live: true, route: "/game/learn/library",
-    title: { ru: "Библиотека практик", en: "The practice library", es: "La biblioteca de prácticas" } },
   // Branch ②.2 Тренинг до результата
   { id: "course-consciousness-meets-science", kind: "course", node: "B2.2", rank: 1, live: true,
     route: "/grow/consciousness-meets-science",

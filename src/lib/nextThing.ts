@@ -133,7 +133,7 @@ export function staleOpenRows(
 ): HistoryRow[] {
   const met = metTrunk(k);
   return history.filter(
-    (h) => h.status === "open" && (!catalog.some((c) => c.id === h.item_id) || !nodeOpen(h.node, met, history)),
+    (h) => h.status === "open" && (h.kind === "practice" || !catalog.some((c) => c.kind !== "practice" && c.id === h.item_id) || !nodeOpen(h.node, met, history)),
   );
 }
 
@@ -168,7 +168,7 @@ export function nextThing(
 
   for (const node of detectTargets(k, history)) {
     const eligible = catalog
-      .filter((c) => c.node === node && c.live && !taken.has(c.id) && !sleeping.has(c.id) && !kindBlocked(c.kind))
+      .filter((c) => c.kind !== "practice" && c.node === node && c.live && !taken.has(c.id) && !sleeping.has(c.id) && !kindBlocked(c.kind))
       .sort(byRank);
     if (eligible.length > 0) return { status: "new", item: eligible[0], node };
   }

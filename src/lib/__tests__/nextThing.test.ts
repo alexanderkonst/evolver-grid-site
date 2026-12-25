@@ -191,9 +191,9 @@ describe("weekly cadence: one infographic and one course a week", () => {
     expect(nextThing(known(), history, catalog, NOW).status).toBe("new");
   });
 
-  it("an infographic last week does not block a course, a button or a practice", () => {
+  it("an infographic last week does not block a course or a button", () => {
     const history = [row({ item_id: "i1", kind: "infographic", node: "T1", status: "taken", offered_at: daysAgo(1), resolved_at: daysAgo(1) })];
-    for (const kind of ["course", "button", "practice"] as const) {
+    for (const kind of ["course", "button"] as const) {
       const catalog = [item({ id: `x-${kind}`, node: "T1", kind })];
       expect(nextThing(known(), history, catalog, NOW).status).toBe("new");
     }
@@ -214,6 +214,14 @@ describe("shiftLineFor: the card's reason", () => {
     const own = item({ id: "o", node: "T1", shift: { ru: { when: "w", was: "a", now: "n" }, en: { when: "w", was: "a", now: "n" } } });
     expect(shiftLineFor(own, "en")?.now).toBe("n");
   });
+});
+
+it("never offers or resumes a practice", () => {
+  const catalog = [item({ id: "p", kind: "practice", node: "T1" })];
+  const open = row({ item_id: "p", kind: "practice", node: "T1", status: "open" });
+  expect(nextThing(known(), [], catalog, NOW).status).toBe("none");
+  expect(nextThing(known(), [open], catalog, NOW).status).toBe("none");
+  expect(staleOpenRows(known(), [open], catalog)).toEqual([open]);
 });
 
 describe("the real catalog", () => {

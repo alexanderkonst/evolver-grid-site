@@ -29,7 +29,6 @@ const titleRules: TitleRule[] = [
   { match: (path) => path === "/game/journey" || path.startsWith("/game/journey/"), title: "Quest Board" },
   { match: (path) => path.startsWith("/game/learn/genius-assessment"), title: "Character Creation" },
   { match: (path) => path.startsWith("/game/learn/qol-assessment") || path.startsWith("/game/learn/qol-results"), title: "Save Point / Level" },
-  { match: (path) => path.startsWith("/game/learn/today"), title: "Daily Quests" },
   { match: (path) => path.startsWith("/game/learn/paths"), title: "Skill Tree" },
   { match: (path) => path === "/game/learn" || path.startsWith("/game/learn/"), title: "Training" },
   { match: (path) => path === "/built-by-you/commercial-os", title: "Commercial OS" },
