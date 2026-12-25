@@ -507,11 +507,12 @@ type Props = {
   ownerId: string | null;
   /** `litQuarters` for this player: which bodies are lit. */
   lit: Record<ElementKey, boolean>;
+  preview?: boolean;
   /** CSS selector of what the glyph must never cover on this screen (the village's next-move card). */
   avoid?: string;
 };
 
-const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
+const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid, preview = false }: Props) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const reduced = useReducedMotion();
@@ -717,6 +718,7 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
         lit={lit}
         glints={glints}
         carried={!mounted}
+        haze={!preview}
         open={raised}
         reduced={reduced}
         label={raised ? t("instrument.close") : t("instrument.open")}
@@ -753,7 +755,7 @@ const YourAiInstrument = ({ enabled, openAt, ownerId, lit, avoid }: Props) => {
             data-testid="instrument-scrim"
             onClick={closeInstrument}
             className="absolute inset-0 z-0"
-            style={{ backgroundColor: DIM, backdropFilter: "blur(6px)", opacity: shown ? 1 : 0, transition: `opacity ${moveMs}ms ${EASE}` }}
+            style={{ backgroundColor: preview ? "#0b0e13" : DIM, backdropFilter: preview ? "none" : "blur(6px)", opacity: shown ? 1 : 0, transition: `opacity ${moveMs}ms ${EASE}` }}
           />
 
           {/* The stage: the crystal at the middle of the screen, the bodies in an arc above it. */}
