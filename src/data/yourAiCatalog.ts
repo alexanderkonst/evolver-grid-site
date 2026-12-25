@@ -69,6 +69,13 @@ export const YOUR_AI_CATALOG: YourAiCatalogEntry[] = [
     to: "/game/journey",
   },
   {
+    id: "practice:breathwork",
+    kind: "practice",
+    label: "Breathwork and activations",
+    when: "the player is tense, overthinking or asks for a way to settle before answering",
+    to: "/library/foundational-videos",
+  },
+  {
     id: "pst:15-complete-seeing",
     kind: "technology",
     label: "The 27 perspectives",
