@@ -10594,15 +10594,19 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 🔗 Source: vision §22.8 (the knot is held by continuing oscillation, the breathing of the universe, continuing self-relation), §21 (the whole breathes through its cells), §15.3 (static = no processes), Step 156.1.
 
 **157.1 The cascade with the binding in place.** L2 (oscillation, from self-relation) and L5 (turn, the bending of the potential) stay distinct (155.6). L10 now reads: the turn ties the knot; the oscillation holds it. Matter = a knot of light held by its own continuing self-relation. [M] mixed (his words + prior-art mechanism, 156.1).
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis(vision §22.8; Step 156.1) · circle clean` `deps: 156.1, 155.6`
 
 **157.2 Mass is a breathing frequency.** [E] de Broglie 1924: every massive particle carries an internal clock at the Compton frequency ν = mc²/h (from E = hν and E = mc²). Measured status: a direct «Compton clock» was reported with an atom interferometer (Lan et al., Science 2013); its interpretation is contested (comments by Wolf et al.). [E] Schrödinger 1930: a free relativistic electron trembles (Zitterbewegung) at frequency 2mc²/h over a distance of the order of ħ/mc; reproduced in a trapped-ion simulation (Gerritsma et al., Nature 2010), not seen for a free electron. [M] Reading R157mass: what physics calls mass is the knot's breathing frequency; a heavier knot breathes faster.
+`kind OBS · proof hand · data cited-data · test post · confidence H · source cited(de Broglie 1924; Lan et al. Science 2013) · circle clean` `deps: none`
 
 **157.3 Size from the breathing, tested.** [M] If the breathing holds the knot, its size is of the order of the breathing wavelength, the reduced Compton length ħ/mc. Check against measurement:
 - Proton: ħ/(m_p c) = 0.2103 fm; measured charge radius 0.8409 fm; ratio 4.00. Same order: fits. Flag: the exact ratio 4 is a known near-coincidence used by Haramein; foil only, not support (standing rule). Not used.
 - Electron: ħ/(m_e c) = 386 fm; measured: no size found, point-like down to about 10⁻³ fm. Does not fit as a charge radius.
 - Result: R157size holds for composite knots (hadrons), fails for the electron as a radius. Kept as hadrons-only reading; the electron needs another reading (its breathing length may be a trembling range, not a radius, as in 157.2). Measurement status stated, no verdict beyond it.
+`kind OBS · proof hand · data cited-data · test post · confidence M · source our-result(size check); cited(proton radius, electron bound) · circle clean` `deps: 157.2`
 
 **157.4 Consequences.** [M] A universe with no process has no matter (fits §15.3: static at the start, no processes). [M] Matter's integers = knot counts (R156int) and matter's masses = breathing frequencies (R157mass): two different sources, matching the two motions.
+`kind INT · proof none · data none · test post · confidence L · source our-synthesis(vision §15.3) · circle clean` `deps: 157.1, 156`
 
 **157.5 Ledger (T155).** Inputs 13 → 13. Seams: S_bind narrowed to S_breath (what fixes each knot's frequency); none closed. Contradictions 0; one sub-reading failed against data (electron size) and is recorded. Own number: none: the Compton relation translates mass into frequency but leaves one free number per particle. The chain gives a number only if it fixes the breathing frequencies or their ratios. Grade D.
 
@@ -10625,15 +10629,19 @@ One act, self-relation 𝒮 (Def 71), read level by level. Each level: vision �
 | L8 light | oscillation carried as a turn | Maxwell field; SU(2) → SO(3) | helicity ±1; 720° (factor 2) |
 | L9 growth | multiply, then branch | exponential e^{N}; curvature dilution e^{−2N} | Ω_k > 0 (sign) |
 | L10 matter | knot held by breathing | Hopf map S³ → S² (integer linking); m = hν/c² | integers (knot counts); mass = frequency |
+`kind INT · proof none · data none · test post · confidence M · source our-synthesis; cited(Spencer-Brown; Kauffman; d'Alembert) · circle clean` `deps: 156, 154, 155`
 
 **158.2 Where the frequencies come from (the route Sasha names).** [M] If a knot is held by breathing inside the space of L7, its breathing frequencies are the standing modes of that space: the eigenvalues of the wave operator (L3) on the cell the geometry gives (L7). Ratios of such frequencies are fixed by geometry alone, with no free number: for a cube cell, f ∝ √(n₁²+n₂²+n₃²) (1 : √2 : √3 : 2 : …); for the tetrahedron and octahedron cells the spectra are known (Lamé for the equilateral triangle, extended for some simplices). Then mass ratios = frequency ratios (L10). This is quality flowing into quantity through the functions of the map: geometry (quality) → spectrum (quantity).
 - [E] What is exact: the spectra of these cells are computable.
 - [O] What is not yet fixed: which cell (cube, octahedron, tetrahedron, or the stella's pieces), which boundary behaviour, and which modes are «knots». Each choice must come from the chain (L5–L10), not from the data.
 - Discipline (standing rule): the chosen cell, boundary and mode rule are written down before any comparison with measured masses; then compared once. Comparison is not done in this step.
+`kind CND · proof hand · data none · test pre · confidence M · source our-synthesis(route named by Sasha); cited(Lamé) · circle clean` `deps: 158.1, 157.2`
 
 **158.4 Correction (2026-12-19 02:11 MST, caught while drawing the landing page).** [E] The medial triangle (−½ T) lies inside T and touches the midpoints of its sides; T ∪ (−½ T) is a triangle with its inner inverted triangle, not a hexagram. The hexagram is T ∪ (−T): the inverted triangle at equal size. Corrected reading of 154.2/154.10 and of L6: the triangle's relations form its inverse (−½ T, exact); taken at equal size, as the vision's equal terms require (I154eq) and since there is no measure at the root (Def 73, scale undefined), the counter-triangle is −T and with T forms the hexagram. L6 function reads v ↦ −v (point inversion), with the medial −½ as its trace inside the triangle. No other step depends on the factor ½; the antiprism lift (154.3) used equal triangles already.
+`kind THM · proof hand · data none · test post · confidence VH · source our-result(correction) · circle clean` `deps: 154.2, 154.10`
 
 **158.5 Terms (Sasha, 2026-12-19 03:14 MST: «предлагаю не использовать слово меркаба, а использовать точное геометрическое название подходящее в каждом случае»).** From here on: «flat merkaba» = **hexagram** (T ∪ −T); «3D merkaba» = **stella octangula** (compound of two regular tetrahedra, inscribed in a cube). Earlier steps keep their wording as history; the vision keeps Sasha's words.
+`kind DEF · proof none · data none · test post · confidence VH · source Sasha 2026-12-19 03:14 MST · circle clean` `deps: none`
 
 **158.3 Ledger (T155).** Inputs 13 → 13. Seams: S_breath now has a concrete route (spectrum of the L7 cell). Contradictions 0. Own number: not yet; the route can give dimensionless ratios once cell, boundary and mode rule are fixed by the chain. Grade D, route to C or better.
 
