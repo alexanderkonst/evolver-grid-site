@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import * as Dialog from "@radix-ui/react-dialog";
-import { PlaceStateTag } from "@/components/game/PlaceState";
 import { EXCALIBUR_BOOKING_HREF } from "@/data/excaliburBooking";
 import type { HallState } from "@/hooks/useExcaliburHall";
 import {
@@ -43,6 +42,7 @@ const useHallWords = () => {
     closed: tr(t, "pathPage.line.hallClosed", "Opens when the sword is drawn"),
     open: w("open", "The door is open. Book your session with Sasha."),
     tagOpen: w("tagOpen", "Door open"),
+    available: w("available", "Open"),
     signsTitle: w("signsTitle", "Your four signals"),
     marked: w("marked", "Marked"),
     notYet: w("notYet", "Not yet"),
@@ -57,34 +57,30 @@ const useHallWords = () => {
   };
 };
 
-/** No state at all until the read is done: a pin never says «closed» before the village knows the player (WP8-5). */
-const stateOf = (hall: HallState) => (hall.status === "loading" ? undefined : hall.view.open ? "open" : "closed");
+/** The room is reachable; booking readiness remains inside its door. No state until the initial read is done. */
+const stateOf = (hall: HallState) => (hall.status === "loading" ? undefined : "open");
 
-/** The state word beside the name: «Not open yet» or «Door open». Nothing until the signals are read. */
+/** Available room, or booking-ready door. Nothing until the signals are read. */
 const HallTag = ({ hall, words }: { hall: HallState; words: ReturnType<typeof useHallWords> }) => {
   if (hall.status !== "ready") return null;
-  return hall.view.open ? (
-    <span className="ps-tag ps-tag--open vl-hall-tag" data-tag="open">{words.tagOpen}</span>
-  ) : (
-    <PlaceStateTag state="closed" text={words.closedWord} />
-  );
+  return <span className="ps-tag ps-tag--open vl-hall-tag" data-tag="open">{hall.view.open ? words.tagOpen : words.available}</span>;
 };
 
 /** `onOpen` receives the button that was pressed, so the door can hand focus back to it on close. */
 type OpenProps = { hall: HallState; onOpen: (opener: HTMLElement) => void };
 
 /** The pin, in the map's `.vl-pins` list. Desktop: a 44×44 door that opens the dialog. Phone: a dot only. */
-export const ExcaliburHallPin = ({ hall, onOpen, mobile }: OpenProps & { mobile: boolean }) => {
+export const ExcaliburHallPin = ({ hall, onOpen, mobile, active, onSelect, buttonRef }: OpenProps & { mobile: boolean; active?: boolean; onSelect?: () => void; buttonRef?: (el: HTMLButtonElement | null) => void }) => {
   const words = useHallWords();
   const style = { left: `${HALL_SPOT.x}%`, top: `${HALL_SPOT.y}%` } as CSSProperties;
   return (
-    <li className="vl-pin vl-hall-pin" data-place-state={stateOf(hall)} data-testid="hall-pin" style={style}>
+    <li className={`vl-pin vl-hall-pin${active ? " is-active" : ""}`} data-booking-open={hall.view.open} data-place-state={stateOf(hall)} data-testid="hall-pin" style={style}>
       {mobile ? (
         <span className="vl-pin__link" aria-hidden="true">
           <span className="vl-dot vl-hall-dot" />
         </span>
       ) : (
-        <button type="button" className="vl-pin__link vl-hall-pin__door" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)} data-testid="hall-door">
+        <button type="button" ref={buttonRef} onMouseEnter={onSelect} onFocus={onSelect} className="vl-pin__link vl-hall-pin__door" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)} data-testid="hall-door">
           <span className="vl-dot vl-hall-dot" aria-hidden="true" />
           <span className="vl-pin__name">{words.name}</span>
           <HallTag hall={hall} words={words} />

@@ -52,7 +52,7 @@ describe("roadmap 4.5 hall reads the player's persisted signals", () => {
       ...["A", "B", "C", "D"].map((key) => db.signal(key, "Other player's evidence", "other-player")),
     ];
     const map = render(<HallOnMap />);
-    const closed = await enterHall("closed");
+    const closed = await enterHall("open");
     expect(closed.getByText("Открывается, когда меч вынут", { exact: true })).toBeTruthy();
     const marks = within(closed.getByRole("list", { name: "Твои четыре сигнала" })).getAllByRole("listitem");
     expect(marks).toHaveLength(4);
@@ -80,6 +80,8 @@ describe("roadmap 4.5 hall reads the player's persisted signals", () => {
       table: "excalibur_signals", row: { user_id: "test-player", signal: "D", evidence: "Мы обменялись часом работы" }, onConflict: "user_id,signal",
     }]);
     stone.unmount();
+    // Only calls made by the returning hall are checked below; the stone also reads DNA status.
+    db.client.functions.invoke.mockClear();
 
     // Returning to the Village rereads the saved record, just as the real page does on mount.
     render(<HallOnMap />);

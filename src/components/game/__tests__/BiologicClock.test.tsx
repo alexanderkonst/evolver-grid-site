@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2, MOON_PHASES, PLANETARY_DAYS } from "@/lib/equilibrium-cycles";
 import { MOON_PHASE_DISPLAY_EN, moonPhaseName } from "@/lib/moonPhaseNames";
 import { MOON_DISPLAY_ORDER, moonDisplayTurn } from "@/lib/moonRing";
@@ -15,9 +15,13 @@ import {
   type Finish,
 } from "../BiologicClock";
 
+let language = "en";
+afterEach(() => { language = "en"; });
+
 // English fallbacks, with the {{vars}} filled like i18next does.
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
+    i18n: { language, resolvedLanguage: language },
     t: (_key: string, opts?: Record<string, unknown>) =>
       String(opts?.defaultValue ?? "").replace(/\{\{(\w+)\}\}/g, (_m, k: string) => String(opts?.[k])),
   }),
@@ -419,7 +423,7 @@ describe("BiologicClock v5: two rings from one engine", () => {
       expect(existsSync(new URL(`../../../../public/assets/equilibrium/clay/${FINISH_STYLE[finish].tile}`, import.meta.url))).toBe(true);
     }
     const html = render(BIRTHDAY);
-    expect(html).toContain("wordmark-moonlit.webp");
+    expect(html).toContain("wordmark-moonlit-en.webp");
     expect(html).not.toContain("wordmark-wheel.webp");
     // drawn ABOVE the dial's SVG (#661, item 3): the lit moon segment is in the SVG and used to wash the letters out
     expect(html.indexOf("bio-clock__word-ring")).toBeGreaterThan(html.indexOf("</svg>"));
@@ -942,7 +946,7 @@ describe("size prop (#574)", () => {
     expect(render(BIRTHDAY, { size: 320 })).toContain("--bc-size:320px");
     expect(render(BIRTHDAY, { size: 942 })).toContain("--bc-size:942px");
     const src = read("BiologicClock.tsx");
-    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, size, tickMs, place,\n\}/);
+    expect(src).toMatch(/BiologicClock = \(\{\s*className, placement, size, tickMs, place, onDialTap,\n\}/);
     expect(read("ProfileClock.tsx")).toContain("size?: number");
     expect(read("MoonDial.tsx")).toContain("size?: number");
   });
@@ -1377,5 +1381,17 @@ describe("Ancient-futurist finish: guilloché, crown band, moonlight rim seam (s
     expect(html.match(/data-moon-arc="/g)).toHaveLength(8);
     expect(html.match(/data-week-track="/g)).toHaveLength(7);
     expect(html.match(/data-finish-point=/g)).toHaveLength(3);
+  });
+});
+
+
+describe("R4g-1 localized carved arc", () => {
+  it.each(["en", "ru", "es"])("uses %s artwork for each finish", (lang) => {
+    language = lang;
+    for (const finish of FINISHES) {
+      const file = `wordmark-${finish}${lang === "ru" ? "" : `-${lang}`}.webp`;
+      expect(existsSync(new URL(`../../../../public/assets/equilibrium/clay/${file}`, import.meta.url))).toBe(true);
+      expect(render(BIRTHDAY, { finish })).toContain(file);
+    }
   });
 });

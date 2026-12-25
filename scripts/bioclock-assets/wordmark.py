@@ -20,7 +20,14 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("out_dir", nargs="?")
+parser.add_argument("--png", action="store_true")
+parser.add_argument("--word", default="ЭКВИЛИБРИУМ")
+parser.add_argument("--lang", choices=["ru", "en", "es"], default="ru")
+options = parser.parse_args()
+args = [options.out_dir] if options.out_dir else []
 OUT = Path(args[0]) if args else HERE.parent.parent / "public/assets/equilibrium/clay"
 OUT.mkdir(parents=True, exist_ok=True)
 DEBUG = "--png" in sys.argv
@@ -42,7 +49,20 @@ gblur, fbm, rng, carve, strokes2 = ns["gblur"], ns["fbm"], ns["rng"], ns["carve"
 H = 320
 sw = H * 0.115
 pad = 150
-paths, wl = strokes2("ЭКВИЛИБРИУМ", H, H * TRACK)
+# Latin companions use the same hand-cut paths, widths, and seeded carving as the Russian master.
+line, C, wavy, foot = ns["line"], ns["C"], ns["wavy"], ns["foot"]
+ns["G2"].update({
+    "E": [line((.02,0),(.02,1)), wavy((.02,.02),(.48,.02)), wavy((.02,.5),(.4,.5)), wavy((.02,.98),(.48,.98))],
+    "Q": [C([(.27,0),(.06,.12),(0,.5),(.06,.88),(.27,1),(.5,.88),(.55,.5),(.5,.12),(.27,0)]), line((.32,.76),(.6,1.08))],
+    "U": [C([(0,0),(0,.72),(.08,.94),(.26,1),(.45,.94),(.52,.72),(.52,0)])],
+    "I": [foot(line((.08,0),(.08,1),60),.04,.86,1)],
+    "L": [line((.02,0),(.02,1)), wavy((.02,.98),(.46,.98))],
+    "B": ns["G2"]["В"], "R": ns["G2"]["Р"] + [foot(line((.22,.5),(.5,1),60),.04,.86,1)],
+    "M": ns["G2"]["М"],
+    "O": [C([(.27,0),(.06,.12),(0,.5),(.06,.88),(.27,1),(.5,.88),(.55,.5),(.5,.12),(.27,0)])],
+})
+ns["Wd"].update({"E":.5,"Q":.62,"U":.54,"I":.18,"L":.48,"B":.49,"R":.52,"M":.64,"O":.57})
+paths, wl = strokes2(options.word, H, H * TRACK)
 W, Hh = int(wl + 2 * pad), int(H + 2 * pad)
 paths = [[(x + pad, y + pad) for x, y in p] for p in paths]
 
@@ -125,11 +145,12 @@ for name, look in FINISHES.items():
     rgb = np.where(a[..., None] > 1e-4, r4[..., :3] / np.maximum(a[..., None], 1e-4), 0)  # un-premultiply
     rgba = np.dstack([np.clip(rgb, 0, 1) * 255, a * 255]).round().astype("uint8")
     im = Image.fromarray(rgba, "RGBA")
-    target = OUT / f"wordmark-{name}.webp"
+    suffix = "" if options.lang == "ru" else f"-{options.lang}"
+    target = OUT / f"wordmark-{name}{suffix}.webp"
     im.save(target, "WEBP", quality=80, alpha_quality=85, method=6)
     print(target, im.size, target.stat().st_size, "bytes")
     if DEBUG:
-        im.save(OUT / f"wordmark-{name}.png")
+        im.save(OUT / f"wordmark-{name}{suffix}.png")
         ys, xs = np.nonzero(rgba[..., 3] > 20)
         ang = np.degrees(np.arctan2(xs - 500, -(ys - 500))) % 360
         print(f"  {name}: word spans {ang.min():.1f} to {ang.max():.1f} degrees clockwise from 12 o'clock")

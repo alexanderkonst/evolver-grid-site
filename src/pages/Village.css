@@ -489,6 +489,7 @@
   .vl-pin__link { pointer-events: none; }
   .vl-dot { width: 18px; height: 18px; }
   .vl-foot { display: none; }
+  .vl-foot.is-moon { display: block; position: static; padding: 16px 24px 0; }
   /* Home on a phone: a «←» button in the top bar, fixed like the moon medallion (top-centre, 16px, 44 high)
      and the language chip (top-right, 12px). Left edge, 44x44, so it clears both at 360px and wider. */
   .vl-corner {

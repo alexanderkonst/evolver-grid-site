@@ -37,6 +37,7 @@
   },
   "village": {
     "clock": {
+      "arcLabel": "EQUILIBRIO",
       "open": "Abrir Equilibrium",
       "toYear": "Mostrar año y día",
       "toDial": "Volver solo al dial",
@@ -570,6 +571,7 @@
       "notNow": "Ahora no, volver a la aldea"
     },
     "hall": {
+      "available": "Abierto",
       "name": "Círculo Excalibur",
       "inside": "Tu sesión con Sasha, en grupo o individual.",
       "open": "La puerta está abierta. Reserva tu sesión con Sasha.",

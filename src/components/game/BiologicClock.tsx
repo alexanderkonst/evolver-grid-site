@@ -970,6 +970,8 @@ export interface BiologicClockFaceProps {
   placement?: "inline" | "card";
   /** A signed-in player with no birthday: a tap or Enter on the dial opens the birthday prompt (the connected clock passes the opener). Otherwise the dial is static. */
   onAskBirthday?: () => void;
+  /** The Village reports moon copy on a dial activation, without changing other clock mounts. */
+  onDialTap?: () => void;
   /**
    * The dial's size: a number is pixels, a string is any CSS length (`min(92vw, 92dvh)`). Sets `--bc-size` on the clock; without it the
    * stylesheet size applies (300 px, 340 px on a phone).
@@ -1017,12 +1019,15 @@ export const clockSizeValue = (size: number | string): string => (typeof size ==
  */
 const ClayLayer = ({ finish, brightness, className, part }: { finish: Finish; brightness: number; className?: string; part: "disc" | "word" }) => {
   const style = FINISH_STYLE[finish];
+  const { t, i18n } = useTranslation();
+  const language = (i18n?.resolvedLanguage ?? i18n?.language ?? "en").split("-")[0];
+  const word = language === "ru" ? style.word : `wordmark-${finish}-${language === "es" ? "es" : "en"}.webp`;
   // The word ring is its own layer ABOVE the dial's SVG (z 4, spec «Finish fixes after the live check» item 3): the lit moon segment is drawn
   // in the SVG, and under it the letters lost their contrast on the cream light. Same box, same image: position, size and shapes are unchanged.
   if (part === "word") {
     return (
       <div className={`bio-clock__layer bio-clock__layer--word${className ? ` ${className}` : ""}`} data-clay-word={finish} aria-hidden="true">
-        <img className="bio-clock__word-ring" src={CLAY(style.word)} alt="" draggable={false} decoding="async" />
+        <img className="bio-clock__word-ring" src={CLAY(word)} alt={String(t("village.clock.arcLabel", { defaultValue: "EQUILIBRIUM" }))} draggable={false} decoding="async" />
       </div>
     );
   }
@@ -1148,7 +1153,7 @@ const OpenIcon = ({ label }: { label: string }) => (
 );
 
 export const BiologicClockFace = ({
-  cycles, nowMs, birthday, birthdayLoading = false, placement = "inline", onAskBirthday, size, className,
+  cycles, nowMs, birthday, birthdayLoading = false, placement = "inline", onAskBirthday, onDialTap, size, className,
   finish = DEFAULT_FINISH, onCycleFinish, openIcon = true,
 }: BiologicClockFaceProps) => {
   const { t, i18n } = useTranslation();
@@ -1218,11 +1223,12 @@ export const BiologicClockFace = ({
 
   // The dial is a control only for a signed-in player with no birthday yet: a tap opens the birthday prompt. Otherwise it is a static group (no view toggle, L-11).
   const askBirthday = !hasBirthday && !birthdayLoading ? onAskBirthday : undefined;
-  const onKeyDown = askBirthday
+  const activateDial = onDialTap ? () => { onDialTap(); askBirthday?.(); } : askBirthday;
+  const onKeyDown = activateDial
     ? (e: KeyboardEvent<SVGSVGElement>) => {
         if (isActivationKey(e.key)) {
           e.preventDefault();
-          askBirthday();
+          activateDial();
         }
       }
     : undefined;
@@ -1265,15 +1271,15 @@ export const BiologicClockFace = ({
         <div className="bio-clock__glints" style={{ backgroundImage: `url(${CLAY("clay-glints.webp")})`, opacity: light.glints }} aria-hidden="true" />
         <div className="bio-clock__sheen" style={{ backgroundImage: light.sheen }} aria-hidden="true" />
       <svg
-        className={`bio-clock__dial${askBirthday ? " is-tappable" : ""}`}
+        className={`bio-clock__dial${activateDial ? " is-tappable" : ""}`}
         viewBox="0 0 200 200"
-        role={askBirthday ? "button" : "group"}
+        role={activateDial ? "button" : "group"}
         tabIndex={0}
         aria-label={askBirthday ? `${summary}. ${yearInvite}` : summary}
         data-moon={moonNow}
         data-moon-pos={moonPos}
         data-day={weekNow}
-        onClick={askBirthday}
+        onClick={activateDial}
         onKeyDown={onKeyDown}
       >
         <defs>
@@ -1506,12 +1512,13 @@ export type ClockPlace = "village" | "profile" | "product" | "stage";
  * A signed-in player with no birthday can tap the dial to get Equilibrium's BirthdayPrompt (the Year ring needs it).
  */
 export const BiologicClock = ({
-  className, placement, size, tickMs, place,
+  className, placement, size, tickMs, place, onDialTap,
 }: {
   className?: string;
   placement?: "inline" | "card";
   /** The mount. Every place draws the same clock (§0.2); the one difference of the clock itself is L-17: on the stage (`"stage"`) the open icon is not shown. */
   place?: ClockPlace;
+  onDialTap?: () => void;
   /** The dial's width (number = px, string = CSS length). See `BiologicClockFaceProps.size`. */
   size?: number | string;
   /** How often the lived parts refresh. Default 5 minutes; the iPad stage passes one minute. */
@@ -1537,6 +1544,7 @@ export const BiologicClock = ({
         birthday={birthday}
         birthdayLoading={loading && !birthday}
         placement={placement}
+        onDialTap={onDialTap}
         onAskBirthday={user ? () => setAsking(true) : undefined}
         size={size}
         className={className}

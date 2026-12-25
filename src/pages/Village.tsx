@@ -60,6 +60,7 @@ import YourAiInstrument from "@/components/game/YourAiInstrument";
 import { requestInstrumentOpen } from "@/lib/instrument/openRequest";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
+import { HALL_SPOT } from "@/lib/excaliburHall";
 import MoonDial from "@/components/game/MoonDial";
 import PlaceRoomsPane from "@/components/game/PlaceRoomsPane";
 import { placeLight, placeSignalKey, type PlaceLight } from "@/lib/placeLight";
@@ -123,10 +124,11 @@ const MAP_STAGE = {
 
 /** Nearest place in a direction on the map; stays put when nothing lies that way. */
 const neighbour = (from: number, dir: Direction): number => {
-  const a = VILLAGE_PLACES[from];
+  const spots = [...VILLAGE_PLACES, HALL_SPOT];
+  const a = spots[from];
   let best = from;
   let bestScore = Infinity;
-  VILLAGE_PLACES.forEach((p, i) => {
+  spots.forEach((p, i) => {
     if (i === from) return;
     const dx = (p.x - a.x) * ASPECT;
     const dy = p.y - a.y;
@@ -453,6 +455,7 @@ const Village = () => {
   // ENTER: the scene pushes in and the screen fades, then the route changes.
   const { leaving, leave } = useLeave("base");
   const [active, setActive] = useState<number | null>(null);
+  const [moonSelected, setMoonSelected] = useState(false);
   // Keep the last scene mounted after leaving it, so map ← place can crossfade too.
   const [lastPlace, setLastPlace] = useState<VillagePlace | undefined>(place);
   if (place && place !== lastPlace) setLastPlace(place);
@@ -545,6 +548,7 @@ const Village = () => {
   }, [t]);
 
   const select = useCallback((i: number, focus = false) => {
+    setMoonSelected(false);
     setActive(i);
     if (focus) pinRefs.current[i]?.focus({ preventScroll: true });
   }, []);
@@ -736,7 +740,7 @@ const Village = () => {
                       </PlaceState>
                     );
                   })}
-                  <ExcaliburHallPin hall={hallShown} mobile={mobile} onOpen={openHall} />
+                  <ExcaliburHallPin hall={hallShown} mobile={mobile} onOpen={openHall} active={active === VILLAGE_PLACES.length} onSelect={() => select(VILLAGE_PLACES.length)} buttonRef={(el) => { pinRefs.current[VILLAGE_PLACES.length] = el; }} />
                 </ul>
                 {pinCrystal ? (
                   // One crystal, above the active building. It fades in on mount and out when the pin is no longer active.
@@ -758,16 +762,17 @@ const Village = () => {
             <SkyMoon sky={sky} />
             {/* The biological clock (#385): a compact watch in the map's top-right corner; its card
                 (views 2–3, with the player's Moon Focus) drops down over the map. */}
-            <MoonDial className="vl-watch" onPush={setClockPush} />
+            <MoonDial className="vl-watch" onPush={setClockPush} onTap={() => { setActive(null); setAirNote(null); setMoonSelected(true); }} />
           </div>
 
-          <div className="vl-foot vl-intro">
+          <div className={`vl-foot vl-intro${moonSelected ? " is-moon" : ""}`}>
             <p
-              key={current?.key ?? "idle"}
-              className={`vl-hint${current ? "" : " is-idle"}`}
+              key={moonSelected ? "moon" : current?.key ?? "idle"}
+              className={`vl-hint${current || moonSelected ? "" : " is-idle"}`}
+              data-testid="village-hint"
               aria-live="polite"
             >
-              {airNote && current?.key === "oracle"
+              {moonSelected ? villageSkyMood(sky.phase, t) : active === VILLAGE_PLACES.length ? tr(t, "village.hall.inside", "Your session with Sasha, group or one to one.") : airNote && current?.key === "oracle"
                 ? airNote
                 : current && active !== null
                   ? placeLine(current, shown[active], t, signedIn === true, playerName)

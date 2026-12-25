@@ -55,7 +55,7 @@ const renderDoor = (state: HallState) =>
 const signalRows = () => within(screen.getByRole("list", { name: /signal|сигнал|señal/i })).getAllByRole("listitem");
 
 describe("the hall on the map", () => {
-  it("stands closed for a guest on day one, its door a button that opens a dialog", () => {
+  it("reads as open for a guest on day one, its door a button that opens a dialog", () => {
     const onOpen = vi.fn();
     render(
       <ul>
@@ -63,10 +63,11 @@ describe("the hall on the map", () => {
       </ul>,
     );
     const pin = screen.getByTestId("hall-pin");
-    expect(pin.getAttribute("data-place-state")).toBe("closed");
+    expect(pin.getAttribute("data-place-state")).toBe("open");
     const door = screen.getByRole("button", { name: /Excalibur circle/ });
     expect(door.getAttribute("aria-haspopup")).toBe("dialog");
-    expect(door.textContent).toContain("Not open yet");
+    expect(door.textContent).toContain("Open");
+    expect(door.textContent).not.toContain("Not open yet");
     fireEvent.click(door);
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
@@ -78,7 +79,7 @@ describe("the hall on the map", () => {
       </ul>,
     );
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByTestId("hall-pin").getAttribute("data-place-state")).toBe("closed");
+    expect(screen.getByTestId("hall-pin").getAttribute("data-place-state")).toBe("open");
   });
 
   it("is a row in the phone list with its closed line, and the row opens the door", () => {

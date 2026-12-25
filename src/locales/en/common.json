@@ -3667,6 +3667,7 @@
   },
   "village": {
     "clock": {
+      "arcLabel": "EQUILIBRIUM",
       "open": "Open Equilibrium",
       "toYear": "Show Year and day",
       "toDial": "Back to the dial only",
@@ -4200,6 +4201,7 @@
       "notNow": "Not now, back to the village"
     },
     "hall": {
+      "available": "Open",
       "name": "Excalibur circle",
       "inside": "Your session with Sasha, group or one to one.",
       "open": "The door is open. Book your session with Sasha.",

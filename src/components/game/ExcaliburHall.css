@@ -16,8 +16,11 @@
   color: var(--vl-ink); background: rgba(var(--scene-bg-rgb), 0.62);
 }
 /* open: a filled point where closed is an empty ring (shape, never colour alone) */
-.vl-hall-pin[data-place-state="open"] .vl-dot::before { opacity: 1; background: var(--vl-accent); box-shadow: 0 0 10px 2px var(--vl-accent); }
+.vl-hall-pin[data-place-state="open"] .vl-dot::before { opacity: 1; background: var(--vl-accent); }
 .vl-hall-pin[data-place-state="open"] .vl-dot::after { display: none; }
+
+/* The circle is reachable; the gold door light still means signal D is logged. */
+.vl-hall-pin[data-booking-open="true"] .vl-dot::before { box-shadow: 0 0 10px 2px var(--vl-accent); }
 
 /* ---------- the row (phone list) ---------- */
 .vl-hall-row__door {

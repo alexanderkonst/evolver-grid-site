@@ -115,12 +115,12 @@ for (const size of SIZES) {
       // 1: the hall is there, closed.
       const pin = page.getByTestId("hall-pin");
       await expect(pin).toHaveCount(1);
-      await expect(pin).toHaveAttribute("data-place-state", "closed");
+      await expect(pin).toHaveAttribute("data-place-state", "open");
       const d = door(page, size.phone, w.name);
       await reach(page, d, size.phone);
       await expect(d).toBeVisible();
       await expect(d).toContainText(w.name);
-      await expect(d).toContainText("Not open yet");
+      await expect(d).toContainText("Open");
       if (size.phone) await expect(page.getByTestId("hall-row")).toContainText(w.closed);
 
       // 2: the village's own places are untouched: eleven pins, one glow, and the hall is not the glow.
@@ -244,10 +244,10 @@ base.describe("excalibur hall · signed in", () => {
         const writes = await signedInWith(page, ["A", "B"]);
         await page.goto("/village");
         const pin = page.getByTestId("hall-pin");
-        await baseExpect(pin).toHaveAttribute("data-place-state", "closed", { timeout: 25_000 });
+        await baseExpect(pin).toHaveAttribute("data-place-state", "open", { timeout: 25_000 });
         const d = door(page, size.phone, WORDS.en.name);
         await reach(page, d, size.phone);
-        await baseExpect(d).toContainText("Not open yet", { timeout: 25_000 });
+        await baseExpect(d).toContainText("Open", { timeout: 25_000 });
         await knock(d, size.phone);
         const dlg = dialog(page);
         await baseExpect(dlg).toContainText(WORDS.en.closed);
