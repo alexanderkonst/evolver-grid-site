@@ -1,53 +1,45 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { VILLAGE_MAP_PATH, isGameScreen, isVillageMap } from "@/lib/returnToVillage";
-import { tr } from "@/lib/villageCopy";
+import MoonMedallion from "@/components/game/MoonMedallion";
 import { useTaglineLockups } from "@/lib/taglineLockups";
 
 /**
- * BrandLockup: the site logo, Sasha's gold hand-drawn mark of the language (I / Я / YO), alone.
+ * BrandLockup — the site logo as ONE lockup: the village medallion and the gold hand-drawn mark
+ * of the language (I / Я / YO), on one optical height and one centre line.
  *
- * Row 26, judge FAIL round 3 (docs/02-strategy/judge-verdicts.md#row-26; Sasha 2026-12-22 on #794: «hand-drawn
- * gold mark as the only logo»): the old geometric medallion that sat beside the mark is gone. Its job, the way
- * back to the village, moves into the mark: on a game screen the mark leads to the village map and is named
- * «Back to village» (M and Esc still do the same); on a public page it leads home. One mark, one link.
+ * Row 26 (Sasha 2026-12-20 13:09 MST, on the live header: «Слишком большая буква и маленькое лого,
+ * негармонично»): the medallion's diameter equals the letter's height (the mark files are cropped
+ * to the glyph, so image height = cap height), the gap is a quarter of that height. `height` is the
+ * only size knob; nothing else here is a magic number.
  *
- * `height` is the only size knob (the mark files are cropped to the glyph, so image height = cap height).
+ * The mark leads home, the medallion leads to the village (its own control, as before).
  */
+export const LOCKUP_GAP = 0.25; // gap = 0.25 of the height
+
 type BrandLockupProps = {
-  /** Mark height in px. */
+  /** Shared height in px: medallion diameter = letter height. */
   height: number;
-  /** Tooltip side (game screens only). */
+  /** "row": medallion, then the letter. "column": the letter over the medallion (the 72 px rail). */
+  layout?: "row" | "column";
+  /** Tooltip side of the medallion. */
   side?: "top" | "right" | "bottom" | "left";
   className?: string;
-  /**
-   * The shell (rail, phone top bar) sets this: its mark always leads to the village, even on pages that mount
-   * their own shell and are not classed as game screens by path (/start, /equilibrium, /build/karime).
-   */
-  toVillage?: boolean;
   /** Needed where the logo is the page's only brand name (aria-label of the home link). */
   homeLabel?: string;
 };
 
-export const BrandLockup = ({ height, side = "bottom", className, toVillage, homeLabel }: BrandLockupProps) => {
+export const BrandLockup = ({ height, layout = "row", side = "bottom", className, homeLabel }: BrandLockupProps) => {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
   const { mark, alt } = useTaglineLockups();
-  const inGame = toVillage ?? isGameScreen(pathname);
-  const villageLabel = tr(t, "village.medallionBack", "Back to village");
-  const homeName = homeLabel ?? t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" });
-  const link = (
+  const gap = Math.round(height * LOCKUP_GAP);
+  const label = homeLabel ?? t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" });
+  const markLink = (
     <Link
-      to={inGame ? VILLAGE_MAP_PATH : "/"}
-      aria-label={inGame ? villageLabel : `${alt}: ${homeName}`}
-      aria-current={inGame && isVillageMap(pathname) ? "page" : undefined}
-      data-brand-lockup=""
-      className={cn(
-        "group flex-none inline-grid place-items-center min-w-[44px] min-h-[44px] transition-opacity hover:opacity-90",
-        className,
-      )}
+      to="/"
+      aria-label={`${alt}: ${label}`}
+      className="group flex-none grid place-items-center transition-opacity hover:opacity-90"
+      style={{ height }}
     >
       <img
         src={mark}
@@ -59,15 +51,25 @@ export const BrandLockup = ({ height, side = "bottom", className, toVillage, hom
       />
     </Link>
   );
-  if (!inGame) return link;
-  // Own provider: the mark renders in shells and tests that do not mount the app-wide one.
+  const medallion = <MoonMedallion size={height} side={side} />;
   return (
-    <TooltipProvider delayDuration={250}>
-      <Tooltip>
-        <TooltipTrigger asChild>{link}</TooltipTrigger>
-        <TooltipContent side={side}>{villageLabel}</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <div
+      data-brand-lockup=""
+      className={cn(layout === "row" ? "flex flex-row items-center" : "flex flex-col items-center", className)}
+      style={{ gap }}
+    >
+      {layout === "row" ? (
+        <>
+          {medallion}
+          {markLink}
+        </>
+      ) : (
+        <>
+          {markLink}
+          {medallion}
+        </>
+      )}
+    </div>
   );
 };
 
