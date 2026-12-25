@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import GuidedConfirmDialog from "@/modules/zone-of-genius/GuidedConfirmDialog";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { chestKeyCopy } from "@/data/chestKeyCopy";
@@ -8,6 +9,24 @@ import { chestDoor, expired } from "@/lib/chestKey";
 import { useFocusMode } from "@/lib/focusMode";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { Preparation } from "./ChestPath";
+
+// Matches 20261224090000_chest_keys.sql until generated types include that table.
+// This is the existing client/session, not a new connection or a runtime fallback.
+type ChestKeyRow = { profile_id: string; self: number; ai: number; answered_at: string };
+const chestKeys = supabase as unknown as SupabaseClient<{
+  public: {
+    Tables: {
+      chest_keys: {
+        Row: ChestKeyRow;
+        Insert: Omit<ChestKeyRow, "answered_at"> & { answered_at?: string };
+        Update: Partial<ChestKeyRow>;
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+  };
+}>;
 
 const destinations = {
   prep: "/game/chest?prepare=1",
@@ -37,7 +56,7 @@ export default function ChestKey() {
     let active = true;
     async function load() {
       const id = await getOrCreateGameProfileId();
-      const { data, error } = await supabase.from("chest_keys").select("*").eq("profile_id", id).maybeSingle();
+      const { data, error } = await chestKeys.from("chest_keys").select("*").eq("profile_id", id).returns<ChestKeyRow[]>().maybeSingle();
       if (error) throw error;
       if (!active) return;
       if (!edit && data && !expired(data.answered_at)) setDoor(chestDoor(data.self, data.ai));
@@ -66,7 +85,7 @@ export default function ChestKey() {
     setBusy(true);
     setFailed(false);
     try {
-      const { error } = await supabase.from("chest_keys").upsert({
+      const { error } = await chestKeys.from("chest_keys").upsert({
         profile_id: profile, self, ai: value, answered_at: new Date().toISOString(),
       });
       if (error) throw error;
