@@ -10813,12 +10813,18 @@ Source: breakthroughs review 2024–2026 (project file work/breakthroughs_2024_2
 Source: Sasha, 2026-12-24 14:20 CST, verbatim: «Погоди, зачем „замирать“ движению? Мне кажется происходит следующее: точка мгновенного замирания по сути создает эту форму, так как после этой точки происходит то же самое, только вывернуто, но так как сфера сама к себе безотносительна, то процесс по сути просто продолжается далее бесконечно как цикл, то есть форма тоже начинает дышать, не? Как если быстро идти вдол забора, становится видно сквозь, или если крутить колесо, спицы образуют разные устойчивые формы, а затем исчезают. Думаю здесь что-то вроде таких процессов. То есть октаэдр есть только на бесконечно малое мгновение, то его по сути то и нет. Но он есть! Что-то вроде оптической иллюзии.» Correction of my Step 163 wording («замирание»): the motion does not stop; only the volume is stationary there.
 
 **167.1 [E] The full cycle.** Let the lift angle φ run on without end (triangles at heights ±R sinφ, in-plane radius R cosφ). Past φ = 90° the triangles pass through each other and come out mirrored («то же самое, только вывернуто»). One turn of φ: flat star → octahedron → line → mirrored octahedron → mirrored flat star → … The regular octahedron occurs 4 times per turn (φ = 35.26°, 144.74°, 215.26°, 324.74°), alternating orientation.
+`kind THM · proof hand · data none · test post · confidence VH · source our-result · circle clean` `deps: 161, 163`
 **167.2 [E] Lingering (the caustic / arcsine law).** For any smooth cycle, the time spent near a value of an observable is ∝ 1/|rate of change|, so values where the observable is stationary are seen most (the same law makes a pendulum seem to rest at its ends and makes a caustic bright). With φ uniform: the time-density of volume diverges as 1/√(V_max − V) at the octahedron. Numbers (script, uniform φ): volume within 1% of its maximum for 7.4% of the cycle, within 10% for 23.6%; the density of volume values near the top is ≈ 8 times its mid-range value. The angle between axes does not linger: it sweeps through 90° at ≈ 81° per radian of φ.
+`kind THM · proof code · data textbook · test post · confidence VH · source cited(caustic / arcsine law, textbook; script for the numbers) · circle clean` `deps: 167.1`
 **167.3 [M] Reading.** The octahedron exists for no finite time, yet it is the most present form of the cycle, as measured by volume (fullness): a form made by passing, not by resting. It is «present» to anything that responds to the averaged volume, not to a snapshot of the angle. This answers Sasha's «его по сути то и нет. Но он есть!» exactly, with one honest limit: what is held is the fullness, not the right angle.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 167.1, 167.2`
 **167.4 [E] Prior art and the right physics.** (a) Time-averaged patterns of moving systems: standing waves (nodes fixed while all moves; a wave and its reflection make the pattern), Chladni figures, caustics. (b) Sasha's fence and wheel are stroboscopic/aliasing effects (Nyquist sampling, the wagon-wheel effect): a pattern appears when the observer samples a cycle at a rate commensurate with it. This is a second, observer-side mechanism, distinct from 167.2: in 167.2 the form is in the time-average of the process itself; in aliasing it is in the sampling. Both are measurable.
+`kind INT · proof sketch · data textbook · test post · confidence M · source cited(standing waves, Nyquist sampling; from memory, recheck) · circle clean` `deps: 167.2`
 **167.5 Consequence for S_hold.** The question «what holds the cell at 90°?» changes: nothing needs to hold it if the cell keeps cycling; the octahedron is the cycle's stationary point of volume and therefore its most frequent shape. What remains open: what keeps the cycle going (S_breath, the drive) and why φ would run uniformly (a dynamics, not yet derived). Grade unchanged.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 167.2, 167.3`
 
 **167.6 Consistency check: the isotropic sky (2026-12-24 14:55 CST, Evolver) ⚖.** [E] The cosmic microwave background is the same in all directions to about 1 part in 10⁵ after the motion dipole is removed (no preferred cosmic axis). This rules out the simplest reading «the universe is one giant dipole with one axis». [M] It does not rule out the vision's reading: dipoles at every point and every scale, each with its own axis, average to an isotropic sky. Status: a test the chain survives, not a result of it; listed so a reviewer sees it was checked. Sasha, 14:52 CST: «Именно!!»
+`kind OBS · proof hand · data textbook · test post · confidence H · source cited(CMB isotropy ~1e-5, from memory, recheck) · circle clean` `deps: none`
 
 **Seam S_hold (updated by 167):** reframed from «what holds the form» to «what drives the cycle and at what rate».
 
@@ -10828,9 +10834,13 @@ Source: Sasha, 2026-12-24 14:20 CST, verbatim: «Погоди, зачем „з�
 Source: meta-study seam table, Sasha 2026-12-24 15:29 CST: «Отлично, прорабатывай.»
 
 **168.1 [E] Common family.** Take two equal, parallel triangles on one axis, turned 60° to each other (an antiprism pair). Its shape has one number: k = (distance between the triangles) / (circumradius of a triangle). Our lift (Step 161) runs k from 0 (flat hexagram) to ∞ (line). In Fuller's jitterbug every pair of opposite triangular faces is such a pair (the motion keeps central symmetry), with edges fixed, so each pair also moves along k.
+`kind DEF · proof hand · data none · test post · confidence VH · source our-synthesis · circle clean` `deps: 161`
 **168.2 [E] Values (script).** Cuboctahedron (vector equilibrium): k = 2√2 ≈ 2.828. Icosahedron: k = φ² ≈ 2.618. Octahedron: k = √2 ≈ 1.414. The jitterbug runs each face pair from 2√2 down to √2 and stops at the octahedron.
+`kind THM · proof code · data none · test post · confidence VH · source our-result · circle clean` `deps: 168.1`
 **168.3 [M] Reading.** The jitterbug is the segment of our lift beyond the octahedron, walked inward. Our lift reaches the octahedron from the flat side (k rising from 0), the jitterbug from the tall side (k falling from 2√2); both end or linger at the same form, the volume maximum of Step 163 and the most present shape of Step 167. Fuller's mechanism (twist opens, touch closes) and ours (lift through 90°) are two halves of one path through one point.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 163, 167, 168.1, 168.2`
 **168.4 Limits.** Only one face pair is compared; the jitterbug moves four pairs at once with a twist that our lift lacks. φ² at the icosahedron is a geometric fact, not a sought coincidence. Seam S_hold: unchanged in kind; gains a second approach route.
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 168.2`
 
 
 ### Step 169 — No outer clock: the cell sets its own beat (2026-12-24 15:40 CST, draft, Evolver) 🔗
@@ -10838,8 +10848,11 @@ Source: meta-study seam table, Sasha 2026-12-24 15:29 CST: «Отлично, п�
 Source: Sasha 14:20 «сфера сама к себе безотносительна»; go: 15:35 «Ок!!! Двигайся».
 
 **169.1 [M] Premise.** Self-relation has no outside, so no outer clock (Sasha's words). The only scales the cell has are its size R and the speed of light c (L3, the ray). So its one natural period is the light-crossing time, T = κ·R/c, with κ a pure number fixed by the cell's geometry and the mode (Steps 164–165 give the mode ratios).
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 164-165`
 **169.2 [E] Consequence.** With E = hν (Planck) and E = mc² (Einstein): m = κ'·h/(R·c). Mass is inverse to size. This is exactly the Compton relation of known physics (λ_C = h/(mc)).
+`kind THM · proof hand · data textbook · test post · confidence H · source cited(Planck, Einstein, Compton) · circle tautology` `deps: 169.1`
 **169.3 Tautology check.** 169.2 is not a prediction: it restates de Broglie–Compton in the cell's language. It moves the question «why this mass» to «why this size». Gained: (a) mass ratios of modes of one cell are pure numbers from geometry (Step 164: √2 under the volume principle); (b) the open seam is now one number per cell kind, its size in its own units, which must come from the act, not from data.
+`kind CND · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 169.2, 164`
 **169.4 Next.** Kauffman's time-split «both» (Step 167.1: the octahedron alternates with its mirror) as the drive of the cycle; then what fixes R (seams S_hold, S_breath, S6).
 
 
