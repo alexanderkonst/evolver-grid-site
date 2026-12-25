@@ -14,14 +14,14 @@ Sasha 2026-12-24 15:03 CST asked for «строгость, четкая посл
 | 7 | star lifted → three axes, space (L7) | Steps 154–155, 161, 163, 167, 168 | [E] given the lift | why the lift happens (H7) |
 | 8 | space filled with oscillation → light (L8) | Steps 81, 161 | [E] given P81 | P81 assumptions (H8) |
 | 9 | rays multiply and branch (L9) | vision | [O] | not formalised (H9) |
-| 10 | knot of light held by breathing → matter (L10) | Steps 157, 162–165, 169–171 | [M] | S5 knots do not hold (Rañada); S_hold (171: fullness ripple holds, which ripple?); S_breath; cell size R (169) (H10) |
+| 10 | knot of light held by breathing → matter (L10) | Steps 157, 162–165, 169–174 | [M] | S5 knots do not hold (Rañada); S_hold (171: fullness ripple holds, which ripple?); S_breath; cell size → nesting level (172.5); narrowed by Step 174: q = √3 by the volume principle pre-registered and missed, pure scaling R₀·q^n refuted; open S_q: what breaks the scale (172.3). Readiness R5, test miss (H10) |
 | C | constants from the act | Steps 157, 169 | open | S6: no constant derived (HC) |
 | X | centre both stillness and source | Steps 162, 170; vision §25 | [O] beyond physics; time-split form [E] | simultaneity (HX) |
 
 ## Queue (nearest to a number first)
-1. H10: reframed by Step 172: the act has no ruler, so the first own number is a ratio of sizes (mass ratio or coupling), rule written before computing.
-2. HC: one pure ratio (W&vdM-style check of charge from a confined photon).
+1. HC: one pure ratio (W&vdM-style check of charge from a confined photon).
+2. H10: Step 174 refuted pure geometric nesting (q = √3, miss); next route: what breaks the conformal scale between levels (S_q, 172.3), rule written before computing.
 3. H7: why the lift happens (dynamics of the cycle).
 4. H6, H5, H3, H2, H4, H8, H9 in that order.
 
-When a hole closes: update its row, link the step, add the plain-layer paragraph and a card (etalon theory-formalization rule 11).
+When a hole closes: update its row, link the step, add the plain-layer paragraph (etalon theory-formalization rule 11; drawn infographic only per closed hole or layer).

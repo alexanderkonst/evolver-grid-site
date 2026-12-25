@@ -10900,6 +10900,13 @@ Source: Step 173 (rule 173.1, mechanisms M1–M4); ledger row 1 (docs/01-vision/
 **174.4 [P] Pre-registered.** R_n = R₀·(√3)^n, so neighbouring levels differ by √3 in size and (Step 169, m ∝ 1/R) by √3 in mass; mass ratios of cells n levels apart are 3^(n/2). Failure condition as in 173.2, unchanged: no power (√3)^n with n ≤ 30 within 1% of a measured ratio (m_p/m_e, α⁻¹, the lepton mass ratios) → the hypothesis R₀·q^n with M2 is refuted; the core reading 172.5 [O] stays. Logged in ledger row 1 in this commit, before the comparison.
 `kind CNJ · proof hand · data none · test prereg(this commit) · confidence L · source our-result · circle clean` `deps: 169, 172.5, 173.2, 174.2`
 **174.5 Tautology check.** q is fixed by geometry and the recorded principle only; no measured number entered. Clean.
+**174.6 [P] Comparison (made after commit a595525 logged q).** Nearest whole powers of √3 for n ≤ 30 (script q174.py): m_p/m_e = 1836.153 → (√3)^14 = 2187, +19.1%; α⁻¹ = 137.036 → (√3)^9 = 140.30, +2.4%; m_μ/m_e = 206.768 → (√3)^10 = 243, +17.5%; m_τ/m_e = 3477.2 → (√3)^15 = 3788, +8.9%; m_τ/m_μ = 16.817 → (√3)^5 = 15.59, −7.3%. None within 1%.
+`kind CNJ · proof code · data refuted · test miss · confidence VL · source our-result · circle clean` `deps: 174.4`
+**174.7 Verdict, by the rule written first.** The hypothesis «sizes go as R₀·q^n with q from M2 (volume principle)» is refuted (173.2). The core reading 172.5 [O] (size = level of nesting) stays. The 2.4% for α⁻¹ is outside the pre-stated window and is not a hit; per Sasha's 2026-12-19 decision it is not pursued. Strength of the test: with powers √3 apart, a random target falls within ±1% of some power with chance about 3.6%, so a hit would have been meaningful and the miss is informative.
+`kind CND · proof code · data refuted · test miss · confidence H · source our-result · circle clean` `deps: 174.6, 173.2`
+**174.8 Ledger (T155).** Inputs: no new free parameter. Own number: one, q = √3, pre-registered, missed. Contradictions: none inside the chain. Seams: (a) the volume principle may not govern nesting (it was set for one cell's form); (b) nesting may not be pure scaling: 172.3 says an absolute scale needs a broken conformal symmetry, so a level may differ from the next by more than a factor; (c) mass ∝ 1/R for every level (169) is itself a reading. H10 narrowed: the simplest geometric route is closed.
+
+**Seam S_q (new, from 174):** what, besides pure geometric scaling, makes one nesting level from the previous (symmetry breaking, 172.3); the R₀·q^n route with the volume principle is refuted.
 
 ## Open seams (next tasks)
 
@@ -10990,6 +10997,7 @@ Source: Step 173 (rule 173.1, mechanisms M1–M4); ledger row 1 (docs/01-vision/
 85. S_bind (Step 156): matter as a stable knot of light needs a nonlinear self-interaction; read as self-relation (R156bind); measured light-on-light is far too weak; what holds the knot is open. Integers of matter as knot counts (R156int), candidate.
 86. S_breath (Step 157): what fixes each knot's breathing frequency (mass = Compton frequency, R157mass); size ≈ ħ/mc fits the proton (ratio 4.00, Haramein coincidence flagged, foil only), fails for the electron as a radius.
 87. S_cell (Step 158): which cell (cube, octahedron, tetrahedron, stella pieces), boundary and mode rule the chain fixes for the breathing knots; to be written before any comparison with masses.
+88. S_q (Step 174): nesting as pure scaling R₀·q^n with q = √3 (volume principle, M2) pre-registered and refuted (no power within 1% of a measured ratio); what else makes the next level (broken conformal symmetry, 172.3) is open.
 
 ## Sources
 
