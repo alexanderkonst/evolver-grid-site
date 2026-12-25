@@ -1,5 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { isProductLandingRoute } from "@/lib/shellRoutes";
+import MoonMedallion from "@/components/game/MoonMedallion";
 import BrandLockup from "@/components/BrandLockup";
 // Day 48 (Sasha): the brand logo (orb + FIND YOUR TOP TALENT wordmark).
 // Same asset used by the SpacesRail and the top-right shell icon.
@@ -16,13 +17,13 @@ import BrandLockup from "@/components/BrandLockup";
 const SiteLogo = () => {
     const location = useLocation();
 
-    // In the village (map and every place) the logo sits at the same top-centre spot and leads back to the
-    // village map. Row 26 round 4 (judge FAIL round 3): it is the gold hand mark, not the old medallion;
-    // BrandLockup points it at the village on game screens.
+    // Village-as-dashboard step 1 (Sasha 2026-11-03): in the village (map and every place)
+    // the logo is its emblem, the moon medallion, at the same top-centre spot; it leads back
+    // to the village map. The lockup stays everywhere else.
     if (location.pathname === "/village" || location.pathname.startsWith("/village/")) {
         return (
-            <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50">
-                <BrandLockup height={40} side="bottom" />
+            <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
+                <MoonMedallion size={44} side="bottom" />
             </div>
         );
     }
@@ -155,9 +156,9 @@ const SiteLogo = () => {
     const exactHidden = ["/", "/ignite", "/my-result", "/path", "/auth", "/dashboard", "/ai-os", "/library", "/prompt", "/ubb", "/mdls-preview", "/build/equilibrium", "/equilibrium", "/preview/equilibrium-v2", "/build/karime", "/build/karime/intake", "/karima", "/proposalforwegoodovahere", "/build/cockpit", "/1-pager", "/landing", "/you", "/home"];
     if (isProductLandingRoute(location.pathname) || hidden.some(p => location.pathname.startsWith(p)) || exactHidden.includes(location.pathname)) return null;
 
-    // Row 26: the gold hand mark of the language is the logo, alone (round 4: the medallion is gone).
+    // Row 26 (Sasha 2026-12-20): one balanced lockup, medallion and gold hand mark on one height.
     return (
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50">
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
             <BrandLockup height={48} side="bottom" />
         </div>
     );
