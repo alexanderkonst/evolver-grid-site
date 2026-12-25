@@ -41,6 +41,7 @@ import { isProductLandingRoute } from "@/lib/shellRoutes";
 import SpacesRail from "./SpacesRail";
 import SectionsPanel, { SPACE_SECTIONS, STATIC_LABEL_KEYS } from "./SectionsPanel";
 import { useJourneyProgress } from "@/hooks/useJourneyProgress";
+import { nextMoveCopy } from "@/lib/placeState";
 import { usePlaceStates } from "@/hooks/usePlaceStates";
 import { activePlaceKey, isHomePath, PANE_BY_PLACE, RAIL_PLACES } from "@/lib/railPlaces";
 import { litQuarters } from "@/lib/quarters";
@@ -767,7 +768,8 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
     const { progress: journeyProgress } = useJourneyProgress();
 
     // WP-4: the state of each village place, the rail's only source (same as /village).
-    const { states: placeStates, ready: placesReady } = usePlaceStates();
+    const { states: placeStates, ready: placesReady, move } = usePlaceStates();
+    const boardCall = move?.callId ? { ...nextMoveCopy(move, t), to: move.to } : undefined;
     // The instrument's glyph and arc show the quarters the player has lit (same source as the quarter signs).
     const instrumentLit = useMemo(() => litQuarters(VILLAGE_PLACES, placesReady ? placeStates : []), [placeStates, placesReady]);
 
@@ -943,7 +945,9 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
         givenName: user?.user_metadata?.first_name,
     });
     // A signed-in player is never «guest», and a guest never reads a name (Reception has a returning line).
-    const activePlaceLine = activePlaceData ? placeTagline(activePlaceData, t, !!user, playerName) : undefined;
+    const activeCall = activePlaceData?.key === "quest-board" ? boardCall : undefined;
+    const activeName = activeCall?.place ?? (activePlaceData ? villagePlaceName(activePlaceData, t) : undefined);
+    const activePlaceLine = activeCall?.title ?? (activePlaceData ? placeTagline(activePlaceData, t, !!user, playerName) : undefined);
 
     // Load profile
     const loadProfile = async (userId: string, healed = false) => {
@@ -1672,6 +1676,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                 <SpacesRail
                     activePlace={activePlace}
                     placeStates={placeStates}
+                    boardCall={boardCall}
                     placesLoading={!placesReady}
                     onSpaceSelect={handleSpaceSelect}
                     compact={railMinimized}
@@ -1822,7 +1827,8 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                 >
                     <SectionsPanel
                         activeSpaceId={activeSpaceId}
-                        placeName={activePlaceData ? villagePlaceName(activePlaceData, t) : undefined}
+                        placeName={activeName}
+                        boardCall={activeCall}
                         placeElement={activePlaceData?.element}
                         placeQuarterLit={activeQuarterLit}
                         placeLine={activePlaceLine}
@@ -2040,6 +2046,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                     <SpacesRail
                         activePlace={activePlace}
                         placeStates={placeStates}
+                        boardCall={boardCall}
                         placesLoading={!placesReady}
                         onSpaceSelect={handleSpaceSelect}
                         pageOwnsBackground={pageOwnsBackground}
@@ -2097,7 +2104,8 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                     >
                         <SectionsPanel
                             activeSpaceId={activeSpaceId}
-                            placeName={activePlaceData ? villagePlaceName(activePlaceData, t) : undefined}
+                            placeName={activeName}
+                            boardCall={activeCall}
                         placeElement={activePlaceData?.element}
                         placeQuarterLit={activeQuarterLit}
                             placeLine={activePlaceLine}
@@ -2247,7 +2255,7 @@ const GameShellV2Inner = ({ children, hideNavigation: forceHideNavigation, showN
                             space name when the section can't be derived
                             (e.g., paths that aren't section-mapped). */}
                         {(() => {
-                            const spaceLabel = activePlaceData ? villagePlaceName(activePlaceData, t) : t("shell.breadcrumb.spaceFallback");
+                            const spaceLabel = activeName ?? t("shell.breadcrumb.spaceFallback");
                             const pathname = location.pathname;
 
                             // Resolve active section label.
