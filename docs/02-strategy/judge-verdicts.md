@@ -214,6 +214,16 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
+### 2026-12-24 22:25 MST · FAIL (third pass; ghost blob is the same reason as FAIL #2)
+Checked: PR [#828](https://github.com/alexanderkonst/evolver-grid-site/pull/828) fixes on the live site (new bundle on findyourtoptalent.com; Vercel status of main still «Account is blocked», the site was published another way). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize), /console/preview in EN, RU, ES plus the guest path from home.
+- Fixed and seen live: tour spotlight no longer clips text (CONSOLE / КОНСОЛЬ / CONSOLA complete); RU and ES sample cards fully translated; the mark «Etalon by Evolver» (RU «Эталон: Evolver», ES «Etalon de Evolver») shows; /ru/ai and /es/ai still the honest redirect with a note.
+- **FAIL: ghost after close.** In all three languages a soft blurred grey blob (about 90 px, top right next to the language pill) stays after the tour or the instrument is closed, and another floats mid-page while a panel is open. Same defect as in FAIL #2.
+- **FAIL: accessible names.** The mistakes list of the second sample card reads «Sample mistake one.Sign: Sample sign one» (RU, ES alike): no separator.
+- **FAIL: station tap.** No visible ring on a dial station tap (tap closes the dial and opens the panel at once).
+- **Not seen:** hit areas at 390 px (phone not checked); slices 3 and 4 on their own.
+- **1 · Player path: PASS (home to the crystal in 5 taps, then the honest «instrument isn't with you yet» gate). 2 · Shift: PASS. 3 · n.a. 4 · Cult check: PASS. 5 · Design: FAIL (ghost). 6 · Live walk: FAIL, desktop; phone not checked.**
+- Second FAIL in a row for the same reason (ghost after close): the row goes to the pile and is not judged again until Sasha's return or a fix that names the ghost.
+
 ### 2026-12-21 06:20 MST · FAIL (whole row; PR #826 fixes checked live)
 Checked: live bundle on findyourtoptalent.com carries `console/preview`; contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md#row-9--console-visual-design); the six Bar conditions. One independent browser reviewer, desktop only, signed out, read-only.
 - Fixed since 04:20 and seen live: the mark «Etalon by Evolver» shows under both cards in hand at /console/preview (EN, ES «Etalon de Evolver», RU «Эталон: Evolver»); «My set» is closed and opens to one read-only line; /ru/ai and /es/ai redirect with a note in the right language; ES «Vibe Code» is «Programar con IA»; a light ring marks the tapped station; the page says plainly that the samples are not the player's results.
