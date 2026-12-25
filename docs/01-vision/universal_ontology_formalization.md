@@ -10416,8 +10416,11 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 
 **Check of R151.** Only θ̄ = θ + arg det M (quark masses) is physical; a chiral rotation moves θ into arg det M. Step 151 fixed only bare θ. ℐ reverses orientation, so on chiral matter it acts like parity P: it maps left-handed fields to right-handed ones.
 - **(a) Both hands equal at the root** (LR: SU(2)_L×SU(2)_R, ν_R; supported by R126mir «no sides at root»). Then ℐ can act on Yukawas (Y ↦ Y†), det M real at tree level ⇒ θ̄ = 0 at tree. R151 stands, conditional on (a). Radiative θ̄ below M_R: in parity models it is loop- and parameter-suppressed; size not computed; known to constrain minimal LR strongly (from memory, verify).
+`kind CND · proof hand · data cited-data · test post · confidence M · source our-synthesis(R126mir); cited(LR models, from memory, verify) · circle clean` `deps: 151, 126`
 - **(b) Hand chosen already at the root** (SM chiral content up to M_P). Then ℐ cannot be a symmetry of the matter sector; arg det M is free ⇒ R151 says nothing physical. Empty.
+`kind OBS · proof none · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 152.a`
 **Verdict.** R151 becomes R151′: «if no sides at the root (LR + ν_R), then θ̄ = 0 at tree». The same choice predicts ν_R and a W_R at a free scale M_R (no number). Step 150: LR is allowed but does not help unification. Grade C → C conditional. Seam S_theta now tied to S_νR and R126mir. Below M_R the SM CKM phase gives θ̄ far below 10⁻¹⁰ (prior art, from memory), so the kill rule of R151 stands for case (a).
+`kind THM · proof hand · data cited-data · test post · confidence M · source our-result(R151′); cited(SM CKM phase, from memory) · circle clean` `deps: 152.a, 152.b, 150`
 
 ### Step 153 — etalon: what self-relation returns to (item 82) · 2026-11-27
 
@@ -10429,10 +10432,15 @@ Input: Sasha's hand drawing «THE HOLY GRAIL» (upload `Screenshot 2026-11-20 at
 - [P] **Definition 153 (etalon of a system).** A system is (S, T): a state space and its self-map (one step of self-relation). Its etalon E ⊂ S is a closed set with T(E) = E that the system returns to. «Deviation» needs a distance d on S (not given by the vision; mine). Two readings, both carried:
   - (a) **attractor**: d(Tⁿs, E) → 0 for s near E. Special case: a fixed point Ts* = s* (if T contracts, Banach gives one unique etalon and guaranteed return).
   - (b) **recurrence**: the orbit comes back arbitrarily close to where it was, infinitely often, without converging (Poincaré recurrence for measure-preserving T). Step 8's periodic T (T³ = id) is this case: the etalon is the cycle, not a point.
+`kind DEF · proof none · data none · test none · confidence M · source Sasha 2026-11-27 13:18 MST (vision §18); our-postulate; cited(Banach, Poincaré recurrence) · circle clean` `deps: Def 71, Step 7, Step 8`
 - [P] **Universal etalon.** E_U := the invariant 𝓘 with its stabiliser class [H] (Def 71). The kilogram move (2019: bar in a vault → constant of nature) is this choice: the etalon is an invariant, not an artifact.
+`kind DEF · proof none · data cited-data · test none · confidence M · source our-synthesis(vision §18); cited(2019 SI redefinition) · circle clean` `deps: Def 71`
 - [E] **«In the image and likeness» has an exact form.** In a transitive G-set every point has a stabiliser conjugate to H: H_{g·p₀} = g H g⁻¹. Each place's own etalon is the universal one, moved by g. Same shape, different place. This is R111stat («same law at every point, each looks different») in group language.
+`kind THM · proof hand · data none · test post · confidence VH · source our-result(conjugate stabilisers); cited(transitive G-sets) · circle clean` `deps: Def 71, R111stat`
 - [M] **Whole vs part.** A group action is invertible; an invertible map that preserves measure cannot contract onto an attractor. So for the Universe as a whole only reading (b) is possible: nothing converges, the etalon is kept (invariance), not approached. Reading (a), real «return after drift», needs an open subsystem that can shed (dissipate) into the rest. Plain words: the Universe does not return to its etalon, it is its etalon; a part of it (a person, a holon) can drift and come back.
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis(invertible measure-preserving ⇒ no attractor) · circle clean` `deps: 153.def, Def 71`
 - [O] **Grail law as an etalon condition.** ℐ*F = ⋆F says the free field is fixed by «turn back the inversion with a 90° duality turn»: the Grail field is the etalon of free fields under ⋆ℐ*. Reading only; (⋆ℐ*)² = +1 not checked.
+`kind OBS · proof none · data none · test none · confidence L · source our-synthesis(Grail law ℐ*F = ⋆F); (⋆ℐ*)² = +1 not checked · circle clean` `deps: Grail law`
 
 **Not claimed.** No number, no new physics; Definition 153 is a postulate (mine) on top of Def 71; the metric d and the dissipation channel are inputs not given by the vision. Grade D (definition plus one exact identity, prior art: transitive G-sets, Poincaré recurrence, Banach).
 **Seam.** S_etalon: what fixes the distance d (deviation), and through what channel a part sheds drift (open system).
