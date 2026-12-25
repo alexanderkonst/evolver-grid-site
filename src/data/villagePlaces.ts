@@ -168,10 +168,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
     name: "Quest Board",
     line: "Your next quest.",
     to: "/game/journey",
-    rule: {
-      opens: "find-top-talent",
-      closed: { event: TOP_TALENT_SAVED, inside: "your next quest", key: "village.closed.quest-board" },
-    },
+    rule: {},
     image: "/game/village/quest-board.webp",
     alt: "A rooftop terrace at dusk with a wooden quest board of pinned notes, lanterns, cushions on rugs around a low table, white domes and the sea beyond",
     focus: { x: 65, y: 30 },
