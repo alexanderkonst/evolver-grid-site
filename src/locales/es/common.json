@@ -718,6 +718,10 @@
     "label": "Idioma"
   },
   "notFound": {
+    "villageTitle": "Esta página no está en la aldea",
+    "line": "Puede que el enlace esté desactualizado o que la página haya cambiado de ubicación.",
+    "village": "Volver a la aldea",
+    "titleScreen": "Pantalla de inicio",
     "code": "404",
     "title": "¡Vaya! Página no encontrada",
     "home": "Volver al inicio"
