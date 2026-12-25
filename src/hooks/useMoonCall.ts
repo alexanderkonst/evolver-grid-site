@@ -126,6 +126,8 @@ interface Held {
   nextMoon: number;
 }
 
+const answerListeners = new Set<(userId: CharacterSheetData["userId"], call: Held) => void>();
+
 /** Mount once the sheet has loaded; `enabled` false (saving first, load failed) gives `none`. */
 export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, enabled: boolean, preview = false) {
   const { i18n } = useTranslation();
@@ -141,6 +143,14 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
     if (!enabled || ran.current) return;
     ran.current = true;
     let cancelled = false;
+    const onAnswer = (player: typeof userId, call: Held) => {
+      if (player !== userId) return;
+      // A preview may predate the board's row. Supersede even an in-flight history read.
+      cancelled = true;
+      setHeld(call);
+      setStatus("ready");
+    };
+    answerListeners.add(onAnswer);
     const store = userId ? dbStore(userId) : guestStore;
 
     (async () => {
@@ -182,6 +192,7 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
 
     return () => {
       cancelled = true;
+      answerListeners.delete(onAnswer);
       ran.current = false;
     };
     // The pick runs once per mounted sheet; a later change of language only re-words it.
@@ -194,7 +205,8 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
       setBusy(true);
       const store = userId ? dbStore(userId) : guestStore;
       // Same record, edited: one call per moon, never a second one.
-      setHeld({ ...held, answer: a });
+      const updated = { ...held, answer: a };
+      answerListeners.forEach((notify) => notify(userId, updated));
       try {
         await store.answer(held.rowId, a);
       } finally {
