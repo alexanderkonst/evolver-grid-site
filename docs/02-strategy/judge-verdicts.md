@@ -214,6 +214,15 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
+### 2026-12-25 09:10 MST · FAIL (fourth pass: ghost and station names fixed, tour clip and stuck message remain)
+Checked: live site after the 07:50 MST publish; one signed-out desktop reviewer (phone not checked, browser cannot resize), home to My AI in 5 taps.
+- Fixed and seen live: no ghost blob after close, station names read separately, white tap ring on tapped stations.
+- **FAIL: guest «My AI» message cannot be dismissed** (second tap and Escape do nothing).
+- **FAIL: /ai holomap rail clips mid-word** («9 Bottlene...», chips 10 to 12 unreachable); the «Next ->» button shows a dark pill with an invisible label.
+- **FAIL: placeholders live:** three «Screenshot coming» and two «Open slot: not written yet» cards.
+- /ru/ai and /es/ai stay an honest English fallback with a note (accepted before).
+- Bar: 1 Player path PASS (5 taps). 5 Design FAIL. 6 Live walk FAIL.
+
 ### 2026-12-24 22:25 MST · FAIL (third pass; ghost blob is the same reason as FAIL #2)
 Checked: PR [#828](https://github.com/alexanderkonst/evolver-grid-site/pull/828) fixes on the live site (new bundle on findyourtoptalent.com; Vercel status of main still «Account is blocked», the site was published another way). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize), /console/preview in EN, RU, ES plus the guest path from home.
 - Fixed and seen live: tour spotlight no longer clips text (CONSOLE / КОНСОЛЬ / CONSOLA complete); RU and ES sample cards fully translated; the mark «Etalon by Evolver» (RU «Эталон: Evolver», ES «Etalon de Evolver») shows; /ru/ai and /es/ai still the honest redirect with a note.
@@ -654,3 +663,31 @@ Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795)
 - **6 · Live walk: FAIL.** Desktop done; phone not done.
 - Not counted against the row: untranslated English body text on /ru and /es home and English tab titles are older and belong to other rows.
 - **Fix:** (1) use the hand-drawn gold mark in the shell top bar (or say in DECISIONS.md why the medallion stays and drop «header» from the Accept); (2) favicon and app icon on a transparent background, checked at 16 px; (3) the ES mark all gold; (4) a share image with the mark and the site name; (5) attach phone-width screenshots of the header; (6) then set the row to «merged … waits on the judge» again.
+
+<a id="row-5"></a>
+## Row 5
+
+### 2026-12-25 09:10 MST · FAIL (naming mismatch between map and journey)
+Checked: signed-out desktop walk of /game/journey. Exactly one next thing is offered («This moon's call / Gift named / Discover your gift»), two actions only, no gate: contract core PASS.
+- **FAIL: the same move has two names.** Rail chip and pane say «Quest Board / Your next quest», the village pane says «Entry Portal - Discover your gift», and the map still marks Quest Board «NOT OPEN YET» with a disabled link although the room is live. This is the exact thing PR #916 was to sync.
+- Phone not checked.
+- Bar: 1 PASS, 5 Design FAIL (inconsistent names), 6 FAIL.
+
+<a id="row-4"></a>
+## Row 4
+
+### 2026-12-25 09:10 MST · FAIL (rites not reachable by a new player)
+Checked: signed-out desktop walk. Excalibur Circle opens from the map and closes cleanly; the moon dial works.
+- **FAIL: myth and mission rites cannot be reached.** The sword draw is gated (/excalibur, /game/excalibur, /game/stone are 404); step «Discover your mission» is LOCKED; Home, Collective, Town Hall rail items disabled. The one combined stone (row 28) was not seen live.
+- **FAIL: Excalibur Circle chip says «NOT OPEN YET» though it opens; the moon dial's arc label stays Russian «ЭКВИЛИБРИУМ» on EN and ES, and a tap shows Collective copy instead of moon copy.
+- Signed-in path not judged (no test account): the first player cannot reach 4.1 and 4.2 from home.
+- Bar: 1 Player path FAIL, 6 Live walk FAIL.
+
+<a id="row-7"></a>
+## Row 7
+
+### 2026-12-25 09:10 MST · FAIL (forum not live)
+Checked: signed-out walk and direct URLs. **FAIL:** /forum, /ru/forum, /es/forum return the site's own 404; /village/forum falls back to the map; no «forum»/«форум»/«foro» anywhere in nav, footer or village. The Worker is not deployed (the row itself says so), so Phase B cannot be used.
+- Extra: 404 body stays English on RU and ES routes.
+- Bar: 1 Player path FAIL, 6 Live walk FAIL.
+
