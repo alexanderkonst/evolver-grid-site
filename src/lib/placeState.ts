@@ -296,14 +296,11 @@ export const nextMove = <P extends MovePlace>(
   }
 
   if (call) {
-    // A catalog door without an available Journey room belongs on the board itself.
-    const step = JOURNEY_MAIN.find(i => i.enter === call.route || i.path === call.route);
-    const room = step && places.find(p => p.rule.steps?.includes(step.id)
-      && (states.get(p.key) === "open" || states.get(p.key) === "next"));
-    const place = room ?? places.find(p => p.key === QUEST_BOARD);
+    // The board owns the call even when its action leads to another place.
+    const place = places.find(p => p.key === QUEST_BOARD);
     if (offered(place)) {
       return {
-        kind: "step", place, step: room && step ? step.id : null, callId: call.id,
+        kind: "step", place, step: null, callId: call.id,
         title: call.title, result: call.result, to: call.route, optional: false,
       };
     }

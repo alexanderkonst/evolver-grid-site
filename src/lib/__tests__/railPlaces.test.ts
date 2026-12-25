@@ -8,7 +8,7 @@ describe("rail places", () => {
     expect(RAIL_PLACES.map((p) => p.name)).toEqual([
       "Entry Portal",
       "Home",
-      "Quest Board",
+      "This moon's call",
       "Café",
       "Co-working",
       "FMF",
