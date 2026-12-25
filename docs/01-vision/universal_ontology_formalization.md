@@ -10886,6 +10886,21 @@ Source: 172.5 (Sasha 16:40: size = level of nesting from the first pulsation); e
 **173.4 Next.** Choose among M1–M4 by 173.1(b) only, then compute q, then compare (173.1(d)).
 
 
+
+### Step 174 — The nesting factor q chosen by the volume principle: q = √3, logged before any comparison (2026-12-24 18:05 CST, draft, Evolver, autopilot) ⚖
+
+Source: Step 173 (rule 173.1, mechanisms M1–M4); ledger row 1 (docs/01-vision/toe_preregistration.md); 172.5 (Sasha 16:40 CST: size = level of nesting from the first pulsation, [O]); volume principle 163–164; hole H10.
+
+**174.1 [M] Choice by principle, not by result.** The recorded holding principle is volume: the cell takes the form of greatest volume its reach allows (Steps 163–164: the octahedron at fixed reach). Applied to nesting, the same principle says: the next level is the largest cell the present form holds inside itself. A sphere held inside a convex body is at most its inscribed sphere. So the next cell's reach is the insphere of the octahedron: mechanism M2. M1 (inversion) needs a second scale (173.3) and so a free parameter, excluded by 173.1(c). M3 (midsphere) passes outside the octahedron's faces, so it is not held inside it, excluded by the same principle. M4 (jitterbug) changes the shape of one cell at fixed edges; it does not produce a next level. The choice was made on these grounds; no q value was compared with any measurement before this line was written.
+`kind CND · proof hand · data none · test prereg(this commit) · confidence M · source our-synthesis · circle clean` `deps: 163, 164, 172.5, 173`
+**174.2 [E] The number.** Octahedron with edge a: circumradius a/√2 (its reach), inradius a/√6. One step of nesting (octahedron in its sphere → largest sphere inside the octahedron → next octahedron in that sphere) shrinks the reach by q = (a/√2)/(a/√6) = √3 ≈ 1.7320508. Checked numerically (project file work/toeauto/q174.py).
+`kind THM · proof code · data none · test post · confidence VH · source cited(Euclid XIII; Kepler 1596) · circle clean` `deps: 174.1`
+**174.3 [E] Prior art.** Sphere → regular solid → sphere nesting is Kepler's construction in *Mysterium Cosmographicum* (1596); the octahedron's circum-to-in ratio √3 is a textbook value. What is ours is only the reason for the step: the volume principle of Steps 163–164 applied to nesting.
+`kind OBS · proof hand · data none · test post · confidence VH · source cited(Kepler 1596) · circle clean` `deps: 174.2`
+**174.4 [P] Pre-registered.** R_n = R₀·(√3)^n, so neighbouring levels differ by √3 in size and (Step 169, m ∝ 1/R) by √3 in mass; mass ratios of cells n levels apart are 3^(n/2). Failure condition as in 173.2, unchanged: no power (√3)^n with n ≤ 30 within 1% of a measured ratio (m_p/m_e, α⁻¹, the lepton mass ratios) → the hypothesis R₀·q^n with M2 is refuted; the core reading 172.5 [O] stays. Logged in ledger row 1 in this commit, before the comparison.
+`kind CNJ · proof hand · data none · test prereg(this commit) · confidence L · source our-result · circle clean` `deps: 169, 172.5, 173.2, 174.2`
+**174.5 Tautology check.** q is fixed by geometry and the recorded principle only; no measured number entered. Clean.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
