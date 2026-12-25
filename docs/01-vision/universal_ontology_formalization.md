@@ -11193,6 +11193,23 @@ Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), loop radius λ_C/4π (the
 
 **Seam S_loop (new, from 181):** which closed path of the cell carries the confined light (square equator, hexagonal section, a path through face centres) and why its length is λ_C/2; the act must pick it before any cavity is compared with e.
 
+### Step 182 — Ruler, first rule: do the act's two first numbers, 2 and 3, give level ratios that hold? Rule and failure written before the computation (2026-12-25 11:10 CST, draft, Evolver, autopilot) ⚖
+
+Source: docs/01-vision/toe_meta_study_scale.md §6 rule R2 (Plato, Timaeus 35b–36b: the soul-stuff cut by the numbers 2 and 3, doubles and triples merged); vision L6 (three rays) and the mirror pair (two centres); Steps 176–179; hole H10; seams S_q, S_equal; ledger row 10. Sasha's main seam of the pass: «линейка» (what sets the ratio of neighbouring layers). R1 (self-composition) is not computed here: its failure condition (d) says the order z of the pulse's extremum must come from the act first, and it does not yet, so computing it would be a menu choice. R2 is the next candidate with all choices fixed.
+
+**182.1 [O] Input, prior art.** Plato builds the world-soul from two chains, 1, 2, 4, 8 and 1, 3, 9, 27, merged by size, and fills the gaps with means, giving unequal steps (9:8 and 256:243) without a tuning convention. In our chain 2 is the mirror pair (two centres, the octave and pump of Step 178) and 3 is the three rays (L6). This is prior art in mystical insight; the numbers 2 and 3 are the act's own first counts, but that they are the only generators is a reading.
+`kind DEF · proof none · data none · test none · confidence VH · source cited(Plato, Timaeus 35b–36b; meta-study E-row) · circle clean` `deps: 178.1, 179.1`
+**182.2 [M] Claim C182 (reading to test).** Take as the levels all numbers 2^a·3^b up to 3^8 = 6561 (a, b ≥ 0), sorted by size; the ratios of consecutive terms q_i are the level ratios; the first one that the hold criterion accepts is the hold step. Stated narrowly: for a pulse of equal RMS strength σ = 1.5, in at least half of the steps the slow level is stable (held) when driven at the ratio q_i, for a sine and for a sharp pulse (duty 0.05) separately.
+`kind CND · proof none · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 182.1, 176.1, 177.3`
+**182.3 [M] Rule (written first, no free parameter).** Sequence: all 2^a·3^b ≤ 6561 sorted (script q182.py); step ratios q_i = S_{i+1}/S_i. Hold test: the Hill oscillator of 177.3, x'' + (1 + m(t)) x = 0, ω = 1, drive period 2π/q_i, equal RMS σ = 1.5, shapes sine and rectangular pulse train d = 0.05; step i holds for a shape if |trace of the monodromy| < 2 (stable). Code check, fixed now: sine at q = 2, σ = 0.1 gives growth exponent within 15% of 0.1111, else the run is void. No sizes are taken from music; just intonation ratios arise by themselves.
+`kind DEF · proof code · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: 182.2, 177.3`
+**182.4 [M] Failure condition (written first).** C182 is refuted for a shape if more than half of the steps are not stable (threshold fixed now, as in R2(a)). It is also reported, not used for the verdict, how many steps have q ≥ 2.1 (the sharp hold window of Step 177). If it fails, the rescue «hold between levels k apart» (ratio = product of k steps) or a third generator 5 is a different rule and needs its own entry; adding either now would make R2 a menu, as R2(c) says. No measured number is compared; this is a statement about a model, not about nature.
+`kind CND · proof code · data none · test pre · confidence L · source our-synthesis · circle clean` `deps: 182.3`
+**182.5 Tautology check.** Nothing measured enters. Honest warning from the arithmetic before the run: ratios of consecutive terms of a dense sequence tend to 1, and the hold windows of Steps 176–177 need q above about 2, so only the first few steps can reach them; I expect a refutation, and say so before the run. Value of a refutation: it kills the family «adjacent levels of the merged 2–3 table», and leaves the cheaper reading «levels k apart», which would have to be derived. Not Kepler's route (Step 174): no solids are nested here, only counts.
+**182.6 Ledger (T155, before the run).** Inputs: Plato (prior art), the counts 2 and 3 of the act. Own number: none; a yes/no on «at least half of the steps hold». Not derived: why the merged order, why only 2 and 3, why the ratio of neighbouring terms and not of every k-th (all open).
+
+**Seam S_ruler2 (new, from 182):** if adjacent terms of the 2–3 table do not hold, which spacing of the table (every k-th term, k from the act) would be the ratio of neighbouring layers; needs its own rule before any computation.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11290,6 +11307,7 @@ Source: W&vdM, Ann. Fond. L. de Broglie 22:133 (1997), loop radius λ_C/4π (the
 93. S_equal (Step 179): the order of whole and half steps is given by the drawings, their sizes are not; equal temperament is imported, the act would have to fix them; rule for the octave-pattern test written first in Step 179, result pending.
 94. S_frust (Step 180): what in the act makes equal-kind links pull toward equal length, so the mismatch of the flat hexagram acts as a drive to leave the plane (Step 180: not refuted in the model, flat point unstable, octahedron the only zero).
 95. S_loop (Step 181): which closed path of the octahedral cell carries the confined light and why its length is λ_C/2; with cell tied to the loop (square equator) the charge came out 17.6 e, so q/e depends on this choice (q ∝ r²/√V) and the act must fix it; rule first, before any comparison with e.
+96. S_ruler2 (Step 182): if adjacent terms of the 2–3 table (Plato) do not hold, which spacing (every k-th term) would be the ratio of neighbouring layers, k from the act; rule first.
 
 ## Sources
 
