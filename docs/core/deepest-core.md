@@ -99,3 +99,16 @@ Until he answers, the readings above stand as written here, marked.
 
 ## changes
 - v1.0 · 2026-12-24 17:15 CST · born from Sasha's sheet (17:08 CST); transcription, before/after, list of old-pairing places, three open readings. Evolver.
+
+## Geometry of the core (Sasha's question, Evolver's reading)
+
+> Sasha, 2026-12-24 22:53 CST, verbatim: «И каждая из граней двойственна - суть и часть цикла, или что-то вроде. То есть 12. С 13-м центром. И 6 это два треугольника, верно? Что получается геометрически? Гиперкуб/гипероктаэдр? Солнечный логос?»
+
+Sasha's: each face is double (essence and its step in the cycle), so 12 around a 13th, the centre. Status: his insight, open.
+
+*(guess, Evolver)*:
+- **Two triangles.** Yes, a hexagon is a hexagram. Triangle A: Калибрация, Настройка, Форма (theory, my pro AI, the human and AI symbiosis): the instrument. Triangle B: Путь, Рост, Эталон (etalons and market, I and the game of life, the collective): the living human side.
+- **Hexagon with a centre is a cube seen along its long diagonal.** The six outer corners split into two staggered triangles, and the two end corners of the axis fall onto the centre. The key is then an axis through the whole, not a point.
+- **12 around 1 is the cuboctahedron** (Fuller's vector equilibrium): twelve equal spheres packed around one. In the plane it draws as Metatron's Cube: a centre, an inner ring of six, an outer ring of six. That matches the drawing: six essences inside, six cycle verbs outside.
+- **Not the hypercube or hyperoctahedron.** The tesseract has 16 corners, the 16-cell has 8; neither gives 12 plus 1.
+- **Solar Logos** is a symbol, not geometry: 12 around 1 is the classic solar pattern (twelve signs around the sun, twelve around the one at Christmas). Geometry fits it; it does not prove it.
