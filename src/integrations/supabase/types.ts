@@ -376,20 +376,6 @@ export type Database = {
           },
         ]
       }
-      chest_keys: {
-        Row: { ai: number; answered_at: string; profile_id: string; self: number }
-        Insert: { ai: number; answered_at?: string; profile_id: string; self: number }
-        Update: { ai?: number; answered_at?: string; profile_id?: string; self?: number }
-        Relationships: [
-          {
-            foreignKeyName: "chest_keys_profile_id_fkey"
-            columns: ["profile_id"]
-            isOneToOne: true
-            referencedRelation: "game_profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       circle_handoffs: {
         Row: {
           accepted_at: string | null
