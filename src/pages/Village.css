@@ -383,6 +383,7 @@
   font-size: var(--vl-text-micro); letter-spacing: 0.22em; text-shadow: 0 1px 16px rgba(var(--scene-shadow-rgb),0.8); transition: color 0.6s ease;
 }
 .vl-corner, .vl-back, .vl-signin { color: var(--vl-link-ink); }
+.vl-forum { position: absolute; z-index: 2; left: clamp(24px, 4vw, 64px); bottom: calc(clamp(28px, 5vh, 56px) + 44px); padding: 0; }
 .vl-signin:hover, .vl-signin:focus-visible { color: var(--vl-ink); }
 .vl-back:focus-visible, .vl-corner:focus-visible, .vl-signin:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; }
 
@@ -501,6 +502,7 @@
   .vl-corner__icon { display: inline; }
   .vl-move { position: static; padding: 24px 24px 0; }
   .vl-move__card { width: 100%; max-width: 520px; box-sizing: border-box; backdrop-filter: none; padding-right: calc(var(--vl-gutter) - 24px + 12px); }
+  .vl-forum { position: static; margin-left: 24px; }
   .vl-list { display: block; padding: 8px 24px 72px; }
   /* #562 item 8: text keeps clear of what floats over the page's bottom-right on a scroll: the «Chat with us»
      pill always (48px + 12px edge + 8px air = 68px), the instrument glyph too once it is carried (104px + 8px

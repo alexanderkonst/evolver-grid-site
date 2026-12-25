@@ -172,6 +172,10 @@
     "label": "Language"
   },
   "notFound": {
+    "villageTitle": "This page is not in the village",
+    "line": "The link may be old, or the page may have moved.",
+    "village": "Back to the village",
+    "titleScreen": "Title screen",
     "code": "404",
     "title": "Oops! Page not found",
     "home": "Return to Home"

@@ -620,6 +620,7 @@ const App = () => (
                   {/* Issue #714 (Phase A, no DB): Lead, the read-only module forum, then the six facet
                       pages. Static paths are registered before the :facet param; unknown facet → /etalon. */}
                   <Route path="/etalon/lead" element={<EtalonLeadPage />} />
+                  <Route path="/forum" element={<EtalonForumIndex />} />
                   <Route path="/etalon/forum" element={<EtalonForumIndex />} />
                   <Route path="/etalon/forum/:board" element={<EtalonForumBoard />} />
                   <Route path="/etalon/forum/:board/:thread" element={<EtalonForumThread />} />

@@ -815,6 +815,9 @@ const Village = () => {
             </div>
           ) : null}
 
+          <Link className="vl-mono vl-signin vl-forum" to="/forum">
+            {t("etalonPage.forum.title")}
+          </Link>
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
               {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
