@@ -33,3 +33,5 @@ Sasha 2026-12-24 15:03 CST asked for «строгость, четкая посл
 4. H6, H5, H3, H2, H4, H8, H9 in that order.
 
 When a hole closes: update its row, link the step, add the plain-layer paragraph (etalon theory-formalization rule 11; drawn infographic only per closed hole or layer).
+
+Laws checklist (draft, Evolver, 2026-12-25): [toe_laws_checklist.md](./toe_laws_checklist.md), which of 19 textbook laws the chain reaches: 2 derived (Faraday, Gauss for B, conditional on P90-F, P89-1, P91-iso), 10 embedded, 2 reading only, 5 not reached; nearest: Ampère–Maxwell source term, Lorentz factor, Euler identity.
