@@ -63,6 +63,8 @@ Checked: <links, versions, how walked>
 - The builder loop marks an item «merged, waits on the judge». Only the judge loop turns it into «done» or back to «in progress».
 - Reports to the owner only on PASS. FAILs go to the builder, silently for the owner. The judge never asks the owner to look or decide; open questions go to the pile.
 - Under a tight budget, judge docs-only items first and hold browser walks.
+- Never skip a waiting item on a deploy signal of a host that is not the live one (2026-12-23 to 25: Vercel «Account is blocked» kept 7 items unjudged for two days; the live host is Lovable). Check the live site itself. A pass with items waiting and no verdict is a failed pass.
+- A second FAIL on one reason goes to the pile as a record, never as a freeze: while the owner is away, Evolver picks the way forward and the item keeps moving.
 
 ## 5. Checks (definition of done for this etalon in use)
 - [ ] Every «done» in the series links to a verdict.
@@ -91,3 +93,4 @@ Checked: <links, versions, how walked>
 - 0.1.1 · 2026-12-19 · Library of results extended (rows 15, 18, 21). Lesson added to the practice: a verdict may pass a named part of a row and leave the row open; a check that passes on files does not prove the thing is where the contract says. Same-reason FAIL on the judge's own row goes to the pile like any other.
 - 0.1.2 · 2026-12-19 · Library extended (rows 20, 6). Lessons: for a picture with words in it, the languages of the page are part of the check; a feature on a signed-in page needs both a signed-out first-time walk (does the person ever reach it) and a signed-in walk (is it right); when the judge's browser cannot resize, the builder attaches phone screenshots to the issue and the judge reads them.
 - 0.1.3 · 2026-12-20 · Library extended (rows 6 PASS, 26 FAIL×2). Lessons: a third pass is judged against the contract, not against the earlier list alone; a fix that answers only part of the fix list is the same FAIL.
+- 0.2.0 · 2026-12-25 · Cadence: no skip on a non-live host's signal; pile records, never freezes (Sasha: «Учти этот баг в автопилоте»).
