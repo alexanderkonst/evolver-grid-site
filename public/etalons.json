@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 73,
+  "count": 76,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -71,7 +71,7 @@
       "protocol": "etalon/v1",
       "id": "autopilot-button",
       "button": "🛫 Autopilot: the roadmap, followed by itself",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "console-button",
@@ -91,6 +91,34 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/autopilot-button.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "autopilot-of-autopilots",
+      "kind": "etalon",
+      "button": "🛫🛫 Autopilot of autopilots: every part of the project follows its own road, and the whole rolls up by itself",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "autopilot-button",
+      "shift": "214 Autopilot of Autopilots",
+      "etalon": "One parent autopilot holds the whole roadmap and runs a sub-autopilot for each part of the project (first: the Theory of Everything); each sub-autopilot has its own queue, etalon, judge, pile and button; the parent gives builders to the parts by leverage, reads their statuses and rolls up one honest percentage",
+      "calibration": "After a parent pass: every sub-autopilot has a fresh status line; the roll-up number equals the sum of the parts' own counts; no two autopilots worked on one file; no part did work that belongs to another part's queue; no fork went to Sasha",
+      "attunement": "Be the conductor, not a second player: the parent never builds a part's item itself; it allocates, reads, rolls up, and starts a new sub-autopilot only when a part has its own queue and etalon",
+      "input": "The roadmap (docs/02-strategy/roadmap.md), the register of sub-autopilots (§3 below), each sub-autopilot's queue, etalon, judge, pile and status, the agents and their limits, the approval rules",
+      "output": "A parent pass: builders allocated to parts, each part's latest status read, one roll-up line (% per part and % of the whole), new sub-autopilots proposed or started, conflicts between parts resolved, the pile for Sasha updated",
+      "examples": [],
+      "feeds": [],
+      "summary": "The parent level of the Autopilot (Technology 214): a parent autopilot that spawns and orchestrates domain sub-autopilots (first the Theory of Everything), each made by autopilot-button §6; allocation of builders, roll-up of statuses, the self-organisation ladder",
+      "status": "draft v0.1 (2026-12-24, on Sasha's word 17:05 CST; first sub-autopilot: Theory of Everything, being built by Sasha the same evening; not yet run as a parent)",
+      "when": [
+        {
+          "task": "Run or design an autopilot of autopilots: a parent autopilot over several sub-autopilots (one per part of the project, e.g. the Theory of Everything), with allocation of builders and a roll-up of statuses"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/autopilot-of-autopilots.md",
       "fed_by": []
     },
     {
@@ -119,6 +147,38 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/book-change.md",
+      "fed_by": [
+        "book-etalon"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "book-etalon",
+      "kind": "etalon",
+      "button": "📖 The Book Etalon: meet the whole project in pictures, key first, then the six faces",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "A newcomer opens one Book and meets the whole project: first the key (the uniqueness of the human), then the six faces of the deepest core in the cycle order (Calibration, Path, Attunement, Growth, Form, Etalon); each card lives in exactly one face, every face opens with its own card, and the Book reads whole in English, Russian and Spanish",
+      "calibration": "Open book.yaml: the top level is Part 0 Key plus six parts named by the faces in the cycle order; every card sits in exactly one part; every part has an opening card; the counts per part in this file match book.yaml; the old five-part journey still exists as a view, not deleted; each language variant exists or is listed as missing",
+      "attunement": "Ask of every card: which face does it turn, and for whose uniqueness? Put it there; if no face fits, the card or the face is not yet clear",
+      "input": "The deepest core (docs/core/deepest-core.md), the Book manifest (docs/assets/infographics/book/book.yaml), the cards and their specs, the inventory, the reader spec",
+      "output": "The architecture of the Book: its main cut (key + six faces), the place of every card, the entry order, the language plan, and how the Book's other etalons fit; then the manifest re-sequenced by book-change",
+      "examples": [],
+      "feeds": [
+        "book-change",
+        "infographic"
+      ],
+      "summary": "The architecture of the whole Book (formerly the Book of Psychoactive Infographics, aka the Book of Life): the reader's way into the project, organised by the deepest core (key + six faces); mapping of all 149 Book cards and 36 built cards outside it; entry order; languages; one home for each part of the Book's system",
+      "status": "draft v0.1 (2026-12-24, on Sasha's words 17:05 and 17:08 CST; mapping of cards is Evolver's guess until the re-sequence passes book-change and Sasha's walk)",
+      "when": [
+        {
+          "task": "Decide where a card or a chapter belongs in the Book as a whole (which face of the core), how a newcomer enters the Book, or how the Book's etalons relate (card, change, release, inventory)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/book-etalon.md",
       "fed_by": []
     },
     {
@@ -889,6 +949,7 @@
       "file": "docs/templates/infographic.md",
       "fed_by": [
         "after-session",
+        "book-etalon",
         "course-update",
         "holonic-prism",
         "session-reflection",
@@ -1184,6 +1245,37 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/media-etalon.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "meta-study",
+      "button": "Everyone who answered, one answer of ours (candidate label)",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "integral-synthesis",
+      "etalon": "One question of our theory, answered by many thinkers and schools (science, mathematics, mystical traditions) and reassembled into a small core of primitives and a ranked list of rules, each ready to be pre-registered with its failure condition",
+      "calibration": "Does every exemplar carry a source and a reading tag, has every candidate answer passed the tautology check, and does every rule end in a failure condition written before any number is computed?",
+      "attunement": "Ask everyone who ever answered our question, keep what each did brilliantly, and turn the common core into rules we can lose",
+      "input": "One open question of the theory (a hole or seam), what is already tested, and the target numbers, which are only named, never compared",
+      "output": "One study file (corpus, dossiers, facets, best-of, primitive core, ranked rules with failure conditions, gaps) and one note per hole in the hole map",
+      "examples": [],
+      "feeds": [
+        "theory-formalization"
+      ],
+      "shift": "Craft (nearest 98 Prime Invariant Branding: find the invariant, everything else is a derivation)",
+      "summary": "Integral synthesis applied to one theory question: frame the question and what is tested → corpus of ≥12 answers (science, mathematics, mystical traditions, plus foils) → one dossier schema → tautology check on every answer → facets, best-of, primitive core (Sasha's three questions) → ranked rules, each with a failure condition, for pre-registration → study file + hole-map note",
+      "status": "draft v0.1 (2026-12-25, Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)",
+      "changes": "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels)",
+      "when": [
+        {
+          "task": "Meta-study for the theory: one open question of the universal ontology (a hole or seam) answered across many thinkers and schools (science, mathematics, mystical traditions, plus foils); facets, best-of, primitive core, and candidate rules with failure conditions for pre-registration",
+          "at": "(draft v0.1)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/meta-study.md",
       "fed_by": []
     },
     {
@@ -1803,6 +1895,7 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/theory-formalization.md",
       "fed_by": [
+        "meta-study",
         "people-proximity-map"
       ]
     },
