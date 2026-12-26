@@ -15,7 +15,8 @@ test("the browser reports reduced motion", async ({ page }) => {
 });
 
 test("the glowing next row holds still and the pane does not slide", async ({ page }) => {
-  await openGuest(page, "/village/reception");
+  // The one glow of a guest's first day is the Quest Board's: it holds the moon's call (row 5, #923).
+  await openGuest(page, "/village/quest-board");
   await openPane(page);
   const row = page.locator('#vl-rooms .vl-rooms__row[data-room-state="next"] a');
   await expect(row).toHaveCount(1);

@@ -41,7 +41,7 @@ import {
   type PlaceStateName,
 } from "@/lib/placeState";
 import { journeyOptionalWord } from "@/lib/journeyLabels";
-import { placeAlt, placeName, placeTagline, tr } from "@/lib/villageCopy";
+import { placeAlt, placeName as villageName, placeTagline, tr } from "@/lib/villageCopy";
 import { litQuarters } from "@/lib/quarters";
 import ElementShortcut from "@/components/game/ElementShortcut";
 import ElementCrystal from "@/components/game/ElementCrystal";
@@ -411,6 +411,10 @@ const Village = () => {
   // the move also waits for the session, so a guest never sees Reception flash before Save.
   const move = useVillageMove(sheet, save, ready && signedIn !== null) ?? null;
   const moveCopy = move ? nextMoveCopy(move, t) : null;
+  const call = move?.callId ? moveCopy : null;
+  const placeName = (p: VillagePlace) => p.key === "quest-board" && call ? call.place : villageName(p, t);
+  const stationLine = (p: VillagePlace, state: PlaceStateName) =>
+    p.key === "quest-board" && call ? call.title : placeLine(p, state, t, signedIn === true, playerName);
   // §25.4 step 1: one glow. Only the move's place reads `next`, the same as the rail and the pane row.
   const states: PlaceStateName[] = oneNextStates(VILLAGE_PLACES, VILLAGE_PLACES.map((p) => placeState(p, save)), move);
   // WP8 polish: until the save has loaded, no place says anything about progress. Every place draws open and
@@ -693,13 +697,13 @@ const Village = () => {
                             className="vl-pin__link vl-pin__link--instrument"
                             data-testid="pin-instrument"
                             aria-haspopup="dialog"
-                            aria-label={placeName(p, t)}
+                            aria-label={placeName(p)}
                             onClick={openAirInstrument}
                             onMouseEnter={() => select(i)}
                             onFocus={() => select(i)}
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(p, t)}</span>
+                            <span className="vl-pin__name">{placeName(p)}</span>
                           </button>
                         ) : shown[i] === "closed" && !hasOpenDoor(p) ? (
                           <a
@@ -714,7 +718,7 @@ const Village = () => {
                             onFocus={() => select(i)}
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(p, t)}</span>
+                            <span className="vl-pin__name">{placeName(p)}</span>
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                           </a>
                         ) : (
@@ -728,7 +732,7 @@ const Village = () => {
                             onFocus={() => select(i)}
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(p, t)}</span>
+                            <span className="vl-pin__name">{placeName(p)}</span>
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                             {signal(i)}
                             {isNew(p) ? <NewTag /> : null}
@@ -779,7 +783,7 @@ const Village = () => {
               {moonSelected ? villageSkyMood(sky.phase, t) : active === VILLAGE_PLACES.length ? tr(t, "village.hall.inside", "Your session with Sasha, group or one to one.") : airNote && current?.key === "oracle"
                 ? airNote
                 : current && active !== null
-                  ? placeLine(current, shown[active], t, signedIn === true, playerName)
+                  ? stationLine(current, shown[active])
                   : tr(t, "village.choosePlace", "Choose a place")}
             </p>
           </div>
@@ -834,18 +838,18 @@ const Village = () => {
                   {shown[i] === "closed" && !hasOpenDoor(p) ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
-                      <span className="vl-list__name">{placeName(p, t)}</span>
+                      <span className="vl-list__name">{placeName(p)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
-                      <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
+                      <span className="vl-list__line">{stationLine(p, shown[i])}</span>
                     </a>
                   ) : (
                     <Link to={pinHref(p, shown[i])}>
-                      <span className="vl-list__name">{placeName(p, t)}</span>
+                      <span className="vl-list__name">{placeName(p)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
                       {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
-                      <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
+                      <span className="vl-list__line">{stationLine(p, shown[i])}</span>
                     </Link>
                   )}
                   {/* Row 8c: the element sign is a one-tap link to its short address, beside the row's link, never in it. */}
@@ -862,7 +866,7 @@ const Village = () => {
         {lastPlace && (
           <section
             className={`vl-layer vl-place${place ? " is-on" : ""}`}
-            aria-label={placeName(lastPlace, t)}
+            aria-label={placeName(lastPlace)}
           >
             <Link className="vl-mono vl-back" to="/village">{tr(t, "village.backVillage", "← Village")}</Link>
             {/* §25.3: the scene and the second pane stand together; keyed by place, so every entry opens it afresh. */}
@@ -910,7 +914,7 @@ const Village = () => {
                       ? tr(t, `village.enterDoor.${lastPlace.key}`, "Enter the Shop")
                       : startGame && lastPlace.key === "reception"
                       ? tr(t, "intro.startGame", "START GAME")
-                      : t("village.enterPlace", { place: placeName(lastPlace, t), defaultValue: "Enter {{place}}" })
+                      : t("village.enterPlace", { place: placeName(lastPlace), defaultValue: "Enter {{place}}" })
                   }
                   data-intro-anchor={lastPlace.key === "reception" ? "start" : undefined}
                   onClick={(e) => leave(() => navigate(enterTo), e)}
@@ -950,8 +954,8 @@ const Village = () => {
                 ) : undefined
               }
             >
-              <h2>{placeName(lastPlace, t)}</h2>
-              {lastLine ? null : <p className="vl-place__line">{placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
+              <h2>{placeName(lastPlace)}</h2>
+              {lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}
             <SkyVeil light="night" />

@@ -16,6 +16,7 @@ import {
   moveTitle,
   nextJourneyStep,
   nextMove,
+  nextMoveCopy,
   openPlaceKeys,
   placeLine,
   placeSaveFromSheet,
@@ -51,14 +52,15 @@ const statesOf = (save: ReturnType<typeof saveWith>) =>
   Object.fromEntries(VILLAGE_PLACES.map((p) => [p.key, placeState(p, save)])) as Record<VillagePlaceKey, PlaceStateName>;
 
 describe("placeState: unlock order (§14.3)", () => {
-  it("a guest sees Reception next, Academy, Café, FMF and My AI open, everything else closed", () => {
+  it("a guest sees Reception next, Quest Board, Academy, Café, FMF and My AI open, everything else closed", () => {
     const s = statesOf(saveWith([]));
     expect(s.reception).toBe("next");
     expect(s.academy).toBe("open");
     expect(s["fire-circle"]).toBe("open");
     expect(s.cafe).toBe("open");
     expect(s.oracle).toBe("open"); // My AI is open to guests, partly lit (issue #224)
-    for (const k of ["house", "quest-board", "workshop", "market", "coworking", "town-hall"] as const) {
+    expect(s["quest-board"]).toBe("open");
+    for (const k of ["house", "workshop", "market", "coworking", "town-hall"] as const) {
       expect(s[k]).toBe("closed");
     }
   });
@@ -68,7 +70,7 @@ describe("placeState: unlock order (§14.3)", () => {
     expect(placeState(place("reception"), emptyPlaceSave(TUESDAY))).toBe("next");
   });
 
-  it("Top Talent saved opens Home and Quest Board; Reception is done; My AI stays open", () => {
+  it("Top Talent saved opens Home; Reception is done; My AI stays open", () => {
     const s = statesOf(saveWith(["find-top-talent"]));
     expect(s.reception).toBe("done");
     expect(s.house).toBe("next"); // mission is the next move, and it lives in the House
@@ -229,9 +231,9 @@ describe("closed lines come from data (§14.3)", () => {
     }
   });
 
-  it("only Reception, Academy, FMF, Café and My AI are open for a guest", () => {
+  it("only Reception, Quest Board, Academy, FMF, Café and My AI are open for a guest", () => {
     const open = VILLAGE_PLACES.filter((p) => !p.rule.opens).map((p) => p.key);
-    expect(open.sort()).toEqual(["academy", "cafe", "fire-circle", "oracle", "reception"]);
+    expect(open.sort()).toEqual(["academy", "cafe", "fire-circle", "oracle", "quest-board", "reception"]);
   });
 });
 
@@ -337,6 +339,15 @@ describe("nextMove: one next move (§14.6)", () => {
     });
   });
 
+  it("keeps a guest moon call on the board even when its route is a Reception step", () => {
+    const call = { id: "gift", title: "Discover your gift", route: "/zone-of-genius/entry", result: "Gift named" };
+    const move = nextMove(VILLAGE_PLACES, saveWith([]), call)!;
+    expect(nextMoveCopy(move)).toEqual({ place: "This moon's call", title: call.title, result: call.result });
+    expect(move).toMatchObject({
+      place: { key: "quest-board" }, callId: call.id, title: call.title, to: call.route,
+    });
+  });
+
   it("a guest is sent to Reception, with the result of the test and the real route", () => {
     const m = move([]);
     expect(m?.kind).toBe("step");
@@ -404,7 +415,7 @@ describe("nextMove: one next move (§14.6)", () => {
 
 describe("whatChanged: what is new since the last visit (§14.6)", () => {
   const seen = (...keys: VillagePlaceKey[]) => new Set<string>(keys);
-  const guestOpen: VillagePlaceKey[] = ["reception", "academy", "fire-circle", "cafe", "oracle"];
+  const guestOpen: VillagePlaceKey[] = ["reception", "academy", "fire-circle", "cafe", "oracle", "quest-board"];
 
   it("names nothing when nothing opened", () => {
     const r = whatChanged(VILLAGE_PLACES, seen(...guestOpen), saveWith([]));
@@ -412,9 +423,9 @@ describe("whatChanged: what is new since the last visit (§14.6)", () => {
     expect(r.line).toBeNull();
   });
 
-  it("Top Talent saved: Home and Quest Board are new; the line is Home", () => {
+  it("Top Talent saved: Home is new; the line is Home", () => {
     const r = whatChanged(VILLAGE_PLACES, seen(...guestOpen), saveWith(["find-top-talent"]));
-    expect(r.fresh.map((p) => p.key)).toEqual(["house", "quest-board"]);
+    expect(r.fresh.map((p) => p.key)).toEqual(["house"]);
     expect(r.line).toBe("Home is open.");
   });
 
@@ -472,10 +483,10 @@ describe("a guest with a finished test (WP-7b: result first, account only to sav
   it("every place a guest sees closed waits on the top talent, so «Keep your light lit» is the step that opens it", () => {
     const save = guest();
     const closed = VILLAGE_PLACES.filter((p) => placeState(p, save) === "closed").map((p) => p.key);
-    expect(closed.sort()).toEqual(["coworking", "house", "market", "quest-board", "town-hall", "workshop"]);
+    expect(closed.sort()).toEqual(["coworking", "house", "market", "town-hall", "workshop"]);
     expect(awaitingSave(save)).toBe(true);
-    // Saving the talent is what the first of them (Home, Quest Board) waits on; the rest wait on later steps.
-    expect(["house", "quest-board"].every((k) => place(k as VillagePlaceKey).rule.opens === "find-top-talent")).toBe(true);
+    // Saving the talent is what the first of them (Home) waits on; the rest wait on later steps.
+    expect(place("house").rule.opens).toBe("find-top-talent");
   });
 
   it("Reception is no longer the glowing next move, and nothing else claims it", () => {
@@ -489,7 +500,7 @@ describe("a guest with a finished test (WP-7b: result first, account only to sav
     expect(placeState(place("reception"), saveWith([], { events: { "guest-result": false } }))).not.toBe("done");
     const save = guest();
     expect(gatedByUnsavedTalent(place("house"), save)).toBe(true);
-    expect(gatedByUnsavedTalent(place("quest-board"), save)).toBe(true);
+    expect(gatedByUnsavedTalent(place("quest-board"), save)).toBe(false);
     // Places that wait on later steps are plainly «not open yet».
     expect(gatedByUnsavedTalent(place("workshop"), save)).toBe(false);
     // Without a result on the device, or once saved, nothing is gated on the save.
