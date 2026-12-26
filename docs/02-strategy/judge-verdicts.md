@@ -255,6 +255,14 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
+### 2026-12-25 20:30 MST · FAIL (fifth pass; tour clip, stuck message, ghost, rail clip all fixed, placeholders remain)
+Checked: live site after the 20:18 MST publish (PR #941), one signed-out desktop reviewer, phone not checked (browser cannot resize), home to My AI in 2 taps.
+- Fixed and seen live: the guest message dismisses (second tap, Escape); the tour (1 of 3 to 3 of 3) is not clipped and «Next» is a readable light pill; no ghost blob after close; /ai holomap chips 1 to 12 wrap and are reachable; /ru/ai and /es/ai stay the honest English fallback with a note.
+- **FAIL: placeholders live on /ai.** Three «Screenshot coming» cards and three «Open slot: not written yet» cards (Values, Links between AIs, Typical duration). Same finding as in the 09:10 verdict, not touched by #941.
+- Small: no close button in the guest popover (Escape works); /console/preview says «two example cards» but shows four shortcut buttons; the home crystal control has no accessible name.
+- Bar: 1 Player path PASS (2 taps), 3 n.a., 4 PASS, 5 Design FAIL (placeholders), 6 Live walk FAIL (phone not walked).
+- Fix: replace «Screenshot coming» with real screenshots or remove the cards, write or hide the open slots, fix the preview copy, name the crystal control. This is a new reason (the second FAIL in a row for the stuck message and clipping is closed).
+
 ### 2026-12-25 09:10 MST · FAIL (fourth pass: ghost and station names fixed, tour clip and stuck message remain)
 Checked: live site after the 07:50 MST publish; one signed-out desktop reviewer (phone not checked, browser cannot resize), home to My AI in 5 taps.
 - Fixed and seen live: no ghost blob after close, station names read separately, white tap ring on tapped stations.
@@ -725,6 +733,15 @@ Checked: signed-out desktop walk of /game/journey. Exactly one next thing is off
 
 <a id="row-4"></a>
 ## Row 4
+
+### 2026-12-25 20:30 MST · FAIL (third; the old reason is fixed, a new label lie and an unwalked signed-in half remain)
+Checked: live site findyourtoptalent.com after the 20:18 MST publish (PR #940), independent browser reviewer, signed out, desktop only (phone not walked, browser cannot resize). Signed-in half NOT walked in this pass.
+- Fixed and seen live: from home, 3 taps reach the stone (/game/stone), 4 taps the myth rite; /rite/myth and /rite/mission open as direct URLs. Excalibur Circle chip says «Open» and opens. Moon dial arc label is Latin on EN and ES. Practice rule: no daily practice card on Equilibrium, village next-move card or Quest Board. The word «initiation» is absent from player copy. «Discover your mission» stays locked until top talent is saved (by contract).
+- **FAIL (new): label lies.** The village chip reads «Market · Shop open» while the rail Market button is disabled and /market returns the site 404. Same kind of defect as the FAIL before (label vs behaviour), other direction.
+- **Not verified (judge debt, not a builder fault):** contract 4.1 (signals A to D, three cracks, readiness rite, mail to Sasha), 4.2 (Вход, Порог, Возвращение and the «Теперь я могу…» line), 4.3 moon call beats, 4.4 line with three lit steps, 4.5 door opening after signal D: all need a signed-in walk; a guest sees the sword but the button stays disabled («Sign in to continue»), which is by design. Next judge pass walks signed in with the saved login.
+- Bar: 1 Player path PASS for a guest (3 taps), 2 Shift not seen, 3 PASS, 4 PASS, 5 Design FAIL (Market label), 6 Live walk FAIL (signed-in half open).
+- Fix: make the Market chip tell the truth (EN/RU/ES) or open the room.
+- Not the second FAIL for the same reason: the previous reason (rites not reachable) is gone.
 
 ### 2026-12-25 12:50 MST · FAIL (second, same reason: rites not reachable by a new player)
 Checked: live site findyourtoptalent.com (published 10:48 MST), independent browser reviewer, signed out, desktop only; phone not walked (browser cannot resize). Signed-in path not walked.
