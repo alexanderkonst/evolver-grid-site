@@ -10956,7 +10956,7 @@
   },
   "consolePreview": {
     "title": "Console preview",
-    "body": "A sample of the Console with two example cards. They are not your results, and nothing here calls the model. Tap the crystal, then the Console tab."
+    "body": "A sample of the Console. Tap the crystal: Ether, Water, Fire and Earth open around «Air · My AI». Tap «Air · My AI», then the Console tab, to see two example cards. They are not your results, and nothing here calls the model."
   },
   "moonCall": {
     "fallback": {

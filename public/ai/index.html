@@ -43,6 +43,8 @@
         fill: var(--text-primary);
         font: var(--type-heading);
       }
+      /* hark.css sets .cards to display: grid, which would beat the browser's [hidden]. */
+      .cards[hidden] { display: none; }
       .x-shot {
         display: flex;
         align-items: center;
@@ -232,7 +234,9 @@
           </div>
           <p class="fineprint">Roast (see your potential for growth) + Integral synthesis (wholeness) = Combo «Growth potential».</p>
           <div class="prose"><p>Every button is a spell from the holonic app store, loaded into your AI: a console and an RPG spellbook in one.</p></div>
-          <div class="cards">
+          <!-- Three screens of the player's own Console. Hidden until the real screenshots exist (row 9, judge 2026-12-25 20:30 MST):
+               put an <img> in each .x-shot and remove `hidden`. -->
+          <div class="cards" hidden>
             <div>
               <div class="x-shot" role="img" aria-label="Screenshot placeholder">Screenshot coming</div>
               <h3>Part of your signal profile</h3>
