@@ -349,4 +349,5 @@ Taxonomy: [player-taxonomy.md](./player-taxonomy.md) · Campaign: [campaign-01/R
 
 **How the lists get filled:** the same way as the authors above (5–7 per cell, public sources opened, † for what is not verified, «to find» routes), by the Autopilot as roadmap row 13. Nothing is sent; letters stay drafts until Sasha's yes per text.
 
-**Filled lists (drafts, nothing sent):** waves 1–3 first slice (6 people per cell, public sources opened 2026-12-25) → [waves-ai-uniqueness-people-2026-12.md](./waves-ai-uniqueness-people-2026-12.md). Waves 4–7 pending next slice.
+**Filled lists (drafts, nothing sent):** waves 1–3 first slice (6 people per cell, public sources opened 2026-12-25) → [waves-ai-uniqueness-people-2026-12.md](./waves-ai-uniqueness-people-2026-12.md).
+**Waves 4–7, both lenses (second slice, public sources opened 2026-12-26, issue #938):** same file, [Wave 4](./waves-ai-uniqueness-people-2026-12.md#wave-4--founders-ready-to-take-out-their-excalibur) to Wave 7; every «part» line is an Evolver-guess pending Sasha's check.
