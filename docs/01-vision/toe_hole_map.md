@@ -41,3 +41,5 @@ When a hole closes: update its row, link the step, add the plain-layer paragraph
 Laws checklist (draft, Evolver, 2026-12-25): [toe_laws_checklist.md](./toe_laws_checklist.md), which of 19 textbook laws the chain reaches: 2 derived (Faraday, Gauss for B, conditional on P90-F, P89-1, P91-iso), 10 embedded, 2 reading only, 5 not reached; nearest: Ampère–Maxwell source term, Lorentz factor, Euler identity.
 
 Meta-study of the chain as a whole (draft, Evolver, 2026-12-25): [toe_meta_study_chain.md](./toe_meta_study_chain.md), what «one connected chain» is called elsewhere, closest analogs, topicality, and three honest framings for January.
+
+Meta-study of programs (draft, Evolver, 2026-12-25, on Sasha's request 21:37 CST): [toe_meta_study_programs.md](./toe_meta_study_programs.md), 26 programs from one principle to physics or consciousness, proved results separated from claims, 22 proposed integrations ranked by holes moved × strictness (top: Müller-Masanes 3D space, shape dynamics on S_scalemode, Kauffman iterants for H2 and 4c); none written into the chain.
