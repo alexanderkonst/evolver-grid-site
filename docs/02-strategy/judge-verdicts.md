@@ -741,6 +741,14 @@ Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795)
 <a id="row-5"></a>
 ## Row 5
 
+### 2026-12-26 12:20 MST · FAIL (draft verdict: the fix is not on the live site)
+Checked: live /game/journey signed out, desktop; PR #943 not yet published (row says «waits on the judge and the publish»). Phone not walked.
+- Contract «one thing, Взять / Позже»: PASS on the old build (card «THIS MOON'S CALL / Gift named», actions «I'LL TAKE IT», «LATER»).
+- Contract next part «fed from the Uniqueness line (4.4), is the moon call (4.3)»: FAIL. Part 2 (#910) is not built, it was only handed to Codex.
+- Contract «signed-in new player, phone and desktop»: not walked.
+- 5 Design: FAIL on live: three names for one move («THIS MOON'S CALL», «YOUR NEXT MOVE», «Your next quest»); map still says Quest Board «NOT OPEN YET». PR #943 is meant to fix this and is not live.
+- Fix: publish #943, build part 2 (#910), then walk signed-in on phone and desktop.
+
 ### 2026-12-25 09:10 MST · FAIL (naming mismatch between map and journey)
 Checked: signed-out desktop walk of /game/journey. Exactly one next thing is offered («This moon's call / Gift named / Discover your gift»), two actions only, no gate: contract core PASS.
 - **FAIL: the same move has two names.** Rail chip and pane say «Quest Board / Your next quest», the village pane says «Entry Portal - Discover your gift», and the map still marks Quest Board «NOT OPEN YET» with a disabled link although the room is live. This is the exact thing PR #916 was to sync.
@@ -778,6 +786,14 @@ Checked: signed-out desktop walk. Excalibur Circle opens from the map and closes
 <a id="row-7"></a>
 ## Row 7
 
+### 2026-12-26 12:20 MST · PASS (read-only contract)
+Checked: live /forum, /ru/forum, /es/forum, /village/forum, from-home taps; signed out, desktop. Phone not walked (browser cannot resize).
+- Contract: PASS on the read-only alternative the contract allows («ships read-only as the pile recommends, and the row says so»; pile line 2019-12-19 recommends it). Title «Форум проекта · ЭТАЛОН» (RU), «Project Forum» (EN), «Foro del proyecto» (ES); /village/forum redirects to /forum.
+- «Test post survives a reload»: not possible while the Cloudflare token is invalid; narrowed out by the read-only decision. Posting stays an open remainder, not part of this done.
+- 1 Player path PASS: home → Back to village → PROJECT FORUM, 2 taps.
+- 3, 4 PASS. 5 PASS: board names translated RU/ES (only «Equilibrium», «PMF / BUILT» stay Latin). 6 Live walk PASS for the read-only forum.
+- Side findings (not this row): /en and /en/forum return 404; /ru home is only partly translated.
+
 ### 2026-12-25 12:50 MST · FAIL (forum is live but read-only and not renamed)
 Checked: live /forum, /ru/forum, /es/forum, /village/forum, village «Forum» link; signed out, desktop only.
 - Progress: /forum is now a real page, 2 taps from home (Village → FORUM), readable without sign-in, RU/EN/ES titles, states «Read-only for now».
@@ -792,3 +808,13 @@ Checked: signed-out walk and direct URLs. **FAIL:** /forum, /ru/forum, /es/forum
 - Extra: 404 body stays English on RU and ES routes.
 - Bar: 1 Player path FAIL, 6 Live walk FAIL.
 
+<a id="row-8c"></a>
+## Row 8c
+
+### 2026-12-26 12:20 MST · FAIL
+Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; signed out, desktop. Phone not walked.
+- Contract «each element one route and one door from the symbol on the map and rail»: mostly PASS. Earth → /collective, Fire → /game/learn, Air → /game/your-ai, Water → sign-in gate (signed out), Ether → /zone-of-genius/entry. Direct URLs land on the same places, no 404.
+- FAIL: the Ether door points to the page you are already on (looks dead there). Glyphs have no visible element name; home writes «AETHER», rail «Ether». /air shows Quest Board content with a My AI tour dialog.
+- «Same on mobile»: not shown.
+- Bar: 1 PASS, 5 Design FAIL (naming), 6 Live walk FAIL (phone).
+- Fix: Ether door goes to a different place than where it sits (or hides there); one element name everywhere; check the phone.
