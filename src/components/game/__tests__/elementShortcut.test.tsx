@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, Navigate, useLocation } from "react-router-dom";
-import { ElementShortcut, elementShortcutLabel } from "@/components/game/ElementShortcut";
+import { ElementShortcut, elementShortcutLabel, elementName } from "@/components/game/ElementShortcut";
 import { ELEMENT_ROUTES, ELEMENT_ROUTE_LIST } from "@/data/elementRoutes";
 import { VILLAGE_ELEMENTS } from "@/data/villagePlaces";
 import en from "@/locales/en/common.json";
@@ -60,5 +60,43 @@ describe("element shortcuts (row 8c slice 1)", () => {
     expect(pick(en)).toEqual({ ether: "Ether: Home", air: "Air: My AI", water: "Water: Matchmaking", fire: "Fire: Academy", earth: "Earth: Collective" });
     expect(pick(ru)).toEqual({ ether: "Эфир: Дом", air: "Воздух: Мой ИИ", water: "Вода: Знакомства", fire: "Огонь: Академия", earth: "Земля: Коллектив" });
     expect(pick(es)).toEqual({ ether: "Éter: Casa", air: "Aire: Mi IA", water: "Agua: Encuentros", fire: "Fuego: Academia", earth: "Tierra: Colectivo" });
+  });
+
+  it("writes one visible name per element, never «Aether», in en, ru and es", () => {
+    for (const { key, name } of VILLAGE_ELEMENTS) {
+      const html = renderToStaticMarkup(
+        <MemoryRouter>
+          <ElementShortcut element={key} lit />
+        </MemoryRouter>,
+      );
+      expect(html).toContain(`data-element-name="${key}"`);
+      expect(html).toContain(`>${name}</span>`);
+      expect(html).not.toMatch(/aether/i);
+    }
+    const body = (d: unknown) => (d as { instrument: { body: Record<string, string> } }).instrument.body;
+    expect(Object.values(body(en))).toEqual(["Ether", "Air", "Water", "Fire", "Earth"]);
+    expect(Object.values(body(ru))).toEqual(["Эфир", "Воздух", "Вода", "Огонь", "Земля"]);
+    expect(Object.values(body(es))).toEqual(["Éter", "Aire", "Agua", "Fuego", "Tierra"]);
+    expect(elementName("ether")).toBe("Ether");
+  });
+
+  it("hides the link on the page it would point at (the Ether door on the Entry Portal and on Home)", () => {
+    for (const at of ["/zone-of-genius/entry", "/game/me/overview", "/game/me/overview/"]) {
+      const html = renderToStaticMarkup(
+        <MemoryRouter initialEntries={[at]}>
+          <ElementShortcut element="ether" lit />
+        </MemoryRouter>,
+      );
+      expect(html, at).toContain('data-element-shortcut-here="ether"');
+      expect(html, at).not.toContain("href=");
+      expect(html, at).toContain(">Ether</span>");
+    }
+    const elsewhere = renderToStaticMarkup(
+      <MemoryRouter initialEntries={["/village"]}>
+        <ElementShortcut element="ether" lit />
+      </MemoryRouter>,
+    );
+    expect(elsewhere).toContain('href="/ether"');
+    expect(elsewhere).not.toContain("data-element-shortcut-here");
   });
 });

@@ -16,14 +16,20 @@ export type ElementRoute = {
   to: string;
   /** English name of the place it lands on, for the aria-label «<Element>: <Place>». */
   place: string;
+  /**
+   * Pages where the sign would point at the page you are already on: a link there looks dead, so the
+   * sign stays a plain sign (judge, row 8c). Ether lands on Home for a signed-in player and, through
+   * Home's own guard, on the Entry Portal for a guest.
+   */
+  here: readonly string[];
 };
 
 export const ELEMENT_ROUTES: Record<ElementKey, ElementRoute> = {
-  ether: { path: "/ether", to: "/game/me/overview", place: "Home" },
-  air: { path: "/air", to: "/game/your-ai", place: "My AI" },
-  water: { path: "/water", to: "/game/collaborate/matches", place: "Matchmaking" },
-  fire: { path: "/fire", to: "/game/learn", place: "Academy" },
-  earth: { path: "/earth", to: "/collective", place: "Collective" },
+  ether: { path: "/ether", to: "/game/me/overview", place: "Home", here: ["/game/me/overview", "/zone-of-genius/entry"] },
+  air: { path: "/air", to: "/game/your-ai", place: "My AI", here: ["/game/your-ai"] },
+  water: { path: "/water", to: "/game/collaborate/matches", place: "Matchmaking", here: ["/game/collaborate/matches"] },
+  fire: { path: "/fire", to: "/game/learn", place: "Academy", here: ["/game/learn"] },
+  earth: { path: "/earth", to: "/collective", place: "Collective", here: ["/collective"] },
 };
 
 /** The five routes in the quarters' order (ether, air, water, fire, earth), for the router. */

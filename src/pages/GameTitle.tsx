@@ -98,7 +98,7 @@ const PATHS: {
 }[] = [
   { solid: "cube", name: "Body", element: "Earth", line: "Vitality and foundation" },
   { solid: "icosa", name: "Emotions", element: "Water", line: "Mastery of inner weather" },
-  { solid: "dodeca", name: "Uniqueness", element: "Aether", line: "Your unique gift, refracted into the world", unique: true },
+  { solid: "dodeca", name: "Uniqueness", element: "Ether", line: "Your unique gift, refracted into the world", unique: true },
   { solid: "octa", name: "Mind", element: "Air", line: "Clarity and perception" },
   { solid: "tetra", name: "Spirit", element: "Fire", line: "The fire that moves you" },
 ];

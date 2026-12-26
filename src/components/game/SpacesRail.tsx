@@ -846,6 +846,8 @@ const SpacesRail = ({
                             lit={quarterLit[place.element]}
                             size={compact ? 14 : 16}
                             hit={compact || !drawer ? 24 : 44}
+                            showName={!compact}
+                            nameClassName={drawer ? undefined : "hidden lg:block"}
                             className={
                                 compact
                                     ? "absolute left-[3px] top-[3px] z-10"
