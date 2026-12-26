@@ -8,6 +8,22 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-13"></a>
+## Row 13 · AI and Uniqueness waves
+
+### 2026-12-25 22:10 MST · PASS
+Checked: PR [#947](https://github.com/alexanderkonst/evolver-grid-site/pull/947) (slice 2, waves 4–7) and PR #937 (slice 1) as merged on main; [waves-ai-uniqueness-people-2026-12.md](./modular_collaboration/waves-ai-uniqueness-people-2026-12.md), [seven-wave-map.md](./modular_collaboration/seven-wave-map.md), the Row 13 contract in [row-contracts-2026-12.md](./row-contracts-2026-12.md). Docs only, checked as a document by script and by reading; no browser (token pool above the docs-only line).
+
+- **Contract** (Когда пора искать людей волнами по двум линзам · Было: мог иметь карту волн без имён · Стало: могу открыть клетку карты и увидеть 5–7 реальных людей с их частью в одной фразе): PASS. The file has 14 cells (7 waves × AI and Uniqueness), each a table of exactly 6 people, each row with a name, an https source and a one-sentence part; 84 rows, 0 empty cells.
+- **Acceptance · sources:** PASS. 89 distinct source links; 81 answer 200, 2 answer 202, 4 answer 403 to a bot (couragerenewal.org, focusingresources.com, geniusnetwork.com, ucl.ac.uk; sites alive); the 2 Wikipedia 404s were my script cutting a closing bracket. No dead source.
+- **Acceptance · letters and privacy:** PASS. No emails, phones or addresses in the file; the header says nothing is sent and letters stay drafts; every part line is marked Evolver-guess pending Sasha's check (85 marks).
+- **No overlaps:** PASS. No name repeats across the 84 rows, and none of them is a primary author named in seven-wave-map.md.
+- **Linked in place:** PASS. seven-wave-map.md points to the file for waves 1–3 and 4–7 and the file links back to its «Two lenses» section; the roadmap row links the map.
+- 1 · Player path and quests: n.a. (docs, nothing the player sees). 2 · Shifts: PASS, the shift is in rule 11 form above. 3 · Hidden initiation: PASS, not touched. 4 · Plain words: PASS, short sentences, no banned phrases found. 5 · Etalons: PASS, built on invitation-strategy v0.2.1 and named in the header. 6 · Live walk: not applicable, docs only.
+- Note (not a FAIL): the roadmap row links only the map, not the new file directly; reachable in one click from the map.
+
+---
+
 <a id="row-10"></a>
 ## Row 10 · Guided play script for Sasha's walk
 ### 2026-12-25 10:10 MST · FAIL
