@@ -29,8 +29,24 @@ describe("row 8e slice 2: open the map and the moon dial of a new village", () =
     );
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("North Slope");
     expect(screen.getByTestId("village-map-art")).toBeTruthy();
-    const pins = within(screen.getByTestId("village-of")).getAllByRole("listitem");
+    const pins = Array.from(screen.getByTestId("village-of").querySelectorAll(".vl-pins > li"));
     expect(pins.map((p) => p.getAttribute("data-place")).sort()).toEqual([...MAIN_PLACE_KEYS].sort());
     expect(screen.getByRole("complementary", { name: /Moon dial/ })).toBeTruthy();
+  });
+
+  it("issue #951: every enabled place is also a link in the places list, which is the phone menu, to the same address as its pin", () => {
+    const village = createVillage({ name: "North Slope", line: "", creator_type: "player" })!;
+    render(
+      <MemoryRouter initialEntries={["/village/of/north-slope"]}>
+        <Routes>
+          <Route path="/village/of/:slug" element={<VillageMap village={village} />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const list = within(screen.getByRole("navigation", { name: "Places" }));
+    const hrefs = list.getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect([...hrefs].sort()).toEqual(MAIN_PLACE_KEYS.map((k) => `/village/${k}`).sort());
+    const pinHrefs = Array.from(screen.getByTestId("village-of").querySelectorAll(".vl-pins a")).map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(pinHrefs);
   });
 });
