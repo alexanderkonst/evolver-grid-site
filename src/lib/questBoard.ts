@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
+import { JOURNEY_MAIN, stepOpen, type JourneyItemId } from "@/data/journeySequence";
 import {
   QUEST_STEP_IDS,
   getJourneyModule,
@@ -69,7 +69,7 @@ export const journeyRows = (save: PlaceSave, t?: TFunction): JourneyRow[] => {
   const next = nextJourneyStep(save);
   return JOURNEY_MAIN.map((item, i): JourneyRow => {
     const done = save.met[item.id] === true;
-    const closed = !done && (item.requires ?? []).some((req) => save.met[req] !== true);
+    const closed = !done && !stepOpen(item, (id) => (save.met as Record<string, boolean | undefined>)[id] === true);
     const state: PlaceStateName = done ? "done" : closed ? "closed" : item.id === next ? "next" : "open";
     return {
       id: item.id,
