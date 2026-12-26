@@ -28,8 +28,10 @@ describe("/ai shows no placeholder", () => {
     expect(visibleText(html)).not.toMatch(PLACEHOLDER);
   });
 
-  it("hidden really hides: hark.css gives .cards display: grid, so the page restores display: none", () => {
-    expect(html).toMatch(/\.cards\[hidden\]\s*\{\s*display:\s*none/);
+  it("the page source carries no placeholder card at all, hidden or not (judge FAIL #6, 2026-12-26)", () => {
+    const source = html.replace(/<!--[\s\S]*?-->/g, "");
+    expect(source).not.toMatch(/Screenshot coming|Screenshot placeholder/i);
+    expect(source).not.toMatch(/class="x-shot"/);
   });
 
   describe("the holomaps tour", () => {

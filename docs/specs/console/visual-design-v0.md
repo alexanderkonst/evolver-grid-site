@@ -285,6 +285,12 @@ Source: the fifth FAIL in [judge-verdicts.md](../../02-strategy/judge-verdicts.m
 
 Screenshots: `screenshots/judge5-{phone,desktop}-{ai-console,ai-holomaps,ai-step8,ai-card,preview-open,preview-console}.png` (390×844 at 2×, 1280×800), dev server, signed out.
 
+## 6j. Judge FAIL fixes, sixth round (built in this PR, 2026-12-26 verdict)
+
+Source: the sixth FAIL in [judge-verdicts.md](../../02-strategy/judge-verdicts.md#row-9). One item: «Screenshot coming» still on `/ai` (`public/ai/index.html` lines 241, 245, 249 on `main`). Hiding the cards (§6i item 1) left them in the page source, and the judge still found them. They are now deleted, with the `.cards[hidden]` and `.x-shot` rules that only served them. When real screenshots of the player's Console exist, they go in as a new block of `<img>` cards; nothing waits in the page for them. `aiPlaceholders.test.ts` now fails on «Screenshot coming», «Screenshot placeholder» or an `.x-shot` anywhere in the source, hidden or not.
+
+Screenshots: `screenshots/judge6-{phone,desktop}-ai-console.png` (390 with touch, 1280), static page served from `public/`.
+
 ## 7. Slices after slice 1 (2 to 6 are built, §6a, §6d, §6c, §6e and §6f)
 
 | # | Slice | What | Depends on | Owner's yes? |
