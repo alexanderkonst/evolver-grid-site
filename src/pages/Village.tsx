@@ -43,7 +43,7 @@ import {
 import { journeyOptionalWord } from "@/lib/journeyLabels";
 import { placeAlt, placeName, placeTagline, tr } from "@/lib/villageCopy";
 import { litQuarters } from "@/lib/quarters";
-import QuarterSign from "@/components/game/QuarterSign";
+import ElementShortcut from "@/components/game/ElementShortcut";
 import ElementCrystal from "@/components/game/ElementCrystal";
 import { crystalOfQuarter, type CrystalElement } from "@/lib/elementCrystals";
 import { displayName } from "@/lib/displayName";
@@ -697,7 +697,6 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                           </button>
                         ) : shown[i] === "closed" && !hasOpenDoor(p) ? (
                           <a
@@ -713,7 +712,6 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                           </a>
                         ) : (
@@ -728,13 +726,16 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                             {signal(i)}
                             {isNew(p) ? <NewTag /> : null}
                             {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
                           </Link>
                         )}
+                        {/* Row 8c: the element sign is a one-tap link to its short address (/fire …), beside the place link, never in it. */}
+                        {!mobile ? (
+                          <ElementShortcut element={p.element} lit={quarterLit[p.element]} size={16} className="vl-pin__element" signClassName="vl-sign" />
+                        ) : null}
                         {/* Beside the link, not in it: a light leads nowhere. */}
                         <PresenceLights lights={presence[p.key]} variant="pin" />
                       </PlaceState>
@@ -826,17 +827,17 @@ const Village = () => {
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
               {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
-                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
+                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""} ${mobile ? "has-element" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
                   {shown[i] === "closed" && !hasOpenDoor(p) ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
-                      <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      <span className="vl-list__name">{placeName(p, t)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                       <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
                     </a>
                   ) : (
                     <Link to={pinHref(p, shown[i])}>
-                      <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      <span className="vl-list__name">{placeName(p, t)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
@@ -844,6 +845,10 @@ const Village = () => {
                       <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
                     </Link>
                   )}
+                  {/* Row 8c: the element sign is a one-tap link to its short address, beside the row's link, never in it. */}
+                  {mobile ? (
+                    <ElementShortcut element={p.element} lit={quarterLit[p.element]} size={16} className="vl-list__element" />
+                  ) : null}
                 </PlaceState>
               ))}
               <ExcaliburHallRow hall={hallShown} onOpen={openHall} />

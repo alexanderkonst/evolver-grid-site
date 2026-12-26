@@ -189,7 +189,17 @@
 /* GoBY §25.14 quarter sign: a small solid on the same dark chip as the name, so its colour is read
    against the night scene. Static: no glow animation, so reduced motion needs no override. */
 .vl-sign { box-sizing: content-box; padding: 4px; border-radius: 50%; background: rgba(var(--scene-bg-rgb),0.62); }
-.vl-list__name .vl-sign { display: inline-block; vertical-align: -3px; margin-left: 12px; padding: 0; background: none; }
+/* Row 8c: the sign is a one-tap link (44×44) to its element address, beside the place link. On the
+   map it sits just before the dot (the label keeps its place); in the phone list it sits at the row's end. */
+.vl-pin__element {
+  position: absolute; z-index: 1; top: 0; left: -68px; transform: translateY(-50%);
+  translate: 0 var(--vl-ly, 0px);
+}
+.vl-pin--left .vl-pin__element { left: auto; right: -68px; }
+.vl-list a.vl-list__element { position: absolute; top: 6px; right: 0; display: inline-flex; padding: 0; }
+.vl-list li.has-element { position: relative; }
+.vl-list li.has-element > a:not(.vl-list__element) { padding-right: 52px; }
+.vl-list__element .vl-sign { padding: 0; background: none; }
 /* The one crystal over the active building (desktop map): above the dot, fades in on mount and out when the pin lets go. */
 .vl-crystal {
   position: absolute; z-index: 3; width: 40px; height: 40px; pointer-events: none;
