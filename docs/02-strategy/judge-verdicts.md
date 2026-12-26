@@ -271,6 +271,14 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
+### 2026-12-26 14:50 MST · FAIL (sixth; same reason as the fifth: «Screenshot coming» placeholders)
+Checked: live site, independent signed-out desktop reviewer (phone not walked, browser cannot resize), plus main's code.
+- Fixed and seen live: console in 2 taps from home; tour 1 to 3 of 3 not clipped, nothing left after Done/Skip; /console/preview in EN, RU, ES with example cards in the page language; stations ring present; no ghost.
+- FAIL: «Screenshot coming» is still on /ai (three cards, `public/ai/index.html` lines 241, 245, 249 on main, so it is the code, not a late publish). «Open slot: not written yet» is gone from main but still on the live /ai (needs publish).
+- /ru/ai and /es/ai stay English behind an honest notice (accepted by the pile decision of 2026-12-25).
+- Bar: 1 PASS, 5 Design FAIL (visible placeholder text on a public page), 6 Live walk FAIL.
+- Fix: remove the three «Screenshot coming» cards or put real screenshots; publish.
+
 ### 2026-12-25 20:30 MST · FAIL (fifth pass; tour clip, stuck message, ghost, rail clip all fixed, placeholders remain)
 Checked: live site after the 20:18 MST publish (PR #941), one signed-out desktop reviewer, phone not checked (browser cannot resize), home to My AI in 2 taps.
 - Fixed and seen live: the guest message dismisses (second tap, Escape); the tour (1 of 3 to 3 of 3) is not clipped and «Next» is a readable light pill; no ghost blob after close; /ai holomap chips 1 to 12 wrap and are reachable; /ru/ai and /es/ai stay the honest English fallback with a note.
@@ -741,6 +749,9 @@ Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795)
 <a id="row-5"></a>
 ## Row 5
 
+### 2026-12-26 14:50 MST · DRAFT (not judged: part 2 is not on the live site)
+Live /game/your-ai and /village still show four names for the one next thing («Your next quest», «THIS MOON'S CALL», «YOUR NEXT MOVE», «Quest Board»); the pane on /village has no «later». PR #953 (part 2) is not seen live. Needs publish; judged after it.
+
 ### 2026-12-26 12:20 MST · FAIL (draft verdict: the fix is not on the live site)
 Checked: live /game/journey signed out, desktop; PR #943 not yet published (row says «waits on the judge and the publish»). Phone not walked.
 - Contract «one thing, Взять / Позже»: PASS on the old build (card «THIS MOON'S CALL / Gift named», actions «I'LL TAKE IT», «LATER»).
@@ -823,6 +834,9 @@ Checked: signed-out walk and direct URLs. **FAIL:** /forum, /ru/forum, /es/forum
 <a id="row-8c"></a>
 ## Row 8c
 
+### 2026-12-26 14:50 MST · DRAFT (not judged: fix not seen live)
+Live: five element doors work (/earth /water /fire /air /ether, no 404; Water is a sign-in gate for a guest). Still seen live: «AETHER» on home, intro and elements screen against «Ether» on the map; no element name drawn on the map or rail; the rail has no Air / My AI row; «Ether: Home» lands on the entry page. #949 claims to fix these and is not seen live. Needs publish; judged after it. Phone not walked.
+
 ### 2026-12-26 12:20 MST · FAIL
 Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; signed out, desktop. Phone not walked.
 - Contract «each element one route and one door from the symbol on the map and rail»: mostly PASS. Earth → /collective, Fire → /game/learn, Air → /game/your-ai, Water → sign-in gate (signed out), Ether → /zone-of-genius/entry. Direct URLs land on the same places, no 404.
@@ -830,3 +844,9 @@ Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; si
 - «Same on mobile»: not shown.
 - Bar: 1 PASS, 5 Design FAIL (naming), 6 Live walk FAIL (phone).
 - Fix: Ether door goes to a different place than where it sits (or hides there); one element name everywhere; check the phone.
+
+<a id="row-8e"></a>
+## Row 8e
+
+### 2026-12-26 14:50 MST · DRAFT (not judged: slice 2 is not on the live site)
+Live: no create-village path anywhere (/village/create and /village/new redirect to /village; no «create village» text in EN, RU, ES). Code for it is on main (`src/pages/VillageOf.tsx`, `src/lib/villageCreate.ts`) but not seen live. Needs publish; judged after it.
