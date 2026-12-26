@@ -21,22 +21,22 @@ Count: Sasha's picture carries **18** laws, not 22; this checklist counts by the
 
 | No. | Law | Formula | Label | Steps | Why |
 |---|---|---|---|---|---|
-| 1 | First law of thermodynamics | dU = δQ − δW | reading only | 6 | Step 6 names Noether's «time shift → energy» as the bridge from the invariant; heat, work and internal energy appear nowhere. |
+| 1 | First law of thermodynamics | dU = δQ − δW | known law, embedded | 6, 206 | Step 6 names Noether's «time shift → energy» as the bridge from the invariant. Since Step 206 (2026-12-25, Jacobson 1995) the relation δQ = T dS is used as an **input** of the second route to Einstein, conditional (area law from the count open, S_area); not derived. Before: reading only. |
 | 2 | Boltzmann entropy | S = k_B ln Ω | reading only | 39, 54, 64, 106 | Shannon entropy (log₂ of a count, in bits) is used as a tool in the AI-clarity side branch (39, 54); 64 and 106 mention physical entropy as readings; no k_B, no microstates of the act. |
-| 3 | Euler's identity | e^{iπ} + 1 = 0 | known law, embedded | 14, 78, 170 | Step 14 uses z = re^{iθ} as a given identity; the imaginary unit enters twice, as the frame-free quarter-turn J² = −1 on turns (78.1) and as Kauffman's alternation i = eη (170.1, cited from memory); the identity itself is never derived. |
+| 3 | Euler's identity | e^{iπ} + 1 = 0 | known law, embedded | 14, 78, 170, 195 | Step 14 uses z = re^{iθ} as a given identity; the imaginary unit enters twice, as the frame-free quarter-turn J² = −1 on turns (78.1) and as Kauffman's alternation i = εη (170.1, now read in full in Step 195, 2026-12-25). Step 195: on the act's opposite pair (192.2) the algebra gives i² = −1 after one full alternation period, conditional (why the shift η, S_phaseplane, guard Step 201); the identity itself is still not derived from the act. |
 | 4 | Heisenberg uncertainty | σ_x σ_p ≥ ħ/2 | known law, embedded | 95 | Robertson's inequality is used as is for the pair four-volume and Λ (ΔV·Δλ ≥ ħ/2); not for position and momentum; ħ is an input. |
 | 5 | Mass-energy | E = mc² | known law, embedded | 82, 89, 136, 157 | Mass is the sharp value of P² in a Poincaré representation, postulated in P89-1 (b); 136 and 157 use ν = mc²/h (de Broglie, Compton) as a reading of the pulse. |
 | 6 | Schrödinger equation | iħ ∂ψ/∂t = Ĥψ | not reached | (136, 157) | Only named via zitterbewegung (Schrödinger 1930) inside readings; the nearest derived law is the j = ½ first-order law of 82.1, with no massive non-relativistic limit taken. |
 | 7 | Faraday's law | ∇ × E = −∂B/∂t | derived from the act | 81 (81.2), 61, 89, 96 | Theorem 81.2 [E]: of the first-order, linear, Poincaré-invariant laws for the turn field (a 2-form), only {dF = 0, d⋆F = 0} has waves fixed by initial data; Faraday is part of dF = 0. Conditional on P90-F, P89-1, P91-iso and the assumed order (see Tautology check). |
-| 8 | Einstein field equations | G_μν + Λg_μν = 8πG T_μν | known law, embedded | 83 (83.3), 93, 97 | A helicity-2 field is postulated (P83-grav, «онтология не выводит»); Einstein follows by Deser's 1970 self-consistency (cited) plus imported A83′; Λ free. |
+| 8 | Einstein field equations | G_μν + Λg_μν = 8πG T_μν | known law, embedded | 83 (83.3), 93, 97, 206 | A helicity-2 field is postulated (P83-grav, «онтология не выводит»); Einstein follows by Deser's 1970 self-consistency (cited) plus imported A83′; Λ free. Second route since Step 206 (2026-12-25, Jacobson 1995): from area entropy and Unruh temperature, no helicity-2 postulate; conditional on an area law from the count (S_area), ħ imported, G = 1/(4ħη) and Λ free. Label unchanged. |
 | 9 | Newton's first law | F = 0 ⇒ v = const | not reached | none | No step on free massive trajectories. |
 | 10 | Newton's second law | F = ma | not reached | none | No force, no point mass dynamics on record. |
 | 11 | Newton's third law | F_AB = −F_BA | not reached | (6, 80) | Momentum conservation would follow from translations (80.1) by Noether (6), but no step writes it. |
 | 12 | Newton's law of gravitation | F = G m₁m₂ / r² | not reached | (83, 99) | The Newtonian limit of 83.3 is never taken; 99 cites only a data bound on «Newton corrections». |
 | 13 | Normal distribution | f(x) = e^{−(x−μ)²/2σ²} / (σ√(2π)) | known law, embedded | 84, 95 | Used as given: standard normal noise ξ_i and Gaussian data likelihoods in the pre-registration (84); the Gaussian amplitude saturates the bound (95); not derived from the Poisson count. |
 | 14 | π | π = C / d | known law, embedded | 15, 74 | A mathematical constant used in results (breathing circle 15; helicity H = π²/16 in 74); not produced by the act. |
-| 15 | Quantum superposition | ψ = αψ₁ + βψ₂ | known law, embedded | 72, 82 (82.2), 128 | 82.2 takes states as rays in a Hilbert space (Simon, Bužek & Gisin, cited); 72 lists superposition as option B, not the definition; 128 reads the Grail field as a classical superposition of a hand and its mirror [M]. |
-| 16 | Lorentz factor | γ = 1 / √(1 − v²/c²) | known law, embedded | 80 (80.1), 91 | Zeeman 1964 (cited): maps keeping the causal order are Lorentz, shifts, scalings; 91 shows the order gives a cone but not its round shape (P91-iso added); the order itself is assumed (hole H4). |
+| 15 | Quantum superposition | ψ = αψ₁ + βψ₂ | known law, embedded | 72, 82 (82.2), 128, 196, 198, 199, 207 | 82.2 takes states as rays in a Hilbert space (Simon, Bužek & Gisin, cited); 72 lists superposition as option B, not the definition; 128 reads the Grail field as a classical superposition of a hand and its mirror [M]. Since 2026-12-25 four reconstructions stand behind the import (Hardy 196, CDP 198, Masanes-Müller 199, Dakić-Brukner 207), each conditional on the act giving probabilities (S_prob), a continuous passage between its two states (H2) and local tomography for composites (S_compose). Label unchanged. |
+| 16 | Lorentz factor | γ = 1 / √(1 − v²/c²) | known law, embedded | 80 (80.1), 91, 202 | Zeeman 1964 (cited): maps keeping the causal order are Lorentz, shifts, scalings; 91 shows the order gives a cone but not its round shape (P91-iso added); the order itself is assumed (hole H4). Step 202 (2026-12-25, Knuth-Bahreyni 2014): in 1+1 the Lorentz map follows from coordinated chains, conditional (S_coord); 3+1 unchanged. Label unchanged. |
 | 17 | Gauss's law for magnetism | ∇ · B = 0 | derived from the act | 81 (81.2), 61, 89, 96 | Part of dF = 0 in Theorem 81.2 [E], same conditions as No. 7. |
 | 18 | Ampère–Maxwell law | ∇ × B = μ₀J + μ₀ε₀ ∂E/∂t | known law, embedded | 81, 82 (82.4), 97 | The vacuum half (∇ × B = ∂E/∂t, c = 1) is in 81.2; the source term needs the interaction postulate P82-int (local phase invariance, imported); charge quantisation is «not available on record» (97). |
 | 19 | Noether's theorem (bridge) | continuous symmetry ⇒ ∂_μ j^μ = 0 | known law, embedded | 6, 81 | Cited at 6 as the bridge from invariant to physics; used in 81 for helicity as the Noether charge of the duality circle (Calkin 1965, cited). |
@@ -46,8 +46,8 @@ Count: Sasha's picture carries **18** laws, not 22; this checklist counts by the
 | Label | Count | Laws |
 |---|---|---|
 | derived from the act | 2 | 7 Faraday, 17 Gauss for B (both conditional) |
-| known law, embedded | 10 | 3, 4, 5, 8, 13, 14, 15, 16, 18, 19 |
-| reading only | 2 | 1, 2 |
+| known law, embedded | 11 | 1, 3, 4, 5, 8, 13, 14, 15, 16, 18, 19 |
+| reading only | 1 | 2 |
 | not reached | 5 | 6, 9, 10, 11, 12 |
 | total | 19 | 18 from the picture + Noether |
 
@@ -71,3 +71,5 @@ Count: Sasha's picture carries **18** laws, not 22; this checklist counts by the
 
 `Template: none (nearest theory-formalization.md) · Version: v0.1 · Shift check: unknown`
 Template change: none.
+
+Update (2026-12-25 22:40 CST, integrations Steps 193 to 213): No. 1 moves from «reading only» to «known law, embedded» (δQ = T dS used as an input of Step 206, not derived). Nos. 3, 8, 15, 16 keep their labels with new conditional support (Steps 195, 206, 196/198/199/207, 202). No label is raised to «derived from the act».

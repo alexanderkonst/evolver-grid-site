@@ -11482,6 +11482,767 @@ Disclosed repairs (not result-driven, the verdict does not depend on them): the 
 **Seam S_twopairs (new, from 192):** the opposite pair (source point and sink, arcs through both, from the ray mirror) and the equal pair (still point, spine–fan, from the Grail drawing) are different objects; which one is the vision's centre «both stillness and source», or whether the centre is both together (a pair of pairs, a quadrupole-like cell), and what in the act forms the second pair.
 **Seam S_shell3d (new, from 192):** in 3D the level surfaces of a harmonic pair are not spheres; what replaces the Apollonius shells of Step 188 for the 3D onion (R-separable bispherical solutions, or the torus cut only).
 
+### Step 193 · Three space dimensions from minimal direction information. Known law embedded in the chain: integration I1 (Müller & Masanes 2013) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; the embedding holds only if the act supplies probabilities for outcomes (S_prob), a continuous one-parameter time group (H4) and local tomography for pairs of rays.
+Link kind: known law, embedded in the chain (Müller & Masanes 2013), https://arxiv.org/abs/1206.0630. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch1.md (I1), checked against the full text of the primary; sub-items I1.n renamed 193.n. Labels I1 to I22 map to step numbers in Step 213.
+
+Source: M. P. Müller, Ll. Masanes, «Three-dimensionality of space and the quantum bit: an information-theoretic approach», New J. Phys. 15:053040 (2013), arXiv:1206.0630 (full text read, 30 671 words). Hole map rows 6 and 7; Step 78; seam S_spin.
+
+**193.1 [E] What we take (Theorems 1, 2, 3, verbatim).** Background (p. 1): «Suppose that physics takes place in d spatial dimensions (and one time dimension), and some of the physical processes involve probabilities.» Bob holds a measuring device «that can be rotated in space … The outcome probabilities depend continuously on the device's spatial orientation.» Postulates (p. 1, restated on pp. 3, 10): «1. Alice can encode any spatial direction x ∈ R^d into some state such that Bob is able to retrieve x in the limit of many copies. 2. It is impossible for Alice to encode any further information into the state without adding noise to the direction information. 3. There is a unique way to add up single-system observables on pairs of systems. 4. The state-carrying systems can interact pairwise by continuous reversible time evolution.» Formal Postulate 4 (p. 10): «For two direction bits A and B, there is a continuous one-parameter group of transformations {T_t^AB}_{t∈R} which is not a product of local transformations.» Results: «Theorem 1. The state space of a direction bit is a d-dimensional unit ball» (p. 7); «Theorem 2. From Postulates 1-4 it follows that the spatial dimension must be d = 3» (p. 11); «Theorem 3. From Postulates 1-4, it follows that the state space of two direction bits is two-qubit quantum state space (i.e. the set of 4 × 4 density matrices), and time evolution is given by a one-parameter group of unitaries» (p. 11). Why three (p. 11): «the subgroup of SO(d) which fixes a given vector (that is, SO(d − 1)) is Abelian only if d = 3.»
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Müller & Masanes 2013) · circle clean` `deps: none`
+
+**193.2 [E] Inputs, by the full text.** (a) d is a variable, not an input: the meta-study's open question «does d enter as an input» is answered no. (b) Inputs that are put in: Euclidean space R^d with the rotation group SO(d) acting on devices (directions), one time dimension, probabilities, continuity of the encoding and of outcome probabilities in the orientation, a continuous one-parameter time group (Postulate 4), local tomography (Postulate 3). (c) Section IV (p. 8): «frame bits» (orientation given by a frame in SO(d) instead of a direction) are impossible except d = 2, because SO(d) is not simply connected; the direction bit is the only carrier that works.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Müller & Masanes 2013) · circle clean` `deps: 193.1`
+
+**193.3 [M] Link to the act.** The ray of L3 (Step 161; row 3) is a direction from a point and carries nothing but that direction: this is Postulate 2 read on the act. Two rays that meet are two direction bits; Postulate 4 asks that they can interact by a continuous reversible evolution that does not factor. If the act supplies (i) a probability for outcomes (not in the chain: Born-type rule open, checklist No. 15), (ii) the continuous one-parameter group (an H4 input: one time order and its continuum), (iii) local tomography for pairs of rays, then Theorem 2 gives d = 3 and Theorem 3 gives the qubit as the carrier of a direction, i.e. spin ½ (seam S_spin). This is a second route to three space dimensions beside Step 78 (P78 + A78 ⇔ 3 + 1), with different inputs.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 193.1, 193.2, 161, 78.1, 80`
+
+**193.4 Hole moved.** Row 6 (H6, S_why3: why three rays at 120° in one plane): **nothing**. The theorem's «three» is the dimension of space, the output of row 7 and of Step 78, not the count of rays in the star. The meta-study's line «H6 (why three)» is corrected here. Row 7 (H7, why the lift happens): **nothing** (no dynamics of the lift). Step 78: **second support** for «three space dimensions», conditional; the inputs change (P78 + A78 replaced by probabilities + continuous time + local tomography + SO(d)), their count does not fall. S_spin: **narrowed** in reading only: the direction carrier is forced to be a qubit, so «the ray as direction bit» would make spin ½ the carrier of a ray's direction; the double cover itself is still not given by the act.
+
+**193.5 Tautology check.** Constants: none. Input check: d is not an input (the output d = 3 is not in the assumptions). The rotation group SO(d) is an input, so isotropy (P91-iso) is assumed, not derived. Continuous time is an input (H4). Hand count: none needed. Verdict: clean for «three», conditional on H4 and on probabilities.
+
+**193.6 Compatibility with the core and with «oscillation ≠ turn».** L0 (the point) and L1 (self-relation) are not touched: the theorem starts later, at directions. «Oscillation ≠ turn»: the theorem is about rotations of directions (turns), not about the oscillation; the continuous time group of Postulate 4 is an evolution, not a turn. No conflict.
+
+**193.7 Failure condition (written now).** The embedding fails if (a) the act gives a ray more than its direction (then Postulate 2 fails and the theorem does not apply); or (b) the interaction of two rays in the act is discrete only (no continuous one-parameter group); or (c) pairs of rays are not locally tomographic; or (d) the only probability rule available is imported (then the route is conditional on an import and adds nothing over Step 78).
+
+**193.8 New seams.** S_dirbit: does the ray carry only its direction (Postulate 2) in the chain's own objects? S_prob: where do probabilities enter the chain (shared with I4, I5, I7).
+
+**193.9 Ledger.** Inputs: 4 postulates + 3 background assumptions (all theirs). Own number: none. Contradictions: none. Gain: an outside theorem says three space dimensions and the qubit come together; a second conditional route for Step 78.
+
+**193.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 193.
+
+### Step 194 · Local size is gauge; one global variable is left. Known law embedded in the chain: integration I2 (Gomes, Gryb & Koslowski 2011) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: holds as the statement «local size is gauge»; conditional on a spatially compact universe and on the one global unit being the count (S_globalunit).
+Link kind: known law, embedded in the chain (Gomes, Gryb & Koslowski 2011), https://arxiv.org/abs/1010.2481. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch1.md (I2), checked against the full text of the primary; sub-items I2.n renamed 194.n. Labels I1 to I22 map to step numbers in Step 213.
+
+Source: H. Gomes, S. Gryb, T. Koslowski, «Einstein gravity as a 3D conformally invariant theory», Class. Quantum Grav. 28:045005 (2011), arXiv:1010.2481v2 (full text read, 13 305 words). Hole H10, seam S_scalemode (Step 190), Step 172, Step 188.
+
+**194.1 [E] What we take (Proposition 1, verbatim).** «Proposition 1. The theory with total Hamiltonian (88) is a gauge theory of foliation preserving 3-diffeomorphisms and volume preserving 3D conformal transformations. In the gauge λ = 0, this dynamical system has the same trajectories as general relativity in CMC gauge.» (p. 21). Conclusion (p. 21): «there is a duality between general relativity and a gauge theory of 3D conformal diffeomorphisms that preserve the total spatial volume. Such a theory does not admit a local scale and is, therefore, a theory of the dynamics of the intrinsic "shape" of objects.»
+`kind THM · proof hand · data textbook · test post · confidence H · source cited(Gomes, Gryb & Koslowski 2011) · circle clean` `deps: none`
+(Confidence H, not VH: footnote 17, p. 20: «To prove that the dual theory actually exists and to study the quantum theory, we still must be able to solve the LY equation over all of phase space»; the classical dictionary needs it at one phase-space point only.)
+
+**194.2 [E] Assumptions, by the full text.** General relativity as input; compact spatial manifold («the spatially compact case, which we treat exclusively in this paper», p. 3); spacetimes foliable by constant-mean-curvature slices (p. 3, footnote 1: «includes the vast majority of physically interesting solutions»). The global scale is **not** gauged away (pp. 14 to 15): «trading all such symmetries would lead to frozen dynamics. One global constraint must be left over … we restrict to conformal transformations that do not change the global scale. In geometrodynamics, the analogue of the moment of inertia is the total 3-volume.» The dual theory is not Lorentz invariant as a theory (p. 20: «not invariant under boosts»), though its trajectories equal those of GR in the matched gauges.
+`kind THM · proof hand · data textbook · test post · confidence H · source cited(Gomes, Gryb & Koslowski 2011) · circle clean` `deps: 194.1`
+
+**194.3 [M] Link to the act.** Step 190 found the size r of the lifted figure a free zero mode of every ratio-only functional; Step 172 said the act has no ruler. Proposition 1 says that a theory with the same solutions as GR needs no local scale: local size is gauge, ratios carry the physics, and exactly one global quantity, the total volume, stays physical. Read on the chain: the free r of 190 is what a theory equivalent to gravity expects of a local size, and the one global quantity has a counterpart already in the chain: the count N (Step 73: «cardinality becomes ρ × volume»; Step 104: N is the parameter time of growth; Step 83.4 with Henneaux and Teitelboim 1989: the four-volume is conjugate to Λ). So H10 is reframed: from «what fixes the size of a cell» to «what fixes the ratio of a cell to the whole count», with ρ (count per volume) the one unit.
+`kind INT · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 194.1, 194.2, 190, 172, 73, 104.3, 83.4`
+
+**194.4 Hole moved.** H10 / S_scalemode: **wording narrowed, not closed**. No number comes out; the step removes a wrong expectation (that the act must supply a local length) and names what remains: one global unit (count density ρ, or the distance between the two centres of Step 188 as a ratio to it). Correction to I2 of the meta-study: the total volume is not «fixed»; in shape dynamics it is the one remaining physical global variable, so the question is not «what fixes the total volume» but «what sets the ratio of a level to the whole».
+
+**194.5 Tautology check.** Constants: none. Input check: GR is the input, so the step derives nothing about gravity; it embeds only the statement «local size carries no physics in a theory equivalent to GR». Verdict: clean as a statement; useless as a derivation (and not used as one).
+
+**194.6 Compatibility with the core and with «oscillation ≠ turn».** No [O] line asserts a local ruler; Step 172 already says there is none; consistent. The dual theory has a preferred foliation (CMC slicing), while Step 73 (Bombelli, Henson, Sorkin 2009) says sprinkling selects no frame; there is no contradiction because the equivalence is on solutions, but a step that adopts shape dynamics as a description (not only the statement «size is gauge») would have to face this. «Oscillation ≠ turn»: not touched.
+
+**194.7 Failure condition (written now).** Fails if (a) any step of the chain needs a local length that is not a ratio to the one global unit; or (b) the chain's universe is not spatially compact (the volume-preserving restriction is then not defined, p. 3, footnote 3); or (c) the one global unit of the chain cannot be identified with the count (then two global units, against the theorem's one).
+
+**194.8 New seams.** S_globalunit: is the chain's one global unit the count density ρ, and is the distance between the two centres (188) a ratio to it? S_foliation: a CMC-type slicing in the act, or only the statement, never the description.
+
+**194.9 Ledger.** Inputs: GR, compactness, CMC foliability (theirs). Own number: none. Contradictions: none; one correction to the meta-study (volume not fixed). Gain: S_scalemode becomes an expected feature, not a defect.
+
+**194.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 194.
+
+### Step 195 · The imaginary unit as alternation times shift. Known law embedded in the chain: integration I3 (Kauffman 2014) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: algebra holds; the link holds only if the two phases of the alternation carry opposite values (192.2) and the phase plane is kept apart from physical space (S_phaseplane).
+Link kind: known law, embedded in the chain (Kauffman 2014), https://arxiv.org/abs/1406.1929. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch1.md (I3), checked against the full text of the primary; sub-items I3.n renamed 195.n. Labels I1 to I22 map to step numbers in Step 213.
+
+Source: L. H. Kauffman, «Iterants, Fermions and the Dirac Equation», arXiv:1406.1929v2 (2014) (full text read, 19 341 words). Step 170 (170.1 cited from memory), queue 4c (Euler identity), H2, Step 192.2, seams S_spin, S_spinloop.
+
+**195.1 [E] What we take (Section 2, pp. 5 to 6, verbatim).** «The primitive idea behind an iterant is a periodic time series or "waveform" · · · abababababab · · · . … Call [a, b] an iterant.» Products and sums componentwise: «[a, b][c, d] = [ac, bd]». «Define the "shift" operator η on iterants by the equation η[a, b] = [b, a]η with η² = 1. Sometimes it is convenient to think of η as a delay operator, since it shifts the waveform ...ababab... by one internal time step. Now define i = [−1, 1]η. We see at once that ii = [−1, 1]η[−1, 1]η = [−1, 1][1, −1]η² = [−1, 1][1, −1] = [−1, −1] = −1.» «By writing i = εη we recognize an active version of the waveform that shifts temporally when it is observed.» Section 3 (pp. 6 to 7): iterant multiplication is identical with 2 × 2 matrix multiplication, with [x, y] ↦ diag(x, y) and η ↦ ((0, 1), (1, 0)); «The operator η has the effect of rotating an iterant by ninety degrees in the formal plane.» Introduction (p. 2): with a² = b² = 1 and ab = −ba, «One can take a as the iterant corresponding to a period two oscillation, and b as the time shifting operator. Then their product ab is a square root of minus one.»
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Kauffman 2014) · circle clean` `deps: none` (upgrades 170.1 from «from memory» to read; the 1987 citation of 170.1 is still unread)
+
+**195.2 [E] Checked by hand and by code (2026-12-25).** With ε = diag(−1, 1), η = ((0, 1), (1, 0)): εη = ((0, −1), (1, 0)), ηε = −εη, (εη)² = −1, (εη)⁴ = 1, ε² = +1. So i = εη is, as a real matrix, the quarter-turn of the plane spanned by the two values of the waveform. The anticommutation ηε = −εη holds for ε = [a, b] exactly when b = −a: it needs the two values of the alternation to be opposite.
+`kind THM · proof code · data none · test post · confidence VH · source our-result · circle clean` `deps: 195.1`
+
+**195.3 [M] Link to the act.** Step 167.1: the cell alternates O, O′, O, O′, … (octahedron and its mirror), a period-two waveform. Step 192.2 (by hand): the mirror z ↦ −z of the ray carries the opposite phase (the only non-trivial harmonic potential is odd). Together: the act's waveform is [+1, −1] up to scale (the opposite values come from 192.2, not by hand), so ε = [−1, 1] is read off, η is one half-cycle step of the alternation, and Kauffman's algebra applies: i = εη, i² = −1. For queue 4c: i is one shift step; i² = −1 after two shift steps, i.e. one full period O → O′ → O of the waveform; i⁴ = 1 only after two full periods. So e^{iπ} = −1 reads «one full alternation period of the pair carries a sign»; the −1 per cycle is accounted for by the algebra.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 195.1, 195.2, 167.1, 170.2, 192.2`
+
+**195.4 Hole moved.** Queue 4c (Euler identity): **narrowed**: the −1 and the period of i are now algebra on the act's own pair, with the opposite values supplied by 192.2; still open: why the one-step operator of the act is the shift η and not some other swap, and Renou's guard on composites (I10). H2 (why the re-entry must alternate): **nothing**; this paper takes the alternation as given; the re-entry argument (Spencer-Brown 1969, ch. 11) is not in it and was not opened. S_spin: **reading only**: the period of i is twice the period of the waveform, the same 2 : 1 as a spinor's 4π against a vector's 2π (seam below; not claimed).
+
+**195.5 Tautology check.** Constants: none. Input check: i = εη is a definition; (εη)² = −1 is a theorem of 2 × 2 algebra; the physical reading (that the act is ε and η) is [M]. Hand count: done (195.2). Verdict: clean algebra, reading [M].
+
+**195.6 Compatibility with the core and with «oscillation ≠ turn».** L1 (self-relation) is not touched; the step only names the algebra of the alternation that the chain already has. **The standing rule needs care here.** In Kauffman's own matrices i = εη is a quarter-turn, and he says η rotates «by ninety degrees in the formal plane». The rule «oscillation ≠ turn» (Step 155.6) survives only in this form: the plane in which εη is a quarter-turn is the **phase plane of the two values of the alternation**, not a plane of physical space; the turn J of P78 (Step 78.1, J² = −1) acts on turns in space. Algebraically both are complex structures on R² and are isomorphic; the content of the rule is what they act on. Any step that identifies the two planes breaks the rule.
+
+**195.7 Failure condition (written now).** Fails if (a) in the chain's own objects the two phases of the alternation do not carry opposite values (then ηε ≠ −εη); or (b) the result is only J² = −1 of 78.1 relabelled, acting on the same space (then it is an identity, not new content, and it breaks «oscillation ≠ turn»); or (c) on composites the act's i stays a real 2 × 2 matrix with no complex structure shared across subsystems (guard I10, Renou et al. 2021).
+
+**195.8 New seams.** S_phaseplane: state, in the chain, the two-dimensional space on which εη acts (values of the alternation), and show it is not a plane of physical space. S_period4: the iterant i has period four steps, the waveform two; is this the double cover of S_spin, or a coincidence of 2 × 2 algebra?
+
+**195.9 Ledger.** Inputs: Kauffman's definitions; 167.1; 192.2. Own number: none. Contradictions: none; one caution on the rule «oscillation ≠ turn». Gain: 170.1 upgraded to read; 4c narrowed with the −1 accounted for.
+
+**195.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 195.
+
+### Step 196 · Continuity is what makes the world quantum. Known law embedded in the chain: integration I5 (Hardy 2001) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; the act's level is quantum only if it passes O → O′ continuously through pure states that form a sphere, not only the circle of the lift (S_sphere).
+Link kind: known law, embedded in the chain (Hardy 2001), https://arxiv.org/abs/quant-ph/0101012. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch1.md (I5), checked against the full text of the primary; sub-items I5.n renamed 196.n. Labels I1 to I22 map to step numbers in Step 213.
+
+Source: L. Hardy, «Quantum theory from five reasonable axioms», arXiv:quant-ph/0101012 (version 4) (full text read, 21 953 words). H2, queue 4c, checklist No. 15, Steps 167, 170, guard I10.
+
+**196.1 [E] What we take (verbatim).** Definitions (p. 2): «The number of degrees of freedom, K, is defined as the minimum number of probability measurements needed to determine the state»; «The dimension, N, is defined as the maximum number of states that can be reliably distinguished from one another in a single shot measurement.» Axioms (p. 2): «Axiom 1 Probabilities. Relative frequencies … tend to the same value …»; «Axiom 2 Simplicity. K is determined by a function of N (i.e. K = K(N)) where N = 1, 2, . . . and where, for each given N, K takes the minimum value consistent with the axioms»; «Axiom 3 Subspaces. A system whose state is constrained to belong to an M dimensional subspace … behaves like a system of dimension M»; «Axiom 4 Composite systems. A composite system consisting of subsystems A and B satisfies N = N_A N_B and K = K_A K_B»; «Axiom 5 Continuity. There exists a continuous reversible transformation on a system between any two pure states of that system.» Result (p. 2): «If the last axiom is dropped then, because of the simplicity axiom, we obtain classical probability theory (with K = N) instead of quantum theory (with K = N²).» Meaning of «continuous» (p. 15): «one which can be made up from many small transformations only infinitesimally different from the identity»; and «classical systems of finite dimension N will run into problems with the continuity part of this axiom since there are only N pure states for such systems and hence there cannot exist a continuous trajectory through the pure states.» For N = 2 the pure states form the Bloch sphere (Section 8.6, pp. 20 to 22).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Hardy 2001) · circle clean` `deps: none`
+
+**196.2 [E] Inputs, by the full text.** Probabilities as relative frequencies; finite or countable N; the simplicity axiom (minimum K, a strong choice that later reconstructions remove); composites with K = K_A K_B (local tomography: real quantum theory has K = N(N + 1)/2, so for N = 2 and N = 4 it gives K = 3 and 10 ≠ 3 × 3, and fails Axiom 4); continuity as a compact Lie group of reversible transformations (p. 15).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Hardy 2001) · circle clean` `deps: 196.1`
+
+**196.3 [M] Link to the act.** The chain has two readings of the act's passage between its two states. (a) Step 170: the bare alternation O ↔ O′, two states and a jump. By Hardy's p. 15, two pure states with no path between them is a classical bit (K = N). (b) Step 167.1: the lift angle φ runs continuously, flat star → octahedron → line → mirrored octahedron → …; every intermediate configuration is a state of the cell. If those intermediate configurations are pure states and the lift is reversible, (b) is a continuous reversible path between O and O′ in Hardy's sense. Hardy then says: only reading (b) can give a quantum level; reading (a) gives a classical one. But for N = 2 the pure states must form a sphere with a group acting transitively on it (Section 8.6); the lift parameter φ is one circle. One circle of pure states joined by one one-parameter group is a rebit (real quantum theory), which fails Axiom 4. So the act would need a second continuous parameter of its pure states.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 196.1, 196.2, 167.1, 170.2`
+
+**196.4 Hole moved.** H2: **narrowed** to one exact question in two parts: does the act pass between its states continuously through pure states (quantum) or by a jump (classical); and do its pure states between O and O′ form a sphere (two parameters), not only the circle of the lift? Queue 4c: the complex numbers come with the sphere; one circle is not enough (consistent with I10). Sasha's §15.3 reading (pulses quasi-discrete at inner levels, smoother outward) gets a candidate meaning: a level's continuity would decide whether it is quantum or classical; this reading is ours and must be pre-registered separately.
+
+**196.5 Tautology check.** Constants: none. Input check: continuity is exactly what H2 asks; the step does not derive it, it says what follows from it and what is missing (the second parameter). The simplicity axiom is an input that decides K = N² over N³ and higher; noted. Verdict: conditional, clean.
+
+**196.6 Compatibility with the core and with «oscillation ≠ turn».** L1 is not touched. «Oscillation ≠ turn»: the continuous lift of 167.1 is a motion of the cell's configuration (a changing angle between its two triangles), not a turn of the potential; the step uses it as a path through states, which keeps the rule. A second parameter, if it came from a spatial rotation of the whole cell, would be a turn, and the rule would then require stating why a turn may enter the state space (seam S_sphere).
+
+**196.7 Failure condition (written now).** Fails if (a) the act's passage O → O′ is a jump only (then the level is classical, by Hardy); or (b) the pure states of the act between O and O′ form only the one circle of the lift (then real quantum theory, refuted by I10 and failing Axiom 4); or (c) Axiom 4 cannot be stated for composites of the act.
+
+**196.8 New seams.** S_sphere: what second continuous parameter of the cell's pure states, besides φ of 167.1, makes the states between O and O′ a sphere; and is it a turn (then «oscillation ≠ turn» must say how a turn enters the state space)? S_purity: are the intermediate configurations of the lift pure states (perfectly distinguishable from some other state)? S_prob (shared).
+
+**196.9 Ledger.** Inputs: Hardy's five axioms. Own number: none. Contradictions: none; one tension made explicit between 170 (jump) and 167 (continuous lift). Gain: H2 reduced to a checkable pair of questions.
+
+**196.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 196.
+
+### Step 197 · Growth of the order. Known law embedded in the chain: integration I6 (Rideout & Sorkin 2000) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: family holds; the act is a member only if its branching obeys internal temporality, discrete general covariance and Bell causality.
+Link kind: known law, embedded in the chain (Rideout & Sorkin 2000), https://arxiv.org/abs/gr-qc/9904062. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch1.md (I6), checked against the full text of the primary; sub-items I6.n renamed 197.n. Labels I1 to I22 map to step numbers in Step 213.
+
+Source: D. P. Rideout, R. D. Sorkin, «A classical sequential growth dynamics for causal sets», Phys. Rev. D 61:024002 (2000), arXiv:gr-qc/9904062v3 (full text read, 12 609 words). Already in the chain: P104-grow (g1), Step 104.3: «The history is a sequential growth. Events are born one at a time, … and N has no last value», described there as «the vision (Q5, R104grow) in Rideout-Sorkin's form»; Step 83 seam 1 (83 ↔ 73). Holes H9, H4.
+
+**197.1 [E] What we take (verbatim).** Conditions: «The condition of internal temporality … each element is born either to the future of, or unrelated to, all existing elements; that is, no element can arise to the past of an existing element» (p. 9). «The condition of discrete general covariance … the net probability of forming any particular n-element causet C is independent of the order of birth we attribute to its elements» (p. 9). «The Bell causality condition … the ratio of the transition probabilities leading to two possible children of a given causet depend only on the triad consisting of the two corresponding precursor sets and their union» (p. 10, Eq. (2)). Result: every transition probability has the form (Eq. (7), p. 16) α_n = Σ_{k=0}^{m} (−1)^k C(m, k) q_n / q_{ϖ−k}, «except for the overall normalization factor q_n, α_n depends only on invariants of the associated precursor set»; one free parameter per stage (p. 13); all probabilities lie in [0, 1] if the one inequality of the n-antichain holds at each stage (p. 17). Scope (p. 12): «we will assume throughout that no transition probability vanishes. Thus the solution we find may be termed "generic", but not absolutely general.» Special case (p. 12): «the originary percolation model … with the added restriction that each element except the original one must have at least one ancestor among the previous elements. The net effect is that the growing causal set is required to have an "origin" (= unique minimum element) at all stages.»
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Rideout & Sorkin 2000) · circle clean` `deps: none`
+
+**197.2 [E] Limits stated by the authors.** Classical stochastic only (p. 7: transitive percolation «is stochastic only in the purely classical sense, lacking quantum interference»); Bell causality «would have to» be abandoned to reproduce quantum effects from a classical stochastic dynamics (p. 10); whether some choice of the couplings «can reproduce general relativity, or at least reproduce a Lorentzian manifold» is open (p. 24). Against the meta-study's risk line: the orders grown by transitive percolation «do not at all resemble the 3-tier, generic causets of Kleitman and Rothschild» (p. 7); simulations suggest a continuum limit (p. 7).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Rideout & Sorkin 2000) · circle clean` `deps: 197.1`
+
+**197.3 [M] Link to the act.** Vision L9 (rays multiply and branch; row 9, «not formalised») and L0 (one point): a growth in which every new event is born to the future of some existing events, starting from one point, is originary percolation or, more generally, a member of the Rideout-Sorkin family restricted to an origin. A branching of rays reads as a newborn event whose precursor set is one existing event and its past. If the act's branching rule assigns probabilities that obey internal temporality, discrete general covariance and Bell causality, it is a member of the family and its free content is the sequence q_n (equivalently the couplings t_n ≥ 0 of p. 24). The growth clause (g1) is already adopted (P104-grow); what is new is the **dynamics** of the growth and its conditions.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 197.1, 197.2, 104.3, 73, vision L0, L9`
+
+**197.4 Hole moved.** H9: **narrowed**: from «not formalised» to «a named family with stated conditions; the act must pick its member (q_n) and its origin». H4: **nothing**: internal temporality is assumed in the family (birth only to the future), so the direction of growth is an input, not an output; discrete general covariance removes the birth labels, not the order. Step 83 seam 1: gets its tool (grow the order instead of sprinkling it, then test the BD mean), not run.
+
+**197.5 Tautology check.** Constants: none. Input check: the family is derived from three conditions; none contains the branching of the act, so a member chosen by the act would be an output. The direction of time is an input (internal temporality). Verdict: clean for H9; for H4 it gives a direction, not a reason.
+
+**197.6 Compatibility with the core and with «oscillation ≠ turn».** L0 (the point) is read as the origin of originary percolation; this is a reading, not a change of the core. Tension with the chain: P104-grow (g2) weighs histories by e^{iS/ħ} (quantum), while this family is classical stochastic with Bell causality, which the authors say must change in the quantum case; a step adopting the family must say which layer it describes (a classical limit, or the classical part of a quantum measure). «Oscillation ≠ turn»: not touched.
+
+**197.7 Failure condition (written now).** Fails if (a) the act's branching rule breaks one of the three conditions (for example a ray born to the past of an existing event, or probabilities that depend on spacelike events beyond the precursor set); or (b) every member the act allows grows orders that are not manifold-like (non-embeddable in a Lorentzian manifold at large n); or (c) the chain needs a vanishing transition probability where the generic solution does not apply (then the special-case analysis is needed).
+
+**197.8 New seams.** S_member: which q_n (or t_n) does the act's branching give, and does an origin (originary case) follow from L0? S_classlayer: the classical family against the quantum weighting (g2) of P104-grow.
+
+**197.9 Ledger.** Inputs: three conditions (theirs). Own number: none. Contradictions: none with the chain; one correction to the meta-study (Kleitman-Rothschild risk misstated). Gain: H9 has a formal home and an exact list of conditions.
+
+**197.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 197.
+
+### Step 198 · Quantum theory from informational axioms with purification. Known law embedded in the chain: integration I7 (Chiribella, D'Ariano & Perinotti 2011) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; support for 82.2 only if the act satisfies the six principles and gives probabilities (S_prob).
+Link kind: known law, embedded in the chain (Chiribella, D'Ariano & Perinotti 2011), https://arxiv.org/abs/1011.6451. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch1.md (I7), checked against the full text of the primary; sub-items I7.n renamed 198.n. Labels I1 to I22 map to step numbers in Step 213.
+
+Source: G. Chiribella, G. M. D'Ariano, P. Perinotti, «Informational derivation of quantum theory», Phys. Rev. A 84:012311 (2011), arXiv:1011.6451v3 (full text read, 42 193 words). Step 82.2 (rays imported, Simon-Bužek-Gisin 2001), checklist No. 15, H4, H2.
+
+**198.1 [E] What we take (verbatim).** Abstract (p. 1): «Five elementary axioms - causality, perfect distinguishability, ideal compression, local distinguishability, and pure conditioning - define a broad class of theories of information-processing that can be regarded as standard. One postulate - purification - singles out quantum theory within this class.» Formal statements: «Axiom 1 (Causality) The probability of preparations is independent of the choice of observations» (p. 8); «Axiom 2 (Perfect distinguishability) Every state that is not completely mixed can be perfectly distinguished from some other state» (p. 9); «Axiom 3 (Ideal compression) For every state there exists an ideal compression scheme» (p. 10); «Axiom 4 (Local distinguishability) If two bipartite states are different, then they give different probabilities for at least one product experiment» (p. 10); «Axiom 5 (Pure conditioning) If a bipartite system is in a pure state, then each outcome of an atomic measurement on one side induces a pure state on the other» (p. 10); «Postulate 1 (Purification) Every state has a purification. For fixed purifying system, every two purifications of the same state are connected by a reversible transformation on the purifying system» (p. 11). Result (p. 46): «Within this class, quantum theory is identified uniquely by the purification postulate»; a system with d perfectly distinguishable states is a quantum system with d-dimensional complex Hilbert space (Sections XII to XIII; Bloch sphere, Theorem 13, p. 26).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Chiribella, D'Ariano & Perinotti 2011) · circle clean` `deps: none`
+
+**198.2 [E] Inputs, by the full text.** Operational-probabilistic framework: circuits of tests with a given connection order (systems wired from preparations to observations); finite-dimensional state spaces (p. 6: «we will restrict our attention to finite dimensional vector spaces»). Causality «is equivalent to the fact that the probability of an outcome at a certain time does not depend on the choice of operations that will be done at later times» (p. 8), and the authors call it «an essential ingredient in our derivation», naming quantum gravity «where the causal structure is not defined from the start» as outside it (p. 8). Local distinguishability excludes real Hilbert spaces (p. 10: «Eq. (5) does not hold for quantum theory on real Hilbert spaces»).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Chiribella, D'Ariano & Perinotti 2011) · circle clean` `deps: 198.1`
+
+**198.3 [M] Link to the act.** Step 82.2 imports three premises from Simon, Bužek and Gisin: (1) states are rays in a Hilbert space, (2) the trace rule, (3) no signalling outside the light cone (the last tagged there as [M] «that the order supplies no-signalling»). CDP give (1) and (2) as theorems from six principles; so 82.2's import gains a second, independent support, conditional on the act satisfying the six. On H4: CDP's «later» is the order of the circuit, a partial order of tests, not a global time; Step 73 already gives a strict partial order on events (Definition 73), which is enough to state Axiom 1. So no global time order is smuggled beyond what Step 73 has; a causal order **is** assumed, and Step 73's order is its candidate. Purification reads naturally as «every part is the marginal of a pure whole» (holon reading); kept [M], never upgraded.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 198.1, 198.2, 82.2, 73`
+
+**198.4 Hole moved.** Checklist No. 15 (superposition): **second conditional support** (beside Hardy, I5, and Masanes-Müller, I8): «embedded» stays «embedded», with one more independent theorem behind it. Step 82.2: **support doubled**, conditional. H4: **nothing** (the causal order is needed and is not derived), but the meta-study's worry is answered: CDP need a partial order, not one global time. H2: nothing.
+
+**198.5 Tautology check.** Constants: none. Input check: the six principles do not contain Hilbert space or complex numbers (the authors' stated aim, p. 3); causality contains an order, which the chain has from Step 73, not from the act; probabilities are in the framework. Verdict: clean, conditional on probabilities and on the six principles.
+
+**198.6 Compatibility with the core and with «oscillation ≠ turn».** No [O] line is touched; the holon reading of purification is close to the vision's language but stays a reading. «Oscillation ≠ turn»: not touched. Local distinguishability agrees with guard I10.
+
+**198.7 Failure condition (written now).** Fails if (a) purification has no reading in the act (some mixed state of a part is not the marginal of a pure state of a larger whole of the act, or two such wholes are not linked by a reversible change of the rest); or (b) Axiom 1 needs more than the partial order of Step 73 (a global time slicing); or (c) the act's composites are not locally distinguishable; or (d) the act has no probabilities (current state: then the support is for the import, not a derivation from the act).
+
+**198.8 New seams.** S_purif: state purification in the act's own objects (part, whole, reversible change of the rest). S_prob (shared with I1, I4, I5).
+
+**198.9 Ledger.** Inputs: five axioms + one postulate + the framework (theirs). Own number: none. Contradictions: none. Gain: 82.2 has a second support; H4's worry about a hidden global time is answered no.
+
+**198.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 198.
+
+### Step 199 · The qubit's state space is a three-dimensional ball: quantum theory from five physical requirements. Known law embedded in the chain: integration I8 (Masanes & Müller 2011) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; the link holds only if the act has an operational layer (S_gpt) and two cells compose with local tomography (S_compose).
+Link kind: known law, embedded in the chain (Masanes & Müller 2011), https://arxiv.org/abs/1004.1483. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I8), checked against the full text of the primary; sub-items I8.n renamed 199.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: Ll. Masanes, M. P. Müller, «A derivation of quantum theory from physical requirements», New J. Phys. 13:063001 (2011), arXiv:1004.1483v4. ✅ full text.
+
+**199.1 [E] What we take (verbatim, with place).** 
+- [E] Requirements (p. 5): «Requirement 1 (Finiteness). A state space with capacity c = 2 has finite dimension d.» «Requirement 2 (Local tomography). The state of a composite system AB is completely characterized by the statistics of measurements on the subsystems A, B.», equivalent to (d_AB + 1) = (d_A + 1)(d_B + 1). «Requirement 3 (Equivalence of subspaces). Let S_c and S_{c−1} be systems with capacities c and c − 1, respectively. If Ω_1, …, Ω_c is a complete measurement on S_c, then the set of states ψ ∈ S_c with Ω_c(ψ) = 0 is equivalent to S_{c−1}.» «Requirement 4 (Symmetry). For every pair of pure states ψ_1, ψ_2 ∈ S there is a reversible transformation G mapping one onto the other.» «Requirement 5 (All measurements allowed). All effects on S_2 are outcome probabilities of possible measurements.»
+- [E] Framework assumed before the requirements (p. 1): generalized probabilistic theories, «which already assumes that some operational notions (preparation, mixture, measurement, and counting relative frequencies of measurement outcomes) make sense».
+- [E] Theorem 4 (p. 8): «The only GPT with d_2 = 1 satisfying Requirements 1-5 is classical probability theory.» Theorem 5 (p. 9): «The state space of a generalized bit has dimension three (d_2 = 3).» Then the reversible group of the bit is SO(3) (O(3) excluded, p. 9). Main result (p. 1): quantum theory and classical probability theory are the only GPTs satisfying 1-5; with continuity of reversible transformations (Hardy) only quantum theory remains (p. 2: «This strengthening can be justified by the continuity of time evolution of physical systems»).
+- [E] How the three is forced (pp. 8-9): Theorem 2 makes the bit's state space a unit ball of dimension d_2; local tomography makes d_2 odd; transitivity on the sphere leaves SO(d_2) (and G_2 for d_2 = 7); the composite of two bits then excludes every odd d_2 ≥ 5 by an irreducibility count. So **the «3» is the dimension of the state space of the simplest system, forced by how two systems compose**; it is not, in this paper, the number of space directions (that link is Müller-Masanes 2013, integration I1, batch 1).
+
+**199.2 [M] Link to the act and steps.** 
+- [M] The act's two states (Step 167.1: O and its mirror O′, alternating) are read as the two perfectly distinguishable pure states of one generalized bit (capacity c = 2). If the passage between them is continuous and reversible (Requirement 4 with continuity), the theorem gives: the pure states of that bit form a 2-sphere and the reversible maps form SO(3). This is the same S² = SO(3)/SO(2) that Step 24 reads as three axes and the octahedron; the theorem would make it forced by composition, not chosen.
+- [M] Checklist No. 15 (superposition) and Step 82.2 (ray states, imported from Simon, Bužek and Gisin) get a second, independent support for the Hilbert-space form: rays come out of requirements 1-5 instead of being assumed.
+- deps: 24, 78, 82.2, 167.1, 170, 189 (S_spin), 191 (S_spinloop).
+
+**199.3 Hole moved and by how much.** Checklist No. 15: from «imported» to «imported, with a reconstruction available once the act supplies the operational layer» (R2 → R2+, no closure). H6: narrowed only for the state space of one cell (why the bit's sphere is S², i.e. three-dimensional), not for physical space; the identity «Bloch axes = space axes» stays open. H2 gets a sharp form shared with Hardy (I5, batch 1): continuous passage ⇒ quantum, jump ⇒ classical.
+
+**199.4 Kind of link.** Known law, embedded in the chain (Masanes-Müller 2011).
+
+**199.5 Register and tags.** 
+- [E] Theorems 4 and 5 under Requirements 1-5 in the GPT framework.
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Masanes Müller 2011, Thms 4-5) · circle clean` `deps: none`
+- [M] The act's alternation O ↔ O′ is a generalized bit with continuous reversible passage, so its pure states form S² with group SO(3).
+`kind CND · proof sketch · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 167.1, 170, 24, Thm 5 above`
+
+**199.6 Tautology check.** Step 24 already uses S² and SO(3). If the chain identifies the act's bit with Step 24's sphere and then cites Theorem 5 as the reason for the three, that is circular (the sphere is put in, then «derived»). The content that can fail is Requirement 2 (local tomography) for two acts: only if the composite of two cells is fixed by local statistics does the theorem force d_2 = 3. That must be shown from the act, not read off Step 24.
+
+**199.7 Compatibility with the core [O] and «oscillation ≠ turn».** No [O] line is touched. Care: in the theorem the continuous passage between the two poles is a rotation **of the state** in the Bloch ball. The act's oscillation (O ↔ O′ in time) may be read as such a rotation of the state, never as a turn of the figure in space; the label is «turn of the state, not of space». With that label the standing rule holds.
+
+**199.8 Failure condition (written now, before any computation).** The draft fails if (a) the act gives no continuous reversible passage between its two states (then the theorem lands on classical probability, Theorem 4); or (b) two cells composed do not satisfy (d_AB + 1) = (d_A + 1)(d_B + 1); or (c) O and O′ are not perfectly distinguishable states; or (d) the act has no operational reading of preparation and measurement at all (then the GPT framework does not apply and only the analogy remains).
+
+**199.9 New seams.** S_gpt (what are preparation, mixture and measurement in the act); S_loctom (local tomography for two cells); S_blochaxes (are the three Bloch axes the three space axes of Step 154, the question of I1). Note, not evidence: the paper names Requirement 3 «an onion-like structure S_1 ⊂ S_2 ⊂ S_3 ⊂ …» (p. 5); a word coincidence with the chain's onion, kept [M] at most.
+
+**199.10 Verdict by the full text.** Holds as a known law; the link to the act is conditional on S_gpt and S_loctom; the meta-study's «why three for the state space» is confirmed, its reading as space dimension is not in this paper.
+
+**199.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 199.
+
+### Step 200 · Angles from spins; 120° as the closure of three equal spins. Known law embedded in the chain: integration I9 (Penrose 1971; Moussouris 1983 via Major 1999) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem for large, correlated spins (three of space is an input); the 120° closure reading holds only if the three rays carry equal integer spins (S_spin3).
+Link kind: known law, embedded in the chain (Penrose 1971; Moussouris 1983 via Major 1999), https://math.ucr.edu/home/baez/penrose/ ; https://arxiv.org/abs/gr-qc/9905019. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I9), checked against the full text of the primary; sub-items I9.n renamed 200.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: R. Penrose, «Angular momentum: an approach to combinatorial space-time», in *Quantum Theory and Beyond* (ed. T. Bastin, CUP 1971), pp. 151-180, retyped copy (math.ucr.edu/home/baez/penrose/), ✅ full text. S. A. Major, «Operators for quantized directions», Class. Quantum Grav. 16:3859 (1999), arXiv:gr-qc/9905019, ✅ full text (statement of the theorem and its conditions). J. Moussouris, D.Phil. thesis, Oxford 1983 (the proof), ⬜ not opened (unpublished). Script `q_i9.py` (this pass, exact fractions).
+
+**200.1 [E] What we take (verbatim, with place).** 
+- [E] Penrose (p. 12 of the copy): «Then there is a theorem which can be proved to the effect that these angles are all consistent with angles between directions in Euclidean three-dimensional space.» The angle between two large units is read from the probabilities of the two outcomes when a spin-½ unit is passed from one to the other, cos θ from «probability ½ − ½ cos θ» (p. 6); all such probabilities are rational (p. 6). Penrose himself on where the three comes from (p. 25): «undoubtedly the reason that we end up with directions in a Euclidean three-dimensional space is intimately related to the fact that we start with representations of the rotation group SO(3), the precise logical connections are not at all clear to me.»
+- [E] Major, Theorem 1 (p. 4), the spin geometry theorem: «For all ε > 0, there exists a δ > 0 such that the values ⟨T̂^(kl)⟩_ω satisfy the ε-constraints for Riemannian 3-space, provided the observable T̂^(kl) is δ-classical in the state ω.» Here T̂^(kl) = Ĵ_(k) · Ĵ_(l), a sum over **three** components (eq. 1, p. 3), with eigenvalues ½[j(j+1) − j_1(j_1+1) − j_2(j_2+1)]. Its scalar-product lemma (p. 3): a real symmetric N × N matrix is a Gram matrix of 3-vectors ⇔ positive semidefinite of rank ≤ 3 ⇔ all 4 × 4 symmetric minors vanish. Conditions (p. 4): «Its spins must be large so the scalar products are fine enough to obtain the classical limit. And the state must be sufficiently correlated.»
+- [E, code, `q_i9.py`] Three equal spins j coupled to total zero at one vertex (Ĵ_1 + Ĵ_2 + Ĵ_3 = 0) have T^(12) = −j(j+1)/2 exactly. With the normalisation of Major's cosine (by T^(kk) = j(j+1)): cos = −1/2 for every allowed j (checked j = 1 … 6), and the 3 × 3 Gram matrix with off-diagonal −1/2 has determinant 0 (the three directions are coplanar). With Penrose's large-unit normalisation (by j²): cos = −(j+1)/(2j), i.e. −1, −3/4, −2/3, −5/8, −3/5, −7/12 for j = 1 … 6, reaching −1/2 only as j → ∞. Three equal half-integer spins cannot couple to zero at all (3j must be an integer): spin ½ rays cannot close in threes.
+
+**200.2 [M] Link to the act and steps.** 
+- [M] Row 6 of the hole map cites «Penrose (angles from spins)» with no theorem; this supplies it, with its limit: angles of 3D space are recovered from counting for large, correlated spins.
+- [M] The three rays at 120° (vision §9, Step 154): if each ray carries the same spin and the three balance at the point (closure, the point's self-relation symmetric), the angle is exactly 120° and the star is planar, at every integer spin, not only in a limit. This is the quantum form of «three equal arrows summing to zero lie in a plane at 120°».
+- [M] Tension with Step 191: there the λ_C/2 perimeter needs the loop to carry spin ½ (S_spinloop); here three spin-½ rays cannot close at a vertex. If the star's rays carry spin, they carry integer spin (spin 1 is the photon's), and the spinor must come from elsewhere.
+- deps: 154, 155, 159, 163, 189 (S_spin), 191 (S_spinloop), vision §9.
+
+**200.3 Hole moved and by how much.** H5 (turn, angle): the angle gets a combinatorial definition (relative frequency of two outcomes), conditional on S_spin: R1 → R2. Row 6 (H6, 120°): the 120° is exact by closure at any integer spin (our computation on the cited operator, not a new law). H6 as «why three»: **not moved**; trivalent vertices are Penrose's input, and the three dimensions come from SU(2) having three generators (Penrose's own remark, p. 25).
+
+**200.4 Kind of link.** Known law, embedded in the chain (Penrose 1971; Moussouris 1983); the closure computation is ours on their operator.
+
+**200.5 Register and tags.** 
+- [E] Spin geometry theorem (large, correlated spins ⇒ angles of Riemannian 3-space).
+`kind THM · proof open · data none · test post · confidence M · source cited(Penrose 1971; Moussouris 1983 via Major 1999, Thm 1) · circle clean` `deps: none` (proof not opened: one step down from VH, one more for «statement from a secondary»)
+- [E] Three equal integer spins closing to zero: cos = −1/2 exactly (Casimir normalisation), coplanar; half-integer spins cannot close in threes.
+`kind THM · proof code · data none · test post · confidence VH · source our-result (on Major's operator) · circle clean` `deps: Major 1999 eq. 1-2`
+- [M] The act's three rays are three equal spins in closure, so 120° and planarity follow.
+`kind CND · proof sketch · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 154, vision §9, S_spin`
+
+**200.6 Tautology check.** 120° from «equal magnitudes and sum zero» is elementary vector geometry; the spin form adds two things that can fail: exactness at small spins (it holds with the Casimir norm, fails with Penrose's j² norm, so the choice of norm must be fixed before use), and the exclusion of spin ½. The three of space is in the input (three components of Ĵ). No number is compared with a measurement.
+
+**200.7 Compatibility with the core [O] and «oscillation ≠ turn».** Spins are turns (angular momentum), the bending side of the rule; nothing here is an oscillation. L0 (point) and L1 (self-relation) untouched: the closure reading needs the point to balance its three rays, which is a reading [M] of §9, not a new axiom.
+
+**200.8 Failure condition (written now).** Fails if (a) the act's rays carry no SU(2) label (S_spin stays empty); or (b) the act's three rays are unequal or do not close at the point; or (c) the chain needs spin-½ rays at the vertex (then closure in threes is impossible); or (d) a step uses Penrose's j² normalisation at small spins and still claims 120°.
+
+**200.9 New seams.** S_spin3 (which spin the three rays carry: integer for closure, half-integer for Step 191's loop; can both hold, e.g. spin-1 rays and a spin-½ loop?). S_norm (which normalisation of the cosine the chain adopts at small spins, fixed before use).
+
+**200.10 Verdict by the full text.** Holds as a known theorem for large, correlated spins; the three of space is an input; the 120° of row 6 is exact by closure at integer spin; the meta-study's worry «120° needs small spins» is answered (fine with the Casimir norm), and a new tension with Step 191 appears.
+
+**200.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 200.
+
+### Step 201 · Guard: the act's i must stay complex on composites. Known law embedded in the chain: integration I10 (Renou et al. 2021) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: known law, embedded in the chain (Renou et al. 2021), https://arxiv.org/abs/2101.10873. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I10), checked against the full text of the primary; sub-items I10.n renamed 201.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: M.-O. Renou, D. Trillo, M. Weilenmann, T. P. Le, A. Tavakoli, N. Gisin, A. Acín, M. Navascués, «Quantum theory based on real numbers can be experimentally falsified», Nature 600:625 (2021), arXiv:2101.10873v2. ✅ full text. The 2022 experiments that report the violation (⬜, not opened here).
+
+**201.1 [E] What we take (verbatim, with place).** 
+- [E] Postulates (p. 1): (i) a Hilbert space per system, (ii) projective measurements, (iii) Born rule, and «(iv) the Hilbert space H_ST corresponding to the composition of two systems S, T is H_S ⊗ H_T. … Similarly, the state representing two independent preparations of the two systems is the tensor product of the two preparations. This last postulate plays a key role in our discussions». Real QT = (i_R) + (ii-iv).
+- [E] Single systems never separate the two (p. 2, eq. 1): any complex ρ is reproduced by the real state ρ̃ = ½(ρ ⊗ |+i⟩⟨+i| + ρ* ⊗ |−i⟩⟨−i|), «an equal mixture of a state and its complex conjugate» carried by an extra real qubit.
+- [E] Network (p. 4, Fig. 2): two independent sources, entanglement swapping at Bob, CHSH3 at Alice and Charlie. Theorem 3 (p. 12): «For any distribution P admitting a decomposition of the form (E1) with real quantum states and real measurement operators acting on real Hilbert space of arbitrary dimension, T(P) = Σ_b T_b(P) ≤ 7.6605», while complex QT reaches 6√2 ≈ 8.4852. The bound is an SDP certificate («a computer-generated proof», p. 12), it holds with shared randomness between the sources (p. 4), and «It remains open, whether this upper bound is tight» (p. 5).
+
+**201.2 [M] The constraint the chain must obey.** 
+- [E→guard] G10: in any composite of independently prepared acts, states and measurements must not all be real operators composed by the real tensor product; equivalently, the complex unit of the parts must be **one and the same** unit (i ⊗ 1 = 1 ⊗ i on the composite), not a separate real 2 × 2 rotation per part. If the reported experiments hold, a chain that predicts real-QT statistics on such a network is refuted.
+
+**Does the chain obey it now?**
+- Step 82.2: ray states in a complex Hilbert space, imported with Simon, Bužek and Gisin: complies, by import.
+- Step 78.1: the frame-free quarter-turn J = ±⋆ is unique for the whole of 3+1 and makes so(3,1) ≅ sl(2, ℂ): one global complex structure, the right kind for G10 [M].
+- Step 170: i = eη as a real 2 × 2 alternation of one cycle: allowed for a single system (Renou p. 2).
+- **Risk found [M].** Step 170.3 reads the centre as «never both in one instant, always both in one cycle», and Step 78.1 says the mirror (orientation reversal) acts on J as complex conjugation, J ↦ −J. Averaged over one cycle, a cell spending equal time as O and as its mirror O′ is ½(ρ ⊗ flag₊ + ρ* ⊗ flag₋): exactly Renou's real simulation, eq. 1. Harmless for one cell; but if independent cells each carry their own mirror phase (Step 169: «the cell sets its own beat», with no common clock), the network is a real-QT model and Theorem 3 bounds it by 7.6605 < 8.4852. So G10 becomes, for the chain: **independent cells must keep one common orientation of i** (their mirror phases locked), or the cycle average must not be the physical state.
+- Verdict: G10 not violated by any step; compliance on composites not yet shown, because no step yet defines the composite of two acts (Step 186's self-composition is composition of a map with itself, not a tensor product).
+
+**201.3 Hole moved.** Not a hole closer: a constraint on H2, item 4c (Euler identity), integrations I3 (Kauffman) and I4 (Goyal-Knuth-Skilling) of batch 1, and on any future composite step.
+
+**201.4 Kind of link.** Known law, embedded as a guard (Renou et al. 2021).
+
+**201.5 Register and tags.** 
+- [E] Theorem 3 (real QT bounded by 7.6605 in the swapping network; complex QT 8.4852).
+`kind THM · proof code · data none · test post · confidence H · source cited(Renou et al. 2021, Thm 3) · circle clean` `deps: none` (one step down: the real bound 7.6605 is not known to be tight; the 2022 experiments that report beating it are ⬜, not opened, so data stays none here)
+- [M] G10 applied: independent cells share one complex unit; the cycle-averaged mirror pair with independent phases is a real model and is excluded.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 78.1, 82.2, 169, 170.3, Thm 3`
+
+**201.6 Tautology check.** Not applicable as a number; the guard can bite: a step that composes cells with independent mirror phases fails it.
+
+**201.7 Compatibility with the core [O] and «oscillation ≠ turn».** The core «both» of the centre (§23.3, Step 170.5 [O]) is not touched; the guard restricts only the [M] reading «the cycle average is the state». The i of Step 170 is an alternation in time (oscillation), the J of Step 78.1 a quarter-turn of turns; G10 needs the two to agree on one orientation across cells, it does not merge them.
+
+**201.8 Failure condition (as guard).** Not applicable; it is a constraint. The chain fails it if a step builds the composite of independent acts as a real tensor product of real 2 × 2 alternations with independent orientations.
+
+**201.9 New seams.** S_onei (what locks the orientation of i across independent cells: one J for all, as in 78.1, or a common mirror phase); part of the cross-seam S_sync.
+
+**201.10 Verdict by the full text.** The guard holds and is sharper than the meta-study row: it does not forbid a real 2 × 2 i in one cell; it forbids independent cells from carrying independent real i's.
+
+**201.11 Guard status: соблюдаем (kept now).** Weak spot: no step yet defines the composite of two acts; a cycle-averaged mirror pair with independent phases per cell (Steps 169, 170.3) is exactly Renou's real simulation and would fail the guard. Requirement: one common orientation of i across cells (S_onei, S_sync).
+
+**201.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 201.
+
+### Step 202 · The Minkowski interval from consistent quantification of chains (one time; space dimension left open). Known law embedded in the chain: integration I11 (Knuth & Bahreyni 2014) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional, partial. Holds: holds partly: one time and the 1+1 Minkowski form, conditional on coordination of chains (S_coord); gives no 3+1.
+Link kind: known law, embedded in the chain (Knuth & Bahreyni 2014), https://arxiv.org/abs/1209.0881. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I11), checked against the full text of the primary; sub-items I11.n renamed 202.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: K. H. Knuth, N. Bahreyni, «A potential foundation for emergent space-time», J. Math. Phys. 55:112501 (2014), arXiv:1209.0881v3. ✅ full text.
+
+**202.1 [E] What we take (verbatim, with place).** 
+- [E] Postulates (p. 2): events ordered by influence, «x ≤ y», reflexive, antisymmetric, transitive: a poset (a causal set). «While we take causality as a postulate» (p. 1).
+- [E] Observer chains (p. 2): a distinguished chain, totally ordered; «we stress that we are not directly assuming a notion of time. Instead, we have a notion of succession».
+- [E] Extra structure (p. 7): «Coordinated. Two chains P and Q are said to be coordinated … iff they are compatible over those intervals, and if the length of a closed interval on P is equal to the length of its image on Q and vice versa.» Two coordinated chains induce a subspace that «is 1+1 dimensional» (p. 7).
+- [E] Result: intervals are quantified by a pair (Δp, Δq) with a unique scalar, Δs² = Δp Δq = ((Δp + Δq)/2)² − ((Δp − Δq)/2)² (eqs. 59-60, p. 17): the Minkowski interval in 1+1; quantification by two linearly related pairs of chains is a pair transformation equivalent to the Lorentz transformation (p. 22). Further space directions are added by orthogonal subspaces, with the Pythagorean theorem Δc² = Δa² + Δb² for orthogonal antichain-like intervals (eq. 106, p. 20), and a decomposition parameter θ the authors choose («There are many such parameterizations one could choose», p. 20).
+- [E] Their own limit (p. 22): «Unfortunately, the symmetries introduced here by a distinguished chain are insufficient to constrain the number of spatial dimensions. … the present approach admits one-dimensional time and multi-dimensional space.» They also note (p. 22) that their interval pair transforms like Kauffman's iterant coordinates and Bondi's k-calculus (radar time).
+
+**202.2 [M] Link to the act and steps.** 
+- [M] One time: one distinguished chain gives one time dimension, in agreement with Step 78.3 and Step 91.1 (a pointed cone order has one time); a second, independent support.
+- [M] Cone shape in 1+1: Step 91 shows the order gives a cone but not its shape (A78 → P91-iso). Knuth-Bahreyni supply the quadratic (Minkowski) form inside each 1+1 subspace from **coordination** of chains, not from isotropy. Coordination plays the role of P91-iso: it is a symmetry between observers, stated in the order's own terms.
+- [M] Step 80's 1+1 exception (Zeeman: the order automorphisms of 1+1 are (Homeo⁺ℝ)² ⋊ ℤ₂, infinite-dimensional): coordination of chains is exactly what removes that freedom (each chain carries a fixed valuation), so in 1+1 the Lorentz map comes back. Reading, consistent with 80.1.
+- [M] What a chain is in the act: one cell's succession of beats (Step 169, Step 73 product hook); coordination = two cells read each other's beats as equal. This is the same comparison as Step 190's S_frust («links compare with each other»).
+- deps: 73, 78.3, 80.1, 91, 169, 170, 190 (S_frust).
+
+**202.3 Hole moved and by how much.** H4: narrowed from «one-time order assumed» to «given chains and their coordination, one time and the 1+1 Minkowski form follow» (R2 → R3 for 1+1 only). Queue 4(b) (Lorentz factor): a second route in 1+1, conditional on coordination; for 3+1 nothing beyond Zeeman (Step 80) plus P91-iso. H3 (distance from order): distance between chains gets a definition (antichain-like intervals). H6 / 3+1: **not moved** (authors' own statement).
+
+**202.4 Kind of link.** Known law, embedded in the chain (Knuth-Bahreyni 2014).
+
+**202.5 Register and tags.** 
+- [E] Poset + coordinated chains ⇒ unique interval scalar Δp Δq (Minkowski form in 1+1) and Lorentz pair transformation; number of space dimensions not fixed.
+`kind THM · proof hand · data none · test post · confidence H · source cited(Knuth Bahreyni 2014, eqs. 59-60, p. 22) · circle clean` `deps: none` (one step down: «it remains to be shown that this is the only reasonable scalar» is said on p. 17 and then argued, the multi-dimensional part rests on chosen orthogonality and θ)
+- [M] The act's cells are chains; equal beats of neighbouring cells are coordination; then one time and the 1+1 interval follow.
+`kind CND · proof sketch · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 169, 190, Thm above`
+
+**202.6 Tautology check.** Coordination («equal lengths») is a metric-like input: the Minkowski form is not built from the bare order. The honest gain: the shape of the cone comes from a symmetry between observers (equal reading of beats) instead of a quadratic form assumed outright (A78). If the chain then reads coordination off the same equalising tendency that Step 190 uses for links, it must not count the same input twice.
+
+**202.7 Compatibility with the core [O] and «oscillation ≠ turn».** No [O] line touched. A chain is a succession (oscillation side: beats); the Lorentz map is a boost (turn side, Step 78.1: K = ⋆J). The draft reads beats as chains and leaves boosts to Step 78/80; the rule holds.
+
+**202.8 Failure condition (written now).** Fails if (a) the act has no chains (a cell's beats are not totally ordered events); or (b) neighbouring cells' beats cannot be read as coordinated (lengths equal both ways) from the act; or (c) the chain needs 3+1 from this route (the paper does not give it).
+
+**202.9 New seams.** S_coord (what in the act makes two cells' beats equal both ways; part of S_sync).
+
+**202.10 Verdict by the full text.** Holds partly: one time and the 1+1 Minkowski form from coordinated chains; fails the meta-study's own condition for 3+1 (the dimension of space is left open by the authors).
+
+**202.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 202.
+
+### Step 203 · Order of updates does not matter (causal invariance): a criterion, not a derivation of Lorentz. Known law embedded in the chain: integration I12 (Gorard 2020) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, check only (criterion, not a derivation). Holds: criterion only: confluence of local updates is a test for many-cell dynamics; it is not used as a derivation of Lorentz covariance (Minkowski norm, one time function and light speed are inputs there).
+Link kind: known law, embedded in the chain (Gorard 2020), https://arxiv.org/abs/2004.14810. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I12), checked against the full text of the primary; sub-items I12.n renamed 203.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: J. Gorard, «Some relativistic and gravitational properties of the Wolfram model», Complex Systems 29:599 (2020), arXiv:2004.14810v2. ✅ full text (definitions, §§2-3 and the assumptions of the Einstein part read; long proofs of the curvature part skimmed).
+
+**203.1 [E] What we take (verbatim, with place).** 
+- [E] Definition 7-8 (p. 8): confluence (Church-Rosser). Definition 9 (p. 9): «A multiway system is "causal invariant" if the causal graphs that it generates … are all, eventually, isomorphic as directed, acyclic graphs.» «confluence is a necessary condition for such rules to exhibit … "causal invariance"» (p. 9); «causal invariance is best interpreted as a limiting statement about the global structure of the multiway system» (p. 10).
+- [E] Inputs of the Lorentz part: embedding of the causal graph in the «discrete "Minkowski lattice" Z^{1,n}» with «Definition 12 The "discrete Minkowski norm" … ‖(t, x)‖ = ‖x‖² − t²» (p. 13); «Definition 15 A "discrete spacetime" is any pair (M, g) … g is a discrete Lorentzian metric of signature (− + + +)» (p. 14); «We proceed on the assumption that our spacetime is globally discretely hyperbolic … there exists some universal "time function"» (p. 15); and «constancy of the speed of light - is enforced axiomatically by our definition of the edge lengths in causal graphs» (p. 19).
+- [E] What follows: updating orders = discrete foliations; lapse and shift of ADM = the freedom of updating order (p. 16); causal invariance ⇒ all observers agree on the order of timelike-separated events (p. 19), read as discrete general covariance, and for flat slices discrete Lorentz covariance (p. 19). Einstein part: «the assumption that the updating rules preserve the dimensionality of the causal graph in limiting cases» (abstract).
+
+**203.2 [M] Link to the act and steps.** 
+- [M] As a criterion: when the chain has many cells updating locally (H9, rays multiply and branch; Step 184's N cells), it must check that different orders of local updates give isomorphic causal graphs. Then the chain has one causal graph whatever the updating order.
+- [M] Step 186 (self-composition): one deterministic map applied to its own output is a single path; causal invariance holds trivially there and carries no content. It becomes a real test only with several cells that can update in different orders.
+- [M] The Minkowski norm, the signature, one time function and the light speed are all inputs in Gorard's construction; so this route does not touch A78, P91-iso or H4's «one-time order assumed».
+- deps: 73, 78.3, 80, 91, 184, 186, H9.
+
+**203.3 Hole moved and by how much.** H4: not moved (same imports). H9: gains a test criterion (confluence of local updates), R1 → R2 as a stated criterion. Checklist No. 8 (Einstein equation): no real second support (continuum-limit and dimension-preservation assumptions; S1-S2). Meta-study row I12 is downgraded.
+
+**203.4 Kind of link.** Known definition, embedded as a criterion (Gorard 2020); not a derivation.
+
+**203.5 Register and tags.** 
+- [E] Definition of causal invariance; confluence necessary for it.
+`kind DEF · proof hand · data none · test post · confidence VH · source cited(Gorard 2020, Defs 7-9) · circle clean` `deps: none`
+- [E] «Causal invariance ⇒ discrete Lorentz covariance», given the Minkowski lattice, signature, time function and light speed as inputs.
+`kind CND · proof sketch · data none · test post · confidence L · source cited(Gorard 2020, pp. 13-19) · circle clean` `deps: none` (argued in the continuum limit; Lorentz structure put in)
+- [M] Many-cell dynamics of the act must be confluent for one causal graph.
+`kind CND · proof open · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 184, 186, H9`
+
+**203.6 Tautology check.** Using Gorard to «derive» Lorentz covariance for the chain would be circular: the light cone is in his definitions. The criterion itself (isomorphic causal graphs under reordering) can fail and is clean.
+
+**203.7 Compatibility with the core [O] and «oscillation ≠ turn».** No [O] line touched; the criterion is about the order of updates, neither oscillation nor turn.
+
+**203.8 Failure condition (written now).** As a criterion, the chain fails it if the act's local self-composition on several cells is not confluent (two update orders give non-isomorphic causal graphs). As a route to 4b or H4, already not available (inputs).
+
+**203.9 New seams.** S_confluent (are the act's local updates on several cells confluent; a toy test can be pre-registered once H9 has a rule).
+
+**203.10 Verdict by the full text.** Holds as a criterion; does not hold as a derivation of Lorentz covariance from order (the Minkowski structure and light speed are definitions in the paper). Downgrade from the meta-study's «second route».
+
+**203.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 203.
+
+### Step 204 · One central point, two arrows: the Janus point. Known law embedded in the chain: integration I13 (Barbour, Koslowski & Mercati 2014) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional (analogy). Holds: exact for the unique central point; as a step of the chain an analogy until the act supplies an attractive homogeneous interaction (S_janus).
+Link kind: known law, embedded in the chain (Barbour, Koslowski & Mercati 2014), https://arxiv.org/abs/1409.0917. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I13), checked against the full text of the primary; sub-items I13.n renamed 204.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: J. Barbour, T. Koslowski, F. Mercati, «Identification of a gravitational arrow of time», Phys. Rev. Lett. 113:181101 (2014), arXiv:1409.0917. ✅ full text.
+
+**204.1 [E] What we take (verbatim, with place).** 
+- [E] Model (p. 1): the Newtonian N-body problem «with vanishing total energy and angular momentum»; E_tot = 0, P_tot = 0, J_tot = 0 «ensure scale-invariance» and no external frame or absolute unit of time (p. 1).
+- [E] Exact core (p. 2): the Lagrange-Jacobi relation Ï_cm = 4E_cm − 2(2 + k)V_k for a potential homogeneous of degree k; for Newton (k = −1) and E_cm ≥ 0, Ï_cm > 0, so I_cm is U-shaped «with a unique minimum, corresponding to the "turning point"»; there D = 0 and D is monotonic, so D serves as time. Exceptions (total collision, parabolic escape) are «a measure-zero set» (footnote 3, p. 2).
+- [E] Scale (p. 3): to rebuild the description with scale «it is necessary to specify a nominal initial value of I_cm (due to dynamical similarity, this value is completely conventional and unmeasurable)».
+- [E, numerical + asymptotic] Complexity C_S = ℓ_rms / ℓ_mhl grows away from the minimum (Fig. 2, N = 1000, p. 3); a lower bound on C_S growing without bound follows from Marchal-Saari, assuming at least one bound system forms and no escape in finite time (footnote 6, p. 4). Conclusion (p. 4): «a dynamically-enforced scenario with one past (the minimum of C_S, which occurs near τ = 0) and two futures».
+- [E] Scope (p. 5): «We do not propose the N-body model as a phenomenological model for cosmology; rather it serves as a toy model to explain a new mechanism.»
+
+**204.2 [M] Link to the act and steps.** 
+- [M] Hole X (centre both stillness and source; the hole map gives «time-split form [E]»): the Janus point is a dynamical instance of exactly that split. One central state is the most uniform and the stillest (D = 0, minimum size) and is the origin of two outward arrows. «At once» in Sasha's [O] sense is not reached; the instance is «one point of the history, both roles».
+- [M] H4: the paper derives the **orientation** of time (which way is future) on each side, not the time order itself (Newtonian time is given). Step 78.3 gives one time once the cone order is granted and leaves the choice of the future component C₊ open; the Janus point gives a dynamical reason for that choice: future = away from the centre.
+- [M] S_scalemode (Step 190): another accepted framework where the overall size is unmeasurable (dynamical similarity); consistent with the free zero mode r. (The GR form is I2, batch 1.)
+- [M] Step 192 (two pairs, S_twopairs): a single Janus point gives one centre with two halves related by time reversal, not by the spatial mirror z ↦ −z of 192.2; it does not decide between the opposite pair and the equal pair.
+- deps: 78.3, 162, 169, 170, 172, 190 (S_scalemode), 192.
+
+**204.3 Hole moved and by how much.** HX: the time-split reading gets a named, partly exact dynamical model (R1 → R2, as an analogy). H4: only the orientation sub-question, by analogy. Nothing closed.
+
+**204.4 Kind of link.** Known law, embedded in the chain by analogy (Barbour-Koslowski-Mercati 2014); exact part S3, arrow part S2.
+
+**204.5 Register and tags.** 
+- [E] Lagrange-Jacobi ⇒ unique minimum of I_cm for E ≥ 0, k = −1 (exact).
+`kind THM · proof hand · data textbook · test post · confidence VH · source cited(Barbour Koslowski Mercati 2014, eq. 4; Lagrange-Jacobi) · circle clean` `deps: none`
+- [E] Complexity grows on both sides of the minimum (one past, two futures).
+`kind THM · proof code · data none · test post · confidence M · source cited(BKM 2014, Fig. 2, footnote 6) · circle clean` `deps: none` (numerics plus asymptotic bounds under stated assumptions)
+- [M] The act's centre is a Janus point: stillest state and source of two arrows.
+`kind INT · proof sketch · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 162, 170, vision §25, Thms above` (analogy only: one step down from M)
+
+**204.6 Tautology check.** Not a number. The analogy can fail: the theorem needs an attractive potential homogeneous of degree k with −2 < k < 0 (so that −2(2 + k)V > 0). The act's equalising functionals of Steps 180, 185, 190 are scale-free (degree 0) and are not an attraction of that kind; so the unique minimum does not transfer by itself.
+
+**204.7 Compatibility with the core [O] and «oscillation ≠ turn».** The core line «centre both stillness and source» stays [O]; the draft offers a time-split model beside it, never in place of «at once». Turn (angular momentum) is set to zero in the model (J_tot = 0), so nothing here is a turn; the two arrows are a growth in time on each side, not an oscillation.
+
+**204.8 Failure condition (written now).** Fails if (a) the act has no analog of «no external unit of time and no total rotation» (E = 0, J = 0); or (b) the act supplies no attractive homogeneous interaction (−2 < k < 0); or (c) HX's centre must be a pair (Step 192: two pairs), which one Janus point does not give.
+
+**204.9 New seams.** S_janus (which interaction in the act is attractive and homogeneous so that the size has one minimum).
+
+**204.10 Verdict by the full text.** Holds for the unique central point (exact) and, numerically, for the two arrows; as a step of the chain it is an analogy until the act supplies the attractive homogeneous interaction.
+
+**204.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 204.
+
+### Step 205 · With a causal slicing, 4D building blocks give an extended 4D world (numerical). Known law embedded in the chain: integration I14 (Ambjørn, Jurkiewicz & Loll 2004) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional (numerical evidence). Holds: numerical evidence; transfers to the chain only through a common slicing of cells (S_slice, S_sync); does not derive the four.
+Link kind: known law, embedded in the chain (Ambjørn, Jurkiewicz & Loll 2004), https://arxiv.org/abs/hep-th/0404156. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch2.md (I14), checked against the full text of the primary; sub-items I14.n renamed 205.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: J. Ambjørn, J. Jurkiewicz, R. Loll, «Emergence of a 4D world from causal quantum gravity», Phys. Rev. Lett. 93:131301 (2004), arXiv:hep-th/0404156v4. ✅ full text. Later CDT papers (de Sitter shape, spectral dimension) ⬜ not opened.
+
+**205.1 [E] What we take (verbatim, with place).** 
+- [E] Inputs (p. 3): «All causal simplicial spacetimes contributing to the path integral are foliated by an integer-valued "proper time" t, and each geometry can be obtained by gluing together four-simplices in a way that respects this foliation»; spatial slices of topology S³ (chosen); a_t² = −α a_s², α > 0 Lorentzian (eq. 1); Regge action with couplings k_0, k_4, Δ (eqs. 2-3), Δ in 0.4-0.6; fixed ⟨N_4⟩ (p. 5). The blocks are four-dimensional by choice; «the presence of discrete simplicial building blocks does not introduce any fundamental discreteness» (footnote 2, p. 2).
+- [E] Contrast stated by the authors (pp. 2-3): in Euclidean dynamical triangulations with d > 2 one finds either «a geometry with no linear extension and d_h = ∞» or, past a first-order transition, «branched polymers or trees» with d_h = 2.
+- [E, numerical] Results: scaling V_3 → V_3/V_4^{3/4}, τ → τ/V_4^{1/4} (eq. 5, p. 6); spatial Hausdorff dimension «d_h = 3.10 ± 0.15» (p. 7); «we have observed the emergence of a four-dimensional macroscopic world with three-dimensional spatial geometries» (p. 8). «without further observational input the value of Λ remains a free parameter» (footnote 7, p. 8).
+
+**205.2 [M] Link to the act and steps.** 
+- [M] Evidence that the one-time structure is not decoration: with the same 4D blocks, causal gluing gives an extended 4D world, Euclidean gluing gives degenerate ones. This supports keeping A78 (as P91-iso) and the cone order as inputs until derived (Steps 78, 91).
+- [M] The CDT order is a **foliation** (a global integer proper time), stronger than the chain's cone order (Steps 78.3, 91.1: a pointed cone, no slicing). For the chain to inherit the evidence, the act's order must carry a common slicing: a common beat of all cells (Step 169 leaves each cell its own beat). Same question as I11's coordination and I10's common orientation: S_sync.
+- [M] The four is not derived: d = 4 is the building blocks' dimension. Λ stays free: the same lesson as S_scalemode and H10 (no scale from the dynamics).
+- deps: 73, 78, 91, 169, 190 (S_scalemode), H4, H10.
+
+**205.3 Hole moved and by how much.** H4: evidence (not proof) that the one-time order is needed for an extended world (support for keeping it as an input, no closure). H6 / «why four»: **not moved** (input). H10: confirms the free global scale (Λ free).
+
+**205.4 Kind of link.** Known result, embedded as [E num] (Ambjørn-Jurkiewicz-Loll 2004).
+
+**205.5 Register and tags.** 
+- [E num] With causal foliation and 4D blocks, an extended 4D world with spatial d_h = 3.10 ± 0.15; Euclidean gluing degenerates (literature as stated by the authors).
+`kind OBS · proof code · data none · test post · confidence M · source cited(Ambjørn Jurkiewicz Loll 2004, eq. 5, p. 7; Euclidean DT as cited there) · circle clean` `deps: none` (numerical, regulator-dependent, Euclidean comparison from their summary: one step down)
+- [M] The act's order, if it carries a common slicing, inherits this support for one time.
+`kind CND · proof open · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 169, 78.3, 91.1, S_sync`
+
+**205.6 Tautology check.** The 4 and the 3 + 1 split are put into the blocks; the measured d_h ≈ 3 of slices is a consistency check of the dynamics, not a derivation of dimension. Using it as «why four» would be circular.
+
+**205.7 Compatibility with the core [O] and «oscillation ≠ turn».** No [O] line touched; the foliation is a succession of slices (beats), the time side; no turn is involved.
+
+**205.8 Failure condition (written now).** Fails if (a) the act's order cannot carry a common slicing (cells' beats never align); or (b) a step uses CDT as evidence for «why four» (it is an input there).
+
+**205.9 New seams.** S_slice (does the act's order admit a global slicing by a common beat; part of S_sync).
+
+**205.10 Verdict by the full text.** Holds as numerical evidence that a causal slicing keeps a 4D world extended; does not derive the four (input) nor fix the scale (Λ free); our order is weaker than their foliation, so the support transfers only through S_sync.
+
+**205.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 205.
+
+### Step 206 · The Einstein equation as an equation of state. Known law embedded in the chain: integration I15 (Jacobson 1995) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; the second route to Einstein holds only if the count gives entropy ∝ horizon area (S_area); ħ and the thermal vacuum are imported (S_unruh).
+Link kind: known law, embedded in the chain (Jacobson 1995), https://arxiv.org/abs/gr-qc/9504004. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I15), checked against the full text of the primary; sub-items I15.n renamed 206.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: T. Jacobson, «Thermodynamics of spacetime: the Einstein equation of state», PRL 75:1260 (1995), arXiv:gr-qc/9504004v2 (full text read).
+
+**206.1 [E] What we take (verbatim, with page).** Abstract (p. 1): «The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation δQ = T dS connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with δQ and T interpreted as the energy flux and Unruh temperature seen by an accelerated observer just inside the horizon.» Assumptions, each stated by Jacobson:
+- (J1) heat = energy across a causal horizon: «we shall define heat as energy that flows across a causal horizon» (p. 2); «We assume that all the heat flow across the horizon is (boost) energy carried by matter» (p. 4); quantum fluctuations of T_ab neglected (p. 4).
+- (J2) area entropy: «Assume now that the entropy is proportional to the horizon area, so the entropy variation … satisfies dS = η δA … The dimensional constant η is undetermined by anything we have said so far» (pp. 4-5). Its origin in his reading: entanglement entropy across the horizon is finite and ∝ area only «if … there is a fundamental cutoff length l_c» (p. 2).
+- (J3) temperature = Unruh temperature ħκ/2π of the observer just inside the horizon (p. 3, p. 5).
+- (J4) local equilibrium: «Our thermodynamic derivation … presumed the existence of local equilibrium conditions» (p. 6).
+- (J5) local energy-momentum conservation plus the contracted Bianchi identity (p. 5).
+Output, eq. (6) (p. 5): R_ab − ½R g_ab + Λ g_ab = (2π/ħη) T_ab, with «G = (4ħη)^(−1)» and «The undetermined cosmological constant Λ remains as enigmatic as ever» (p. 6). Reading by the author: «it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air» (p. 1).
+
+**206.2 [M] Link to the act and the steps.** The chain reaches Einstein today by one route: Theorem 83.3 (Deser 1970 self-consistency) from the postulate P83-grav (a helicity-2 turn field exists and interacts). Jacobson gives a second route with different inputs: no helicity-2 postulate, but area entropy (J2) and Unruh temperature (J3). The rest of what he needs the chain already has, given its own open holes: local causal horizons are null cones, which the order supplies (Step 73: order gives conformal geometry; Step 80: order fixes the Lorentz group, given one time order H4); local conservation is Noether (Step 6). Count gives volume (Step 73), **not area**; this is the gap.
+
+**206.3 Which hole it moves.** Laws checklist No. 8 (Einstein): «known law, embedded» stays, but with two routes whose inputs differ (Deser: P83-grav; Jacobson: J2 + J3), so P83-grav is no longer the only door. Laws checklist No. 1 (first law): moves from «reading only» to «known law, embedded **as an input**» (δQ = T dS is used, not derived). H10 / S_scalemode: Jacobson ties Newton's constant to the entropy density per area, G = 1/(4ħη); in a discrete chain η is set by the number of elements per area, so «what fixes the size of a step» (Step 190, r a free zero mode; Step 188, unit = distance between centres) and «what fixes G» become one question. It gives no number.
+
+**206.4 Kind of link.** Known law, embedded in the chain (Jacobson 1995); S2 (a derivation with assumptions the author names).
+
+**206.5 Register and tags.** 
+- [E] Theorem (cited): given J1 to J5, the Einstein equation with free Λ and G = 1/(4ħη) follows.
+`kind THM · proof hand · data textbook · test post · confidence H · source cited(Jacobson 1995) · circle clean` `deps: none (external)`
+(Downgraded VH → H: J2 for all local horizons is not measured; Einstein's equation itself is textbook.)
+- [M] Embedding: the chain's null cones (73, 80) are Jacobson's local Rindler horizons, and the chain's count can supply J2.
+`kind CND · proof open · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 73, 80, 6, 83.3, 190`
+(L: J2 is not yet derivable from the count, J3 imports ħ.)
+
+**206.6 Tautology check.** (1) Unused constants: η is free and G is expressed through it, so no constant is derived; Λ stays free, as in Step 83. (2) Input check: J2 is the place where the hole sits. If the chain puts «entropy ∝ area» in by hand, the step only restates Jacobson; it counts as progress only when area entropy follows from counting (causal links across a horizon is the known candidate in causal sets, Dou and Sorkin 2003, ⬜ not opened). J3 needs ħ and a quantum vacuum, both imported (the chain has no ħ of its own). (3) Hand count: G = 1/(4ħη) and η = 1/(4 l_P²) reproduced above.
+
+**206.7 Core [O] and «oscillation ≠ turn».** No core line is touched. Unruh temperature comes from vacuum fluctuations; this must not be read as the act's oscillation (the oscillation is L2, a property of self-relation; vacuum fluctuations are a property of a quantum field). Jacobson's «equation of state» reading (gravity as thermodynamics of something underneath) is compatible with the core picture of geometry as a consequence of the act, but that is a reading [M], not a result.
+
+**206.8 Failure condition (written now).** The embedding fails if (a) no counting rule on the chain's order gives entropy ∝ horizon area with a constant η (a volume law or a rule that depends on the frame fails); or (b) the act forbids local Rindler horizons through every point (no Lorentzian null cones without the one-time order H4); or (c) local equilibrium (J4) has no counterpart in the act. A pass would still leave G free (η ↔ step size) and Λ free.
+
+**206.9 New seams.** S_area (area law of entropy from the count of the order); S_eta (η = element density per area, the same free scale as S_scalemode and S_delta); S_unruh (ħ and the thermal vacuum are imported).
+
+**206.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 206.
+
+### Step 207 · Entanglement singles out quantum theory. Known law embedded in the chain: integration I16 (Dakić & Brukner 2009) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; the link holds only if the act's elementary system is one bit (S_bit) and composites are locally tomographic (S_compose); H2 decides d = 1 or d = 3.
+Link kind: known law, embedded in the chain (Dakić & Brukner 2009), https://arxiv.org/abs/0911.0695. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I16), checked against the full text of the primary; sub-items I16.n renamed 207.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: B. Dakić, Č. Brukner, «Quantum theory and beyond: is entanglement special?», arXiv:0911.0695v1 (2009; in Deep Beauty, CUP 2011, book not opened) (full text read).
+
+**207.1 [E] What we take (verbatim, with page).** Axioms (p. 2): «Axiom 1. (Information capacity) An elementary system has the information carrying capacity of at most one bit. All systems of the same information carrying capacity are equivalent.» «Axiom 2. (Locality) The state of a composite system is completely determined by local measurements on its subsystems and their correlations.» «Axiom 3. (Reversibility) Between any two pure states there exists a reversible transformation.» Plus (p. 3): «Axiom 3'. (Continuity) Between any two pure states there exists a continuous reversible transformation, which separates quantum theory from classical probability theory.» Further assumptions stated in the text: only finitely many distinguishable states (p. 2: «We will only consider the case where the number of distinguishable states is finite»); transformations have a matrix representation with an orthogonal form (p. 4: «Here we assume that every transformation has its matrix representation U and that there is an orthogonal representation of the group»); Axiom 2 «is formulated in a way that the non-signaling condition is implicitly assumed to hold» (p. 7). Results: «only the cases d = 1 and d = 3 are in agreement with our three axioms» (p. 8), d being the dimension of the Bloch representation of the elementary system (d = 1 classical bit, d = 3 qubit); «quantum theory is the only probabilistic theory in which one can construct entangled states and fulfill the three axioms» (p. 3); Axiom 2 holds in quantum theory with complex amplitudes «but not in quantum theory formulated on the basis of real or quaternionic amplitudes» (p. 3).
+
+**207.2 [M] Link to the act and the steps.** The act has two phases (Step 170, the mirror pair; Step 189 seam S_spin: «the two phases of the iterant give a Z2 label, not a spin»). In Dakić-Brukner terms that is an elementary system of one bit. The theorem then says exactly two things can follow: d = 1 (a classical bit, a jump between phases) or d = 3 (a qubit with a Bloch sphere, a continuous passage). Which one the act is, is H2 in its sharpest form, the same fork as Hardy's continuity (I5). Step 82.2 imports states as rays; this is a third reconstruction beside I5, I7 and I8 that would support it.
+
+**207.3 Which hole it moves.** Laws checklist No. 15 (superposition): stays «known law, embedded», now with a named route to «conditionally derived»: if the act's two phases pass into one another continuously and reversibly, and composites of acts are locally tomographic, then states are rays of a complex Hilbert space. H6 (why three) gets a side result: the Bloch sphere of the simplest system is three-dimensional (d = 3) with no other dimension allowed, which joins Müller-Masanes (I1) and Masanes-Müller (I8). 4c (complex i): Axiom 2 excludes real and quaternionic amplitudes, which ties to the Renou guard (I10).
+
+**207.4 Kind of link.** Known law, embedded in the chain (Dakić-Brukner 2009); S3 (theorem with stated assumptions; the paper is a preprint and book chapter, not a refereed journal article).
+
+**207.5 Register and tags.** 
+- [E] Theorem (cited): under Axioms 1 to 3 (finite N, orthogonal representation, implicit no-signalling) only d = 1 and d = 3 survive; with 3' only quantum theory.
+`kind THM · proof hand · data textbook · test post · confidence H · source cited(Dakić Brukner 2009) · circle clean` `deps: none (external)`
+(H, not VH: book chapter, proof not re-checked line by line here.)
+- [M] Embedding: the act's two phases form the one-bit elementary system of Axiom 1.
+`kind CND · proof open · data none · test post · confidence L · source our-synthesis · circle clean` `deps: 170, 189, 82.2, 78`
+
+**207.6 Tautology check.** (1) No constant. (2) Input check: Axiom 3' (continuity) is exactly H2; using it would put the answer in. So the step closes nothing by itself; it only says that H2 alone decides between classical (d = 1) and quantum (d = 3). Axiom 2 carries no-signalling, an order of operations (H4 input), as with CDP (I7). Probabilities and finitely many distinguishable states are imported. (3) Hand count: the d = 1 or d = 3 dichotomy agrees with the parameter count d(N) = N² − 1 for quantum theory at N = 2 (p. 2).
+
+**207.7 Core [O] and «oscillation ≠ turn».** No core line touched. Care: the continuous reversible transformation of Axiom 3' is a rotation of the Bloch sphere. Reading the act's oscillation (L2) as that rotation would merge oscillation and turn, which the standing rule forbids (Steps 78, 170). Allowed reading: the oscillation is the passage between the two pure states; whether that passage is continuous is the question; the turn (L5) is a different object and must not be used to supply continuity.
+
+**207.8 Failure condition (written now).** The embedding fails if (a) the act's elementary system carries more than one bit (more than two perfectly distinguishable phases), or its systems of equal capacity are not equivalent; (b) composites of acts are not locally tomographic (state not fixed by local measurements and correlations); (c) the act forces a jump between phases: then the theorem gives d = 1, classical probability, at that level (a valid outcome, not a failure of the theorem, but the chain then has no route to No. 15 from this step).
+
+**207.9 New seams.** S_bit (why the act's elementary system is one bit, not more); S_compose (a tensor-type composition of acts with local tomography; Step 186's self-composition is a different operation); S_cont is H2 itself (shared with I5).
+
+**207.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 207.
+
+### Step 208 · Guard: no Standard Model inside one E8. Known law embedded in the chain: integration I17 (Distler & Garibaldi 2010) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: known law, embedded in the chain (Distler & Garibaldi 2010), https://arxiv.org/abs/0905.2658. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I17), checked against the full text of the primary; sub-items I17.n renamed 208.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: J. Distler, S. Garibaldi, «There is no "Theory of Everything" inside E8», CMP 298:419 (2010), arXiv:0905.2658v3 (full text read; case-by-case representation theory not re-checked).
+
+**208.1 [E] What we take (verbatim, with page).** Abstract (p. 1): «any "Theory of Everything" obtained by embedding the gauge groups of gravity and the Standard Model into a real or complex form of E8 lacks certain representation-theoretic properties required by physical reality.» Hypotheses (pp. 1-2): «(ToE1) G is connected, compact, and centralizes SL(2, C)»; «(ToE2) V_m,n = 0 if m + n > 4» (no exotic higher-spin particles); «(ToE3) V_2,1 is a complex representation of G» («the statement that the gauge theory (with gauge group G) is chiral, as required by the Standard Model», p. 2). Main result (p. 2): «Theorem 1.3. There are no ToE subgroups in (the transfer of) the complex E8 nor in any real form of E8.» Mechanism (p. 2): in every candidate the representation V_2,1 «has a self-conjugate structure. In other words, (ToE3) fails.» Scope: the n-generation Standard Model is chiral «for any positive n» (p. 4).
+
+**208.2 [M] The guard (constraint the chain must keep).** G17: no step of the chain may place gravity (a copy of SL(2, C)) and the Standard Model gauge group together inside one real or complex form of E8 with (ToE1) and (ToE2). Positive form, which the chain must deliver at its matter layer: the fermion representation must be **complex** (chiral) for the gauge group it ends with.
+
+**208.3 Does the chain keep it now.** Yes, trivially: grep finds no step that uses E8 (the hits for «exceptional» are unrelated (a citation on conformal representations in Step 89, a word in Step 113)). The chain's gauge-group candidate is the conformal/twistor group P82-G (Step 82), not E8; its matter route is knots of light held by breathing (L10, Steps 157, 162-174), with no gauge-group embedding yet. The positive form is **not yet met**: Step 128 says the weak hand (which Weyl half, the sign of i) is not touched by reconnection, so the chain has no chirality of its own. This is a standing requirement, not a violation.
+
+**208.4 Which hole it touches.** L10 (matter) and HC (constants): it removes one family of routes for good. 4c and Step 128: chirality is where the complex i must matter physically.
+
+**208.5 Kind of link.** Known law, embedded as a guard (Distler-Garibaldi 2010); S3 (theorem, CMP).
+
+**208.6 Register and tags.** 
+- [E] Theorem 1.3 (cited).
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Distler Garibaldi 2010) · circle clean` `deps: none (external)`
+- [M] Guard G17 attached to every future matter step.
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 82, 128`
+
+**208.7 Tautology check.** A guard derives nothing; no constant. Input check: the theorem rests on the physical requirement of chirality, which is measured (parity violation), so the guard is not circular.
+
+**208.8 Core [O] and «oscillation ≠ turn».** No core line touched. The vision names no exceptional group. Scope limits stated honestly: the theorem covers real and complex forms of E8 with ToE1 to ToE3 only; it says nothing about other groups, or about E8 with extra structure beyond a subgroup embedding.
+
+**208.9 Failure condition of the guard.** Not applicable: it is a constraint. A future step fails G17 if it embeds SL(2, C) × G_SM in one form of E8 under ToE1 and ToE2, or if its final fermion representation is self-conjugate.
+
+**208.10 New seams.** S_chiral (what in the act makes the fermion representation complex; joins Step 128's open weak hand).
+
+**208.11 Guard status: соблюдаем (kept now).** Weak spot: chirality (a complex fermion representation) is not yet derived anywhere in the chain (Step 128: the weak hand is untouched); a standing requirement, not a violation (S_chiral).
+
+**208.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 208.
+
+### Step 209 · Guard: the quantum state is not mere knowledge. Known law embedded in the chain: integration I18 (Pusey, Barrett & Rudolph 2012) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: known law, embedded in the chain (Pusey, Barrett & Rudolph 2012), https://arxiv.org/abs/1111.3328. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I18), checked against the full text of the primary; sub-items I18.n renamed 209.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: M. F. Pusey, J. Barrett, T. Rudolph, «On the reality of the quantum state», Nat. Phys. 8:475 (2012), arXiv:1111.3328v3 (full text read).
+
+**209.1 [E] What we take (verbatim, with page).** Abstract (p. 1): «any model in which a quantum state represents mere information about an underlying physical state of the system, and in which systems that are prepared independently have independent physical states, must make predictions which contradict those of quantum theory.» The two assumptions (p. 1): «One is that a system has a "real physical state" - not necessarily completely described by quantum theory, but objective and independent of the observer. This assumption only needs to hold for systems that are isolated, and not entangled with other systems»; «The other main assumption is that systems that are prepared independently have independent physical states.» Who escapes (p. 1): the first assumption «would be denied by instrumentalist approaches to quantum theory, wherein the quantum state is merely a calculational tool». Result in their terms (p. 4): «we have shown that ψ-epistemic models cannot reproduce the predictions of quantum theory»; it survives noise (Appendix B, eq. 7). Consequence they draw (p. 4): «If the quantum state is a physical property of a system then quantum collapse must correspond to a - problematic and poorly defined - physical process.»
+
+**209.2 [M] The guard (constraint the chain must keep).** G18: no reading of the chain may say that the quantum state (a ray of Step 82.2, the Grail field, the field of the act) is **only an observer's knowledge about an underlying real state**, while independently prepared systems have independent real states. Two readings remain open: (a) the state is itself real (ψ-ontic); (b) there is no observer-independent underlying state at all (the instrumentalist or a strong idealist reading). The forbidden middle is «knowledge about hidden reality».
+
+**209.3 Does the chain keep it now.** Yes, with two places to watch.
+- The chain's physics treats states as real objects: Step 82.2 takes ray states as the states of the field; the Grail field (Steps 23, 74) is a solution of Maxwell's equations; Step 43 [M] reads light, field, energy and information as aspects of one object («not equal quantities»). None of these is ψ-epistemic. grep finds no «epistemic», «ontic», «mere information».
+- Watch 1: vision §3 «Consciousness = Quantum Field = Information = Zero-Point Energy = Light» and §10 «Information is Consciousness». As an identity (the field **is** information) this is reading (a) or (b), allowed. Read as «the state is the information a seer holds about the field», with preparations independent, it falls under PBR. Step 43 keeps «Consciousness = quantum field» as a postulate [P] with no observable; that is allowed.
+- Watch 2: vision §5 «Articulation collapses the wave function of potential» and §13.1 «Quantum measurement stops being an anomaly and becomes the founding gesture». Step 47 already demoted «collapse» to [M] wording («no quantum state of an essence is defined»). PBR adds: if the chain ever reads collapse as a mere update of knowledge, it must give up preparation independence or the real-state assumption explicitly; if it reads collapse as real, PBR says that is a physical process (and then Donadi, I20, constrains the gravitational version).
+
+**209.4 Which hole it touches.** HX and H8 (readings of the field of the act), the Grail field, the consciousness layer [O].
+
+**209.5 Kind of link.** Known law, embedded as a guard (Pusey-Barrett-Rudolph 2012); S3.
+
+**209.6 Register and tags.** 
+- [E] PBR theorem (cited), noise-tolerant form.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Pusey Barrett Rudolph 2012) · circle clean` `deps: none (external)`
+- [M] Guard G18 on readings of states and of the vision's «information» lines.
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 43, 47, 82.2, 23, 74`
+
+**209.7 Tautology check.** A guard; no constant. Input check: the theorem's two assumptions are stated; the guard binds only readings that hold both.
+
+**209.8 Core [O] and «oscillation ≠ turn».** The core (L0, L1: the point relating to itself; §13.1 seer and seen born together) is not touched: it says nothing about whether a quantum state is knowledge about something underneath. Note: the core's «seer and seen in one act» fits reading (a) or (b) more naturally than the forbidden middle (our reading).
+
+**209.9 Failure condition of the guard.** Not applicable. A future step fails G18 if it states, or needs, that ψ encodes an observer's partial knowledge of an underlying physical state while preparations stay independent.
+
+**209.10 New seams.** S_state (state the chain's reading of the quantum state explicitly, (a) or (b), before any step uses «information» as a physical quantity).
+
+**209.11 Guard status: соблюдаем (kept now).** Weak spot: vision §3 and §10 («information») read as an observer's knowledge about a hidden field, and §5, §13.1 («collapse») read as a mere update of knowledge, would fall under the theorem; Step 47 already keeps «collapse» as wording (S_state).
+
+**209.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 209.
+
+### Step 210 · Discreteness gives a step but not its size. Known law embedded in the chain: integration I19 (Rovelli & Smolin 1995; Lewandowski, Okołów, Sahlmann & Thiemann 2006) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, narrowing. Holds: holds as a narrowing: discreteness gives a smallest step, not its size; the spectra themselves are not embedded.
+Link kind: known law, embedded in the chain (Rovelli & Smolin 1995; Lewandowski, Okołów, Sahlmann & Thiemann 2006), https://arxiv.org/abs/gr-qc/9411005 ; https://arxiv.org/abs/gr-qc/0504147. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I19), checked against the full text of the primary; sub-items I19.n renamed 210.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: C. Rovelli, L. Smolin, «Discreteness of area and volume in quantum gravity», Nucl. Phys. B 442:593 (1995), arXiv:gr-qc/9411005v1 (full text read); Lewandowski, Okołów, Sahlmann, Thiemann (LOST), CMP 267:703 (2006), arXiv:gr-qc/0504147v2 (abstract and theorem statement only).
+
+**210.1 [E] What we take (verbatim, with page).** Abstract (p. 1): the volume operator «is constructed in the loop representation, via a regularization procedure; it is finite, background independent, and diffeomorphism-invariant … We find that the spectrum of the volume of any physical region is discrete. A family of eigenstates are in one to one correspondence with the spin networks, which were introduced by Penrose». Spectra (p. 4): eq. (1) V = (1/4) l_P³ Σ_i √(a_i b_i c_i + a_i b_i + a_i c_i + b_i c_i) over nodes, and eq. (2) A = (1/2) l_P² Σ_l √(p_l² + 2p_l) over links crossing the surface. The size problem, in their words (p. 32): «the Planck constant l_P appearing in the spectra (1) and (2) is a bare quantity, that may very well suffer finite renormalizations and thus not coincide with the macroscopic value of √(ħG_Newton/c³)»; and (p. 32): «we can make no claim that the spectra computed here are unavoidable consequences of just quantum theory and general relativity, since choices and assumptions are made in the construction of any specific quantum theory.» Introduction (p. 2): «under certain assumptions». LOST (abstract, p. 1): «there is only one cyclic representation invariant under spatial diffeomorphisms» of the holonomy-flux algebra (so the kinematics behind the spectra is not an arbitrary choice; full text not read here).
+
+**210.2 [M] Link to the act and the steps.** Step 190 found the size r of the lifted figure a free zero mode of every ratio-only functional (S_scalemode); Step 188 set the unit as the distance between two centres but left the step Δ free (S_delta); Step 73 uses causal-set counting, whose density is also a free scale. Loop gravity is the best-studied discrete geometry, and its own authors say the discreteness comes with a bare length that the theory does not fix. Same lesson: discreteness supplies a smallest step (area gap √3/2 in units of the bare l_P², j = 1/2) but not its size.
+
+**210.3 Which hole it moves.** H10 (S_scalemode), as a narrowing only: «make the chain discrete» is not a route to the scale. It also links to I15: in Jacobson, G = 1/(4ħη); a discrete area law would fix η through the step size, so a free step size means a free G.
+
+**210.4 Kind of link.** Known law, embedded as a narrowing (Rovelli-Smolin 1995); S3 within its kinematics, inside a contested programme (Step 59, row 16: «no experimental confirmation»).
+
+**210.5 Register and tags.** 
+- [E] Theorem within loop quantization (cited): area and volume operators have discrete spectra in units of a bare length.
+`kind THM · proof hand · data none · test post · confidence M · source cited(Rovelli Smolin 1995; LOST 2006) · circle clean` `deps: none (external)`
+(M: VH − 1 for «under certain assumptions» of a quantization the authors call not unavoidable, − 1 for a programme with no data.)
+- [M] Narrowing: discreteness alone does not fix the act's scale.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 190, 188, 73`
+
+**210.6 Tautology check.** No constant derived; the bare l_P is an input of their spectra. Input check: loop gravity starts from general relativity in connection variables; the chain does not have GR as input, so only the narrowing (a logical lesson) is embedded, not the spectra.
+
+**210.7 Core [O] and «oscillation ≠ turn».** No core line touched. Spin-network labels are SU(2) spins (turn-type, L5 and S_spin); they must not be read as counts of oscillation. Known tension, not resolved here: loop gravity's spatial discreteness versus the chain's frame-free causal-set discreteness (Step 42: a lattice is excluded at linear order; whether area discreteness is Lorentz-compatible is argued in the literature, ⬜ not opened).
+
+**210.8 Failure condition (written now).** The narrowing fails (is wrong) if a discrete model with no dimensionful input is shown to fix its own step size; it is misused if any future step takes the loop-gravity area gap as a source of the act's scale.
+
+**210.9 New seams.** None new; it sharpens S_scalemode and links it to S_eta (I15).
+
+**210.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 210.
+
+### Step 211 · Guard: gravity-related collapse in its parameter-free form is ruled out. Known law embedded in the chain: integration I20 (Donadi et al. 2021) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: known law, embedded in the chain (Donadi et al. 2021), https://arxiv.org/abs/2111.13490. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I20), checked against the full text of the primary; sub-items I20.n renamed 211.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: S. Donadi et al., «Underground test of gravity-related wave function collapse», Nat. Phys. 17:74 (2021), arXiv:2111.13490v1 (full text read).
+
+**211.1 [E] What we take (verbatim, with page).** Abstract (p. 2): «Our result sets a lower bound on the effective size of the mass density of nuclei, which is about three orders of magnitude larger than previous bounds. This rules out the natural parameter-free version of the Diósi-Penrose model.» Bound, eq. (6) (p. 15): «R0 > 0.54 × 10⁻¹⁰ m … with probability 0.95.» Penrose's own value (Fig. 5 caption, p. 16): «According to Penrose, the value of R0 is estimated to be the size of the wave function of the nuclei of the system, which amounts to R0 = 0.05 × 10⁻¹⁰ m for the Ge crystal … this parameter-free version of the DP model is excluded.» Conclusion (pp. 16-17): «Penrose's proposal for a gravity-related collapse of the wave function, in the present formulation, is ruled out. Of course, alternatives are always possible. Following Diósi, one option is to let R0 completely free … Another option is to change the way the collapse is modeled … Our result indicates that the idea of gravity-related wave function collapse … will probably require a radically new approach.» Caveat stated earlier (p. 7): heating bounds «do not include the possibility of dissipative effects». The paper does not mention consciousness or Orch-OR; the link to Orch-OR is ours (Orch-OR uses Penrose's objective reduction, Hameroff and Penrose 2014, Step 59 row 23).
+
+**211.2 [M] The guard (constraint the chain must keep).** G20: no reading of the chain may rest consciousness, or the act's «self-observation», on Diósi-Penrose gravitational collapse with R0 equal to the nuclear wave-function size. A gravitational-collapse reading is allowed only with a free R0 (then it is a fit, not a derivation, and must be marked so) or with a new collapse dynamics stated in full.
+
+**211.3 Does the chain keep it now.** Yes. grep finds no step that uses Diósi, Penrose's objective reduction or microtubules, except the status table of Step 59 (row 23: Orch-OR «contested», with Tegmark). Vision §5 «Articulation collapses the wave function of potential» and §13.1 («quantum measurement … the founding gesture») are not gravitational collapse; Step 47 keeps «collapse» as [M] wording only.
+
+**211.4 Which hole it touches.** Consciousness layer [O]; HX (self-observation readings).
+
+**211.5 Kind of link.** Known law, embedded as a guard (Donadi et al. 2021); S3 (measurement, 95% bound).
+
+**211.6 Register and tags.** 
+- [E] Measurement (cited): R0 > 0.54 × 10⁻¹⁰ m at 95%, ten times Penrose's value.
+`kind OBS · proof code · data refuted · test hit · confidence H · source cited(Donadi et al. 2021) · circle clean` `deps: none (external)`
+(«data refuted» refers to the parameter-free DP model; «test hit» is the authors' test; H: one experiment, one 95% bound, not yet repeated by others.)
+- [M] Guard G20 on consciousness readings.
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 43, 47, 59`
+
+**211.7 Tautology check.** A guard; no constant of ours. Input check: the bound is on a model with Newton's G, e and c as inputs; nothing from the chain enters.
+
+**211.8 Core [O] and «oscillation ≠ turn».** No core line touched. The core says observer and observed are born in one act (§13.1); that is not a collapse model and is not constrained by this experiment.
+
+**211.9 Failure condition of the guard.** Not applicable. A future step fails G20 if it derives or explains consciousness or measurement by DP collapse with R0 fixed at the nuclear size.
+
+**211.10 New seams.** None.
+
+**211.11 Guard status: соблюдаем (kept now).** Weak spot: no step uses gravitational collapse; vision §5 «articulation collapses the wave function» must not be read as Diósi-Penrose collapse with R0 at the nuclear size.
+
+**211.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 211.
+
+### Step 212 · Guard: brain degrees of freedom decohere fast. Known law embedded in the chain: integration I22 (Tegmark 2000) (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: known law, embedded in the chain (Tegmark 2000), https://arxiv.org/abs/quant-ph/9907009. Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» Draft: docs/01-vision/integrations/batch3.md (I22), checked against the full text of the primary; sub-items I22.n renamed 212.n. Labels I1 to I22 map to step numbers in Step 213.
+Source: M. Tegmark, «Importance of quantum decoherence in brain processes», PRE 61:4194 (2000), arXiv:quant-ph/9907009v2 (full text read); dispute: Hagan, Hameroff, Tuszyński, PRE 65:061901 (2002), arXiv:quant-ph/0005025 (abstract).
+
+**212.1 [E] What we take (verbatim, with page).** Abstract (p. 1): «Based on a calculation of neural decoherence rates, we argue that the degrees of freedom of the human brain that relate to cognitive processes should be thought of as a classical rather than quantum system … We find that the decoherence timescales (∼ 10⁻¹³ − 10⁻²⁰ seconds) are typically much shorter than the relevant dynamical timescales (∼ 10⁻³ − 10⁻¹ seconds), both for regular neuron firing and for kink-like polarization excitations in microtubules.» Table (p. 8): neuron with colliding ion 10⁻²⁰ s, with colliding H₂O 10⁻²⁰ s; microtubule with distant ion 10⁻¹³ s. Robustness (p. 8): «it is clearly impossible to change the basic conclusion that τ_dec ≪ 10⁻³ s». The conditional about consciousness (p. 8): «if (as is commonly believed) different neuron firing patterns correspond in some way to different conscious perceptions, then consciousness itself cannot be of a quantum nature even if there is a yet undiscovered physical process in the brain with a very long decoherence time … as soon as such a quantum subsystem communicates with the constantly decohering neurons to create conscious experience, everything decoheres.» Outlook (p. 12): «the computations in the brain appear to be of a classical rather than quantum nature». Dispute (Hagan, Hameroff, Tuszyński 2002, abstract): after their corrections for the Orch-OR model the microtubule time lengthens «to 10⁻⁵ − 10⁻⁴ s»; still shorter than Tegmark's dynamical scale for neuron firing, and contested in turn (⬜ not followed further).
+
+**212.2 [M] The guard (constraint the chain must keep).** G22: no reading of the chain may place consciousness in **sustained quantum coherence of neural or microtubule degrees of freedom** over cognitive timescales (milliseconds and longer). Its scope is narrow: it says nothing about whether «consciousness» names a field, a property of the whole, or a vision-level category; it constrains only the brain-coherence mechanism. Its own conditional (p. 8) adds: if conscious perceptions correspond to firing patterns, any long-lived quantum subsystem that feeds them decoheres with them.
+
+**212.3 Does the chain keep it now (checked against the layers about consciousness).** 
+- Step 43: «Consciousness = quantum field» kept as a postulate [P], «no experiment ties it to any field observable»; [O] «it cannot use "consciousness" as a physical quantity». Not a brain-coherence claim: keeps G22.
+- Step 55 (level 4, consciousness spectrum): cites integrated information Φ and Butlin et al.; no quantum mechanism: keeps G22.
+- Step 59, table: row 20 quantum cognition («makes no claim of quantum effects in the brain»), row 22 quantum biology (mixed), row 23 Orch-OR «contested … decoherence estimates argue against it» with Tegmark cited: keeps G22 and already cites it.
+- Step 28: «a being is a field configuration» [P]: a field postulate, not neural coherence: keeps G22.
+- Vision §3 (Unity Equation) and the table in «Inner Experiences as Empirical Data» (rows «Expanded Consciousness … Quantum Entanglement & Panpsychism», «Third Eye … Quantum Cognition», «Quantum Biology and Quantum Neuroscience»): these are [O] vision lines. As a cosmic identity they do not claim neural coherence; read as «the brain works as a quantum computer for consciousness» they would fail G22. Step 59 already gave «non-local information access» its limit (no-signalling). The chain keeps G22 now because no step adopts the neural reading.
+Verdict: kept, with the vision's quantum-neuroscience row as the place a future step could break it.
+
+**212.4 Which hole it touches.** Consciousness layer [O] (Wilber sense of the target: matter, life, consciousness in one chain); no physics hole.
+
+**212.5 Kind of link.** Known law, embedded as a guard (Tegmark 2000); S2 (order-of-magnitude calculation, model-dependent, disputed).
+
+**212.6 Register and tags.** 
+- [E] Calculation (cited): τ_dec ≈ 10⁻²⁰ to 10⁻¹³ s ≪ τ_dyn ≈ 10⁻³ to 10⁻¹ s for the modelled brain degrees of freedom.
+`kind THM · proof sketch · data tension · test post · confidence L · source cited(Tegmark 2000; Hagan Hameroff Tuszyński 2002) · circle clean` `deps: none (external)`
+(Start VH; − 1 proof is an order-of-magnitude sketch; − 1 two live readings (the 2002 dispute); − 1 data tension (no direct measurement of brain coherence times). L.)
+- [M] Guard G22 on consciousness readings.
+`kind DEF · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 43, 55, 59, 28`
+
+**212.7 Tautology check.** A guard; no constant of ours. Input check: Tegmark's conclusion depends on the model of the degrees of freedom (soliton vs conformations, charge vs dipole, per the dispute), so the guard is kept at confidence M and stated narrowly (sustained coherence over cognitive times), which even the corrected 10⁻⁵ to 10⁻⁴ s does not reach for the slower cognitive scales.
+
+**212.8 Core [O] and «oscillation ≠ turn».** No core line touched. The core's seer/seen (§13.1) is a statement about the first act, not about brains.
+
+**212.9 Failure condition of the guard.** Not applicable. A future step fails G22 if it needs neural or microtubule quantum coherence lasting ≳ 10⁻³ s to carry consciousness, without a measured coherence time to support it.
+
+**212.10 New seams.** S_mind (what the chain means by «consciousness» as an object, if anything beyond the [O] identity of §3; only then can any physical guard be checked against it positively).
+
+**212.11 Guard status: соблюдаем (kept now).** Weak spot: the vision's quantum-neuroscience rows («Quantum Biology and Quantum Neuroscience», «Quantum Cognition») read as «the brain is a quantum computer for consciousness» would fail the guard; no step adopts that reading (S_mind).
+
+**212.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 212.
+
+### Step 213 · Summary of the integrations: 20 outside results built into the chain, one withdrawn, one held back (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego (summary of Steps 193 to 212). Source: Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» (to the 22 proposed integrations of docs/01-vision/toe_meta_study_programs.md); drafts docs/01-vision/integrations/batch1.md, batch2.md, batch3.md, each checked against the full text of its primary. Link kind of every step: known law, embedded in the chain (author, year).
+
+**213.1 Map of labels to steps.**
+
+| Label | Source | Step | How it stands |
+|---|---|---|---|
+| I1 | Müller & Masanes 2013 | 193 | conditional: second route to three space dimensions (row 7), not H6 |
+| I2 | Gomes, Gryb & Koslowski 2011 | 194 | holds as «local size is gauge»; H10 reframed |
+| I3 | Kauffman 2014 | 195 | conditional: i = εη on the act's opposite pair; 4c narrowed |
+| I4 | Goyal, Knuth & Skilling 2010 | none | **not embedded**: their pair is two reals held at once by each sequence of outcomes, our mirror pair is two states one after the other, and the act has no probability per sequence yet (draft kept in batch1.md) |
+| I5 | Hardy 2001 | 196 | conditional: H2 narrowed (continuous through pure states ⇒ quantum; one circle not enough) |
+| I6 | Rideout & Sorkin 2000 | 197 | conditional: H9 gets a named family |
+| I7 | Chiribella, D'Ariano & Perinotti 2011 | 198 | conditional: second support for 82.2; needs a partial order, not global time |
+| I8 | Masanes & Müller 2011 | 199 | conditional: three axes of the state space, not of space |
+| I9 | Penrose 1971; Moussouris 1983 | 200 | conditional: angle from spin counts (H5); 120° exact by closure at integer spin (row 6) |
+| I10 | Renou et al. 2021 | 201 | guard: соблюдаем; слабое место: composites, independent mirror phases |
+| I11 | Knuth & Bahreyni 2014 | 202 | partial: one time and 1+1 Minkowski from coordinated chains (H4, queue 4b) |
+| I12 | Gorard 2020 | 203 | check only, not a derivation |
+| I13 | Barbour, Koslowski & Mercati 2014 | 204 | analogy: Janus point for HX |
+| I14 | Ambjørn, Jurkiewicz & Loll 2004 | 205 | numerical evidence: one-time slicing keeps 4D extended |
+| I15 | Jacobson 1995 | 206 | conditional: second route to Einstein, needs area law from the count |
+| I16 | Dakić & Brukner 2009 | 207 | conditional: H2 decides d = 1 or d = 3 |
+| I17 | Distler & Garibaldi 2010 | 208 | guard: соблюдаем; слабое место: chirality not derived |
+| I18 | Pusey, Barrett & Rudolph 2012 | 209 | guard: соблюдаем; слабое место: «information» and «collapse» readings of the vision |
+| I19 | Rovelli & Smolin 1995; LOST 2006 | 210 | narrowing: discreteness gives a step, not its size |
+| I20 | Donadi et al. 2021 | 211 | guard: соблюдаем; слабое место: none in the steps |
+| I21 | Tarski 1929 | none | not touched: it touches the axiom L0 and waits for Sasha's own yes |
+| I22 | Tegmark 2000 | 212 | guard: соблюдаем; слабое место: the vision's quantum-neuroscience rows |
+
+**213.2 [M] Cross-cutting facts (from the full texts).** (a) Each of the three reconstructions I1, I5, I7 (and I8, I16) contains a local-tomography condition that real quantum theory fails; so any of them, once the act satisfies it, already enforces guard I10 (Step 201). (b) I10, I11 and I14 ask one question of the act in three languages: do independent cells share one beat and one orientation of i? New seam S_sync. (c) The main shared gap of the quantum reconstructions (Steps 193, 196, 198, 199, 207) is that the chain has no probability rule of its own: seam S_prob.
+`kind INT · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 193, 196, 198, 199, 201, 202, 205, 207`
+
+**213.3 Holes moved (narrowed, none closed).** H2 (Steps 195, 196, 199, 207: one exact fork, continuous passage through a sphere of pure states or a jump); H4 (202: chains plus coordination give one time in 1+1; 198: a partial order is enough; 205: evidence the slicing matters; 204: orientation only); H5 (200: angle as a frequency of spin outcomes); H6 (200: 120° exact by closure; «why three» not moved); row 7 (193: second conditional route to three dimensions); H9 (197: Rideout-Sorkin family; 203: confluence test); H10 (194, 206, 210: local size is gauge, G and the step size are one question, discreteness gives no scale); HX (204: Janus point as a time-split model, analogy); queue 4b (202, 1+1 only) and 4c (195: −1 per full alternation period accounted by the algebra). Counted honestly: no hole of the map is closed by these steps.
+
+**213.4 Tautology check.** No constant enters or comes out. Every embedded theorem stays [E] as a theorem; every link to the act stays [M] (CND or INT). Steps that could be circular are marked where they are: 199 (Step 24 already uses S²), 203 (the light cone is in Gorard's definitions), 205 (the four is in the blocks), 206 (area entropy put in by hand would only restate Jacobson), 207 (continuity is H2 itself).
+
+**213.5 Failure condition (written now).** The integration as a whole fails if the act is shown to give (a) no continuous passage between its two states (then Steps 196, 199, 207 land on classical probability), or (b) no area law from its count (Step 206 drops to a citation), or (c) independent cells with independent mirror phases (guard 201 bites). Each step carries its own condition.
+
+**213.6 Ledger (T155).** Inputs added: none of ours; 20 outside results with their stated assumptions. Own number: none. Contradictions: none with the core; seven corrections to the meta-study (recorded in toe_meta_study_programs.md, «Corrections from the full texts»), including the Immirzi line. New seams 113 to 142. Programme line: латаем (no pre-registered number, no hole closed; the chain gains outside support and exact conditions).
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11597,6 +12358,36 @@ Disclosed repairs (not result-driven, the verdict does not depend on them): the 
 111. **S_twopairs** (Step 192): the opposite pair (arcs through both centres, from the ray mirror, parity theorem 192.2) and the equal pair (finite still point, spine–fan 159.1) are different objects; which is the vision's centre, or whether it is both (pair of pairs), and what in the act forms the second pair.
 
 112. **S_shell3d** (Step 192): the 3D Apollonius spheres of Step 188 are not equipotentials of the 3D pair (spread 0.64–3.4); only the 2D / torus-cut reading is exact; what replaces them for the 3D onion.
+113. **S_prob** (Steps 193, 196, 198, 199, 207, 213): the chain has no probability rule of its own; every quantum reconstruction takes probabilities as input; where do probabilities come from in the act.
+114. **S_sync** (Steps 201, 202, 205, 213): what in the act makes independent cells keep one common beat and one common orientation of i (I10 one complex unit, I11 coordinated chains, I14 a common slicing); ties to Step 169 «the cell sets its own beat» and S_frust.
+115. **S_dirbit** (Step 193): does the ray carry only its direction (Postulate 2 of Müller-Masanes) in the chain's own objects.
+116. **S_globalunit** (Step 194): is the chain's one global unit the count density ρ, and is the distance between the two centres (188) a ratio to it.
+117. **S_foliation** (Step 194): a CMC-type slicing in the act, or only the statement «local size is gauge», never shape dynamics as the description.
+118. **S_phaseplane** (Step 195): state the two-dimensional space on which i = εη acts (values of the alternation) and show it is not a plane of physical space («oscillation ≠ turn»).
+119. **S_period4** (Step 195): the iterant i has period four shift steps, the waveform two: the double cover of S_spin, or a coincidence of 2 × 2 algebra.
+120. **S_elliptic** (Step 213 (I4 draft)): the iterant algebra holds both i = εη (i² = −1, complex) and ε (ε² = +1, split-complex); what in the act selects the complex form.
+121. **S_sphere** (Step 196): what second continuous parameter of the cell's pure states, besides the lift angle φ of 167.1, makes the states between O and O′ a sphere; if it is a turn, how a turn may enter the state space.
+122. **S_purity** (Step 196): are the intermediate configurations of the lift pure states.
+123. **S_member** (Step 197): which q_n (or t_n) of the Rideout-Sorkin family the act's branching gives, and does an origin follow from L0.
+124. **S_classlayer** (Step 197): the classical stochastic family against the quantum weighting (g2) of P104-grow: which layer the growth describes.
+125. **S_purif** (Step 198): purification in the act's own objects (part, whole, reversible change of the rest).
+126. **S_gpt** (Step 199): what preparation, mixture and measurement are in the act (operational layer).
+127. **S_compose** (Steps 199, 207): a tensor-type composition of two acts with local tomography, (d_AB + 1) = (d_A + 1)(d_B + 1); Step 186's self-composition is a different operation (merges S_loctom).
+128. **S_blochaxes** (Step 199): are the three Bloch axes of one cell the three space axes of Step 154.
+129. **S_spin3** (Step 200): spin ½ (Penrose): three equal half-integer spins cannot close at a vertex, so the star's rays carry integer spin if they carry spin at all, while Step 191's loop needs spin ½; can both hold (spin-1 rays, spin-½ loop).
+130. **S_norm** (Step 200): which normalisation of the spin cosine the chain adopts at small spins (Casimir gives 120° exactly, j² does not), fixed before use.
+131. **S_onei** (Step 201): what locks the orientation of i across independent cells: one J for all (78.1) or a common mirror phase; part of S_sync.
+132. **S_coord** (Step 202): what in the act makes two cells' beats equal both ways (coordination of chains); part of S_sync.
+133. **S_confluent** (Step 203): are the act's local updates on several cells confluent (isomorphic causal graphs under reordering); toy test once H9 has a rule.
+134. **S_janus** (Step 204): which interaction in the act is attractive and homogeneous (−2 < k < 0) so that the size has one minimum.
+135. **S_slice** (Step 205): does the act's order admit a global slicing by a common beat; part of S_sync.
+136. **S_area** (Step 206): area against volume (Jacobson): the count of the order gives volume, the Einstein route needs entropy ∝ horizon area; an area law from the count (causal links across a horizon is the known candidate).
+137. **S_eta** (Steps 206, 210): η = element density per area; G = 1/(4ħη) makes «what fixes G» and «what fixes the step size» one question (with S_scalemode, S_delta).
+138. **S_unruh** (Step 206): ħ and the thermal vacuum of the Unruh temperature are imported.
+139. **S_bit** (Step 207): why the act's elementary system is one bit, not more.
+140. **S_chiral** (Step 208): left and right (E8 guard): what in the act makes the fermion representation complex (chiral); joins Step 128's open weak hand.
+141. **S_state** (Step 209): state the chain's reading of the quantum state explicitly (real itself, or no underlying state) before any step uses «information» as a physical quantity.
+142. **S_mind** (Step 212): what the chain means by «consciousness» as an object beyond the [O] identity of §3; only then can a physical guard be checked against it positively.
 
 ## Sources
 
