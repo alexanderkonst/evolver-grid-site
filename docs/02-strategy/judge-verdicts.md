@@ -271,6 +271,9 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
+### 2026-12-26 16:10 MST · DRAFT (code PASS on the one open reason; live not updated yet)
+Checked: main's public/ai/index.html has no «Screenshot coming» and no «Open slot»; live /ai (cache-busted, 15:57 MST) still has 3 «Screenshot coming» cards, so the 15:42 publish did not carry PR #954. Not a final verdict: needs publish, then a live walk. Phone not walked.
+
 ### 2026-12-26 14:50 MST · FAIL (sixth; same reason as the fifth: «Screenshot coming» placeholders)
 Checked: live site, independent signed-out desktop reviewer (phone not walked, browser cannot resize), plus main's code.
 - Fixed and seen live: console in 2 taps from home; tour 1 to 3 of 3 not clipped, nothing left after Done/Skip; /console/preview in EN, RU, ES with example cards in the page language; stations ring present; no ghost.
@@ -748,6 +751,18 @@ Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795)
 
 <a id="row-5"></a>
 ## Row 5
+
+### 2026-12-26 16:10 MST · FAIL (naming mismatch again; same reason as 2026-12-25 09:10)
+Checked: live findyourtoptalent.com after the row's «site published 15:42 MST» note, independent signed-out desktop reviewer (phone not checked, browser cannot resize). Card reached from home in 4 taps (START, NEW GAME, SKIP INTRO, ← VILLAGE), guest never blocked.
+- Contract «one thing, Взять / Позже»: PASS for the core. One card only, stays after reload, no second card; «Later» keeps it in place with «the next call comes with the next moon».
+- **FAIL: one move, many names.** «THIS MOON'S CALL», «YOUR NEXT MOVE», «Your next quest», «QUEST BOARD», «Gift named». After «Later» the rail chip and sidebar rename to «Quest Board / Your next quest».
+- **FAIL: «why now» is generic filler** («This step gives you a concrete action you can take now.»), different from the village card's own quest-specific line. Contract says the model writes one sentence why now.
+- FAIL: after «I'll take it» the card still offers «Later».
+- Russian CTA reads «ОТКРЫТЬ», not «Взять»; /ru leaks English (home body, page titles).
+- Map no longer marks Quest Board «NOT OPEN YET» (fixed).
+- Contract «fed from the Uniqueness line, is the moon call»: not seen as built on the live card (why-now is generic).
+- Bar: 1 PASS, 5 Design FAIL, 6 Live walk FAIL.
+- Fix: one name everywhere (keep «This moon's call»), real quest-specific why-now, hide «Later» after taking, «Взять» in RU. If part 2 (#953) is not in the live bundle yet, publish first.
 
 ### 2026-12-26 14:50 MST · DRAFT (not judged: part 2 is not on the live site)
 Live /game/your-ai and /village still show four names for the one next thing («Your next quest», «THIS MOON'S CALL», «YOUR NEXT MOVE», «Quest Board»); the pane on /village has no «later». PR #953 (part 2) is not seen live. Needs publish; judged after it.
