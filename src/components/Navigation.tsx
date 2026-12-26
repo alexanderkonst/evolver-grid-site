@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { RAIL_PLACES, railState } from "@/lib/railPlaces";
 import { usePlaceStates } from "@/hooks/usePlaceStates";
 import { closedShortLine, placeLine } from "@/lib/placeState";
+import { openDoorLine, openDoorOf, openDoorWord } from "@/lib/placeRooms";
 import { cn } from "@/lib/utils";
 
 /**
@@ -66,9 +67,11 @@ const Navigation = () => {
           const loading = !ready;
           const state = railState(states, place.key) ?? "open";
           const active = pathname === place.to || pathname.startsWith(`${place.to}/`);
+          // A closed place whose door stands open (the Market's Shop) links through that door, as on the map.
+          const door = !loading && state === "closed" && !active ? openDoorOf(place) : undefined;
           // The place the player stands in is current, never locked (issue #443 wave 3, item 3).
-          const closed = !loading && state === "closed" && !active;
-          const line = closed ? closedShortLine(place) : placeLine(place, state === "closed" ? "open" : state);
+          const closed = !loading && state === "closed" && !active && !door;
+          const line = door ? openDoorLine(place) : closed ? closedShortLine(place) : placeLine(place, state === "closed" ? "open" : state);
           const cls = cn(
             "block rounded-full px-3 py-1.5 text-xs uppercase tracking-[0.14em] whitespace-nowrap",
             active && "font-bold underline underline-offset-4",
@@ -102,13 +105,14 @@ const Navigation = () => {
                 </button>
               ) : (
                 <Link
-                  to={place.to}
+                  to={door?.to ?? place.to}
                   className={cls}
                   title={line}
                   aria-current={active ? "page" : undefined}
                   style={{ color: "var(--text-body)" }}
                 >
                   {place.name}
+                  {door && <span className="sr-only">. {openDoorWord(place)}</span>}
                   {state === "next" && <span className="sr-only"> (next)</span>}
                   {state === "live" && <span className="sr-only"> (live now)</span>}
                   {state === "done" && <span className="sr-only"> (done)</span>}
