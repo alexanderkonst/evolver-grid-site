@@ -10,7 +10,7 @@ import { tr } from "@/lib/villageCopy";
  * MoonCallCard: the one call of this moon on the Quest Board (roadmap 4.3), where the menu was.
  *
  * One step on the player's Uniqueness line, one door, one phrase «why now» (the step's «Стало:
- * могу…»), two answers: Take · Later. Answered, the card goes quiet: it says what was answered and
+ * могу…»), three answers: Take · Later · Not mine. Answered, the card goes quiet: it says what was answered and
  * when the next call comes; the other answer edits the same record. No count, no streak, no badge.
  */
 
@@ -39,6 +39,12 @@ const MoonCallCard = ({ call, busy, onAnswer }: Props) => {
   );
   const take = tr(t, "moonCall.take", "I'll take it");
   const later = tr(t, "moonCall.later", "Later");
+  // «Не моё» (roadmap 4.3): this door is set aside for good and never offered again.
+  const notMineButton = (
+    <button type="button" className="qb__close" disabled={busy} onClick={() => onAnswer("not_mine")}>
+      {tr(t, "moonCall.notMine", "Not mine")}
+    </button>
+  );
 
   const takeLink = (label: string, record: boolean) => (
     <Link className="mf__go" to={item.route} onClick={record ? () => onAnswer("taken") : undefined}>
@@ -77,7 +83,9 @@ const MoonCallCard = ({ call, busy, onAnswer }: Props) => {
             ? tr(t, "moonCall.done", "Done this moon.")
             : answer === "taken"
               ? tr(t, "moonCall.taken", "You took this call.")
-              : tr(t, "moonCall.putOff", "You put this call off.")}{" "}
+              : answer === "not_mine"
+                ? tr(t, "moonCall.setAside", "You marked this call: not mine.")
+                : tr(t, "moonCall.putOff", "You put this call off.")}{" "}
           {nextLine}
         </p>
       ) : null}
@@ -89,12 +97,13 @@ const MoonCallCard = ({ call, busy, onAnswer }: Props) => {
               {takeLink(tr(t, "moonCall.open", "Open"), false)}
               {laterButton}
             </>
-          ) : answer === "later" ? (
+          ) : answer === "later" || answer === "not_mine" ? (
             takeLink(take, true)
           ) : (
             <>
               {takeLink(take, true)}
               {laterButton}
+              {notMineButton}
             </>
           )}
         </div>

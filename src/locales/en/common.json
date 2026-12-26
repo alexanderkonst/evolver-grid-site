@@ -3254,6 +3254,7 @@
       "becomes": "Becomes:",
       "iCan": "I can",
       "nowICan": "Now I can",
+      "riteHint": "Your sentence goes here after the Return.",
       "next": "Take the next step",
       "hallClosed": "Opens when the sword is drawn",
       "stateShown": "done",
@@ -3752,6 +3753,7 @@
     "medallionBack": "Back to village",
     "dial": {
       "aria": "Moon dial: tonight in Equilibrium",
+      "beatAnswer": "Answer in Equilibrium",
       "be": "BE",
       "do": "DO",
       "focus": "Moon Focus",
@@ -4208,7 +4210,7 @@
       "notNow": "Not now, back to the village"
     },
     "hall": {
-      "available": "Open",
+      "tagClosed": "Closed",
       "name": "Excalibur circle",
       "inside": "Your session with Sasha, group or one to one.",
       "open": "The door is open. Book your session with Sasha.",
@@ -10977,6 +10979,8 @@
     "whyNow": "Why now",
     "take": "I'll take it",
     "later": "Later",
+    "notMine": "Not mine",
+    "setAside": "You marked this call: not mine.",
     "open": "Open",
     "taken": "You took this call.",
     "putOff": "You put this call off.",

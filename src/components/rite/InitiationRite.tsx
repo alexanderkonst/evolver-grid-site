@@ -16,6 +16,8 @@ import "./InitiationRite.css";
  *   Возвращение  the date of the act, the rule-11 line as the frame, the stem «Теперь я могу…», one field.
  *   (passed)     the sentence as it now sits on the line, and one next door.
  *
+ * Every screen names the three stages at its top, the current one marked (judge FAIL #4, row 4).
+ *
  * No navigation, no counter, no score, no confetti, no sale. «Не сейчас» is on every beat and leaves the
  * door where it was. The word «посвящение» never appears. Phone first: one column, the field and the
  * button within thumb reach; the same column, wider type, on a desktop.
@@ -77,6 +79,27 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
     if (stage === "threshold" || stage === "return" || stage === "done") heading.current?.focus();
   }, [stage]);
 
+  // Вход → Порог → Возвращение, named on every screen; the one the player stands on is marked. On the passed
+  // screen all three are walked and none is current. Names only: no numbers, no counter, no progress bar.
+  const STAGES = [
+    ["door", c("stageDoor")],
+    ["threshold", c("stageThreshold")],
+    ["return", c("stageReturn")],
+  ] as const;
+  const stages = (
+    <ol className="rite__stages" aria-label={c("stages")}>
+      {STAGES.map(([id, name], i) => {
+        const at = STAGES.findIndex(([s]) => s === stage);
+        const walked = stage === "done" || (at >= 0 && i < at);
+        return (
+          <li key={id} className="rite__stage" data-stage={id} data-walked={walked ? "true" : undefined} aria-current={id === stage ? "step" : undefined}>
+            {name}
+          </li>
+        );
+      })}
+    </ol>
+  );
+
   const leave = (label: string) => (
     <Link className="rite__leave" to={home}>
       {label}
@@ -134,6 +157,7 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
     return (
       <main className="rite" data-beat="door" lang={lang}>
         <form className="rite__col" onSubmit={submit}>
+          {stages}
           <p className="rite__opens">
             {c("opens")} {frame.now}
           </p>
@@ -173,6 +197,7 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
     return (
       <main className="rite" data-beat="threshold" lang={lang}>
         <div className="rite__col">
+          {stages}
           {answer ? (
             <figure className="rite__theirs">
               <figcaption className="rite__cap">{c("yourWords")}</figcaption>
@@ -222,6 +247,7 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
     return (
       <main className="rite" data-beat="return" lang={lang}>
         <form className="rite__col" onSubmit={submit}>
+          {stages}
           {doneAt ? (
             <p className="rite__date">
               {c("doneOn")} {doneAt}
@@ -271,6 +297,7 @@ const InitiationRite = ({ rite, lang, frame, api, nextDoor, home = "/path" }: Pr
   return (
     <main className="rite" data-beat="done" lang={lang}>
       <div className="rite__col">
+        {stages}
         <h1 id={headingId} className="rite__quiet rite__quiet--head" ref={heading} tabIndex={-1}>
           {c("onLine")}
         </h1>

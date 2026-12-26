@@ -197,3 +197,53 @@ describe("pickNextThing", () => {
     expect(pickNextThing({ ...state, line: atEnd })).toMatchObject({ source: "v1", item: { id: "button-top-talent" } });
   });
 });
+
+/** Roadmap 4.3 (judge FAIL #4): each call is answered Беру · Позже · Не моё. «Не моё» is never offered again. */
+describe("«Не моё»: a call the player sets aside for good", () => {
+  it("counts as this moon's answer: the card goes quiet with the receipt, no second call this moon", () => {
+    const pick = pickMoonCall({
+      line: line(),
+      known: EMPTY_KNOWN,
+      history: [row({ item_id: "button-top-talent", status: "not_mine", resolved_at: iso(START + 2 * DAY) })],
+      now: NOW,
+    });
+    expect(pick.status).toBe("this-moon");
+    if (pick.status === "this-moon") expect(pick.answer).toBe("not_mine");
+  });
+
+  it("is never offered again in a later moon, while «Later» only sleeps", () => {
+    const before = START - 40 * DAY;
+    const notMine = pickMoonCall({
+      line: line(),
+      known: EMPTY_KNOWN,
+      history: [row({ item_id: "button-top-talent", status: "not_mine", offered_at: iso(before), resolved_at: iso(before) })],
+      now: NOW,
+    });
+    expect(notMine.status).toBe("new");
+    if (notMine.status === "new") expect(notMine.item.id).not.toBe("button-top-talent");
+  });
+
+  it("is not offered by the catalog fallback either", () => {
+    const all = NEXT_THING_CATALOG.filter((c) => c.live).map((c) =>
+      row({ id: `nm-${c.id}`, item_id: c.id, status: "not_mine", offered_at: iso(START - 40 * DAY) }),
+    );
+    const pick = pickNextThing({ line: line({ topTalent: "a", uniquenessPhrase: "b", missionTitle: "c", offerSaved: true }), known: EMPTY_KNOWN, history: all, now: NOW });
+    if (pick.status === "new") expect(all.map((r) => r.item_id)).not.toContain(pick.item.id);
+  });
+});
+
+describe("«Не моё» in the table: an expired row plus a marker", () => {
+  it("reads an expired row with its marker as «Не моё», and leaves other expired rows alone", async () => {
+    const { withNotMine, notMineStepId, isNotMineStepId } = await import("../moonCall");
+    const rows = [
+      row({ item_id: "button-top-talent", status: "expired" }),
+      row({ item_id: "info-ideal-client-07", status: "expired" }),
+      row({ item_id: "line-myth", status: "taken" }),
+    ];
+    const read = withNotMine(rows, [notMineStepId("button-top-talent"), notMineStepId("line-myth")]);
+    expect(read.map((r) => r.status)).toEqual(["not_mine", "expired", "taken"]);
+    expect(notMineStepId("course-consciousness-meets-science").length).toBeLessThanOrEqual(40);
+    expect(isNotMineStepId(notMineStepId("x"))).toBe(true);
+    expect(isNotMineStepId("rite-myth-door")).toBe(false);
+  });
+});

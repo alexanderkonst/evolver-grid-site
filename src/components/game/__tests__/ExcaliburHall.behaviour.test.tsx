@@ -52,7 +52,7 @@ describe("roadmap 4.5 hall reads the player's persisted signals", () => {
       ...["A", "B", "C", "D"].map((key) => db.signal(key, "Other player's evidence", "other-player")),
     ];
     const map = render(<HallOnMap />);
-    const closed = await enterHall("open");
+    const closed = await enterHall("closed");
     expect(closed.getByText("Открывается, когда меч вынут", { exact: true })).toBeTruthy();
     const marks = within(closed.getByRole("list", { name: "Твои четыре сигнала" })).getAllByRole("listitem");
     expect(marks).toHaveLength(4);

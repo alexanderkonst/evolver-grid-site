@@ -123,6 +123,7 @@
     "medallionBack": "Volver a la aldea",
     "dial": {
       "aria": "Dial lunar: esta noche en Equilibrium",
+      "beatAnswer": "Responder en Equilibrium",
       "be": "SER",
       "do": "HACER",
       "focus": "Foco lunar",
@@ -578,7 +579,7 @@
       "notNow": "Ahora no, volver a la aldea"
     },
     "hall": {
-      "available": "Abierto",
+      "tagClosed": "Cerrado",
       "name": "Círculo Excalibur",
       "inside": "Tu sesión con Sasha, en grupo o individual.",
       "open": "La puerta está abierta. Reserva tu sesión con Sasha.",
@@ -6632,6 +6633,7 @@
       "becomes": "Ahora:",
       "iCan": "puedo",
       "nowICan": "Ahora puedo",
+      "riteHint": "Aquí irá tu frase después del Regreso.",
       "next": "Dar el siguiente paso",
       "hallClosed": "Se abre cuando se saca la espada",
       "stateShown": "hecho",
@@ -10907,6 +10909,8 @@
     "whyNow": "Por qué ahora",
     "take": "La tomo",
     "later": "Más tarde",
+    "notMine": "No es mío",
+    "setAside": "Marcaste esta llamada: no es mía.",
     "open": "Abrir",
     "taken": "Tomaste esta llamada.",
     "putOff": "Dejaste esta llamada para más tarde.",

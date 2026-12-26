@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cleanChoiceText, isFollowup, type Followup } from "@/data/journeyChoices";
 import { isGuestStep, readGuestStep, saveGuestChoice, type GuestStepId } from "@/lib/guestModule";
 import { isRiteStepId } from "@/data/initiationRites";
+import { isNotMineStepId } from "@/lib/moonCall";
 
 /**
  * The real choice a player made at the end of a Journey module (WP-19).
@@ -268,7 +269,8 @@ export function useModuleChoices(): ModuleChoicesApi {
         setAvailable(true);
         // The beats of a rite (roadmap 4.2) share the table but are not module choices: the village
         // follow-up never asks «how did it go?» about a door answer or a return sentence.
-        setChoices((data ?? []).filter((r) => !isRiteStepId(r.step_id)).map(toChoice));
+        // Nor is a moon call's «Не моё» marker (roadmap 4.3).
+        setChoices((data ?? []).filter((r) => !isRiteStepId(r.step_id) && !isNotMineStepId(r.step_id)).map(toChoice));
       } catch {
         if (live) setAvailable(false);
       } finally {

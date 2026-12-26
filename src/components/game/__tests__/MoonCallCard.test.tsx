@@ -119,6 +119,31 @@ describe("MoonCallCard", () => {
   });
 });
 
+describe("«Не моё»: the third answer (roadmap 4.3, judge FAIL #4)", () => {
+  it("an open call offers Take, Later and Not mine; Not mine records its answer", () => {
+    const onAnswer = renderCard(view());
+    expect(screen.getByRole("link", { name: /I'll take it/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Later" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Not mine" }));
+    expect(onAnswer).toHaveBeenCalledWith("not_mine");
+  });
+
+  it("answered «not mine»: quiet, says so, names the next moon, and Take still changes the answer", () => {
+    const onAnswer = renderCard(view({ answer: "not_mine" }));
+    expect(screen.getByRole("status").textContent).toMatch(/You marked this call: not mine\./);
+    expect(screen.getByRole("status").textContent).toMatch(/next moon/);
+    expect(screen.queryByRole("button", { name: "Not mine" })).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: /I'll take it/ }));
+    expect(onAnswer).toHaveBeenCalledWith("taken");
+  });
+
+  it("carries «Не моё» in Russian and «No es mío» in Spanish", () => {
+    expect(ru.moonCall.notMine).toBe("Не моё");
+    expect(es.moonCall.notMine).toBe("No es mío");
+    expect(en.moonCall.notMine).toBe("Not mine");
+  });
+});
+
 describe("moonCall copy: EN, RU and ES carry the same keys", () => {
   it("every key exists in all three languages", () => {
     const keys = Object.keys(en.moonCall).sort() as (keyof typeof en.moonCall)[];

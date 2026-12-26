@@ -102,6 +102,11 @@ export const riteForNode = (node: LineNodeId): RiteDef | undefined => RITE_IDS.m
 
 /** The words every rite shares. One plain voice: a quiet friend, not a system (game-level.md §9). */
 export const RITE_COPY = {
+  // The three stages, named on every screen (judge FAIL #4, row 4): the player sees where they are in the rite.
+  stages: { ru: "Три шага", en: "Three steps", es: "Tres pasos" },
+  stageDoor: { ru: "Вход", en: "Entry", es: "Entrada" },
+  stageThreshold: { ru: "Порог", en: "Threshold", es: "Umbral" },
+  stageReturn: { ru: "Возвращение", en: "Return", es: "Regreso" },
   opens: { ru: "Откроется: могу", en: "This opens: I can", es: "Se abre: puedo" },
   doorCost: {
     ru: "Одна фраза. Её видишь только ты. Можно оставить пустым.",

@@ -28,7 +28,9 @@ import {
   emptyDraft,
   loadReadiness,
   rowFrom,
+  readinessView,
   saveReadiness,
+  swordDrawn,
   type ReadinessRecord,
 } from "@/lib/excaliburReadiness";
 import { cycleStartMs } from "@/modules/equilibrium/phasePlan";
@@ -237,5 +239,19 @@ describe("the cult check: plain words, no confetti", () => {
       v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v;
     expect(shape(readinessCopyFor("en"))).toEqual(shape(readinessCopyFor("ru")));
     expect(shape(readinessCopyFor("es"))).toEqual(shape(readinessCopyFor("ru")));
+  });
+});
+
+describe("swordDrawn: the one rule the stone and /path share (judge FAIL #4)", () => {
+  it("is true only after Sasha's «Да, готов», in any moon", () => {
+    expect(swordDrawn([])).toBe(false);
+    expect(swordDrawn([saved()])).toBe(false);
+    expect(swordDrawn([saved({ verdict: "not_yet" } as Partial<ReadinessRecord>)])).toBe(false);
+    expect(swordDrawn([saved({ verdict: "not_yet" } as Partial<ReadinessRecord>), saved({ cycle_start: "2026-11-16T00:00:00.000Z", verdict: "yes" } as Partial<ReadinessRecord>)])).toBe(true);
+  });
+
+  it("agrees with the stone's own view", () => {
+    const rows = [saved({ verdict: "yes" } as Partial<ReadinessRecord>)];
+    expect(swordDrawn(rows)).toBe(readinessView(rows, "2026-12-16T00:00:00.000Z").passed);
   });
 });

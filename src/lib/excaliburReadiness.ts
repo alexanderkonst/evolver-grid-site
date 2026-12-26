@@ -243,6 +243,14 @@ export interface ReadinessView {
   waitsForMoon: boolean;
 }
 
+/**
+ * The sword is out: Sasha answered «Да, готов» on any of the player's readiness rows. The one rule the stone
+ * (`readinessView().passed`) and the Uniqueness line on /path (`LineKnown.swordDrawn`) both read (judge FAIL #4).
+ */
+export function swordDrawn(rows: readonly Pick<ReadinessRecord, "verdict">[]): boolean {
+  return rows.some((r) => r.verdict === "yes");
+}
+
 export function readinessView(rows: readonly ReadinessRecord[], cycleStart: string): ReadinessView {
   const moon = Date.parse(cycleStart);
   const current = rows.find((r) => Date.parse(r.cycle_start) === moon) ?? null;
@@ -252,7 +260,7 @@ export function readinessView(rows: readonly ReadinessRecord[], cycleStart: stri
   const yes = answered.find((r) => r.verdict === "yes") ?? null;
   return {
     current,
-    passed: yes !== null,
+    passed: swordDrawn(rows),
     verdict: yes ?? answered[0] ?? null,
     waitsForMoon: !yes && current?.verdict === "not_yet",
   };

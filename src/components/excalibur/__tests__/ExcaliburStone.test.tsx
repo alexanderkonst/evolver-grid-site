@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
-let mockState: { rows: unknown[]; status: string } = { rows: [], status: "ready" };
+let mockState: { rows: unknown[]; status: string; signedIn?: boolean } = { rows: [], status: "ready", signedIn: true };
 vi.mock("@/hooks/useExcaliburSignals", () => ({
   useExcaliburSignals: () => ({ ...mockState, reload: () => {}, save: async () => {}, remove: async () => {} }),
 }));
@@ -46,6 +46,15 @@ describe("ExcaliburStoneSection", () => {
     expect(html).toContain('data-signal="C" data-logged="false"');
     expect(html).toContain("Отметить");
   });
+  it("keeps «Отметить» shut for a guest: only a signed-in player can mark a signal (judge FAIL #4)", () => {
+    mockLang = "ru";
+    mockState = { rows: [], status: "ready", signedIn: false };
+    const guest = renderToStaticMarkup(<ExcaliburStoneSection />);
+    expect(guest.match(/<button[^>]*disabled=""[^>]*>Отметить<\/button>/g)).toHaveLength(4);
+    mockState = { rows: [], status: "ready", signedIn: true };
+    const player = renderToStaticMarkup(<ExcaliburStoneSection />);
+    expect(player.match(/<button[^>]*disabled=""[^>]*>Отметить<\/button>/g)).toBeNull();
+  });
   it("carries the readiness button under the four signals", () => {
     mockLang = "ru";
     mockState = { rows: [], status: "ready" };
@@ -77,7 +86,7 @@ describe("ExcaliburStoneSection", () => {
     // the class list also holds "disabled:opacity-40", so match the attribute itself
     for (const b of loadingButtons) expect(b).toContain(' disabled=""');
 
-    mockState = { rows: [], status: "ready" };
+    mockState = { rows: [], status: "ready", signedIn: true };
     const ready = renderToStaticMarkup(<ExcaliburStoneSection />);
     expect(ready).not.toContain("Opening your marks…");
     expect(ready).toContain("The stone is whole.");

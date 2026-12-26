@@ -38,6 +38,8 @@ interface NodeDef {
   /** The spec's node (U1…U8, E8, B6), for the PR table and for tests. */
   specId: string;
   title: Words;
+  /** The title while the node is not passed, when the done-title would claim it is (Excalibur). */
+  titleAhead?: Words;
   /** Когда: the moment the shift is for. */
   when: Words;
   /** Стало: могу … (the text continues «могу»). */
@@ -170,6 +172,8 @@ export const LINE: readonly NodeDef[] = [
     segment: "excalibur",
     specId: "E8",
     title: { ru: "Excalibur вытащен", en: "Excalibur drawn", es: "Excalibur extraída" },
+    // Until the sword is out the node names the act ahead, so /path never says «drawn» while the stone is whole.
+    titleAhead: { ru: "Вытащить Excalibur", en: "Draw Excalibur", es: "Sacar Excalibur" },
     when: {
       ru: "предложение сказано, узнано, запрошено, но не обменено",
       en: "the offer is said, recognized and asked for, but not exchanged",
@@ -219,6 +223,8 @@ export interface LineKnown {
    * A node with a sentence is passed: the rite is the level.
    */
   shifts?: LineShifts;
+  /** Sasha answered «Да, готов» (excaliburReadiness `swordDrawn`, the stone's own rule): Excalibur is passed. */
+  swordDrawn?: boolean;
 }
 
 export const EMPTY_LINE_KNOWN: LineKnown = {
@@ -256,6 +262,7 @@ function proof(k: LineKnown): Partial<Record<LineNodeId, string | null>> {
   if (clean(k.uniquenessPhrase)) done.myth = clean(k.uniquenessPhrase);
   if (clean(k.missionTitle)) done.mission = clean(k.missionTitle);
   if (k.offerSaved) done.offer = clean(k.tagline);
+  if (k.swordDrawn) done.excalibur = null;
   for (const [id, shift] of Object.entries(k.shifts ?? {}) as [LineNodeId, LineShift | undefined][]) {
     if (shift && clean(shift.text) && !(id in done)) done[id] = null;
   }
@@ -276,7 +283,7 @@ export function buildLine(known: LineKnown, lang: LineLang): LineNodeView[] {
     segment: n.segment,
     specId: n.specId,
     state: n.id in done ? "shown" : n.id === hereId ? "here" : "ahead",
-    title: n.title[lang],
+    title: (n.id in done ? n.title : n.titleAhead ?? n.title)[lang],
     when: n.when[lang],
     now: n.now[lang],
     own: done[n.id] ?? null,
