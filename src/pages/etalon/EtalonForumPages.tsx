@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";
 import { ETALON_FACETS, getFacet, getModule, pick } from "@/data/etalonFacets";
 import { LEADERSHIP_CIRCLE_BOARD } from "@/data/forumBoards";
+import { boardText } from "@/data/forumBoardText";
 import type { ForumBoard } from "@/lib/forum/ForumSource";
 import { useForumRead, useForumSource } from "@/lib/forum/useForumSource";
 import { EtalonShell, formatDate } from "./EtalonShell";
@@ -37,9 +38,18 @@ function useOrder(): [OrderKey, (o: OrderKey) => void] {
 
 const FORUM = "/etalon/forum";
 
+/** Board name and one-line description in the reader's language (RU/ES from forumBoardText; English falls back to the module text). */
+function useBoardText() {
+  const { t, i18n } = useTranslation();
+  return (b: ForumBoard): { name: string; what?: string } =>
+    b.slug === LEADERSHIP_CIRCLE_BOARD
+      ? { name: t("etalonPage.forum.leadership"), what: t("etalonPage.forum.leadershipWhat") }
+      : boardText(b.moduleId, i18n.language, { name: b.name, what: b.what });
+}
+
 function useBoardName() {
-  const { t } = useTranslation();
-  return (b: ForumBoard) => (b.slug === LEADERSHIP_CIRCLE_BOARD ? t("etalonPage.forum.leadership") : b.name);
+  const text = useBoardText();
+  return (b: ForumBoard) => text(b).name;
 }
 
 /** Shown while the source cannot write (static data); gone when posting is live. */
@@ -56,15 +66,15 @@ function Loading() {
 
 function BoardRow({ board }: { board: ForumBoard }) {
   const { t, i18n } = useTranslation();
-  const boardName = useBoardName();
+  const boardTextOf = useBoardText();
   const mod = board.moduleId ? getModule(board.moduleId)?.module : undefined;
-  const what = board.slug === LEADERSHIP_CIRCLE_BOARD ? t("etalonPage.forum.leadershipWhat") : board.what;
+  const { name, what } = boardTextOf(board);
   return (
     <li>
       <Link className="et-row" to={`${FORUM}/${board.slug}`}>
         <div className="et-row-title">
           {mod && <small>{mod.num}</small>}
-          {boardName(board)}
+          {name}
         </div>
         {what && <p className="et-row-what">{what}</p>}
         <p className="et-row-meta">
@@ -166,7 +176,7 @@ export function EtalonForumBoard() {
         <>
           <SEO
             title={`${boardName(board)} · ${t("etalonPage.forum.title")}`}
-            description={board.what ?? t("etalonPage.forum.leadershipWhat")}
+            description={boardText(board.moduleId, i18n.language, { name: board.name, what: board.what }).what ?? t("etalonPage.forum.leadershipWhat")}
             path={`${FORUM}/${board.slug}`}
             noIndex={!board.open}
           />
@@ -175,7 +185,7 @@ export function EtalonForumBoard() {
             <p className="et-lede">
               {t("etalonPage.forum.module")}:{" "}
               <Link className="et-way-sub" to={`/etalon/${facet.slug}#${found.module.id}`}>
-                {found.module.num} {found.module.name} · {pick(facet.name, i18n.language)}
+                {found.module.num} {boardName(board)} · {pick(facet.name, i18n.language)}
               </Link>
             </p>
           ) : (

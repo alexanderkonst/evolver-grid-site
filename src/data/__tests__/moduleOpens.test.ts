@@ -102,7 +102,7 @@ describe("the opens line is read from the registry, not typed per module", () =>
   const opens = (id: string) => moduleOpens(MODULES.find((m) => m.id === id)!);
 
   it("the places are exactly those whose rule waits on the module's event", () => {
-    expect(opens("find-top-talent").places.map((p) => p.key)).toEqual(["house", "quest-board"]);
+    expect(opens("find-top-talent").places.map((p) => p.key)).toEqual(["house"]);
     expect(opens("discover-mission").places.map((p) => p.key)).toEqual(["workshop"]);
     expect(opens("map-assets").places.map((p) => p.key)).toEqual(["coworking"]); // the triad is whole
     expect(opens("tagline").places.map((p) => p.key)).toEqual(["market"]); // the offer is saved
@@ -130,7 +130,7 @@ describe("the opens line is read from the registry, not typed per module", () =>
   });
 
   it("reads like this in English", () => {
-    expect(moduleOpensText(MODULES[0])).toBe("Opens: Home and Quest Board. Next on your path: Discover your mission.");
+    expect(moduleOpensText(MODULES[0])).toBe("Opens: Home. Next on your path: Discover your mission.");
     expect(moduleOpensText(MODULES.find((m) => m.id === "assess-qol")!)).toBe(
       "Next on your path: Home · Map everything you can build with.",
     );

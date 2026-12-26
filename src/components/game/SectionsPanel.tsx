@@ -530,6 +530,7 @@ interface SectionsPanelProps {
     placeQuarterLit?: boolean;
     /** That place's one line from the village map; the pane subtitle. */
     placeLine?: string;
+    boardCall?: { place: string; title: string; to: string };
     onSectionSelect?: (path: string) => void;
     onClose?: () => void;
     /**
@@ -759,6 +760,7 @@ const buildJourneySections = (
     // W1 (iconic spec §5 #1): a guest sees no price on the rail. The $37 power-up row
     // waits for a signed-in player. The route `/activate-top-talent` stays reachable.
     signedIn: boolean = false,
+    call?: SectionsPanelProps["boardCall"],
 ): Section[] => {
     // WP-4 (game_of_being_you.md §14.1.2): the numbered rows ARE `JOURNEY_MAIN`
     // (src/data/journeySequence.ts), rendered through the same `journeyStepRows` as the
@@ -832,6 +834,7 @@ const buildJourneySections = (
 
     const rows: Section[] = [quizStep0Item];
     JOURNEY_MAIN.forEach((item, i) => {
+        const isCall = call && (call.to === item.enter || call.to === item.path);
         // R4g: the myth rite (journey-myth-rite, set from the sheet's rite shifts) opens «Discover your mission».
         const requiresMet = stepOpen(item, (id) => (id === "myth-rite" ? !!journeyProgress["journey-myth-rite"] : done(id as JourneyItemId)));
         // Day 80 Wave 2.20: «Build a business» also opens for anyone who activated
@@ -839,8 +842,8 @@ const buildJourneySections = (
         const open = item.id === "build-business" ? activationDone || requiresMet : requiresMet;
         rows.push({
             id: PROGRESS_ID[item.id] ?? `journey-${item.id}`,
-            label: journeyStepLine(stepRows[i]),
-            path: PANE_PATH[item.id] ?? item.path,
+            label: isCall ? call.place : journeyStepLine(stepRows[i]),
+            path: isCall ? call.to : PANE_PATH[item.id] ?? item.path,
             locked: !open,
             lockedHint: item.lockedHint
                 ? String(t(`journeySteps.locked.${item.id}`, { defaultValue: item.lockedHint }))
@@ -860,6 +863,7 @@ const SectionsPanel = ({
     placeElement,
     placeQuarterLit = false,
     placeLine,
+    boardCall,
     onSectionSelect,
     onClose,
     onEmptyChange,
@@ -1076,6 +1080,7 @@ const SectionsPanel = ({
                     linkedQuizResult,
                     handleRetakeQuiz,
                     !!userEmail,
+                    boardCall,
                 ),
             };
         }
@@ -2185,6 +2190,7 @@ const areEqual = (prev: SectionsPanelProps, next: SectionsPanelProps) => (
     prev.placeElement === next.placeElement &&
     prev.placeQuarterLit === next.placeQuarterLit &&
     prev.placeLine === next.placeLine &&
+    prev.boardCall?.to === next.boardCall?.to &&
     prev.pageOwnsBackground === next.pageOwnsBackground &&
     prev.publicProfilePath === next.publicProfilePath &&
     prev.onSectionSelect === next.onSectionSelect &&

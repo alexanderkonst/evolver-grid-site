@@ -18,8 +18,9 @@ import { cn } from "@/lib/utils";
 import { closedLine, closedShortLine, placeLine, type PlaceStateName } from "@/lib/placeState";
 import { placeName, stateWordText, tr } from "@/lib/villageCopy";
 import { PANE_BY_PLACE, RAIL_PLACES, railState, tourIdFor } from "@/lib/railPlaces";
+import { openDoorLine, openDoorOf, openDoorWord } from "@/lib/placeRooms";
 import { litQuarters } from "@/lib/quarters";
-import QuarterSign from "@/components/game/QuarterSign";
+import ElementShortcut from "@/components/game/ElementShortcut";
 import { VILLAGE_PLACES, type VillagePlace, type VillagePlaceKey } from "@/data/villagePlaces";
 import { OPEN_CHAT_EVENT } from "@/components/ChatLauncher";
 import { supabase } from "@/integrations/supabase/client";
@@ -197,6 +198,7 @@ interface SpacesRailProps {
      * not the rail's order once places are grouped by quarter: read it with `railState`.
      * Absent = every place reads open, which is what a rail rendered before the save loads shows.
      */
+    boardCall?: { place: string; title: string };
     placeStates?: PlaceStateName[];
     /**
      * The save has not loaded yet (issue #443 A1): every place is drawn in one neutral, dimmed
@@ -252,6 +254,7 @@ interface SpacesRailProps {
 
 const SpacesRail = ({
     activePlace = null,
+    boardCall,
     placeStates,
     placesLoading = false,
     onSpaceSelect,
@@ -805,17 +808,22 @@ const SpacesRail = ({
                     const loading = placesLoading;
                     const rawState: PlaceStateName = loading ? "open" : railState(placeStates, place.key) ?? "open";
                     const active = place.key === activePlace;
-                    const state: PlaceStateName = rawState === "closed" && active ? "open" : rawState;
+                    // A closed place whose door stands open (the Market's Shop) is entered through that door,
+                    // as on the map: no lock, the map's «Shop open» word, the tap leads into the Shop.
+                    const door = rawState === "closed" && !active ? openDoorOf(place) : undefined;
+                    const state: PlaceStateName = rawState === "closed" && (active || door) ? "open" : rawState;
                     // The place the player stands in is current, never locked: a guest on the Quest
                     // Board, a signed-in player on Home or in the Workshop before it «opens». Full
                     // opacity, the marker, no aria-disabled. (Issue #443 wave 3, item 3.)
-                    const closed = rawState === "closed" && !active;
+                    const closed = rawState === "closed" && !active && !door;
                     // The lock tooltip uses the short form when a place has one («Opens with your first sale.»).
-                    const line = closed ? closedShortLine(place, t) : placeLine(place, state, t, true);
-                    const name = placeName(place, t);
+                    const call = place.key === "quest-board" ? boardCall : undefined;
+                    const line = call?.title ?? (door ? openDoorLine(place, t) : closed ? closedShortLine(place, t) : placeLine(place, state, t, true));
+                    const name = call?.place ?? placeName(place, t);
                     // The state word ("Opens when…", Next, Done, live line) is the description,
                     // not the name: the button is named by the place alone.
-                    const describedBy = stateWord(place, state, t) ? `${uid}-state-${place.key}` : undefined;
+                    const word = door ? openDoorWord(place, t) : stateWord(place, state, t);
+                    const describedBy = word ? `${uid}-state-${place.key}` : undefined;
 
                     const handleClick = () => {
                         if (closed) {
@@ -827,8 +835,26 @@ const SpacesRail = ({
                         if (loading && !active) return;
                         tappedRef.current = null;
                         onSpaceSelect?.(PANE_BY_PLACE[place.key]);
-                        navigate(place.to);
+                        navigate(door?.to ?? place.to);
                     };
+
+                    // Row 8c: the element sign is its own link (/ether /air /water /fire /earth), a sibling of the
+                    // chip. Phone drawer and wide rail: 44×44. Collapsed or narrow rail: 24 px in the chip's corner (44 would cover the chip).
+                    const elementShortcut = (
+                        <ElementShortcut
+                            element={place.element}
+                            lit={quarterLit[place.element]}
+                            size={compact ? 14 : 16}
+                            hit={compact || !drawer ? 24 : 44}
+                            className={
+                                compact
+                                    ? "absolute left-[3px] top-[3px] z-10"
+                                    : drawer
+                                        ? "absolute right-9 top-1/2 -translate-y-1/2 z-10"
+                                        : "absolute left-0 top-0 z-10 lg:left-auto lg:right-9 lg:top-1/2 lg:-translate-y-1/2 lg:min-w-[44px] lg:min-h-[44px]"
+                            }
+                        />
+                    );
 
                     const chipButton = (
                         <button
@@ -837,6 +863,7 @@ const SpacesRail = ({
                             data-tour-id={tourIdFor(place.key)}
                             data-place={place.key}
                             data-place-state={loading ? "loading" : rawState}
+                            data-place-door={door?.id}
                             aria-current={active ? "page" : undefined}
                             aria-disabled={closed || (loading && !active) ? true : undefined}
                             aria-busy={loading ? true : undefined}
@@ -930,21 +957,9 @@ const SpacesRail = ({
                                 )}
                             </span>
 
-                            {/* §25.14: the quarter's sign, one per place. A sign, not a door: it takes no tap. */}
-                            <QuarterSign
-                                element={place.element}
-                                lit={quarterLit[place.element]}
-                                size={compact ? 14 : 16}
-                                className={
-                                    compact
-                                        ? "absolute left-[3px] top-[3px]"
-                                        : drawer
-                                            ? ""
-                                            : "absolute left-1 top-1 lg:static"
-                                }
-                            />
+                            {/* §25.14 sign: drawn beside the chip as a one-tap link to its element address (row 8c), never inside the button. */}
                             {!loading && <StateMark state={state} compact={compact} />}
-                            <span id={describedBy} className="sr-only">{stateWord(place, state, t)}</span>
+                            <span id={describedBy} className="sr-only">{word}</span>
 
                             {/* Active-state gold pip, hidden in compact (its left-edge
                                 position overflowed the slim 72px column). */}
@@ -959,8 +974,9 @@ const SpacesRail = ({
                     // The phone drawer has no hover and no room beside the chip: a tap shows the line under it.
                     if (drawer && closed) {
                         return (
-                            <div key={place.key}>
+                            <div key={place.key} className="relative">
                                 {chipButton}
+                                {elementShortcut}
                                 {tipOpen === place.key && (
                                     <p
                                         role="status"
@@ -980,8 +996,9 @@ const SpacesRail = ({
 
                     if (closed || compact) {
                         return (
+                          <div key={place.key} className="relative">
+                            {elementShortcut}
                             <Tooltip
-                                key={place.key}
                                 open={tipOpen === place.key}
                                 onOpenChange={(open) => {
                                     if (open) {
@@ -1034,10 +1051,16 @@ const SpacesRail = ({
                                     </div>
                                 </TooltipContent>
                             </Tooltip>
+                          </div>
                         );
                     }
 
-                    return chipButton;
+                    return (
+                        <div key={place.key} className="relative">
+                            {chipButton}
+                            {elementShortcut}
+                        </div>
+                    );
                 })}
                 </nav>
               </TooltipProvider>
@@ -1339,6 +1362,7 @@ const areEqual = (prev: SpacesRailProps, next: SpacesRailProps) => {
     if (prev.className !== next.className) return false;
     if (prev.pageOwnsBackground !== next.pageOwnsBackground) return false;
     // The place states arrive as a new array each render; compare by content.
+    if (prev.boardCall?.place !== next.boardCall?.place || prev.boardCall?.title !== next.boardCall?.title) return false;
     const prevStates = prev.placeStates || [];
     const nextStates = next.placeStates || [];
     if (prevStates.length !== nextStates.length) return false;

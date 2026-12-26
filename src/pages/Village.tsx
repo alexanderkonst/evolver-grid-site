@@ -13,7 +13,7 @@ import {
   sceneObjectPosition,
   type VillagePlace,
 } from "@/data/villagePlaces";
-import { PLACE_ROOMS } from "@/data/placeRooms";
+import { doorPlaceLine, openDoorLine, openDoorOf, openDoorWord } from "@/lib/placeRooms";
 import LeaveParticle from "@/components/game/LeaveParticle";
 import PlaceParticles from "@/components/game/PlaceParticles";
 import { hasParticleInvite, useVillageParticles } from "@/hooks/useVillageParticles";
@@ -41,9 +41,9 @@ import {
   type PlaceStateName,
 } from "@/lib/placeState";
 import { journeyOptionalWord } from "@/lib/journeyLabels";
-import { placeAlt, placeName, placeTagline, tr } from "@/lib/villageCopy";
+import { placeAlt, placeName as villageName, placeTagline, tr } from "@/lib/villageCopy";
 import { litQuarters } from "@/lib/quarters";
-import QuarterSign from "@/components/game/QuarterSign";
+import ElementShortcut from "@/components/game/ElementShortcut";
 import ElementCrystal from "@/components/game/ElementCrystal";
 import { crystalOfQuarter, type CrystalElement } from "@/lib/elementCrystals";
 import { displayName } from "@/lib/displayName";
@@ -105,7 +105,6 @@ const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
-const openDoorOf = (p: VillagePlace) => (PLACE_ROOMS[p.key] ?? []).find((r) => r.alwaysOpen);
 const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
 /**
  * Where a tap on a place leads. A closed place with an open door (the Market's Shop) leads straight through the door:
@@ -411,6 +410,10 @@ const Village = () => {
   // the move also waits for the session, so a guest never sees Reception flash before Save.
   const move = useVillageMove(sheet, save, ready && signedIn !== null) ?? null;
   const moveCopy = move ? nextMoveCopy(move, t) : null;
+  const call = move?.callId ? moveCopy : null;
+  const placeName = (p: VillagePlace) => p.key === "quest-board" && call ? call.place : villageName(p, t);
+  const stationLine = (p: VillagePlace, state: PlaceStateName) =>
+    p.key === "quest-board" && call ? call.title : doorPlaceLine(p, state, t, signedIn === true, playerName);
   // §25.4 step 1: one glow. Only the move's place reads `next`, the same as the rail and the pane row.
   const states: PlaceStateName[] = oneNextStates(VILLAGE_PLACES, VILLAGE_PLACES.map((p) => placeState(p, save)), move);
   // WP8 polish: until the save has loaded, no place says anything about progress. Every place draws open and
@@ -430,7 +433,7 @@ const Village = () => {
   // says so, in step with the next-move card, instead of «Not open yet».
   const gatedText = (p: VillagePlace, i?: number) =>
     ready && i !== undefined && shown[i] === "closed" && hasOpenDoor(p)
-      ? tr(t, `village.state.openDoor.${p.key}`, "Shop open")
+      ? openDoorWord(p, t)
       : ready && gatedByUnsavedTalent(p, save)
       ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
       : undefined;
@@ -604,7 +607,7 @@ const Village = () => {
   // A closed place whose door stands open does not say «Not open yet» over that door: it says what is open and
   // what waits, and its one action leads through the door (the Market: the Shop is open, the rest waits).
   const lastLine = lastPlace && lastDoor
-    ? tr(t, `village.doorLine.${lastPlace.key}`, "The Shop is open to everyone. The rest of the Market opens when your offer is saved.")
+    ? openDoorLine(lastPlace, t)
     : lastPlace && (lastState === "closed" || lastState === "live")
     ? placeLine(lastPlace, lastState, t, signedIn === true, playerName)
     : undefined;
@@ -693,14 +696,13 @@ const Village = () => {
                             className="vl-pin__link vl-pin__link--instrument"
                             data-testid="pin-instrument"
                             aria-haspopup="dialog"
-                            aria-label={placeName(p, t)}
+                            aria-label={placeName(p)}
                             onClick={openAirInstrument}
                             onMouseEnter={() => select(i)}
                             onFocus={() => select(i)}
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
+                            <span className="vl-pin__name">{placeName(p)}</span>
                           </button>
                         ) : shown[i] === "closed" && !hasOpenDoor(p) ? (
                           <a
@@ -715,8 +717,7 @@ const Village = () => {
                             onFocus={() => select(i)}
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
+                            <span className="vl-pin__name">{placeName(p)}</span>
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                           </a>
                         ) : (
@@ -730,14 +731,17 @@ const Village = () => {
                             onFocus={() => select(i)}
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(p, t)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
+                            <span className="vl-pin__name">{placeName(p)}</span>
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                             {signal(i)}
                             {isNew(p) ? <NewTag /> : null}
                             {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
                           </Link>
                         )}
+                        {/* Row 8c: the element sign is a one-tap link to its short address (/fire …), beside the place link, never in it. */}
+                        {!mobile ? (
+                          <ElementShortcut element={p.element} lit={quarterLit[p.element]} size={16} className="vl-pin__element" signClassName="vl-sign" />
+                        ) : null}
                         {/* Beside the link, not in it: a light leads nowhere. */}
                         <PresenceLights lights={presence[p.key]} variant="pin" />
                       </PlaceState>
@@ -778,7 +782,7 @@ const Village = () => {
               {moonSelected ? villageSkyMood(sky.phase, t) : active === VILLAGE_PLACES.length ? tr(t, "village.hall.inside", "Your session with Sasha, group or one to one.") : airNote && current?.key === "oracle"
                 ? airNote
                 : current && active !== null
-                  ? placeLine(current, shown[active], t, signedIn === true, playerName)
+                  ? stationLine(current, shown[active])
                   : tr(t, "village.choosePlace", "Choose a place")}
             </p>
           </div>
@@ -829,24 +833,28 @@ const Village = () => {
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
               {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
-                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
+                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""} ${mobile ? "has-element" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
                   {shown[i] === "closed" && !hasOpenDoor(p) ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
-                      <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      <span className="vl-list__name">{placeName(p)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
-                      <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
+                      <span className="vl-list__line">{stationLine(p, shown[i])}</span>
                     </a>
                   ) : (
                     <Link to={pinHref(p, shown[i])}>
-                      <span className="vl-list__name">{placeName(p, t)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      <span className="vl-list__name">{placeName(p)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
                       {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
-                      <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
+                      <span className="vl-list__line">{stationLine(p, shown[i])}</span>
                     </Link>
                   )}
+                  {/* Row 8c: the element sign is a one-tap link to its short address, beside the row's link, never in it. */}
+                  {mobile ? (
+                    <ElementShortcut element={p.element} lit={quarterLit[p.element]} size={16} className="vl-list__element" />
+                  ) : null}
                 </PlaceState>
               ))}
               <ExcaliburHallRow hall={hallShown} onOpen={openHall} />
@@ -857,7 +865,7 @@ const Village = () => {
         {lastPlace && (
           <section
             className={`vl-layer vl-place${place ? " is-on" : ""}`}
-            aria-label={placeName(lastPlace, t)}
+            aria-label={placeName(lastPlace)}
           >
             <Link className="vl-mono vl-back" to="/village">{tr(t, "village.backVillage", "← Village")}</Link>
             {/* §25.3: the scene and the second pane stand together; keyed by place, so every entry opens it afresh. */}
@@ -905,7 +913,7 @@ const Village = () => {
                       ? tr(t, `village.enterDoor.${lastPlace.key}`, "Enter the Shop")
                       : startGame && lastPlace.key === "reception"
                       ? tr(t, "intro.startGame", "START GAME")
-                      : t("village.enterPlace", { place: placeName(lastPlace, t), defaultValue: "Enter {{place}}" })
+                      : t("village.enterPlace", { place: placeName(lastPlace), defaultValue: "Enter {{place}}" })
                   }
                   data-intro-anchor={lastPlace.key === "reception" ? "start" : undefined}
                   onClick={(e) => leave(() => navigate(enterTo), e)}
@@ -945,8 +953,8 @@ const Village = () => {
                 ) : undefined
               }
             >
-              <h2>{placeName(lastPlace, t)}</h2>
-              {lastLine ? null : <p className="vl-place__line">{placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
+              <h2>{placeName(lastPlace)}</h2>
+              {lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}
             <SkyVeil light="night" />

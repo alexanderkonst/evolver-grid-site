@@ -340,6 +340,7 @@ import CommercialOS from "./pages/CommercialOS";
 import AiOsPage from "./modules/ai-os/AiOsPage";
 import AiOsPricingPage from "./modules/ai-os/pages/AiOsPricingPage";
 import AiOsBenchmark from "./pages/AiOsBenchmark";
+import { ELEMENT_ROUTE_LIST } from "@/data/elementRoutes";
 
 const PageLoader = () => (
   <div className="h-screen flex items-center justify-center bg-[#0a0a1a]">
@@ -616,6 +617,10 @@ const App = () => (
                   <Route path="/build/cockpit" element={<CockpitLanding />} />
                   {/* Issue #489: public Sovereign Founder Collective landing (copy v2), no auth, no shell. */}
                   <Route path="/collective" element={<CollectiveLanding />} />
+                  {/* Row 8c slice 1: the five short element addresses, redirects only. The old routes stay. */}
+                  {ELEMENT_ROUTE_LIST.map((r) => (
+                    <Route key={r.path} path={r.path} element={<Navigate to={r.to} replace />} />
+                  ))}
                   {/* Issue #663: public static Etalon page, English only, no auth/DB/AI, no shell. */}
                   <Route path="/etalon" element={<EtalonPage />} />
                   <Route path="/console/preview" element={<ConsolePreview />} />
@@ -967,6 +972,8 @@ const App = () => (
                   {/* OFFER Space (was Marketplace) */}
                   {/* The Shop's hall is open to everyone (a visitor looks around first); only the draft lives on the device (Phase A, no storage). */}
                   <Route path="/game/marketplace/shop" element={<ShopHall />} />
+                  {/* The word a player types for the Market: it lands in the Shop, the Market's door open to everyone (judge FAIL #3, row 4). */}
+                  <Route path="/market" element={<Navigate to="/game/marketplace/shop" replace />} />
                   <Route path="/game/marketplace/shop/open" element={<ShopOpen />} />
                   <Route path="/game/marketplace" element={<RequireAuth closedPlace="market"><MarketplaceSpace /></RequireAuth>} />
                   <Route path="/game/marketplace/my-products" element={<RequireAuth><MyProductsPage /></RequireAuth>} />
@@ -1082,6 +1089,8 @@ const App = () => (
                   <Route path="/next-move" element={<RequireAuth><CoreLoopHome /></RequireAuth>} />
                   <Route path="/next-move-v2" element={<RequireAuth><DailyLoopV2 /></RequireAuth>} />
                   <Route path="/map-classic" element={<RequireAuth><GameMap /></RequireAuth>} />
+                  {/* Row 7: the forum is the Village's Project Forum door; /village/forum opens it, not the map. */}
+                  <Route path="/village/forum" element={<Navigate to="/forum" replace />} />
                   {/* One element for map and place so the two layers can crossfade. */}
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
