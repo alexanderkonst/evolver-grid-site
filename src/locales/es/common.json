@@ -191,6 +191,13 @@
         "lineReturningNamed": "Te damos la bienvenida de nuevo, {{name}}. Descubre tu singularidad.",
         "alt": "Una gran escalera de mármol con faroles y velas sube hasta una puerta en arco que brilla en dorado cálido, con un dodecaedro de cristal resplandeciendo sobre ella en el cielo nocturno"
       },
+      "waterfall": {
+        "name": "Cascada",
+        "line": "Tu singularidad en una frase.",
+        "alt": "Un cofre cerrado junto a la cascada",
+        "open": "Abrir el cofre",
+        "empty": "Aún no has guardado tu frase de singularidad."
+      },
       "house": {
         "name": "Casa",
         "line": "Tu cristal, tu misión y tu archivo de guardado.",
@@ -247,6 +254,7 @@
       }
     },
     "closed": {
+      "waterfall": "Primero guarda tu talento",
       "house": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu cristal, tu misión y tu archivo de guardado.",
       "quest-board": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu próxima misión.",
       "cafe": "Se abre cuando tu misión está guardada. Dentro: gente por conocer, por trabajo o sin más.",
@@ -9974,6 +9982,7 @@
       "do": {
         "reception": "Encuentra tu talento principal.",
         "house": "Mira tu cristal, tu misión y tu archivo de guardado.",
+        "waterfall": "Abre tu cofre del tesoro.",
         "quest-board": "Elige tu próxima misión.",
         "cafe": "Conoce gente, por trabajo o simplemente.",
         "coworking": "Encuentra socios para el trabajo.",

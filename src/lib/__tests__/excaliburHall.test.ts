@@ -68,7 +68,7 @@ describe("where the door leads", () => {
 describe("the hall on the map", () => {
   it("is not one of the village's places, so no place changes its state", () => {
     expect(VILLAGE_PLACES.map((p) => p.key)).not.toContain("excalibur");
-    expect(VILLAGE_PLACES).toHaveLength(11);
+    expect(VILLAGE_PLACES).toHaveLength(12);
   });
   it("stands inside the map and clear of every other pin", () => {
     expect(HALL_SPOT.x).toBeGreaterThan(5);
