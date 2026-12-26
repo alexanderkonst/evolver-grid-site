@@ -9,7 +9,7 @@ import {
   type CallRow,
 } from "../moonCall";
 import { EMPTY_LINE_KNOWN, buildLine, type LineKnown } from "@/lib/uniquenessLine";
-import { EMPTY_KNOWN } from "@/lib/nextThing";
+import { EMPTY_KNOWN, nextThing } from "@/lib/nextThing";
 import { NEXT_THING_CATALOG } from "@/data/nextThingCatalog";
 import { cycleStartMs } from "@/modules/equilibrium/phasePlan";
 
@@ -245,5 +245,80 @@ describe("«Не моё» in the table: an expired row plus a marker", () => {
     expect(notMineStepId("course-consciousness-meets-science").length).toBeLessThanOrEqual(40);
     expect(isNotMineStepId(notMineStepId("x"))).toBe(true);
     expect(isNotMineStepId("rite-myth-door")).toBe(false);
+  });
+});
+
+// Issue #910 (row 5, part 2; card docs/tasks/R5b.md): the order of the rule, and the card that hangs.
+describe("pickNextThing: (a) the open call, (b) the line, (c) v1, in that order", () => {
+  const EXCALIBUR = line({ ...MYTH_DONE, missionTitle: "For founders", offerSaved: true });
+  const known = { ...EMPTY_KNOWN, topTalent: true, mythSaved: true, missionSaved: true };
+
+  it("(a) beats (b): an open call is the card even when the line stands on a different step", () => {
+    // The line says «mission», the open row is for «myth»: the open row wins.
+    const hanging = row({ id: "hang", item_id: "line-myth", node: "T4", status: "open" });
+    const pick = pickNextThing({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [hanging], now: NOW });
+    expect(pick).toMatchObject({ status: "this-moon", row: hanging, answer: null, item: { id: "line-myth" }, step: { id: "myth" } });
+  });
+
+  it("(a) beats (c): an open call is the card at Excalibur too, with the step it was offered at", () => {
+    const first = pickNextThing({ line: EXCALIBUR, known, history: [], now: NOW });
+    expect(first).toMatchObject({ status: "new", source: "v1" });
+    if (first.status !== "new") return;
+    const hanging = row({ id: "hang", item_id: first.item.id, node: first.item.node, kind: first.item.kind, status: "open" });
+    expect(pickNextThing({ line: EXCALIBUR, known, history: [hanging], now: NOW })).toMatchObject({
+      status: "this-moon",
+      row: hanging,
+      step: { id: "excalibur" },
+    });
+  });
+
+  it("(b) is read from the line: the step is the one the save leaves unfinished, whatever the v1 rule would say", () => {
+    const pick = pickNextThing({ line: line(MYTH_DONE), known, history: [], now: NOW });
+    expect(pick).toMatchObject({ status: "new", source: "line", step: { id: "mission" }, item: { id: "line-mission" } });
+  });
+
+  it("(c) is the v1 pick only where the line has no free door, and it is the same pick the v1 rule makes", () => {
+    const pick = pickNextThing({ line: EXCALIBUR, known, history: [], now: NOW });
+    const v1 = nextThing(known, [], NEXT_THING_CATALOG, new Date(NOW));
+    expect(v1.status).toBe("new");
+    if (pick.status !== "new" || v1.status !== "new") return;
+    expect(pick.source).toBe("v1");
+    expect(pick.item.id).toBe(v1.item.id);
+  });
+
+  it("(b) ties: lower Fibonacci price first; equal prices keep the line's order; the same state gives the same step", () => {
+    const [reveal, , , myth] = line();
+    const here = (n: typeof reveal, price: number) => ({ ...n, state: "here" as const, price });
+    const pick = (a: number, b: number) =>
+      pickNextThing({ line: [here(reveal, a), here(myth, b)], known: EMPTY_KNOWN, history: [], now: NOW });
+    expect(pick(8, 3)).toMatchObject({ step: { id: "myth" } });
+    expect(pick(3, 8)).toMatchObject({ step: { id: "reveal" } });
+    expect(pick(5, 5)).toMatchObject({ step: { id: "reveal" } });
+    expect(pick(5, 5)).toEqual(pick(5, 5));
+  });
+
+  it("the card hangs: with an unanswered row, no new item is picked for any place on the line, in any moon", () => {
+    const places = [
+      line(),
+      line({ topTalent: "The Weaver" }),
+      line(MYTH_DONE),
+      line({ ...MYTH_DONE, missionTitle: "For founders" }),
+      EXCALIBUR,
+    ];
+    for (const offered of [START + DAY, START - 3 * DAY, START - 70 * DAY]) {
+      const hanging = row({ id: "hang", item_id: "button-top-talent", status: "open", offered_at: iso(offered) });
+      for (const l of places) {
+        const pick = pickNextThing({ line: l, known, history: [hanging], now: NOW });
+        expect(pick.status, `a card offered ${(NOW - offered) / DAY} days ago`).toBe("this-moon");
+        if (pick.status === "this-moon") expect(pick.row).toBe(hanging);
+      }
+    }
+  });
+
+  it("the card is released only by Take or Later: after either, the next call is a new pick", () => {
+    for (const status of ["taken", "later"] as const) {
+      const answered = row({ id: "done", item_id: "line-mission", node: "T5", status, offered_at: iso(START - 40 * DAY), resolved_at: iso(START - 40 * DAY) });
+      expect(pickNextThing({ line: line(MYTH_DONE), known: EMPTY_KNOWN, history: [answered], now: NOW }).status).toBe("new");
+    }
   });
 });

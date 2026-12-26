@@ -117,7 +117,7 @@ export const INTRO_OVERLAYS: IntroOverlay[] = [
 export const INTRO_ELEMENTS = [
   { key: "body", x: 14, name: "Body", element: "Earth", line: "Vitality and foundation" },
   { key: "emotions", x: 32, name: "Emotions", element: "Water", line: "Mastery of inner weather" },
-  { key: "uniqueness", x: 50, name: "Uniqueness", element: "Aether", line: "Your unique gift, refracted into the world" },
+  { key: "uniqueness", x: 50, name: "Uniqueness", element: "Ether", line: "Your unique gift, refracted into the world" },
   { key: "mind", x: 68.5, name: "Mind", element: "Air", line: "Clarity and perception" },
   { key: "spirit", x: 87, name: "Spirit", element: "Fire", line: "The fire that moves you" },
 ] as const;

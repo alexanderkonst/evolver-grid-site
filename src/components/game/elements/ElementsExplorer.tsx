@@ -74,7 +74,7 @@ export const ElementPanel = ({ def }: { def: ElementDef | null }) => {
             {FIFTH_ELEMENT_HEADLINE}
           </h2>
           <p className="text-base leading-relaxed mb-1">
-            Uniqueness is Aether: {def.meaning}.
+            Uniqueness is Ether: {def.meaning}.
           </p>
           <p className="text-sm leading-relaxed" style={mutedText}>
             {FIFTH_ELEMENT_LINE}

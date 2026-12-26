@@ -28,7 +28,7 @@ describe("five elements: canon mapping (game_of_being_you.md §2)", () => {
     expect(row("emotions")).toEqual(["Emotions", "icosahedron", "Water"]);
     expect(row("mind")).toEqual(["Mind", "octahedron", "Air"]);
     expect(row("spirit")).toEqual(["Spirit", "tetrahedron", "Fire"]);
-    expect(row("uniqueness")).toEqual(["Uniqueness", "dodecahedron", "Aether"]);
+    expect(row("uniqueness")).toEqual(["Uniqueness", "dodecahedron", "Ether"]);
   });
 
   it("puts the dodecahedron in the center and orbits the other four", () => {
@@ -72,10 +72,10 @@ describe("ElementsExplorer", () => {
     expect(html).toContain("Open the Mind path");
   });
 
-  it("opens the center with the Aether line and the fifth-element headline, no path button", () => {
+  it("opens the center with the Ether line and the fifth-element headline, no path button", () => {
     const html = render(<ElementsExplorer initialSelected="uniqueness" />);
     expect(html).toContain(FIFTH_ELEMENT_HEADLINE);
-    expect(html).toContain("Aether");
+    expect(html).toContain("Ether");
     expect(html).toContain("your unique gift, refracted into the world");
     expect(html).not.toContain("/game/learn/path/");
   });

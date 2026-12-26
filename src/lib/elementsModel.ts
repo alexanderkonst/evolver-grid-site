@@ -38,7 +38,7 @@ export const CENTER: ElementDef = {
   id: "uniqueness",
   path: "Uniqueness",
   solid: "dodecahedron",
-  element: "Aether",
+  element: "Ether",
   meaning: "your unique gift, refracted into the world",
   pathId: null,
   colorVar: "--scene-accent",
