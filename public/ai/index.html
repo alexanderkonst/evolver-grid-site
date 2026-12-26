@@ -43,20 +43,6 @@
         fill: var(--text-primary);
         font: var(--type-heading);
       }
-      /* hark.css sets .cards to display: grid, which would beat the browser's [hidden]. */
-      .cards[hidden] { display: none; }
-      .x-shot {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        aspect-ratio: 4 / 3;
-        margin-bottom: 16px;
-        border: 1px dashed var(--stroke-primary);
-        border-radius: var(--r-s);
-        background: var(--fill-primary-on);
-        color: var(--text-secondary);
-        font: var(--type-small);
-      }
       .x-sub {
         margin: 40px 0 12px;
         font: var(--type-heading);
@@ -234,22 +220,6 @@
           </div>
           <p class="fineprint">Roast (see your potential for growth) + Integral synthesis (wholeness) = Combo «Growth potential».</p>
           <div class="prose"><p>Every button is a spell from the holonic app store, loaded into your AI: a console and an RPG spellbook in one.</p></div>
-          <!-- Three screens of the player's own Console. Hidden until the real screenshots exist (row 9, judge 2026-12-25 20:30 MST):
-               put an <img> in each .x-shot and remove `hidden`. -->
-          <div class="cards" hidden>
-            <div>
-              <div class="x-shot" role="img" aria-label="Screenshot placeholder">Screenshot coming</div>
-              <h3>Part of your signal profile</h3>
-            </div>
-            <div>
-              <div class="x-shot" role="img" aria-label="Screenshot placeholder">Screenshot coming</div>
-              <h3>The story you live by</h3>
-            </div>
-            <div>
-              <div class="x-shot" role="img" aria-label="Screenshot placeholder">Screenshot coming</div>
-              <h3>What you are here to do</h3>
-            </div>
-          </div>
         </section>
 
         <section class="section" id="holomaps" data-nav="Holomaps">
