@@ -197,6 +197,7 @@ interface SpacesRailProps {
      * not the rail's order once places are grouped by quarter: read it with `railState`.
      * Absent = every place reads open, which is what a rail rendered before the save loads shows.
      */
+    boardCall?: { place: string; title: string };
     placeStates?: PlaceStateName[];
     /**
      * The save has not loaded yet (issue #443 A1): every place is drawn in one neutral, dimmed
@@ -252,6 +253,7 @@ interface SpacesRailProps {
 
 const SpacesRail = ({
     activePlace = null,
+    boardCall,
     placeStates,
     placesLoading = false,
     onSpaceSelect,
@@ -811,8 +813,9 @@ const SpacesRail = ({
                     // opacity, the marker, no aria-disabled. (Issue #443 wave 3, item 3.)
                     const closed = rawState === "closed" && !active;
                     // The lock tooltip uses the short form when a place has one («Opens with your first sale.»).
-                    const line = closed ? closedShortLine(place, t) : placeLine(place, state, t, true);
-                    const name = placeName(place, t);
+                    const call = place.key === "quest-board" ? boardCall : undefined;
+                    const line = call?.title ?? (closed ? closedShortLine(place, t) : placeLine(place, state, t, true));
+                    const name = call?.place ?? placeName(place, t);
                     // The state word ("Opens when…", Next, Done, live line) is the description,
                     // not the name: the button is named by the place alone.
                     const describedBy = stateWord(place, state, t) ? `${uid}-state-${place.key}` : undefined;
@@ -1339,6 +1342,7 @@ const areEqual = (prev: SpacesRailProps, next: SpacesRailProps) => {
     if (prev.className !== next.className) return false;
     if (prev.pageOwnsBackground !== next.pageOwnsBackground) return false;
     // The place states arrive as a new array each render; compare by content.
+    if (prev.boardCall?.place !== next.boardCall?.place || prev.boardCall?.title !== next.boardCall?.title) return false;
     const prevStates = prev.placeStates || [];
     const nextStates = next.placeStates || [];
     if (prevStates.length !== nextStates.length) return false;

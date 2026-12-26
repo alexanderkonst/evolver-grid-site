@@ -223,7 +223,8 @@ test.describe("DoD 5 · closed rooms are aria-disabled with a lock line", () => 
 });
 
 test.describe("DoD 6 · «Your next move» on a closed place is enabled and states its result", () => {
-  for (const place of ["quest-board", "house"]) {
+  // The Quest Board is not here: it is open to every guest (row 5, #923), so it has ENTER, not a closed place's next move.
+  for (const place of ["workshop", "house"]) {
     test(`/village/${place}`, async ({ page }, info) => {
       await openGuest(page, `/village/${place}`);
       const move = page.locator(".vl-place a.vl-newcomer");
@@ -241,6 +242,32 @@ test.describe("DoD 6 · «Your next move» on a closed place is enabled and stat
       await shot(page, info, `${place}-next-move`);
     });
   }
+});
+
+test.describe("Row 5 · the Quest Board is open to a guest and the move has one name", () => {
+  test("/village: the Quest Board station is a link, not «Not open yet»", async ({ page }) => {
+    await openGuest(page, "/village");
+    // A wide screen draws pins, a phone the list; one of them shows the station.
+    const door = page.locator('.vl-pins a[href="/village/quest-board"], .vl-list a[href="/village/quest-board"]').locator("visible=true");
+    await expect(door).toHaveCount(1);
+    await expect(door).not.toHaveAttribute("aria-disabled", "true");
+    await expect(door).not.toContainText(/not open yet/i);
+    await expect(door.locator("xpath=ancestor::li[1]")).not.toHaveAttribute("data-place-state", "closed");
+  });
+
+  test("/village/quest-board: ENTER is enabled and goes to the move; the pane row, the pin and the card share one name", async ({ page }) => {
+    await openGuest(page, "/village/quest-board");
+    const enter = page.locator(".vl-place .vl-enter");
+    await expect(enter).toHaveCount(1);
+    await expect(enter).not.toHaveAttribute("aria-disabled", "true");
+    await expect(enter).toHaveAttribute("href", /^\/\S+/);
+    await openPane(page);
+    const next = page.locator('#vl-rooms .vl-rooms__row[data-room-state="next"]');
+    await expect(next, "one glowing row").toHaveCount(1);
+    const name = ((await next.locator(".vl-rooms__label").textContent()) ?? "").trim();
+    expect(name.length, "the row has a name").toBeGreaterThan(0);
+    await expect(page.locator(".vl-place h2"), "the place scene is headed by the same name").toHaveText(name);
+  });
 });
 
 test.describe("DoD 7 · no pane text under the Hide toggle or the «Chat with us» launcher", () => {
