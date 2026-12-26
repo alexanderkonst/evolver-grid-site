@@ -10893,7 +10893,7 @@
   },
   "consolePreview": {
     "title": "Vista previa de la Consola",
-    "body": "Una muestra de la Consola con dos tarjetas de ejemplo. No son tus resultados y aquí nada llama al modelo. Toca el cristal y luego la pestaña Consola."
+    "body": "Una muestra de la Consola. Toca el cristal: Éter, Agua, Fuego y Tierra se abren alrededor de «Aire · Mi IA». Toca «Aire · Mi IA» y luego la pestaña Consola para ver dos tarjetas de ejemplo. No son tus resultados y aquí nada llama al modelo."
   },
   "moonCall": {
     "fallback": {
