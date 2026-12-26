@@ -2,7 +2,8 @@
    Uses only the tokens of /prisms/hark.css; no new colors. Scoped under .hm. */
 .hm { display: grid; gap: 20px; min-width: 0; }
 .hm [hidden] { display: none !important; }
-.hm button { font: inherit; color: inherit; }
+/* Zero specificity: the reset must not outrank .hm-go, .hm-step & co (judge 2026-12-25: Next label was invisible). */
+:where(.hm button) { font: inherit; color: inherit; }
 
 /* Family entrance */
 .hm-family { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
@@ -32,12 +33,13 @@
 .hm-all:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
 .hm-mapname { font: var(--type-label); color: var(--text-secondary); }
 
-.hm-steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-.hm-steps li { flex: none; }
+/* The rail wraps: every portion stays reachable and no chip is cut (judge 2026-12-25: «9 Bottlene...», chips 10 to 12). */
+.hm-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0 0 6px; list-style: none; }
+.hm-steps li { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .hm-step {
   display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 4px 12px; cursor: pointer;
   border-radius: 999px; border: 1px solid var(--stroke-primary); background: transparent;
-  font: var(--type-tag); color: var(--text-secondary); white-space: nowrap;
+  font: var(--type-tag); color: var(--text-secondary); max-width: 100%; text-align: left;
 }
 .hm-step__n { font-variant-numeric: tabular-nums; }
 .hm-step.is-seen { color: var(--text-primary); }
