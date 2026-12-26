@@ -58,6 +58,7 @@ import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor"
 import IntroSequence from "@/components/game/IntroSequence";
 import YourAiInstrument from "@/components/game/YourAiInstrument";
 import { requestInstrumentOpen } from "@/lib/instrument/openRequest";
+import { useAirNote } from "@/lib/instrument/useAirNote";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import { HALL_SPOT } from "@/lib/excaliburHall";
@@ -534,24 +535,26 @@ const Village = () => {
   }, [place]);
 
   // The My AI pin opens the carried instrument; if it is not carried for this player yet, say so on the tap.
-  const [airNote, setAirNote] = useState<string | null>(null);
+  // The line closes on a second tap, on Escape and when the player moves to another place (row 9, judge 2026-12-25).
+  const { note: airNote, toggle: toggleAirNote, clear: clearAirNote } = useAirNote();
   const openAirInstrument = useCallback(() => {
     if (requestInstrumentOpen()) {
-      setAirNote(null);
+      clearAirNote();
       return;
     }
-    setAirNote(
+    toggleAirNote(
       t("instrument.notYet", {
         defaultValue: "Your instrument is carried once your top talent, mission and assets are saved. Until then, your next move is below.",
       }),
     );
-  }, [t]);
+  }, [t, toggleAirNote, clearAirNote]);
 
   const select = useCallback((i: number, focus = false) => {
+    if (VILLAGE_PLACES[i]?.key !== "oracle") clearAirNote();
     setMoonSelected(false);
     setActive(i);
     if (focus) pinRefs.current[i]?.focus({ preventScroll: true });
-  }, []);
+  }, [clearAirNote]);
 
   // Keyboard. Map: arrows move between places, Enter opens (like the title menu).
   // Place: Enter goes in, Escape returns to the map.
@@ -762,7 +765,7 @@ const Village = () => {
             <SkyMoon sky={sky} />
             {/* The biological clock (#385): a compact watch in the map's top-right corner; its card
                 (views 2–3, with the player's Moon Focus) drops down over the map. */}
-            <MoonDial className="vl-watch" onPush={setClockPush} onTap={() => { setActive(null); setAirNote(null); setMoonSelected(true); }} />
+            <MoonDial className="vl-watch" onPush={setClockPush} onTap={() => { setActive(null); clearAirNote(); setMoonSelected(true); }} />
           </div>
 
           <div className={`vl-foot vl-intro${moonSelected ? " is-moon" : ""}`}>
