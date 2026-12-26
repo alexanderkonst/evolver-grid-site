@@ -27,11 +27,11 @@ type Copy = { moonCall: { eyebrow: string; whyNow: string; take: string; later: 
 const copy = (l: Lang): Copy =>
   JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "..", "src", "locales", l, "common.json"), "utf8"));
 
-/** The line step each language names, from src/lib/uniquenessLine.ts. */
+/** The line step each language names, from src/lib/uniquenessLine.ts (Excalibur: its title while the sword is still in the stone, #955). */
 const STEP: Record<"reveal" | "mission" | "excalibur", Record<Lang, string>> = {
   reveal: { en: "Gift named", ru: "Дар назван", es: "Don nombrado" },
   mission: { en: "Who it is for", ru: "Известно, для кого", es: "Se sabe para quién" },
-  excalibur: { en: "Excalibur drawn", ru: "Excalibur вытащен", es: "Excalibur extraída" },
+  excalibur: { en: "Draw Excalibur", ru: "Вытащить Excalibur", es: "Sacar Excalibur" },
 };
 
 const phone = { width: 375, height: 812 };

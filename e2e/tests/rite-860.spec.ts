@@ -14,6 +14,9 @@ import { signInAsMock } from "../helpers/signedIn";
  * Signed in with no network: every backend request is answered here, `module_choices` lives in memory.
  */
 
+/** The kept sentence on /path. Not `.ul__said--ahead`: that is the stem «Теперь я могу…» on a rite not walked yet (#955). */
+const KEPT = ".ul__said:not(.ul__said--ahead)";
+
 type Row = { step_id: string; choice_text: string; created_at: string; user_id: string };
 
 const SIZES = [
@@ -113,8 +116,10 @@ for (const size of SIZES) {
 
       // 5: the sentence is on the Uniqueness line.
       await page.goto("/ru/path");
-      const said = page.locator(".ul__said");
+      const said = page.locator(KEPT);
       await expect(said).toContainText("Теперь я могу сказать, ради чего я работаю", { timeout: 20_000 });
+      // The mission is not walked yet: its node carries the stem and leads to its rite.
+      await expect(page.locator('[data-rite-hint="mission"]')).toHaveAttribute("href", /\/ru\/rite\/mission$/);
       await said.scrollIntoViewIfNeeded();
       await shot(page, info, `rite-myth-on-line-${size.name}`);
     });
@@ -147,7 +152,7 @@ for (const size of SIZES) {
       await shot(page, info, `rite-mission-done-${size.name}`);
 
       await page.goto("/path");
-      await expect(page.locator(".ul__said")).toContainText("Now I can name the one person my gift is for");
+      await expect(page.locator(KEPT)).toContainText("Now I can name the one person my gift is for");
       await expect(page.locator(".ul__said-date")).toHaveText(/\d/);
       await page.goto("/es/rite/myth");
       await beat(page, "door");
