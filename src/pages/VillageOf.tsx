@@ -207,6 +207,23 @@ export const VillageMap = ({ village }: { village: VillageRecord }) => {
             <SkyMoon sky={sky} />
             {village.moon_dial.enabled && <MoonDial className="vl-watch" />}
           </div>
+          {/* Phone (≤767px): the imported Village.css turns the pins' links off (pointer-events: none) and the list is the menu,
+              exactly as in the Village. Hidden on desktop by `.vl-list { display: none }`. Rows are ≥44px tall (18px padding + the name). */}
+          <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")} data-testid="village-of-list">
+            <ul>
+              {places.map((entry) => {
+                const place = getVillagePlace(entry.place_key);
+                if (!place) return null;
+                return (
+                  <li key={entry.place_key} data-place={entry.place_key}>
+                    <Link to={`/village/${entry.place_key}`}>
+                      <span className="vl-list__name">{placeName(place, t)}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
           <p className="vl-mono" style={{ position: "absolute", zIndex: 3, left: "clamp(24px, 4vw, 64px)", bottom: 24 }}>
             <Link to="/village">{tr(t, "village.of.back", "← The Digital Village")}</Link>
           </p>
