@@ -13,7 +13,7 @@ import {
   sceneObjectPosition,
   type VillagePlace,
 } from "@/data/villagePlaces";
-import { PLACE_ROOMS } from "@/data/placeRooms";
+import { doorPlaceLine, openDoorLine, openDoorOf, openDoorWord } from "@/lib/placeRooms";
 import LeaveParticle from "@/components/game/LeaveParticle";
 import PlaceParticles from "@/components/game/PlaceParticles";
 import { hasParticleInvite, useVillageParticles } from "@/hooks/useVillageParticles";
@@ -105,7 +105,6 @@ const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
-const openDoorOf = (p: VillagePlace) => (PLACE_ROOMS[p.key] ?? []).find((r) => r.alwaysOpen);
 const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
 /**
  * Where a tap on a place leads. A closed place with an open door (the Market's Shop) leads straight through the door:
@@ -430,7 +429,7 @@ const Village = () => {
   // says so, in step with the next-move card, instead of «Not open yet».
   const gatedText = (p: VillagePlace, i?: number) =>
     ready && i !== undefined && shown[i] === "closed" && hasOpenDoor(p)
-      ? tr(t, `village.state.openDoor.${p.key}`, "Shop open")
+      ? openDoorWord(p, t)
       : ready && gatedByUnsavedTalent(p, save)
       ? tr(t, "village.state.gated", "Opens when your top talent is saved to your account")
       : undefined;
@@ -604,7 +603,7 @@ const Village = () => {
   // A closed place whose door stands open does not say «Not open yet» over that door: it says what is open and
   // what waits, and its one action leads through the door (the Market: the Shop is open, the rest waits).
   const lastLine = lastPlace && lastDoor
-    ? tr(t, `village.doorLine.${lastPlace.key}`, "The Shop is open to everyone. The rest of the Market opens when your offer is saved.")
+    ? openDoorLine(lastPlace, t)
     : lastPlace && (lastState === "closed" || lastState === "live")
     ? placeLine(lastPlace, lastState, t, signedIn === true, playerName)
     : undefined;
@@ -778,7 +777,7 @@ const Village = () => {
               {moonSelected ? villageSkyMood(sky.phase, t) : active === VILLAGE_PLACES.length ? tr(t, "village.hall.inside", "Your session with Sasha, group or one to one.") : airNote && current?.key === "oracle"
                 ? airNote
                 : current && active !== null
-                  ? placeLine(current, shown[active], t, signedIn === true, playerName)
+                  ? doorPlaceLine(current, shown[active], t, signedIn === true, playerName)
                   : tr(t, "village.choosePlace", "Choose a place")}
             </p>
           </div>
@@ -844,7 +843,7 @@ const Village = () => {
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
                       {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
-                      <span className="vl-list__line">{placeLine(p, shown[i], t, signedIn === true, playerName)}</span>
+                      <span className="vl-list__line">{doorPlaceLine(p, shown[i], t, signedIn === true, playerName)}</span>
                     </Link>
                   )}
                 </PlaceState>
