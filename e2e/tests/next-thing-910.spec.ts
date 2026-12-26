@@ -23,9 +23,15 @@ const LANGS = ["en", "ru", "es"] as const;
 type Lang = (typeof LANGS)[number];
 const prefix = (l: Lang) => (l === "en" ? "" : `/${l}`);
 
-type Copy = { moonCall: { eyebrow: string; whyNow: string; take: string; later: string; fallback: Record<string, string> } };
+type Copy = { moonCall: { eyebrow: string; whyNow: string; take: string; later: string; fallbackWhy: string } };
 const copy = (l: Lang): Copy =>
   JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "..", "src", "locales", l, "common.json"), "utf8"));
+
+/** «why now» with no model: the locale's sentence with this step's own «Когда» and «Стало» in the two blanks. */
+const fallbackShape = (l: Lang): RegExp => {
+  const parts = copy(l).moonCall.fallbackWhy.split(/\{\{(?:when|now)\}\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`^${parts.join(".+")}$`);
+};
 
 /** The line step each language names, from src/lib/uniquenessLine.ts. */
 const STEP: Record<"reveal" | "mission" | "excalibur", Record<Lang, string>> = {
@@ -41,15 +47,16 @@ async function noSideScroll(page: Page) {
   expect(over, "no sideways scroll at 375 px").toBeLessThanOrEqual(1);
 }
 
-/** One card, its step, its words in `l`, the fixed sentence of the kind, two 44 px answers. */
+/** One card, its step, its words in `l`, the step's own «why now», two 44 px answers. */
 async function expectCard(page: Page, l: Lang, step: keyof typeof STEP, kind: string) {
   const c = copy(l).moonCall;
   const card = page.locator(".qb__call");
   await expect(card, "one card, never two").toHaveCount(1, { timeout: 20_000 });
   await expect(card.getByRole("heading", { level: 2 })).toHaveText(STEP[step][l]);
-  await expect(card.locator(".qb__call-eyebrow")).toHaveText(c.eyebrow);
+  await expect(page.locator(".qb__head h1")).toHaveText(c.eyebrow);
   await expect(card.getByText(c.whyNow, { exact: true })).toBeVisible();
-  await expect(card.locator(".qb__call-why")).toContainText(c.fallback[kind]);
+  const why = ((await card.locator(".qb__call-why").textContent()) ?? "").replace(c.whyNow, "").trim();
+  expect(why, "the step's own words, not a generic line").toMatch(fallbackShape(l));
   const take = card.getByRole("link", { name: new RegExp(c.take) });
   const later = card.getByRole("button", { name: c.later });
   for (const control of [take, later]) {
@@ -104,6 +111,9 @@ test.describe("one next thing · 375 px · guest", () => {
     await page.locator(".qb__call").getByRole("button", { name: "Later" }).click();
     await expect(page.locator(".qb__call")).toHaveAttribute("data-moon-call", "later");
     await expect(page.locator(".qb__call")).toHaveCount(1);
+    // One name: the heading and the rail chip still say «This moon's call» after Later.
+    await expect(page.locator(".qb__head h1")).toHaveText("This moon's call");
+    await expect(page.locator('nav[aria-label="Village"] button[data-place-state="next"]').first()).toHaveAttribute("aria-label", "This moon's call");
     expect(await rows(page)).toHaveLength(1);
   });
 });
@@ -157,11 +167,11 @@ base.describe("one next thing · 375 px · signed in", () => {
       await baseExpect(card).toHaveCount(1, { timeout: 20_000 });
       await baseExpect(card.getByRole("heading", { level: 2 })).toHaveText(STEP.excalibur[l]);
       const c = copy(l).moonCall;
-      await baseExpect(card.locator(".qb__call-eyebrow")).toHaveText(c.eyebrow);
+      await baseExpect(page.locator(".qb__head h1")).toHaveText(c.eyebrow);
       await baseExpect(card.locator(".qb__call-why")).toContainText(c.whyNow);
-      // One of the five fixed sentences, in this language: the one of the picked item's type.
+      // The step's own sentence, in this language.
       const why = ((await card.locator(".qb__call-why").textContent()) ?? "").replace(c.whyNow, "").trim();
-      baseExpect(Object.values(c.fallback)).toContain(why);
+      baseExpect(why).toMatch(fallbackShape(l));
       baseExpect(minted, "exactly one row minted, from the v1 catalog").toHaveLength(1);
       baseExpect(minted[0]).not.toMatch(/^line-/);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

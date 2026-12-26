@@ -17,7 +17,8 @@ export default function PlayerNextMoveCard() {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold text-[#2c3150]">{tr(t, "village.nextMove", "Your next move")}</h2>
+      {/* The call names itself below: one name. */}
+      {move.callId ? null : <h2 className="text-lg font-semibold text-[#2c3150]">{tr(t, "village.nextMove", "Your next move")}</h2>}
       <div className="rounded-xl border-2 border-[#c8b7d8] bg-[#c8b7d8]/10 p-6">
         <h3 className="text-lg font-semibold text-[#2c3150] mb-1">
           {copy.place}

@@ -822,7 +822,7 @@ const SpacesRail = ({
                     const name = call?.place ?? placeName(place, t);
                     // The state word ("Opens when…", Next, Done, live line) is the description,
                     // not the name: the button is named by the place alone.
-                    const word = door ? openDoorWord(place, t) : stateWord(place, state, t);
+                    const word = door ? openDoorWord(place, t) : call ? "" : stateWord(place, state, t);
                     const describedBy = word ? `${uid}-state-${place.key}` : undefined;
 
                     const handleClick = () => {

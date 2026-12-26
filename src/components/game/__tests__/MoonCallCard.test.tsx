@@ -16,8 +16,8 @@ import es from "@/locales/es/common.json";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, opts?: { defaultValue?: string; date?: string }) =>
-      (opts?.defaultValue ?? key).replace("{{date}}", opts?.date ?? ""),
+    t: (key: string, opts?: Record<string, string>) =>
+      (opts?.defaultValue ?? key).replace(/\{\{(\w+)\}\}/g, (_, k: string) => opts?.[k] ?? ""),
     i18n: { resolvedLanguage: "en" },
   }),
 }));
@@ -90,13 +90,38 @@ describe("MoonCallCard", () => {
     expect(onAnswer).toHaveBeenCalledWith("taken");
   });
 
-  it("answered «taken»: Open does not re-record; Later edits the same answer", () => {
+  it("answered «taken»: Open does not re-record, and «Later» is gone", () => {
     const onAnswer = renderCard(view({ answer: "taken" }));
     expect(screen.getByRole("status").textContent).toMatch(/You took this call/);
     fireEvent.click(screen.getByRole("link", { name: /Open/ }));
     expect(onAnswer).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Later" }));
-    expect(onAnswer).toHaveBeenCalledWith("later");
+    expect(screen.queryByRole("button", { name: "Later" })).toBeNull();
+  });
+
+  it("with no model sentence, «why now» is this step's own «Когда» and «Стало»", () => {
+    renderCard(view());
+    const why = document.querySelector(".qb__call-why")!.textContent ?? "";
+    expect(why).toContain(mission.when);
+    expect(why).toContain(mission.now);
+    expect(why).not.toMatch(/concrete action/);
+  });
+
+  it("two steps get two different fallback sentences", () => {
+    const reveal = buildLine(EMPTY_LINE_KNOWN, "en").find((n) => n.id === "reveal")!;
+    renderCard(view({ step: reveal }));
+    const first = document.querySelector(".qb__call-why")!.textContent;
+    cleanup();
+    renderCard(view());
+    expect(document.querySelector(".qb__call-why")!.textContent).not.toBe(first);
+  });
+
+  it("the page may name the call: the card then carries no second name", () => {
+    render(
+      <MemoryRouter>
+        <MoonCallCard named call={view()} busy={false} onAnswer={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText("This moon's call")).toBeNull();
   });
 
   it("a step done this moon reads «Done» and asks nothing", () => {
@@ -129,9 +154,10 @@ describe("moonCall copy: EN, RU and ES carry the same keys", () => {
       expect(es.moonCall[k], `es ${k}`).toBeTruthy();
     }
     for (const { moonCall } of [en, ru, es]) {
-      expect(Object.keys(moonCall.fallback).sort()).toEqual(["button", "course", "infographic", "person", "practice"]);
-      for (const sentence of Object.values(moonCall.fallback)) expect(sentence).toMatch(/^[^.!?]+[.]$/);
+      expect(moonCall.fallbackWhy).toContain("{{when}}");
+      expect(moonCall.fallbackWhy).toContain("{{now}}");
     }
+    expect(ru.moonCall.take).toBe("Взять");
     expect(ru.moonCall.next).toContain("{{date}}");
     expect(es.moonCall.next).toContain("{{date}}");
   });

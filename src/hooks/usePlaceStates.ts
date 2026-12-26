@@ -43,7 +43,8 @@ export const useVillageMove = (sheet: ReturnType<typeof useCharacterSheet>, save
   const enabled = ready && !sheet.loadFailed && !awaitingSave(save);
   const { state } = useMoonCall(sheet, enabled, true);
   if (!ready || (enabled && state.status === "loading")) return undefined;
-  const call = state.status === "ready" && !state.call.answer ? state.call : null;
+  // The call keeps its one name and its glow after Take or Later; it lets go once its step is done.
+  const call = state.status === "ready" && !(state.call.answer && state.call.step.state === "shown") ? state.call : null;
   return nextMove(VILLAGE_PLACES, save, call ? {
     id: call.item.id, route: call.item.route,
     title: callTitle(call.item, toLineLang(i18n.resolvedLanguage)), result: call.step.now,

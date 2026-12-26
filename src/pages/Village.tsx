@@ -411,6 +411,8 @@ const Village = () => {
   const move = useVillageMove(sheet, save, ready && signedIn !== null) ?? null;
   const moveCopy = move ? nextMoveCopy(move, t) : null;
   const call = move?.callId ? moveCopy : null;
+  // One move, one name: the call's own while the call is the move.
+  const moveName = move?.callId ? tr(t, "moonCall.eyebrow", "This moon's call") : tr(t, "village.nextMove", "Your next move");
   const placeName = (p: VillagePlace) => p.key === "quest-board" && call ? call.place : villageName(p, t);
   const stationLine = (p: VillagePlace, state: PlaceStateName) =>
     p.key === "quest-board" && call ? call.title : doorPlaceLine(p, state, t, signedIn === true, playerName);
@@ -800,8 +802,9 @@ const Village = () => {
                 <p className="vl-mono vl-move__changed" role="status">{changesLine}</p>
               ) : null}
               {move && moveCopy ? (
-                <aside className="vl-move__card" aria-label={tr(t, "village.nextMove", "Your next move")} data-kind={move.kind}>
-                  <p className="vl-mono vl-move__eyebrow">{tr(t, "village.nextMove", "Your next move")}</p>
+                <aside className="vl-move__card" aria-label={moveName} data-kind={move.kind}>
+                  {/* The call's name is the place line below; one name, not an eyebrow and a place. */}
+                  {move.callId ? null : <p className="vl-mono vl-move__eyebrow">{moveName}</p>}
                   <p className="vl-move__where">
                     <span className="vl-move__place">{moveCopy.place}</span>
                     {/* The place is named once: skip the title when it only repeats the place (see moveTitle). */}
@@ -944,7 +947,7 @@ const Village = () => {
                   <ClosedNextMove
                     key={guestResult ? "save" : "move"}
                     hasResult={signedIn === false && guestResult}
-                    label={`${tr(t, "village.nextMove", "Your next move")}: ${moveCopy.title}`}
+                    label={`${moveName}: ${moveCopy.title}`}
                     gives={moveCopy.result}
                     to={move.to}
                     onGo={(e) => leave(() => navigate(move.to), e)}
