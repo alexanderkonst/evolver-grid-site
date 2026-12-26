@@ -84,6 +84,13 @@
         "Harvest": "Cosecha"
       }
     },
+    "elementShortcut": {
+      "ether": "Éter: Casa",
+      "air": "Aire: Mi IA",
+      "water": "Agua: Encuentros",
+      "fire": "Fuego: Academia",
+      "earth": "Tierra: Colectivo"
+    },
     "quarter": {
       "ether": {
         "name": "Barrio del éter"

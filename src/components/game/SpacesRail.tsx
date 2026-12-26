@@ -19,7 +19,7 @@ import { closedLine, closedShortLine, placeLine, type PlaceStateName } from "@/l
 import { placeName, stateWordText, tr } from "@/lib/villageCopy";
 import { PANE_BY_PLACE, RAIL_PLACES, railState, tourIdFor } from "@/lib/railPlaces";
 import { litQuarters } from "@/lib/quarters";
-import QuarterSign from "@/components/game/QuarterSign";
+import ElementShortcut from "@/components/game/ElementShortcut";
 import { VILLAGE_PLACES, type VillagePlace, type VillagePlaceKey } from "@/data/villagePlaces";
 import { OPEN_CHAT_EVENT } from "@/components/ChatLauncher";
 import { supabase } from "@/integrations/supabase/client";
@@ -830,6 +830,24 @@ const SpacesRail = ({
                         navigate(place.to);
                     };
 
+                    // Row 8c: the element sign is its own link (/ether /air /water /fire /earth), a sibling of the
+                    // chip. Phone drawer and wide rail: 44×44. Collapsed or narrow rail: 24 px in the chip's corner (44 would cover the chip).
+                    const elementShortcut = (
+                        <ElementShortcut
+                            element={place.element}
+                            lit={quarterLit[place.element]}
+                            size={compact ? 14 : 16}
+                            hit={compact || !drawer ? 24 : 44}
+                            className={
+                                compact
+                                    ? "absolute left-[3px] top-[3px] z-10"
+                                    : drawer
+                                        ? "absolute right-9 top-1/2 -translate-y-1/2 z-10"
+                                        : "absolute left-0 top-0 z-10 lg:left-auto lg:right-9 lg:top-1/2 lg:-translate-y-1/2 lg:min-w-[44px] lg:min-h-[44px]"
+                            }
+                        />
+                    );
+
                     const chipButton = (
                         <button
                             key={place.key}
@@ -930,19 +948,7 @@ const SpacesRail = ({
                                 )}
                             </span>
 
-                            {/* §25.14: the quarter's sign, one per place. A sign, not a door: it takes no tap. */}
-                            <QuarterSign
-                                element={place.element}
-                                lit={quarterLit[place.element]}
-                                size={compact ? 14 : 16}
-                                className={
-                                    compact
-                                        ? "absolute left-[3px] top-[3px]"
-                                        : drawer
-                                            ? ""
-                                            : "absolute left-1 top-1 lg:static"
-                                }
-                            />
+                            {/* §25.14 sign: drawn beside the chip as a one-tap link to its element address (row 8c), never inside the button. */}
                             {!loading && <StateMark state={state} compact={compact} />}
                             <span id={describedBy} className="sr-only">{stateWord(place, state, t)}</span>
 
@@ -959,8 +965,9 @@ const SpacesRail = ({
                     // The phone drawer has no hover and no room beside the chip: a tap shows the line under it.
                     if (drawer && closed) {
                         return (
-                            <div key={place.key}>
+                            <div key={place.key} className="relative">
                                 {chipButton}
+                                {elementShortcut}
                                 {tipOpen === place.key && (
                                     <p
                                         role="status"
@@ -980,8 +987,9 @@ const SpacesRail = ({
 
                     if (closed || compact) {
                         return (
+                          <div key={place.key} className="relative">
+                            {elementShortcut}
                             <Tooltip
-                                key={place.key}
                                 open={tipOpen === place.key}
                                 onOpenChange={(open) => {
                                     if (open) {
@@ -1034,10 +1042,16 @@ const SpacesRail = ({
                                     </div>
                                 </TooltipContent>
                             </Tooltip>
+                          </div>
                         );
                     }
 
-                    return chipButton;
+                    return (
+                        <div key={place.key} className="relative">
+                            {chipButton}
+                            {elementShortcut}
+                        </div>
+                    );
                 })}
                 </nav>
               </TooltipProvider>

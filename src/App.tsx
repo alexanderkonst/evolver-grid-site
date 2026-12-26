@@ -340,6 +340,7 @@ import CommercialOS from "./pages/CommercialOS";
 import AiOsPage from "./modules/ai-os/AiOsPage";
 import AiOsPricingPage from "./modules/ai-os/pages/AiOsPricingPage";
 import AiOsBenchmark from "./pages/AiOsBenchmark";
+import { ELEMENT_ROUTE_LIST } from "@/data/elementRoutes";
 
 const PageLoader = () => (
   <div className="h-screen flex items-center justify-center bg-[#0a0a1a]">
@@ -616,6 +617,10 @@ const App = () => (
                   <Route path="/build/cockpit" element={<CockpitLanding />} />
                   {/* Issue #489: public Sovereign Founder Collective landing (copy v2), no auth, no shell. */}
                   <Route path="/collective" element={<CollectiveLanding />} />
+                  {/* Row 8c slice 1: the five short element addresses, redirects only. The old routes stay. */}
+                  {ELEMENT_ROUTE_LIST.map((r) => (
+                    <Route key={r.path} path={r.path} element={<Navigate to={r.to} replace />} />
+                  ))}
                   {/* Issue #663: public static Etalon page, English only, no auth/DB/AI, no shell. */}
                   <Route path="/etalon" element={<EtalonPage />} />
                   <Route path="/console/preview" element={<ConsolePreview />} />

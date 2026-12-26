@@ -3714,6 +3714,13 @@
         "Harvest": "Harvest"
       }
     },
+    "elementShortcut": {
+      "ether": "Ether: Home",
+      "air": "Air: My AI",
+      "water": "Water: Matchmaking",
+      "fire": "Fire: Academy",
+      "earth": "Earth: Collective"
+    },
     "quarter": {
       "ether": {
         "name": "Ether quarter"
