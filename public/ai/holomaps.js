@@ -1,7 +1,9 @@
 /* AI holomaps section on the Console landing.
    Spec: docs/02-strategy/console_ai_holomaps_section_architecture.md (v0.2, W5 staged reveal, W8 decisions)
    and docs/core/holomap_presentation_etalon.md (sequence + 8-field transition card).
-   Sources of every value below (nothing invented; open slots are marked as such):
+   Sources of every value below (nothing invented). What is not written yet is not drawn: no «open slot»
+   cards or empty fields reach a stranger (row 9, judge 2026-12-25 20:30 MST). An empty line in the data
+   stays empty here, and shows once it is written.
      Body ........ .agent/self-awareness-skill.md
      Growth ...... docs/holomaps/ai_self_improvement_holomap.md
      Our AI now .. architecture doc W2/W6 (draft reading of 2026-12-16), docs/core/synthesis/ai-synthesis-architecture.md,
@@ -25,8 +27,6 @@
   ];
   var LIVE_FROM = 6; /* steps 6-12 run on the live example, map 3 */
   var LIVE_MAP = 2;
-
-  var OPEN = "Open slot: not written yet";
 
   /* ---------- The family, in Sasha's order (W8.3): Body, Growth of growth, Our AI now ---------- */
   var MAPS = [
@@ -244,20 +244,20 @@
   }
 
   /* ---------- Panels ---------- */
-  function listHtml(items, extraClass) {
+  function listHtml(items) {
     return '<ul class="hm-list">' + each(items, function (it) {
-      var open = it.open || it.l == null;
-      return '<li class="' + (it.hyp ? "is-hyp" : "") + '"><b>' + esc(it.n) + (it.t ? "<small>" + esc(it.t) + "</small>" : "") + "</b><span" +
-        (open ? ' class="is-open"' : "") + ">" + (open ? esc(OPEN) : esc(it.l)) + "</span></li>";
+      var written = !it.open && it.l != null;
+      return '<li class="' + (it.hyp ? "is-hyp" : "") + '"><b>' + esc(it.n) + (it.t ? "<small>" + esc(it.t) + "</small>" : "") + "</b>" +
+        (written ? "<span>" + esc(it.l) + "</span>" : "") + "</li>";
     }) + "</ul>";
   }
-  function openChip() { return '<span class="hm-open">' + esc(OPEN) + "</span>"; }
 
   function panel(mi, step) {
     var m = MAPS[mi];
     var live = mi === LIVE_MAP;
     var eyebrow = '<p class="hm-eyebrow">' + esc(m.name) + " · " + esc(STEPS[step - 1]) + "</p>";
     var stamp = '<span class="hm-chip">' + esc(LIVE.stamp) + "</span>";
+    var unplaced = LIVE.aspects.filter(function (a) { return a.l == null; }).map(function (a) { return a.n; });
     switch (step) {
       case 1:
         return eyebrow + "<h3>" + esc(m.name) + '</h3><p class="hm-prose">' + esc(m.line) + "</p>";
@@ -287,7 +287,8 @@
           legend([["from", "From"], ["to", "To"]]);
       case 8:
         return eyebrow + "<h3>This phase across every aspect</h3>" + stamp +
-          listHtml(LIVE.aspects.map(function (a) { return { n: a.n, l: a.l, open: a.l == null }; })) +
+          listHtml(LIVE.aspects.filter(function (a) { return a.l != null; })) +
+          (unplaced.length ? '<p class="hm-note">' + esc(unplaced.join(", ")) + " are not placed yet.</p>" : "") +
           gridHtml(m, function (r, c) {
             if (r === ROW.corpus && (c === 2 || c === 3)) return "is-now";
             return c === 2 || c === 3 ? "is-band" : "";
@@ -317,13 +318,10 @@
         var card = CARDS[state.zoom];
         var other = state.zoom === "driver" ? "bottleneck" : "driver";
         return eyebrow + "<h3>" + esc(card.title) + "</h3>" + stamp +
-          '<dl class="hm-tcard">' + each(FIELDS, function (f) {
-            var key = f[0], lines = card[key] || [];
-            var body = lines.length ? "<ul>" + each(lines, function (x) { return "<li>" + esc(x) + "</li>"; }) + "</ul>" : '<span class="is-open">' + esc(OPEN) + "</span>";
-            if (key === "metrics") {
-              body += '<span class="hm-open hm-measure">Button shift measure: where it stood before, where after. Value not recorded yet.</span>';
-            }
-            return "<div><dt>" + esc(f[1]) + "</dt><dd>" + body + "</dd></div>";
+          '<dl class="hm-tcard">' + each(FIELDS.filter(function (f) { return (card[f[0]] || []).length; }), function (f) {
+            /* A field with no lines yet (Typical duration, today) is left out. The button shift measure
+               (before, after) joins the metrics once a value is recorded. */
+            return "<div><dt>" + esc(f[1]) + "</dt><dd><ul>" + each(card[f[0]], function (x) { return "<li>" + esc(x) + "</li>"; }) + "</ul></dd></div>";
           }) + "</dl>" +
           '<p><button type="button" class="hm-all" data-act="zoom-switch" data-zoom="' + other + '">Show the ' + other + " card instead</button></p>";
       case 12:
@@ -336,13 +334,11 @@
 
   /* ---------- Views ---------- */
   function entrance() {
+    /* Values and Links between AIs (architecture doc, open slots) get a card when their maps are written. */
     return '<div class="hm-family">' + MAPS.map(function (m, i) {
       return '<button type="button" class="hm-card" data-act="open" data-map="' + i + '"><span class="hm-card__no">Map ' + (i + 1) +
         '</span><span class="hm-card__name">' + esc(m.name) + '</span><span class="hm-card__line">' + esc(m.line) + "</span></button>";
-    }).join("") +
-      ["Values", "Links between AIs"].map(function (n) {
-        return '<div class="hm-card hm-card--open"><span class="hm-card__no">Not yet a map</span><span class="hm-card__name">' + esc(n) + "</span>" + openChip() + "</div>";
-      }).join("") + "</div>";
+    }).join("") + "</div>";
   }
 
   function stepper(mi) {
