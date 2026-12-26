@@ -3714,6 +3714,13 @@
         "Harvest": "Harvest"
       }
     },
+    "elementShortcut": {
+      "ether": "Ether: Home",
+      "air": "Air: My AI",
+      "water": "Water: Matchmaking",
+      "fire": "Fire: Academy",
+      "earth": "Earth: Collective"
+    },
     "quarter": {
       "ether": {
         "name": "Ether quarter"
@@ -4210,6 +4217,7 @@
       "marked": "Marked",
       "notYet": "Not yet",
       "markThem": "Mark them on the Excalibur page",
+      "seeStone": "See the stone and the two rites",
       "signIn": "Sign in to mark them",
       "book": "Book the session",
       "close": "Close",
@@ -10613,7 +10621,7 @@
       "source": "Full map of this facet"
     },
     "forum": {
-      "title": "Forum",
+      "title": "Project Forum",
       "lead": "A room beside each module. Anyone can read everything.",
       "readOnly": "Read-only for now: posting is not open yet.",
       "leadership": "Leadership Circle",

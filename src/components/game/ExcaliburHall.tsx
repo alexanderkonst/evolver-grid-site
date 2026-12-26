@@ -7,6 +7,7 @@ import type { HallState } from "@/hooks/useExcaliburHall";
 import {
   EXCALIBUR_PAGE,
   HALL_SIGN_IN_HREF,
+  STONE_PAGE,
   HALL_SPOT,
   SIGNAL_ORDER,
   hallLang,
@@ -48,6 +49,7 @@ const useHallWords = () => {
     notYet: w("notYet", "Not yet"),
     markThem: w("markThem", "Mark them on the Excalibur page"),
     signIn: w("signIn", "Sign in to mark them"),
+    seeStone: w("seeStone", "See the stone and the two rites"),
     book: w("book", "Book the session"),
     close: w("close", "Close"),
     loading: w("loading", "Reading your signals…"),
@@ -170,9 +172,14 @@ export const ExcaliburHallDoor = ({
               {words.markThem}
             </Link>
           ) : (
-            <Link className="vl-enter vl-hall__enter" to={HALL_SIGN_IN_HREF}>
-              {words.signIn}
-            </Link>
+            <>
+              <Link className="vl-enter vl-hall__enter" to={STONE_PAGE} data-testid="hall-stone-link">
+                {words.seeStone}
+              </Link>
+              <Link className="vl-enter vl-hall__enter" to={HALL_SIGN_IN_HREF}>
+                {words.signIn}
+              </Link>
+            </>
           )}
         </div>
 

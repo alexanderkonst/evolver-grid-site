@@ -84,6 +84,13 @@
         "Harvest": "Cosecha"
       }
     },
+    "elementShortcut": {
+      "ether": "Éter: Casa",
+      "air": "Aire: Mi IA",
+      "water": "Agua: Encuentros",
+      "fire": "Fuego: Academia",
+      "earth": "Tierra: Colectivo"
+    },
     "quarter": {
       "ether": {
         "name": "Barrio del éter"
@@ -580,6 +587,7 @@
       "marked": "Marcada",
       "notYet": "Aún no",
       "markThem": "Marcarlas en la página de Excalibur",
+      "seeStone": "Ver la piedra y los dos ritos",
       "signIn": "Entra para marcarlas",
       "book": "Reservar la sesión",
       "close": "Cerrar",
@@ -10558,7 +10566,7 @@
       "source": "Mapa completo de esta faceta"
     },
     "forum": {
-      "title": "Foro",
+      "title": "Foro del proyecto",
       "lead": "Una sala junto a cada módulo. Cualquiera puede leerlo todo.",
       "readOnly": "Por ahora el foro es solo de lectura: aún no se puede publicar.",
       "leadership": "Círculo de liderazgo",

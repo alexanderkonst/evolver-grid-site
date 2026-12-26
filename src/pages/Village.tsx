@@ -43,7 +43,7 @@ import {
 import { journeyOptionalWord } from "@/lib/journeyLabels";
 import { placeAlt, placeName as villageName, placeTagline, tr } from "@/lib/villageCopy";
 import { litQuarters } from "@/lib/quarters";
-import QuarterSign from "@/components/game/QuarterSign";
+import ElementShortcut from "@/components/game/ElementShortcut";
 import ElementCrystal from "@/components/game/ElementCrystal";
 import { crystalOfQuarter, type CrystalElement } from "@/lib/elementCrystals";
 import { displayName } from "@/lib/displayName";
@@ -58,6 +58,7 @@ import { placeObjects, placeSoul, watchedCourseObjects } from "@/lib/placeColor"
 import IntroSequence from "@/components/game/IntroSequence";
 import YourAiInstrument from "@/components/game/YourAiInstrument";
 import { requestInstrumentOpen } from "@/lib/instrument/openRequest";
+import { useAirNote } from "@/lib/instrument/useAirNote";
 import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import { HALL_SPOT } from "@/lib/excaliburHall";
@@ -538,24 +539,26 @@ const Village = () => {
   }, [place]);
 
   // The My AI pin opens the carried instrument; if it is not carried for this player yet, say so on the tap.
-  const [airNote, setAirNote] = useState<string | null>(null);
+  // The line closes on a second tap, on Escape and when the player moves to another place (row 9, judge 2026-12-25).
+  const { note: airNote, toggle: toggleAirNote, clear: clearAirNote } = useAirNote();
   const openAirInstrument = useCallback(() => {
     if (requestInstrumentOpen()) {
-      setAirNote(null);
+      clearAirNote();
       return;
     }
-    setAirNote(
+    toggleAirNote(
       t("instrument.notYet", {
         defaultValue: "Your instrument is carried once your top talent, mission and assets are saved. Until then, your next move is below.",
       }),
     );
-  }, [t]);
+  }, [t, toggleAirNote, clearAirNote]);
 
   const select = useCallback((i: number, focus = false) => {
+    if (VILLAGE_PLACES[i]?.key !== "oracle") clearAirNote();
     setMoonSelected(false);
     setActive(i);
     if (focus) pinRefs.current[i]?.focus({ preventScroll: true });
-  }, []);
+  }, [clearAirNote]);
 
   // Keyboard. Map: arrows move between places, Enter opens (like the title menu).
   // Place: Enter goes in, Escape returns to the map.
@@ -701,7 +704,6 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                           </button>
                         ) : shown[i] === "closed" && !hasOpenDoor(p) ? (
                           <a
@@ -717,7 +719,6 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                           </a>
                         ) : (
@@ -732,13 +733,16 @@ const Village = () => {
                           >
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p)}</span>
-                            <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" />
                             {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                             {signal(i)}
                             {isNew(p) ? <NewTag /> : null}
                             {isLit(p) ? <span className="vl-lit-word">{tr(t, "village.lit", "Lit")}</span> : null}
                           </Link>
                         )}
+                        {/* Row 8c: the element sign is a one-tap link to its short address (/fire …), beside the place link, never in it. */}
+                        {!mobile ? (
+                          <ElementShortcut element={p.element} lit={quarterLit[p.element]} size={16} className="vl-pin__element" signClassName="vl-sign" />
+                        ) : null}
                         {/* Beside the link, not in it: a light leads nowhere. */}
                         <PresenceLights lights={presence[p.key]} variant="pin" />
                       </PlaceState>
@@ -766,7 +770,7 @@ const Village = () => {
             <SkyMoon sky={sky} />
             {/* The biological clock (#385): a compact watch in the map's top-right corner; its card
                 (views 2–3, with the player's Moon Focus) drops down over the map. */}
-            <MoonDial className="vl-watch" onPush={setClockPush} onTap={() => { setActive(null); setAirNote(null); setMoonSelected(true); }} />
+            <MoonDial className="vl-watch" onPush={setClockPush} onTap={() => { setActive(null); clearAirNote(); setMoonSelected(true); }} />
           </div>
 
           <div className={`vl-foot vl-intro${moonSelected ? " is-moon" : ""}`}>
@@ -830,17 +834,17 @@ const Village = () => {
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
               {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
-                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
+                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""} ${mobile ? "has-element" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
                   {shown[i] === "closed" && !hasOpenDoor(p) ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
-                      <span className="vl-list__name">{placeName(p)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      <span className="vl-list__name">{placeName(p)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p)} /> : null}
                       <span className="vl-list__line">{stationLine(p, shown[i])}</span>
                     </a>
                   ) : (
                     <Link to={pinHref(p, shown[i])}>
-                      <span className="vl-list__name">{placeName(p)}{mobile ? <QuarterSign element={p.element} lit={quarterLit[p.element]} size={16} className="vl-sign" /> : null}</span>
+                      <span className="vl-list__name">{placeName(p)}</span>
                       {ready ? <PlaceStateTag state={shown[i]} text={gatedText(p, i)} /> : null}
                       {signal(i)}
                       {isNew(p) ? <NewTag /> : null}
@@ -848,6 +852,10 @@ const Village = () => {
                       <span className="vl-list__line">{stationLine(p, shown[i])}</span>
                     </Link>
                   )}
+                  {/* Row 8c: the element sign is a one-tap link to its short address, beside the row's link, never in it. */}
+                  {mobile ? (
+                    <ElementShortcut element={p.element} lit={quarterLit[p.element]} size={16} className="vl-list__element" />
+                  ) : null}
                 </PlaceState>
               ))}
               <ExcaliburHallRow hall={hallShown} onOpen={openHall} />

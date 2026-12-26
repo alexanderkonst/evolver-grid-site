@@ -79,6 +79,11 @@ export type JourneyItem = {
     completionHome?: string;
     /** Items that must be done first. Drives the closed state at Home. */
     requires?: JourneyItemId[];
+    /**
+     * Events that open the item on their own, without its `requires` (R4g): the myth rite
+     * (`myth-rite`, 4.2) opens «Discover your mission» before the top talent is saved.
+     */
+    openedBy?: string[];
     /** Line shown while the item is closed: «Opens when <real event>. Inside: <result>.» (§14.3). */
     lockedHint?: string;
     /**
@@ -144,6 +149,8 @@ export const JOURNEY_SEQUENCE: JourneyItem[] = [
         result: "you'll know what is yours to do in the world.",
         doneWhen: "one sentence of your mission is saved at Home.",
         requires: ["find-top-talent"],
+        // R4g (judge 2026-12-25): the myth rite is a way in; a player who walked it is not told the step is locked.
+        openedBy: ["myth-rite"],
         lockedHint: "Opens when your top talent is saved to your account. Inside: what is yours to do in the world.",
         // No predicate: a committed mission (mission_participants) is the artifact
         // that satisfies it, and `useCharacterSheet` reads that row.
@@ -215,6 +222,13 @@ export const JOURNEY_SEQUENCE: JourneyItem[] = [
 ];
 
 /** The Journey proper, in §14.2 order. Everything that renders Journey order reads this. */
+/**
+ * True when the step is open: one of its `openedBy` events is met, or every `requires` is done.
+ * `isMet` answers for a step id or an event id; one rule for the rail, Home, the Intro and the Quest Board.
+ */
+export const stepOpen = (item: Pick<JourneyItem, "requires" | "openedBy">, isMet: (id: string) => boolean): boolean =>
+    (item.openedBy ?? []).some(isMet) || (item.requires ?? []).every(isMet);
+
 export const JOURNEY_MAIN: JourneyItem[] = JOURNEY_SEQUENCE.filter((i) => i.kind === "main");
 
 /** Tutorial / extras: stay in the completion map, never rendered as Journey steps. */

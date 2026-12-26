@@ -370,7 +370,7 @@
   function render(focus) {
     root.innerHTML = state.map === null ? entrance() : mapView(state.map);
     var cur = root.querySelector('.hm-step[aria-current="step"]');
-    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) { /* older browsers */ } }
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { /* older browsers */ } }
     if (focus) {
       var target = state.map === null ? root.querySelector(".hm-card") : root.querySelector("#hm-panel");
       if (target) target.focus({ preventScroll: true });

@@ -34,18 +34,20 @@ const rail = (props: Partial<Parameters<typeof SpacesRail>[0]> = {}) =>
 const signs = (html: string) => [...html.matchAll(/<svg[^>]*data-quarter-sign="(\w+)"[^>]*>/g)];
 
 describe("quarter signs (§25.14)", () => {
-  it("DoD 1 · each place has one quarter sign", () => {
+  it("DoD 1 · each place has one quarter sign, beside its chip as a link (row 8c), never inside the button", () => {
     // Closed everywhere but the open places: the rail still gives every place exactly one sign.
     const states = VILLAGE_PLACES.map((p) => (p.rule.opens ? ("closed" as const) : ("open" as const)));
     const html = rail({ placeStates: states });
     const chips = [...html.matchAll(/<button[^>]*data-place="([\w-]+)"[^>]*>([\s\S]*?)<\/button>/g)];
     expect(chips.map((m) => m[1])).toEqual(RAIL_PLACES.map((p) => p.key));
+    // A link in a button is invalid: the chip holds no sign and no link.
     for (const [, key, inner] of chips) {
-      const place = VILLAGE_PLACES.find((p) => p.key === key)!;
-      const found = signs(inner);
-      expect(found, key).toHaveLength(1);
-      expect(found[0][1], key).toBe(place.element);
+      expect(signs(inner), key).toHaveLength(0);
+      expect(inner, key).not.toContain("<a ");
     }
+    const links = [...html.matchAll(/<a [^>]*data-element-shortcut="(\w+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    expect(links.map((m) => m[1])).toEqual(RAIL_PLACES.map((p) => VILLAGE_PLACES.find((v) => v.key === p.key)!.element));
+    for (const [, , inner] of links) expect(signs(inner)).toHaveLength(1);
     expect(signs(html)).toHaveLength(RAIL_PLACES.length);
   });
 

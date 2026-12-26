@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
-import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
+import { JOURNEY_MAIN, stepOpen, type JourneyItemId } from "@/data/journeySequence";
+import type { LineShifts } from "@/lib/initiationRite";
 import { journeyStepLabel } from "@/lib/journeyLabels";
 import { placeName, placeTagline, tr } from "@/lib/villageCopy";
 
@@ -46,6 +47,8 @@ export type PlaceEvent =
    * `placeSaveFromSheet` from the three Journey steps; QoL is optional and not part of it.
    */
   | "triad"
+  /** The player walked the myth rite (4.2): its return sentence is saved. It opens «Discover your mission» (R4g). */
+  | "myth-rite"
   /**
    * A signed-out visitor holds a finished Top Talent result on this device (local guest save).
    * Not a Journey step and not an unlock: Home stays closed until the result is saved to
@@ -130,6 +133,8 @@ export type PlaceSaveSource = {
   offerSaved?: boolean;
   /** `journey_victories.step_id` of every victory the player has recorded. */
   victories?: readonly string[];
+  /** The return sentences of the rites (4.2); the myth one opens «Discover your mission». */
+  riteShifts?: LineShifts;
 };
 
 /** The Journey steps that make a person matchable: talent, mission, assets (§14.13). */
@@ -149,6 +154,7 @@ export const placeSaveFromSheet = (
   const met: PlaceSave["met"] = { ...extra };
   for (const step of sheet.chain) met[step.id] = step.done;
   if (TRIAD_STEPS.every((id) => met[id] === true)) met.triad = true;
+  if (sheet.riteShifts?.myth) met["myth-rite"] = true;
   if (sheet.offerSaved) {
     met["offer-saved"] = true;
     // Journey step 5 («Build a business») has no completion predicate of its own;
@@ -178,7 +184,7 @@ export const houseLit = (save: PlaceSave): boolean => save.met["first-sale"] ===
 /** The single next move on the Journey: first main step not done whose requirements are done. */
 export const nextJourneyStep = (save: PlaceSave): JourneyItemId | null => {
   const step = JOURNEY_MAIN.find(
-    (item) => !save.met[item.id] && (item.requires ?? []).every((id) => save.met[id]),
+    (item) => !save.met[item.id] && stepOpen(item, (id) => save.met[id as PlaceRequirement] === true),
   );
   return step ? step.id : null;
 };

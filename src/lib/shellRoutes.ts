@@ -98,6 +98,7 @@ const SHELL_EXACT = new Set<string>([
     "/my-artifacts",
     "/feedback",
     "/game/journey",
+    "/game/stone", // R4g: the stone and the two rites, public
     "/activate-top-talent",
     "/the-originals",
     "/sandra",
