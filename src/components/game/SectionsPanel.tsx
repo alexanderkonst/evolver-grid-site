@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { filterAdminOnlyRows } from "./adminOnlyRows";
 import { supabase } from "@/integrations/supabase/client";
 import { PLAYBOOK_STEPS } from "@/data/playbookSteps";
-import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
+import { JOURNEY_MAIN, stepOpen, type JourneyItemId } from "@/data/journeySequence";
 import { journeyStepLine, journeyStepRows } from "@/lib/journeyLabels";
 import { ORACLE_READING, VILLAGE_PLACES } from "@/data/villagePlaces";
 import { closedLine, closedRoomLine, placeSaveFromSheet, placeState } from "@/lib/placeState";
@@ -832,7 +832,8 @@ const buildJourneySections = (
 
     const rows: Section[] = [quizStep0Item];
     JOURNEY_MAIN.forEach((item, i) => {
-        const requiresMet = (item.requires ?? []).every((id) => done(id));
+        // R4g: the myth rite (journey-myth-rite, set from the sheet's rite shifts) opens «Discover your mission».
+        const requiresMet = stepOpen(item, (id) => (id === "myth-rite" ? !!journeyProgress["journey-myth-rite"] : done(id as JourneyItemId)));
         // Day 80 Wave 2.20: «Build a business» also opens for anyone who activated
         // (paid tier or coupon), same as before; otherwise it needs its requirements.
         const open = item.id === "build-business" ? activationDone || requiresMet : requiresMet;
@@ -1069,7 +1070,7 @@ const SectionsPanel = ({
                     t,
                     location.pathname,
                     hasDeeperAccess,
-                    journeyProgress,
+                    { ...journeyProgress, "journey-myth-rite": !!sheet.riteShifts?.myth },
                     entryPath,
                     activationDone,
                     linkedQuizResult,

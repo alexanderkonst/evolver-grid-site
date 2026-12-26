@@ -19,7 +19,7 @@
  */
 
 import type { TFunction } from "i18next";
-import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
+import { JOURNEY_MAIN, stepOpen, type JourneyItemId } from "@/data/journeySequence";
 import { tr } from "@/lib/villageCopy";
 import {
   closedLine,
@@ -370,7 +370,9 @@ export const moduleIntroState = (id: ModuleStepId, save: PlaceSave): PlaceStateN
   }
   const item = JOURNEY_MAIN.find((i) => i.id === journeyStepOf(id));
   const requires = item?.requires ?? [];
-  const closedFirst = requires.find((req) => save.met[req] !== true);
+  const closedFirst = item && stepOpen(item, (rid) => (save.met as Record<string, boolean | undefined>)[rid] === true)
+    ? undefined
+    : requires.find((req) => save.met[req] !== true);
   return placeState(
     {
       line: "",

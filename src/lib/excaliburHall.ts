@@ -27,6 +27,8 @@ export const HALL_SPOT = { x: 26, y: 50 } as const;
 
 /** The Excalibur page, where the four signals are marked (4.1). */
 export const EXCALIBUR_PAGE = "/zone-of-genius/excalibur";
+/** The public stone and the two rites (R4g): a new player can look before signing in. */
+export const STONE_PAGE = "/game/stone";
 /** A guest signs in first, then lands on the Excalibur page (same `?redirect=` contract as RequireAuth). */
 export const HALL_SIGN_IN_HREF = `/auth?redirect=${encodeURIComponent(EXCALIBUR_PAGE)}`;
 

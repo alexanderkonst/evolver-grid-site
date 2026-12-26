@@ -6,6 +6,7 @@ import {
     JOURNEY_LAST_SEEN_KEY,
     JOURNEY_MAIN,
     JOURNEY_SEQUENCE,
+    stepOpen,
     type JourneyItemId,
 } from "@/data/journeySequence";
 import { computeQolLevel, type QolLevel } from "@/lib/qolLevel";
@@ -316,7 +317,10 @@ export function useCharacterSheet() {
     const chain: CharacterSheetSlot[] = JOURNEY_MAIN.map((item) => {
         const done = isDone(item.id);
         // Closed = a required step is not done yet (§14.3). Reads the sequence, not a flag.
-        const locked = !done && (item.requires ?? []).some((id) => !isDone(id));
+        // R4g: the myth rite (its return sentence saved) opens «Discover your mission» ahead of the top talent.
+        const locked =
+            !done &&
+            !stepOpen(item, (id) => (id === "myth-rite" ? !!data.riteShifts?.myth : isDone(id as JourneyItemId)));
         return {
             id: item.id,
             label: item.label,

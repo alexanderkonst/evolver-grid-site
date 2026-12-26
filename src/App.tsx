@@ -173,6 +173,7 @@ import KarimeIntake from "./pages/KarimeIntake";
 import PlaybookPage from "./pages/PlaybookPage";
 import PathPage from "./pages/PathPage";
 import RitePage from "./pages/RitePage";
+import StonePage from "./pages/StonePage";
 import MyArtifactsPage from "./pages/MyArtifactsPage";
 import GeniusOfferIntake from "./pages/GeniusOfferIntake";
 import AdminMissionParticipants from "./pages/AdminMissionParticipants";
@@ -928,6 +929,10 @@ const App = () => (
                   <Route path="/path" element={<PathPage />} />
                   {/* Roadmap 4.2: myth and mission as a rite (Вход · Порог · Возвращение). No shell: the screen is the door. */}
                   <Route path="/rite/:level" element={<RitePage />} />
+                  {/* R4g: the one stone and the two rites, public, for a signed-out new player. */}
+                  <Route path="/game/stone" element={<StonePage />} />
+                  <Route path="/game/excalibur" element={<Navigate to="/game/stone" replace />} />
+                  <Route path="/excalibur" element={<Navigate to="/game/stone" replace />} />
                   {/* MY ARTIFACTS — user's unique-business artifacts grouped by step. RLS-scoped. */}
                   <Route path="/my-artifacts" element={<RequireAuth><MyArtifactsPage /></RequireAuth>} />
                   {/* LEARN Space (was Transformation) */}

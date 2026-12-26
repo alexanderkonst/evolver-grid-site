@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { JOURNEY_MAIN, type JourneyItemId } from "@/data/journeySequence";
+import { JOURNEY_MAIN, stepOpen, type JourneyItemId } from "@/data/journeySequence";
+import { journeyRows } from "@/lib/questBoard";
 import { ORACLE_READING, VILLAGE_PLACES, getVillagePlace, type VillagePlaceKey } from "@/data/villagePlaces";
 import { GROWTH_STEPS, growthStepClosedLine, growthStepPlace, growthStepState } from "@/modules/library/growthSteps";
 import { PlaceState } from "@/components/game/PlaceState";
@@ -153,6 +154,20 @@ describe("placeState: unlock order (§14.3)", () => {
     expect(save.met["first-sale"]).toBeUndefined();
     // A guest, or a save with no victories table, has none of them.
     expect(placeSaveFromSheet({ chain: [] }).met).toEqual({});
+  });
+
+  it("R4g: the myth rite opens «Discover your mission» before the top talent is saved", () => {
+    const rite = { myth: { sentence: "Теперь я могу…", at: "2026-12-26T00:00:00Z" } } as unknown as PlaceSaveSource["riteShifts"];
+    const chain = JOURNEY_MAIN.map((i) => ({ id: i.id, done: false }));
+    const without = placeSaveFromSheet({ chain }, TUESDAY);
+    const withRite = placeSaveFromSheet({ chain, riteShifts: rite }, TUESDAY);
+    expect(without.met["myth-rite"]).toBeUndefined();
+    expect(withRite.met["myth-rite"]).toBe(true);
+    // Stays the first step while the rite is not walked; after the rite the mission step is open.
+    expect(journeyRows(without).find((r) => r.id === "discover-mission")?.state).toBe("closed");
+    const after = journeyRows(withRite).find((r) => r.id === "discover-mission");
+    expect(after?.state).not.toBe("closed");
+    expect(stepOpen(JOURNEY_MAIN.find((i) => i.id === "assess-qol")!, (id) => withRite.met[id as never] === true)).toBe(false);
   });
 
   it("the single next move is the first step whose requirements are met", () => {
