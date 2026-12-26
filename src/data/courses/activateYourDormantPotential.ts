@@ -94,13 +94,13 @@ export const COURSE_MODULES: CourseModule[] = [
             { code: "B01E01", title: "Body Path: Your Foundation", youtubeId: "A3en7avoljE" },
             { code: "B01E02", title: "Physical Mastery Foundations", youtubeId: "-XzXV9TR9z4" },
             { code: "B01E03", title: "Listening to Your Body", youtubeId: "Pr5E3a1oz5U" },
-            // Text-only episodes (no video yet, so they show points + practice + cards: CourseEpisode.points).
             // Text signed by Sasha 2026-11-26 11:47, verbatim (issue #540). Codes B02E01/B02E02: proposed, for Sasha to confirm.
-            // TODO(#540): add the video (NotebookLM micro-module, unlisted upload pending) as `youtubeId`; the player then replaces the text view.
+            // Videos (NotebookLM micro-modules, YouTube unlisted) set in issue #635; the player replaces the text view,
+            // and points / practice / cards stay in the data (CourseEpisode.points).
             {
                 code: "B02E01",
                 title: "Excitement as a body signal",
-                youtubeId: "",
+                youtubeId: "UaioNWyXiWU",
                 infographic: "/infographics/courses/activate-your-dormant-potential/B01.png", // card B01 v3.4 (#569, #591), EN; ES and RU copies sit beside it as B01.es.png, B01.ru.png (not wired: one field, no locale switch yet)
                 points: [
                     "Excitement is a body signal: the felt sense of passion points to your next step.",
@@ -114,7 +114,7 @@ export const COURSE_MODULES: CourseModule[] = [
             {
                 code: "B02E02",
                 title: "Energy is received",
-                youtubeId: "",
+                youtubeId: "ZCM-F9oUs-U",
                 infographic: [
                     "/infographics/courses/activate-your-dormant-potential/B02.png", // card B02 v3 (#569), EN
                     "/infographics/courses/activate-your-dormant-potential/B03.png", // card B03 v1 (#569), EN
@@ -175,10 +175,15 @@ export const ACTIVATE_YOUR_DORMANT_POTENTIAL: CourseConfig = {
     // «Mini-training» is the word for ADP in UI copy (course-from-source.md §Words; issue #523).
     eyebrowKey: "course.eyebrowMiniTraining",
     version: "1.1",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-11-29",
     changelog: [
         { version: "1.0", date: "2026-11-25", summary: "First public version" },
         { version: "1.1", date: "2026-11-28", summary: "Body: two new episodes, after Bashar and Michio Kushi" },
+        {
+            version: "1.1",
+            date: "2026-11-29",
+            summary: "Body: videos added to B02E01 Excitement as a body signal and B02E02 Energy is received",
+        },
     ],
     level: "Fundamental",
     category: "General",
