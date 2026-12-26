@@ -39,3 +39,5 @@ Sasha 2026-12-24 15:03 CST asked for «строгость, четкая посл
 When a hole closes: update its row, link the step, add the plain-layer paragraph (etalon theory-formalization rule 11; drawn infographic only per closed hole or layer).
 
 Laws checklist (draft, Evolver, 2026-12-25): [toe_laws_checklist.md](./toe_laws_checklist.md), which of 19 textbook laws the chain reaches: 2 derived (Faraday, Gauss for B, conditional on P90-F, P89-1, P91-iso), 10 embedded, 2 reading only, 5 not reached; nearest: Ampère–Maxwell source term, Lorentz factor, Euler identity.
+
+Meta-study of the chain as a whole (draft, Evolver, 2026-12-25): [toe_meta_study_chain.md](./toe_meta_study_chain.md), what «one connected chain» is called elsewhere, closest analogs, topicality, and three honest framings for January.
