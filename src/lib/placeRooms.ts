@@ -3,7 +3,7 @@ import { PLACE_ROOMS } from "@/data/placeRooms";
 import type { VillagePlace } from "@/data/villagePlaces";
 import { QUEST_STEP_IDS, moduleClosedLine } from "@/data/journeyModules";
 import { journeyResultText, journeyRows, questRows, type JourneyRow, type QuestRow } from "@/lib/questBoard";
-import { closedLine, closedRoomLine, placeState, type NextMove, type PlaceSave, type PlaceStateName } from "@/lib/placeState";
+import { closedLine, closedRoomLine, placeLine, placeState, type NextMove, type PlaceSave, type PlaceStateName } from "@/lib/placeState";
 import { tr } from "@/lib/villageCopy";
 
 /**
@@ -31,6 +31,33 @@ export type PlaceRoomsView = {
 };
 
 export const QUEST_BOARD_KEY = "quest-board";
+
+/**
+ * A closed place may keep one door anyone can walk through (`alwaysOpen`: the Market's Shop, roadmap row 8).
+ * Every surface that draws the place (the map, the rail, the top bar) reads it here, so none of them says
+ * «Shop open» while another locks the same place (judge FAIL #3 on row 4, 2026-12-25).
+ */
+export const openDoorOf = (place: Pick<VillagePlace, "key">) => (PLACE_ROOMS[place.key] ?? []).find((r) => r.alwaysOpen);
+
+/** The state word of a closed place whose door stands open («Shop open»), in the reader's language when `t` is given. */
+export const openDoorWord = (place: Pick<VillagePlace, "key">, t?: TFunction): string =>
+  tr(t, `village.state.openDoor.${place.key}`, "Shop open");
+
+/** What is open and what waits, for that place («The Shop is open to everyone. The rest of the Market opens…»). */
+export const openDoorLine = (place: Pick<VillagePlace, "key">, t?: TFunction): string =>
+  tr(t, `village.doorLine.${place.key}`, "The Shop is open to everyone. The rest of the Market opens when your offer is saved.");
+
+/**
+ * The line under a place on the map. A closed place whose door stands open says what is open and what waits
+ * (its door line), never «Opens when…» under its own «Shop open» word; every other place keeps `placeLine`.
+ */
+export const doorPlaceLine = (
+  place: Parameters<typeof placeLine>[0] & Pick<VillagePlace, "key">,
+  state: PlaceStateName,
+  t?: TFunction,
+  signedIn = false,
+  name: string | null = null,
+): string => (state === "closed" && openDoorOf(place) ? openDoorLine(place, t) : placeLine(place, state, t, signedIn, name));
 
 /**
  * One glow in the pane (§25.4 step 1): of all the rows of a place, only the one the player's

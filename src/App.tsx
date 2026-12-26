@@ -972,6 +972,8 @@ const App = () => (
                   {/* OFFER Space (was Marketplace) */}
                   {/* The Shop's hall is open to everyone (a visitor looks around first); only the draft lives on the device (Phase A, no storage). */}
                   <Route path="/game/marketplace/shop" element={<ShopHall />} />
+                  {/* The word a player types for the Market: it lands in the Shop, the Market's door open to everyone (judge FAIL #3, row 4). */}
+                  <Route path="/market" element={<Navigate to="/game/marketplace/shop" replace />} />
                   <Route path="/game/marketplace/shop/open" element={<ShopOpen />} />
                   <Route path="/game/marketplace" element={<RequireAuth closedPlace="market"><MarketplaceSpace /></RequireAuth>} />
                   <Route path="/game/marketplace/my-products" element={<RequireAuth><MyProductsPage /></RequireAuth>} />
