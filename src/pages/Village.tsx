@@ -63,6 +63,7 @@ import { InstrumentRevealGate } from "@/lib/instrument/useInstrumentReveal";
 import { instrumentGate, readAiOsVisited } from "@/lib/instrument/state";
 import { HALL_SPOT } from "@/lib/excaliburHall";
 import MoonDial from "@/components/game/MoonDial";
+import MoonBeat from "@/components/game/MoonBeat";
 import PlaceRoomsPane from "@/components/game/PlaceRoomsPane";
 import { placeLight, placeSignalKey, type PlaceLight } from "@/lib/placeLight";
 import { ExcaliburHallDoor, ExcaliburHallPin, ExcaliburHallRow } from "@/components/game/ExcaliburHall";
@@ -779,7 +780,7 @@ const Village = () => {
               data-testid="village-hint"
               aria-live="polite"
             >
-              {moonSelected ? villageSkyMood(sky.phase, t) : active === VILLAGE_PLACES.length ? tr(t, "village.hall.inside", "Your session with Sasha, group or one to one.") : airNote && current?.key === "oracle"
+              {moonSelected ? <MoonBeat /> : active === VILLAGE_PLACES.length ? tr(t, "village.hall.inside", "Your session with Sasha, group or one to one.") : airNote && current?.key === "oracle"
                 ? airNote
                 : current && active !== null
                   ? stationLine(current, shown[active])

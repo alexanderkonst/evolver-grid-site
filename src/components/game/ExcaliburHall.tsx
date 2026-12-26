@@ -43,7 +43,7 @@ const useHallWords = () => {
     closed: tr(t, "pathPage.line.hallClosed", "Opens when the sword is drawn"),
     open: w("open", "The door is open. Book your session with Sasha."),
     tagOpen: w("tagOpen", "Door open"),
-    available: w("available", "Open"),
+    tagClosed: w("tagClosed", "Closed"),
     signsTitle: w("signsTitle", "Your four signals"),
     marked: w("marked", "Marked"),
     notYet: w("notYet", "Not yet"),
@@ -55,17 +55,25 @@ const useHallWords = () => {
     loading: w("loading", "Reading your signals…"),
     failed: w("failed", "Could not read your signals just now."),
     retry: w("retry", "Try again"),
-    closedWord: tr(t, "village.state.closed", "Not open yet"),
   };
 };
 
-/** The room is reachable; booking readiness remains inside its door. No state until the initial read is done. */
-const stateOf = (hall: HallState) => (hall.status === "loading" ? undefined : "open");
+/**
+ * The hall's state word tells the truth its door tells (judge FAIL #4, row 4): closed until signal D is logged
+ * («Opens when the sword is drawn» inside), open after. The door itself can always be tapped, to see why.
+ * No state while the first read runs (WP8-5); after it, a failed read stays closed, so the chip never vanishes.
+ */
+const stateOf = (hall: HallState) => (hall.status === "loading" ? undefined : hall.status === "ready" && hall.view.open ? "open" : "closed");
 
-/** Available room, or booking-ready door. Nothing until the signals are read. */
+/** «Closed» until the sword is drawn, «Door open» after. Nothing until the signals are read. */
 const HallTag = ({ hall, words }: { hall: HallState; words: ReturnType<typeof useHallWords> }) => {
-  if (hall.status !== "ready") return null;
-  return <span className="ps-tag ps-tag--open vl-hall-tag" data-tag="open">{hall.view.open ? words.tagOpen : words.available}</span>;
+  const state = stateOf(hall);
+  if (!state) return null;
+  return state === "open" ? (
+    <span className="ps-tag ps-tag--open vl-hall-tag" data-tag="open">{words.tagOpen}</span>
+  ) : (
+    <span className="ps-tag ps-tag--closed vl-hall-tag" data-tag="closed">{words.tagClosed}</span>
+  );
 };
 
 /** `onOpen` receives the button that was pressed, so the door can hand focus back to it on close. */
@@ -100,7 +108,7 @@ export const ExcaliburHallRow = ({ hall, onOpen }: OpenProps) => {
       <button type="button" className="vl-hall-row__door" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)}>
         <span className="vl-list__name">{words.name}</span>
         <HallTag hall={hall} words={words} />
-        {hall.status === "loading" ? null : <span className="vl-list__line">{hall.view.open ? words.open : words.closed}</span>}
+        {hall.status === "loading" ? null : <span className="vl-list__line">{stateOf(hall) === "open" ? words.open : words.closed}</span>}
       </button>
     </li>
   );

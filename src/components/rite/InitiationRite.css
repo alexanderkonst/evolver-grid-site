@@ -56,6 +56,34 @@
   .rite__col { animation: none; }
 }
 
+/* Вход · Порог · Возвращение: the three stages, named on every screen. Words only, the current one in full ink
+   and underlined (a shape, never colour alone); walked ones a little quieter; nothing counts or fills. */
+.rite__stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rite-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rite-ink-3);
+}
+.rite__stage + .rite__stage::before {
+  content: "\2192";
+  margin: 0 10px;
+  color: var(--rite-hair);
+}
+.rite__stage[data-walked="true"] { color: var(--rite-ink-2); }
+.rite__stage[aria-current="step"] {
+  color: var(--rite-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rite-accent);
+  text-underline-offset: 6px;
+}
+
 /* the promise above the door */
 .rite__opens {
   margin: 0 0 20px;

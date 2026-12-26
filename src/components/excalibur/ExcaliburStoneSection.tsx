@@ -177,7 +177,7 @@ const ExcaliburStoneSection = () => {
   const { i18n } = useTranslation();
   const language = i18n?.language ?? "en";
   const copy = copyFor(language);
-  const { rows, status, reload, save, remove } = useExcaliburSignals();
+  const { rows, status, signedIn, reload, save, remove } = useExcaliburSignals();
   const view = stoneView(rows);
   const records = bySignal(rows);
   const lineLang = toLineLang(language.slice(0, 2).toLowerCase());
@@ -230,7 +230,7 @@ const ExcaliburStoneSection = () => {
               copy={copy}
               language={language}
               pointed={pointedSignal === key}
-              ready={status === "ready"}
+              ready={status === "ready" && signedIn}
               onSave={save}
               onRemove={remove}
             />

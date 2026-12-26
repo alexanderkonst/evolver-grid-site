@@ -5,7 +5,16 @@ import type { CharacterSheetData } from "@/hooks/useCharacterSheet";
 import { knownFromSheet, phrase } from "@/hooks/useOneNextThing";
 import { NEXT_THING_CATALOG } from "@/data/nextThingCatalog";
 import { shiftLineFor } from "@/lib/nextThing";
-import { moonCycle, pickMoonCall, type CallAnswer, type CallItem, type CallRow } from "@/lib/moonCall";
+import {
+  moonCycle,
+  NOT_MINE_STEP_PREFIX,
+  notMineStepId,
+  pickMoonCall,
+  withNotMine,
+  type CallAnswer,
+  type CallItem,
+  type CallRow,
+} from "@/lib/moonCall";
 import { buildLine, toLineLang, type LineKnown, type LineNodeId, type LineNodeView } from "@/lib/uniquenessLine";
 
 /**
@@ -14,7 +23,8 @@ import { buildLine, toLineLang, type LineKnown, type LineNodeId, type LineNodeVi
  * Where the answers live:
  *   signed in : the existing `next_thing_recommendations` table (row 5's), one row per call; the
  *               answer is its status (`taken` · `later`). No migration. Pressing the other answer
- *               edits the same row.
+ *               edits the same row. «Не моё» closes the row as `expired` and writes one marker row,
+ *               `nm-<item id>`, to `module_choices` (the table's status check allows nothing else).
  *   guest     : the same rows on this device (localStorage), so a first-time player gets the call too.
  * If the table is missing or unreadable the hook reports `none` and the board shows its menu as before.
  */
@@ -28,7 +38,7 @@ interface CallStore {
   /** The player's own rows, newest first; null when the store cannot be read. */
   list(): Promise<CallRow[] | null>;
   insert(item: CallItem): Promise<CallRow | null>;
-  answer(id: string, status: CallAnswer): Promise<void>;
+  answer(id: string, status: CallAnswer, itemId: string): Promise<void>;
 }
 
 // The table is not in the generated types until Lovable applies the migration.
@@ -42,7 +52,20 @@ const dbStore = (userId: string): CallStore => ({
       .eq("user_id", userId)
       .order("offered_at", { ascending: false })
       .limit(200);
-    return error ? null : ((data ?? []) as CallRow[]);
+    if (error) return null;
+    // «Не моё» markers; unreadable reads as none (the call still works, only the marker is missed).
+    let marks: string[] = [];
+    try {
+      const r = await supabase
+        .from("module_choices")
+        .select("step_id")
+        .eq("user_id", userId)
+        .like("step_id", `${NOT_MINE_STEP_PREFIX}%`);
+      if (!r.error) marks = (r.data ?? []).map((m) => m.step_id);
+    } catch {
+      /* the markers are a nicety: the call still works without them */
+    }
+    return withNotMine((data ?? []) as CallRow[], marks);
   },
   async insert(item) {
     const { data, error } = await table()
@@ -51,8 +74,17 @@ const dbStore = (userId: string): CallStore => ({
       .single();
     return error || !data ? null : (data as CallRow);
   },
-  async answer(id, status) {
-    await table().update({ status, resolved_at: new Date().toISOString() }).eq("id", id);
+  async answer(id, status, itemId) {
+    if (status === "not_mine") {
+      const { error } = await supabase
+        .from("module_choices")
+        .insert({ user_id: userId, step_id: notMineStepId(itemId), choice_text: "not_mine" });
+      // Marked before (another tab): the first marker stands.
+      if (error && error.code !== "23505") throw error;
+    }
+    await table()
+      .update({ status: status === "not_mine" ? "expired" : status, resolved_at: new Date().toISOString() })
+      .eq("id", id);
   },
 });
 
@@ -103,6 +135,7 @@ export const lineKnownFromSheet = (s: CharacterSheetData): LineKnown => ({
   offerSaved: s.offerSaved,
   tagline: s.tagline,
   shifts: s.riteShifts,
+  swordDrawn: s.swordDrawn,
 });
 
 export interface MoonCallView {
@@ -208,7 +241,7 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
       const answered = { ...held, answer: a };
       answerListeners.forEach((notify) => notify(userId, answered));
       try {
-        await store.answer(held.rowId, a);
+        await store.answer(held.rowId, a, held.item.id);
       } finally {
         setBusy(false);
       }
@@ -242,7 +275,7 @@ export function useMoonCall(sheet: CharacterSheetData & { isLoading: boolean }, 
     const why = reason?.rowId === held.rowId && reason.lang === lang ? reason.text : undefined;
     return { status: "ready", call: { why, rowId: held.rowId, item: held.item, step, answer: held.answer, nextMoon: held.nextMoon } };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, sheet.isLoading, status, held, lang, reason, sheet.topTalent, sheet.uniquenessPhrase, sheet.missionTitle, sheet.offerSaved, sheet.tagline, sheet.riteShifts]);
+  }, [enabled, sheet.isLoading, status, held, lang, reason, sheet.topTalent, sheet.uniquenessPhrase, sheet.missionTitle, sheet.offerSaved, sheet.tagline, sheet.riteShifts, sheet.swordDrawn]);
 
   return { state, busy, answer };
 }

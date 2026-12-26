@@ -183,6 +183,51 @@ describe("/rite/myth: Вход → Порог → Возвращение", () =>
   });
 });
 
+/** Judge FAIL #4: every screen names the three stages, in order, and marks the one the player is on. */
+const stages = () => {
+  const strip = screen.getByRole("list", { name: /Три шага|Three steps|Tres pasos/ });
+  const items = Array.from(strip.querySelectorAll("li"));
+  return { names: items.map((li) => li.textContent), current: items.findIndex((li) => li.getAttribute("aria-current") === "step") };
+};
+
+describe("the three stages are named on every screen (judge FAIL #4)", () => {
+  it.each([
+    ["ru", ["Вход", "Порог", "Возвращение"]],
+    ["en", ["Entry", "Threshold", "Return"]],
+    ["es", ["Entrada", "Umbral", "Regreso"]],
+  ])("%s: Вход → Порог → Возвращение, the current one marked, through to the passed screen", async (lang, names) => {
+    db.lang = lang;
+    open("myth");
+    await beat("door");
+    expect(stages()).toEqual({ names, current: 0 });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "x" } });
+    fireEvent.click(screen.getByRole("button", { name: /Дальше|Next|Siguiente/ }));
+    await beat("threshold");
+    expect(stages()).toEqual({ names, current: 1 });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "y" } });
+    fireEvent.click(screen.getByRole("button", { name: /^(Сделано|Done|Hecho)$/ }));
+    await beat("return");
+    expect(stages()).toEqual({ names, current: 2 });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "z" } });
+    fireEvent.click(screen.getByRole("button", { name: /Сохранить сдвиг|Save the shift|Guardar el cambio/ }));
+    await beat("done");
+    expect(stages()).toEqual({ names, current: -1 });
+  });
+
+  it("a guest at the door sees all three stages named before signing in", async () => {
+    const auth = (await import("@/integrations/supabase/client")).supabase.auth as { getSession: () => Promise<unknown> };
+    const real = auth.getSession;
+    auth.getSession = async () => ({ data: { session: null } });
+    try {
+      open("mission");
+      await beat("door");
+      expect(stages()).toEqual({ names: ["Вход", "Порог", "Возвращение"], current: 0 });
+    } finally {
+      auth.getSession = real;
+    }
+  });
+});
+
 describe("/rite/mission: the same three screens", () => {
   it("in English, an empty door answer is fine, the step through holds on the next visit, and the sentence is kept", async () => {
     db.lang = "en";

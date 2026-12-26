@@ -11,6 +11,7 @@ import {
   type LineNodeView,
 } from "@/lib/uniquenessLine";
 import { tr } from "@/lib/villageCopy";
+import { RITE_COPY, riteForNode, ritePath } from "@/data/initiationRites";
 import "./UniquenessLine.css";
 
 /**
@@ -34,6 +35,7 @@ const LINE_KNOWN_FROM = (s: ReturnType<typeof useCharacterSheet>): LineKnown => 
   offerSaved: s.offerSaved,
   tagline: s.tagline,
   shifts: s.riteShifts,
+  swordDrawn: s.swordDrawn,
 });
 
 /** The date a shift was kept, «22 декабря». */
@@ -133,6 +135,15 @@ const UniquenessLine = () => {
                           {tr(t, "pathPage.line.nowICan", "Now I can")} {n.shift.text}
                           {shiftDate(n.shift.at, lang) && <span className="ul__said-date">{shiftDate(n.shift.at, lang)}</span>}
                         </p>
+                      )}
+                      {!n.shift && riteForNode(n.id) && (
+                        // Judge FAIL #4: the stem is on the line before the rite is walked, and leads to it.
+                        <Link className="ul__said ul__said--ahead" to={ritePath(riteForNode(n.id)!.id)} data-rite-hint={n.id}>
+                          {RITE_COPY.stem[lang]}{" "}
+                          <span className="ul__said-where">
+                            {tr(t, "pathPage.line.riteHint", "Your sentence goes here after the Return.")}
+                          </span>
+                        </Link>
                       )}
                       {n.state === "ahead" && <p className="ul__when">{n.when}</p>}
                       {n.state === "ahead" && n.id === "excalibur" && (

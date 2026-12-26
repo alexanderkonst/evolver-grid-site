@@ -5,7 +5,7 @@ import { signInAsMock } from "../helpers/signedIn";
 /**
  * #852 (roadmap row 4, step 4.3): a call instead of a menu on the Quest Board.
  *
- *   1  one call stands where the menu was: one step, one «why now» line, Take · Later
+ *   1  one call stands where the menu was: one step, one «why now» line, Take · Later · Not mine
  *   2  the menu folds under one closed «All quests»
  *   3  one per moon: a reload in the same moon shows the same call, nothing new is minted
  *   4  the second answer edits the same record; answered, the card is quiet and names the next moon
@@ -45,7 +45,10 @@ for (const size of SIZES) {
       const take = call.getByRole("link", { name: /I'll take it/ });
       await expect(take).toHaveAttribute("href", "/zone-of-genius/entry");
       const later = call.getByRole("button", { name: "Later" });
-      for (const c of [take, later]) expect((await c.boundingBox())!.height, "44 px control").toBeGreaterThanOrEqual(44);
+      // Judge FAIL #4 (4.3): the third answer, «Не моё».
+      const notMine = call.getByRole("button", { name: "Not mine" });
+      await expect(notMine).toBeVisible();
+      for (const c of [take, later, notMine]) expect((await c.boundingBox())!.height, "44 px control").toBeGreaterThanOrEqual(44);
 
       // 2: the menu sits under one closed disclosure.
       const all = page.locator("details.qb__all");
