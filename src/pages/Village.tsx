@@ -116,7 +116,7 @@ const RECEPTION_INDEX =VILLAGE_PLACES.findIndex((p) => p.key === "reception");
 const ASPECT = VILLAGE_MAP.width / VILLAGE_MAP.height;
 
 /** Map stage geometry for the CSS: image ratio and focal point (see .vl-cover). */
-const MAP_STAGE = {
+export const MAP_STAGE = {
   "--vl-ar": `${VILLAGE_MAP.width} / ${VILLAGE_MAP.height}`,
   "--vl-ratio": ASPECT,
   "--vl-fx": `${VILLAGE_MAP.focus.x}%`,
@@ -285,7 +285,7 @@ const useVillageSky = (): VillageSky => {
  * player's own and will be a separate layer with its own variables. Keep them apart.
  * Decorative values only: none of these is ever rendered as text.
  */
-const skyVars = (sky: VillageSky): CSSProperties =>
+export const skyVars = (sky: VillageSky): CSSProperties =>
   ({
     "--sky-moon-illumination": sky.illumination.toFixed(3),
     "--sky-moon-phase": sky.cycle.toFixed(3),
@@ -296,10 +296,10 @@ const skyVars = (sky: VillageSky): CSSProperties =>
   }) as CSSProperties;
 
 /** Night veil over the night render: darkest at new moon, gone at full moon, in 8 levels. By day it fades out (CSS, `data-light`). */
-const SkyVeil = ({ light }: { light: LightOfDay }) => <div className="vl-sky-veil" data-light={light} aria-hidden="true" />;
+export const SkyVeil = ({ light }: { light: LightOfDay }) => <div className="vl-sky-veil" data-light={light} aria-hidden="true" />;
 
 /** The moon disc with its real phase shape; lit on the right while waxing, the left while waning. */
-const SkyMoon = ({ sky }: { sky: VillageSky }) => (
+export const SkyMoon = ({ sky }: { sky: VillageSky }) => (
   <div
     className="vl-moon"
     data-phase={sky.phase}

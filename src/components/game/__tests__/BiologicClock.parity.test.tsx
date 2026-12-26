@@ -83,6 +83,7 @@ describe("§0.2 places: every mount is accounted for", () => {
       "pages/ClockProfilePreview.tsx: <ProfileClock", // the signed-out preview of the profile's clock (the real page is gated)
       "pages/ClockStagePage.tsx: <BiologicClock stage",
       "pages/Village.tsx: <MoonDial",
+      "pages/VillageOf.tsx: <MoonDial", // row 8e slice 2: a created village opens the same shared watch
       "pages/spaces/sections/ProfileOverview.tsx: <ProfileClock",
       "pages/spaces/sections/ProfileOverview.tsx: <ProfileClock",
       "pages/spaces/sections/ProfileOverview.tsx: <ProfileClock",
