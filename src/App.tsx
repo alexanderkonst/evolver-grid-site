@@ -1087,6 +1087,8 @@ const App = () => (
                   <Route path="/next-move" element={<RequireAuth><CoreLoopHome /></RequireAuth>} />
                   <Route path="/next-move-v2" element={<RequireAuth><DailyLoopV2 /></RequireAuth>} />
                   <Route path="/map-classic" element={<RequireAuth><GameMap /></RequireAuth>} />
+                  {/* Row 7: the forum is the Village's Project Forum door; /village/forum opens it, not the map. */}
+                  <Route path="/village/forum" element={<Navigate to="/forum" replace />} />
                   {/* One element for map and place so the two layers can crossfade. */}
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
