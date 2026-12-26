@@ -11423,6 +11423,14 @@ Source: Step 185 (185.9: the lift needs a restoring tendency and one natural len
 **190.5 Tautology check.** Each functional is zero exactly when all links are equal, so «the zero is the octahedron» follows from 154.11 (equal links ⇒ octahedron among these figures) and is not a test result; the content that can fail is (a), the instability of the flat point, and (b)'s uniqueness (no second zero or trap in the search). The weights and the four spread measures are my choices. No number is compared with a measurement.
 **190.6 Ledger (T155, before the run).** Inputs: I154eq, 185.9, 180.8. Own number: none; two yes/no conditions per cell, 12 cells, plus a control. Not derived: why links compare lengths (S_frust), the size r, the sign of h.
 
+**190.7 [M] Result (script q190.py, run after commit A = c892271; out190.txt).** All 12 cells: d²F/dh² at the flat hexagram is negative (from −0.113, F4 kc = 0.1, to −1.856, F3 kc = 1), and the 40-start global minimum is F ≤ 6·10⁻¹⁷ (F1, F2 to 10⁻³²) at h = 0.70711, φ = 60°: the octahedron, no other minimum found. Code check 1 passes (F1 flat, kc = 1: 0.071797, equal to Step 180). Code check 2, scale invariance, failed by the letter in the first run (difference 7·10⁻²): my check scaled the radius to 2.5 but left h = 0.3 unscaled, so it compared two different figures, a bug in the check and not in the functionals. Repaired after the fact and disclosed: with h scaled together with r (0.3 → 0.75) the five functionals differ by ≤ 8·10⁻¹⁷. Control (target side : cross = 1.5): F = 2·10⁻³² at h = 0.28868, φ = 60°, not the octahedron, for all three kc; so the test can fail.
+`kind OBS · proof code · data none · test pre · confidence H · source our-result · circle clean` `deps: 190.2`
+**190.8 Verdict.** C190 not refuted: (a) and (b) hold in 12 of 12 cells and the control moves off the octahedron. By the letter of 190.3 the first run was void (code check 2); the repaired check passes and the 12 cell results were not altered by the repair, so I count the verdict as valid with the post-hoc disclosure above. As expected in 190.4 this is Step 180 with three more spread measures and three weights; the zero itself is known geometry (190.5). What it adds: the lift of the flat figure to the octahedron does not need a natural length, only a tendency of links to compare with each other; the figure's size r is an exact zero mode of every such functional.
+`kind CND · proof code · data none · test pre · confidence M · source our-result · circle clean` `deps: 190.7, 190.3`
+**190.9 Ledger (T155) and what the step gives.** Own number: none. Contradictions: none. New content: S_natlen splits into (i) a ruler ℓ0, no longer needed for the lift, and (ii) the size r, a free scale mode, which is the same missing scale as S_q (hole H10), so H7 and H10 share one open scale. Still open: S_frust (why one kind of link compares itself with its neighbours), the sign of h, the stella lift. Link kind: «known law built into the chain» (spread measures) over «выведено из акта» (one kind of link). H7 narrowed, readiness R3, test pass; not closed.
+
+**Seam S_scalemode (new, from 190):** the size r of the lifted figure is a free zero mode of every ratio-only functional; what in the act fixes it is the same question as S_q (172.3) and the unit of Step 188 (distance between the two centres).
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -11533,6 +11541,7 @@ Source: Step 185 (185.9: the lift needs a restoring tendency and one natural len
 106. **S_isotropy** (Step 189): the act's six directions keep only the l = 0 and l = 1 blocks (O-splitting of l ≥ 2); what in the act produces the full rotation symmetry in the limit of nested levels, so that 2l + 1 states stay equal.
 107. **S_weight** (Step 189): why an angular step costs twice a radial step (key n + l = n_r + 2l + 1, the Madelung rule); the act gives no weight, the oscillator has the opposite ratio; a candidate «2 = count of the act» is post-hoc.
 108. **S_spin** (Step 189): the factor 2 of 2n² (spin): the two phases of the iterant give a Z2 label, not a spin; what gives the double cover from the act.
+109. **S_scalemode** (Step 190): the size r of the lifted figure is a free zero mode of every ratio-only functional (the lift needs no natural length, Step 190); what fixes it is the same question as S_q and the unit of Step 188 (distance between the two centres); rule first.
 
 ## Sources
 
