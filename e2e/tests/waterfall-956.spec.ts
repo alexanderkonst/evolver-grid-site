@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-test.use({ hasTouch: true });
+test.use({ hasTouch: true, reducedMotion: "reduce" });
 const sentence = "I turn scattered ideas into stories.";
 const user = { id: "00000000-0000-4000-8000-000000000956", app_metadata: {}, user_metadata: {} };
 
