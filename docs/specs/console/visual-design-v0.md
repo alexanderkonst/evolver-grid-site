@@ -274,6 +274,17 @@ Source: the second FAIL in [judge-verdicts.md](../../02-strategy/judge-verdicts.
    - **Slice 4 (stations as doors):** `/console/preview`: tap the crystal, then Air, then the Console tab. Tap any of the five stations on the dial: the list scrolls to that step and the station and the step each wear a ring for 1.4 s. Station 5 (closed) takes you to its lock line.
 6. **Roadmap row.** Set back to «PR open, merges, then waits on the judge» (it says «merged» only after the merge). Slices 3 to 6 still each need their own verdict, which is the judge's step.
 
+## 6i. Judge FAIL fixes, fifth round (built in this PR, 2026-12-25 20:30 MST verdict)
+
+Source: the fifth FAIL in [judge-verdicts.md](../../02-strategy/judge-verdicts.md#row-9). Four items:
+
+1. **No «Screenshot coming» on `/ai`.** The three cards under «The site is the console» («Part of your signal profile», «The story you live by», «What you are here to do») carry `hidden` until the real screenshots exist; a comment in `public/ai/index.html` says how to bring them back (an `<img>` in each `.x-shot`, then drop `hidden`). `hark.css` sets `.cards` to `display: grid`, which beats the browser's `[hidden]`, so the page adds `.cards[hidden] { display: none; }`.
+2. **No «Open slot» in the holomaps.** `public/ai/holomaps.js` draws only what is written. The «Values» and «Links between AIs» cards are gone from the entrance (they come back when their maps are written); a transition card field with no lines (today «Typical duration» on both cards) is left out; the button shift measure line («Value not recorded yet») joins the metrics once a value exists; a row with no growth logic shows its name only, under the note that already says the logic is not written; step 8 lists the two aspects that are placed and names the other five in one line («… are not placed yet»). The holomaps section of `index.html` is byte-identical (the hash test still passes).
+3. **`/console/preview` copy matches what opens.** It used to say «two example cards» and «tap the crystal, then the Console tab», but a tap on the crystal shows Ether, Water, Fire and Earth around «Air · My AI», and the Console tab is behind Air. The line now names the four bodies and the Air step, then the two example cards, in EN, RU and ES.
+4. **The crystal control's name.** Not reproduced. Audited in Chrome on the live site and on the dev server, at 390 and 1280, signed out: `/`, `/village`, `/console/preview`, `/ai/index.html`. No visible control without a name. The crystal reads «Open your instrument» / «Close your instrument» (RU «Открыть / Закрыть твой инструмент», ES «Abrir / Cerrar tu instrumento»), the medallion «Back to village», the mark «I: Find Your Top Talent home», the village pin «My AI», the raised crystal «Air: My AI». The blurred round blob seen near the crystal or the language pill is the site's cursor glow (`pointer-events: none`, `blur(24px)`, follows the mouse), not a control. The judge is asked to name the page and the element if one is still unnamed.
+
+Screenshots: `screenshots/judge5-{phone,desktop}-{ai-console,ai-holomaps,ai-step8,ai-card,preview-open,preview-console}.png` (390×844 at 2×, 1280×800), dev server, signed out.
+
 ## 7. Slices after slice 1 (2 to 6 are built, §6a, §6d, §6c, §6e and §6f)
 
 | # | Slice | What | Depends on | Owner's yes? |

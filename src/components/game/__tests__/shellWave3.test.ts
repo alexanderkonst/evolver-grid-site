@@ -44,7 +44,8 @@ describe("wave 3 shell contracts", () => {
 
   it("items 3 and 4: rail chips are aria-disabled (never `disabled`) and the current one is never locked", () => {
     const rail = read("components/game/SpacesRail.tsx");
-    expect(rail).toMatch(/const closed = rawState === "closed" && !active;/);
+    // The current chip is never locked; a closed place with an open door (the Market's Shop) is not locked either (judge FAIL #3, row 4).
+    expect(rail).toMatch(/const closed = rawState === "closed" && !active && !door;/);
     expect(rail).toMatch(/aria-disabled=\{closed \|\| \(loading && !active\)/);
     expect(rail).not.toMatch(/\sdisabled=\{/);
   });

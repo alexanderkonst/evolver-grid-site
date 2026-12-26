@@ -202,6 +202,7 @@ import ResetPassword from "./pages/ResetPassword";
 import GeniusLayerMatching from "./pages/GeniusLayerMatching";
 import GrowthPathsPage from "./pages/GrowthPathsPage";
 import Village from "./pages/Village";
+import VillageOf from "./pages/VillageOf";
 import { ReturnToVillageKeys } from "@/hooks/useReturnToVillageKeys";
 import NextStep, { NEXT_STEP_PATH } from "./pages/NextStep";
 import ProfileMissionSection from "./pages/spaces/sections/ProfileMissionSection";
@@ -972,6 +973,8 @@ const App = () => (
                   {/* OFFER Space (was Marketplace) */}
                   {/* The Shop's hall is open to everyone (a visitor looks around first); only the draft lives on the device (Phase A, no storage). */}
                   <Route path="/game/marketplace/shop" element={<ShopHall />} />
+                  {/* The word a player types for the Market: it lands in the Shop, the Market's door open to everyone (judge FAIL #3, row 4). */}
+                  <Route path="/market" element={<Navigate to="/game/marketplace/shop" replace />} />
                   <Route path="/game/marketplace/shop/open" element={<ShopOpen />} />
                   <Route path="/game/marketplace" element={<RequireAuth closedPlace="market"><MarketplaceSpace /></RequireAuth>} />
                   <Route path="/game/marketplace/my-products" element={<RequireAuth><MyProductsPage /></RequireAuth>} />
@@ -1090,6 +1093,8 @@ const App = () => (
                   {/* Row 7: the forum is the Village's Project Forum door; /village/forum opens it, not the map. */}
                   <Route path="/village/forum" element={<Navigate to="/forum" replace />} />
                   {/* One element for map and place so the two layers can crossfade. */}
+                  {/* Row 8e, slice 2: the map and moon dial of a village a player, collective or author created. */}
+                  <Route path="/village/of/:slug?" element={<VillageOf />} />
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/growth-paths" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />

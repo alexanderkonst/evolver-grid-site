@@ -758,6 +758,18 @@ Checked: signed-out desktop walk of /game/journey. Exactly one next thing is off
 <a id="row-4"></a>
 ## Row 4
 
+### 2026-12-26 12:45 MST · FAIL (fourth; Market label fixed, the Excalibur chip tells the same kind of lie, rites and moon call miss the contract)
+Checked: live findyourtoptalent.com after the 12:18 MST publish (PR #948), independent browser reviewer, guest and signed in as the founder test account (admin sees everything by design, gating not judged), desktop only (phone NOT checked, browser cannot resize). Readiness rite not submitted (it mails Sasha).
+- **Fixed and seen live:** Market chip «Shop open» opens a real room (/game/marketplace/shop) in EN, RU, ES. Word «initiation» absent from player copy. No daily practice card on Equilibrium or Quest Board. Stone in 5 taps from home, myth rite in 6. Uniqueness line (4.4): PASS, lit and unlit steps, «Стало: могу…», no XP. Stone page, four signals A–D, «I am ready to pull the sword» button exist (4.1 partly seen).
+- **FAIL: label lies.** The village chip «Excalibur Circle · OPEN» (RU «ОТКРЫТО») opens a dialog «Opens when the sword is drawn» with all four signals «Not yet», EN/RU/ES, guest and signed in (4.5: a closed hall must read closed). The chip label also vanishes on revisit.
+- **FAIL 4.2:** /rite/myth is two screens, no Вход → Порог → Возвращение, while the stone page says «three short screens»; no "Теперь я могу…" sentence on /path.
+- **FAIL 4.3:** the moon-call card shows «Беру · Позже» only, «Не моё» is missing; Intending/Planning/Celebrating beats are not on the moon dial.
+- **FAIL practice:** no 15-minute practice exists (only 1 and 5 minute audio practices inside courses).
+- **Not verified:** three cracks, two prefilled signals, «Ожидайте ответа…», second press in the same moon (rite not submitted by design).
+- Other bugs: stone says «The stone is whole» while /path says the sword is drawn; guest sees enabled «Mark it» on the stone; RU pages with English copy.
+- Bar: 1 Player path PASS, 2 Shift n.a., 3 PASS, 4 PASS, 5 Design FAIL (chip label), 6 Live walk FAIL.
+- Fix list: chip must read closed until the sword is drawn (EN/RU/ES) or open the room; rites get three named stages and the «Теперь я могу…» line; add «Не моё»; add the 15-minute practice to the library or narrow the contract to the 1/5-minute practices; make stone state agree with /path.
+
 ### 2026-12-25 20:30 MST · FAIL (third; the old reason is fixed, a new label lie and an unwalked signed-in half remain)
 Checked: live site findyourtoptalent.com after the 20:18 MST publish (PR #940), independent browser reviewer, signed out, desktop only (phone not walked, browser cannot resize). Signed-in half NOT walked in this pass.
 - Fixed and seen live: from home, 3 taps reach the stone (/game/stone), 4 taps the myth rite; /rite/myth and /rite/mission open as direct URLs. Excalibur Circle chip says «Open» and opens. Moon dial arc label is Latin on EN and ES. Practice rule: no daily practice card on Equilibrium, village next-move card or Quest Board. The word «initiation» is absent from player copy. «Discover your mission» stays locked until top talent is saved (by contract).
