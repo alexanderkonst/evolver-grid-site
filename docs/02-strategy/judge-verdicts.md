@@ -101,6 +101,14 @@ Checked: PR #895 (files: ExcaliburStone.tsx, neon-stone.webp, pyramid-stone.webp
 
 <a id="row-31"></a>
 ## Row 31 · Violet haze: Ether's breath at threshold hours
+### 2026-12-27 05:15 MST · PASS (third pass; Lunar night layer now painted and wired)
+Checked: row text, PR/commit of the Lunar night layer (public/game/village/haze/night.png, one line in VillageMapArt.tsx, site published 04:51 MST); code read: haze shows for light = morning, golden, night and is null for day (VillageMapArt.tsx line 61); live /village by an independent signed-out browser reviewer, desktop only (phone NOT walked).
+- Contract (a) morning and golden show haze, day none, Lunar night faint: PASS. Live state was Lunar night: a lavender haze sits low in the jungle folds, thickening toward the waterfall-gorge side; morning and golden passed on 2026-12-25 and are unchanged; day gets no haze by code. The site has no light switch for a guest, so morning, golden and day could not be seen live this time (stated, not hidden).
+- (b) layer over the existing render only: PASS by construction (separate overlay image, same camera); a pixel diff was not run.
+- (c) pins, labels and taps: PASS. Waterfall, Café and Learning pins tapped, each opened; closed places stay untappable; labels crisp above the haze.
+- 1 · PASS. 2 · n.a. 3 · PASS. 4 · PASS. 5 · PASS (8/10). 6 · PASS on desktop; phone NOT walked (note).
+- Small: ES/RU map images keep English alt text.
+
 ### 2026-12-27 02:10 MST · FAIL (second; same reason as 2026-12-25 10:10)
 Checked: row text and history (#990, site published 01:57 MST), the layers folder docs/specs/village/violet-haze/layers (morning and golden only). The shipped part passed on 2026-12-25 and nothing contradicts it now; judged by the record, no new browser walk.
 - Contract (haze at morning and golden, faint on Lunar night, never at full day): FAIL. No Lunar night layer exists in the repo, so nothing can be composited for it.
@@ -117,6 +125,16 @@ Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live 
 
 <a id="row-35"></a>
 ## Row 35 · Two doors at the Entry Portal
+
+### 2026-12-27 05:15 MST · PASS (fourth pass; all five checks hold)
+Checked: PR [#994](https://github.com/alexanderkonst/evolver-grid-site/pull/994) (merged 04:45, site published 04:51); live site by an independent signed-out browser reviewer, desktop only (phone and reduced motion NOT walked). First-time walk: 3 taps to the Entry Portal (Start, New game, Skip intro), 4 to the chest, no typed URLs.
+- (a) two questions, seven choices each, one tap, answers saved across reload and EN/RU/ES: PASS.
+- (b) three routes: PASS. Low+low → Preparation; high self + low AI → guided Zone of Genius test (/zone-of-genius/assessment?chest=1); both high → «The chest is open.» (the ritual button is disabled: row 29's door, known).
+- (c) re-offer after one moon: PASS. The page stores a date: «The chest asks you again on January 25.» (RU/ES translated); a player can still re-answer at once through «Change answer».
+- (d) Quality of Life after the base course: PASS by order and wording (Step 3, «After the base course, so you can see what changed.»); not locked.
+- (e) /game/chest in EN, RU, ES: PASS; tab titles «The chest · FindYourTopTalent», «Сундук · …», «El cofre · …»; no ROOMS overlap at desktop width. Waterfall page works.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (8/10). 6 · PASS on desktop; phone NOT walked (note: the PR should carry 360/390 shots).
+- Small: partial progress after only Q1 is not restored on reload.
 
 ### 2026-12-27 00:25 MST · FAIL (third; the earlier gaps are fixed, two contract items remain)
 Checked: PR [#971](https://github.com/alexanderkonst/evolver-grid-site/pull/971) (merged 23:50 MST); site published 00:02 MST (live bundle index-DBuaKSC-.js). Independent browser reviewer, signed out, desktop only (phone NOT walked: the review browser cannot resize; the PR carries no phone screenshots). ChestPath.tsx and chestKeyStore.ts read.
@@ -299,6 +317,16 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
+
+### 2026-12-27 05:15 MST · FAIL (seventh pass; five of seven items fixed, one amber mark and the Village crown remain)
+Checked: PR [#992](https://github.com/alexanderkonst/evolver-grid-site/pull/992) (merged 04:45, site published 04:51); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked; the review browser cannot resize).
+- **Fixed: PASS.** Year ring lit to about 98.6 percent with a dark remainder and the dot off the 1 January seam; week ring Monday to Sunday in EN, RU, ES; ES moon phrase «pasada la llena» (no longer «recién llena»); year tooltip on hover; three finishes and three backgrounds; clock reached in 1 tap (Village) and 2 taps (/equilibrium).
+- **Crown /equilibrium: PASS** (tap hit up to ±22 px from centre, at least 45×45). **Crown at Village size: FAIL, marginal** (about 41 px wide, the dial is flush to the right edge).
+- **FAIL: one amber mark.** 4 to 5 amber or orange marks on the face: today orb on the year band, ball at the crown foot, week-ring orbs on Sunday, Friday and (coral) Tuesday.
+- Smaller: the wide engraved band under the year arc is dark for its last 45 degrees and reads as a second, contradicting progress ring.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. **5 · FAIL (7/10).** **6 · FAIL** (desktop only).
+- Fix list: (1) leave one amber mark (today); make the week-ring orbs and crown-foot ball non-amber; (2) pad the Village-size crown hit area to 44×44 inside the viewport; (3) make the engraved band's dark segment match the lived 98.9 percent. Then set the row to «merged … waits on the judge».
+- Loop note: the amber-marks reason has now failed five times; line in autopilot-pile.md, row not frozen.
 
 ### 2026-12-27 03:20 MST · FAIL (sixth pass; week ring fixed, four items remain)
 Checked: PR [#986](https://github.com/alexanderkonst/evolver-grid-site/pull/986) (merged 02:41, site published 02:52); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked).
@@ -1135,4 +1163,18 @@ Checked: PR [#982](https://github.com/alexanderkonst/evolver-grid-site/pull/982)
 - book.yaml carries only cards 1–4 (cards 5–8 are in BOOK.md and the folder but not in book.yaml), and all eight say «to-make / draft».
 - 1 · player path: n.a. 2 · shift: PASS. 3 · hidden initiation: n.a. 4 · cult check: PASS. 5 · design: PASS. 6 · live walk: n.a. (document).
 - Fix: finish slice 2 and the remaining cards, list every card in book.yaml, claims checked against the record's registers; then back to the judge.
+
+---
+
+<a id="row-12"></a>
+## Row 12 · Polish layers
+
+### 2026-12-27 05:15 MST · FAIL (first pass, layer 2)
+Checked: PR [#993](https://github.com/alexanderkonst/evolver-grid-site/pull/993) (merged 03:45, site published 04:51), [qa-layer-1](./qa-layer-1-2026-12.md), [qa-layer-2](./qa-layer-2/README.md) with before/after shots at 390 and 1366, qa-layer-2-row12.spec.ts; live walk of 14 pages as a guest by an independent browser reviewer, desktop only.
+- Contract (a guest can go from start to the Village with no breakage or dead ends): PASS. No 404, no error page, no navigation break; every back link returned. Start 3 taps to the Entry Portal.
+- Acceptance: full run with the click-through tool at three widths: PARTLY (layers 1 and 2 report 390 and 1366 only). Findings file sorted bug/design/navigation/optimisation: PASS (layer 1). Fixes merged, published, touched screens re-run with before/after: PASS. Layer report with counts: PASS.
+- **FAIL: `docs/templates/qa-pass.md` is not updated** with what the layer taught (no layer entry, no change line, no Library of results line), which the contract requires after every layer.
+- Remaining findings, so layer 3 is owed by the stop rule: «chest is open» dead end with disabled ritual (row 29), untranslated body and English tab title on /es/game/meet, sidebar playlist stuck at «loading…», overlapping top-left glyph links («Back to village» once landed on home), «No circles yet this week» above a listed circle, generic tab titles, «Equilibrium» in Latin in RU/ES moon-dial label.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS (7/10). 6 · PASS desktop; phone not walked (shots in the layer-2 folder only).
+- Fix: update qa-pass.md (check added, viewport, Library of results, changes, version); run layer 3 on the remaining findings above. Then set the row to «merged … waits on the judge».
 
