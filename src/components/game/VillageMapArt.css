@@ -40,6 +40,75 @@
   }
 }
 
+/* Waterfall spray: three soft, white-blue blobs rise from the jungle gorge at (22%, 30%). */
+.vl-waterfall-spray {
+  position: absolute;
+  left: 22%;
+  top: 30%;
+  width: 15%;
+  height: 12%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.vl-waterfall-spray__blob {
+  position: absolute;
+  bottom: 10%;
+  width: 44%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(239, 249, 255, 0.52) 0%, rgba(190, 224, 244, 0.2) 44%, rgba(190, 224, 244, 0) 76%);
+  opacity: 0.12;
+  transform-origin: 50% 100%;
+  animation: vl-waterfall-spray-rise 7s ease-in-out infinite;
+}
+
+.vl-waterfall-spray__blob:nth-child(1) { left: 0; animation-duration: 6.4s; animation-delay: -1.2s; }
+.vl-waterfall-spray__blob:nth-child(2) { left: 28%; width: 50%; height: 62%; animation-duration: 7.6s; animation-delay: -3.8s; }
+.vl-waterfall-spray__blob:nth-child(3) { left: 58%; width: 40%; height: 46%; animation-duration: 8.8s; animation-delay: -5.6s; }
+
+@keyframes vl-waterfall-spray-rise {
+  0%, 100% {
+    opacity: 0.08;
+    transform: translate3d(0, 4px, 0) scale(0.92);
+  }
+
+  50% {
+    opacity: 0.32;
+    transform: translate3d(3px, -7px, 0) scale(1.05);
+  }
+}
+
+/* Small crown silhouettes sit over the existing palms; each turns around its own base. */
+.vl-palm-crowns {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vl-palm-crown {
+  position: absolute;
+  width: 9%;
+  height: 8%;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(19, 57, 38, 0.82) 0%, rgba(19, 57, 38, 0.3) 48%, rgba(19, 57, 38, 0) 76%),
+    repeating-conic-gradient(from -12deg at 50% 100%, rgba(48, 96, 61, 0.64) 0deg 7deg, rgba(48, 96, 61, 0) 7deg 23deg);
+  clip-path: polygon(50% 100%, 0 36%, 35% 53%, 16% 5%, 44% 43%, 50% 0, 56% 43%, 84% 5%, 65% 53%, 100% 36%);
+  opacity: 0.52;
+  transform-origin: 50% 100%;
+  animation: vl-palm-sway 6s ease-in-out infinite alternate;
+}
+
+.vl-palm-crown:nth-child(1) { left: 58.5%; top: 39%; animation-duration: 5.6s; animation-delay: -0.7s; }
+.vl-palm-crown:nth-child(2) { left: 47%; top: 47%; width: 8%; animation-duration: 6.2s; animation-delay: -2.1s; }
+.vl-palm-crown:nth-child(3) { left: 91%; top: 31%; width: 8%; animation-duration: 6.8s; animation-delay: -3.4s; }
+.vl-palm-crown:nth-child(4) { left: 79%; top: 37%; width: 8%; height: 7%; animation-duration: 5.2s; animation-delay: -1.3s; }
+
+@keyframes vl-palm-sway {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
 /* Warm palm points exist only on the Lunar night render; each has its own clock. */
 .vl-palm-lights {
   display: none;
@@ -81,6 +150,8 @@
 @media (prefers-reduced-motion: reduce) {
   .vl-map-haze,
   .vl-map-surf,
+  .vl-waterfall-spray__blob,
+  .vl-palm-crown,
   .vl-palm-light {
     animation: none;
   }
@@ -92,5 +163,14 @@
 
   .vl-palm-light {
     opacity: 0.85;
+  }
+
+  .vl-waterfall-spray__blob {
+    opacity: 0.18;
+    transform: none;
+  }
+
+  .vl-palm-crown {
+    transform: none;
   }
 }
