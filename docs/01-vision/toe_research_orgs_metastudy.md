@@ -295,9 +295,43 @@ Research-specific invariants added by this study (draft, Evolver):
 
 Failure modes seen: dependence on outside politics (Göttingen 1933), rigidity and silence (Bourbaki), freedom without collisions (IAS isolation), thrift that refuses scale (Rutherford), speed without whole-system checks (NASA 1999), legend bigger than the measured effect (El Sistema, Finland after PISA).
 
-## 4. What the One Act programme adopts (all [P], Evolver)
+## 3b. Core and belt: the integration principle (Sasha 2026-12-27 14:25 CST)
 
-Each line: what we take · from whom · how it lands in our existing rules · status.
+Sasha's answer to the four organisation decisions of §6, verbatim: «Мой ответ: берем ядро из примитивов с которым все согласны. Принцип интеграции.»
+
+Reading (Evolver, confirmed in chat): the organisational **core** of the programme is only the primitives that (nearly) all 69 institutions share, that is the cross-cutting invariants of §3. A mechanic that is one institution's particular form of a primitive goes to an optional **belt**: it may be adopted later, and nothing is decided about it now. The study has no per-primitive counts (counts over the 69 entries are rough); the «where seen» columns of §3 are the evidence.
+
+**Core: shared primitives (adopted).**
+- Atlas invariants v1 (accepted by Sasha 2026-11-22, all reappear among research institutions): 1 small circle inside a big whole; 2 status by peers who walked the path; 3 fixed rhythm; 4 protected container for honesty; 5 purpose shared, method free; 6 designed collisions; 7 graded entry, real commitment; 8 rotation, easy exit; 9 short charter anyone can copy; 10 visible care of the shared ground.
+- Research invariants: RI1 write the question and the test before the work; RI2 two kinds of authority paired (vision/form and craft/check); RI3 entry by a test of craft, not by credentials; RI4 a named lineage of masters; RI5 cheap decisive tests first, whole-system test before claiming; RI6 fixed terms with active stewardship; RI7 redraft by another hand, nothing accepted on first draft; RI8 open by default, contributor's name protected.
+
+**Belt: optional institution-specific forms (no decision now).** All 17 items of §4 move here; each is one way to render a core primitive:
+
+| §4 item | Institution form | Core primitive it renders |
+|---|---|---|
+| 1 Heilmeier questions | DARPA | RI1, atlas 9 |
+| 2 R1–R9 beside TRL | NASA | RI1, RI5 |
+| 3 Theoretical minimum | Landau, Bauhaus Vorkurs | RI3, atlas 7 |
+| 4 Two masters per seam | Bauhaus | RI2 |
+| 5 Bourbaki reading and redraft | Bourbaki | RI7 |
+| 6 Number before measurement in Media Lab / concours form | Media Lab, Paris Conservatoire | RI1 (the pre-registration ledger itself stays as the existing rule) |
+| 7 Seam stewards on fixed terms | DARPA, SFI | RI6, atlas 8 |
+| 8 TRIZ contradictions | Altshuller | RI1 |
+| 9 Cavendish thrift + Apollo all-up | Cavendish, Apollo | RI5 |
+| 10 Bell Labs / Copenhagen sessions | Bell Labs, Bohr Institute | atlas 6, atlas 4 |
+| 11 Conservatory lineage page | Göttingen, Neuhaus | RI4 |
+| 12 Release within 24 hours | Bermuda Principles | RI8, atlas 10 |
+| 13 One group one vote, alphabetical authorship | CERN | RI8, atlas 10 |
+| 14 Skunk Works small team | Lockheed | atlas 1 |
+| 15 No tenure, renewal | SFI, Bourbaki | atlas 8, RI6 |
+| 16 Invited review on one seam | Solvay | RI7, atlas 2 |
+| 17 Method course | Cold Spring Harbor | atlas 9 |
+
+**The four decisions are answered by this principle:** the Landau minimum (3), the 24-hour release (12), CERN one vote / alphabetical authorship (13) and Solvay-style review (16) are belt options, not core; their primitives (RI3, RI8, RI7) are core. Belt items that touch co-authors, publishing or outside people still need Sasha's fresh yes when they are taken up.
+
+## 4. Belt options from single institutions (all [P], Evolver; moved to the belt by §3b)
+
+Each line: what we could take · from whom · how it would land in our existing rules · status. Since 2026-12-27 14:25 CST these are optional belt forms; the core is §3b.
 
 1. **Heilmeier questions for every seam** [P]. Before a seam is worked, its row answers: (1) what we try to do, in plain words with no jargon; (2) how it is done today and where that stops (predecessors row); (3) what is new and why it might work; (4) which measured number or law it bears on («who cares»); (5) risks = the failure condition; (6) cost = how many free parameters it spends (instead of money); (7) **no time estimate** (Sasha 2026-11-21: «Мы просто делаем не заботясь о том, сколько это займет»); (8) mid-term and final «exams» = the pre-registration ledger row. From DARPA. Lands in the hole map and etalon rule 14.
 2. **Readiness R1–R9 compared with NASA TRL** [P]. Our scale (etalon v2.0): R1 idea in vision · R2 in math · R3 derived · R4 number produced · R5 number pre-registered · R6 matched data · R7 reproduced by others · R8 expert review · R9 used by others. TRL measures where a component has been tested (lab → relevant environment → flight); ours measures the epistemic stage of a claim. What we take from TRL: (a) each R level gets a written exit criterion and the evidence that proves it; (b) **the readiness of the whole chain is the minimum over its seams** (a chain is as ready as its weakest link); (c) R6 counts only against data not used to build the model (TRL's «relevant environment»). R scale is kept; no renumbering.
@@ -326,7 +360,7 @@ Each line: what we take · from whom · how it lands in our existing rules · st
 
 ## 6. Open for Sasha
 
-Items 3 (theoretical minimum as entry gate), 12 (Bermuda release), 13 (authorship and vote) and 16 (Solvay review) touch co-authors, publishing or outside people and wait for his word. Everything else is within the belt rules already granted (etalon rule 12).
+Answered 2026-12-27 14:25 CST by the integration principle (§3b): items 3 (theoretical minimum), 12 (Bermuda release), 13 (authorship and vote) and 16 (Solvay review) are belt options, not decided now; when one is taken up and touches co-authors, publishing or outside people, it waits for his yes.
 
 ## Sources
 
@@ -334,3 +368,4 @@ All URLs are inline. Wikipedia pages (en and ru) were opened in full text on 202
 
 ## Changes
 - v0.1 (2026-12-27): first draft by Evolver on Sasha's request of 13:24 CST: 32 atlas entries reused by link, 37 added, 8 research invariants (RI1–RI8) merged with atlas invariants v1, 17 adoption proposals.
+- v0.2 (2026-12-27): §3b core and belt, Sasha 14:25 CST verbatim (integration principle): core = atlas invariants v1 + RI1–RI8; all 17 §4 items moved to the optional belt; §6 four decisions answered.

@@ -196,7 +196,13 @@ Sasha said it first (2026-12-27): «Мейнстрим физиков и ака�
 
 ## 11. How the programme is organised
 
-Lakatos says what makes the programme progressive; the meta-study of legendary research institutions ([toe_research_orgs_metastudy.md](./toe_research_orgs_metastudy.md), draft v0.1: 32 entries reused from the mechanics atlas, whose invariants v1 Sasha accepted 2026-11-22, plus 37 added, among them NASA, JPL, DARPA, MIT Rad Lab and CSAIL, IAS, Cavendish, Niels Bohr Institute, Solvay, Göttingen, Bourbaki, Landau school, Kapitsa, Fiztekh, Gelfand, TRIZ, Two Bombs One Satellite, Yao Class, A*STAR, Karolinska, Janelia, Cold Spring Harbor, Bauhaus, Ulm, Juilliard, Moscow and Paris conservatories, Boulanger, Berklee, El Sistema) says how it is organised. Proposals, all [P] (Evolver):
+Lakatos says what makes the programme progressive; the meta-study of legendary research institutions ([toe_research_orgs_metastudy.md](./toe_research_orgs_metastudy.md), draft v0.1: 32 entries reused from the mechanics atlas, whose invariants v1 Sasha accepted 2026-11-22, plus 37 added, among them NASA, JPL, DARPA, MIT Rad Lab and CSAIL, IAS, Cavendish, Niels Bohr Institute, Solvay, Göttingen, Bourbaki, Landau school, Kapitsa, Fiztekh, Gelfand, TRIZ, Two Bombs One Satellite, Yao Class, A*STAR, Karolinska, Janelia, Cold Spring Harbor, Bauhaus, Ulm, Juilliard, Moscow and Paris conservatories, Boulanger, Berklee, El Sistema) says how it is organised.
+
+**Integration principle (Sasha 2026-12-27 14:25 CST, verbatim):** «Мой ответ: берем ядро из примитивов с которым все согласны. Принцип интеграции.» The organisational core is only the primitives that (nearly) all the institutions share; mechanics specific to one institution are an optional belt, with no decision now (details and the mapping: meta-study §3b).
+
+**Core: shared primitives.** Atlas invariants v1: small circle inside a big whole; status by peers who walked the path; fixed rhythm; protected container for honesty; purpose shared, method free; designed collisions; graded entry, real commitment; rotation, easy exit; short charter anyone can copy; visible care of the shared ground. Research invariants: RI1 the question and the test written before the work; RI2 vision/form and craft/check paired; RI3 entry by a test of craft, not credentials; RI4 a named lineage of masters; RI5 cheap decisive tests first, whole-system test before any claim; RI6 fixed terms with active stewardship; RI7 redraft by another hand, nothing accepted on first draft; RI8 open by default, contributor's name protected.
+
+**Belt: optional forms from single institutions** (all [P], Evolver; adopted only when taken up, each renders a core primitive):
 
 - **Heilmeier questions for every seam** (DARPA): plain goal, today's limit, what is new, which number it bears on, risk = failure condition, cost = free parameters spent, no time estimate, exam = ledger row.
 - **Readiness R1–R9 beside NASA's TRL**: each level gets a written exit criterion; the readiness of the whole chain is the minimum over its seams; R6 counts only against data not used to build the model.
@@ -207,7 +213,7 @@ Lakatos says what makes the programme progressive; the meta-study of legendary r
 - **TRIZ contradictions** to state each seam; ideal final result = the number follows from the act with zero free parameters.
 - **Cheap decisive test first, the whole chain end to end before any claim** (Cavendish; Apollo all-up testing).
 - **Collisions without a fixed programme** (Bell Labs, Copenhagen conferences) and **the predecessor chain as a named lineage** (Göttingen, Landau, Neuhaus).
-- Waiting for Sasha's yes: a **theoretical minimum** as entry exam for contributors (Landau, Bauhaus Vorkurs); **Bermuda-style release** within 24 hours once publishing opens; **CERN one-group-one-vote and alphabetical authorship**; **Solvay-style invited review** for Stage 4.
+- Also belt, no decision now (the four decisions answered by the integration principle): a **theoretical minimum** as entry exam (Landau, Bauhaus Vorkurs; primitive RI3); **Bermuda-style release** within 24 hours once publishing opens (RI8); **CERN one-group-one-vote and alphabetical authorship** (RI8); **Solvay-style invited review** for Stage 4 (RI7). When taken up, anything touching co-authors, publishing or outside people needs Sasha's yes.
 
 ## Sources and commits (for checking)
 
@@ -219,3 +225,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 - v0.3 (2026-12-27): frame = Lakatos (logic) + meta-study of legendary research institutions (organisation), Sasha 13:24 CST; new §11 «How the programme is organised»; §3 the beginning is always a seam (Sasha 13:26 CST, seam 159 stays open).
 - v0.4 (2026-12-27): §1 Sasha's «framework for a new science» (13:48 CST) with the Popper guard: a result is fitting that yields what was not put in.
 - v0.5 (2026-12-27): §9 Sasha's verbatim approval of the four points on the value of the chain (13:58 CST); points 1 and 4 marked key.
+- v0.6 (2026-12-27): §11 core and belt by Sasha's integration principle (14:25 CST verbatim): core = atlas invariants v1 + RI1–RI8; all institution-specific mechanics, including the four pending decisions, moved to the optional belt.
