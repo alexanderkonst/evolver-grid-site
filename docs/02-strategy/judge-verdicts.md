@@ -93,6 +93,12 @@ Checked: PR #895 (files: ExcaliburStone.tsx, neon-stone.webp, pyramid-stone.webp
 
 <a id="row-31"></a>
 ## Row 31 · Violet haze: Ether's breath at threshold hours
+### 2026-12-27 02:10 MST · FAIL (second; same reason as 2026-12-25 10:10)
+Checked: row text and history (#990, site published 01:57 MST), the layers folder docs/specs/village/violet-haze/layers (morning and golden only). The shipped part passed on 2026-12-25 and nothing contradicts it now; judged by the record, no new browser walk.
+- Contract (haze at morning and golden, faint on Lunar night, never at full day): FAIL. No Lunar night layer exists in the repo, so nothing can be composited for it.
+- 1 · serves path: PASS. 2 · shift: n.a. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: PASS for the shipped part. 6 · live walk: FAIL (no Lunar state, no phone shots per light).
+- Fix: Evolver paints the Lunar night layer, a builder composites it, phone screenshots per light. Not frozen: Evolver decides (see pile).
+
 ### 2026-12-25 10:10 MST · FAIL (partial: the shipped part passes)
 Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live /village, /ru/village, /es/village by an independent signed-out browser reviewer (desktop only; no phone).
 - Contract (lavender haze behind the village, morning and golden, faint on Lunar night, never at full day): FAIL for the whole row, PASS for the shipped part. A faint lilac haze sits low in the jungle toward the crystal, hides no marker, the map is otherwise unchanged. The Lunar night layer is not painted (the row says so). The site has no light switch, so morning vs golden vs «no haze at day» could not be told apart live.
@@ -133,6 +139,12 @@ Checked: PR #905 (ChestKey.tsx, ChestPath.tsx, chestKey.ts, ZoG steps); live sit
 
 <a id="row-30"></a>
 ## Row 30 · One-button UBB business artifacts beside the readiness answers
+
+### 2026-12-27 02:10 MST · FAIL (second; same reason as 2026-12-23 06:50)
+Checked: issue #877 comments and the row history (no builder run since PR #892 on 12-23; #877 has no newer comment than 12:12 MST 12-23), live bundle. Judged by the record and the live site as a signed-out guest; the signed-in test-account evidence the first verdict asked for is still not in #877.
+- Contract (button after full profile, six artifacts, admin compare, «Пока нет» door): FAIL, not verifiable: no screenshots of a signed-in run on the live site, no way for a judge to get a test account stated in the row.
+- 1 · player path: FAIL (button not reachable by a guest, off by design until January). 2 · shift: PASS. 3 · hidden initiation: PASS. 4 · cult check: n.a. 5 · design: FAIL (unseen). 6 · live walk: FAIL (signed-in walk and phone not possible).
+- Fix: a builder runs the signed-in test-account flow against the live site and attaches desktop and 390 px phone screenshots to #877; the row states how a judge gets a test account. Not frozen: Evolver decides (see pile).
 
 ### 2026-12-23 06:50 MST · FAIL (first verdict)
 Checked: PR [#881](https://github.com/alexanderkonst/evolver-grid-site/pull/881) code is in the live bundle (`data-testid="business-dna"` present in `assets/index-DQMjeptO.js`); issue [#877](https://github.com/alexanderkonst/evolver-grid-site/issues/877). Independent browser review, signed out, desktop. Not walked signed in: the button shows only after a full profile and the row says it is built for test accounts only until Sasha's model-key and Stripe decision, so a judge cannot reach it without writing profile data.
@@ -1064,3 +1076,17 @@ Fix list: (1) make the page a full-bleed Village room like /village/cafe: scene 
 - Not verified: live walk on phone and desktop. The live bundle has no Waterfall code and `/game/village/waterfall-chest.png` returns 404 at 19:30 MST, so the publish is not on the site yet.
 - Small note: the image alt says «closed chest» but the picture shows the lid open.
 - Final verdict after the site is published.
+
+---
+
+<a id="row-36"></a>
+## Row 36
+
+### 2026-12-27 02:10 MST · FAIL (first; slice 1 passes, the series is not done)
+Checked: PR [#982](https://github.com/alexanderkonst/evolver-grid-site/pull/982) files (docs/assets only: toe-05..08.png, BOOK.md, book.yaml); toe-05 read as an image; BOOK.md chapter list; book.yaml. Document check, no browser needed.
+- **Slice 1 (issue #981): PASS.** Four new grayscale cards beside the four old ones; the card read has Proved · Our reading · Open in EN, then RU; BOOK.md lists all eight; docs only; roadmap untouched. Craft reads calm and clear, text fits.
+- **Contract (the whole series, a minute to leaf from point to matter): FAIL.** Eight cards exist; the Accept asks for one card per step 154–167 and per layer L0–L10. Slice 2 (#988) is still being built.
+- book.yaml carries only cards 1–4 (cards 5–8 are in BOOK.md and the folder but not in book.yaml), and all eight say «to-make / draft».
+- 1 · player path: n.a. 2 · shift: PASS. 3 · hidden initiation: n.a. 4 · cult check: PASS. 5 · design: PASS. 6 · live walk: n.a. (document).
+- Fix: finish slice 2 and the remaining cards, list every card in book.yaml, claims checked against the record's registers; then back to the judge.
+
