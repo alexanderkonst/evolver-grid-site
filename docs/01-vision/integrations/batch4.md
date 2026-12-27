@@ -17,7 +17,7 @@ scope: "Seven drafts, each checked against a primary or a reliable full text; no
 |---|---|---|---|
 | M1 | Re-entry fork (Banaschewski 1977, Spencer-Brown ch. 11, Varela 1975, Schwartz 1981) → H2 | **embed** as the fork, not as proof of alternation; fork has a third branch (even depth = memory) | ✅ (Varela, Schwartz 🟡) |
 | M2 | Heawood guard on «seven» (torus vs horn torus of vision §24) | **guard**; horn torus = pinched sphere, chromatic number 5 | ✅ |
-| M3 | Heim and Mills clause, five conditions → HC, 4a | guard | pending |
+| M3 | Heim and Mills clause, five conditions → HC, 4a | **guard**; (5) extended to a missing known state (Heim's tauon) | ✅ (Mills details 🟡) |
 | J1 | Mersenne's laws → H10, Steps 178, 179, 182 | guard | pending |
 | J2 | Kepler's third law → Newtonian limit, Step 83.3 | guard (check) | pending |
 | J3 | Laplace resonance 1:2:4 vs Step 178 | precedent | pending |
@@ -82,3 +82,25 @@ Sources: G. Spencer-Brown, *Laws of Form* (1969; Dutton/Plume ed. 1979), ch. 11 
 **Plain layer.**
 ## Шаг N. Возврат в себя: три способа и наш выбор
 Спенсер-Браун построил исчисление различений, и Банашевский доказал, что это в точности булева алгебра «да и нет». Если форма входит сама в себя, бывает два случая. Когда она себя отрицает («я есть не я»), у неё нет ответа ни «да», ни «нет»; Спенсер-Браун предлагает искать ответ не в пространстве, а во времени: да, нет, да, нет, как маятник. Варела показал, что можно вместо этого ввести третье, неподвижное значение, и это тоже непротиворечиво. Когда же форма себя подтверждает, она просто запоминает своё состояние и не качается. Значит, качание из возврата в себя не следует автоматически: нам надо объяснить, почему точка в своём отношении к себе себя отрицает и почему её ответ живёт во времени.
+
+---
+
+## M3. The Heim and Mills clause: five conditions on any constant (guard on HC and queue 4a)
+
+Sources: de.wikipedia «Burkhard Heim» (✅ page, raw text read 2026-12-26), quoting B. Heim, *Elementarstrukturen der Materie* Bd. 2 (Resch, Innsbruck 1984), and I. von Ludwiger, K. Grüner, *Zur Herleitung der Heimschen Massenformel* (2003) pp. 80 to 81; A. Rathke, «A critical analysis of the hydrino model», New J. Phys. 7:127 (2005), https://doi.org/10.1088/1367-2630/7/1/127 (✅ abstract, open access); meta-study §2.1, §2.2 for the rest (Landis quoting Heim ✅ there; independent GUTCP reading 🟡).
+
+**M3.1 [E] What the record shows (verbatim).** Heim 1984 (quoted on de.wikipedia ✅): «Es war bislang nicht möglich, die F_im explizit herzuleiten, so daß dies auch für die A_im und A_66 gilt. Untersucht man jedoch … die empirischen Daten der Grundzustände, dann kann man heuristisch die A_im und A_66 … zurückführen.» The 1989 version: «Die Formel ergibt korrekte Werte für acht verschiedene Elementarteilchen, einige weitere liegen außerhalb der damals bekannten Toleranzen. Weiterhin wird eine Masse für ein „neutrales Elektron" angegeben; die Masse für das … Tauon fehlt hingegen. … Neben mathematischen Konstanten gehen nur die Planck-Konstante, die Lichtgeschwindigkeit und die Gravitationskonstante sowie eine Vielzahl von nicht herleitbaren „Quantenzahlen" in die Formel ein.» Rathke 2005 (✅ abstract): «Severe inconsistencies in the deterministic model are pointed out and the incompatibility of hydrino states with quantum mechanics is reviewed.»
+`kind MEAS · proof record · data published · test post · confidence H · source cited(Heim 1984 via de.wikipedia; Rathke 2005) · circle clean` `deps: none`
+
+**M3.2 [M] The five conditions (unchanged from the meta-study, each now tied to a documented failure).** Before any HC or 4a number: (1) no measured mass, coupling or scale of the target family enters, including through a fitted unit or a constant fixed by one target (Heim: coefficients read off «empirische Daten der Grundzustände»; G as input); (2) every integer label is derived from the act before counting (Heim: «nicht herleitbare Quantenzahlen»); (3) the formula and every correction term are pre-registered once for all cases (Heim: heuristic matrix, later version «ohne die Matrix»; Mills per-case corrections, 🟡); (4) comparison is with current CODATA or PDG and its uncertainty (Heim: «außerhalb der damals bekannten Toleranzen»); (5) a predicted stable particle or state that is not observed counts as a miss (Heim's «neutrales Elektron»; Mills' hydrino, inconsistent with QM by Rathke 2005).
+`kind RULE · proof record · data none · test pre · confidence H · source our-synthesis · circle clean` `deps: M3.1`
+
+**M3.3 Hole moved.** None closed. HC and queue 4a get five pre-registered failure clauses. Already consistent with what the chain does (Steps 175, 181, 184 were pre-registered and scored as misses), so the clause formalises an existing habit and adds (2) and (5) explicitly.
+
+**M3.4 Failure condition (as guard).** Any HC or 4a candidate that breaks one of the five is a foil, whatever its agreement. A sixth item, a missing known particle (Heim's tauon), is folded into (5) as «a known state the rule cannot produce also counts as a miss» (addition of this batch, for the writer).
+
+**M3.5 Verdict.** **Guard** (guard from documented failures; S3 as record). Not a law of nature, so not «known law, embedded».
+
+**Plain layer.**
+## Шаг N. Пять правил честности для любой константы
+Хайм и Миллс оба заявляли, что вывели массы частиц из одной теории. При проверке оказалось: в формулы подставлялись измеренные массы, целые числа для каждой частицы брались без вывода, поправки подгонялись по случаю, сравнение шло с устаревшими данными, а предсказанные частицы (нейтральный электрон, гидрино) так и не нашлись. Поэтому мы заранее записываем пять запретов: никаких измеренных масс на входе, все целые числа выводятся до подсчёта, формула одна для всех случаев и фиксируется заранее, сравнение только с современными данными, а лишняя или недостающая частица считается промахом.
