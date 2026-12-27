@@ -39,6 +39,14 @@ Checked: PR [#947](https://github.com/alexanderkonst/evolver-grid-site/pull/947)
 
 <a id="row-10"></a>
 ## Row 10 · Guided play script for Sasha's walk
+### 2026-12-27 02:35 MST · FAIL (third pass, same reason as 2026-12-25 and 2026-12-27 00:25)
+Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) after PR #987 (docs only), roadmap statuses of rows 4–9, 28, 35. Document check; no browser walk, because the contract's own condition is not met.
+- Contract (one lunar round by script, before/after of every change from rows 4–8): PARTLY. The script now labels each step honestly («идёт» or «ждёт строку N»), which is an improvement and reads clearly.
+- Accept «waits on rows 4–8 being done»: FAIL. Row 8d and 8e are in progress (fix PRs #984, #985), row 8b slice 3 and its verdict are open.
+- Accept «a judge walks the script, phone and desktop, every step lands»: FAIL. Steps for rows 8b/8d/8e/35 do not land yet.
+- 1 · player path: PASS. 2 · shift: PASS. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: n.a. 6 · live walk: FAIL (not possible yet).
+- Fix: nothing to rewrite. The row moves when 8b, 8d, 8e are done; then one live walk. Not frozen: Evolver decides (see pile).
+
 ### 2026-12-27 00:25 MST · FAIL (second pass, same reason as 2026-12-25)
 Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) (PR #978) read in full against the row 10 contract; roadmap statuses of rows 4–9 and 28; live build index-DBuaKSC-.js. Docs only; the script's own text says it was not walked in a browser.
 - Contract (one lunar round by script, before/after of every change from rows 4–8): FAIL. Ten steps with address, tap, expected result, languages and before/after are there (PASS as a document). But the round is not walkable as written: step 3 (stone) waits on row 28 (in progress), step 8 forum is read-only, step 10 (chest) was written before row 35 had its door, and rows 8b, 8d, 8e of the 4–8 block are not done.
