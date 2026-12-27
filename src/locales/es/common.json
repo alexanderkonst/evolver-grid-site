@@ -11043,6 +11043,7 @@
     "accepted": "Aceptado el {{date}}",
     "row": "Fila {{row}}",
     "link": "Ayuntamiento · Salón de la Fama",
+    "pin": "Ayuntamiento",
     "seed": {
       "16": {
         "when": "busco un documento entre unos 660 aún sin ordenar",
