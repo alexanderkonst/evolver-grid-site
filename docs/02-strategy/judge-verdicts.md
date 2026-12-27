@@ -910,3 +910,12 @@ Fix list: (1) add a visible entry to `/village/of` from the Village (e.g. the «
 
 ### 2026-12-26 14:50 MST · DRAFT (not judged: slice 2 is not on the live site)
 Live: no create-village path anywhere (/village/create and /village/new redirect to /village; no «create village» text in EN, RU, ES). Code for it is on main (`src/pages/VillageOf.tsx`, `src/lib/villageCreate.ts`) but not seen live. Needs publish; judged after it.
+
+<a id="row-8d"></a>
+## Row 8d · Treasure at the waterfall
+
+### 2026-12-26 19:30 MST · DRAFT (by code, not walked live)
+- Contract: place decided earlier (place.md, in the pile); scene image from the inspiration photos carries the effect (gold light and rainbow through the spray behind the chest, gorge dark): PASS by image. Slice 1 page `/village/waterfall` (dark page, chest image, open button showing the player's Uniqueness sentence, lock until top talent saved) matches code in PR #959.
+- Not verified: live walk on phone and desktop. The live bundle has no Waterfall code and `/game/village/waterfall-chest.png` returns 404 at 19:30 MST, so the publish is not on the site yet.
+- Small note: the image alt says «closed chest» but the picture shows the lid open.
+- Final verdict after the site is published.
