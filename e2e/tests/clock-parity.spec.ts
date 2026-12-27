@@ -23,6 +23,9 @@ const PLACES = [
 const serialise = (page: Page) =>
   page.evaluate(() => {
     const svg = document.querySelector(".bio-clock__dial")!.cloneNode(true) as Element;
+    // Only the Village supplies onDialTap. Check its interaction separately from the drawing.
+    svg.classList.remove("is-tappable");
+    svg.removeAttribute("role");
     svg.querySelectorAll("text, .bio-clock__crown-hit, [data-guilloche], [class*=guilloche]").forEach((n) => n.remove());
     let html = svg.outerHTML.replace(/\s(style|class)=""/g, "");
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -42,10 +45,14 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
       for (const place of PLACES) {
         const ctx = await browser.newContext({ viewport: { width, height }, timezoneId: "America/Mazatlan", baseURL: test.info().project.use.baseURL });
         const p = await ctx.newPage();
-        await p.clock.install({ time: FROZEN });
+        await p.clock.setFixedTime(FROZEN);
         await p.addInitScript(() => window.localStorage.setItem("bioclock-finish", "moonlit"));
         await p.goto(place.path, { waitUntil: "load" });
         await expect(p.locator(".bio-clock__dial").first()).toBeVisible({ timeout: 25_000 });
+        const dial = p.locator(".bio-clock__dial").first();
+        const tappable = place.name === "village";
+        await expect(dial).toHaveAttribute("role", tappable ? "button" : "group");
+        expect(await dial.evaluate(el => el.classList.contains("is-tappable"))).toBe(tappable);
         await p.waitForTimeout(1200);
         drawn[place.name] = await serialise(p);
         icons[place.name] = await p.locator(".bio-clock__open").count();
