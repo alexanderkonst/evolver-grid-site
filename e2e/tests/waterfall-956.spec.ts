@@ -61,6 +61,9 @@ for (const width of [360, 375, 390, 1280]) {
       await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
       await expect(page.locator(".vl-rooms")).toBeAttached();
       await expect(page.getByText(sentence)).toHaveCount(0);
+      // Judge #4: the unlocked room before the click, with its «Open the chest» button on the dark band.
+      await expect(page.getByRole("button", { name: "Open the chest" })).toBeVisible();
+      await page.screenshot({ path: `artifacts/waterfall-unlocked-${width}.png` });
       await page.getByRole("button", { name: "Open the chest" }).click();
       await expect(page.getByText(sentence)).toBeVisible();
       await page.screenshot({ path: `artifacts/waterfall-open-${width}.png` });
@@ -91,6 +94,15 @@ for (const width of [360, 390]) {
     const frame = await page.locator(".vl-chest-frame").boundingBox();
     // The chest's lid is at 60% of the square frame: it must start below the title.
     expect(frame!.y + frame!.height * 0.6).toBeGreaterThan(title!.y + title!.height);
+    // Judge #4: the text stack stands on a dark band (a scrim behind the copy block), as in the café, not on the bright spray.
+    const scrim = await page.locator(".vl-place--chest .vl-place__copy").evaluate((el) => {
+      const s = getComputedStyle(el, "::before");
+      return { image: s.backgroundImage, z: s.zIndex, top: parseFloat(s.top), bottom: parseFloat(s.bottom) };
+    });
+    expect(scrim.image).toContain("linear-gradient");
+    expect(scrim.z).toBe("-1");
+    expect(scrim.top).toBeLessThan(0);
+    expect(scrim.bottom).toBeLessThan(0);
     // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
     await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
     await page.screenshot({ path: `artifacts/waterfall-locked-${width}.png` });
