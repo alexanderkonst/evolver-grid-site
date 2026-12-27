@@ -9,7 +9,8 @@ import { chestDoor, expired } from "@/lib/chestKey";
 import { markSynced, newerThan, readLocal, writeLocal, type ChestAnswers } from "@/lib/chestKeyStore";
 import { useFocusMode } from "@/lib/focusMode";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
-import { Preparation } from "./ChestPath";
+import { useCharacterSheet } from "@/hooks/useCharacterSheet";
+import { ChestAIPath, ChestThen, Preparation } from "./ChestPath";
 
 // Matches 20261224090000_chest_keys.sql until generated types include that table.
 // This is the existing client/session, not a new connection.
@@ -65,6 +66,7 @@ export default function ChestKey() {
   const [ready, setReady] = useState(false);
   const [pending, setPending] = useState(false);
   const [busy, setBusy] = useState(false);
+  const sheet = useCharacterSheet();
   const [params] = useSearchParams();
   const edit = params.has("edit");
   const navigate = useNavigate();
@@ -163,6 +165,9 @@ export default function ChestKey() {
                   : door === "guided" || door === "faster"
                   ? <button className={action} disabled={busy} onClick={() => startAssessment(destinations[door])}>{copy[door][1]}</button>
                   : <Link className={action} to={destinations[door]}>{copy[door][1]}</Link>}
+                {(door === "guided" || door === "faster") && (
+                  sheet.topTalent ? <ChestAIPath mode={door} talent={sheet.topTalent} /> : <ChestThen />
+                )}
                 <button disabled={busy} className="min-h-[44px] underline underline-offset-4"
                   onClick={() => { touched.current = true; setSelf(undefined); setDoor(undefined); }}>{copy.change}</button>
               </>

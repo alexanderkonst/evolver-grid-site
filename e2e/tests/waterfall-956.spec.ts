@@ -77,5 +77,7 @@ test("A guest who opens /village/waterfall by address sees a closed room that sa
   await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(page.locator(".vl-place").getByText("Save your top talent first")).toBeVisible();
   await expect(page.getByRole("button", { name: "Open the chest" })).toHaveCount(0);
+  // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
+  await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
   await page.screenshot({ path: "artifacts/waterfall-locked-390.png" });
 });

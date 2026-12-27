@@ -25,6 +25,15 @@ export function writeLocal(answers: ChestAnswers, synced: boolean) {
   }
 }
 
+/** Log out: the answers belong to the signed-in player, never to the next visitor of this device. */
+export function clearLocal() {
+  try {
+    window.localStorage.removeItem(KEY);
+  } catch {
+    // Storage blocked: nothing was stored.
+  }
+}
+
 /** Flags the stored answers as sent, only if they are still the answers that were sent. */
 export function markSynced(answeredAt: string) {
   const stored = readLocal();
