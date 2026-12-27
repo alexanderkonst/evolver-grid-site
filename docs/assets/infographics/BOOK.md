@@ -306,8 +306,8 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 16 draft cards
-Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–16 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
+### One Act (Theory of Everything) · chapter 6 · 20 draft cards
+Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–20 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
@@ -324,6 +324,10 @@ Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space
 - [Set the Target Before You Aim](book/one-act/toe-14.png) · step 173 · a dartboard with the target drawn before the throw · status: draft
 - [The Largest Doll That Fits](book/one-act/toe-15.png) · step 174 · nesting dolls and the failed 1% test · status: draft
 - [The Needle Goes Too Far](book/one-act/toe-16.png) · step 175 · a charge meter reading 1.61 instead of 1 · status: draft
+- [When a Swing Settles](book/one-act/toe-17.png) · step 176 · a swinging seat at two frequency ratios · status: draft
+- [A Tap or a Smooth Wave](book/one-act/toe-18.png) · step 177 · a drumbeat and a smooth wave · status: draft
+- [Twice per Swing](book/one-act/toe-19.png) · step 178 · a swing tracing wider arcs · status: draft
+- [The Shorter Step](book/one-act/toe-20.png) · step 179 · whole and half steps on piano keys · status: draft
 
 Private, not in this book (evolver-private-ledger): client book "The Crossing" (Gleb, 62 cards), Gleb's gains (3), cash-flow card.
 

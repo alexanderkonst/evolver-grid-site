@@ -64,6 +64,9 @@ const titleRules: TitleRule[] = [
   { match: (path) => path.startsWith("/mini-trainings/ai-as-a-mirror"), title: "Mini-training · AI as a Mirror" },
   { match: (path) => path.startsWith("/mini-trainings/ai-that-knows-you"), title: "Mini-training · AI That Knows You" },
   { match: (path) => path.startsWith("/game/next-move"), title: "Next Move" },
+  // Row 12 layer 3: the stone and the clock were bare «Find Your Top Talent» tabs.
+  { match: (path) => path === "/game/stone" || path.startsWith("/game/stone/"), title: "The Stone" },
+  { match: (path) => path === "/equilibrium" || path.startsWith("/equilibrium/"), title: "Equilibrium" },
   { match: (path) => path === "/game", title: "Game" },
   { match: (path) => path.startsWith("/resources/personality-tests"), title: "Personality Tests" },
   { match: (path) => path.startsWith("/resources/zog-intro-video"), title: "ZoG Intro" },
@@ -79,6 +82,30 @@ const titleRules: TitleRule[] = [
   { match: (path) => path === "/quiz2", title: "Top Talent Diagnostic" },
 ];
 
+/** Tab titles that are a village place's name: the title → the place key in `village.place.<key>.name`. */
+const PLACE_TITLE_KEYS: Record<string, string> = {
+  "Café": "cafe",
+  "Quest Board": "quest-board",
+  Home: "house",
+  "My AI": "oracle",
+  "Co-working": "coworking",
+  "Town Hall": "town-hall",
+  Market: "market",
+  Collective: "workshop",
+};
+
+/** Tab titles with their own key in `pageTitles.<key>`. */
+const OWN_TITLE_KEYS: Record<string, string> = {
+  "The Stone": "stone",
+  Equilibrium: "equilibrium",
+};
+
+/** The translation, or the English title when the key is missing (a translator that echoes the key). */
+const translated = (t: (key: string) => string, key: string, fallback: string): string => {
+  const value = t(key);
+  return value && value !== key ? value : fallback;
+};
+
 /**
  * Returns the section/space label to append to the brand in the tab title.
  * Returns "" for root and unknown routes — caller should drop the " | "
@@ -92,5 +119,10 @@ export const getPageTitle = (pathname: string, t?: (key: string) => string): str
   // The Academy tab (judge pass, row 22): the learning space reads in the reader's language too.
   if (t && match.title === "Learning") return t("pageTitles.training");
   if (t && match.title === "Live Room") return t("village.place.fire-circle.name");
+  // Row 12 layer 3: the tabs that name a village place wear that place's name in the reader's language.
+  const place = PLACE_TITLE_KEYS[match.title];
+  if (t && place) return translated(t, `village.place.${place}.name`, match.title);
+  const own = OWN_TITLE_KEYS[match.title];
+  if (t && own) return translated(t, `pageTitles.${own}`, match.title);
   return match.title;
 };

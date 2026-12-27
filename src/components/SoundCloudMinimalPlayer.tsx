@@ -17,6 +17,7 @@
  * Public Widget API docs: https://developers.soundcloud.com/docs/api/html5-widget
  */
 
+import { useEffect, useState } from "react";
 import { Play, Pause, SkipForward } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSoundCloudPlayer } from "@/components/audio/SoundCloudPlayerProvider";
@@ -61,9 +62,39 @@ interface SoundCloudMinimalPlayerProps {
     compact?: boolean;
 }
 
+/** How long the rail waits for the SoundCloud widget before it stops saying «loading…» (row 12 layer 3). */
+export const PLAYER_STALL_MS = 8000;
+
+type PlayerTranslate = (key: string, options?: Record<string, unknown>) => string;
+
+/**
+ * The rail's one-line label. Before the widget is ready it says «loading…»; if it never gets ready
+ * (blocked, offline, slow) it offers the playlist on SoundCloud instead of sitting on «loading…» for good.
+ */
+export const playerLabel = (
+    p: { ready: boolean; trackTitle: string; trackArtist: string; stalled: boolean },
+    t: PlayerTranslate,
+): string => {
+    if (p.trackTitle && p.trackArtist) return `${p.trackTitle} · ${p.trackArtist}`;
+    if (p.trackTitle || p.trackArtist) return p.trackTitle || p.trackArtist;
+    if (p.ready) return t("musicPlayer.playlist", { defaultValue: "playlist" });
+    if (p.stalled) return t("musicPlayer.listen", { defaultValue: "Listen on SoundCloud" });
+    return t("musicPlayer.loading", { defaultValue: "loading…" });
+};
+
 const SoundCloudMinimalPlayer = ({ compact = false }: SoundCloudMinimalPlayerProps) => {
     const { t } = useTranslation();
     const player = useSoundCloudPlayer();
+    const [stalled, setStalled] = useState(false);
+    const waiting = !!player && player.currentRouteIsShell && !player.ready;
+    useEffect(() => {
+        if (!waiting) {
+            setStalled(false);
+            return;
+        }
+        const id = window.setTimeout(() => setStalled(true), PLAYER_STALL_MS);
+        return () => window.clearTimeout(id);
+    }, [waiting]);
 
     // Provider not mounted — render nothing. Defensive: prevents the
     // app from crashing if this component is dropped somewhere outside
@@ -86,9 +117,7 @@ const SoundCloudMinimalPlayer = ({ compact = false }: SoundCloudMinimalPlayerPro
     // Compose visible label as "Title · Artist". Either side falls back
     // gracefully if missing, on a single truncated line so the rail
     // width stays disciplined.
-    const labelText = trackTitle && trackArtist
-        ? `${trackTitle} · ${trackArtist}`
-        : trackTitle || trackArtist || (ready ? "playlist" : "loading…");
+    const labelText = playerLabel({ ready, trackTitle, trackArtist, stalled }, t as PlayerTranslate);
 
     return (
         // Day 58+ (Sasha 2026-05-03): structurally mirror the

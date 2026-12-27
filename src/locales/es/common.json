@@ -133,8 +133,8 @@
     },
     "medallionBack": "Volver a la aldea",
     "dial": {
-      "aria": "Dial lunar: esta noche en Equilibrium",
-      "beatAnswer": "Responder en Equilibrium",
+      "aria": "Dial lunar: esta noche en Equilibrio",
+      "beatAnswer": "Responder en Equilibrio",
       "be": "SER",
       "do": "HACER",
       "focus": "Foco lunar",
@@ -142,7 +142,7 @@
       "notSet": "aún sin definir",
       "nothingChosen": "nada elegido",
       "signIn": "Inicia sesión para ver tu año y tu foco lunar",
-      "setUp": "Foco lunar: nómbralo en Equilibrium →",
+      "setUp": "Foco lunar: nómbralo en Equilibrio →",
       "phase": {
         "Planning": "Planificar",
         "Planting": "Sembrar",
@@ -8403,6 +8403,30 @@
     }
   },
   "eventsSpace": {
+    "cafe": {
+      "subtitle": "Círculos que organizan los vecinos de la aldea. Ven en persona.",
+      "host": "Organizar un círculo",
+      "upcoming": "Próximos",
+      "past": "Pasados",
+      "empty": "Esta semana aún no hay círculos de vecinos. El próximo evento está abajo. Organiza el primer círculo: una cena, una práctica o un mastermind.",
+      "manage": "Gestionar",
+      "going": "Van {{count}}",
+      "periodAria": "Periodo",
+      "online": "En línea",
+      "kind": {
+        "weekly_circle": "Círculo semanal",
+        "mastermind": "Mastermind",
+        "practice": "Práctica",
+        "dinner": "Cena",
+        "gathering": "Reunión",
+        "care": "Cuidado de un lugar"
+      },
+      "pill": {
+        "Going": "Voy",
+        "Asked": "Solicitado",
+        "Came": "Asistió"
+      }
+    },
     "title": "Café",
     "backToVillage": "← Aldea",
     "subtitle": "Encuentros y experiencias",
@@ -10232,6 +10256,8 @@
     }
   },
   "musicPlayer": {
+    "loading": "cargando…",
+    "playlist": "lista",
     "pauseAria": "Pausar la lista",
     "playAria": "Reproducir la lista",
     "pause": "Pausa",
@@ -10896,7 +10922,9 @@
     }
   },
   "pageTitles": {
-    "training": "Aprendizaje"
+    "training": "Aprendizaje",
+    "stone": "La piedra",
+    "equilibrium": "Equilibrio"
   },
   "fmfPage": {
     "tagline": "Descubre tu Founder-Market Fit en tres días, garantizado",
