@@ -13,3 +13,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-26 20:28 | 28 / Excalibur stone always visible | Build | ~99.5 → 99.3 | ExcaliburView.tsx + en/ru/es locales; published 20:30 MST |
 | 2026-12-26 21:21 | 19 / BiologicClock judge-fix list | Build | 99.2 → 94.3 | one amber dot, 44px crown, moon inlay, Year ring, RU/ES strings; commit 7e265e7 (4 files only); published 21:25 MST |
 | 2026-12-27 01:50 | 31 / violet haze composite | Build | 90.4 → 87.2 | VillageMapArt.tsx + haze/morning.png + haze/golden.png; published 01:57 MST |
+| 2026-12-27 03:55 | 29 / waterfall treasure ritual | Chat then Build | 87.0 → 80.6 (~6.4 used) | Village.tsx + en/ru/es common.json only; published 03:58 MST, live /village/waterfall verified |
