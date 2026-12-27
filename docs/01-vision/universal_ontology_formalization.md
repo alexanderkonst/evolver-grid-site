@@ -12505,6 +12505,82 @@ Source: T. Hales et al., Forum Math. Pi 5:e2 (2017), arXiv:1501.02155; P. Krishn
 
 **226.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 226.
 
+### Step 227 · The onset of one rhythm: Kuramoto's threshold K_c = 2/(π g(0)) for seam S_sync. Known law embedded in the chain: integration K9 (Kuramoto 1975; Strogatz and Mirollo 1991; Strogatz 2000) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds in its model; the act's mapping to it is open.
+Link kind: известный закон, встроенный в цепь. Basis: Sasha's yes, 2026-12-26 20:35 and 20:36 CST. Draft: docs/01-vision/toe_meta_study_life_mind.md, K9 (row C8). Formula checked 2026-12-26 against the full text of the primary: S. H. Strogatz, Physica D 143:1 (2000), §4, PDF at https://courses.physics.ucsd.edu/2017/Spring/physics221a/Strogatz_on_Kuramoto_Transition.pdf; cross-check Acebrón et al., Rev. Mod. Phys. 77:137 (2005) (excerpt: Strogatz and Mirollo 1991 proved Kuramoto's result for the general unimodal case).
+Source: Y. Kuramoto, Lecture Notes in Physics 39 (1975) (not opened); Strogatz 2000, https://doi.org/10.1016/S0167-2789(00)00094-4.
+
+**227.1 [E] The theorem (verbatim).** Model: dθ_i/dt = ω_i + (K/N) Σ_j sin(θ_j − θ_i), natural frequencies drawn from a density g «unimodal and symmetric about its mean frequency». Strogatz 2000, §4: «K_c = 2/(π g(0)), which is Kuramoto's exact formula for the critical coupling at the onset of collective synchronization»; near onset the order parameter grows as a square root; the bifurcation is supercritical if g″(0) < 0. Lorentzian case: K_c = 2γ (code check: γ = 1 gives 2.0).
+`kind THM · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Kuramoto 1975; Strogatz 2000) · circle clean` `deps: none (external)` (mean field, N → ∞.)
+
+**227.2 [M] Link to the act.** Seam 114 S_sync asks what makes many independent cells keep one common beat (Steps 201, 202, 205, 213). If cells are phase oscillators with a spread g of natural beats and all-to-all sine coupling K, then one common rhythm starts exactly at K_c and not below; the narrower the spread, the weaker the coupling needed.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 227.1, 169, 201, 202`
+
+**227.3 Tautology check.** No constant of ours enters or leaves; K and g are not yet named in the act.
+
+**227.4 Failure condition (written first).** Fails for the chain if an S_sync step claims synchrony below K_c, or if the act's coupling cannot be written in Kuramoto form; then S_sync needs another model, said openly.
+
+**227.5 Core and «oscillation ≠ turn».** Core untouched. Synchrony of oscillations is about oscillation phases, not about the bending of the potential.
+
+**227.6 Hole moved.** S_sync gets an exact onset condition (conditional). **New seam:** 148 S_kuramoto.
+
+**227.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 227.
+
+### Step 228 · The price of forgetting: at least k_B T ln 2 of heat per erased bit. Known law embedded in the chain: integration K8 (Landauer 1961; Bérut et al. 2012, 2015) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: law holds (standard statistical mechanics, measured); the act's record is open.
+Link kind: известный закон, встроенный в цепь. Basis: as Step 227. Draft: toe_meta_study_life_mind.md, K8 (row C7). Formula checked 2026-12-26 against the full text of A. Bérut, A. Petrosyan, S. Ciliberto, J. Stat. Mech. (2015) P06015, arXiv:1503.06537 (HTML read), the long version of Bérut et al., Nature 483:187 (2012).
+Source: R. Landauer, IBM J. Res. Dev. 5:183 (1961), https://doi.org/10.1147/rd.53.0183 (not opened); arXiv:1503.06537.
+
+**228.1 [E] The law (verbatim).** Bérut et al. 2015, §1: «any logically irreversible transformation of classical information is necessarily accompanied by the dissipation of at least k_B T ln 2 of heat per lost bit»; erasure («RESET TO ZERO») lowers the memory's entropy by k_B ln 2, so the bath must gain at least that. Abstract: «in the limit of long erasure cycles the mean dissipated heat saturates at the Landauer bound». At 300 K: 2.87 × 10⁻²¹ J (code check).
+`kind THM · proof hand · data 5σ/textbook · test post · confidence H · source cited(Landauer 1961; Bérut et al. 2012, 2015) · circle clean` `deps: none (external)` (H, not VH: one experimental group's verification read here; the bound follows from the second law.)
+
+**228.2 [M] Link to the act.** The record of vision §6 and the dissipation D > 0 of Step 28 meet in one law: a self-relating whole that keeps and overwrites a record must release heat, at least k_B T ln 2 per overwritten bit.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 228.1, 28`
+
+**228.3 Tautology check.** Boltzmann's constant and the temperature are imported; nothing derived.
+
+**228.4 Failure condition (written first).** A chain step that overwrites a record with no dissipation, or with less than k_B T ln 2 per bit, is wrong (the step, not Landauer).
+
+**228.5 Core.** Core untouched. **Hole moved:** none closed; Step 28 gets a floor tied to records. **New seam:** 149 S_erase.
+
+**228.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 228.
+
+### Step 229 · Guards on life and mind: the free energy principle is not a law of life, 3/4 is not universal, Φ is not measured. Guards from counterexamples and data: integration K5, K7 and the Φ note (Biehl, Pollock and Kanai 2021; Kolokotrones et al. 2010; Albantakis et al. 2023; Cogitate 2025) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guards.
+Link kind: страж (ограничение). Basis: as Step 227. Draft: toe_meta_study_life_mind.md, K5, K7, §5 (rows C1, C3, C4, L5).
+Source: M. Biehl, F. Pollock, R. Kanai, Entropy 23:293 (2021), arXiv:2001.06408 (abstract read); C. Kolokotrones et al., Nature 464:753 (2010), https://doi.org/10.1038/nature08920 (🟡); L. Albantakis, G. Tononi et al., arXiv:2212.14787 (abstract read); Cogitate Consortium, Nature (2025), https://doi.org/10.1038/s41586-025-08888-1 (🟡 secondary summaries).
+
+**229.1 [E] What is shown.** (a) The lemma that a Markov blanket makes internal states perform inference fails: explicit counterexample (Biehl et al. 2021). (b) Mammal metabolic data are curved on log-log axes; no single exponent such as 3/4 fits all sizes (Kolokotrones et al. 2010). (c) Φ of IIT 4.0 is well defined but intractable for large systems; Cogitate 2025 did not find the sustained posterior synchronization IIT predicted.
+`kind OBS · proof hand · data tension · test post · confidence M · source cited(Biehl et al. 2021; Kolokotrones et al. 2010; Albantakis et al. 2023; Cogitate 2025) · circle clean` `deps: none (external)` (M: abstracts and secondary summaries, not full texts.)
+
+**229.2 [M] Guards.** G229a: no step treats the free energy principle as a law of life or derives accurate inference or a true self-model from self-relation or a blanket alone (self-relation = self-awareness, vision §19.3, may stand; self-relation = true self-model may not). G229b: no step treats 3/4 (or exact criticality) as a target to hit. G229c: no step treats Φ as a measured quantity of consciousness; Φ stays a candidate reading (Step 55).
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 229.1, 55, 59`
+
+**229.3 Does the chain keep them now.** Yes as far as grep shows: Step 55 keeps Φ as a reading; no step uses the free energy principle or 3/4 as a target.
+
+**229.4 Failure condition, tautology, core.** Each guard trips on a step that does what it forbids. No number. Core [O] §3 and §19.3 untouched.
+
+**229.L Ledger.** Seams: none (joins 142 S_mind). Programme line: латаем. Plain layer: Шаг 229.
+
+### Step 230 · Guard: i is natural, not forced. Guard from a 2025 result: integration C3/C4 (Renou et al. 2021; Li et al. 2022; Chen et al. 2022; Hoffreumon and Woods 2025) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 227. Draft: docs/01-vision/toe_meta_study_recent.md, C3 and C4 (Hoffreumon-Woods abstract read; the 2021/2022 papers recalled, 🟡).
+Source: M.-O. Renou et al., Nature 600:625 (2021), arXiv:2101.10873; Z.-D. Li et al., PRL 128:040403 (2022); M.-C. Chen et al., PRL 128:040402 (2022); T. Hoffreumon, M. P. Woods, «Quantum theory does not need complex numbers», arXiv:2504.02808 (PRL 2026).
+
+**230.1 [E] What is shown.** Real-number quantum theory with the standard tensor product is refuted by two-source network experiments (2022). A real formulation with another representation of the tensor product keeps «local operations act locally» and is experimentally indistinguishable from complex quantum theory (Hoffreumon and Woods 2025). So the experiments refute only real theory with the standard composition rule.
+`kind THM · proof hand · data 5σ/textbook · test post · confidence M · source cited(Renou et al. 2021; Hoffreumon-Woods 2025) · circle clean` `deps: none (external)` (M: abstract level and recall; a counter-paper, arXiv:2504.07808, exists.)
+
+**230.2 [M] The guard on Step 195.** Step 195's i = εη is a good construction, not a necessity. Any claim that the act forces complex amplitudes must state the composition rule of two cells and show it is the standard product (seam 127 S_compose); otherwise the claim reads «i is natural».
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 230.1, 195, 199`
+
+**230.3 Failure condition, tautology, core.** The guard trips on any «i is forced» claim without the composition rule. No number. Core untouched.
+
+**230.L Ledger.** Seams: none (joins 127 S_compose). Programme line: латаем. Plain layer: Шаг 230.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -12655,6 +12731,9 @@ Source: T. Hales et al., Forum Math. Pi 5:e2 (2017), arXiv:1501.02155; P. Krishn
 145. **S_offbalance** (Steps 217, 218): why the act is not at the balanced point of its self-negation, or why its state space (a sphere, S_sphere 121) has none; second underived assumption of H2.
 146. **S_lock** (Step 225): a three-level model with mutual coupling and dissipation, rule first: can a 2:1 relation between levels lock (three-level combination exact, pairs detuned), where the one-way drive of Step 178 pumps.
 147. **S_dense** (Step 226): is equal cell size at a level, and density as the extremised quantity, given by the act; only then does Hales' theorem give octahedra and tetrahedra.
+148. **S_kuramoto** (Step 227): write the coupling of cells in the act in Kuramoto form and name g, the spread of the cells' natural beats; only then does K_c apply to S_sync (114).
+149. **S_erase** (Step 228): where in the chain a record is overwritten (which step erases), and what plays the temperature there; then Landauer's floor applies to Step 28's dissipation.
+150. **S_modular** (candidate, not embedded; toe_meta_study_recent.md C5; Feruglio 2017, Novichkov-Penedo-Petcov 2021): modular flavour symmetry gets mass hierarchies as powers of the distance of a modulus τ from the fixed point τ = ω = e^(2πi/3), whose residual symmetry is our 120° (L6). Candidate route for HC: «a ratio of neighbouring masses equals a power of the act's distance from its 120° fixed point». Rule, failure condition and the five conditions of Step 222 first, before any number; primary not yet opened.
 
 ## Sources
 
