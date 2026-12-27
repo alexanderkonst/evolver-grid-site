@@ -40,6 +40,45 @@
   }
 }
 
+/* Coastal spray: three soft puffs rise and fade above the dark rocks at the waterline. */
+.vl-coastal-spray {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vl-coastal-spray__puff {
+  position: absolute;
+  width: 13%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.58) 0%, rgba(226, 242, 250, 0.28) 42%, rgba(226, 242, 250, 0) 76%);
+  opacity: 0;
+  transform: translate3d(0, 5px, 0) scale(0.82);
+  animation: vl-coastal-spray-rise 7s ease-in-out infinite;
+}
+
+.vl-coastal-spray__puff:nth-child(1) { left: 7%; top: 77%; animation-duration: 6.8s; animation-delay: -1.4s; }
+.vl-coastal-spray__puff:nth-child(2) { left: 43%; top: 83%; width: 15%; animation-duration: 7.7s; animation-delay: -3.2s; }
+.vl-coastal-spray__puff:nth-child(3) { left: 73%; top: 78%; width: 12%; animation-duration: 8.6s; animation-delay: -5.1s; }
+
+@keyframes vl-coastal-spray-rise {
+  0%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0) scale(0.82);
+  }
+
+  45% {
+    opacity: 0.34;
+    transform: translate3d(3px, -8px, 0) scale(1);
+  }
+
+  75% {
+    opacity: 0.16;
+    transform: translate3d(5px, -15px, 0) scale(1.12);
+  }
+}
+
 /* Waterfall spray: three soft, white-blue blobs rise from the jungle gorge at (22%, 30%). */
 .vl-waterfall-spray {
   position: absolute;
@@ -150,6 +189,7 @@
 @media (prefers-reduced-motion: reduce) {
   .vl-map-haze,
   .vl-map-surf,
+  .vl-coastal-spray__puff,
   .vl-waterfall-spray__blob,
   .vl-palm-crown,
   .vl-palm-light {
@@ -163,6 +203,11 @@
 
   .vl-palm-light {
     opacity: 0.85;
+  }
+
+  .vl-coastal-spray__puff {
+    opacity: 0;
+    transform: none;
   }
 
   .vl-waterfall-spray__blob {

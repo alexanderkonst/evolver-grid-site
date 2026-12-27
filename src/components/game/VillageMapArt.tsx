@@ -96,6 +96,11 @@ const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: Laye
         onError={reveal}
       />
       <span className="vl-map-surf" data-testid="village-map-surf" aria-hidden="true" />
+      <span className="vl-coastal-spray" data-testid="village-coastal-spray" aria-hidden="true">
+        {Array.from({ length: 3 }, (_, i) => (
+          <span key={i} className="vl-coastal-spray__puff" data-testid={`village-coastal-spray-${i}`} />
+        ))}
+      </span>
       {haze && (
         <img
           className="vl-map-haze"
