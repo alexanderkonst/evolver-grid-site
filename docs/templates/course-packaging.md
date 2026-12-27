@@ -235,7 +235,7 @@ The queue, in Sasha's order. Nothing is packaged yet; this PR writes the etalon 
 
 | Course | Where | Status |
 |---|---|---|
-| Nature | `src/data/courses/nature.ts` (first, Sasha) | not packaged · note: its content modules `intro` and `outro` stay as they are (§1, Words) |
+| Nature | `src/data/courses/nature.ts` (first, Sasha) | not packaged · scripts drafted and unsigned (issue #1017): [Intro](../courses/nature/intro-script.md), [Outro](../courses/nature/outro-script.md); no video · note: its content modules `intro` and `outro` stay as they are (§1, Words) |
 | Activate Your Dormant Potential, Activation of Inner Vision, Consciousness Meets Science, Inspirited Leadership | `src/data/courses/` | not packaged |
 | The ten YouTube-training courses | [trainings-bundles.md](../specs/shop/trainings-bundles.md) | not built yet; **packaging waits for them** (§0 Order) |
 
@@ -294,6 +294,7 @@ Following [template-creation.md](./template-creation.md) (W1–W5), run by the a
 | [growth-tree-draft-2026-12.md](../core/synthesis/growth-tree-draft-2026-12.md) | 2026-12-19 | the tree: node = shift + proof, lines of shifts |
 | [honest-judge.md](./honest-judge.md) | 2026-12-19 | the separate judge and the contract |
 | Sources P1–P8 (§2) | read 2026-12-20 | the best practices |
+| First run, Nature scripts (issue #1017, no version bump) | 2026-12-27 | the scripts can sit in `docs/courses/<course>/` as well as `docs/08-content/<course>_packaging.md` (§5 step 3), the issue's choice; the step table and the shift line fit in the Intro file, the Outro file points back; a course with no row on the growth tree needs a «gap» note in the placement (§6 step 1) |
 
 ## Library of results
 *Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
