@@ -33,7 +33,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
    - 4.3 Integration and balance (8 cards)
 5. Closing: the system behind it (4 cards)
-6. One Act (Theory of Everything) (0 cards) (41 to make)
+6. One Act (Theory of Everything) (0 cards) (51 to make)
 <!-- book:end toc -->
 
 ### Idea flow
@@ -308,9 +308,10 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 41 draft cards
+### One Act (Theory of Everything) · chapter 6 · 51 draft cards
 Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–25 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §§3, 6 and the plain layer (steps 156–157), with English and Russian explanations and a Spanish summary.
+Steps 215–224 quote the formalization record. The [hole map](../../01-vision/toe_hole_map.md) tracks which questions remain open.
 
 - [A Point in the Void](book/one-act/toe-onion-L0.png) · L0 · The model starts with a point. · status: draft
 - [The Point Returns to Itself](book/one-act/toe-onion-L1.png) · L1 · The first act relates the point to itself. · status: draft
@@ -328,6 +329,16 @@ Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §
 - [Eleven Layers](book/one-act/toe-156.png) · step 156 · Like an onion, the chain grows from the inside out. · status: draft
 - [What Holds the Knot?](book/one-act/toe-157.png) · step 157 · The knot keeps its shape by breathing. · status: draft
 - [One Function per Layer](book/one-act/toe-158.png) · step 158 · Each change leaves a quantity we can track. · status: draft
+- [Who Came Before?](book/one-act/toe-215.png) · step 215 · We credit each person for the idea they anticipated. · status: draft
+- [When a Rule Loops Back](book/one-act/toe-216.png) · step 216 · Odd re-entry allows a time sequence or a third value. Even re-entry can retain a state. · status: draft
+- [One Point Stays Put](book/one-act/toe-217.png) · step 217 · Reversing order gives a model of self-relation. · status: draft
+- [A Ball or a Sphere?](book/one-act/toe-218.png) · step 218 · The shape of the state space matters for balance. · status: draft
+- [Where Motion Settles](book/one-act/toe-219.png) · step 219 · A persistent cycle rules out contraction. · status: draft
+- [Who Sets the Scale?](book/one-act/toe-220.png) · step 220 · We supply the scale ratios when we choose the maps. · status: draft
+- [Two Tori, Two Bounds](book/one-act/toe-221.png) · step 221 · The pinch changes which regions can touch. · status: draft
+- [When a Prediction Fails](book/one-act/toe-222.png) · step 222 · Exclude target data, derive labels, register one formula, check uncertainties and count missing or extra states. · status: draft
+- [What Doubles?](book/one-act/toe-223.png) · step 223 · Steps 178, 179 and 182 compare rates. · status: draft
+- [Kepler’s Test](book/one-act/toe-224.png) · step 224 · We use Kepler’s law to test a future Newtonian limit. · status: draft
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
