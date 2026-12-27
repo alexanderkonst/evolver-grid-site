@@ -19,3 +19,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-27 07:26 | 34 / waterfall shimmer + chest glow | Build | 78.3 → 77.0 | Village.css only; published 07:31 MST, live /village and /village/waterfall verified |
 | 2026-12-27 08:26 | 34 / surf shimmer + Lunar palm lights | Build | 76.8 → 73.3 | VillageMapArt.css + VillageMapArt.tsx only (commit 99880d1); published 08:49 MST, live /village verified |
 | 2026-12-27 09:21 | 34 / waterfall mist + palm sway | Build | 73.2 → 68.7 | src/components/game/VillageMapArt.css + .tsx only (commit cdd3c9721); published ~09:53 MST, live /village verified |
+| 2026-12-27 10:47 | 34 / spray on coastal rocks | Build | 68.6 → 66.6 | VillageMapArt.css + VillageMapArt.tsx only (commit 99be3753f); publish started, confirmation not seen |
