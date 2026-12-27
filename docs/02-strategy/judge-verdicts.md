@@ -325,6 +325,15 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-27 08:20 MST · FAIL (eighth pass, live after publication 07:31)
+Checked: PR [#1001](https://github.com/alexanderkonst/evolver-grid-site/pull/1001) (merged 07:20, site published 07:31; live CSS now has right:32px on .moon-dial.vl-watch); live Village, /equilibrium, /ru/village, /es/village, signed out, independent browser reviewer, desktop only (phone NOT walked).
+- **PASS:** crown is no longer cut by the screen edge (about 8 px clear on the Village dial, about 84 px at /equilibrium); same clock in Village (1 tap) and /equilibrium (2 taps); year ring lit about 99.7 percent with a short dark remainder and the head dot just before 12; RU «Эквилибриум», ES «Equilibrio» on the dial; ES moon phrase «pasada la llena»; one lit crown dot and one today mark on the year band (reading accepted at 07:45, closed).
+- **FAIL: crown hit area at Village size.** Tap probes: the crown responds in a box about 26 px wide by 41 px tall, off-centre from the drawn knob (reaches 19 px left and 7 px right of its centre). At /equilibrium about 36 by 41 px. LOCKED item needs at least 44 by 44 that actually receives taps. The note said a 44 px box exists; the probe shows it does not take taps.
+- **FAIL (new): RU clock phrases on the small Village dial** overlap the day labels («после полнолуния» touches Вс; «воскресенье обновление» overlaps Пт and Ср). ES has no overlap.
+- Note: the week ring starts with Sunday at 12 o'clock and runs Sun..Sat clockwise; earlier passes read this as Monday-to-Sunday order and passed it; not raised again.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. **5 · FAIL (8/10).** **6 · FAIL** (desktop only).
+- Fix list: (1) make the pointer target of the crown a real 44 by 44 px box centred on the crown at Village size and at /equilibrium, tested by a tap probe at ±22 px; (2) shorten or scale the RU phrases so they do not touch the day labels at the Village size. Then set the row to «merged … waits on the judge».
+
 ### 2026-12-27 07:45 MST · DRAFT (eighth pass, by code and PR #1001 preview; live site not yet published, so not a PASS and not a FAIL)
 Checked: PR [#1001](https://github.com/alexanderkonst/evolver-grid-site/pull/1001) (merged 07:18), its note judge-fix-7-2026-12-27.md, MoonDial.css diff. Live findyourtoptalent.com at 07:40 MST still serves the old rule (Village dial right: 20px), so the fix is not on the site yet.
 - **Village crown (FAIL #7 item 2): fixed in code.** Dial moved 12 px from the screen edge (right 20 to 32 px), a 44 px box on the crown head now lies inside the screen; crown 44×64 hit rect unchanged. To be confirmed live.
@@ -1183,6 +1192,13 @@ Checked: PR [#982](https://github.com/alexanderkonst/evolver-grid-site/pull/982)
 
 <a id="row-12"></a>
 ## Row 12 · Polish layers
+
+### 2026-12-27 08:20 MST · PASS (second pass, layer 3)
+Checked: PR [#1000](https://github.com/alexanderkonst/evolver-grid-site/pull/1000) (merged 07:20, site published 07:31); qa-pass.md v1.1.0 (§16, Library of results line, change line); live walk of 14 pages as a guest, independent browser reviewer, desktop only (phone NOT walked; the review browser cannot resize, builder shots at 390 are in the layer-3 folder).
+- **Contract: PASS.** A guest goes from home to the Village in 1 tap and to /equilibrium in 2; 12 further pages walked, no 404, no error page, no dead end; both glyph links «Back to village» work and no longer overlap.
+- **Acceptance: PASS.** qa-pass.md now carries the layer entry, the change line, the version and the Library of results line (the one FAIL #1 reason). The layer-3 findings are fixed live: /es/game/meet body translated, rail playlist label never stuck at «loading…» (checked at 0 s, 8 s, after reload), tab titles name the place (/game/stone «The Stone», /equilibrium «Equilibrium»), RU «Эквилибриум» and ES «Equilibrio» on the dial, the empty-circles line no longer claims «no circles» above a listed one in the old words.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS (7/10). 6 · PASS on desktop; phone not walked.
+- **Found for the next layer (not blockers, the row repeats while layers pay):** rail labels collide with the element sign (WATER, ÉTER) in EN and worse in ES; treasure-chest rail icon is a broken image with its English alt text (row 29); /ru/ and /es/ home still carry English H1, steps and About block; six village room pages share one tab title; RU clock phrases overlap day labels on the small dial.
 
 ### 2026-12-27 05:15 MST · FAIL (first pass, layer 2)
 Checked: PR [#993](https://github.com/alexanderkonst/evolver-grid-site/pull/993) (merged 03:45, site published 04:51), [qa-layer-1](./qa-layer-1-2026-12.md), [qa-layer-2](./qa-layer-2/README.md) with before/after shots at 390 and 1366, qa-layer-2-row12.spec.ts; live walk of 14 pages as a guest by an independent browser reviewer, desktop only.
