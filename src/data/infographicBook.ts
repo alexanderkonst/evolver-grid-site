@@ -427,6 +427,15 @@ export const BOOK_CHAPTERS: BookChapter[] = [
       { id: "noosphere-3", title: "Most Venture Funds Lose to an Index Fund", image: "/infographics/book/noosphere/noosphere-3.png", status: "draft v4" },
     ],
   },
+  {
+    number: "6",
+    title: "One Act (Theory of Everything)",
+    depth: 1,
+    coming: false,
+    claim: "We can follow the geometry of the octahedron and tell which physical interpretations remain open.",
+    claimStatus: "draft",
+    cards: [],
+  },
 ];
 
 /** All cards of the book in reading order, for counting and checks. */

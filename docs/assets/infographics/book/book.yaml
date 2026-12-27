@@ -351,3 +351,13 @@ chapters:
       - {id: toe-23, status: to-make, title: "A Ruler of Twos and Threes", image: one-act/toe-23.png}
       - {id: toe-24, status: to-make, title: "A Staircase to the Golden Ratio", image: one-act/toe-24.png}
       - {id: toe-25, status: to-make, title: "Six Stops and Back", image: one-act/toe-25.png}
+      - {id: toe-195, status: draft, title: "A Sign and a Swap", image: one-act/toe-195.png}
+      - {id: toe-196, status: draft, title: "A Jump or a Path?", image: one-act/toe-196.png}
+      - {id: toe-197, status: draft, title: "How Events Grow", image: one-act/toe-197.png}
+      - {id: toe-198, status: draft, title: "A Part of a Pure Whole", image: one-act/toe-198.png}
+      - {id: toe-199, status: draft, title: "The Ball of Qubit States", image: one-act/toe-199.png}
+      - {id: toe-200, status: draft, title: "Why 120°?", image: one-act/toe-200.png}
+      - {id: toe-201, status: draft, title: "One Shared i", image: one-act/toe-201.png}
+      - {id: toe-202, status: draft, title: "Two Chains, One Interval", image: one-act/toe-202.png}
+      - {id: toe-203, status: draft, title: "Which Update Comes First?", image: one-act/toe-203.png}
+      - {id: toe-204, status: draft, title: "Two Arrows of Time", image: one-act/toe-204.png}
