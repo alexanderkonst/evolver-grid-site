@@ -12286,6 +12286,106 @@ Basis: Sasha, 2026-12-25 23:19 CST: «Если кто-то предвосхит�
 
 **215.L Ledger (T155).** Inputs added: none. Seams: none. Contradictions: none. Own number: none. Programme line: латаем (a record, no hole moved). Plain layer: universal_ontology_plain.md, Шаг 215.
 
+### Step 216 · The re-entry fork: odd re-entry has no value in space, even re-entry gives memory. Known law embedded in the chain as a fork: integration M1 (Spencer-Brown 1969 ch. 11; Banaschewski 1977; Varela 1975; Schwartz 1981) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, fork. Holds: the fork holds; it does not prove alternation.
+Link kind: развилка (fork), built on known laws. Basis: Sasha's yes, 2026-12-26 20:35 and 20:36 CST, to embedding the vetted results as Steps 216+. Draft: docs/01-vision/integrations/batch4.md (M1), checked against the Plume 1979 full text of *Laws of Form* and Banaschewski's first page; Varela and Schwartz at abstract level (🟡).
+Source: G. Spencer-Brown, *Laws of Form* (1969; Plume 1979), Preface and ch. 11; B. Banaschewski, Notre Dame J. Formal Logic 18(3):507 (1977), https://doi.org/10.1305/ndjfl/1093888028; F. J. Varela, Int. J. General Systems 2:5 (1975), https://doi.org/10.1080/03081077508960828; D. G. Schwartz, Int. J. General Systems 6:239 (1981), https://doi.org/10.1080/03081078108934802.
+
+**216.1 [E] The calculus is Boolean.** Banaschewski 1977, p. 507: «This paper clarifies the mathematical nature of G. Spencer Brown's concept of primary algebra by establishing its equivalence with Boolean algebra.»
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Banaschewski 1977) · circle clean` `deps: none (external)`
+
+**216.2 [E] Re-entry has two kinds, by depth.** Spencer-Brown, Preface: re-entry «at either an odd or an even depth. In the former case we find the possibility of a self-denying equation … the roots of the equation so set up are imaginary. But in the latter case we find a self-confirming equation which is satisfied … by two real roots.» Ch. 11: the odd case has no solution in the two values; «the state we envisage is not in space but in time» (oscillator function, square waves); the even case «remembers which of them last indicated the marked state» (memory function).
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Spencer-Brown 1969) · circle clean` `deps: 216.1`
+
+**216.3 [E] The static completion.** Varela 1975 adds a third value «arising by self-indication»; Schwartz 1981: Varela's calculus is isomorphic to a three-valued logic of Kleene type (wording 🟡).
+`kind THM · proof sketch · data none · test post · confidence M · source cited(Varela 1975; Schwartz 1981) · circle clean` `deps: 216.1` (M: abstract level only.)
+
+**216.4 [M] The fork for the act.** If L1 (the point relates to itself) is read as re-entry of a two-valued distinction, the texts give three branches, not two: (a) odd re-entry (self-denial, f = not f): no value in space; completed in time as an oscillation (Spencer-Brown); (b) the same odd case completed by a static third value (Varela); (c) even re-entry (self-confirmation): two stable states, memory, no oscillation. So H2 narrows to two exact questions: why is the act's self-relation of odd depth, and why is its completion taken in time rather than as a static third value. Step 195 (Kauffman 2014, i = εη) gives the time completion its algebra; branch (b) is proved consistent too, so logic alone does not force the choice.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 216.2, 216.3, 195`
+
+**216.5 Tautology check.** Spencer-Brown's «time» is a choice («since we do not wish … to leave the form»), not a theorem; the theorem is only that the odd equation has no solution in two values. Ch. 11 is never cited as a proof that re-entry oscillates.
+
+**216.6 Core [O] and «oscillation ≠ turn».** No core line touched. The step is about the oscillation (consequence of self-relation), not about any turn of the potential.
+
+**216.7 Failure condition (written before use).** Drop 216.4 if (a) L1 in the chain's own objects is not a re-entry of a two-valued distinction; (b) it is of even depth (then it gives memory and H2 is untouched); (c) Varela's static value can be carried through Steps 156 and 195 with nothing breaking (then the hole map writes «menu» for the time completion).
+
+**216.8 Hole moved.** Row 1 (L1): formal home stated (primary algebra = Boolean algebra; re-entry = implicit equation of degree 2). H2: narrowed, not closed. **New seam:** 143 S_odd.
+
+**216.L Ledger (T155).** Inputs added: none. Seams: +1. Contradictions: none. Own number: none. Programme line: латаем. Plain layer: universal_ontology_plain.md, Шаг 216.
+
+### Step 217 · The period-2 lemma: an order-reversing self-relation has one balanced point and everything else alternates. Known law embedded in the chain: integration P1 (Brouwer in dimension 1; the decreasing-map lemma, Coppel and Sharkovsky line; Lawvere 1969 as premise, Step 58) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: lemma holds; its premises are not yet derived from the act.
+Link kind: известный закон, встроенный в цепь. Basis: as Step 216. Draft: docs/01-vision/toe_meta_study_selfref.md, P1 (rows S1, S3, S4).
+Source: S3 decreasing-map statement as in Elaydi-type note, Trinity Univ., Thm 2.3, https://digitalcommons.trinity.edu/cgi/viewcontent.cgi?article=1050&context=math_faculty; Brouwer dim 1, WPI handout Thm 1, https://users.wpi.edu/~walker/MA3257/HANDOUTS/fixed_point_thms.pdf; Lawvere 1969 and Yanofsky 2003 already in Step 58.
+
+**217.1 [E] Lemma.** Let g : [a, b] → [a, b] be continuous and decreasing (order-reversing). Then g has exactly one fixed point (g(x) − x is strictly decreasing and changes sign), g∘g is increasing, and every orbit converges to that fixed point or to a 2-cycle. If g is an involution (g∘g = id), every non-fixed state alternates with period exactly 2 forever. Example: g(x) = 1 − x, fixed point 1/2, all else period 2. Code check (local script, not in the repo): 200 random decreasing maps (1 − x)^a, a ∈ [0.2, 3]: one fixed point and a limit of period ≤ 2 in 200 of 200.
+`kind THM · proof code · data none · test post · confidence VH · source cited(Brouwer dim 1; Coppel, Sharkovsky line) · circle clean` `deps: 58`
+
+**217.2 [M] Link to the act (Lawvere-type reading).** On two values a negation has no fixed point (Step 58, Cantor's move). On a continuum of states, an order-reversing self-relation has one balanced point which does not attract (g is not a contraction, Step 219), and every other state alternates. So the alternation is the generic non-settling outcome of a self-negation; the balanced point is the third value of Step 216 (b).
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 217.1, 216.4, 58`
+
+**217.3 The two assumptions of H2 still not derived.** (a) Self-relation acts as a negation (order-reversing), not as an increasing map (an increasing self-map of an interval has only fixed points and convergence, no 2-cycle). (b) The act is not at the balanced point, or its state space has no balanced point at all (Step 218). Seams 144 S_order and 145 S_offbalance.
+
+**217.4 Tautology check.** No number derived. The «2» of period 2 is the order of an involution, not a ratio of levels; it must not be read as the octave q = 2 of Step 178.
+
+**217.5 Core and «oscillation ≠ turn».** Core untouched. Period-2 alternation is the oscillation; nothing here bends the potential.
+
+**217.6 Failure condition (written first).** 217.2 fails as a derivation if the chain cannot give, from the act alone, a reason why self-relation is order-reversing; then it explains nothing and is dropped back to a menu item.
+
+**217.L Ledger.** Inputs: none. Seams: +2 (144, 145). Own number: none. Programme line: латаем. Plain layer: Шаг 217.
+
+### Step 218 · Topological guard on the third value: on a ball a balanced point is forced, on a circle or sphere it is not. Known law embedded in the chain as a guard: integration P2 (Brouwer; antipodal map, Lefschetz) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 216. Draft: toe_meta_study_selfref.md, P2 (S4, S5).
+Source: Brouwer fixed-point theorem (WPI handout, above; dimension n standard, 🟡); antipodal map on S^n has no fixed point, degree (−1)^{n+1}, Lefschetz number 0 (standard, 🟡).
+
+**218.1 [E] Statement.** Every continuous self-map of a closed ball has a fixed point (Brouwer). On the circle the half-turn x ↦ x + π, and on any sphere the antipodal map x ↦ −x, are continuous involutions with no fixed point: every point has period exactly 2.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Brouwer; Lefschetz) · circle clean` `deps: none (external)`
+
+**218.2 [M] The guard, tied to S_sphere (Step 196, seam 121).** If the state space of one act is a ball, a balanced point exists and the chain must say why the act is not in it (S_offbalance). If it is a sphere, as Hardy's continuity (Step 196) asks for pure states, a self-negation may have no balanced point and pure period 2 is the only option. To our knowledge this ties H2 to S_sphere for the first time in our corpus.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 218.1, 217.3, 196`
+
+**218.3 Failure condition.** If the chain fixes one act's states as a sphere (S_sphere) and still needs a balanced point, 218.2 contradicts it and one of the two is wrong. If the states are shown to form a ball, the guard demands an answer to S_offbalance before any claim that the act must oscillate.
+
+**218.4 Tautology check, core.** No number. Core untouched; the sphere here is a state space, not the spatial sphere of the cell.
+
+**218.L Ledger.** Inputs: none. Seams: none new (joins 121, 145). Programme line: латаем. Plain layer: Шаг 218.
+
+### Step 219 · Banach guard: a contracting self-relation cannot oscillate. Known law embedded in the chain as a guard: integration P3 (Banach 1922) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 216. Draft: toe_meta_study_selfref.md, P3 (S8).
+Source: S. Banach, Fund. Math. 3:133 (1922) (not opened; statement checked against WPI handout Thm 3 and Falconer, *Fractal Geometry*, ch. 9).
+
+**219.1 [E] Statement.** A contraction T of a non-empty complete metric space (d(Tx, Ty) ≤ λ d(x, y), λ < 1) has exactly one fixed point and every orbit converges to it.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Banach 1922) · circle clean` `deps: none (external)`
+
+**219.2 [M] The guard.** An act that oscillates cannot be a contraction of its state space. Any rule in which the self-relation contracts and the act still oscillates is refuted on its face. Consistent with 217.2: the balanced point of a self-negation does not attract.
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 219.1, 217.2`
+
+**219.3 Failure condition, tautology, core.** The guard trips on any such rule. No number. Core untouched.
+
+**219.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 219.
+
+### Step 220 · Hutchinson guard on H10: self-similarity does not fix the scale. Known law embedded in the chain as a guard: integration P4 (Hutchinson 1981) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 216. Draft: toe_meta_study_selfref.md, P4 (S12).
+Source: J. E. Hutchinson, «Fractals and self similarity», Indiana Univ. Math. J. 30:713 (1981).
+
+**220.1 [E] Statement.** For any finite family of contractions S_1 … S_N of a complete metric space there is exactly one non-empty compact K with K = ⋃ S_i(K). The ratios of the S_i are inputs.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Hutchinson 1981) · circle clean` `deps: none (external)`
+
+**220.2 [M] The guard.** Self-similarity gives existence and uniqueness of a nested whole for given ratios; it never outputs the ratio. Any H10 rule claiming the step size q from self-similarity alone, without naming where q enters, fails. Consistent with Steps 174 to 190 (every q tried there was named as an input or a pre-registered rule).
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 220.1, 172.5`
+
+**220.3 Failure condition, tautology, core.** The guard trips on any such rule. No number. Core untouched.
+
+**220.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 220.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -12431,6 +12531,9 @@ Basis: Sasha, 2026-12-25 23:19 CST: «Если кто-то предвосхит�
 140. **S_chiral** (Step 208): left and right (E8 guard): what in the act makes the fermion representation complex (chiral); joins Step 128's open weak hand.
 141. **S_state** (Step 209): state the chain's reading of the quantum state explicitly (real itself, or no underlying state) before any step uses «information» as a physical quantity.
 142. **S_mind** (Step 212): what the chain means by «consciousness» as an object beyond the [O] identity of §3; only then can a physical guard be checked against it positively.
+143. **S_odd** (Step 216): why the act's self-relation is of odd depth (self-denial, f = not f) rather than even (self-confirmation, memory), and why its completion is taken in time (oscillation) rather than as Varela's static third value.
+144. **S_order** (Step 217): why the act's self-relation is order-reversing (a negation) rather than increasing; first of the two underived assumptions of H2.
+145. **S_offbalance** (Steps 217, 218): why the act is not at the balanced point of its self-negation, or why its state space (a sphere, S_sphere 121) has none; second underived assumption of H2.
 
 ## Sources
 
