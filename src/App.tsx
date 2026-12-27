@@ -1130,7 +1130,8 @@ const App = () => (
                     <Route index element={<QualityOfLifeMapResults />} />
                   </Route>
                                     <Route path="/zone-of-genius/appleseed" element={<RequireAuth><AppleseedView /></RequireAuth>} />
-                  <Route path="/zone-of-genius/excalibur" element={<RequireAuth><ExcaliburView /></RequireAuth>} />
+                  {/* Public: a guest sees the same stone view, with a sign-in note (judge FAIL row 28, 2026-12-26). */}
+                  <Route path="/zone-of-genius/excalibur" element={<ExcaliburView />} />
                   {/* WP-7a/7b (2026-10-28): the test is public. A guest plays it from the title
                       (NEW GAME → Reception → here); result first, account at «Save your
                       character»: the reveal shows right after the test, with
