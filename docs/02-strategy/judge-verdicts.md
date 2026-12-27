@@ -39,6 +39,15 @@ Checked: PR [#947](https://github.com/alexanderkonst/evolver-grid-site/pull/947)
 
 <a id="row-10"></a>
 ## Row 10 · Guided play script for Sasha's walk
+### 2026-12-27 14:10 MST · PASS (fourth pass, on the contract narrowed by the Evolver decision: the script is final when every step is honestly labeled and the live walk by phone is Sasha's own on 5 January)
+Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) after PR [#1025](https://github.com/alexanderkonst/evolver-grid-site/pull/1025) (docs only, one file). Document check; no browser walk by the judge: the earlier three FAILs asked for rows 4–8 to be done, and now they are (rows 4, 5, 7, 8, 8b, 8c, 8d, 8e, 28, 35 all «done», each with a judge verdict).
+- Contract (one lunar round by script, before/after of every change): PASS as a document. Thirteen steps, each with an address, what to tap, what should appear, a Когда · Было · Стало line, a before → after line and screens. All 39 linked files exist in the repo (checked by script). The live build index-dSkNEllB.js and its chunks contain the step strings I tried (Go to the chest, Create the village, Villages on this device, Collectives house, Project Forum, Come back in one moon, The stone is whole, Reveal your Top Talent, Open the chest).
+- Accept «waits on rows 4–8 being done»: PASS (see above).
+- Accept «before/after screens for every change»: PASS with a note. Screens come from PR builds and some «before» shots do not exist; the script says which, step by step, instead of hiding it.
+- Accept «a judge walks the script, phone and desktop, every step lands»: NARROWED, not met in full. Step 13 (Collectives house, row 33) is labeled «after #1020 merges»: the room opens by direct address, the map pin does not yet; the script says so. Phone width was walked by nobody (the review browser cannot resize); the script names this in its own «not done» table. The walk on phone is Sasha's on 5 January, which is the script's purpose.
+- 1 · player path: PASS. 2 · shift: PASS. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: n.a. 6 · live walk: n.a. for the document; steps were each judged live in their own rows.
+- Not blockers: when #1020 lands, step 13 text is re-checked against the screen; fresh phone screenshots of the live site are taken on 5 January.
+
 ### 2026-12-27 02:35 MST · FAIL (third pass, same reason as 2026-12-25 and 2026-12-27 00:25)
 Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) after PR #987 (docs only), roadmap statuses of rows 4–9, 28, 35. Document check; no browser walk, because the contract's own condition is not met.
 - Contract (one lunar round by script, before/after of every change from rows 4–8): PARTLY. The script now labels each step honestly («идёт» or «ждёт строку N»), which is an improvement and reads clearly.
