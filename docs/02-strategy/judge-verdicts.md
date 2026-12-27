@@ -1209,3 +1209,16 @@ Checked: PR [#993](https://github.com/alexanderkonst/evolver-grid-site/pull/993)
 - 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS (7/10). 6 · PASS desktop; phone not walked (shots in the layer-2 folder only).
 - Fix: update qa-pass.md (check added, viewport, Library of results, changes, version); run layer 3 on the remaining findings above. Then set the row to «merged … waits on the judge».
 
+<a id="row-8b"></a>
+## Row 8b
+
+### 2026-12-27 09:25 MST · FAIL (first)
+Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-site/pull/931), [#966](https://github.com/alexanderkonst/evolver-grid-site/pull/966), [#1003](https://github.com/alexanderkonst/evolver-grid-site/pull/1003), site published 08:49 MST); [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md); live bundle has the new names; live walk by an independent browser reviewer, signed out, desktop only (phone NOT walked, browser cannot resize), EN/RU/ES.
+- **Inventory table: PASS.** Every place and room with key, names EN/RU, route, pane, element, what happens, product inside.
+- **Before/after and screenshots: PASS.** Slice 2 and slice 3 tables of old and new names; six screenshots (EN/RU/ES, phone and desktop).
+- **Old links: PASS.** /fmf, /build/fmf, /village/fire-circle, /village/academy, /game/transformation, /game/events, /game/profile, /village/workshop all land, no blank page, no 404, in EN, RU and ES.
+- **Names: mostly PASS.** Map pins and rail read LIVE ROOM / LEARNING / CAFÉ in EN, ЖИВАЯ КОМНАТА / ОБУЧЕНИЕ in RU, SALA EN VIVO / APRENDIZAJE in ES; tab «The Digital Village»; Café tab no longer «Gatherings».
+- **FAIL: one name for the learning place.** English /game/learn still has the page heading «Academy» next to the rail «Learning» and tab «Learning»; RU and ES headings already say Обучение and Aprendizaje. The rule is one name per space across map, rail, panel and page, so the English heading breaks it.
+- Not blockers: «FMF» stays as the name of the product inside the Live Room (rule allows products inside places); the Live Room pin shows the badge «Fire: Learning» (element badge of the Fire quarter, confusing); title format differs between place pages and content pages; old slugs stay (/village/academy shows Learning), which is fine.
+- Bar: 1 · PASS (4 taps from home to the map). 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS on desktop, FAIL on the one heading. 6 · desktop only.
+- Fix list (one string): English heading of the Learning screen (AcademyPath h1 and its image-group label) becomes «Learning»; add it to the spaces-8b3 test; optionally rename the badge on the Live Room pin to the fire element only. Then set the row to «merged … waits on the judge».
