@@ -300,6 +300,17 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-27 03:20 MST · FAIL (sixth pass; week ring fixed, four items remain)
+Checked: PR [#986](https://github.com/alexanderkonst/evolver-grid-site/pull/986) (merged 02:41, site published 02:52); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked).
+- **Fixed: PASS.** Week ring Monday to Sunday in EN, RU, ES, days lit; same clock in Village (1 tap) and /equilibrium (2 taps); year tooltip on hover.
+- **FAIL: crown hit area.** About 36 px wide at /equilibrium and about 13×28 px at Village size; the builder's note called the 44 px target satisfied by a hover/focus hit rect, but a tap probe shows it does not respond that wide.
+- **FAIL: one amber dot.** Four amber marks: rayed sun glyph and round dot on the year band, orb on the week ring, ball at the crown foot.
+- **FAIL: year ring.** Lit all the way round with no dark remainder; the dot sits on the 1 January seam, not at about 99 percent (27 December).
+- **FAIL: ES moon phrase** «recién llena» while EN says «past full» and the moon wanes.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. **5 · FAIL (6.5/10).** **6 · FAIL.**
+- Fix list: (1) crown hit padding to 44×44 that actually receives taps at both sizes; (2) one amber mark only; (3) year ring: lived part lit, remainder dark, dot at today's position; (4) ES moon phrase. Then set the row to «merged … waits on the judge».
+- Loop note: crown and amber dots are the same reasons as 22:10 and 01:55; line in autopilot-pile.md, row not frozen.
+
 ### 2026-12-27 01:55 MST · FAIL (fifth pass, same reasons as 22:10 on the week ring and the crown)
 Checked: PR [#977](https://github.com/alexanderkonst/evolver-grid-site/pull/977) (merged 00:55); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked).
 - **PASS:** same clock in Village and /equilibrium (1 tap to the Village, 2 to /equilibrium); year tooltip now shows on hover in EN, RU, ES; moon sits in its inlay; RU/ES clock strings translated.
@@ -1012,6 +1023,14 @@ Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; si
 <a id="row-8e"></a>
 ## Row 8e
 
+### 2026-12-27 03:20 MST · PASS (third pass)
+Checked: PR [#985](https://github.com/alexanderkonst/evolver-grid-site/pull/985) (merged 02:41, site published 02:52); live /village/of, /ru/, /es/ and one village created by the reviewer (no account, no payment, stored on the device only), signed out, desktop only (phone NOT walked).
+- **Name limit: PASS.** 60 characters show «60 / 40», an error «The name can be 40 characters at most. Yours has 60.», the create button is disabled; at 40 it clears.
+- **Created village: PASS.** Opens at /village/of/<name>; pins drawn and clickable (My AI goes to /game/your-ai); the three NOT OPEN YET pins stay closed; a 40-character title does not overlap the moon dial.
+- Path: 2 taps from home (Village, «Create a village»). Form in the site's style. RU and ES fully translated.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (7/10 against café 9/10). 6 · PASS on desktop.
+- Not blockers (next @claude issue): the form has no way to choose places (fixed five); created village reuses the stock village art; the My AI pin band over the bright pool is hard to read; entering a room from a created village shows the default rail; tab title stays English in RU and ES.
+
 ### 2026-12-27 01:55 MST · FAIL (second; six of the seven earlier points are fixed)
 Checked: PR [#964](https://github.com/alexanderkonst/evolver-grid-site/pull/964) (merged 01:15, row says site published 01:25); live /village/of, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked). Nothing was submitted, so a created village was not seen.
 - **Fixed: PASS.** Tap path from home in 2 taps; the form is styled in the site's language; RU and ES translated.
@@ -1036,6 +1055,13 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
+
+### 2026-12-27 03:20 MST · PASS (fifth pass)
+Checked: PR [#984](https://github.com/alexanderkonst/evolver-grid-site/pull/984) (merged 02:41, site published 02:52); live /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (the review browser cannot resize); phone and unlocked-state shots read from [qa/](https://github.com/alexanderkonst/evolver-grid-site/tree/main/docs/specs/village/treasure-waterfall/qa) (locked 360/390, unlocked 360/390/1280, open 360/390/1280).
+- **Fixed since 01:55: PASS.** Dark scrim band behind title, line and badge; text legible; gold backlight behind the chest and shadowed gorge kept; badge painted; RU and ES translated, alt text too.
+- Path: Village in 1 tap from home; the pin is closed by design («NOT OPEN YET»), the room is public by direct URL.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (reviewer 8/10 against café 9/10). 6 · PASS (desktop walked live; phone and unlocked state shown by the PR's screenshots at 360 and 390).
+- Not blockers (next small issue): the CTA «Go to the chest» is a bare dim line, not a boxed button like the café's ENTER; the Village pin is dead to taps while the room is public.
 
 ### 2026-12-27 01:55 MST · FAIL (fourth; the two old defects are fixed, a new one and the missing shots remain)
 Checked: PR [#979](https://github.com/alexanderkonst/evolver-grid-site/pull/979) (merged 00:55, row says site published 01:25); live /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
