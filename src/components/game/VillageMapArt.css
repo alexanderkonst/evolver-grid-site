@@ -186,6 +186,16 @@
   82% { opacity: 0.76; }
 }
 
+/* A hidden tab freezes only the ambient layers; the map and its interactions stay unchanged. */
+.vl-light--ambient-paused .vl-map-haze,
+.vl-light--ambient-paused .vl-map-surf,
+.vl-light--ambient-paused .vl-coastal-spray__puff,
+.vl-light--ambient-paused .vl-waterfall-spray__blob,
+.vl-light--ambient-paused .vl-palm-crown,
+.vl-light--ambient-paused .vl-palm-light {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vl-map-haze,
   .vl-map-surf,

@@ -161,6 +161,14 @@ const noop = () => {};
 
 const VillageMapArt = ({ light, nightSrc, alt, width, height }: Props) => {
   const [layers, setLayers] = useState<{ now: LightOfDay; under: LightOfDay | null; fade: boolean }>({ now: light, under: null, fade: false });
+  const [tabHidden, setTabHidden] = useState(() => document.visibilityState === "hidden");
+
+  useEffect(() => {
+    const syncVisibility = () => setTabHidden(document.visibilityState === "hidden");
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
   // A new light puts the old render underneath; it leaves once the new one is fully in.
   if (light !== layers.now) setLayers({ now: light, under: layers.now, fade: true });
 
@@ -185,7 +193,7 @@ const VillageMapArt = ({ light, nightSrc, alt, width, height }: Props) => {
   // the stacking is CSS (`data-top`).
   const lights = [layers.now, ...(layers.under ? [layers.under] : [])].sort();
   return (
-    <span className="vl-light" data-light={layers.now} data-testid="village-map-art">
+    <span className={`vl-light${tabHidden ? " vl-light--ambient-paused" : ""}`} data-light={layers.now} data-testid="village-map-art">
       {lights.map((l) => (
         <Layer key={l} light={l} fade={l === layers.now && layers.fade} top={l === layers.now} onShown={l === layers.now ? onNowShown : noop} {...common} />
       ))}
