@@ -914,6 +914,17 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
 
+### 2026-12-26 20:10 MST · FAIL (first pass, live)
+Checked: PR [#959](https://github.com/alexanderkonst/evolver-grid-site/pull/959); live site published 19:50 MST (`/game/village/waterfall-chest.png` 200). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize).
+- **Contract: place and chest recommendation in the pile: PASS. Scene built from the photos: PASS. Key effect (gold backlight through spray, gorge in shadow): PASS on desktop.**
+- **Contract: walked live, phone and desktop: FAIL.** Phone not walked; the unlocked state (Uniqueness sentence) was never seen live: the page shows no open button, clicking the chest does nothing.
+- **1 · Player path: PASS** (5 taps from home: Start, New game, Skip intro, Village, Waterfall pin; lock message «Save your top talent first»). **2 · Shift: PASS. 3 · Hidden initiation: n.a. 4 · Cult check: PASS.**
+- **5 · Design to the etalon bar: FAIL (about 6/10).** Other Village rooms (e.g. /village/cafe) are full-bleed scenes with the title set into the art, letter-spaced caps, italic serif subtitle, a ROOMS panel and an ENTER button; this page is a small centred square image in a flat navy field with a plain sans caption, a bare tab title, h1 where siblings use h2.
+- **FAIL: map pin.** It reads «WATERFALL · NOT OPEN YET» yet is clickable, while every other «NOT OPEN YET» pin is disabled.
+- **Languages: PASS** (title, lock text, alt text translated in RU and ES; alt now says open chest).
+- **6 · Live walk: FAIL** (phone not done, unlocked state not seen).
+Fix list: (1) make the page a full-bleed Village room like /village/cafe: scene as background, title in the art, ROOMS panel; (2) an Open button for a player with a saved top talent that shows the Uniqueness sentence, and a way to see it (test account or screenshot in the PR); (3) pin label and state consistent with the rest of the map; (4) title with «· FindYourTopTalent», h2; (5) phone screenshots at 360 and 390 in the PR. Then set the row to «merged … waits on the judge» again.
+
 ### 2026-12-26 19:30 MST · DRAFT (by code, not walked live)
 - Contract: place decided earlier (place.md, in the pile); scene image from the inspiration photos carries the effect (gold light and rainbow through the spray behind the chest, gorge dark): PASS by image. Slice 1 page `/village/waterfall` (dark page, chest image, open button showing the player's Uniqueness sentence, lock until top talent saved) matches code in PR #959.
 - Not verified: live walk on phone and desktop. The live bundle has no Waterfall code and `/game/village/waterfall-chest.png` returns 404 at 19:30 MST, so the publish is not on the site yet.
