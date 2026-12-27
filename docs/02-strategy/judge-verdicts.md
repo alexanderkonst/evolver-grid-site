@@ -1281,6 +1281,16 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 <a id="row-32"></a>
 ## Row 32
 
+### 2026-12-27 16:30 MST · DRAFT (fixes walked live; painted building still missing; not a FAIL count)
+Checked: live /village and /village/town-hall as a signed-out guest, independent browser reviewer, desktop only (phone NOT walked), EN/RU/ES.
+- Fixed since the last draft: no stray second TOWN HALL label; hall image shows on the page; «Back to the village» button present; RU/ES wording and alt text of the hall image are translated.
+- Contract a: **not met.** No Town Hall building is painted on the hill behind the compound: the pin lands on the main compound's bell tower, which contradicts the image alt text «on the hill above the village».
+- Contract b: PASS (pin opens the page, opt-in chip, empty state). The empty state has no next step.
+- Smaller: low-contrast pin label; «Treasure at the waterfall» rail row shows a broken image with English alt; other rail labels truncate; place images keep English alt on /ru and /es.
+- Bar: 1 PASS for the pin. 4 PASS. 5 PASS desktop. 6 phone not walked.
+- Next: painted building layer on the hill (Evolver + Lovable); a next step in the empty state.
+
+
 ### 2026-12-27 15:40 MST · DRAFT (slice 3 walked live; painted layer still missing; not a FAIL count)
 Checked: live /village as a signed-out guest, independent browser reviewer, desktop only (phone NOT walked), EN/RU/ES.
 - Contract b: **PASS on slice 3.** The TOWN HALL pin is enabled and opens /village/town-hall («Town Hall · Hall of Fame», opt-in badge, empty state «No one has been honoured yet…»). RU «Ратуша / Зал славы» and ES «Ayuntamiento / Salón de la Fama» read plainly, no raw keys.
