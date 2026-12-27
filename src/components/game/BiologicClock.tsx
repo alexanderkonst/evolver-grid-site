@@ -908,7 +908,7 @@ const FinishCrown = ({
       </g>
 
       {onCycle && (
-        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} fill="transparent" style={{ pointerEvents: "none" }} />
+        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} rx={Math.min(hit.w, hit.h) * 0.18} style={{ pointerEvents: "none" }} />
       )}
       <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={headH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
     </svg>
