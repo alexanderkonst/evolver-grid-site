@@ -95,6 +95,7 @@ const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: Laye
         onLoad={reveal}
         onError={reveal}
       />
+      <span className="vl-map-surf" data-testid="village-map-surf" aria-hidden="true" />
       {haze && (
         <img
           className="vl-map-haze"
@@ -108,6 +109,13 @@ const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: Laye
           onError={() => setHazeReady(true)}
         />
       )}
+      {light === "night" ? (
+        <span className="vl-palm-lights" data-testid="village-palm-lights" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} className="vl-palm-light" data-testid={`village-palm-light-${i}`} />
+          ))}
+        </span>
+      ) : null}
       {light !== "night" ? (
         <img
           className="vl-map-crystal"
