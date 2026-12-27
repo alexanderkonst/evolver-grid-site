@@ -9,6 +9,9 @@ async function savedTalent(page: Page) {
     localStorage.setItem("evolver-auth-token", JSON.stringify({
       user, access_token: "e2e.fake.token", refresh_token: "fake", expires_at: Date.now() / 1000 + 3600,
     }));
+    // This player has already met the instrument: «Meet your instrument» (1.2 s after the map is calm) would
+    // otherwise lay its scrim over the room and swallow the click on «Open the chest».
+    localStorage.setItem(`fytt:instrument-lit-seen:${user.id}`, JSON.stringify({ air: true }));
   }, user);
   await page.route(/\/(auth|rest|functions)\/v1\//, async (route) => {
     const request = route.request();
