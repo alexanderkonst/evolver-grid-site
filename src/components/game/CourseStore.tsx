@@ -167,7 +167,7 @@ const CourseStore = () => {
 
   return (
     <div className="p-6 pb-24 lg:p-10 lg:pb-12 max-w-3xl mx-auto">
-      <Link to="/game/learn" className={`${PLACE_BACK_LINK_CLASS} mb-2`}>{tr(t, "courseStore.back", "← Academy")}</Link>
+      <Link to="/game/learn" className={`${PLACE_BACK_LINK_CLASS} mb-2`}>{tr(t, "courseStore.back", "← Learning")}</Link>
       <div className="text-center mb-8">
         <h1 className="text-4xl sm:text-5xl font-semibold mb-4 tracking-tight leading-[1.05]" style={TITLE_STYLE}>
           <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>{tr(t, "courseStore.title", "Courses")}</span>
