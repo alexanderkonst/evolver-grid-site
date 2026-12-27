@@ -68,6 +68,11 @@ const CreateForm = () => {
   const bg = useSceneSrc(VILLAGE_MAP.image);
   const slug = slugFromName(name);
   const nameLength = name.trim().length;
+  const tooLong = nameLength > VILLAGE_NAME_MAX;
+  // The limit is shown the moment it is passed, not only on submit (judge row 8e, second pass: "60 / 40" with no error).
+  const longMessage = String(
+    t("village.of.error.long", { length: nameLength, max: VILLAGE_NAME_MAX, defaultValue: "The name can be {{max}} characters at most. Yours has {{length}}." }),
+  );
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -77,8 +82,8 @@ const CreateForm = () => {
       setError(
         issues.includes("slug-reserved")
           ? tr(t, "village.of.error.reserved", "This address belongs to the Village. Try another name.")
-          : nameLength > VILLAGE_NAME_MAX
-          ? String(t("village.of.error.long", { length: nameLength, max: VILLAGE_NAME_MAX, defaultValue: "The name can be {{max}} characters at most. Yours has {{length}}." }))
+          : tooLong
+          ? longMessage
           : nameLength < 1
           ? tr(t, "village.of.error.empty", "Give the village a name.")
           : tr(t, "village.of.error.slug", "The address needs at least 3 Latin letters or digits from the name. Add a name in Latin letters."),
@@ -112,13 +117,18 @@ const CreateForm = () => {
                 setName(e.target.value);
                 setError(null);
               }}
-              aria-invalid={nameLength > VILLAGE_NAME_MAX || undefined}
-              aria-describedby="vo-name-count"
+              aria-invalid={tooLong || undefined}
+              aria-describedby={tooLong ? "vo-name-count vo-name-error" : "vo-name-count"}
               autoComplete="off"
             />
-            <span id="vo-name-count" className={`vl-mono vo-count${nameLength > VILLAGE_NAME_MAX ? " is-over" : ""}`}>
+            <span id="vo-name-count" className={`vl-mono vo-count${tooLong ? " is-over" : ""}`}>
               {nameLength} / {VILLAGE_NAME_MAX}
             </span>
+            {tooLong && (
+              <span id="vo-name-error" className="vo-error" role="alert">
+                {longMessage}
+              </span>
+            )}
           </label>
           <label className="vo-field">
             <span className="vl-mono">{tr(t, "village.of.line", "Short line (optional)")}</span>
@@ -134,12 +144,12 @@ const CreateForm = () => {
               ))}
             </select>
           </label>
-          {error && (
+          {error && !(tooLong && error === longMessage) && (
             <p className="vo-error" role="alert">
               {error}
             </p>
           )}
-          <button className="vl-enter vo-submit" type="submit">
+          <button className="vl-enter vo-submit" type="submit" aria-disabled={tooLong || undefined}>
             {tr(t, "village.of.submit", "Create the village")}
           </button>
         </form>

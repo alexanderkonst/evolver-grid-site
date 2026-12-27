@@ -16,6 +16,7 @@ vi.mock("@/hooks/useCharacterSheet", () => ({
 import VillageOf, { VillageMap } from "../VillageOf";
 import { MAIN_PLACE_KEYS, VILLAGES_KEY, createVillage, loadVillages } from "@/lib/villageCreate";
 import { VILLAGE_PLACES } from "@/data/villagePlaces";
+import { openDoorOf } from "@/lib/placeRooms";
 import { placeSaveFromSheet, placeState } from "@/lib/placeState";
 
 beforeEach(() => {
@@ -74,6 +75,25 @@ describe("row 8e slice 2: open the map and the moon dial of a new village", () =
     }
   });
 
+  it("judge row 8e, second pass: the five-place pin set keeps a closed place closed, never an open link, and an open place never loses its link", () => {
+    renderMap();
+    const root = screen.getByTestId("village-of");
+    const save = emptySave();
+    for (const k of MAIN_PLACE_KEYS) {
+      const place = VILLAGE_PLACES.find((p) => p.key === k)!;
+      const state = placeState(place, save);
+      const li = root.querySelector(`.vl-pins li:has(a[data-place="${k}"])`)!;
+      expect(li.getAttribute("data-place-state")).toBe(state);
+      const a = li.querySelector("a")!;
+      if (state === "closed" && !openDoorOf(place)) {
+        expect(a.getAttribute("href")).toBeNull();
+        expect(a.getAttribute("aria-disabled")).toBe("true");
+      } else {
+        expect(a.getAttribute("href")).toBeTruthy();
+      }
+    }
+  });
+
   it("judge row 8e, fix 2: every place that is open is a link with an address, on the pin and in the list, to the same address", () => {
     renderMap();
     const root = screen.getByTestId("village-of");
@@ -111,6 +131,23 @@ describe("row 8e, judge fixes on the create form", () => {
     fireEvent.click(screen.getByRole("button", { name: "Create the village" }));
     expect(screen.getByRole("alert").textContent).toBe("The name can be 40 characters at most. Yours has 41.");
     expect(loadVillages()).toEqual([]);
+  });
+
+  it("judge row 8e, second pass: a 60-character name shows the error at once, before any submit, and nothing is cut or saved", () => {
+    renderForm();
+    const input = screen.getByLabelText(/Village name/) as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "C".repeat(60) } });
+    expect(input.value.length).toBe(60);
+    expect(screen.getByText("60 / 40")).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toBe("The name can be 40 characters at most. Yours has 60.");
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByRole("button", { name: "Create the village" }).getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Create the village" }));
+    expect(screen.getAllByRole("alert").length).toBe(1);
+    expect(loadVillages()).toEqual([]);
+    // back to 40: the error goes away
+    fireEvent.change(input, { target: { value: "C".repeat(40) } });
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("fix 5: a name of exactly 40 characters is created whole", () => {
