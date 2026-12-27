@@ -12275,6 +12275,17 @@ Source: A. Tarski, «Les fondements de la géométrie des corps», Księga Pami�
 
 **214.L Ledger (T155).** Inputs added: none of ours (one outside theorem with its stated assumptions, kept outside the axioms). Seams closed: none; new: none. Contradictions: none (214.6). Own number: none. Programme line: латаем (an outside result placed beside the axiom; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 214.
 
+### Step 215 · Who anticipated us: the list of predecessors by meaning (2026-12-26, draft, Evolver, record) 📋
+
+Basis: Sasha, 2026-12-25 23:19 CST: «Если кто-то предвосхитил, думаю нужно упомянуть?»; 2026-12-24 13:56 CST: «Чем больше уже выведенных теорем, тем проще нам. Даже если оригинальным будет ТОЛЬКО интеграция, я буду вполне рад.»
+
+**215.1 [E] The list.** docs/01-vision/toe_predecessors.md: 43 predecessors by meaning (29 of the past, 12 mystics and independent researchers, 2 by the shape of the chain), each with the move it anticipated, our layer or step, a quote with its place and its source mark, gathered from toe_meta_study_ancients.md, toe_meta_study_mystics.md and toe_meta_study_chain.md; plus the warnings of history (counter-earth, Pythagoras' hammers, Titius-Bode, Newton's indigo, Heim, Mills and others).
+`kind OBS · proof hand · data none · test post · confidence H · source cited(meta-studies 2026-12-25) · circle clean` `deps: none (record)`
+
+**215.2 Rule.** Называем всех, кого нашли, насколько нам известно; предшественник по смыслу не доказательство. A predecessor is named (on /theory and in the book), never embedded as a step; outside proved results stay in their own steps (193 to 214).
+
+**215.L Ledger (T155).** Inputs added: none. Seams: none. Contradictions: none. Own number: none. Programme line: латаем (a record, no hole moved). Plain layer: universal_ontology_plain.md, Шаг 215.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
