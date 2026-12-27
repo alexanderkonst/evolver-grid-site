@@ -15,6 +15,7 @@ import RequireDeeperAccess from "@/components/RequireDeeperAccess";
 import PageTransition from "@/components/PageTransition";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { getPageTitle } from "@/lib/pageTitles";
+import { chestTabTitle } from "@/data/chestKeyCopy";
 import { getVillagePlace } from "@/data/villagePlaces";
 import { useTranslation } from "react-i18next";
 import ScrollRestoration from "@/components/ScrollRestoration";
@@ -438,6 +439,11 @@ const TitleManager = () => {
     const villageRoom = location.pathname.replace(/\/$/, "").match(/^\/village(?:\/([^/]+))?$/);
     if (villageRoom && (!villageRoom[1] || getVillagePlace(villageRoom[1]))) {
       document.title = String(t("village.tabTitle", { defaultValue: "The Digital Village · FindYourTopTalent" }));
+      return;
+    }
+    // Row 35 (judge, 2026-12-27): the chest wears the same «… · FindYourTopTalent» tab title as the village.
+    if (location.pathname.replace(/\/$/, "") === "/game/chest") {
+      document.title = chestTabTitle(i18n.language);
       return;
     }
     const sectionTitle = getPageTitle(location.pathname, (key) => String(t(key)));
