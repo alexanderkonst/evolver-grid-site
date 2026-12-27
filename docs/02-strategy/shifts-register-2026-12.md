@@ -54,7 +54,7 @@ Counted on main, 2026-12-22. «Rule 11» = every entry has the three parts Ко�
 
 ## 3. Register A: the shift of every December row
 
-One entry per row of the December table, 35 rows. «Roadmap status» is the word the table carries on 2026-12-22. «Verdict» is the newest section of that row in [judge-verdicts.md](./judge-verdicts.md).
+One entry per row of the December table, 44 rows. «Roadmap status» is the word the table carries on 2026-12-22. «Verdict» is the newest section of that row in [judge-verdicts.md](./judge-verdicts.md).
 
 | Row | Shift (rule 11) | Wording lives in | Roadmap status | Verdict (latest) |
 |---|---|---|---|---|
@@ -93,6 +93,17 @@ One entry per row of the December table, 35 rows. «Roadmap status» is the word
 | **25** · One launch sequence, players and ToE scientists | Когда игрок или учёный, работающий над Теорией Всего, впервые заходит в проект · Было: мог увидеть путь игрока и не видеть, где в нём учёный · Стало: могу пройти один и тот же стартовый путь и в конце выйти в своё: игрок на линию Уникальности, учёный в модули Теории Всего. | [row-contracts](./row-contracts-2026-12.md) · Row 25 | done | PASS 2026-12-20 10:45 MST · [verdict](./judge-verdicts.md#row-25) |
 | **26** · Site logo in gold | Когда открываю сайт · Было: мог видеть логотип, не похожий на нарисованные от руки знаки проекта · Стало: могу узнать проект по золотому рисованному знаку в шапке, на вкладке и в превью ссылки | *(guess)* the row text (Sasha 2026-12-19 21:31 MST) and its Accept line | in progress | FAIL 2026-12-20 05:10 MST · [verdict](./judge-verdicts.md#row-26) (second FAIL, same reasons; in the pile) |
 | **27** · J8 without a 1:1 with Sasha | Когда я думаю, вступать ли в круг · Было: мог только поверить сайту или просить час у основателя · Стало: могу сам увидеть, спросить и решить, готов ли я. | the row text («Contract») | done | PASS 2026-12-20 23:20 MST · [verdict](./judge-verdicts.md#row-27) |
+| **28** | **Когда** подхожу к камню Экскалибура на сайте · **Было:** мог видеть нарисованный, сказочный камень · **Стало:** могу видеть один настоящий камень, в котором соединены камень-пирамида и неоновый камень, а меч, трещины и кнопка работают как раньше. | [Row 28](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **29** | **Когда** моя уникальность найдена *(guess: top talent saved)* и я прихожу в Деревню · **Было:** мог прочитать её только в профиле · **Стало:** могу найти место ритуала на карте Деревни, открыть водопад крупным планом, открыть сундук и прочитать своё одно предложение, кристалл. | [Row 29](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **30** | **Когда** я прошёл профиль и нажал «Я готов вытащить меч» · **Было:** мог только ответить на вопросы готовности · **Стало:** могу одной кнопкой собрать свои бизнес-артефакты (UBB), и Саша видит их рядом с моими ответами, сравнивает с другими фаундерами и выносит вердикт. | [Row 30](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **31** | Когда смотрю на Деревню утром или в золотой час · Было: мог различить только смену освещения · Стало: могу увидеть лиловую дымку в складках джунглей у водопада. | [Row 31](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **32** | Когда хочу узнать о сдвигах других игроков · Было: мог искать их по отдельности · Стало: могу открыть Зал славы в ратуше и увидеть сдвиги, которыми игроки согласились поделиться. | [Row 32](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **33** | Когда наш коллектив фаундеров собран · Было: мог искать партнёров в коворкинге · Стало: могу зайти в нашу комнату на пляже, увидеть участников, общий чат и проект. | [Row 33](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **34** | Когда задерживаюсь на карте или в локации · Было: мог видеть только неподвижную сцену · Стало: могу заметить движение воды, дымки и света или отключить его. | [Row 34](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **35** | Когда подхожу к сундуку впервые · Было: мог открыть его без подготовки · Стало: могу ответить на два вопроса и попасть на подготовку, на путь с ИИ или сразу к сокровищу. | [Row 35](./row-contracts-2026-12.md#december-contracts) | — | — |
+| **36** | Когда человек впервые встречает Теорию Всего · Было: мог только читать длинную формальную запись · Стало: могу за минуту пролистать серию карточек и понять цепочку от точки до вещества, видя, где доказано, а где прочтение. | [Row 36](./row-contracts-2026-12.md#december-contracts) | — | — |
+
+Rows 28–36 were added after the December 22 snapshot. Dashes indicate no snapshot data.
 
 ## 4. Register B: shifts that a row's deliverable carries
 
@@ -205,6 +216,6 @@ Every entry of a family has its rule 11 line in the source table; the check colu
 | Accept | Where |
 |---|---|
 | One register file named in the router | this file; row in the hand-kept table of [template-router.md](../templates/template-router.md) |
-| Every shift of the December rows listed with its row and verdict link (or «not judged») | §3 (35 rows), §4 (shifts a row's deliverable carries), §5 (families) |
+| Every shift of the December rows listed with its row and verdict link (or «not judged») | §3 (44 rows), §4 (shifts a row's deliverable carries), §5 (families) |
 | No shift without a rule 11 line | §3, §4: every entry has all three parts (check in §7); §5 families point to tables checked by script |
 | Judge PASS | by the judge loop, not by the builder |

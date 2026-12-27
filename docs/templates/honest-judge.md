@@ -21,6 +21,8 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 ---
 # Honest judge (done only by someone who did not build it)
 
+Start with the [December contracts and acceptance checks by row](../02-strategy/row-contracts-2026-12.md#december-contracts).
+
 > Button (= the result): **⚖️ Honest judge: done only when someone who did not build it says so.** Source: Sasha, 2026-12-19 15:33 CST «Перейми» (on the separate judge seen in Anthropic's Rattle preview and Project Vend), and 17:49 CST, verbatim: «Круто! Под функцию «судьи» делай эталон и внедряй его в систему эталонов. Кажется это что-то оч полезное». Template: [calibration.md](./calibration.md) (testing and QA of anything); first applied in [autopilot-button.md](./autopilot-button.md) §1.2.
 
 - **Status · applied in · last reviewed:** v0.1 · roadmap row 15, task «СУДЬЯ» (every 30 minutes) · 2026-12-19
