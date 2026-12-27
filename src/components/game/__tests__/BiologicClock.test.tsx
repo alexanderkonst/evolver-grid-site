@@ -587,7 +587,7 @@ describe("Year names and the birthday", () => {
   });
 
   it("no birthday: a neutral empty track, no light, no dot, no spark; signed in → the ring's title invites a birthday, signed out → no invitation (item 7)", () => {
-    const guest = render(null);
+    const guest = render(null, { birthdayLoading: true }); // the birthday is being read: an empty track (with none, the calendar year is lit: BiologicClock.cycles.test)
     expect(guest).not.toContain("Add your birthday");
     expect(guest).not.toContain("<button");
     expect(guest).toContain('data-ring="year"');

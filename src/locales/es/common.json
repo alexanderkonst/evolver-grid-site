@@ -76,6 +76,7 @@
         "dry": "Arcilla seca"
       },
       "yearFrom": "Tu año desde tu cumpleaños",
+      "yearCalendar": "Tu año desde el 1 de enero",
       "yearEmpty": "Añade tu cumpleaños para ver tu año",
       "planet": {
         "Moon": "Luna",

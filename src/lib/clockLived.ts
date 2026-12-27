@@ -30,6 +30,17 @@ export const yearLivedTurn = (nowMs: number, birthday: string | null | undefined
 };
 
 /**
+ * Year for a player with no birthday (a guest, or a signed-in player who has not added one): the calendar year, from 1 January 00:00 local to the next
+ * one, so the ring still shows the part of the year lived (judge 2026-12-26: «give signed-out a sensible default»). A real birthday replaces it.
+ */
+export const calendarYearTurn = (nowMs: number): number => {
+  const d = new Date(nowMs);
+  const start = new Date(d.getFullYear(), 0, 1).getTime();
+  const end = new Date(d.getFullYear() + 1, 0, 1).getTime();
+  return Math.min(1, Math.max(0, (nowMs - start) / (end - start)));
+};
+
+/**
  * How much of each of `n` equal inlays is lit when `turn` of the cycle has been lived: a whole past inlay 1, the current one the fraction
  * already lived, a future one 0. Clamped to 0..1.
  */

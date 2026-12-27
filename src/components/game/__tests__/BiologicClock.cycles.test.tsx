@@ -120,15 +120,17 @@ describe("L-15 Year: a thin track on the rim, lit for the part lived since the b
     expect(lit).toBeLessThan(0.96);
     // the arc starts at 12 o'clock (the birthday dot's place) and the spark sits at the end of it
     const year = /data-ring="year".*?(?=data-ring="moon")/s.exec(html)![0];
-    const first = /class="bio-clock__year-core" d="M([\d.]+) ([\d.]+) A97 97/.exec(year)!;
-    expect([Number(first[1]), Number(first[2])]).toEqual([100, 100 - YEAR.r]);
+    const first = /class="bio-clock__year-core" d="M([\d.]+) ([\d.]+) A95.4 95.4/.exec(year)!;
+    expect(Number(first[1])).toBe(100);
+    expect(Number(first[2])).toBeCloseTo(100 - YEAR.r, 1);
     const [sx, sy] = polar(lit);
     const spark = /data-now-spark="year" data-x="([\d.-]+)" data-y="([\d.-]+)"/.exec(year)!;
     expect(Math.hypot(Number(spark[1]) - sx, Number(spark[2]) - sy)).toBeLessThan(0.5); // data-year-lit is rounded to 3 decimals
     expect(Number(spark[1])).toBeLessThan(100); // 95%: the spark is just short of 12 o'clock, on its left
     // the birthday dot is at 12
     const dot = /data-birthday-dot="" data-x="([\d.-]+)" data-y="([\d.-]+)"/.exec(year)!;
-    expect([Number(dot[1]), Number(dot[2])]).toEqual([100, 100 - YEAR.r]);
+    expect(Number(dot[1])).toBe(100);
+    expect(Number(dot[2])).toBeCloseTo(100 - YEAR.r, 1);
   });
 
   it("birthday 1985-01-04 on 2027-01-05: about 0% lit (the new year has just begun), the dot and the spark both at 12", () => {
@@ -149,10 +151,10 @@ describe("L-15 Year: a thin track on the rim, lit for the part lived since the b
   it("a thin track on the rim: inside the disc (r 100), outside the Moon ring (r 91.5), the glow never leaves the disc; always one circle track in the DOM", () => {
     expect(YEAR.r).toBeGreaterThan(91.5);
     expect(YEAR.r + YEAR.glowMaxW / 2).toBeLessThanOrEqual(100);
-    expect(YEAR.trackW).toBeLessThanOrEqual(3); // thin
-    expect(YEAR.coreW).toBeLessThanOrEqual(2);
+    expect(YEAR.trackW).toBeLessThanOrEqual(5.5); // a band that reads as the outer ring at 200 px (judge 2026-12-26), still inside the disc
+    expect(YEAR.coreW).toBeLessThanOrEqual(3.5);
     for (const html of [renderAt(local(2026, 12, 19, 12, 0)), renderAt(local(2026, 12, 19, 12, 0), null)]) {
-      expect(html.match(/<circle cx="100" cy="100" r="97"/g)).toHaveLength(2); // the dark groove and its hairline
+      expect(html.match(/<circle cx="100" cy="100" r="95.4"/g)).toHaveLength(3); // the dark groove, its hairline and the transparent hover ring
     }
     expect(read("BiologicClock.tsx")).not.toMatch(/<filter|feGaussianBlur/);
   });
@@ -167,11 +169,15 @@ describe("L-15 Year: a thin track on the rim, lit for the part lived since the b
     expect(year).toContain(`stroke="${YEAR_COLOUR_AT(Number(yearLit(html)))}"`); // the spark's rays and heart
   });
 
-  it("a guest has a neutral track and nothing lit", () => {
+  it("a guest (no birthday) sees the calendar year from 1 January lit (judge 2026-12-26); only while the birthday is being read is the track empty", () => {
     const html = renderAt(local(2026, 12, 19, 12, 0), null);
-    expect(yearLit(html)).toBe("none");
-    expect(html).not.toContain("data-now-spark");
-    expect(html).not.toContain("data-birthday-dot");
+    expect(html).toContain('data-year-default="calendar"');
+    expect(Number(yearLit(html))).toBeCloseTo(352.5 / 365, 2); // 19 Dec noon: day 352 of 365 lived
+    expect(renderAt(local(2026, 12, 19, 12, 0), BIRTHDAY)).not.toContain("data-year-default");
+    const loading = renderAt(local(2026, 12, 19, 12, 0), null, { birthdayLoading: true });
+    expect(yearLit(loading)).toBe("none");
+    expect(loading).not.toContain("data-now-spark");
+    expect(loading).not.toContain("data-birthday-dot");
     expect(html.match(/data-ring="(year|moon|week|day)"/g)).toEqual(['data-ring="year"', 'data-ring="moon"', 'data-ring="week"']); // still three rings
   });
 });
