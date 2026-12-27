@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Sword } from "lucide-react";
 import { PremiumLoader } from "@/components/ui/PremiumLoader";
 import GameShellV2 from "@/components/game/GameShellV2";
@@ -14,6 +15,7 @@ import ExcaliburStoneSection from "@/components/excalibur/ExcaliburStoneSection"
 
 const ExcaliburView = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [excalibur, setExcalibur] = useState<ExcaliburData | null>(null);
   const [loading, setLoading] = useState(true);
   const [profileId, setProfileId] = useState<string | null>(null);
@@ -39,14 +41,32 @@ const ExcaliburView = () => {
     );
   }
 
-  if (!excalibur) {
-    return (
-      <GameShellV2>
-        <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+  return (
+    <GameShellV2>
+      {excalibur && (
+        <div className="px-4 pt-6">
+          <BackButton to="/game/me" />
+        </div>
+      )}
+      <ExcaliburStoneSection />
+      {excalibur ? (
+        <ExcaliburDisplay
+          excalibur={excalibur}
+          profileId={profileId ?? undefined}
+          onResonanceRating={(rating) =>
+            saveResonanceRating(profileId, "excalibur", rating)
+          }
+          onLaunchProductBuilder={() => navigate("/product-builder")}
+          showProductBuilderButton={true}
+        />
+      ) : (
+        <div className="flex flex-col items-center text-center px-4 pt-4 pb-8 max-w-xl mx-auto">
           <Sword className="w-10 h-10 text-violet-400 mb-3" />
-          <h1 className="text-2xl font-semibold text-[#2c3150] mb-2">No unique offer yet</h1>
+          <h1 className="text-2xl font-semibold text-[#2c3150] mb-2">
+            {t("zogEntry.excaliburEmptyTitle")}
+          </h1>
           <p className="text-[rgba(44,49,80,0.7)] mb-6">
-            Craft your unique offer to view it here.
+            {t("zogEntry.excaliburEmptyBody")}
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Button onClick={() => navigate("/zone-of-genius/entry")}>
@@ -55,25 +75,7 @@ const ExcaliburView = () => {
             <BackButton to="/game/me" />
           </div>
         </div>
-      </GameShellV2>
-    );
-  }
-
-  return (
-    <GameShellV2>
-      <div className="px-4 pt-6">
-        <BackButton to="/game/me" />
-      </div>
-      <ExcaliburStoneSection />
-      <ExcaliburDisplay
-        excalibur={excalibur}
-        profileId={profileId ?? undefined}
-        onResonanceRating={(rating) =>
-          saveResonanceRating(profileId, "excalibur", rating)
-        }
-        onLaunchProductBuilder={() => navigate("/product-builder")}
-        showProductBuilderButton={true}
-      />
+      )}
     </GameShellV2>
   );
 };

@@ -109,7 +109,7 @@ describe("DoD 1 · a face never shows a closed place's content", () => {
     expect(html).not.toContain("the door is opened");
     // The open ones of the quarter are there.
     expect(html).toContain("Academy");
-    expect(html).toContain("FMF");
+    expect(html).toContain("Live Room");
   });
 
   it("fire shows only fire places, earth only earth places", () => {

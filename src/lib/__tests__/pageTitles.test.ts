@@ -40,7 +40,7 @@ describe("getPageTitle", () => {
   it("names every Journey place in the tab as the village names it (WP-15)", () => {
     expect(getPageTitle("/game/me/overview")).toBe("Home");
     expect(getPageTitle("/game/your-ai")).toBe("My AI");
-    expect(getPageTitle("/build/fmf")).toBe("FMF");
+    expect(getPageTitle("/build/fmf")).toBe("Live Room");
   });
 
   it("returns Playbook for /playbook", () => {

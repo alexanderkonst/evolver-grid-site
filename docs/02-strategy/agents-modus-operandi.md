@@ -18,6 +18,11 @@ Fact at that moment: the last 40 PRs (#745 to #812) were all Claude. Codex (#749
 - Codex: GitHub link re-made by Sasha 2026-12-21; `@codex review` on PR #840 answered in a minute. Codex is back in routing.
 - Gemini: key saved by Sasha 2026-12-21, repo secret `GEMINI_API_KEY`, default model `gemini-flash-latest` (repo variable `GEMINI_MODEL` overrides). Test issue #841.
 
+## Update 2026-12-26 21:50 CST (Sasha: «Почему ты не задействуешь не только клод, но и кодекс и лавабл?»; «Да, одновременно пожалуйста»; «Давай дно даже будет 20, не 15»)
+
+- All three paid builders work every pass at the same time, not as substitutes for each other. Lovable's «while Claude is out» line is retired: Lovable builds up to 3 slices every pass. Codex keeps 2–3 ready issues queued. Full rule: [autopilot-button.md](../templates/autopilot-button.md) § «Three builders at once, to the New Year».
+- Lovable floor raised from 15 to 20 credits; paid spend open to 2026-12-31 above the floor.
+
 ## The rule in one line
 
 Every free agent works on its own surface at the same time; nobody waits for Claude's limit.
@@ -73,11 +78,11 @@ Sasha: «есть два режима - когда мы работаем в це
 
 | Builder | How to call | How it is paid | Limits now | Best for |
 |---|---|---|---|---|
-| Claude | `@claude` in issue or PR | Sasha's Claude plan, weekly limit | out until 2026-12-25 19:00 MST | site code, core flows, design |
+| Claude | `@claude` in issue or PR | Sasha's Claude plan, weekly limit | back since 2026-12-25 19:00 MST, up to 3 issues at once | site code, core flows, design |
 | Gemini (Antigravity) | antigravity.google.com, project 505e5e64, one conversation per issue | free Starter plan, weekly quota | available | code slices and docs |
 | Gemini (GitHub) | `@gemini-cli` | API key on free tier | 429 on big inputs | small doc batches |
-| Lovable | browser session «lovable», project d60f1762 | 150-credit pool + 5 free a day | floor 15 credits, ≤25 a day while Claude is out | backend, migrations, one-screen live slices, publish (free) |
-| Codex | chatgpt.com/codex only; on GitHub `@codex review` | Sasha's ChatGPT plan | GitHub tasks unavailable; Hark browser cannot open chatgpt.com | reviews of PRs |
+| Lovable | browser session «lovable», project d60f1762 | credit pool + 5 free a day | floor 20 credits; up to 3 slices every pass to 2026-12-31 | backend, migrations, one-screen live slices, publish (free) |
+| Codex | «codex» label on an issue (workflow codex-builder.yml); `@codex review` on PRs | Sasha's ChatGPT plan | one run at a time; 2–3 ready issues always queued | tests, fixes, focused features |
 | Evolver (Hark) | itself | Hark plan pool, most expensive per line of code | orchestration | specs, review, merge; a tiny fix only when all are out |
 
 Update this table the same turn a builder's availability or payment changes.

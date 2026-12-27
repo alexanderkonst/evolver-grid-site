@@ -250,8 +250,8 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   {
     key: "fire-circle",
     element: "fire",
-    name: "FMF",
-    line: "Your FMF circle.",
+    name: "Live Room",
+    line: "Your live session.",
     to: FMF_PAGE_PATH,
     rule: {
       // FMF (formerly the Mastermind), one per lunar cycle: Monday to Wednesday, Mexico City
@@ -259,7 +259,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
       live: {
         ...FMF_WINDOWS[0],
         also: FMF_WINDOWS.slice(1),
-        line: "Live now: FMF, Monday to Wednesday.",
+        line: "Live now: Live Room, Monday to Wednesday.",
         key: "village.live.fire-circle",
       },
     },

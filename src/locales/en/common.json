@@ -247,6 +247,8 @@
     "bannerTryDifferentEmail": "Try a different email",
     "excaliburLoadingTitle": "Creating your unique offer...",
     "excaliburLoadingSubtitle": "One clear offer, one path forward...",
+    "excaliburEmptyTitle": "No unique offer yet",
+    "excaliburEmptyBody": "Craft your unique offer to view it here.",
     "seoTitle": "Top Talent Reveal — Free in 5 minutes",
     "seoDescription": "A guided reveal that names your top talent with a specificity higher than any personality test. Free, takes 5 minutes, runs in your AI.",
     "receptionLine": "Reception knows every light in the village. Yours is next.",
@@ -892,7 +894,7 @@
         "label": "Enter the Cockpit"
       },
       "founderMastermind": {
-        "label": "FMF"
+        "label": "Live Room"
       },
       "playbook": {
         "label": "Playbook"
@@ -3682,6 +3684,15 @@
         "6": "Intending",
         "7": "Planning"
       },
+      "weekdayShort": {
+        "0": "Mon",
+        "1": "Tue",
+        "2": "Wed",
+        "3": "Thu",
+        "4": "Fri",
+        "5": "Sat",
+        "6": "Sun"
+      },
       "dayWord": {
         "0": "Envisioning",
         "1": "Action",
@@ -3697,7 +3708,7 @@
         "wheel": "Wheel clay",
         "dry": "Dry clay"
       },
-      "yearFrom": "Your year, from your birthday",
+      "yearFrom": "Your year from your birthday",
       "yearEmpty": "Add your birthday to see your year",
       "planet": {
         "Moon": "Moon",
@@ -3859,8 +3870,8 @@
         "alt": "A long arched hall for co-working: wooden desks with brass lamps and laptops, sacred-geometry paintings on the walls, string lights, and a window onto the starry night"
       },
       "fire-circle": {
-        "name": "FMF",
-        "line": "Your FMF circle.",
+        "name": "Live Room",
+        "line": "Your live session.",
         "alt": "A domed hall with a brass fire bowl at its center, patterned seats in a circle around it, tall white columns, crystals and candles, and a glowing oculus above"
       },
       "academy": {
@@ -3904,7 +3915,7 @@
       "town-hall": "Opens with your first sale."
     },
     "live": {
-      "fire-circle": "Live now: FMF, Monday to Wednesday."
+      "fire-circle": "Live now: Live Room, Monday to Wednesday."
     },
     "result": {
       "find-top-talent": "you'll see your top talent and keep your character.",
@@ -4016,7 +4027,7 @@
           "fallbackResult": "Ready for FMF",
           "choiceQuestion": "What do you want FMF to give you?",
           "choicePlaceholder": "A clear offer for my first clients",
-          "nextLink": "Open FMF"
+          "nextLink": "Open the Live Room"
         }
       },
       "mastermind": {
@@ -4026,7 +4037,7 @@
         "verb": "Join FMF",
         "task": "Join FMF on its next dates (Monday and Wednesday, at the start of a moon cycle). When both sessions are over, come back and say you were there.",
         "didIt": "I joined FMF",
-        "link": "Open the FMF page"
+        "link": "Open the Live Room"
       },
       "mastery-practice": {
         "eyebrow": "Learning · Step 10",
@@ -10027,7 +10038,7 @@
         "quest-board": "Pick your next quest.",
         "cafe": "Meet people, professionally or simply.",
         "coworking": "Find partners for the work.",
-        "fire-circle": "Join your FMF circle.",
+        "fire-circle": "Enter the Live Room.",
         "academy": "Grow in what matters most.",
         "workshop": "Founders building unique businesses together.",
         "market": "Open your shop.",
@@ -10259,7 +10270,7 @@
       "line": {
         "ether": "Ether is lit. The Entry Portal is open to you.",
         "water": "Water is lit. The Café is open to you.",
-        "fire": "Fire is lit. Learning and FMF are open to you.",
+        "fire": "Fire is lit. Learning and the Live Room are open to you.",
         "earth": "Earth is lit. The Collective is open to you."
       }
     },
@@ -10388,7 +10399,7 @@
     "fmf": {
       "label": "Next FMF",
       "live": "FMF is on now",
-      "go": "Open FMF"
+      "go": "Open the Live Room"
     },
     "gathering": {
       "label": "Next Café gathering",
@@ -10974,7 +10985,7 @@
     "bridgeLead": "Not sure yet?",
     "bridgeLink": "Watch the short talk, ask My AI, and decide",
     "circlesHeading": "Peer circles in the Café",
-    "seoTitle": "FMF: {{tagline}} | Find Your Top Talent",
+    "seoTitle": "Live Room: {{tagline}} | Find Your Top Talent",
     "seoDescription": "{{tagline}}. Next: {{dates}}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients."
   },
   "consolePreview": {

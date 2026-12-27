@@ -1085,7 +1085,8 @@ const App = () => (
                   <Route path="/events" element={<Navigate to="/game/meet" replace />} />
                   <Route path="/events/:id" element={<RequireAuth><EventDetail /></RequireAuth>} />
                   <Route path="/events/community/:communityId" element={<RequireAuth><CommunityEvents /></RequireAuth>} />
-                  <Route path="/game/chest" element={<RequireAuth><ChestKey /></RequireAuth>} />
+                  {/* Row 35 (#960): open to guests too; answers stay on the device until a session can send them. */}
+                  <Route path="/game/chest" element={<ChestKey />} />
                   <Route path="/game/snapshot" element={<RequireAuth><CharacterSnapshot /></RequireAuth>} />
                   <Route path="/game/path/:pathId" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/game/test-nav" element={<RequireAuth><TestNavigation /></RequireAuth>} />

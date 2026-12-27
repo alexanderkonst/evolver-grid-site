@@ -45,7 +45,7 @@ const CASES: Case[] = [
   { name: "Shop (hall)", route: "/game/marketplace/shop", guest: { path: /^\/game\/marketplace\/shop$/, heading: /^Shop$/ }, signedIn: { path: /^\/game\/marketplace\/shop$/, heading: /^Shop$/ } },
   { name: "Open my shop", route: "/game/marketplace/shop/open", guest: { path: /^\/game\/marketplace\/shop\/open$/, heading: /^Open my shop$/ }, signedIn: { path: /^\/game\/marketplace\/shop\/open$/, heading: /^Open my shop$/ } },
   { name: "Town Hall", route: "/game/coop", guest: { path: /^\/game\/coop$/, heading: /Town Hall/ }, signedIn: { path: /^\/game\/coop$/, heading: /Town Hall/ } },
-  { name: "Mastermind (FMF)", route: "/build/fmf", guest: { path: /^\/build\/fmf$/, heading: /FMF · Discover Founder-Market Fit/ }, signedIn: { path: /^\/build\/fmf$/, heading: /FMF · Discover Founder-Market Fit/ } },
+  { name: "Live Room", route: "/build/fmf", guest: { path: /^\/build\/fmf$/, heading: /Live Room · Discover Founder-Market Fit/ }, signedIn: { path: /^\/build\/fmf$/, heading: /Live Room · Discover Founder-Market Fit/ } },
   { name: "auth", route: "/auth", guest: SIGN_IN, signedIn: SIGN_IN },
   { name: "AI OS", route: "/ai-os", guest: { path: /^\/ai-os$/, heading: /One paste\. Permanent AI upgrade\./ }, signedIn: { path: /^\/ai-os$/, heading: /One paste\. Permanent AI upgrade\./ } },
 ];

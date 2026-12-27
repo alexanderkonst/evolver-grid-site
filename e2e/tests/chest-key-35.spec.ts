@@ -44,7 +44,8 @@ for (const [lang, self, ai, door, target] of [
     await expect(screen.getByRole("button")).toHaveCount(7);
     await tap(copy.ai[ai]);
     await check(copy[door][0], door);
-    expect(saved).toMatchObject({ profile_id: id, self, ai, answered_at: expect.any(String) });
+    // #960: the door shows at once and the answers are sent in the background, so wait for the send.
+    await expect.poll(() => saved).toMatchObject({ profile_id: id, self, ai, answered_at: expect.any(String) });
     await page.reload();
     await expect(screen.getByText(copy[door][0])).toBeVisible();
     if (door === "guided") {
