@@ -33,6 +33,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
    - 4.3 Integration and balance (8 cards)
 5. Closing: the system behind it (4 cards)
+6. One Act (Theory of Everything) (0 cards) (41 to make)
 <!-- book:end toc -->
 
 ### Idea flow
@@ -79,6 +80,7 @@ The book's ideas as a holon tree: the Book, each chapter and each section carry 
       - supports → 3.6 After the sword: walking the path
   - **5** Closing: the system behind it: Each shift we deliver exists as a product, a game step and a software module. *(draft)*
     - supports → 3.1 Business from first principles
+  - **6** One Act (Theory of Everything): We can follow the geometry of the octahedron and tell which physical interpretations remain open. *(draft)*
 <!-- book:end ideas -->
 
 IDs III/VI/VII are old and will be renumbered once the order settles. The order inside 3.1 is still to settle.
