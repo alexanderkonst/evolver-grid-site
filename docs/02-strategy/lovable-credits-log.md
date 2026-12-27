@@ -21,3 +21,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-27 09:21 | 34 / waterfall mist + palm sway | Build | 73.2 → 68.7 | src/components/game/VillageMapArt.css + .tsx only (commit cdd3c9721); published ~09:53 MST, live /village verified |
 | 2026-12-27 10:47 | 34 / spray on coastal rocks | Build | 68.6 → 66.6 | VillageMapArt.css + VillageMapArt.tsx only (commit 99be3753f); publish started, confirmation not seen |
 | 2026-12-27 11:26 | 34 / phone-light pause of ambient motion | Build | 64.9 ← 66.6 | VillageMapArt.tsx + VillageMapArt.css only (commit 0ba424417); published 11:32 MST, live /village loads |
+| 2026-12-27 14:55 | 32 / Town Hall hall page at /village/town-hall | Build | 62.4 → 53.0 | 13 files incl. tests (src/pages/TownHall.tsx, villagePlaces.ts, en/ru/es common.json); commit 18eb409; published 15:06 MST, live page verified |
