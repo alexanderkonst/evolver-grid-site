@@ -6,7 +6,7 @@ import { signInAsMock } from "../helpers/signedIn";
  * #867 (roadmap row 4, step 4.5): one closed hall on the Village map, the Excalibur circle with Sasha.
  *
  *   1  a guest sees the hall on day one: at 1280 a pin on the map, at 390 a row in the place list; it reads «Not open yet»
- *   2  the eleven places are still eleven, the hall is not one of them, and there is still exactly one «next» glow
+ *   2  the twelve places (eleven, plus the Waterfall from #956) are all there, the hall is not one of them, and there is still exactly one «next» glow
  *   3  the door (pin or row) is at least 44 × 44 and opens a dialog: «Opens when the sword is drawn», the four
  *      signals A–D each «Not yet», and «Sign in to mark them» (to /auth, back to the Excalibur page)
  *   4  EN / RU / ES: the dialog speaks the reader's language («Открывается, когда меч вынут», «Se abre cuando se saca la espada»)
@@ -124,8 +124,8 @@ for (const size of SIZES) {
       await expect(d).toContainText("Closed");
       if (size.phone) await expect(page.getByTestId("hall-row")).toContainText(w.closed);
 
-      // 2: the village's own places are untouched: eleven pins, one glow, and the hall is not the glow.
-      await expect(page.locator(".vl-pins > li:not(.vl-hall-pin)")).toHaveCount(11);
+      // 2: the village's own places are untouched: twelve pins (the Waterfall, #956, is the twelfth), one glow, and the hall is not the glow.
+      await expect(page.locator(".vl-pins > li:not(.vl-hall-pin)")).toHaveCount(12);
       await expect(page.locator('.vl-pins > li[data-place-state="next"]')).toHaveCount(1);
       await expect(pin).not.toHaveAttribute("data-place-state", "next");
 

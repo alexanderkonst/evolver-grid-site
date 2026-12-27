@@ -423,14 +423,14 @@ describe("whatChanged: what is new since the last visit (§14.6)", () => {
     expect(r.line).toBeNull();
   });
 
-  it("Top Talent saved: Home is new; the line is Home", () => {
+  it("Top Talent saved: Home and Waterfall are new and Home is announced", () => {
     const r = whatChanged(VILLAGE_PLACES, seen(...guestOpen), saveWith(["find-top-talent"]));
-    expect(r.fresh.map((p) => p.key)).toEqual(["house"]);
+    expect(r.fresh.map((p) => p.key)).toEqual(["house", "waterfall"]);
     expect(r.line).toBe("Home is open.");
   });
 
   it("Mission saved: the Workshop is new and speaks", () => {
-    const before: VillagePlaceKey[] = [...guestOpen, "house", "quest-board", "oracle"];
+    const before: VillagePlaceKey[] = [...guestOpen, "house", "waterfall", "quest-board", "oracle"];
     const r = whatChanged(VILLAGE_PLACES, seen(...before), saveWith(["find-top-talent", "discover-mission"]));
     expect(r.fresh.map((p) => p.key)).toEqual(["workshop"]);
     expect(r.line).toBe("The Collective is open.");
@@ -438,7 +438,7 @@ describe("whatChanged: what is new since the last visit (§14.6)", () => {
 
   it("Assets saved: Co-working is new", () => {
     const done: JourneyItemId[] = ["find-top-talent", "discover-mission", "assess-qol", "map-assets"];
-    const before: VillagePlaceKey[] = [...guestOpen, "house", "quest-board", "oracle", "workshop"];
+    const before: VillagePlaceKey[] = [...guestOpen, "house", "waterfall", "quest-board", "oracle", "workshop"];
     const r = whatChanged(VILLAGE_PLACES, seen(...before), saveWith(done));
     expect(r.fresh.map((p) => p.key)).toEqual(["coworking"]);
     expect(r.line).toBe("Co-working is open.");
@@ -446,7 +446,7 @@ describe("whatChanged: what is new since the last visit (§14.6)", () => {
 
   it("Offer saved: the stall stands in the Market", () => {
     const done: JourneyItemId[] = ["find-top-talent", "discover-mission", "assess-qol", "map-assets"];
-    const before: VillagePlaceKey[] = [...guestOpen, "house", "quest-board", "oracle", "workshop", "coworking"];
+    const before: VillagePlaceKey[] = [...guestOpen, "house", "waterfall", "quest-board", "oracle", "workshop", "coworking"];
     const r = whatChanged(VILLAGE_PLACES, seen(...before), saveWith(done, { offerSaved: true }));
     expect(r.fresh.map((p) => p.key)).toEqual(["market"]);
     expect(r.line).toBe("Your stall stands in the Market.");
@@ -483,7 +483,7 @@ describe("a guest with a finished test (WP-7b: result first, account only to sav
   it("every place a guest sees closed waits on the top talent, so «Keep your light lit» is the step that opens it", () => {
     const save = guest();
     const closed = VILLAGE_PLACES.filter((p) => placeState(p, save) === "closed").map((p) => p.key);
-    expect(closed.sort()).toEqual(["coworking", "house", "market", "town-hall", "workshop"]);
+    expect(closed.sort()).toEqual(["coworking", "house", "market", "town-hall", "waterfall", "workshop"]);
     expect(awaitingSave(save)).toBe(true);
     // Saving the talent is what the first of them (Home) waits on; the rest wait on later steps.
     expect(place("house").rule.opens).toBe("find-top-talent");
@@ -526,5 +526,23 @@ describe("a guest with a finished test (WP-7b: result first, account only to sav
 
   it("changes nothing for callers that do not pass the event", () => {
     expect(nextMove(VILLAGE_PLACES, saveWith([]))?.place.key).toBe("reception");
+  });
+});
+
+describe("Waterfall", () => {
+  const waterfall = place("waterfall");
+
+  it("keeps the Water pin clear of the moon and neighbouring pins", () => {
+    expect(waterfall).toMatchObject({ element: "water", x: 22, y: 30, to: "/village/waterfall" });
+    for (const other of VILLAGE_PLACES) {
+      if (other === waterfall) continue;
+      expect(Math.hypot(other.x - waterfall.x, other.y - waterfall.y), other.key).toBeGreaterThanOrEqual(12);
+    }
+  });
+
+  it("requires a saved talent, even after a guest sees their result", () => {
+    expect(placeState(waterfall, saveWith([]))).toBe("closed");
+    expect(placeState(waterfall, saveWith([], { events: { "guest-result": true } }))).toBe("closed");
+    expect(placeState(waterfall, saveWith(["find-top-talent"]))).toBe("open");
   });
 });

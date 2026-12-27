@@ -11,6 +11,7 @@ describe("rail places", () => {
       "Quest Board",
       "Café",
       "Co-working",
+      "Waterfall",
       "FMF",
       "Academy",
       "Collective",

@@ -107,6 +107,7 @@ const HOUSE_PLACE = "house";
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
 const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
+const canVisitClosed = (p: VillagePlace) => p.key === "waterfall" || hasOpenDoor(p);
 /**
  * Where a tap on a place leads. A closed place with an open door (the Market's Shop) leads straight through the door:
  * one tap from the map to the Shop's hall, not a second one through the Market's hall (roadmap row 8).
@@ -680,10 +681,14 @@ const Village = () => {
                     return (
                       // Issue #270: a closed pin is aria-disabled (PlaceState's default) and goes nowhere:
                       // no dead arch. It still takes hover and focus, so its «Opens when…» line shows below.
-                      <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
+                      <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false} disabled={shown[i] === "closed" && canVisitClosed(p) ? false : undefined}>
                         {/* The building's windows: how much light this place has for the player now. */}
                         <span className="vl-window" aria-hidden="true" />
-                        {mobile ? (
+                        {mobile && p.key === "waterfall" ? (
+                          <Link className="vl-pin__link vl-waterfall" to={p.to} aria-label={placeName(p)}>
+                            <span className="vl-dot ps-fade" aria-hidden="true" />
+                          </Link>
+                        ) : mobile ? (
                           // Mobile: the list below is the menu; dots only mark the buildings.
                           <span className="vl-pin__link" aria-hidden="true">
                             <span className="vl-dot ps-fade" />
@@ -707,7 +712,7 @@ const Village = () => {
                             <span className="vl-dot ps-fade" aria-hidden="true" />
                             <span className="vl-pin__name">{placeName(p)}</span>
                           </button>
-                        ) : shown[i] === "closed" && !hasOpenDoor(p) ? (
+                        ) : shown[i] === "closed" && !canVisitClosed(p) ? (
                           <a
                             ref={(el) => {
                               pinRefs.current[i] = el;
@@ -837,8 +842,8 @@ const Village = () => {
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")}>
             <ul>
               {VILLAGE_PLACES.map((p, i) => p.key !== "oracle" && (
-                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""} ${mobile ? "has-element" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && hasOpenDoor(p) ? false : undefined}>
-                  {shown[i] === "closed" && !hasOpenDoor(p) ? (
+                <PlaceState key={p.key} as="li" state={shown[i]} className={`vl-light--${lights[i]} ${isNew(p) ? "is-new" : ""} ${isRevealed(p) ? "is-reveal" : ""} ${isLit(p) ? "is-lit" : ""} ${mobile ? "has-element" : ""}`.trim().replace(/\s+/g, " ") || undefined} tag={false} disabled={shown[i] === "closed" && canVisitClosed(p) ? false : undefined}>
+                  {shown[i] === "closed" && !canVisitClosed(p) ? (
                     // Issue #270: closed means aria-disabled and no navigation; the line says what opens it.
                     <a role="link" aria-disabled="true" tabIndex={0} className="is-locked">
                       <span className="vl-list__name">{placeName(p)}</span>
