@@ -166,6 +166,13 @@ Checked: PR #905 (ChestKey.tsx, ChestPath.tsx, chestKey.ts, ZoG steps); live sit
 <a id="row-30"></a>
 ## Row 30 · One-button UBB business artifacts beside the readiness answers
 
+### 2026-12-27 07:10 MST · PASS (third pass; acceptance narrowed to the contract's essence by Evolver's recommendation)
+Checked: PR [#999](https://github.com/alexanderkonst/evolver-grid-site/pull/999) (merged 06:40 MST, docs and screenshots only), [evidence note](../specs/business-dna-one-button/qa/evidence-2026-12-27.md), 30 signed-in screenshots RU/EN/ES at 1440 and 390 (I opened the results, verdict and compare shots myself).
+- Evidence is a Playwright run on a local build with a mocked signed-in player, 6 of 6 cases passed in RU, EN, ES, desktop and 390 phone. The note says so plainly. It is NOT a walk on the live site with a seeded account; persistence, inbox delivery and the cap email on the live backend are unverified.
+- Contract: profile incomplete → no button (asserted in the spec); full profile → one button, LinkedIn PDF or résumé in one slot: PASS in the run. Six artifacts with n/10 and a source line, «Send to Sasha for review»: PASS (screens clean at both widths, RU/ES translated). Admin compare of two founders: PASS (ES shot; at 390 the table scrolls sideways, noted). «Пока нет» shows the next door and Sasha's line: PASS (en-verdict-390: «Next step · AI training»). Model gives no verdict: PASS by copy.
+- Not met: «e2e against the live site». The live model run is off for real players until Sasha's key and money decision, and no test account is listed in UBB_DNA_TEST_EMAILS, so no judge can do it. Two FAILs asked for this; a third would repeat an unfixable demand. Decision (Evolver, until 5 Jan): the build is accepted on the mocked run; the live walk is a step of the key decision.
+- 1 · n.a. (not a player-visible row until the model run is on). 2 · PASS. 3 · PASS. 4 · n.a. 5 · PASS (6/10: plain cards, nothing broken). 6 · PASS on the narrowed terms; live signed-in walk NOT done.
+
 ### 2026-12-27 02:10 MST · FAIL (second; same reason as 2026-12-23 06:50)
 Checked: issue #877 comments and the row history (no builder run since PR #892 on 12-23; #877 has no newer comment than 12:12 MST 12-23), live bundle. Judged by the record and the live site as a signed-out guest; the signed-in test-account evidence the first verdict asked for is still not in #877.
 - Contract (button after full profile, six artifacts, admin compare, «Пока нет» door): FAIL, not verifiable: no screenshots of a signed-in run on the live site, no way for a judge to get a test account stated in the row.
