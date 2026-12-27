@@ -1,4 +1,24 @@
 {
+  "collectiveRoom": {
+    "title": "Collectives house",
+    "line": "A formed founder collective lives here. Partners are found in Co-working.",
+    "example": "Example collective",
+    "members": "Members",
+    "build": "What we build",
+    "chat": "Chat",
+    "forum": "Open the shared forum",
+    "empty": "You don’t have a collective yet.",
+    "find": "Find partners in Co-working",
+    "guide": "We’re making a guide to local workshops.",
+    "maya": {
+      "name": "Maya",
+      "part": "Interviews makers"
+    },
+    "leo": {
+      "name": "Leo",
+      "part": "Draws maps"
+    }
+  },
   "intro": {
     "aria": "Intro",
     "fifth": "You are the fifth element.",
@@ -3734,7 +3754,7 @@
       "ether": "Ether: Home",
       "air": "Air: My AI",
       "water": "Water: Matchmaking",
-      "fire": "Fire: Academy",
+      "fire": "Fire: Learning",
       "earth": "Earth: Collective"
     },
     "quarter": {
@@ -10992,7 +11012,7 @@
     }
   },
   "pageTitles": {
-    "training": "Training",
+    "training": "Learning",
     "stone": "The Stone",
     "equilibrium": "Equilibrium"
   },
@@ -11065,5 +11085,85 @@
     "done": "Done this moon.",
     "next": "The next call comes with the next moon, on {{date}}.",
     "allQuests": "All quests"
+  },
+  "townHall": {
+    "title": "Town Hall · Hall of Fame",
+    "intro": "Shifts the game has accepted, shown by the people who agreed to show them.",
+    "empty": "Nothing here yet: nobody has agreed to show an accepted shift.",
+    "listAria": "Accepted shifts",
+    "when": "When",
+    "was": "Was:",
+    "now": "Now:",
+    "shownAs": "Shown as {{name}}",
+    "accepted": "Accepted {{date}}",
+    "row": "Row {{row}}",
+    "link": "Town Hall · Hall of Fame",
+    "seed": {
+      "16": {
+        "when": "I look for a document among some 660 not yet sorted",
+        "was": "could not know it exists, where it lives and what it duplicates",
+        "now": "can find it in the catalogue: what it is, its one home, its duplicates, which space and row it serves"
+      },
+      "1": {
+        "when": "old open PRs and red checks stand in the way of the game",
+        "was": "could merge work only through other people's conflicts and red tests",
+        "now": "can merge work, and every red check is either fixed or named"
+      },
+      "27": {
+        "when": "I am deciding whether to join the circle",
+        "was": "could only trust the website or ask the founder for an hour",
+        "now": "can see, ask and decide for myself whether I am ready"
+      },
+      "22": {
+        "when": "I choose a product or a course in the shop",
+        "was": "could read the description and still not know who it is for or what will change",
+        "now": "can see in three short lines who it is for, how it works and which shift I get"
+      },
+      "25": {
+        "when": "a player or a Theory of Everything scientist enters the project for the first time",
+        "was": "could see the player's path and not see where the scientist fits in it",
+        "now": "can walk the same starting path and leave it for my own: the player to the Uniqueness line, the scientist to the Theory of Everything modules"
+      },
+      "6": {
+        "when": "I have read the first sentence and wonder what comes next",
+        "was": "might not understand what the $37 upgrade gives",
+        "now": "can see the upgrade as growth in visibility and decide whether to take it"
+      },
+      "8": {
+        "when": "I want to find what the game offers",
+        "was": "could see the offers only outside the game, on separate pages",
+        "now": "can walk into the shop in the Village and see the price on the Fibonacci ladder"
+      },
+      "4b": {
+        "when": "I open the quest board",
+        "was": "could see a set of tasks with no path",
+        "now": "can walk one lunar round through the quests, where each quest is one step on the Uniqueness line with its own shift"
+      },
+      "14": {
+        "when": "I make a sign, a design process or a light 3D object",
+        "was": "could start from scratch each time, from memory",
+        "now": "can open one etalon from the router and work by it"
+      },
+      "20": {
+        "when": "Sasha looks at the roadmap",
+        "was": "could see 26+ rows with no common frame",
+        "now": "can see for every row one of the six cores of the Great Great Synthesis, and that no core is empty"
+      },
+      "21": {
+        "when": "an author or a player takes a course on the platform",
+        "was": "could finish a course with no opening and no summing up",
+        "now": "can get an Intro before the course and an Outro after it, rate the shift from 1 to 10 and describe in my own words how it happened"
+      },
+      "17": {
+        "when": "I look for how the main concepts of the theory connect",
+        "was": "could find the concepts only scattered across the corpus, with no single place and no note of whose words they are",
+        "now": "can open one file (milestone v1): each main concept has a definition, links to the others and a source quote, and the open questions stand in a list"
+      },
+      "2c": {
+        "when": "I choose a button or a module",
+        "was": "could see what it is but not its price or what to do first",
+        "now": "can see the price on the Fibonacci ladder and what to pass before it"
+      }
+    }
   }
 }

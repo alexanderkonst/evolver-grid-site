@@ -203,3 +203,24 @@ The place is Live Room. FMF remains the session offered there. Both `/village/fi
 | `src/pages/Mastermind.tsx` | `seoTitle` | `FMF: ${FMF_TAGLINE} \| Find Your Top Talent` | `Live Room: ${FMF_TAGLINE} \| Find Your Top Talent` |
 | `src/pages/Mastermind.tsx` | `eyebrow` | `FMF · ${tagline}` | `${room} · ${tagline}` |
 | `src/pages/Mastermind.tsx` | `title` | `FMF: ${tagline}` | `${room}: ${tagline}` |
+
+## Slice 3 · done
+
+[Issue #1002](https://github.com/alexanderkonst/evolver-grid-site/issues/1002). The rule from the roadmap: a space is named for what it is as a place. The slice-1 mess list named four places that went by two names. Each now has one name on the map, the rail, the panel and the tab, in EN, RU and ES. **No route changed**, so no new redirect was needed; the three legacy links (`/game/events`, `/game/transformation`, `/game/profile`) and `/fmf` → `/build/fmf` already redirect and are checked by the new test.
+
+| Place | One name EN / RU / ES | Was | Where it changed |
+|---|---|---|---|
+| `academy` | Learning / Обучение / Aprendizaje | Academy (map fallback, panel row, room, Fire shortcut), Training (tab), Академия and Academia (Fire shortcut) | `villagePlaces.ts`, `placeRooms.ts`, `elementRoutes.ts`, `SectionsPanel.tsx`, `pageTitles.ts`, `pageTitles.training` and `village.elementShortcut.fire` in the three locale files |
+| `cafe` | Café / Кафе / Café | Gatherings (tab of the old `/game/events` link) | `pageTitles.ts` |
+| `house` | Home / Дом / Casa | Профиль and Perfil (rail row) | `rail.me.profile.label` in `ru` and `es` |
+| `village` | The Digital Village / Цифровая деревня / La Aldea Digital | Digital Village (tab, dropped «The») | `pageTitles.ts` |
+| `workshop` | Collective / Коллектив / Colectivo | already one name; Founder Collective is the product inside | none |
+
+Not changed, on purpose:
+
+- The onboarding tour step titles («Training», «Расти», «Crece»): the tour is the core flow, untouched in meaning and copy.
+- The legacy `GameShell` nav (`gameShell.nav.*`): no import of `GameShell.tsx` was found, so the player does not see it; flagged for the pile if it comes back.
+- Product names inside the places (Founder Collective, Academy as a course catalogue heading in `AcademyPath`, `courseSales`, `journeyChoices`, Investor Room copy): product or page copy, not the place name.
+- Merging or removing a place: goes to the pile, not decided here.
+
+Check: `e2e/tests/spaces-8b3.spec.ts` (desktop project, 390 and 1280 px, EN/RU/ES). Screenshots: `docs/specs/spaces/slice-3/spaces-8b3-<lang>-<phone|desktop>.png`.

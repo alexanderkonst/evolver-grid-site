@@ -307,10 +307,10 @@ describe("judge fix, third pass (row 22): the Academy landing", () => {
 
   it("the tab title of the learning space reads in the reader's language", () => {
     const t = (lng: "en" | "ru" | "es") => (key: string) => key.split(".").reduce<any>((o, k) => o?.[k], catalogs[lng]) as string; // eslint-disable-line @typescript-eslint/no-explicit-any
-    expect(getPageTitle("/game/learn", t("en"))).toBe("Training");
+    expect(getPageTitle("/game/learn", t("en"))).toBe("Learning");
     expect(getPageTitle("/game/learn", t("ru"))).toBe("Обучение");
     expect(getPageTitle("/game/learn", t("es"))).toBe("Aprendizaje");
-    expect(getPageTitle("/game/learn")).toBe("Training");
+    expect(getPageTitle("/game/learn")).toBe("Learning");
   });
 
   it("the quiet rows' English and the keys line up in every language", () => {

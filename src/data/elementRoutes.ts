@@ -28,7 +28,7 @@ export const ELEMENT_ROUTES: Record<ElementKey, ElementRoute> = {
   ether: { path: "/ether", to: "/game/me/overview", place: "Home", here: ["/game/me/overview", "/zone-of-genius/entry"] },
   air: { path: "/air", to: "/game/your-ai", place: "My AI", here: ["/game/your-ai"] },
   water: { path: "/water", to: "/game/collaborate/matches", place: "Matchmaking", here: ["/game/collaborate/matches"] },
-  fire: { path: "/fire", to: "/game/learn", place: "Academy", here: ["/game/learn"] },
+  fire: { path: "/fire", to: "/game/learn", place: "Learning", here: ["/game/learn"] },
   earth: { path: "/earth", to: "/collective", place: "Collective", here: ["/collective"] },
 };
 

@@ -204,6 +204,7 @@ import ResetPassword from "./pages/ResetPassword";
 import GeniusLayerMatching from "./pages/GeniusLayerMatching";
 import GrowthPathsPage from "./pages/GrowthPathsPage";
 import Village from "./pages/Village";
+const CollectiveRoom = lazy(() => import("./pages/CollectiveRoom"));
 import VillageOf from "./pages/VillageOf";
 import { ReturnToVillageKeys } from "@/hooks/useReturnToVillageKeys";
 import NextStep, { NEXT_STEP_PATH } from "./pages/NextStep";
@@ -380,6 +381,7 @@ const CourseSales = lazy(() => import("./pages/CourseSales")); // /academy/:slug
 const MeetSpace = lazy(() => import("./pages/spaces/EventsSpace")); // was Events
 const CollaborateSpace = lazy(() => import("./pages/spaces/TeamsSpace")); // was Teams/Discover
 const TownHallSpace = lazy(() => import("./pages/spaces/CoopSpace")); // Town Hall v0 (WP-12)
+const TownHallHallOfFame = lazy(() => import("./pages/TownHall")); // Row 32 slice 1: Town Hall · Hall of Fame
 const MarketplaceSpace = lazy(() => import("./pages/spaces/MarketplaceSpace")); // OFFER
 const ShopHall = lazy(() => import("./pages/shop/ShopHall")); // the Shop: the hall of shops (roadmap row 8)
 const ShopOpen = lazy(() => import("./pages/shop/ShopOpen")); // «Open my shop»: the owner's page with the price dropdown
@@ -1109,9 +1111,12 @@ const App = () => (
                   <Route path="/map-classic" element={<RequireAuth><GameMap /></RequireAuth>} />
                   {/* Row 7: the forum is the Village's Project Forum door; /village/forum opens it, not the map. */}
                   <Route path="/village/forum" element={<Navigate to="/forum" replace />} />
+                  <Route path="/village/collectives" element={<CollectiveRoom />} />
                   {/* One element for map and place so the two layers can crossfade. */}
                   {/* Row 8e, slice 2: the map and moon dial of a village a player, collective or author created. */}
                   <Route path="/village/of/:slug?" element={<VillageOf />} />
+                  {/* Row 32 slice 1: the Hall of Fame nests under the Town Hall place (/village/town-hall stays that place). */}
+                  <Route path="/village/town-hall/hall-of-fame" element={<TownHallHallOfFame />} />
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/growth-paths" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />

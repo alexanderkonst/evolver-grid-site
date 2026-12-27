@@ -52,14 +52,14 @@ describe("element shortcuts (row 8c slice 1)", () => {
       expect(html).toContain("min-w-[44px]");
       expect(html).toContain("min-h-[44px]");
     }
-    expect(elementShortcutLabel("fire")).toBe("Fire: Academy");
+    expect(elementShortcutLabel("fire")).toBe("Fire: Learning");
   });
 
   it("has the aria-label in en, ru and es", () => {
     const pick = (d: unknown) => (d as { village: { elementShortcut: Record<string, string> } }).village.elementShortcut;
-    expect(pick(en)).toEqual({ ether: "Ether: Home", air: "Air: My AI", water: "Water: Matchmaking", fire: "Fire: Academy", earth: "Earth: Collective" });
-    expect(pick(ru)).toEqual({ ether: "Эфир: Дом", air: "Воздух: Мой ИИ", water: "Вода: Знакомства", fire: "Огонь: Академия", earth: "Земля: Коллектив" });
-    expect(pick(es)).toEqual({ ether: "Éter: Casa", air: "Aire: Mi IA", water: "Agua: Encuentros", fire: "Fuego: Academia", earth: "Tierra: Colectivo" });
+    expect(pick(en)).toEqual({ ether: "Ether: Home", air: "Air: My AI", water: "Water: Matchmaking", fire: "Fire: Learning", earth: "Earth: Collective" });
+    expect(pick(ru)).toEqual({ ether: "Эфир: Дом", air: "Воздух: Мой ИИ", water: "Вода: Знакомства", fire: "Огонь: Обучение", earth: "Земля: Коллектив" });
+    expect(pick(es)).toEqual({ ether: "Éter: Casa", air: "Aire: Mi IA", water: "Agua: Encuentros", fire: "Fuego: Aprendizaje", earth: "Tierra: Colectivo" });
   });
 
   it("writes one visible name per element, never «Aether», in en, ru and es", () => {
