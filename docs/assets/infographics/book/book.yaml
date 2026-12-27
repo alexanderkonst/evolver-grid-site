@@ -326,6 +326,16 @@ chapters:
       - {id: toe-156, status: draft, title: "Eleven Layers", image: one-act/toe-156.png}
       - {id: toe-157, status: draft, title: "What Holds the Knot?", image: one-act/toe-157.png}
       - {id: toe-158, status: draft, title: "One Function per Layer", image: one-act/toe-158.png}
+      - {id: toe-185, status: draft, title: "The Flat Star Is Unstable", image: one-act/toe-185.png}
+      - {id: toe-186, status: draft, title: "A Ratio Survives a Failed Test", image: one-act/toe-186.png}
+      - {id: toe-187, status: draft, title: "The Pulse Overshoots", image: one-act/toe-187.png}
+      - {id: toe-188, status: draft, title: "Equal Shifts Give Unequal Ratios", image: one-act/toe-188.png}
+      - {id: toe-189, status: draft, title: "Six Sites on the First Shell", image: one-act/toe-189.png}
+      - {id: toe-190, status: draft, title: "Ratios Alone Allow the Lift", image: one-act/toe-190.png}
+      - {id: toe-191, status: draft, title: "Half a Wave Fits the Loop", image: one-act/toe-191.png}
+      - {id: toe-192, status: draft, title: "Two Pairs Give Different Fields", image: one-act/toe-192.png}
+      - {id: toe-193, status: draft, title: "Three Dimensions Come with a Qubit", image: one-act/toe-193.png}
+      - {id: toe-194, status: draft, title: "Total Volume Still Matters", image: one-act/toe-194.png}
       - {id: toe-01, status: to-make, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
       - {id: toe-02, status: to-make, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
       - {id: toe-03, status: to-make, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
