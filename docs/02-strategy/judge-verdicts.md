@@ -8,6 +8,19 @@ PASS → the row becomes «done» in the roadmap table. FAIL → it returns to �
 
 ---
 
+<a id="row-11"></a>
+## Row 11 · January prep, no sending
+
+### 2026-12-26 21:25 MST · PASS (docs only)
+Checked: PR [#969](https://github.com/alexanderkonst/evolver-grid-site/pull/969) (README.md, excalibur-groups.md, wave-1-letters-DRAFT.md in [january-prep](./january-prep/README.md)); the Row 11 contract and card [R11](../tasks/R11.md). Checked as a document, no browser.
+- **Contract (открыть один файл со списком по группам и черновиками писем, ничего не отправлено): PASS within the public-repo lane.** The folder README links both files; the groups file gives group size (3), one session per group, wave 4 of the seven-wave map, the selection rule and three anonymous candidate groups (EN, RU, ES) with seats «to fill from CRM»; names stay in the private ledger, as the contract asks. No emails, phones or names of private persons.
+- **Letters: PASS.** EN, RU, ES, each marked «DRAFT, NOT SENT, waits on Sasha's yes per text»; the checklist says only Sasha sends, nothing is queued. The linked card shape-up.md and the original letter exist (200) and the card credits Ryan Singer; the text keeps the original's quote and structure.
+- **Nothing sent, no LinkedIn action: PASS** (docs only, 3 files).
+- 1 · Player path: n.a. 2 · Shifts: PASS (Когда · Было · Стало in the card). 3 · Hidden initiation: PASS. 4 · Plain words: PASS. 5 · Etalons: PASS, built on the invitation etalon via the original letter. 6 · Live walk: n.a., docs only.
+- Notes (not blockers): the folder was linked only from the task card, so this pass links it from the status cell of the row; the seats are still empty, filling them from the private ledger is Evolver's January work.
+
+---
+
 <a id="row-13"></a>
 ## Row 13 · AI and Uniqueness waves
 
@@ -37,6 +50,15 @@ Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read i
 
 <a id="row-28"></a>
 ## Row 28 · One stone: pyramid stone + neon stone
+
+### 2026-12-26 21:25 MST · FAIL (third; the stone is now visible, the contract's stone is not)
+Checked: row status (site published 20:30 MST), live site by an independent browser reviewer, signed out and signed in, EN and RU; findings in the reviewer's file. Phone width not walked (the browser cannot resize).
+- **Contract (one real photographic stone joining the pyramid stone and the neon stone; sword, three cracks and button work): FAIL.** The stone is now visible with the offer empty state beside it (RU empty state translated): the previous FAIL reason is fixed. But: no neon anywhere, so the two stones are not joined; the stepped pyramid reads as a drawn masonry overlay on the photo; the sword is a flat 2D vector against a photographic stone; a dashed sketch placeholder flashes while loading. Cracks 0 of 3 («The stone is whole»); opening them needs «Mark it», which writes to the profile, so the judge did not press it: the cracks, signal and booking half is not walked.
+- **Path for a first-time player:** a guest cannot open /zone-of-genius/excalibur (redirects to sign-in); from the Village the Excalibur pop-over leads by the link «See the stone and the two rites» to /game/stone, a different page. 3 taps from home.
+- 1 · serves path: PASS. 2 · skill-tree shift: n.a. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: FAIL (craft read 6 of 10: almost a real thing, but sticker pyramid, no neon, vector sword). 6 · live walk: FAIL, desktop only, cracks not walked, no phone.
+- Minor: empty state buttons «Create Offer»/«Back» stay English on RU, sidebar «Stage 4 of 7» English, the empty state has its own H1.
+- Fix: paint the neon into the same stone (veins or glow from inside the pyramid, photographic, same light as the moss); set the pyramid into the rock (edge, shadow, moss over its base) instead of over it; replace the vector sword with a photographic or lit-metal one; remove the sketch placeholder; translate buttons and stage label; make one stone page for guests and signed-in players (or link the guest to the same view); attach phone screenshots of before and after.
+
 ### 2026-12-25 10:10 MST · FAIL
 Checked: PR #895 (files: ExcaliburStone.tsx, neon-stone.webp, pyramid-stone.webp, before/after screenshots); live site findyourtoptalent.com (assets neon-stone.webp and pyramid-stone.webp return 200, so the build is live); independent browser reviewer signed out and signed in (Sasha's account), EN and RU. Phone width not walked (browser cannot resize).
 - Contract (Когда подхожу к камню · Было: нарисованный камень · Стало: один настоящий камень с пирамидой, меч, трещины и кнопка работают): FAIL. Signed in, /zone-of-genius/excalibur shows a flat sword glyph, «No unique offer yet», «Craft your unique offer to view it here.», buttons «Create Offer» and «Back». No stone, no pyramid, no cracks. Signed out it redirects to the sign-up form. The player cannot see the stone, so «reads as a real stone» cannot be PASS.
@@ -57,6 +79,15 @@ Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live 
 
 <a id="row-35"></a>
 ## Row 35 · Two doors at the Entry Portal
+
+### 2026-12-26 21:25 MST · FAIL (second; same reason as 2026-12-25 on the link, new gaps on the routing)
+Checked: row status (PR #961 merged, migration applied, site published 20:30 MST); live /game/chest by an independent browser reviewer, signed out and signed in, EN and RU. Phone width not walked.
+- **Contract (two one-tap questions, seven choices each, routing to Preparation / ZoG test + AI path / chest): PARTLY.** /game/chest now loads: two questions («How well do you know yourself?», «How well does your AI know you?»), seven choices each, RU correct. Low self-knowledge leads to «Start preparation» (/game/chest?prepare=1: base course, MBTI, Enneagram, Human Design, Quality of Life): works. Self-knowledge yes, AI no leads to the guided Zone of Genius test, but there is no AI path as the contract says. Both high: «The chest is open.» with an inactive «The ritual opens soon» (waits on row 29: a known dead end, not counted).
+- **Link from the game: FAIL (same reason as the first FAIL).** No link to /game/chest from /village or the Entry Portal (/village/reception). The Village's «Open the chest» button at /village/waterfall does not go there. A first-time player cannot reach the door.
+- Answers are kept in the browser and survive Log Out (a guest sees «The chest is open»), so a clean first-time state needs cleared storage.
+- 1 · serves path: FAIL, the door is not on the path. 2 · skill-tree shift: n.a. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: partial (clean type and chest mark, but a bare gradient, craft 5 of 10). 6 · live walk: FAIL, no route from home.
+- Fix: link /game/chest from the Entry Portal screen and from the Village; add the AI path step to the second branch (or narrow the contract to the ZoG test, Evolver's call); clear answers on log out; then walk again.
+
 ### 2026-12-25 10:10 MST · FAIL
 Checked: PR #905 (ChestKey.tsx, ChestPath.tsx, chestKey.ts, ZoG steps); live site: the ChestKey chunk is in the live bundle; independent browser reviewer, signed out and signed in (Sasha's account), EN and RU.
 - Contract (two one-tap questions, seven choices each, routing to Preparation / ZoG test + AI path / chest): FAIL. /game/chest signed in: empty navy screen with one button «Попробовать снова»; three loads (open, retry, reload) all the same; no questions, no choices. Signed out: redirected to the sign-up form. The roadmap row says the migration 20261224090000_chest_keys.sql is not applied in Lovable, which fits this.

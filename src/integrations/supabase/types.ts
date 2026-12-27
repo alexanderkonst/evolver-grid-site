@@ -244,11 +244,16 @@ export type Database = {
           door: string | null
           id: string
           lease_until: string | null
+          linkedin: string | null
           model_a: string
           model_b: string
+          page: string | null
+          page_text: string | null
+          pasted: string | null
           readiness_id: string | null
           scores: NonNullable<Json>
           sent_at: string | null
+          sources: Json | null
           status: string
           tokens_in: number
           tokens_out: number
@@ -263,11 +268,16 @@ export type Database = {
           door?: string | null
           id?: string
           lease_until?: string | null
+          linkedin?: string | null
           model_a: string
           model_b: string
+          page?: string | null
+          page_text?: string | null
+          pasted?: string | null
           readiness_id?: string | null
           scores?: NonNullable<Json>
           sent_at?: string | null
+          sources?: Json | null
           status?: string
           tokens_in?: number
           tokens_out?: number
@@ -281,11 +291,16 @@ export type Database = {
           door?: string | null
           id?: string
           lease_until?: string | null
+          linkedin?: string | null
           model_a?: string
           model_b?: string
+          page?: string | null
+          page_text?: string | null
+          pasted?: string | null
           readiness_id?: string | null
           scores?: NonNullable<Json>
           sent_at?: string | null
+          sources?: Json | null
           status?: string
           tokens_in?: number
           tokens_out?: number
@@ -297,6 +312,42 @@ export type Database = {
             columns: ["readiness_id"]
             isOneToOne: true
             referencedRelation: "excalibur_readiness"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_dna_sources: {
+        Row: {
+          linkedin: string
+          page: string
+          page_text: string
+          pasted: string
+          profile_id: string
+          revision: string
+        }
+        ComputedFields: never
+        Insert: {
+          linkedin: string
+          page: string
+          page_text: string
+          pasted: string
+          profile_id: string
+          revision: string
+        }
+        Update: {
+          linkedin?: string
+          page?: string
+          page_text?: string
+          pasted?: string
+          profile_id?: string
+          revision?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_dna_sources_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "game_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -371,6 +422,36 @@ export type Database = {
             foreignKeyName: "canvas_snapshots_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: false
+            referencedRelation: "game_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chest_keys: {
+        Row: {
+          ai: number
+          answered_at: string
+          profile_id: string
+          self: number
+        }
+        ComputedFields: never
+        Insert: {
+          ai: number
+          answered_at?: string
+          profile_id: string
+          self: number
+        }
+        Update: {
+          ai?: number
+          answered_at?: string
+          profile_id?: string
+          self?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chest_keys_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
             referencedRelation: "game_profiles"
             referencedColumns: ["id"]
           },
