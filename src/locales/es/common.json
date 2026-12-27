@@ -203,11 +203,13 @@
         "alt": "Una gran escalera de mármol con faroles y velas sube hasta una puerta en arco que brilla en dorado cálido, con un dodecaedro de cristal resplandeciendo sobre ella en el cielo nocturno"
       },
       "waterfall": {
-        "name": "Cascada",
+        "name": "Tesoro en la cascada",
         "line": "Tu singularidad en una frase.",
         "alt": "Un cofre del tesoro abierto con luz dorada detrás",
         "open": "Abrir el cofre",
-        "empty": "Aún no has guardado tu frase de singularidad."
+        "empty": "Encuentra primero tu singularidad",
+        "reveal": "Descubre tu talento principal",
+        "loading": "Buscando tu singularidad guardada…"
       },
       "house": {
         "name": "Casa",
