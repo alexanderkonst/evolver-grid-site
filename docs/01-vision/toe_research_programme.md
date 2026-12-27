@@ -37,6 +37,8 @@ Our target was set on 2026-12-24 (Sasha 16:43 CST: «Кайф! Задокуме�
 
 **Wording guard** (Sasha 2026-12-24 13:56 CST): we do not call it a theory of everything until sense 1 has at least one own number matched. As of this draft it has none. The working name for anything sent outside remains «a meta-study of universal ontologies» (Sasha 2026-12-19 00:43 MST, `toe_release_sequence.md`).
 
+**Framework, and what counts as a result** (Sasha 2026-12-27 13:48 CST, verbatim): «Вообще это наталкивает на мысль: мы создаем ФРЕЙМВОРК для новой науки, так? Вся существующая точная наука (и «неточная»!) наука должна мочь нанизаться на этот фреймворк. И если она нанизывается, то это РЕЗУЛЬТАТИЩЕ. Так?» Plain English: we are creating a framework for a new science; all existing exact (and "inexact") science should be able to be strung onto it, and if it can, that is a huge result. Evolver comment: fitting alone is not a result. A framework that absorbs everything is weak (Popper: a theory that forbids nothing cannot be tested). The result is fitting that **yields what was not put in**: a number before its measurement, or a free parameter removed. This is the same measure as sense 1 above, applied to the integral sense: each science strung on counts when the chain gives it something it did not have.
+
 ## 2. The principle of the first seam
 
 A «seam» in our record is a place where two pieces meet and the joint is not yet derived: an assumption, a borrowed number, an unexplained step. On 2026-12-27 at 12:32 CST Sasha named the principle that orders the whole programme around seams: «Мне приходит важный принцип который мы подразумевали, но ни разу не не назвали. Сформулирую. Кажется это основа всего что мы делаем.» His eight points are verbatim, with Evolver's comments, in `docs/01-vision/toe_first_seam_principle.md`. The summary below is Evolver's plain English, not his wording:
@@ -211,3 +213,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 - v0.1 (2026-12-27): first draft by Evolver on Sasha's request of 12:32 CST.
 - v0.2 (2026-12-27): §8 «holes are the value» (Sasha 13:17 CST) with the Hilbert precedent; §9 value of the chain and the chain as Hall of Fame part 6 (Sasha 13:13 CST); predecessors 43 → 63.
 - v0.3 (2026-12-27): frame = Lakatos (logic) + meta-study of legendary research institutions (organisation), Sasha 13:24 CST; new §11 «How the programme is organised»; §3 the beginning is always a seam (Sasha 13:26 CST, seam 159 stays open).
+- v0.4 (2026-12-27): §1 Sasha's «framework for a new science» (13:48 CST) with the Popper guard: a result is fitting that yields what was not put in.
