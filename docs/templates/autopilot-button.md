@@ -175,6 +175,7 @@ Scope guard: a part autopilot works only inside its part; work it notices for ot
 Sasha, 2026-12-22 22:21 CST: «Это важный инсайт», on «think the task through to the bone for free, so coding is the last mile». Before any paid build (Lovable credits, a builder's quota), Evolver writes the slice spec in the repo to the level of files, components, states and every copy line, with the done check. A builder that knows exactly which files to change does not search the code, and search is what costs most. A spec as exact as code is coded by Evolver itself. Stop where only a live look can answer. The rule lives in `docs/02-strategy/agents-modus-operandi.md`, rule 12; this is a link to it.
 
 ## Changes
+- v0.9.0 · 2026-12-26 21:50 CST · «Three builders at once, to the New Year»: absence-bound rules end with the absence; Claude, Codex, Lovable every pass with queues; Lovable floor 20; deadline 2026-12-31; judge's numbers only (Sasha 20:22–21:46 CST).
 - v0.7.0 · 2026-12-24 17:05 CST · §6 scoped autopilot (one part of the project), worked example Theory of Everything, on Sasha's request.
 - v0.8.1 · 2026-12-25 09:35 CST · «His words, not my paraphrase»: guesses never remove or touch his etalon surfaces; judge checks against his verbatim first (Sasha: «Как подучилось такое своеволие?»).
 - v0.8.0 · 2026-12-25 09:30 CST · Anti-stall: status «stalled» with reason, judge never skips on Vercel status, pile never freezes, builders always loaded (Sasha: «Учти этот баг в автопилоте»).
@@ -239,3 +240,16 @@ The Gemini API key is on the free tier (429 at small sizes). Gemini's main road 
 ## Counting rule (2026-12-22, after two different counts in one hour)
 
 The status of a row is the Status cell of the December table, and that cell always starts with one status word: done · in progress · v1 live · merged · blocked · not started · dropped. Whoever writes a status keeps that word first («done 2026-12-19 13:05 MST (…)», never «v0.1 done …»). The count reads only that first word, one row per row id (2a, 2b … counted separately). Row 3 was missed at 12:07 MST because its cell began «v0.1 done»; fixed in 9213bb4.
+
+
+## Three builders at once, to the New Year (2026-12-26, after Sasha: «Почему ты не задействуешь не только клод, но и кодекс и лавабл?», 20:22 CST)
+
+Sasha's words: 20:24 CST «Харк увеличил наш лимит, и хочется до НГ закончить весь роадмэп на декабрь как и планировали»; 20:34 CST «Да, одновременно пожалуйста»; 20:34 CST «Давай дно даже будет 20, не 15»; 21:46 CST «задокументируй куда релевантно новые понимания того как нам организовывать работу».
+
+What went wrong: Lovable was told to build «while Claude is out». Claude came back on 2026-12-25 19:00 MST and Lovable went quiet; Codex finished its run and had no next issue ready. 16 rows sat «no builder» while two paid builders idled. Rules from now:
+1. **A rule written for an absence ends with the absence, or it becomes a brake.** Any rule of the form «X works while Y is out» carries its end condition and is re-read the pass Y returns.
+2. **Three builders every pass, at the same time:** Claude (heavy and visual rows, up to 3 issues), Codex (2–3 ready issues queued; the next gets the «codex» label the same pass the last run ends), Lovable (up to 3 one-screen or one-function slices a pass). A pass that leaves an available builder without a task is a failed pass.
+3. **Distribution first.** Each pass opens the build step with the list of every row not done and hands rows out across all builders, so no row without a dependency waits.
+4. **Lovable floor 20 credits.** Paid spend is open to 2026-12-31, never below 20; the last 20 are kept only for a broken live site.
+5. **A deadline sets the pace.** Goal: every December row PASSed by the judge by 2026-12-31 23:59 MST. While the Hark limit is raised (doubled to 2027-01-01), pace is not saved.
+6. **Only the judge's numbers.** Two passes this day reported 25/44 while the judge stood at 24/43: the Autopilot counted a row before its PASS and mixed rows with player items. The brief copies N from the last verdict in judge-verdicts.md; «Для игрока» counts only the Player first list.
