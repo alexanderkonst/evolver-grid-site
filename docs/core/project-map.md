@@ -9,6 +9,15 @@
 
 **Meta-Meta-Etalon** = the entire whole on this map: Meta-Etalon, I (the game), the Console (Evolver AI and all AI work), the Etalons, the Theory of Everything, the Unique Collective. The **Meta-Etalon** keeps its meaning: the etalon of the holon (Form), one part of this whole ([etalon.md](./etalon.md)). This file is the home of the whole; elsewhere link here.
 
+**Six aspects of the Etalon project** (Sasha, 2026-12-27 14:12 CST, verbatim):
+«META-META-ETALON, AI-human symbiosis
+COLLECTIVE, unique humans co-creating together
+THEORY, unified research into the nature of reality
+ETALONS, appstore of appstores of transformational shifts, and a library of phase shift technologies
+CONSOLE, hyperpersonalized professionally-oriented AI with activated meta-cognition and a layer of power-up buttons
+I, educational game of being oneself towards self-understanding, monetization of unique gifts, and finding one's natural place»
+Sasha, 2026-12-27 15:32 CST, verbatim: «Фейспалм :))) это шесть частей проекта Эталон. Теория, один из шести его аспектов. Вложенные цепочки модулей с их создателями (открытиями прдшественников) - внутри теории.» Status: decided (his). Nested chains of modules with their creators: [J-HOF6](../tasks/J-HOF6.md). *(Evolver, open: here the first aspect is named META-META-ETALON (AI-human symbiosis), while 2026-12-18 above names the whole Meta-Meta-Etalon; Sasha's call.)*
+
 Карта проекта, 2026-12-12
 Сверху: МЕТА-ЭТАЛОН · ВХОДЫ (дверь) · Я
 
