@@ -11010,5 +11010,85 @@
     "labelNow": "Ahora: puedo",
     "take": "Tomar",
     "later": "Más tarde"
+  },
+  "townHall": {
+    "title": "Ayuntamiento · Salón de la Fama",
+    "intro": "Cambios que el juego ya aceptó, mostrados por quienes permitieron mostrarlos.",
+    "empty": "Todavía no hay nada: nadie ha permitido mostrar un cambio aceptado.",
+    "listAria": "Cambios aceptados",
+    "when": "Cuando",
+    "was": "Antes:",
+    "now": "Ahora:",
+    "shownAs": "Se muestra como {{name}}",
+    "accepted": "Aceptado el {{date}}",
+    "row": "Fila {{row}}",
+    "link": "Ayuntamiento · Salón de la Fama",
+    "seed": {
+      "16": {
+        "when": "busco un documento entre unos 660 aún sin ordenar",
+        "was": "podía no saber que existe, dónde vive y con qué se duplica",
+        "now": "puedo encontrarlo en el catálogo: qué es, su único hogar, sus duplicados y a qué espacio y fila sirve"
+      },
+      "1": {
+        "when": "viejos PR abiertos y pruebas en rojo se interponen en el camino al juego",
+        "was": "podía integrar trabajo solo a través de conflictos ajenos y pruebas en rojo",
+        "now": "puedo integrar trabajo, y cada prueba en rojo se arregla o se nombra"
+      },
+      "27": {
+        "when": "estoy decidiendo si entrar al círculo",
+        "was": "podía solo creerle al sitio o pedirle una hora al fundador",
+        "now": "puedo ver, preguntar y decidir por mí mismo si estoy listo"
+      },
+      "22": {
+        "when": "elijo un producto o un curso en la tienda",
+        "was": "podía leer la descripción y no entender para quién es ni qué cambiará",
+        "now": "puedo ver en tres líneas cortas para quién es, cómo funciona y qué cambio obtengo"
+      },
+      "25": {
+        "when": "un jugador o un científico de la Teoría del Todo entra al proyecto por primera vez",
+        "was": "podía ver el camino del jugador y no ver dónde encaja el científico",
+        "now": "puedo recorrer el mismo camino inicial y salir hacia lo mío: el jugador a la línea de la Unicidad, el científico a los módulos de la Teoría del Todo"
+      },
+      "6": {
+        "when": "leí la primera frase y me pregunto qué sigue",
+        "was": "podía no entender qué da la mejora de $37",
+        "now": "puedo ver la mejora como crecimiento de la visibilidad y decidir si la tomo"
+      },
+      "8": {
+        "when": "quiero encontrar qué ofrece el juego",
+        "was": "podía ver las ofertas solo fuera del juego, en páginas aparte",
+        "now": "puedo entrar a la tienda de la Aldea y ver el precio en la escalera de Fibonacci"
+      },
+      "4b": {
+        "when": "abro el tablero de misiones",
+        "was": "podía ver un conjunto de tareas sin camino",
+        "now": "puedo recorrer una ronda lunar por las misiones, donde cada misión es un paso en la línea de la Unicidad con su propio cambio"
+      },
+      "14": {
+        "when": "hago un letrero, un proceso de diseño o un objeto 3D ligero",
+        "was": "podía empezar de cero cada vez, de memoria",
+        "now": "puedo abrir un etalon del enrutador y trabajar con él"
+      },
+      "20": {
+        "when": "Sasha mira la hoja de ruta",
+        "was": "podía ver más de 26 filas sin un marco común",
+        "now": "puedo ver en cada fila uno de los seis núcleos de la Gran Gran Síntesis, y que ningún núcleo está vacío"
+      },
+      "21": {
+        "when": "un autor o un jugador hace un curso en la plataforma",
+        "was": "podía terminar un curso sin apertura ni cierre",
+        "now": "puedo recibir un Intro antes del curso y un Outro después, calificar el cambio de 1 a 10 y contar con mis palabras cómo ocurrió"
+      },
+      "17": {
+        "when": "busco cómo se conectan los conceptos principales de la teoría",
+        "was": "podía encontrar los conceptos solo dispersos por el corpus, sin un lugar único y sin saber de quién son las palabras",
+        "now": "puedo abrir un archivo (hito v1): cada concepto principal tiene definición, vínculos con los otros y una cita de la fuente, y las preguntas abiertas están en una lista"
+      },
+      "2c": {
+        "when": "elijo un botón o un módulo",
+        "was": "podía ver qué es, pero no su precio ni qué hacer antes",
+        "now": "puedo ver el precio en la escalera de Fibonacci y qué pasar antes de él"
+      }
+    }
   }
 }
