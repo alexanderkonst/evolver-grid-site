@@ -4075,6 +4075,11 @@
         "result": "everything you have saved",
         "closed": "Opens when your top talent is saved to your account. Inside: everything you have saved."
       },
+      "uniqueness": {
+        "name": "Your Uniqueness",
+        "result": "your one sentence, kept in the chest",
+        "closed": "Opens when your top talent is saved to your account. Inside: your one sentence, kept in the chest."
+      },
       "settings": {
         "name": "Settings",
         "result": "your language, skin and privacy",

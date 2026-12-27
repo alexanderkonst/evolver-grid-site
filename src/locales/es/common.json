@@ -444,6 +444,11 @@
         "result": "todo lo que has guardado",
         "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: todo lo que has guardado."
       },
+      "uniqueness": {
+        "name": "Tu singularidad",
+        "result": "tu frase, guardada en el cofre",
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu frase, guardada en el cofre."
+      },
       "settings": {
         "name": "Ajustes",
         "result": "tu idioma, tu tema y tu privacidad",
