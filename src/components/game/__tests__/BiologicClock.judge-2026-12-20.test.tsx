@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAllCyclesV2 } from "@/lib/equilibrium-cycles";
 import { yearLivedTurn } from "@/lib/clockLived";
-import { BiologicClockFace, crownHit, previewBirthday, FINISHES, MOON_SEAM } from "../BiologicClock";
+import { BiologicClockFace, crownHit, previewBirthday, FINISHES, MOON_SEAM, YEAR } from "../BiologicClock";
 
 /**
  * The judge's FAIL of row 19 (2026-12-20 14:40 MST, docs/02-strategy/judge-verdicts.md#row-19), one test per fix:
@@ -89,12 +89,12 @@ describe("L-11 / L-12 / L-15 · the Year is the visible outer ring and lights wh
     expect(Number(container.querySelector("[data-ring=year]")!.getAttribute("data-year-lit"))).toBeCloseTo(0.96, 2);
   });
 
-  it("the Year is the outermost ring in the DOM order and sits outside the Moon ring (r 97 > the Moon's outer edge), inside the seam", () => {
+  it("the Year is the outermost ring in the DOM order and sits outside the Moon ring (its band starts outside the Moon's outer edge), inside the seam", () => {
     const { container } = draw();
     const rings = [...container.querySelectorAll("[data-ring]")].map((e) => e.getAttribute("data-ring"));
     expect(rings.slice(0, 3)).toEqual(["year", "moon", "week"]);
-    expect(97).toBeGreaterThan(84 + 7.5); // Moon ring centre 84, stroke 15
-    expect(97 + 1.2).toBeLessThan(MOON_SEAM.rimR); // the track's outer edge stays inside the seam line
+    expect(YEAR.r - YEAR.trackW / 2).toBeGreaterThan(84 + 7.5); // Moon ring centre 84, stroke 15
+    expect(YEAR.r + YEAR.trackW / 2).toBeLessThan(MOON_SEAM.rimR); // the track's outer edge stays inside the seam line
   });
 
   it("a guest sees the Year track too: a dark groove and a silver wire drawn at 0.8 opacity, so it reads as a ring on every clay", () => {

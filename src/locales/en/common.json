@@ -3711,6 +3711,7 @@
         "dry": "Dry clay"
       },
       "yearFrom": "Your year from your birthday",
+      "yearCalendar": "Your year from 1 January",
       "yearEmpty": "Add your birthday to see your year",
       "planet": {
         "Moon": "Moon",
