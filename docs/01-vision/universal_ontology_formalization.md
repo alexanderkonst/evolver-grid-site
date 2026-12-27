@@ -12201,7 +12201,7 @@ Verdict: kept, with the vision's quantum-neuroscience row as the place a future 
 
 **212.L Ledger (T155).** Own number: none. Programme line: латаем (an outside theorem embedded with its conditions; no hole closed, no pre-registered number). Plain layer: universal_ontology_plain.md, Шаг 212.
 
-### Step 213 · Summary of the integrations: 20 outside results built into the chain, one withdrawn, one held back (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
+### Step 213 · Summary of the integrations: 20 outside results built into the chain, one withdrawn; I21 (Tarski) embedded as Step 214 (2026-12-25 22:40 CST, draft, Evolver, integration) 🧱
 
 Type: 🧱 Lego (summary of Steps 193 to 212). Source: Sasha, 2026-12-25 22:03 CST: «Отлично, делай.» (to the 22 proposed integrations of docs/01-vision/toe_meta_study_programs.md); drafts docs/01-vision/integrations/batch1.md, batch2.md, batch3.md, each checked against the full text of its primary. Link kind of every step: known law, embedded in the chain (author, year).
 
