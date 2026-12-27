@@ -11216,6 +11216,8 @@ Source: docs/01-vision/toe_meta_study_scale.md §6 rule R2 (Plato, Timaeus 35b�
 
 **Seam S_ruler2 (new, from 182):** if adjacent terms of the 2–3 table do not hold, which spacing of the table (every k-th term, k from the act) would be the ratio of neighbouring layers; needs its own rule before any computation.
 
+**182.11 [M] Wording correction (2026-12-26, belt correction by Step 223, Mersenne guard).** In 182.2 «sorted by size» should read «sorted by value, used as drive-rate ratios»: no law from rate to size is stated in this step, so the numbers 2^a·3^b are rate ratios only (Step 223.3). The run and its verdict (182.7, 182.8) are unchanged.
+
 ### Step 183 — Ruler, third rule: does the golden recursion q_{n+1} = 1 + 1/q_n give level ratios that hold? Rule and failure written before the computation (2026-12-25 12:15 CST, draft, Evolver, autopilot) ⚖
 
 Source: docs/01-vision/toe_meta_study_scale.md §R3 (KAM / Douady–Couder: survival by the least resonant relation); vision §15.3 (first pulses quasi-discrete, outer ones ever closer to a sine); Steps 176–179, 182; hole H10; seams S_q, S_equal, S_ruler2; ledger row 11. Sasha's main seam of the pass: «линейка». R1 stays uncomputed (the order z must come from the act first). R2 was Step 182. R3 is the next candidate with every choice fixed in writing below.
@@ -12286,6 +12288,299 @@ Basis: Sasha, 2026-12-25 23:19 CST: «Если кто-то предвосхит�
 
 **215.L Ledger (T155).** Inputs added: none. Seams: none. Contradictions: none. Own number: none. Programme line: латаем (a record, no hole moved). Plain layer: universal_ontology_plain.md, Шаг 215.
 
+### Step 216 · The re-entry fork: odd re-entry has no value in space, even re-entry gives memory. Known law embedded in the chain as a fork: integration M1 (Spencer-Brown 1969 ch. 11; Banaschewski 1977; Varela 1975; Schwartz 1981) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, fork. Holds: the fork holds; it does not prove alternation.
+Link kind: развилка (fork), built on known laws. Basis: Sasha's yes, 2026-12-26 20:35 and 20:36 CST, to embedding the vetted results as Steps 216+. Draft: docs/01-vision/integrations/batch4.md (M1), checked against the Plume 1979 full text of *Laws of Form* and Banaschewski's first page; Varela and Schwartz at abstract level (🟡).
+Source: G. Spencer-Brown, *Laws of Form* (1969; Plume 1979), Preface and ch. 11; B. Banaschewski, Notre Dame J. Formal Logic 18(3):507 (1977), https://doi.org/10.1305/ndjfl/1093888028; F. J. Varela, Int. J. General Systems 2:5 (1975), https://doi.org/10.1080/03081077508960828; D. G. Schwartz, Int. J. General Systems 6:239 (1981), https://doi.org/10.1080/03081078108934802.
+
+**216.1 [E] The calculus is Boolean.** Banaschewski 1977, p. 507: «This paper clarifies the mathematical nature of G. Spencer Brown's concept of primary algebra by establishing its equivalence with Boolean algebra.»
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Banaschewski 1977) · circle clean` `deps: none (external)`
+
+**216.2 [E] Re-entry has two kinds, by depth.** Spencer-Brown, Preface: re-entry «at either an odd or an even depth. In the former case we find the possibility of a self-denying equation … the roots of the equation so set up are imaginary. But in the latter case we find a self-confirming equation which is satisfied … by two real roots.» Ch. 11: the odd case has no solution in the two values; «the state we envisage is not in space but in time» (oscillator function, square waves); the even case «remembers which of them last indicated the marked state» (memory function).
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Spencer-Brown 1969) · circle clean` `deps: 216.1`
+
+**216.3 [E] The static completion.** Varela 1975 adds a third value «arising by self-indication»; Schwartz 1981: Varela's calculus is isomorphic to a three-valued logic of Kleene type (wording 🟡).
+`kind THM · proof sketch · data none · test post · confidence M · source cited(Varela 1975; Schwartz 1981) · circle clean` `deps: 216.1` (M: abstract level only.)
+
+**216.4 [M] The fork for the act.** If L1 (the point relates to itself) is read as re-entry of a two-valued distinction, the texts give three branches, not two: (a) odd re-entry (self-denial, f = not f): no value in space; completed in time as an oscillation (Spencer-Brown); (b) the same odd case completed by a static third value (Varela); (c) even re-entry (self-confirmation): two stable states, memory, no oscillation. So H2 narrows to two exact questions: why is the act's self-relation of odd depth, and why is its completion taken in time rather than as a static third value. Step 195 (Kauffman 2014, i = εη) gives the time completion its algebra; branch (b) is proved consistent too, so logic alone does not force the choice.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 216.2, 216.3, 195`
+
+**216.5 Tautology check.** Spencer-Brown's «time» is a choice («since we do not wish … to leave the form»), not a theorem; the theorem is only that the odd equation has no solution in two values. Ch. 11 is never cited as a proof that re-entry oscillates.
+
+**216.6 Core [O] and «oscillation ≠ turn».** No core line touched. The step is about the oscillation (consequence of self-relation), not about any turn of the potential.
+
+**216.7 Failure condition (written before use).** Drop 216.4 if (a) L1 in the chain's own objects is not a re-entry of a two-valued distinction; (b) it is of even depth (then it gives memory and H2 is untouched); (c) Varela's static value can be carried through Steps 156 and 195 with nothing breaking (then the hole map writes «menu» for the time completion).
+
+**216.8 Hole moved.** Row 1 (L1): formal home stated (primary algebra = Boolean algebra; re-entry = implicit equation of degree 2). H2: narrowed, not closed. **New seam:** 143 S_odd.
+
+**216.L Ledger (T155).** Inputs added: none. Seams: +1. Contradictions: none. Own number: none. Programme line: латаем. Plain layer: universal_ontology_plain.md, Шаг 216.
+
+### Step 217 · The period-2 lemma: an order-reversing self-relation has one balanced point and everything else alternates. Known law embedded in the chain: integration P1 (Brouwer in dimension 1; the decreasing-map lemma, Coppel and Sharkovsky line; Lawvere 1969 as premise, Step 58) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: lemma holds; its premises are not yet derived from the act.
+Link kind: известный закон, встроенный в цепь. Basis: as Step 216. Draft: docs/01-vision/toe_meta_study_selfref.md, P1 (rows S1, S3, S4).
+Source: S3 decreasing-map statement as in Elaydi-type note, Trinity Univ., Thm 2.3, https://digitalcommons.trinity.edu/cgi/viewcontent.cgi?article=1050&context=math_faculty; Brouwer dim 1, WPI handout Thm 1, https://users.wpi.edu/~walker/MA3257/HANDOUTS/fixed_point_thms.pdf; Lawvere 1969 and Yanofsky 2003 already in Step 58.
+
+**217.1 [E] Lemma.** Let g : [a, b] → [a, b] be continuous and decreasing (order-reversing). Then g has exactly one fixed point (g(x) − x is strictly decreasing and changes sign), g∘g is increasing, and every orbit converges to that fixed point or to a 2-cycle. If g is an involution (g∘g = id), every non-fixed state alternates with period exactly 2 forever. Example: g(x) = 1 − x, fixed point 1/2, all else period 2. Code check (local script, not in the repo): 200 random decreasing maps (1 − x)^a, a ∈ [0.2, 3]: one fixed point and a limit of period ≤ 2 in 200 of 200.
+`kind THM · proof code · data none · test post · confidence VH · source cited(Brouwer dim 1; Coppel, Sharkovsky line) · circle clean` `deps: 58`
+
+**217.2 [M] Link to the act (Lawvere-type reading).** On two values a negation has no fixed point (Step 58, Cantor's move). On a continuum of states, an order-reversing self-relation has one balanced point which does not attract (g is not a contraction, Step 219), and every other state alternates. So the alternation is the generic non-settling outcome of a self-negation; the balanced point is the third value of Step 216 (b).
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 217.1, 216.4, 58`
+
+**217.3 The two assumptions of H2 still not derived.** (a) Self-relation acts as a negation (order-reversing), not as an increasing map (an increasing self-map of an interval has only fixed points and convergence, no 2-cycle). (b) The act is not at the balanced point, or its state space has no balanced point at all (Step 218). Seams 144 S_order and 145 S_offbalance.
+
+**217.4 Tautology check.** No number derived. The «2» of period 2 is the order of an involution, not a ratio of levels; it must not be read as the octave q = 2 of Step 178.
+
+**217.5 Core and «oscillation ≠ turn».** Core untouched. Period-2 alternation is the oscillation; nothing here bends the potential.
+
+**217.6 Failure condition (written first).** 217.2 fails as a derivation if the chain cannot give, from the act alone, a reason why self-relation is order-reversing; then it explains nothing and is dropped back to a menu item.
+
+**217.L Ledger.** Inputs: none. Seams: +2 (144, 145). Own number: none. Programme line: латаем. Plain layer: Шаг 217.
+
+### Step 218 · Topological guard on the third value: on a ball a balanced point is forced, on a circle or sphere it is not. Known law embedded in the chain as a guard: integration P2 (Brouwer; antipodal map, Lefschetz) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 216. Draft: toe_meta_study_selfref.md, P2 (S4, S5).
+Source: Brouwer fixed-point theorem (WPI handout, above; dimension n standard, 🟡); antipodal map on S^n has no fixed point, degree (−1)^{n+1}, Lefschetz number 0 (standard, 🟡).
+
+**218.1 [E] Statement.** Every continuous self-map of a closed ball has a fixed point (Brouwer). On the circle the half-turn x ↦ x + π, and on any sphere the antipodal map x ↦ −x, are continuous involutions with no fixed point: every point has period exactly 2.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Brouwer; Lefschetz) · circle clean` `deps: none (external)`
+
+**218.2 [M] The guard, tied to S_sphere (Step 196, seam 121).** If the state space of one act is a ball, a balanced point exists and the chain must say why the act is not in it (S_offbalance). If it is a sphere, as Hardy's continuity (Step 196) asks for pure states, a self-negation may have no balanced point and pure period 2 is the only option. To our knowledge this ties H2 to S_sphere for the first time in our corpus.
+`kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 218.1, 217.3, 196`
+
+**218.3 Failure condition.** If the chain fixes one act's states as a sphere (S_sphere) and still needs a balanced point, 218.2 contradicts it and one of the two is wrong. If the states are shown to form a ball, the guard demands an answer to S_offbalance before any claim that the act must oscillate.
+
+**218.4 Tautology check, core.** No number. Core untouched; the sphere here is a state space, not the spatial sphere of the cell.
+
+**218.L Ledger.** Inputs: none. Seams: none new (joins 121, 145). Programme line: латаем. Plain layer: Шаг 218.
+
+### Step 219 · Banach guard: a contracting self-relation cannot oscillate. Known law embedded in the chain as a guard: integration P3 (Banach 1922) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 216. Draft: toe_meta_study_selfref.md, P3 (S8).
+Source: S. Banach, Fund. Math. 3:133 (1922) (not opened; statement checked against WPI handout Thm 3 and Falconer, *Fractal Geometry*, ch. 9).
+
+**219.1 [E] Statement.** A contraction T of a non-empty complete metric space (d(Tx, Ty) ≤ λ d(x, y), λ < 1) has exactly one fixed point and every orbit converges to it.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Banach 1922) · circle clean` `deps: none (external)`
+
+**219.2 [M] The guard.** An act that oscillates cannot be a contraction of its state space. Any rule in which the self-relation contracts and the act still oscillates is refuted on its face. Consistent with 217.2: the balanced point of a self-negation does not attract.
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 219.1, 217.2`
+
+**219.3 Failure condition, tautology, core.** The guard trips on any such rule. No number. Core untouched.
+
+**219.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 219.
+
+### Step 220 · Hutchinson guard on H10: self-similarity does not fix the scale. Known law embedded in the chain as a guard: integration P4 (Hutchinson 1981) (2026-12-26 20:45 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 216. Draft: toe_meta_study_selfref.md, P4 (S12).
+Source: J. E. Hutchinson, «Fractals and self similarity», Indiana Univ. Math. J. 30:713 (1981).
+
+**220.1 [E] Statement.** For any finite family of contractions S_1 … S_N of a complete metric space there is exactly one non-empty compact K with K = ⋃ S_i(K). The ratios of the S_i are inputs.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Hutchinson 1981) · circle clean` `deps: none (external)`
+
+**220.2 [M] The guard.** Self-similarity gives existence and uniqueness of a nested whole for given ratios; it never outputs the ratio. Any H10 rule claiming the step size q from self-similarity alone, without naming where q enters, fails. Consistent with Steps 174 to 190 (every q tried there was named as an input or a pre-registered rule).
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 220.1, 172.5`
+
+**220.3 Failure condition, tautology, core.** The guard trips on any such rule. No number. Core untouched.
+
+**220.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 220.
+
+### Step 221 · Guard: Heawood's seven lives on the ring torus; the horn torus is a pinched sphere with colouring number 5. Known law embedded in the chain as a guard: integration M2 (Heawood 1890; Ringel and Youngs 1968; Dewdney 1969; Morelle et al. 2025) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard (proved).
+Link kind: страж (ограничение). Basis: Sasha's yes, 2026-12-26 20:35 and 20:36 CST. Draft: docs/01-vision/integrations/batch4.md (M2), checked against MathWorld «Torus Coloring», Morelle et al. full HTML and Petroelje 1971 full text.
+Source: G. Ringel, J. W. T. Youngs, PNAS 60:438 (1968), https://doi.org/10.1073/pnas.60.2.438; https://mathworld.wolfram.com/TorusColoring.html; L. Morelle, E. Protopapas, D. M. Thilikos, S. Wiederrecht, arXiv:2506.14421 (2025); W. S. Petroelje, Western Michigan Univ. (1971), https://scholarworks.wmich.edu/masters_theses/2908, reporting A. K. Dewdney (1969).
+
+**221.1 [E] The ring torus.** Heawood number χ(g) = ⌊(7 + √(48g + 1))/2⌋; for genus 1 it is 7, sharp (seven mutually adjacent regions). Hypotheses: closed orientable surface of genus 1, adjacency along an arc.
+`kind THM · proof code · data none · test post · confidence VH · source cited(Heawood 1890; Ringel-Youngs 1968) · circle clean` `deps: none (external)`
+
+**221.2 [E] The horn torus is a pinched sphere.** Morelle et al. 2025, §1: «the pinched sphere S°₀ can be seen as the set of points of the horn-torus {(x, y, z) | (x² + y² + z²)² = 4(x² + y²)}». Genus 0 with one singular point, not a manifold at the pinch; Heawood does not apply.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Morelle et al. 2025) · circle clean` `deps: none (external)`
+
+**221.3 [E] Its colouring number is 5.** Petroelje 1971, ch. I: «In 1969 Dewdney showed that if G is a graph imbeddable in S(0;1) …, then the chromatic number χ(G) is ≤ 5. Furthermore, this bound is best possible.» Hand check: graphs on the pinched sphere are edge-apex (planar after one edge is removed): 4 colours plus at most one more; K₅ needs 5. Maps of disc countries: 4; one country through the pinch: up to 5. Never 7.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Dewdney 1969 via Petroelje 1971; Morelle et al. 2025) · circle clean` `deps: 221.2`
+
+**221.4 [M] The guard.** No step may read «seven» off the horn torus of vision §24, off a torus without seven mutually touching regions, or off seven stages in time read as seven regions. A step that wants Heawood's seven must show (a) a ring torus (genus 1, no pinch) in the act's own objects and (b) seven mutually adjacent regions on it.
+`kind DEF · proof hand · data none · test post · confidence VH · source our-synthesis · circle clean` `deps: 221.1, 221.3`
+
+**221.5 Core [O].** Vision §24 (horn torus) stays verbatim; the guard restricts what the belt may derive from it, not the vision's words. Tautology: no number derived.
+
+**221.6 Failure condition.** The guard trips on any step that does what 221.4 forbids. **Hole moved:** none; guard on «seven» readings (vision §4e, octave, §24, HX).
+
+**221.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 221.
+
+### Step 222 · Guard: the Heim and Mills clause, five conditions on any constant. Guard from documented failures: integration M3 (Heim 1984; Rathke 2005) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение) (from a record of failures, not a law of nature). Basis: as Step 221. Draft: batch4.md (M3), checked against de.wikipedia «Burkhard Heim» (quoting Heim 1984 and von Ludwiger, Grüner 2003) and Rathke 2005 abstract.
+Source: B. Heim, *Elementarstrukturen der Materie* Bd. 2 (1984), as quoted on de.wikipedia; A. Rathke, New J. Phys. 7:127 (2005), https://doi.org/10.1088/1367-2630/7/1/127.
+
+**222.1 [E] The record.** Heim's coefficients were «heuristisch» read off «empirischen Daten der Grundzustände»; his formula gives «eine Masse für ein „neutrales Elektron"», while «die Masse für das … Tauon fehlt»; inputs include «eine Vielzahl von nicht herleitbaren „Quantenzahlen"». Rathke 2005: «the incompatibility of hydrino states with quantum mechanics».
+`kind OBS · proof hand · data refuted · test post · confidence H · source cited(Heim 1984 via de.wikipedia; Rathke 2005) · circle clean` `deps: none (external)`
+
+**222.2 [M] Five conditions before any HC or queue-4a number.** (1) No measured mass, coupling or scale of the target family enters, also not through a fitted unit. (2) Every integer label is derived from the act before counting. (3) One formula with all corrections, pre-registered once for all cases. (4) Comparison with current CODATA or PDG and their uncertainty. (5) A predicted stable state that is not observed is a miss, and so is a known state the rule cannot produce (a rule that loses a known particle, as Heim's lost the tauon, is a miss).
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 222.1`
+
+**222.3 Does the chain keep it now.** Yes: Steps 175, 181, 184 were pre-registered and scored as misses. Conditions (2) and (5) are now written explicitly.
+
+**222.4 Failure condition.** Any candidate that breaks one of the five is a foil, whatever its agreement. Tautology: no number. Core untouched.
+
+**222.L Ledger.** Seams: none. Hole: HC and queue 4a get five failure clauses. Programme line: латаем. Plain layer: Шаг 222.
+
+### Step 223 · Guard: a ratio needs its carrier (Mersenne); Steps 178, 179, 182 pass; belt correction of 182.2. Known law embedded in the chain as a guard: integration J1 (V. Galilei c. 1589; Mersenne 1636) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 221. Draft: batch4.md (J1), checked against MDPI Encyclopedia 6(3):68 (2026) full text; Mersenne's primary not opened.
+Source: «Vincenzo Galilei and Musical Experiments», Encyclopedia 6(3):68 (2026), https://www.mdpi.com/2673-8392/6/3/68; M. Mersenne, *Harmonie universelle* (1636), Seconde partie, pp. 123 to 125; modern form f ∝ (1/L)·√(T/μ).
+
+**223.1 [E] The law.** The octave is 2:1 in frequency or length, 4:1 in tension, 4:1 in cross-section: f ∝ (1/L)·√(T/μ).
+`kind THM · proof hand · data 5σ/textbook · test post · confidence VH · source cited(V. Galilei c. 1589; Mersenne 1636) · circle clean` `deps: none (external)`
+
+**223.2 [M] The guard.** A ratio taken from music (2:1, 3:2, 9:8, 2^(1/12)) means nothing in the chain until the step names (a) the quantity that carries it (rate, size, coupling) and (b) the law mapping it to the others. A rule using a musical ratio as a size ratio with no stated rate-to-size law is marked «menu».
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 223.1`
+
+**223.3 Check against the chain.** Steps 178 and 179: q = Ω/ω, a rate ratio in the Hill equation: pass. Step 182: 2^a·3^b used as drive-rate ratios in the same model: pass in substance; wording «sorted by size» in 182.2 corrected by the new sub-item 182.11 (belt correction, marked). Step 186 is the model case (size ratio 2.5029 and time ratio 2 kept apart). Step 174 (q = √3 from geometry) is outside the guard.
+
+**223.4 Failure condition, tautology, core.** The guard trips as in 223.2. No number. Core untouched. **Hole:** H10 failure list +1.
+
+**223.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 223.
+
+### Step 224 · Dormant check: Kepler's third law for any future Newtonian limit. Known law embedded in the chain as a check: integration J2 (Kepler 1619) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard (dormant). Holds: check, waits for a Newtonian limit.
+Link kind: страж (ограничение), dormant. Basis: as Step 221. Draft: batch4.md (J2), checked against the Kepler Commission page (Latin and Aiton-Duncan-Field translation).
+Source: J. Kepler, *Harmonices Mundi* (1619), lib. V cap. 3 item 8 (KGW VI, 302), https://kepler.badw.de/en/on-johannes-kepler/the-planetary-laws.html.
+
+**224.1 [E] The law.** «It is absolutely certain and exact that the proportion between the periodic times of any two planets is precisely the sesquialterate proportion of their mean distances.» Modern form: T² ∝ a³; Newton: T² = 4π² a³ / G(M + m).
+`kind OBS · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Kepler 1619) · circle clean` `deps: none (external)`
+
+**224.2 [M] The check.** Whatever Newtonian limit the chain later derives (Step 83.3; laws checklist row 12, not reached) must give T ∝ a^(3/2) around one mass, equivalent for circular orbits to an inverse-square force in 3 space dimensions (F ∝ rω², ω ∝ r^(−3/2) ⇒ F ∝ r^(−2)). «Sesquialtera» is an exponent here, not a musical interval (an instance of Step 223).
+`kind CND · proof hand · data none · test post · confidence VH · source our-synthesis · circle clean` `deps: 224.1, 223.2, 83`
+
+**224.3 Failure condition (written first).** That future limit fails if it does not reproduce the exponent 3/2. Tautology: no number now. Core untouched.
+
+**224.L Ledger.** Seams: none (laws checklist row 12 holds it). Programme line: латаем. Plain layer: Шаг 224.
+
+### Step 225 · Precedent: the Laplace lock 1:2:4 does not contradict Step 178; three conditions for a 2:1 that holds. Guard drawn from a measurement: integration J3 (Brown 1977; Yoder and Peale 1981; Paita, Celletti, Pucacco 2018) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, precedent. Holds: no conflict with Step 178; a condition on future lock claims.
+Link kind: страж (ограничение) on future «2:1 lock» claims; as a known law it is a precedent only, not embedded as support. Basis: as Step 221. Draft: batch4.md (J3), checked against arXiv:1807.02516 and Yoder-Peale 1981 full texts.
+Source: F. Paita, A. Celletti, G. Pucacco, A&A 617 (2018), arXiv:1807.02516; C. F. Yoder, S. J. Peale, Icarus 47:1 (1981), https://doi.org/10.1016/0019-1035(81)90088-9.
+
+**225.1 [E] Measured.** n₁ − 2n₂ = 0.7395507361°/day, n₂ − 2n₃ = 0.7395507301°/day (Brown 1977): each pair is detuned. Only n₁ − 3n₂ + 2n₃ = 0, to less than one part in 10⁸, with λ₁ − 3λ₂ + 2λ₃ = 180°; the lock was assembled by tidal dissipation.
+`kind OBS · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Brown 1977; Yoder-Peale 1981; Paita et al. 2018) · circle clean` `deps: none (external)`
+
+**225.2 [M] Against Step 178.** Step 178 is parametric resonance (one level driven one way at 2ω, no damping; the amplitude grows). Laplace is mean-motion resonance of three mutually coupled bodies with dissipation (a phase combination locks). Different equation, different quantity: no contradiction. Condition for any later step: a 2:1 relation between levels can hold only with (a) mutual coupling, (b) dissipation, (c) for three levels, a three-body combination exact while each pair is detuned.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 225.1, 178`
+
+**225.3 Failure condition.** The precedent does not transfer if the act's level coupling is one-way or undamped (Step 178 stands as is), or if the chain reads «2:1» as a ratio of sizes (Step 223). Tautology: no number. Core untouched.
+
+**225.4 Hole and seam.** H10: the «2:1 pump vs 2:1 lock» question made exact. **New seam:** 146 S_lock.
+
+**225.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 225.
+
+### Step 226 · Densest packing gives octahedra and tetrahedra, conditionally: one octahedral and two tetrahedral holes per ball. Known law embedded in the chain, conditional: integration J4 (Hales 2005; Hales et al. 2017; Krishna and Pandey, IUCr) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; its two inputs are assumptions.
+Link kind: известный закон, встроенный в цепь (conditional). Basis: as Step 221. Draft: batch4.md (J4), checked against arXiv:1501.02155 §1 and the IUCr pamphlet full text; Hales 2005 not opened.
+Source: T. Hales et al., Forum Math. Pi 5:e2 (2017), arXiv:1501.02155; P. Krishna, D. Pandey, «Close-packed structures», IUCr Teaching Pamphlet No. 5.
+
+**226.1 [E] The theorem.** «No packing of congruent balls in Euclidean three-space has density greater than that of the face-centered cubic packing», π/√18 ≈ 0.7405 (code check); hcp and mixed stackings tie; no uniqueness claimed. Formally verified (HOL Light, Isabelle).
+`kind THM · proof lean · data none · test post · confidence VH · source cited(Hales 2005; Hales et al. 2017) · circle clean` `deps: none (external)` (proof «lean» stands for formal verification in another prover.)
+
+**226.2 [E] The holes.** Close packings have two kinds of voids, tetrahedral and octahedral; per sphere 2 tetrahedral and 1 octahedral; around each sphere 8 tetrahedral and 6 octahedral; 12 neighbours; for every stacking.
+`kind THM · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Krishna-Pandey, IUCr) · circle clean` `deps: 226.1`
+
+**226.3 [M] Link to the act.** If at some level the act's cells are equal balls and their arrangement maximises density, 226.1 forces a close packing and 226.2 gives exactly octahedra and tetrahedra in ratio 1 : 2 per cell. The octahedron is the solid of row 7; tetrahedra pair into the stella octangula (Step 155). A second route to octahedra, independent of the lift (Steps 180, 185, 190).
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 226.1, 226.2, 155, 190`
+
+**226.4 Tautology check.** Equal size, density and 3D Euclidean space (Step 78) are inputs. The theorem selects the neighbourhood, not one lattice.
+
+**226.5 Failure condition (written first).** Fails if (a) the act's cells at a level are not of one size; (b) density is not what the act extremises; (c) the act's octahedra are cells, not gaps (then it is the dual honeycomb picture and needs its own argument).
+
+**226.6 Hole moved.** H7: a second, conditional route, narrowed to two inputs. **New seam:** 147 S_dense. Core untouched.
+
+**226.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 226.
+
+### Step 227 · The onset of one rhythm: Kuramoto's threshold K_c = 2/(π g(0)) for seam S_sync. Known law embedded in the chain: integration K9 (Kuramoto 1975; Strogatz and Mirollo 1991; Strogatz 2000) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds in its model; the act's mapping to it is open.
+Link kind: известный закон, встроенный в цепь. Basis: Sasha's yes, 2026-12-26 20:35 and 20:36 CST. Draft: docs/01-vision/toe_meta_study_life_mind.md, K9 (row C8). Formula checked 2026-12-26 against the full text of the primary: S. H. Strogatz, Physica D 143:1 (2000), §4, PDF at https://courses.physics.ucsd.edu/2017/Spring/physics221a/Strogatz_on_Kuramoto_Transition.pdf; cross-check Acebrón et al., Rev. Mod. Phys. 77:137 (2005) (excerpt: Strogatz and Mirollo 1991 proved Kuramoto's result for the general unimodal case).
+Source: Y. Kuramoto, Lecture Notes in Physics 39 (1975) (not opened); Strogatz 2000, https://doi.org/10.1016/S0167-2789(00)00094-4.
+
+**227.1 [E] The theorem (verbatim).** Model: dθ_i/dt = ω_i + (K/N) Σ_j sin(θ_j − θ_i), natural frequencies drawn from a density g «unimodal and symmetric about its mean frequency». Strogatz 2000, §4: «K_c = 2/(π g(0)), which is Kuramoto's exact formula for the critical coupling at the onset of collective synchronization»; near onset the order parameter grows as a square root; the bifurcation is supercritical if g″(0) < 0. Lorentzian case: K_c = 2γ (code check: γ = 1 gives 2.0).
+`kind THM · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Kuramoto 1975; Strogatz 2000) · circle clean` `deps: none (external)` (mean field, N → ∞.)
+
+**227.2 [M] Link to the act.** Seam 114 S_sync asks what makes many independent cells keep one common beat (Steps 201, 202, 205, 213). If cells are phase oscillators with a spread g of natural beats and all-to-all sine coupling K, then one common rhythm starts exactly at K_c and not below; the narrower the spread, the weaker the coupling needed.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 227.1, 169, 201, 202`
+
+**227.3 Tautology check.** No constant of ours enters or leaves; K and g are not yet named in the act.
+
+**227.4 Failure condition (written first).** Fails for the chain if an S_sync step claims synchrony below K_c, or if the act's coupling cannot be written in Kuramoto form; then S_sync needs another model, said openly.
+
+**227.5 Core and «oscillation ≠ turn».** Core untouched. Synchrony of oscillations is about oscillation phases, not about the bending of the potential.
+
+**227.6 Hole moved.** S_sync gets an exact onset condition (conditional). **New seam:** 148 S_kuramoto.
+
+**227.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 227.
+
+### Step 228 · The price of forgetting: at least k_B T ln 2 of heat per erased bit. Known law embedded in the chain: integration K8 (Landauer 1961; Bérut et al. 2012, 2015) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: law holds (standard statistical mechanics, measured); the act's record is open.
+Link kind: известный закон, встроенный в цепь. Basis: as Step 227. Draft: toe_meta_study_life_mind.md, K8 (row C7). Formula checked 2026-12-26 against the full text of A. Bérut, A. Petrosyan, S. Ciliberto, J. Stat. Mech. (2015) P06015, arXiv:1503.06537 (HTML read), the long version of Bérut et al., Nature 483:187 (2012).
+Source: R. Landauer, IBM J. Res. Dev. 5:183 (1961), https://doi.org/10.1147/rd.53.0183 (not opened); arXiv:1503.06537.
+
+**228.1 [E] The law (verbatim).** Bérut et al. 2015, §1: «any logically irreversible transformation of classical information is necessarily accompanied by the dissipation of at least k_B T ln 2 of heat per lost bit»; erasure («RESET TO ZERO») lowers the memory's entropy by k_B ln 2, so the bath must gain at least that. Abstract: «in the limit of long erasure cycles the mean dissipated heat saturates at the Landauer bound». At 300 K: 2.87 × 10⁻²¹ J (code check).
+`kind THM · proof hand · data 5σ/textbook · test post · confidence H · source cited(Landauer 1961; Bérut et al. 2012, 2015) · circle clean` `deps: none (external)` (H, not VH: one experimental group's verification read here; the bound follows from the second law.)
+
+**228.2 [M] Link to the act.** The record of vision §6 and the dissipation D > 0 of Step 28 meet in one law: a self-relating whole that keeps and overwrites a record must release heat, at least k_B T ln 2 per overwritten bit.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 228.1, 28`
+
+**228.3 Tautology check.** Boltzmann's constant and the temperature are imported; nothing derived.
+
+**228.4 Failure condition (written first).** A chain step that overwrites a record with no dissipation, or with less than k_B T ln 2 per bit, is wrong (the step, not Landauer).
+
+**228.5 Core.** Core untouched. **Hole moved:** none closed; Step 28 gets a floor tied to records. **New seam:** 149 S_erase.
+
+**228.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 228.
+
+### Step 229 · Guards on life and mind: the free energy principle is not a law of life, 3/4 is not universal, Φ is not measured. Guards from counterexamples and data: integration K5, K7 and the Φ note (Biehl, Pollock and Kanai 2021; Kolokotrones et al. 2010; Albantakis et al. 2023; Cogitate 2025) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guards.
+Link kind: страж (ограничение). Basis: as Step 227. Draft: toe_meta_study_life_mind.md, K5, K7, §5 (rows C1, C3, C4, L5).
+Source: M. Biehl, F. Pollock, R. Kanai, Entropy 23:293 (2021), arXiv:2001.06408 (abstract read); C. Kolokotrones et al., Nature 464:753 (2010), https://doi.org/10.1038/nature08920 (🟡); L. Albantakis, G. Tononi et al., arXiv:2212.14787 (abstract read); Cogitate Consortium, Nature (2025), https://doi.org/10.1038/s41586-025-08888-1 (🟡 secondary summaries).
+
+**229.1 [E] What is shown.** (a) The lemma that a Markov blanket makes internal states perform inference fails: explicit counterexample (Biehl et al. 2021). (b) Mammal metabolic data are curved on log-log axes; no single exponent such as 3/4 fits all sizes (Kolokotrones et al. 2010). (c) Φ of IIT 4.0 is well defined but intractable for large systems; Cogitate 2025 did not find the sustained posterior synchronization IIT predicted.
+`kind OBS · proof hand · data tension · test post · confidence M · source cited(Biehl et al. 2021; Kolokotrones et al. 2010; Albantakis et al. 2023; Cogitate 2025) · circle clean` `deps: none (external)` (M: abstracts and secondary summaries, not full texts.)
+
+**229.2 [M] Guards.** G229a: no step treats the free energy principle as a law of life or derives accurate inference or a true self-model from self-relation or a blanket alone (self-relation = self-awareness, vision §19.3, may stand; self-relation = true self-model may not). G229b: no step treats 3/4 (or exact criticality) as a target to hit. G229c: no step treats Φ as a measured quantity of consciousness; Φ stays a candidate reading (Step 55).
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 229.1, 55, 59`
+
+**229.3 Does the chain keep them now.** Yes as far as grep shows: Step 55 keeps Φ as a reading; no step uses the free energy principle or 3/4 as a target.
+
+**229.4 Failure condition, tautology, core.** Each guard trips on a step that does what it forbids. No number. Core [O] §3 and §19.3 untouched.
+
+**229.L Ledger.** Seams: none (joins 142 S_mind). Programme line: латаем. Plain layer: Шаг 229.
+
+### Step 230 · Guard: i is natural, not forced. Guard from a 2025 result: integration C3/C4 (Renou et al. 2021; Li et al. 2022; Chen et al. 2022; Hoffreumon and Woods 2025) (2026-12-26 21:15 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 227. Draft: docs/01-vision/toe_meta_study_recent.md, C3 and C4 (Hoffreumon-Woods abstract read; the 2021/2022 papers recalled, 🟡).
+Source: M.-O. Renou et al., Nature 600:625 (2021), arXiv:2101.10873; Z.-D. Li et al., PRL 128:040403 (2022); M.-C. Chen et al., PRL 128:040402 (2022); T. Hoffreumon, M. P. Woods, «Quantum theory does not need complex numbers», arXiv:2504.02808 (PRL 2026).
+
+**230.1 [E] What is shown.** Real-number quantum theory with the standard tensor product is refuted by two-source network experiments (2022). A real formulation with another representation of the tensor product keeps «local operations act locally» and is experimentally indistinguishable from complex quantum theory (Hoffreumon and Woods 2025). So the experiments refute only real theory with the standard composition rule.
+`kind THM · proof hand · data 5σ/textbook · test post · confidence M · source cited(Renou et al. 2021; Hoffreumon-Woods 2025) · circle clean` `deps: none (external)` (M: abstract level and recall; a counter-paper, arXiv:2504.07808, exists.)
+
+**230.2 [M] The guard on Step 195.** Step 195's i = εη is a good construction, not a necessity. Any claim that the act forces complex amplitudes must state the composition rule of two cells and show it is the standard product (seam 127 S_compose); otherwise the claim reads «i is natural».
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 230.1, 195, 199`
+
+**230.3 Failure condition, tautology, core.** The guard trips on any «i is forced» claim without the composition rule. No number. Core untouched.
+
+**230.L Ledger.** Seams: none (joins 127 S_compose). Programme line: латаем. Plain layer: Шаг 230.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -12431,6 +12726,14 @@ Basis: Sasha, 2026-12-25 23:19 CST: «Если кто-то предвосхит�
 140. **S_chiral** (Step 208): left and right (E8 guard): what in the act makes the fermion representation complex (chiral); joins Step 128's open weak hand.
 141. **S_state** (Step 209): state the chain's reading of the quantum state explicitly (real itself, or no underlying state) before any step uses «information» as a physical quantity.
 142. **S_mind** (Step 212): what the chain means by «consciousness» as an object beyond the [O] identity of §3; only then can a physical guard be checked against it positively.
+143. **S_odd** (Step 216): why the act's self-relation is of odd depth (self-denial, f = not f) rather than even (self-confirmation, memory), and why its completion is taken in time (oscillation) rather than as Varela's static third value.
+144. **S_order** (Step 217): why the act's self-relation is order-reversing (a negation) rather than increasing; first of the two underived assumptions of H2.
+145. **S_offbalance** (Steps 217, 218): why the act is not at the balanced point of its self-negation, or why its state space (a sphere, S_sphere 121) has none; second underived assumption of H2.
+146. **S_lock** (Step 225): a three-level model with mutual coupling and dissipation, rule first: can a 2:1 relation between levels lock (three-level combination exact, pairs detuned), where the one-way drive of Step 178 pumps.
+147. **S_dense** (Step 226): is equal cell size at a level, and density as the extremised quantity, given by the act; only then does Hales' theorem give octahedra and tetrahedra.
+148. **S_kuramoto** (Step 227): write the coupling of cells in the act in Kuramoto form and name g, the spread of the cells' natural beats; only then does K_c apply to S_sync (114).
+149. **S_erase** (Step 228): where in the chain a record is overwritten (which step erases), and what plays the temperature there; then Landauer's floor applies to Step 28's dissipation.
+150. **S_modular** (candidate, not embedded; toe_meta_study_recent.md C5; Feruglio 2017, Novichkov-Penedo-Petcov 2021): modular flavour symmetry gets mass hierarchies as powers of the distance of a modulus τ from the fixed point τ = ω = e^(2πi/3), whose residual symmetry is our 120° (L6). Candidate route for HC: «a ratio of neighbouring masses equals a power of the act's distance from its 120° fixed point». Rule, failure condition and the five conditions of Step 222 first, before any number; primary not yet opened.
 
 ## Sources
 

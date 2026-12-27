@@ -29,6 +29,7 @@ const moduleRoute = (slug: string): string => {
 export type VillagePlaceKey =
   | "reception"
   | "house"
+  | "waterfall"
   | "quest-board"
   | "oracle"
   | "cafe"
@@ -229,6 +230,21 @@ export const VILLAGE_PLACES: VillagePlace[] = [
     y: 30,
     side: "left",
     labelDy: 12,
+  },
+  {
+    key: "waterfall",
+    element: "water",
+    name: "Waterfall",
+    line: "Your Uniqueness in one sentence.",
+    to: "/village/waterfall",
+    rule: {
+      opens: "find-top-talent",
+      closed: { event: TOP_TALENT_SAVED, inside: "your Uniqueness", key: "village.closed.waterfall" },
+    },
+    image: "/game/village/waterfall-chest.png",
+    alt: "A closed treasure chest by the waterfall",
+    x: 22,
+    y: 30,
   },
   {
     key: "fire-circle",

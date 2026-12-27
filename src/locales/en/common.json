@@ -3825,6 +3825,13 @@
         "lineReturningNamed": "Welcome back, {{name}}. Discover your uniqueness.",
         "alt": "A grand marble stair lined with lanterns and candles rises to a welcoming arched doorway glowing warm gold, a crystal dodecahedron shining above it in the night sky"
       },
+      "waterfall": {
+        "name": "Waterfall",
+        "line": "Your Uniqueness in one sentence.",
+        "alt": "A closed treasure chest by the waterfall",
+        "open": "Open the chest",
+        "empty": "You haven’t saved your Uniqueness sentence yet."
+      },
       "house": {
         "name": "Home",
         "line": "Your crystal, mission and save file.",
@@ -3881,6 +3888,7 @@
       }
     },
     "closed": {
+      "waterfall": "Save your top talent first",
       "house": "Opens when your top talent is saved to your account. Inside: your crystal, mission and save file.",
       "quest-board": "Opens when your top talent is saved to your account. Inside: your next quest.",
       "cafe": "Opens when your mission is saved. Inside: people to meet, professionally or simply.",
@@ -10035,6 +10043,7 @@
       "do": {
         "reception": "Find your top talent.",
         "house": "See your crystal, mission and save file.",
+        "waterfall": "Open your treasure chest.",
         "quest-board": "Pick your next quest.",
         "cafe": "Meet people, professionally or simply.",
         "coworking": "Find partners for the work.",

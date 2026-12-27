@@ -37,6 +37,7 @@ const academyObjects = (): string[] =>
  */
 export const PLACE_OBJECTS: Record<VillagePlaceKey, readonly string[]> = {
   reception: ["find-top-talent"],
+  waterfall: ["find-top-talent"],
   house: ["discover-mission", "assess-qol", "map-assets"],
   "quest-board": ["webinar", "mastermind", "mastery-practice", "first-price", "first-sale"],
   oracle: ["find-top-talent", "discover-mission", "map-assets"],

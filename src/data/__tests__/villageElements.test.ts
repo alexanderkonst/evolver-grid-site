@@ -17,7 +17,7 @@ describe("village elements (§25.14)", () => {
     const byElement = (el: ElementKey) => VILLAGE_PLACES.filter((p) => p.element === el).map((p) => p.key);
     expect(byElement("ether")).toEqual(["reception", "house", "quest-board"]);
     expect(byElement("air")).toEqual(["oracle"]);
-    expect(byElement("water")).toEqual(["cafe", "coworking"]);
+    expect(byElement("water")).toEqual(["cafe", "coworking", "waterfall"]);
     expect(byElement("fire").sort()).toEqual(["academy", "fire-circle"]);
     expect(byElement("earth")).toEqual(["workshop", "market", "town-hall"]);
     for (const p of VILLAGE_PLACES) expect(placeElement(p).key).toBe(p.element);
