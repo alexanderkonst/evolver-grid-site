@@ -125,8 +125,8 @@ for (const size of SIZES) {
       if (size.phone) await expect(page.getByTestId("hall-row")).toContainText(w.closed);
 
       // 2: the village's own places are untouched: twelve pins (the Waterfall, #956, is the twelfth), one glow, and the hall is not the glow.
-      // The Town Hall pin (row 32 slice 2, .vl-townhall-pin) is a link to the Hall of Fame, not a place, so it is not counted either.
-      await expect(page.locator(".vl-pins > li:not(.vl-hall-pin):not(.vl-townhall-pin)")).toHaveCount(12);
+      // The Town Hall pin (row 32 slice 2, .vl-townhall-pin) is a link to the Hall of Fame, and the Collectives pin (row 33 slice 2, .vl-collectives-pin) is a link to the Collectives house: neither is a place, so neither is counted.
+      await expect(page.locator(".vl-pins > li:not(.vl-hall-pin):not(.vl-townhall-pin):not(.vl-collectives-pin)")).toHaveCount(12);
       await expect(page.locator('.vl-pins > li[data-place-state="next"]')).toHaveCount(1);
       await expect(pin).not.toHaveAttribute("data-place-state", "next");
 

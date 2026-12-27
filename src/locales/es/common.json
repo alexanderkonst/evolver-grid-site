@@ -7,7 +7,8 @@
     "build": "Qué construimos",
     "chat": "Chat",
     "forum": "Abrir el foro común",
-    "empty": "Aún no tienes un colectivo.",
+    "empty": "Los colectivos se reúnen aquí. Los socios se buscan en Co-working.",
+    "pin": "Casa de colectivos",
     "find": "Buscar socios en Co-working",
     "guide": "Estamos creando una guía de talleres locales.",
     "maya": {

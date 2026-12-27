@@ -115,6 +115,17 @@ const TreasureChestMark = () => (
   </svg>
 );
 
+/** Row 33 slice 2: the Collectives house pin, on the coast left of the compounds. A plain gold marker until the palapa is painted. */
+const COLLECTIVES_SPOT = { x: 5, y: 62 } as const;
+const COLLECTIVES_ROOM = "/village/collectives";
+
+const CollectivesMark = () => (
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style={{ flex: "none", color: "#F3E6C4", filter: "drop-shadow(0 0 5px rgba(240,194,127,0.8))" }}>
+    <path d="M14 3 25 23H3L14 3Z" fill="#B8873F" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M11 23v-6h6v6" fill="#6B4720" stroke="currentColor" strokeWidth="1.2" />
+  </svg>
+);
+
 const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
@@ -802,6 +813,18 @@ const Village = () => {
                     );
                   })}
                   <ExcaliburHallPin hall={hallShown} mobile={mobile} onOpen={openHall} active={active === VILLAGE_PLACES.length} onSelect={() => select(VILLAGE_PLACES.length)} buttonRef={(el) => { pinRefs.current[VILLAGE_PLACES.length] = el; }} />
+                  <li className="vl-pin vl-collectives-pin" data-testid="collectives-pin" style={{ left: `${COLLECTIVES_SPOT.x}%`, top: `${COLLECTIVES_SPOT.y}%` }}>
+                    {/* A real link on the phone too (the other pins are dots there): the list below has no row for this room. */}
+                    <Link
+                      className="vl-pin__link"
+                      to={COLLECTIVES_ROOM}
+                      data-testid="collectives-pin-link"
+                      style={{ pointerEvents: "auto", minWidth: 44, zIndex: 2 }}
+                    >
+                      <CollectivesMark />
+                      <span className="vl-pin__name" style={{ color: "#F3E6C4", background: "rgba(4,26,47,0.88)", ...(mobile ? { position: "absolute", left: -4, top: 36, width: 110, boxSizing: "border-box", whiteSpace: "normal", fontSize: 10, letterSpacing: "0.08em", lineHeight: 1.5 } : {}) }}>{t("collectiveRoom.pin")}</span>
+                    </Link>
+                  </li>
                   {/* Row 32 slice 2: the Town Hall pin on the hill behind the main compound (docs/tasks/R32.md, pin ≈ x 63, y 20).
                       It opens the Hall of Fame page (phone: another spot, see TOWN_HALL_PIN_PHONE). It is not a place (no state, no lock, no keyboard-arrow slot): one link,
                       44 px tall and wide, tappable on the phone too (the dots there are not, so pointer-events is set here; z-index 1 is what

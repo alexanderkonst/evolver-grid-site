@@ -7,7 +7,8 @@
     "build": "What we build",
     "chat": "Chat",
     "forum": "Open the shared forum",
-    "empty": "You don’t have a collective yet.",
+    "empty": "Collectives gather here. Partners are found in Co-working.",
+    "pin": "Collectives house",
     "find": "Find partners in Co-working",
     "guide": "We’re making a guide to local workshops.",
     "maya": {
