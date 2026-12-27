@@ -674,11 +674,14 @@ type EntryPath = "match" | "build" | null;
 function QuizMiniArc({
     stage,
     stageNames,
+    stageLabel,
     retakeLabel,
     onRetake,
 }: {
     stage: number;
     stageNames: Record<string, string>;
+    /** «Stage 4 of 7» in the player's language (judge FAIL row 28: it stayed English on RU/ES). */
+    stageLabel: string;
     retakeLabel: string;
     onRetake: () => void;
 }) {
@@ -687,7 +690,7 @@ function QuizMiniArc({
 
     return (
         <div className="pt-1 pb-0.5">
-            <div className="flex items-center gap-1" aria-label={`Stage ${stage} of 7`}>
+            <div className="flex items-center gap-1" aria-label={stageLabel}>
                 {stages.map((n) => (
                     <span
                         key={n}
@@ -806,6 +809,7 @@ const buildJourneySections = (
                   <QuizMiniArc
                       stage={linkedQuizResult!.stage}
                       stageNames={quizStageNames}
+                      stageLabel={t("today.stageOf", { current: linkedQuizResult!.stage, total: 7 })}
                       retakeLabel={t("rail.journey.quizStep0.retake")}
                       onRetake={onRetakeQuiz}
                   />

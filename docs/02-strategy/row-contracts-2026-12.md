@@ -1,6 +1,6 @@
 # Row contracts: December sequence (2026-12)
 
-`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.3 · Roadmap row 15 (a), issue #766`
+`Template: autopilot-button §1.2 (honest judge) + shift-offer §1b (rule 11) · Version: v0.4 · Roadmap row 15 (a), issue #766`
 
 One line per open row of the «December sequence» table in [roadmap.md](./roadmap.md), in rule 11 form (**Когда · Было: мог · Стало: могу**), plus the acceptance checks the judge reads. The table cells are not edited; this file sits beside them. The judge ([autopilot-button.md §1.2](../templates/autopilot-button.md)) checks the contract and the six Bar conditions before any row becomes «done». Whoever builds a row never judges it.
 
@@ -8,6 +8,33 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - **Rows already done** (0, 2a, 2b, 3) are not listed; they keep the status they have.
 - **Bar 6 (live walk)** applies to everything a person sees. For rows that are docs only, the judge writes «6: not applicable, docs only» and checks the files.
 - **Hold list** ([autopilot-button.md §2](../templates/autopilot-button.md)) holds for every row: nothing sent, no Stripe, no private data copied here.
+
+---
+
+## Coverage index (row 15, issue #968)
+
+Every open row of the table that the audit of 2026-12-27 named has one contract line («Когда · Было: мог · Стало: могу») and its acceptance checks below, by row id. Rows 1 to 30 outside this list have theirs in the sections that follow. «Checks» counts the bullets under «Acceptance checks» in the section.
+
+| Row | Name | Contract | Checks | Section |
+|---|---|---|---|---|
+| 8b | Order in the spaces | yes | 6 | [Row 8b](#row-8b--order-in-the-spaces) |
+| 8d | Treasure at the waterfall | yes | 4 | [Row 8d](#row-8d--treasure-at-the-waterfall) |
+| 8e | Creating villages | yes | 3 | [Row 8e](#row-8e--creating-villages) |
+| 10 | Guided play script for Sasha's walk | yes | 4 | [Row 10](#row-10--guided-play-script-for-sashas-walk) |
+| 11 | January prep, no sending | yes | 4 | [Row 11](#row-11--january-prep-no-sending) |
+| 12 | Polish layers | yes | 5 | [Row 12](#row-12--polish-layers) |
+| 19 | Equilibrium clock: Sasha's final etalon, all places | yes | 5 | [Row 19](#row-19--equilibrium-clock-sashas-final-etalon-all-places) |
+| 21 | Course packaging etalon: Intro and Outro for every course | yes | 8 | [Row 21](#row-21--course-packaging-etalon-intro-and-outro-for-every-course) |
+| 26 | Site logo from our hand-drawn logos, in gold | yes | 6 | [Row 26](#row-26--site-logo-from-our-hand-drawn-logos-in-gold) |
+| 28 | One stone: pyramid stone + neon stone | yes | 5 | [Row 28](#row-28--one-stone-pyramid-stone--neon-stone) |
+| 29 | Treasure ritual at the waterfall: map place + close-up | yes | 6 | [Row 29](#row-29--treasure-ritual-at-the-waterfall-map-place--close-up) |
+| 30 | One-button UBB business artifacts beside the readiness answers | yes | 8 | [Row 30](#row-30--one-button-ubb-business-artifacts-beside-the-readiness-answers) |
+| 31 | Violet haze: Ether's breath at threshold hours | yes | 5 | [Row 31](#row-31--violet-haze-ethers-breath-at-threshold-hours) |
+| 32 | Town Hall with the Hall of Fame inside | yes | 6 | [Row 32](#row-32--town-hall-with-the-hall-of-fame-inside) |
+| 33 | Founder collectives house on the beach | yes | 6 | [Row 33](#row-33--founder-collectives-house-on-the-beach) |
+| 34 | Subtle animation of game locations and maps | yes | 7 | [Row 34](#row-34--subtle-animation-of-game-locations-and-maps) |
+| 35 | Two doors at the Entry Portal: AI and Uniqueness readiness before the chest | yes | 7 | [Row 35](#row-35--two-doors-at-the-entry-portal-ai-and-uniqueness-readiness-before-the-chest) |
+| 36 | Infographics of the Theory of Everything, full series | yes | 7 | [Row 36](#row-36--infographics-of-the-theory-of-everything-full-series) |
 
 ---
 
@@ -348,6 +375,74 @@ One line per open row of the «December sequence» table in [roadmap.md](./roadm
 - The model run stays off for real players until Sasha's model-key and money decision; until then it is checked on a test account, and the row says how a judge gets one.
 - Evidence for a judge who cannot write profile data: an e2e run on a test account against the live site with screenshots (desktop and phone 390) on #877.
 - **Judge:** a separate judge agent; the build is accepted by evidence on a test account, Sasha's verdict on real founders stays outside the judge.
+
+## Row 31 · Violet haze: Ether's breath at threshold hours
+**Когда** я смотрю на Деревню утром или на закате · **Было:** мог видеть долину за деревней ясной и пустой · **Стало:** могу видеть лавандовую дымку низко в складках джунглей, гуще к ущелью водопада, и она не мешает ни одному месту на карте.
+
+**Acceptance checks** (from the row and its card [R31](../tasks/R31.md))
+- (a) Morning and golden renders show the haze; day shows none; Lunar night shows it faint.
+- (b) The haze is a layer over the existing renders only: zero pixel change outside each layer's mask; same camera, sun and sea ([continuity rail](../specs/village/violet-haze/README.md)).
+- (c) Pins, labels and taps on the map work as before; phone and desktop.
+- The six Bar checks, walked live. State of the row when written: morning and golden live, the Lunar night layer is not yet painted (check (a) stays open until it is).
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 32 · Town Hall with the Hall of Fame inside
+**Когда** я хочу увидеть, кого Деревня чтит, и кто здесь уже сдвинулся · **Было:** мог видеть на карте только торговые и рабочие места · **Стало:** могу найти на холме за главным комплексом Ратушу, открыть её и войти в главный зал, Зал славы.
+
+**Acceptance checks** (from the row and its card [R32](../tasks/R32.md))
+- (a) The Town Hall is visible on every light of the map, restored (no soot), on the hill behind the main compound; nothing else on the map moved (zero pixel change outside the layer mask; same camera, sun and sea).
+- (b) A pin opens the hall page; the inside hall scene is shown; the Hall of Fame is its main hall.
+- (c) Who the hall honours is Evolver's guess in the card, marked *(guess)*; Sasha's call comes later and is not decided by the builder or the judge.
+- RU/EN/ES; phone and desktop; the six Bar checks, walked live.
+- Waits on 8b and 8e (spaces nest under buildings).
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 33 · Founder collectives house on the beach
+**Когда** мой коллектив фаундеров сложился · **Было:** мог искать партнёров в Коворкинге, но у собравшегося коллектива не было своего дома · **Стало:** могу найти на отдельном пляже слева от деревни треугольную бамбуковую палапу, открыть комнату своего коллектива и увидеть участников, общий чат и то, что мы строим.
+
+**Acceptance checks** (from the row and its card [R33](../tasks/R33.md))
+- (a) The triangular palapa is visible on every light of the map, on its own beach left of the village and further along the coast; at night warm uplit palms and blue spheres; nothing else on the map moved (zero pixel change outside the layer mask; same camera, sun and sea).
+- (b) A pin opens the collective room; a test collective sees its members, the shared chat and what it builds; RU/EN/ES.
+- (c) Co-working stays the place to find partners; the house is only for a collective that has formed.
+- Phone and desktop; the six Bar checks, walked live.
+- Waits on 7 (forum, chat) and 8e.
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 34 · Subtle animation of game locations and maps
+**Когда** я смотрю на карту и места игры · **Было:** мог видеть их застывшей картинкой · **Стало:** могу видеть тихое живое движение: прибой и брызги на скалах, плывущую дымку, падающий водопад с меняющимся золотым светом, мерцание огней пальм ночью, растущий свет сундука при открытии, и это не меняет дизайн.
+
+**Acceptance checks** (from the row and its card [R34](../tasks/R34.md))
+- (a) Each motion named in the row is visible, slow and quiet.
+- (b) Reduced-motion setting turns every motion off.
+- (c) Light on phones: no visible jank on a phone-size viewport.
+- (d) The still frame is identical to the static render outside the moving masks (layers only, same camera, sun and sea).
+- The six Bar checks, walked live, phone and desktop.
+- Starts only after the rest of the table (rows 0–33); Sasha's wording: «На после выполнения остального в декабрьском роадмэпе».
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 35 · Two doors at the Entry Portal: AI and Uniqueness readiness before the chest
+**Когда** я подхожу ко входному порталу перед сундуком · **Было:** мог получить красиво обставленный сундук, который оборачивался пшиком, если я не знал себя или ИИ не знал меня · **Стало:** могу ответить двумя касаниями, как я живу с ИИ и как я знаю себя, и получить дверь по моему состоянию: подготовку, тест Зоны Гения с путём ИИ, или открытый сундук.
+
+**Acceptance checks** (from the row and its card [R35](../tasks/R35.md))
+- (a) A new test account sees the two questions at the Entry Portal; each is one tap with seven phenomenological choices; answers are saved.
+- (b) Routing: low self-knowledge → Preparation (base course; read MBTI, Enneagram, Human Design; Quality of Life test; come back in one moon); self-knowledge but an AI that does not know them → our Zone of Genius test + the AI path; both ready → the chest opens (row 29). Three test accounts land on the three doors; the chest stays closed with the right line for the first two.
+- (c) The Preparation door: one moon later the chest re-offers.
+- (d) Quality of Life test sits after the base course.
+- (e) `/game/chest` loads on the live site (the earlier FAIL: it did not load while the migration was unapplied); RU/EN/ES; phone and desktop; reduced motion respected.
+- The six Bar checks, walked live: signed out as a first-time player (does the person reach the doors from the front) and signed in as a tester.
+- **Judge:** a separate judge agent with an independent browser reviewer.
+
+## Row 36 · Infographics of the Theory of Everything, full series
+**Когда** человек впервые встречает Теорию Всего · **Было:** мог только читать длинную формальную запись · **Стало:** могу за минуту пролистать серию карточек и понять цепочку от точки до вещества, видя, где доказано, а где прочтение.
+
+**Acceptance checks** (from the row; the row's own Accept, in one list)
+- (a) The four grey lunar cards of 2026-12-24 are in [book/one-act/](../assets/infographics/book/one-act/), listed in BOOK.md, and in book.yaml as the chapter «One Act (Theory of Everything)».
+- (b) One card per formalization step 154–167 and one per layer L0–L10, each built from the plain layer ([universal_ontology_plain.md](../01-vision/universal_ontology_plain.md)): one everyday picture per step.
+- (c) Each card says in words what is proved, what is our reading, what is open; every claim matches the record's registers.
+- (d) Style: v4 lunar engine, grayscale only, changing nothing else; readable by a physicist, a mathematician and a smart schoolchild. EN first, RU next.
+- Bar 6: the cards are looked at in the Book on phone and desktop, not only as files.
+- Waits on 17 (judge PASS) and the plain layer.
+- **Judge:** a separate judge agent; docs and images checked as a document, claims checked against the record.
 
 ---
 

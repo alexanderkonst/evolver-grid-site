@@ -34,7 +34,40 @@ describe("ExcaliburStone", () => {
   });
 });
 
+describe("ExcaliburStone: one real stone (row 28, judge FAIL 2026-12-26)", () => {
+  it("draws the one built stone photo, not the two old layers", () => {
+    const html = renderToStaticMarkup(<ExcaliburStone view={stoneView([])} alt="x" />);
+    expect(html).toContain('href="/excalibur/stone.webp"');
+    expect(html).not.toContain("pyramid-stone.webp");
+    expect(html).not.toContain("neon-stone.webp");
+    expect(html).not.toContain("mix-blend-mode");
+  });
+  it("shows no dashed sketch: no dashed strokes, and the stone waits hidden until its photo has loaded", () => {
+    const html = renderToStaticMarkup(<ExcaliburStone view={stoneView([row("A")] as never)} alt="x" />);
+    expect(html).not.toContain("stroke-dasharray");
+    expect(html).toContain('data-loaded="false"');
+    expect(html).toContain("opacity:0");
+  });
+  it("draws a lit-metal sword (gradients), not flat grey polygons", () => {
+    const html = renderToStaticMarkup(<ExcaliburStone view={stoneView([])} alt="x" />);
+    expect(html).toContain('data-sword="in"');
+    expect(html).toMatch(/fill="url\(#[^)]*-blade\)"/);
+    expect(html).not.toContain("<polygon");
+    const drawn = renderToStaticMarkup(<ExcaliburStone view={stoneView([])} alt="x" drawn />);
+    expect(drawn).toContain('data-sword="out"');
+    expect(drawn).toContain('data-stone-state="drawn"');
+    expect(drawn).toContain('data-seam="open"');
+  });
+});
+
 describe("ExcaliburStoneSection", () => {
+  it("carries the page's one H1 when asked, an H2 by default", () => {
+    mockLang = "ru";
+    mockState = { rows: [], status: "ready" };
+    expect(renderToStaticMarkup(<ExcaliburStoneSection />)).toMatch(/<h2 id="excalibur-stone-title"/);
+    const h1 = renderToStaticMarkup(<ExcaliburStoneSection titleAs="h1" />);
+    expect(h1).toMatch(/<h1 id="excalibur-stone-title"[^>]*>Камень<\/h1>/);
+  });
   it("shows four signals in plain Russian with the evidence verbatim, two cracks for A and B logged", () => {
     mockLang = "ru";
     mockState = { rows: [row("A", "Помогаю врачам вернуть голос"), row("B", "Маша: «это ты»")], status: "ready" };

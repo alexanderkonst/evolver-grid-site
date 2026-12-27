@@ -249,6 +249,8 @@
     "excaliburLoadingSubtitle": "One clear offer, one path forward...",
     "excaliburEmptyTitle": "No unique offer yet",
     "excaliburEmptyBody": "Craft your unique offer to view it here.",
+    "excaliburEmptyCreate": "Create Offer",
+    "excaliburEmptyBack": "Back",
     "seoTitle": "Top Talent Reveal — Free in 5 minutes",
     "seoDescription": "A guided reveal that names your top talent with a specificity higher than any personality test. Free, takes 5 minutes, runs in your AI.",
     "receptionLine": "Reception knows every light in the village. Yours is next.",
@@ -4085,6 +4087,11 @@
         "name": "My Artifacts",
         "result": "everything you have saved",
         "closed": "Opens when your top talent is saved to your account. Inside: everything you have saved."
+      },
+      "uniqueness": {
+        "name": "Your Uniqueness",
+        "result": "your one sentence, kept in the chest",
+        "closed": "Opens when your top talent is saved to your account. Inside: your one sentence, kept in the chest."
       },
       "settings": {
         "name": "Settings",

@@ -12,44 +12,62 @@ import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { saveResonanceRating } from "@/lib/saveResonanceRating";
 import BackButton from "@/components/BackButton";
 import ExcaliburStoneSection from "@/components/excalibur/ExcaliburStoneSection";
+import StoneGuestNote from "@/components/excalibur/StoneGuestNote";
+import { useSessionUserId } from "@/hooks/useSessionUserId";
+import { toLineLang } from "@/lib/uniquenessLine";
+
+/**
+ * The Excalibur page: the one stone first, for everyone, then the player's offer beside it.
+ * Judge FAIL row 28 (2026-12-26): a guest is no longer sent to sign-in, they see the same stone view with a
+ * one-line sign-in note; the stone never waits behind a page loader; the page carries one H1 (the stone's
+ * title, or the offer's own H1 once there is an offer); the empty-state buttons speak RU/EN/ES.
+ */
 
 const ExcaliburView = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const userId = useSessionUserId();
   const [excalibur, setExcalibur] = useState<ExcaliburData | null>(null);
   const [loading, setLoading] = useState(true);
   const [profileId, setProfileId] = useState<string | null>(null);
+  const guest = userId === null;
+  const lang = toLineLang(i18n?.resolvedLanguage ?? i18n?.language);
 
   useEffect(() => {
+    // A guest has no saved offer and must not get a profile made for them by just looking.
+    if (!userId) return;
+    let live = true;
     const load = async () => {
       const { excalibur: savedExcalibur } = await loadSavedData();
-      setExcalibur(savedExcalibur);
       const pid = await getOrCreateGameProfileId().catch(() => null);
+      if (!live) return;
+      setExcalibur(savedExcalibur);
       if (pid) setProfileId(pid);
       setLoading(false);
     };
     load();
-  }, []);
+    return () => {
+      live = false;
+    };
+  }, [userId]);
 
-  if (loading) {
-    return (
-      <GameShellV2>
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <PremiumLoader size="lg" />
-        </div>
-      </GameShellV2>
-    );
-  }
+  const back = t("zogEntry.excaliburEmptyBack");
 
   return (
     <GameShellV2>
       {excalibur && (
         <div className="px-4 pt-6">
-          <BackButton to="/game/me" />
+          <BackButton to="/game/me" label={back} />
         </div>
       )}
-      <ExcaliburStoneSection />
-      {excalibur ? (
+      <ExcaliburStoneSection titleAs={excalibur ? "h2" : "h1"} />
+      {guest ? (
+        <StoneGuestNote lang={lang} returnTo="/zone-of-genius/excalibur" />
+      ) : loading ? (
+        <div className="flex items-center justify-center py-8" data-testid="excalibur-offer-loading">
+          <PremiumLoader size="md" />
+        </div>
+      ) : excalibur ? (
         <ExcaliburDisplay
           excalibur={excalibur}
           profileId={profileId ?? undefined}
@@ -60,19 +78,19 @@ const ExcaliburView = () => {
           showProductBuilderButton={true}
         />
       ) : (
-        <div className="flex flex-col items-center text-center px-4 pt-4 pb-8 max-w-xl mx-auto">
-          <Sword className="w-10 h-10 text-violet-400 mb-3" />
-          <h1 className="text-2xl font-semibold text-[#2c3150] mb-2">
+        <div className="flex flex-col items-center text-center px-4 pt-4 pb-8 max-w-xl mx-auto" data-testid="excalibur-offer-empty">
+          <Sword className="w-10 h-10 text-violet-400 mb-3" aria-hidden="true" />
+          <h2 className="text-2xl font-semibold text-[#2c3150] mb-2">
             {t("zogEntry.excaliburEmptyTitle")}
-          </h1>
+          </h2>
           <p className="text-[rgba(44,49,80,0.7)] mb-6">
             {t("zogEntry.excaliburEmptyBody")}
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Button onClick={() => navigate("/zone-of-genius/entry")}>
-              Create Offer
+              {t("zogEntry.excaliburEmptyCreate")}
             </Button>
-            <BackButton to="/game/me" />
+            <BackButton to="/game/me" label={back} />
           </div>
         </div>
       )}

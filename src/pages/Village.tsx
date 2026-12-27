@@ -108,7 +108,7 @@ const HOUSE_PLACE = "house";
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
 const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
-const canVisitClosed = (p: VillagePlace) => p.key === "waterfall" || hasOpenDoor(p);
+const canVisitClosed = (p: VillagePlace) => hasOpenDoor(p);
 /**
  * Where a tap on a place leads. A closed place with an open door (the Market's Shop) leads straight through the door:
  * one tap from the map to the Shop's hall, not a second one through the Market's hall (roadmap row 8).
@@ -475,6 +475,9 @@ const Village = () => {
   const placeSrc = useSceneSrc(lastPlace?.image ?? "");
   const pinRefs = useRef<(HTMLElement | null)[]>([]);
   const enterRef = useRef<HTMLAnchorElement>(null);
+  // Row 8d/29: the Waterfall's one action opens the chest in place and shows the player's Uniqueness sentence.
+  const [chestOpen, setChestOpen] = useState(false);
+  useEffect(() => { if (!place) setChestOpen(false); }, [place]);
   // Particles left here by earlier players (WP-17). Follows the last scene so they fade with it.
   const particles = useVillageParticles(lastPlace?.key ?? null);
   // The others here now, as anonymous lights (WP-21). This tab appears with its soul /
@@ -685,11 +688,7 @@ const Village = () => {
                       <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false} disabled={shown[i] === "closed" && canVisitClosed(p) ? false : undefined}>
                         {/* The building's windows: how much light this place has for the player now. */}
                         <span className="vl-window" aria-hidden="true" />
-                        {mobile && p.key === "waterfall" ? (
-                          <Link className="vl-pin__link vl-waterfall" to={p.to} aria-label={placeName(p)}>
-                            <span className="vl-dot ps-fade" aria-hidden="true" />
-                          </Link>
-                        ) : mobile ? (
+                        {mobile ? (
                           // Mobile: the list below is the menu; dots only mark the buildings.
                           <span className="vl-pin__link" aria-hidden="true">
                             <span className="vl-dot ps-fade" />
@@ -898,6 +897,8 @@ const Village = () => {
                     transformOrigin: sceneObjectPosition(lastPlace),
                   }}
                 />
+                {/* Row 8d: the key effect, sun through the spray lighting the chest gold from behind (CSS only). */}
+                {lastPlace.key === "waterfall" ? <span className="vl-chest-glow" aria-hidden="true" /> : null}
                 {/* The objects of this place: earned ones in iridescent hues, the rest a faint trace. */}
                 {lastObjects.length > 0 ? (
                   <ul className="vl-objects" aria-hidden="true">
@@ -914,6 +915,18 @@ const Village = () => {
               }
               line={lastLine}
               action={
+                lastPlace.key === "waterfall" ? (
+                  chestOpen ? null : sheet.uniquenessPhrase ? (
+                    <button type="button" className="vl-enter" onClick={() => setChestOpen(true)}>
+                      {tr(t, "village.place.waterfall.open", "Open the chest")}
+                    </button>
+                  ) : (
+                    // Row 35: no sentence yet, so the chest asks its two questions and routes the player.
+                    <Link className="vl-enter" to="/game/chest">
+                      {tr(t, "village.place.waterfall.open", "Open the chest")}
+                    </Link>
+                  )
+                ) : (
                 <Link
                   ref={enterRef}
                   className={`vl-enter${lastPending ? " is-pending" : ""}`}
@@ -930,6 +943,7 @@ const Village = () => {
                 >
                   {startGame && lastPlace.key === "reception" ? tr(t, "intro.startGame", "START GAME") : tr(t, "village.enter", "ENTER")}
                 </Link>
+                )
               }
               after={
                 <>
@@ -951,6 +965,7 @@ const Village = () => {
                 // With a result on this device it is «Keep your light lit»; a returning resident can
                 // still sign in and come back.
                 lastState === "closed" && !lastDoor && !lastPending && move && moveCopy && signedIn !== null ? (
+                  <>
                   <ClosedNextMove
                     key={guestResult ? "save" : "move"}
                     hasResult={signedIn === false && guestResult}
@@ -960,11 +975,17 @@ const Village = () => {
                     onGo={(e) => leave(() => navigate(move.to), e)}
                     signInTo={signedIn === false ? `/auth?redirect=${encodeURIComponent(lastPlace.to)}` : null}
                   />
+                  {lastPlace.key === "waterfall" ? <ChestDoorLink withLine={false} /> : null}
+                  </>
                 ) : undefined
               }
             >
               <h2>{placeName(lastPlace)}</h2>
-              {lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
+              {lastPlace.key === "waterfall" && chestOpen && lastState !== "closed" ? (
+                <p className="vl-place__line vl-place__sentence" role="status">
+                  {sheet.uniquenessPhrase || tr(t, "village.place.waterfall.empty", "You haven’t saved your Uniqueness sentence yet.")}
+                </p>
+              ) : lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
               {lastPlace.key === "reception" ? <ChestDoorLink /> : null}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}

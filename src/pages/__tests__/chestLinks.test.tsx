@@ -4,18 +4,11 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Row 35 judge FAIL 2026-12-26: the chest had no door from the game. The Waterfall (the chest's
- * place in the Village) and the Entry Portal link to /game/chest; the chest page names the AI step.
+ * Row 35 judge FAIL 2026-12-26: the chest had no door from the game. The Entry Portal links to /game/chest
+ * and the chest page names the AI step. The Waterfall room's own door is covered in e2e/tests/waterfall-956.spec.ts.
  */
-const sheet = vi.hoisted(() => ({
-  topTalent: null as string | null,
-  uniquenessPhrase: null as string | null,
-  isLoading: false,
-  get chain() { return [{ id: "find-top-talent", done: !!this.topTalent }]; },
-}));
 const lang = vi.hoisted(() => ({ code: "en" }));
 
-vi.mock("@/hooks/useCharacterSheet", () => ({ useCharacterSheet: () => sheet }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string) => key,
@@ -23,39 +16,16 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 
-import Waterfall from "@/pages/Waterfall";
 import { ChestAIPath, ChestDoorLink, ChestThen } from "@/components/game/ChestPath";
 
 const wrap = (ui: React.ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
 afterEach(() => {
   cleanup();
-  sheet.topTalent = null;
-  sheet.uniquenessPhrase = null;
-  sheet.isLoading = false;
   lang.code = "en";
 });
 
-describe("chest door from the village (row 35)", () => {
-  it("Waterfall without a Uniqueness sentence leads the open button to /game/chest", () => {
-    sheet.topTalent = "Signal-to-Form Forging";
-    wrap(<Waterfall />);
-    const open = screen.getByRole("link", { name: "village.place.waterfall.open" });
-    expect(open.getAttribute("href")).toBe("/game/chest");
-  });
-
-  it("Waterfall closed (no top talent saved) still links to the chest", () => {
-    wrap(<Waterfall />);
-    expect(screen.getByRole("link", { name: "Go to the chest" }).getAttribute("href")).toBe("/game/chest");
-  });
-
-  it("Waterfall with a sentence keeps the reveal button", () => {
-    sheet.topTalent = "x";
-    sheet.uniquenessPhrase = "I am a lamp";
-    wrap(<Waterfall />);
-    expect(screen.getByRole("button", { name: "village.place.waterfall.open" })).toBeTruthy();
-  });
-
+describe("chest door from the Entry Portal (row 35)", () => {
   it.each([
     ["en", "Go to the chest", "chest"],
     ["ru", "К сундуку", "сундук"],

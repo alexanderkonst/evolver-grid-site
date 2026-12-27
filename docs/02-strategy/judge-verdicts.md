@@ -245,6 +245,17 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-26 22:10 MST · FAIL (fourth pass, after the Lovable build 7e265e7 published 21:25 MST)
+Checked: live site findyourtoptalent.com, independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). Village reached in 1 tap from home, /equilibrium in 2. /build/equilibrium and /game/me/overview redirect signed out, not judged.
+- **Contract (one clock in every place; lived part lit): FAIL.** Same clock in Village and /equilibrium: PASS. Lived part lit in all three cycles: not yet.
+- PASS now: three finishes and three backgrounds; exactly one amber dot in EN, RU, ES; moon sits in its inlay on the Moon ring; RU/ES strings in the clock translated; no «TOWN HALL» leak in the year tooltip text.
+- **FAIL: Year ring.** The outer ring is the Moon ring; the Year ring is the middle band and only about 4 to 8 percent is lit (signed out, no birthday set). Signed out the default must still read as the lived part lit; show the birthday-based year or a clear default.
+- **FAIL: Week ring.** Labels are right, but the ring runs Sunday-first; on Saturday Mon to Sat are lit and Sunday dark. The etalon is Monday to Sunday.
+- **FAIL: crown size.** Crown head about 36 px wide at /equilibrium (under 44); at Village size about 9×12 px, clickable but tiny. Add hit padding to 44×44.
+- **FAIL: year tooltip.** Wording is right in three languages, but nothing shows on hover and the year ring is covered by an svg.
+- **1 · Player path: PASS. 2 · Shift: n.a. 3 · Hidden initiation: n.a. 4 · Cult check: PASS. 5 · Design to the etalon bar: FAIL (year ring, week order, crown). 6 · Live walk: FAIL, desktop; phone not checked.**
+- **Fix:** (1) Year ring as the outer ring, lived part lit by the birthday, sensible signed-out default; (2) Week ring Monday to Sunday with lived days lit; (3) crown hit area at least 44×44 at every size; (4) year tooltip shows on hover; (5) set the row to «merged … waits on the judge». Big gain since the last pass: dots, moon, backgrounds and RU/ES are fixed.
+
 ### 2026-12-20 18:10 MST · FAIL (third pass, same reasons as the second)
 Checked: PR [#813](https://github.com/alexanderkonst/evolver-grid-site/pull/813) (merged 16:45 MST); live bundle carries it (`Your year, from your birthday`, `Moonlit clay`, `Clock finish` in assets/index-BOAmfRyW.js). Independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). /build/equilibrium and /game/me/overview redirect signed out, not judged.
 - **Contract (one clock in every place; lived part lit): FAIL.** Three finishes cycle from the crown: PASS. Three different backgrounds on /equilibrium: **PASS now** (cool blue-grey, warm sand, starfield). Open-Equilibrium icon at the Village: PASS.
