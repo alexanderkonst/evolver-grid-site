@@ -3684,6 +3684,15 @@
         "6": "Intending",
         "7": "Planning"
       },
+      "weekdayShort": {
+        "0": "Mon",
+        "1": "Tue",
+        "2": "Wed",
+        "3": "Thu",
+        "4": "Fri",
+        "5": "Sat",
+        "6": "Sun"
+      },
       "dayWord": {
         "0": "Envisioning",
         "1": "Action",
@@ -3699,7 +3708,7 @@
         "wheel": "Wheel clay",
         "dry": "Dry clay"
       },
-      "yearFrom": "Your year, from your birthday",
+      "yearFrom": "Your year from your birthday",
       "yearEmpty": "Add your birthday to see your year",
       "planet": {
         "Moon": "Moon",

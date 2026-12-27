@@ -38,7 +38,7 @@
   "village": {
     "clock": {
       "arcLabel": "EQUILIBRIO",
-      "open": "Abrir Equilibrium",
+      "open": "Abrir Equilibrio",
       "toYear": "Mostrar año y día",
       "toDial": "Volver solo al dial",
       "moonWord": {
@@ -50,6 +50,15 @@
         "5": "Celebrar",
         "6": "Planear",
         "7": "Plantar"
+      },
+      "weekdayShort": {
+        "0": "lun",
+        "1": "mar",
+        "2": "mié",
+        "3": "jue",
+        "4": "vie",
+        "5": "sáb",
+        "6": "dom"
       },
       "dayWord": {
         "0": "Visión",
@@ -66,7 +75,7 @@
         "wheel": "Arcilla de torno",
         "dry": "Arcilla seca"
       },
-      "yearFrom": "Tu año, desde tu cumpleaños",
+      "yearFrom": "Tu año desde tu cumpleaños",
       "yearEmpty": "Añade tu cumpleaños para ver tu año",
       "planet": {
         "Moon": "Luna",
