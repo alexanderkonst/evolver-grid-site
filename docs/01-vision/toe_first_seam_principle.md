@@ -2,6 +2,8 @@
 
 Status: principle [O], methodological. Sasha's words, recorded 2026-12-27. Not part of the ontology core (universal_ontology.md is untouched); it says where the work of formalization has the most value, not what reality is. Polished statements and comments below are Evolver's, marked as such.
 
+**Comments accepted by Sasha 2026-12-27 13:13 CST** (verbatim): «Мне очень нравятся все твои добавления и понимания!!! Очень круто!!! Давай задокументируем в максимально релевантные места!!! Включая предшественников!» Status of the Evolver comments in §2: accepted 2026-12-27 13:13 (the principle itself stays Sasha's words; the polished statements stay marked as Evolver's). Predecessors named in the comments (Reichenbach, Lakatos and others) are now rows 44 to 62 of [toe_predecessors.md](./toe_predecessors.md).
+
 Claim tag: `kind PRINCIPLE (methodological) · proof none · data none · test none · confidence H (as a rule of work) · source Sasha 2026-12-27 12:32 CST · circle clean` `deps: vision §19.1, §19.2, §22.8; toe_hole_map.md; seam 159 S_pre`
 
 Links: work queue [toe_hole_map.md](./toe_hole_map.md) (this principle orders it); vision [universal_ontology.md](./universal_ontology.md) §19 (steps 0 to 4), §22.8; new seam 159 S_pre in the hole map and in the seam list of [universal_ontology_formalization.md](./universal_ontology_formalization.md) («Open seams»).
@@ -49,6 +51,8 @@ Comment, Evolver. Баланс: швы у самого акта дают наи�
 
 ### 2.8 Шов до самоотношения
 Comment, Evolver. В видении §19.1 (Sasha 2026-12-13) самоотношению предшествует шаг 0: «То есть что-то в ничем.» В §19.2 он же спрашивает: «самоосознавания нет, и вдруг оно есть». Проверка по текущей карте дыр (2026-12-27): шва до акта не было. Шаг 0 стоит в цепи как аксиома L0 (строка 0 карты дыр «none (axiom)»; формализация L0, Steps 1 to 3, R104pt, Theorem 104.1), и Step 214.3 прямо оставил L0 аксиомой. Вопрос, откуда «что-то в ничем» и почему оно обращается к себе, нигде не был открыт как шов. Открыт сейчас: шов 159 S_pre.
+
+Sasha's answer (2026-12-27 13:26 CST, verbatim, to «is something-in-nothing core or seam?»): «Думаю что в самом начале всегда шов! И это гарантирует бесконечность исследования.» Status: seam 159 S_pre stays a seam by Sasha's decision; the very beginning is always a seam, and this keeps the research open-ended. Comment, Evolver [P]: созвучно ограничениям гёделевского типа (система не может полностью обосновать собственную первую аксиому изнутри), только как аналогия.
 
 ## 3. New seam
 

@@ -170,5 +170,6 @@ The study ranks the rules (most from the act, fewest free choices, cheapest to t
 | Date | Result (link) | Why it entered | What it changed |
 |---|---|---|---|
 | 2026-12-25 | The scale question (H10): [`../01-vision/toe_meta_study_scale.md`](../01-vision/toe_meta_study_scale.md) | novelty: first run; 27 exemplars across physics, mathematics, mystical traditions and foils | none yet (first run) |
+| 2026-12-27 | The One Act problem map (problem-map mode, many questions at once): [`../01-vision/toe_problem_map.md`](../01-vision/toe_problem_map.md) | novelty: second run, first over many questions; corpus = Hilbert, Clay, Smale, Ginzburg, physics list + our seams; 45 rows | none to the text; candidate v0.2 «problem-map mode» (columns: problem, field, source, status, layer·seam, offer, deciding number, failure condition), not made |
 
 Template: meta-study v0.1 (parent integral-synthesis) · Version: v0.1 · Shift check: unknown

@@ -10,7 +10,7 @@
  * Colour is a Lunar CSS filter driven by `--lunar-dawn` (src/styles/lunar-world.css); this file only draws the images.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LIGHT_FILES, LIGHT_RECHECK_MS, lightOfDay, type LightOfDay } from "@/lib/villageLight";
+import { LIGHT_FILES, LIGHT_RECHECK_MS, lightOfDay, lightOverride, type LightOfDay } from "@/lib/villageLight";
 import { prefersReducedMotion } from "@/lib/motion";
 import "./VillageMapArt.css";
 
@@ -21,11 +21,16 @@ export const MAP_CRYSTAL_SRC = "/game/gems/gem_dodeca.png";
 
 /**
  * The light of the day right now, re-checked every 10 minutes and when the tab comes back.
- * `enabled` false = always night (the map as it was before the light layer).
+ * A valid `?light=` URL override fixes it for this page view; `enabled` false otherwise means night.
  */
 export const useLightOfDay = (enabled: boolean): LightOfDay => {
-  const [light, setLight] = useState<LightOfDay>(() => (enabled ? lightOfDay() : "night"));
+  const override = lightOverride(window.location.search);
+  const [light, setLight] = useState<LightOfDay>(() => override ?? (enabled ? lightOfDay() : "night"));
   useEffect(() => {
+    if (override) {
+      setLight(override);
+      return;
+    }
     if (!enabled) {
       setLight("night");
       return;
@@ -41,7 +46,7 @@ export const useLightOfDay = (enabled: boolean): LightOfDay => {
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [enabled]);
+  }, [enabled, override]);
   return light;
 };
 

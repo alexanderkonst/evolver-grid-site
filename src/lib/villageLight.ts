@@ -13,6 +13,12 @@
 
 export type LightOfDay = "morning" | "day" | "golden" | "night";
 
+/** A valid `?light=` override for QA, or null when the URL should leave the local-time light alone. */
+export const lightOverride = (search: string): LightOfDay | null => {
+  const light = new URLSearchParams(search).get("light");
+  return light === "morning" || light === "day" || light === "golden" || light === "night" ? light : null;
+};
+
 /** The three new renders, same 1024×1024 geometry as the night map. Night is not here: it is the current map. */
 export const LIGHT_FILES = {
   morning: "/game/village/light/morning.webp",
