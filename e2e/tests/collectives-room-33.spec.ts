@@ -2,11 +2,14 @@ import { expect, test } from "@playwright/test";
 import en from "../../src/locales/en/common.json" with { type: "json" };
 import ru from "../../src/locales/ru/common.json" with { type: "json" };
 import es from "../../src/locales/es/common.json" with { type: "json" };
+import { signInAsMock } from "../helpers/signedIn";
 
 for (const [locale, { collectiveRoom: room }] of Object.entries({ en, ru, es })) {
   test(`Collectives house in ${locale}`, async ({ page }, testInfo) => {
     const width = testInfo.project.name === "phone" ? 390 : testInfo.project.name === "tablet" ? 360 : 1366;
     await page.setViewportSize({ width, height: 844 });
+    // Signed in: a guest sees the empty state instead (collectives-pin-33.spec.ts).
+    await signInAsMock(page);
     await page.addInitScript((lang) => localStorage.setItem("app-language", lang), locale);
     await page.goto("/village/collectives");
     await expect(page.getByRole("heading", { name: room.title })).toBeVisible();
