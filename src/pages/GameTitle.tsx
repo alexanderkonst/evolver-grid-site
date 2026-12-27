@@ -91,16 +91,18 @@ const SOLID_NAMES: Record<SolidName, string> = {
 
 const PATHS: {
   solid: SolidName;
+  /** Key under `intro.elements.*` in src/locales (the same five captions as the intro, in RU and ES). */
+  key: string;
   name: string;
   element: string;
   line: string;
   unique?: boolean;
 }[] = [
-  { solid: "cube", name: "Body", element: "Earth", line: "Vitality and foundation" },
-  { solid: "icosa", name: "Emotions", element: "Water", line: "Mastery of inner weather" },
-  { solid: "dodeca", name: "Uniqueness", element: "Ether", line: "Your unique gift, refracted into the world", unique: true },
-  { solid: "octa", name: "Mind", element: "Air", line: "Clarity and perception" },
-  { solid: "tetra", name: "Spirit", element: "Fire", line: "The fire that moves you" },
+  { solid: "cube", key: "body", name: "Body", element: "Earth", line: "Vitality and foundation" },
+  { solid: "icosa", key: "emotions", name: "Emotions", element: "Water", line: "Mastery of inner weather" },
+  { solid: "dodeca", key: "uniqueness", name: "Uniqueness", element: "Ether", line: "Your unique gift, refracted into the world", unique: true },
+  { solid: "octa", key: "mind", name: "Mind", element: "Air", line: "Clarity and perception" },
+  { solid: "tetra", key: "spirit", name: "Spirit", element: "Fire", line: "The fire that moves you" },
 ];
 
 /* ---------- Platonic solid geometry (vertices → edges by min distance) ---------- */
@@ -571,7 +573,7 @@ const TitleScreen = () => {
 
         <section className="gt-sec gt-fifth" id="fifth" aria-labelledby="gt-fifth-h">
           <div className="gt-center">
-            <h2 id="gt-fifth-h">You Are The Fifth Element</h2>
+            <h2 id="gt-fifth-h">{tr(t, "intro.fifthHeading", "You Are The Fifth Element")}</h2>
             <ul className="gt-paths">
               {PATHS.map((p, i) => (
                 <li key={p.solid} className={p.unique ? "is-unique" : undefined}>
@@ -593,11 +595,11 @@ const TitleScreen = () => {
                       reduceMotion={reduceMotion}
                     />
                   </div>
-                  <span className="gt-mono">{p.name}</span>
+                  <span className="gt-mono">{tr(t, `intro.elements.${p.key}.name`, p.name)}</span>
                   {/* Roast 2026-11-27: "Body · Earth" in text, not "BODYEARTH"; the dot is for text and readers only. */}
                   <span className="gt-sep">{" · "}</span>
-                  <span className="gt-mono gt-element">{p.element}</span>
-                  <p>{p.line}</p>
+                  <span className="gt-mono gt-element">{tr(t, `intro.elements.${p.key}.element`, p.element)}</span>
+                  <p>{tr(t, `intro.elements.${p.key}.line`, p.line)}</p>
                 </li>
               ))}
             </ul>
