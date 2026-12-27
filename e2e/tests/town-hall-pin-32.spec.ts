@@ -2,7 +2,7 @@ import { expect as baseExpect, type Locator, type Page } from "@playwright/test"
 import { coveredBy, expect, openGuest, shot, test } from "../helpers/guest";
 
 /**
- * Row 32 slice 2 (issue #1013): the Town Hall pin on the Village map, on the hill behind the main compound.
+ * Row 32 slices 2–3 (issue #1013): the Town Hall pin on the Village map, on the hill behind the main compound.
  *
  * Contract (rule 11): Когда игрок смотрит на карту деревни · Было: мог не знать, что есть Ратуша и Зал славы ·
  * Стало: могу нажать на пин на холме за главным комплексом и попасть на страницу Ратуши.
@@ -22,12 +22,13 @@ const SIZES = [
 ] as const;
 
 const LANGS = [
-  { code: "en", prefix: "", name: "Town Hall", title: "Town Hall · Hall of Fame" },
-  { code: "ru", prefix: "/ru", name: "Ратуша", title: "Ратуша · Зал славы" },
-  { code: "es", prefix: "/es", name: "Ayuntamiento", title: "Ayuntamiento · Salón de la Fama" },
+  { code: "en", prefix: "", name: "Town Hall", title: "Town Hall" },
+  { code: "ru", prefix: "/ru", name: "Ратуша", title: "Ратуша" },
+  { code: "es", prefix: "/es", name: "Ayuntamiento", title: "Ayuntamiento" },
 ] as const;
 
-const HALL_OF_FAME = "/village/town-hall/hall-of-fame";
+const PIN_HREF = "/village/town-hall/hall-of-fame";
+const HALL_OF_FAME = "/village/town-hall";
 
 const pin = (page: Page): Locator => page.getByTestId("town-hall-pin-link");
 
@@ -53,7 +54,7 @@ for (const size of SIZES) {
 
         await expect(pin(page)).toHaveAccessibleName(lang.name);
         await expect(pin(page)).toContainText(lang.name);
-        await expect(pin(page)).toHaveAttribute("href", `${lang.prefix}${HALL_OF_FAME}`);
+        await expect(pin(page)).toHaveAttribute("href", `${lang.prefix}${PIN_HREF}`);
 
         const b = (await pin(page).boundingBox())!;
         expect(b.height, "the tap box is at least 44 px high").toBeGreaterThanOrEqual(44);

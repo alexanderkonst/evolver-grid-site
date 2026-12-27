@@ -52,7 +52,7 @@ const statesOf = (save: ReturnType<typeof saveWith>) =>
   Object.fromEntries(VILLAGE_PLACES.map((p) => [p.key, placeState(p, save)])) as Record<VillagePlaceKey, PlaceStateName>;
 
 describe("placeState: unlock order (§14.3)", () => {
-  it("a guest sees Reception next, Quest Board, Academy, Café, FMF and My AI open, everything else closed", () => {
+  it("a guest sees Reception next, Quest Board, Academy, Café, FMF, My AI and Town Hall open, everything else closed", () => {
     const s = statesOf(saveWith([]));
     expect(s.reception).toBe("next");
     expect(s.academy).toBe("open");
@@ -60,9 +60,10 @@ describe("placeState: unlock order (§14.3)", () => {
     expect(s.cafe).toBe("open");
     expect(s.oracle).toBe("open"); // My AI is open to guests, partly lit (issue #224)
     expect(s["quest-board"]).toBe("open");
-    for (const k of ["house", "workshop", "market", "coworking", "town-hall"] as const) {
+    for (const k of ["house", "workshop", "market", "coworking"] as const) {
       expect(s[k]).toBe("closed");
     }
+    expect(s["town-hall"]).toBe("open");
   });
 
   it("an empty save is the same as a guest", () => {
@@ -100,7 +101,7 @@ describe("placeState: unlock order (§14.3)", () => {
     const s = statesOf(saveWith(["find-top-talent", "discover-mission", "map-assets"]));
     expect(s.coworking).toBe("open");
     expect(s.market).toBe("closed"); // Market still waits on a saved offer
-    expect(s["town-hall"]).toBe("closed");
+    expect(s["town-hall"]).toBe("open");
   });
 
   it("Co-working stays closed while any of talent, mission or assets is missing", () => {
@@ -121,25 +122,25 @@ describe("placeState: unlock order (§14.3)", () => {
     expect(s.workshop).toBe("done");
     expect(s.market).toBe("open");
     expect(s.coworking).toBe("open");
-    expect(s["town-hall"]).toBe("closed");
+    expect(s["town-hall"]).toBe("open");
   });
 
-  it("Town Hall stays closed until a first sale is recorded", () => {
+  it("Town Hall is open before and after a first sale is recorded", () => {
     const save = saveWith(["find-top-talent", "discover-mission"], { offerSaved: true });
-    expect(placeState(place("town-hall"), save)).toBe("closed");
+    expect(placeState(place("town-hall"), save)).toBe("open");
     const sold = saveWith(["find-top-talent", "discover-mission"], { offerSaved: true, events: { "first-sale": true } });
     expect(placeState(place("town-hall"), sold)).toBe("open");
     expect(placeState(place("market"), sold)).toBe("done");
   });
 
-  it("the first-sale victory the player recorded (J12) opens Town Hall and lights the house; no other victory does", () => {
+  it("the first-sale victory lights the house; Town Hall stays open and no other victory lights it", () => {
     const base = ["find-top-talent", "discover-mission"] as JourneyItemId[];
     const none = saveWith(base, { offerSaved: true, victories: [] });
     expect(houseLit(none)).toBe(false);
 
     for (const other of ["webinar", "mastermind", "mastery-practice", "first-price", "journey-step", "academy-welcome"]) {
       const save = saveWith(base, { offerSaved: true, victories: [other] });
-      expect(placeState(place("town-hall"), save), other).toBe("closed");
+      expect(placeState(place("town-hall"), save), other).toBe("open");
       expect(houseLit(save), other).toBe(false);
     }
 
@@ -214,14 +215,12 @@ describe("closed lines come from data (§14.3)", () => {
     expect(closedLine(place("workshop"))).toBe(
       "Opens when your mission is saved. Inside: the founders' collective and the tools to build your business.",
     );
-    expect(placeLine(place("town-hall"), "closed")).toMatch(/^Opens when your first sale is recorded\. Inside: .+\.$/);
   });
 
-  it("the rail's lock tooltip says «Opens with your first sale.» for Town Hall, and the whole line elsewhere (#443 A2)", () => {
-    expect(closedShortLine(place("town-hall"))).toBe("Opens with your first sale.");
+  it("the always-open Town Hall has no lock tooltip or closed line", () => {
+    expect(closedShortLine(place("town-hall"))).toBe("");
+    expect(closedLine(place("town-hall"))).toBe("");
     expect(closedShortLine(place("workshop"))).toBe(closedLine(place("workshop")));
-    // the long line is untouched: the map and the top bar still read it
-    expect(closedLine(place("town-hall"))).toMatch(/^Opens when your first sale is recorded\./);
   });
 
   it("every place that can be closed has a line, and always-open places have none", () => {
@@ -231,9 +230,9 @@ describe("closed lines come from data (§14.3)", () => {
     }
   });
 
-  it("only Reception, Quest Board, Academy, FMF, Café and My AI are open for a guest", () => {
+  it("Reception, Quest Board, Academy, FMF, Café, My AI and Town Hall are open for a guest", () => {
     const open = VILLAGE_PLACES.filter((p) => !p.rule.opens).map((p) => p.key);
-    expect(open.sort()).toEqual(["academy", "cafe", "fire-circle", "oracle", "quest-board", "reception"]);
+    expect(open.sort()).toEqual(["academy", "cafe", "fire-circle", "oracle", "quest-board", "reception", "town-hall"]);
   });
 });
 
@@ -415,7 +414,7 @@ describe("nextMove: one next move (§14.6)", () => {
 
 describe("whatChanged: what is new since the last visit (§14.6)", () => {
   const seen = (...keys: VillagePlaceKey[]) => new Set<string>(keys);
-  const guestOpen: VillagePlaceKey[] = ["reception", "academy", "fire-circle", "cafe", "oracle", "quest-board"];
+  const guestOpen: VillagePlaceKey[] = ["reception", "academy", "fire-circle", "cafe", "oracle", "quest-board", "town-hall"];
 
   it("names nothing when nothing opened", () => {
     const r = whatChanged(VILLAGE_PLACES, seen(...guestOpen), saveWith([]));
@@ -483,7 +482,7 @@ describe("a guest with a finished test (WP-7b: result first, account only to sav
   it("every place a guest sees closed waits on the top talent, so «Keep your light lit» is the step that opens it", () => {
     const save = guest();
     const closed = VILLAGE_PLACES.filter((p) => placeState(p, save) === "closed").map((p) => p.key);
-    expect(closed.sort()).toEqual(["coworking", "house", "market", "town-hall", "waterfall", "workshop"]);
+    expect(closed.sort()).toEqual(["coworking", "house", "market", "waterfall", "workshop"]);
     expect(awaitingSave(save)).toBe(true);
     // Saving the talent is what the first of them (Home) waits on; the rest wait on later steps.
     expect(place("house").rule.opens).toBe("find-top-talent");

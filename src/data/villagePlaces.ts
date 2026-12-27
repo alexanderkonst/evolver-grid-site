@@ -332,19 +332,9 @@ export const VILLAGE_PLACES: VillagePlace[] = [
     element: "earth",
     name: "Town Hall",
     line: "Build ventures together.",
-    // Town Hall v0 (WP-12): src/pages/spaces/CoopSpace.tsx.
-    to: "/game/coop",
-    rule: {
-      // Opens on the J12 victory the player records on the Quest Board (WP-11).
-      opens: "first-sale",
-      closed: {
-        event: "your first sale is recorded",
-        inside: "ventures built together, and your voice in the village",
-        key: "village.closed.town-hall",
-        short: "Opens with your first sale.",
-        shortKey: "village.closedShort.town-hall",
-      },
-    },
+    // Row 32 slice 3: the Hall of Fame is open to everyone; honouring a shift is opt-in.
+    to: "/village/town-hall",
+    rule: {},
     opened: "The Town Hall is open.",
     image: "/game/village/town-hall.webp",
     alt: "The town hall plaza under the Milky Way: a white tower and domes with softly lit arches, rugs leading across a tiled square, and a crystal dodecahedron above",

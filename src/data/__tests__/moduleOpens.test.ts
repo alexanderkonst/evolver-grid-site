@@ -91,10 +91,14 @@ describe("DoD 1 · each module intro has get + opens lines", () => {
   });
 
   it("every module opens something: a place, or a next step", () => {
-    for (const m of MODULES) {
+    for (const m of MODULES.filter((m) => m.id !== "first-sale")) {
       const { places, next } = moduleOpens(m);
       expect(places.length + (next ? 1 : 0), m.id).toBeGreaterThan(0);
     }
+    // The last quest still lights the player's house; the now always-open Town Hall is no longer its unlock.
+    const last = moduleOpens(MODULES.find((m) => m.id === "first-sale")!);
+    expect(last.places).toEqual([]);
+    expect(last.next).toBeUndefined();
   });
 });
 
@@ -106,7 +110,7 @@ describe("the opens line is read from the registry, not typed per module", () =>
     expect(opens("discover-mission").places.map((p) => p.key)).toEqual(["workshop"]);
     expect(opens("map-assets").places.map((p) => p.key)).toEqual(["coworking"]); // the triad is whole
     expect(opens("tagline").places.map((p) => p.key)).toEqual(["market"]); // the offer is saved
-    expect(opens("first-sale").places.map((p) => p.key)).toEqual(["town-hall"]);
+    expect(opens("first-sale").places.map((p) => p.key)).toEqual([]);
     for (const id of ["assess-qol", "uniqueness-phrase", "webinar", "mastermind", "mastery-practice", "first-price"]) {
       expect(opens(id).places, id).toEqual([]);
     }
@@ -134,7 +138,7 @@ describe("the opens line is read from the registry, not typed per module", () =>
     expect(moduleOpensText(MODULES.find((m) => m.id === "assess-qol")!)).toBe(
       "Next on your path: Home · Map everything you can build with.",
     );
-    expect(moduleOpensText(MODULES.find((m) => m.id === "first-sale")!)).toBe("Opens: Town Hall.");
+    expect(moduleOpensText(MODULES.find((m) => m.id === "first-sale")!)).toBe("");
     expect(moduleOpensText(MODULES.find((m) => m.id === "tagline")!)).toBe(
       "Opens: Market. Next on your path: Academy · Know if you are ready for FMF.",
     );

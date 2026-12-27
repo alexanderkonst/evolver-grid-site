@@ -381,7 +381,7 @@ const CourseSales = lazy(() => import("./pages/CourseSales")); // /academy/:slug
 const MeetSpace = lazy(() => import("./pages/spaces/EventsSpace")); // was Events
 const CollaborateSpace = lazy(() => import("./pages/spaces/TeamsSpace")); // was Teams/Discover
 const TownHallSpace = lazy(() => import("./pages/spaces/CoopSpace")); // Town Hall v0 (WP-12)
-const TownHallHallOfFame = lazy(() => import("./pages/TownHall")); // Row 32 slice 1: Town Hall · Hall of Fame
+const TownHallPage = lazy(() => import("./pages/TownHall")); // Row 32 slice 3: the open Town Hall and its empty Hall of Fame
 const MarketplaceSpace = lazy(() => import("./pages/spaces/MarketplaceSpace")); // OFFER
 const ShopHall = lazy(() => import("./pages/shop/ShopHall")); // the Shop: the hall of shops (roadmap row 8)
 const ShopOpen = lazy(() => import("./pages/shop/ShopOpen")); // «Open my shop»: the owner's page with the price dropdown
@@ -1115,8 +1115,9 @@ const App = () => (
                   {/* One element for map and place so the two layers can crossfade. */}
                   {/* Row 8e, slice 2: the map and moon dial of a village a player, collective or author created. */}
                   <Route path="/village/of/:slug?" element={<VillageOf />} />
-                  {/* Row 32 slice 1: the Hall of Fame nests under the Town Hall place (/village/town-hall stays that place). */}
-                  <Route path="/village/town-hall/hall-of-fame" element={<TownHallHallOfFame />} />
+                  {/* Row 32 slice 3: the Town Hall pin opens its Hall of Fame; the slice 1 URL keeps working. */}
+                  <Route path="/village/town-hall/hall-of-fame" element={<Navigate to="/village/town-hall" replace />} />
+                  <Route path="/village/town-hall" element={<TownHallPage />} />
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/growth-paths" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />

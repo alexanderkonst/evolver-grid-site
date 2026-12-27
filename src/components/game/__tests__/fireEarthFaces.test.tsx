@@ -49,44 +49,44 @@ const noop = () => undefined;
 const handlers = { reduced: true, closeMs: 0, active: true, onBack: noop, onClose: noop, onNavigate: noop };
 
 describe("DoD 1 · a face never shows a closed place's content", () => {
-  it("earth, nothing opened: no item, and no name, line or lock line of Workshop, Market or Town Hall in the markup", () => {
+  it("earth, nothing opened: Town Hall shows; the closed Workshop and Market stay out", () => {
     const save = emptyPlaceSave(NOW);
-    for (const key of ["workshop", "market", "town-hall"]) expect(placeState(byKey(key), save)).toBe("closed");
-    expect(earthFaceItems(save)).toEqual([]);
+    for (const key of ["workshop", "market"]) expect(placeState(byKey(key), save)).toBe("closed");
+    expect(placeState(byKey("town-hall"), save)).toBe("open");
+    expect(earthFaceItems(save).map((i) => i.place.key)).toEqual(["town-hall"]);
 
     const html = renderToStaticMarkup(<EarthFaceView save={save} {...handlers} />);
-    for (const p of VILLAGE_PLACES.filter((x) => x.element === "earth")) {
+    expect(html).toContain("Town Hall");
+    for (const p of VILLAGE_PLACES.filter((x) => x.element === "earth" && x.key !== "town-hall")) {
       expect(html).not.toContain(p.name);
       expect(html).not.toContain(p.line);
       expect(html).not.toContain(p.rule.closed!.inside);
       expect(html).not.toContain(p.rule.closed!.event);
     }
     expect(html).not.toContain("Opens when");
-    expect(html).not.toContain("<li");
   });
 
-  it("earth, mission saved: only the Workshop shows; Market and Town Hall stay out of the markup", () => {
+  it("earth, mission saved: the Workshop and Town Hall show; the Market stays out", () => {
     const save = saveWith(["discover-mission"]);
-    expect(earthFaceItems(save).map((i) => i.place.key)).toEqual(["workshop"]);
+    expect(earthFaceItems(save).map((i) => i.place.key).sort()).toEqual(["town-hall", "workshop"]);
     const html = renderToStaticMarkup(<EarthFaceView save={save} {...handlers} />);
     expect(html).toContain("Collective");
-    for (const key of ["market", "town-hall"]) {
-      expect(html).not.toContain(byKey(key).name);
-      expect(html).not.toContain(byKey(key).line);
-      expect(html).not.toContain(byKey(key).rule.closed!.inside);
-    }
+    expect(html).toContain("Town Hall");
+    expect(html).not.toContain(byKey("market").name);
+    expect(html).not.toContain(byKey("market").line);
+    expect(html).not.toContain(byKey("market").rule.closed!.inside);
   });
 
-  it("earth, offer saved: the Market opens, Town Hall (waits on the first sale) does not show", () => {
+  it("earth, offer saved: the Market and Town Hall open, and the Workshop is done", () => {
     const save = saveWith(["offer-saved", "build-business", "discover-mission"]);
     const items = earthFaceItems(save);
-    expect(items.map((i) => i.place.key).sort()).toEqual(["market", "workshop"]);
+    expect(items.map((i) => i.place.key).sort()).toEqual(["market", "town-hall", "workshop"]);
     // The Workshop is done (its offer is saved), so it comes after the Market, which is still to do.
     expect(items.find((i) => i.place.key === "workshop")!.state).toBe("done");
     expect(items[items.length - 1].place.key).toBe("workshop");
     const html = renderToStaticMarkup(<EarthFaceView save={save} {...handlers} />);
-    expect(html).not.toContain("Town Hall");
-    expect(html).not.toContain(byKey("town-hall").rule.closed!.inside);
+    expect(html).toContain("Market");
+    expect(html).toContain("Town Hall");
   });
 
   it("earth, first sale: all three places, each a door to /village/<key>", () => {
@@ -190,7 +190,8 @@ describe("WP8 polish · the earth face is never a blank card while the save load
     expect(html).toContain("data-place=");
     const empty = renderToStaticMarkup(<EarthFaceView save={emptyPlaceSave(NOW)} ready {...handlers} />);
     expect(empty).not.toContain("earth-face-skeleton");
-    expect(empty).toContain("Opens on your path");
+    expect(empty).toContain('data-place="town-hall"');
+    expect(empty).not.toContain("Opens on your path");
   });
 
   it("the skeleton pulses only when motion is allowed", () => {
