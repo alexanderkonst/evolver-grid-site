@@ -991,6 +991,9 @@ const Matchmaking = () => {
           title={`${t('matchmaking.headlineBefore')} ${t('matchmaking.headlineCollaborators')} ${t('matchmaking.headlineAnd')} ${t('matchmaking.headlineCoFounders')}`}
           line={t('matchmaking.subtitle')}
         />
+        <Link className="mb-6 inline-block underline underline-offset-4" to="/village/collectives">
+          {t("collectiveRoom.title")}
+        </Link>
 
         {/* Day 79 (Sasha 2026-05-22): "How introductions work" explainer
             now uses a slot pattern. First-visit users see it

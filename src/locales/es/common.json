@@ -1,4 +1,24 @@
 {
+  "collectiveRoom": {
+    "title": "Casa de colectivos",
+    "line": "Aquí vive un colectivo de fundadores ya formado. Los socios se buscan en Co-working.",
+    "example": "Colectivo de ejemplo",
+    "members": "Miembros",
+    "build": "Qué construimos",
+    "chat": "Chat",
+    "forum": "Abrir el foro común",
+    "empty": "Aún no tienes un colectivo.",
+    "find": "Buscar socios en Co-working",
+    "guide": "Estamos creando una guía de talleres locales.",
+    "maya": {
+      "name": "Maya",
+      "part": "Entrevista a artesanos"
+    },
+    "leo": {
+      "name": "Leo",
+      "part": "Dibuja mapas"
+    }
+  },
   "intro": {
     "aria": "Introducción",
     "fifth": "Eres el quinto elemento.",

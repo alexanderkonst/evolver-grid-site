@@ -204,6 +204,7 @@ import ResetPassword from "./pages/ResetPassword";
 import GeniusLayerMatching from "./pages/GeniusLayerMatching";
 import GrowthPathsPage from "./pages/GrowthPathsPage";
 import Village from "./pages/Village";
+const CollectiveRoom = lazy(() => import("./pages/CollectiveRoom"));
 import VillageOf from "./pages/VillageOf";
 import { ReturnToVillageKeys } from "@/hooks/useReturnToVillageKeys";
 import NextStep, { NEXT_STEP_PATH } from "./pages/NextStep";
@@ -1110,6 +1111,7 @@ const App = () => (
                   <Route path="/map-classic" element={<RequireAuth><GameMap /></RequireAuth>} />
                   {/* Row 7: the forum is the Village's Project Forum door; /village/forum opens it, not the map. */}
                   <Route path="/village/forum" element={<Navigate to="/forum" replace />} />
+                  <Route path="/village/collectives" element={<CollectiveRoom />} />
                   {/* One element for map and place so the two layers can crossfade. */}
                   {/* Row 8e, slice 2: the map and moon dial of a village a player, collective or author created. */}
                   <Route path="/village/of/:slug?" element={<VillageOf />} />

@@ -1,4 +1,24 @@
 {
+  "collectiveRoom": {
+    "title": "Collectives house",
+    "line": "A formed founder collective lives here. Partners are found in Co-working.",
+    "example": "Example collective",
+    "members": "Members",
+    "build": "What we build",
+    "chat": "Chat",
+    "forum": "Open the shared forum",
+    "empty": "You don’t have a collective yet.",
+    "find": "Find partners in Co-working",
+    "guide": "We’re making a guide to local workshops.",
+    "maya": {
+      "name": "Maya",
+      "part": "Interviews makers"
+    },
+    "leo": {
+      "name": "Leo",
+      "part": "Draws maps"
+    }
+  },
   "intro": {
     "aria": "Intro",
     "fifth": "You are the fifth element.",
