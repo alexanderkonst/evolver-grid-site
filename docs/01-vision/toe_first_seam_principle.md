@@ -52,6 +52,8 @@ Comment, Evolver. Баланс: швы у самого акта дают наи�
 ### 2.8 Шов до самоотношения
 Comment, Evolver. В видении §19.1 (Sasha 2026-12-13) самоотношению предшествует шаг 0: «То есть что-то в ничем.» В §19.2 он же спрашивает: «самоосознавания нет, и вдруг оно есть». Проверка по текущей карте дыр (2026-12-27): шва до акта не было. Шаг 0 стоит в цепи как аксиома L0 (строка 0 карты дыр «none (axiom)»; формализация L0, Steps 1 to 3, R104pt, Theorem 104.1), и Step 214.3 прямо оставил L0 аксиомой. Вопрос, откуда «что-то в ничем» и почему оно обращается к себе, нигде не был открыт как шов. Открыт сейчас: шов 159 S_pre.
 
+Sasha's answer (2026-12-27 13:26 CST, verbatim, to «is something-in-nothing core or seam?»): «Думаю что в самом начале всегда шов! И это гарантирует бесконечность исследования.» Status: seam 159 S_pre stays a seam by Sasha's decision; the very beginning is always a seam, and this keeps the research open-ended. Comment, Evolver [P]: созвучно ограничениям гёделевского типа (система не может полностью обосновать собственную первую аксиому изнутри), только как аналогия.
+
 ## 3. New seam
 
 159. **S_pre** (this principle, point 2.8): how something appears in nothing, and why it turns to itself. Source [O]: vision §19.1 step 0 («То есть что-то в ничем.»), §19.2 («самоосознавания нет, и вдруг оно есть»), Sasha 2026-12-27 12:32 CST point 2.8. No [M] or [P] reading yet; any formal reading will enter as [P] with a failure condition written first. Sits before row 0 (L0) of the hole map; does not change the L0 axiom until a reading is stepped.

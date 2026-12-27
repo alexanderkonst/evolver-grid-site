@@ -14,6 +14,8 @@ companion: "toe_research_programme_ru.md (Russian, same content); toe_first_seam
 
 ## 0. What this document is, and the frame it uses
 
+**Two frames (v0.3, Sasha 2026-12-27 13:24 CST).** The programme is structured after **Lakatos (the logic of the programme: hard core, protective belt, progressive or degenerating)** plus **our meta-study of legendary research institutions (the organisation of the programme: who works, how they enter, how work is checked, released, renewed and credited)**; see §11 and [toe_research_orgs_metastudy.md](./toe_research_orgs_metastudy.md). Sasha's words: «Не только по Лакатосу пожалуйста, а по результатам нашего мета-исследования организации топ исследовательских программ.»
+
 This is a one-place summary of the work called «One Act»: what we are trying to do, how we work, what we have found, what failed, and what we invite others into. It does not add a step to the theory. Every claim points to the file and step where it lives.
 
 The frame is Imre Lakatos's methodology of scientific research programmes (Lakatos, «Falsification and the Methodology of Scientific Research Programmes», in Lakatos and Musgrave, eds., *Criticism and the Growth of Knowledge*, Cambridge University Press, 1970). Lakatos, a Hungarian-born philosopher of science at the London School of Economics, observed that real science does not test single hypotheses one by one. It works in programmes, each with three parts:
@@ -51,6 +53,8 @@ A «seam» in our record is a place where two pieces meet and the joint is not y
 ## 3. Hard core and protective belt
 
 **Hard core [O].** The vision chain in Sasha's words, as arranged in `docs/01-vision/universal_ontology.md` §22.6 (2026-12-19 00:30 MST: «У нас сложилась картинка теории всего.») and §13, §15, §17, §19, §22. In outline: something in nothing; self-relation; pulse and ray; the triangle (the angle, the plane); the triangle relating to itself (hexagram); looking into its own centre at 90° (octahedron, stella octangula, cube: three dimensions); turning; matter as a knot held by breathing. We reference the core and do not rewrite it; the verbatim text lives only in the vision. Only Sasha adds to or changes the core, by his own words (etalon rule 12).
+
+**The beginning is always a seam** (Sasha, 2026-12-27 13:26 CST, verbatim, answering whether «something in nothing» is core or seam: «Думаю что в самом начале всегда шов! И это гарантирует бесконечность исследования.»). So the hard core starts *after* an open seam at the very beginning: seam 159 S_pre (how something appears in nothing and why it turns to itself) stays a seam by Sasha's decision, and L0 stays an axiom of the chain. This guarantees that the programme is open-ended: however far the chain is grounded, its first step remains a question. Evolver comment [P]: this is consistent with Gödel-type limits (a formal system cannot fully ground its own first axioms from inside) only as an analogy, not as a theorem applied to the vision.
 
 **Protective belt [M] and predictions [P].** Everything Evolver builds around the core: mathematical models, readings of the vision, borrowed theorems, chosen mechanisms. Under etalon v2.0 each belt line carries:
 
@@ -184,6 +188,21 @@ Also: the **ledger** itself, open to inspection, and **how to falsify us**: pick
 
 Sasha said it first (2026-12-27): «Мейнстрим физиков и академиков это сподвигнет на презрение, смех… Нас это не волнует.» We expect ridicule: a programme that takes mystical insight as its source of discovery and aims at the constants of physics looks, from outside, like numerology. Our answer is not argument but the same test for everyone: a number is written down with its mechanism and failure condition before it is compared; misses are published beside hits; the core is separated from the belt so that every failure lands somewhere visible. We hold Haramein, Heim, Eddington and ourselves to that one standard. If the programme keeps only patching, it is degenerating, and we will say so.
 
+## 11. How the programme is organised
+
+Lakatos says what makes the programme progressive; the meta-study of legendary research institutions ([toe_research_orgs_metastudy.md](./toe_research_orgs_metastudy.md), draft v0.1: 32 entries reused from the mechanics atlas, whose invariants v1 Sasha accepted 2026-11-22, plus 37 added, among them NASA, JPL, DARPA, MIT Rad Lab and CSAIL, IAS, Cavendish, Niels Bohr Institute, Solvay, Göttingen, Bourbaki, Landau school, Kapitsa, Fiztekh, Gelfand, TRIZ, Two Bombs One Satellite, Yao Class, A*STAR, Karolinska, Janelia, Cold Spring Harbor, Bauhaus, Ulm, Juilliard, Moscow and Paris conservatories, Boulanger, Berklee, El Sistema) says how it is organised. Proposals, all [P] (Evolver):
+
+- **Heilmeier questions for every seam** (DARPA): plain goal, today's limit, what is new, which number it bears on, risk = failure condition, cost = free parameters spent, no time estimate, exam = ledger row.
+- **Readiness R1–R9 beside NASA's TRL**: each level gets a written exit criterion; the readiness of the whole chain is the minimum over its seams; R6 counts only against data not used to build the model.
+- **Two masters per seam** (Bauhaus form master + craft master) = core and belt: Sasha owns the meaning, Evolver and the checking agents own the mathematics and numbers.
+- **Bourbaki reading**: every major section read line by line by an agent that did not write it, redrafted by another hand, never accepted on its first draft, veto with a written reason.
+- **Number before measurement** (Media Lab demo or die, Paris concours): the pre-registration ledger stays the central rule.
+- **Seam stewards on fixed terms** (DARPA programme managers, Santa Fe, Janelia), credited equally for a clean refutation (Google X).
+- **TRIZ contradictions** to state each seam; ideal final result = the number follows from the act with zero free parameters.
+- **Cheap decisive test first, the whole chain end to end before any claim** (Cavendish; Apollo all-up testing).
+- **Collisions without a fixed programme** (Bell Labs, Copenhagen conferences) and **the predecessor chain as a named lineage** (Göttingen, Landau, Neuhaus).
+- Waiting for Sasha's yes: a **theoretical minimum** as entry exam for contributors (Landau, Bauhaus Vorkurs); **Bermuda-style release** within 24 hours once publishing opens; **CERN one-group-one-vote and alphabetical authorship**; **Solvay-style invited review** for Stage 4.
+
 ## Sources and commits (for checking)
 
 Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 213), 62f55cf, f6b32df, 775e81e (216 to 230); predecessors d854247 (215); Efimov 5c12c36 / ca924fb (231); ladder 22d6046 / ab8ea3d (232 to 233); one-law and Haramein check edde7a0. Lakatos 1970; Reichenbach 1938; Wilber 2000; Efimov 1970; Braaten and Hammer 2006; CODATA 2022.
@@ -191,3 +210,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 ## Changes
 - v0.1 (2026-12-27): first draft by Evolver on Sasha's request of 12:32 CST.
 - v0.2 (2026-12-27): §8 «holes are the value» (Sasha 13:17 CST) with the Hilbert precedent; §9 value of the chain and the chain as Hall of Fame part 6 (Sasha 13:13 CST); predecessors 43 → 63.
+- v0.3 (2026-12-27): frame = Lakatos (logic) + meta-study of legendary research institutions (organisation), Sasha 13:24 CST; new §11 «How the programme is organised»; §3 the beginning is always a seam (Sasha 13:26 CST, seam 159 stays open).
