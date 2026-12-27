@@ -907,6 +907,12 @@ const Village = () => {
                 </PlaceState>
               ))}
               <ExcaliburHallRow hall={hallShown} onOpen={openHall} />
+              {/* Row 32 slice 1: a text link to the Hall of Fame; the map pin comes in slice 2. */}
+              <li>
+                <Link to="/village/town-hall/hall-of-fame" data-testid="village-hall-of-fame-link">
+                  <span className="vl-list__name">{t("townHall.link")}</span>
+                </Link>
+              </li>
             </ul>
           </nav>
         </section>
