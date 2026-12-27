@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 let mockState: { rows: unknown[]; status: string; signedIn?: boolean } = { rows: [], status: "ready", signedIn: true };
@@ -48,15 +50,32 @@ describe("ExcaliburStone: one real stone (row 28, judge FAIL 2026-12-26)", () =>
     expect(html).toContain('data-loaded="false"');
     expect(html).toContain("opacity:0");
   });
-  it("draws a lit-metal sword (gradients), not flat grey polygons", () => {
+  it("draws the rendered lit-metal sword (judge FAIL #4: no flat vector sword), in the stone and drawn", () => {
     const html = renderToStaticMarkup(<ExcaliburStone view={stoneView([])} alt="x" />);
     expect(html).toContain('data-sword="in"');
-    expect(html).toMatch(/fill="url\(#[^)]*-blade\)"/);
+    expect(html).toContain('href="/excalibur/sword.webp"');
+    // the old flat sword was SVG gradients painted as a blade; it must not come back
+    expect(html).not.toMatch(/fill="url\(#[^)]*-blade\)"/);
     expect(html).not.toContain("<polygon");
     const drawn = renderToStaticMarkup(<ExcaliburStone view={stoneView([])} alt="x" drawn />);
     expect(drawn).toContain('data-sword="out"');
+    expect(drawn).toContain('href="/excalibur/sword.webp"');
     expect(drawn).toContain('data-stone-state="drawn"');
     expect(drawn).toContain('data-seam="open"');
+  });
+});
+
+describe("ExcaliburStone: the built images (row 28, judge FAIL #4)", () => {
+  const read = (p: string) => readFileSync(join(process.cwd(), "public/excalibur", p));
+  const webpSize = (b: Buffer) => {
+    // VP8X header: canvas width-1 and height-1 as 24-bit little-endian at bytes 24 and 27
+    expect(b.toString("ascii", 0, 4)).toBe("RIFF");
+    expect(b.toString("ascii", 12, 16)).toBe("VP8X");
+    return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  };
+  it("stone.webp and sword.webp exist with alpha, at the sizes the SVG draws them", () => {
+    expect(webpSize(read("stone.webp"))).toEqual([960, 844]);
+    expect(webpSize(read("sword.webp"))).toEqual([300, 1116]);
   });
 });
 

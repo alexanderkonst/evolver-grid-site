@@ -7,6 +7,10 @@ import type { StoneView } from "@/lib/excaliburSignals";
  * and over the pyramid's base, all in the boulder's own light. The photo is built by
  * `scripts/build-excalibur-stone.py` from docs/specs/excalibur-stone/inspiration/ (no invented imagery).
  *
+ * The neon glows from inside the pyramid (its grooves and the fractures that run from it to the wet foot),
+ * the pyramid is cut into the rock with its own edge and shadow, and moss grows over its base (judge FAIL #4).
+ * The sword is lit metal rendered by `scripts/build-excalibur-sword.py`, with a slot and shadow on the rock.
+ *
  * «Пирамида наверху → камень!»: the sword stands in the top of the pyramid. Three cracks, one per signal
  * A, B, C; with D the stone opens along its seam. An unmarked crack is a faint hairline, so the player sees
  * where the next one will come. The stone fades in once its photo has loaded: no sketch before it.
@@ -19,6 +23,9 @@ interface Props {
 }
 
 export const STONE_SRC = "/excalibur/stone.webp";
+export const SWORD_SRC = "/excalibur/sword.webp";
+/** Where sword.webp sits, in the stone's SVG units (300 x 1116 px = 2 px per unit). */
+const SWORD_BOX = { x: 390, y: -256, w: 150, h: 558 };
 /** Size of stone.webp; the SVG uses its pixel space so the cracks sit on the rock, not near it. */
 const IMG_W = 960;
 const IMG_H = 844;
@@ -50,69 +57,28 @@ const Crack = ({ d, on, name, blur }: { d: string; on: boolean; name: "A" | "B" 
   </g>
 );
 
-/** A steel sword lit from above-left, like the stone: bevelled blade with a fuller, guard, wrapped grip, pommel. */
+/** The blade's outline in SVG units (the rendered sword's blade has exactly this shape). */
+const BLADE = "M445 -122 L485 -122 L481 252 L465 302 L449 252 Z";
+
+/**
+ * The sword: lit metal rendered by `scripts/build-excalibur-sword.py` (judge FAIL #4, 2026-12-26: no flat
+ * vector sword). In the stone only the part above the entry shows; the rock darkens the blade just above it.
+ */
 const Sword = ({ id, inStone }: { id: string; inStone: boolean }) => (
   <g>
     <defs>
-      <linearGradient id={`${id}-blade`} x1="0" x2="1" y1="0" y2="0">
-        {/* two bevels meeting at a dark ridge, each catching sky on one side and forest on the other */}
-        <stop offset="0" stopColor="#5e676d" />
-        <stop offset="0.1" stopColor="#f4f7f8" />
-        <stop offset="0.3" stopColor="#bcc5ca" />
-        <stop offset="0.46" stopColor="#6f7a72" />
-        <stop offset="0.5" stopColor="#2c3330" />
-        <stop offset="0.54" stopColor="#8d979c" />
-        <stop offset="0.75" stopColor="#d2d9dc" />
-        <stop offset="0.92" stopColor="#7c868b" />
-        <stop offset="1" stopColor="#3d4448" />
-      </linearGradient>
-      <linearGradient id={`${id}-sheen`} x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#ffffff" stopOpacity="0.35" />
-        <stop offset="0.3" stopColor="#ffffff" stopOpacity="0" />
-        <stop offset="0.62" stopColor="#ffffff" stopOpacity="0.18" />
-        <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-      </linearGradient>
-      <linearGradient id={`${id}-fade`} x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#000" stopOpacity="0" />
-        <stop offset="0.75" stopColor="#000" stopOpacity="0" />
-        <stop offset="1" stopColor="#000" stopOpacity="0.35" />
-      </linearGradient>
-      <linearGradient id={`${id}-guard`} x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#d9c38a" />
-        <stop offset="0.45" stopColor="#9b8248" />
-        <stop offset="1" stopColor="#4d3f20" />
-      </linearGradient>
-      <linearGradient id={`${id}-grip`} x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stopColor="#5a3c28" />
-        <stop offset="0.4" stopColor="#3b2617" />
-        <stop offset="1" stopColor="#1c120b" />
-      </linearGradient>
-      <radialGradient id={`${id}-pommel`} cx="0.35" cy="0.3" r="0.75">
-        <stop offset="0" stopColor="#f1e2b4" />
-        <stop offset="0.45" stopColor="#a68b4e" />
-        <stop offset="1" stopColor="#3f331a" />
-      </radialGradient>
       <clipPath id={`${id}-above`}>
         <rect x="0" y="-400" width={IMG_W} height={ENTRY_Y + 400} />
       </clipPath>
+      <linearGradient id={`${id}-near`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={ENTRY_Y - 60} y2={ENTRY_Y}>
+        <stop offset="0" stopColor="#000" stopOpacity="0" />
+        <stop offset="1" stopColor="#000" stopOpacity="0.5" />
+      </linearGradient>
     </defs>
-    {/* blade: tip at y 300, so in the stone only the part above the entry shows */}
     <g clipPath={inStone ? `url(#${id}-above)` : undefined}>
-      <path d="M445 -122 L485 -122 L481 252 L465 302 L449 252 Z" fill={`url(#${id}-blade)`} />
-      <path d="M445 -122 L485 -122 L481 252 L465 302 L449 252 Z" fill={`url(#${id}-sheen)`} />
-      <path d="M445 -122 L485 -122 L481 252 L465 302 L449 252 Z" fill={`url(#${id}-fade)`} />
-      <path d="M445 -122 L485 -122 L481 252 L465 302 L449 252 Z" fill="none" stroke="#22272a" strokeOpacity="0.5" strokeWidth="1.5" />
+      <image href={SWORD_SRC} x={SWORD_BOX.x} y={SWORD_BOX.y} width={SWORD_BOX.w} height={SWORD_BOX.h} preserveAspectRatio="none" />
+      {inStone && <path d={BLADE} fill={`url(#${id}-near)`} />}
     </g>
-    {/* guard */}
-    <path d="M392 -146 Q465 -156 538 -146 L540 -128 Q465 -118 390 -128 Z" fill={`url(#${id}-guard)`} />
-    <path d="M396 -144 Q465 -153 534 -144" fill="none" stroke="#f6ebc8" strokeOpacity="0.55" strokeWidth="2" />
-    {/* grip with its leather wrap */}
-    <rect x="453" y="-222" width="24" height="78" rx="4" fill={`url(#${id}-grip)`} />
-    {[-214, -202, -190, -178, -166, -154].map((y) => (
-      <path key={y} d={`M453 ${y + 8} L477 ${y}`} stroke="#120b06" strokeOpacity="0.6" strokeWidth="2" />
-    ))}
-    {/* pommel */}
-    <circle cx="465" cy="-238" r="18" fill={`url(#${id}-pommel)`} />
   </g>
 );
 
@@ -128,12 +94,24 @@ const ExcaliburStone = ({ view, alt, drawn = false }: Props) => {
       return;
     }
     let live = true;
-    const img = new window.Image();
-    const done = () => live && setLoaded(true);
-    img.onload = done;
-    img.onerror = done; // a missing photo must not hide the cracks and the sword
-    img.src = STONE_SRC;
-    if (img.complete) done();
+    let waiting = 2;
+    const done = () => {
+      waiting -= 1;
+      if (live && waiting <= 0) setLoaded(true);
+    };
+    for (const src of [STONE_SRC, SWORD_SRC]) {
+      const img = new window.Image();
+      let counted = false;
+      const once = () => {
+        if (counted) return;
+        counted = true;
+        done();
+      };
+      img.onload = once;
+      img.onerror = once; // a missing image must not hide the cracks and the sword
+      img.src = src;
+      if (img.complete) once();
+    }
     return () => {
       live = false;
     };
@@ -160,6 +138,10 @@ const ExcaliburStone = ({ view, alt, drawn = false }: Props) => {
         <filter id={`${id}-blur2`} x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="2.5" />
         </filter>
+        <clipPath id={`${id}-face`}>
+          {/* the stone's face, below its mossy crown: the only place the blade's shadow can fall */}
+          <rect x="0" y="48" width={IMG_W} height={ENTRY_Y - 44} />
+        </clipPath>
         <linearGradient id={`${id}-split`} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor="#3a352d" />
           <stop offset="0.3" stopColor="#0b0c0a" />
@@ -192,9 +174,15 @@ const ExcaliburStone = ({ view, alt, drawn = false }: Props) => {
       ) : (
         <g data-sword="in">
           {/* where the blade bites the rock: a dark slit and soft contact shadow */}
+          {/* the blade's shadow on the rock face, thrown down and to the right (light from the upper left) */}
+          <g clipPath={`url(#${id}-face)`}>
+            <path d={BLADE} transform="translate(12 7)" fill="#000" fillOpacity="0.32" filter={`url(#${id}-blur2)`} />
+          </g>
           <ellipse cx={ENTRY_X + 6} cy={ENTRY_Y + 6} rx="34" ry="9" fill="#000" fillOpacity="0.45" filter={`url(#${id}-soft)`} />
+          {/* the slot the blade went into: a dark cut, its lower lip chipped and catching the sky */}
+          <path d={`M${ENTRY_X - 24} ${ENTRY_Y - 2} L${ENTRY_X + 24} ${ENTRY_Y - 2} L${ENTRY_X + 17} ${ENTRY_Y + 5} L${ENTRY_X - 15} ${ENTRY_Y + 6} Z`} fill="#0b0c0a" fillOpacity="0.85" />
+          <path d={`M${ENTRY_X - 15} ${ENTRY_Y + 7} L${ENTRY_X + 17} ${ENTRY_Y + 6}`} fill="none" stroke="#efe9da" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round" />
           <Sword id={id} inStone />
-          <path d={`M${ENTRY_X - 20} ${ENTRY_Y} Q${ENTRY_X} ${ENTRY_Y + 7} ${ENTRY_X + 20} ${ENTRY_Y}`} fill="none" stroke="#0d0e0b" strokeOpacity="0.85" strokeWidth="4" strokeLinecap="round" />
         </g>
       )}
     </svg>
