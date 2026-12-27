@@ -20,8 +20,8 @@ scope: "Seven drafts, each checked against a primary or a reliable full text; no
 | M3 | Heim and Mills clause, five conditions → HC, 4a | **guard**; (5) extended to a missing known state (Heim's tauon) | ✅ (Mills details 🟡) |
 | J1 | Mersenne's laws → H10, Steps 178, 179, 182 | guard | pending |
 | J2 | Kepler's third law → Newtonian limit, Step 83.3 | guard (check) | pending |
-| J3 | Laplace resonance 1:2:4 vs Step 178 | precedent | pending |
-| J4 | Hales 2005/2017; octahedral and tetrahedral holes in close packing | embed | pending |
+| J3 | Laplace resonance 1:2:4 vs Step 178 | **precedent only**; no contradiction (parametric pump vs mean-motion lock); pairs detuned, only 3-body combination exact | ✅ |
+| J4 | Hales 2005/2017; octahedral and tetrahedral holes in close packing | **embed** (conditional: equal cells, density); 1 octa + 2 tetra per ball, any stacking | ✅ (Hales 2005 ⬜, 2017 ✅) |
 
 Drafts as proposed (verbatim summaries) are in the two meta-studies, section «Proposed integrations».
 
@@ -104,3 +104,54 @@ Sources: de.wikipedia «Burkhard Heim» (✅ page, raw text read 2026-12-26), qu
 **Plain layer.**
 ## Шаг N. Пять правил честности для любой константы
 Хайм и Миллс оба заявляли, что вывели массы частиц из одной теории. При проверке оказалось: в формулы подставлялись измеренные массы, целые числа для каждой частицы брались без вывода, поправки подгонялись по случаю, сравнение шло с устаревшими данными, а предсказанные частицы (нейтральный электрон, гидрино) так и не нашлись. Поэтому мы заранее записываем пять запретов: никаких измеренных масс на входе, все целые числа выводятся до подсчёта, формула одна для всех случаев и фиксируется заранее, сравнение только с современными данными, а лишняя или недостающая частица считается промахом.
+
+---
+
+## J3. Laplace resonance 1:2:4 against Step 178 (precedent, not a step)
+
+Sources: M. Lari, G. Celletti et al. (Paita, Celletti, Pucacco), «Element history of the Laplace resonance: a dynamical approach», A&A 617 (2018), arXiv:1807.02516 (✅ full text PDF), quoting Brown (1977); C. F. Yoder, S. J. Peale, «The tides of Io», Icarus 47:1 (1981), https://doi.org/10.1016/0019-1035(81)90088-9 (✅ full text PDF, introduction and abstract); Celletti et al., Celest. Mech. Dyn. Astron. (2024), https://link.springer.com/article/10.1007/s10569-024-10191-6 (🟡 excerpt). Step 178 of the chain (read by line range from the blob, lines 11104 to 11125).
+
+**J3.1 [E] What is measured (verbatim).** arXiv:1807.02516, §1 (✅): «the product of two different 2:1 quasi-resonant interactions, which can be described in terms of the observed mean motions … as (Brown 1977) n₁ − 2n₂ = 0.7395507361°/day, n₂ − 2n₃ = 0.7395507301°/day.» Yoder and Peale 1981, §1 (✅): the mean motions «satisfy the relation n₁ − 3n₂ + 2n₃ = 0 in a time-average sense to less than one part in 10⁸»; «λ₁ − 3λ₂ + 2λ₃ = 180°, with a libration amplitude 0.066 ± 0.013° and a period of 2074 days (Lieske, 1980)». Abstract (✅): «From an initially quasi-random distribution of the orbits the resonances are assembled through differential tidal expansion of the orbits.»
+`kind MEAS · proof published · data published · test post · confidence VH · source cited(Brown 1977; Yoder-Peale 1981; Paita et al. 2018) · circle clean` `deps: none`
+
+**J3.2 [E] What is exact and what is not.** Each pair is **not** exactly 2:1: n₁ − 2n₂ ≈ 0.7396°/day ≠ 0 (it equals minus the precession rate of the pericentres). Only the three-body combination n₁ − 3n₂ + 2n₃ is zero (to 10⁻⁸). So «1:2:4» is a lock of resonant **angles** (with precession), not an exact ratio of periods. The lock was **assembled by dissipation** (tides), with capture «with unit probability» in the Yoder-Peale model.
+
+**J3.3 [M] Against Step 178 (verbatim of the step).** Step 178.2: «A level driven by the next one at exactly twice its own rate (Ω/ω = q = 2) is not held still … but pumped: its amplitude grows.» 178.6: «At q = 2 all 12 cells pump.» 178.8: «The model is one slow level driven from outside, not the nested chain, and has no damping.» Comparison: Step 178 is **parametric resonance** (Hill/Mathieu: a parameter of one oscillator modulated at 2ω; the quantity that grows is an amplitude). The Laplace resonance is **mean-motion resonance** of three mutually coupled orbits (the quantity that locks is a phase combination; amplitudes, i.e. eccentricities, are forced and held by tidal damping). Different equation, different quantity. **No contradiction**: Step 178 says nothing about frequency locking of coupled levels, and the Laplace case says nothing about a parametrically driven amplitude. What the precedent adds is a pre-registered question for any later step: a 2:1 relation between levels can **hold** only with (a) mutual coupling (not a one-way drive), (b) dissipation, (c) for three levels, a three-body combination that is exact while each pair is detuned.
+`kind CND · proof sketch · data none · test pre · confidence M · source our-synthesis · circle clean` `deps: J3.1, 178.2, 178.6, 178.8`
+
+**J3.4 Hole moved.** H10: none closed; the «2:1 pump vs 2:1 lock» question is made exact (three conditions above). Correction to the meta-study: «a chain of neighbouring 2:1 ratios» should read «two detuned 2:1 near-commensurabilities whose three-body combination is exact»; the held object is the angle, not the ratio of sizes or rates.
+
+**J3.5 Failure condition.** The precedent does not transfer if (a) the act's level coupling is one-way or has no dissipative or averaging term (then Step 178 stands as is); (b) a lock in the chain needs three levels at once, which the one-level model of Steps 176 to 179 cannot show (a three-level model must be written, rule first); (c) the chain reads «2:1» as a ratio of sizes (Laplace holds rates and angles; sizes follow only through Kepler's third law, see J1, J2).
+
+**J3.6 Verdict.** **Precedent only** (known law as measurement; not embedded as a step, not a guard). It neither confirms nor refutes Step 178.
+
+**Plain layer.**
+## Шаг N. Луны Юпитера: удвоение, которое держится
+Ио, Европа и Ганимед обходят Юпитер почти как 1, 2 и 4. Каждая пара чуть сбита, но комбинация всех трёх держится точно, до одной стомиллионной, и собралась она благодаря приливному трению. В нашем шаге 178 удвоение частоты раскачивает уровень, а не удерживает его. Противоречия нет: там один уровень, которого толкают снаружи без трения, здесь три тела, связанных друг с другом и с трением. Урок на будущее: чтобы удвоение держалось, нужны взаимная связь, потеря энергии и, возможно, сразу три уровня.
+
+---
+
+## J4. Densest packing (Hales) and its holes: one octahedral and two tetrahedral per ball
+
+Sources: T. Hales et al., «A formal proof of the Kepler conjecture», Forum Math. Pi 5:e2 (2017), arXiv:1501.02155 (✅ full HTML, §1); T. C. Hales, «A proof of the Kepler conjecture», Ann. of Math. 162:1065 (2005) (⬜ not opened; statement as restated in the 2017 paper); P. Krishna, D. Pandey, «Close-packed structures», IUCr Teaching Pamphlet No. 5, https://www.iucr.org/what-we-do/education/pamphlets/close-packed-structures (✅ full text, section «Voids in a close-packing»); cross-check MathWorld «Cubic Close Packing» (🟡 excerpt).
+
+**J4.1 [E] The theorem.** arXiv:1501.02155, §1 (✅): «the Kepler conjecture: no packing of congruent balls in Euclidean three-space has density greater than that of the face-centered cubic packing.» And: «That density is π/√18, or approximately 0.74. The hexagonal-close packing and various packings combining layers from the hexagonal-close packing and the face-centered cubic packing also achieve this bound. The theorem that has been formalized does not make any uniqueness claims.»
+`kind THM · proof formal (HOL Light, Isabelle) · data none · test post · confidence VH · source cited(Hales 2005; Hales et al. 2017) · circle clean` `deps: none`
+
+**J4.2 [E] The holes (verified source, replaces ⬜).** IUCr pamphlet (✅): «Three-dimensional close-packings of spheres have two kinds of voids»: tetrahedral («the four spheres surrounding it are arranged on the corners of a regular tetrahedron», fits 0.225 R) and octahedral («the six spheres surrounding it lie at the corners of a regular octahedron», fits 0.414 R). Count: «2 × 3 + 1 + 1 = 8 tetrahedral voids and 2 × 3 = 6 octahedral voids surrounding the sphere. Since a tetrahedral void is shared by four spheres, there are twice as many tetrahedral voids as there are spheres. Similarly, since an octahedral void is surrounded by six spheres, there are as many octahedral voids as there are spheres.» Each sphere touches 12 others. This holds for every stacking (fcc, hcp, polytypes), not only fcc.
+`kind THM · proof hand (counting) · data textbook · test post · confidence VH · source cited(Krishna-Pandey, IUCr) · circle clean` `deps: J4.1`
+
+**J4.3 [M] Link to the act.** If at some level the act's cells are equal balls and the arrangement maximises density, J4.1 forces a close packing, and J4.2 then gives exactly two kinds of gaps, octahedra and tetrahedra, in the fixed ratio 1 : 2 per cell, with 12 neighbours per cell. The octahedron is the solid of row 7; tetrahedra pairing into the stella octangula is Step 155. Per ball: 1 octahedron + 2 tetrahedra; around each ball: 6 octahedra and 8 tetrahedra (the 8 tetrahedra around a ball are the 8 corners of a cube's worth of directions, the 6 octahedra the 6 face directions). This is a proved route from «equal cells, densest» to «octahedra and tetrahedra», independent of the lift argument (Steps 180, 185, 190).
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: J4.1, J4.2, 155, 190`
+
+**J4.4 Hole moved.** H7 (why the lift, why octahedra): a second, conditional route, narrowed to two inputs: equal size of cells at a level (Step 190 leaves the scale r free, so equal size is an input) and density as the extremised quantity (not in the chain). HC: none. Step 189 (2n² ladder): the coordination shells of fcc are 12, 6, 24, 12, 24, … (⬜ standard, not checked here), not 2, 8, 18, 32; a match must be tested rule first, and is not expected.
+
+**J4.5 Tautology check.** Equal balls and density are inputs; 3D Euclidean space is an input (Step 78). The theorem selects the neighbourhood (12 neighbours, octa and tetra holes), not one lattice (fcc and hcp tie).
+
+**J4.6 Failure condition.** The embedding fails if (a) the act's cells at a level are not of one size; (b) density is not what the act extremises (then the theorem does not apply); (c) the act's octahedra are cells, not gaps (in close packing the octahedra are the holes between balls; reading them as the balls themselves is a different structure, e.g. the octahedral-tetrahedral honeycomb, which is the dual picture and needs its own argument).
+
+**J4.7 Verdict.** **Embed** (known law, embedded in the chain: Hales 2005, Flyspeck 2017; void count, Krishna and Pandey, IUCr) as a conditional second route to octahedra and tetrahedra, with inputs (a), (b) marked.
+
+**Plain layer.**
+## Шаг N. Самая плотная укладка шаров даёт октаэдры и тетраэдры
+Хейлс доказал (и компьютер проверил доказательство), что одинаковые шары нельзя уложить плотнее, чем так, как кладут апельсины на рынке: 74% объёма. В такой укладке между шарами остаются щели только двух форм: октаэдр и тетраэдр, на каждый шар одна октаэдрическая и две тетраэдрические. Если ячейки нашего акта на каком-то уровне одинаковы и ложатся как можно плотнее, то октаэдр и звезда из тетраэдров появляются сами, вторым путём, независимо от прежнего рассуждения о подъёме звезды. Условия честно записаны: одинаковый размер и плотность пока взяты как допущения.
