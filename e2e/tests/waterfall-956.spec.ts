@@ -68,16 +68,31 @@ for (const width of [360, 375, 390, 1280]) {
   }
 }
 
-test("A guest who opens /village/waterfall by address sees a closed room that says what opens it", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/village/waterfall", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".vl-root")).toHaveAttribute("data-progress", "ready");
-  await expect(page.getByRole("heading", { level: 2, name: "Waterfall" })).toBeVisible();
-  await expect(page.locator('[data-place-state="closed"] .vl-place__img')).toBeVisible();
-  await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-  await expect(page.locator(".vl-place").getByText("Save your top talent first")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Open the chest" })).toHaveCount(0);
-  // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
-  await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
-  await page.screenshot({ path: "artifacts/waterfall-locked-390.png" });
-});
+for (const width of [360, 390]) {
+  test(`A guest who opens /village/waterfall by address at ${width}px sees a closed room that says what opens it`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/village/waterfall", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".vl-root")).toHaveAttribute("data-progress", "ready");
+    await expect(page.getByRole("heading", { level: 2, name: "Waterfall" })).toBeVisible();
+    await expect(page.locator('[data-place-state="closed"] .vl-place__img')).toBeVisible();
+    await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    await expect(page.locator(".vl-place").getByText("Save your top talent first")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open the chest" })).toHaveCount(0);
+    // Judge #3: the badge is painted (not the 1px screen-reader clip), the gold glow is there, the lock does not dim the scene,
+    // and the chest stays clear of the title.
+    const badge = page.locator(".vl-place .ps-tag--closed");
+    await expect(badge).toBeVisible();
+    const box = await badge.boundingBox();
+    expect(box!.width).toBeGreaterThan(60);
+    expect(box!.height).toBeGreaterThan(12);
+    await expect(page.locator(".vl-chest-glow")).toBeAttached();
+    expect(await page.locator(".vl-place .ps-scene").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    const title = await page.getByRole("heading", { level: 2, name: "Waterfall" }).boundingBox();
+    const frame = await page.locator(".vl-chest-frame").boundingBox();
+    // The chest's lid is at 60% of the square frame: it must start below the title.
+    expect(frame!.y + frame!.height * 0.6).toBeGreaterThan(title!.y + title!.height);
+    // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
+    await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
+    await page.screenshot({ path: `artifacts/waterfall-locked-${width}.png` });
+  });
+}

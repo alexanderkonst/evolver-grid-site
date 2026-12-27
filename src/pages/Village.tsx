@@ -873,7 +873,7 @@ const Village = () => {
 
         {lastPlace && (
           <section
-            className={`vl-layer vl-place${place ? " is-on" : ""}`}
+            className={`vl-layer vl-place${place ? " is-on" : ""}${lastPlace.key === "waterfall" ? " vl-place--chest" : ""}`}
             aria-label={placeName(lastPlace)}
           >
             <Link className="vl-mono vl-back" to="/village">{tr(t, "village.backVillage", "← Village")}</Link>
@@ -886,6 +886,21 @@ const Village = () => {
               bodyClassName="vl-place__copy"
               scene={
                 <>
+                {lastPlace.key === "waterfall" ? (
+                  // Row 8d: the chest sits in a square frame sized to cover the screen, so the glow and the shade
+                  // (percentages of the frame) stay on the chest at any screen shape. The title and the line sit above it.
+                  <div className="vl-chest-frame">
+                    <img
+                      className="vl-place__img"
+                      data-intro-anchor="scene"
+                      src={placeSrc}
+                      alt={placeAlt(lastPlace, t)}
+                      decoding="async"
+                    />
+                    <span className="vl-chest-shade" aria-hidden="true" />
+                    <span className="vl-chest-glow" aria-hidden="true" />
+                  </div>
+                ) : (
                 <img
                   className="vl-place__img"
                   data-intro-anchor="scene"
@@ -897,8 +912,7 @@ const Village = () => {
                     transformOrigin: sceneObjectPosition(lastPlace),
                   }}
                 />
-                {/* Row 8d: the key effect, sun through the spray lighting the chest gold from behind (CSS only). */}
-                {lastPlace.key === "waterfall" ? <span className="vl-chest-glow" aria-hidden="true" /> : null}
+                )}
                 {/* The objects of this place: earned ones in iridescent hues, the rest a faint trace. */}
                 {lastObjects.length > 0 ? (
                   <ul className="vl-objects" aria-hidden="true">
