@@ -836,6 +836,9 @@ const Village = () => {
             </div>
           ) : null}
 
+          <Link className="vl-mono vl-signin vl-forum vl-forum--create" to="/village/of" data-testid="village-create-link">
+            {tr(t, "village.of.enter", "Create a village")}
+          </Link>
           <Link className="vl-mono vl-signin vl-forum" to="/forum">
             {t("etalonPage.forum.title")}
           </Link>

@@ -618,6 +618,31 @@
       "loading": "Leyendo tus señales…",
       "failed": "Ahora no se pudieron leer tus señales.",
       "retry": "Intentar de nuevo"
+    },
+    "of": {
+      "eyebrow": "Una aldea propia",
+      "enter": "Crear una aldea",
+      "create": "Crear una aldea",
+      "name": "Nombre de la aldea",
+      "line": "Línea corta (opcional)",
+      "submit": "Crear la aldea",
+      "yours": "Aldeas en este dispositivo",
+      "back": "← La Aldea Digital",
+      "backAria": "Volver a la Aldea Digital",
+      "missing": "Esta aldea no está en este dispositivo",
+      "error": {
+        "reserved": "Esta dirección es de la Aldea. Prueba otro nombre.",
+        "empty": "Ponle un nombre a la aldea.",
+        "long": "El nombre admite {{max}} caracteres como máximo. El tuyo tiene {{length}}.",
+        "slug": "La dirección necesita al menos 3 letras latinas o dígitos del nombre. Añade un nombre con letras latinas.",
+        "taken": "Ya existe una aldea con esta dirección en este dispositivo."
+      },
+      "creator": "Quién la crea",
+      "who": {
+        "player": "Un jugador",
+        "collective": "Un colectivo",
+        "author": "Un autor con tienda"
+      }
     }
   },
   "courseCms": {
