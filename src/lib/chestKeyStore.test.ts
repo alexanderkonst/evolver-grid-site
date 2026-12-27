@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
-import { markSynced, newerThan, readLocal, writeLocal } from "./chestKeyStore";
+import { clearLocal, markSynced, newerThan, readLocal, writeLocal } from "./chestKeyStore";
 
 const at = "2026-12-20T10:00:00.000Z";
 
@@ -35,5 +35,11 @@ describe("chest key local store", () => {
     expect(newerThan({ answered_at: at }, { answered_at: "2026-12-21T00:00:00Z" })).toBe(false);
     expect(newerThan({ answered_at: at }, null)).toBe(true);
     expect(newerThan(null, { answered_at: at })).toBe(false);
+  });
+
+  it("forgets the answers on log out", () => {
+    writeLocal({ self: 6, ai: 6, answered_at: at }, true);
+    clearLocal();
+    expect(readLocal()).toBeNull();
   });
 });

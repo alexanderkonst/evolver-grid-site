@@ -65,6 +65,7 @@ import { HALL_SPOT } from "@/lib/excaliburHall";
 import MoonDial from "@/components/game/MoonDial";
 import MoonBeat from "@/components/game/MoonBeat";
 import PlaceRoomsPane from "@/components/game/PlaceRoomsPane";
+import { ChestDoorLink } from "@/components/game/ChestPath";
 import { placeLight, placeSignalKey, type PlaceLight } from "@/lib/placeLight";
 import { ExcaliburHallDoor, ExcaliburHallPin, ExcaliburHallRow } from "@/components/game/ExcaliburHall";
 import { useExcaliburHall } from "@/hooks/useExcaliburHall";
@@ -915,10 +916,15 @@ const Village = () => {
               line={lastLine}
               action={
                 lastPlace.key === "waterfall" ? (
-                  chestOpen ? null : (
+                  chestOpen ? null : sheet.uniquenessPhrase ? (
                     <button type="button" className="vl-enter" onClick={() => setChestOpen(true)}>
                       {tr(t, "village.place.waterfall.open", "Open the chest")}
                     </button>
+                  ) : (
+                    // Row 35: no sentence yet, so the chest asks its two questions and routes the player.
+                    <Link className="vl-enter" to="/game/chest">
+                      {tr(t, "village.place.waterfall.open", "Open the chest")}
+                    </Link>
                   )
                 ) : (
                 <Link
@@ -959,6 +965,7 @@ const Village = () => {
                 // With a result on this device it is «Keep your light lit»; a returning resident can
                 // still sign in and come back.
                 lastState === "closed" && !lastDoor && !lastPending && move && moveCopy && signedIn !== null ? (
+                  <>
                   <ClosedNextMove
                     key={guestResult ? "save" : "move"}
                     hasResult={signedIn === false && guestResult}
@@ -968,6 +975,8 @@ const Village = () => {
                     onGo={(e) => leave(() => navigate(move.to), e)}
                     signInTo={signedIn === false ? `/auth?redirect=${encodeURIComponent(lastPlace.to)}` : null}
                   />
+                  {lastPlace.key === "waterfall" ? <ChestDoorLink withLine={false} /> : null}
+                  </>
                 ) : undefined
               }
             >
@@ -977,6 +986,7 @@ const Village = () => {
                   {sheet.uniquenessPhrase || tr(t, "village.place.waterfall.empty", "You haven’t saved your Uniqueness sentence yet.")}
                 </p>
               ) : lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
+              {lastPlace.key === "reception" ? <ChestDoorLink /> : null}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}
             <SkyVeil light="night" />
