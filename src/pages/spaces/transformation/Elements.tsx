@@ -22,7 +22,7 @@ const Elements = () => (
           className="text-sm italic underline-offset-4 hover:underline"
           style={{ color: "var(--text-muted, rgba(26, 30, 58, 0.78))" }}
         >
-          ← Academy
+          ← Learning
         </Link>
         <h1
           className="text-4xl sm:text-5xl font-semibold mt-2 mb-2 tracking-tight leading-[1.05]"

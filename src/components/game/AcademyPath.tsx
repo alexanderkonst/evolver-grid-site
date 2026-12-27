@@ -90,7 +90,7 @@ const AcademyPath = () => {
       <div className="text-center mb-10">
         <h1 className="text-5xl sm:text-6xl font-semibold mb-4 tracking-tight leading-[1.05]" style={TITLE_STYLE}>
           <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-            {tr(t, "academyPath.title", "Academy")}
+            {tr(t, "academyPath.title", "Learning")}
           </span>
         </h1>
         <Ornament className="my-5" />

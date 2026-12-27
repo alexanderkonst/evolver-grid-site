@@ -10959,7 +10959,7 @@
     }
   },
   "courseStore": {
-    "back": "← Academy",
+    "back": "← Learning",
     "title": "Courses",
     "sub": "Each one is an app with one result. Pick the result you want.",
     "level": "Level",
@@ -10975,7 +10975,7 @@
     }
   },
   "academyPath": {
-    "title": "Academy",
+    "title": "Learning",
     "sub": "Two courses, one path. Start with either.",
     "unlocks": "Unlocks after these two · one by one",
     "nextLabel": "Courses after these two",

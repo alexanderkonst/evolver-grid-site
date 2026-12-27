@@ -355,7 +355,7 @@ const InfographicBookPage = () => {
         <div className="infographic-book p-4 sm:p-6 pb-24 lg:p-10 lg:pb-12 max-w-6xl mx-auto">
           <Link to="/game/learn" className="inline-flex items-center gap-1.5 text-sm mb-5 rounded-md hover:underline focus-visible:underline min-h-[44px]" style={{ color: MUTED }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            Academy
+            Learning
           </Link>
 
           <header className="mb-6">

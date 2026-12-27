@@ -67,6 +67,23 @@ test("tab titles: Learning, Café and the Village each carry the map's name", as
   await expect(page).toHaveTitle(/\| Café$/);
 });
 
+// One name for the learning place on its own screen (judge FAIL #1, row 8b): the heading and every
+// back link read «Learning», not «Academy». RU and ES already did.
+test("/game/learn: the English heading is «Learning», not «Academy»", async ({ page }) => {
+  await open(page, "/game/learn", SIZES[1]);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Learning");
+  await expect(page.getByRole("heading", { level: 1, name: /Academy/ })).toHaveCount(0);
+  // The course names keep «Academy» (Founder Academy is a product); the place does not.
+  await expect(page.getByText(/^(← )?Academy$/)).toHaveCount(0);
+});
+
+for (const { lang, heading } of [{ lang: "/ru", heading: "Обучение" }, { lang: "/es", heading: "Aprendizaje" }] as const) {
+  test(`${lang}/game/learn: heading is «${heading}»`, async ({ page }) => {
+    await open(page, `${lang}/game/learn`, SIZES[1]);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+  });
+}
+
 // Every old link still lands: no route was removed, the three legacy ones redirect.
 const OLD_LINKS = [
   { from: "/game/events", to: /\/game\/meet$/ },
