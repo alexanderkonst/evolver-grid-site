@@ -15,6 +15,7 @@ import RequireDeeperAccess from "@/components/RequireDeeperAccess";
 import PageTransition from "@/components/PageTransition";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { getPageTitle } from "@/lib/pageTitles";
+import { getVillagePlace } from "@/data/villagePlaces";
 import { useTranslation } from "react-i18next";
 import ScrollRestoration from "@/components/ScrollRestoration";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -201,7 +202,6 @@ import AuthCallback from "./pages/AuthCallback";
 import ResetPassword from "./pages/ResetPassword";
 import GeniusLayerMatching from "./pages/GeniusLayerMatching";
 import GrowthPathsPage from "./pages/GrowthPathsPage";
-import Waterfall from "./pages/Waterfall";
 import Village from "./pages/Village";
 import VillageOf from "./pages/VillageOf";
 import { ReturnToVillageKeys } from "@/hooks/useReturnToVillageKeys";
@@ -433,6 +433,13 @@ const TitleManager = () => {
     // Day 53 (Sasha 2026-04-27): drop the " | suffix" when getPageTitle
     // returns "" (root + unmapped routes). Old behavior appended "| Home"
     // / "| Explore" which read as confusing leftover boilerplate in tabs.
+    // Row 8d (judge, 2026-12-26): the Village map and its rooms wear one tab title, «… · FindYourTopTalent»,
+    // the one Village.tsx sets on a direct load; a tap from the map to a room must not swap it for the generic one.
+    const villageRoom = location.pathname.replace(/\/$/, "").match(/^\/village(?:\/([^/]+))?$/);
+    if (villageRoom && (!villageRoom[1] || getVillagePlace(villageRoom[1]))) {
+      document.title = String(t("village.tabTitle", { defaultValue: "The Digital Village · FindYourTopTalent" }));
+      return;
+    }
     const sectionTitle = getPageTitle(location.pathname, (key) => String(t(key)));
     document.title = sectionTitle
       ? `Find Your Top Talent | ${sectionTitle}`
@@ -1097,7 +1104,6 @@ const App = () => (
                   {/* One element for map and place so the two layers can crossfade. */}
                   {/* Row 8e, slice 2: the map and moon dial of a village a player, collective or author created. */}
                   <Route path="/village/of/:slug?" element={<VillageOf />} />
-                  <Route path="/village/waterfall" element={<Waterfall />} />
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/growth-paths" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
