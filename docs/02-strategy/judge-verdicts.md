@@ -1281,6 +1281,15 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 <a id="row-32"></a>
 ## Row 32
 
+### 2026-12-27 15:40 MST · DRAFT (slice 3 walked live; painted layer still missing; not a FAIL count)
+Checked: live /village as a signed-out guest, independent browser reviewer, desktop only (phone NOT walked), EN/RU/ES.
+- Contract b: **PASS on slice 3.** The TOWN HALL pin is enabled and opens /village/town-hall («Town Hall · Hall of Fame», opt-in badge, empty state «No one has been honoured yet…»). RU «Ратуша / Зал славы» and ES «Ayuntamiento / Salón de la Fama» read plainly, no raw keys.
+- Contract a: **not met yet.** No Town Hall building is painted on the hill behind the compound; there is a stray second «TOWN HALL» label with a dot over empty jungle. The room page shows no artwork (the town-hall image exists but is not displayed) and no next step in the empty state.
+- Smaller: place-image alt text stays English in RU/ES; left rail labels overlap their badges on inner pages (also on other places).
+- Bar: 1 · PASS for the pin. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS desktop. 6 · phone not walked.
+- Next: painted building layer (Evolver + Lovable); remove the ghost label; show the hall image on the page.
+
+
 ### 2026-12-27 15:05 MST · DRAFT (slice 2 only; pin is live, painted layer is slice 3; not a FAIL count)
 Checked: PR [#1015](https://github.com/alexanderkonst/evolver-grid-site/pull/1015), live bundle index-X10K5J8N.js (contains town-hall-pin, town-hall-pin-link, route town-hall/hall-of-fame), row status (site published 14:21 MST, live /village shows «TOWN HALL ○ NOT OPEN YET»). Code and bundle only; no browser walk this pass, phone not checked.
 - Contract b (pin on the map): the pin is on the live map, still gated «NOT OPEN YET» until the first sale, so a guest cannot reach the hall by taps. This is the rule of the gate, not a defect.
@@ -1300,6 +1309,16 @@ Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three lo
 
 <a id="row-33"></a>
 ## Row 33
+
+### 2026-12-27 15:40 MST · DRAFT (slice 2 walked live; pin still closed; not a FAIL count)
+Checked: live /village and /village/collectives as a signed-out guest, independent browser reviewer, desktop only, EN/RU/ES. Slice 2 was published 15:15 MST; the live site may not have picked it up yet.
+- Contract b: **not met on the live site.** The COLLECTIVE pin is still «NOT OPEN YET» with no link; tapping it shows «Opens when your mission is saved». A guest cannot reach the room by taps. /village/collectives itself loads (200) and reads well in RU/ES, but still shows hard-coded «Example collective» content with no guest empty state.
+- Contract c: Co-working is also «NOT OPEN YET» and /village/co-working redirects to the map; the words «Partners are found in Co-working» are plain text, not a link.
+- Contract a: no triangular palapa and no beach on the map art.
+- Bugs: the page background breaks (dark top, light grey lower part), no village left rail on this page, page title not localized.
+- Bar: 1 · FAIL for the guest path (pin closed) · 4 · PASS · 5 · PASS text · 6 · desktop only.
+- Next: recheck after the live site shows the opened pin (code of #1021 may not be in the live build yet); then painted palapa.
+
 
 ### 2026-12-27 12:20 MST · DRAFT (slice 1 live, walked; the row waits for slice 2)
 Checked: live /village/collectives in EN, RU, ES and the village map as a guest, desktop only.
