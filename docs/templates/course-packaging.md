@@ -236,7 +236,8 @@ The queue, in Sasha's order. Nothing is packaged yet; this PR writes the etalon 
 | Course | Where | Status |
 |---|---|---|
 | Nature | `src/data/courses/nature.ts` (first, Sasha) | not packaged · scripts drafted and unsigned (issue #1017): [Intro](../courses/nature/intro-script.md), [Outro](../courses/nature/outro-script.md); no video · note: its content modules `intro` and `outro` stay as they are (§1, Words) |
-| Activate Your Dormant Potential, Activation of Inner Vision, Consciousness Meets Science, Inspirited Leadership | `src/data/courses/` | not packaged |
+| Activate Your Dormant Potential (now «Your Unfolding Potential») | `src/data/courses/activateYourDormantPotential.ts` (second, the first live course after Nature in this queue) | not packaged · scripts drafted and unsigned (issue #1029): [Intro](../courses/activate-your-dormant-potential/intro-script.md), [Outro](../courses/activate-your-dormant-potential/outro-script.md); no video · note: eight modules, so the Intro groups them in three parts (§10, «where it breaks», 1) |
+| Activation of Inner Vision, Consciousness Meets Science, Inspirited Leadership | `src/data/courses/` | not packaged |
 | The ten YouTube-training courses | [trainings-bundles.md](../specs/shop/trainings-bundles.md) | not built yet; **packaging waits for them** (§0 Order) |
 
 **First run (planned).** A dated line goes here after Nature: what the Intro and Outro were, the real durations, the first ratings and words (anonymous by default), and the Shift check (yes / no / unknown).
@@ -295,6 +296,7 @@ Following [template-creation.md](./template-creation.md) (W1–W5), run by the a
 | [honest-judge.md](./honest-judge.md) | 2026-12-19 | the separate judge and the contract |
 | Sources P1–P8 (§2) | read 2026-12-20 | the best practices |
 | First run, Nature scripts (issue #1017, no version bump) | 2026-12-27 | the scripts can sit in `docs/courses/<course>/` as well as `docs/08-content/<course>_packaging.md` (§5 step 3), the issue's choice; the step table and the shift line fit in the Intro file, the Outro file points back; a course with no row on the growth tree needs a «gap» note in the placement (§6 step 1) |
+| Second run, Activate Your Dormant Potential scripts (issue #1029, no version bump) | 2026-12-27 | a course with more than seven modules is grouped in the Intro and named whole in the Outro (§10 rule 1 works as written); the reason for the order of modules may be missing in every source, so the script says only what the data shows and the reason stays a question; a course with no `CourseConfig.outro` door has nothing for beat 5 to point to, so the beat names only what exists in the data (§4) |
 
 ## Library of results
 *Meta-Template §6b (v3.4, 2026-12-12): the etalon grows by its own use. After every use, the growth check: novelty → a new kind here; best practice → here, and the best two become Examples; nuance → the Wizard, version up. Only checked results (roast, Shift check or the person's word), anonymous by default.*
