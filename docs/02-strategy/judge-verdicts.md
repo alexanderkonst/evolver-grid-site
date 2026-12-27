@@ -59,6 +59,13 @@ Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read i
 <a id="row-28"></a>
 ## Row 28 · One stone: pyramid stone + neon stone
 
+### 2026-12-27 01:55 MST · PASS (fifth pass, on the contract narrowed by the Evolver decision in the pile of 2026-12-26 22:40)
+Checked: PR [#980](https://github.com/alexanderkonst/evolver-grid-site/pull/980) (merged 00:55, row says site published 01:25); live /game/stone, /ru/game/stone and the Village Excalibur pop-over, signed out, independent browser reviewer, desktop only (phone NOT walked: the review browser cannot resize). Cracks and «Mark it» not pressed (they write to the profile).
+- **Contract core: PASS.** One photographic mossy boulder; amber light sits in the pyramid's seams from inside and spills on the lichen and moss; the pyramid is cut into the rock (texture continues across the steps, overhang shadow, moss over the base); the sword has a grind line, highlights and a contact shadow in the socket. No dashed placeholder seen in 4 loads. RU empty state fully translated.
+- **Path:** 3 taps from home (Back to village → Excalibur pop-over → «See the stone and the two rites»). Same as before.
+- 1 · PASS. 2 · n.a. 3 · PASS. 4 · PASS. 5 · PASS on the narrowed core (reviewer 7.5/10 for the stone art, 6.5/10 for the page). 6 · PASS on desktop; phone and the three cracks not walked.
+- Not blockers, fix next (one @claude issue): (a) a vertical composite seam runs down the middle of the pyramid and base; (b) the glow is lava-amber, not neon, and the top moss is not lit by it; (c) the four signal and two rite cards are flat light-grey panels with ~1.7:1 contrast on the disabled «Mark it» label; (d) tab title is «Find Your Top Talent» on every language, and the H1 and H2 both say «The stone»; (e) copy says «Five short questions» but four signals are listed; (f) RU rail shows the English label «An open» on the Waterfall tile; (g) no cast shadow of the sword on the rock.
+
 ### 2026-12-26 22:40 MST · FAIL (fourth, same reasons as 21:25)
 Checked: PR [#972](https://github.com/alexanderkonst/evolver-grid-site/pull/972) (merged 22:12, row says site published 22:17); live /game/stone and the Village Excalibur pop-over, signed out, EN and RU, desktop only (phone NOT walked).
 - **Contract: FAIL.** The stone is one clean photographic boulder (good). But there is NO neon glow or veins; the pyramid is a flat etched step-block decal, not set into the rock; the sword is a flat vector (no light, no slot, no contact shadow). Cracks/signals not walked (they write to the profile).
@@ -272,6 +279,18 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
+
+### 2026-12-27 01:55 MST · FAIL (fifth pass, same reasons as 22:10 on the week ring and the crown)
+Checked: PR [#977](https://github.com/alexanderkonst/evolver-grid-site/pull/977) (merged 00:55); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked).
+- **PASS:** same clock in Village and /equilibrium (1 tap to the Village, 2 to /equilibrium); year tooltip now shows on hover in EN, RU, ES; moon sits in its inlay; RU/ES clock strings translated.
+- **FAIL: Week ring** still runs Sunday to Saturday (Sun Mon … Sat; RU Вс Пн …; ES dom lun …). The etalon is Monday to Sunday.
+- **FAIL: crown** hit area about 38 px wide at /equilibrium and about 11×10 px at Village size, under 44×44.
+- **FAIL: one amber dot.** Three amber marks are visible: the today-dot on the year band, the orb on the week ring and a pale ball at the crown foot.
+- **PARTIAL: Year ring.** Now clearly lit, but split into two bright halves (gold right, orange left) with no un-lived remainder, and the today-dot sits on the 1 January start, so 98.9 percent lived on 27 December is not readable.
+- Smaller: ES says «recién llena» while EN says «past full» and a waning disc is drawn.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. **5 · FAIL (7/10).** **6 · FAIL (desktop only).**
+- Fix list: (1) week ring Monday to Sunday with lived days lit; (2) crown hit padding to 44×44 at every size; (3) one amber dot only; (4) year ring: lived part lit, remainder dark, dot at today's position; (5) ES moon phrase. Then set the row to «merged … waits on the judge».
+- Loop note: week order and crown are the same reasons as 22:10, so a line goes to autopilot-pile.md; the row is not frozen.
 
 ### 2026-12-26 22:10 MST · FAIL (fourth pass, after the Lovable build 7e265e7 published 21:25 MST)
 Checked: live site findyourtoptalent.com, independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). Village reached in 1 tap from home, /equilibrium in 2. /build/equilibrium and /game/me/overview redirect signed out, not judged.
@@ -973,6 +992,14 @@ Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; si
 <a id="row-8e"></a>
 ## Row 8e
 
+### 2026-12-27 01:55 MST · FAIL (second; six of the seven earlier points are fixed)
+Checked: PR [#964](https://github.com/alexanderkonst/evolver-grid-site/pull/964) (merged 01:15, row says site published 01:25); live /village/of, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked). Nothing was submitted, so a created village was not seen.
+- **Fixed: PASS.** Tap path from home in 2 taps; the form is styled in the site's language; RU and ES translated.
+- **FAIL: name limit.** The counter reads «60 / 40» with no error and no truncation notice; the rule says reject or say it is cut.
+- **NOT VERIFIED: created village.** Pins drawn and clickable, closed places kept closed, name versus moon dial: cannot be seen without creating a village; the PR shows no before/after screenshot of one. Contract's «map, moon dial» part is therefore unproven.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS on the form, unproven on the map. **6 · FAIL (no created village walked, no phone).**
+- Fix list: (1) enforce 40 characters with an error, or show the cut; (2) put screenshots of a created village (map with pins, moon dial, long name) at phone and desktop into the PR or the issue; (3) a test that a closed place stays closed in the new pin set. Then set the row to «merged … waits on the judge».
+
 ### 2026-12-26 19:10 MST · FAIL
 Live walk (signed out, desktop; phone width not tested, browser cannot resize), site published 17:50 MST.
 - Contract (create a village from places, map, moon dial; definition + recommendation in pile; build after 8b and 8c): definition PASS (create-schema.md, five-places file, pile lines for (a)–(f)); build order FAIL: 8b is still stalled (slice 1 only); a player cannot create a village in practice, see below.
@@ -989,6 +1016,16 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
+
+### 2026-12-27 01:55 MST · FAIL (fourth; the two old defects are fixed, a new one and the missing shots remain)
+Checked: PR [#979](https://github.com/alexanderkonst/evolver-grid-site/pull/979) (merged 00:55, row says site published 01:25); live /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
+- **Fixed since 23:05: PASS.** Gold backlight now visible from behind the chest, gorge in shadow, chest in the lower-centre band, not under the title; «NOT OPEN YET» badge painted in EN, RU, ES; pin disabled like the other closed places; RU/ES translated.
+- **FAIL: legibility.** The call-to-action text stack («Go to the chest» and the lines above it) sits on the brightest part of the gold spray and is washed out; the café sets type on a dark band. Design 7 of 10 against café 9 of 10 (Bar 5).
+- **FAIL (Bar 6):** phone not walked and no unlocked-state screenshot (needs a test account) in the PR.
+- Path: a new player reaches the Village in 4 taps; the waterfall pin is closed by design («Save your top talent first»), so the room is seen only by direct URL until a player has a saved top talent.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. **5 · FAIL (7/10).** **6 · FAIL (no phone, no unlocked state).**
+- Fix list: (1) put the CTA text on a dark band or add a scrim, like the café; (2) phone screenshots at 360 and 390 and an unlocked-state screenshot in the PR. Then set the row to «merged … waits on the judge».
+- Loop note: different reasons from 23:05, so no pile line; the row is not frozen.
 
 ### 2026-12-26 23:05 MST · FAIL (third pass, new build live)
 Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970); live bundle index-B0kMNQOG.js (row says published 22:44 MST); /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
