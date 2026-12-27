@@ -6,12 +6,13 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { chestKeyCopy } from "@/data/chestKeyCopy";
 import { supabase } from "@/integrations/supabase/client";
 import { chestDoor, expired } from "@/lib/chestKey";
+import { markSynced, newerThan, readLocal, writeLocal, type ChestAnswers } from "@/lib/chestKeyStore";
 import { useFocusMode } from "@/lib/focusMode";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { Preparation } from "./ChestPath";
 
 // Matches 20261224090000_chest_keys.sql until generated types include that table.
-// This is the existing client/session, not a new connection or a runtime fallback.
+// This is the existing client/session, not a new connection.
 type ChestKeyRow = { profile_id: string; self: number; ai: number; answered_at: string };
 const chestKeys = supabase as unknown as SupabaseClient<{
   public: {
@@ -34,6 +35,24 @@ const destinations = {
   faster: "/zone-of-genius/entry?mode=faster&chest=1",
 };
 const action = "inline-flex items-center justify-center min-h-[48px] rounded-full bg-amber-100 px-6 py-3 text-slate-950";
+// Row 35 (#960): the questions never wait on the backend longer than this.
+const LOAD_CAP_MS = 2500;
+
+async function signedInSession() {
+  const { data } = await supabase.auth.getSession();
+  return !!data.session;
+}
+
+// Sends answers to chest_keys. Resolves to the profile id, or undefined when signed out.
+// Throws when the table or request fails; callers keep the answers on the device.
+async function send(answers: ChestAnswers) {
+  if (!(await signedInSession())) return undefined;
+  const id = await getOrCreateGameProfileId();
+  const { error } = await chestKeys.from("chest_keys").upsert({ profile_id: id, ...answers });
+  if (error) throw error;
+  markSynced(answers.answered_at);
+  return id;
+}
 
 export default function ChestKey() {
   useFocusMode(true);
@@ -43,33 +62,61 @@ export default function ChestKey() {
   const [profile, setProfile] = useState<string>();
   const [self, setSelf] = useState<number>();
   const [door, setDoor] = useState<ReturnType<typeof chestDoor>>();
-  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [pending, setPending] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const [params] = useSearchParams();
   const edit = params.has("edit");
   const navigate = useNavigate();
   const [pendingDestination, setPendingDestination] = useState<string>();
   const heading = useRef<HTMLHeadingElement>(null);
+  // Set once the player touches the questions, so a late backend answer never overrides them.
+  const touched = useRef(false);
+
+  // Sends unsent local answers; keeps them (and says so) when the backend does not answer.
+  async function flush(answers: ChestAnswers) {
+    try {
+      const id = await send(answers);
+      if (id) setProfile(id);
+      setPending(false);
+    } catch {
+      setPending(await signedInSession().catch(() => false));
+    }
+  }
 
   useEffect(() => {
     let active = true;
+    const cap = window.setTimeout(() => { if (active) setReady(true); }, LOAD_CAP_MS);
+    const apply = (a: ChestAnswers) => {
+      if (!edit && !touched.current && !expired(a.answered_at)) setDoor(chestDoor(a.self, a.ai));
+    };
     async function load() {
+      const local = readLocal();
+      if (local) { apply(local); setReady(true); }
+      if (!(await signedInSession())) return;
       const id = await getOrCreateGameProfileId();
-      const { data, error } = await chestKeys.from("chest_keys").select("*").eq("profile_id", id).returns<ChestKeyRow[]>().maybeSingle();
-      if (error) throw error;
       if (!active) return;
-      if (!edit && data && !expired(data.answered_at)) setDoor(chestDoor(data.self, data.ai));
       setProfile(id);
+      if (local && !local.synced) { await flush(local); return; }
+      const { data, error } = await chestKeys.from("chest_keys").select("*").eq("profile_id", id).returns<ChestKeyRow[]>().maybeSingle();
+      if (error || !data || !active) return;
+      if (local && !newerThan(data, local)) return;
+      const remote = { self: data.self, ai: data.ai, answered_at: data.answered_at };
+      writeLocal(remote, true);
+      apply(remote);
     }
-    load().catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [attempt, edit]);
+    // A missing table or a failed request is not an error screen: the questions are already here.
+    load().catch(() => {}).finally(() => { if (active) setReady(true); });
+    const online = () => { const stored = readLocal(); if (stored && !stored.synced) void flush(stored); };
+    window.addEventListener("online", online);
+    return () => { active = false; window.clearTimeout(cap); window.removeEventListener("online", online); };
+  }, [edit]);
 
-  useEffect(() => { heading.current?.focus(); }, [profile, self, door]);
+  useEffect(() => { heading.current?.focus(); }, [ready, self, door]);
 
   async function startAssessment(destination: string) {
-    if (!profile || busy) return;
+    if (busy) return;
+    if (!profile) return navigate(destination);
     setBusy(true);
     const { data, error } = await supabase.from("game_profiles")
       .select("last_zog_snapshot_id").eq("id", profile).single();
@@ -79,23 +126,14 @@ export default function ChestKey() {
     else navigate(destination);
   }
 
-  async function choose(value: number) {
-    if (!profile || busy) return;
+  function choose(value: number) {
+    touched.current = true;
     if (!self) return setSelf(value);
-    setBusy(true);
-    setFailed(false);
-    try {
-      const { error } = await chestKeys.from("chest_keys").upsert({
-        profile_id: profile, self, ai: value, answered_at: new Date().toISOString(),
-      });
-      if (error) throw error;
-      if (edit || params.has("prepare")) navigate("/game/chest", { replace: true });
-      setDoor(chestDoor(self, value));
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
+    const answers = { self, ai: value, answered_at: new Date().toISOString() };
+    writeLocal(answers, false);
+    if (edit || params.has("prepare")) navigate("/game/chest", { replace: true });
+    setDoor(chestDoor(self, value));
+    void flush(answers);
   }
 
   const preparing = door === "prep" && params.has("prepare");
@@ -104,9 +142,7 @@ export default function ChestKey() {
     <main className="fixed inset-0 z-50 overflow-y-auto text-white"
       style={{ background: "radial-gradient(ellipse at 50% 0%, #494067, #191b36 60%, #101225)" }}>
       <section className="mx-auto flex min-h-[100dvh] max-w-lg flex-col justify-center gap-3 px-5 py-8 text-center">
-        {!profile ? failed ? (
-          <button className={action} onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{copy.retry}</button>
-        ) : <span role="status">…</span> : preparing ? <Preparation /> : (
+        {!ready && !self && !door ? <span role="status">…</span> : preparing ? <Preparation /> : (
           <>
             {door && (
               <svg aria-hidden="true" viewBox="0 0 120 100" className={`mx-auto w-32 text-amber-200 ${door === "open" ? "drop-shadow-[0_0_16px_gold]" : "opacity-65"}`}
@@ -128,7 +164,7 @@ export default function ChestKey() {
                   ? <button className={action} disabled={busy} onClick={() => startAssessment(destinations[door])}>{copy[door][1]}</button>
                   : <Link className={action} to={destinations[door]}>{copy[door][1]}</Link>}
                 <button disabled={busy} className="min-h-[44px] underline underline-offset-4"
-                  onClick={() => { setSelf(undefined); setDoor(undefined); }}>{copy.change}</button>
+                  onClick={() => { touched.current = true; setSelf(undefined); setDoor(undefined); }}>{copy.change}</button>
               </>
             ) : choices.map((choice, index) => (
               <button key={choice} disabled={busy} onClick={() => choose(index + 1)}
@@ -136,7 +172,7 @@ export default function ChestKey() {
                 {choice}
               </button>
             ))}
-            {failed && <p role="alert">{copy.failed}</p>}
+            {pending && <p role="status" className="text-sm text-white/70">{copy.pending}</p>}
           </>
         )}
       </section>
