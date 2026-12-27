@@ -47,6 +47,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { clearCachedZogSnapshot } from "@/lib/zogSnapshotCache";
+import { clearLocal as clearChestAnswers } from "@/lib/chestKeyStore";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { migrateGuestDataToProfile } from "@/modules/zone-of-genius/saveToDatabase";
 // 2026-10-24 incident: claims go through the ownership guard (see file).
@@ -223,6 +224,8 @@ export function installPostAuthSideEffects(): void {
         // processed fresh.
         if (event === "SIGNED_OUT") {
             clearCachedZogSnapshot();
+            // Row 35: the chest answers stay with the player, not the device.
+            clearChestAnswers();
             syncByUser.clear();
             return;
         }

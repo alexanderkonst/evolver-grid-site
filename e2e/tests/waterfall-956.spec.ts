@@ -91,6 +91,8 @@ for (const width of [360, 390]) {
     const frame = await page.locator(".vl-chest-frame").boundingBox();
     // The chest's lid is at 60% of the square frame: it must start below the title.
     expect(frame!.y + frame!.height * 0.6).toBeGreaterThan(title!.y + title!.height);
+    // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
+    await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
     await page.screenshot({ path: `artifacts/waterfall-locked-${width}.png` });
   });
 }

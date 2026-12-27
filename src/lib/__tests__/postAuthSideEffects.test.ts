@@ -13,12 +13,14 @@ const mocks = vi.hoisted(() => ({
   seedProfile: vi.fn(),
   onAuthStateChange: vi.fn(),
   clearCache: vi.fn(),
+  clearChest: vi.fn(),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { auth: { onAuthStateChange: mocks.onAuthStateChange } },
 }));
 vi.mock("@/lib/zogSnapshotCache", () => ({ clearCachedZogSnapshot: mocks.clearCache }));
+vi.mock("@/lib/chestKeyStore", () => ({ clearLocal: mocks.clearChest }));
 vi.mock("@/lib/gameProfile", () => ({ getOrCreateGameProfileId: mocks.seedProfile }));
 vi.mock("@/modules/zone-of-genius/saveToDatabase", () => ({ migrateGuestDataToProfile: mocks.migrate }));
 vi.mock("@/lib/anonClaimGuard", () => ({ claimAnonymousZogIfAllowed: mocks.claim }));
@@ -124,5 +126,16 @@ describe("sign-in seeds the game profile", () => {
     listener("SIGNED_IN", { user: { id } });
     await awaitGuestResultSync(id);
     expect(mocks.claim).toHaveBeenCalled();
+  });
+
+  it("clears the chest answers on SIGNED_OUT, and not on SIGNED_IN", () => {
+    installPostAuthSideEffects();
+    const listener = mocks.onAuthStateChange.mock.calls[0][0];
+    listener("SIGNED_OUT", null);
+    expect(mocks.clearChest).toHaveBeenCalledTimes(1);
+    expect(mocks.clearCache).toHaveBeenCalled();
+    mocks.clearChest.mockClear();
+    listener("SIGNED_IN", { user: { id: freshUser() } });
+    expect(mocks.clearChest).not.toHaveBeenCalled();
   });
 });

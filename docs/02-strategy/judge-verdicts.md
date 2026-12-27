@@ -39,6 +39,14 @@ Checked: PR [#947](https://github.com/alexanderkonst/evolver-grid-site/pull/947)
 
 <a id="row-10"></a>
 ## Row 10 · Guided play script for Sasha's walk
+### 2026-12-27 00:25 MST · FAIL (second pass, same reason as 2026-12-25)
+Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) (PR #978) read in full against the row 10 contract; roadmap statuses of rows 4–9 and 28; live build index-DBuaKSC-.js. Docs only; the script's own text says it was not walked in a browser.
+- Contract (one lunar round by script, before/after of every change from rows 4–8): FAIL. Ten steps with address, tap, expected result, languages and before/after are there (PASS as a document). But the round is not walkable as written: step 3 (stone) waits on row 28 (in progress), step 8 forum is read-only, step 10 (chest) was written before row 35 had its door, and rows 8b, 8d, 8e of the 4–8 block are not done.
+- Accept «waits on rows 4–8 being done»: FAIL. 8b merged and not judged; 8d and 8e in progress.
+- Accept «a judge walks the script, phone and desktop, every step lands»: FAIL. Not walked by its author; the same live-walk gap as the first FAIL. Screens «after» are from PR builds, not the live site (the script says so).
+- 1 · player path: PASS. 2 · shift: PASS (Когда · Было · Стало on every step). 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: n.a. 6 · live walk: FAIL (see above).
+- Fix: a script is final only when its steps are all «идёт»; keep it as a draft until rows 28 and 8b/8d/8e are done, then re-walk once on live (steps 3, 10 with row 28 and 35 done), phone screenshots from the live site. Row moves with them; no new text needed now.
+
 ### 2026-12-25 10:10 MST · FAIL
 Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read in full against the row 10 contract; statuses of rows 4–9 in the roadmap table. Docs only, no browser walk.
 - Contract (Когда 5 января · Было: мог открыть сайт и не знать, куда идти · Стало: могу пройти один лунный круг по сценарию): FAIL. The script exists, has 8 steps, each with where to tap, what should happen, a live link and a до → после line. But «Waits on rows 4–8 being done» is not met: rows 4, 5, 7 are «in progress»/«stalled» (judge-FAIL fixes queued as #922, #923, #924), so some steps (rite in Myth, call card, forum replies) cannot land as written yet.
@@ -88,6 +96,17 @@ Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live 
 
 <a id="row-35"></a>
 ## Row 35 · Two doors at the Entry Portal
+
+### 2026-12-27 00:25 MST · FAIL (third; the earlier gaps are fixed, two contract items remain)
+Checked: PR [#971](https://github.com/alexanderkonst/evolver-grid-site/pull/971) (merged 23:50 MST); site published 00:02 MST (live bundle index-DBuaKSC-.js). Independent browser reviewer, signed out, desktop only (phone NOT walked: the review browser cannot resize; the PR carries no phone screenshots). ChestPath.tsx and chestKeyStore.ts read.
+- **Fixed since the last FAIL:** first-time walk reaches the chest in 6 taps (Start, New game, Skip intro, Village, Entry Portal, «Go to the chest»); the AI path exists; answers persist across reload and language.
+- **(a) two questions, 7 choices, one tap, saved: PASS.** **(e) /game/chest loads in EN, RU, ES, translated: PASS.**
+- **(b) three routes, three doors: PASS** (low+low → preparation, «Come back in one moon.»; high self + low AI → Zone of Genius test + AI line; both ready → «The chest is open.»). Note: the ritual button is disabled («The ritual opens soon»).
+- **(c) one moon later the chest re-offers: FAIL.** The line «Come back in one moon.» is text only: ChestPath.tsx / chestKeyStore.ts store no date and nothing re-offers after a moon; the player can simply re-answer at once.
+- **(d) Quality of Life test after the base course: FAIL.** The Preparation page lists «Take the Quality of Life test» as a parallel link below the base course; no wording or lock puts it after the course.
+- Waterfall: the map pin is still disabled («NOT OPEN YET»), so the Waterfall door promised in the PR title does not exist yet (row 8d).
+- 1 · player path: PASS. 2 · shift: PASS. 3 · hidden initiation: n.a. 4 · cult check: PASS. 5 · design: FAIL-ish 7/10 (generic tab title, small line-art chest on flat gradient next to painted art, ROOMS panel overlaps the quote on /village/reception). 6 · live walk: FAIL (phone not walked; reduced motion unverified).
+- Fix: (1) store the answer date, show «ready again on <date>» and re-offer after one moon (or say plainly that it re-offers on the next answer); (2) put the QoL test behind the base course in the Preparation page; (3) phone screenshots at 360/390 in the PR; (4) tab title «… · FindYourTopTalent», fix the ROOMS overlap.
 
 ### 2026-12-26 21:25 MST · FAIL (second; same reason as 2026-12-25 on the link, new gaps on the routing)
 Checked: row status (PR #961 merged, migration applied, site published 20:30 MST); live /game/chest by an independent browser reviewer, signed out and signed in, EN and RU. Phone width not walked.
