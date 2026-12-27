@@ -396,7 +396,7 @@ Status: captured, January 2027. Not in the December sequence. Kind: Sasha's plan
 
 - **What:** Hall of Fame part 6 = the chain of predecessors of the One Act programme (63 to our knowledge, rows 1 to 62 and 29a of [toe_predecessors.md](../01-vision/toe_predecessors.md)); value of the chain in [toe_research_programme.md](../01-vision/toe_research_programme.md) §9.
 - **Visualisation (Sasha's rule):** shows both modularity and nesting: one layer at a time, and within each layer the sequence of its key modules. Empty links (layers or steps with no predecessor) stay visible as open seams.
-- **Where:** inside the Hall of Fame of Town Hall (row 32). Parts 1 to 5 of the Hall of Fame are not written down anywhere in the repo yet *(Evolver, 2026-12-27: row 32 and card R32 define only Hall of Fame v0 = accepted shifts from the shifts register)*; Sasha names them.
+- **Where:** inside the Hall of Fame of Town Hall (row 32). Hall of Fame parts (Sasha, 2026-12-27 14:12 CST, six, verbatim in [J-HOF6](../tasks/J-HOF6.md) [S4]): META-META-ETALON, COLLECTIVE, THEORY, ETALONS, CONSOLE, I; whether the predecessor chain sits inside THEORY or is a seventh part is open (asked 14:12).
 - **Gate:** communication or publication only on Sasha's fresh yes.
 - **Accept:** one page or view where a reader picks a layer (L0 to L10 and the sacred-geometry sequence) and sees its key modules in order, each with its predecessors, date, source and check mark from toe_predecessors.md; every one of the 63 rows appears in exactly one layer; empty links shown; RU, EN, ES.
 

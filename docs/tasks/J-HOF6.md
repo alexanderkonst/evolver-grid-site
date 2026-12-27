@@ -9,6 +9,14 @@
 [S1] 2026-12-27 13:13 CST «Мне очень нравятся все твои добавления и понимания!!! Очень круто!!! Давай задокументируем в максимально релевантные места!!! Включая предшественников! Мне пришло что само приведение предшественников в одну цепочку это удивительная вещь, мы создаем шестую часть нашего hall of fame по сути! Я кайфую, это так круто! Жду момента когда мы начнем все это коммуницировать. В чем ценность такого hall of fame / цепочки? Как его можно визуализировать чтобы включить как модульность, так и вложенность? Собсно я уже знаю. По слою за раз показывая, и показывая последовательность ключевых модулей этого слоя. Кайф!!! Запиши это как задачу на январь.»
 [S2] 2026-12-27, right after S1: «В роадмэп»
 [S3] 2026-12-27 13:58 CST, approving the four points on the value of the chain (programme §9): point 1 «гениально! Настолько верно что глубоко откликается внутри, а значит важное и глубокое и значимое даже если очевидное. Задокументируй!»; point 2 «именно!!»; point 3 «да!»; point 4 «именно!!!!!! - гениально! Настолько верно что глубоко откликается внутри, а значит важное и глубокое и значимое даже если очевидное. Задокументируй!»; the January task «именно!! Записывай». Points 1 and 4: key, approved by Sasha.
+[S4] 2026-12-27 14:12 CST, the parts of the Hall of Fame:
+«META-META-ETALON, AI-human symbiosis
+COLLECTIVE, unique humans co-creating together
+THEORY, unified research into the nature of reality
+ETALONS, appstore of appstores of transformational shifts, and a library of phase shift technologies
+CONSOLE, hyperpersonalized professionally-oriented AI with activated meta-cognition and a layer of power-up buttons
+I, educational game of being oneself towards self-understanding, monetization of unique gifts, and finding one's natural place»
+Six parts listed. *(Evolver: where the predecessor-chain view belongs, inside THEORY or as a seventh part, is open; asked Sasha 14:12 CST.)*
 
 ## Terms and context
 [Glossary](../canon/glossary.md) · rows: [toe_predecessors.md](../01-vision/toe_predecessors.md) (63, to our knowledge) · value of the chain: [toe_research_programme.md](../01-vision/toe_research_programme.md) §9 · layers L0 to L10: same file §5 · seams: [toe_hole_map.md](../01-vision/toe_hole_map.md) · sacred-geometry sequence: [sacred_geometry_metastudy.md](../01-vision/sacred_geometry_metastudy.md).
@@ -26,7 +34,7 @@
 No publishing, posts or announcements without Sasha's fresh yes. [S1: «Жду момента когда мы начнем все это коммуницировать»] No claim that a predecessor proves a step («to our knowledge» stays). *(Hark, inferred from Step 215)*
 
 ## Open questions
-1. What are parts 1 to 5 of the Hall of Fame? Option: Sasha names them; the repo holds only v0 (accepted shifts).
+1. ~~What are parts 1 to 5 of the Hall of Fame?~~ Answered [S4]: Sasha listed six parts (META-META-ETALON, COLLECTIVE, THEORY, ETALONS, CONSOLE, I). Open now: does the predecessor-chain view sit inside THEORY or become a seventh part? Asked Sasha 2026-12-27 14:12 CST. No separate Hall of Fame doc in the repo; the hall itself is [R32](R32.md) (Town Hall, v0 = accepted shifts).
 2. Layers for the view: chain L0 to L10 plus the sacred-geometry sequence as its own layer? Option: yes.
 
 ## Readback log
