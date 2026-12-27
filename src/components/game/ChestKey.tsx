@@ -10,7 +10,7 @@ import { markSynced, newerThan, readLocal, writeLocal, type ChestAnswers } from 
 import { useFocusMode } from "@/lib/focusMode";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
-import { ChestAIPath, ChestThen, Preparation } from "./ChestPath";
+import { ChestAIPath, ChestThen, Preparation, useMoonLine } from "./ChestPath";
 
 // Matches 20261224090000_chest_keys.sql until generated types include that table.
 // This is the existing client/session, not a new connection.
@@ -63,6 +63,9 @@ export default function ChestKey() {
   const [profile, setProfile] = useState<string>();
   const [self, setSelf] = useState<number>();
   const [door, setDoor] = useState<ReturnType<typeof chestDoor>>();
+  // The date of the saved answers: the chest names the day it asks again.
+  const [answeredAt, setAnsweredAt] = useState<string>();
+  const moonLine = useMoonLine(answeredAt);
   const [ready, setReady] = useState(false);
   const [pending, setPending] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -90,7 +93,7 @@ export default function ChestKey() {
     let active = true;
     const cap = window.setTimeout(() => { if (active) setReady(true); }, LOAD_CAP_MS);
     const apply = (a: ChestAnswers) => {
-      if (!edit && !touched.current && !expired(a.answered_at)) setDoor(chestDoor(a.self, a.ai));
+      if (!edit && !touched.current && !expired(a.answered_at)) { setAnsweredAt(a.answered_at); setDoor(chestDoor(a.self, a.ai)); }
     };
     async function load() {
       const local = readLocal();
@@ -134,6 +137,7 @@ export default function ChestKey() {
     const answers = { self, ai: value, answered_at: new Date().toISOString() };
     writeLocal(answers, false);
     if (edit || params.has("prepare")) navigate("/game/chest", { replace: true });
+    setAnsweredAt(answers.answered_at);
     setDoor(chestDoor(self, value));
     void flush(answers);
   }
@@ -144,7 +148,7 @@ export default function ChestKey() {
     <main className="fixed inset-0 z-50 overflow-y-auto text-white"
       style={{ background: "radial-gradient(ellipse at 50% 0%, #494067, #191b36 60%, #101225)" }}>
       <section className="mx-auto flex min-h-[100dvh] max-w-lg flex-col justify-center gap-3 px-5 py-8 text-center">
-        {!ready && !self && !door ? <span role="status">…</span> : preparing ? <Preparation /> : (
+        {!ready && !self && !door ? <span role="status">…</span> : preparing ? <Preparation answeredAt={answeredAt} /> : (
           <>
             {door && (
               <svg aria-hidden="true" viewBox="0 0 120 100" className={`mx-auto w-32 text-amber-200 ${door === "open" ? "drop-shadow-[0_0_16px_gold]" : "opacity-65"}`}
@@ -160,6 +164,7 @@ export default function ChestKey() {
             </h1>
             {door ? (
               <>
+                {door === "prep" && <p className="-mt-2 mb-2">{moonLine}</p>}
                 {door === "open"
                   ? <button disabled className={action + " opacity-70"}>{copy.open[1]}</button>
                   : door === "guided" || door === "faster"

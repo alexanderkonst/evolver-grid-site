@@ -696,6 +696,8 @@
 .vl-rooms.is-open { transform: none; visibility: visible; transition-delay: 0s; }
 /* The scene's title and ENTER make room instead of sliding under the pane. */
 .vl-place:has(.vl-rooms.is-open) .vl-place__copy { right: min(320px, 30vw); }
+/* The right-hand light's line stays left of the open pane instead of sitting under it (judge, row 35). */
+.vl-place:has(.vl-rooms.is-open) .vl-mote--1 { right: calc(min(320px, 30vw) + 4%); }
 .vl-place__copy { transition: right var(--motion-base) var(--motion-ease), bottom var(--motion-base) var(--motion-ease); }
 .vl-rooms__title, .vl-rooms__group {
   font-size: var(--vl-text-micro); letter-spacing: 0.2em; text-transform: uppercase; color: var(--vl-ink-2); margin: 0 0 10px;
@@ -734,6 +736,7 @@
   /* The title and ENTER rise above the sheet, so ENTER is never covered. */
   .vl-rooms__head { padding-top: 8px; }
   .vl-place:has(.vl-rooms.is-open) .vl-place__copy { right: 0; bottom: calc(50svh + var(--vl-rooms-bottom)); padding-bottom: 16px; }
+  .vl-place:has(.vl-rooms.is-open) .vl-mote--1 { right: 6%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vl-rooms, .vl-place__copy { transition: none; }

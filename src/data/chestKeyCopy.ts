@@ -20,10 +20,11 @@ export const chestKeyCopy = {
       "Я рассказал ему о ценностях, пути, сильных и слабых сторонах.",
       "Знает меня лучше многих людей.",
     ],
-    prep: ["Базовый курс поможет заметить твои сильные стороны. Вернись через одну луну.", "Начать подготовку"],
+    prep: ["Базовый курс поможет заметить твои сильные стороны.", "Начать подготовку"],
     guided: ["Пройди тест зоны гениальности без ИИ, чтобы найти свой главный талант.", "Пройти тест с подсказками"],
     faster: ["Пройди тест зоны гениальности со своим ИИ. Расскажи ему о себе, чтобы вместе найти твой главный талант.", "Взять запрос для ИИ"],
     open: ["Сундук открыт.", "Ритуал скоро откроется"],
+    title: "Сундук",
     change: "Изменить ответ",
     pending: "Ответы сохранены на этом устройстве. Отправим их, когда появится связь.",
   },
@@ -48,10 +49,11 @@ export const chestKeyCopy = {
       "I’ve told it about my values, my journey, my strengths and weaknesses.",
       "It knows me better than many people do.",
     ],
-    prep: ["The basic course will help you spot your strengths. Come back in one moon.", "Start preparation"],
+    prep: ["The basic course will help you spot your strengths.", "Start preparation"],
     guided: ["Take the guided Zone of Genius test to find your top talent without AI.", "Take the guided test"],
     faster: ["Take the Zone of Genius test with your AI. Tell it about yourself to find your top talent together.", "Get the AI prompt"],
     open: ["The chest is open.", "The ritual opens soon"],
+    title: "The chest",
     change: "Change answer",
     pending: "Your answers are saved on this device. We’ll send them when the connection returns.",
   },
@@ -76,11 +78,18 @@ export const chestKeyCopy = {
       "Le he contado mis valores, mi trayectoria, mis fortalezas y debilidades.",
       "Me conoce mejor que muchas personas.",
     ],
-    prep: ["El curso básico te ayudará a descubrir tus fortalezas. Vuelve dentro de una luna.", "Empezar la preparación"],
+    prep: ["El curso básico te ayudará a descubrir tus fortalezas.", "Empezar la preparación"],
     guided: ["Haz el test guiado de la Zona de Genialidad para descubrir tu mayor talento sin IA.", "Hacer el test guiado"],
     faster: ["Haz el test de la Zona de Genialidad con tu IA. Háblale de ti para descubrir juntos tu mayor talento.", "Obtener el texto para mi IA"],
     open: ["El cofre está abierto.", "El ritual se abrirá pronto"],
+    title: "El cofre",
     change: "Cambiar respuesta",
     pending: "Tus respuestas están guardadas en este dispositivo. Las enviaremos cuando vuelva la conexión.",
   },
 };
+
+/** Tab title of /game/chest, in the reader's language. */
+export function chestTabTitle(language: string) {
+  const lang = language.split("-")[0];
+  return `${chestKeyCopy[lang === "ru" || lang === "es" ? lang : "en"].title} · FindYourTopTalent`;
+}
