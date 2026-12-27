@@ -790,6 +790,18 @@ Checked: signed-out desktop walk of /game/journey. Exactly one next thing is off
 <a id="row-4"></a>
 ## Row 4
 
+### 2026-12-26 18:20 MST · PASS (fifth pass; chip, rites, moon call fixed and seen live; practice contract narrowed)
+Checked: live findyourtoptalent.com after the 17:50 MST publish (PR #957), independent browser reviewers: signed out (taps from home, EN/RU/ES) and signed in as the founder test account (admin sees everything by design, gating not judged). Desktop only (phone NOT checked, browser cannot resize). Readiness rite not submitted (it mails Sasha); rites seen in their completed state because the test account had already finished them today.
+- **4.5 hall tells the truth:** chip «Excalibur Circle ○ CLOSED» (RU «ЗАКРЫТО», ES «CERRADO»), opens a dialog «Opens when the sword is drawn» with four signals «Not yet»; label stays on revisit; same signed in. Fixes FAIL #4.
+- **4.2 rites:** /rite/myth and /rite/mission show the stage rail ENTRY → THRESHOLD → RETURN (RU ВХОД → ПОРОГ → ВОЗВРАЩЕНИЕ, ES ENTRADA → UMBRAL → REGRESO); the Return screen says «This is on your line now. Now I can name what I light in the world and check a decision by it»; /path carries the sentence under «What it is for» / «Who it is for». A guest stops at ENTRY with «Sign in to continue» (by design).
+- **4.3 moon call:** /game/journey «Your next quest» offers «I'LL TAKE IT / LATER / NOT MINE» (RU БЕРУ / ПОЗЖЕ / НЕ МОЁ). Fixes FAIL #4.
+- **4.1 stone:** from home 6 taps to /game/stone; four signals, «I am ready to pull the sword»; guest buttons disabled, signed in enabled; «The stone is whole» agrees with /path «Draw Excalibur · you are here». Delivery mail not exercised.
+- **4.4 line:** /path lit and unlit steps, «Becomes: …», no XP. PASS.
+- **Market chip «Shop open»** opens a real shop in EN/RU/ES. PASS.
+- **Practice:** no daily practice card on Equilibrium, Quest Board, village next move (Sasha 2026-12-25: practices live only in the library). The contract words «one 15-min practice a day from the library buttons» are narrowed to that rule by Evolver's decision (Sasha away until 2027-01-05); the library itself has no 15-minute button yet, tracked as an open remainder, not part of this done.
+- Bar: 1 Player path PASS, 2 Shift PASS (lines on /path), 3 PASS, 4 PASS, 5 Design PASS (labels now match behaviour), 6 Live walk PASS on desktop, phone not walked.
+- Defects found, not blocking this row (go to the row's issue #860 as follow-ups): /es/game/stone body is untranslated English (heading, signals, questions); /build/equilibrium redirects to /zone-of-genius/entry for a guest; RU pages keep «Equilibrium», «Direction Call», «PMF» in English; first load of /ru/path shows «loading…» in the music widget; the guest has no way out of the rite page (no nav) except «Not now».
+
 ### 2026-12-26 12:45 MST · FAIL (fourth; Market label fixed, the Excalibur chip tells the same kind of lie, rites and moon call miss the contract)
 Checked: live findyourtoptalent.com after the 12:18 MST publish (PR #948), independent browser reviewer, guest and signed in as the founder test account (admin sees everything by design, gating not judged), desktop only (phone NOT checked, browser cannot resize). Readiness rite not submitted (it mails Sasha).
 - **Fixed and seen live:** Market chip «Shop open» opens a real room (/game/marketplace/shop) in EN, RU, ES. Word «initiation» absent from player copy. No daily practice card on Equilibrium or Quest Board. Stone in 5 taps from home, myth rite in 6. Uniqueness line (4.4): PASS, lit and unlit steps, «Стало: могу…», no XP. Stone page, four signals A–D, «I am ready to pull the sword» button exist (4.1 partly seen).
