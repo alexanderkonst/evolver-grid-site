@@ -306,8 +306,26 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 25 draft cards
+### One Act (Theory of Everything) · chapter 6 · 41 draft cards
 Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–25 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
+Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §§3, 6 and the plain layer (steps 156–157), with English and Russian explanations and a Spanish summary.
+
+- [A Point in the Void](book/one-act/toe-onion-L0.png) · L0 · The model starts with a point. · status: draft
+- [The Point Returns to Itself](book/one-act/toe-onion-L1.png) · L1 · The first act relates the point to itself. · status: draft
+- [Back and Forth](book/one-act/toe-onion-L2.png) · L2 · Repeated returns become a rhythm. · status: draft
+- [A Ray Goes Out and Back](book/one-act/toe-onion-L3.png) · L3 · The round trip gives a first measure of distance. · status: draft
+- [Counting Events](book/one-act/toe-onion-L4.png) · L4 · We read time as a count of events. · status: draft
+- [A Ray Turns](book/one-act/toe-onion-L5.png) · L5 · A difference in potential bends the ray. · status: draft
+- [A Star on Paper](book/one-act/toe-onion-L6.png) · L6 · The second triangle mirrors the first through the centre. · status: draft
+- [Three Axes of Space](book/one-act/toe-onion-L7.png) · L7 · We see space in the lifted star. · status: draft
+- [An Ocean of Light](book/one-act/toe-onion-L8.png) · L8 · Oscillation fills space like an ocean. · status: draft
+- [Branching Rays](book/one-act/toe-onion-L9.png) · L9 · Growth begins as rays multiply and branch. · status: draft
+- [A Knot of Light](book/one-act/toe-onion-L10.png) · L10 · Matter is a knot of light that sustains itself. · status: draft
+- [From Triangle to Three Axes](book/one-act/toe-154.png) · step 154 · We read the flat star as a view of space. · status: draft
+- [One Act Repeated](book/one-act/toe-155.png) · step 155 · One act links a point, a line, a plane and space. · status: draft
+- [Eleven Layers](book/one-act/toe-156.png) · step 156 · Like an onion, the chain grows from the inside out. · status: draft
+- [What Holds the Knot?](book/one-act/toe-157.png) · step 157 · The knot keeps its shape by breathing. · status: draft
+- [One Function per Layer](book/one-act/toe-158.png) · step 158 · Each change leaves a quantity we can track. · status: draft
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft

@@ -108,12 +108,18 @@ def _card(entry, chapter_no, errors, seen_ids, paths):
     seen_ids.add(cid)
     if _word(status) not in STATUSES:
         errors.append(f"{where}: status {status!r} must start with one of {', '.join(STATUSES)}")
-    placeholder = _word(status) == "to-make" and not entry.get("spec")
-    card = Card(id=cid, status=str(status), placeholder=placeholder, spec=None, folder="", image="", ideas=[],
+    # Image-only drafts are browsable in BOOK.md before a reader spec exists.
+    draft_image = entry.get("image") if _word(status) == "draft" and not entry.get("spec") else None
+    if draft_image:
+        expected = r"[^./]+/" + re.escape(cid) + r"\.png"
+        if not re.fullmatch(expected, draft_image) or not os.path.isfile(os.path.join(paths.book, draft_image)):
+            errors.append(f"{where}: missing or invalid draft image {draft_image!r}")
+    placeholder = bool(draft_image) or (_word(status) == "to-make" and not entry.get("spec"))
+    card = Card(id=cid, status=str(status), placeholder=placeholder, spec=None, folder="", image=draft_image or "", ideas=[],
                 title=entry.get("title", ""), caption=entry.get("caption", ""))
     if placeholder:
         if not card["title"]:
-            errors.append(f"{where}: a to-make placeholder needs a title")
+            errors.append(f"{where}: a placeholder needs a title")
         return card
     rel = str(entry.get("spec", ""))
     path = os.path.join(paths.book, rel)
