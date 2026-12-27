@@ -51,6 +51,15 @@ Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read i
 <a id="row-28"></a>
 ## Row 28 · One stone: pyramid stone + neon stone
 
+### 2026-12-26 22:40 MST · FAIL (fourth, same reasons as 21:25)
+Checked: PR [#972](https://github.com/alexanderkonst/evolver-grid-site/pull/972) (merged 22:12, row says site published 22:17); live /game/stone and the Village Excalibur pop-over, signed out, EN and RU, desktop only (phone NOT walked).
+- **Contract: FAIL.** The stone is one clean photographic boulder (good). But there is NO neon glow or veins; the pyramid is a flat etched step-block decal, not set into the rock; the sword is a flat vector (no light, no slot, no contact shadow). Cracks/signals not walked (they write to the profile).
+- **Path:** guest reaches /game/stone in 3 taps from home via the Excalibur pop-over; /zone-of-genius/excalibur redirects to sign-in (correct gating). RU empty state translated.
+- 1 · PASS. 2 · n.a. 3 · PASS. 4 · PASS. **5 · Design: FAIL (5 of 10).** **6 · Live walk: FAIL (desktop only, cracks not walked, no phone).**
+- **Likely cause:** the neon/pyramid/sword changes of PR #972 are not visible live; confirm the publish.
+- Fix: paint neon into the stone (glow or veins from inside the pyramid, same light as the moss); set the pyramid into the rock with edge, shadow and moss over its base; replace the vector sword with a photographic or lit-metal one; phone screenshots before/after.
+- Loop note: same reasons as 21:25, so a line goes to autopilot-pile.md; the row is not frozen.
+
 ### 2026-12-26 21:25 MST · FAIL (third; the stone is now visible, the contract's stone is not)
 Checked: row status (site published 20:30 MST), live site by an independent browser reviewer, signed out and signed in, EN and RU; findings in the reviewer's file. Phone width not walked (the browser cannot resize).
 - **Contract (one real photographic stone joining the pyramid stone and the neon stone; sword, three cracks and button work): FAIL.** The stone is now visible with the offer empty state beside it (RU empty state translated): the previous FAIL reason is fixed. But: no neon anywhere, so the two stones are not joined; the stepped pyramid reads as a drawn masonry overlay on the photo; the sword is a flat 2D vector against a photographic stone; a dashed sketch placeholder flashes while loading. Cracks 0 of 3 («The stone is whole»); opening them needs «Mark it», which writes to the profile, so the judge did not press it: the cracks, signal and booking half is not walked.
@@ -392,6 +401,12 @@ Checked: PR #789 ([link](https://github.com/alexanderkonst/evolver-grid-site/pul
 
 <a id="row-15"></a>
 ## Row 15 · Honest judge
+
+### 2026-12-26 22:40 MST · PASS (third pass)
+Checked: PR [#973](https://github.com/alexanderkonst/evolver-grid-site/pull/973) (merged 22:12), main at the time of judging. Docs only; read in the files themselves.
+- **Contract (Когда строитель говорит «готово» · Было: мог принять его слово · Стало: могу прочитать короткий договор и вердикт отдельного судьи): PASS.** Contracts: [row-contracts-2026-12.md](./row-contracts-2026-12.md) has a section for every open row of the table (script check: all 18 open rows, 8b to 36, have a «## Row N» section; each carries Когда/Было/Стало and acceptance checks), plus a coverage index and the «new rows get their contract when added» line. Judge step is in [autopilot-button.md](../templates/autopilot-button.md) (A7a, §1.2); [AGENTS.md](../../AGENTS.md) exists; many real verdicts are in this file. The contracts file is linked from the router, AGENTS.md, the Autopilot etalon and this file (not an orphan).
+- 1 · PASS (guards the others, adds nothing the player sees). 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (docs). 6 · n.a., docs only.
+- Note (not a blocker): the coverage index says «audit of 2026-12-27»; the real date is 2026-12-26 (UTC midnight).
 
 ### 2026-12-19 19:28 MST · FAIL (second in a row, same reason)
 Checked: PR [#773](https://github.com/alexanderkonst/evolver-grid-site/pull/773) (merged 19:12 MST), main at the time of judging. Docs only; every acceptance item read in the files themselves.
@@ -955,6 +970,17 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
+
+### 2026-12-26 22:40 MST · FAIL (second, same reasons as 20:10)
+Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970) (merged 22:12, row says site published 22:17); live /village/waterfall, /ru/, /es/ by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize). Findings file of the reviewer kept in the workspace.
+- **Contract: walked live, phone and desktop: FAIL.** Live page is unchanged from the 20:10 pass: a ~530 px centred square photo on a flat navy page, no scene background, no ROOMS panel, no Open/ENTER button, only «← Village» and the bare lock line «Save your top talent first».
+- **Scene and effect: PARTLY.** Gold light bursts up through the spray with a rainbow halo, the chest is open; but the gorge is not in shadow (right wall and ferns lit). The village rail thumbnail alt still says «closed chest».
+- **FAIL: map pin.** «WATERFALL · NOT OPEN YET» is still an enabled link; HOME, CO-WORKING, COLLECTIVE, TOWN HALL with the same label are disabled.
+- **FAIL: title.** Tab title is bare «Waterfall» / «Водопад» / «Cascada», no «· FindYourTopTalent».
+- 1 · Player path: PASS (5 taps from home). 2 · Shift: PASS. 3 · n.a. 4 · Cult check: PASS. **5 · Design: FAIL (3 of 10 against /village/cafe 9 of 10).** 6 · Live walk: FAIL (no unlocked state, no phone). Languages PASS.
+- **Likely cause:** the merged code is not what the live site serves (the room fix is not visible at all). The row says published 22:17; the live page shows the old build. Needs a real publish check before the next judge pass.
+- Fix: publish the build that contains PR #970 and confirm on the live page that /village/waterfall is the full-bleed room; disable the pin or make it consistent; title suffix; Open button with the Uniqueness sentence for a player with a saved top talent; phone screenshots at 360 and 390. Then set the row to «merged … waits on the judge» again.
+- Loop note: same reasons as 20:10, so a line goes to autopilot-pile.md; the row is not frozen.
 
 ### 2026-12-26 20:10 MST · FAIL (first pass, live)
 Checked: PR [#959](https://github.com/alexanderkonst/evolver-grid-site/pull/959); live site published 19:50 MST (`/game/village/waterfall-chest.png` 200). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize).
