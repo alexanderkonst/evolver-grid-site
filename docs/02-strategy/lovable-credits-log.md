@@ -17,3 +17,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 
 | 2026-12-27 07:22 | 34 / haze drift | Build | 80.3 → 78.3 | VillageMapArt.tsx + VillageMapArt.css only; reduced motion off |
 | 2026-12-27 07:26 | 34 / waterfall shimmer + chest glow | Build | 78.3 → 77.0 | Village.css only; published 07:31 MST, live /village and /village/waterfall verified |
+| 2026-12-27 08:26 | 34 / surf shimmer + Lunar palm lights | Build | 76.8 → 73.3 | VillageMapArt.css + VillageMapArt.tsx only (commit 99880d1); published 08:49 MST, live /village verified |
