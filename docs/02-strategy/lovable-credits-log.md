@@ -8,3 +8,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-23 05:19 | 30 / UBB one button | Build | 136 → 134 | applied migration 20261223090000_business_dna.sql + deployed 3 edge functions, commit fa43875b5; publish started |
 | 2026-12-24 11:40 | 35 / chest keys migration | Chat then Build | 131 → 131 (0.90 used) | migration NOT applied (rejected MCP), no site change; publish of row 26 done |
 | 2026-12-25 13:14 | 4 / R4g-1 chip, arc label, moon tap | Chat then Build | 126 → 102 (~24 used) | built first try, commit 88d2752, published 13:37 MST; daily cap 25 reached |
+| 2026-12-26 19:45 | 8d / waterfall chest alt text | Build | 99.8 → 99.7 (0.70 used) | alt text fixed in EN/RU/ES locale files only, published 19:50 MST, live /village/waterfall verified |

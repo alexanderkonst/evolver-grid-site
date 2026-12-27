@@ -25,8 +25,7 @@ export const chestKeyCopy = {
     faster: ["Пройди тест зоны гениальности со своим ИИ. Расскажи ему о себе, чтобы вместе найти твой главный талант.", "Взять запрос для ИИ"],
     open: ["Сундук открыт.", "Ритуал скоро откроется"],
     change: "Изменить ответ",
-    retry: "Попробовать снова",
-    failed: "Не удалось сохранить ответ. Выбери его ещё раз.",
+    pending: "Ответы сохранены на этом устройстве. Отправим их, когда появится связь.",
   },
   en: {
     self: [
@@ -54,8 +53,7 @@ export const chestKeyCopy = {
     faster: ["Take the Zone of Genius test with your AI. Tell it about yourself to find your top talent together.", "Get the AI prompt"],
     open: ["The chest is open.", "The ritual opens soon"],
     change: "Change answer",
-    retry: "Try again",
-    failed: "Couldn’t save your answer. Choose it again.",
+    pending: "Your answers are saved on this device. We’ll send them when the connection returns.",
   },
   es: {
     self: [
@@ -83,7 +81,6 @@ export const chestKeyCopy = {
     faster: ["Haz el test de la Zona de Genialidad con tu IA. Háblale de ti para descubrir juntos tu mayor talento.", "Obtener el texto para mi IA"],
     open: ["El cofre está abierto.", "El ritual se abrirá pronto"],
     change: "Cambiar respuesta",
-    retry: "Volver a intentar",
-    failed: "No se pudo guardar tu respuesta. Elígela de nuevo.",
+    pending: "Tus respuestas están guardadas en este dispositivo. Las enviaremos cuando vuelva la conexión.",
   },
 };
