@@ -2,6 +2,7 @@
   "intro": {
     "aria": "Intro",
     "fifth": "You are the fifth element.",
+    "fifthHeading": "You Are The Fifth Element",
     "village": "You land in a village.",
     "startGame": "START GAME",
     "skip": "Skip",
@@ -3840,11 +3841,13 @@
         "alt": "A grand marble stair lined with lanterns and candles rises to a welcoming arched doorway glowing warm gold, a crystal dodecahedron shining above it in the night sky"
       },
       "waterfall": {
-        "name": "Waterfall",
+        "name": "Treasure at the waterfall",
         "line": "Your Uniqueness in one sentence.",
         "alt": "An open treasure chest with gold light behind it",
         "open": "Open the chest",
-        "empty": "You haven’t saved your Uniqueness sentence yet."
+        "empty": "Find your Uniqueness first",
+        "reveal": "Reveal your Top Talent",
+        "loading": "Finding your saved Uniqueness…"
       },
       "house": {
         "name": "Home",

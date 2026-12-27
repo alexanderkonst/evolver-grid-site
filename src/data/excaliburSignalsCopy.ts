@@ -5,7 +5,7 @@
  * Russian is the source; English is the same sentence, not a new one.
  */
 export type SignalKey = "A" | "B" | "C" | "D";
-export type CopyLang = "ru" | "en";
+export type CopyLang = "ru" | "en" | "es";
 
 export interface SignalCopy {
   /** Short name on the mark: «Моё». */
@@ -144,6 +144,57 @@ const EN: StoneCopy = {
   },
 };
 
+const ES: StoneCopy = {
+  title: "La piedra",
+  lead: "Una espada en una piedra. Cada señal que marques abre una grieta en ella.",
+  noIsNotFailure: "«Todavía no» no es un fracaso. Es el lugar donde estás.",
+  stateNone: "La piedra está entera.",
+  stateSome: (n) => (n === 1 ? "Una grieta en la piedra." : `${n} grietas en la piedra.`),
+  stateOpen: "La piedra se ha abierto. La espada sigue en ella: ahora viene el rito.",
+  stoneAlt: "Una vieja piedra con musgo, con una espada clavada",
+  logIt: "Marcar",
+  edit: "Cambiar",
+  save: "Guardar",
+  saving: "Guardando…",
+  cancel: "Cancelar",
+  takeBack: "Quitar la marca",
+  takeBackSure: "¿Seguro que quieres quitarla?",
+  letters: { A: "A", B: "B", C: "C", D: "D" },
+  loggedOn: (d) => `Marcado ${d}`,
+  notLogged: "Todavía no",
+  loading: "Abriendo tus marcas…",
+  loadFailed: "No se pudieron abrir tus marcas. Inténtalo otra vez.",
+  saveFailed: "No se guardó. Inténtalo otra vez.",
+  retry: "Otra vez",
+  signals: {
+    A: {
+      name: "Mío",
+      question: "¿Dijiste tu oferta en un solo aliento y sientes «esto es mío, vamos»?",
+      evidenceHint: "Tu oferta en un solo aliento.",
+      placeholder: "Yo ayudo a … a ser …",
+    },
+    B: {
+      name: "Reconocido",
+      question: "¿Tres personas que te conocen dijeron «sí, eres tú»?",
+      evidenceHint: "Quién te reconoció en esto y qué dijo. Bastan nombres y palabras.",
+      placeholder: "María: «eres tú, tal cual»",
+    },
+    C: {
+      name: "Pedido",
+      question: "¿Al menos una persona lo pidió: una reunión, un precio, «lo quiero»?",
+      evidenceHint: "Quién lo pidió y qué pidió.",
+      placeholder: "Antón preguntó cuánto cuesta",
+    },
+    D: {
+      name: "Intercambio",
+      question: "¿Alguien dio algo real a cambio?",
+      evidenceHint: "Qué intercambio ya ha ocurrido.",
+      placeholder: "Un pago, un servicio, tiempo, un acuerdo",
+    },
+  },
+};
+
 export function copyFor(language: string | null | undefined): StoneCopy {
-  return (language ?? "").toLowerCase().startsWith("ru") ? RU : EN;
+  const lang = (language ?? "").toLowerCase();
+  return lang.startsWith("ru") ? RU : lang.startsWith("es") ? ES : EN;
 }

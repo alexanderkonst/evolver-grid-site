@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { FONTS_HREF } from "@/lib/gameFonts";
 import { getVillageSky, villageSkyMood, type VillageSky } from "@/lib/villageSky";
@@ -28,6 +29,8 @@ import {
 import { useSoulColors } from "@/hooks/useSoulColors";
 import { useVillageMove } from "@/hooks/usePlaceStates";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
+import { fetchTopTalentSnapshot } from "@/lib/topTalentSnapshot";
+import { ZOG_ENTRY_PATH } from "@/lib/shellRoutes";
 import {
   awaitingSave,
   gatedByUnsavedTalent,
@@ -102,6 +105,15 @@ import "./Village.css";
  */
 
 type Direction = "left" | "right" | "up" | "down";
+
+const TreasureChestMark = () => (
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style={{ flex: "none", color: "#F3E6C4", filter: "drop-shadow(0 0 5px rgba(240,194,127,0.8))" }}>
+    <path d="M5 13V10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H5Z" fill="#B8873F" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M5 13h18v10H5z" fill="#6B4720" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M9 6v17M19 6v17M5 16h18" stroke="currentColor" strokeWidth="1.2" />
+    <rect x="12" y="12" width="4" height="6" rx="1" fill="#F3E6C4" />
+  </svg>
+);
 
 const HOUSE_PLACE = "house";
 
@@ -396,6 +408,16 @@ const Village = () => {
   const [clockPush, setClockPush] = useState(0);
   const signedIn = useSignedIn();
   const sheet = useCharacterSheet();
+  // Read the same current saved reveal as Home, only when the waterfall needs a fallback.
+  const treasureReveal = useQuery({
+    queryKey: ["waterfall-uniqueness", sheet.userId, sheet.profileId],
+    enabled: place?.key === "waterfall" && !sheet.isLoading && signedIn === true && !!sheet.profileId && !sheet.uniquenessPhrase?.trim(),
+    queryFn: () => fetchTopTalentSnapshot<{ id: string; core_pattern: string | null; appleseed_data: { bullseyeSentence?: string } | null }>(sheet.profileId!, "id, core_pattern, appleseed_data"),
+  });
+  const guestReveal = signedIn === false ? readGuestTopTalentPayload() : null;
+  const guestSentence = typeof guestReveal?.bullseyeSentence === "string" ? guestReveal.bullseyeSentence.trim() : null;
+  const treasureSentence = sheet.uniquenessPhrase?.trim() || treasureReveal.data?.appleseed_data?.bullseyeSentence?.trim() || treasureReveal.data?.core_pattern?.trim() || guestSentence || null;
+  const treasureLoading = sheet.isLoading || signedIn === null || treasureReveal.isFetching;
   // W2: the one player name (Reception's «Welcome back, <name>»); null for a guest.
   const playerName = displayName({ signedIn: signedIn === true, firstName: sheet.firstName });
   const now = useNow(60_000);
@@ -420,7 +442,8 @@ const Village = () => {
   const stationLine = (p: VillagePlace, state: PlaceStateName) =>
     p.key === "quest-board" && call ? call.title : doorPlaceLine(p, state, t, signedIn === true, playerName);
   // §25.4 step 1: one glow. Only the move's place reads `next`, the same as the rail and the pane row.
-  const states: PlaceStateName[] = oneNextStates(VILLAGE_PLACES, VILLAGE_PLACES.map((p) => placeState(p, save)), move);
+  const states: PlaceStateName[] = oneNextStates(VILLAGE_PLACES, VILLAGE_PLACES.map((p) => placeState(p, save)), move)
+    .map((state, i) => VILLAGE_PLACES[i].key === "waterfall" ? "open" : state);
   // WP8 polish: until the save has loaded, no place says anything about progress. Every place draws open and
   // neutral and no state word shows (the empty save would otherwise print «Next» on the Entry Portal and «Open»
   // on Market and Town Hall for a frame, then correct itself). `ready` gates every state word below.
@@ -688,7 +711,21 @@ const Village = () => {
                       <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false} disabled={shown[i] === "closed" && canVisitClosed(p) ? false : undefined}>
                         {/* The building's windows: how much light this place has for the player now. */}
                         <span className="vl-window" aria-hidden="true" />
-                        {mobile ? (
+                        {p.key === "waterfall" ? (
+                          <Link
+                            ref={(el) => { pinRefs.current[i] = el; }}
+                            className="vl-pin__link"
+                            data-testid="waterfall-treasure-marker"
+                            aria-label={placeName(p)}
+                            to={pinTo(p)}
+                            style={{ pointerEvents: "auto", minWidth: 44 }}
+                            onMouseEnter={() => select(i)}
+                            onFocus={() => select(i)}
+                          >
+                            <TreasureChestMark />
+                            <span className="vl-pin__name" style={{ color: "#F3E6C4", background: "rgba(4,26,47,0.88)", ...(mobile ? { position: "absolute", left: -55, top: 36, width: 145, boxSizing: "border-box", whiteSpace: "normal", fontSize: 10, letterSpacing: "0.08em", lineHeight: 1.5 } : {}) }}>{placeName(p)}</span>
+                          </Link>
+                        ) : mobile ? (
                           // Mobile: the list below is the menu; dots only mark the buildings.
                           <span className="vl-pin__link" aria-hidden="true">
                             <span className="vl-dot ps-fade" />
@@ -892,7 +929,7 @@ const Village = () => {
                 {lastPlace.key === "waterfall" ? (
                   // Row 8d: the chest sits in a square frame sized to cover the screen, so the glow and the shade
                   // (percentages of the frame) stay on the chest at any screen shape. The title and the line sit above it.
-                  <div className="vl-chest-frame">
+                  <div className="vl-chest-frame" data-chest-open={chestOpen}>
                     <img
                       className="vl-place__img"
                       data-intro-anchor="scene"
@@ -901,7 +938,15 @@ const Village = () => {
                       decoding="async"
                     />
                     <span className="vl-chest-shade" aria-hidden="true" />
-                    <span className="vl-chest-glow" aria-hidden="true" />
+                    <span className="vl-chest-glow" aria-hidden="true" style={chestOpen ? { filter: "brightness(1.3)" } : undefined} />
+                    <button
+                      type="button"
+                      data-testid="waterfall-chest-target"
+                      aria-label={tr(t, "village.place.waterfall.open", "Open the chest")}
+                      aria-expanded={chestOpen}
+                      onClick={() => setChestOpen(true)}
+                      style={{ position: "absolute", left: "36%", top: "56%", width: "30%", height: "26%", minWidth: 44, minHeight: 44, zIndex: 3, cursor: "pointer", background: "transparent", border: 0, borderRadius: 12 }}
+                    />
                   </div>
                 ) : (
                 <img
@@ -933,15 +978,10 @@ const Village = () => {
               line={lastLine}
               action={
                 lastPlace.key === "waterfall" ? (
-                  chestOpen ? null : sheet.uniquenessPhrase ? (
+                  chestOpen ? null : (
                     <button type="button" className="vl-enter" onClick={() => setChestOpen(true)}>
                       {tr(t, "village.place.waterfall.open", "Open the chest")}
                     </button>
-                  ) : (
-                    // Row 35: no sentence yet, so the chest asks its two questions and routes the player.
-                    <Link className="vl-enter" to="/game/chest">
-                      {tr(t, "village.place.waterfall.open", "Open the chest")}
-                    </Link>
                   )
                 ) : (
                 <Link
@@ -998,10 +1038,25 @@ const Village = () => {
               }
             >
               <h2>{placeName(lastPlace)}</h2>
-              {lastPlace.key === "waterfall" && chestOpen && lastState !== "closed" ? (
-                <p className="vl-place__line vl-place__sentence" role="status">
-                  {sheet.uniquenessPhrase || tr(t, "village.place.waterfall.empty", "You haven’t saved your Uniqueness sentence yet.")}
-                </p>
+              {lastPlace.key === "waterfall" && chestOpen ? (
+                <div role="status" aria-busy={treasureLoading}>
+                  {treasureLoading ? (
+                    <p className="vl-place__line">{tr(t, "village.place.waterfall.loading", "Finding your saved Uniqueness…")}</p>
+                  ) : treasureSentence ? (
+                    <div data-testid="waterfall-uniqueness-crystal" style={{ maxWidth: 600, margin: "18px auto 0", padding: "18px 20px", border: "1px solid rgba(240,194,127,0.5)", borderRadius: "20px 6px", background: "linear-gradient(135deg, rgba(66,47,92,0.85), rgba(4,26,47,0.92))", boxShadow: "0 0 28px rgba(240,194,127,0.2)", color: "#F3E6C4" }}>
+                      <svg width="40" height="48" viewBox="0 0 40 48" fill="none" aria-hidden="true" style={{ filter: "drop-shadow(0 0 8px rgba(240,194,127,0.7))" }}>
+                        <path d="M20 2 36 16 32 35 20 46 8 35 4 16Z" fill="#84769D" stroke="#F3E6C4" />
+                        <path d="m20 2 8 14-8 30-8-30Zm-16 14h32M8 35l12-5 12 5" stroke="#F3E6C4" />
+                      </svg>
+                      <p className="vl-place__line vl-place__sentence" style={{ color: "#F3E6C4", marginTop: 10 }}>{treasureSentence}</p>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="vl-place__line">{tr(t, "village.place.waterfall.empty", "Find your Uniqueness first")}</p>
+                      <Link className="vl-enter" to={ZOG_ENTRY_PATH}>{tr(t, "village.place.waterfall.reveal", "Reveal your Top Talent")}</Link>
+                    </>
+                  )}
+                </div>
               ) : lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
               {lastPlace.key === "reception" ? <ChestDoorLink /> : null}
             </PlaceState>

@@ -318,3 +318,7 @@ chapters:
       - {id: toe-06, status: to-make, title: "The Whole Frame Breathes", image: one-act/toe-06.png}
       - {id: toe-07, status: to-make, title: "A Test Set in Advance", image: one-act/toe-07.png}
       - {id: toe-08, status: to-make, title: "A Swing Near the Top", image: one-act/toe-08.png}
+      - {id: toe-09, status: to-make, title: "Two Paths to One Shape", image: one-act/toe-09.png}
+      - {id: toe-10, status: to-make, title: "A Clock Inside", image: one-act/toe-10.png}
+      - {id: toe-11, status: to-make, title: "One Swing, Both Sides", image: one-act/toe-11.png}
+      - {id: toe-12, status: to-make, title: "What Holds It Upright?", image: one-act/toe-12.png}
