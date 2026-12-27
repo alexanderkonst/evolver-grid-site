@@ -11,15 +11,15 @@ scope: "Seven drafts, each checked against a primary or a reliable full text; no
 
 **Tags.** ✅ read in the primary or a reliable full text (which one is said); 🟡 secondary or excerpt; ⬜ not opened. Verdicts: **embed** (known law, embedded in the chain, author, year), **guard** (only forbids a bad derivation), **no**.
 
-**Status of this commit.** First write, before checking; each item is updated by its own commit as its source is opened.
+**Status.** All seven checked (2026-12-26). Each item was committed as its source was opened.
 
 | # | Draft | Verdict (draft) | Checked? |
 |---|---|---|---|
 | M1 | Re-entry fork (Banaschewski 1977, Spencer-Brown ch. 11, Varela 1975, Schwartz 1981) → H2 | **embed** as the fork, not as proof of alternation; fork has a third branch (even depth = memory) | ✅ (Varela, Schwartz 🟡) |
 | M2 | Heawood guard on «seven» (torus vs horn torus of vision §24) | **guard**; horn torus = pinched sphere, chromatic number 5 | ✅ |
 | M3 | Heim and Mills clause, five conditions → HC, 4a | **guard**; (5) extended to a missing known state (Heim's tauon) | ✅ (Mills details 🟡) |
-| J1 | Mersenne's laws → H10, Steps 178, 179, 182 | guard | pending |
-| J2 | Kepler's third law → Newtonian limit, Step 83.3 | guard (check) | pending |
+| J1 | Mersenne's laws → H10, Steps 178, 179, 182 | **guard**; Steps 178, 179, 182 pass (ratios used as rates), Step 182 wording «sorted by size» to fix; Step 186 is the model case | ✅ (Mersenne primary ⬜) |
+| J2 | Kepler's third law → Newtonian limit, Step 83.3 | **guard (check)**, dormant until a Newtonian limit is written | ✅ |
 | J3 | Laplace resonance 1:2:4 vs Step 178 | **precedent only**; no contradiction (parametric pump vs mean-motion lock); pairs detuned, only 3-body combination exact | ✅ |
 | J4 | Hales 2005/2017; octahedral and tetrahedral holes in close packing | **embed** (conditional: equal cells, density); 1 octa + 2 tetra per ball, any stacking | ✅ (Hales 2005 ⬜, 2017 ✅) |
 
@@ -109,7 +109,7 @@ Sources: de.wikipedia «Burkhard Heim» (✅ page, raw text read 2026-12-26), qu
 
 ## J3. Laplace resonance 1:2:4 against Step 178 (precedent, not a step)
 
-Sources: M. Lari, G. Celletti et al. (Paita, Celletti, Pucacco), «Element history of the Laplace resonance: a dynamical approach», A&A 617 (2018), arXiv:1807.02516 (✅ full text PDF), quoting Brown (1977); C. F. Yoder, S. J. Peale, «The tides of Io», Icarus 47:1 (1981), https://doi.org/10.1016/0019-1035(81)90088-9 (✅ full text PDF, introduction and abstract); Celletti et al., Celest. Mech. Dyn. Astron. (2024), https://link.springer.com/article/10.1007/s10569-024-10191-6 (🟡 excerpt). Step 178 of the chain (read by line range from the blob, lines 11104 to 11125).
+Sources: F. Paita, A. Celletti, G. Pucacco, «Element history of the Laplace resonance: a dynamical approach», A&A 617 (2018), arXiv:1807.02516 (✅ full text PDF), quoting Brown (1977); C. F. Yoder, S. J. Peale, «The tides of Io», Icarus 47:1 (1981), https://doi.org/10.1016/0019-1035(81)90088-9 (✅ full text PDF, introduction and abstract); Celletti et al., Celest. Mech. Dyn. Astron. (2024), https://link.springer.com/article/10.1007/s10569-024-10191-6 (🟡 excerpt). Step 178 of the chain (read by line range from the blob, lines 11104 to 11125).
 
 **J3.1 [E] What is measured (verbatim).** arXiv:1807.02516, §1 (✅): «the product of two different 2:1 quasi-resonant interactions, which can be described in terms of the observed mean motions … as (Brown 1977) n₁ − 2n₂ = 0.7395507361°/day, n₂ − 2n₃ = 0.7395507301°/day.» Yoder and Peale 1981, §1 (✅): the mean motions «satisfy the relation n₁ − 3n₂ + 2n₃ = 0 in a time-average sense to less than one part in 10⁸»; «λ₁ − 3λ₂ + 2λ₃ = 180°, with a libration amplitude 0.066 ± 0.013° and a period of 2074 days (Lieske, 1980)». Abstract (✅): «From an initially quasi-random distribution of the orbits the resonances are assembled through differential tidal expansion of the orbits.»
 `kind MEAS · proof published · data published · test post · confidence VH · source cited(Brown 1977; Yoder-Peale 1981; Paita et al. 2018) · circle clean` `deps: none`
@@ -141,7 +141,7 @@ Sources: T. Hales et al., «A formal proof of the Kepler conjecture», Forum Mat
 **J4.2 [E] The holes (verified source, replaces ⬜).** IUCr pamphlet (✅): «Three-dimensional close-packings of spheres have two kinds of voids»: tetrahedral («the four spheres surrounding it are arranged on the corners of a regular tetrahedron», fits 0.225 R) and octahedral («the six spheres surrounding it lie at the corners of a regular octahedron», fits 0.414 R). Count: «2 × 3 + 1 + 1 = 8 tetrahedral voids and 2 × 3 = 6 octahedral voids surrounding the sphere. Since a tetrahedral void is shared by four spheres, there are twice as many tetrahedral voids as there are spheres. Similarly, since an octahedral void is surrounded by six spheres, there are as many octahedral voids as there are spheres.» Each sphere touches 12 others. This holds for every stacking (fcc, hcp, polytypes), not only fcc.
 `kind THM · proof hand (counting) · data textbook · test post · confidence VH · source cited(Krishna-Pandey, IUCr) · circle clean` `deps: J4.1`
 
-**J4.3 [M] Link to the act.** If at some level the act's cells are equal balls and the arrangement maximises density, J4.1 forces a close packing, and J4.2 then gives exactly two kinds of gaps, octahedra and tetrahedra, in the fixed ratio 1 : 2 per cell, with 12 neighbours per cell. The octahedron is the solid of row 7; tetrahedra pairing into the stella octangula is Step 155. Per ball: 1 octahedron + 2 tetrahedra; around each ball: 6 octahedra and 8 tetrahedra (the 8 tetrahedra around a ball are the 8 corners of a cube's worth of directions, the 6 octahedra the 6 face directions). This is a proved route from «equal cells, densest» to «octahedra and tetrahedra», independent of the lift argument (Steps 180, 185, 190).
+**J4.3 [M] Link to the act.** If at some level the act's cells are equal balls and the arrangement maximises density, J4.1 forces a close packing, and J4.2 then gives exactly two kinds of gaps, octahedra and tetrahedra, in the fixed ratio 1 : 2 per cell, with 12 neighbours per cell. The octahedron is the solid of row 7; tetrahedra pairing into the stella octangula is Step 155. Per ball: 1 octahedron + 2 tetrahedra; around each ball: 6 octahedra and 8 tetrahedra (in fcc the 8 tetrahedral holes around a ball lie along the 8 cube-diagonal directions and the 6 octahedral holes along the 6 axis directions; in hcp the arrangement differs, the counts do not). This is a proved route from «equal cells, densest» to «octahedra and tetrahedra», independent of the lift argument (Steps 180, 185, 190).
 `kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: J4.1, J4.2, 155, 190`
 
 **J4.4 Hole moved.** H7 (why the lift, why octahedra): a second, conditional route, narrowed to two inputs: equal size of cells at a level (Step 190 leaves the scale r free, so equal size is an input) and density as the extremised quantity (not in the chain). HC: none. Step 189 (2n² ladder): the coordination shells of fcc are 12, 6, 24, 12, 24, … (⬜ standard, not checked here), not 2, 8, 18, 32; a match must be tested rule first, and is not expected.
@@ -155,3 +155,63 @@ Sources: T. Hales et al., «A formal proof of the Kepler conjecture», Forum Mat
 **Plain layer.**
 ## Шаг N. Самая плотная укладка шаров даёт октаэдры и тетраэдры
 Хейлс доказал (и компьютер проверил доказательство), что одинаковые шары нельзя уложить плотнее, чем так, как кладут апельсины на рынке: 74% объёма. В такой укладке между шарами остаются щели только двух форм: октаэдр и тетраэдр, на каждый шар одна октаэдрическая и две тетраэдрические. Если ячейки нашего акта на каком-то уровне одинаковы и ложатся как можно плотнее, то октаэдр и звезда из тетраэдров появляются сами, вторым путём, независимо от прежнего рассуждения о подъёме звезды. Условия честно записаны: одинаковый размер и плотность пока взяты как допущения.
+
+---
+
+## J1. Mersenne's laws: a ratio needs its carrying variable (guard)
+
+Sources: M. Mersenne, *Harmonie universelle* (Paris 1636 to 1637), Seconde partie, Livre troisiesme des instruments à chordes, pp. 123 to 125 (⬜ primary not opened; scan at Gallica, text PDF https://soundandscience.net/wp-content/uploads/2023/04/1733_Harmonie_universelle_text.pdf); «Vincenzo Galilei and Musical Experiments», Encyclopedia (MDPI) 6(3):68 (2026), https://www.mdpi.com/2673-8392/6/3/68 (✅ full text, section «Mersenne Law»); Treccani, «Legge di Mersenne» (🟡 excerpt); the law itself as the fundamental of the wave equation on a string, f₁ = (1/2L)√(T/μ) (textbook, Taylor 1713, d'Alembert 1747; ⬜ not reopened here).
+
+**J1.1 [E] What holds.** MDPI 2026 (✅), summarising V. Galilei's *Discorso particolare intorno alle forme del diapason* (c. 1589): «1. The pitch of a string … goes down by an octave when its length is doubled. 2. … rises by an octave when its tensile stress is quadrupled. 3. … goes down by an octave when its section is quadrupled. A modern reader is tempted see in the previous items what is known as Mersenne's law (Second partie. Livre troisiesme des instruments à chordes, pp. 123 to 125).» The same article warns: Galilei «had no concept of the frequency of string vibrations». Modern form: f ∝ (1/L)·√(T/μ).
+`kind THM · proof textbook · data measured · test post · confidence VH · source cited(V. Galilei c. 1589; Mersenne 1636) · circle clean` `deps: none`
+
+**J1.2 [M] The guard.** One musical interval is a different number in different variables: the octave is 2:1 in frequency or length, 4:1 in tension, 4:1 in cross-section. So a ratio taken from music (2:1, 3:2, 9:8, 2^(1/12)) means nothing in the chain until the step names (a) the quantity that carries it (rate of the pulse, size of a level, a coupling) and (b) the law that maps it to the other quantities.
+`kind RULE · proof sketch · data none · test pre · confidence H · source our-synthesis · circle clean` `deps: J1.1`
+
+**J1.3 Check against the chain (by line range).** Steps 178 and 179 use q as a ratio of drive rate to own rate (Ω/ω) in the Hill equation: carrier named (rate), law named (Hill): **pass**. Step 182 uses 2^a·3^b as drive-rate ratios in the same model: **pass** in substance, but 182.2 calls the numbers «levels … sorted by size»; the wording should say «sorted by value, used as rate ratios», since no rate-to-size law is stated. Step 186 is the model case: it reports a size ratio 2.5029 and a time ratio 2 as two different numbers from one equation. Step 174 (q = √3, geometric nesting) uses a size ratio from geometry, not from music: outside the guard.
+
+**J1.4 Hole moved.** H10: none closed; one wording correction (Step 182.2) for the writer; the guard is added to the H10 failure list.
+
+**J1.5 Failure condition (as guard).** A pre-registered rule that uses a musical ratio as a size ratio with no stated law from rate to size is marked «menu» (meta-study §4, check 3).
+
+**J1.6 Verdict.** **Guard** (known law, embedded as a guard: V. Galilei c. 1589; Mersenne 1636).
+
+**Plain layer.**
+## Шаг N. У каждого отношения есть свой носитель
+Винченцо Галилей заметил, а Мерсенн записал законом: чтобы струна зазвучала октавой выше, её надо укоротить вдвое, а натяжение увеличить вчетверо. Одна и та же октава даёт 2 в длине и 4 в натяжении. Значит, когда мы берём из музыки отношение вроде 2:1 или 3:2, надо сразу сказать, чего это отношение: частоты, размера или силы связи, и по какому закону одно переходит в другое. Наши шаги 178, 179 и 182 используют отношения частот и проверку проходят; в шаге 182 надо поправить слово «по размеру».
+
+---
+
+## J2. Kepler's third law as a check on the chain's gravity (dormant guard)
+
+Sources: J. Kepler, *Harmonices Mundi* (Linz 1619), lib. V, cap. 3, item 8 (KGW VI, 302), as given by the Kepler Commission of the Bavarian Academy of Sciences, https://kepler.badw.de/en/on-johannes-kepler/the-planetary-laws.html (✅ page, Latin and the Aiton-Duncan-Field translation p. 411); full Latin with Kepler's qualifier in PMC6395789, https://pmc.ncbi.nlm.nih.gov/articles/PMC6395789 (🟡 excerpt).
+
+**J2.1 [E] What Kepler wrote (verbatim).** «… res est certissima exactissimaque, quod proportio quae est inter binorum quorumcunque Planetarum tempora periodica, sit praecise sesquialtera proportionis mediarum distantiarum, id est Orbium ipsorum.» Translation (Aiton et al., p. 411): «It is absolutely certain and exact that the proportion between the periodic times of any two planets is precisely the sesquialterate proportion of their mean distances.» Kepler adds (🟡) that the «mean distance» is the arithmetic mean of the two diameters of the ellipse, i.e. the semi-major axis. Modern form: T² ∝ a³ for bodies about one centre; in Newton's form T² = 4π² a³ / G(M + m).
+`kind MEAS · proof data (Brahe) · data measured · test post · confidence VH · source cited(Kepler 1619) · circle clean` `deps: none`
+
+**J2.2 [M] The check.** Kepler's «sesquialtera» is the musical word for 3:2, but here it is an exponent (T ∝ a^(3/2)), not an interval: an instance of J1 (the same «3:2» carried by an exponent, not a ratio). For the chain: whatever Newtonian limit is later derived (Step 83.3; laws checklist row 12, «not reached») must give T ∝ a^(3/2) for orbits around one mass, which is equivalent to an inverse-square force for circular orbits (F ∝ r ω², ω ∝ r^(−3/2) ⇒ F ∝ r^(−2)).
+`kind CND · proof hand · data none · test pre · confidence VH · source our-synthesis · circle clean` `deps: J2.1, 83.3`
+
+**J2.3 Hole moved.** None now. A pre-registered failure condition is added to the not-yet-written Newtonian limit.
+
+**J2.4 Failure condition (as check).** Not applicable until a Newtonian limit is written; then that limit fails if it does not reproduce the exponent 3/2 (equivalently 1/r² in 3 space dimensions). A reading of Kepler's «sesquialtera» as a musical consonance in the chain is forbidden by J1.
+
+**J2.5 Verdict.** **Guard (check)**, dormant (known law, embedded as a check: Kepler 1619).
+
+**Plain layer.**
+## Шаг N. Третий закон Кеплера как экзамен для нашей гравитации
+Кеплер в 1619 году нашёл: квадраты периодов обращения планет относятся как кубы их средних расстояний до Солнца. Он назвал это «полуторным» отношением, тем же словом, что и музыкальную квинту, но здесь это степень, а не интервал. Мы пока не вывели закон тяготения на больших расстояниях. Когда выведем, он обязан дать именно этот закон; если не даст, вывод неверен.
+
+---
+
+## Summary for the writer (nothing applied to the chain or the hole map)
+
+| # | Verdict | Hole | Correction to the meta-study |
+|---|---|---|---|
+| M1 | embed (as the fork) | H2 narrowed to two questions: odd depth; time vs static completion | fork has a third branch: even re-entry gives memory (Spencer-Brown Preface, ch. 11) |
+| M2 | guard | none (guard on «seven») | horn torus = pinched sphere (sphere with two points glued): chromatic number 5 (Dewdney 1969), maps 4 to 5; Heawood's 7 only on a ring torus |
+| M3 | guard | HC, 4a: five clauses | add «a known state the rule cannot produce is a miss» (Heim's tauon) |
+| J1 | guard | H10 | Step 182.2 wording «sorted by size» → «used as rate ratios» |
+| J2 | guard (dormant check) | Newtonian limit, Step 83.3 | «sesquialtera» is an exponent, not an interval |
+| J3 | precedent only | H10: no contradiction with Step 178 | pairs are detuned (0.7396°/day); only n₁ − 3n₂ + 2n₃ = 0 is exact; lock assembled by tides |
+| J4 | embed (conditional) | H7: second conditional route to octa and tetra | void count verified: 1 octahedral, 2 tetrahedral per ball, any close stacking |
