@@ -1053,6 +1053,18 @@ Fix list: (1) add a visible entry to `/village/of` from the Village (e.g. the «
 ### 2026-12-26 14:50 MST · DRAFT (not judged: slice 2 is not on the live site)
 Live: no create-village path anywhere (/village/create and /village/new redirect to /village; no «create village» text in EN, RU, ES). Code for it is on main (`src/pages/VillageOf.tsx`, `src/lib/villageCreate.ts`) but not seen live. Needs publish; judged after it.
 
+<a id="row-29"></a>
+## Row 29 · Treasure ritual at the waterfall: map place + close-up
+
+### 2026-12-27 04:50 MST · PASS (first pass)
+Checked: Lovable build (4 files: Village.tsx + en/ru/es common.json, merged 03:55, site published 03:58); live /village, /village/waterfall, /ru/, /es/ by an independent signed-out browser reviewer, desktop only (1200×900, the review browser cannot resize; phone NOT walked).
+- **(a) marker on the shared map: PASS.** Gold chest glyph + chip «Treasure at the waterfall» (RU «Сокровище у водопада») on the Village map, links to /village/waterfall.
+- **(b) close-up: PASS.** Waterfall with a chest standing in the water where the stone was; warm gold light behind it through the spray.
+- **(c) chest opens: PASS on the guest branch the contract allows.** Signed out: «Find your Uniqueness first» + «Reveal your Top Talent» (→ /zone-of-genius/entry); the saved-sentence branch is read from code, not walked (no account).
+- Path: 6 taps from home with no typed URL (Start, New game, Skip intro, ← Village, chest marker, Open the chest). EN, RU, ES fully translated, no raw keys.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (8/10). 6 · PASS on desktop; phone not walked.
+- Not blockers (next small issue): the art already shows an open chest, so «Open the chest» changes only the text; a duplicate invisible hit-button over the chest; page keeps the village tab title; RU map element tags and the moon dial are cramped; the signed-in sentence branch needs a walk with an account.
+
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
 
