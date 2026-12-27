@@ -30,7 +30,7 @@ describe("getPageTitle", () => {
     expect(getPageTitle("/game/learn/genius-assessment/step-1")).toBe("Character Creation");
     expect(getPageTitle("/game/learn/qol-results")).toBe("Save Point / Level");
     expect(getPageTitle("/game/learn/paths")).toBe("Skill Tree");
-    expect(getPageTitle("/game/learn")).toBe("Training");
+    expect(getPageTitle("/game/learn")).toBe("Learning");
     expect(getPageTitle("/game/marketplace")).toBe("Market");
     expect(getPageTitle("/game/collaborate/matches")).toBe("Co-working");
     expect(getPageTitle("/game/meet")).toBe("Café");

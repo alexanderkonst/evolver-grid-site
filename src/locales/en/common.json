@@ -3734,7 +3734,7 @@
       "ether": "Ether: Home",
       "air": "Air: My AI",
       "water": "Water: Matchmaking",
-      "fire": "Fire: Academy",
+      "fire": "Fire: Learning",
       "earth": "Earth: Collective"
     },
     "quarter": {
@@ -10992,7 +10992,7 @@
     }
   },
   "pageTitles": {
-    "training": "Training",
+    "training": "Learning",
     "stone": "The Stone",
     "equilibrium": "Equilibrium"
   },

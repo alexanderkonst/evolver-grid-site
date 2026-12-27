@@ -99,7 +99,7 @@
       "ether": "Éter: Casa",
       "air": "Aire: Mi IA",
       "water": "Agua: Encuentros",
-      "fire": "Fuego: Academia",
+      "fire": "Fuego: Aprendizaje",
       "earth": "Tierra: Colectivo"
     },
     "quarter": {
@@ -2452,7 +2452,7 @@
     },
     "me": {
       "profile": {
-        "label": "Perfil"
+        "label": "Casa"
       },
       "topTalent": {
         "label": "Talento principal"

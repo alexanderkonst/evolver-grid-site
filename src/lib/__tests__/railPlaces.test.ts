@@ -13,7 +13,7 @@ describe("rail places", () => {
       "Co-working",
       "Waterfall",
       "Live Room",
-      "Academy",
+      "Learning",
       "Collective",
       "Market",
       "Town Hall",
