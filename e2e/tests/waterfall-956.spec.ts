@@ -40,7 +40,7 @@ for (const width of [375, 390, 1280]) {
       if (width < 768) await pin.tap();
       else await pin.click();
       await expect(page).toHaveURL(/\/village\/waterfall$/);
-      await expect(page.getByRole("img", { name: /closed treasure chest/i })).toBeVisible();
+      await expect(page.getByRole("img", { name: /open treasure chest/i })).toBeVisible();
       const open = page.getByRole("button", { name: "Open the chest" });
       await expect(page.getByText(sentence)).toHaveCount(0);
       if (saved) {
