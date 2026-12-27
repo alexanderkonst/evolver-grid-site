@@ -1222,3 +1222,28 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 - Not blockers: «FMF» stays as the name of the product inside the Live Room (rule allows products inside places); the Live Room pin shows the badge «Fire: Learning» (element badge of the Fire quarter, confusing); title format differs between place pages and content pages; old slugs stay (/village/academy shows Learning), which is fine.
 - Bar: 1 · PASS (4 taps from home to the map). 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS on desktop, FAIL on the one heading. 6 · desktop only.
 - Fix list (one string): English heading of the Learning screen (AcademyPath h1 and its image-group label) becomes «Learning»; add it to the spaces-8b3 test; optionally rename the badge on the Live Room pin to the fire element only. Then set the row to «merged … waits on the judge».
+
+---
+
+<a id="row-32"></a>
+## Row 32
+
+### 2026-12-27 10:50 MST · DRAFT (slice 1 only; not a FAIL count: the code is not on the live site)
+Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three locales, seed from the register's PASS rows, spec), the live site as a signed-out guest (browser, desktop width only; phone not checked), live bundle.
+- Live walk: /village/town-hall/hall-of-fame in EN, RU and ES shows the site 404; the Town Hall place on the map is still a disabled «NOT OPEN YET» (gate: first sale), so a guest cannot reach the hall by taps. Titles on /village/town-hall are the generic village title.
+- Contract a, b (building on every light of the map, pin opens the hall): not in slice 1 by design (slice 2, art and pin). Not judged.
+- Code read: seed is opt-in, display name «Evolver» only, newest first, rule 11 form via locale keys: looks right, but unverified live.
+- Needs publication: the Lovable build has not published the merge of 09:48 MST. After publishing, one live walk decides the slice. Row stays «stalled»; no builder fix is asked.
+
+---
+
+<a id="row-33"></a>
+## Row 33
+
+### 2026-12-27 10:50 MST · DRAFT (slice 1 only; not a FAIL count: the code is not on the live site)
+Checked: PR #1009 (CollectiveRoom.tsx, Matchmaking.tsx link, locales, spec), live site as a signed-out guest, live bundle.
+- Live walk: /village/collectives redirects to the village map; the COLLECTIVE place is «NOT OPEN YET». The bundle has no CollectiveRoom chunk, so the slice is not published.
+- Code read: members, build line and forum link, empty state with a Co-working button, RU strings plain. The PR body says «Independent judge PASS»: that claim is not a judge verdict of this file and is not counted.
+- Contract a (palapa on the map), b (pin) are slice 2. Condition c (Co-working stays) is kept by the code (link from Co-working, text says partners are found there), unverified live.
+- Needs publication; then one live walk.
+
