@@ -13,11 +13,42 @@ export const CAFE = {
   host: "Host a circle",
   upcoming: "Upcoming",
   past: "Past",
-  empty: "No circles yet this week. Host the first one: a dinner, a practice, a mastermind.",
+  empty: "No circles from villagers yet this week. The next event is below. Host the first circle: a dinner, a practice, a mastermind.",
   manage: "Manage",
   going: (n: number) => `${n} going`,
   harvest: "Full moon",
 } as const;
+
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+/**
+ * The Café page's lines in the reader's language (row 12 layer 3: /es/game/meet was English under a Spanish rail).
+ * English stays the fallback and the source of truth above; RU and ES live in `eventsSpace.cafe.*`.
+ * `empty` points at the event listed under it, so the page never says «no circles» above one.
+ */
+export function cafeCopy(t: Translate) {
+  const pick = (key: string, fallback: string) => t(`eventsSpace.cafe.${key}`, { defaultValue: fallback });
+  return {
+    title: t("village.place.cafe.name", { defaultValue: CAFE.title }),
+    subtitle: pick("subtitle", CAFE.subtitle),
+    host: pick("host", CAFE.host),
+    upcoming: pick("upcoming", CAFE.upcoming),
+    past: pick("past", CAFE.past),
+    empty: pick("empty", CAFE.empty),
+    manage: pick("manage", CAFE.manage),
+    going: (n: number) => t("eventsSpace.cafe.going", { count: n, defaultValue: "{{count}} going" }),
+    periodAria: pick("periodAria", "Period"),
+    online: pick("online", "Online"),
+    kinds: Object.fromEntries(
+      (Object.keys(KIND_LABEL) as CircleKind[]).map((k) => [k, pick(`kind.${k}`, KIND_LABEL[k])]),
+    ) as Record<CircleKind, string>,
+    pills: {
+      Going: pick("pill.Going", "Going"),
+      Asked: pick("pill.Asked", "Asked"),
+      Came: pick("pill.Came", "Came"),
+    } as Record<"Going" | "Asked" | "Came", string>,
+  };
+}
 
 export const KIND_LABEL: Record<CircleKind, string> = {
   weekly_circle: "Weekly circle",

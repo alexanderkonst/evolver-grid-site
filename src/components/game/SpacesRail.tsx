@@ -839,7 +839,7 @@ const SpacesRail = ({
                     };
 
                     // Row 8c: the element sign is its own link (/ether /air /water /fire /earth), a sibling of the
-                    // chip. Phone drawer and wide rail: 44×44. Collapsed or narrow rail: 24 px in the chip's corner (44 would cover the chip).
+                    // chip. Phone drawer and wide rail: 44×44. Collapsed rail: the sign stays as a mark in the chip's corner but takes no tap (row 12 layer 3: a 24 px link there covered the chip). Narrow wide-rail: 24 px in the corner.
                     const elementShortcut = (
                         <ElementShortcut
                             element={place.element}
@@ -848,6 +848,7 @@ const SpacesRail = ({
                             hit={compact || !drawer ? 24 : 44}
                             showName={!compact}
                             nameClassName={drawer ? undefined : "hidden lg:block"}
+                            inert={compact}
                             className={
                                 compact
                                     ? "absolute left-[3px] top-[3px] z-10"

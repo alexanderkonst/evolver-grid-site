@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import SkeletonCard from "@/components/ui/SkeletonCard";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { Face, KindChip, MoonBadge, cardClass } from "@/components/circles/CircleBits";
-import { CAFE } from "@/data/circlesCopy";
+import { cafeCopy } from "@/data/circlesCopy";
 import { useSessionUserId } from "@/hooks/useSessionUserId";
 import {
   canRun,
@@ -33,7 +33,8 @@ type Faces = Record<string, { avatarUrl: string | null; name: string; userId: st
 
 const EventsSpace = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const CAFE = useMemo(() => cafeCopy(t), [t]);
   const userId = useSessionUserId();
   const [search, setSearch] = useSearchParams();
   const period = periodFromSearch(`?${search.toString()}`);
@@ -95,7 +96,7 @@ const EventsSpace = () => {
           {/* Upcoming | Past: writes ?period=past */}
           {/* Village register (issue #443 wave 3, item 8): the selected tab is a dark surface with a gold
               underline and off-white text, never a white pill. Mono caps like every other village label. */}
-          <div role="tablist" aria-label="Period" className="inline-flex border-b border-foreground/20 mb-6">
+          <div role="tablist" aria-label={CAFE.periodAria} className="inline-flex border-b border-foreground/20 mb-6">
             {(["upcoming", "past"] as const).map((p) => (
               <button
                 key={p}
@@ -151,7 +152,7 @@ const EventsSpace = () => {
                         const pill = statusPill(mine[c.id]);
                         const runs = canRun(c, userId);
                         const people = faces[c.id] || [];
-                        const where = c.online_url ? "Online" : c.location;
+                        const where = c.online_url ? CAFE.online : c.location;
                         const at = zonedInstant(c.event_date, c.event_time, c.timezone);
                         // A past Care of a place shows its "after" photo; nothing else has a thumbnail.
                         const thumb = rowThumbnail(c);
@@ -198,7 +199,7 @@ const EventsSpace = () => {
                                 ) : (
                                   pill && (
                                     <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground">
-                                      {pill}
+                                      {CAFE.pills[pill]}
                                     </span>
                                   )
                                 )}
@@ -223,7 +224,7 @@ const EventsSpace = () => {
               const body = (
                 <>
                   <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">
-                    {formatFmfDates(nextFmfDates())}
+                    {formatFmfDates(nextFmfDates(), i18n.language)}
                   </p>
                   <h3 className="text-lg font-semibold text-foreground mb-2">
                     {t(`eventsSpace.featured.${event.id}.title`)}

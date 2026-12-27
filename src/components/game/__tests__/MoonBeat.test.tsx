@@ -59,7 +59,7 @@ describe("the moon dial shows tonight's beat (roadmap 4.3, judge FAIL #4)", () =
     expect(container.textContent).toContain(prompt);
     const door = screen.getByRole("link");
     expect(door.getAttribute("href")).toBe("/build/equilibrium");
-    expect(door.textContent).toMatch(/Answer in Equilibrium|Ответить в Equilibrium|Responder en Equilibrium/);
+    expect(door.textContent).toMatch(/Answer in Equilibrium|Ответить в Эквилибриуме|Responder en Equilibrio/);
   });
 
   it("offers beats 3–7 with no door and no field: they never nag", () => {

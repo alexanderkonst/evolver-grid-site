@@ -40,6 +40,7 @@ export const ElementShortcut = ({
   nameClassName,
   className,
   signClassName,
+  inert = false,
 }: {
   element: ElementKey;
   lit: boolean;
@@ -50,6 +51,11 @@ export const ElementShortcut = ({
   nameClassName?: string;
   className?: string;
   signClassName?: string;
+  /**
+   * A sign with no link: a span, hidden from assistive tech, that takes no tap. Row 12 layer 3: in the collapsed
+   * rail the 24 px link sat on the corner of the 48 px place chip and took the taps meant for it.
+   */
+  inert?: boolean;
 }) => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
@@ -76,6 +82,13 @@ export const ElementShortcut = ({
     </>
   );
 
+  if (inert) {
+    return (
+      <span data-element-shortcut-inert={element} aria-hidden="true" className={cn(classes, "pointer-events-none")}>
+        {body}
+      </span>
+    );
+  }
   if (here) {
     return (
       <span data-element-shortcut-here={element} title={label} className={classes}>
