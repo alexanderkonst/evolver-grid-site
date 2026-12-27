@@ -9,6 +9,9 @@ async function savedTalent(page: Page) {
     localStorage.setItem("evolver-auth-token", JSON.stringify({
       user, access_token: "e2e.fake.token", refresh_token: "fake", expires_at: Date.now() / 1000 + 3600,
     }));
+    // This player has already met the instrument: «Meet your instrument» (1.2 s after the map is calm) would
+    // otherwise lay its scrim over the room and swallow the click on «Open the chest».
+    localStorage.setItem(`fytt:instrument-lit-seen:${user.id}`, JSON.stringify({ air: true }));
   }, user);
   await page.route(/\/(auth|rest|functions)\/v1\//, async (route) => {
     const request = route.request();
@@ -27,29 +30,54 @@ async function savedTalent(page: Page) {
   });
 }
 
-for (const width of [375, 390, 1280]) {
+// Judge fix list for row 8d: the Waterfall is a full-bleed Village room like /village/cafe, and its pin acts like every other pin.
+for (const width of [360, 375, 390, 1280]) {
   for (const saved of [false, true]) {
     test(`Waterfall at ${width}px with ${saved ? "saved talent" : "guest"}`, async ({ page }) => {
       await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
       if (saved) await savedTalent(page);
       await page.goto("/village", { waitUntil: "domcontentloaded" });
       await expect(page.locator(".vl-root")).toHaveAttribute("data-progress", "ready");
-      const pin = page.locator('.vl-pin a[href$="/village/waterfall"]');
-      await expect(pin).toBeInViewport();
-      await expect(pin.locator("..")).toHaveAttribute("data-place-state", saved ? "open" : "closed");
-      if (width < 768) await pin.tap();
-      else await pin.click();
-      await expect(page).toHaveURL(/\/village\/waterfall$/);
-      await expect(page.getByRole("img", { name: /closed treasure chest/i })).toBeVisible();
-      const open = page.getByRole("button", { name: "Open the chest" });
-      await expect(page.getByText(sentence)).toHaveCount(0);
-      if (saved) {
-        await open.click();
-        await expect(page.getByText(sentence)).toBeVisible();
-      } else {
-        await expect(page.getByText("Save your top talent first")).toBeVisible();
-        await expect(open).toHaveCount(0);
+      const phone = width < 768;
+      const pin = page.locator(".vl-pin").filter({ hasText: "Waterfall" });
+      const row = page.locator(".vl-list li").filter({ hasText: "Waterfall" });
+      const door = (phone ? row : pin).locator("a");
+      if (!phone) await expect(pin).toBeInViewport();
+      await page.screenshot({ path: `artifacts/waterfall-map-${width}-${saved ? "saved" : "guest"}.png`, fullPage: phone });
+      await expect((phone ? row : pin)).toHaveAttribute("data-place-state", saved ? /open|next|done/ : "closed");
+      if (!saved) {
+        // A closed pin goes nowhere, whatever its label says: no href, aria-disabled, like the House.
+        await expect(door.first()).toHaveAttribute("aria-disabled", "true");
+        await expect(door.first()).not.toHaveAttribute("href", /./);
+        return;
       }
+      if (phone) await door.first().tap();
+      else await door.first().click();
+      await expect(page).toHaveURL(/\/village\/waterfall$/);
+      await expect(page).toHaveTitle(/· FindYourTopTalent$/);
+      await expect(page.getByRole("heading", { level: 2, name: "Waterfall" })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(0);
+      await expect(page.locator(".vl-place__img")).toBeVisible();
+      await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      await expect(page.locator(".vl-rooms")).toBeAttached();
+      await expect(page.getByText(sentence)).toHaveCount(0);
+      await page.getByRole("button", { name: "Open the chest" }).click();
+      await expect(page.getByText(sentence)).toBeVisible();
+      await page.screenshot({ path: `artifacts/waterfall-open-${width}.png` });
     });
   }
 }
+
+test("A guest who opens /village/waterfall by address sees a closed room that says what opens it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/village/waterfall", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".vl-root")).toHaveAttribute("data-progress", "ready");
+  await expect(page.getByRole("heading", { level: 2, name: "Waterfall" })).toBeVisible();
+  await expect(page.locator('[data-place-state="closed"] .vl-place__img')).toBeVisible();
+  await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect(page.locator(".vl-place").getByText("Save your top talent first")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open the chest" })).toHaveCount(0);
+  // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
+  await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
+  await page.screenshot({ path: "artifacts/waterfall-locked-390.png" });
+});

@@ -454,6 +454,11 @@
         "result": "todo lo que has guardado",
         "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: todo lo que has guardado."
       },
+      "uniqueness": {
+        "name": "Tu singularidad",
+        "result": "tu frase, guardada en el cofre",
+        "closed": "Se abre cuando tu talento principal está guardado en tu cuenta. Dentro: tu frase, guardada en el cofre."
+      },
       "settings": {
         "name": "Ajustes",
         "result": "tu idioma, tu tema y tu privacidad",
@@ -5716,6 +5721,8 @@
     "excaliburLoadingSubtitle": "Una oferta clara, un camino hacia delante...",
     "excaliburEmptyTitle": "Aún no tienes una oferta única",
     "excaliburEmptyBody": "Crea tu oferta única para verla aquí.",
+    "excaliburEmptyCreate": "Crear oferta",
+    "excaliburEmptyBack": "Volver",
     "seoTitle": "Revelación de tu talento principal: gratis en 5 minutos",
     "seoDescription": "Una revelación guiada que nombra tu talento principal con una precisión mayor que cualquier test de personalidad. Gratis, tarda 5 minutos y corre en tu IA.",
     "receptionLine": "Recepción conoce cada luz de la aldea. La tuya es la siguiente.",

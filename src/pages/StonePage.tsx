@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import ExcaliburStoneSection from "@/components/excalibur/ExcaliburStoneSection";
+import StoneGuestNote from "@/components/excalibur/StoneGuestNote";
 import { RITES, ritePath, type RiteId } from "@/data/initiationRites";
 import { useSessionUserId } from "@/hooks/useSessionUserId";
 import { toLineLang, type LineLang } from "@/lib/uniquenessLine";
@@ -14,29 +15,23 @@ import { toLineLang, type LineLang } from "@/lib/uniquenessLine";
  * is told in one line that marking a signal needs an account. The two rites open at `/rite/myth` and
  * `/rite/mission`, which are already public (a guest sees the door and a sign-in link). No new state, no DB.
  */
-const COPY: Record<LineLang, { title: string; ritesTitle: string; ritesLead: string; guest: string; signIn: string; back: string }> = {
+const COPY: Record<LineLang, { title: string; ritesTitle: string; ritesLead: string; back: string }> = {
   en: {
     title: "The stone",
     ritesTitle: "The two rites",
     ritesLead: "Say what you believe, then who you are for. Each rite is three short screens.",
-    guest: "You can look at the stone now. To mark a signal, sign in.",
-    signIn: "Sign in",
     back: "Back to the village",
   },
   ru: {
     title: "Камень",
     ritesTitle: "Два обряда",
     ritesLead: "Скажи, во что веришь, а потом для кого ты. В каждом обряде три коротких экрана.",
-    guest: "Камень можно увидеть уже сейчас. Чтобы отметить знак, войди в аккаунт.",
-    signIn: "Войти",
     back: "Назад в деревню",
   },
   es: {
     title: "La piedra",
     ritesTitle: "Los dos ritos",
     ritesLead: "Di en qué crees y luego para quién eres. Cada rito son tres pantallas cortas.",
-    guest: "Ya puedes ver la piedra. Para marcar una señal, inicia sesión.",
-    signIn: "Iniciar sesión",
     back: "Volver al pueblo",
   },
 };
@@ -58,14 +53,7 @@ const StonePage = () => {
         <h1 className="sr-only">{copy.title}</h1>
       </div>
       <ExcaliburStoneSection />
-      {userId === null ? (
-        <p className="px-4 pt-2 max-w-xl mx-auto text-sm text-[rgba(44,49,80,0.75)]" data-testid="stone-guest-note">
-          {copy.guest}{" "}
-          <Link to={`/auth?redirect=${encodeURIComponent("/game/stone")}`} className="underline text-[#2c3150]">
-            {copy.signIn}
-          </Link>
-        </p>
-      ) : null}
+      {userId === null ? <StoneGuestNote lang={lang} returnTo="/game/stone" /> : null}
       <section aria-labelledby="stone-rites-title" className="px-4 pt-6 pb-10 max-w-xl mx-auto" data-testid="stone-rites">
         <h2 id="stone-rites-title" className="text-xl font-semibold text-[#2c3150]">
           {copy.ritesTitle}

@@ -13,6 +13,9 @@ const paths = {
     prompt: "My top talent is {talent}. Ask me when I last used it and remember my example for our next conversation.",
     check: "In a new chat, ask what it remembers about you. Then update your answers at the chest.",
     update: "Update my answers",
+    then: "Then your AI learns you too: after the test you get a line to tell it your top talent, so it starts to know you.",
+    doorLine: "In the jungle behind the village there is a chest. It opens for those who know themselves.",
+    doorGo: "Go to the chest",
   },
   ru: {
     enneagram: "Эннеаграмма", design: "Human Design",
@@ -25,6 +28,9 @@ const paths = {
     prompt: "Мой главный талант — {talent}. Спроси меня, когда я в последний раз применял его, и запомни мой пример для следующего разговора.",
     check: "В новом чате спроси, что ИИ помнит о тебе. Затем обнови ответы у сундука.",
     update: "Обновить ответы",
+    then: "Потом твой ИИ узнает тебя: после теста ты получишь фразу, чтобы рассказать ему о своём главном таланте.",
+    doorLine: "В джунглях за деревней есть сундук. Он открывается тем, кто знает себя.",
+    doorGo: "К сундуку",
   },
   es: {
     enneagram: "Eneagrama", design: "Diseño Humano",
@@ -37,6 +43,9 @@ const paths = {
     prompt: "Mi mayor talento es {talent}. Pregúntame cuándo lo usé por última vez y recuerda mi ejemplo para nuestra próxima conversación.",
     check: "En un chat nuevo, pregunta qué recuerda de ti. Después actualiza tus respuestas en el cofre.",
     update: "Actualizar mis respuestas",
+    then: "Después tu IA también te conocerá: tras el test recibes una frase para contarle tu mayor talento.",
+    doorLine: "En la selva detrás de la aldea hay un cofre. Se abre para quienes se conocen a sí mismos.",
+    doorGo: "Ir al cofre",
   },
 };
 
@@ -46,6 +55,20 @@ function usePathCopy() {
 }
 
 const action = "inline-flex items-center justify-center min-h-[48px] rounded-full bg-amber-100 px-6 py-3 text-slate-950";
+
+/** The way from the village to the chest: one line and one link (row 35). */
+export function ChestDoorLink({ withLine = true }: { withLine?: boolean }) {
+  const copy = usePathCopy();
+  return <div className="mt-3 text-center">
+    {withLine && <p className="mb-2">{copy.doorLine}</p>}
+    <Link className="inline-flex min-h-[44px] items-center text-amber-200 underline underline-offset-4" to="/game/chest">{copy.doorGo}</Link>
+  </div>;
+}
+
+/** The step after the Zone of Genius test, named on the chest itself so the AI path is visible before the test. */
+export function ChestThen() {
+  return <p className="text-sm text-white/80">{usePathCopy().then}</p>;
+}
 
 export function Preparation() {
   const copy = usePathCopy();

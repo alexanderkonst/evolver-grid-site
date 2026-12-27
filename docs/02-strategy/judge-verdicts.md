@@ -39,6 +39,14 @@ Checked: PR [#947](https://github.com/alexanderkonst/evolver-grid-site/pull/947)
 
 <a id="row-10"></a>
 ## Row 10 · Guided play script for Sasha's walk
+### 2026-12-27 00:25 MST · FAIL (second pass, same reason as 2026-12-25)
+Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) (PR #978) read in full against the row 10 contract; roadmap statuses of rows 4–9 and 28; live build index-DBuaKSC-.js. Docs only; the script's own text says it was not walked in a browser.
+- Contract (one lunar round by script, before/after of every change from rows 4–8): FAIL. Ten steps with address, tap, expected result, languages and before/after are there (PASS as a document). But the round is not walkable as written: step 3 (stone) waits on row 28 (in progress), step 8 forum is read-only, step 10 (chest) was written before row 35 had its door, and rows 8b, 8d, 8e of the 4–8 block are not done.
+- Accept «waits on rows 4–8 being done»: FAIL. 8b merged and not judged; 8d and 8e in progress.
+- Accept «a judge walks the script, phone and desktop, every step lands»: FAIL. Not walked by its author; the same live-walk gap as the first FAIL. Screens «after» are from PR builds, not the live site (the script says so).
+- 1 · player path: PASS. 2 · shift: PASS (Когда · Было · Стало on every step). 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: n.a. 6 · live walk: FAIL (see above).
+- Fix: a script is final only when its steps are all «идёт»; keep it as a draft until rows 28 and 8b/8d/8e are done, then re-walk once on live (steps 3, 10 with row 28 and 35 done), phone screenshots from the live site. Row moves with them; no new text needed now.
+
 ### 2026-12-25 10:10 MST · FAIL
 Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read in full against the row 10 contract; statuses of rows 4–9 in the roadmap table. Docs only, no browser walk.
 - Contract (Когда 5 января · Было: мог открыть сайт и не знать, куда идти · Стало: могу пройти один лунный круг по сценарию): FAIL. The script exists, has 8 steps, each with where to tap, what should happen, a live link and a до → после line. But «Waits on rows 4–8 being done» is not met: rows 4, 5, 7 are «in progress»/«stalled» (judge-FAIL fixes queued as #922, #923, #924), so some steps (rite in Myth, call card, forum replies) cannot land as written yet.
@@ -50,6 +58,15 @@ Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read i
 
 <a id="row-28"></a>
 ## Row 28 · One stone: pyramid stone + neon stone
+
+### 2026-12-26 22:40 MST · FAIL (fourth, same reasons as 21:25)
+Checked: PR [#972](https://github.com/alexanderkonst/evolver-grid-site/pull/972) (merged 22:12, row says site published 22:17); live /game/stone and the Village Excalibur pop-over, signed out, EN and RU, desktop only (phone NOT walked).
+- **Contract: FAIL.** The stone is one clean photographic boulder (good). But there is NO neon glow or veins; the pyramid is a flat etched step-block decal, not set into the rock; the sword is a flat vector (no light, no slot, no contact shadow). Cracks/signals not walked (they write to the profile).
+- **Path:** guest reaches /game/stone in 3 taps from home via the Excalibur pop-over; /zone-of-genius/excalibur redirects to sign-in (correct gating). RU empty state translated.
+- 1 · PASS. 2 · n.a. 3 · PASS. 4 · PASS. **5 · Design: FAIL (5 of 10).** **6 · Live walk: FAIL (desktop only, cracks not walked, no phone).**
+- **Likely cause:** the neon/pyramid/sword changes of PR #972 are not visible live; confirm the publish.
+- Fix: paint neon into the stone (glow or veins from inside the pyramid, same light as the moss); set the pyramid into the rock with edge, shadow and moss over its base; replace the vector sword with a photographic or lit-metal one; phone screenshots before/after.
+- Loop note: same reasons as 21:25, so a line goes to autopilot-pile.md; the row is not frozen.
 
 ### 2026-12-26 21:25 MST · FAIL (third; the stone is now visible, the contract's stone is not)
 Checked: row status (site published 20:30 MST), live site by an independent browser reviewer, signed out and signed in, EN and RU; findings in the reviewer's file. Phone width not walked (the browser cannot resize).
@@ -79,6 +96,17 @@ Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live 
 
 <a id="row-35"></a>
 ## Row 35 · Two doors at the Entry Portal
+
+### 2026-12-27 00:25 MST · FAIL (third; the earlier gaps are fixed, two contract items remain)
+Checked: PR [#971](https://github.com/alexanderkonst/evolver-grid-site/pull/971) (merged 23:50 MST); site published 00:02 MST (live bundle index-DBuaKSC-.js). Independent browser reviewer, signed out, desktop only (phone NOT walked: the review browser cannot resize; the PR carries no phone screenshots). ChestPath.tsx and chestKeyStore.ts read.
+- **Fixed since the last FAIL:** first-time walk reaches the chest in 6 taps (Start, New game, Skip intro, Village, Entry Portal, «Go to the chest»); the AI path exists; answers persist across reload and language.
+- **(a) two questions, 7 choices, one tap, saved: PASS.** **(e) /game/chest loads in EN, RU, ES, translated: PASS.**
+- **(b) three routes, three doors: PASS** (low+low → preparation, «Come back in one moon.»; high self + low AI → Zone of Genius test + AI line; both ready → «The chest is open.»). Note: the ritual button is disabled («The ritual opens soon»).
+- **(c) one moon later the chest re-offers: FAIL.** The line «Come back in one moon.» is text only: ChestPath.tsx / chestKeyStore.ts store no date and nothing re-offers after a moon; the player can simply re-answer at once.
+- **(d) Quality of Life test after the base course: FAIL.** The Preparation page lists «Take the Quality of Life test» as a parallel link below the base course; no wording or lock puts it after the course.
+- Waterfall: the map pin is still disabled («NOT OPEN YET»), so the Waterfall door promised in the PR title does not exist yet (row 8d).
+- 1 · player path: PASS. 2 · shift: PASS. 3 · hidden initiation: n.a. 4 · cult check: PASS. 5 · design: FAIL-ish 7/10 (generic tab title, small line-art chest on flat gradient next to painted art, ROOMS panel overlaps the quote on /village/reception). 6 · live walk: FAIL (phone not walked; reduced motion unverified).
+- Fix: (1) store the answer date, show «ready again on <date>» and re-offer after one moon (or say plainly that it re-offers on the next answer); (2) put the QoL test behind the base course in the Preparation page; (3) phone screenshots at 360/390 in the PR; (4) tab title «… · FindYourTopTalent», fix the ROOMS overlap.
 
 ### 2026-12-26 21:25 MST · FAIL (second; same reason as 2026-12-25 on the link, new gaps on the routing)
 Checked: row status (PR #961 merged, migration applied, site published 20:30 MST); live /game/chest by an independent browser reviewer, signed out and signed in, EN and RU. Phone width not walked.
@@ -392,6 +420,12 @@ Checked: PR #789 ([link](https://github.com/alexanderkonst/evolver-grid-site/pul
 
 <a id="row-15"></a>
 ## Row 15 · Honest judge
+
+### 2026-12-26 22:40 MST · PASS (third pass)
+Checked: PR [#973](https://github.com/alexanderkonst/evolver-grid-site/pull/973) (merged 22:12), main at the time of judging. Docs only; read in the files themselves.
+- **Contract (Когда строитель говорит «готово» · Было: мог принять его слово · Стало: могу прочитать короткий договор и вердикт отдельного судьи): PASS.** Contracts: [row-contracts-2026-12.md](./row-contracts-2026-12.md) has a section for every open row of the table (script check: all 18 open rows, 8b to 36, have a «## Row N» section; each carries Когда/Было/Стало and acceptance checks), plus a coverage index and the «new rows get their contract when added» line. Judge step is in [autopilot-button.md](../templates/autopilot-button.md) (A7a, §1.2); [AGENTS.md](../../AGENTS.md) exists; many real verdicts are in this file. The contracts file is linked from the router, AGENTS.md, the Autopilot etalon and this file (not an orphan).
+- 1 · PASS (guards the others, adds nothing the player sees). 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (docs). 6 · n.a., docs only.
+- Note (not a blocker): the coverage index says «audit of 2026-12-27»; the real date is 2026-12-26 (UTC midnight).
 
 ### 2026-12-19 19:28 MST · FAIL (second in a row, same reason)
 Checked: PR [#773](https://github.com/alexanderkonst/evolver-grid-site/pull/773) (merged 19:12 MST), main at the time of judging. Docs only; every acceptance item read in the files themselves.
@@ -955,6 +989,27 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
+
+### 2026-12-26 23:05 MST · FAIL (third pass, new build live)
+Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970); live bundle index-B0kMNQOG.js (row says published 22:44 MST); /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
+- **Fixed since 22:40: PASS.** Page is now a full-bleed Village room like the café (scene background, WATERFALL in letter-spaced caps in the art, italic subtitle, ROOMS panel); map pin is disabled like the other NOT OPEN YET pins; image alt says open chest; RU/ES translated; tab title follows the sibling rooms («The Digital Village · FindYourTopTalent»), so that is not a defect.
+- **Contract: key effect (sun through spray lighting the chest gold from behind, gorge in shadow): FAIL.** The gorge is dark, but the gold backlight is barely visible: the chest reads as a dark silhouette and its lid sits behind the title letters. The earlier square photo carried the effect; the new scene lost it. Scene is about a stop darker than /village/cafe.
+- **Contract: walked live, phone and desktop: FAIL.** Phone not walked; the unlocked state (open button with the Uniqueness sentence) cannot be seen signed out and no screenshot or test account is shown.
+- **FAIL: «NOT OPEN YET» badge** is in the page structure (EN/RU/ES) but not painted on screen.
+- 1 · Player path: PASS (5 taps from home). 2 · Shift: PASS. 3 · n.a. 4 · Cult check: PASS. **5 · Design: FAIL on the effect (7 of 10 against café 9 of 10).** 6 · Live walk: FAIL (phone and unlocked state missing). Languages PASS.
+- Fix list: (1) brighten the scene so gold light visibly comes from behind the chest and the chest does not sit under the title letters, keep the gorge in shadow; (2) paint the NOT OPEN YET badge; (3) screenshot of the unlocked state (test account) and phone screenshots at 360 and 390 in the PR. Then set the row to «merged … waits on the judge» again.
+- Loop note: different reasons from the 22:40 pass (the layout is fixed now), so no pile line; the row is not frozen.
+
+### 2026-12-26 22:40 MST · FAIL (second, same reasons as 20:10)
+Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970) (merged 22:12, row says site published 22:17); live /village/waterfall, /ru/, /es/ by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize). Findings file of the reviewer kept in the workspace.
+- **Contract: walked live, phone and desktop: FAIL.** Live page is unchanged from the 20:10 pass: a ~530 px centred square photo on a flat navy page, no scene background, no ROOMS panel, no Open/ENTER button, only «← Village» and the bare lock line «Save your top talent first».
+- **Scene and effect: PARTLY.** Gold light bursts up through the spray with a rainbow halo, the chest is open; but the gorge is not in shadow (right wall and ferns lit). The village rail thumbnail alt still says «closed chest».
+- **FAIL: map pin.** «WATERFALL · NOT OPEN YET» is still an enabled link; HOME, CO-WORKING, COLLECTIVE, TOWN HALL with the same label are disabled.
+- **FAIL: title.** Tab title is bare «Waterfall» / «Водопад» / «Cascada», no «· FindYourTopTalent».
+- 1 · Player path: PASS (5 taps from home). 2 · Shift: PASS. 3 · n.a. 4 · Cult check: PASS. **5 · Design: FAIL (3 of 10 against /village/cafe 9 of 10).** 6 · Live walk: FAIL (no unlocked state, no phone). Languages PASS.
+- **Likely cause:** the merged code is not what the live site serves (the room fix is not visible at all). The row says published 22:17; the live page shows the old build. Needs a real publish check before the next judge pass.
+- Fix: publish the build that contains PR #970 and confirm on the live page that /village/waterfall is the full-bleed room; disable the pin or make it consistent; title suffix; Open button with the Uniqueness sentence for a player with a saved top talent; phone screenshots at 360 and 390. Then set the row to «merged … waits on the judge» again.
+- Loop note: same reasons as 20:10, so a line goes to autopilot-pile.md; the row is not frozen.
 
 ### 2026-12-26 20:10 MST · FAIL (first pass, live)
 Checked: PR [#959](https://github.com/alexanderkonst/evolver-grid-site/pull/959); live site published 19:50 MST (`/game/village/waterfall-chest.png` 200). Independent browser reviewer, signed out, desktop only (phone NOT checked: the review browser cannot resize).

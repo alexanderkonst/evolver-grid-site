@@ -46,6 +46,9 @@ export const PLACE_ROOMS: Partial<Record<VillagePlaceKey, readonly StaticRoom[]>
     { id: "my-artifacts", name: "My Artifacts", to: "/my-artifacts", result: "everything you have saved" },
     { id: "settings", name: "Settings", to: "/game/settings", result: "your language, skin and privacy" },
   ],
+  waterfall: [
+    { id: "uniqueness", name: "Your Uniqueness", to: "/game/me/overview", result: "your one sentence, kept in the chest" },
+  ],
   cafe: [
     { id: "browse", name: "Browse Events", to: "/game/meet", result: "the events happening in the village" },
     { id: "my-rsvps", name: "My RSVPs", to: "/game/meet/my-rsvps", result: "the events you said yes to", signedInOnly: true },
