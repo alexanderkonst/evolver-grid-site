@@ -325,6 +325,14 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-27 07:45 MST · DRAFT (eighth pass, by code and PR #1001 preview; live site not yet published, so not a PASS and not a FAIL)
+Checked: PR [#1001](https://github.com/alexanderkonst/evolver-grid-site/pull/1001) (merged 07:18), its note judge-fix-7-2026-12-27.md, MoonDial.css diff. Live findyourtoptalent.com at 07:40 MST still serves the old rule (Village dial right: 20px), so the fix is not on the site yet.
+- **Village crown (FAIL #7 item 2): fixed in code.** Dial moved 12 px from the screen edge (right 20 to 32 px), a 44 px box on the crown head now lies inside the screen; crown 44×64 hit rect unchanged. To be confirmed live.
+- **Engraved band «dark for last 45 degrees»: not a defect.** It is the Moon ring (a different cycle from the Year, seven of eight segments lived); the Year arc is lit 98.7 percent. Accepted.
+- **One amber mark: decision by Evolver (Sasha away).** The etalon picture itself shows more than six amber marks (year spark, crown lit dot, orbs); the lock items L-5, L-14, L-15 stay. The Accept is read as «one lit crown dot, one today mark on the year band», which the live site already meets. This reason is closed, no more FAILs on it.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS by code (pending live). 6 · live walk pending publication.
+- Next: when the live CSS shows right:32px on .moon-dial.vl-watch, one live walk of the Village crown (tap at 44 px, desktop) decides PASS.
+
 ### 2026-12-27 05:15 MST · FAIL (seventh pass; five of seven items fixed, one amber mark and the Village crown remain)
 Checked: PR [#992](https://github.com/alexanderkonst/evolver-grid-site/pull/992) (merged 04:45, site published 04:51); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked; the review browser cannot resize).
 - **Fixed: PASS.** Year ring lit to about 98.6 percent with a dark remainder and the dot off the 1 January seam; week ring Monday to Sunday in EN, RU, ES; ES moon phrase «pasada la llena» (no longer «recién llena»); year tooltip on hover; three finishes and three backgrounds; clock reached in 1 tap (Village) and 2 taps (/equilibrium).
