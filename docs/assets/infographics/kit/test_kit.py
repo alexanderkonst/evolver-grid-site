@@ -418,26 +418,6 @@ class BookBuild(unittest.TestCase):
         self.assertIn("status 'nope'", joined)
         self.assertIn("spec file is named ideal-client-02, the id must match", joined)
 
-    def test_placeholder_image_is_book_only(self):
-        self.write(["ideal-client-02", "laws-v4-l3"])
-        image = "proof/later.png"
-        png = os.path.join(self.paths.book, image)
-        with open(png, "wb"):
-            pass
-        self.addCleanup(os.remove, png)
-        manifest = os.path.join(self.paths.book, "book.yaml")
-        with open(manifest, encoding="utf-8") as f:
-            content = f.read()
-        with open(manifest, "w", encoding="utf-8") as f:
-            f.write(content.replace("        cards:", "        cards:\n          - {id: later, title: Later, status: to-make, image: proof/later.png}"))
-        out = []
-        self.assertEqual(book_build.build(self.paths, say=out.append), 0, out)
-        self.assertFalse(any("WARNING" in line and image in line for line in out), out)
-        self.assertEqual(book_build.check(self.paths, skip_lint=True, say=out.append), 0, out)
-        self.assertFalse(os.path.exists(os.path.join(self.paths.public, image)))
-        with open(self.paths.ts, encoding="utf-8") as f:
-            self.assertNotIn('id: "later"', f.read())
-
     def test_build_check_reorder_and_drift(self):
         self.write(["ideal-client-02", "laws-v4-l3"])
         out = []

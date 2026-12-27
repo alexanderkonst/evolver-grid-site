@@ -319,6 +319,22 @@ class Plan(Fixture):
 
 
 class Apply(Fixture):
+    def test_placeholder_image_is_book_only(self):
+        image = "proof/later.png"
+        write(os.path.join(self.paths.book, image), "png")
+        entry = "          - {id: later, title: Later, status: to-make, image: proof/later.png}"
+        write(os.path.join(self.paths.book, "book.yaml"), MANIFEST.replace("        cards:", "        cards:\n" + entry, 1))
+        out = []
+        self.assertEqual(book_build.build(self.paths, say=out.append), 0, out)
+        self.assertFalse(any("WARNING" in line and image in line for line in out), out)
+        self.assertEqual(book_build.check(self.paths, skip_lint=True, say=out.append), 0, out)
+        self.assertFalse(os.path.exists(os.path.join(self.paths.public, image)))
+        self.assertNotIn('id: "later"', read(self.paths.ts))
+
+        write(os.path.join(self.paths.public, image), "png")
+        self.assertNotEqual(book_build.check(self.paths, skip_lint=True, say=out.append), 0)
+        self.assertIn("public/infographics/book/" + image, "\n".join(out))
+
     def test_caption_edit_end_to_end(self):
         to = "Two corners make them like you."
         rc, out = self.apply({"kind": "edit-caption", "card": "ideal-client-02", "to": to})
