@@ -168,6 +168,10 @@
 .bio-clock__crown--control { pointer-events: auto; cursor: pointer; touch-action: none; border-radius: 0; }
 .bio-clock__crown-hit { pointer-events: all; cursor: pointer; touch-action: none; }
 .bio-clock__crown-focus { opacity: 0; }
+/* judge 2026-12-27 (L-6): the 44 … 56 x 64 px hit rect is drawn as a faint rounded target on hover and keyboard focus, so the whole tappable area can be seen (the picture's crown head stays as it is, L-4) */
+.bio-clock__crown-hit { fill: transparent; stroke: transparent; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.bio-clock__crown--control:hover .bio-clock__crown-hit,
+.bio-clock__crown--control:focus-visible .bio-clock__crown-hit { fill: rgba(255, 233, 176, 0.1); stroke: rgba(255, 233, 176, 0.55); }
 .bio-clock__crown:focus-visible { outline: none; }
 .bio-clock__crown:focus-visible .bio-clock__crown-focus { opacity: 1; }
 /* the press: the crown goes in by 1 unit */

@@ -250,15 +250,58 @@
   animation: motion-settle var(--vl-fade) var(--motion-ease) backwards, vl-burns 36s ease-in-out infinite alternate;
 }
 .vl-place__state > .ps-scene { overflow: hidden; }
-/* Row 8d: the Waterfall's gold light from behind the chest, sun through the spray. CSS only; still when motion is reduced. */
+/* Row 8d: the Waterfall. The chest picture is a square; its frame is sized to cover the screen and placed so the chest
+   sits low and centred (about 60% down, never under the title, which stands at the top of this room). Glow and shade are
+   percentages of that frame, so they stay on the chest at any screen shape. */
+.vl-place--chest { container-type: size; }
+.vl-chest-frame {
+  --vl-frame: max(100cqw, 100cqh);
+  position: absolute; width: var(--vl-frame); height: var(--vl-frame);
+  left: clamp(calc(100cqw - var(--vl-frame)), calc(50cqw - 0.51 * var(--vl-frame)), 0px);
+  top: clamp(calc(100cqh - var(--vl-frame)), calc(60cqh - 0.73 * var(--vl-frame)), 0px);
+}
+/* The gorge stays in shadow: dark all round, open around the chest. */
+.vl-chest-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 46% 40% at 52% 62%, rgba(3,6,5,0) 30%, rgba(3,6,5,0.55) 72%, rgba(3,6,5,0.78) 100%);
+}
+/* The gold light comes from behind the chest, sun through the spray. CSS only; still when motion is reduced. */
 .vl-chest-glow {
   position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(ellipse 38% 34% at 50% 46%, rgba(255,196,84,0.42) 0%, rgba(255,160,48,0.18) 45%, rgba(255,160,48,0) 75%);
+  background:
+    radial-gradient(ellipse 22% 24% at 53% 62%, rgba(255,214,120,0.85) 0%, rgba(255,184,70,0.45) 45%, rgba(255,160,48,0) 100%),
+    radial-gradient(ellipse 34% 42% at 53% 56%, rgba(255,190,80,0.38) 0%, rgba(255,160,48,0.14) 55%, rgba(255,160,48,0) 100%);
   animation: vl-chest-glow 7s ease-in-out infinite alternate;
 }
-@keyframes vl-chest-glow { from { opacity: 0.7; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .vl-chest-glow { animation: none; opacity: 0.9; } }
-.vl-place__sentence { font-size: clamp(22px, 2.6vw, 34px); color: var(--vl-ink); max-width: 30ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+@keyframes vl-chest-glow { from { opacity: 0.8; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vl-chest-glow { animation: none; opacity: 0.95; } }
+/* A closed chest is still seen in full light: what is locked is the opening, and the text says so. */
+.vl-place--chest .ps[data-place-state="closed"] .ps-scene { filter: none; opacity: 1; }
+.vl-place.vl-place--chest .vl-place__state .ps-scene .vl-place__img { filter: none; }
+/* The Lunar skin greys and darkens a closed scene (brightness 0.65, a 3px halftone); here the chest keeps its colour and the halftone thins. */
+.vl-place.vl-place--chest .vl-place__state[data-place-state="closed"]::before { opacity: 0.25; }
+.vl-place.vl-place--chest::after {
+  background: linear-gradient(to bottom, rgba(var(--scene-bg-rgb),0.72) 0%, rgba(var(--scene-bg-rgb),0.3) 26%, rgba(var(--scene-bg-rgb),0) 44%, rgba(var(--scene-bg-rgb),0) 84%, rgba(var(--scene-bg-rgb),0.6) 100%);
+}
+/* Title, line and the one action stand above the chest, not over it. */
+.vl-place--chest .vl-place__copy { top: clamp(76px, 12cqh, 132px); bottom: auto; padding: 0 24px; text-shadow: 0 1px 18px rgba(var(--scene-shadow-rgb),0.95), 0 0 2px rgba(var(--scene-shadow-rgb),0.7); }
+/* Judge FAIL #4: the text stack stood on the brightest spray and washed out. Like the café, it sets type on a dark band:
+   a scrim behind the title, the line and the button, fading to the scene at its top and bottom edges. It lives in the
+   copy block, so it grows with the text (the locked line, or the saved sentence). */
+.vl-place--chest .vl-place__copy::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0; top: -64px; bottom: -104px;
+  background: linear-gradient(to bottom,
+    rgba(var(--scene-bg-rgb),0) 0%, rgba(var(--scene-bg-rgb),0.84) 16%, rgba(var(--scene-bg-rgb),0.9) 50%,
+    rgba(var(--scene-bg-rgb),0.88) 80%, rgba(var(--scene-bg-rgb),0) 100%);
+}
+/* «Not open yet» is painted here, as on the pins (the base rule keeps it for screen readers only). */
+.vl-place.vl-place--chest .ps-tag--closed {
+  position: static; display: inline-block; width: auto; height: auto; margin: 14px 0 0; padding: 4px 9px; overflow: visible; clip: auto;
+  white-space: nowrap; font-size: var(--vl-text-micro); letter-spacing: 0.2em; color: var(--vl-lock-ink);
+  background: var(--vl-lock-chip); text-shadow: none;
+}
+.vl-place.vl-place--chest .ps-tag--closed::before { content: "\25CB\00a0"; }
+.vl-place__line.vl-place__sentence { font-size: clamp(22px, 2.6vw, 34px); color: var(--vl-ink); max-width: 30ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
 /* ENTER: the scene pushes in and the screen fades before the route changes (useLeave). */
 .vl-root.is-leaving { opacity: 0; transition: opacity var(--motion-base) var(--motion-ease-in); }
 .vl-root.is-leaving .vl-place__img { scale: var(--motion-zoom); transition: scale var(--motion-base) var(--motion-ease-in); }
@@ -404,6 +447,8 @@
 }
 .vl-corner, .vl-back, .vl-signin { color: var(--vl-link-ink); }
 .vl-forum { position: absolute; z-index: 2; left: clamp(24px, 4vw, 64px); bottom: calc(clamp(28px, 5vh, 56px) + 44px); padding: 0; }
+/* «Create a village» (row 8e) stands one row above the forum link, same type. */
+.vl-forum--create { bottom: calc(clamp(28px, 5vh, 56px) + 88px); }
 .vl-signin:hover, .vl-signin:focus-visible { color: var(--vl-ink); }
 .vl-back:focus-visible, .vl-corner:focus-visible, .vl-signin:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; }
 
@@ -524,6 +569,7 @@
   .vl-move { position: static; padding: 24px 24px 0; }
   .vl-move__card { width: 100%; max-width: 520px; box-sizing: border-box; backdrop-filter: none; padding-right: calc(var(--vl-gutter) - 24px + 12px); }
   .vl-forum { position: static; margin-left: 24px; }
+  .vl-forum--create { margin-top: 0; }
   .vl-list { display: block; padding: 8px 24px 72px; }
   /* #562 item 8: text keeps clear of what floats over the page's bottom-right on a scroll: the «Chat with us»
      pill always (48px + 12px edge + 8px air = 68px), the instrument glyph too once it is carried (104px + 8px

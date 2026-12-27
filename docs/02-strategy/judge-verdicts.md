@@ -39,6 +39,14 @@ Checked: PR [#947](https://github.com/alexanderkonst/evolver-grid-site/pull/947)
 
 <a id="row-10"></a>
 ## Row 10 · Guided play script for Sasha's walk
+### 2026-12-27 02:35 MST · FAIL (third pass, same reason as 2026-12-25 and 2026-12-27 00:25)
+Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) after PR #987 (docs only), roadmap statuses of rows 4–9, 28, 35. Document check; no browser walk, because the contract's own condition is not met.
+- Contract (one lunar round by script, before/after of every change from rows 4–8): PARTLY. The script now labels each step honestly («идёт» or «ждёт строку N»), which is an improvement and reads clearly.
+- Accept «waits on rows 4–8 being done»: FAIL. Row 8d and 8e are in progress (fix PRs #984, #985), row 8b slice 3 and its verdict are open.
+- Accept «a judge walks the script, phone and desktop, every step lands»: FAIL. Steps for rows 8b/8d/8e/35 do not land yet.
+- 1 · player path: PASS. 2 · shift: PASS. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: n.a. 6 · live walk: FAIL (not possible yet).
+- Fix: nothing to rewrite. The row moves when 8b, 8d, 8e are done; then one live walk. Not frozen: Evolver decides (see pile).
+
 ### 2026-12-27 00:25 MST · FAIL (second pass, same reason as 2026-12-25)
 Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) (PR #978) read in full against the row 10 contract; roadmap statuses of rows 4–9 and 28; live build index-DBuaKSC-.js. Docs only; the script's own text says it was not walked in a browser.
 - Contract (one lunar round by script, before/after of every change from rows 4–8): FAIL. Ten steps with address, tap, expected result, languages and before/after are there (PASS as a document). But the round is not walkable as written: step 3 (stone) waits on row 28 (in progress), step 8 forum is read-only, step 10 (chest) was written before row 35 had its door, and rows 8b, 8d, 8e of the 4–8 block are not done.
@@ -58,6 +66,13 @@ Checked: [guided-play-script-2026-12.md](./guided-play-script-2026-12.md) read i
 
 <a id="row-28"></a>
 ## Row 28 · One stone: pyramid stone + neon stone
+
+### 2026-12-27 01:55 MST · PASS (fifth pass, on the contract narrowed by the Evolver decision in the pile of 2026-12-26 22:40)
+Checked: PR [#980](https://github.com/alexanderkonst/evolver-grid-site/pull/980) (merged 00:55, row says site published 01:25); live /game/stone, /ru/game/stone and the Village Excalibur pop-over, signed out, independent browser reviewer, desktop only (phone NOT walked: the review browser cannot resize). Cracks and «Mark it» not pressed (they write to the profile).
+- **Contract core: PASS.** One photographic mossy boulder; amber light sits in the pyramid's seams from inside and spills on the lichen and moss; the pyramid is cut into the rock (texture continues across the steps, overhang shadow, moss over the base); the sword has a grind line, highlights and a contact shadow in the socket. No dashed placeholder seen in 4 loads. RU empty state fully translated.
+- **Path:** 3 taps from home (Back to village → Excalibur pop-over → «See the stone and the two rites»). Same as before.
+- 1 · PASS. 2 · n.a. 3 · PASS. 4 · PASS. 5 · PASS on the narrowed core (reviewer 7.5/10 for the stone art, 6.5/10 for the page). 6 · PASS on desktop; phone and the three cracks not walked.
+- Not blockers, fix next (one @claude issue): (a) a vertical composite seam runs down the middle of the pyramid and base; (b) the glow is lava-amber, not neon, and the top moss is not lit by it; (c) the four signal and two rite cards are flat light-grey panels with ~1.7:1 contrast on the disabled «Mark it» label; (d) tab title is «Find Your Top Talent» on every language, and the H1 and H2 both say «The stone»; (e) copy says «Five short questions» but four signals are listed; (f) RU rail shows the English label «An open» on the Waterfall tile; (g) no cast shadow of the sword on the rock.
 
 ### 2026-12-26 22:40 MST · FAIL (fourth, same reasons as 21:25)
 Checked: PR [#972](https://github.com/alexanderkonst/evolver-grid-site/pull/972) (merged 22:12, row says site published 22:17); live /game/stone and the Village Excalibur pop-over, signed out, EN and RU, desktop only (phone NOT walked).
@@ -86,6 +101,12 @@ Checked: PR #895 (files: ExcaliburStone.tsx, neon-stone.webp, pyramid-stone.webp
 
 <a id="row-31"></a>
 ## Row 31 · Violet haze: Ether's breath at threshold hours
+### 2026-12-27 02:10 MST · FAIL (second; same reason as 2026-12-25 10:10)
+Checked: row text and history (#990, site published 01:57 MST), the layers folder docs/specs/village/violet-haze/layers (morning and golden only). The shipped part passed on 2026-12-25 and nothing contradicts it now; judged by the record, no new browser walk.
+- Contract (haze at morning and golden, faint on Lunar night, never at full day): FAIL. No Lunar night layer exists in the repo, so nothing can be composited for it.
+- 1 · serves path: PASS. 2 · shift: n.a. 3 · hidden initiation: PASS. 4 · cult check: PASS. 5 · design: PASS for the shipped part. 6 · live walk: FAIL (no Lunar state, no phone shots per light).
+- Fix: Evolver paints the Lunar night layer, a builder composites it, phone screenshots per light. Not frozen: Evolver decides (see pile).
+
 ### 2026-12-25 10:10 MST · FAIL (partial: the shipped part passes)
 Checked: PR #897 (VillageMapArt.tsx, haze/morning.webp, haze/golden.webp); live /village, /ru/village, /es/village by an independent signed-out browser reviewer (desktop only; no phone).
 - Contract (lavender haze behind the village, morning and golden, faint on Lunar night, never at full day): FAIL for the whole row, PASS for the shipped part. A faint lilac haze sits low in the jungle toward the crystal, hides no marker, the map is otherwise unchanged. The Lunar night layer is not painted (the row says so). The site has no light switch, so morning vs golden vs «no haze at day» could not be told apart live.
@@ -126,6 +147,12 @@ Checked: PR #905 (ChestKey.tsx, ChestPath.tsx, chestKey.ts, ZoG steps); live sit
 
 <a id="row-30"></a>
 ## Row 30 · One-button UBB business artifacts beside the readiness answers
+
+### 2026-12-27 02:10 MST · FAIL (second; same reason as 2026-12-23 06:50)
+Checked: issue #877 comments and the row history (no builder run since PR #892 on 12-23; #877 has no newer comment than 12:12 MST 12-23), live bundle. Judged by the record and the live site as a signed-out guest; the signed-in test-account evidence the first verdict asked for is still not in #877.
+- Contract (button after full profile, six artifacts, admin compare, «Пока нет» door): FAIL, not verifiable: no screenshots of a signed-in run on the live site, no way for a judge to get a test account stated in the row.
+- 1 · player path: FAIL (button not reachable by a guest, off by design until January). 2 · shift: PASS. 3 · hidden initiation: PASS. 4 · cult check: n.a. 5 · design: FAIL (unseen). 6 · live walk: FAIL (signed-in walk and phone not possible).
+- Fix: a builder runs the signed-in test-account flow against the live site and attaches desktop and 390 px phone screenshots to #877; the row states how a judge gets a test account. Not frozen: Evolver decides (see pile).
 
 ### 2026-12-23 06:50 MST · FAIL (first verdict)
 Checked: PR [#881](https://github.com/alexanderkonst/evolver-grid-site/pull/881) code is in the live bundle (`data-testid="business-dna"` present in `assets/index-DQMjeptO.js`); issue [#877](https://github.com/alexanderkonst/evolver-grid-site/issues/877). Independent browser review, signed out, desktop. Not walked signed in: the button shows only after a full profile and the row says it is built for test accounts only until Sasha's model-key and Stripe decision, so a judge cannot reach it without writing profile data.
@@ -272,6 +299,29 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
+
+### 2026-12-27 03:20 MST · FAIL (sixth pass; week ring fixed, four items remain)
+Checked: PR [#986](https://github.com/alexanderkonst/evolver-grid-site/pull/986) (merged 02:41, site published 02:52); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked).
+- **Fixed: PASS.** Week ring Monday to Sunday in EN, RU, ES, days lit; same clock in Village (1 tap) and /equilibrium (2 taps); year tooltip on hover.
+- **FAIL: crown hit area.** About 36 px wide at /equilibrium and about 13×28 px at Village size; the builder's note called the 44 px target satisfied by a hover/focus hit rect, but a tap probe shows it does not respond that wide.
+- **FAIL: one amber dot.** Four amber marks: rayed sun glyph and round dot on the year band, orb on the week ring, ball at the crown foot.
+- **FAIL: year ring.** Lit all the way round with no dark remainder; the dot sits on the 1 January seam, not at about 99 percent (27 December).
+- **FAIL: ES moon phrase** «recién llena» while EN says «past full» and the moon wanes.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. **5 · FAIL (6.5/10).** **6 · FAIL.**
+- Fix list: (1) crown hit padding to 44×44 that actually receives taps at both sizes; (2) one amber mark only; (3) year ring: lived part lit, remainder dark, dot at today's position; (4) ES moon phrase. Then set the row to «merged … waits on the judge».
+- Loop note: crown and amber dots are the same reasons as 22:10 and 01:55; line in autopilot-pile.md, row not frozen.
+
+### 2026-12-27 01:55 MST · FAIL (fifth pass, same reasons as 22:10 on the week ring and the crown)
+Checked: PR [#977](https://github.com/alexanderkonst/evolver-grid-site/pull/977) (merged 00:55); live Village and /equilibrium, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked).
+- **PASS:** same clock in Village and /equilibrium (1 tap to the Village, 2 to /equilibrium); year tooltip now shows on hover in EN, RU, ES; moon sits in its inlay; RU/ES clock strings translated.
+- **FAIL: Week ring** still runs Sunday to Saturday (Sun Mon … Sat; RU Вс Пн …; ES dom lun …). The etalon is Monday to Sunday.
+- **FAIL: crown** hit area about 38 px wide at /equilibrium and about 11×10 px at Village size, under 44×44.
+- **FAIL: one amber dot.** Three amber marks are visible: the today-dot on the year band, the orb on the week ring and a pale ball at the crown foot.
+- **PARTIAL: Year ring.** Now clearly lit, but split into two bright halves (gold right, orange left) with no un-lived remainder, and the today-dot sits on the 1 January start, so 98.9 percent lived on 27 December is not readable.
+- Smaller: ES says «recién llena» while EN says «past full» and a waning disc is drawn.
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. **5 · FAIL (7/10).** **6 · FAIL (desktop only).**
+- Fix list: (1) week ring Monday to Sunday with lived days lit; (2) crown hit padding to 44×44 at every size; (3) one amber dot only; (4) year ring: lived part lit, remainder dark, dot at today's position; (5) ES moon phrase. Then set the row to «merged … waits on the judge».
+- Loop note: week order and crown are the same reasons as 22:10, so a line goes to autopilot-pile.md; the row is not frozen.
 
 ### 2026-12-26 22:10 MST · FAIL (fourth pass, after the Lovable build 7e265e7 published 21:25 MST)
 Checked: live site findyourtoptalent.com, independent browser reviewer, signed out, desktop only (phone NOT checked, browser cannot resize). Village reached in 1 tap from home, /equilibrium in 2. /build/equilibrium and /game/me/overview redirect signed out, not judged.
@@ -973,6 +1023,22 @@ Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; si
 <a id="row-8e"></a>
 ## Row 8e
 
+### 2026-12-27 03:20 MST · PASS (third pass)
+Checked: PR [#985](https://github.com/alexanderkonst/evolver-grid-site/pull/985) (merged 02:41, site published 02:52); live /village/of, /ru/, /es/ and one village created by the reviewer (no account, no payment, stored on the device only), signed out, desktop only (phone NOT walked).
+- **Name limit: PASS.** 60 characters show «60 / 40», an error «The name can be 40 characters at most. Yours has 60.», the create button is disabled; at 40 it clears.
+- **Created village: PASS.** Opens at /village/of/<name>; pins drawn and clickable (My AI goes to /game/your-ai); the three NOT OPEN YET pins stay closed; a 40-character title does not overlap the moon dial.
+- Path: 2 taps from home (Village, «Create a village»). Form in the site's style. RU and ES fully translated.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (7/10 against café 9/10). 6 · PASS on desktop.
+- Not blockers (next @claude issue): the form has no way to choose places (fixed five); created village reuses the stock village art; the My AI pin band over the bright pool is hard to read; entering a room from a created village shows the default rail; tab title stays English in RU and ES.
+
+### 2026-12-27 01:55 MST · FAIL (second; six of the seven earlier points are fixed)
+Checked: PR [#964](https://github.com/alexanderkonst/evolver-grid-site/pull/964) (merged 01:15, row says site published 01:25); live /village/of, /ru/, /es/, signed out, independent browser reviewer, desktop only (phone NOT walked). Nothing was submitted, so a created village was not seen.
+- **Fixed: PASS.** Tap path from home in 2 taps; the form is styled in the site's language; RU and ES translated.
+- **FAIL: name limit.** The counter reads «60 / 40» with no error and no truncation notice; the rule says reject or say it is cut.
+- **NOT VERIFIED: created village.** Pins drawn and clickable, closed places kept closed, name versus moon dial: cannot be seen without creating a village; the PR shows no before/after screenshot of one. Contract's «map, moon dial» part is therefore unproven.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS on the form, unproven on the map. **6 · FAIL (no created village walked, no phone).**
+- Fix list: (1) enforce 40 characters with an error, or show the cut; (2) put screenshots of a created village (map with pins, moon dial, long name) at phone and desktop into the PR or the issue; (3) a test that a closed place stays closed in the new pin set. Then set the row to «merged … waits on the judge».
+
 ### 2026-12-26 19:10 MST · FAIL
 Live walk (signed out, desktop; phone width not tested, browser cannot resize), site published 17:50 MST.
 - Contract (create a village from places, map, moon dial; definition + recommendation in pile; build after 8b and 8c): definition PASS (create-schema.md, five-places file, pile lines for (a)–(f)); build order FAIL: 8b is still stalled (slice 1 only); a player cannot create a village in practice, see below.
@@ -989,6 +1055,23 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
+
+### 2026-12-27 03:20 MST · PASS (fifth pass)
+Checked: PR [#984](https://github.com/alexanderkonst/evolver-grid-site/pull/984) (merged 02:41, site published 02:52); live /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (the review browser cannot resize); phone and unlocked-state shots read from [qa/](https://github.com/alexanderkonst/evolver-grid-site/tree/main/docs/specs/village/treasure-waterfall/qa) (locked 360/390, unlocked 360/390/1280, open 360/390/1280).
+- **Fixed since 01:55: PASS.** Dark scrim band behind title, line and badge; text legible; gold backlight behind the chest and shadowed gorge kept; badge painted; RU and ES translated, alt text too.
+- Path: Village in 1 tap from home; the pin is closed by design («NOT OPEN YET»), the room is public by direct URL.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (reviewer 8/10 against café 9/10). 6 · PASS (desktop walked live; phone and unlocked state shown by the PR's screenshots at 360 and 390).
+- Not blockers (next small issue): the CTA «Go to the chest» is a bare dim line, not a boxed button like the café's ENTER; the Village pin is dead to taps while the room is public.
+
+### 2026-12-27 01:55 MST · FAIL (fourth; the two old defects are fixed, a new one and the missing shots remain)
+Checked: PR [#979](https://github.com/alexanderkonst/evolver-grid-site/pull/979) (merged 00:55, row says site published 01:25); live /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
+- **Fixed since 23:05: PASS.** Gold backlight now visible from behind the chest, gorge in shadow, chest in the lower-centre band, not under the title; «NOT OPEN YET» badge painted in EN, RU, ES; pin disabled like the other closed places; RU/ES translated.
+- **FAIL: legibility.** The call-to-action text stack («Go to the chest» and the lines above it) sits on the brightest part of the gold spray and is washed out; the café sets type on a dark band. Design 7 of 10 against café 9 of 10 (Bar 5).
+- **FAIL (Bar 6):** phone not walked and no unlocked-state screenshot (needs a test account) in the PR.
+- Path: a new player reaches the Village in 4 taps; the waterfall pin is closed by design («Save your top talent first»), so the room is seen only by direct URL until a player has a saved top talent.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. **5 · FAIL (7/10).** **6 · FAIL (no phone, no unlocked state).**
+- Fix list: (1) put the CTA text on a dark band or add a scrim, like the café; (2) phone screenshots at 360 and 390 and an unlocked-state screenshot in the PR. Then set the row to «merged … waits on the judge».
+- Loop note: different reasons from 23:05, so no pile line; the row is not frozen.
 
 ### 2026-12-26 23:05 MST · FAIL (third pass, new build live)
 Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970); live bundle index-B0kMNQOG.js (row says published 22:44 MST); /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
@@ -1027,3 +1110,17 @@ Fix list: (1) make the page a full-bleed Village room like /village/cafe: scene 
 - Not verified: live walk on phone and desktop. The live bundle has no Waterfall code and `/game/village/waterfall-chest.png` returns 404 at 19:30 MST, so the publish is not on the site yet.
 - Small note: the image alt says «closed chest» but the picture shows the lid open.
 - Final verdict after the site is published.
+
+---
+
+<a id="row-36"></a>
+## Row 36
+
+### 2026-12-27 02:10 MST · FAIL (first; slice 1 passes, the series is not done)
+Checked: PR [#982](https://github.com/alexanderkonst/evolver-grid-site/pull/982) files (docs/assets only: toe-05..08.png, BOOK.md, book.yaml); toe-05 read as an image; BOOK.md chapter list; book.yaml. Document check, no browser needed.
+- **Slice 1 (issue #981): PASS.** Four new grayscale cards beside the four old ones; the card read has Proved · Our reading · Open in EN, then RU; BOOK.md lists all eight; docs only; roadmap untouched. Craft reads calm and clear, text fits.
+- **Contract (the whole series, a minute to leaf from point to matter): FAIL.** Eight cards exist; the Accept asks for one card per step 154–167 and per layer L0–L10. Slice 2 (#988) is still being built.
+- book.yaml carries only cards 1–4 (cards 5–8 are in BOOK.md and the folder but not in book.yaml), and all eight say «to-make / draft».
+- 1 · player path: n.a. 2 · shift: PASS. 3 · hidden initiation: n.a. 4 · cult check: PASS. 5 · design: PASS. 6 · live walk: n.a. (document).
+- Fix: finish slice 2 and the remaining cards, list every card in book.yaml, claims checked against the record's registers; then back to the judge.
+

@@ -9,7 +9,25 @@ import { expect, test } from "@playwright/test";
  */
 
 const KEY = "evolver.villages.v1";
-const PLACES = ["house", "oracle", "coworking", "academy", "workshop"];
+/**
+ * The five places of a new village and where each leads for a guest (empty save). Row 8e judge fix 6: a place that is closed on the
+ * main map stays closed here, a pin and a list row with no address. Home, Co-working and Workshop wait for a saved top talent, mission
+ * or triad; the Academy and My AI are open to everyone. My AI is a page of its own (`/game/your-ai`), not `/village/oracle`.
+ * The place key sits on the link itself (`a[data-place]`), in the pin and in the list.
+ */
+const PLACES: { key: string; href: string | null; url: RegExp }[] = [
+  { key: "house", href: null, url: /^$/ },
+  { key: "oracle", href: "/game/your-ai", url: /\/game\/your-ai(\?|$)/ },
+  { key: "coworking", href: null, url: /^$/ },
+  { key: "academy", href: "/village/academy", url: /\/village\/academy(\?|$)/ },
+  { key: "workshop", href: null, url: /^$/ },
+];
+
+/** Until the save loads every place draws open; then the closed ones swap their link for a plain, aria-disabled row. Wait for that. */
+async function settled(page: import("@playwright/test").Page) {
+  const closed = PLACES.filter((p) => p.href === null).length;
+  await expect(page.getByTestId("village-of-list").locator('li[data-place-state="closed"]')).toHaveCount(closed);
+}
 
 async function createVillage(page: import("@playwright/test").Page) {
   await page.goto("/village/of");
@@ -23,20 +41,27 @@ test.describe("village of · phone 390x844", () => {
 
   test("1: each place in the list opens its own address, rows ≥ 44px", async ({ page }) => {
     await createVillage(page);
-    const rows = page.getByTestId("village-of-list").getByRole("link");
-    await expect(rows).toHaveCount(PLACES.length);
-    for (const key of PLACES) {
-      const link = page.getByTestId("village-of-list").locator(`li[data-place="${key}"] a`);
-      await expect(link).toHaveAttribute("href", `/village/${key}`);
+    const list = page.getByTestId("village-of-list");
+    await settled(page);
+    await expect(list.locator("a[data-place]")).toHaveCount(PLACES.length);
+    for (const { key, href, url } of PLACES) {
+      const link = list.locator(`a[data-place="${key}"]`);
       await link.scrollIntoViewIfNeeded();
       const box = (await link.boundingBox())!;
       expect(box.height, `${key} row height`).toBeGreaterThanOrEqual(44);
       expect(box.width, `${key} row width`).toBeGreaterThanOrEqual(44);
+      if (href === null) {
+        // closed: the row says so and goes nowhere
+        await expect(link).toHaveAttribute("aria-disabled", "true");
+        await expect(link).not.toHaveAttribute("href", /.*/);
+        continue;
+      }
+      await expect(link).toHaveAttribute("href", href);
       await link.click();
-      // The Oracle is an instrument, not a page: the Village's own route sends /village/oracle to /village (Village.tsx).
-      await expect(page).toHaveURL(new RegExp(key === "oracle" ? "/village(\\?|$)" : `/village/${key}(\\?|$)`));
+      await expect(page).toHaveURL(url);
       await page.goBack();
       await expect(page.getByTestId("village-of")).toBeVisible();
+      await settled(page);
     }
     expect(await page.evaluate((k) => window.localStorage.getItem(k) !== null, KEY)).toBe(true);
   });
@@ -48,8 +73,15 @@ test.describe("village of · desktop 1440x900", () => {
   test("2: the list is hidden, the pins are the links", async ({ page }) => {
     await createVillage(page);
     await expect(page.getByTestId("village-of-list")).toBeHidden();
-    for (const key of PLACES) {
-      await expect(page.locator(`.vl-pin[data-place="${key}"] a.vl-pin__link`)).toHaveAttribute("href", `/village/${key}`);
+    await settled(page);
+    for (const { key, href } of PLACES) {
+      const pin = page.locator(`.vl-pin a.vl-pin__link[data-place="${key}"]`);
+      if (href === null) {
+        await expect(pin).toHaveAttribute("aria-disabled", "true");
+        await expect(pin).not.toHaveAttribute("href", /.*/);
+      } else {
+        await expect(pin).toHaveAttribute("href", href);
+      }
     }
   });
 });

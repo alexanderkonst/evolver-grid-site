@@ -9,7 +9,7 @@ import { MOON_PHASE_DISPLAY_EN, moonPhaseIndexOf, moonPhaseName } from "../moonP
 const TABLE = {
   en: ["New Moon", "Growing Crescent", "Growing Half", "Almost Full", "Full Moon", "Past Full", "Fading Half", "Fading Crescent"],
   ru: ["Новолуние", "Растущий серп", "Растущая половина", "Почти полная", "Полнолуние", "После полнолуния", "Убывающая половина", "Убывающий серп"],
-  es: ["Luna nueva", "Creciente fina", "Media creciente", "Casi llena", "Luna llena", "Recién llena", "Media menguante", "Menguante fina"],
+  es: ["Luna nueva", "Creciente fina", "Media creciente", "Casi llena", "Luna llena", "Pasada la llena", "Media menguante", "Menguante fina"],
 } as const;
 
 const catalogs = { en, ru, es } as const;

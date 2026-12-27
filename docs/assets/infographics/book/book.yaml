@@ -304,3 +304,17 @@ chapters:
       - {id: noosphere-1, spec: noosphere/noosphere-1.card.yaml, status: draft v4}
       - {id: noosphere-2, spec: noosphere/noosphere-2.card.yaml, status: draft v4}
       - {id: noosphere-3, spec: noosphere/noosphere-3.card.yaml, status: draft v4}
+  - number: "6"
+    title: "One Act (Theory of Everything)"
+    claim: "We can follow the geometry of the octahedron and tell which physical interpretations remain open."
+    claim_status: draft
+    # Grayscale drafts exist as PNGs. Only the renderer specs are still to make.
+    cards:
+      - {id: toe-01, status: to-make, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
+      - {id: toe-02, status: to-make, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
+      - {id: toe-03, status: to-make, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
+      - {id: toe-04, status: to-make, title: "Two Kinds of Centre", image: one-act/toe-04.png}
+      - {id: toe-05, status: to-make, title: "Two Ways to Wobble", image: one-act/toe-05.png}
+      - {id: toe-06, status: to-make, title: "The Whole Frame Breathes", image: one-act/toe-06.png}
+      - {id: toe-07, status: to-make, title: "A Test Set in Advance", image: one-act/toe-07.png}
+      - {id: toe-08, status: to-make, title: "A Swing Near the Top", image: one-act/toe-08.png}

@@ -15,7 +15,7 @@ import {
 import { elongationFromProgress, moonAstronomicalIndex, moonDisplayPosition, moonDisplayTurn, moonSegmentLight } from "@/lib/moonRing";
 import { useEquilibriumV2 } from "@/modules/equilibrium/hooks/useEquilibriumV2";
 import { moonPhaseName } from "@/lib/moonPhaseNames";
-import { inlayLit, weekLivedTurn, yearLivedTurn } from "@/lib/clockLived";
+import { calendarYearTurn, inlayLit, weekLivedTurn, yearLivedTurn } from "@/lib/clockLived";
 import MoonOrb from "@/modules/equilibrium/components/MoonOrb";
 import BirthdayPrompt from "@/modules/equilibrium/components/BirthdayPrompt";
 import "./BiologicClock.css";
@@ -99,8 +99,8 @@ const FLOW_BLEND = 0.35;
  * stacked strokes (no SVG filter) that stay inside the rim, so it never leaves the disc.
  */
 export const YEAR = {
-  r: 97, trackW: 2.4, coreW: 1.4, glowW: [3.4, 2.4] as readonly number[], glowOpacity: [0.14, 0.26] as readonly number[], glowMaxW: 5.8,
-  dotR: 2.2, sparkR: 1.5, sparkRays: 8, sparkRay0: 2.3, sparkRay1: 3.5, pieceDeg: 3,
+  r: 95.4, trackW: 5, coreW: 3.2, glowW: [4.6, 3.8] as readonly number[], glowOpacity: [0.14, 0.26] as readonly number[], glowMaxW: 8,
+  dotR: 2.6, sparkR: 1.9, sparkRays: 8, sparkRay0: 2.9, sparkRay1: 4.3, pieceDeg: 3,
 } as const;
 const MOON_R = 6; // the other moons: small quiet marks
 const MOON_R_NOW = 11; // the current moon (craft layer: it fits inside its ring, v19)
@@ -605,12 +605,12 @@ const yearPieces = (to: number): Array<{ from: number; to: number; mid: number }
 };
 
 /**
- * The Year ring. `lived` = the part of the year lived since the last birthday, in turns (0 … 1), or null for a guest (no birthday: a neutral silver track,
- * no light, no dot, no spark). The lit arc runs from 12 o'clock clockwise to now; `halo` widens the glow on the birthday and the two days after (K-YR-3).
+ * The Year ring. `lived` = the part of the year lived since the last birthday, in turns (0 … 1) (with no birthday: since 1 January, `isDefault`), or null while the
+ * birthday is still being read (a neutral silver track, no light, no dot, no spark). The lit arc runs from 12 o'clock clockwise to now; `halo` widens the glow on the birthday and the two days after (K-YR-3).
  */
 const YearRing = ({
-  lived, halo, uid, title,
-}: { lived: number | null; halo: { radius: number; opacity: number }; uid: string; title?: string }) => {
+  lived, halo, uid, title, isDefault,
+}: { lived: number | null; halo: { radius: number; opacity: number }; uid: string; title?: string; isDefault?: boolean }) => {
   const litTurn = lived === null ? 0 : Math.min(1, Math.max(0, lived));
   const pieces = litTurn > 0.0005 ? yearPieces(litTurn) : [];
   const glowW = (k: number) => Math.min(YEAR.glowMaxW, k * halo.radius);
@@ -619,12 +619,12 @@ const YearRing = ({
   const [sx, sy] = polar(YEAR.r, litTurn);
   const sparkColour = YEAR_COLOUR_AT(litTurn);
   return (
-    <g className="bio-clock__ring" data-ring="year" data-year-lit={lived === null ? "none" : litTurn.toFixed(3)}>
+    <g className="bio-clock__ring" data-ring="year" data-year-lit={lived === null ? "none" : litTurn.toFixed(3)} data-year-default={isDefault ? "calendar" : undefined}>
       {title && <title>{title}</title>}
       <g className="bio-clock__year-track" fill="none" aria-hidden="true">
         {/* judge 2026-12-20 (L-11): the Year is the OUTER ring and must read as one on every clay, for a guest too: a dark groove with a silver wire that shows at 200 px */}
         <circle cx={C} cy={C} r={YEAR.r} stroke={NIGHT} strokeOpacity={0.78} strokeWidth={YEAR.trackW} />
-        <circle cx={C} cy={C} r={YEAR.r} stroke={WIRE} strokeOpacity={lived === null ? 0.8 : 0.5} strokeWidth={0.6} />
+        <circle cx={C} cy={C} r={YEAR.r} stroke={WIRE} strokeOpacity={0.8} strokeWidth={0.6} />
       </g>
       {pieces.length > 0 && (
         <g className="bio-clock__year-lit" fill="none" strokeLinecap="butt" aria-hidden="true">
@@ -701,7 +701,9 @@ export const crownHit = (unitPx: number): { x: number; y: number; w: number; h: 
   const outPx = Math.max(0, Math.min(CROWN.hitOutPx, wPx - spanPx));
   const x1 = CROWN.headX1 + outPx / u;
   const r2 = (n: number) => Math.round(n * 100) / 100;
-  return { x: r2(x1 - wPx / u), y: r2(100 - CROWN.hitPxH / u / 2), w: r2(wPx / u), h: r2(CROWN.hitPxH / u) };
+  const up = (n: number) => Math.ceil(n * 1000 - 1e-9) / 1000; // never rounded below the px size: 44 px stays 44 px (the judge measures the box)
+  const w = up(wPx / u);
+  return { x: Math.floor((x1 - w) * 1000 + 1e-9) / 1000, y: r2(100 - CROWN.hitPxH / u / 2), w, h: up(CROWN.hitPxH / u) };
 };
 /**
  * Ancient-futurist finish (spec «Ancient-futurist finish», sketch v12). Static; nothing is removed, the clays are untouched.
@@ -906,7 +908,7 @@ const FinishCrown = ({
       </g>
 
       {onCycle && (
-        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} fill="transparent" style={{ pointerEvents: "none" }} />
+        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} rx={Math.min(hit.w, hit.h) * 0.18} style={{ pointerEvents: "none" }} />
       )}
       <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={headH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
     </svg>
@@ -1165,9 +1167,18 @@ export const BiologicClockFace = ({
   const lunar = getLunarState(nowMs);
   const stageRef = useRef<HTMLDivElement>(null);
   const [yearHovered, setYearHovered] = useState(false);
+  // Judge 2026-12-26: the Year tooltip sits by the pointer (in px of the stage, clamped inside it), not off the dial's top-right corner where the stage page pushed it off screen.
+  const [yearTipAt, setYearTipAt] = useState<{ x: number; y: number } | null>(null);
+  const placeYearTip = (e: { clientX: number; clientY: number }) => {
+    const b = stageRef.current?.getBoundingClientRect();
+    if (b) setYearTipAt({ x: e.clientX - b.left, y: e.clientY - b.top });
+  };
   // L-12 (§0): what is lit is what has PASSED. The Year from the birthday (null for a guest), the Week from Monday 00:00 local, the Moon from Intending.
-  const yearLived = yearLivedTurn(nowMs, birthday);
-  const hasBirthday = yearLived !== null;
+  const birthdayLived = yearLivedTurn(nowMs, birthday);
+  const hasBirthday = birthdayLived !== null;
+  // Judge 2026-12-26: with no birthday the Year still shows the part lived: the calendar year from 1 January. (Only while the birthday is still being read: an empty track.)
+  const yearIsDefault = !hasBirthday && !birthdayLoading;
+  const yearLived = hasBirthday ? birthdayLived : yearIsDefault ? calendarYearTurn(nowMs) : null;
   // The centre words are 5% of the dial and never under 12 px: viewBox units per px follow the dial's real width
   const dialPx = useElementWidth(stageRef, typeof size === "number" ? size : 200);
   const unitPx = dialPx / 200; // one viewBox unit, in px
@@ -1222,7 +1233,8 @@ export const BiologicClockFace = ({
   const yearName = hasBirthday ? fmt(`village.clock.season.${season(seasonNow).name}`, season(seasonNow).name) : "";
   const yearInvite = fmt("village.clock.yearEmpty", "Add your birthday to see your year");
   const yearAddress = fmt("village.clock.yearFrom", "Your year, from your birthday");
-  const yearTooltip = birthdayLoading ? "" : hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress;
+  const yearCalendar = fmt("village.clock.yearCalendar", "Your year from 1 January");
+  const yearTooltip = birthdayLoading ? "" : hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? `${yearCalendar}. ${yearInvite}` : yearCalendar;
 
   // The dial is a control only for a signed-in player with no birthday yet: a tap opens the birthday prompt. Otherwise it is a static group (no view toggle, L-11).
   const askBirthday = !hasBirthday && !birthdayLoading ? onAskBirthday : undefined;
@@ -1331,10 +1343,11 @@ export const BiologicClockFace = ({
 
         {/* ── Year (L-15): the outer cycle, a thin track on the rim, lit from the birthday at 12 clockwise to now (the part lived) ── */}
         <g
-          onMouseEnter={(e) => { e.stopPropagation(); setYearHovered(true); }}
-          onMouseLeave={() => setYearHovered(false)}
+          onMouseEnter={(e) => { e.stopPropagation(); placeYearTip(e); setYearHovered(true); }}
+          onMouseMove={placeYearTip}
+          onMouseLeave={() => { setYearHovered(false); setYearTipAt(null); }}
           onFocus={() => setYearHovered(true)}
-          onBlur={() => setYearHovered(false)}
+          onBlur={() => { setYearHovered(false); setYearTipAt(null); }}
           tabIndex={0}
           aria-label={yearTooltip}
         >
@@ -1343,6 +1356,7 @@ export const BiologicClockFace = ({
           halo={yearHalo}
           uid={uid}
           title={yearTooltip || undefined}
+          isDefault={yearIsDefault}
         />
         <circle cx={C} cy={C} r={YEAR.r} fill="none" stroke="transparent" strokeWidth={10} pointerEvents="stroke" />
         </g>
@@ -1454,7 +1468,19 @@ export const BiologicClockFace = ({
           label={fmt("village.clock.finish", "Clock finish: {{name}}. Tap for next", { name: fmt(`village.clock.finishName.${finish}`, style.name) })}
           onCycle={onCycleFinish}
         />
-        {yearHovered && yearTooltip && <div role="tooltip" data-testid="clock-year-tooltip" style={{ position: "absolute", right: 0, bottom: "100%", zIndex: 8, maxWidth: 260, padding: "6px 10px", borderRadius: 6, background: "#070b16", color: "#fff4dc", fontSize: 13, pointerEvents: "none" }}>{yearTooltip}</div>}
+        {yearHovered && yearTooltip && (
+          <div
+            role="tooltip"
+            data-testid="clock-year-tooltip"
+            style={{
+              position: "absolute", zIndex: 9, width: "max-content", maxWidth: "min(260px, 86%)", padding: "6px 10px", borderRadius: 6, background: "#070b16", color: "#fff4dc", fontSize: 13, lineHeight: 1.3, pointerEvents: "none", boxShadow: "0 2px 10px rgba(0,0,0,.45)",
+              // by the pointer, below it; from the keyboard (no pointer) at the top of the dial. Centred on x, kept inside the stage by the clamp (the widest it gets is 2 × 130 px).
+              left: yearTipAt ? `${f(Math.min(dialPx - Math.min(130, dialPx * 0.43), Math.max(Math.min(130, dialPx * 0.43), yearTipAt.x)))}px` : "50%",
+              top: yearTipAt ? `${f(yearTipAt.y + 22)}px` : "9%",
+              transform: "translateX(-50%)",
+            }}
+          >{yearTooltip}</div>
+        )}
         {openIcon && <OpenIcon label={fmt("village.clock.open", "Open Equilibrium")} />}
       </div>
       </div>
