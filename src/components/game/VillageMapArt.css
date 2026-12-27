@@ -1,0 +1,22 @@
+/* Only the transparent haze moves; the map, crystal, pins and labels stay still. */
+.vl-map-haze {
+  animation: vl-haze-drift 50s ease-in-out infinite alternate;
+}
+
+@keyframes vl-haze-drift {
+  from {
+    transform: translateX(0);
+    opacity: 0.85;
+  }
+
+  to {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-map-haze {
+    animation: none;
+  }
+}

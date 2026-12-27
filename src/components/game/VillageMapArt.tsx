@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LIGHT_FILES, LIGHT_RECHECK_MS, lightOfDay, type LightOfDay } from "@/lib/villageLight";
 import { prefersReducedMotion } from "@/lib/motion";
+import "./VillageMapArt.css";
 
 /** How long a change of light cross-fades. */
 export const LIGHT_FADE_MS = 1500;
