@@ -642,11 +642,14 @@ const YearRing = ({
       )}
       {lived !== null && (
         <g aria-hidden="true">
-          {/* the birthday dot at 12 o'clock: an orange bead in a cream ring, its halo widening on the birthday */}
-          <g className="bio-clock__year-birthday" data-birthday-dot="" data-x={f(bx)} data-y={f(by)}>
-            <circle cx={f(bx)} cy={f(by)} r={f(YEAR.dotR * 2 * halo.radius)} fill={`url(#bc-year-halo-${uid})`} fillOpacity={Math.min(1, 0.55 * (1 + halo.opacity))} />
-            <circle cx={f(bx)} cy={f(by)} r={YEAR.dotR} fill={`url(#bc-year-dot-${uid})`} stroke="#fbe7c0" strokeWidth={0.55} />
-          </g>
+          {/* the birthday dot at 12 o'clock: an orange bead in a cream ring, its halo widening on the birthday. Judge 2026-12-27 (#6): with no birthday (the calendar
+              default) there is no birthday to mark, and a second amber dot beside the «now» spark read as «the dot on 1 January»: only the spark is drawn then. */}
+          {!isDefault && (
+            <g className="bio-clock__year-birthday" data-birthday-dot="" data-x={f(bx)} data-y={f(by)}>
+              <circle cx={f(bx)} cy={f(by)} r={f(YEAR.dotR * 2 * halo.radius)} fill={`url(#bc-year-halo-${uid})`} fillOpacity={Math.min(1, 0.55 * (1 + halo.opacity))} />
+              <circle cx={f(bx)} cy={f(by)} r={YEAR.dotR} fill={`url(#bc-year-dot-${uid})`} stroke="#fbe7c0" strokeWidth={0.55} />
+            </g>
+          )}
           {/* the spark at «now»: a small orange sun with eight short rays and a white heart */}
           <g className="bio-clock__year-spark" data-now-spark="year" data-x={f(sx)} data-y={f(sy)}>
             <circle cx={f(sx)} cy={f(sy)} r={5.2} fill={`url(#bc-year-halo-${uid})`} fillOpacity={0.8} />
