@@ -11216,6 +11216,8 @@ Source: docs/01-vision/toe_meta_study_scale.md §6 rule R2 (Plato, Timaeus 35b�
 
 **Seam S_ruler2 (new, from 182):** if adjacent terms of the 2–3 table do not hold, which spacing of the table (every k-th term, k from the act) would be the ratio of neighbouring layers; needs its own rule before any computation.
 
+**182.11 [M] Wording correction (2026-12-26, belt correction by Step 223, Mersenne guard).** In 182.2 «sorted by size» should read «sorted by value, used as drive-rate ratios»: no law from rate to size is stated in this step, so the numbers 2^a·3^b are rate ratios only (Step 223.3). The run and its verdict (182.7, 182.8) are unchanged.
+
 ### Step 183 — Ruler, third rule: does the golden recursion q_{n+1} = 1 + 1/q_n give level ratios that hold? Rule and failure written before the computation (2026-12-25 12:15 CST, draft, Evolver, autopilot) ⚖
 
 Source: docs/01-vision/toe_meta_study_scale.md §R3 (KAM / Douady–Couder: survival by the least resonant relation); vision §15.3 (first pulses quasi-discrete, outer ones ever closer to a sine); Steps 176–179, 182; hole H10; seams S_q, S_equal, S_ruler2; ledger row 11. Sasha's main seam of the pass: «линейка». R1 stays uncomputed (the order z must come from the act first). R2 was Step 182. R3 is the next candidate with every choice fixed in writing below.
@@ -12386,6 +12388,123 @@ Source: J. E. Hutchinson, «Fractals and self similarity», Indiana Univ. Math. 
 
 **220.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 220.
 
+### Step 221 · Guard: Heawood's seven lives on the ring torus; the horn torus is a pinched sphere with colouring number 5. Known law embedded in the chain as a guard: integration M2 (Heawood 1890; Ringel and Youngs 1968; Dewdney 1969; Morelle et al. 2025) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard (proved).
+Link kind: страж (ограничение). Basis: Sasha's yes, 2026-12-26 20:35 and 20:36 CST. Draft: docs/01-vision/integrations/batch4.md (M2), checked against MathWorld «Torus Coloring», Morelle et al. full HTML and Petroelje 1971 full text.
+Source: G. Ringel, J. W. T. Youngs, PNAS 60:438 (1968), https://doi.org/10.1073/pnas.60.2.438; https://mathworld.wolfram.com/TorusColoring.html; L. Morelle, E. Protopapas, D. M. Thilikos, S. Wiederrecht, arXiv:2506.14421 (2025); W. S. Petroelje, Western Michigan Univ. (1971), https://scholarworks.wmich.edu/masters_theses/2908, reporting A. K. Dewdney (1969).
+
+**221.1 [E] The ring torus.** Heawood number χ(g) = ⌊(7 + √(48g + 1))/2⌋; for genus 1 it is 7, sharp (seven mutually adjacent regions). Hypotheses: closed orientable surface of genus 1, adjacency along an arc.
+`kind THM · proof code · data none · test post · confidence VH · source cited(Heawood 1890; Ringel-Youngs 1968) · circle clean` `deps: none (external)`
+
+**221.2 [E] The horn torus is a pinched sphere.** Morelle et al. 2025, §1: «the pinched sphere S°₀ can be seen as the set of points of the horn-torus {(x, y, z) | (x² + y² + z²)² = 4(x² + y²)}». Genus 0 with one singular point, not a manifold at the pinch; Heawood does not apply.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Morelle et al. 2025) · circle clean` `deps: none (external)`
+
+**221.3 [E] Its colouring number is 5.** Petroelje 1971, ch. I: «In 1969 Dewdney showed that if G is a graph imbeddable in S(0;1) …, then the chromatic number χ(G) is ≤ 5. Furthermore, this bound is best possible.» Hand check: graphs on the pinched sphere are edge-apex (planar after one edge is removed): 4 colours plus at most one more; K₅ needs 5. Maps of disc countries: 4; one country through the pinch: up to 5. Never 7.
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Dewdney 1969 via Petroelje 1971; Morelle et al. 2025) · circle clean` `deps: 221.2`
+
+**221.4 [M] The guard.** No step may read «seven» off the horn torus of vision §24, off a torus without seven mutually touching regions, or off seven stages in time read as seven regions. A step that wants Heawood's seven must show (a) a ring torus (genus 1, no pinch) in the act's own objects and (b) seven mutually adjacent regions on it.
+`kind DEF · proof hand · data none · test post · confidence VH · source our-synthesis · circle clean` `deps: 221.1, 221.3`
+
+**221.5 Core [O].** Vision §24 (horn torus) stays verbatim; the guard restricts what the belt may derive from it, not the vision's words. Tautology: no number derived.
+
+**221.6 Failure condition.** The guard trips on any step that does what 221.4 forbids. **Hole moved:** none; guard on «seven» readings (vision §4e, octave, §24, HX).
+
+**221.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 221.
+
+### Step 222 · Guard: the Heim and Mills clause, five conditions on any constant. Guard from documented failures: integration M3 (Heim 1984; Rathke 2005) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение) (from a record of failures, not a law of nature). Basis: as Step 221. Draft: batch4.md (M3), checked against de.wikipedia «Burkhard Heim» (quoting Heim 1984 and von Ludwiger, Grüner 2003) and Rathke 2005 abstract.
+Source: B. Heim, *Elementarstrukturen der Materie* Bd. 2 (1984), as quoted on de.wikipedia; A. Rathke, New J. Phys. 7:127 (2005), https://doi.org/10.1088/1367-2630/7/1/127.
+
+**222.1 [E] The record.** Heim's coefficients were «heuristisch» read off «empirischen Daten der Grundzustände»; his formula gives «eine Masse für ein „neutrales Elektron"», while «die Masse für das … Tauon fehlt»; inputs include «eine Vielzahl von nicht herleitbaren „Quantenzahlen"». Rathke 2005: «the incompatibility of hydrino states with quantum mechanics».
+`kind OBS · proof hand · data refuted · test post · confidence H · source cited(Heim 1984 via de.wikipedia; Rathke 2005) · circle clean` `deps: none (external)`
+
+**222.2 [M] Five conditions before any HC or queue-4a number.** (1) No measured mass, coupling or scale of the target family enters, also not through a fitted unit. (2) Every integer label is derived from the act before counting. (3) One formula with all corrections, pre-registered once for all cases. (4) Comparison with current CODATA or PDG and their uncertainty. (5) A predicted stable state that is not observed is a miss, and so is a known state the rule cannot produce (a rule that loses a known particle, as Heim's lost the tauon, is a miss).
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 222.1`
+
+**222.3 Does the chain keep it now.** Yes: Steps 175, 181, 184 were pre-registered and scored as misses. Conditions (2) and (5) are now written explicitly.
+
+**222.4 Failure condition.** Any candidate that breaks one of the five is a foil, whatever its agreement. Tautology: no number. Core untouched.
+
+**222.L Ledger.** Seams: none. Hole: HC and queue 4a get five failure clauses. Programme line: латаем. Plain layer: Шаг 222.
+
+### Step 223 · Guard: a ratio needs its carrier (Mersenne); Steps 178, 179, 182 pass; belt correction of 182.2. Known law embedded in the chain as a guard: integration J1 (V. Galilei c. 1589; Mersenne 1636) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard. Holds: guard.
+Link kind: страж (ограничение). Basis: as Step 221. Draft: batch4.md (J1), checked against MDPI Encyclopedia 6(3):68 (2026) full text; Mersenne's primary not opened.
+Source: «Vincenzo Galilei and Musical Experiments», Encyclopedia 6(3):68 (2026), https://www.mdpi.com/2673-8392/6/3/68; M. Mersenne, *Harmonie universelle* (1636), Seconde partie, pp. 123 to 125; modern form f ∝ (1/L)·√(T/μ).
+
+**223.1 [E] The law.** The octave is 2:1 in frequency or length, 4:1 in tension, 4:1 in cross-section: f ∝ (1/L)·√(T/μ).
+`kind THM · proof hand · data 5σ/textbook · test post · confidence VH · source cited(V. Galilei c. 1589; Mersenne 1636) · circle clean` `deps: none (external)`
+
+**223.2 [M] The guard.** A ratio taken from music (2:1, 3:2, 9:8, 2^(1/12)) means nothing in the chain until the step names (a) the quantity that carries it (rate, size, coupling) and (b) the law mapping it to the others. A rule using a musical ratio as a size ratio with no stated rate-to-size law is marked «menu».
+`kind DEF · proof hand · data none · test post · confidence H · source our-synthesis · circle clean` `deps: 223.1`
+
+**223.3 Check against the chain.** Steps 178 and 179: q = Ω/ω, a rate ratio in the Hill equation: pass. Step 182: 2^a·3^b used as drive-rate ratios in the same model: pass in substance; wording «sorted by size» in 182.2 corrected by the new sub-item 182.11 (belt correction, marked). Step 186 is the model case (size ratio 2.5029 and time ratio 2 kept apart). Step 174 (q = √3 from geometry) is outside the guard.
+
+**223.4 Failure condition, tautology, core.** The guard trips as in 223.2. No number. Core untouched. **Hole:** H10 failure list +1.
+
+**223.L Ledger.** Seams: none. Programme line: латаем. Plain layer: Шаг 223.
+
+### Step 224 · Dormant check: Kepler's third law for any future Newtonian limit. Known law embedded in the chain as a check: integration J2 (Kepler 1619) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, guard (dormant). Holds: check, waits for a Newtonian limit.
+Link kind: страж (ограничение), dormant. Basis: as Step 221. Draft: batch4.md (J2), checked against the Kepler Commission page (Latin and Aiton-Duncan-Field translation).
+Source: J. Kepler, *Harmonices Mundi* (1619), lib. V cap. 3 item 8 (KGW VI, 302), https://kepler.badw.de/en/on-johannes-kepler/the-planetary-laws.html.
+
+**224.1 [E] The law.** «It is absolutely certain and exact that the proportion between the periodic times of any two planets is precisely the sesquialterate proportion of their mean distances.» Modern form: T² ∝ a³; Newton: T² = 4π² a³ / G(M + m).
+`kind OBS · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Kepler 1619) · circle clean` `deps: none (external)`
+
+**224.2 [M] The check.** Whatever Newtonian limit the chain later derives (Step 83.3; laws checklist row 12, not reached) must give T ∝ a^(3/2) around one mass, equivalent for circular orbits to an inverse-square force in 3 space dimensions (F ∝ rω², ω ∝ r^(−3/2) ⇒ F ∝ r^(−2)). «Sesquialtera» is an exponent here, not a musical interval (an instance of Step 223).
+`kind CND · proof hand · data none · test post · confidence VH · source our-synthesis · circle clean` `deps: 224.1, 223.2, 83`
+
+**224.3 Failure condition (written first).** That future limit fails if it does not reproduce the exponent 3/2. Tautology: no number now. Core untouched.
+
+**224.L Ledger.** Seams: none (laws checklist row 12 holds it). Programme line: латаем. Plain layer: Шаг 224.
+
+### Step 225 · Precedent: the Laplace lock 1:2:4 does not contradict Step 178; three conditions for a 2:1 that holds. Guard drawn from a measurement: integration J3 (Brown 1977; Yoder and Peale 1981; Paita, Celletti, Pucacco 2018) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, precedent. Holds: no conflict with Step 178; a condition on future lock claims.
+Link kind: страж (ограничение) on future «2:1 lock» claims; as a known law it is a precedent only, not embedded as support. Basis: as Step 221. Draft: batch4.md (J3), checked against arXiv:1807.02516 and Yoder-Peale 1981 full texts.
+Source: F. Paita, A. Celletti, G. Pucacco, A&A 617 (2018), arXiv:1807.02516; C. F. Yoder, S. J. Peale, Icarus 47:1 (1981), https://doi.org/10.1016/0019-1035(81)90088-9.
+
+**225.1 [E] Measured.** n₁ − 2n₂ = 0.7395507361°/day, n₂ − 2n₃ = 0.7395507301°/day (Brown 1977): each pair is detuned. Only n₁ − 3n₂ + 2n₃ = 0, to less than one part in 10⁸, with λ₁ − 3λ₂ + 2λ₃ = 180°; the lock was assembled by tidal dissipation.
+`kind OBS · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Brown 1977; Yoder-Peale 1981; Paita et al. 2018) · circle clean` `deps: none (external)`
+
+**225.2 [M] Against Step 178.** Step 178 is parametric resonance (one level driven one way at 2ω, no damping; the amplitude grows). Laplace is mean-motion resonance of three mutually coupled bodies with dissipation (a phase combination locks). Different equation, different quantity: no contradiction. Condition for any later step: a 2:1 relation between levels can hold only with (a) mutual coupling, (b) dissipation, (c) for three levels, a three-body combination exact while each pair is detuned.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 225.1, 178`
+
+**225.3 Failure condition.** The precedent does not transfer if the act's level coupling is one-way or undamped (Step 178 stands as is), or if the chain reads «2:1» as a ratio of sizes (Step 223). Tautology: no number. Core untouched.
+
+**225.4 Hole and seam.** H10: the «2:1 pump vs 2:1 lock» question made exact. **New seam:** 146 S_lock.
+
+**225.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 225.
+
+### Step 226 · Densest packing gives octahedra and tetrahedra, conditionally: one octahedral and two tetrahedral holes per ball. Known law embedded in the chain, conditional: integration J4 (Hales 2005; Hales et al. 2017; Krishna and Pandey, IUCr) (2026-12-26 21:00 CST, draft, Evolver, integration) 🧱
+
+Type: 🧱 Lego, conditional. Holds: theorem holds; its two inputs are assumptions.
+Link kind: известный закон, встроенный в цепь (conditional). Basis: as Step 221. Draft: batch4.md (J4), checked against arXiv:1501.02155 §1 and the IUCr pamphlet full text; Hales 2005 not opened.
+Source: T. Hales et al., Forum Math. Pi 5:e2 (2017), arXiv:1501.02155; P. Krishna, D. Pandey, «Close-packed structures», IUCr Teaching Pamphlet No. 5.
+
+**226.1 [E] The theorem.** «No packing of congruent balls in Euclidean three-space has density greater than that of the face-centered cubic packing», π/√18 ≈ 0.7405 (code check); hcp and mixed stackings tie; no uniqueness claimed. Formally verified (HOL Light, Isabelle).
+`kind THM · proof lean · data none · test post · confidence VH · source cited(Hales 2005; Hales et al. 2017) · circle clean` `deps: none (external)` (proof «lean» stands for formal verification in another prover.)
+
+**226.2 [E] The holes.** Close packings have two kinds of voids, tetrahedral and octahedral; per sphere 2 tetrahedral and 1 octahedral; around each sphere 8 tetrahedral and 6 octahedral; 12 neighbours; for every stacking.
+`kind THM · proof hand · data 5σ/textbook · test post · confidence VH · source cited(Krishna-Pandey, IUCr) · circle clean` `deps: 226.1`
+
+**226.3 [M] Link to the act.** If at some level the act's cells are equal balls and their arrangement maximises density, 226.1 forces a close packing and 226.2 gives exactly octahedra and tetrahedra in ratio 1 : 2 per cell. The octahedron is the solid of row 7; tetrahedra pair into the stella octangula (Step 155). A second route to octahedra, independent of the lift (Steps 180, 185, 190).
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 226.1, 226.2, 155, 190`
+
+**226.4 Tautology check.** Equal size, density and 3D Euclidean space (Step 78) are inputs. The theorem selects the neighbourhood, not one lattice.
+
+**226.5 Failure condition (written first).** Fails if (a) the act's cells at a level are not of one size; (b) density is not what the act extremises; (c) the act's octahedra are cells, not gaps (then it is the dual honeycomb picture and needs its own argument).
+
+**226.6 Hole moved.** H7: a second, conditional route, narrowed to two inputs. **New seam:** 147 S_dense. Core untouched.
+
+**226.L Ledger.** Seams: +1. Programme line: латаем. Plain layer: Шаг 226.
+
 ## Open seams (next tasks)
 
 1. **21** Check the conformal invariance explicitly for inversion.
@@ -12534,6 +12653,8 @@ Source: J. E. Hutchinson, «Fractals and self similarity», Indiana Univ. Math. 
 143. **S_odd** (Step 216): why the act's self-relation is of odd depth (self-denial, f = not f) rather than even (self-confirmation, memory), and why its completion is taken in time (oscillation) rather than as Varela's static third value.
 144. **S_order** (Step 217): why the act's self-relation is order-reversing (a negation) rather than increasing; first of the two underived assumptions of H2.
 145. **S_offbalance** (Steps 217, 218): why the act is not at the balanced point of its self-negation, or why its state space (a sphere, S_sphere 121) has none; second underived assumption of H2.
+146. **S_lock** (Step 225): a three-level model with mutual coupling and dissipation, rule first: can a 2:1 relation between levels lock (three-level combination exact, pairs detuned), where the one-way drive of Step 178 pumps.
+147. **S_dense** (Step 226): is equal cell size at a level, and density as the extremised quantity, given by the act; only then does Hales' theorem give octahedra and tetrahedra.
 
 ## Sources
 
