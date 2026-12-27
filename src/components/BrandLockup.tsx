@@ -16,6 +16,8 @@ import { useTaglineLockups } from "@/lib/taglineLockups";
  * The mark leads home, the medallion leads to the village (its own control, as before).
  */
 export const LOCKUP_GAP = 0.25; // gap = 0.25 of the height
+/** R12 layer 2 (QA report fix 1): both controls are at least 44 × 44 px. The mark is a narrow letter, so its link gets a 44 px floor in width too. */
+export const LOCKUP_MIN_TAP = 44;
 
 type BrandLockupProps = {
   /** Shared height in px: medallion diameter = letter height. */
@@ -32,14 +34,15 @@ type BrandLockupProps = {
 export const BrandLockup = ({ height, layout = "row", side = "bottom", className, homeLabel }: BrandLockupProps) => {
   const { t } = useTranslation();
   const { mark, alt } = useTaglineLockups();
-  const gap = Math.round(height * LOCKUP_GAP);
+  const size = Math.max(height, LOCKUP_MIN_TAP);
+  const gap = Math.round(size * LOCKUP_GAP);
   const label = homeLabel ?? t("spacesRail.homeAria", { brand: "Find Your Top Talent", defaultValue: "{{brand}} home" });
   const markLink = (
     <Link
       to="/"
       aria-label={`${alt}: ${label}`}
       className="group flex-none grid place-items-center transition-opacity hover:opacity-90"
-      style={{ height }}
+      style={{ height: size, minWidth: LOCKUP_MIN_TAP }}
     >
       <img
         src={mark}
@@ -47,11 +50,11 @@ export const BrandLockup = ({ height, layout = "row", side = "bottom", className
         aria-hidden="true"
         draggable={false}
         className="w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-        style={{ height, filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }}
+        style={{ height: size, filter: "drop-shadow(0 0 8px rgba(244, 212, 114, 0.3))" }}
       />
     </Link>
   );
-  const medallion = <MoonMedallion size={height} side={side} />;
+  const medallion = <MoonMedallion size={size} side={side} />;
   return (
     <div
       data-brand-lockup=""
