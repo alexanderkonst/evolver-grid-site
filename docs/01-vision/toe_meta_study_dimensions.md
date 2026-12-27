@@ -16,7 +16,7 @@ Registers: **[E]** proven (theorem, computation, or measured limit), **[M]** mod
 - **Proposed by theories:** 5 (Kaluza–Klein), 10 (superstrings), 11 (M-theory), 26 (bosonic string). Each number is forced inside its theory; none is confirmed by experiment. 
 - **Mathematics does not give a total number.** It shows which dimensions are *special*: 3 and 4 have the richest regular solids; 4 alone has exotic smooth structures; 1, 2, 4, 8 alone carry division algebras and Hopf maps; 8 and 24 have perfect sphere packings; 8 is the period of Bott periodicity. [E]
 - **For Sasha's ladder** (0 → inversion → 1 → growth and division → inversion → 2 …), three facts are strongest: (1) the vesica repeated (each new centre at equal distance from all earlier ones) needs exactly one new dimension per step, so dimensions come only as whole numbers and the ladder never stops by itself [E]; (2) "inversion" read as central inversion (x → −x) turns the triangle into the hexagram and the tetrahedron into the stella octangula with an octahedron core, which are the figures our chain already has [E, computed]; (3) physics stops the ladder at 3 + 1: stable orbits and atoms exist only in 3 space dimensions (Ehrenfest 1917, Tangherlini 1963), and predictive equations need exactly 1 time (Tegmark 1997) [E for the calculations, selection argument for the conclusion].
-- Proposed: seams 165 to 169, two [P] hypotheses with failure conditions (§5). No numerology: §7.
+- Proposed: seams 165 to 169, three [P] hypotheses with failure conditions (§5). No numerology: §7.
 
 ---
 
@@ -111,7 +111,7 @@ Terms used below:
 
 ---
 
-## 5. Two [P] hypotheses (failure conditions written before any count)
+## 5. Three [P] hypotheses (failure conditions written before any count)
 
 **P-D1. "Inversion" is central inversion, and the core of each compound is the next stage.** In 2D the core of triangle ∪ inverse is the regular hexagon; in 3D the core of tetrahedron ∪ inverse is the regular octahedron. Prediction: in 4D the core of the 4-simplex (5-cell) ∪ its inverse is again a **regular** 4-polytope.
 - *Failure condition (written now, 2026-12-27, nothing computed for 4D):* if the common part of the 5-cell and its central inverse is not a regular 4-polytope (Schläfli's list of 6), P-D1 is refuted as a pattern beyond 3D.
@@ -120,6 +120,9 @@ Terms used below:
 **P-D2. The ladder has no internal stop; the number of space dimensions is set by the hold.** The chain's count of space dimensions is fixed where its own hold law (S_hold, S_couple) first allows stable bound structures: 3.
 - *Failure condition:* when the chain's hold law is written in n space dimensions, it gives stable holds for some n ≠ 3, or none for n = 3. Or: a large extra dimension is found (a deviation from 1/r² in a torsion balance, or missing-energy excess at a collider of the ADD type).
 - *Status:* not testable until the hold law is written (S_couple 151 is a definition, not yet a law). Recorded so that it cannot be adjusted after the fact.
+
+**P-D3 (Evolver, 2026-12-27). Integer at the inversions, fractional during growth.** Between inversions, during «growth and division», the dimension may be fractional (Hausdorff dimension, D16; e.g. a coastline ≈ 1.25, Mandelbrot 1967, «How long is the coast of Britain?»). Integer dimensions sit at the inversions (the rungs); fractional ones during growth between them.
+- *Failure condition (written now, 2026-12-27, nothing modelled):* if the chain's growth stage between two rungs cannot be modelled as a self-similar set whose dimension is computed by a named rule (no free choice of the scaling), P-D3 is refuted.
 
 ---
 

@@ -294,6 +294,15 @@ Numbering note: in the chat the questions were put as Q1 = vesica (E.2 above) an
 4. **Dodecahedron (E.4, 163) and octave (E.5, 164):** deferred until the chain reaches them.
 5. **Framework:** «Вообще это наталкивает на мысль: мы создаем ФРЕЙМВОРК для новой науки, так? Вся существующая точная наука (и «неточная»!) наука должна мочь нанизаться на этот фреймворк. И если она нанизывается, то это РЕЗУЛЬТАТИЩЕ. Так?» Plain English: we are creating a framework for a new science; all existing exact (and "inexact") science should be able to be strung onto it, and if it can, that is a huge result. Evolver comment: fitting alone is not yet a result. A framework that can absorb anything says little (Popper: a theory that excludes nothing cannot be tested). The result is fitting that **yields what was not put in**: a number before its measurement, or a free parameter removed. Recorded also in [toe_research_programme.md](./toe_research_programme.md) §1.
 
+### E.2 Follow-up (2026-12-27 14:33 to 14:34 CST)
+
+Sasha 14:33 CST on the 13:48 answer card: «Офигенно!! Документируй все это!» [O]
+
+**Why Q4 and Q5 matter (Evolver, [E]/[M]).** The dodecahedron (and its dual, the icosahedron) is the only door through which the golden ratio and five-fold symmetry enter the geometry: no step from the vesica up to the cube and octahedron contains them (A16). So if the dodecahedron is a step of the cosmogony, the chain must derive it; if it is not, it need not be sought. The octave on the 8 vertices of the stella octangula (A19) would give a step with numbers (frequency ratios) that can be tested, not only a shape. Both stay deferred until the chain reaches them (E.1 item 4).
+
+**Sasha 14:34 CST:** «То есть этот принцип первым вывел Эвклид?» [O]
+**Answer (Evolver, [E]):** No, not the principle. Euclid (c. 300 BCE, *Elements* I.1) gave the construction: two circles, each centred on the other's circumference, give the equilateral triangle. It is a construction step in a proof, not a law of how the world unfolds. The vesica shape is older, in ornament. The reading «the universe goes to the point of the newly created and repeats the act from it» is Sasha's vision. Euclid is a predecessor by construction only, not by principle (row 55 in [toe_predecessors.md](./toe_predecessors.md)). This refines the Evolver note under E.1 item 1.
+
 ---
 
 ## F. Files
