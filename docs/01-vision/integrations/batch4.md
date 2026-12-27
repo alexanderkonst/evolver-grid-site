@@ -15,7 +15,7 @@ scope: "Seven drafts, each checked against a primary or a reliable full text; no
 
 | # | Draft | Verdict (draft) | Checked? |
 |---|---|---|---|
-| M1 | Re-entry fork: third value or alternation (Banaschewski 1977, Varela 1975, Schwartz 1981) → H2 | embed | pending |
+| M1 | Re-entry fork (Banaschewski 1977, Spencer-Brown ch. 11, Varela 1975, Schwartz 1981) → H2 | **embed** as the fork, not as proof of alternation; fork has a third branch (even depth = memory) | ✅ (Varela, Schwartz 🟡) |
 | M2 | Heawood guard on «seven» (torus vs horn torus of vision §24) | **guard**; horn torus = pinched sphere, chromatic number 5 | ✅ |
 | M3 | Heim and Mills clause, five conditions → HC, 4a | guard | pending |
 | J1 | Mersenne's laws → H10, Steps 178, 179, 182 | guard | pending |
@@ -52,3 +52,33 @@ Sources: P. J. Heawood, «Map-colour theorem», Quart. J. Pure Appl. Math. 24 (1
 **Plain layer.**
 ## Шаг N. Семь цветов живут на бублике, а не на роговом торе
 На обычном бублике можно нарисовать семь стран, где каждая граничит с каждой, и больше семи красок никогда не нужно (Хивуд, Рингель и Янгс). Роговой тор из видения, у которого дырка стянулась в точку, устроен иначе: это сфера, у которой склеили две точки. На нём хватает пяти красок, а иногда и четырёх. Значит, «семь» нельзя выводить из рогового тора: если семёрка понадобится, нужен настоящий бублик и семь стран, которые все касаются друг друга.
+
+---
+
+## M1. The re-entry fork: odd re-entry has no value in space; its value is in time (Spencer-Brown 1969; Banaschewski 1977; Varela 1975; Schwartz 1981)
+
+Sources: G. Spencer-Brown, *Laws of Form* (1969; Dutton/Plume ed. 1979), ch. 11 «Equations of the second degree» and Preface (✅ full text, Plume 1979 PDF, https://library.josh8.com/philosophy/Spencer-Brown%20-%20Laws%20of%20Form-Plume%20(1979).pdf); B. Banaschewski, «On G. Spencer Brown's laws of form», Notre Dame J. Formal Logic 18(3):507 to 509 (1977), https://doi.org/10.1305/ndjfl/1093888028 (✅ first page, indexed text; the key sentence also quoted by Bricken, iconicmath.com bl-containment v47 §10.4.1 🟡); F. J. Varela, «A calculus for self-reference», Int. J. General Systems 2:5 to 24 (1975), https://doi.org/10.1080/03081077508960828 (✅ abstract per the meta-study; bibliographic data checked at Crossref); D. G. Schwartz, «Isomorphisms of Spencer-Brown's Laws of Form and Varela's Calculus for Self-Reference», Int. J. General Systems 6:239 to 255 (1981), https://doi.org/10.1080/03081078108934802 (✅ title and data at Crossref; isomorphism with Kleene's three-valued logic per the meta-study's reading of the abstract 🟡).
+
+**M1.1 [E] The algebra is Boolean.** Banaschewski 1977, p. 507 (✅): «This paper clarifies the mathematical nature of G. Spencer Brown's concept of primary algebra by establishing its equivalence with Boolean algebra.» «Thus, primary arithmetic is, up to isomorphism, given by join and addition in the two-element Boolean algebra.» Conclusion (via Bricken 🟡): «primary algebra is exactly the theory of join and addition (= symmetric difference) of Boolean algebras».
+`kind THM · proof published · data none · test post · confidence VH · source cited(Banaschewski 1977) · circle clean` `deps: none`
+
+**M1.2 [E] Re-entry has two kinds, by depth (Spencer-Brown's own text).** Preface (✅): «we can construct an implicit function of itself so that it re-enters its own space at either an odd or an even depth. In the former case we find the possibility of a self-denying equation … the roots of the equation so set up are imaginary. But in the latter case we find a self-confirming equation which is satisfied, for some given configuration of the variables, by two real roots.» Ch. 11, «Imaginary state» (✅): E3 «is satisfied by neither of these solutions … if we wish to pretend that E3 has a solution, we must allow it to have a solution representing an imaginary state, not hitherto envisaged, of the form.» «Time» (✅): «Since we do not wish, if we can avoid it, to leave the form, the state we envisage is not in space but in time.» «Oscillator function» (✅): «we have, in time, a succession of square waves of a given frequency.» «Memory function» (✅): for the even-depth case E1, «it remembers which of them last indicated the marked state.»
+`kind THM · proof hand · data none · test post · confidence VH · source cited(Spencer-Brown 1969, ch. 11) · circle clean` `deps: M1.1`
+
+**M1.3 [E] The other completion: a third static value.** Varela 1975 adds a third value «arising by self-indication» (autonomous value); Schwartz 1981 shows Varela's calculus is isomorphic to a three-valued logic of Kleene type (🟡 for the exact wording; title and data ✅).
+`kind THM · proof published · data none · test post · confidence H · source cited(Varela 1975; Schwartz 1981) · circle clean` `deps: M1.1`
+
+**M1.4 [M] Link to the act, and the fork.** If L1 (point relates to itself, row 1) is read as re-entry of a two-valued distinction into itself, the full texts give a three-way fork, not two-way as in the meta-study: (a) **odd re-entry** (self-denying, f = not f): no value in space; Spencer-Brown's completion is a value in time, an oscillation (square wave); (b) Varela's completion of the same case: a static third value; (c) **even re-entry** (self-confirming): two real roots, memory, no oscillation. So H2 («why the re-entry must alternate») becomes: why is the act's self-relation of **odd** depth (it denies, crosses itself once), and why is its completion taken in time rather than as a third static value. Step 195 (Kauffman 2014, i = εη) already gives the time completion its algebra; M1 adds that the alternative completions are proved consistent too, so the choice is not forced by logic alone.
+`kind CND · proof sketch · data none · test post · confidence M · source our-synthesis · circle clean` `deps: M1.2, M1.3, 195`
+
+**M1.5 Hole moved.** Row 1 (L1): formal home stated (primary algebra = Boolean algebra; re-entry as an implicit equation of degree 2). Row 2 (H2): **narrowed**, not closed: from «why alternate» to two exact questions: (i) odd depth (self-denial) rather than even (self-confirmation); (ii) time completion rather than Varela's static value. Correction to the meta-study: the fork has a third branch (even depth gives memory, not oscillation).
+
+**M1.6 Tautology check.** Spencer-Brown's «time» is a reading he chooses («since we do not wish to leave the form»), not a theorem: the theorem is only that E3 has no solution in the two values. So the oscillation is a completion, of the same standing as Varela's third value. We must not cite ch. 11 as a proof that re-entry oscillates.
+
+**M1.7 Failure condition.** Drop M1 if (a) L1 in the chain's own objects is not a re-entry of a two-valued distinction; (b) it is of even depth (then it gives memory, two stable states, and H2 is untouched by M1); (c) the static third value (Varela) can be carried through Steps 156 and 195 with nothing breaking (then the hole map must write «menu» for the time completion).
+
+**M1.8 Verdict.** **Embed** (known law, embedded in the chain: Banaschewski 1977; Spencer-Brown 1969 ch. 11 for the fork; Varela 1975, Schwartz 1981 for the static branch), as the formal statement of the H2 fork, not as a proof of alternation.
+
+**Plain layer.**
+## Шаг N. Возврат в себя: три способа и наш выбор
+Спенсер-Браун построил исчисление различений, и Банашевский доказал, что это в точности булева алгебра «да и нет». Если форма входит сама в себя, бывает два случая. Когда она себя отрицает («я есть не я»), у неё нет ответа ни «да», ни «нет»; Спенсер-Браун предлагает искать ответ не в пространстве, а во времени: да, нет, да, нет, как маятник. Варела показал, что можно вместо этого ввести третье, неподвижное значение, и это тоже непротиворечиво. Когда же форма себя подтверждает, она просто запоминает своё состояние и не качается. Значит, качание из возврата в себя не следует автоматически: нам надо объяснить, почему точка в своём отношении к себе себя отрицает и почему её ответ живёт во времени.
