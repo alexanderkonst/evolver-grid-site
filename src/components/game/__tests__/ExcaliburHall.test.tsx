@@ -55,7 +55,7 @@ const renderDoor = (state: HallState) =>
 const signalRows = () => within(screen.getByRole("list", { name: /signal|сигнал|señal/i })).getAllByRole("listitem");
 
 describe("the hall on the map", () => {
-  it("reads as open for a guest on day one, its door a button that opens a dialog", () => {
+  it("reads closed for a guest on day one, and its door is still a button that opens a dialog (judge FAIL #4)", () => {
     const onOpen = vi.fn();
     render(
       <ul>
@@ -63,13 +63,48 @@ describe("the hall on the map", () => {
       </ul>,
     );
     const pin = screen.getByTestId("hall-pin");
-    expect(pin.getAttribute("data-place-state")).toBe("open");
+    expect(pin.getAttribute("data-place-state")).toBe("closed");
     const door = screen.getByRole("button", { name: /Excalibur circle/ });
     expect(door.getAttribute("aria-haspopup")).toBe("dialog");
-    expect(door.textContent).toContain("Open");
-    expect(door.textContent).not.toContain("Not open yet");
+    expect(door.textContent).toContain("Closed");
+    expect(door.textContent).not.toMatch(/\bOpen\b/);
     fireEvent.click(door);
     expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["en", "Closed", /\bOpen\b/],
+    ["ru", "Закрыто", /Открыто/],
+    ["es", "Cerrado", /Abierto/],
+  ] as const)("the chip never says open while the door says «opens when the sword is drawn» (%s)", (l, closedWord, openWord) => {
+    lang = l;
+    for (const signals of [[], ["A"], ["A", "B", "C"]]) {
+      const { unmount } = render(
+        <ul>
+          <ExcaliburHallPin hall={hall(signals)} mobile={false} onOpen={() => {}} />
+          <ExcaliburHallRow hall={hall(signals)} onOpen={() => {}} />
+        </ul>,
+      );
+      for (const id of ["hall-pin", "hall-row"]) {
+        const el = screen.getByTestId(id);
+        expect(el.getAttribute("data-place-state")).toBe("closed");
+        expect(el.textContent).toContain(closedWord);
+        expect(el.textContent).not.toMatch(openWord);
+      }
+      unmount();
+    }
+  });
+
+  it("keeps the closed chip when the signals could not be read, so the label never vanishes on a revisit", () => {
+    render(
+      <ul>
+        <ExcaliburHallPin hall={hall([], { status: "error" })} mobile={false} onOpen={() => {}} />
+        <ExcaliburHallRow hall={hall([], { status: "error" })} onOpen={() => {}} />
+      </ul>,
+    );
+    expect(screen.getByTestId("hall-pin").getAttribute("data-place-state")).toBe("closed");
+    expect(screen.getByTestId("hall-pin").textContent).toContain("Closed");
+    expect(screen.getByTestId("hall-row").textContent).toContain("Closed");
   });
 
   it("is a dot only on a phone (the list below is the menu there)", () => {
@@ -79,7 +114,7 @@ describe("the hall on the map", () => {
       </ul>,
     );
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByTestId("hall-pin").getAttribute("data-place-state")).toBe("open");
+    expect(screen.getByTestId("hall-pin").getAttribute("data-place-state")).toBe("closed");
   });
 
   it("is a row in the phone list with its closed line, and the row opens the door", () => {

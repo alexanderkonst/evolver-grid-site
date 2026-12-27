@@ -15,6 +15,27 @@ import { slicePhrase } from "@/modules/unique-business-builder/journeySlices";
 import { LOAD_TIMEOUT_MS, withTimeout } from "@/lib/withTimeout";
 import { awaitGuestResultSync } from "@/lib/postAuthSideEffects";
 import { lineShiftsFrom, RITE_RETURN_STEP_IDS, type LineShifts } from "@/lib/initiationRite";
+import { swordDrawn } from "@/lib/excaliburReadiness";
+
+/**
+ * Sasha's «Да, готов» on any readiness row (roadmap 4.1): the sword is out. The stone reads the same rule, so the
+ * Uniqueness line on /path and /game/stone never disagree (judge FAIL #4). Unreadable reads as «not yet».
+ */
+async function readSwordDrawn(userId: string): Promise<boolean> {
+    try {
+        // excalibur_readiness is not in the generated types (same cast as src/lib/excaliburReadiness.ts).
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const { data, error } = await (supabase as any)
+            .from("excalibur_readiness")
+            .select("verdict")
+            .eq("user_id", userId)
+            .eq("verdict", "yes")
+            .limit(1);
+        return !error && Array.isArray(data) && swordDrawn(data);
+    } catch {
+        return false;
+    }
+}
 
 /**
  * useCharacterSheet — read-only data layer for the Character Sheet
@@ -74,6 +95,8 @@ export type CharacterSheetData = {
      * keyed by the Uniqueness line node they land on. Empty while `module_choices` is unreadable.
      */
     riteShifts: LineShifts;
+    /** Sasha answered «Да, готов»: the sword is out (excaliburReadiness `swordDrawn`). False while unreadable. */
+    swordDrawn: boolean;
 };
 
 const EMPTY: CharacterSheetData = {
@@ -91,6 +114,7 @@ const EMPTY: CharacterSheetData = {
     tagline: null,
     victories: [],
     riteShifts: {},
+    swordDrawn: false,
 };
 
 const TOP_ASSETS = 3;
@@ -139,6 +163,7 @@ async function loadSheet(): Promise<CharacterSheetData> {
     // Five of the reads below are keyed by the user id, not the profile id. Start them now,
     // beside the profile lookup, so they do not wait for it (#263: in series, Home paid for
     // the profile read plus the slowest of the rest).
+    const sword = readSwordDrawn(user.id);
     const userReads = Promise.all([
         supabase
             .from("user_assets")
@@ -249,6 +274,7 @@ async function loadSheet(): Promise<CharacterSheetData> {
         tagline: newestPhrase("promise"),
         victories: victories.error ? [] : (victories.data ?? []).map((v) => v.step_id),
         riteShifts: rites.error ? {} : lineShiftsFrom(rites.data ?? []),
+        swordDrawn: await sword,
     };
 }
 

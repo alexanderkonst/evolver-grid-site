@@ -271,6 +271,12 @@ Checked: PR [#803](https://github.com/alexanderkonst/evolver-grid-site/pull/803)
 <a id="row-9"></a>
 ## Row 9 · Console visual design
 
+### 2026-12-26 17:50 MST · PASS (sixth pass; placeholders gone live)
+Checked: live findyourtoptalent.com after PR #954 (no «Screenshot coming» string in any live chunk, and a full-page scroll of /ai by an independent signed-out desktop reviewer). Phone width NOT walked (the browser cannot resize); the earlier FAIL's fix list did not name the phone.
+- Fixed and seen live: no «Screenshot coming», no «Open slot: not written yet», no other placeholder text on /ai. Holomap chips 1 to 12 wrap and are reachable. Tour «Next» is a readable light pill, «Done» on the last step. No grey ghost blob after Done or after closing My AI. /ru/ai and /es/ai show the English page with an honest one-line notice.
+- Home to My AI: 4 taps (START, NEW GAME, VILLAGE, Air: My AI sign).
+- Bar: 1 Player path PASS, 2 n.a., 3 n.a., 4 PASS, 5 Design PASS (small: no close button in the guest popover), 6 Live walk PASS on desktop; phone not walked, said plainly.
+
 ### 2026-12-26 16:10 MST · DRAFT (code PASS on the one open reason; live not updated yet)
 Checked: main's public/ai/index.html has no «Screenshot coming» and no «Open slot»; live /ai (cache-busted, 15:57 MST) still has 3 «Screenshot coming» cards, so the 15:42 publish did not carry PR #954. Not a final verdict: needs publish, then a live walk. Phone not walked.
 
@@ -848,6 +854,12 @@ Checked: signed-out walk and direct URLs. **FAIL:** /forum, /ru/forum, /es/forum
 
 <a id="row-8c"></a>
 ## Row 8c
+
+### 2026-12-26 17:50 MST · PASS (second pass; Ether door and one name fixed)
+Checked: live findyourtoptalent.com after PR #949, independent signed-out desktop reviewer, phone width NOT walked (browser cannot resize).
+- Fixed and seen live: every place sign on /village carries its element symbol with the element name written under it (Ether, Water, Fire, Air, Earth). One tap each: Air to /air (My AI), Fire to /fire (Academy), Earth to /earth (Collective), Water to /water (sign-in page for a guest), Ether to /ether then the Entry Portal. Zero «Aether» on the checked pages; the name is «Ether» everywhere.
+- Small, not a FAIL: the rail drops the Air symbol (a My AI pop-up button instead) and the current element's symbol goes inert; the Ether map building still reads «Not open yet».
+- Bar: 1 Player path PASS (home to a place in 3 to 4 taps), 4 PASS, 5 Design PASS, 6 Live walk PASS on desktop; phone not walked.
 
 ### 2026-12-26 14:50 MST · DRAFT (not judged: fix not seen live)
 Live: five element doors work (/earth /water /fire /air /ether, no 404; Water is a sign-in gate for a guest). Still seen live: «AETHER» on home, intro and elements screen against «Ether» on the map; no element name drawn on the map or rail; the rail has no Air / My AI row; «Ether: Home» lands on the entry page. #949 claims to fix these and is not seen live. Needs publish; judged after it. Phone not walked.

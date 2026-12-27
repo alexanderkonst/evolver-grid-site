@@ -60,5 +60,6 @@ export function useExcaliburSignals() {
     [userId],
   );
 
-  return { rows, status, reload: load, save, remove };
+  // A guest reads as «ready» with no rows; `signedIn` says whether a signal can be marked at all.
+  return { rows, status, signedIn: userId !== null, reload: load, save, remove };
 }

@@ -103,7 +103,8 @@ describe("UniquenessLine", () => {
   it("stands at Excalibur with the closed-hall line once the offer is saved", () => {
     const { container } = renderLine({ topTalent: "a", uniquenessPhrase: "b", missionTitle: "c", offerSaved: true });
     const panel = container.querySelector(".ul__here") as HTMLElement;
-    expect(within(panel).getByText("Excalibur вытащен")).toBeTruthy();
+    expect(within(panel).getByText("Вытащить Excalibur")).toBeTruthy(); // the act ahead: the stone is still whole (judge FAIL #4)
+    expect(panel.textContent).not.toContain("Excalibur вытащен");
     expect(panel.textContent).toContain("Открывается, когда меч вынут");
     expect(panel.querySelector("a")).toBeNull();
   });
@@ -145,5 +146,37 @@ describe("UniquenessLine", () => {
     const loading = renderLine({ isLoading: true });
     expect(loading.container.querySelector("[aria-busy='true']")).not.toBeNull();
     expect(loading.container.querySelector(".ul__here")).toBeNull();
+  });
+});
+
+/**
+ * Judge FAIL #4: «Теперь я могу…» must be on /path. A myth or mission node whose rite is not walked yet says where the
+ * player's own sentence will stand, and its door is the rite; once walked, the node holds the sentence itself.
+ */
+describe("the «Теперь я могу…» line on /path (judge FAIL #4)", () => {
+  it.each([
+    ["ru", "Теперь я могу…", "Здесь встанет твоя фраза после Возвращения."],
+    ["en", "Now I can…", "Your sentence goes here after the Return."],
+    ["es", "Ahora puedo…", "Aquí irá tu frase después del Regreso."],
+  ])("%s: an unwalked myth and mission show the stem and lead to their rite", (lang, stem, where) => {
+    const { container } = renderLine({ topTalent: "a" }, lang);
+    for (const id of ["myth", "mission"]) {
+      const hint = container.querySelector(`[data-rite-hint="${id}"]`) as HTMLAnchorElement | null;
+      expect(hint, id).not.toBeNull();
+      expect(hint!.textContent).toContain(stem);
+      expect(hint!.textContent).toContain(where);
+      expect(hint!.getAttribute("href")).toBe(`/rite/${id}`);
+    }
+    expect(container.querySelector('[data-rite-hint="reveal"]')).toBeNull();
+  });
+
+  it("a walked rite holds the player's own sentence instead of the hint", () => {
+    const { container } = renderLine({
+      topTalent: "a",
+      riteShifts: { myth: { text: "сказать, ради чего я работаю", at: "2026-12-22T10:00:00.000Z" } },
+    });
+    expect(container.querySelector('[data-rite-hint="myth"]')).toBeNull();
+    expect(container.textContent).toContain("Теперь я могу сказать, ради чего я работаю");
+    expect(container.querySelector('[data-rite-hint="mission"]')).not.toBeNull();
   });
 });

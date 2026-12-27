@@ -730,3 +730,15 @@
   .vl-rooms, .vl-place__copy { transition: none; }
   .vl-rooms__row[data-room-state="next"] a { animation: none; }
 }
+
+/* Tonight's beat of the moon call, on a dial tap (roadmap 4.3): the phase, Sasha's prompt, and at Intending,
+   Planning and Celebrating one door to Equilibrium. Quiet, one line per part, 44px to tap the door. */
+.vl-beat { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.vl-beat__phase { font-size: var(--vl-text-micro); letter-spacing: 0.24em; text-transform: uppercase; color: var(--vl-ink-3); }
+.vl-beat__prompt { max-width: 34rem; letter-spacing: 0.04em; color: var(--vl-ink); }
+.vl-beat__go {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px;
+  color: var(--vl-accent); text-decoration: none; letter-spacing: 0.14em;
+}
+.vl-beat__go:hover, .vl-beat__go:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.vl-beat__go:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; }

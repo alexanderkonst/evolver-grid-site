@@ -1,6 +1,6 @@
 import { NEXT_THING_CATALOG, type CatalogItem, type ItemKind } from "@/data/nextThingCatalog";
 import type { NodeId, TrunkId } from "@/data/nextThingNodes";
-import { LATER_SLEEP_DAYS, nextThing, type HistoryRow, type KnownResults } from "@/lib/nextThing";
+import { LATER_SLEEP_DAYS, nextThing, type HistoryRow, type KnownResults, type RecStatus } from "@/lib/nextThing";
 import { LINE, type LineLang, type LineNodeId, type LineNodeView } from "@/lib/uniquenessLine";
 import { cycleStartMs } from "@/modules/equilibrium/phasePlan";
 
@@ -23,10 +23,39 @@ export const LINE_TO_TREE: Partial<Record<LineNodeId, TrunkId>> = {
   offer: "T7",
 };
 
-export type CallAnswer = "taken" | "later";
+/**
+ * Беру · Позже · Не моё (roadmap 4.3). «Не моё» sets the call aside for good: it is this moon's answer, and the
+ * same door is never offered again. In the table it is kept as an `expired` row plus a marker (useMoonCall).
+ */
+export type CallAnswer = "taken" | "later" | "not_mine";
 
 /** One row of the player's call history (a `next_thing_recommendations` row, or the guest's copy on the device). */
-export type CallRow = HistoryRow & { id: string };
+export type CallRow = Omit<HistoryRow, "status"> & { id: string; status: RecStatus | "not_mine" };
+
+const ANSWERS: readonly string[] = ["taken", "later", "not_mine"];
+
+/**
+ * «Не моё» for a signed-in player: the call row is closed as `expired` (the table's own check allows nothing else, no
+ * migration) and one `module_choices` row marks the door, `nm-<item id>` (≤ 40 characters). The marker is not a
+ * module choice: the village follow-up skips it.
+ */
+export const NOT_MINE_STEP_PREFIX = "nm-";
+export const notMineStepId = (itemId: string): string => `${NOT_MINE_STEP_PREFIX}${itemId}`.slice(0, 40);
+export const isNotMineStepId = (stepId: string): boolean => stepId.startsWith(NOT_MINE_STEP_PREFIX);
+
+/** The stored rows as the rule reads them: an `expired` row whose door carries a marker is «Не моё». */
+export function withNotMine(rows: readonly CallRow[], markers: readonly string[]): CallRow[] {
+  const marked = new Set(markers);
+  return rows.map((r) => (r.status === "expired" && marked.has(notMineStepId(r.item_id)) ? { ...r, status: "not_mine" } : r));
+}
+
+/** The ids the player said «Не моё» to: never offered again. */
+export const notMineIds = (history: readonly Pick<CallRow, "item_id" | "status">[]): Set<string> =>
+  new Set(history.filter((r) => r.status === "not_mine").map((r) => r.item_id));
+
+/** The history as the one-next-thing rule reads it: «Не моё» is a closed row there. */
+const asHistory = (rows: readonly CallRow[]): HistoryRow[] =>
+  rows.map((r) => (r.status === "not_mine" ? { ...r, status: "expired" as const } : (r as HistoryRow)));
 
 /** A door the call can open: a catalog item or one of the line's own doors. */
 export interface CallItem {
@@ -120,7 +149,7 @@ function doorsFor(step: LineNodeView): CallItem[] {
 export function pickMoonCall(input: PickInput): MoonCallPick {
   const { history, now, line } = input;
   const { start } = moonCycle(now);
-  const answered = history.find((r) => Date.parse(r.offered_at) >= start && (r.status === "taken" || r.status === "later"));
+  const answered = history.find((r) => Date.parse(r.offered_at) >= start && ANSWERS.includes(r.status));
   if (answered && !history.some((r) => r.status === "open")) {
     const item = callItemFor(answered.item_id);
     const here = line.find((n) => n.state === "here") ?? line.at(-1);
@@ -154,14 +183,16 @@ export function pickNextThing({ line, known, history, now }: PickInput): MoonCal
       .filter((r) => r.status === "later" && now - Date.parse(r.resolved_at ?? r.offered_at) < LATER_SLEEP_DAYS * DAY_MS)
       .map((r) => r.item_id),
   );
-  const doors = here ? doorsFor(here) : [];
+  const notMine = notMineIds(history);
+  const doors = (here ? doorsFor(here) : []).filter((d) => !notMine.has(d.id));
   if (doors.length > 0) {
     const item = doors.find((d) => !taken.has(d.id) && !sleeping.has(d.id)) ?? doors.find(isLineDoor) ?? doors[0];
     return { status: "new", item, step: here, source: "line" };
   }
 
   // 4. No free door on the line here: the one-next-thing rule picks.
-  const next = nextThing(known, history, NEXT_THING_CATALOG, new Date(now));
+  const catalog = NEXT_THING_CATALOG.filter((c) => !notMine.has(c.id));
+  const next = nextThing(known, asHistory(history), catalog, new Date(now));
   if (next.status === "none") return { status: "none" };
   return { status: "new", item: fromCatalog(next.item), step: anchor, source: "v1" };
 }

@@ -114,3 +114,33 @@ describe("the Uniqueness line", () => {
     expect(toLineLang(undefined)).toBe("en");
   });
 });
+
+/**
+ * Judge FAIL #4 (row 4, 2026-12-26 12:45 MST): the stone said «The stone is whole» while /path read «Excalibur drawn».
+ * One rule for both: the sword is out only when Sasha answered «Да, готов» (excaliburReadiness `swordDrawn`, the
+ * stone's own rule). Until then the node names the act ahead, never the act done.
+ */
+describe("the Excalibur node agrees with the stone", () => {
+  const all = { topTalent: "a", uniquenessPhrase: "b", missionTitle: "c", offerSaved: true };
+  const LANGS: [LineLang, string, string][] = [
+    ["en", "Draw Excalibur", "Excalibur drawn"],
+    ["ru", "Вытащить Excalibur", "Excalibur вытащен"],
+    ["es", "Sacar Excalibur", "Excalibur extraída"],
+  ];
+
+  it.each(LANGS)("names the act ahead while the stone is whole, and the act done only once the sword is out (%s)", (lang, ahead, drawn) => {
+    const standing = buildLine(known(all), lang).find((n) => n.id === "excalibur")!;
+    expect(standing.state).toBe("here");
+    expect(standing.title).toBe(ahead);
+    expect(buildLine(known(), lang).find((n) => n.id === "excalibur")!.title).toBe(ahead);
+
+    const out = buildLine(known({ ...all, swordDrawn: true }), lang).find((n) => n.id === "excalibur")!;
+    expect(out.state).toBe("shown");
+    expect(out.title).toBe(drawn);
+  });
+
+  it("never lights the sword without Sasha's «Да»", () => {
+    expect(states(known(all)).excalibur).toBe("here");
+    expect(states(known({ ...all, swordDrawn: false })).excalibur).toBe("here");
+  });
+});
