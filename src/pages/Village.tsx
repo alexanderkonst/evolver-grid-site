@@ -118,6 +118,15 @@ const TreasureChestMark = () => (
 const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
+/** Row 32 slice 2: where the Town Hall pin sits on the map, % of the frame (the hill behind the main compound, R32 card). */
+const TOWN_HALL_PIN = { x: 63, y: 20 } as const;
+/**
+ * On a phone the moon dial (`.vl-watch`, a 200 px watch in the map's top-right corner) sits exactly on x 63, y 20, so the pin
+ * would be there and could not be tapped. It moves to the left of the same hill, clear of the dial and of the Waterfall marker.
+ */
+const TOWN_HALL_PIN_PHONE = { x: 20, y: 16 } as const;
+/** The slice 1 route (HALL_OF_FAME_PATH in src/pages/TownHall.tsx); a literal, so the lazy page stays out of the Village bundle. */
+const TOWN_HALL_PIN_TO = "/village/town-hall/hall-of-fame";
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
 const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
 const canVisitClosed = (p: VillagePlace) => hasOpenDoor(p);
@@ -793,6 +802,27 @@ const Village = () => {
                     );
                   })}
                   <ExcaliburHallPin hall={hallShown} mobile={mobile} onOpen={openHall} active={active === VILLAGE_PLACES.length} onSelect={() => select(VILLAGE_PLACES.length)} buttonRef={(el) => { pinRefs.current[VILLAGE_PLACES.length] = el; }} />
+                  {/* Row 32 slice 2: the Town Hall pin on the hill behind the main compound (docs/tasks/R32.md, pin ≈ x 63, y 20).
+                      It opens the Hall of Fame page (phone: another spot, see TOWN_HALL_PIN_PHONE). It is not a place (no state, no lock, no keyboard-arrow slot): one link,
+                      44 px tall and wide, tappable on the phone too (the dots there are not, so pointer-events is set here; z-index 1 is what
+                      `[data-place-state] .vl-pin__link` gives a place in the Lunar skin, where .vl-pins has no stacking context of its own). */}
+                  <li className="vl-pin vl-townhall-pin" data-testid="town-hall-pin" style={{ left: `${(mobile ? TOWN_HALL_PIN_PHONE : TOWN_HALL_PIN).x}%`, top: `${(mobile ? TOWN_HALL_PIN_PHONE : TOWN_HALL_PIN).y}%` }}>
+                    <Link
+                      className="vl-pin__link"
+                      data-testid="town-hall-pin-link"
+                      to={TOWN_HALL_PIN_TO}
+                      aria-label={t("townHall.pin")}
+                      style={{ pointerEvents: "auto", minWidth: 44, minHeight: 44, zIndex: 1 }}
+                    >
+                      <span className="vl-dot ps-fade" aria-hidden="true" />
+                      <span
+                        className="vl-pin__name"
+                        style={mobile ? { position: "absolute", left: 9, top: -26, transform: "translateX(-50%)", width: "max-content", fontSize: 10, letterSpacing: "0.08em", lineHeight: 1.5, color: "#F3E6C4", background: "rgba(4,26,47,0.88)" } : undefined}
+                      >
+                        {t("townHall.pin")}
+                      </span>
+                    </Link>
+                  </li>
                 </ul>
                 {pinCrystal ? (
                   // One crystal, above the active building. It fades in on mount and out when the pin is no longer active.

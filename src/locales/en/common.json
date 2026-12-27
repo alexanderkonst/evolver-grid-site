@@ -11098,6 +11098,7 @@
     "accepted": "Accepted {{date}}",
     "row": "Row {{row}}",
     "link": "Town Hall · Hall of Fame",
+    "pin": "Town Hall",
     "seed": {
       "16": {
         "when": "I look for a document among some 660 not yet sorted",
