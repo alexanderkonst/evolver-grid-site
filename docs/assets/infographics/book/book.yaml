@@ -310,6 +310,22 @@ chapters:
     claim_status: draft
     # Grayscale drafts exist as PNGs. Only the renderer specs are still to make.
     cards:
+      - {id: toe-onion-L0, status: draft, title: "A Point in the Void", image: one-act/toe-onion-L0.png}
+      - {id: toe-onion-L1, status: draft, title: "The Point Returns to Itself", image: one-act/toe-onion-L1.png}
+      - {id: toe-onion-L2, status: draft, title: "Back and Forth", image: one-act/toe-onion-L2.png}
+      - {id: toe-onion-L3, status: draft, title: "A Ray Goes Out and Back", image: one-act/toe-onion-L3.png}
+      - {id: toe-onion-L4, status: draft, title: "Counting Events", image: one-act/toe-onion-L4.png}
+      - {id: toe-onion-L5, status: draft, title: "A Ray Turns", image: one-act/toe-onion-L5.png}
+      - {id: toe-onion-L6, status: draft, title: "A Star on Paper", image: one-act/toe-onion-L6.png}
+      - {id: toe-onion-L7, status: draft, title: "Three Axes of Space", image: one-act/toe-onion-L7.png}
+      - {id: toe-onion-L8, status: draft, title: "An Ocean of Light", image: one-act/toe-onion-L8.png}
+      - {id: toe-onion-L9, status: draft, title: "Branching Rays", image: one-act/toe-onion-L9.png}
+      - {id: toe-onion-L10, status: draft, title: "A Knot of Light", image: one-act/toe-onion-L10.png}
+      - {id: toe-154, status: draft, title: "From Triangle to Three Axes", image: one-act/toe-154.png}
+      - {id: toe-155, status: draft, title: "One Act Repeated", image: one-act/toe-155.png}
+      - {id: toe-156, status: draft, title: "Eleven Layers", image: one-act/toe-156.png}
+      - {id: toe-157, status: draft, title: "What Holds the Knot?", image: one-act/toe-157.png}
+      - {id: toe-158, status: draft, title: "One Function per Layer", image: one-act/toe-158.png}
       - {id: toe-01, status: to-make, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
       - {id: toe-02, status: to-make, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
       - {id: toe-03, status: to-make, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
