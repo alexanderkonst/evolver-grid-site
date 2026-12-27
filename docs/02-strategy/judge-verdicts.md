@@ -971,6 +971,16 @@ Live: no create-village path anywhere (/village/create and /village/new redirect
 <a id="row-8d"></a>
 ## Row 8d · Treasure at the waterfall
 
+### 2026-12-26 23:05 MST · FAIL (third pass, new build live)
+Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970); live bundle index-B0kMNQOG.js (row says published 22:44 MST); /village/waterfall, /ru/, /es/ and /village/cafe by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize).
+- **Fixed since 22:40: PASS.** Page is now a full-bleed Village room like the café (scene background, WATERFALL in letter-spaced caps in the art, italic subtitle, ROOMS panel); map pin is disabled like the other NOT OPEN YET pins; image alt says open chest; RU/ES translated; tab title follows the sibling rooms («The Digital Village · FindYourTopTalent»), so that is not a defect.
+- **Contract: key effect (sun through spray lighting the chest gold from behind, gorge in shadow): FAIL.** The gorge is dark, but the gold backlight is barely visible: the chest reads as a dark silhouette and its lid sits behind the title letters. The earlier square photo carried the effect; the new scene lost it. Scene is about a stop darker than /village/cafe.
+- **Contract: walked live, phone and desktop: FAIL.** Phone not walked; the unlocked state (open button with the Uniqueness sentence) cannot be seen signed out and no screenshot or test account is shown.
+- **FAIL: «NOT OPEN YET» badge** is in the page structure (EN/RU/ES) but not painted on screen.
+- 1 · Player path: PASS (5 taps from home). 2 · Shift: PASS. 3 · n.a. 4 · Cult check: PASS. **5 · Design: FAIL on the effect (7 of 10 against café 9 of 10).** 6 · Live walk: FAIL (phone and unlocked state missing). Languages PASS.
+- Fix list: (1) brighten the scene so gold light visibly comes from behind the chest and the chest does not sit under the title letters, keep the gorge in shadow; (2) paint the NOT OPEN YET badge; (3) screenshot of the unlocked state (test account) and phone screenshots at 360 and 390 in the PR. Then set the row to «merged … waits on the judge» again.
+- Loop note: different reasons from the 22:40 pass (the layout is fixed now), so no pile line; the row is not frozen.
+
 ### 2026-12-26 22:40 MST · FAIL (second, same reasons as 20:10)
 Checked: PR [#970](https://github.com/alexanderkonst/evolver-grid-site/pull/970) (merged 22:12, row says site published 22:17); live /village/waterfall, /ru/, /es/ by an independent signed-out browser reviewer, desktop only (phone NOT walked: the review browser cannot resize). Findings file of the reviewer kept in the workspace.
 - **Contract: walked live, phone and desktop: FAIL.** Live page is unchanged from the 20:10 pass: a ~530 px centred square photo on a flat navy page, no scene background, no ROOMS panel, no Open/ENTER button, only «← Village» and the bare lock line «Save your top talent first».
