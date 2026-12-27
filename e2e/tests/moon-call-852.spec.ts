@@ -41,7 +41,7 @@ for (const size of SIZES) {
       await expect(call).toHaveAttribute("data-moon-call", "open");
       await expect(call.getByRole("heading", { level: 2 })).toHaveText("Gift named");
       await expect(call.getByText("Why now")).toBeVisible();
-      await expect(call.getByText("This step gives you a concrete action you can take now.")).toBeVisible();
+      await expect(call.locator(".qb__call-why").filter({ hasText: /^Why now.*after this I can name my gift in one sentence/ })).toBeVisible();
       const take = call.getByRole("link", { name: /I'll take it/ });
       await expect(take).toHaveAttribute("href", "/zone-of-genius/entry");
       const later = call.getByRole("button", { name: "Later" });
@@ -90,13 +90,13 @@ for (const size of SIZES) {
     test("5: RU and ES speak their own words", async ({ page }, info) => {
       // openGuest waits for the English rail label, so the language runs wait for the call itself.
       await page.goto(`/ru${BOARD}`);
-      await expect(page.locator(".qb__call .qb__call-eyebrow")).toHaveText("Зов этой луны");
+      await expect(page.locator(".qb__head h1")).toHaveText("Зов этой луны");
       await expect(page.locator(".qb__call").getByText("Почему сейчас")).toBeVisible();
-      await expect(page.locator(".qb__call").getByRole("link", { name: /Беру/ })).toBeVisible();
+      await expect(page.locator(".qb__call").getByRole("link", { name: /Взять/ })).toBeVisible();
       await shot(page, info, `moon-call-ru-${size.name}`);
 
       await page.goto(`/es${BOARD}`);
-      await expect(page.locator(".qb__call .qb__call-eyebrow")).toHaveText("La llamada de esta luna");
+      await expect(page.locator(".qb__head h1")).toHaveText("La llamada de esta luna");
       await expect(page.locator(".qb__call").getByText("Por qué ahora")).toBeVisible();
       await expect(page.locator(".qb__call").getByRole("link", { name: /La tomo/ })).toBeVisible();
       await shot(page, info, `moon-call-es-${size.name}`);

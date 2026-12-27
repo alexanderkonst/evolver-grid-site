@@ -92,10 +92,10 @@ const QuestBoard = () => {
         <header className="qb__head">
           <p className="mf__eyebrow">{tr(t, "village.place.quest-board.name", "Quest Board")}</p>
           <h1 id={headingId} className="mf__headline">
-            {tr(t, "village.quest.heading", "Your next quest")}
+            {call ? tr(t, "moonCall.eyebrow", "This moon's call") : tr(t, "village.quest.heading", "Your next quest")}
           </h1>
           {sheet.isLoading || callPending ? null : call ? (
-            <MoonCallCard call={call} busy={moon.busy} onAnswer={(a) => void moon.answer(a)} />
+            <MoonCallCard named call={call} busy={moon.busy} onAnswer={(a) => void moon.answer(a)} />
           ) : saveFirst ? (
             <>
               {guestTalent ? (

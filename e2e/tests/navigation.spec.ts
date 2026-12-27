@@ -230,7 +230,7 @@ test.describe("DoD 6 · «Your next move» on a closed place is enabled and stat
       const move = page.locator(".vl-place a.vl-newcomer");
       await expect(move, "the one enabled next move").toHaveCount(1);
       await expect(move).toBeVisible();
-      await expect(move).toContainText(/^Your next move: .+/);
+      await expect(move).toContainText(/^(Your next move|This moon's call): .+/);
       await expect(move, "it goes somewhere").toHaveAttribute("href", /^\/\S+/);
       const disabledAncestor = await move.evaluate((el) => !!el.closest('[aria-disabled="true"]') || el.getAttribute("aria-disabled") === "true");
       expect(disabledAncestor, "no aria-disabled on it or above it").toBe(false);
