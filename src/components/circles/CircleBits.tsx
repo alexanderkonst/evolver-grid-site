@@ -5,6 +5,7 @@
  */
 import { Link } from "react-router-dom";
 import { Moon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { KIND_LABEL } from "@/data/circlesCopy";
 import { kindOf, type CircleKind, type MoonMark } from "@/lib/circles";
 import type { CirclePerson } from "@/lib/circlesApi";
@@ -67,11 +68,15 @@ export const PersonName = ({ person }: { person: CirclePerson }) =>
     <span className="font-medium text-foreground">{person.name}</span>
   );
 
-export const KindChip = ({ kind }: { kind: CircleKind | string | null | undefined }) => (
-  <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
-    {KIND_LABEL[kindOf(kind)]}
-  </span>
-);
+export const KindChip = ({ kind }: { kind: CircleKind | string | null | undefined }) => {
+  const { t } = useTranslation();
+  const k = kindOf(kind);
+  return (
+    <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+      {t(`eventsSpace.cafe.kind.${k}`, { defaultValue: KIND_LABEL[k] })}
+    </span>
+  );
+};
 
 /** A small moon beside a new or full moon date (A9 Equilibrium clock); full moon = Harvest. */
 export const MoonBadge = ({ mark }: { mark: MoonMark }) =>

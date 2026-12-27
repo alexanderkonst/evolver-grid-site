@@ -8569,6 +8569,30 @@
     }
   },
   "eventsSpace": {
+    "cafe": {
+      "subtitle": "Circles hosted by villagers. Come in person.",
+      "host": "Host a circle",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "empty": "No circles from villagers yet this week. The next event is below. Host the first circle: a dinner, a practice, a mastermind.",
+      "manage": "Manage",
+      "going": "{{count}} going",
+      "periodAria": "Period",
+      "online": "Online",
+      "kind": {
+        "weekly_circle": "Weekly circle",
+        "mastermind": "Mastermind",
+        "practice": "Practice",
+        "dinner": "Dinner",
+        "gathering": "Gathering",
+        "care": "Care of a place"
+      },
+      "pill": {
+        "Going": "Going",
+        "Asked": "Asked",
+        "Came": "Came"
+      }
+    },
     "title": "Café",
     "backToVillage": "← Village",
     "subtitle": "Gatherings and experiences",
@@ -10267,6 +10291,8 @@
     }
   },
   "musicPlayer": {
+    "loading": "loading…",
+    "playlist": "playlist",
     "pauseAria": "Pause playlist",
     "playAria": "Play playlist",
     "pause": "Pause",
@@ -10966,7 +10992,9 @@
     }
   },
   "pageTitles": {
-    "training": "Training"
+    "training": "Training",
+    "stone": "The Stone",
+    "equilibrium": "Equilibrium"
   },
   "fmfPage": {
     "tagline": "Discover Founder-Market Fit in Three Days, Guaranteed",
