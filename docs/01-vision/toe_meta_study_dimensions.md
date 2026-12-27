@@ -126,6 +126,28 @@ Terms used below:
 
 ---
 
+### 5.1 P-D1 run (ledger row 27; rule committed first in e3e5d0f, 2026-12-27 14:54 CST)
+
+**Verdict: P-D1 refused as written (regular); the weaker ladder rule «uniform» holds in every dimension checked.** [E, computed; `work/form_dims/pd1.py`, output `pd1.out`]
+
+Method: the simplex is the set x_i ≥ 0, Σx = 1 in ℝⁿ⁺¹; its central inverse is x_i ≤ 2/(n+1). The core is their common part. Vertices by exact rational enumeration, cross-checked by scipy HalfspaceIntersection (same counts in every case); edges as 1-faces; symmetry by the permutation group of the simplex.
+
+| n | core vertices | edges | degree | facets | edge / simplex edge | volume / simplex volume | name | regular? | uniform? |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 6 | 6 | 2 | 6 segments | 1/3 | 2/3 | hexagon | yes | yes |
+| 3 | 6 | 12 | 4 | 4 + 4 triangles | 1/2 | 1/2 | octahedron (= rectified tetrahedron) | yes | yes |
+| **4** | **30** | **60** | **4** | **5 + 5 truncated tetrahedra (12 vertices each)** | **1/5** | **0.368** | **bitruncated 5-cell**, vertices = permutations of (0, 0, 1, 2, 2)/5 | **no** (not one of Schläfli's six: 5, 8, 16, 24, 120, 600 vertices) | **yes** |
+| 5 | 20 | 90 | 9 | 6 + 6 rectified 5-cells (10 vertices each) | 1/3 | 0.272 | birectified 5-simplex, permutations of (0, 0, 0, 1, 1, 1)/3 | no | yes |
+| 6 | 140 | 420 | 6 | 7 + 7 bitruncated 5-simplices (60 vertices each) | 1/7 | 0.200 | tritruncated 6-simplex, permutations of (0, 0, 0, 1, 2, 2, 2)/7 | no | yes |
+
+**General statement [E].** For every n the core is 0 ≤ x_i ≤ 2/(n+1), Σx = 1. Its vertices are all permutations of one vector: for odd n, (n+1)/2 zeros and (n+1)/2 values 2/(n+1); for even n, n/2 zeros, one 1/(n+1), n/2 values 2/(n+1). One orbit of the permutation group, every edge swaps two neighbouring values, so all edges are equal: it is the Wythoff polytope of the simplex with the middle node (odd n: one node; even n: the two middle nodes) ringed, uniform by construction. Central inversion maps the core to itself and doubles its symmetry (for n = 4, order 240 instead of 120). Regular only for n = 2 and n = 3, where the middle-ringed simplex happens to coincide with a regular polygon or polyhedron.
+
+**What this means for the ladder (plain).** «Grow a simplex, then turn it out through the centre» gives a perfectly even shape at every rung, but a *regular* shape, the same on every face, only up to 3D. In 2D and 3D the core is the chain's own figure (hexagon, octahedron = the six directions); in 4D the core is not the 16-cell (the eight directions) but a 30-vertex shape of a new kind. So reading (b) of «выворот» stops reproducing «the next regular stage» after 3D. Seam 165 (S_dimrung) is narrowed: (b) is a uniform-stage rule, not a regular-stage rule.
+
+**Post-hoc, not credited.** «3 is the last dimension in which a simplex and its inverse have a regular core» touches seam 166 (S_dimstop, why the lift stops at 3). It was noticed after the run and the guard of §7 applies (many special dimensions); it counts for nothing until a rule that names this property as the stop is written first and then tested on something else.
+
+---
+
 ## 6. Candidate seams (numbers only; not entered as hole-map rows)
 
 165. **S_dimrung** (what one rung is). Which operations are "growth and division" and "inversion": readings (a) step out, (b) central inversion, (c) sphere inversion; carried together. Question for the chain: which one the act forces.

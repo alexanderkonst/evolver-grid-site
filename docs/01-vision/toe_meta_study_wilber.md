@@ -118,6 +118,57 @@ Also in our own corpus (knowledgegraph, private): concept note «Integral Theory
 
 **P7. «Transcend and include» as the formal shape of H10.** The top hole H10 (step between nesting levels) is phrased as: given level n, give (a) the embedding of level n in n+1, (b) the one new degree of freedom, (c) the predicted change of q_n. This makes Wilber's best slogan testable.
 
+### 5.1 Tenet 8 «greater depth, less span» on our chain (ledger row 28; rule committed first in e3e5d0f, 2026-12-27 14:54 CST)
+
+**Rule (from the docs, no free choice).** A holon is «a whole that is also a part … a node in a nested hierarchy, T = Node(T*)» (formalization Step 34 [M]). The step between nesting levels is H10; the named levels are Sasha's S_target ladder (2026-12-26 20:53 CST). The onion L0–L10 is not a list of holarchy levels: it is the genesis inside every holon (Sasha 2026-12-27 12:55 CST: «каждый холон - это большой взрыв»; Step 50: each holon has its own phase, nesting is a family of oscillators). Span = number of holons of that kind in the observable universe, or, without a count, the containment inequality (each holon of rung n+1 holds ≥ 1 of rung n, none shared → span(n+1) ≤ span(n)).
+
+| Step (size order) | Span evidence | Verdict |
+|---|---|---|
+| black-white hole → elementary particle | no containment in the record (the Planck-sphere count of Haramein is a foil) | undecided |
+| elementary particle → atom | photons alone outnumber baryons about 1.6·10⁹ to 1 (baryon-to-photon ratio η ≈ 6.1·10⁻¹⁰, Planck 2018 🟡), and each atom holds ≥ 4 elementary particles (3 quarks + 1 electron for hydrogen) | obeys (≫ 10×) |
+| atom → molecule | each molecule holds ≥ 2 atoms, no atom in two molecules | obeys, at least 2× (no universe count opened) |
+| molecule → organelle | each organelle holds ≫ 10⁶ molecules | obeys |
+| organelle → cell | eukaryotic cells hold ≥ 1 organelle (nucleus); **prokaryotic cells (most cells on Earth, about 10³⁰; Whitman, Coleman, Wiebe 1998, PNAS 95: 6578 🟡) have no membrane organelle: the rung is skipped** | obeys for cells that have the rung; the rung is not universal |
+| cell → organism | most organisms are single cells, so span(organism) ≈ span(cell) ≈ 10³⁰ | weak (within 10×, still ≤) |
+| organism → ecosystem | each ecosystem holds ≫ organisms | obeys |
+
+**Verdict: our chain obeys tenet 8.** No step violates in size order; one step is weak (cell → organism), one undecided (hole → particle). In Sasha's **written** order (cell, organelle) the step cell → organelle **violates** it: the more numerous organelles would sit above the cells. This is one more argument for reading the ladder in size order (already flagged in the hole map, queue 1).
+
+Two findings for H10: (1) span falls because of containment alone; tenet 8 is a consequence of T = Node(T*) (a tree has no more nodes at a higher level than at the level below, as long as each node has a child), not an independent law. (2) The ladder is not «balanced»: a prokaryote is a cell with no organelle rung, a bacterium is a cell and an organism at once. A holon can include a lower rung without the middle one.
+
+Reported, not voted: the onion read as levels would violate tenet 8 (1 point, 1 self-relation, 1 oscillation, then 3 rays at L6, 6 ray tips at L7, «rays multiply» at L9). The earlier tension noted in P1 («L9 rays multiply») is resolved by the rule: L9 is a layer of genesis, not a holarchy level.
+
+### 5.2 The tenets as a checklist for our holon definition (ledger row 29; rule committed first in e3e5d0f)
+
+Definition used ([M] lines only): Step 34 (whole and part; node in T = Node(T*)); Step 48 (field configuration with one singular point through which flux lines close); Step 50 (own phase θ_h; nesting = family of oscillators); standing postulate: every holon is a field configuration. Marks: ✓ satisfies (follows from these lines or is an [M]/[E] statement in the record), ✗ violates (contradicts them or a recorded result, row 28 included), ○ silent (neither; vision-only support counts as silent).
+
+| # | Tenet (SES 1995, Integral World list ✅) | Our record | Mark |
+|---|---|---|---|
+| 1 | reality is made of holons, not things or processes | «everything is a holon» is vision (UO §1) [O]; the record says every holon is a field, not that everything is a holon | ○ |
+| 2a | self-preservation (agency) | a toroidal flow with no loss keeps itself (formalization §III [E]: Maxwell helicity, Kelvin 1869); Step 48 closure through the centre | ✓ |
+| 2b | self-adaptation (communion) | Steps 51–52 [M]: «the emanation must interact with other holons» (Step 51), receiving has a threshold (Step 52) | ✓ |
+| 2c | self-transcendence (joining into a higher holon) | no law for forming the next level; that is H10, open | ○ |
+| 2d | self-dissolution | Step 53 [M]: nested adaptive cycles, release (Holling; a small cycle can trigger release of a larger one) | ✓ |
+| 3 | holons emerge | no emergence law for holons (Step 197 is a growth family for rays, not holons) | ○ |
+| 4 | holons emerge holarchically | T = Node(T*) is a nested hierarchy by definition | ✓ |
+| 5 | each emergent holon transcends and includes its predecessor | include: Node(T*) contains its children; transcend: Step 34 [E], the whole has extensive properties (waves, tides) its parts lack | ✓ |
+| 6 | the lower sets the possibilities of the higher; the higher the probabilities of the lower | only our own [P] reading (constraint upward, selection downward) | ○ |
+| 7 | depth = number of levels, span = holons per level (Koestler) | defined on the recursive type (tree depth, nodes per depth) | ✓ |
+| 8 | greater depth, less span | follows from the tree (row 28: obeys, weak at cell → organism) | ✓ |
+| 9 | destroy a holon type: all above go, none below | **row 28: the ladder is unbalanced; remove every organelle and prokaryotic cells, many organisms and ecosystems remain. Node(T*) allows rung-skipping subtrees, so tenet 9 holds only for balanced holarchies** (Wilber himself calls 9 «possibly» a definition) | ✗ |
+| 10 | holarchies coevolve | no inter-level dynamics in the record (H10 one-law is [P]) | ○ |
+| 11 | the micro is in exchange with the macro at all levels | Step 53 [M]: nested cycles linked both ways («revolt» up, «remember» down) | ✓ |
+| 12a | increasing complexity | no measure defined | ○ |
+| 12b | increasing differentiation/integration | §12.1 «difference with coherence» is a goal [M], not a derived trend | ○ |
+| 12c | increasing organisation/structuration | nothing | ○ |
+| 12d | increasing relative autonomy | own phase and own centre (Steps 48, 50), but no growth with level | ○ |
+| 12e | increasing telos | [O], kept out of the derived part | ○ |
+| +3 | Wilber's three later additions (2nd-edition preface) | not in an opened source | not checked |
+
+**Count: 8 satisfy, 1 violates (tenet 9), 10 silent; 3 not checked.** Plain reading: our holon definition is a good container (structure, nesting, depth and span, include) and has the self-keeping and exchange of Steps 48–53; it says nothing yet about how holons arise and join upward (2c, 3, 10) or about any direction of evolution (12a–e). The silent rows are exactly the open H10 and the life–mind territory (P4). Tenet 9 fails on the real ladder, not on logic: nature skips rungs.
+
+---
+
 ## 6. Wilber in the line of predecessors
 
 Added to [toe_predecessors.md](./toe_predecessors.md) §3b: row 63 **Arthur Koestler** (1967, holon and holarchy, depth and span) and row 64 **Ken Wilber** (1995 SES, 2000 ToE: twenty tenets, AQAL, quadrants from Spencer-Brown's distinctions). Also one row in §4 (warnings): AQAL as the classic case of a frame that cannot be broken by measurement. Spencer-Brown is already row 30.
