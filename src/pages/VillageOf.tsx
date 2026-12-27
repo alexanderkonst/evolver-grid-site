@@ -6,9 +6,14 @@ import { getVillageSky, villageSkyMood } from "@/lib/villageSky";
 import VillageMapArt, { useLightOfDay } from "@/components/game/VillageMapArt";
 import MoonDial from "@/components/game/MoonDial";
 import { MAP_STAGE, SkyMoon, SkyVeil, skyVars } from "@/pages/Village";
-import { getVillagePlace } from "@/data/villagePlaces";
+import { VILLAGE_MAP, getVillagePlace, type VillagePlace } from "@/data/villagePlaces";
 import { isLightSkin, useDocumentSkin, useSceneSrc } from "@/lib/sceneSrc";
 import { placeName, tr } from "@/lib/villageCopy";
+import { useCharacterSheet } from "@/hooks/useCharacterSheet";
+import { PlaceState, PlaceStateTag } from "@/components/game/PlaceState";
+import { openDoorOf } from "@/lib/placeRooms";
+import { hasGuestTopTalentResult } from "@/lib/firstVisit";
+import { placeSaveFromSheet, placeState, type PlaceStateName } from "@/lib/placeState";
 import {
   VILLAGE_LINE_MAX,
   VILLAGE_NAME_MAX,
@@ -23,6 +28,7 @@ import {
   type VillageRecord,
 } from "@/lib/villageCreate";
 import "./Village.css";
+import "./VillageOf.css";
 
 /**
  * VillageOf — the map and the moon dial of a village a player, a collective or an author has created
@@ -59,7 +65,9 @@ const CreateForm = () => {
   const [creator, setCreator] = useState<VillageCreatorType>("player");
   const [error, setError] = useState<string | null>(null);
   const villages = useMemo(() => loadVillages(), []);
+  const bg = useSceneSrc(VILLAGE_MAP.image);
   const slug = slugFromName(name);
+  const nameLength = name.trim().length;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -69,7 +77,11 @@ const CreateForm = () => {
       setError(
         issues.includes("slug-reserved")
           ? tr(t, "village.of.error.reserved", "This address belongs to the Village. Try another name.")
-          : tr(t, "village.of.error.invalid", "Give the village a name of 1 to 40 letters or digits."),
+          : nameLength > VILLAGE_NAME_MAX
+          ? String(t("village.of.error.long", { length: nameLength, max: VILLAGE_NAME_MAX, defaultValue: "The name can be {{max}} characters at most. Yours has {{length}}." }))
+          : nameLength < 1
+          ? tr(t, "village.of.error.empty", "Give the village a name.")
+          : tr(t, "village.of.error.slug", "The address needs at least 3 Latin letters or digits from the name. Add a name in Latin letters."),
       );
       return;
     }
@@ -82,44 +94,58 @@ const CreateForm = () => {
   };
 
   return (
-    <div className="vl-root" data-view="map" style={{ padding: "clamp(28px, 5vh, 64px) clamp(24px, 4vw, 64px)" }}>
-      <main style={{ maxWidth: 480 }}>
-        <p className="vl-mono">{tr(t, "village.of.eyebrow", "A village of your own")}</p>
-        <h1>{tr(t, "village.of.create", "Create a village")}</h1>
-        <form onSubmit={submit} noValidate>
-          <p>
-            <label>
-              {tr(t, "village.of.name", "Village name")}
-              <br />
-              <input value={name} maxLength={VILLAGE_NAME_MAX} onChange={(e) => setName(e.target.value)} required />
-            </label>
-          </p>
-          <p>
-            <label>
-              {tr(t, "village.of.line", "Short line (optional)")}
-              <br />
-              <input value={line} maxLength={VILLAGE_LINE_MAX} onChange={(e) => setLine(e.target.value)} />
-            </label>
-          </p>
-          <p>
-            <label>
-              {tr(t, "village.of.creator", "Who creates it")}
-              <br />
-              <select value={creator} onChange={(e) => setCreator(e.target.value as VillageCreatorType)}>
-                {CREATORS.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {tr(t, `village.of.creator.${c.value}`, c.label)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </p>
-          {error && <p role="alert">{error}</p>}
-          <button type="submit">{tr(t, "village.of.submit", "Create the village")}</button>
+    <div className="vl-root vo-page" data-view="map" data-testid="village-of-create">
+      <img className="vo-bg" src={bg} alt="" aria-hidden="true" width={VILLAGE_MAP.width} height={VILLAGE_MAP.height} />
+      <div className="vo-shade" aria-hidden="true" />
+      <main className="vo-main">
+        <header className="vl-head vl-intro vo-head">
+          <p className="vl-mono">{tr(t, "village.of.eyebrow", "A village of your own")}</p>
+          <h1>{tr(t, "village.of.create", "Create a village")}</h1>
+        </header>
+        <form className="vo-form" onSubmit={submit} noValidate>
+          <label className="vo-field">
+            <span className="vl-mono">{tr(t, "village.of.name", "Village name")}</span>
+            <input
+              className="vo-input"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                setError(null);
+              }}
+              aria-invalid={nameLength > VILLAGE_NAME_MAX || undefined}
+              aria-describedby="vo-name-count"
+              autoComplete="off"
+            />
+            <span id="vo-name-count" className={`vl-mono vo-count${nameLength > VILLAGE_NAME_MAX ? " is-over" : ""}`}>
+              {nameLength} / {VILLAGE_NAME_MAX}
+            </span>
+          </label>
+          <label className="vo-field">
+            <span className="vl-mono">{tr(t, "village.of.line", "Short line (optional)")}</span>
+            <input className="vo-input" value={line} maxLength={VILLAGE_LINE_MAX} onChange={(e) => setLine(e.target.value)} autoComplete="off" />
+          </label>
+          <label className="vo-field">
+            <span className="vl-mono">{tr(t, "village.of.creator", "Who creates it")}</span>
+            <select className="vo-input vo-select" value={creator} onChange={(e) => setCreator(e.target.value as VillageCreatorType)}>
+              {CREATORS.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {tr(t, `village.of.who.${c.value}`, c.label)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {error && (
+            <p className="vo-error" role="alert">
+              {error}
+            </p>
+          )}
+          <button className="vl-enter vo-submit" type="submit">
+            {tr(t, "village.of.submit", "Create the village")}
+          </button>
         </form>
         {villages.length > 0 && (
-          <>
-            <h2>{tr(t, "village.of.yours", "Villages on this device")}</h2>
+          <section className="vo-list" aria-label={tr(t, "village.of.yours", "Villages on this device")}>
+            <h2 className="vl-mono">{tr(t, "village.of.yours", "Villages on this device")}</h2>
             <ul>
               {villages.map((v) => (
                 <li key={v.slug}>
@@ -127,15 +153,33 @@ const CreateForm = () => {
                 </li>
               ))}
             </ul>
-          </>
+          </section>
         )}
-        <p>
-          <Link to="/village">{tr(t, "village.of.back", "← The Digital Village")}</Link>
+        <p className="vl-mono vo-back">
+          <Link className="vo-link" to="/village">
+            {tr(t, "village.of.back", "← The Digital Village")}
+          </Link>
         </p>
       </main>
     </div>
   );
 };
+
+/**
+ * The state of each place of a created village, read from the same save and the same rules as the Village.
+ * A place the player has not opened stays closed here too (judge 2026-12-26, row 8e). Until the save loads, every place draws open.
+ */
+const usePlaceStates = (places: VillagePlace[]): PlaceStateName[] => {
+  const sheet = useCharacterSheet();
+  const ready = !sheet.isLoading;
+  const guestResult = !sheet.userId && hasGuestTopTalentResult();
+  const save = placeSaveFromSheet(sheet, new Date(), { "guest-result": guestResult });
+  return places.map((p) => (ready ? placeState(p, save) : "open"));
+};
+
+/** Where a tap on a place leads: a closed place with an open door goes through the door; My AI goes to its own page (the Village opens it as an instrument). */
+const hrefOf = (p: VillagePlace, state: PlaceStateName): string =>
+  (state === "closed" ? openDoorOf(p)?.to : undefined) ?? (p.key === "oracle" ? p.to : `/village/${p.key}`);
 
 /** The map and the moon dial of one created village. */
 export const VillageMap = ({ village }: { village: VillageRecord }) => {
@@ -144,7 +188,13 @@ export const VillageMap = ({ village }: { village: VillageRecord }) => {
   const skinName = useDocumentSkin();
   const light = useLightOfDay(!isLightSkin(skinName));
   const mapSrc = useSceneSrc(village.map.night_image);
-  const places = enabledPlaces(village);
+  const entries = enabledPlaces(village);
+  const shown = usePlaceStates(entries.map((e) => getVillagePlace(e.place_key)).filter((p): p is VillagePlace => !!p));
+  // the places the template knows, each with its entry (pin, element) and its state on this player's save
+  const places = entries.flatMap((entry) => {
+    const place = getVillagePlace(entry.place_key);
+    return place ? [{ entry, place }] : [];
+  }).map((x, i) => ({ ...x, state: shown[i] }));
 
   useEffect(() => {
     const prev = document.title;
@@ -164,10 +214,10 @@ export const VillageMap = ({ village }: { village: VillageRecord }) => {
   } as CSSProperties;
 
   return (
-    <div className="vl-root" data-view="map" data-testid="village-of" data-village={village.slug} style={skyVars(sky)}>
+    <div className="vl-root vo-map" data-view="map" data-testid="village-of" data-village={village.slug} style={skyVars(sky)}>
       <main>
         <section className="vl-layer vl-map is-on" aria-label={`${village.name}: ${tr(t, "village.mapAria", "Digital Village map")}`}>
-          <header className="vl-head vl-intro">
+          <header className="vl-head vl-intro vo-head">
             <p className="vl-mono">{tr(t, "village.of.eyebrow", "A village of your own")}</p>
             <h1>{village.name}</h1>
             {village.line && <p className="vl-mono">{village.line}</p>}
@@ -186,17 +236,35 @@ export const VillageMap = ({ village }: { village: VillageRecord }) => {
                   />
                   <SkyVeil light={light} />
                   <ul className="vl-pins">
-                    {places.map((entry, i) => {
-                      const place = getVillagePlace(entry.place_key);
-                      if (!place) return null;
+                    {places.map(({ entry, place, state }, i) => {
                       const style = { left: `${entry.pin_x}%`, top: `${entry.pin_y}%`, "--vl-d": `${-i * 0.55}s`, "--vl-ly": `${place.labelDy ?? 0}px` } as CSSProperties;
+                      const locked = state === "closed" && !openDoorOf(place);
                       return (
-                        <li key={entry.place_key} className={`vl-pin${place.side === "left" ? " vl-pin--left" : ""}`} style={style} data-place={entry.place_key} data-element={entry.element}>
-                          <Link className="vl-pin__link" to={`/village/${entry.place_key}`}>
-                            <span className="vl-dot" aria-hidden="true" />
-                            <span className="vl-pin__name">{placeName(place, t)}</span>
-                          </Link>
-                        </li>
+                        // Same pin as the Village: PlaceState gives it data-place-state, which the Lunar skin needs to lift the label above the map image.
+                        <PlaceState
+                          key={entry.place_key}
+                          as="li"
+                          state={state}
+                          className={`vl-pin${place.side === "left" ? " vl-pin--left" : ""} vl-light--quiet`}
+                          style={style}
+                          tag={false}
+                          disabled={state === "closed" && openDoorOf(place) ? false : undefined}
+                        >
+                          <span className="vl-window" aria-hidden="true" />
+                          {locked ? (
+                            <a className="vl-pin__link is-locked" role="link" aria-disabled="true" tabIndex={0} data-place={entry.place_key} data-element={entry.element}>
+                              <span className="vl-dot ps-fade" aria-hidden="true" />
+                              <span className="vl-pin__name">{placeName(place, t)}</span>
+                              <PlaceStateTag state={state} />
+                            </a>
+                          ) : (
+                            <Link className="vl-pin__link" to={hrefOf(place, state)} data-place={entry.place_key} data-element={entry.element}>
+                              <span className="vl-dot ps-fade" aria-hidden="true" />
+                              <span className="vl-pin__name">{placeName(place, t)}</span>
+                              <PlaceStateTag state={state} />
+                            </Link>
+                          )}
+                        </PlaceState>
                       );
                     })}
                   </ul>
@@ -211,22 +279,27 @@ export const VillageMap = ({ village }: { village: VillageRecord }) => {
               exactly as in the Village. Hidden on desktop by `.vl-list { display: none }`. Rows are ≥44px tall (18px padding + the name). */}
           <nav className="vl-list" aria-label={tr(t, "village.placesNav", "Places")} data-testid="village-of-list">
             <ul>
-              {places.map((entry) => {
-                const place = getVillagePlace(entry.place_key);
-                if (!place) return null;
-                return (
-                  <li key={entry.place_key} data-place={entry.place_key}>
-                    <Link to={`/village/${entry.place_key}`}>
+              {places.map(({ entry, place, state }) => (
+                <PlaceState key={entry.place_key} as="li" state={state} tag={false} disabled={state === "closed" && openDoorOf(place) ? false : undefined}>
+                  {state === "closed" && !openDoorOf(place) ? (
+                    <a role="link" aria-disabled="true" tabIndex={0} className="is-locked" data-place={entry.place_key}>
                       <span className="vl-list__name">{placeName(place, t)}</span>
+                      <PlaceStateTag state={state} />
+                    </a>
+                  ) : (
+                    <Link to={hrefOf(place, state)} data-place={entry.place_key}>
+                      <span className="vl-list__name">{placeName(place, t)}</span>
+                      <PlaceStateTag state={state} />
                     </Link>
-                  </li>
-                );
-              })}
+                  )}
+                </PlaceState>
+              ))}
             </ul>
           </nav>
-          <p className="vl-mono" style={{ position: "absolute", zIndex: 3, left: "clamp(24px, 4vw, 64px)", bottom: 24 }}>
-            <Link to="/village">{tr(t, "village.of.back", "← The Digital Village")}</Link>
-          </p>
+          <Link className="vl-mono vl-corner" to="/village" aria-label={tr(t, "village.of.backAria", "Back to the Digital Village")}>
+            <span className="vl-corner__full">{tr(t, "village.of.back", "← The Digital Village")}</span>
+            <span className="vl-corner__icon" aria-hidden="true">←</span>
+          </Link>
         </section>
       </main>
     </div>
@@ -240,11 +313,16 @@ const VillageOf = () => {
   if (!slug) return <CreateForm />;
   if (!village) {
     return (
-      <div className="vl-root" data-view="map" style={{ padding: "clamp(28px, 5vh, 64px) clamp(24px, 4vw, 64px)" }}>
-        <main>
-          <h1>{tr(t, "village.of.missing", "This village is not on this device")}</h1>
-          <p>
-            <Link to="/village/of">{tr(t, "village.of.create", "Create a village")}</Link>
+      <div className="vl-root vo-page" data-view="map">
+        <div className="vo-shade" aria-hidden="true" />
+        <main className="vo-main">
+          <header className="vl-head vl-intro vo-head">
+            <h1>{tr(t, "village.of.missing", "This village is not on this device")}</h1>
+          </header>
+          <p className="vl-mono vo-back">
+            <Link className="vo-link" to="/village/of">
+              {tr(t, "village.of.create", "Create a village")}
+            </Link>
           </p>
         </main>
       </div>

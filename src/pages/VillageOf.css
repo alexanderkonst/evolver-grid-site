@@ -1,0 +1,61 @@
+/*
+ * VillageOf — the create form and the heading of a created village (roadmap row 8e, slice 2).
+ * Only what the Village's own sheet (Village.css) does not already give: the form uses its tokens, type and button.
+ */
+
+/* The heading stays clear of the sky moon and the moon dial that hold the map's top-right corner
+   (dial 200px + its 20px offset + the moon + the gap, as in `.vl-frame .vl-moon`). A long name wraps, even without spaces. */
+.vo-head { max-width: calc(100% - clamp(24px, 4vw, 64px) - 340px); }
+.vo-head h1 { overflow-wrap: anywhere; }
+
+/* Create form and the «not on this device» page: the night map dimmed behind, the Village's serif and mono on top. */
+.vo-page { display: flex; align-items: flex-start; overflow: hidden; }
+.vo-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5;
+  filter: saturate(0.7);
+}
+.vo-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(var(--scene-bg-rgb), 0.92) 0%, rgba(var(--scene-bg-rgb), 0.7) 45%, rgba(var(--scene-bg-rgb), 0.35) 100%);
+}
+.vo-main { position: relative; z-index: 2; width: 100%; max-width: 560px; padding: clamp(28px, 5vh, 64px) clamp(24px, 4vw, 64px) 64px; box-sizing: content-box; }
+.vo-main .vo-head { position: relative; top: auto; left: auto; max-width: none; padding: 0; }
+.vo-form { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+.vo-field { display: flex; flex-direction: column; gap: 8px; }
+.vo-input {
+  box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 0;
+  border: 1px solid var(--vl-hair); background: rgba(var(--scene-bg-rgb), 0.62); color: var(--vl-ink);
+  font-family: var(--vl-serif); font-weight: 300; font-size: var(--vl-text-lead); letter-spacing: 0.04em;
+  transition: border-color 0.4s ease;
+}
+.vo-input:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; border-color: var(--vl-accent); }
+.vo-input[aria-invalid="true"] { border-color: var(--vl-ink); }
+.vo-select { appearance: none; -webkit-appearance: none; cursor: pointer; }
+.vo-select option { background: var(--vl-bg); color: var(--vl-ink); }
+.vo-count { text-transform: none; letter-spacing: 0.14em; align-self: flex-end; }
+.vo-count.is-over { color: var(--vl-ink); }
+.vo-error { margin: 0; font-family: var(--vl-mono); font-weight: 300; font-size: var(--vl-text-small); letter-spacing: 0.08em; color: var(--vl-ink); border-left: 1px solid var(--vl-accent); padding-left: 12px; }
+.vo-submit { align-self: flex-start; margin-top: 8px; cursor: pointer; }
+.vo-list { margin-top: 48px; }
+.vo-list ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.vo-list li { border-bottom: 1px solid var(--vl-hair); }
+.vo-list a { display: block; padding: 14px 0; min-height: 44px; box-sizing: border-box; font-family: var(--vl-mono); font-weight: 300; font-size: var(--vl-text-body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--vl-ink); overflow-wrap: anywhere; }
+.vo-list a:hover, .vo-list a:focus-visible { color: var(--vl-accent); outline: none; }
+.vo-back { margin-top: 36px; }
+.vo-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--vl-link-ink); }
+.vo-link:hover, .vo-link:focus-visible { color: var(--vl-ink); }
+.vo-link:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  /* Phone: as in the Village, the map pins are dots and the list below is the menu (labels would pile up on the small map). */
+  .vo-map .vl-pin__name, .vo-map .vl-pin .ps-tag { display: none; }
+  .vo-head { max-width: none; }
+  .vo-main { padding-top: 72px; }
+}
+.vo-select {
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--vl-ink-3) 50%), linear-gradient(135deg, var(--vl-ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}

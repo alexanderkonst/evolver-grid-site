@@ -4226,6 +4226,31 @@
       "loading": "Reading your signals…",
       "failed": "Could not read your signals just now.",
       "retry": "Try again"
+    },
+    "of": {
+      "eyebrow": "A village of your own",
+      "enter": "Create a village",
+      "create": "Create a village",
+      "name": "Village name",
+      "line": "Short line (optional)",
+      "submit": "Create the village",
+      "yours": "Villages on this device",
+      "back": "← The Digital Village",
+      "backAria": "Back to the Digital Village",
+      "missing": "This village is not on this device",
+      "error": {
+        "reserved": "This address belongs to the Village. Try another name.",
+        "empty": "Give the village a name.",
+        "long": "The name can be {{max}} characters at most. Yours has {{length}}.",
+        "slug": "The address needs at least 3 Latin letters or digits from the name. Add a name in Latin letters.",
+        "taken": "A village with this address already exists on this device."
+      },
+      "creator": "Who creates it",
+      "who": {
+        "player": "A player",
+        "collective": "A collective",
+        "author": "An author with a shop"
+      }
     }
   },
   "chatLauncher": {
