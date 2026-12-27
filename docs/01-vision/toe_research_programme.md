@@ -1,0 +1,186 @@
+---
+id: toe-research-programme-2026-12-27
+status: "Draft, Evolver, not published; publishing only on Sasha's fresh yes"
+date: 2026-12-27 CST (UTC-06:00)
+quote: "Sasha, 2026-12-27 12:32 CST: «Хочется к концу года сделать некий синтез того, что получилось. Описать вообще наш процесс, нашу цель, наши результаты и то что мы предлагаем публике, и исследователям. То есть единую исследовательскую программу.»"
+basis: "evolver-grid-site main @ 17bb2d3: docs/01-vision/toe_hole_map.md, toe_preregistration.md (rows 1 to 25), toe_predecessors.md, toe_laws_checklist.md, toe_release_sequence.md, toe_v1.md, docs/templates/theory-formalization.md (etalon v2.0); formal record docs/01-vision/universal_ontology_formalization.md (Steps 1 to 233)"
+companion: "toe_research_programme_ru.md (Russian, same content); toe_first_seam_principle.md (Sasha's principle, verbatim)"
+---
+# One Act: a unified research programme (draft)
+
+> **Status: Draft, Evolver, not published; publishing only on Sasha's fresh yes.** Nothing here is sent, posted or put on /theory. Sasha's words are quoted verbatim with date and time; everything else is Evolver's wording and marked as such where it is a guess.
+>
+> **Request** (Sasha, 2026-12-27 12:32 CST): «Хочется к концу года сделать некий синтез того, что получилось. Описать вообще наш процесс, нашу цель, наши результаты и то что мы предлагаем публике, и исследователям. То есть единую исследовательскую программу.»
+
+## 0. What this document is, and the frame it uses
+
+This is a one-place summary of the work called «One Act»: what we are trying to do, how we work, what we have found, what failed, and what we invite others into. It does not add a step to the theory. Every claim points to the file and step where it lives.
+
+The frame is Imre Lakatos's methodology of scientific research programmes (Lakatos, «Falsification and the Methodology of Scientific Research Programmes», in Lakatos and Musgrave, eds., *Criticism and the Growth of Knowledge*, Cambridge University Press, 1970). Lakatos, a Hungarian-born philosopher of science at the London School of Economics, observed that real science does not test single hypotheses one by one. It works in programmes, each with three parts:
+
+- a **hard core**: the founding ideas, which the programme decides not to give up when a test fails;
+- a **protective belt**: auxiliary assumptions and models built around the core; when a test fails, the belt is changed, not the core;
+- a **heuristic**: rules for what to build next (positive) and what not to touch (negative).
+
+A programme is **progressive** when changes to its belt predict new facts and some of these predictions come true. It is **degenerating** when the belt is only patched after each failure and predicts nothing new. Lakatos's test is the one we accept for ourselves (Section 10).
+
+We use this frame because our etalon already does (etalon v2.0, rule 12, «Core and belt (Lakatos 1970)», Sasha 2026-12-24 16:38 CST), and because it is the most honest way to say where we stand: the core is stated, the belt is large and changing, the predictions so far have missed.
+
+## 1. Goal
+
+Our target was set on 2026-12-24 (Sasha 16:43 CST: «Кайф! Задокументируй это как рекомендуешь. Это задает нашу оптимизационную цель, так?»; etalon v1.5, now v2.0). «Theory of everything» has two senses, and we aim at both:
+
+1. **Physics sense.** One chain from which the four forces follow (gravity together with the quantum), and which gives the free constants of physics as numbers that match measurement. The Standard Model of particle physics plus gravity has about two dozen such constants (particle masses, coupling strengths such as the fine structure constant α ≈ 1/137, the cosmological constant). Today they are only measured; no accepted theory computes them. Progress measure: own numbers derived and matched, each with its failure condition written before the comparison.
+2. **Integral sense** (Ken Wilber, *A Theory of Everything*, 2000). Matter, life and consciousness placed in one chain from one act, with no break between the layers. Progress measure: the number of holes left in the hole map (Section 7).
+
+**Wording guard** (Sasha 2026-12-24 13:56 CST): we do not call it a theory of everything until sense 1 has at least one own number matched. As of this draft it has none. The working name for anything sent outside remains «a meta-study of universal ontologies» (Sasha 2026-12-19 00:43 MST, `toe_release_sequence.md`).
+
+## 2. The principle of the first seam
+
+A «seam» in our record is a place where two pieces meet and the joint is not yet derived: an assumption, a borrowed number, an unexplained step. On 2026-12-27 at 12:32 CST Sasha named the principle that orders the whole programme around seams: «Мне приходит важный принцип который мы подразумевали, но ни разу не не назвали. Сформулирую. Кажется это основа всего что мы делаем.» His eight points are verbatim, with Evolver's comments, in `docs/01-vision/toe_first_seam_principle.md`. The summary below is Evolver's plain English, not his wording:
+
+- **2.1 Depth of explanation.** An explanation of reality is as good as the understanding of what happens right after the Big Bang, that is, how the space-time continuum arises (Evolver's polish: from the act, at the start and in every moment, vision §22.8).
+- **2.2 Known physics comes after sacred geometry.** What physics studies is what forms after the forms the mystics call sacred geometry (in our chain: sphere, ray, triangle, hexagram, stella octangula, cube, torus).
+- **2.3 The region before sacred geometry.** Almost nobody looks there, because it needs a junction of mysticism and science: science derived from mystical experience, not one-off (like the breakthroughs of most scientists, «travels on a beam of light») but regular and cross-checked across different subjective experiences, that is, across different mystics. Sasha names his own role: a mystic, oriented in science and disposed to its method, and above all able to integrate great complexity and nesting. The frame we use for this is Hans Reichenbach's distinction between the context of discovery and the context of justification (*Experience and Prediction*, 1938): where an idea came from does not decide whether it is true; justification comes only from numbers fixed before measurement (Section 4).
+- **2.4 Order and nesting.** In this region what matters is the sequence of steps, not only phenomena studied one by one, and the nesting, the depth of insight.
+- **2.5 Physics and mathematics that look straight into the «black hole».** Magnetic reconnection, knots of light, toroidal dynamics; in mathematics, dimension or measurement (both readings carried), categories, transformations.
+- **2.6 Seams are the main work.** The key tasks are joining and working through the seams between sacred geometry and physics, mathematics, geometry.
+- **2.7 Nearest the act, most leverage.** Each seam resolved close to the first act, self-relation, gives maximum use. (Evolver's balance: these are also the hardest to test by number, so we work from both ends, from the act down and from the known numbers up.)
+- **2.8 A seam before the act.** Self-relation may itself not be the first step. Checked against the hole map on 2026-12-27: no such seam existed; it is now open as **seam 159 S_pre** (vision §19.1, step 0: «То есть что-то в ничем.»).
+
+## 3. Hard core and protective belt
+
+**Hard core [O].** The vision chain in Sasha's words, as arranged in `docs/01-vision/universal_ontology.md` §22.6 (2026-12-19 00:30 MST: «У нас сложилась картинка теории всего.») and §13, §15, §17, §19, §22. In outline: something in nothing; self-relation; pulse and ray; the triangle (the angle, the plane); the triangle relating to itself (hexagram); looking into its own centre at 90° (octahedron, stella octangula, cube: three dimensions); turning; matter as a knot held by breathing. We reference the core and do not rewrite it; the verbatim text lives only in the vision. Only Sasha adds to or changes the core, by his own words (etalon rule 12).
+
+**Protective belt [M] and predictions [P].** Everything Evolver builds around the core: mathematical models, readings of the vision, borrowed theorems, chosen mechanisms. Under etalon v2.0 each belt line carries:
+
+- a **register**: [E] proven or measured (with its source), [M] mixed (the vision's words plus mathematics), [P] a prediction or a postulate under test, [O] the vision;
+- a **claim tag** (rule 14): kind (definition, postulate, derived, conditional, conjecture, reading, observed, vision), proof level (open to formally verified), data status, test status (post-hoc, pre-registered, hit, miss), confidence (very low to very high, IPCC style), source, and «circle» (clean, tautology, fitted);
+- for any number, a **row in the pre-registration ledger** (`docs/01-vision/toe_preregistration.md`) with the mechanism, the principle that chose it and the **failure condition, committed before the comparison**.
+
+When a [P] fails, the [M] lines under it are marked «refuted» in the record and in the hole map; the core stays. Only a run of failures goes to Sasha as a question about the core. Evolver may add, rewrite and retire belt lines without asking. This division is what lets the work run autonomously without touching Sasha's vision.
+
+**Negative heuristic.** Do not change the core to rescue a model; do not upgrade [M] to [E]; do not keep oscillation and turn as one thing (standing rule, Sasha 2026-12-19 00:51: oscillation is the consequence of self-relation, turn is the bending of the potential).
+
+**Positive heuristic.** Take the top hole of the hole map, nearest to an own number first; write the rule before computing; prefer known proven results as bricks (Sasha 2026-12-24 13:56 CST: «Чем больше уже выведенных теорем, тем проще нам. Даже если оригинальным будет ТОЛЬКО интеграция, я буду вполне рад.»).
+
+## 4. Method and process
+
+One unit of work is a **step**: one numbered entry in the formal record (`universal_ontology_formalization.md`), like a page of a lab notebook. The cycle (etalon `docs/templates/theory-formalization.md`, v2.0):
+
+1. **Words first.** Sasha's insight goes verbatim into the vision with date, time and zone.
+2. **Read before asking.** Read the vision sections in full and the relevant physics before naming a gap.
+3. **Tag every claim** with register and claim tag; name prior art (author, year); state measurement status.
+4. **Check before stating.** Every geometric or numerical claim is computed by a short script first.
+5. **Tautology check.** For every derived number: is the output already in the input (a restatement), or was a free parameter tuned (a fit)? Either case is marked and cannot count as a prediction.
+6. **Look-elsewhere check.** If you try many formulas, some will match a constant by chance. Before a number is computed, its ledger row records how large the formula space is and how often a random formula of that size would hit the target (a null model). Example: with about 12 bases and small exponents, a 1% match to some constant is expected by chance (`toe_meta_study_constants.md`). A hit counts only if it beats this floor.
+7. **Pre-registration.** Rule and failure condition are committed first, the comparison second; the ledger row is never edited afterwards except its result columns.
+8. **One home.** The step goes to the record; its seam line under «Open seams»; a plain-language paragraph in Russian the same day (`universal_ontology_plain.md`, rule 11).
+9. **Ledger line per step.** Inputs count, seams closed or grounded, contradictions, own number; a failed reading is recorded, not hidden.
+10. **Programme line.** Each pass ends with «растём» (grown: a pre-registered number produced or a hole closed without a new free parameter) or «латаем» (patched: only a failure repaired). This is Lakatos's progressive versus degenerating test applied to every pass.
+
+**Hole map as the queue.** `toe_hole_map.md` lists every transition of the chain (L0 to L10, plus constants C and the centre X) with what carries it and what is missing. The loop: top hole, close it or mark an honest dead end, update the row, next.
+
+**Integrations.** Proven results of other programmes are embedded as known laws at named steps, with guards where they could be over-read (Steps 193 to 230: Kauffman, Hardy, Masanes and Müller, Knuth and Bahreyni, Rideout and Sorkin, Hales, Kuramoto, Landauer and others; commits 49b9319, 62f55cf, f6b32df, 775e81e).
+
+**Autopilot.** From 2026-12-24 to 2026-12-25 an hourly pass ran this loop on its own (Steps 178 to 192), one step, one plain paragraph, one hole row per pass. It is paused since 2026-12-25 21:01 CST (Sasha: «Давай остановим автопилот по теории всего пока что»).
+
+**Guards.** Exact geometric names only: hexagram (two equal triangles, 2D), stella octangula (two interpenetrating tetrahedra, 3D). Nassim Haramein and his Planck-sphere model are used only as a checked foil, never as support. Novelty only «to our knowledge». Anything public needs Sasha's fresh yes.
+
+## 5. The chain from the act to physics, in plain words
+
+The formal record reads the core as eleven levels, L0 to L10, one function per level (Step 158.1):
+
+| Level | What happens | Where it stands |
+|---|---|---|
+| L0 | the point (something in nothing, no directions) | postulate [O] |
+| L1 | the point relates to itself | postulate [O]; formal home: Spencer-Brown's calculus of distinctions, which is Boolean algebra (Step 216) |
+| L2 | self-relation gives oscillation | form [E] (Kauffman's iterant: i² = −1 after one full alternation, Step 195); why it must alternate is open (H2) |
+| L3 | oscillation propagates: ray, distance | [M]; why it propagates open (H3) |
+| L4 | ordered events give time | [M] (causal order, Sorkin; Steps 78 to 80); one global time assumed (H4) |
+| L5 | the potential bends: turn, angle | [M]; why it bends open (H5) |
+| L6 | three rays at 120° | [M]; why three open (H6) |
+| L7 | the star lifts: three axes, space | [E] given the lift (octahedron is the only relief of the flat hexagram's mismatch, Steps 180, 185, 190); why the lift happens open (H7) |
+| L8 | space filled with oscillation: light | [E] given postulate P81 (H8) |
+| L9 | rays multiply and branch | [O], narrowed by Rideout and Sorkin growth laws (Step 197) (H9) |
+| L10 | a knot of light held by breathing: matter | [M]; levels and their ratios open (H10) |
+| C | constants from the act | open: none derived |
+| X | the centre as both stillness and source | [O] beyond physics; time-split form [E] |
+
+The work went in four stages:
+
+- **Translation, Steps 1 to 77** (done): the vision's statements turned into mathematical objects with registers.
+- **Derivation and shrinking, Steps 78 to 99** (done): from 13 named inputs the frame of physics follows: 3+1 dimensions, the Lorentz structure of spacetime, light as a wave, the form of Maxwell's equations without sources, gravity as a spin-2 field (borrowed: Deser 1970), the cosmological constant as a bound. The matter sector (which forces exist, why three generations of particles, the masses) was barely touched.
+- **Prediction, Steps 100 to 192** (in progress): the attempt to get own numbers: level ratios, the electron charge from a confined photon, an open-universe sign.
+- **Integrations, Steps 193 to 233**: proven results of 20+ programmes embedded as bricks or guards; scale tests (Efimov ruler, Sasha's level ladder); the one-law hypothesis.
+
+## 6. Results, honestly
+
+**Derived inside the chain (forms, with stated conditions).** Faraday's law and Gauss's law for magnetism (Theorem 81.2: of first-order, linear, Lorentz-invariant laws for the turn field, only the Maxwell pair has waves fixed by initial data; conditional on postulates P90-F, P89-1, P91-iso). The octahedron as the only stable lift of two triangles (Steps 180, 185, 190; no natural length needed). The perimeter λ_C/2 of a spin-½ loop from its geometric phase (Step 191). The period-2 lemma: an order-reversing self-relation alternates everywhere except one balanced point (Step 217). Of 19 textbook laws (`toe_laws_checklist.md`): 2 derived, 11 embedded as known laws, 1 reading only, 5 not reached (the Schrödinger equation, Newton's three laws, Newton's law of gravitation).
+
+**Conditional.** Three space dimensions by a second route (Müller and Masanes 2013, Step 193), the Lorentz map in 1+1 (Knuth and Bahreyni 2014, Step 202), octahedral and tetrahedral holes in densest packing (Hales, Step 226): each holds if its own inputs come from the act, which is not yet shown.
+
+**Honest measure of grounding** (Step 104, 2026-11-23): 8% of theorems rest on the vision alone, 25% with mixed inputs, 63% on Evolver's own postulates. The core is small; the belt carries most of the weight.
+
+**Pre-registered tests** (ledger rows 1 to 25). Every row was committed before its comparison.
+
+| Outcome | Rows | Examples |
+|---|---|---|
+| Miss or refuted | 1, 3, 9, 10, 11, 12, 14, 15, 16, 17, 20, 23; tests T1 and T3 of row 24 | q = √3 between levels (row 1, Step 174): nearest power 19% off; electron charge from a photon in an octahedral cavity 1.61 e, then 17.6 e, then 14.4 e (rows 3, 9, 12); Sasha's 2n² poster: the act gives 4n²+2 (row 17, Step 189) |
+| Not refuted (model behaviour, no measured number) | 5, 6, 7, 8, 13, 18, 19 | sharper pulses lower the hold threshold (row 5); octave q = 2 pumps the next level (row 6) |
+| Bound or unmapped | 2, 4 | admissible window q ≳ 3 for holding a level (row 4, post-hoc) |
+| Open | 21, 22, 25 | R99, Koide, H10-one-law |
+
+Three results deserve a sentence each:
+
+- **Efimov ruler, Step 231** (rule 5c12c36, result ca924fb). Vitaly Efimov (1970) found that three particles with resonant pairwise attraction form an infinite ladder of bound states, each 22.694 times larger than the last. Our three equal rays at 120° fit his setting with no free knob, so we pre-registered λ = 22.694 against five mass and coupling ratios. Miss: the nearest is 34.9% off. The reading «the three-ray limit cycle sets the mass ladder» is refuted; the core stays.
+- **Constant-q rules versus Sasha's level ladder, Step 233** (rule 22d6046, step ab8ea3d). Sasha named the ladder (2026-12-26 20:53 CST): «Черно-белая дыра, элементарная частица, атом, молекула, клетка, органелла, организм, экосистема, И так далее». Measured neighbour ratios: 5·10^19, 6·10^4, 85, 222, 20, 8.5·10^4. Every rule that predicted one constant ratio is refuted by the ladder itself; the hold floor (q ≥ 2.1) passes; ratios do not grow outward.
+- **Haramein side check** (edde7a0, not a step). Haramein's proton radius 4ħ/(m_p c) assumes Planck spheres fill space with packing fraction 1. With real densest packing the radius becomes 1.030 fm against the measured 0.84075 fm, a 22.5% miss: his factor 4 comes from the counting convention, not from geometry.
+
+**Own numbers today: none matched.** Two private signs exist and are not announced: R99, the dark energy equation of state w = −1 (ledger row 21, grade C; DESI 2025 data put it under about 3σ tension, not refuted; failure condition written: exclusion at ≥ 5σ by supernova-independent data), and an open universe, Ω_K > 0 (Step 110, sign only, grade C; bubble-nucleation models predict the same sign, so it is not unique to us).
+
+**Lakatos verdict (Evolver).** Theoretically the programme makes new predictions with written failure conditions; empirically none has come true. By Lakatos's own standard we are not yet progressive. The ratio of «латаем» to «растём» passes is the number to watch.
+
+## 7. Map of open seams
+
+The full list is the hole map; the top of the queue is:
+
+1. **H10, the step between nesting levels.** What fixes the ratio of sizes (and masses, frequencies) between one level and the next. Constant ratios are refuted (Steps 174, 182, 183, 186, 231, 233). Next route: **S_couple** (seam 151), a level coupling law written as a definition from vision §15 and §17 before any counting (Step 232 gives two readings: A, the whole is a collective of its cells and the size step is a count; B, a level is born from the level below).
+2. **H10-one-law** (Sasha 2026-12-27 11:42 CST: «Что если это одна и та же проблема просто с разных сторон?»). Hypothesis [P], his idea formalised by Evolver: one coupling law gives the three dimensionless ratios m_Planck/m_p ≈ 1.301·10^19 (the weakness of gravity, the same number squared), α⁻¹ ≈ 137.036 (particle to atom) and m_p/m_e ≈ 1836.15 (nucleus to shell). Ledger row 25: refuted if each number needs its own knob or the law gives fewer than two of the three to three digits. Predecessors who tried and failed: Hermann Weyl (1919), Arthur Eddington (1920s to 1930s, counting arguments for 137 and 1836), Paul Dirac (1937, large number hypothesis, refuted by measurements of the constancy of G). **Blocked on Sasha's fork S_samebreath** (seam 154): does the whole breathe at the same frequency as its cells, or not.
+3. **HC, constants.** The electron charge from a knot of light: three cavity choices gave 0.91, 1.61, 17.6 e; the open seams are the spinor of the loop (S_spinloop) and the one-cell assumption.
+4. **H7, why the lift happens**, and the free size of the octahedron (S_scalemode, the same missing scale as H10).
+5. **H2, why the re-entry alternates.** Narrowed to three underived assumptions: S_order (self-relation reverses order), S_offbalance (the act is off its balanced point), S_odd.
+6. **H4, H9, HX**: one global time; which growth law; the centre as stillness and source at once.
+7. **S_pre** (seam 159): how something appears in nothing and why it turns to itself (principle 2.8).
+8. **Matter sector**: forces, generations and masses beyond the frame; 5 textbook laws not reached.
+
+## 8. What we offer
+
+**To the public.** A readable chain from one act to matter, in plain words, with every step marked by how sure we are and where it came from; the record of what failed beside what worked; an invitation to see inner work and science as one process at different depths (the value statement approved by Sasha 2026-12-19 02:02 MST: «да. круто!», in `toe_release_sequence.md`).
+
+**To researchers.** Concrete open problems, each with its failure condition already written:
+
+| Problem | What would count | What would refute |
+|---|---|---|
+| Level coupling law (H10, row 25) | one law, no per-number knob, ≥ 2 of 1.301·10^19, 137.036, 1836.15 to 3 digits | a knob per number, or fewer than two |
+| Charge of a knot of light (HC) | q/e within 1% with the cavity fixed by the act | abs(q/e − 1) > 1% (rows 3, 9, 12 already miss) |
+| Why the re-entry alternates (H2) | derive S_order and S_offbalance from the act | a consistent act with no alternation |
+| Koide relation (row 22) | Q = 2/3 for charged leptons from the chain's primitives | a free choice needed, or the same 2/3 for neutrinos |
+| Newtonian limit | Kepler's third law from the chain (dormant check, Step 224) | wrong exponent |
+
+Also: the **ledger** itself, open to inspection, and **how to falsify us**: pick any [P] row, check that its rule commit predates its comparison commit, and rerun the script; propose a new failure condition for any belt line; show that a derived number is a tautology or a fit.
+
+## 9. Predecessors
+
+`docs/01-vision/toe_predecessors.md` (Step 215, commit d854247) names 43 thinkers and traditions who, to our knowledge, saw a move of our chain before us: from the Pythagoreans, Heraclitus, Plotinus, Grosseteste, Cusanus, Böhme, Leibniz and Kashmir Shaivism to Spencer-Brown and Varela, Arthur M. Young, Gurdjieff, Teilhard de Chardin, Whitehead and Bohm, Langan. A predecessor by meaning is not a proof: it is named, not built into the chain. Proven results used as bricks are named in their own steps (193 to 230). It also lists warnings: Kepler's nested solids, the Titius-Bode rule, Newton's seven colours, Heim's mass formula, models that matched numbers and then broke. **Novelty is claimed only for the synthesis** (Sasha 2026-12-19 01:57 MST: «новизна в невиданном синтезе, еще и с включением мистического инсайта»): to our knowledge no earlier work joins stepwise physics with stated assumptions, a one-line founding act, accepted theories assembled, and mystical insight recorded verbatim, in one marked chain.
+
+## 10. Stance
+
+Sasha said it first (2026-12-27): «Мейнстрим физиков и академиков это сподвигнет на презрение, смех… Нас это не волнует.» We expect ridicule: a programme that takes mystical insight as its source of discovery and aims at the constants of physics looks, from outside, like numerology. Our answer is not argument but the same test for everyone: a number is written down with its mechanism and failure condition before it is compared; misses are published beside hits; the core is separated from the belt so that every failure lands somewhere visible. We hold Haramein, Heim, Eddington and ourselves to that one standard. If the programme keeps only patching, it is degenerating, and we will say so.
+
+## Sources and commits (for checking)
+
+Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 213), 62f55cf, f6b32df, 775e81e (216 to 230); predecessors d854247 (215); Efimov 5c12c36 / ca924fb (231); ladder 22d6046 / ab8ea3d (232 to 233); one-law and Haramein check edde7a0. Lakatos 1970; Reichenbach 1938; Wilber 2000; Efimov 1970; Braaten and Hammer 2006; CODATA 2022.
+
+## Changes
+- v0.1 (2026-12-27): first draft by Evolver on Sasha's request of 12:32 CST.
