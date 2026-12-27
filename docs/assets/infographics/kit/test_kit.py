@@ -282,7 +282,17 @@ class BookSync(unittest.TestCase):
         self.ts = book_sync.parse_ts(book_sync._read(book_sync.TS))
 
     def test_parsers_see_every_card_in_both_places(self):
-        self.assertEqual(set(self.book), set(self.ts))
+        # BOOK.md also lists draft PNGs. The reader only publishes cards with specs (book.yaml).
+        _, chapters, errors = book_build.load()
+        self.assertEqual(errors, [])
+        published = {c["id"] for c in book_build.cards_of(chapters)}
+        drafts = {c["id"] for ch in chapters for c in ch["cards"] if c["placeholder"]}
+        self.assertEqual(set(self.ts), published)
+        images = {os.path.basename(path)[:-4] for path in book_build._pngs(book_build.DEFAULT.book)}
+        self.assertEqual(set(self.book), published | (drafts & images))
+        for cid in drafts.intersection(self.book):
+            image = os.path.join(INF, "book", self.book[cid]["dir"], cid + ".png")
+            self.assertTrue(os.path.isfile(image), image)
         self.assertEqual(self.book["VI.01"]["title"], "The client rates each of their goals on their own 0–10 scale")
         self.assertEqual(self.ts["VI.02"]["caption"], 'At the end, one question for each goal: "How far did it come true?"')
         self.assertEqual(self.book["VI.02"]["caption"], self.ts["VI.02"]["caption"])

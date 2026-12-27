@@ -44,13 +44,8 @@ for (const width of [360, 375, 390, 1280]) {
       const door = (phone ? row : pin).locator("a");
       if (!phone) await expect(pin).toBeInViewport();
       await page.screenshot({ path: `artifacts/waterfall-map-${width}-${saved ? "saved" : "guest"}.png`, fullPage: phone });
-      await expect((phone ? row : pin)).toHaveAttribute("data-place-state", saved ? /open|next|done/ : "closed");
-      if (!saved) {
-        // A closed pin goes nowhere, whatever its label says: no href, aria-disabled, like the House.
-        await expect(door.first()).toHaveAttribute("aria-disabled", "true");
-        await expect(door.first()).not.toHaveAttribute("href", /./);
-        return;
-      }
+      await expect((phone ? row : pin)).toHaveAttribute("data-place-state", "open");
+      await expect(door.first()).toHaveAttribute("href", "/village/waterfall");
       if (phone) await door.first().tap();
       else await door.first().click();
       await expect(page).toHaveURL(/\/village\/waterfall$/);
@@ -62,32 +57,32 @@ for (const width of [360, 375, 390, 1280]) {
       await expect(page.locator(".vl-rooms")).toBeAttached();
       await expect(page.getByText(sentence)).toHaveCount(0);
       // Judge #4: the unlocked room before the click, with its «Open the chest» button on the dark band.
-      await expect(page.getByRole("button", { name: "Open the chest" })).toBeVisible();
+      const openChest = page.getByRole("button", { name: "Open the chest" }).filter({ hasText: "Open the chest" });
+      await expect(openChest).toBeVisible();
       await page.screenshot({ path: `artifacts/waterfall-unlocked-${width}.png` });
-      await page.getByRole("button", { name: "Open the chest" }).click();
-      await expect(page.getByText(sentence)).toBeVisible();
+      await openChest.click();
+      if (saved) {
+        await expect(page.getByTestId("waterfall-uniqueness-crystal").getByText(sentence)).toBeVisible();
+      } else {
+        await expect(page.getByText("Find your Uniqueness first")).toBeVisible();
+        await expect(page.getByRole("link", { name: "Reveal your Top Talent" })).toHaveAttribute("href", "/zone-of-genius/entry");
+      }
       await page.screenshot({ path: `artifacts/waterfall-open-${width}.png` });
     });
   }
 }
 
 for (const width of [360, 390]) {
-  test(`A guest who opens /village/waterfall by address at ${width}px sees a closed room that says what opens it`, async ({ page }) => {
+  test(`A guest who opens /village/waterfall by address at ${width}px sees an unopened chest`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/village/waterfall", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".vl-root")).toHaveAttribute("data-progress", "ready");
     await expect(page.getByRole("heading", { level: 2, name: "Waterfall" })).toBeVisible();
-    await expect(page.locator('[data-place-state="closed"] .vl-place__img')).toBeVisible();
+    await expect(page.locator('[data-place-state="open"] .vl-place__img')).toBeVisible();
     await expect.poll(() => page.locator(".vl-place__img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-    await expect(page.locator(".vl-place").getByText("Save your top talent first")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Open the chest" })).toHaveCount(0);
-    // Judge #3: the badge is painted (not the 1px screen-reader clip), the gold glow is there, the lock does not dim the scene,
-    // and the chest stays clear of the title.
-    const badge = page.locator(".vl-place .ps-tag--closed");
-    await expect(badge).toBeVisible();
-    const box = await badge.boundingBox();
-    expect(box!.width).toBeGreaterThan(60);
-    expect(box!.height).toBeGreaterThan(12);
+    const target = page.getByTestId("waterfall-chest-target");
+    await expect(target).toHaveAttribute("aria-expanded", "false");
+    await expect(target).toHaveAccessibleName("Open the chest");
     await expect(page.locator(".vl-chest-glow")).toBeAttached();
     expect(await page.locator(".vl-place .ps-scene").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
     const title = await page.getByRole("heading", { level: 2, name: "Waterfall" }).boundingBox();
@@ -103,8 +98,9 @@ for (const width of [360, 390]) {
     expect(scrim.z).toBe("-1");
     expect(scrim.top).toBeLessThan(0);
     expect(scrim.bottom).toBeLessThan(0);
-    // Row 35: the closed chest still has a door to the chest page, where the two questions are asked.
-    await expect(page.getByRole("link", { name: "Go to the chest" })).toHaveAttribute("href", "/game/chest");
-    await page.screenshot({ path: `artifacts/waterfall-locked-${width}.png` });
+    await page.screenshot({ path: `artifacts/waterfall-unopened-${width}.png` });
+    await target.tap();
+    await expect(target).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText("Find your Uniqueness first")).toBeVisible();
   });
 }

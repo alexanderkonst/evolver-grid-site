@@ -103,7 +103,12 @@ test.describe("2 · the Moon dial and the ink line", () => {
       const pin = page.locator(".vl-pin__link").filter({ hasText: name }).first();
       await expect(pin).toBeVisible();
       const b = await box(pin);
-      expect(intersects(area, b), `${name} label under the dial: dial ${JSON.stringify(area)}, label ${JSON.stringify(b)}`).toBe(false);
+      // The SVG's corners are transparent. Measure from the dial centre to the nearest point of the link.
+      const radius = (ring.right - ring.left) / 2;
+      const cx = ring.left + radius;
+      const cy = ring.top + radius;
+      const distance = Math.hypot(Math.max(b.left - cx, 0, cx - b.right), Math.max(b.top - cy, 0, cy - b.bottom));
+      expect(area === ring ? distance < radius : intersects(area, b), `${name} label under the dial: dial ${JSON.stringify(area)}, label ${JSON.stringify(b)}`).toBe(false);
     }
   });
 

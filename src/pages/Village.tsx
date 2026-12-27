@@ -951,7 +951,7 @@ const Village = () => {
                       aria-label={tr(t, "village.place.waterfall.open", "Open the chest")}
                       aria-expanded={chestOpen}
                       onClick={() => setChestOpen(true)}
-                      style={{ position: "absolute", left: "36%", top: "56%", width: "30%", height: "26%", minWidth: 44, minHeight: 44, zIndex: 3, cursor: "pointer", background: "transparent", border: 0, borderRadius: 12 }}
+                      style={{ position: "absolute", left: "36%", top: "56%", width: "30%", height: "26%", minWidth: 44, minHeight: 44, zIndex: 1, cursor: "pointer", background: "transparent", border: 0, borderRadius: 12 }}
                     />
                   </div>
                 ) : (
