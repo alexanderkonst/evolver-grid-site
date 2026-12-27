@@ -758,6 +758,16 @@ Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795)
 <a id="row-5"></a>
 ## Row 5
 
+### 2026-12-26 18:50 MST · PASS (fifth look; one name, real why-now, Take/Later/Not mine; small polish left)
+Checked: live findyourtoptalent.com after «site published 18:25 MST», independent signed-out desktop reviewer. Phone not checked (browser cannot resize). Card reached from home in 4 taps (START, NEW GAME, SKIP INTRO, ← VILLAGE); 2 more to the full pane.
+- Contract «one thing, Взять / Позже»: PASS. One card, stays after reload. Later keeps it in place with «the next call comes with the next moon, on December 30». After taking, only «Open» shows, no «Later».
+- One name: PASS. «This moon's call» (RU «Зов этой луны») on map pin, village card, rail chip, sidebar, pane. «Your next move» and «Your next quest» appear nowhere. «Quest Board» stays only as the room's name and URL.
+- Why-now: PASS. «When you cannot say what you are strong at: after this I can name my gift in one sentence and recognize myself in it…» is specific to the quest.
+- Russian: card fully Russian; the live bundle carries «Взять»; the button could not be re-read fresh because the guest's taken state persists (it showed «ОТКРЫТЬ» after taking, as designed). Document title on /ru stays English.
+- Bar: 1 PASS, 5 Design PASS, 6 Live walk PASS (desktop). Phone not walked.
+- Left as polish (not blocking, for a later slice): village-map card does not mirror taken/deferred state; map card shows only the second half of the why-now; «ENTER» leads to two places; /ru document title English.
+
+
 ### 2026-12-26 16:10 MST · FAIL (naming mismatch again; same reason as 2026-12-25 09:10)
 Checked: live findyourtoptalent.com after the row's «site published 15:42 MST» note, independent signed-out desktop reviewer (phone not checked, browser cannot resize). Card reached from home in 4 taps (START, NEW GAME, SKIP INTRO, ← VILLAGE), guest never blocked.
 - Contract «one thing, Взять / Позже»: PASS for the core. One card only, stays after reload, no second card; «Later» keeps it in place with «the next call comes with the next moon».
