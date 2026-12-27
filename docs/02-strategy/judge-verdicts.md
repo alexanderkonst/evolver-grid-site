@@ -1281,6 +1281,14 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 <a id="row-32"></a>
 ## Row 32
 
+### 2026-12-27 15:05 MST · DRAFT (slice 2 only; pin is live, painted layer is slice 3; not a FAIL count)
+Checked: PR [#1015](https://github.com/alexanderkonst/evolver-grid-site/pull/1015), live bundle index-X10K5J8N.js (contains town-hall-pin, town-hall-pin-link, route town-hall/hall-of-fame), row status (site published 14:21 MST, live /village shows «TOWN HALL ○ NOT OPEN YET»). Code and bundle only; no browser walk this pass, phone not checked.
+- Contract b (pin on the map): the pin is on the live map, still gated «NOT OPEN YET» until the first sale, so a guest cannot reach the hall by taps. This is the rule of the gate, not a defect.
+- Contract a (building painted in every light): not in this slice (slice 3, Lovable/Evolver). Not judged.
+- Remaining reds on the PR are the old instrument-ritual ones only.
+- Bar: 1 · n.a. until the hall is reachable. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS by bundle. 6 · desktop walk pending.
+- Next: after slice 3 is published, one live walk decides the row.
+
 ### 2026-12-27 10:50 MST · DRAFT (slice 1 only; not a FAIL count: the code is not on the live site)
 Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three locales, seed from the register's PASS rows, spec), the live site as a signed-out guest (browser, desktop width only; phone not checked), live bundle.
 - Live walk: /village/town-hall/hall-of-fame in EN, RU and ES shows the site 404; the Town Hall place on the map is still a disabled «NOT OPEN YET» (gate: first sale), so a guest cannot reach the hall by taps. Titles on /village/town-hall are the generic village title.
