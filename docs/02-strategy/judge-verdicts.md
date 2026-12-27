@@ -325,6 +325,13 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-27 11:20 MST · DRAFT (fix of FAIL #8 read by code; PR #1011 is merged 10:16 MST but NOT on the live site, last publication 08:49 MST)
+Checked: PR [#1011](https://github.com/alexanderkonst/evolver-grid-site/pull/1011) diff (BiologicClock.tsx crownHit, centreLabelLimit, tests, before/after shots), live bundle index-NA5TFjDD.js (old build).
+- Crown tap box: by code the box is now centred on the crown head, 46…56 px wide and 64 px tall at any dial size, so a probe at ±22 px lands inside: looks right, unverified live.
+- RU centre lines: new limit keeps each line clear of the weekday labels (squeeze to 0.74 at most); a line that cannot clear keeps the old chord: looks right, unverified live.
+- Builder notes the e2e (Playwright) suite was not run; Wed/Fri long words and the top moon line are left open.
+- Not a FAIL count. Needs publication in Lovable, then one live walk at 390 and 1280 on all places.
+
 ### 2026-12-27 08:20 MST · FAIL (eighth pass, live after publication 07:31)
 Checked: PR [#1001](https://github.com/alexanderkonst/evolver-grid-site/pull/1001) (merged 07:20, site published 07:31; live CSS now has right:32px on .moon-dial.vl-watch); live Village, /equilibrium, /ru/village, /es/village, signed out, independent browser reviewer, desktop only (phone NOT walked).
 - **PASS:** crown is no longer cut by the screen edge (about 8 px clear on the Village dial, about 84 px at /equilibrium); same clock in Village (1 tap) and /equilibrium (2 taps); year ring lit about 99.7 percent with a short dark remainder and the head dot just before 12; RU «Эквилибриум», ES «Equilibrio» on the dial; ES moon phrase «pasada la llena»; one lit crown dot and one today mark on the year band (reading accepted at 07:45, closed).
@@ -1179,6 +1186,17 @@ Fix list: (1) make the page a full-bleed Village room like /village/cafe: scene 
 
 <a id="row-36"></a>
 ## Row 36
+
+### 2026-12-27 11:20 MST · FAIL (second; same reason as 02:10: the series is not complete)
+Checked (document check, no browser): book/one-act/ (toe-01..25 + toe_v4.py), BOOK.md chapter 6 (25 cards listed), book.yaml chapter «One Act (Theory of Everything)» (25 entries), the plain layer [universal_ontology_plain.md](../01-vision/universal_ontology_plain.md), contract of row 36, code search for orphan files (toe-25 is linked from BOOK.md, book.yaml, R36e, RQA).
+- Contract (a minute to leaf from point to matter): FAIL. 25 cards exist, but they stop at step 184 and skip the onion (steps 156–157, the eleven layers from point to matter), so the chain «from point to matter» has no card for the layers themselves.
+- (a) four cards in folder, BOOK.md, book.yaml chapter: PASS.
+- (b) one card per step 154–167 and one per layer L0–L10: FAIL. Steps 164–167 (toe-05..08) and 168–184 are carded; 159–163 are covered by toe-01..04 as a group; steps 154–158 and layers L0–L10 have no card; plain-layer steps 185 and later also have none.
+- (c) proved / our reading / open on every card and claims match the registers: NOT VERIFIED. BOOK.md says the renderer specs are pending; nothing shows a claim-by-claim check against the registers.
+- (d) grayscale v4 lunar engine, EN then RU: PASS by the PR notes; cards were not each re-read this pass.
+- Bar: 1 player path n.a. · 2 shift PASS · 3 n.a. · 4 cult check PASS · 5 design: all 25 entries are «to-make», no card spec files · 6 Book on phone and desktop: FAIL (not walked as the Book).
+- Fix: slice 6 = cards for the onion L0–L10 and steps 154–158; card specs (*.card.yaml) so book_build lists them as draft not to-make; then steps 185+ as the plain layer grows; one claim-vs-register check line per card.
+- Decision (Evolver, row not frozen, Sasha is away until 2027-01-05): the Accept is read as «one card per plain-layer step, the onion first»; the judge re-opens after slice 6 and slice 7 (specs, Book view).
 
 ### 2026-12-27 02:10 MST · FAIL (first; slice 1 passes, the series is not done)
 Checked: PR [#982](https://github.com/alexanderkonst/evolver-grid-site/pull/982) files (docs/assets only: toe-05..08.png, BOOK.md, book.yaml); toe-05 read as an image; BOOK.md chapter list; book.yaml. Document check, no browser needed.
