@@ -53,6 +53,7 @@ companion: "docs/01-vision/universal_ontology_formalization.md, Step 215"
 | 27 | Хуаянь, сеть Индры (A33) | VII в. (Душунь, Фацзан) | целое в каждой части, отражённое без конца | §13.8; вложенность | «Within each jewel, simultaneously, is reflected the whole net» (Dushun) | 🟡 |
 | 28 | Кашмирский шиваизм, школа Спанда (A34, M22) | IX to XI в. | самоотражение сознания и есть пульсация; реальность как свет, знающий себя | L1 to L2; §15.6; §17.2; §19.3 | «by whose mere opening and shutting of the eye-lids there is the appearance and dissolution of the world» (*Spandakārikā* 1.1); «that which is conscious necessarily reflects on itself» (Dyczkowski 1987) | 🟡 (IEP ✅ в M22) |
 | 29 | Ибн Араби (A35) | XIII в. | чтобы увидеть себя, нужно зеркало | L1 | «the seeing of a thing, itself by itself, is not the same as its seeing itself in another, as it were in a mirror» (*Fuṣūṣ* 1) | 🟡 |
+| 29a | Суфийская традиция сердца (калб) | Коран, VII в.; суфийская разработка позже (⬜ датировка в исходнике не дана) | сердце, а не ум, как истинный фильтр между реальностью и восприятием; сердце как центр человека | центр холона человека; строка X в [toe_hole_map.md](./toe_hole_map.md) (Sasha 2026-12-27 13:15 CST: «Сердце - червоточина, центр холона человека как целого.») | «It is not the eyes that are blind, but blinded are the hearts in the chests» (Коран 22:46, по инфографике @saufiyvh «Reality → Heart → Perception») | 🟡 |
 
 ## 2. Мистики и независимые исследователи (XX век и позже)
 
