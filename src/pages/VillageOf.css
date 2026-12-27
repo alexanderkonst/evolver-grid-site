@@ -37,6 +37,7 @@
 .vo-count.is-over { color: var(--vl-ink); }
 .vo-error { margin: 0; font-family: var(--vl-mono); font-weight: 300; font-size: var(--vl-text-small); letter-spacing: 0.08em; color: var(--vl-ink); border-left: 1px solid var(--vl-accent); padding-left: 12px; }
 .vo-submit { align-self: flex-start; margin-top: 8px; cursor: pointer; }
+.vo-submit[aria-disabled="true"] { opacity: 0.45; }
 .vo-list { margin-top: 48px; }
 .vo-list ul { list-style: none; margin: 12px 0 0; padding: 0; }
 .vo-list li { border-bottom: 1px solid var(--vl-hair); }
