@@ -325,6 +325,14 @@ Checked: PR [#807](https://github.com/alexanderkonst/evolver-grid-site/pull/807)
 <a id="row-19"></a>
 ## Row 19 · Equilibrium clock: Sasha's final etalon, all places
 
+### 2026-12-27 12:20 MST · PASS (ninth pass, fix of FAIL #8 live)
+Checked: PR [#1011](https://github.com/alexanderkonst/evolver-grid-site/pull/1011) (merged 10:16, now live); live Village (/village), /equilibrium, /ru/village, /es/village, signed out, independent browser reviewer, desktop only (phone NOT walked).
+- **Crown tap box (FAIL #8, reason 1): fixed.** Real clicks at the knob centre and 22 px left, right, above, below all responded, at Village size and at /equilibrium; hit ring about 34×66 px (Village) and 60×65 px (/equilibrium).
+- **RU phrases on the small dial (reason 2): fixed.** /ru/village «после полнолуния», «празднование», «воскресенье обновление» clear of all weekday labels; ES clear too. Clearance is thin (2–3 px at Village size): a longer string would collide.
+- Crown not clipped by the screen edge (knob about 23 px from the edge; hit ring about 3 px). Rim words EQUILIBRIO / ЭКВИЛИБРИУМ present. Year ring is lit over the elapsed part (day 361 of 365, so almost the whole circle).
+- Note: builder did not run the Playwright e2e suite; /game/village is a 404, the map is /village (by design).
+- 1 · PASS. 2 · n.a. 3 · n.a. 4 · PASS. 5 · PASS. 6 · PASS on desktop; phone not walked.
+
 ### 2026-12-27 11:20 MST · DRAFT (fix of FAIL #8 read by code; PR #1011 is merged 10:16 MST but NOT on the live site, last publication 08:49 MST)
 Checked: PR [#1011](https://github.com/alexanderkonst/evolver-grid-site/pull/1011) diff (BiologicClock.tsx crownHit, centreLabelLimit, tests, before/after shots), live bundle index-NA5TFjDD.js (old build).
 - Crown tap box: by code the box is now centred on the crown head, 46…56 px wide and 64 px tall at any dial size, so a probe at ±22 px lands inside: looks right, unverified live.
@@ -1230,6 +1238,13 @@ Checked: PR [#993](https://github.com/alexanderkonst/evolver-grid-site/pull/993)
 <a id="row-8b"></a>
 ## Row 8b
 
+### 2026-12-27 12:20 MST · PASS (second pass)
+Checked: PR [#1010](https://github.com/alexanderkonst/evolver-grid-site/pull/1010) (merged 10:42, now live); live walk as a guest by an independent browser reviewer, desktop only (phone NOT walked, the review browser cannot resize), EN/RU/ES.
+- **The one FAIL #1 reason is fixed:** the English Learning screen (/game/learn) now reads «Learning» in H1, card and image-group label; /ru/game/learn «Обучение», /es/game/learn «Aprendizaje»; the place screen from the map pin reads LEARNING; page text search finds no «Academy» / «академи» on any of them.
+- Old links: /village/academy, /fmf (to /build/fmf), /build/fmf all land, no 404, no blank page. Pin names LIVE ROOM / LEARNING / CAFÉ as before. From home: 4 taps to the village map, 5th opens Learning.
+- Not blockers: village place screens use H2 with no H1; /village/academy tab title stays «The Digital Village»; old slugs (/academy/...) and course brand names «Founder Academy» stay English; Live Room pin badge «Fire: Learning».
+- Bar: 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS on desktop. 6 · PASS on desktop; phone not walked.
+
 ### 2026-12-27 09:25 MST · FAIL (first)
 Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-site/pull/931), [#966](https://github.com/alexanderkonst/evolver-grid-site/pull/966), [#1003](https://github.com/alexanderkonst/evolver-grid-site/pull/1003), site published 08:49 MST); [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md); live bundle has the new names; live walk by an independent browser reviewer, signed out, desktop only (phone NOT walked, browser cannot resize), EN/RU/ES.
 - **Inventory table: PASS.** Every place and room with key, names EN/RU, route, pane, element, what happens, product inside.
@@ -1258,10 +1273,26 @@ Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three lo
 <a id="row-33"></a>
 ## Row 33
 
+### 2026-12-27 12:20 MST · DRAFT (slice 1 live, walked; the row waits for slice 2)
+Checked: live /village/collectives in EN, RU, ES and the village map as a guest, desktop only.
+- The collective room is live (no redirect, no 404): members, «What we build», link «Open the shared forum»; RU and ES translated, no raw keys. Signed-out visitors see hard-coded demo content («Example collective», «Maya», «Leo»), no empty state and no Co-working button.
+- The map pin COLLECTIVE is «NOT OPEN YET» and does not open the room; Co-working is also closed, so no tap path from the map or Co-working reaches the room. No palapa on the beach yet.
+- This is slice 2's job (art and pin); not a FAIL count. Slice 2 must: open the room from the pin, show the empty state with a real Co-working link for guests, label demo content as an example.
+
 ### 2026-12-27 10:50 MST · DRAFT (slice 1 only; not a FAIL count: the code is not on the live site)
 Checked: PR #1009 (CollectiveRoom.tsx, Matchmaking.tsx link, locales, spec), live site as a signed-out guest, live bundle.
 - Live walk: /village/collectives redirects to the village map; the COLLECTIVE place is «NOT OPEN YET». The bundle has no CollectiveRoom chunk, so the slice is not published.
 - Code read: members, build line and forum link, empty state with a Co-working button, RU strings plain. The PR body says «Independent judge PASS»: that claim is not a judge verdict of this file and is not counted.
 - Contract a (palapa on the map), b (pin) are slice 2. Condition c (Co-working stays) is kept by the code (link from Co-working, text says partners are found there), unverified live.
 - Needs publication; then one live walk.
+
+<a id="row-34"></a>
+## Row 34 · Subtle animation of game locations and maps
+
+### 2026-12-27 12:20 MST · DRAFT (not counted as a FAIL: motion is in the live code, but a guest could not confirm it by eye)
+Checked: live CSS bundle (keyframes vl-haze-drift, vl-surf-shimmer, vl-coastal-spray-rise, vl-waterfall-spray-rise, vl-palm-sway, vl-palm-flicker, vl-chest-glow, vl-chest-open-glow, prefers-reduced-motion block and a hidden-tab pause all present; published 11:32 MST); VillageMapArt.css from main; live /village as a signed-out guest, independent browser reviewer, desktop only.
+- Reviewer, pairs of screenshots 4–12 s apart on the day skin: haze, surf shimmer, rock spray, palm sway NOT SEEN; gold light on /village/waterfall SEEN; chest bloom brighter in the second frame; palm night lights could not be assessed (no night skin switch signed out). The map looks unchanged, nothing flickers, no layer shifts outside the animated ones.
+- The motions are meant to be subtle, so «not seen» in screenshots is not proof of absence, and the night skin is not reachable by a guest.
+- Next judge pass needs a measurement: frame diffs of /village at 1 s steps inside each layer's box, and the lunar night skin on an account.
+- Bar: 1 · n.a. 2 · n.a. 3 · n.a. 4 · PASS. 5 · not confirmed. 6 · desktop only, not confirmed.
 
