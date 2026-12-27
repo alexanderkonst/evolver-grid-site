@@ -153,3 +153,50 @@ The shell calls the entry and reveal **Top Talent**, the board **Quest Board**, 
 The [map registry](../../../src/data/villagePlaces.ts), [rail and reverse pane lookup](../../../src/lib/railPlaces.ts), [level-1 controls](../../../src/components/game/SpacesRail.tsx), [Village pins](../../../src/pages/Village.tsx) and [shell selection](../../../src/components/game/GameShellV2.tsx) establish the entrances. The [static rooms](../../../src/data/placeRooms.ts) and [room resolver](../../../src/lib/placeRooms.ts) combine with the [board](../../../src/lib/questBoard.ts). All five Journey steps and five real-world quests also appear on the board. The deeper Oracle reading is an access rule, with no independent URL in the registry.
 
 The [shell rules](../../../src/lib/shellRoutes.ts) describe layout coverage. The [title rules](../../../src/lib/pageTitles.ts), [English](../../../src/locales/en/common.json), [Russian](../../../src/locales/ru/common.json) and [router](../../../src/App.tsx) supply labels and destinations. This is a source inventory. A registered route alone does not establish live access.
+
+## Slice 2 · done
+
+The rail shares the Village name. The key stays `fire-circle` and the destination stays `/build/fmf`.
+
+| File | Key | Old | New |
+|---|---|---|---|
+| src/components/game/SectionsPanel.tsx | founder-mastermind.label | FMF | Live Room |
+| src/components/game/__tests__/fireEarthFaces.test.tsx | Fire face | FMF | Live Room |
+| src/data/journeyModules.ts | village.module.mastermind.link | Open the FMF page | Open the Live Room |
+| src/data/villagePlaces.ts | fire-circle.name | FMF | Live Room |
+| src/data/villagePlaces.ts | village.live.fire-circle | Live now: FMF, Monday to Wednesday. | Live Room is open Monday to Wednesday. |
+| src/data/villagePlaces.ts | village.place.fire-circle.line | Your FMF circle. | Your live session. |
+| src/lib/__tests__/instrumentRitual.test.ts | instrument.ritual.line.fire | Fire is lit. Learning and FMF are open to you. | Fire is lit. Learning and the Live Room are open to you. |
+| src/lib/__tests__/mastermindRoute.test.ts | /build/fmf | FMF | Live Room |
+| src/lib/__tests__/pageTitles.test.ts | /build/fmf | FMF | Live Room |
+| src/lib/__tests__/railPlaces.test.ts | /build/fmf | FMF | Live Room |
+| src/lib/pageTitles.ts | /build/fmf | FMF | Live Room |
+| src/locales/en/common.json | familiar.map.do.fire-circle | Join your FMF circle. | Enter the Live Room. |
+| src/locales/en/common.json | fmfPage.seoTitle | FMF: {{tagline}} \| Find Your Top Talent | Live Room: {{tagline}} \| Find Your Top Talent |
+| src/locales/en/common.json | instrument.ritual.line.fire | Fire is lit. Learning and FMF are open to you. | Fire is lit. Learning and the Live Room are open to you. |
+| src/locales/en/common.json | rail.build.founderMastermind.label | FMF | Live Room |
+| src/locales/en/common.json | village.live.fire-circle | Live now: FMF, Monday to Wednesday. | Live Room is open Monday to Wednesday. |
+| src/locales/en/common.json | village.module.mastermind.link | Open the FMF page | Open the Live Room |
+| src/locales/en/common.json | village.place.fire-circle.line | Your FMF circle. | Your live session. |
+| src/locales/en/common.json | village.place.fire-circle.name | FMF | Live Room |
+| src/locales/en/common.json | waterFace.fmf.go | Open FMF | Open the Live Room |
+| src/locales/es/common.json | familiar.map.do.fire-circle | Únete a tu círculo FMF. | Entra en la Sala en vivo. |
+| src/locales/es/common.json | fmfPage.seoTitle | FMF: {{tagline}} \| Find Your Top Talent | Sala en vivo: {{tagline}} \| Find Your Top Talent |
+| src/locales/es/common.json | instrument.ritual.line.fire | El Fuego se enciende. Aprendizaje y FMF están abiertos para ti. | El Fuego se enciende. Aprendizaje y la Sala en vivo están disponibles para ti. |
+| src/locales/es/common.json | rail.build.founderMastermind.label | FMF | Sala en vivo |
+| src/locales/es/common.json | village.live.fire-circle | En vivo ahora: FMF, de lunes a miércoles. | La Sala en vivo está abierta de lunes a miércoles. |
+| src/locales/es/common.json | village.module.mastermind.link | Abrir la página de FMF | Abrir la Sala en vivo |
+| src/locales/es/common.json | village.place.fire-circle.line | Tu círculo FMF. | Tu sesión en vivo. |
+| src/locales/es/common.json | village.place.fire-circle.name | FMF | Sala en vivo |
+| src/locales/es/common.json | waterFace.fmf.go | Abrir FMF | Abrir la Sala en vivo |
+| src/locales/ru/common.json | familiar.map.do.fire-circle | Присоединись к своему кругу FMF. | Войди в Живую комнату. |
+| src/locales/ru/common.json | fmfPage.seoTitle | FMF: {{tagline}} \| Find Your Top Talent | Живая комната: {{tagline}} \| Find Your Top Talent |
+| src/locales/ru/common.json | instrument.ritual.line.fire | Огонь зажёгся. Обучение и FMF открыты для тебя. | Огонь зажёгся. Тебе открыты Обучение и Живая комната. |
+| src/locales/ru/common.json | rail.build.founderMastermind.label | FMF | Живая комната |
+| src/locales/ru/common.json | village.live.fire-circle | Идёт сейчас: FMF, с понедельника по среду. | Живая комната открыта с понедельника по среду. |
+| src/locales/ru/common.json | village.module.mastermind.link | Открыть страницу FMF | Открыть Живую комнату |
+| src/locales/ru/common.json | village.place.fire-circle.line | Твой круг FMF. | Твоя встреча в прямом эфире. |
+| src/locales/ru/common.json | village.place.fire-circle.name | FMF | Живая комната |
+| src/locales/ru/common.json | waterFace.fmf.go | Открыть FMF | Открыть Живую комнату |
+| src/modules/familiar/possibilityMap.ts | fire-circle | Join your FMF circle. | Enter the Live Room. |
+| src/pages/Mastermind.tsx | fmfPage.seoTitle | FMF: ${FMF_TAGLINE} \| Find Your Top Talent | Live Room: ${FMF_TAGLINE} \| Find Your Top Talent |

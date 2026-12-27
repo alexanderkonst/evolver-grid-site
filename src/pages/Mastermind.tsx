@@ -87,7 +87,7 @@ const MASTERMIND_COPY = {
   distinctionLink: "See the Private Session",
   bridgeLead: "Not sure yet?",
   bridgeLink: "Watch the short talk, ask My AI, and decide",
-  seoTitle: `FMF: ${FMF_TAGLINE} | Find Your Top Talent`,
+  seoTitle: `Live Room: ${FMF_TAGLINE} | Find Your Top Talent`,
   seoDescription: `${FMF_TAGLINE}. Next: ${formatFmfDates(NEXT_FMF)}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients.`,
 } as const;
 
