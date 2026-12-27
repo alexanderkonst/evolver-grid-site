@@ -4,6 +4,8 @@ Sasha 2026-12-24 15:03 CST asked for «строгость, четкая посл
 
 Order key (Sasha 2026-12-27 12:32 CST, principle [O], methodological): [Principle of the first seam](./toe_first_seam_principle.md): every seam resolved close to the first act gives the most value; work from both ends. New seam 159 S_pre (row «pre»).
 
+Problem map (draft, Evolver, 2026-12-27, on Sasha's request 14:11 CST «Да, давай сделаем такую карту»): [toe_problem_map.md](./toe_problem_map.md) (RU [toe_problem_map_ru.md](./toe_problem_map_ru.md)), 45 rows P1–P45: our seams and the key open problems of physics and mathematics (Hilbert, Clay, Smale, Ginzburg, physics list) in one list ordered by the first-seam principle; 17 coincidences marked ⚡ (e.g. S_couple ↔ hierarchy problem, S_bind ↔ Yang–Mills mass gap, S_dimstop ↔ why 3+1, S_pre ↔ why something rather than nothing); top 10 for the next quarter. Solves none; closes no seam here.
+
 | # | Transition | Carried by | Status | Hole |
 |---|---|---|---|---|
 | pre | something in nothing → the point that turns to itself (before L0) | vision §19.1 step 0, §19.2; [toe_first_seam_principle.md](./toe_first_seam_principle.md) 2.8 | [O] question, no reading | S_pre (seam 159, 2026-12-27): how something appears in nothing and why it turns to itself; L0 stays an axiom until a reading is stepped Status: **stays a seam by Sasha's decision; the very beginning is always a seam** (Sasha 2026-12-27 13:26 CST, verbatim: «Думаю что в самом начале всегда шов! И это гарантирует бесконечность исследования.»). Not a hole to close: it keeps the programme open-ended. Evolver [P]: analogous to Gödel-type limits (a system cannot fully ground its own first axiom), analogy only. |

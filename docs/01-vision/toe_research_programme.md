@@ -176,6 +176,8 @@ The full list is the hole map; the top of the queue is:
 
 Also: the **ledger** itself, open to inspection, and **how to falsify us**: pick any [P] row, check that its rule commit predates its comparison commit, and rerun the script; propose a new failure condition for any belt line; show that a derived number is a tautology or a fit.
 
+**Problem map** (draft, Evolver, 2026-12-27): the full ordered list of our open seams side by side with the key open problems of physics and mathematics, Hilbert-style, 45 rows with deciding numbers and failure conditions, plus a top 10: [toe_problem_map.md](./toe_problem_map.md).
+
 **The holes are the value** (Sasha, 2026-12-27 13:17 CST, verbatim): «У меня гора с плеч - сдвинул точку зрения с теории полной дыр на факт видения дыр как великую ценность этой теории!!!!» Comment, Evolver: an explicit, ordered map of open seams, each with its failure condition written in advance, is itself a contribution. Precedent: David Hilbert's 23 problems (1900; ten presented on 8 August 1900 at the International Congress of Mathematicians in Paris, the full list published afterwards), several of which shaped 20th-century mathematics. A well-posed list of what is not yet known can steer a field more than one more claimed answer.
 
 ## 9. Predecessors
