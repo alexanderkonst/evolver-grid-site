@@ -11,3 +11,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-26 19:45 | 8d / waterfall chest alt text | Build | 99.8 → 99.7 (0.70 used) | alt text fixed in EN/RU/ES locale files only, published 19:50 MST, live /village/waterfall verified |
 | 2026-12-26 20:25 | 35 / chest_keys migration | Build | 99.7 → ~99.5 | migration APPLIED (RLS on, chest_key_owner) |
 | 2026-12-26 20:28 | 28 / Excalibur stone always visible | Build | ~99.5 → 99.3 | ExcaliburView.tsx + en/ru/es locales; published 20:30 MST |
+| 2026-12-26 21:21 | 19 / BiologicClock judge-fix list | Build | 99.2 → 94.3 | one amber dot, 44px crown, moon inlay, Year ring, RU/ES strings; commit 7e265e7 (4 files only); published 21:25 MST |
