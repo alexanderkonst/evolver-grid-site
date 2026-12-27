@@ -10368,7 +10368,7 @@
     "2": "Media creciente",
     "3": "Casi llena",
     "4": "Luna llena",
-    "5": "Recién llena",
+    "5": "Pasada la llena",
     "6": "Media menguante",
     "7": "Menguante fina"
   },
@@ -10381,7 +10381,7 @@
       "2": "Media creciente",
       "3": "Casi llena",
       "4": "Luna llena",
-      "5": "Recién llena",
+      "5": "Pasada la llena",
       "6": "Media menguante",
       "7": "Menguante fina"
     },
