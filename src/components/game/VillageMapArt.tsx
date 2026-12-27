@@ -58,7 +58,7 @@ type LayerProps = {
 };
 
 const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: LayerProps) => {
-  const haze = light === "morning" || light === "golden" ? `/game/village/haze/${light}.webp` : null;
+  const haze = light === "morning" || light === "golden" ? `/game/village/haze/${light}.png` : null;
   const [mapReady, setMapReady] = useState(false);
   const [hazeReady, setHazeReady] = useState(false);
   const shown = !fade || (mapReady && (!haze || hazeReady));
