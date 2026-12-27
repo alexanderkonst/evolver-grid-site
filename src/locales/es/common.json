@@ -225,8 +225,8 @@
         "alt": "Una larga sala abovedada de coworking: escritorios de madera con lámparas de latón y laptops, pinturas de geometría sagrada en las paredes, luces colgantes y una ventana a la noche estrellada"
       },
       "fire-circle": {
-        "name": "FMF",
-        "line": "Tu círculo FMF.",
+        "name": "Sala en vivo",
+        "line": "Tu sesión en directo.",
         "alt": "Una sala con cúpula y un cuenco de fuego de latón en el centro, asientos estampados en círculo a su alrededor, altas columnas blancas, cristales y velas, y un óculo luminoso arriba"
       },
       "academy": {
@@ -270,7 +270,7 @@
       "town-hall": "Se abre con tu primera venta."
     },
     "live": {
-      "fire-circle": "En vivo ahora: FMF, de lunes a miércoles."
+      "fire-circle": "Sala en vivo abierta de lunes a miércoles."
     },
     "result": {
       "find-top-talent": "verás tu talento principal y conservarás tu personaje.",
@@ -382,7 +382,7 @@
           "fallbackResult": "Entro a FMF",
           "choiceQuestion": "¿Qué quieres que te dé FMF?",
           "choicePlaceholder": "Una oferta clara para mis primeros clientes",
-          "nextLink": "Abrir FMF"
+          "nextLink": "Abrir la Sala en vivo"
         }
       },
       "mastermind": {
@@ -392,7 +392,7 @@
         "verb": "Unirme a FMF",
         "task": "Únete a FMF en sus próximas fechas (lunes y miércoles, al inicio de un ciclo lunar). Cuando terminen las dos sesiones, vuelve y di que estuviste.",
         "didIt": "Estuve en FMF",
-        "link": "Abrir la página de FMF"
+        "link": "Abrir la Sala en vivo"
       },
       "mastery-practice": {
         "eyebrow": "Aprendizaje · Paso 10",
@@ -2548,7 +2548,7 @@
         "label": "Entrar a la cabina"
       },
       "founderMastermind": {
-        "label": "FMF"
+        "label": "Sala en vivo"
       },
       "playbook": {
         "label": "Playbook"
@@ -9986,7 +9986,7 @@
         "quest-board": "Elige tu próxima misión.",
         "cafe": "Conoce gente, por trabajo o simplemente.",
         "coworking": "Encuentra socios para el trabajo.",
-        "fire-circle": "Únete a tu círculo FMF.",
+        "fire-circle": "Entra en la Sala en vivo.",
         "academy": "Crece en lo que más importa.",
         "workshop": "Fundadores que construyen negocios únicos juntos.",
         "market": "Abre tu tienda.",
@@ -10219,7 +10219,7 @@
       "line": {
         "ether": "El Éter se enciende. El Portal de entrada está abierto para ti.",
         "water": "El Agua se enciende. El Café está abierto para ti.",
-        "fire": "El Fuego se enciende. Aprendizaje y FMF están abiertos para ti.",
+        "fire": "El Fuego se enciende. Aprendizaje y la Sala en vivo están abiertos para ti.",
         "earth": "La Tierra se enciende. El Colectivo está abierto para ti."
       }
     },
@@ -10348,7 +10348,7 @@
     "fmf": {
       "label": "Próximo FMF",
       "live": "FMF está en curso",
-      "go": "Abrir FMF"
+      "go": "Abrir la Sala en vivo"
     },
     "gathering": {
       "label": "Próximo encuentro en el Café",
@@ -10899,7 +10899,7 @@
     "bridgeLead": "¿Aún no lo tienes claro?",
     "bridgeLink": "Mira la charla corta, pregunta a Mi IA y decide",
     "circlesHeading": "Círculos de pares en el Café",
-    "seoTitle": "FMF: {{tagline}} | Find Your Top Talent",
+    "seoTitle": "Sala en vivo: {{tagline}} | Find Your Top Talent",
     "seoDescription": "{{tagline}}. Próximo: {{dates}}. Dos sesiones en vivo de 90 minutos y una semana de integración. Descubre dónde tu unicidad se cruza con el mercado y sal con una oferta clara para tus primeros clientes."
   },
   "consolePreview": {

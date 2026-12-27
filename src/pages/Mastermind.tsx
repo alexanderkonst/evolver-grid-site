@@ -48,9 +48,9 @@ const LISTED_CYCLES = 3;
 const UPCOMING_FMF = FMF_DATES.filter((d) => d.wednesday >= NEXT_FMF.wednesday).slice(0, LISTED_CYCLES);
 
 const MASTERMIND_COPY = {
-  eyebrow: `FMF · ${FMF_TAGLINE}`,
+  eyebrow: `Live Room · ${FMF_TAGLINE}`,
   // Slogan headline removed (Sasha 2026-10-30 22:43); `title` is the name, used for og:title only.
-  title: `FMF: ${FMF_TAGLINE}`,
+  title: `Live Room: ${FMF_TAGLINE}`,
   /** The product/method name, for the event schema and anywhere a name (not a promise) is needed. */
   productName: "FMF",
   promise:
@@ -87,7 +87,7 @@ const MASTERMIND_COPY = {
   distinctionLink: "See the Private Session",
   bridgeLead: "Not sure yet?",
   bridgeLink: "Watch the short talk, ask My AI, and decide",
-  seoTitle: `FMF: ${FMF_TAGLINE} | Find Your Top Talent`,
+  seoTitle: `Live Room: ${FMF_TAGLINE} | Find Your Top Talent`,
   seoDescription: `${FMF_TAGLINE}. Next: ${formatFmfDates(NEXT_FMF)}. Two live 90-minute sessions plus a week of integration. Find where your uniqueness meets the market and leave with a clear offer for your first clients.`,
 } as const;
 
@@ -128,12 +128,13 @@ const useFmfCopy = () => {
   const en = MASTERMIND_COPY;
   const f = (key: string, english: string, params?: Record<string, string>): string =>
     String(t(`fmfPage.${key}`, { defaultValue: english, ...params }));
+  const room = String(t("village.place.fire-circle.name", { defaultValue: "Live Room" }));
   const tagline = f("tagline", FMF_TAGLINE);
   const dates = (d: (typeof FMF_DATES)[number]) => formatFmfDates(d, i18n.language);
   return {
     dates,
-    eyebrow: `FMF · ${tagline}`,
-    title: `FMF: ${tagline}`,
+    eyebrow: `${room} · ${tagline}`,
+    title: `${room}: ${tagline}`,
     productName: en.productName,
     promise: f("promise", en.promise),
     formatLabel: f("formatLabel", en.formatLabel),

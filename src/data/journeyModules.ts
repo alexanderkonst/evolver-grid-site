@@ -264,7 +264,7 @@ export const JOURNEY_MODULES: JourneyModuleDef[] = [
       doneWhen: "you took part in FMF, Monday and Wednesday.",
       task: "Join FMF on its next dates (Monday and Wednesday, at the start of a moon cycle). When both sessions are over, come back and say you were there.",
       didIt: "I joined FMF",
-      link: { to: "/build/fmf", label: "Open the FMF page" },
+      link: { to: "/build/fmf", label: "Open the Live Room" },
     },
     outro: {
       done: "Done · You joined FMF",
