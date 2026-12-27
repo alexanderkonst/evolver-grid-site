@@ -390,6 +390,16 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2026-12-27 13:13 CST: January: Hall of Fame part 6, the chain of predecessors of the One Act programme (Sasha, verbatim: «Мне очень нравятся все твои добавления и понимания!!! Очень круто!!! Давай задокументируем в максимально релевантные места!!! Включая предшественников! Мне пришло что само приведение предшественников в одну цепочку это удивительная вещь, мы создаем шестую часть нашего hall of fame по сути! Я кайфую, это так круто! Жду момента когда мы начнем все это коммуницировать. В чем ценность такого hall of fame / цепочки? Как его можно визуализировать чтобы включить как модульность, так и вложенность? Собсно я уже знаю. По слою за раз показывая, и показывая последовательность ключевых модулей этого слоя. Кайф!!! Запиши это как задачу на январь.» then «В роадмэп»)
+
+Status: captured, January 2027. Not in the December sequence. Kind: Sasha's plan (visualisation rule is his words). Card: [J-HOF6](../tasks/J-HOF6.md) (draft).
+
+- **What:** Hall of Fame part 6 = the chain of predecessors of the One Act programme (63 to our knowledge, rows 1 to 62 and 29a of [toe_predecessors.md](../01-vision/toe_predecessors.md)); value of the chain in [toe_research_programme.md](../01-vision/toe_research_programme.md) §9.
+- **Visualisation (Sasha's rule):** shows both modularity and nesting: one layer at a time, and within each layer the sequence of its key modules. Empty links (layers or steps with no predecessor) stay visible as open seams.
+- **Where:** inside the Hall of Fame of Town Hall (row 32). Parts 1 to 5 of the Hall of Fame are not written down anywhere in the repo yet *(Evolver, 2026-12-27: row 32 and card R32 define only Hall of Fame v0 = accepted shifts from the shifts register)*; Sasha names them.
+- **Gate:** communication or publication only on Sasha's fresh yes.
+- **Accept:** one page or view where a reader picks a layer (L0 to L10 and the sacred-geometry sequence) and sees its key modules in order, each with its predecessors, date, source and check mark from toe_predecessors.md; every one of the 63 rows appears in exactly one layer; empty links shown; RU, EN, ES.
+
 ### 2026-12-26 20:34 CST: January: monthly lunar calendar of collective events (Sasha, verbatim: «На январь давай добавим задачу создать ежемесячный календарь событий коллектива: хочу сделать вебинар по уникальности, потом воркшоп двухдневный по уникальному бизнесу, и затем месячный контейнер по коммерческой готовности бизнеса и продакт маркет фиту и продажам. Месячный контейнер хочу начать с начала цикла луны. То есть после фазы празднования. Посчитай какой это день. Вроде 29-е? Думаю это прямо хорошо ложится, я могу сделать первые два ивента значит в середине января и 20-х числах. И затем повторять это каждый лунный цикл. Такой мой план. Предложи даты на январь и февраль и поставь в роадмэп их.»)
 
 Status: captured, January 2027. Dates proposed by Evolver 2026-12-26 20:40 CST *(guess, Evolver)*, wait for Sasha's ok. Kind: Sasha's plan.

@@ -170,9 +170,15 @@ The full list is the hole map; the top of the queue is:
 
 Also: the **ledger** itself, open to inspection, and **how to falsify us**: pick any [P] row, check that its rule commit predates its comparison commit, and rerun the script; propose a new failure condition for any belt line; show that a derived number is a tautology or a fit.
 
+**The holes are the value** (Sasha, 2026-12-27 13:17 CST, verbatim): «У меня гора с плеч - сдвинул точку зрения с теории полной дыр на факт видения дыр как великую ценность этой теории!!!!» Comment, Evolver: an explicit, ordered map of open seams, each with its failure condition written in advance, is itself a contribution. Precedent: David Hilbert's 23 problems (1900; ten presented on 8 August 1900 at the International Congress of Mathematicians in Paris, the full list published afterwards), several of which shaped 20th-century mathematics. A well-posed list of what is not yet known can steer a field more than one more claimed answer.
+
 ## 9. Predecessors
 
 `docs/01-vision/toe_predecessors.md` (Step 215, commit d854247) names 43 thinkers and traditions who, to our knowledge, saw a move of our chain before us: from the Pythagoreans, Heraclitus, Plotinus, Grosseteste, Cusanus, Böhme, Leibniz and Kashmir Shaivism to Spencer-Brown and Varela, Arthur M. Young, Gurdjieff, Teilhard de Chardin, Whitehead and Bohm, Langan. A predecessor by meaning is not a proof: it is named, not built into the chain. Proven results used as bricks are named in their own steps (193 to 230). It also lists warnings: Kepler's nested solids, the Titius-Bode rule, Newton's seven colours, Heim's mass formula, models that matched numbers and then broke. **Novelty is claimed only for the synthesis** (Sasha 2026-12-19 01:57 MST: «новизна в невиданном синтезе, еще и с включением мистического инсайта»): to our knowledge no earlier work joins stepwise physics with stated assumptions, a one-line founding act, accepted theories assembled, and mystical insight recorded verbatim, in one marked chain.
+
+**Value of the chain (Evolver, 2026-12-27; Sasha asked «В чем ценность такого hall of fame / цепочки?»).** (1) The chain of people itself follows the nesting law: each predecessor saw one layer or one step, and laid in order they rebuild the chain from the act to matter. (2) It maps where our work is new: links with no predecessor are exactly the open seams, and the joining of all links into one marked chain is the synthesis itself. (3) It protects against ridicule: the same questions were asked by Kepler, Pauli, Kelvin, Dirac and Wheeler; their failures (nested solids, vortex atoms in the ether, varying G) are our lessons and guards. (4) It invites researchers and mystics to the neighbouring seam: whoever stands next to an empty link sees where to work.
+
+**The chain as the sixth part of the Hall of Fame** (Sasha, 2026-12-27 13:13 CST, verbatim): «Мне пришло что само приведение предшественников в одну цепочку это удивительная вещь, мы создаем шестую часть нашего hall of fame по сути! … Как его можно визуализировать чтобы включить как модульность, так и вложенность? Собсно я уже знаю. По слою за раз показывая, и показывая последовательность ключевых модулей этого слоя.» Task for January 2027 in `docs/02-strategy/roadmap.md`; nothing is communicated before Sasha's fresh yes. On 2026-12-27 19 rows were added (44 to 62: Reichenbach, Lakatos, Hilbert, Weyl, Dirac, Kelvin, Rañada, Irvine and Bouwmeester, Pauli and Jung, Wheeler, Mandelbrot, Euclid, Fuller, Critchlow, Lawlor, Schneider, Coxeter, Drunvalo Melchizedek, Gilbert); with row 29a (Sufi heart, added the same day) 63 in all.
 
 ## 10. Stance
 
@@ -184,3 +190,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 
 ## Changes
 - v0.1 (2026-12-27): first draft by Evolver on Sasha's request of 12:32 CST.
+- v0.2 (2026-12-27): §8 «holes are the value» (Sasha 13:17 CST) with the Hilbert precedent; §9 value of the chain and the chain as Hall of Fame part 6 (Sasha 13:13 CST); predecessors 43 → 63.
