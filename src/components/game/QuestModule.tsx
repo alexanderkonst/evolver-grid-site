@@ -183,7 +183,7 @@ const QuestFlow = ({ module }: { module: JourneyModuleDef }) => {
       <>
         {readiness ? (
           <p className="mf__fact" data-testid="j8-next-fmf">
-            <Link to={questRoute("mastermind")}>{tr(t, "village.module.webinar.outro.nextLink", "Open FMF")} →</Link>
+            <Link to={questRoute("mastermind")}>{tr(t, "village.module.webinar.outro.nextLink", "Open the Live Room")} →</Link>
           </p>
         ) : null}
         {offerSave ? <GuestSaveCard next={questRoute(module.id)} /> : null}

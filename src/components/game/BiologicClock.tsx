@@ -695,7 +695,7 @@ export const litFinishes = (finish: Finish): readonly Finish[] => [finish];
  * grows inward over the rim for the rest.
  */
 export const crownHit = (unitPx: number): { x: number; y: number; w: number; h: number } => {
-  const u = Math.max(0.25, unitPx);
+  const u = Math.max(0.01, unitPx);
   const spanPx = (CROWN.headX1 - (CROWN.dotX - CROWN.socketR)) * u;
   const wPx = Math.min(CROWN.hitPxMaxW, Math.max(CROWN.hitPxMinW, Math.ceil(spanPx + 1)));
   const outPx = Math.max(0, Math.min(CROWN.hitOutPx, wPx - spanPx));
@@ -813,14 +813,14 @@ const FinishCrown = ({
   // not on the dial's SVG; the dial-sized SVG inside is shifted back so the crown and the dots keep their place in the 200-unit drawing.
   const buttonStyle: CSSProperties = {
     left: `${f((hit.x / 200) * 100)}%`, top: `${f((hit.y / 200) * 100)}%`, width: `${f((hit.w / 200) * 100)}%`, height: `${f((hit.h / 200) * 100)}%`,
-    right: "auto", bottom: "auto",
+    right: "auto", bottom: "auto", minWidth: 44, minHeight: 44, zIndex: 7, pointerEvents: "auto",
   };
   const svgStyle: CSSProperties = {
     left: `${f((-hit.x / hit.w) * 100)}%`, top: `${f((-hit.y / hit.h) * 100)}%`, width: `${f((200 / hit.w) * 100)}%`, height: `${f((200 / hit.h) * 100)}%`,
   };
   const lit = litFinishes(finish);
   const svg = (
-    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false" style={onCycle ? svgStyle : undefined}>
+    <svg className="bio-clock__crown-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false" style={onCycle ? { ...svgStyle, pointerEvents: "none" } : undefined}>
       <defs>
         {/* the cylinder, shaded across its width: dark edge, pewter body, dark edge (the picture's knurled sides) */}
         <linearGradient id={`bc-crown-metal-${uid}`} x1="0" y1="0" x2="1" y2="0">
@@ -871,7 +871,7 @@ const FinishCrown = ({
             data-cy={f(y)}
           >
             <circle className="bio-clock__crown-socket" cx={f(CROWN.dotX)} cy={f(y)} r={f(CROWN.socketR - 0.25)} fill="#15161a" stroke="#9a8d6a" strokeWidth={0.5} />
-            <g className="bio-clock__crown-glow">
+            <g className="bio-clock__crown-glow" style={{ display: isLit ? undefined : "none", transition: "none" }}>
               <circle className="bio-clock__crown-halo" cx={f(CROWN.dotX)} cy={f(y)} r={3.6} fill={`url(#bc-crown-halo-${uid})`} fillOpacity={0.45} />
               <circle className="bio-clock__crown-gem" cx={f(CROWN.dotX)} cy={f(y)} r={f(CROWN.socketR - 0.4)} fill={`url(#bc-dot-lit-${uid})`} stroke="#c9a25a" strokeWidth={0.3} />
             </g>
@@ -906,7 +906,7 @@ const FinishCrown = ({
       </g>
 
       {onCycle && (
-        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} fill="transparent" />
+        <rect className="bio-clock__crown-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} fill="transparent" style={{ pointerEvents: "none" }} />
       )}
       <rect className="bio-clock__crown-focus" x={f(CROWN.stemX0 - 1.2)} y={f(top - 1.6)} width={f(CROWN.headX1 - CROWN.stemX0 + 2.4)} height={headH + 3.2} rx={2.4} fill="none" stroke="rgb(217, 209, 180)" strokeWidth={1.2} />
     </svg>
@@ -1164,6 +1164,7 @@ export const BiologicClockFace = ({
   // The ONE moon: read here, from `nowMs`, by the one engine call. Whatever snapshot the caller cached, the dial never shows another phase.
   const lunar = getLunarState(nowMs);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [yearHovered, setYearHovered] = useState(false);
   // L-12 (§0): what is lit is what has PASSED. The Year from the birthday (null for a guest), the Week from Monday 00:00 local, the Moon from Intending.
   const yearLived = yearLivedTurn(nowMs, birthday);
   const hasBirthday = yearLived !== null;
@@ -1206,6 +1207,7 @@ export const BiologicClockFace = ({
   const dayWordAt = (i: number) => String(t(`village.clock.dayWord.${mod(i, 7)}`, { defaultValue: phaseWord(weekDay(i).energy) }));
   const dayWord = dayWordAt(dayOfWeek.segmentIndex);
   const moonName = moonPhaseName(lunar.phase.name, t);
+  const weekdayShort = (i: number) => fmt(`village.clock.weekdayShort.${i}`, ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]);
 
   // ── Centre words v8: the name regular and the energy bold, four lines, the size of 5% of the dial and never under 12 px ──
   const weekColour = WEEK_COLOURS[weekNow]; // tracks and glows: the pure chakra colour
@@ -1220,6 +1222,7 @@ export const BiologicClockFace = ({
   const yearName = hasBirthday ? fmt(`village.clock.season.${season(seasonNow).name}`, season(seasonNow).name) : "";
   const yearInvite = fmt("village.clock.yearEmpty", "Add your birthday to see your year");
   const yearAddress = fmt("village.clock.yearFrom", "Your year, from your birthday");
+  const yearTooltip = birthdayLoading ? "" : hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress;
 
   // The dial is a control only for a signed-in player with no birthday yet: a tap opens the birthday prompt. Otherwise it is a static group (no view toggle, L-11).
   const askBirthday = !hasBirthday && !birthdayLoading ? onAskBirthday : undefined;
@@ -1249,7 +1252,7 @@ export const BiologicClockFace = ({
     }),
     ...PLANETARY_DAYS.map((d, i) => {
       const [x, y] = polar(RING.week, (i + 0.5) / 7);
-      const r = i === weekNow ? PLANET_R_NOW : PLANET_R;
+      const r = i === weekNow && d.planet !== "Sun" ? PLANET_R_NOW : PLANET_R;
       return { x, y, r: d.planet === "Saturn" ? r * 1.3 : r };
     }),
   ];
@@ -1327,12 +1330,22 @@ export const BiologicClockFace = ({
         </g>
 
         {/* ── Year (L-15): the outer cycle, a thin track on the rim, lit from the birthday at 12 clockwise to now (the part lived) ── */}
+        <g
+          onMouseEnter={(e) => { e.stopPropagation(); setYearHovered(true); }}
+          onMouseLeave={() => setYearHovered(false)}
+          onFocus={() => setYearHovered(true)}
+          onBlur={() => setYearHovered(false)}
+          tabIndex={0}
+          aria-label={yearTooltip}
+        >
         <YearRing
           lived={yearLived}
           halo={yearHalo}
           uid={uid}
-          title={birthdayLoading ? undefined : hasBirthday ? `${yearAddress}: ${yearName}` : onAskBirthday ? yearInvite : yearAddress}
+          title={yearTooltip || undefined}
         />
+        <circle cx={C} cy={C} r={YEAR.r} fill="none" stroke="transparent" strokeWidth={10} pointerEvents="stroke" />
+        </g>
 
         {/* ── Moon: 8 segments (Fading Half, phase 1, at the top, clockwise to Past Full), each as bright as the phase is lit.
             Issue #656, L-12, L-13: only what has PASSED is lit (12 o'clock up to now), about 25% brighter than the picture; everything ahead of now is dark. ── */}
@@ -1388,7 +1401,10 @@ export const BiologicClockFace = ({
             const [x, y] = polar(isNow ? RING.moon - MOON_NOW_INWARD : RING.moon, (i + 0.5) / 8);
             return (
               <g key={i} data-moon-segment={i} data-moon-phase={phase} className={`bio-clock__moon is-${moonSeg(i)}`}>
-                {isNow && <circle cx={f(x)} cy={f(y)} r={MOON_R_NOW} fill={`url(#bc-glow-moon-${uid})`} />}
+                {isNow && <>
+                  <circle cx={f(x)} cy={f(y)} r={MOON_R_NOW + 1} fill={URUSHI} stroke={WIRE} strokeWidth={0.8} data-current-moon-inlay="" />
+                  <circle cx={f(x)} cy={f(y)} r={MOON_R_NOW} fill={`url(#bc-glow-moon-${uid})`} />
+                </>}
                 <MoonAt x={x} y={y} r={isNow ? MOON_R_NOW : MOON_R} phaseIndex={phase} elongationDeg={isNow ? moonElongation : undefined} />
               </g>
             );
@@ -1398,8 +1414,8 @@ export const BiologicClockFace = ({
             const isToday = i === weekNow;
             return (
               <g key={d.name} data-week-segment={i} className={`bio-clock__planet is-${weekSeg(i)}`}>
-                {isToday && <circle cx={f(x)} cy={f(y)} r={PLANET_R_NOW * 1.7} fill={`url(#bc-glow-week-${uid})`} />}
-                <PlanetAt x={x} y={y} r={isToday ? PLANET_R_NOW : PLANET_R} planet={d.planet} uid={uid} />
+                {isToday && d.planet !== "Sun" && <circle cx={f(x)} cy={f(y)} r={PLANET_R_NOW * 1.7} fill={`url(#bc-glow-week-${uid})`} />}
+                <PlanetAt x={x} y={y} r={isToday && d.planet !== "Sun" ? PLANET_R_NOW : PLANET_R} planet={d.planet} uid={uid} />
               </g>
             );
           })}
@@ -1414,6 +1430,12 @@ export const BiologicClockFace = ({
         </g>
 
       </svg>
+        <div data-ring="weekday-labels" aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 4, color: style.ink, fontFamily: "Philosopher, Georgia, serif" }}>
+          {PLANETARY_DAYS.map((d, i) => {
+            const [x, y] = polar(RING.week - 12, (i + 0.5) / 7);
+            return <span key={d.name} data-weekday-label={i} style={{ position: "absolute", left: `${x / 2}%`, top: `${y / 2}%`, transform: "translate(-50%, -50%)", fontSize: Math.max(8, dialPx * 0.03), lineHeight: 1 }}>{weekdayShort(i)}</span>;
+          })}
+        </div>
         {/* The word ring, above the dial's SVG so the lit moon segment cannot wash it out (decoration only, no taps) */}
         <ClayLayers finish={finish} brightness={light.brightness} part="word" />
         <img
@@ -1432,6 +1454,7 @@ export const BiologicClockFace = ({
           label={fmt("village.clock.finish", "Clock finish: {{name}}. Tap for next", { name: fmt(`village.clock.finishName.${finish}`, style.name) })}
           onCycle={onCycleFinish}
         />
+        {yearHovered && yearTooltip && <div role="tooltip" data-testid="clock-year-tooltip" style={{ position: "absolute", right: 0, bottom: "100%", zIndex: 8, maxWidth: 260, padding: "6px 10px", borderRadius: 6, background: "#070b16", color: "#fff4dc", fontSize: 13, pointerEvents: "none" }}>{yearTooltip}</div>}
         {openIcon && <OpenIcon label={fmt("village.clock.open", "Open Equilibrium")} />}
       </div>
       </div>
