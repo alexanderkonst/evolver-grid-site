@@ -306,12 +306,16 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act: Theory of Everything (chapter pending, 4 draft cards, 2026-12-24)
-Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Not yet in book.yaml; wiring and the full series are roadmap row 36. Source text: [universal_ontology_plain.md](../../01-vision/universal_ontology_plain.md).
+### One Act (Theory of Everything) · chapter 6 · 8 draft cards
+Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–08 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
 - [Two Kinds of Centre](book/one-act/toe-04.png) · stillness (field zero) and source (field unbounded); is the centre both? · status: draft
+- [Two Ways to Wobble](book/one-act/toe-05.png) · step 164 · six beads on a sphere and two ways to change shape · status: draft
+- [The Whole Frame Breathes](book/one-act/toe-06.png) · step 165 · twelve springs and the fastest vibration · status: draft
+- [A Test Set in Advance](book/one-act/toe-07.png) · step 166 · a saddle and a test of two cosmological claims · status: draft
+- [A Swing Near the Top](book/one-act/toe-08.png) · step 167 · a swing and the time spent near maximum volume · status: draft
 
 Private, not in this book (evolver-private-ledger): client book "The Crossing" (Gleb, 62 cards), Gleb's gains (3), cash-flow card.
 
