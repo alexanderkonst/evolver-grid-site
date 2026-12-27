@@ -748,6 +748,17 @@ Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784)
 <a id="row-21"></a>
 ## Row 21 · Course packaging etalon: Intro and Outro for every course
 
+### 2026-12-27 13:10 MST · PASS (slice: Nature Intro and Outro scripts; videos and the other courses not judged)
+Checked: PR [#1018](https://github.com/alexanderkonst/evolver-grid-site/pull/1018) (merged 12:12 MST, issue #1017; 3 docs files): [intro-script.md](../courses/nature/intro-script.md), [outro-script.md](../courses/nature/outro-script.md), 2 lines in [course-packaging.md](../templates/course-packaging.md). Docs only, checked as a document and by script.
+
+- **Contract** (issue #1017: both scripts exist, each with shift line, rating and question in RU/EN/ES; only docs/ files change): **PASS.** Only docs/ files changed; no touch of supabase/functions/mcp/index.ts. Shift in rule 11 form in three languages in both files; rating 1–10 and the «own words» question in RU/EN/ES; shift placed on the tree (U5 / T6) with citation of player-path Q8 and an honest gap note.
+- Length: Intro 188/226/220 words (about 75–104 s), Outro 133/167/162 words (about 53–77 s); both under the 2-minute cap.
+- Links: all cited files (etalon, player-path, growth-tree, uniqueness-line, nature_mini_training, nature.ts) return 200; scripts linked back from course-packaging.md (queue table), pair files link each other. Not orphans.
+- Honesty: marked DRAFT, unsigned; Sasha's signature gate before any video kept; the shift line labelled as Evolver's proposal; open questions in a table with defaults.
+- **1 · Player path and quests: PASS.** Placed on U5/T6, with the reasoning. **2 · Shifts on the skill tree: PASS.** **3 · Hidden initiation: PASS** (no word «initiation» in player text). **4 · Cult check: PASS** (plain questions). **5 · Design to the etalon bar: PASS (docs).** **6 · Live walk: n.a., docs only.**
+- **Row status:** PASS covers the Nature scripts slice only. The row is not «done»: no video, no player-facing packaging, nine other courses wait.
+- Minor: Intro is ~105 s only in EN; recorded cut still needs ffprobe check (the file says so).
+
 ### 2026-12-19 19:28 MST · PASS (etalon part only; Intro/Outro videos not judged, they wait for the ten courses)
 Checked: PR [#786](https://github.com/alexanderkonst/evolver-grid-site/pull/786) (merged 19:12 MST): [course-packaging.md](../templates/course-packaging.md) (303 lines), edits to template-router, registry, templates README, course-as-app, course-update, `public/etalons.json`. Docs only. The row has no entry in the contracts file; the judge read the contract from the etalon (its own rule 11 line, matching the row's Accept) and says so.
 
