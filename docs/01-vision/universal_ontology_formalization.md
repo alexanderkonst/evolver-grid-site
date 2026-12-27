@@ -12816,6 +12816,7 @@ Source: Sasha 2026-12-26 20:53 CST, answer to seam 153 S_target, verbatim (recor
 156. **S_count** (Steps 232, 233): under reading A the size step between levels is a count of cells per whole (size ratio ~ N^(1/3)); what sets N level by level (the measured ladder needs q_n from 20 to 85 000).
 157. **S_cascade** (Step 232): direction of the generative cascade of reading B: the first pulse is in the limit point (smallest) and is «самое большое цунами» (largest in effect); which way it runs in size.
 158. **S_firststep** (Step 233): Sasha's list puts black-white hole and elementary particle one level apart, but Planck length to proton is a factor 5·10^19 (the hierarchy problem); either hidden levels lie between them or the hole of that list is not Planck-sized.
+159. **S_pre** (2026-12-27, [Principle of the first seam](./toe_first_seam_principle.md) point 2.8): how something appears in nothing, and why it turns to itself. Source [O]: vision §19.1 step 0 («То есть что-то в ничем.»), §19.2 («самоосознавания нет, и вдруг оно есть»). Before L0 (kept an axiom by Step 214.3); no [M] or [P] reading yet, any reading enters as [P] with a failure condition written first.
 
 ## Sources
 
