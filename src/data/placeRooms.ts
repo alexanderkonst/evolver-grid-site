@@ -61,7 +61,7 @@ export const PLACE_ROOMS: Partial<Record<VillagePlaceKey, readonly StaticRoom[]>
     { id: "messages", name: "Messages", to: "/game/collaborate/messages", result: "your conversations with partners" },
   ],
   academy: [
-    { id: "academy", name: "Academy", to: "/game/learn", result: "the courses of the Academy" },
+    { id: "academy", name: "Learning", to: "/game/learn", result: "the courses" },
     { id: "dormant-potential", name: "Your Unfolding Potential", to: COURSE_PATH, result: "a course that wakes your dormant potential" },
     { id: "consciousness-meets-science", name: "Consciousness Meets Science", to: CMS_COURSE_PATH, result: "a course where consciousness meets science" },
     { id: "nature", name: "Nature", to: NATURE_COURSE_PATH, result: "a mini-training that aligns you with natural rhythms" },

@@ -30,7 +30,7 @@ const titleRules: TitleRule[] = [
   { match: (path) => path.startsWith("/game/learn/genius-assessment"), title: "Character Creation" },
   { match: (path) => path.startsWith("/game/learn/qol-assessment") || path.startsWith("/game/learn/qol-results"), title: "Save Point / Level" },
   { match: (path) => path.startsWith("/game/learn/paths"), title: "Skill Tree" },
-  { match: (path) => path === "/game/learn" || path.startsWith("/game/learn/"), title: "Training" },
+  { match: (path) => path === "/game/learn" || path.startsWith("/game/learn/"), title: "Learning" },
   { match: (path) => path === "/built-by-you/commercial-os", title: "Commercial OS" },
   // Day 55 (Sasha 2026-04-29): tab titles aligned with the new nav
   // vocabulary (noun cores of the action+outcome phrases).
@@ -50,13 +50,13 @@ const titleRules: TitleRule[] = [
   { match: (path) => path === "/contact", title: "Contact" },
   { match: (path) => path === "/start", title: "Onboarding" },
   { match: (path) => path.startsWith("/quality-of-life-map"), title: "Quality of Life" },
-  { match: (path) => path.startsWith("/game/transformation"), title: "Training" },
+  { match: (path) => path.startsWith("/game/transformation"), title: "Learning" },
   { match: (path) => path.startsWith("/game/marketplace/shop"), title: "Shop" },
   { match: (path) => path.startsWith("/game/marketplace"), title: "Market" },
   { match: (path) => path.startsWith("/game/teams"), title: "Co-working" },
   { match: (path) => path.startsWith("/game/matches"), title: "Co-working" },
   { match: (path) => path.startsWith("/game/collaborate"), title: "Co-working" },
-  { match: (path) => path.startsWith("/game/events"), title: "Gatherings" },
+  { match: (path) => path.startsWith("/game/events"), title: "Café" },
   { match: (path) => path.startsWith("/game/meet"), title: "Café" },
   { match: (path) => path.startsWith("/game/coop"), title: "Town Hall" },
   // The direct link to the Your AI instrument.
@@ -69,7 +69,7 @@ const titleRules: TitleRule[] = [
   { match: (path) => path.startsWith("/resources/zog-intro-video"), title: "ZoG Intro" },
   { match: (path) => path.startsWith("/genius-offer"), title: "Genius Offer" },
   { match: (path) => path.startsWith("/intelligences"), title: "Multiple Intelligences" },
-  { match: (path) => path === "/village" || path.startsWith("/village/"), title: "Digital Village" },
+  { match: (path) => path === "/village" || path.startsWith("/village/"), title: "The Digital Village" },
   { match: (path) => path === "/holomap", title: "Morphogenetic Holo Map" },
   { match: (path) => path === "/founders", title: "The Originals — Founders" },
   { match: (path) => path === "/ignite", title: "Private Founder-Market Fit Session" },
@@ -90,7 +90,7 @@ export const getPageTitle = (pathname: string, t?: (key: string) => string): str
   // The Shop reads in the reader's language (roadmap row 8); other tabs keep their English names.
   if (t && match.title === "Shop") return t("shop.title");
   // The Academy tab (judge pass, row 22): the learning space reads in the reader's language too.
-  if (t && match.title === "Training") return t("pageTitles.training");
+  if (t && match.title === "Learning") return t("pageTitles.training");
   if (t && match.title === "Live Room") return t("village.place.fire-circle.name");
   return match.title;
 };

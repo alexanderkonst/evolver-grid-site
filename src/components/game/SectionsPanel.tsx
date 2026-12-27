@@ -641,7 +641,7 @@ const buildLearnSections = (t: TFunction): Section[] => {
     // Sasha 2026-11-02; start with either).
     // The overview and the six Library rooms stay built and routed, just not listed here.
     return [
-        { id: "academy", label: t("course.academy", "Academy"), path: "/game/learn" },
+        { id: "academy", label: t("course.academy", "Learning"), path: "/game/learn" },
         // Issue #524: every course, listed here; panel 3 (/game/learn/courses) shows them as the store.
         {
             id: "courses",

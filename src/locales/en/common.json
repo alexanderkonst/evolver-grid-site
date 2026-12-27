@@ -3734,7 +3734,7 @@
       "ether": "Ether: Home",
       "air": "Air: My AI",
       "water": "Water: Matchmaking",
-      "fire": "Fire: Academy",
+      "fire": "Fire: Learning",
       "earth": "Earth: Collective"
     },
     "quarter": {
@@ -10966,7 +10966,7 @@
     }
   },
   "pageTitles": {
-    "training": "Training"
+    "training": "Learning"
   },
   "fmfPage": {
     "tagline": "Discover Founder-Market Fit in Three Days, Guaranteed",

@@ -55,6 +55,6 @@ describe("Waterfall place", () => {
   });
 
   it("the Village tab title is not swapped for the generic one on its rooms", () => {
-    expect(getPageTitle("/village/waterfall")).toBe("Digital Village");
+    expect(getPageTitle("/village/waterfall")).toBe("The Digital Village");
   });
 });

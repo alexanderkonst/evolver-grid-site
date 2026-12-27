@@ -272,7 +272,7 @@ export const VILLAGE_PLACES: VillagePlace[] = [
   {
     key: "academy",
     element: "fire",
-    name: "Academy",
+    name: "Learning",
     line: "Grow in what matters most.",
     to: "/game/learn",
     rule: {},
