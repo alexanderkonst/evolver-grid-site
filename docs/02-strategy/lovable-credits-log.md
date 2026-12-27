@@ -14,3 +14,6 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-26 21:21 | 19 / BiologicClock judge-fix list | Build | 99.2 → 94.3 | one amber dot, 44px crown, moon inlay, Year ring, RU/ES strings; commit 7e265e7 (4 files only); published 21:25 MST |
 | 2026-12-27 01:50 | 31 / violet haze composite | Build | 90.4 → 87.2 | VillageMapArt.tsx + haze/morning.png + haze/golden.png; published 01:57 MST |
 | 2026-12-27 03:55 | 29 / waterfall treasure ritual | Chat then Build | 87.0 → 80.6 (~6.4 used) | Village.tsx + en/ru/es common.json only; published 03:58 MST, live /village/waterfall verified |
+
+| 2026-12-27 07:22 | 34 / haze drift | Build | 80.3 → 78.3 | VillageMapArt.tsx + VillageMapArt.css only; reduced motion off |
+| 2026-12-27 07:26 | 34 / waterfall shimmer + chest glow | Build | 78.3 → 77.0 | Village.css only; published 07:31 MST, live /village and /village/waterfall verified |
