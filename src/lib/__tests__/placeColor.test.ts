@@ -11,8 +11,8 @@ import {
 } from "../placeColor";
 
 describe("the colour returns to each village place (placeColor)", () => {
-  it("every one of the eleven places has at least one object", () => {
-    expect(VILLAGE_PLACES).toHaveLength(11);
+  it("every one of the twelve places has at least one object", () => {
+    expect(VILLAGE_PLACES).toHaveLength(12);
     for (const p of VILLAGE_PLACES) expect(PLACE_OBJECTS[p.key].length, p.key).toBeGreaterThan(0);
   });
 

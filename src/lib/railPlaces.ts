@@ -25,6 +25,7 @@ export const railState = <T>(states: readonly T[] | undefined, key: VillagePlace
 export const PANE_BY_PLACE: Record<RailPlaceKey, string> = {
   reception: "journey",
   house: "grow",
+  waterfall: "grow",
   "quest-board": "journey",
   cafe: "meet",
   coworking: "collaborate",

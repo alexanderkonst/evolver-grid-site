@@ -758,6 +758,16 @@ Checked: PR [#795](https://github.com/alexanderkonst/evolver-grid-site/pull/795)
 <a id="row-5"></a>
 ## Row 5
 
+### 2026-12-26 18:50 MST · PASS (fifth look; one name, real why-now, Take/Later/Not mine; small polish left)
+Checked: live findyourtoptalent.com after «site published 18:25 MST», independent signed-out desktop reviewer. Phone not checked (browser cannot resize). Card reached from home in 4 taps (START, NEW GAME, SKIP INTRO, ← VILLAGE); 2 more to the full pane.
+- Contract «one thing, Взять / Позже»: PASS. One card, stays after reload. Later keeps it in place with «the next call comes with the next moon, on December 30». After taking, only «Open» shows, no «Later».
+- One name: PASS. «This moon's call» (RU «Зов этой луны») on map pin, village card, rail chip, sidebar, pane. «Your next move» and «Your next quest» appear nowhere. «Quest Board» stays only as the room's name and URL.
+- Why-now: PASS. «When you cannot say what you are strong at: after this I can name my gift in one sentence and recognize myself in it…» is specific to the quest.
+- Russian: card fully Russian; the live bundle carries «Взять»; the button could not be re-read fresh because the guest's taken state persists (it showed «ОТКРЫТЬ» after taking, as designed). Document title on /ru stays English.
+- Bar: 1 PASS, 5 Design PASS, 6 Live walk PASS (desktop). Phone not walked.
+- Left as polish (not blocking, for a later slice): village-map card does not mirror taken/deferred state; map card shows only the second half of the why-now; «ENTER» leads to two places; /ru document title English.
+
+
 ### 2026-12-26 16:10 MST · FAIL (naming mismatch again; same reason as 2026-12-25 09:10)
 Checked: live findyourtoptalent.com after the row's «site published 15:42 MST» note, independent signed-out desktop reviewer (phone not checked, browser cannot resize). Card reached from home in 4 taps (START, NEW GAME, SKIP INTRO, ← VILLAGE), guest never blocked.
 - Contract «one thing, Взять / Позже»: PASS for the core. One card only, stays after reload, no second card; «Later» keeps it in place with «the next call comes with the next moon».
@@ -887,5 +897,25 @@ Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; si
 <a id="row-8e"></a>
 ## Row 8e
 
+### 2026-12-26 19:10 MST · FAIL
+Live walk (signed out, desktop; phone width not tested, browser cannot resize), site published 17:50 MST.
+- Contract (create a village from places, map, moon dial; definition + recommendation in pile; build after 8b and 8c): definition PASS (create-schema.md, five-places file, pile lines for (a)–(f)); build order FAIL: 8b is still stalled (slice 1 only); a player cannot create a village in practice, see below.
+- Bar 1 (reachable without typed URLs) FAIL: `/village/of` has no link, pin or menu anywhere; no tap path from home or the village.
+- Bar (works) FAIL: pins on a created village are not drawn and every tap is refused (the map image covers the link).
+- Bar 5 (craft) FAIL: the create form uses unstyled browser-default controls, does not match the main /village; a 40-char name overlaps the moon dial.
+- Languages FAIL: RU and ES leave the create feature in English.
+- Rule vs code: a 60-char name is silently cut to 40 with no error (message says reject).
+- Also: the pin set enables places marked «NOT OPEN YET» on the main map.
+Fix list: (1) add a visible entry to `/village/of` from the Village (e.g. the «Build your own: village» board); (2) draw and make pins clickable; (3) style the form like the Village; (4) RU/ES strings; (5) enforce 40 chars or say truncation; (6) keep closed places closed; (7) fix heading overlap. Then set the row to «merged … waits on the judge» again.
+
 ### 2026-12-26 14:50 MST · DRAFT (not judged: slice 2 is not on the live site)
 Live: no create-village path anywhere (/village/create and /village/new redirect to /village; no «create village» text in EN, RU, ES). Code for it is on main (`src/pages/VillageOf.tsx`, `src/lib/villageCreate.ts`) but not seen live. Needs publish; judged after it.
+
+<a id="row-8d"></a>
+## Row 8d · Treasure at the waterfall
+
+### 2026-12-26 19:30 MST · DRAFT (by code, not walked live)
+- Contract: place decided earlier (place.md, in the pile); scene image from the inspiration photos carries the effect (gold light and rainbow through the spray behind the chest, gorge dark): PASS by image. Slice 1 page `/village/waterfall` (dark page, chest image, open button showing the player's Uniqueness sentence, lock until top talent saved) matches code in PR #959.
+- Not verified: live walk on phone and desktop. The live bundle has no Waterfall code and `/game/village/waterfall-chest.png` returns 404 at 19:30 MST, so the publish is not on the site yet.
+- Small note: the image alt says «closed chest» but the picture shows the lid open.
+- Final verdict after the site is published.

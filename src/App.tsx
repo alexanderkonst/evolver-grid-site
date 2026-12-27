@@ -201,6 +201,7 @@ import AuthCallback from "./pages/AuthCallback";
 import ResetPassword from "./pages/ResetPassword";
 import GeniusLayerMatching from "./pages/GeniusLayerMatching";
 import GrowthPathsPage from "./pages/GrowthPathsPage";
+import Waterfall from "./pages/Waterfall";
 import Village from "./pages/Village";
 import VillageOf from "./pages/VillageOf";
 import { ReturnToVillageKeys } from "@/hooks/useReturnToVillageKeys";
@@ -1096,6 +1097,7 @@ const App = () => (
                   {/* One element for map and place so the two layers can crossfade. */}
                   {/* Row 8e, slice 2: the map and moon dial of a village a player, collective or author created. */}
                   <Route path="/village/of/:slug?" element={<VillageOf />} />
+                  <Route path="/village/waterfall" element={<Waterfall />} />
                   <Route path="/village/:place?" element={<><Village /><ChoiceFollowUp /></>} />
                   <Route path="/skills" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />
                   <Route path="/growth-paths" element={<RequireAuth><GrowthPathsPage /></RequireAuth>} />

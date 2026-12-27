@@ -16,6 +16,7 @@ export const MAP_HOME = "oracle" as const;
 export const WHAT_YOU_CAN_DO: Record<Exclude<VillagePlaceKey, typeof MAP_HOME>, string> = {
   reception: "Find your top talent.",
   house: "See your crystal, mission and save file.",
+  waterfall: "Open your treasure chest.",
   "quest-board": "Pick your next quest.",
   cafe: "Meet people, professionally or simply.",
   coworking: "Find partners for the work.",
