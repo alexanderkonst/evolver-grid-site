@@ -897,5 +897,16 @@ Checked: live village map, rail, direct URLs /earth /water /fire /air /ether; si
 <a id="row-8e"></a>
 ## Row 8e
 
+### 2026-12-26 19:10 MST · FAIL
+Live walk (signed out, desktop; phone width not tested, browser cannot resize), site published 17:50 MST.
+- Contract (create a village from places, map, moon dial; definition + recommendation in pile; build after 8b and 8c): definition PASS (create-schema.md, five-places file, pile lines for (a)–(f)); build order FAIL: 8b is still stalled (slice 1 only); a player cannot create a village in practice, see below.
+- Bar 1 (reachable without typed URLs) FAIL: `/village/of` has no link, pin or menu anywhere; no tap path from home or the village.
+- Bar (works) FAIL: pins on a created village are not drawn and every tap is refused (the map image covers the link).
+- Bar 5 (craft) FAIL: the create form uses unstyled browser-default controls, does not match the main /village; a 40-char name overlaps the moon dial.
+- Languages FAIL: RU and ES leave the create feature in English.
+- Rule vs code: a 60-char name is silently cut to 40 with no error (message says reject).
+- Also: the pin set enables places marked «NOT OPEN YET» on the main map.
+Fix list: (1) add a visible entry to `/village/of` from the Village (e.g. the «Build your own: village» board); (2) draw and make pins clickable; (3) style the form like the Village; (4) RU/ES strings; (5) enforce 40 chars or say truncation; (6) keep closed places closed; (7) fix heading overlap. Then set the row to «merged … waits on the judge» again.
+
 ### 2026-12-26 14:50 MST · DRAFT (not judged: slice 2 is not on the live site)
 Live: no create-village path anywhere (/village/create and /village/new redirect to /village; no «create village» text in EN, RU, ES). Code for it is on main (`src/pages/VillageOf.tsx`, `src/lib/villageCreate.ts`) but not seen live. Needs publish; judged after it.
