@@ -953,6 +953,8 @@ const App = () => (
                   <Route path="/game/stone" element={<StonePage />} />
                   <Route path="/game/excalibur" element={<Navigate to="/game/stone" replace />} />
                   <Route path="/excalibur" element={<Navigate to="/game/stone" replace />} />
+                  {/* R12 layer 2 (QA report fix 4): the short link `/stone` was a 404 for a new player. */}
+                  <Route path="/stone" element={<Navigate to="/game/stone" replace />} />
                   {/* MY ARTIFACTS — user's unique-business artifacts grouped by step. RLS-scoped. */}
                   <Route path="/my-artifacts" element={<RequireAuth><MyArtifactsPage /></RequireAuth>} />
                   {/* LEARN Space (was Transformation) */}

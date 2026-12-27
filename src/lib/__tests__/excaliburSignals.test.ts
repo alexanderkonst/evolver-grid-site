@@ -124,6 +124,19 @@ describe("copy", () => {
     expect(copyFor("ru").signals.D.name).toBe("Обмен");
     expect(copyFor(undefined).title).toBe("The stone");
   });
+  it("speaks Spanish for es and es-*, with the signal names the Hall already uses (R12 layer 2, fix 5)", () => {
+    for (const lang of ["es", "es-MX"]) {
+      const c = copyFor(lang);
+      expect(c.title).toBe("La piedra");
+      expect(c.lead).toBe("Una espada en una piedra. Cada señal que marques abre una grieta en ella.");
+      expect(c.signals.A.name).toBe("Mío");
+      expect(c.signals.B.name).toBe("Reconocido");
+      expect(c.signals.C.name).toBe("Pedido");
+      expect(c.signals.D.name).toBe("Intercambio");
+      expect([1, 2].map(c.stateSome)).toEqual(["Una grieta en la piedra.", "2 grietas en la piedra."]);
+    }
+    expect(copyFor("en").lead).toBe("A sword in a stone. Each sign you mark opens one crack in it.");
+  });
   it("pluralizes cracks in Russian", () => {
     const c = copyFor("ru");
     expect([1, 2, 3].map(c.stateSome)).toEqual(["В камне одна трещина.", "В камне 2 трещины.", "В камне 3 трещины."]);

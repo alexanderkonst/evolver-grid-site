@@ -164,6 +164,9 @@
 .vl-pin__link {
   position: absolute; left: -14px; top: 0; transform: translateY(-50%);
   display: flex; align-items: center; gap: 10px; white-space: nowrap; outline: none;
+  /* R12 layer 2 (QA report fix 3): the link is a 44 px target on the desktop map (it was 28). The box grows evenly
+     around the dot's centre line (translateY(-50%) above), so the dot and the label keep their places. */
+  min-height: 44px;
 }
 .vl-pin--left .vl-pin__link { left: auto; right: -14px; flex-direction: row-reverse; }
 /* Label nudge (place.labelDy): the words move, the marker stays on its building. */
