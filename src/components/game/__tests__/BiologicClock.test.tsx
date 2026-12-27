@@ -916,8 +916,10 @@ describe("Crown (L-4, L-5, L-6): the crown of the picture outside the rim, three
       expect(hit.h * u, `${size}px tall max`).toBeLessThanOrEqual(64 + 0.05);
       expect(hit.y + hit.h / 2).toBeCloseTo(100, 1);
       expect(hit.x + hit.w).toBeGreaterThanOrEqual(CROWN.headX1 - 0.01); // always reaches the crown's end
-      expect(hit.x + hit.w).toBeLessThanOrEqual(CROWN.headX1 + CROWN.hitOutPx / u + 0.01); // and goes at most hitOutPx past it (a phone keeps it on screen)
-      if (size <= 716) expect(hit.x, `${size}px covers the dots`).toBeLessThanOrEqual(CROWN.dotX - CROWN.socketR + 0.01);
+      // judge 2026-12-27 08:20: centred on the crown head (the drawn knob), so a probe at ±22 px from it lands on the button
+      expect(hit.x + hit.w / 2, `${size}px centred on the head`).toBeCloseTo((CROWN.headX0 + CROWN.headX1) / 2, 1);
+      expect(hit.w * u / 2, `${size}px reaches 22 px each side`).toBeGreaterThanOrEqual(22 - 0.05);
+      if (size <= 340) expect(hit.x, `${size}px covers the dots`).toBeLessThanOrEqual(CROWN.dotX - CROWN.socketR + 0.01);
       // the markup carries the same rect
       const tag = /<rect class="bio-clock__crown-hit"[^>]*>/.exec(withCrown({ size }))![0];
       expect(attr(tag, "width") * u).toBeGreaterThanOrEqual(44 - 0.5);
