@@ -115,7 +115,7 @@ def _card(entry, chapter_no, errors, seen_ids, paths):
         if not re.fullmatch(expected, draft_image) or not os.path.isfile(os.path.join(paths.book, draft_image)):
             errors.append(f"{where}: missing or invalid draft image {draft_image!r}")
     placeholder = bool(draft_image) or (_word(status) == "to-make" and not entry.get("spec"))
-    card = Card(id=cid, status=str(status), placeholder=placeholder, spec=None, folder="", image=draft_image or "", ideas=[],
+    card = Card(id=cid, status=str(status), placeholder=placeholder, spec=None, folder="", image=entry.get("image", ""), ideas=[],
                 title=entry.get("title", ""), caption=entry.get("caption", ""))
     if placeholder:
         if not card["title"]:
@@ -491,8 +491,9 @@ def build(paths=DEFAULT, force=False, say=print):
         if img not in wanted:
             os.remove(os.path.join(paths.public, img))
             say(f"removed  public/{img} (not in book.yaml)")
+    book_images = _book_images(chapters)
     for img in _pngs(paths.book):
-        if img not in wanted and os.path.basename(img) != "sheet.png" and not img.startswith(UNPUBLISHED) and not _variant_of_listed(img, wanted):
+        if img not in book_images and os.path.basename(img) != "sheet.png" and not img.startswith(UNPUBLISHED) and not _variant_of_listed(img, book_images):
             say(f"WARNING  book/{img} is not in book.yaml (kept; delete it or list it)")
     _write(paths.ts, gen_ts(title, chapters, ideas.book_claim(paths.book)))
     md, found = apply_markers(_read(paths.md), blocks_for(chapters, paths))
@@ -508,6 +509,10 @@ def build(paths=DEFAULT, force=False, say=print):
     write_lock(paths, dict(renderer=renderer, sheet=sheet_fp, cards={c["id"]: new_cards[c["id"]] for c in cards}))
     say("book_build: done")
     return 0
+
+
+def _book_images(chapters):
+    return {c["image"] for ch in chapters for c in ch["cards"] if c["image"]}
 
 
 def _pngs(root):
@@ -543,8 +548,9 @@ def check(paths=DEFAULT, skip_lint=False, say=print):
         elif _sha(pub) != _sha(png):
             bad.append(f"{c['id']}: public/infographics/book/{c['image']} differs from book/{c['image']}: run kit/book_build.py")
     wanted = {c["image"] for c in cards}
+    book_images = _book_images(chapters)
     for img in _pngs(paths.book):
-        if img not in wanted and os.path.basename(img) != "sheet.png" and not img.startswith(UNPUBLISHED) and not _variant_of_listed(img, wanted):
+        if img not in book_images and os.path.basename(img) != "sheet.png" and not img.startswith(UNPUBLISHED) and not _variant_of_listed(img, book_images):
             bad.append(f"book/{img} is not in book.yaml")
     for img in _pngs(paths.public):
         if img not in wanted:

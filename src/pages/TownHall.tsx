@@ -3,11 +3,14 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import { getVillagePlace, sceneObjectPosition } from "@/data/villagePlaces";
 
 /**
  * Town Hall · Hall of Fame (row 32, slice 3; docs/tasks/R32.md).
  * The Hall is open to everyone. It stays honest until players choose to share their shifts.
  */
+const TOWN_HALL_PLACE = getVillagePlace("town-hall")!;
+
 export const TownHallHall = () => {
   const { t } = useTranslation();
   const title = t("townHall.title");
@@ -26,6 +29,14 @@ export const TownHallHall = () => {
         {t("village.backVillage")}
       </Link>
 
+      <img
+        src={TOWN_HALL_PLACE.image}
+        alt={t("townHall.heroAlt")}
+        className="mt-4 aspect-[16/9] w-full rounded-3xl object-cover"
+        style={{ objectPosition: sceneObjectPosition(TOWN_HALL_PLACE) }}
+        decoding="async"
+      />
+
       <div className="liquid-glass mt-4 rounded-3xl p-6 sm:p-10">
         <span
           className="inline-flex rounded-full border border-white/20 px-3 py-1 text-xs font-medium tracking-wide"
@@ -40,6 +51,15 @@ export const TownHallHall = () => {
         <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg" data-testid="town-hall-empty">
           {t("townHall.empty")}
         </p>
+        <div className="mt-8 border-t border-white/15 pt-6">
+          <Link
+            className="liquid-glass-strong inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
+            to="/village"
+            data-testid="town-hall-next"
+          >
+            {t("townHall.backToVillage")}
+          </Link>
+        </div>
       </div>
     </section>
   );
