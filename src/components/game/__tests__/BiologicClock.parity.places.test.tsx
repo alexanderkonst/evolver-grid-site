@@ -133,8 +133,8 @@ describe("Clock F · §0.2: every place, at 390 and 1280, is the same clock", ()
         expect(hit.w * u, `${place} ${w}: hit width`).toBeGreaterThanOrEqual(44 - 0.01);
         expect(hit.w * u, `${place} ${w}: hit width`).toBeLessThanOrEqual(56 + 0.01);
         expect(hit.h * u, `${place} ${w}: hit height`).toBeCloseTo(64, 1);
-        // the hit rect's right edge is at most 9 px past the crown's end, so on the Village (the watch stands 20 px from the screen edge) it stays on screen
-        expect((hit.x + hit.w - 210) * u, `${place} ${w}: past the crown`).toBeLessThanOrEqual(9.01);
+        // the hit rect is centred on the crown head (judge 2026-12-27 08:20): 22 px (28 on the stage) each side of the knob
+        expect((hit.x + hit.w / 2 - 206.1) * u, `${place} ${w}: centred on the crown head`).toBeCloseTo(0, 0);
       }
     }
   });

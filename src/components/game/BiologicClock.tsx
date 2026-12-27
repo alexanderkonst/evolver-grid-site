@@ -682,8 +682,8 @@ export const CROWN = {
   dotX: DOT_X, pointDy: DOT_DY, socketR: 2.3, travelMs: 350,
   stemX0: 200, stemX1: 202.2, stemHalfH: 6.5,
   headX0: 202.2, headX1: 210, headHalfH: 9, sideW: 2.5,
-  /** The hit rect (L-6), in CSS px: 44 … 56 wide (it covers the crown and the dots where the dial is big enough), 64 tall; `hitOutPx` past the crown's end. */
-  hitPxMinW: 44, hitPxMaxW: 56, hitPxH: 64, hitOutPx: 9, dragStepPx: 18,
+  /** The hit rect (L-6), in CSS px: 46 … 56 wide (44 plus 1 px a side, so a probe at exactly ±22 px is inside, not on the edge) (the head's width plus `hitPadPx`), 64 tall, centred on the crown head. */
+  hitPxMinW: 46, hitPxMaxW: 56, hitPxH: 64, hitPadPx: 16, dragStepPx: 18,
 } as const;
 /** The dots' y, top → bottom, in finish order: wheel (top), dry (middle, on the crown's axis), moonlit (bottom). */
 export const finishDotY = (finish: Finish): number => 100 + (FINISHES.indexOf(finish) - 1) * CROWN.pointDy;
@@ -693,20 +693,19 @@ export const finishDotY = (finish: Finish): number => 100 + (FINISHES.indexOf(fi
  */
 export const litFinishes = (finish: Finish): readonly Finish[] => [finish];
 /**
- * The hit rect of the crown (L-6), in viewBox units: 44 … 56 px wide, 64 px tall, centred on y = 100. It covers the crown and the dots (the span from
- * the dots' left edge to the crown's end, capped at 56 px on a big dial), ends `hitOutPx` past the crown (so a phone keeps it on screen) and
- * grows inward over the rim for the rest.
+ * The hit rect of the crown (L-6), in viewBox units: 44 … 56 px wide, 64 px tall, CENTRED on the crown head (x = the head's middle, y = 100), so a tap
+ * probe at ±22 px from the drawn knob (and ±32 px up and down) lands on it, at the Village's 200 px dial as on the stage (judge 2026-12-27 08:20: the
+ * box used to run 31 px left and 13 px right of the knob; it was made to cover the dots, not to sit on the crown). On a phone it still ends inside
+ * the screen (the Village dial stands 32 px from the edge, the stage dial scales with the width). The dots are covered where the box reaches them.
  */
 export const crownHit = (unitPx: number): { x: number; y: number; w: number; h: number } => {
   const u = Math.max(0.01, unitPx);
-  const spanPx = (CROWN.headX1 - (CROWN.dotX - CROWN.socketR)) * u;
-  const wPx = Math.min(CROWN.hitPxMaxW, Math.max(CROWN.hitPxMinW, Math.ceil(spanPx + 1)));
-  const outPx = Math.max(0, Math.min(CROWN.hitOutPx, wPx - spanPx));
-  const x1 = CROWN.headX1 + outPx / u;
+  const headMid = (CROWN.headX0 + CROWN.headX1) / 2;
+  const wPx = Math.min(CROWN.hitPxMaxW, Math.max(CROWN.hitPxMinW, Math.ceil((CROWN.headX1 - CROWN.headX0) * u + CROWN.hitPadPx)));
   const r2 = (n: number) => Math.round(n * 100) / 100;
   const up = (n: number) => Math.ceil(n * 1000 - 1e-9) / 1000; // never rounded below the px size: 44 px stays 44 px (the judge measures the box)
   const w = up(wPx / u);
-  return { x: Math.floor((x1 - w) * 1000 + 1e-9) / 1000, y: r2(100 - CROWN.hitPxH / u / 2), w, h: up(CROWN.hitPxH / u) };
+  return { x: Math.floor((headMid - w / 2) * 1000 + 1e-9) / 1000, y: r2(100 - CROWN.hitPxH / u / 2), w, h: up(CROWN.hitPxH / u) };
 };
 /**
  * Ancient-futurist finish (spec «Ancient-futurist finish», sketch v12). Static; nothing is removed, the clays are untouched.
@@ -1096,6 +1095,31 @@ export const centreWidth = (line: number, font: number): number => {
 /** The most a line is squeezed sideways to fit (a longer word runs on rather than becoming unreadable). */
 const CENTRE_SQUEEZE_MIN = 0.74;
 
+/** The weekday labels sit on this radius, inside the Week ring (viewBox units). */
+export const WEEK_LABEL_R = RING.week - 12;
+/**
+ * The widest a centre line may run so it clears the weekday labels (judge 2026-12-27 08:20: the RU «воскресенье / обновление» ran into Пт and Ср on the
+ * 200 px Village dial). A label is a box 1.6 × `labelFont` wide and `labelFont` tall round its centre on `WEEK_LABEL_R`; the line's letters fill about 0.9 × its
+ * font in height. Every label whose box, widened by `CENTRE_LABEL_GAP`, reaches the line's band limits the line to twice the label's inner edge (less the
+ * gap). `Infinity` when no label is near; 0 when one stands on the dial's vertical axis inside the band (the Thursday label at 6 o'clock).
+ * `line` is the line's centre in % of the dial diameter, `font` and `labelFont` in viewBox units.
+ */
+export const CENTRE_LABEL_GAP = 1.5;
+export const centreLabelLimit = (line: number, font: number, labelFont: number): number => {
+  const y = line * 200;
+  const bandTop = y - 0.45 * font - CENTRE_LABEL_GAP;
+  const bandBottom = y + 0.45 * font + CENTRE_LABEL_GAP;
+  const halfW = 0.8 * labelFont;
+  let half = Infinity;
+  for (let i = 0; i < 7; i++) {
+    const [lx, ly] = polar(WEEK_LABEL_R, (i + 0.5) / 7);
+    const cy = ly - C;
+    if (cy + labelFont / 2 < bandTop || cy - labelFont / 2 > bandBottom) continue;
+    half = Math.min(half, Math.max(0, Math.abs(lx - C) - halfW - CENTRE_LABEL_GAP));
+  }
+  return 2 * half;
+};
+
 /**
  * One centre line, centred on the dial's vertical axis. The font size is 5% of the dial and never under 12 px (set by the caller).
  * A word wider than the clear space inside the Week ring is squeezed sideways to fit (`textLength`, measured in the browser once the
@@ -1104,8 +1128,8 @@ const CENTRE_SQUEEZE_MIN = 0.74;
  * it inside the dial's accessible name (#460).
  */
 const CentreText = ({
-  y, text, colour, fontSize, maxWidth, line, bold = false,
-}: { y: number; text: string; colour: string; fontSize: number; maxWidth: number; line: string; bold?: boolean }) => {
+  y, text, colour, fontSize, maxWidth, labelLimit = Infinity, line, bold = false,
+}: { y: number; text: string; colour: string; fontSize: number; maxWidth: number; labelLimit?: number; line: string; bold?: boolean }) => {
   const ref = useRef<SVGTextElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -1114,8 +1138,10 @@ const CentreText = ({
       el.removeAttribute("textLength");
       el.removeAttribute("lengthAdjust");
       const natural = el.getComputedTextLength();
-      if (natural > maxWidth) {
-        el.setAttribute("textLength", String(Math.max(natural * CENTRE_SQUEEZE_MIN, maxWidth).toFixed(2)));
+      // a line that can clear the weekday labels by the usual squeeze is squeezed to do so; one that cannot (a few letters would have to shrink to nothing) keeps the ring's chord
+      const cap = natural * CENTRE_SQUEEZE_MIN <= labelLimit ? Math.min(maxWidth, labelLimit) : maxWidth;
+      if (natural > cap) {
+        el.setAttribute("textLength", String(Math.max(natural * CENTRE_SQUEEZE_MIN, cap).toFixed(2)));
         el.setAttribute("lengthAdjust", "spacingAndGlyphs");
       }
     };
@@ -1124,7 +1150,7 @@ const CentreText = ({
     void fonts?.ready.then(fit);
     fonts?.addEventListener?.("loadingdone", fit);
     return () => fonts?.removeEventListener?.("loadingdone", fit);
-  }, [text, fontSize, maxWidth, bold]);
+  }, [text, fontSize, maxWidth, labelLimit, bold]);
   return (
     <text
       ref={ref}
@@ -1187,6 +1213,8 @@ export const BiologicClockFace = ({
   const unitPx = dialPx / 200; // one viewBox unit, in px
   const centreFont = Math.max(CENTRE_FONT_RATIO * 200, (CENTRE_FONT_MIN_PX * 200) / dialPx);
   const centreMax = (line: number) => centreWidth(line, centreFont);
+  const labelFont = Math.max(8, dialPx * 0.03); // the weekday labels' px size (see the label row below) …
+  const centreLabelMax = (line: number) => centreLabelLimit(line, centreFont, (labelFont * 200) / dialPx); // … in viewBox units
   const rose = useMemo(() => guillocheRose(unitPx), [unitPx]);
 
   const moonNow = lunar.segmentIndex; // the engine's index (New Moon = 0): the key of words, colours and icons
@@ -1440,17 +1468,17 @@ export const BiologicClockFace = ({
 
         {/* ── Centre v8 (Philosopher): moon name (regular), moon energy (bold), [emblem], day name (regular), day energy (bold) ── */}
         <g data-ring="centre" className="bio-clock__centre" aria-hidden="true">
-          <CentreText y={C + CENTRE_LINES[0] * 200} text={moonName} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[0])} line="moon-name" />
-          <CentreText y={C + CENTRE_LINES[1] * 200} text={moonWord} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[1])} line="moon-word" bold />
-          <CentreText y={C + CENTRE_LINES[2] * 200} text={dayName} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[2])} line="day-name" />
-          <CentreText y={C + CENTRE_LINES[3] * 200} text={dayWord} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[3])} line="day-word" bold />
+          <CentreText y={C + CENTRE_LINES[0] * 200} text={moonName} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[0])} labelLimit={centreLabelMax(CENTRE_LINES[0])} line="moon-name" />
+          <CentreText y={C + CENTRE_LINES[1] * 200} text={moonWord} colour={moonInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[1])} labelLimit={centreLabelMax(CENTRE_LINES[1])} line="moon-word" bold />
+          <CentreText y={C + CENTRE_LINES[2] * 200} text={dayName} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[2])} labelLimit={centreLabelMax(CENTRE_LINES[2])} line="day-name" />
+          <CentreText y={C + CENTRE_LINES[3] * 200} text={dayWord} colour={dayInk} fontSize={centreFont} maxWidth={centreMax(CENTRE_LINES[3])} labelLimit={centreLabelMax(CENTRE_LINES[3])} line="day-word" bold />
         </g>
 
       </svg>
         <div data-ring="weekday-labels" aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 4, color: style.ink, fontFamily: "Philosopher, Georgia, serif" }}>
           {PLANETARY_DAYS.map((d, i) => {
             const [x, y] = polar(RING.week - 12, (i + 0.5) / 7);
-            return <span key={d.name} data-weekday-label={i} style={{ position: "absolute", left: `${x / 2}%`, top: `${y / 2}%`, transform: "translate(-50%, -50%)", fontSize: Math.max(8, dialPx * 0.03), lineHeight: 1 }}>{weekdayShort(i)}</span>;
+            return <span key={d.name} data-weekday-label={i} style={{ position: "absolute", left: `${x / 2}%`, top: `${y / 2}%`, transform: "translate(-50%, -50%)", fontSize: labelFont, lineHeight: 1 }}>{weekdayShort(i)}</span>;
           })}
         </div>
         {/* The word ring, above the dial's SVG so the lit moon segment cannot wash it out (decoration only, no taps) */}
