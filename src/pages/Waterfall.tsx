@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { ChestDoorLink } from "@/components/game/ChestPath";
 import { getVillagePlace } from "@/data/villagePlaces";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import { placeSaveFromSheet, placeState } from "@/lib/placeState";
@@ -30,15 +31,23 @@ export default function Waterfall() {
         alt={t("village.place.waterfall.alt")}
       />
       {!sheet.isLoading && (locked ? (
-        <p>{t("village.closed.waterfall")}</p>
+        <>
+          <p>{t("village.closed.waterfall")}</p>
+          <ChestDoorLink withLine={false} />
+        </>
       ) : opened ? (
         <p role="status" className="max-w-lg text-xl text-amber-100">
           {sheet.uniquenessPhrase || t("village.place.waterfall.empty")}
         </p>
-      ) : (
+      ) : sheet.uniquenessPhrase ? (
         <button className="rounded-full bg-amber-200 text-slate-950 px-6 py-3" onClick={() => setOpened(true)}>
           {t("village.place.waterfall.open")}
         </button>
+      ) : (
+        // Row 35: no sentence yet, so the chest asks its two questions and routes the player.
+        <Link className="inline-flex min-h-[48px] items-center rounded-full bg-amber-200 text-slate-950 px-6 py-3" to="/game/chest">
+          {t("village.place.waterfall.open")}
+        </Link>
       ))}
     </main>
   );

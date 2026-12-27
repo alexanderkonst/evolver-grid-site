@@ -65,6 +65,7 @@ import { HALL_SPOT } from "@/lib/excaliburHall";
 import MoonDial from "@/components/game/MoonDial";
 import MoonBeat from "@/components/game/MoonBeat";
 import PlaceRoomsPane from "@/components/game/PlaceRoomsPane";
+import { ChestDoorLink } from "@/components/game/ChestPath";
 import { placeLight, placeSignalKey, type PlaceLight } from "@/lib/placeLight";
 import { ExcaliburHallDoor, ExcaliburHallPin, ExcaliburHallRow } from "@/components/game/ExcaliburHall";
 import { useExcaliburHall } from "@/hooks/useExcaliburHall";
@@ -964,6 +965,7 @@ const Village = () => {
             >
               <h2>{placeName(lastPlace)}</h2>
               {lastLine ? null : <p className="vl-place__line">{lastPlace.key === "quest-board" && call ? call.title : placeTagline(lastPlace, t, signedIn === true, playerName)}</p>}
+              {lastPlace.key === "reception" ? <ChestDoorLink /> : null}
             </PlaceState>
             {/* Sky and particles belong to the village, not the building: they do not fade when it is closed. */}
             <SkyVeil light="night" />
