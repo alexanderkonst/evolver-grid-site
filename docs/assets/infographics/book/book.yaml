@@ -336,6 +336,16 @@ chapters:
       - {id: toe-192, status: draft, title: "Two Pairs Give Different Fields", image: one-act/toe-192.png}
       - {id: toe-193, status: draft, title: "Three Dimensions Come with a Qubit", image: one-act/toe-193.png}
       - {id: toe-194, status: draft, title: "Total Volume Still Matters", image: one-act/toe-194.png}
+      - {id: toe-215, status: draft, title: "Who Came Before?", image: one-act/toe-215.png}
+      - {id: toe-216, status: draft, title: "When a Rule Loops Back", image: one-act/toe-216.png}
+      - {id: toe-217, status: draft, title: "One Point Stays Put", image: one-act/toe-217.png}
+      - {id: toe-218, status: draft, title: "A Ball or a Sphere?", image: one-act/toe-218.png}
+      - {id: toe-219, status: draft, title: "Where Motion Settles", image: one-act/toe-219.png}
+      - {id: toe-220, status: draft, title: "Who Sets the Scale?", image: one-act/toe-220.png}
+      - {id: toe-221, status: draft, title: "Two Tori, Two Bounds", image: one-act/toe-221.png}
+      - {id: toe-222, status: draft, title: "When a Prediction Fails", image: one-act/toe-222.png}
+      - {id: toe-223, status: draft, title: "What Doubles?", image: one-act/toe-223.png}
+      - {id: toe-224, status: draft, title: "Kepler’s Test", image: one-act/toe-224.png}
       - {id: toe-01, status: to-make, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
       - {id: toe-02, status: to-make, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
       - {id: toe-03, status: to-make, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
