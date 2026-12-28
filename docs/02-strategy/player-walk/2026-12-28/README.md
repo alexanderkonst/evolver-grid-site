@@ -37,3 +37,5 @@ Village map art and the moon dial; the waterfall lock («Find your Uniqueness fi
 ## Next (Sasha, 09:25–09:26 MST)
 «Думаю что нам нужен фокус на редизайн. А для этого эталон страницы которая проходит наш фильтр. Так? А для этого ее нужно создать. А для этого нужен эталон.» · «Чтобы при проходах делать калибрацию. Иначе не с чем калибровать.»
 So: (1) the filter written as an etalon (interface-etalon §3a Jobs calibration grows into the bar), (2) one reference page built to pass it, (3) every next walk calibrates each station against that page. Fixes enter the roadmap only on Sasha's yes.
+
+Sasha, 09:29 MST (his part, verbatim): «С моей стороны, хочу сделать список меню первой панели. И путь героя. Чтобы от этого можно было тоже отталкиваться. И структуру страниц сайта. У нас есть карта сдвигов / модулей / продуктов. Потом с ней состыкуемся.» Status: Sasha writes these three; Evolver meanwhile sharpens the Jobs filter (interface-etalon §3a → pass/fail) and prepares the live inventory of every place for docking. The reference page is chosen after his menu.
