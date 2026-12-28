@@ -124,9 +124,12 @@ export const IL_COURSE_MODULES: CourseModule[] = [
 export const INSPIRITED_LEADERSHIP: CourseConfig = {
     slug: IL_COURSE_SLUG,
     title: IL_COURSE_TITLE,
-    version: "1.0",
-    updatedAt: "2026-12-11",
-    changelog: [{ version: "1.0", date: "2026-12-11", summary: "First public version" }],
+    version: "1.0.1",
+    updatedAt: "2026-12-28",
+    changelog: [
+        { version: "1.0", date: "2026-12-11", summary: "First public version" },
+        { version: "1.0.1", date: "2026-12-28", summary: "Copy: the course header in Russian and Spanish, and the card's shift line now matches the Intro and the skill tree" },
+    ],
     level: "Intermediate",
     category: "General",
     eyebrowKey: "courseIl.eyebrow",

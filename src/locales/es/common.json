@@ -687,6 +687,15 @@
       }
     }
   },
+  "courseIl": {
+    "eyebrow": "Minientrenamiento · Integral Mystery School, nivel 2",
+    "tagline": "Une espíritu y liderazgo en ti.",
+    "lead": "Episodios breves del entrenamiento Inspirited Leadership de Aleksandr: por qué espíritu, aliento y líder fueron una sola palabra, los cuatro arquetipos del liderazgo integral, el mapa de lo que está haciendo la humanidad y una activación sobre lo que has venido a liderar. Cada episodio termina con una pregunta para tu IA.",
+    "inProduction": "Vídeos en producción",
+    "notifyCta": "Avísame cuando esté listo",
+    "notifyHint": "Un solo correo cuando salga el primer vídeo. Sin pago.",
+    "partOfPrefix": "Entrenamiento 2 de"
+  },
   "courseCms": {
     "lead": "Deja de elegir entre tu cabeza y tu corazón. En 15 videos cortos verás cómo lo que sientes por dentro y lo que la ciencia encuentra por fuera cuentan una misma historia.",
     "promise": {
@@ -11029,9 +11038,9 @@
       "tagline": "Une espíritu y liderazgo en ti",
       "forWhom": "Lideras o sientes el llamado, y quieres que nazca del espíritu.",
       "how": "{{n}} episodios de 90 segundos, con una pregunta para tu IA.",
-      "when": "lidero o siento el llamado",
-      "before": "liderar solo desde la estrategia",
-      "after": "hallar mi estilo y qué liderar"
+      "when": "elijo un proyecto",
+      "before": "decir qué me inspiraba",
+      "after": "definir mi papel y mi primer paso"
     },
     "live-group": {
       "title": "Grupo en vivo",
@@ -11085,7 +11094,7 @@
       },
       "inspirited-leadership": {
         "title": "Liderazgo inspirado",
-        "note": "Minientrenamiento · Integral Mystery School, nivel 2 · vídeos en producción"
+        "note": "Minientrenamiento · Integral Mystery School, nivel 2"
       },
       "activation-of-inner-vision": {
         "title": "Microcurso avanzado",

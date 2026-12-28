@@ -347,9 +347,10 @@ export const COURSE_SALES: CourseSalesData[] = [
             forWhom: "You lead or feel called to lead, and want spirit in it.",
             how: `${ilEpisodes} short episodes, 90 seconds each, one question for your AI.`,
             howVars: { n: ilEpisodes },
-            when: "I lead, or feel called to",
-            before: "lead from strategy alone",
-            after: "find my style and what to lead",
+            // Short form of the course's one shift line (courseShifts in src/data/skillTrees.ts); draft, Evolver, until Sasha signs (row 36a, 2026-12-28).
+            when: "choosing a project",
+            before: "say what inspired me",
+            after: "name my role and first step",
         },
         cta: {
             kind: "waitlist",
