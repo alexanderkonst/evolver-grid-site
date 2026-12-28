@@ -11,7 +11,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Sparkles, Video } from "lucide-react";
 import type { CourseConfig } from "@/data/courses/types";
-import { COURSE_LANDING_COPY, courseLandingPath } from "@/data/courseSales";
+import { COURSE_LANDING_COPY, courseLandingPath, getCourseSales } from "@/data/courseSales";
+import { OutroShiftForm } from "@/components/courses/OutroShiftForm";
+import { Button } from "@/components/ui/button";
+import { cardLines } from "@/lib/cardLines";
+import { getOutroAnswer, saveOutroAnswer } from "@/lib/courseOutroAnswers";
 import CourseVersionInfo from "@/components/CourseVersionInfo";
 import CourseAskAiCard from "@/components/course/CourseAskAiCard";
 import InfographicLightbox from "@/components/course/InfographicLightbox";
@@ -43,6 +47,55 @@ const ZOG_ENTRY_PATH = "/zone-of-genius/entry";
 const CARD_STYLE: React.CSSProperties = {
     boxShadow: "0 8px 24px -12px rgba(10, 22, 40, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.22)",
 };
+
+function CourseOutroAnswer({ course }: { course: CourseConfig }) {
+    const { t } = useTranslation();
+    const [answer, setAnswer] = useState<{ rating: number; words: string } | null>();
+    const [editing, setEditing] = useState(false);
+    const [failed, setFailed] = useState(false);
+
+    useEffect(() => {
+        if (failed) return;
+        let active = true;
+        getOutroAnswer(course.slug).then(
+            data => { if (active) setAnswer(data); },
+            () => { if (active) setFailed(true); },
+        );
+        return () => { active = false; };
+    }, [course.slug, failed]);
+
+    if (failed) return (
+        <div role="alert">
+            {t("courses.outro.loadError")}
+            <Button variant="link" onClick={() => setFailed(false)}>{t("courses.outro.retry")}</Button>
+        </div>
+    );
+    if (answer === undefined) return <p role="status">…</p>;
+
+    const card = getCourseSales(course.slug)?.card;
+    const shift = card && cardLines(card, `courseCard.${course.slug}`, t).find(line => line.key === "shift");
+    async function submit(rating: number, words: string) {
+        await saveOutroAnswer(course.slug, rating, words);
+        setAnswer({ rating, words });
+        setEditing(false);
+    }
+
+    return (
+        <section className="space-y-4 rounded-2xl p-6 liquid-glass-strong" style={CARD_STYLE}>
+            {answer && (
+                <div className="space-y-2">
+                    <p role="status">{t("courses.outro.done")}</p>
+                    <strong>{answer.rating}/10</strong>
+                    <p className="whitespace-pre-wrap break-words">{answer.words}</p>
+                    {!editing && <Button variant="outline" onClick={() => setEditing(true)}>{t("courses.outro.edit")}</Button>}
+                </div>
+            )}
+            {(!answer || editing) && (
+                <OutroShiftForm courseSlug={course.slug} shiftText={shift?.text ?? t(course.taglineKey)} onSubmit={submit} />
+            )}
+        </section>
+    );
+}
 
 const CoursePage = ({ course }: { course: CourseConfig }) => {
     const { t } = useTranslation();
@@ -77,26 +130,28 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     const [watched, setWatched] = useState<string[]>(() => loadGuestWatched(COURSE_SLUG));
     const signedInRef = useRef(false);
     // Until the session resolves the visitor is a guest: the safe door (a guest never lands behind sign-in).
-    const [signedIn, setSignedIn] = useState(false);
+    const [userId, setUserId] = useState<string | null>();
+    const signedIn = Boolean(userId);
 
     useEffect(() => {
         let mounted = true;
-        const apply = (signedIn: boolean) => {
+        const apply = (id: string | null) => {
             if (!mounted) return;
+            const signedIn = Boolean(id);
             signedInRef.current = signedIn;
-            setSignedIn(signedIn);
+            setUserId(id);
             setWatched(signedIn ? mergeGuestWatched(COURSE_SLUG) : loadGuestWatched(COURSE_SLUG));
         };
         const resolve = () =>
             supabase.auth
                 .getSession()
-                .then(({ data }) => apply(Boolean(data.session)))
-                .catch(() => apply(false));
+                .then(({ data }) => apply(data.session?.user.id ?? null))
+                .catch(() => apply(null));
         resolve();
         const { data } = supabase.auth.onAuthStateChange((_event, session) => {
             // A null event can be a transient blip during token refresh: re-verify before
             // treating the visitor as a guest (same guard as RequireAuth).
-            if (session) apply(true);
+            if (session) apply(session.user.id);
             else resolve();
         });
         return () => {
@@ -384,6 +439,12 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                         </button>
                     </div>
                     </>
+                    )}
+
+                    {(videosOnly || isLast) && userId !== undefined && (
+                        userId
+                            ? <CourseOutroAnswer key={JSON.stringify([COURSE_SLUG, userId])} course={course} />
+                            : <p>{t("courses.outro.guest")}</p>
                     )}
 
                     {(videosOnly || isLast) && (
