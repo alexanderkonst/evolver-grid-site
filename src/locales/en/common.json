@@ -4,6 +4,10 @@
       "title": "How far did this move you?",
       "hint": "1 = not at all, 10 = fully",
       "words": "In your words: how did the shift happen?",
+      "guest": "Sign in to save your answer.",
+      "edit": "Edit",
+      "loadError": "Could not load your answer.",
+      "retry": "Try again",
       "submit": "Save",
       "done": "Saved. Thank you.",
       "error": "Could not save. Try again."

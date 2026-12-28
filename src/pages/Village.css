@@ -218,6 +218,43 @@
 }
 .vl-pin.is-active .vl-pin__name { color: var(--vl-ink); background: rgba(var(--scene-bg-rgb),0.62); }
 .vl-pin__link:focus-visible .vl-pin__name { outline: 1px solid var(--vl-accent); outline-offset: 2px; }
+/* The registry Town Hall pin is also the painted building's transparent door. Its box is the
+   557–779 × 101–229 px building layer on the 1024px map, centred on the pin coordinates. */
+@media (min-width: 768px) {
+  .vl-pin--town-hall {
+    width: 21.6796875%;
+    height: 12.5%;
+    /* The square pin box makes percentage margins centre the box without a transform.
+       A transform would create a stacking context below Lunar's z-index:1 map layer. */
+    margin-left: -10.83984375%;
+    margin-top: -6.25%;
+  }
+  .vl-pin--town-hall .vl-pin__link {
+    left: 0;
+    top: 0;
+    transform: none;
+    width: 100%;
+    height: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+/* Phone: the hall is underneath the 200px moon dial, so its door is a direct frame child above
+   the dial (z-index 4). The frame and the square map have the same geometry at this width. */
+.vl-town-hall-building-phone {
+  position: absolute;
+  z-index: 5;
+  left: 54.39453125%;
+  top: 9.86328125%;
+  width: 21.6796875%;
+  height: 12.5%;
+  min-width: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+  border-radius: 12px;
+}
+.vl-town-hall-building-phone:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; }
 /* Issue #270: a closed pin / list row is aria-disabled and goes nowhere. */
 .vl-pin__link.is-locked, .vl-list a.is-locked { cursor: not-allowed; }
 

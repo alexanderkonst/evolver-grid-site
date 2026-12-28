@@ -43,10 +43,11 @@
    colour = your journey. In Lunar the world is moonlit grayscale and colour grows with the bloom, here read from
    `--lunar-dawn` (0…1, the Journey's share, set from the same save as placeState). At 0 this is exactly
    `--scene-filter` (grayscale(1) contrast(1.06) brightness(0.96)): the map as it was. The filter sits on the render
-   only; pins, lit windows and lanterns paint above it and keep their warm glow. The Town Hall layer (row 32 slice 4) and the crystal laid over the day renders
+   only; pins, lit windows and lanterns paint above it and keep their warm glow. The Town Hall and Collective house layers (rows 32 and 33, slice 4) and the crystal laid over the day renders
    take the same filter, so it is as grey as the night map's own crystal. */
 [data-skin="lunar"] .vl-map-img,
-[data-skin="lunar"] .vl-town-hall-layer {
+[data-skin="lunar"] .vl-town-hall-layer,
+[data-skin="lunar"] .vl-collective-house-layer {
   filter: grayscale(calc(1 - 0.9 * var(--lunar-dawn, 0))) saturate(calc(1 + 0.2 * var(--lunar-dawn, 0))) contrast(1.06) brightness(0.96);
 }
 /* The light of the day must show in Lunar at bloom 0 too. Full grayscale on the morning / day / golden renders threw their
@@ -57,7 +58,8 @@
 [data-skin="lunar"] .vl-light-layer[data-light="day"] { --vl-day-gray: 0.45; }
 [data-skin="lunar"] .vl-light-layer[data-light="golden"] { --vl-day-gray: 0.12; }
 [data-skin="lunar"] .vl-light-layer:not([data-light="night"]) .vl-map-img,
-[data-skin="lunar"] .vl-light-layer:not([data-light="night"]) .vl-town-hall-layer {
+[data-skin="lunar"] .vl-light-layer:not([data-light="night"]) .vl-town-hall-layer,
+[data-skin="lunar"] .vl-light-layer:not([data-light="night"]) .vl-collective-house-layer {
   filter: grayscale(calc(var(--vl-day-gray) * (1 - var(--lunar-dawn, 0)) + 0.1 * var(--lunar-dawn, 0))) saturate(calc(1.05 + 0.2 * var(--lunar-dawn, 0))) contrast(1.04) brightness(1);
 }
 [data-skin="lunar"] .vl-map-crystal {

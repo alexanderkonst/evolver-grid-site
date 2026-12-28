@@ -339,9 +339,10 @@ export const VILLAGE_PLACES: VillagePlace[] = [
     image: "/game/village/town-hall.webp",
     alt: "The town hall plaza under the Milky Way: a white tower and domes with softly lit arches, rugs leading across a tiled square, and a crystal dodecahedron above",
     focus: { x: 45, y: 15 },
-    x: 66,
-    y: 29,
-    labelDy: -16,
+    // The painted building's transparent layer is box [557, 101, 779, 229] on the 1024px map.
+    // Keep the one registry pin on that building's centre, not on the compound tower below it.
+    x: 65.2,
+    y: 16.1,
   },
 ];
 

@@ -902,6 +902,14 @@ Checked: PR [#767](https://github.com/alexanderkonst/evolver-grid-site/pull/767)
 <a id="row-26"></a>
 ## Row 26 · Site logo from our hand-drawn logos, in gold
 
+### 2026-12-28 03:10 MST · PASS (round 6, re-confirmation on the live site)
+Checked: live bundle still carries `ya_ru.png?v=7` and `yo_es.png?v=12`; signed-out desktop browser review of /, /ru, /es (phone NOT walked: the review browser cannot resize). The 2026-12-25 wordmark FIX is withdrawn (Sasha: «Я такого не говорил»), no wordmark exists, none seen on the live site.
+- Gold hand mark in header on EN («I»), RU («Я»), ES («YO»): PASS, crisp, no box, no wordmark text.
+- Share image v7 (mark + name, no tagline): PASS. Favicon: gold mark; the 32 px file shows a pale square (minor, noted).
+- Round emblem left of the mark: it is the separate «Back to village» navigation link, the same state the 2026-12-24 PASS accepted; the «no medallion» line was Evolver's own, not Sasha's words. Not a fail.
+- Bar: contract PASS; cult check n.a. (no new text); plain words n.a.; other Bar conditions as in round 5.
+- Noticed, belongs to other rows (not this row): /ru and /es still show English H1, chapter section, about section and page title.
+
 ### 2026-12-24 12:15 MST · PASS (round 5)
 Checked: PR [#907](https://github.com/alexanderkonst/evolver-grid-site/pull/907) is live (bundle carries `ya_ru.png?v=7` and `yo_es.png?v=12`). Independent browser review, signed out, desktop; the RU and ES hero files downloaded and measured by pixel. Phone NOT walked (the review browser cannot resize).
 - **Contract (Accept): PASS.** RU «Я» (`ya_ru.png?v=7`): 0 near-black pixels of 20126 opaque (round 4b: 22%), no green tint; seen live: flat gold, no outline, no halo. ES «YO» (`yo_es.png?v=12`): 0 near-black of 20817, no green tint; seen live: gold, no outline, no mint halo. Header mark, favicons, share image: unchanged from the round 4b PASS items.

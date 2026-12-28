@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { closedLine, closedShortLine, placeLine, type PlaceStateName } from "@/lib/placeState";
-import { placeName, stateWordText, tr } from "@/lib/villageCopy";
+import { placeAlt, placeName, stateWordText, tr } from "@/lib/villageCopy";
 import { PANE_BY_PLACE, RAIL_PLACES, railState, tourIdFor } from "@/lib/railPlaces";
 import { openDoorLine, openDoorOf, openDoorWord } from "@/lib/placeRooms";
 import { litQuarters } from "@/lib/quarters";
@@ -112,12 +112,12 @@ const placeIconSrc = (key: VillagePlaceKey, skin?: Skin) =>
 const placeIconSrc2x = (key: VillagePlaceKey, skin?: Skin) =>
     `/game/village/icons/${(skin && ICON_SKIN_DIR[skin]) || ""}${key}@2x.webp?v=6`;
 
-const PlaceIcon = ({ place, size, skin }: { place: VillagePlace; size: number; skin?: Skin }) => (
+const PlaceIcon = ({ place, size, skin, t }: { place: VillagePlace; size: number; skin?: Skin; t?: TFunction }) => (
     <span className="village-place-icon flex-shrink-0" style={{ width: size, height: size }}>
         <img
-            src={placeIconSrc(place.key, skin)}
-            srcSet={`${placeIconSrc(place.key, skin)} 1x, ${placeIconSrc2x(place.key, skin)} 2x`}
-            alt={place.alt}
+            src={place.key === "waterfall" ? place.image : placeIconSrc(place.key, skin)}
+            srcSet={place.key === "waterfall" ? undefined : `${placeIconSrc(place.key, skin)} 1x, ${placeIconSrc2x(place.key, skin)} 2x`}
+            alt={place.key === "waterfall" ? placeAlt(place, t) : place.alt}
             width={size}
             height={size}
             loading="lazy"
@@ -925,7 +925,7 @@ const SpacesRail = ({
                                             : undefined
                                 }
                             >
-                                <PlaceIcon place={place} size={compact ? 40 : 44} skin={skin} />
+                                <PlaceIcon place={place} size={compact ? 40 : 44} skin={skin} t={t} />
                                 {!compact && (
                                     <span
                                         className={cn(
