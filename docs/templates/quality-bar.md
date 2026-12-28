@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: quality-bar
 button: "«Прошло планку или нет»"
-version: 0.1.0
+version: 0.2.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: calibration
@@ -14,13 +14,13 @@ output: "A scorecard: each filter 1–5 with the one thing to cut or change, a p
 examples: []
 feeds: [player-walk, interface-etalon, design-process, infographic, cult-icon, roasting, honest-judge]
 shift: "Craft (nearest 115)"
-summary: "Quality bar («Прошло планку или нет»): ten filters every artifact must pass. Sasha's five (Jobs approval, iconic wholeness, sacred without religion, usability, maximal simplicity) plus five Evolver proposals marked as guesses (truth, craft, aliveness, recognition, one language). Each filter: question, pass test, failure, calibrators. Used as lens 8 of player-walk, as §3b of interface-etalon, and as the gate of the reference page."
+summary: "Quality bar («Прошло планку или нет»): eleven filters every artifact must pass. Sasha's five (Jobs approval, iconic wholeness, sacred without religion, usability, maximal simplicity) plus five Evolver proposals marked as guesses (truth, craft, aliveness, recognition, one language). Each filter: question, pass test, failure, calibrators. Used as lens 8 of player-walk, as §3b of interface-etalon, and as the gate of the reference page."
 status: "draft v0.1 (2026-12-28, Evolver, on Sasha 10:38 CST; filters F6–F10 are proposals awaiting Sasha)"
 when:
   - task: "Judge whether a screen, page, card or flow is good enough to ship or to become a reference"
     at: "every player walk station, every design step 4 (polish and approval), every infographic before the Book, before any announcement"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
-changes: "0.1.0 (2026-12-28): born from the first player walk and Sasha's words 09:24–10:38 CST"
+changes: "0.2.0 (2026-12-28 10:50 CST): F11 Navigation without loss added as a gate on Sasha 10:47; naming follows docs/canon/glossary.md (village → space → quests and work tools) · 0.1.0 (2026-12-28): born from the first player walk and Sasha's words 09:24–10:38 CST"
 ---
 # Quality bar: pass or not yet («Прошло планку или нет»)
 
@@ -29,11 +29,11 @@ changes: "0.1.0 (2026-12-28): born from the first player walk and Sasha's words 
 ## Meta-description
 - **Level / parent:** L2 · Craft · parent: [calibration.md](./calibration.md) (this is the E1 canon of «good» that every calibration run measures against).
 - **Used by:** [player-walk.md](./player-walk.md) lens 8, [interface-etalon.md](./interface-etalon.md) §3a–3b, [design-process.md](./design-process.md) step 4, [infographic.md](./infographic.md), [cult-icon.md](./cult-icon.md), [roasting.md](./roasting.md).
-- **Why one list:** one filter alone lets the others slip. A simple screen can be soulless; a sacred screen can be unusable; an iconic screen can lie. The bar is the ten together.
+- **Why one list:** one filter alone lets the others slip. A simple screen can be soulless; a sacred screen can be unusable; an iconic screen can lie. The bar is the eleven together.
 
-## The ten filters
+## The eleven filters
 
-Score each 1–5 (1 breaks it, 3 works but forgettable, 5 best in class). **Pass** = every filter 4 or 5, and the three gates F1, F2, F3 at 5. Any lower score names the one thing to cut or change.
+Score each 1–5 (1 breaks it, 3 works but forgettable, 5 best in class). **Pass** = every filter 4 or 5, and the gates F1, F2, F3 and F11 at 5. Any lower score names the one thing to cut or change.
 
 ### Sasha's five (canon, his words)
 
@@ -42,7 +42,7 @@ Question: would he put this on stage as it is, or say «what is all this»?
 Pass: everything visible is alive for this person now; nothing locked, empty, «coming soon», «example», or for another audience (investor, developer, sales). You can name what was removed.
 Fail: half-built surface shown; two audiences on one screen; features instead of one experience.
 Calibrators: the first iPhone keynote; Apple's 1997 cut from 350 products to 10; «Focus means saying no to the hundred other good ideas».
-Walk evidence: 4 locked pins, 4 empty rooms, ABOUT and CODE in the game menu.
+Walk evidence: 4 locked pins, 4 empty spaces, ABOUT and CODE in the game menu.
 
 **F2 · Maximal simplicity · gate.**
 Question: does the person need to read, wait, ask or go somewhere else to do the one thing they came for?
@@ -82,12 +82,14 @@ Walk evidence: the waterfall chest and the moon clock pass; the $222 card inside
 
 **F9 · Recognition.** The person sees themselves: the screen speaks about them, in their words, from what they gave. Pass: a returning player meets their own name, talent and next step, never a first-run menu. *(guess, Evolver; the core of «The Game of Being Me»)*
 
+**F11 · Navigation without loss** (Sasha's canon, 2026-12-28 10:47 CST: «Навигация - важнейшая часть культовости!!!!!! Навигация должна быть супер понятной всегда! Потерянности быть не должно.»). Pass: the person always knows where they are (village → space → quest or work tool, named by the canon glossary) and has all four ways on: wander by tapping, see their one suggested next quest, see what exists through the menu, see what exists through the elements. Fail: a wrong or drifting name, a shell naming another space, a back link to the wrong level, a dead end. Gate-level weight: score must be 5. Walk evidence: Town Hall shows «THIS MOON'S CALL»; the UI drawer is called «ROOMS».
+
 **F10 · One language.** Every word in the reader's language and in our linguistic canon (linguistic-etalon.md); no internal term, spec number, engineer's prompt or broken sentence. Pass: zero untranslated or internal strings. *(guess, Evolver; walk: RU/ES title screen in English, «DUAL-ACTOR DISCIPLINE»)*
 
 ## Wizard (Q1–Q5, five minutes per object)
 1. **Name the object and its one job** (one sentence; if you cannot, F2 already fails).
 2. **Look as a stranger first** (phone 390, then desktop), then as a returning player.
-3. **Score F1–F10**, each with one quoted observation. No observation, no score.
+3. **Score F1–F11**, each with one quoted observation. No observation, no score.
 4. **Verdict:** pass, or not yet with the shortest list of cuts and changes (cuts first: F1 is solved by removing).
 5. **Reference line:** when a reference page exists, one line «vs reference: what differs». Log the run in the Library.
 
@@ -104,6 +106,7 @@ Walk evidence: the waterfall chest and the moon clock pass; the $222 card inside
 | F8 Aliveness *(proposal)* | | | |
 | F9 Recognition *(proposal)* | | | |
 | F10 One language *(proposal)* | | | |
+| F11 Navigation (gate) | | | |
 | **Verdict** | pass / not yet | | |
 
 ## Anti-patterns
