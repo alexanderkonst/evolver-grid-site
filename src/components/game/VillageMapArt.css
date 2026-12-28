@@ -17,6 +17,28 @@
   }
 }
 
+/* Cloud shadows stay inside the picture's stacking context, beneath every pin. */
+@media (prefers-reduced-motion: no-preference) {
+  .vl-light-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 32% 19% at 28% 37%, rgba(0, 0, 0, 0.9), transparent 76%),
+      radial-gradient(ellipse 27% 23% at 65% 62%, rgba(0, 0, 0, 0.75), transparent 78%);
+    opacity: 0;
+    animation: vl-cloud-shadow-drift 120s linear infinite;
+  }
+}
+
+@keyframes vl-cloud-shadow-drift {
+  0% { transform: translate3d(-40%, -8%, 0); opacity: 0; }
+  20% { opacity: 0.12; }
+  80% { opacity: 0.12; }
+  100% { transform: translate3d(40%, 8%, 0); opacity: 0; }
+}
+
 /* Foam is only a soft gradient above the existing shore; it never owns layout or taps. */
 .vl-map-surf {
   position: absolute;
@@ -194,6 +216,7 @@
 }
 
 /* A hidden tab freezes only the ambient layers; the map and its interactions stay unchanged. */
+.vl-light--ambient-paused .vl-light-layer::after,
 .vl-light--ambient-paused .vl-map-haze,
 .vl-light--ambient-paused .vl-map-surf,
 .vl-light--ambient-paused .vl-coastal-spray__puff,
