@@ -10,7 +10,11 @@ import { useLocalizedSkillTrees } from "@/data/skillTrees";
 import { cn } from "@/lib/utils";
 import { normalizeDomainSlug, DomainSlug } from "@/lib/domains";
 
-const SkillTrees = () => {
+/**
+ * The skill trees. `embedded` = inside the game shell (the route /game/learn/skill-trees, public):
+ * the shell supplies the header, so the page draws no site navigation or footer and goes back to the Academy.
+ */
+const SkillTrees = ({ embedded = false }: { embedded?: boolean }) => {
     const { t } = useTranslation();
     const skillTrees = useLocalizedSkillTrees();
     const navigate = useNavigate();
@@ -58,15 +62,15 @@ const SkillTrees = () => {
     }, []);
 
     return (
-        <div className="min-h-dvh flex flex-col bg-background">
-            <Navigation />
+        <div className={cn("flex flex-col bg-background", !embedded && "min-h-dvh")}>
+            {!embedded && <Navigation />}
 
-            <main className="flex-grow pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+            <main className={cn("flex-grow pb-20 px-4 sm:px-6 lg:px-8", embedded ? "pt-6" : "pt-24")}>
                 <div className="container mx-auto max-w-6xl">
                     {/* Back link */}
                     <BackButton
-                        to="/game"
-                        label={<BoldText>{t('skillTrees.backToCharacter')}</BoldText>}
+                        to={embedded ? "/game/learn" : "/game"}
+                        label={<BoldText>{t(embedded ? 'skillTrees.backToAcademy' : 'skillTrees.backToCharacter')}</BoldText>}
                         className="text-muted-foreground hover:text-foreground transition-colors mb-6 font-semibold"
                     />
 
@@ -205,7 +209,7 @@ const SkillTrees = () => {
                 </div>
             </main>
 
-            <Footer />
+            {!embedded && <Footer />}
         </div>
     );
 };

@@ -79,6 +79,12 @@ export const courseShifts = [
     },
 ] as const;
 
+export const courseShiftOf = (slug: string) => courseShifts.find(course => course.slug === slug);
+
+/** The `?path=` value of the skill-tree page that shows a line of course shifts. */
+export const courseLinePath = (lineId: typeof courseShifts[number]["lineId"]) =>
+    lineId === "uniqueness" ? "uniqueness" : "mind";
+
 // The 5 Skill Trees
 export const skillTrees: SkillTree[] = [
     {

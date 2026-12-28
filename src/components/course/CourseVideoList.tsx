@@ -26,7 +26,7 @@ const PRELOAD_MARGIN = "800px 0px";
 
 export const episodeAnchorId = (code: string) => `ep-${code}`;
 
-const EpisodeVideo = ({ episode }: { episode: CourseEpisode }) => {
+const EpisodeVideo = ({ episode, title }: { episode: CourseEpisode; title: string }) => {
     const { t } = useTranslation();
     const frameRef = useRef<HTMLDivElement>(null);
     // No IntersectionObserver (or no window, as in static markup): mount at once.
@@ -61,7 +61,7 @@ const EpisodeVideo = ({ episode }: { episode: CourseEpisode }) => {
                     <iframe
                         className="absolute inset-0 h-full w-full"
                         src={youtubeEmbedUrl(episode.youtubeId)}
-                        title={t("course.videoTitle", { title: episode.title })}
+                        title={t("course.videoTitle", { title })}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                         allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"
@@ -86,9 +86,11 @@ interface Props {
     episodes: CourseEpisode[];
     watched: string[];
     onToggleWatched: (code: string, value: boolean) => void;
+    /** The episode title in the active language. Omitted = the data's English title. */
+    titleOf?: (episode: CourseEpisode) => string;
 }
 
-const CourseVideoList = ({ episodes, watched, onToggleWatched }: Props) => {
+const CourseVideoList = ({ episodes, watched, onToggleWatched, titleOf = (episode) => episode.title }: Props) => {
     const { t } = useTranslation();
 
     return (
@@ -114,7 +116,7 @@ const CourseVideoList = ({ episodes, watched, onToggleWatched }: Props) => {
                                     className="text-2xl sm:text-3xl font-semibold leading-tight"
                                     style={TITLE_STYLE}
                                 >
-                                    {episode.title}
+                                    {titleOf(episode)}
                                 </h2>
                                 {episode.promiseKey && (
                                     <p className="mt-1 text-sm sm:text-base leading-snug" style={BODY_STYLE}>
@@ -143,14 +145,14 @@ const CourseVideoList = ({ episodes, watched, onToggleWatched }: Props) => {
                             <InfographicLightbox
                                 key={`${episode.code}:${src}`}
                                 src={src}
-                                title={episode.title}
+                                title={titleOf(episode)}
                                 cardLabel={t("course.infographic")}
                                 position={{ index: i, total: infographics.length }}
                                 testId="infographic-card"
                             />
                         ))}
 
-                        <EpisodeVideo episode={episode} />
+                        <EpisodeVideo episode={episode} title={titleOf(episode)} />
                     </section>
                 );
             })}

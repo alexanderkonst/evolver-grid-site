@@ -22,7 +22,7 @@ vi.mock("react-i18next", async (importOriginal) => ({
         i18n: { resolvedLanguage: "en" },
         t: (key: string, opts?: Record<string, string>) => {
             const raw = key.split(".").reduce<unknown>((v, part) => (v as Record<string, unknown> | undefined)?.[part], en);
-            const text = typeof raw === "string" ? raw : key;
+            const text = typeof raw === "string" ? raw : typeof opts?.defaultValue === "string" ? opts.defaultValue : key;
             return text.replace(/\{\{(\w+)\}\}/g, (_m, name: string) => opts?.[name] ?? "");
         },
     }),

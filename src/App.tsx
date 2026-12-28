@@ -373,6 +373,7 @@ function ExternalRedirect({ to }: { to: string }) {
 // Space pages - renamed: GROW, LEARN, MEET, COLLABORATE, BUILD, OFFER
 const GrowSpace = lazy(() => import("./pages/spaces/ProfileSpace")); // was Profile
 const LearnSpace = lazy(() => import("./pages/spaces/TransformationSpace")); // was Transformation
+const SkillTreesPage = lazy(() => import("./pages/SkillTrees")); // /game/learn/skill-trees — the five trees and the course shifts on them, public
 const CourseStorePage = lazy(() => import("./pages/spaces/CourseStorePage")); // /game/learn/courses — the educational app store (#524), public
 const ElementsModel = lazy(() => import("./pages/spaces/transformation/Elements")); // /game/learn/elements — the five elements in 3D (C1)
 const InfographicBook = lazy(() => import("./pages/spaces/transformation/InfographicBook")); // /game/learn/book: Book of Infographics reader (C4), public
@@ -965,6 +966,8 @@ const App = () => (
                   <Route path="/game/learn" element={<LearnSpace />} />
                   {/* C1: the five elements as a playable 3D model. Public, like /game/learn. */}
                   <Route path="/game/learn/courses" element={<CourseStorePage />} />
+                  {/* Row 21: the skill trees, with every packaged course's shift on its line. Public: a guest sees the shifts. */}
+                  <Route path="/game/learn/skill-trees" element={<SkillTreesPage embedded />} />
                   <Route path="/game/learn/elements" element={<ElementsModel />} />
                   <Route path="/game/learn/book" element={<InfographicBook />} />
                   {/* Book Wizard W3 (#646): read-only; not linked from the game, intro, reveal, themes, quiz or map. */}

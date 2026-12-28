@@ -13,8 +13,10 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, Sparkles, Video } from "l
 import type { CourseConfig } from "@/data/courses/types";
 import { COURSE_LANDING_COPY, courseLandingPath, getCourseSales } from "@/data/courseSales";
 import { OutroShiftForm } from "@/components/courses/OutroShiftForm";
+import CourseIntro from "@/components/courses/CourseIntro";
 import { Button } from "@/components/ui/button";
 import { cardLines } from "@/lib/cardLines";
+import { courseName, episodeName, moduleName } from "@/lib/courseText";
 import { getOutroAnswer, saveOutroAnswer } from "@/lib/courseOutroAnswers";
 import CourseVersionInfo from "@/components/CourseVersionInfo";
 import CourseAskAiCard from "@/components/course/CourseAskAiCard";
@@ -211,7 +213,8 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
     // No video yet but text to read: points + practice card take the player's place (CourseEpisode.points).
     const textOnly = isTextOnlyEpisode(current);
     const infographics = episodeInfographics(current);
-    const courseTitle = t(`course.titles.${course.slug}`, { defaultValue: course.title });
+    const courseTitle = courseName(t, course.slug, course.title);
+    const episodeTitle = (e: { code: string; title: string }) => episodeName(t, COURSE_SLUG, e.code, e.title);
     const hasPoints = Boolean(current.points?.length);
     const hasDo = Boolean(current.askPrompt || current.practice);
     const isWatched = watched.includes(current.code);
@@ -285,8 +288,10 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
             >
                 {/* Main column: episode header, 1 See (infographic), 2 Understand (video, points), 3 Do (Ask AI, practice), prev/next, CTA, practices */}
                 <main className="min-w-0 space-y-6">
+                    {/* The Intro comes before the first episode, on a videos-only page too (course-packaging etalon). */}
+                    {currentIndex === 0 && <CourseIntro slug={COURSE_SLUG} modules={course.modules} />}
                     {videosOnly ? (
-                        <CourseVideoList episodes={episodes} watched={watched} onToggleWatched={markWatched} />
+                        <CourseVideoList episodes={episodes} watched={watched} onToggleWatched={markWatched} titleOf={episodeTitle} />
                     ) : (
                     <>
                     <div className="flex flex-wrap items-start justify-between gap-4">
@@ -295,7 +300,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                 {`${current.code} · ${t("course.episodeOf", { current: currentIndex + 1, total: episodes.length })}`}
                             </div>
                             <h2 className="text-2xl sm:text-3xl font-semibold leading-tight" style={TITLE_STYLE}>
-                                {current.title}
+                                {episodeTitle(current)}
                             </h2>
                             {current.promiseKey && (
                                 <p className="mt-1 text-sm sm:text-base leading-snug" style={BODY_STYLE}>
@@ -329,7 +334,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                 <InfographicLightbox
                                     key={`${current.code}:${src}`}
                                     src={src}
-                                    title={current.title}
+                                    title={episodeTitle(current)}
                                     subtitle={current.promiseKey ? t(current.promiseKey) : undefined}
                                     position={{ index, total: infographics.length }}
                                 />
@@ -351,7 +356,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                         key={current.code}
                                         className="absolute inset-0 h-full w-full"
                                         src={youtubeEmbedUrl(current.youtubeId)}
-                                        title={t("course.videoTitle", { title: current.title })}
+                                        title={t("course.videoTitle", { title: episodeTitle(current) })}
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                                         allowFullScreen
                                         referrerPolicy="strict-origin-when-cross-origin"
@@ -528,7 +533,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                             {modules.map((module) => (
                                 <div key={module.id}>
                                     <div className="text-[10.5px] mb-1.5" style={EYEBROW_STYLE}>
-                                        {t(`course.modules.${module.id}`, { defaultValue: module.title })}
+                                        {moduleName(t, module.id, module.title)}
                                     </div>
                                     <ul className="space-y-0.5">
                                         {module.episodes.map((episode) => {
@@ -565,7 +570,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                                                                 {episode.code}
                                                             </span>{" "}
                                                             <span className={cn("block leading-snug", isCurrent && "font-semibold")}>
-                                                                {episode.title}
+                                                                {episodeTitle(episode)}
                                                             </span>
                                                         </span>
                                                     </button>

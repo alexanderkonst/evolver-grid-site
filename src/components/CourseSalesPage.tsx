@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import SEO from "@/components/SEO";
@@ -7,6 +8,7 @@ import WaitlistModal from "@/components/WaitlistModal";
 import AppIcon from "@/components/AppIcon";
 import { appIconForCourse } from "@/lib/appIcons";
 import { getPublishedModules } from "@/lib/coursePlayer";
+import { courseName, episodeName, moduleName } from "@/lib/courseText";
 import { GOLD_TEXT_STYLE, Ornament } from "@/lib/landingDesign";
 import { BODY_STYLE, EYEBROW_STYLE, TITLE_STYLE } from "@/pages/Library";
 import {
@@ -43,30 +45,41 @@ const Section = ({ id, label, children }: { id: string; label: string; children:
 );
 
 const CtaButton = ({ course, onWaitlist }: { course: CourseSalesData; onWaitlist: () => void }) => {
+    const { t } = useTranslation();
     const cls = "course-cta inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold";
     const { cta } = course;
+    const label = t(`courseLanding.${course.slug}.cta`, { defaultValue: t(`courseLanding.cta.${cta.kind}`, { defaultValue: cta.label }) });
     if (cta.kind === "start") {
         return (
             <Link to={cta.to} className={cls}>
-                {cta.label}
+                {label}
             </Link>
         );
     }
     if (cta.kind === "telegram") {
         return (
             <a href={telegramHref(cta.message)} target="_blank" rel="noopener noreferrer" className={cls}>
-                {cta.label}
+                {label}
             </a>
         );
     }
     return (
         <button type="button" onClick={onWaitlist} className={cls}>
-            {cta.label}
+            {label}
         </button>
     );
 };
 
 const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
+    const { t } = useTranslation();
+    // The data files keep the English; the catalogs carry RU and ES (courseCard.<slug>.*, courseLanding.*), English is the fallback.
+    const card = (field: string, english: string) => t(`courseCard.${course.slug}.${field}`, { defaultValue: english });
+    const title = courseName(t, course.slug, course.title);
+    const promise = card("tagline", course.promise);
+    const vars = course.card.howVars ?? {};
+    const lead = course.lead && t(`courseLanding.${course.slug}.lead`, { ...vars, defaultValue: course.lead });
+    const forWhom = course.forWhom.map((line, i) => t(`courseLanding.${course.slug}.forWhom${i + 1}`, { defaultValue: line }));
+    const practice = course.practice.map((line, i) => t(`courseLanding.${course.slug}.practice${i + 1}`, { ...vars, defaultValue: line }));
     const [waitlistOpen, setWaitlistOpen] = useState(false);
     const related = relatedCourses(course.slug);
     // A course whose videos are not uploaded yet still lists every episode by title.
@@ -79,7 +92,7 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
     return (
         <>
             <SEO
-                title={`${course.title} | Academy`}
+                title={`${title} | ${t("courseLanding.academy", { defaultValue: "Academy" })}`}
                 description={course.seoDescription}
                 path={courseSalesPath(course.slug)}
             />
@@ -89,7 +102,7 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                     className="inline-flex items-center gap-1.5 text-sm mb-8 hover:opacity-80"
                     style={BODY_STYLE}
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> {COPY.back}
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> {t("courseLanding.back", { defaultValue: COPY.back })}
                 </Link>
 
                 <header className="text-center" data-landing-section="title">
@@ -98,11 +111,11 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                         <AppIcon app={appIconForCourse(course.slug)!} size={96} className="mx-auto mb-5" />
                     )}
                     <p className="text-[10.5px] mb-4" style={EYEBROW_STYLE}>
-                        {course.eyebrow}
+                        {t(`courseLanding.${course.slug}.eyebrow`, { defaultValue: course.eyebrow })}
                     </p>
                     <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] mb-4" style={TITLE_STYLE}>
                         <span className="bg-clip-text text-transparent" style={GOLD_TEXT_STYLE}>
-                            {course.title}
+                            {title}
                         </span>
                     </h1>
                     {course.versioning && <CourseVersionInfo course={course.versioning} centered />}
@@ -111,15 +124,15 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                         style={TITLE_STYLE}
                         data-landing-section="promise"
                     >
-                        {course.promise}
+                        {promise}
                     </p>
-                    {course.lead && (
+                    {lead && (
                         <p className="text-base max-w-xl mx-auto mt-4 leading-relaxed" style={BODY_STYLE}>
-                            {course.lead}
+                            {lead}
                         </p>
                     )}
                     <p className="text-sm mt-4" style={BODY_STYLE}>
-                        {COPY.author}
+                        {t("courseLanding.author", { defaultValue: COPY.author })}
                     </p>
                     <div className="mt-7" data-landing-section="start">
                         <CtaButton course={course} onWaitlist={() => setWaitlistOpen(true)} />
@@ -128,9 +141,9 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
 
                 <Ornament className="mt-12" />
 
-                <Section id="for-whom" label={COPY.forWhom}>
+                <Section id="for-whom" label={t("courseLanding.forWhom", { defaultValue: COPY.forWhom })}>
                     <ul className="space-y-2 list-none p-0 m-0">
-                        {course.forWhom.map((line) => (
+                        {forWhom.map((line) => (
                             <li key={line} className="text-base leading-relaxed pl-4 relative" style={BODY_STYLE}>
                                 <span className="absolute left-0" aria-hidden="true">·</span>
                                 {line}
@@ -139,11 +152,11 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                     </ul>
                 </Section>
 
-                <Section id="inside" label={course.insideLabel ?? COPY.inside}>
+                <Section id="inside" label={course.insideLabel ? t(`courseLanding.${course.slug}.insideLabel`, { defaultValue: course.insideLabel }) : t("courseLanding.inside", { defaultValue: COPY.inside })}>
                     <div className="rounded-2xl p-5 sm:p-6 liquid-glass-strong" style={CARD_STYLE}>
                         {course.status && (
                             <p className="text-xs mb-4 italic" style={BODY_STYLE}>
-                                {course.status}
+                                {t("courseLanding.inProduction", { defaultValue: course.status })}
                             </p>
                         )}
                         {modules ? (
@@ -151,13 +164,13 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                                 {modules.map((m, mi) => (
                                     <li key={m.id}>
                                         <div className="text-base font-semibold" style={{ ...TITLE_STYLE, fontWeight: 600 }}>
-                                            {mi + 1}. {m.title}
+                                            {mi + 1}. {moduleName(t, m.id, m.title)}
                                             <span className="text-xs font-normal ml-2" style={BODY_STYLE}>
-                                                {m.episodes.length} {m.episodes.length === 1 ? "video" : "videos"}
+                                                {t("courseLanding.videos", { count: m.episodes.length, defaultValue: m.episodes.length === 1 ? "{{count}} video" : "{{count}} videos" })}
                                             </span>
                                         </div>
                                         <p className="text-sm leading-relaxed mt-0.5" style={BODY_STYLE}>
-                                            {m.episodes.map((e) => e.title).join(" · ")}
+                                            {m.episodes.map((e) => episodeName(t, course.slug, e.code, e.title)).join(" · ")}
                                         </p>
                                     </li>
                                 ))}
@@ -182,7 +195,7 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                 </Section>
 
                 {course.teaser && (
-                    <Section id="teaser" label={COPY.teaser}>
+                    <Section id="teaser" label={t("courseLanding.teaser", { defaultValue: COPY.teaser })}>
                         <img
                             src={course.teaser.src}
                             alt={course.teaser.alt}
@@ -193,9 +206,9 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                     </Section>
                 )}
 
-                <Section id="practice" label={COPY.practice}>
+                <Section id="practice" label={t("courseLanding.practice", { defaultValue: COPY.practice })}>
                     <ul className="space-y-2 list-none p-0 m-0">
-                        {course.practice.map((line) => (
+                        {practice.map((line) => (
                             <li key={line} className="text-base leading-relaxed pl-4 relative" style={BODY_STYLE}>
                                 <span className="absolute left-0" aria-hidden="true">·</span>
                                 {line}
@@ -215,11 +228,11 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                         </div>
                     )}
                     <p className="text-sm" style={BODY_STYLE}>
-                        {course.format}
+                        {t(`courseLanding.${course.slug}.format`, { ...vars, defaultValue: course.format })}
                     </p>
                     {course.order && (
                         <p className="text-sm italic mt-1" style={BODY_STYLE}>
-                            {course.order}
+                            {t(`courseLanding.${course.slug}.order`, { defaultValue: course.order })}
                         </p>
                     )}
                     <div className="mt-6">
@@ -228,7 +241,7 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                 </section>
 
                 {related.length > 0 && (
-                    <Section id="related" label={COPY.related}>
+                    <Section id="related" label={t("courseLanding.related", { defaultValue: COPY.related })}>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
                             {related.map((c) => (
                                 <li key={c.slug}>
@@ -241,10 +254,10 @@ const CourseSalesPage = ({ course }: { course: CourseSalesData }) => {
                                             className="block text-base font-semibold leading-snug"
                                             style={{ ...TITLE_STYLE, fontWeight: 600 }}
                                         >
-                                            {c.title}
+                                            {courseName(t, c.slug, c.title)}
                                         </span>
                                         <span className="block text-sm italic mt-0.5" style={BODY_STYLE}>
-                                            {c.promise}
+                                            {t(`courseCard.${c.slug}.tagline`, { defaultValue: c.promise })}
                                         </span>
                                     </Link>
                                 </li>
