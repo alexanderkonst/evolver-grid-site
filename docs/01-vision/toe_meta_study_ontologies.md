@@ -24,7 +24,7 @@ Nothing here changes the ontology core (universal_ontology.md untouched). No num
 - **What is «first» splits five ways:** a thing or substance (Aristotle, Spinoza, Leibniz, Bunge); a One beyond being (Plotinus, Proclus, Kashmir Shaivism, Aurobindo); an act or process (Hegel, Whitehead, Lupasco, Wolfram's rule, Kashmir *spanda*); a structure (Tegmark, Ladyman & Ross); **no first at all** (Kant, Husserl, Hartmann, Abhidharma, the formal upper ontologies, which classify and do not derive).
 - **How levels are ordered splits six ways:** emanation (decreasing perfection), dialectic (self-negation), predication (what can be said of what), dependence of strata (lower carries higher, higher adds a novum), growing complexity, combinatorics or doubling (Llull, Yijing).
 - **Ties to physics with numbers:** none of the 31, to our knowledge, derives a measured constant. Wolfram claims to derive the *structure* of relativity and quantum mechanics from one rule; Tegmark frames physics as mathematics; Bunge requires consistency with science. None pre-registers a number before computing it.
-- **Our three distinguishing features**, checked against the whole table: (1) one chain from one act, (2) numbers pre-registered with failure conditions, (3) an open seam map. Several systems have (1) in spirit (Proclus, Hegel, Kashmir Shaivism, Spinoza's order). **To our knowledge none of the 31 has (2) or (3), and none has all three.** This is a statement about this corpus, not a proof of anything.
+- **Our three distinguishing features**, checked against the whole table: (1) one chain whose very first step is held as an open seam, not an axiom, (2) numbers pre-registered with failure conditions before counting, (3) a public map of where we can be wrong. Several systems have one chain from one first in spirit (Proclus, Hegel, Kashmir Shaivism, Spinoza's order), but there the first is posited, not held open. **To our knowledge none of the 31 has (2) or (3), and none has all three.** This is a statement about this corpus, not a proof of anything.
 - **Top 5 closest:** Hegel, Proclus, Kashmir Shaivism, Bunge, Wolfram (§5).
 
 ---
@@ -158,14 +158,16 @@ Gate: every best-of is rebuilt by 1–5; F6 is covered only by primitive 5, whic
 
 ## 6. What this gives our claim and communication
 
-**For the claim.** It places the chain in a 2,400-year line of system-builders and shows exactly where it is new, to our knowledge: not in having one first (Plotinus, Spinoza, Hegel had one), not in having levels (Hartmann, Bunge, Kashmir Shaivism), but in the **combination** of (A) one chain from one act, (B) numbers pre-registered before computing, (C) a public seam map. Predecessors are named generously; none of them is cited as proof of anything of ours, and nothing of theirs is claimed as ours.
+**For the claim.** It places the chain in a 2,400-year line of system-builders and shows exactly where it is new, to our knowledge: not in having one first (Plotinus, Spinoza, Hegel had one), not in having levels (Hartmann, Bunge, Kashmir Shaivism), but in the **combination** of (A) one chain whose very first step is held as an open seam, not an axiom, (B) numbers pre-registered before counting, (C) a public map of where we can be wrong. Predecessors are named generously; none of them is cited as proof of anything of ours, and nothing of theirs is claimed as ours.
 
-**For the application [P].** One paragraph: «Our inquiry continues the tradition of whole ontologies, from Proclus and Hegel to Hartmann's strata and Bunge's scientific ontology. To our knowledge, what is new is the combination of a single generative chain from one act, numbers pre-registered with failure conditions, and a public map of the seams where the chain is not yet forced.»
+**For the application [P].** One paragraph: «Our inquiry continues the tradition of whole ontologies, from Proclus and Hegel to Hartmann's strata and Bunge's scientific ontology. To our knowledge, what is new is the combination of a single generative chain whose very first step is held as an open seam, not an axiom; numbers pre-registered with failure conditions before counting; and a public map of where we can be wrong, the seams where the chain is not yet forced.»
 
 **For communication [P].** Three short lines, drafts for Sasha:
 - «Philosophers asked what is first. Physicists ask what it weighs. We try to answer both, and we write down in advance how we could be wrong.»
 - «Bunge asked that ontology agree with science. We add: it should risk a number.»
 - «Hegel's chain was forced by logic. Ours is also checked against measurement, and the places where it is not yet forced are public.»
+
+**Wording note (2026-12-28).** «One chain from one act» presented the act as a dogma. Sasha, 2026-12-28 11:28 CST, verbatim: «Нет, один акт не пойдет ведь это догма. А мы говорим там шов перед актом. !!!!! Unified research project. И все.» Per the first-seam principle (commit 742aa5b; seam 159: an open seam stands before the act), the novelty is now worded as a chain whose first step is an open seam. Feature (A) in §3 is read in this sense.
 
 **Guard.** «To our knowledge» on every novelty statement. No predecessor is quoted as support. Nothing here is published beyond the repo until Sasha says yes.
 
@@ -197,5 +199,6 @@ Wikipedia (English), read 2026-12-28: Categories (Aristotle); Metaphysics (Arist
 ## Changes
 
 - 2026-12-28 v0.1, Evolver: first version on Sasha's 11:22 CST request.
+- 2026-12-28 v0.2, Evolver: BLUF and §6 novelty reworded: the first step is an open seam, not an axiom (Sasha 11:28 CST; first-seam principle, seam 159).
 
 Template: meta-study v0.1 (parent integral-synthesis), survey mode · Version: v0.1 · Shift check: unknown
