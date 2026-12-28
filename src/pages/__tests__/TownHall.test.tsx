@@ -35,6 +35,14 @@ describe("Town Hall · Hall of Fame", () => {
     expect(html).not.toContain("town-hall-list");
   });
 
+  it("shows the inside-hall scene, not the exterior", () => {
+    const html = render();
+    expect(html).toContain('data-testid="town-hall-inside"');
+    expect(html).toContain('src="/game/village/town-hall-inside.webp"');
+    expect(html).toContain(en.townHall.insideAlt);
+    expect(html).not.toContain('src="/game/village/town-hall.webp"');
+  });
+
   it("links back to the Village", () => {
     const html = render();
     expect(html).toContain('data-testid="town-hall-back"');
