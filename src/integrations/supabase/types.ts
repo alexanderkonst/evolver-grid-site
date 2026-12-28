@@ -694,6 +694,34 @@ export type Database = {
           },
         ]
       }
+      course_outro_answers: {
+        Row: {
+          course_slug: string
+          created_at: string
+          id: string
+          rating: number
+          user_id: string
+          words: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_slug: string
+          created_at?: string
+          id?: string
+          rating: number
+          user_id: string
+          words?: string
+        }
+        Update: {
+          course_slug?: string
+          created_at?: string
+          id?: string
+          rating?: number
+          user_id?: string
+          words?: string
+        }
+        Relationships: []
+      }
       deed_seen: {
         Row: {
           created_at: string
