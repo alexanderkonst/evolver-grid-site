@@ -106,14 +106,14 @@ One unit of work is a **step**: one numbered entry in the formal record (`univer
 
 | Type (EN / RU) | What it does to the answer set | Counts as progress? | Former label (problem map v1) |
 |---|---|---|---|
-| 0. **Silent** / Молчание | nothing: the chain does not touch the problem | no | nothing |
-| 1. **Mapping** / Сопоставление | places the problem on a layer and seam of the chain; no computation, the answer set is unchanged | no (it orients the search) | reading |
-| 2. **Narrowing** / Сужение | a checked computation inside the chain removes part of the possible answers | yes | step |
-| 3. **Elimination** / Отсев | a pre-registered attempt of ours missed; one of our own roads is closed | yes (a closed road narrows the search) | step (negative) |
-| 4. **Derivation** / Вывод | the chain yields the known answer with no input taken from it (passes the tautology and look-elsewhere checks) | yes, strong | (none yet) |
-| 5. **Prediction** / Предсказание | a number written down before the measurement; data will decide | yes, strongest | step (P36) |
+| 0. **Not touched** / Не касается | nothing: the chain does not touch the problem | no | nothing |
+| 1. **Interpretation only** / Только толкование | places the problem on a layer and seam of the chain; no computation, the answer set is unchanged | no (it orients the search) | reading |
+| 2. **Narrows the question** / Сужает вопрос | a checked computation inside the chain removes part of the possible answers | yes | step |
+| 3. **Rules out our path** / Закрывает нашу версию | a pre-registered attempt of ours missed; one of our own roads is closed | yes (a closed road narrows the search) | step (negative) |
+| 4. **Derives the answer** / Выводит ответ | the chain yields the known answer with no input taken from it (passes the tautology and look-elsewhere checks) | yes, strong | (none yet) |
+| 5. **Predicts a number** / Предсказывает число | a number written down before the measurement; data will decide | yes, strongest | step (P36) |
 
-Problem map counts in these types (2026-12-27 data): Silent 13, Mapping 22, Narrowing 7 (P3, P4, P7 in 1+1 only, P14, P17, P25, P27 partly), Elimination 2 (P29, P31), Derivation 0, Prediction 1 (P36, w = −1). A type is upgraded only by a new step that meets its definition; Mapping is never reported as a step.
+Problem map counts in these types (2026-12-27 data): Not touched 13, Interpretation only 22, Narrows the question 7 (P3, P4, P7 in 1+1 only, P14, P17, P25, P27 partly), Rules out our path 2 (P29, P31), Derives the answer 0, Predicts a number 1 (P36, w = −1). A type is upgraded only by a new step that meets its definition; «Interpretation only» is never reported as a step. Names revised for plain reading (Sasha 2026-12-28 11:18 CST: «Только слова выбери лучше. Чтобы было сраз понятно. Если нужно два слова - пусть будет два слова.»).
 
 ## 5. The chain from the act to physics, in plain words
 
@@ -249,4 +249,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 - v0.5 (2026-12-27): §9 Sasha's verbatim approval of the four points on the value of the chain (13:58 CST); points 1 and 4 marked key.
 - v0.6 (2026-12-27): §11 core and belt by Sasha's integration principle (14:25 CST verbatim): core = atlas invariants v1 + RI1–RI8; all institution-specific mechanics, including the four pending decisions, moved to the optional belt.
 - v0.7 (2026-12-27): §1 principle «insight is primary, formalization is secondary» (Sasha 14:14 CST; wording approved 16:51 CST).
-- v0.8 (2026-12-28): §4 six result types of a step (Silent, Mapping, Narrowing, Elimination, Derivation, Prediction), Sasha's request 11:12 CST; names proposed, await his confirmation.
+- v0.8 (2026-12-28): §4 six result types of a step (Not touched, Interpretation only, Narrows the question, Rules out our path, Derives the answer, Predicts a number), Sasha's request 11:12 CST; names proposed, await his confirmation.
