@@ -329,6 +329,16 @@ Steps 205–214 quote the [formalization record](../../01-vision/universal_ontol
 - [Eleven Layers](book/one-act/toe-156.png) · step 156 · Like an onion, the chain grows from the inside out. · status: draft
 - [What Holds the Knot?](book/one-act/toe-157.png) · step 157 · The knot keeps its shape by breathing. · status: draft
 - [One Function per Layer](book/one-act/toe-158.png) · step 158 · Each change leaves a quantity we can track. · status: draft
+- [The Flat Star Is Unstable](book/one-act/toe-185.png) · step 185 · A shared rest length can drive the lift. · status: draft
+- [A Ratio Survives a Failed Test](book/one-act/toe-186.png) · step 186 · After removing rescaling, shape errors shrink. · status: draft
+- [The Pulse Overshoots](book/one-act/toe-187.png) · step 187 · The width can settle by alternating sides. · status: draft
+- [Equal Shifts Give Unequal Ratios](book/one-act/toe-188.png) · step 188 · The distance between centres gives a unit. Many shifts still fit. · status: draft
+- [Six Sites on the First Shell](book/one-act/toe-189.png) · step 189 · Counting sites alone cannot give electron capacity. · status: draft
+- [Ratios Alone Allow the Lift](book/one-act/toe-190.png) · step 190 · The links can equalise without a preset length. · status: draft
+- [Half a Wave Fits the Loop](book/one-act/toe-191.png) · step 191 · With spin ½, the wave closes after half a wavelength. · status: draft
+- [Two Pairs Give Different Fields](book/one-act/toe-192.png) · step 192 · The two pictures require different pairs. · status: draft
+- [Three Dimensions Come with a Qubit](book/one-act/toe-193.png) · step 193 · A ray could encode direction alone. The theorem leaves the ray count open. · status: draft
+- [Total Volume Still Matters](book/one-act/toe-194.png) · step 194 · This could explain why the lifted figure has no fixed size. · status: draft
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
@@ -354,6 +364,16 @@ Steps 205–214 quote the [formalization record](../../01-vision/universal_ontol
 - [A Ruler of Twos and Threes](book/one-act/toe-23.png) · step 182 · a ruler marked by twos and threes · status: draft
 - [A Staircase to the Golden Ratio](book/one-act/toe-24.png) · step 183 · stacks of blocks growing by addition · status: draft
 - [Six Stops and Back](book/one-act/toe-25.png) · step 184 · a cord through all six corners · status: draft
+- [A Sign and a Swap](book/one-act/toe-195.png) · step 195 · The two mirror phases could carry opposite values. · status: draft
+- [A Jump or a Path?](book/one-act/toe-196.png) · step 196 · A jump between two isolated states would give a classical bit. · status: draft
+- [How Events Grow](book/one-act/toe-197.png) · step 197 · Branching from one point could follow such a rule. · status: draft
+- [A Part of a Pure Whole](book/one-act/toe-198.png) · step 198 · A mixed state of one cell could be part of a larger pure state. · status: draft
+- [The Ball of Qubit States](book/one-act/toe-199.png) · step 199 · This could describe one cell’s states. It says nothing about the dimension of physical space. · status: draft
+- [Why 120°?](book/one-act/toe-200.png) · step 200 · The three rays could balance this way. · status: draft
+- [One Shared i](book/one-act/toe-201.png) · step 201 · Two acts would need to share one imaginary unit. · status: draft
+- [Two Chains, One Interval](book/one-act/toe-202.png) · step 202 · Two event chains could serve as the act’s clocks. · status: draft
+- [Which Update Comes First?](book/one-act/toe-203.png) · step 203 · We can test a cell rule by running its updates in different orders. · status: draft
+- [Two Arrows of Time](book/one-act/toe-204.png) · step 204 · By analogy, one still centre could give rise to two arrows of time. · status: draft
 - [A Shared Beat](book/one-act/toe-205.png) · step 205 · Causal slicing keeps a 4D world extended. · status: draft
 - [Heat at the Horizon](book/one-act/toe-206.png) · step 206 · Under Jacobson’s assumptions, Einstein’s equation follows. · status: draft
 - [Bit or Qubit?](book/one-act/toe-207.png) · step 207 · Under the stated axioms, continuity selects the qubit. · status: draft
