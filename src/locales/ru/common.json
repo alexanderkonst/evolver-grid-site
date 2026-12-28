@@ -2567,6 +2567,11 @@
     "tileZogHint": "ZoG"
   },
   "skillTrees": {
+    "courseShifts": {
+      "uniqueness": "Уникальность",
+      "learning": "Обучение",
+      "rating": "моя оценка {{rating}}/10"
+    },
     "backToCharacter": "Назад к персонажу",
     "title": "Древа навыков",
     "subtitle": "Пять путей развития. Каждый навык открывается, когда ты проходишь практики и квесты.",

@@ -31,6 +31,54 @@ export interface SkillTree {
     nodes: SkillNode[];
 }
 
+export const courseShifts = [
+    {
+        slug: "nature",
+        lineId: "uniqueness",
+        shift: {
+            ru: "Когда день не ладится · Было: мог винить себя · Стало: могу свериться с четырьмя ритмами и выбрать действие в такт",
+            en: "When my day goes badly · Before: I could blame myself · Now: I can check my four rhythms and choose an action that fits",
+            es: "Cuando tengo un mal día · Antes: podía culparme · Ahora: puedo revisar mis cuatro ritmos y elegir una acción acorde",
+        },
+    },
+    {
+        slug: "inspirited-leadership",
+        lineId: "uniqueness",
+        shift: {
+            ru: "Когда выбираю проект · Было: мог назвать, что меня вдохновляет · Стало: могу назвать свою роль и первый шаг в проекте по моей миссии",
+            en: "When choosing a project · Before: I could say what inspired me · Now: I can name my role and first step in a project that fits my mission",
+            es: "Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo definir mi papel y mi primer paso en un proyecto afín a mi misión",
+        },
+    },
+    {
+        slug: "activation-of-inner-vision",
+        lineId: "uniqueness",
+        shift: {
+            ru: "Когда откладываю разговор · Было: мог описать свою точку зрения · Стало: могу заметить, что упускаю, и назвать необратимый шаг на сегодня",
+            en: "When I put off a conversation · Before: I could explain my side · Now: I can spot what I missed and name one step I’ll take today that I can’t undo",
+            es: "Cuando aplazo una conversación · Antes: podía explicar mi punto de vista · Ahora: puedo ver qué pasé por alto y señalar un paso irreversible para hoy",
+        },
+    },
+    {
+        slug: "consciousness-meets-science",
+        lineId: "learning",
+        shift: {
+            ru: "Когда не могу объяснить пережитое · Было: мог лишь выбирать между головой и сердцем · Стало: могу сопоставить опыт с наукой и отличить факт от гипотезы",
+            en: "When I can’t explain an experience · Before: I could only choose between head and heart · Now: I can compare my experience with science and tell fact from hypothesis",
+            es: "Cuando no puedo explicar lo vivido · Antes: solo podía elegir entre cabeza y corazón · Ahora: puedo contrastar mi experiencia con la ciencia y distinguir hechos de hipótesis",
+        },
+    },
+    {
+        slug: "activate-your-dormant-potential",
+        lineId: "learning",
+        shift: {
+            ru: "Когда хочу расти осознанно · Было: мог расти лишь случайно · Стало: могу выбрать один из пяти путей и сделать следующий шаг",
+            en: "When I want to grow on purpose · Before: I could only grow by chance · Now: I can choose one of five paths and take the next step",
+            es: "Cuando quiero crecer de forma consciente · Antes: solo podía crecer por casualidad · Ahora: puedo elegir uno de cinco caminos y dar el siguiente paso",
+        },
+    },
+] as const;
+
 // The 5 Skill Trees
 export const skillTrees: SkillTree[] = [
     {

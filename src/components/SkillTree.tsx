@@ -1,4 +1,8 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { supabase } from "@/integrations/supabase/client";
+import { getOutroAnswer } from "@/lib/courseOutroAnswers";
+import { courseShifts } from "@/data/skillTrees";
 import SkillNode from "./SkillNode";
 import type { SkillTree as SkillTreeType, SkillNode as SkillNodeType } from "@/data/skillTrees";
 
@@ -93,3 +97,57 @@ const SkillTree = ({ tree, progress = {}, onNodeClick }: SkillTreeProps) => {
 };
 
 export default SkillTree;
+
+// The tree tabs use the legacy IDs for Uniqueness and Mind.
+export function CourseShifts({ treeId }: { treeId: string }) {
+    const lineId = treeId === "showing-up" ? "uniqueness" : treeId === "growing-up" ? "learning" : null;
+    return lineId && <CourseLine key={lineId} lineId={lineId} />;
+}
+
+function CourseLine({ lineId }: { lineId: typeof courseShifts[number]["lineId"] }) {
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage ?? i18n.language;
+    const locale = language === "ru" || language === "es" ? language : "en";
+    const courses = useMemo(() => courseShifts.filter(course => course.lineId === lineId), [lineId]);
+    const [userId, setUserId] = useState<string>();
+    const [ratings, setRatings] = useState<Record<string, number>>({});
+
+    useEffect(() => {
+        const { data } = supabase.auth.onAuthStateChange((_, session) => {
+            setUserId(session?.user.id);
+        });
+        return () => data.subscription.unsubscribe();
+    }, []);
+
+    useEffect(() => {
+        if (!userId) return;
+        let active = true;
+        for (const { slug } of courses) {
+            getOutroAnswer(slug).then(answer => {
+                if (active && answer?.user_id === userId) {
+                    setRatings(previous => ({ ...previous, [userId + "/" + slug]: answer.rating }));
+                }
+            }).catch(() => { /* The public shift remains available offline. */ });
+        }
+        return () => { active = false; };
+    }, [courses, userId]);
+
+    return (
+        <section className="mt-4 max-w-2xl mx-auto text-xs text-muted-foreground">
+            <h3 className="mb-2 font-medium">{t(`skillTrees.courseShifts.${lineId}`)}</h3>
+            <ul className="space-y-2">
+                {courses.map(({ slug, shift }) => {
+                    const rating = userId && ratings[userId + "/" + slug];
+                    return (
+                        <li key={slug} className="flex gap-2 rounded-lg bg-muted/40 px-3 py-2">
+                            <span tabIndex={0} className="overflow-x-auto whitespace-nowrap">
+                                <strong>{t(`courseCard.${slug}.name`)}</strong> · {shift[locale]}
+                            </span>
+                            {rating && <span className="shrink-0">{t("skillTrees.courseShifts.rating", { rating })}</span>}
+                        </li>
+                    );
+                })}
+            </ul>
+        </section>
+    );
+}

@@ -1991,6 +1991,11 @@
     "tileZogHint": "ZoG"
   },
   "skillTrees": {
+    "courseShifts": {
+      "uniqueness": "Uniqueness",
+      "learning": "Learning",
+      "rating": "my rating {{rating}}/10"
+    },
     "backToCharacter": "BACK TO CHARACTER",
     "title": "SKILL TREES",
     "subtitle": "Five paths of development. Each skill unlocks as you complete practices and quests.",
