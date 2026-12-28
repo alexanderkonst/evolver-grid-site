@@ -493,7 +493,7 @@ export const modules: Module[] = [
     slug: IL_COURSE_SLUG,
     category: "LEARN",
     tagline: "Unites Spirit and Leadership in You",
-    status: "Coming Soon", // videos in production (courseSales.ts shows the same line); no price set yet (Sasha's)
+    status: "Live", // free with a Start button like the first course until Sasha sets a price (Sasha «Да», 2026-12-28 16:13 CST, row 36a)
     space: "LEARN",
     startRoute: IL_COURSE_PATH,
     description: "<p>A mini-training by Aleksandr Konstantinov from Integral Mystery School Level 2: unite spirit and leadership, find your leadership blend, the missions that call you, and what you are here to lead.</p>",
