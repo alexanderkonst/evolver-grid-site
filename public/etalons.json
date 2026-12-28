@@ -1337,7 +1337,7 @@
       "protocol": "etalon/v1",
       "id": "meta-study",
       "button": "Everyone who answered, one answer of ours (candidate label)",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "integral-synthesis",
@@ -1352,12 +1352,12 @@
       ],
       "shift": "Craft (nearest 98 Prime Invariant Branding: find the invariant, everything else is a derivation)",
       "summary": "Integral synthesis applied to one theory question: frame the question and what is tested → corpus of ≥12 answers (science, mathematics, mystical traditions, plus foils) → one dossier schema → tautology check on every answer → facets, best-of, primitive core (Sasha's three questions) → ranked rules, each with a failure condition, for pre-registration → study file + hole-map note",
-      "status": "v0.1, in the etalon map by Sasha's yes 2026-12-25 13:38 CST (Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)",
-      "changes": "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels)",
+      "status": "v0.2 (2026-12-28, Evolver; v0.1 in the etalon map by Sasha's yes 2026-12-25 13:38 CST (Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)",
+      "changes": "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels); 0.2.0 (2026-12-28, Evolver, by template-creation W2 → W4 → W5 as a new version): reason, Sasha 2026-12-28 12:56 CST «Нужно мета-исследование, используй эталон и обновляй эталон. Мета-исследования - это тут по сути наш метод познания.» (meta-studies are our method of knowing); added §10 «Meta-study as a holonavigation loop» (proposed [M], on Sasha 12:57 CST «Мы можем здесь как-тл применить холонавигацию для познания?»), §10b survey mode with control columns, Library row for the ladders study; meaning of v0.1 unchanged",
       "when": [
         {
           "task": "Meta-study for the theory: one open question of the universal ontology (a hole or seam) answered across many thinkers and schools (science, mathematics, mystical traditions, plus foils); facets, best-of, primitive core, and candidate rules with failure conditions for pre-registration",
-          "at": "(draft v0.1)"
+          "at": "(draft v0.2)"
         }
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
