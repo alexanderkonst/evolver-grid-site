@@ -390,6 +390,10 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2026-12-28 13:18 CST: January: meta-studies of biology, DNA, the protocell, cosmology and astronomy (Sasha, verbatim: «Кстати, мы не смотрели еще нормально в биологию, космологию, астрономию. На ДНК еще не смотрели. На создание протоклетки. Поставь в роадмэп на январь плз. Если что-то из этого нас уже сейчас может продвинуть, сделай мета-исслежование.»)
+
+Status: captured, January 2027. Kind: Sasha's plan. One home: the Unified Research Project, §12 ([toe_research_programme.md](../01-vision/toe_research_programme.md#12-january-2027-biology-dna-protocell-cosmology-astronomy-meta-studies), RU [toe_research_programme_ru.md](../01-vision/toe_research_programme_ru.md)): five rows J1 to J5, each by the meta-study etalon. J1 (protocell) done early on 2026-12-28 as the one that can move us now: [toe_meta_study_protocell.md](../01-vision/toe_meta_study_protocell.md) (recommended H10 rule R1 H10-Jc-G, not run).
+
 ### 2026-12-28 11:26 CST: January: Karime's products in the shops of the village (Sasha, verbatim: «И также сформулируй и задокументируй задачу в роадмэп на январь - поставить продукты Кариме в магазины.»)
 
 Status: captured, January 2027. Kind: Sasha's plan. Private details (offers, prices, clients) stay in the private ledger (her unique-business canvas); this entry carries none.

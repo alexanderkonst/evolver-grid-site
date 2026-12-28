@@ -245,6 +245,22 @@ Lakatos says what makes the programme progressive; the meta-study of legendary r
 - **Collisions without a fixed programme** (Bell Labs, Copenhagen conferences) and **the predecessor chain as a named lineage** (Göttingen, Landau, Neuhaus).
 - Also belt, no decision now (the four decisions answered by the integration principle): a **theoretical minimum** as entry exam (Landau, Bauhaus Vorkurs; primitive RI3); **Bermuda-style release** within 24 hours once publishing opens (RI8); **CERN one-group-one-vote and alphabetical authorship** (RI8); **Solvay-style invited review** for Stage 4 (RI7). When taken up, anything touching co-authors, publishing or outside people needs Sasha's yes.
 
+## 12. January 2027: biology, DNA, protocell, cosmology, astronomy (meta-studies)
+
+**Request** (Sasha, 2026-12-28 13:18 CST, verbatim): «Кстати, мы не смотрели еще нормально в биологию, космологию, астрономию. На ДНК еще не смотрели. На создание протоклетки. Поставь в роадмэп на январь плз. Если что-то из этого нас уже сейчас может продвинуть, сделай мета-исслежование.» Plain English: we have not yet looked properly at biology, cosmology, astronomy, DNA, or the making of the protocell; put it in the January roadmap; if any of it can move us now, do a meta-study.
+
+**Method for every row:** the meta-study etalon ([`../templates/meta-study.md`](../templates/meta-study.md) v0.2): step 0 in plain sight, ≥ 12 exemplars across science, mathematics and mystical traditions with foils, tautology check, three core questions, ranked rules with failure conditions written before any count; the study computes nothing and compares nothing with a target. Status of the whole block: **captured, January 2027**, kind: Sasha's plan; order inside January is Sasha's.
+
+| # | Meta-study | Sasha's words it serves | Question it serves (hole, numbers) | Status |
+|---|---|---|---|---|
+| J1 | **Protocell, origin of the cell**: lipid vesicles (Deamer, Szostak), Gánti chemoton, autopoiesis, RNA world, autocatalytic and RAF sets, closure of constraints | «На создание протоклетки» | H10 ladder: the cell rung rule (Steps 239, 240 refused; H10-Jc risk: candle flame); is the step a closure, is there a marker or a number | **done early, 2026-12-28** (the one that could move us now): [toe_meta_study_protocell.md](./toe_meta_study_protocell.md) (RU [`_ru`](./toe_meta_study_protocell_ru.md)); recommended rule R1 H10-Jc-G, not run |
+| J2 | **DNA and the genetic code**: double helix, 64 codons to 20 amino acids plus stops, why these numbers, error-minimising code, frozen accident (Crick) versus stereochemical and coevolution theories | «На ДНК еще не смотрели» | H10 cell rung, template subsystem (P3 of J1); the code's numbers enter only through a mechanism (no numerology, 2026-12-19 guard) | January |
+| J3 | **Biology as levels**: major transitions, multicellularity, organism, nervous system; scaling laws (Kleiber, West) as observed numbers | «в биологию» | H10 rungs above the cell (Jagers's extra rungs, seam S_extrarungs); mass and size ratios between living rungs | January |
+| J4 | **Cosmology**: inflation, dark energy, curvature, structure formation; bound systems that leave the expansion | «космологию» | ledger row 21 (w = −1), Step 110 (Ω_K > 0), H10-otherness (binding leaves the common expansion) | January |
+| J5 | **Astronomy**: the observed ladder above us, star, planetary system, galaxy, cluster, cosmic web; their size and mass ratios | «астрономию» | H10 rungs above the organism; the same coupling law at the large end (H10-one-law) | January |
+
+Rule for this block: a row becomes a formalization step only after its meta-study writes a ranked rule with a failure condition and the rule is pre-registered (`toe_preregistration.md`). Nothing is published or announced.
+
 ## Sources and commits (for checking)
 
 Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 213), 62f55cf, f6b32df, 775e81e (216 to 230); predecessors d854247 (215); Efimov 5c12c36 / ca924fb (231); ladder 22d6046 / ab8ea3d (232 to 233); one-law and Haramein check edde7a0. Lakatos 1970; Reichenbach 1938; Wilber 2000; Efimov 1970; Braaten and Hammer 2006; CODATA 2022.
@@ -259,3 +275,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 - v0.7 (2026-12-27): §1 principle «insight is primary, formalization is secondary» (Sasha 14:14 CST; wording approved 16:51 CST).
 - v0.8 (2026-12-28): §4 six result types of a step (Not touched, Interpretation only, Narrows the question, Rules out our path, Derives the answer, Predicts a number), Sasha's request 11:12 CST; names proposed, await his confirmation. Name set to «Unified Research Project» (Sasha 11:28 CST, «Да» 11:30 CST), replacing «One Act».
 - v0.9 (2026-12-28): title capitalised «Unified Research Project», subtitle «An open evolving meta-study of universal ontologies and its formalization» (Sasha 11:38 CST, «evolving» 11:39 CST); wording guard: outside texts now use title + subtitle.
+- v0.10 (2026-12-28): new §12 «January 2027: biology, DNA, protocell, cosmology, astronomy» on Sasha's request 13:18 CST; J1 protocell done early as a meta-study (toe_meta_study_protocell.md).
