@@ -12323,7 +12323,7 @@ Link kind: известный закон, встроенный в цепь. Basi
 Source: S3 decreasing-map statement as in Elaydi-type note, Trinity Univ., Thm 2.3, https://digitalcommons.trinity.edu/cgi/viewcontent.cgi?article=1050&context=math_faculty; Brouwer dim 1, WPI handout Thm 1, https://users.wpi.edu/~walker/MA3257/HANDOUTS/fixed_point_thms.pdf; Lawvere 1969 and Yanofsky 2003 already in Step 58.
 
 **217.1 [E] Lemma.** Let g : [a, b] → [a, b] be continuous and decreasing (order-reversing). Then g has exactly one fixed point (g(x) − x is strictly decreasing and changes sign), g∘g is increasing, and every orbit converges to that fixed point or to a 2-cycle. If g is an involution (g∘g = id), every non-fixed state alternates with period exactly 2 forever. Example: g(x) = 1 − x, fixed point 1/2, all else period 2. Code check (local script, not in the repo): 200 random decreasing maps (1 − x)^a, a ∈ [0.2, 3]: one fixed point and a limit of period ≤ 2 in 200 of 200.
-`kind THM · proof code · data none · test post · confidence VH · source cited(Brouwer dim 1; Coppel, Sharkovsky line) · circle clean` `deps: 58`
+`kind THM · proof lean (Lean 4 v4.37.1 + Mathlib v4.37.1, formal/lean/Step217.lean, commit f48c342) · data none · test post · confidence VH · source cited(Brouwer dim 1; Coppel, Sharkovsky line) · circle clean` `deps: 58` (was `proof code` until 2026-12-28; formal reading and gaps in 217.F)
 
 **217.2 [M] Link to the act (Lawvere-type reading).** On two values a negation has no fixed point (Step 58, Cantor's move). On a continuum of states, an order-reversing self-relation has one balanced point which does not attract (g is not a contraction, Step 219), and every other state alternates. So the alternation is the generic non-settling outcome of a self-negation; the balanced point is the third value of Step 216 (b).
 `kind CND · proof hand · data none · test post · confidence M · source our-synthesis · circle clean` `deps: 217.1, 216.4, 58`
@@ -12335,6 +12335,15 @@ Source: S3 decreasing-map statement as in Elaydi-type note, Trinity Univ., Thm 2
 **217.5 Core and «oscillation ≠ turn».** Core untouched. Period-2 alternation is the oscillation; nothing here bends the potential.
 
 **217.6 Failure condition (written first).** 217.2 fails as a derivation if the chain cannot give, from the act alone, a reason why self-relation is order-reversing; then it explains nothing and is dropped back to a menu item.
+
+**217.F Formal check (Lean 4, 2026-12-28, draft, Evolver).** Sasha 2026-12-28 11:19 CST: «Да! И по мере работы создавай эталон соотвествующий.» File `formal/lean/Step217.lean`, commit f48c342; Lean 4 v4.37.1, Mathlib v4.37.1; compiles with no `sorry`; `#print axioms period_two_lemma` = propext, Classical.choice, Quot.sound. Etalon: `docs/templates/lean-verification.md` (draft v0.1).
+- **Formal reading.** «decreasing» = `AntitoneOn g (Icc a b)` (weakly order-reversing, so the strict case is covered); «g : [a, b] → [a, b]» = `MapsTo g (Icc a b) (Icc a b)` with a ≤ b; «converges to a 2-cycle» = the even terms g^(2n)(x) tend to p and the odd terms to g(p), with g(g(p)) = p (p = g(p) is the fixed-point case).
+- **Proved as stated** (theorem `period_two_lemma`): exactly one fixed point (`existsUnique_fixedPoint`); g∘g order-preserving (`comp_monotoneOn`); every orbit goes to the fixed point or to a 2-cycle (`orbit_tendsto_period_two`); an involution gives minimal period exactly 2 to every state except the balanced point (`involution_period_two`); the example g(x) = 1 − x.
+- **Gap 1, not a consequence of 217.1.** 217.2 says the balanced point «does not attract». 217.1 does not give this: g(x) = (1 − x)/2 on [0, 1] is continuous and order-reversing, has no 2-cycle at all, and pulls every orbit to 1/3 (distance halves each step) (`contraction_counterexample`). So under 217.1 alone, alternation is one of two outcomes, not «the generic» one; 217.2 needs the no-contraction premise of Step 219 as a stated input. The confidence of 217.2 (M) and its deps should name 219.
+- **Gap 2, trivial part.** The involution clause holds for any involution, order-reversing or not; order reversal adds only that the balanced point is unique.
+- **Supporting 217.3 (a).** «An increasing map gives no 2-cycle» is proved for any order-preserving self-map, no continuity needed (`monotone_no_two_cycle`).
+- **Not formalized.** The code check over 200 maps (1 − x)^a is now superseded by the proof; 217.2 to 217.6 are readings and conditions, not mathematics, and stay as they were.
+`kind THM · proof lean (as 217.1) · data none · test post · confidence VH · source our-result(formal check) · circle clean` `deps: 217.1, 219`
 
 **217.L Ledger.** Inputs: none. Seams: +2 (144, 145). Own number: none. Programme line: латаем. Plain layer: Шаг 217.
 

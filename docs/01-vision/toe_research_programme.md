@@ -105,6 +105,8 @@ One unit of work is a **step**: one numbered entry in the formal record (`univer
 
 **Autopilot.** From 2026-12-24 to 2026-12-25 an hourly pass ran this loop on its own (Steps 178 to 192), one step, one plain paragraph, one hole row per pass. It is paused since 2026-12-25 21:01 CST (Sasha: «Давай остановим автопилот по теории всего пока что»).
 
+**Formal verification (Lean 4).** A claim that is pure mathematics can be checked by a machine: it is stated as a Lean 4 theorem, proved with no `sorry`, and compiled on a pinned Mathlib; only then does its claim tag read `proof lean`, and every gap between the prose and the formal statement is written as sub-item N.F of the step. Etalon `docs/templates/lean-verification.md` (draft v0.1, 2026-12-28); first pilot Step 217.1, `formal/lean/Step217.lean` (commit f48c342).
+
 **Guards.** Exact geometric names only: hexagram (two equal triangles, 2D), stella octangula (two interpenetrating tetrahedra, 3D). Nassim Haramein and his Planck-sphere model are used only as a checked foil, never as support. Novelty only «to our knowledge». Anything public needs Sasha's fresh yes.
 
 
