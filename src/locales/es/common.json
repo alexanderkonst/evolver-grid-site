@@ -1,8 +1,19 @@
 {
+  "courses": {
+    "outro": {
+      "title": "¿Cuánto te movió esto?",
+      "hint": "1 = nada, 10 = del todo",
+      "words": "Con tus palabras: ¿cómo ocurrió el cambio?",
+      "submit": "Guardar",
+      "done": "Guardado. Gracias.",
+      "error": "No se pudo guardar. Inténtalo de nuevo."
+    }
+  },
   "collectiveRoom": {
     "title": "Casa de colectivos",
     "line": "Aquí vive un colectivo de fundadores ya formado. Los socios se buscan en Co-working.",
     "example": "Colectivo de ejemplo",
+    "exampleChip": "Ejemplo",
     "members": "Miembros",
     "build": "Qué construimos",
     "chat": "Chat",

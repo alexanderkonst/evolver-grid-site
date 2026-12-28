@@ -336,6 +336,27 @@ chapters:
       - {id: toe-192, status: draft, title: "Two Pairs Give Different Fields", image: one-act/toe-192.png}
       - {id: toe-193, status: draft, title: "Three Dimensions Come with a Qubit", image: one-act/toe-193.png}
       - {id: toe-194, status: draft, title: "Total Volume Still Matters", image: one-act/toe-194.png}
+      - {id: toe-215, status: draft, title: "Who Came Before?", image: one-act/toe-215.png}
+      - {id: toe-216, status: draft, title: "When a Rule Loops Back", image: one-act/toe-216.png}
+      - {id: toe-217, status: draft, title: "One Point Stays Put", image: one-act/toe-217.png}
+      - {id: toe-218, status: draft, title: "A Ball or a Sphere?", image: one-act/toe-218.png}
+      - {id: toe-219, status: draft, title: "Where Motion Settles", image: one-act/toe-219.png}
+      - {id: toe-220, status: draft, title: "Who Sets the Scale?", image: one-act/toe-220.png}
+      - {id: toe-221, status: draft, title: "Two Tori, Two Bounds", image: one-act/toe-221.png}
+      - {id: toe-222, status: draft, title: "When a Prediction Fails", image: one-act/toe-222.png}
+      - {id: toe-223, status: draft, title: "What Doubles?", image: one-act/toe-223.png}
+      - {id: toe-224, status: draft, title: "Kepler’s Test", image: one-act/toe-224.png}
+      - {id: toe-225, status: draft, title: "Three Moons Hold a Rhythm", image: one-act/toe-225.png}
+      - {id: toe-226, status: draft, title: "The Gaps Between Spheres", image: one-act/toe-226.png}
+      - {id: toe-227, status: draft, title: "When a Shared Beat Begins", image: one-act/toe-227.png}
+      - {id: toe-228, status: draft, title: "The Heat of Erasing a Bit", image: one-act/toe-228.png}
+      - {id: toe-229, status: draft, title: "The Limits of a Power Law", image: one-act/toe-229.png}
+      - {id: toe-230, status: draft, title: "Is the Imaginary Unit Essential?", image: one-act/toe-230.png}
+      - {id: toe-231, status: draft, title: "A Ratio Misses Every Target", image: one-act/toe-231.png}
+      - {id: toe-232, status: draft, title: "Two Ways to Link Levels", image: one-act/toe-232.png}
+      - {id: toe-233, status: draft, title: "Uneven Steps in Size", image: one-act/toe-233.png}
+      - {id: toe-234, status: draft, title: "The Biggest Jump Keeps Its Slope", image: one-act/toe-234.png}
+      - {id: toe-235, status: draft, title: "What Carries the Rhythm?", image: one-act/toe-235.png}
       - {id: toe-01, status: to-make, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
       - {id: toe-02, status: to-make, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
       - {id: toe-03, status: to-make, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
@@ -371,3 +392,13 @@ chapters:
       - {id: toe-202, status: draft, title: "Two Chains, One Interval", image: one-act/toe-202.png}
       - {id: toe-203, status: draft, title: "Which Update Comes First?", image: one-act/toe-203.png}
       - {id: toe-204, status: draft, title: "Two Arrows of Time", image: one-act/toe-204.png}
+      - {id: toe-205, status: draft, title: "A Shared Beat", image: one-act/toe-205.png}
+      - {id: toe-206, status: draft, title: "Heat at the Horizon", image: one-act/toe-206.png}
+      - {id: toe-207, status: draft, title: "Bit or Qubit?", image: one-act/toe-207.png}
+      - {id: toe-208, status: draft, title: "The Limit of One E8", image: one-act/toe-208.png}
+      - {id: toe-209, status: draft, title: "Beyond Knowledge", image: one-act/toe-209.png}
+      - {id: toe-210, status: draft, title: "How Big Is One Step?", image: one-act/toe-210.png}
+      - {id: toe-211, status: draft, title: "A Bound on Collapse", image: one-act/toe-211.png}
+      - {id: toe-212, status: draft, title: "Two Time Scales", image: one-act/toe-212.png}
+      - {id: toe-213, status: draft, title: "Twenty Results", image: one-act/toe-213.png}
+      - {id: toe-214, status: draft, title: "A Point from the Whole", image: one-act/toe-214.png}

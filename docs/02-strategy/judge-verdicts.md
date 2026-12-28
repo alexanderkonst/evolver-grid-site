@@ -757,6 +757,19 @@ Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784)
 <a id="row-21"></a>
 ## Row 21 · Course packaging etalon: Intro and Outro for every course
 
+### 2026-12-27 18:40 MST · PASS (slice 3 only: Intro and Outro scripts of Consciousness Meets Science; videos, ratings saving and skill-tree node not judged, they wait for the ten courses)
+Checked: PR [#1041](https://github.com/alexanderkonst/evolver-grid-site/pull/1041) (merged 18:20 MST, issue #1038): [intro-script.md](../courses/consciousness-meets-science/intro-script.md), [outro-script.md](../courses/consciousness-meets-science/outro-script.md), 3 lines in [course-packaging.md](../templates/course-packaging.md) §9. Docs only, checked as documents and by script.
+- **Contract** (Когда человек заканчивает курс · Стало: могу получить скрипты следующего курса): **PASS.**
+  - PASS: the five steps in both scripts match the five modules of `consciousnessMeetsScience.ts` in order (script: 5 modules, 15 episode titles match the source; 15 real video ids, none TBD).
+  - PASS: shift in rule 11 form (Когда · Было · Стало) in RU/EN/ES, same line in Intro and Outro; goal, named steps and the reason for the order are in the Intro; the Outro repeats steps and shift, asks 1–10 and the own-words question, RU/EN/ES.
+  - PASS: length: Intro 191 / 217 / 227 words, Outro 153 / 166 / 171 words, about 61–100 s at speaking speed, under 2 min (real duration is measured on the recorded cut, said in the file).
+  - PASS: all 10 relative links resolve on main (script, 0 non-200); course-packaging §9 links both scripts; the course is already reachable from the router through the etalon.
+  - PASS: drafts are labelled unsigned, open questions for Sasha are listed with defaults; nothing sent, no video made, mcp/index.ts untouched.
+  - Minor, logged not failed: proposed skill-tree place (②.2) is a proposal, not a placed node; the scripts say so plainly.
+- 1 · PASS. 2 · PASS (shift line + proposed node). 3 · PASS (no initiation word). 4 · PASS (plain questions; psychedelics not named). 5 · PASS (docs, follows etalon). 6 · n.a., docs only.
+- **Row status:** the row stays in progress: next slice is scripts for the next course; production waits for the ten courses.
+
+
 ### 2026-12-27 13:10 MST · PASS (slice: Nature Intro and Outro scripts; videos and the other courses not judged)
 Checked: PR [#1018](https://github.com/alexanderkonst/evolver-grid-site/pull/1018) (merged 12:12 MST, issue #1017; 3 docs files): [intro-script.md](../courses/nature/intro-script.md), [outro-script.md](../courses/nature/outro-script.md), 2 lines in [course-packaging.md](../templates/course-packaging.md). Docs only, checked as a document and by script.
 

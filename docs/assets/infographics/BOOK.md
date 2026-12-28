@@ -33,7 +33,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
    - 4.3 Integration and balance (8 cards)
 5. Closing: the system behind it (4 cards)
-6. One Act (Theory of Everything) (0 cards) (51 to make)
+6. One Act (Theory of Everything) (0 cards) (92 to make)
 <!-- book:end toc -->
 
 ### Idea flow
@@ -308,9 +308,11 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 51 draft cards
+### One Act (Theory of Everything) · chapter 6 · 92 draft cards
 Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–25 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §§3, 6 and the plain layer (steps 156–157), with English and Russian explanations and a Spanish summary.
+Steps 205–214 quote the [formalization record](../../01-vision/universal_ontology_formalization.md) and track open questions from the [hole map](../../01-vision/toe_hole_map.md).
+Steps 215–224 quote the formalization record. The [hole map](../../01-vision/toe_hole_map.md) tracks which questions remain open.
 
 - [A Point in the Void](book/one-act/toe-onion-L0.png) · L0 · The model starts with a point. · status: draft
 - [The Point Returns to Itself](book/one-act/toe-onion-L1.png) · L1 · The first act relates the point to itself. · status: draft
@@ -338,6 +340,27 @@ Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §
 - [Two Pairs Give Different Fields](book/one-act/toe-192.png) · step 192 · The two pictures require different pairs. · status: draft
 - [Three Dimensions Come with a Qubit](book/one-act/toe-193.png) · step 193 · A ray could encode direction alone. The theorem leaves the ray count open. · status: draft
 - [Total Volume Still Matters](book/one-act/toe-194.png) · step 194 · This could explain why the lifted figure has no fixed size. · status: draft
+- [Who Came Before?](book/one-act/toe-215.png) · step 215 · We credit each person for the idea they anticipated. · status: draft
+- [When a Rule Loops Back](book/one-act/toe-216.png) · step 216 · Odd re-entry allows a time sequence or a third value. Even re-entry can retain a state. · status: draft
+- [One Point Stays Put](book/one-act/toe-217.png) · step 217 · Reversing order gives a model of self-relation. · status: draft
+- [A Ball or a Sphere?](book/one-act/toe-218.png) · step 218 · The shape of the state space matters for balance. · status: draft
+- [Where Motion Settles](book/one-act/toe-219.png) · step 219 · A persistent cycle rules out contraction. · status: draft
+- [Who Sets the Scale?](book/one-act/toe-220.png) · step 220 · We supply the scale ratios when we choose the maps. · status: draft
+- [Two Tori, Two Bounds](book/one-act/toe-221.png) · step 221 · The pinch changes which regions can touch. · status: draft
+- [When a Prediction Fails](book/one-act/toe-222.png) · step 222 · Exclude target data, derive labels, register one formula, check uncertainties and count missing or extra states. · status: draft
+- [What Doubles?](book/one-act/toe-223.png) · step 223 · Steps 178, 179 and 182 compare rates. · status: draft
+- [Kepler’s Test](book/one-act/toe-224.png) · step 224 · We use Kepler’s law to test a future Newtonian limit. · status: draft
+- [Three Moons Hold a Rhythm](book/one-act/toe-225.png) · step 225 · A stable lock needs mutual coupling and dissipation. · status: draft
+- [The Gaps Between Spheres](book/one-act/toe-226.png) · step 226 · Packing could explain both shapes in the act. · status: draft
+- [When a Shared Beat Begins](book/one-act/toe-227.png) · step 227 · This threshold could explain how cells find a common beat. · status: draft
+- [The Heat of Erasing a Bit](book/one-act/toe-228.png) · step 228 · Overwriting a record gives dissipation a lower bound. · status: draft
+- [The Limits of a Power Law](book/one-act/toe-229.png) · step 229 · We cannot use three quarters as a universal law of life. · status: draft
+- [Is the Imaginary Unit Essential?](book/one-act/toe-230.png) · step 230 · Our construction of i is one possible choice. · status: draft
+- [A Ratio Misses Every Target](book/one-act/toe-231.png) · step 231 · Treating three rays as three equal bodies failed this test. · status: draft
+- [Two Ways to Link Levels](book/one-act/toe-232.png) · step 232 · Cells may sustain a whole together, or one level may give rise to the next. · status: draft
+- [Uneven Steps in Size](book/one-act/toe-233.png) · step 233 · One multiplier cannot describe this whole sequence. · status: draft
+- [The Biggest Jump Keeps Its Slope](book/one-act/toe-234.png) · step 234 · A change in this exponent cannot identify every new level. · status: draft
+- [What Carries the Rhythm?](book/one-act/toe-235.png) · step 235 · A carrier can mark early levels but may be shared by an organelle and a cell. · status: draft
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
@@ -373,6 +396,16 @@ Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §
 - [Two Chains, One Interval](book/one-act/toe-202.png) · step 202 · Two event chains could serve as the act’s clocks. · status: draft
 - [Which Update Comes First?](book/one-act/toe-203.png) · step 203 · We can test a cell rule by running its updates in different orders. · status: draft
 - [Two Arrows of Time](book/one-act/toe-204.png) · step 204 · By analogy, one still centre could give rise to two arrows of time. · status: draft
+- [A Shared Beat](book/one-act/toe-205.png) · step 205 · Causal slicing keeps a 4D world extended. · status: draft
+- [Heat at the Horizon](book/one-act/toe-206.png) · step 206 · Under Jacobson’s assumptions, Einstein’s equation follows. · status: draft
+- [Bit or Qubit?](book/one-act/toe-207.png) · step 207 · Under the stated axioms, continuity selects the qubit. · status: draft
+- [The Limit of One E8](book/one-act/toe-208.png) · step 208 · Under ToE1 and ToE2, one E8 fails the chirality test. · status: draft
+- [Beyond Knowledge](book/one-act/toe-209.png) · step 209 · Assuming independent physical states for separate preparations, a knowledge-only model conflicts with quantum predictions. · status: draft
+- [How Big Is One Step?](book/one-act/toe-210.png) · step 210 · In loop gravity, area and volume have discrete spectra. · status: draft
+- [A Bound on Collapse](book/one-act/toe-211.png) · step 211 · The nuclear bound excludes the parameter-free Diósi–Penrose model. · status: draft
+- [Two Time Scales](book/one-act/toe-212.png) · step 212 · In Tegmark’s model, neural coherence fades long before a thought unfolds. · status: draft
+- [Twenty Results](book/one-act/toe-213.png) · step 213 · Steps 193–212 narrow gaps without closing any. · status: draft
+- [A Point from the Whole](book/one-act/toe-214.png) · step 214 · Tarski’s geometry reconstructs points from regions. · status: draft
 
 Private, not in this book (evolver-private-ledger): client book "The Crossing" (Gleb, 62 cards), Gleb's gains (3), cash-flow card.
 

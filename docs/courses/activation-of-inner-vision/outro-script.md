@@ -1,106 +1,89 @@
 # Activation of Inner Vision · Outro script (≤ 2 min spoken)
 
-> **DRAFT, unsigned.** Written for roadmap row 21 slice 4 (issue #1044) by [course-packaging.md](../../templates/course-packaging.md) §4, step 3 of §5, after the finished [Nature](../nature/outro-script.md), [Activate Your Dormant Potential](../activate-your-dormant-potential/outro-script.md) and [Consciousness Meets Science](../consciousness-meets-science/outro-script.md) examples. **Sasha signs the shift line and both scripts word by word before any video is made.** No video is produced here. Pair file: [intro-script.md](./intro-script.md) (it holds the pick, the step table with the reason for the order, and the open questions; the Outro uses them unchanged).
+> **DRAFT, unsigned.** Row 21 slice 5 (#1052) · [course-packaging.md](../../templates/course-packaging.md) §4. Sasha signs the shift and both scripts before recording. Pair file: [intro-script.md](./intro-script.md).
 
-**Course:** Activation of Inner Vision · `/grow/activation-of-inner-vision`.
-**Placement:** after the last episode (V03E03 «It Is Done, and It Begins Again»), before the course's closing infographic. This course's data file sets no `CourseConfig.outro`, so the page uses the default door to Zone of Genius (`src/data/courses/types.ts`, «Omitted = the default door»); the Outro video stands before that door and is a different thing from it (etalon §1, Words). The Outro does not name the door: nothing about it is signed (§4 below).
+**Course:** [Activation of Inner Vision](../../08-content/activation_of_inner_vision_course.md), Season V, V01E01–V03E03.
+
+**Goal:** Check what changed in your reading of the situation, rate the shift and make the move today.
+
+**Placement:** After V03E03, It Is Done, and It Begins Again.
+
 **Author on camera:** Aleksandr Konstantinov.
 
----
+## 1. The shift, rule 11
 
-## 1. The shift, rule 11 (same line as the Intro)
+Proposed wording, translations and staging *(guess)* based on the conversation practice in V03E02 and the final move in V03E03. Use the same line in both videos.
 
-*Draft: Evolver's proposal, waits for Sasha's yes (see [intro-script.md](./intro-script.md) §1 for its source).*
-
-- **RU:** **Когда** передо мной реальная ситуация · **Было:** мог смотреть на неё только с одной стороны · **Стало:** могу увидеть её целиком из 27 позиций и назвать одно конкретное необратимое действие, которое воплотит её в реальности.
-- **EN:** **When** I face a real situation · **Before:** I could only see it from one side · **After:** I can see it whole from 27 positions and name the one concrete, irreversible move that lands it in reality.
-- **ES:** **Cuando** tengo delante una situación real · **Antes:** solo podía verla desde un lado · **Ahora:** puedo verla entera desde 27 posiciones y nombrar el único paso concreto e irreversible que la aterriza en la realidad.
-
----
+- **RU:** Когда я откладываю разговор · Было: мог описать ситуацию со своей точки зрения · Стало: могу заметить, что упускаю, и назвать один необратимый шаг, который сделаю сегодня.
+- **EN:** When I put off a conversation · Before: I could describe the situation from my point of view · After: I can spot what I’m missing and name one irreversible step I’ll take today.
+- **ES:** Cuando aplazo una conversación · Antes: podía describir la situación desde mi punto de vista · Ahora: puedo ver qué se me escapa y nombrar un paso irreversible que daré hoy.
 
 ## 2. The Outro script
 
-Beats and budget as in etalon §4: the steps again (35 s), the shift again (15 s), the rating (15 s), the own words (15 s), what next (15 s); total ≤ 120 s. The three steps are the course's real modules in their real order (`AIV_COURSE_MODULES`); each step name appears on screen as it is said.
-
 ### RU
 
-> Мы прошли три шага. The Twelve: две оси, двенадцать позиций и тринадцатая, центр, который держит все двенадцать. The Octave: увидеть, как ты видишь, проверить это на проекции и дойти до двадцать седьмой, где видение становится действием. И The Landing: как действие опускается в материю, весь инструмент в четырёх раундах и шаг, который делается сегодня.
->
-> Цель была увидеть реальную ситуацию целиком. Раньше: смотреть на неё с одной стороны. Теперь: видеть её из двадцати семи позиций и назвать одно конкретное необратимое действие, которое воплотит её в реальности.
->
-> Первый вопрос. Насколько у тебя получился этот сдвиг? От одного до десяти. Один: пока нет. Десять: да, это уже так.
->
-> Второй вопрос. Опиши своими словами, как этот сдвиг произошёл у тебя. Можно коротко. Можно пропустить.
->
-> Последняя практика остаётся с тобой: сделай свой двадцать седьмой шаг сегодня. Сообщение, которое ты наконец напишешь. Правда, которую ты наконец скажешь вслух.
+Вспомни разговор, который ты откладываешь. Удалось ли понять, что пора сказать вслух?
 
-**Count:** 142 words · at 130–150 words a minute, about 57–66 s.
+The Twelve. Вернись к своему слову и абзацу. На какой из двенадцати вопросов у тебя тогда не было ответа?
+
+The Octave. Что изменилось в абзаце, когда ты начал с того, что упустил? Какой необратимый шаг теперь можешь назвать?
+
+The Landing. Посмотри на записи четырёх раундов. Где застопорился этот шаг?
+
+Когда я откладываю разговор · Было: мог описать ситуацию со своей точки зрения · Стало: могу заметить, что упускаю, и назвать один необратимый шаг, который сделаю сегодня.
+
+Насколько тебе удаётся заметить, что ты упускаешь, и назвать свой шаг? Оцени от 1 до 10. Один значит «пока нет», десять значит «уже могу».
+
+Как у тебя произошёл этот сдвиг? Расскажи своими словами.
+
+Сделай этот шаг сегодня. Напиши то самое сообщение или скажи вслух то, что давно хочешь сказать.
+
+*135 words · estimated 68 s at 120 words/min.*
 
 ### EN
 
-> We went through three steps. The Twelve: two axes, twelve positions, and a thirteenth, the center that holds all twelve. The Octave: see how you see, check it for projection, and arrive at the twenty-seventh, where seeing becomes an act. And The Landing: how the act comes down into matter, the whole instrument in four rounds, and the move you make today.
->
-> The goal was to see a real situation whole. Before: you could only see it from one side. Now: you can see it from twenty-seven positions and name the one concrete, irreversible move that lands it in reality.
->
-> First question. How far did you get this shift? From one to ten. One: not yet. Ten: yes, it is already so.
->
-> Second question. Describe in your own words how this shift happened for you. Short is fine. You can also skip it.
->
-> The last practice stays with you: make your twenty-seventh move today. The message you finally write. The truth you finally speak aloud.
+Think back to the conversation you’ve been putting off. Can you say what needs to be spoken aloud?
 
-**Count:** 165 words · at 130–160 words a minute, about 62–76 s.
+The Twelve. Look at your word and your paragraph. Which of the twelve questions did you leave unanswered?
+
+The Octave. What changed when you rewrote the paragraph starting with the angle you’d missed? What irreversible move can you name now?
+
+The Landing. Look at the four rounds on paper. Where did that move stall?
+
+When I put off a conversation · Before: I could describe the situation from my point of view · After: I can spot what I’m missing and name one irreversible step I’ll take today.
+
+How well can you spot what you’re missing and name your move? Rate yourself from 1 to 10. One means “not yet” and ten means “I can do it now.”
+
+How did this shift happen for you? Tell it in your own words.
+
+Make that move today. Write the message or speak the truth out loud.
+
+*160 words · estimated 80 s at 120 words/min.*
 
 ### ES
 
-> Recorrimos tres pasos. The Twelve: dos ejes, doce posiciones y una decimotercera, el centro que sostiene las doce. The Octave: ver cómo ves, revisarlo en busca de proyección y llegar a la veintisiete, donde ver se vuelve acto. Y The Landing: cómo el acto baja a la materia, el instrumento completo en cuatro rondas y el paso que das hoy.
->
-> El objetivo era ver una situación real entera. Antes: solo podías verla desde un lado. Ahora: puedes verla desde veintisiete posiciones y nombrar el único paso concreto e irreversible que la aterriza en la realidad.
->
-> Primera pregunta. ¿Hasta dónde conseguiste este cambio? Del uno al diez. Uno: todavía no. Diez: sí, ya es así.
->
-> Segunda pregunta. Cuenta con tus propias palabras cómo ocurrió este cambio en ti. Puede ser breve. También puedes saltártela.
->
-> La última práctica se queda contigo: da hoy tu paso veintisiete. El mensaje que por fin escribes. La verdad que por fin dices en voz alta.
+Vuelve a la conversación que has ido aplazando. ¿Ya sabes qué quieres decir en voz alta?
 
-**Count:** 159 words · at 140–170 words a minute, about 56–68 s.
+The Twelve. Mira tu palabra y tu párrafo. ¿Cuál de las doce preguntas quedó sin respuesta?
 
-*Check still to run (etalon §5 step 4, §8 row 3): the real duration of the recorded cut, with `ffprobe`.*
+The Octave. ¿Qué cambió al reescribir el párrafo empezando por el ángulo que habías pasado por alto? ¿Qué paso irreversible puedes nombrar ahora?
 
----
+The Landing. Revisa las cuatro rondas en papel. ¿En qué momento te atascaste?
 
-## 3. The rating and the question (shown as a screen under the Outro video)
+Cuando aplazo una conversación · Antes: podía describir la situación desde mi punto de vista · Ahora: puedo ver qué se me escapa y nombrar un paso irreversible que daré hoy.
 
-Wording is the etalon's proposal (§4, open question Q6): Sasha signs it. The rating is required to save; the words are asked, never forced, and an empty answer is allowed (Q3). Saved per person and course; read only by the person and Sasha; no quotation anywhere without the person's own yes (etalon §5a).
+¿Hasta qué punto puedes ver qué se te escapa y nombrar el paso que vas a dar? Puntúate del 1 al 10. Uno significa «todavía no» y diez, «ya puedo hacerlo».
 
-**Rating, 1–10**
-- **RU:** Насколько у тебя получился этот сдвиг: «могу увидеть ситуацию целиком из 27 позиций и назвать одно конкретное необратимое действие, которое воплотит её в реальности»? От 1 до 10. **1** — пока нет. **10** — да, это уже так.
-- **EN:** How far did you get this shift: «I can see a situation whole from 27 positions and name the one concrete, irreversible move that lands it in reality»? From 1 to 10. **1** = not yet. **10** = yes, it is already so.
-- **ES:** ¿Hasta dónde conseguiste este cambio: «puedo ver una situación entera desde 27 posiciones y nombrar el único paso concreto e irreversible que la aterriza en la realidad»? Del 1 al 10. **1** = todavía no. **10** = sí, ya es así.
+¿Cómo se produjo este cambio en ti? Cuéntalo con tus propias palabras.
 
-**Question, in your own words**
-- **RU:** Опиши своими словами, как этот сдвиг произошёл у тебя.
-- **EN:** Describe in your own words how this shift happened for you.
-- **ES:** Cuenta con tus propias palabras cómo ocurrió este cambio en ti.
+Da ese paso hoy. Escribe el mensaje o di la verdad en voz alta.
 
----
+*154 words · estimated 77 s at 120 words/min.*
 
-## 4. What next (beat 5), and what it does not say
+## 3. The rating and the question (under the video)
 
-The beat names only what the course itself holds: the practice of its last episode, V03E03, «Make your twenty-seventh move today. The message you finally write. The truth you finally speak aloud» (source doc, untagged there, so from the paper's own wording, but Sasha still signs it with the script). It does **not** name the default door to Zone of Genius (no text for it is signed for this course) or «Enter the game» (course-as-app step 7 needs Sasha's yes to its exact change first).
-
-**Not said, on purpose:**
-- **A live format.** The source doc's own open question: «Whether V03E03 should hand off to a live format (call, Mastermind) instead of closing the octave.» No source says one is scheduled, and etalon P6 asks for no dates.
-- **The AI skill.** V03E03 tells the learner to take the holonic-seeing skill into any AI. The skill is a separate product, and a hand-off to it is Sasha's call (Intro §6, row 8).
-- **«It is done. And it begins again.»** The source's closing line is left to the episode itself; the Outro is not a second ending.
-
-There are about 60 s of room in the cap if Sasha wants any of these.
-
----
-
-## 5. The shift on the skill tree
-
-Same node as in the Intro: proposed on branch **⑨.1** (fallback ②.2), not yet a placed node. Full reasoning, citations ([growth-tree-draft-2026-12.md](../../core/synthesis/growth-tree-draft-2026-12.md) lines 132, 162, 512) and the gap note: [intro-script.md](./intro-script.md) §5. The rating and words from this Outro are written to that node as self-report, beside the stronger proof the node keeps for itself.
-
----
-
-*Template: course-packaging draft v0.1 (§4, §5 steps 1–3 and 6) + shift-offer §1b (rule 11) · Version: v0.1 · Shift check: unknown.*
+| Language | Rating required to save | Optional text |
+|---|---|---|
+| RU | Насколько тебе удаётся заметить, что ты упускаешь, и назвать свой шаг? Оцени от 1 до 10. Один значит «пока нет», десять значит «уже могу». | Как у тебя произошёл этот сдвиг? Расскажи своими словами. |
+| EN | How well can you spot what you’re missing and name your move? Rate yourself from 1 to 10. One means “not yet” and ten means “I can do it now.” | How did this shift happen for you? Tell it in your own words. |
+| ES | ¿Hasta qué punto puedes ver qué se te escapa y nombrar el paso que vas a dar? Puntúate del 1 al 10. Uno significa «todavía no» y diez, «ya puedo hacerlo». | ¿Cómo se produjo este cambio en ti? Cuéntalo con tus propias palabras. |
