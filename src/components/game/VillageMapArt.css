@@ -64,6 +64,57 @@
   }
 }
 
+/* Thin foam lines drift along the shoreline; only their transform and opacity move. */
+.vl-map-surf::before,
+.vl-map-surf::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  height: 12%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    176deg,
+    rgba(255, 255, 255, 0) 0 11px,
+    rgba(255, 255, 255, 0.48) 12px 13px,
+    rgba(238, 248, 255, 0.16) 14px 16px,
+    rgba(255, 255, 255, 0) 17px 29px
+  );
+  opacity: 0.12;
+}
+
+.vl-map-surf::before {
+  top: 73%;
+}
+
+.vl-map-surf::after {
+  top: 82%;
+  height: 10%;
+  opacity: 0.1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vl-map-surf::before {
+    animation: vl-foam-drift 9.2s ease-in-out -1.8s infinite;
+  }
+
+  .vl-map-surf::after {
+    animation: vl-foam-drift 8.6s ease-in-out -2.7s infinite reverse;
+  }
+}
+
+@keyframes vl-foam-drift {
+  0%, 100% {
+    opacity: 0.08;
+    transform: translate3d(-1%, 0, 0);
+  }
+
+  50% {
+    opacity: 0.22;
+    transform: translate3d(1%, -1%, 0);
+  }
+}
+
 /* Coastal spray: three soft puffs rise and fade above the dark rocks at the waterline. */
 .vl-coastal-spray {
   position: absolute;
@@ -219,6 +270,8 @@
 .vl-light--ambient-paused .vl-light-layer::after,
 .vl-light--ambient-paused .vl-map-haze,
 .vl-light--ambient-paused .vl-map-surf,
+.vl-light--ambient-paused .vl-map-surf::before,
+.vl-light--ambient-paused .vl-map-surf::after,
 .vl-light--ambient-paused .vl-coastal-spray__puff,
 .vl-light--ambient-paused .vl-waterfall-spray__blob,
 .vl-light--ambient-paused .vl-palm-crown,
@@ -229,6 +282,8 @@
 @media (prefers-reduced-motion: reduce) {
   .vl-map-haze,
   .vl-map-surf,
+  .vl-map-surf::before,
+  .vl-map-surf::after,
   .vl-coastal-spray__puff,
   .vl-waterfall-spray__blob,
   .vl-palm-crown,
