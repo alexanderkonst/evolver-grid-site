@@ -18,7 +18,7 @@ summary: "The update loop of a living mini-training: a source in → candidate i
 status: "v2.0 (2026-11-26; first run in flight: ADP Body update, Bashar + Michio Kushi)"
 when:
   - task: "Update a living mini-training with a new source: insights signed by Sasha → infographic → micro-module → code → version bump"
-changes: "add-only 2026-12-28 (roadmap row 36a, no version bump): §5 run log line: Inspirited Leadership copy patch v1.0.1"
+changes: "add-only 2026-12-28 (row 36a, course 2, no version bump): §5 run log line: Uniqueness, a new course at v1.0, not an update; add-only 2026-12-28 (roadmap row 36a, no version bump): §5 run log line: Inspirited Leadership copy patch v1.0.1"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Course Update: a new source → signed insights → new micro-modules → a new version
@@ -230,6 +230,7 @@ Each step: **input → output · who acts · Sasha's gate**, then exactly what t
 - 2026-11-28 (v2.0.2): ADP Body, two text-only episodes (`B02E01` Excitement as a body signal, cards B01; `B02E02` Energy is received, cards B02 + B03), course v1.0 → v1.1 (#540). Lesson: signed text can ship before the video, so step 6 now has a text-only episode shape (`points`, `practice`, `practiceDuration`, `infographic` as a list). Episode codes `B02E01`/`B02E02` are proposed, for Sasha to confirm. Micro-module videos (NotebookLM) exist, unlisted upload pending.
 
 - 2026-12-28: Inspirited Leadership, not a source update but a copy patch under the same versioning: v1.0 → v1.0.1, one changelog line in plain words for the public «What's new» (no «draft» or agent names there). Filling `youtubeId`s is not a version change (outline §8). Lesson: when a second driver writes the same data file the same night, commit on the latest head with the git data API and `force: false`, and never edit the fields it owns. Row 36a, [audit](../courses/inspirited-leadership/audit-2026-12-28.md).
+- 2026-12-28: Uniqueness (row 36a, course 2), a new course, not an update: it starts at `1.0` with the one template changelog line, and every later source about uniqueness (e.g. the other Founder Academy sessions) enters through this loop as a minor. Step 6 shape used for the build issue: data file first (pure data, committed), page and wiring in one @claude issue.
 ---
 
 ## 6. Open

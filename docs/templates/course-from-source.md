@@ -18,7 +18,7 @@ summary: "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overview
 status: "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27"
 when:
   - task: "Mini-course from a body of work"
-changes: "add-only 2026-12-28 (roadmap row 36a, no version bump): Applications 6 status (v1.0.1, audit link); new Applications lines: the first course as the example, 7. the ten YouTube trainings"
+changes: "add-only 2026-12-28 (row 36a, course 2, no version bump): Applications 8 Uniqueness; Rules of thumb: rename to canon, named items on screen, Text = verbatim with listed renderings; add-only 2026-12-28 (roadmap row 36a, no version bump): Applications 6 status (v1.0.1, audit link); new Applications lines: the first course as the example, 7. the ten YouTube trainings"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Mini-Training Constructor (Course-from-Source Template)
@@ -109,6 +109,9 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - Mark claims honestly: established vs. hypothesis (esp. for science).
 - **Roast the architecture before writing episodes** (Nature, 2026-11-26): after steps 1–2, run one roast cycle + crash-test ([roasting.md](./roasting.md)) on result + structure, write architecture v2, then the texts. It caught the uncheckable result and the missing final rite.
 - **Three honesty labels** when a mini-training mixes biology and tradition (Nature, 2026-11-26): *established* · *tradition* · *practice*, one per episode on screen.
+- **Rename to our linguistics before writing** (Uniqueness, Sasha 2026-12-28 16:15 CST: «zone of genius давай переназовем согласно нашей лингвистике в уникальность»): the course, slug, data file, folder, episode titles and prompts take the canon word from [glossary.md](../canon/glossary.md) (RU / EN / ES); the source recording keeps its own title; the old word stays only as the name of a live tool that is not renamed. Each prompt carries one line «never say "<old word>"».
+- **Text = his words, renderings listed** (Uniqueness, 2026-12-28): the episode Text is the transcript cleaned of fillers and joined across listed timestamps; every change (a rename, a cut, a mis-hearing) is listed under the episode as «old → new», so the signature reads only those lines.
+- **Named items as large on-screen text** (Uniqueness, 2026-12-28): when an idea is a set of named items (stages, uses, a ladder), the prompt lists the names, worded exactly, each on its own slide; NotebookLM otherwise blurs them.
 - **End with a rite**: the last Ask AI makes the person produce the result of step 1 about their own life (Nature: "Read your Now").
 - **The overview card states the result in plain words** (Nature, Sasha 2026-11-27): the arc line is the before → after a newcomer gets at once ("out-of-sync → in-sync"), not internal degree names; the caption says what moving with it gives (business, inner state, energy). Open the PNG: lint does not catch a wrapped note line.
 - **After the signature, three tracks in parallel** (Nature, 2026-11-27): (a) videos: NotebookLM by the runbook, then YouTube unlisted; (b) infographics: one kit card per micro-module through an @claude issue; (c) platform: course data file + page through an @claude issue, youtubeIds filled when (a) lands. Keep the style line, focus lines and a production tracker in the content file before the run starts. A driver task carries all three to the end.
@@ -122,6 +125,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - 6. **Inspirited Leadership · Unites Spirit and Leadership in You** (mini-training of Integral Mystery School L2, Training 2, from Sasha's workshop transcript; 4 modules, 13 micro-modules; v1.0 texts 2026-12-11; v1.0.1 2026-12-28, 11 of 13 videos up, audited against the course etalons and the first course: [audit](../courses/inspirited-leadership/audit-2026-12-28.md)): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md).
 
 - **First course = the example** (Sasha, 2026-12-28: «пользоваться примером самого первого нашего курса»): our first course is Activate Your Dormant Potential, now «Your Unfolding Potential» (first data file, `8e1e055`, 2026-10-26). Each new mini-training is checked against it: free or priced by Sasha, one start button, a welcome and a closing step (now the Intro and Outro videos of [course-packaging.md](./course-packaging.md)), a version line naming its sources, RU and ES header, a card series.
+- 8. **Uniqueness · Names Your Uniqueness in One Sentence** (Founder Academy L1, Training 3, source recording «Zone of Genius», renamed by Sasha 2026-12-28; 4 modules, 13 micro-modules; v1.0 texts draft, unsigned; prompts prepared; data `src/data/courses/uniqueness.ts`, all videos TBD; row 36a course 2): [course.md](../courses/uniqueness/course.md).
 - 7. **The ten YouTube trainings** (Founder Academy L1 ×5, Integral Mystery School L2 ×5; row 36a): list and order in [trainings-bundles.md](../specs/shop/trainings-bundles.md) §4; Inspirited Leadership (6.) is the first of them.
 ---
 

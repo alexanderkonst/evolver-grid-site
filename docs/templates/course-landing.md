@@ -18,7 +18,7 @@ summary: "The one landing of every mini-training at `/academy/<slug>`: one compo
 status: "v1.0 (2026-11-26, first application: Activate Your Dormant Potential, #523)"
 when:
   - task: "Landing page of a course / mini-training (`/academy/<slug>`): its sections, voice, links to and from it"
-changes: "add-only 2026-12-28 (roadmap row 36a, no version bump): §8 dated line for the Inspirited Leadership check run (no typed counts or production states in notes and leads)"
+changes: "add-only 2026-12-28 (row 36a, course 2, no version bump): §8 dated line for Uniqueness (landing waits on the build issue; lead written count-free); add-only 2026-12-28 (roadmap row 36a, no version bump): §8 dated line for the Inspirited Leadership check run (no typed counts or production states in notes and leads)"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Course Landing: one page per mini-training, one form for all
@@ -222,6 +222,8 @@ What this taught the template: the landing must never hold episode words. Every 
 **Run 2026-12-11, Inspirited Leadership** (IMS L2 mini-training, before any video): registry `Coming Soon` with no price (Sasha's); landing with `status: "Videos in production"` lists the TBD episodes; CTA `waitlist` «Notify me when ready» (no payment); L1 via `NEXT_COURSES` under Integral Mystery School; icon via `appIconForCourse`. Lesson: a course with no price and no video takes the waitlist CTA, not Telegram.
 
 **Run 2026-12-28, Inspirited Leadership** (row 36a, check run, data only): 11 of 13 videos up, so `status` fell away by itself (`ilPublished > 0`), but two typed claims went stale: the Academy note «videos in production» in `NEXT_COURSES` and the course lead «Thirteen short episodes». Both fixed. Lesson: a note or lead must not type a count or a production state; counts come from data, and a state belongs in `status`, which data switches off. Still open for Sasha: the waitlist CTA and registry «Coming Soon» while the course plays (price). [Audit](../courses/inspirited-leadership/audit-2026-12-28.md).
+
+**Run 2026-12-28, Uniqueness** (row 36a, course 2, before any video): only the course data and `courseUq` header keys (en/ru/es) are in; the registry entry, `courseSales.ts` landing entry, `/academy/uniqueness` and the waitlist CTA come from one build issue, so nothing is listed until it merges. The `courseUq.lead` was written with no count and no production state, by the lesson of the run above. Price: Sasha's.
 
 ## 9. Open
 

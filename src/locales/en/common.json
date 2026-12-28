@@ -2186,6 +2186,15 @@
     "notifyHint": "One email when the first video is live. No payment.",
     "partOfPrefix": "Training 2 of"
   },
+  "courseUq": {
+    "eyebrow": "Mini-training · Founder Academy, Level 1",
+    "tagline": "Names your uniqueness in one sentence.",
+    "lead": "Short episodes from Aleksandr's training on uniqueness: why it pays to say what you do best, the five stages of uniqueness, purpose and mission, your top three talents in one sentence, how it feels, and how to use it with your AI and in your work. Each episode ends with one question for your AI.",
+    "inProduction": "Videos in production",
+    "notifyCta": "Notify me when ready",
+    "notifyHint": "One email when the first video is live. No payment.",
+    "partOfPrefix": "Training 3 of"
+  },
   "courseCms": {
     "tagline": "How inner experience and modern science co-reveal the nature of reality.",
     "lead": "Stop choosing between your head and your heart. In 15 short videos, see how what you feel inside and what science finds outside tell one story.",

@@ -696,6 +696,15 @@
     "notifyHint": "Un solo correo cuando salga el primer vídeo. Sin pago.",
     "partOfPrefix": "Entrenamiento 2 de"
   },
+  "courseUq": {
+    "eyebrow": "Minientrenamiento · Founder Academy, nivel 1",
+    "tagline": "Nombra tu unicidad en una frase.",
+    "lead": "Episodios breves del entrenamiento de Aleksandr sobre la unicidad: por qué conviene decir qué haces mejor, las cinco etapas de la unicidad, propósito y misión, tus tres talentos principales en una frase, cómo se siente y cómo usarla con tu IA y en tu trabajo. Cada episodio termina con una pregunta para tu IA.",
+    "inProduction": "Vídeos en producción",
+    "notifyCta": "Avísame cuando esté listo",
+    "notifyHint": "Un solo correo cuando salga el primer vídeo. Sin pago.",
+    "partOfPrefix": "Entrenamiento 3 de"
+  },
   "courseCms": {
     "lead": "Deja de elegir entre tu cabeza y tu corazón. En 15 videos cortos verás cómo lo que sientes por dentro y lo que la ciencia encuentra por fuera cuentan una misma historia.",
     "promise": {
