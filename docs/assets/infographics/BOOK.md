@@ -33,7 +33,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
    - 4.3 Integration and balance (8 cards)
 5. Closing: the system behind it (4 cards)
-6. One Act (Theory of Everything) (0 cards) (41 to make)
+6. One Act (Theory of Everything) (0 cards) (51 to make)
 <!-- book:end toc -->
 
 ### Idea flow
@@ -328,6 +328,16 @@ Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §
 - [Eleven Layers](book/one-act/toe-156.png) · step 156 · Like an onion, the chain grows from the inside out. · status: draft
 - [What Holds the Knot?](book/one-act/toe-157.png) · step 157 · The knot keeps its shape by breathing. · status: draft
 - [One Function per Layer](book/one-act/toe-158.png) · step 158 · Each change leaves a quantity we can track. · status: draft
+- [The Flat Star Is Unstable](book/one-act/toe-185.png) · step 185 · A shared rest length can drive the lift. · status: draft
+- [A Ratio Survives a Failed Test](book/one-act/toe-186.png) · step 186 · After removing rescaling, shape errors shrink. · status: draft
+- [The Pulse Overshoots](book/one-act/toe-187.png) · step 187 · The width can settle by alternating sides. · status: draft
+- [Equal Shifts Give Unequal Ratios](book/one-act/toe-188.png) · step 188 · The distance between centres gives a unit. Many shifts still fit. · status: draft
+- [Six Sites on the First Shell](book/one-act/toe-189.png) · step 189 · Counting sites alone cannot give electron capacity. · status: draft
+- [Ratios Alone Allow the Lift](book/one-act/toe-190.png) · step 190 · The links can equalise without a preset length. · status: draft
+- [Half a Wave Fits the Loop](book/one-act/toe-191.png) · step 191 · With spin ½, the wave closes after half a wavelength. · status: draft
+- [Two Pairs Give Different Fields](book/one-act/toe-192.png) · step 192 · The two pictures require different pairs. · status: draft
+- [Three Dimensions Come with a Qubit](book/one-act/toe-193.png) · step 193 · A ray could encode direction alone. The theorem leaves the ray count open. · status: draft
+- [Total Volume Still Matters](book/one-act/toe-194.png) · step 194 · This could explain why the lifted figure has no fixed size. · status: draft
 - [Three, Seen From the Centre, Is Space](book/one-act/toe-01.png) · two equal triangles lifted apart become an octahedron and its three axes · status: draft
 - [The Angle Passes 90° Exactly Once](book/one-act/toe-02.png) · lifting the triangles, the angle falls 120° → 90° → 0° · status: draft
 - [At 90°, Three Things Coincide](book/one-act/toe-03.png) · axes perpendicular, all edges equal, volume largest · status: draft
