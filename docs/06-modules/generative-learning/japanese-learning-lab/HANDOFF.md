@@ -128,3 +128,5 @@ Latest December 20: [Session 035](sessions/035/record.md) recorded nine sets of 
 Latest December 21: [Session 036](sessions/036/record.md) completed three turns about offering, checking and settling a meeting. Next, teach a brief polite way to signal that a suggested time is difficult. Reuse the option and confirmation patterns. Keep Japanese-aligned Russian prompts and romaji feedback. Follow the standing close procedure in [JP-LEDGER](../../../tasks/JP-LEDGER.md).
 
 Latest December 22: [Session 037](sessions/037/record.md) completed three linked turns about changing a meeting time. Next, introduce a brief lateness message that reuses chotto for degree, then suggest what the other person can do. Keep Japanese-aligned Russian prompts and romaji feedback. Follow [JP-LEDGER](../../../tasks/JP-LEDGER.md) at the end.
+
+Latest December 23: [Session 038](sessions/038/record.md) completed three turns about lateness and waiting. Next, teach a delay in minutes and connect it to known exact-hour and end-time forms. Use Japanese-aligned Russian prompts and romaji feedback. Close using [JP-LEDGER](../../../tasks/JP-LEDGER.md).

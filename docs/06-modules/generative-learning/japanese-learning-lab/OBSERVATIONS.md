@@ -242,3 +242,7 @@ In [session 036](sessions/036/record.md), the learner retrieved wa dō desu ka w
 ## O54 — December 22 · Politely changing a plan
 
 In [session 037](sessions/037/record.md), the learner used the new reservation pattern after instruction. The alternative and proposal constructions carried through with a number reminder and a cue for exact-time ni. A short reply led naturally to a new option and a complete plan.
+
+## O55 — December 23 · Lateness and waiting instructions
+
+[Session 038](sessions/038/record.md) reused chotto in a lateness message and a request. The learner questioned the distinction between matsumashō and matte kudasai, then carried the request into the final turn. A cue about the end of a time window prompted made.

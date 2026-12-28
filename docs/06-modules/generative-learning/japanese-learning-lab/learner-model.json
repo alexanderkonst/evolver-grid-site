@@ -1,5 +1,5 @@
 {
-  "status": "Session 037 complete; construction-first phase",
+  "status": "Session 038 complete; construction-first phase",
   "learner": "Sasha",
   "target_language": "Japanese",
   "explanation_language": {
@@ -469,12 +469,17 @@
       "key": "wa chotto to signal a reservation",
       "state": "built after introduction, then offered and confirmed another time with number and time-marker cues",
       "evidence": "sessions/037/record.md"
+    },
+    {
+      "key": "short lateness message and waiting request",
+      "state": "lateness built after introduction, request and end-time marker repaired with cues",
+      "evidence": "sessions/038/record.md"
     }
   ],
   "pronunciation": "unassessed",
   "listening": "unassessed",
   "literacy": "Learner explicitly reports no Japanese-script reading/writing; glyphs are dictation",
-  "sessions_observed": 37,
+  "sessions_observed": 38,
   "canonical_learner_state": "LEARNER-STATE.md",
   "retention": "Prior material used across September and October; intervening exposure unknown",
   "introduced_not_demonstrated": [
@@ -483,7 +488,7 @@
   "proposed_not_taught": [
     "-te kuremasu ka as a possible next key; verify register and prerequisites first"
   ],
-  "next_lesson": "Introduce a short lateness message that reuses chotto for degree, then suggest what the other person can do.",
+  "next_lesson": "Specify a delay in minutes and reuse known exact-time and end-time forms in a short meeting update.",
   "session_count_note": "Archival records, not verified distinct learning days; 006 includes catch-up material",
   "latest_reflection": "Learner expects rapid compounding from grammar, high-value words, foundational principles and real response patterns; near-error-free common construction within a month is learner forecast, unverified",
   "evolution_map": "JAPANESE-EVOLUTION-MAP.md",

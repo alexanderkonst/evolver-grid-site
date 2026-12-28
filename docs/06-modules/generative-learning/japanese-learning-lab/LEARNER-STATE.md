@@ -205,3 +205,7 @@ See [session 031](sessions/031/record.md). Ongoing nonde iru before tomodachi co
 ## December 22 — session 037 complete
 
 [Session 037](sessions/037/record.md): signaled a reservation with wa chotto, offered six as an alternative and restated the meeting plan. Roku was explicitly requested. Time ni needed a cue in the final turn. Next: send a brief lateness message and suggest what to do.
+
+## December 23 — session 038 complete
+
+[Session 038](sessions/038/record.md): reported a short delay with chotto okuremasu, asked the friend to wait, then specified until six. The request form needed an exact-form reminder and made was retrieved after a meaning cue. Next: say how many minutes late the learner will be.
