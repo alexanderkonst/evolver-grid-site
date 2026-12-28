@@ -390,6 +390,16 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2026-12-28 11:26 CST: January: Karime's products in the shops of the village (Sasha, verbatim: «И также сформулируй и задокументируй задачу в роадмэп на январь - поставить продукты Кариме в магазины.»)
+
+Status: captured, January 2027. Kind: Sasha's plan. Private details (offers, prices, clients) stay in the private ledger (her unique-business canvas); this entry carries none.
+
+- **What:** put Karime's products into the shops of the village (shops are opened by some spaces, per the [glossary](../canon/glossary.md)): each product as a shop card in the game's format (who it is for, how it works, the shift, price on the ladder, one button to take it), in EN, RU, ES.
+- **Why:** the first real shop beyond Sasha's own; the walk of 2026-12-28 found the Market shows «AN EXAMPLE, NOT A REAL SHOP» (QB-F1, QB-F6).
+- **Before start:** Karime's final list of products and their words and prices, from her (through Sasha); which space's shop each sits in (after Sasha's map of spaces); payment path (Stripe link in his account or hers: Sasha decides).
+- **Gate:** nothing published without Karime's and Sasha's yes on the exact cards; prices are theirs.
+- **Accept:** her products are live in the shops, each card passes [quality-bar.md](../templates/quality-bar.md) (QB-F6 truth: a real offer behind every card), one test purchase path checked without a live charge, Karime says it is her.
+
 ### 2026-12-28 10:57 CST: January, first priority after Sasha's map of spaces: the iconography pilot, three Book cards remade sign-first (Sasha, verbatim, 10:57, answering «Советую пилот: переделать три карточки знаком вместо сцены и показать рядом со старыми. Делаем?»: «Да, супер! Только сначала я тебе дам карту пространств. Пока не запускай, но держи в уме, это первоочередное. Сформулируй и запиши в роадмэп на январь пока что.»)
 
 Status: captured, January 2027, **first priority**; **waits for Sasha's map of spaces** (do not start before it). Kind: Sasha's yes to Evolver's recommendation. Source: [iconography study](research/iconography/synthesis.md) (2026-12-28, 36 exemplars, 11 primitives in three layers: the Sign, the Language, the Presence).
