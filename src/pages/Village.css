@@ -98,7 +98,6 @@
   transform: translate(-50%, -50%); pointer-events: none;
   filter: drop-shadow(0 0 6px rgba(190, 225, 255, 0.55));
 }
-@media (prefers-reduced-motion: reduce) { .vl-light-layer { transition: none; } }
 .vl-vignette {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -211,7 +210,6 @@
   transition: opacity 0.3s ease; animation: vl-crystal-in 0.3s ease both;
 }
 @keyframes vl-crystal-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .vl-crystal { transition: none; animation: none; } }
 .vl-pin.is-active .vl-dot::before {
   opacity: 1; transform: scale(1.35); background: var(--scene-dot-active);
   box-shadow: 0 0 10px 2px rgba(var(--scene-glow-hot-rgb),0.9), 0 0 34px 8px rgba(var(--scene-glow-warm-rgb),0.4);
@@ -322,10 +320,6 @@
 @keyframes vl-chest-open-glow {
   from { transform: scale(1); filter: brightness(1); }
   to { transform: scale(1.08); filter: brightness(1.3); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vl-chest-glow,
-  .vl-chest-frame[data-chest-open="true"] .vl-chest-glow { animation: none; opacity: 0.95; }
 }
 /* A closed chest is still seen in full light: what is locked is the opening, and the text says so. */
 .vl-place--chest .ps[data-place-state="closed"] .ps-scene { filter: none; opacity: 1; }
@@ -653,20 +647,6 @@
 
 /* WP-15: the transitions above read the motion tokens, which are 0 under reduced motion, so they
    already land at once. What is switched off here is the ambient motion and the rest. */
-@media (prefers-reduced-motion: reduce) {
-  .vl-layer, .vl-layer.is-on, .vl-zoom, .vl-root.is-leaving, .vl-root.is-leaving .vl-place__img { transition: none; }
-  .vl-layer.is-on { animation: none; }
-  .vl-drift, .vl-place__img, .vl-dot::after, .vl-hint, .vl-moon__glow { animation: none; }
-  .vl-pin.is-reveal[data-place-state]::after { animation: none; }
-  .vl-move__changed, .vl-move__card, .vl-pin.is-new .vl-dot::before, .vl-list li.is-new .vl-list__name, .vl-list li.is-reveal .vl-list__name { animation: none; }
-  .vl-presence__glow { animation: none; opacity: 0.85; }
-  .vl-sky-veil { transition: none; }
-  .vl-dot::after { display: none; }
-  .vl-intro { animation: none; opacity: 1; }
-  .vl-dot::before, .vl-pin__name, .vl-enter, .vl-back, .vl-corner, .vl-signin { transition: none; }
-  .vl-mote { transition: none; }
-  .vl-mote__body { animation: none; opacity: 1; }
-}
 
 /* ── The colour returns (Sasha, 2026-10-30; src/lib/placeColor.ts) ─────────────────────────
    A place starts mostly greyscale. `--vl-soul` (0…1, earned objects / total, set on the scene's
@@ -702,11 +682,6 @@
   animation-delay: calc(var(--vl-i) * -1.3s);
 }
 @keyframes vl-iridesce { to { filter: hue-rotate(360deg); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .vl-place__state:not([data-place-state="closed"]) .vl-place__img { transition: none; }
-  .vl-object, .vl-object.is-earned { transition: none; animation: none; }
-}
 
 /* ── Window light = place state (village-as-dashboard step 3, Sasha 2026-11-03) ──────────────
    Each building's windows carry a light laid over the map at its pin, from src/lib/placeLight.ts:
@@ -744,10 +719,6 @@
   .vl-pin.vl-light--bright .vl-dot::before {
     opacity: 1; box-shadow: 0 0 8px 2px rgba(var(--place-window-lit, 255, 214, 140), 0.7), 0 0 20px 6px rgba(var(--place-window-lit, 255, 214, 140), 0.25);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vl-window { transition: none; }
-  .vl-light--bright .vl-window { animation: none; }
 }
 
 /* ---------- Second pane of a place: every room at once, or the quest order (GoBY §25.3) ---------- */
@@ -836,10 +807,6 @@
   .vl-place:has(.vl-rooms.is-open) .vl-place__copy { right: 0; bottom: calc(50svh + var(--vl-rooms-bottom)); padding-bottom: 16px; }
   .vl-place:has(.vl-rooms.is-open) .vl-mote--1 { right: 6%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .vl-rooms, .vl-place__copy { transition: none; }
-  .vl-rooms__row[data-room-state="next"] a { animation: none; }
-}
 
 /* Tonight's beat of the moon call, on a dial tap (roadmap 4.3): the phase, Sasha's prompt, and at Intending,
    Planning and Celebrating one door to Equilibrium. Quiet, one line per part, 44px to tap the door. */
@@ -852,3 +819,54 @@
 }
 .vl-beat__go:hover, .vl-beat__go:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .vl-beat__go:focus-visible { outline: 1px solid var(--vl-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-layer,
+  .vl-layer.is-on,
+  .vl-zoom,
+  .vl-drift,
+  .vl-light-layer,
+  .vl-intro,
+  .vl-sky-veil,
+  .vl-moon__glow,
+  .vl-dot::before,
+  .vl-dot::after,
+  .vl-pin__name,
+  .vl-crystal,
+  .vl-hint,
+  .vl-corner,
+  .vl-place__img,
+  .vl-chest-glow,
+  .vl-chest-frame[data-chest-open="true"] .vl-chest-glow,
+  .vl-root.is-leaving,
+  .vl-root.is-leaving .vl-place__img,
+  .vl-back,
+  .vl-enter,
+  .vl-move__changed,
+  .vl-move__card,
+  .vl-pin.is-new .vl-dot::before,
+  .vl-list li.is-new .vl-list__name,
+  .vl-list li.is-reveal .vl-list__name,
+  .vl-pin.is-reveal[data-place-state="done"]::after,
+  .vl-pin.is-reveal[data-place-state="live"]::after,
+  .vl-signin,
+  .vl-mote,
+  .vl-mote__body,
+  .vl-presence__glow,
+  .vl-place__state:not([data-place-state="closed"]) .vl-place__img,
+  .vl-object,
+  .vl-object.is-earned,
+  .vl-window,
+  .vl-light--bright .vl-window,
+  .vl-rooms,
+  .vl-place__copy,
+  .vl-rooms__row[data-room-state="next"] a {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .vl-chest-glow { opacity: 0.95; }
+  .vl-presence__glow { opacity: 0.85; }
+  .vl-dot::after { display: none; }
+  .vl-intro, .vl-mote__body { opacity: 1; }
+}

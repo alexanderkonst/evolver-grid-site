@@ -7170,6 +7170,11 @@
     "celebrationMessage": "Estás construyendo tu camino de transformación."
   },
   "skillTrees": {
+    "courseShifts": {
+      "uniqueness": "Singularidad",
+      "learning": "Aprendizaje",
+      "rating": "mi nota {{rating}}/10"
+    },
     "backToCharacter": "VOLVER AL PERSONAJE",
     "title": "ÁRBOLES DE HABILIDADES",
     "subtitle": "Cinco caminos de desarrollo. Cada habilidad se desbloquea a medida que completas prácticas y misiones.",

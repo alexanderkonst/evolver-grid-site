@@ -61,6 +61,9 @@
 @keyframes ps-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ps-fade { transition: none; }
-  .ps-tag--live::before { animation: none; }
+  .ps-fade,
+  .ps-tag--live::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }

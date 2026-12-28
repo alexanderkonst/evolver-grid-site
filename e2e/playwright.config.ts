@@ -66,6 +66,16 @@ export default defineConfig({
       name: "reduced-motion",
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" },
     },
+    // #1022 (R34): measured village motion. The spec lives in ../tests and sets its own viewport (1280x800, 390x844)
+    // and light; each test attaches a "motion" JSON row that scripts/village-motion-report.mjs turns into
+    // docs/02-strategy/qa-layer-3/village-motion-measure.md. Chromium only.
+    {
+      name: "village-motion",
+      testDir: "../tests",
+      testMatch: /village-motion-measure\.spec\.ts/,
+      timeout: 120_000,
+      use: { ...devices["Desktop Chrome"] },
+    },
     // #639: WebKit on an iPhone 15 for the Mission Discovery fixes (clipboard and layout differ there).
     // Scoped to its own spec so the rest of the suite keeps its four Chromium viewports.
     {
