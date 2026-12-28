@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: calibration
 button: "«Сверить с эталоном»"
-version: 1.1.0
+version: 1.2.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: meta-template
@@ -12,7 +12,7 @@ attunement: "Fix at the level where the deviation lives"
 input: "The thing to calibrate and its level (change, feature, release, practice): a PR, spec, URL or file"
 output: "Ranked findings, each with its etalon line, and corrections made at the right level"
 examples: []
-feeds: [qa-pass, roasting]
+feeds: [qa-pass, roasting, player-walk]
 shift: "Craft (nearest 115)"
 summary: "Calibration («Сверка с эталоном»): testing and QA as return to the etalon. Wizard W1–W7 (object → etalon chain → pre-mortem → machine measure → outsider measure → person measure → close and recalibrate); the chain E0 person · E1 canon · E2 spec · E3 tests · E4 live; finding format with an etalon line; correction at the right level; instrument check; intervals; agent rules; recurring deviations. Parent of qa-pass and roasting for QA. Replaces qa-testing v0"
 status: "draft v1 (2026-11-27, first run: #562)"
@@ -27,12 +27,12 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 
 ## Meta-description
 - **Level / parent:** L2 · Craft · parent: [meta-template.md](./meta-template.md)
-- **Children:** [qa-pass.md](./qa-pass.md) (E3 machine measure, one PR); [roasting.md](./roasting.md) (outsider measure, any artifact)
+- **Children:** [qa-pass.md](./qa-pass.md) (E3 machine measure, one PR); [roasting.md](./roasting.md) (outsider measure, any artifact); [player-walk.md](./player-walk.md) (E4 over the whole site: walked station by station as a player, records built for implementation; 2026-12-28)
 - **Lens(es):** Causal (comparison with a measure), Blueprint (the chain of etalons)
 - **Shift carried:** Craft (nearest PST 115) · check: a fresh agent runs the Wizard on a feature and every finding names its etalon line
 - **What emerges:** work that reaches players true to every etalon above it, and instruments we can trust
 - **As a part of the whole:** the Etalon system's invariant turned on itself: before anything asks a person to return to their etalon, it has returned to its own
-- **Version:** v1.1 · last changed 2026-12-07 (click-through instrument rules §10, two §11 lines) · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
+- **Version:** v1.2 · last changed 2026-12-28 (child player-walk; §6 points to it for whole-site walks) · v1.1 2026-12-07 (click-through instrument rules §10, two §11 lines) · change log: v1 = etalon chain, traceability, instrument check, Wizard; v0 (qa-testing) = 8 invariants, loop, formats
 - **Status · applied in:** draft v1 · first run: issue #562 (roast fixes)
 
 ### Awakened holon: four fields (§6a)
@@ -93,6 +93,7 @@ No quoted text or evidence: thrown out. «Missing etalon» on something that mat
 | E0 (works, true to canon, people still don't come closer) | the canon itself is the question: bring it to Sasha with the first-timers' words |
 
 ## 6. Outsider measure charter (copy into browser tasks)
+*Whole-site walk (all stations, all personas, ranked backlog): run [player-walk.md](./player-walk.md) (v1, 2026-12-28, on Sasha's «THE WEBSITE IS A MESS NOW… сделай из него эталон который отсматривает весь сайт пошагово, тестируя его как ИГРОК»). The charter below stays the short form for one feature or release.*
 - **Guest, phone 390** (harness page, presigned URL pasted whole, no params after the signature): title → start → intro (time it, find Skip) → first result → village → 2 places → instrument → back. Stop at the paste screen of the reveal unless Sasha said yes (a reveal is a paid AI call).
 - **Evolver test account, desktop** (`alexanderkonst+evolver@gmail.com`; verify «Evolver AI» first; never Sasha's account unless he asks): every open place, one room each, back; Home, Quest Board, instrument faces, profile, es and ru on 2 screens; Nielsen's 10, 1–5.
 - Both: top 10 ranked (blocks > friction > trust > polish), 3 worst screenshots, what works. No payments, messages, deletes, account creation. Read-only.
