@@ -7336,7 +7336,9 @@
         "name": "Presencia encarnada",
         "description": "Tu cuerpo se vuelve tu aliado. Cimiento de todo lo demás."
       }
-    }
+    },
+    "backToAcademy": "VOLVER A LA ACADEMIA",
+    "openFromAcademy": "Árboles de habilidades: dónde está el cambio de cada curso"
   },
   "onboardingPage": {
     "loaderText": "Preparando tu camino..."
@@ -10024,11 +10026,141 @@
       "moon": "Luna",
       "week": "Semana",
       "day": "Día",
-      "outro": "Cierre"
+      "outro": "Cierre",
+      "welcome": "Bienvenida",
+      "foundations": "Fundamentos",
+      "spirit": "Espíritu",
+      "mind": "Mente",
+      "emotions": "Emociones",
+      "body": "Cuerpo",
+      "genius": "Genio",
+      "closing": "Cierre",
+      "two-sides": "Dos caras de una misma moneda",
+      "shared-experiences": "Ocho experiencias compartidas",
+      "paths-in": "Caminos hacia dentro",
+      "science-that-rhymes": "Ciencia que rima",
+      "integral-theory": "Una teoría integral de todo",
+      "the-twelve": "Los doce",
+      "the-octave": "La octava",
+      "the-landing": "El aterrizaje",
+      "one-word": "Una palabra",
+      "four-archetypes": "Cuatro arquetipos",
+      "on-mission": "En misión",
+      "the-activation": "La activación"
     },
     "askAi": {
       "title": "Pregunta a la IA",
       "copyHint": "Copia y pega en cualquier IA."
+    },
+    "episodes": {
+      "consciousness-meets-science": {
+        "C01E00": "Primero los místicos",
+        "C01E01": "Dos caras de una misma moneda",
+        "C01E02": "La experiencia interior como dato",
+        "C02E01": "Geometría sagrada y conciencia sin límites",
+        "C02E02": "El tercer ojo y el cuerpo interior",
+        "C02E03": "Mensajes y el corazón espiritual",
+        "C02E04": "Túneles y el toro",
+        "C03E01": "Cuatro puertas",
+        "C03E02": "No estás a solas",
+        "C04E01": "Hologramas, fractales, emergencia",
+        "C04E02": "Campos cuánticos, entrelazamiento, cuerdas",
+        "C04E03": "El cerebro que medita y la pregunta de la mente",
+        "C05E01": "El mapa integral",
+        "C05E02": "Un universo de píxeles vivos",
+        "C05E03": "Vuelve el papel del místico"
+      },
+      "nature": {
+        "N01": "Contigo no pasa nada",
+        "Y01": "Tu año empieza el día de tu cumpleaños",
+        "Y02": "Dos años giran a la vez",
+        "M01": "La luna tiene cuatro estaciones",
+        "M02": "La mitad de la siembra",
+        "M03": "La mitad de la cosecha",
+        "M04": "El ciclo empieza después de celebrar",
+        "W01": "Siete luces nombraron tu semana",
+        "W02": "No vivas la semana en un solo modo",
+        "D01": "Un giro de la Tierra",
+        "D02": "Olas dentro del día",
+        "O01": "Lee tu ahora"
+      },
+      "inspirited-leadership": {
+        "L01E01": "Todos lideramos",
+        "L01E02": "Dukh y Dux",
+        "L01E03": "Dos desequilibrios",
+        "L02E01": "Cuatro maneras de liderar",
+        "L02E02": "Tus cien puntos",
+        "L02E03": "El liderazgo a lo largo de la vida de un proyecto",
+        "L02E04": "Liderazgo integral inspirado",
+        "L03E01": "Dos tsunamis",
+        "L03E02": "Un mapa de lo que hace la humanidad",
+        "L03E03": "La danza de las misiones",
+        "L03E04": "Encuentra a otros en tu misión",
+        "L03E05": "Piensa en grande, muévete ligero",
+        "L04E01": "¿Qué estás aquí para liderar?"
+      },
+      "activation-of-inner-vision": {
+        "V01E01": "Los dos ejes",
+        "V01E02": "Las doce dimensiones de la visión",
+        "V01E03": "El Logos: el decimotercero",
+        "V02E01": "Ver al vidente",
+        "V02E02": "El Meta-Logos: el veintiséis",
+        "V02E03": "El veintisiete: la cristalización",
+        "V03E01": "Una sustancia, nueve direcciones",
+        "V03E02": "El instrumento: cuatro rondas y el vigilante",
+        "V03E03": "Está hecho, y empieza de nuevo"
+      },
+      "activate-your-dormant-potential": {
+        "00": "Bienvenida",
+        "F00": "Fundamentos: introducción",
+        "F01E01": "Los secretos obvios del crecimiento",
+        "F01E02": "Potencial dormido",
+        "F01E03": "Ciclo de aceleración del crecimiento",
+        "F01E04": "Los cinco caminos del crecimiento",
+        "F01E05": "El camino del cuerpo: vitalidad",
+        "F01E06": "El camino hacia el dominio emocional",
+        "F01E07": "El camino de la mente: guía hacia la claridad",
+        "F01E08": "El camino del genio",
+        "F01E09": "Arquitectura del espíritu",
+        "F01E10": "Crecimiento equilibrado",
+        "S00": "Espíritu: introducción",
+        "S01E01": "Las metacapacidades del espíritu",
+        "S01E02": "La base de la presencia",
+        "S01E03": "Percibir la calidad",
+        "S01E04": "La práctica maestra",
+        "S01E05": "Protocolo de apertura del corazón",
+        "S01E06": "Metaconciencia",
+        "S01E07": "Decidir por el sentir",
+        "S01E08": "Escuchar tu sabiduría interior",
+        "S01E09": "¿Qué es realmente la meditación?",
+        "S01E10": "Tu mapa interior",
+        "M00": "Mente: introducción",
+        "M01E01": "¿Qué es la mente?",
+        "M01E02": "Lentes de la percepción",
+        "M01E03": "Reconocer tu etapa",
+        "M01E04": "Crecimiento intencional",
+        "M01E05": "Los fallos de nuestro cerebro",
+        "E00": "Emociones: introducción",
+        "E01E01": "El deslizador emocional",
+        "E01E02": "Reconocer tus patrones",
+        "E01E03": "Procesar tus emociones",
+        "E01E04": "Dominar la tormenta",
+        "B00": "Cuerpo: introducción",
+        "B01E01": "El camino del cuerpo: tu base",
+        "B01E02": "Fundamentos del dominio físico",
+        "B01E03": "Escuchar a tu cuerpo",
+        "B02E01": "La emoción como señal del cuerpo",
+        "B02E02": "La energía se recibe",
+        "G00": "Genio: introducción",
+        "G01E01": "La arquitectura del genio",
+        "G01E02": "Encontrar tu Zona de Genio",
+        "G01E03": "Forjar tu oferta de genio",
+        "G01E04": "Desenmascarar tu genio",
+        "G01E05": "Vivir tu genio",
+        "G01E06": "El plano del genio",
+        "Z01": "¿Continuar? Sí o no",
+        "Z02": "Cómo integrar este conocimiento"
+      }
     }
   },
   "promptCard": {
@@ -11061,5 +11193,103 @@
     "backToVillage": "Volver a la aldea",
     "pin": "Ayuntamiento",
     "link": "Ayuntamiento · Salón de la Fama"
+  },
+  "courseIntro": {
+    "heading": "Antes del primer video",
+    "goal": "El objetivo",
+    "shift": "El cambio",
+    "steps": "Los pasos",
+    "outroNote": "Al final valoras el cambio del 1 al 10 y cuentas con tus palabras cómo ocurrió.",
+    "seeOnTree": "Ver este cambio en el árbol de habilidades",
+    "nature": {
+      "goal": "Aprender a leer tus ritmos naturales y a planear con ellos, no en su contra, para que un mal día deje de ser una sentencia.",
+      "order": "Van en este orden: primero el alivio, luego los ritmos del más lento al más sentido, y todo aterriza en tu propio hoy."
+    },
+    "consciousness-meets-science": {
+      "goal": "Dejar de elegir entre la cabeza y el corazón: lo que sientes por dentro y lo que la ciencia encuentra por fuera cuentan una sola historia.",
+      "order": "Van en el orden que da el propio curso: primero las experiencias, luego las puertas, luego la ciencia que rima con ellas, y al final una sola imagen que lo une."
+    },
+    "activate-your-dormant-potential": {
+      "goal": "Ver tu crecimiento en un solo mapa. Primero creces tú, y solo después llegan los resultados.",
+      "order": "Van en este orden: primero el mapa, luego cada camino, luego cómo llevarlo adelante."
+    },
+    "inspirited-leadership": {
+      "goal": "Nombrar qué quieres liderar en un proyecto que responde a tu misión, y tu primer paso.",
+      "order": "Ver cómo lideras ayuda a notar dónde encaja tu manera de liderar. Después puedes elegir un primer paso."
+    },
+    "activation-of-inner-vision": {
+      "goal": "Mirar una situación real desde varios lados y nombrar un paso que darás hoy.",
+      "order": "Primero examinas la situación. Luego revisas tu propia lectura de ella. Así se ve qué impide actuar."
+    }
+  },
+  "courseLanding": {
+    "back": "Academia",
+    "academy": "Academia",
+    "author": "De Aleksandr Konstantinov",
+    "forWhom": "Para quién es",
+    "inside": "Qué incluye",
+    "teaser": "La serie",
+    "practice": "La práctica",
+    "related": "Relacionado",
+    "inProduction": "Videos en producción",
+    "videos_one": "{{count}} video",
+    "videos_other": "{{count}} videos",
+    "videos_many": "{{count}} videos",
+    "cta": {
+      "start": "Empezar la miniformación",
+      "telegram": "Preguntar por Telegram",
+      "waitlist": "Unirme a la lista de espera"
+    },
+    "consciousness-meets-science": {
+      "eyebrow": "Minicurso gratuito",
+      "lead": "Cómo la experiencia interior y la ciencia moderna revelan juntas la naturaleza de la realidad. En {{n}} videos cortos verás cómo lo que sientes por dentro y lo que la ciencia encuentra por fuera cuentan una sola historia.",
+      "forWhom1": "Has vivido momentos que no podías explicar, y también confías en la ciencia.",
+      "forWhom2": "Estás cansado de elegir entre la cabeza y el corazón.",
+      "forWhom3": "Quieres saber qué dicen de verdad la física y la investigación del cerebro, y qué no dicen.",
+      "practice1": "Cada episodio termina con una práctica corta: unas respiraciones, una pregunta, un minuto de atención.",
+      "practice2": "Las afirmaciones científicas van marcadas como establecidas o como hipótesis, así siempre sabes cuál es cuál.",
+      "format": "{{n}} videos cortos · unos 2 minutos cada uno · a tu ritmo",
+      "cta": "Empezar el curso"
+    },
+    "nature": {
+      "eyebrow": "Miniformación gratuita",
+      "lead": "Lee en menos de un minuto dónde estás en cuatro ritmos: tu año, la luna, la semana, el día. {{n}} episodios cortos, cada uno con una idea y una pregunta para tu IA.",
+      "forWhom1": "Hay días en que nada se mueve, y te preguntas si algo va mal contigo.",
+      "forWhom2": "Quieres planear con tu energía y no en su contra.",
+      "forWhom3": "Te gusta una etiqueta clara en cada afirmación: establecido, tradición o práctica.",
+      "practice1": "Cada episodio termina con una pregunta para tu IA, completada con tu cumpleaños, la fecha de hoy y tu misión.",
+      "practice2": "Al final escribes tu propio ahora: cuatro líneas y una acción que va con ellas.",
+      "format": "{{n}} episodios cortos · unos 90 segundos cada uno · a tu ritmo"
+    },
+    "activate-your-dormant-potential": {
+      "eyebrow": "Miniformación gratuita",
+      "lead": "Cómo dominar tu espíritu, tu mente, tus emociones, tu cuerpo y tu genio único: los cinco caminos del crecimiento, un video corto a la vez.",
+      "forWhom1": "Quieres crecer a propósito, no por accidente.",
+      "forWhom2": "Quieres un solo mapa que reúna espíritu, mente, emociones, cuerpo y tu genio único.",
+      "forWhom3": "Te gustan las lecciones cortas y claras a las que puedes volver.",
+      "format": "{{n}} videos cortos · {{m}} prácticas de audio · a tu ritmo"
+    },
+    "activation-of-inner-vision": {
+      "eyebrow": "Microcurso avanzado · después de Integral Mystery School",
+      "lead": "{{n}} videos cortos sobre el instrumento de 27 perspectivas: dos ejes, doce dimensiones, el Logos, la octava de ver al vidente y la 27.ª, donde ver se vuelve un acto.",
+      "forWhom1": "Terminaste Integral Mystery School y quieres un instrumento, no solo un mapa.",
+      "forWhom2": "Tienes delante una situación real y quieres verla desde todos los lados.",
+      "practice1": "Cada episodio termina en una práctica sobre tu propia situación real, la misma a lo largo de los {{n}}.",
+      "format": "{{n}} videos cortos · basados en el texto “27-Perspective Vision”",
+      "order": "Después de Integral Mystery School"
+    },
+    "inspirited-leadership": {
+      "eyebrow": "Miniformación · Integral Mystery School, nivel 2",
+      "lead": "{{n}} episodios cortos del entrenamiento de Aleksandr «Liderazgo inspirado»: por qué espíritu, aliento y líder fueron una sola palabra, los cuatro arquetipos del liderazgo integral, el mapa de lo que hace la humanidad y una activación sobre qué estás aquí para liderar.",
+      "forWhom1": "Lideras algo, o sientes el llamado, y quieres que nazca del espíritu y no solo de la estrategia.",
+      "forWhom2": "Tienes una vida interior fuerte y quieres marcos prácticos para actuar desde ella.",
+      "forWhom3": "Tienes varias misiones y te preguntas cómo encajan entre sí.",
+      "practice1": "Reparte 100 puntos entre los cuatro estilos de liderazgo y encuentra tu motor de crecimiento y el estilo que no puede ser cero.",
+      "practice2": "Siente qué pilares y áreas del mapa te llaman, y pide a una IA con búsqueda web proyectos y personas afines.",
+      "practice3": "Una activación de respiración en tres partes sobre «por qué estoy en la Tierra» y «qué estoy aquí para liderar», y cuatro líneas que escribes al final.",
+      "format": "{{n}} episodios cortos · unos 90 segundos cada uno · una pregunta para tu IA después de cada uno",
+      "order": "Integral Mystery School, nivel 2 · entrenamiento 2",
+      "cta": "Avisarme cuando esté listo"
+    }
   }
 }

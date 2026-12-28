@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import AcademyPath from "@/components/game/AcademyPath";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -23,6 +25,7 @@ import { carryGuestProgress } from "@/lib/guestModule";
  * public /library/:stepId instead, so no room sends a stranger to /auth.
  */
 const TransformationSpace = () => {
+    const { t } = useTranslation();
     const userId = useSessionUserId();
 
     // After sign-in, a guest's Academy rating and choice still move into the account.
@@ -35,6 +38,12 @@ const TransformationSpace = () => {
             <ErrorBoundary>
                 <AcademyPath />
             </ErrorBoundary>
+            {/* Row 21: the way to the skill trees, where each course's shift is placed. */}
+            <p className="px-6 pb-10 text-center text-sm">
+                <Link to="/game/learn/skill-trees" className="underline underline-offset-4 hover:opacity-80">
+                    {t("skillTrees.openFromAcademy")}
+                </Link>
+            </p>
         </GameShellV2>
     );
 };

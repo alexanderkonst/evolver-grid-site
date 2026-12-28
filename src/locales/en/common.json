@@ -2161,7 +2161,9 @@
         "name": "Embodied Presence",
         "description": "Your body becomes your ally. Ground for everything else."
       }
-    }
+    },
+    "backToAcademy": "BACK TO ACADEMY",
+    "openFromAcademy": "Skill trees: see where each course shift sits"
   },
   "courseAiv": {
     "eyebrow": "Advanced micro-course · $27 · unlocks after Integral Mystery School",
@@ -2279,11 +2281,141 @@
       "moon": "Moon",
       "week": "Week",
       "day": "Day",
-      "outro": "Outro"
+      "outro": "Outro",
+      "welcome": "Welcome",
+      "foundations": "Foundations",
+      "spirit": "Spirit",
+      "mind": "Mind",
+      "emotions": "Emotions",
+      "body": "Body",
+      "genius": "Genius",
+      "closing": "Closing",
+      "two-sides": "Two Sides of One Coin",
+      "shared-experiences": "Eight Shared Experiences",
+      "paths-in": "Paths In",
+      "science-that-rhymes": "Science That Rhymes",
+      "integral-theory": "An Integral Theory of Everything",
+      "the-twelve": "The Twelve",
+      "the-octave": "The Octave",
+      "the-landing": "The Landing",
+      "one-word": "One Word",
+      "four-archetypes": "Four Archetypes",
+      "on-mission": "On Mission",
+      "the-activation": "The Activation"
     },
     "askAi": {
       "title": "Ask AI",
       "copyHint": "Copy, then paste into any AI."
+    },
+    "episodes": {
+      "consciousness-meets-science": {
+        "C01E00": "Mystics First",
+        "C01E01": "Two Sides of One Coin",
+        "C01E02": "Inner Experience as Data",
+        "C02E01": "Sacred Geometry and Boundless Awareness",
+        "C02E02": "The Third Eye and the Inner Body",
+        "C02E03": "Messages and the Spiritual Heart",
+        "C02E04": "Tunnels and the Torus",
+        "C03E01": "Four Doors",
+        "C03E02": "You Are Not Alone",
+        "C04E01": "Holograms, Fractals, Emergence",
+        "C04E02": "Quantum Fields, Entanglement, Strings",
+        "C04E03": "The Meditating Brain and the Question of Mind",
+        "C05E01": "The Integral Map",
+        "C05E02": "A Universe of Living Pixels",
+        "C05E03": "The Mystic's Role Returns"
+      },
+      "nature": {
+        "N01": "Nothing Is Wrong With You",
+        "Y01": "Your Year Starts on Your Birthday",
+        "Y02": "Two Years Turn at Once",
+        "M01": "The Moon Has Four Seasons",
+        "M02": "The Seed Half",
+        "M03": "The Harvest Half",
+        "M04": "The Cycle Starts After You Celebrate",
+        "W01": "Seven Lights Named Your Week",
+        "W02": "Don't Run the Week in One Mode",
+        "D01": "One Turn of the Earth",
+        "D02": "Waves Inside the Day",
+        "O01": "Read Your Now"
+      },
+      "inspirited-leadership": {
+        "L01E01": "We All Lead",
+        "L01E02": "Dukh and Dux",
+        "L01E03": "Two Imbalances",
+        "L02E01": "Four Ways to Lead",
+        "L02E02": "Your Hundred Points",
+        "L02E03": "Leadership Across a Venture's Life",
+        "L02E04": "Inspirited Integral Leadership",
+        "L03E01": "Two Tsunamis",
+        "L03E02": "A Map of What Humanity Is Up To",
+        "L03E03": "Missions Dance",
+        "L03E04": "Find Others on Your Mission",
+        "L03E05": "Think Big, Move Light",
+        "L04E01": "What Are You Here to Lead?"
+      },
+      "activation-of-inner-vision": {
+        "V01E01": "The Two Axes",
+        "V01E02": "The Twelve Dimensions of Seeing",
+        "V01E03": "The Logos: the Thirteenth",
+        "V02E01": "Seeing the Seer",
+        "V02E02": "The Meta-Logos: Twenty-Six",
+        "V02E03": "The Twenty-Seventh: Crystallization",
+        "V03E01": "One Substance, Nine Addresses",
+        "V03E02": "The Instrument: Four Rounds and the Watchdog",
+        "V03E03": "It Is Done, and It Begins Again"
+      },
+      "activate-your-dormant-potential": {
+        "00": "Welcome",
+        "F00": "Foundations: Introduction",
+        "F01E01": "The Obvious Secrets of Growth",
+        "F01E02": "Dormant Potential",
+        "F01E03": "Growth Acceleration Cycle",
+        "F01E04": "The Five Paths of Growth",
+        "F01E05": "The Body Path: Vitality",
+        "F01E06": "The Path to Emotional Mastery",
+        "F01E07": "Mind Path: Guide to Clarity",
+        "F01E08": "The Genius Path",
+        "F01E09": "Architecture of Spirit",
+        "F01E10": "Balanced Growth",
+        "S00": "Spirit: Introduction",
+        "S01E01": "The Meta-Abilities of Spirit",
+        "S01E02": "The Foundation of Presence",
+        "S01E03": "Perceiving Quality",
+        "S01E04": "The Master Practice",
+        "S01E05": "Heart Opening Protocol",
+        "S01E06": "Meta-Awareness",
+        "S01E07": "Deciding by Feeling",
+        "S01E08": "Hearing Your Inner Wisdom",
+        "S01E09": "What Is Meditation, Really?",
+        "S01E10": "Your Inner Map",
+        "M00": "Mind: Introduction",
+        "M01E01": "What is Mind?",
+        "M01E02": "Lenses of Perception",
+        "M01E03": "Recognizing Your Stage",
+        "M01E04": "Intentional Growth",
+        "M01E05": "Our Brain's Glitches",
+        "E00": "Emotions: Introduction",
+        "E01E01": "The Emotional Slider",
+        "E01E02": "Recognizing Your Patterns",
+        "E01E03": "Processing Your Emotions",
+        "E01E04": "Mastering the Storm",
+        "B00": "Body: Introduction",
+        "B01E01": "Body Path: Your Foundation",
+        "B01E02": "Physical Mastery Foundations",
+        "B01E03": "Listening to Your Body",
+        "B02E01": "Excitement as a body signal",
+        "B02E02": "Energy is received",
+        "G00": "Genius: Introduction",
+        "G01E01": "The Architecture of Genius",
+        "G01E02": "Finding Your Zone of Genius",
+        "G01E03": "Forging Your Genius Offer",
+        "G01E04": "Unmasking Your Genius",
+        "G01E05": "Living Your Genius",
+        "G01E06": "The Blueprint of Genius",
+        "Z01": "Continue? Yes or No",
+        "Z02": "How to Integrate This Knowledge"
+      }
     }
   },
   "promptCard": {
@@ -11116,5 +11248,102 @@
     "backToVillage": "Back to the village",
     "pin": "Town Hall",
     "link": "Town Hall · Hall of Fame"
+  },
+  "courseIntro": {
+    "heading": "Before the first video",
+    "goal": "The goal",
+    "shift": "The shift",
+    "steps": "The steps",
+    "outroNote": "At the end you rate the shift from 1 to 10 and tell, in your own words, how it happened.",
+    "seeOnTree": "See this shift on the skill tree",
+    "nature": {
+      "goal": "Learn to read your natural rhythms and plan with them, not against them, so a bad day stops being a verdict.",
+      "order": "They go in this order: relief first, then the rhythms from the slowest to the most felt, and it all lands in your own today."
+    },
+    "consciousness-meets-science": {
+      "goal": "Stop choosing between your head and your heart: what you feel inside and what science finds outside tell one story.",
+      "order": "They go in the order the course itself gives: first the experiences, then the doors, then the science that rhymes with them, and last one picture that holds it together."
+    },
+    "activate-your-dormant-potential": {
+      "goal": "See your growth on one map. You grow first, and only then do the results follow.",
+      "order": "They go in this order: first the map, then each path, then how to carry it on."
+    },
+    "inspirited-leadership": {
+      "goal": "Name what you want to lead in a project that fits your mission, and your first step.",
+      "order": "Seeing how you lead helps you spot where that way of leading fits. Then you can choose a first step."
+    },
+    "activation-of-inner-vision": {
+      "goal": "Look at one real situation from several sides and name one step you will take today.",
+      "order": "First you examine the situation. Then you check your own reading of it. That helps you see what stands in the way of acting."
+    }
+  },
+  "courseLanding": {
+    "back": "Academy",
+    "academy": "Academy",
+    "author": "By Aleksandr Konstantinov",
+    "forWhom": "Who it's for",
+    "inside": "What's inside",
+    "teaser": "The series",
+    "practice": "The practice",
+    "related": "Related",
+    "inProduction": "Videos in production",
+    "videos_one": "{{count}} video",
+    "videos_other": "{{count}} videos",
+    "cta": {
+      "start": "Start the mini-training",
+      "telegram": "Ask on Telegram",
+      "waitlist": "Join the waitlist"
+    },
+    "consciousness-meets-science": {
+      "eyebrow": "Free mini-course",
+      "lead": "How inner experience and modern science co-reveal the nature of reality. In {{n}} short videos, see how what you feel inside and what science finds outside tell one story.",
+      "forWhom1": "You have had moments you couldn't explain, and you also trust science.",
+      "forWhom2": "You are tired of choosing between your head and your heart.",
+      "forWhom3": "You want to know what physics and brain research actually say, and what they don't.",
+      "practice1": "Each episode ends with a short practice: a few breaths, one question, a minute of noticing.",
+      "practice2": "Science claims are marked as established or as hypothesis, so you always know which is which.",
+      "format": "{{n}} short videos · about 2 minutes each · watch at your own pace",
+      "cta": "Start the course"
+    },
+    "nature": {
+      "eyebrow": "Free mini-training",
+      "lead": "Read where you stand in four rhythms in under a minute: your year, the moon, the week, the day. {{n}} short episodes, each with one idea and one question to ask your AI.",
+      "forWhom1": "Some days nothing moves, and you wonder if something is wrong with you.",
+      "forWhom2": "You want to plan around your energy instead of against it.",
+      "forWhom3": "You like a plain label on every claim: established, tradition or practice.",
+      "practice1": "Each episode ends with one question for your AI, filled in with your birthday, today's date and your mission.",
+      "practice2": "At the end you write your own Now: four lines and one action that goes with them.",
+      "format": "{{n}} short episodes · about 90 seconds each · watch at your own pace"
+    },
+    "activate-your-dormant-potential": {
+      "eyebrow": "Free mini-training",
+      "lead": "How to master your spirit, mind, emotions, body and unique genius: the five paths of growth, one short video at a time.",
+      "forWhom1": "You want to grow on purpose, not by accident.",
+      "forWhom2": "You want one map that holds spirit, mind, emotions, body and your unique genius together.",
+      "forWhom3": "You like short, clear lessons you can come back to.",
+      "format": "{{n}} short videos · {{m}} audio practices · watch at your own pace"
+    },
+    "activation-of-inner-vision": {
+      "eyebrow": "Advanced micro-course · after Integral Mystery School",
+      "lead": "{{n}} short videos on the 27-perspective instrument: two axes, twelve dimensions, the Logos, the octave of seeing the seer, and the 27th, where seeing becomes an act.",
+      "forWhom1": "You finished Integral Mystery School and want an instrument, not only a map.",
+      "forWhom2": "You have a real situation in front of you and want to see it from every side.",
+      "practice1": "Every episode ends in a practice on your own real situation, the same one carried through all {{n}}.",
+      "format": "{{n}} short videos · built on the paper “27-Perspective Vision”",
+      "order": "After Integral Mystery School"
+    },
+    "inspirited-leadership": {
+      "eyebrow": "Mini-training · Integral Mystery School, Level 2",
+      "lead": "{{n}} short episodes from Aleksandr's Inspirited Leadership training: why spirit, breath and leader were once one word, the four archetypes of integral leadership, the map of what humanity is up to, and an activation on what you are here to lead.",
+      "forWhom1": "You lead something, or feel called to, and want it to come from spirit, not only from strategy.",
+      "forWhom2": "You carry a strong inner life and want practical frameworks to act on it.",
+      "forWhom3": "You hold several missions and wonder how they fit together.",
+      "practice1": "Split 100 points across the four leadership styles and find your growth driver, and the style that cannot be zero.",
+      "practice2": "Feel which pillars and focus areas of the map call you, then ask an AI with web search for aligned projects and people.",
+      "practice3": "A three-part breath activation on “why am I here on Earth” and “what am I here to lead”, and four lines you write at the end.",
+      "format": "{{n}} short episodes · about 90 seconds each · one question for your AI after each",
+      "order": "Integral Mystery School, Level 2 · Training 2",
+      "cta": "Notify me when ready"
+    }
   }
 }
