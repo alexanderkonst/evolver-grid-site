@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, renderHook } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-import VillageMapArt, { LIGHT_FADE_MS, MAP_CRYSTAL_SRC, townHallLayerSrc, useLightOfDay } from "../VillageMapArt";
+import VillageMapArt, { LIGHT_FADE_MS, MAP_CRYSTAL_SRC, collectiveHouseLayerSrc, townHallLayerSrc, useLightOfDay } from "../VillageMapArt";
 import { LIGHT_FILES, LIGHT_RECHECK_MS, type LightOfDay } from "@/lib/villageLight";
 
 const NIGHT = "/game/village/lunar/map.webp";
@@ -117,6 +117,29 @@ describe("VillageMapArt: one render at a time, the crystal on every day render",
     const layer = container.querySelector(".vl-light-layer")!;
     const order = [...layer.children];
     expect(order.indexOf(hall[0])).toBeGreaterThan(order.indexOf(layer.querySelector("img.vl-map-img")!));
+  });
+
+  it.each([
+    ["morning", "/game/village/collective-house-layer/morning.webp"],
+    ["day", "/game/village/collective-house-layer/day.webp"],
+    ["golden", "/game/village/collective-house-layer/golden.webp"],
+    ["night", "/game/village/collective-house-layer/lunar.webp"],
+  ] as const)("%s: one decorative Collective house layer over the render, the pin untouched", (light, src) => {
+    const { container } = render(<VillageMapArt light={light} {...props} />);
+    const house = container.querySelectorAll<HTMLImageElement>("img.vl-collective-house-layer");
+    expect([...house].map((i) => i.getAttribute("src"))).toEqual([src]);
+    expect(house[0].getAttribute("aria-hidden")).toBe("true");
+    expect(house[0].getAttribute("alt")).toBe("");
+    expect(house[0].style.pointerEvents).toBe("none");
+    expect(house[0].getAttribute("width")).toBe("1024");
+    const layer = container.querySelector(".vl-light-layer")!;
+    const order = [...layer.children];
+    expect(order.indexOf(house[0])).toBeGreaterThan(order.indexOf(layer.querySelector("img.vl-map-img")!));
+  });
+
+  it("the Collective house night layer follows the night map", () => {
+    expect(collectiveHouseLayerSrc("night", "/game/village/map.webp")).toBe("/game/village/collective-house-layer/night.webp");
+    expect(collectiveHouseLayerSrc("night", "/game/village/lunar/map.webp")).toBe("/game/village/collective-house-layer/lunar.webp");
   });
 
   it("the night layer follows the night map: current map -> night.webp, Lunar map -> lunar.webp", () => {

@@ -6,8 +6,9 @@
  * one for 1.5 s (no fade under `prefers-reduced-motion`) and the old one leaves the page. Every render has the
  * same 1024×1024 frame as the night map, so the pins in `.vl-pins` (% of the frame) line up on all four.
  *
- * On every render the painted Town Hall is its own transparent layer over the map (and over the haze): nothing outside
- * the layer's box differs from the render underneath (scripts/village/check_town_hall_layer.py).
+ * On every render the painted Town Hall and the painted Collective house (a palapa on the beach) are each their own
+ * transparent layer over the map (and over the haze): nothing outside a layer's box differs from the render underneath
+ * (scripts/village/check_town_hall_layer.py, check_collective_house_layer.py).
  *
  * The three new renders have no floating crystal, so the Aether crystal is laid over them at the night map's spot.
  * Colour is a Lunar CSS filter driven by `--lunar-dawn` (src/styles/lunar-world.css); this file only draws the images.
@@ -22,6 +23,9 @@ export const LIGHT_FADE_MS = 1500;
 /** The painted Town Hall, one transparent 1024×1024 layer per light (row 32 slice 4; box in public/game/village/town-hall-layer/box.json). */
 export const townHallLayerSrc = (light: LightOfDay, nightSrc: string): string =>
   `/game/village/town-hall-layer/${light === "night" ? (nightSrc.includes("/lunar/") ? "lunar" : "night") : light}.webp`;
+/** The painted Collective house, one transparent 1024×1024 layer per light (row 33 slice 4; box in public/game/village/collective-house-layer/box.json). */
+export const collectiveHouseLayerSrc = (light: LightOfDay, nightSrc: string): string =>
+  `/game/village/collective-house-layer/${light === "night" ? (nightSrc.includes("/lunar/") ? "lunar" : "night") : light}.webp`;
 /** The crystal asset laid over the day renders; the night map has it painted in. */
 export const MAP_CRYSTAL_SRC = "/game/gems/gem_dodeca.png";
 
@@ -136,6 +140,18 @@ const Layer = ({ light, nightSrc, alt, width, height, fade, top, onShown }: Laye
         height={height}
         decoding="async"
         data-testid={`village-town-hall-layer-${light}`}
+      />
+      {/* The painted Collective house, a triangular bamboo palapa on its beach at the left edge; its pin stays on top. */}
+      <img
+        className="vl-collective-house-layer"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+        src={collectiveHouseLayerSrc(light, nightSrc)}
+        alt=""
+        aria-hidden="true"
+        width={width}
+        height={height}
+        decoding="async"
+        data-testid={`village-collective-house-layer-${light}`}
       />
       <span className="vl-waterfall-spray" data-testid="village-waterfall-spray" aria-hidden="true">
         {Array.from({ length: 3 }, (_, i) => (
