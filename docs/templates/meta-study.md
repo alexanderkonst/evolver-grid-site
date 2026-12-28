@@ -16,7 +16,7 @@ feeds: [theory-formalization]
 shift: "Craft (nearest 98 Prime Invariant Branding: find the invariant, everything else is a derivation)"
 summary: "Integral synthesis applied to one theory question: frame the question and what is tested → corpus of ≥12 answers (science, mathematics, mystical traditions, plus foils) → one dossier schema → tautology check on every answer → facets, best-of, primitive core (Sasha's three questions) → ranked rules, each with a failure condition, for pre-registration → study file + hole-map note"
 status: "v0.2 (2026-12-28, Evolver; v0.1 in the etalon map by Sasha's yes 2026-12-25 13:38 CST (Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)"
-changes: "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels); 0.2.0 (2026-12-28, Evolver, by template-creation W2 → W4 → W5 as a new version): reason, Sasha 2026-12-28 12:56 CST «Нужно мета-исследование, используй эталон и обновляй эталон. Мета-исследования - это тут по сути наш метод познания.» (meta-studies are our method of knowing); added §10 «Meta-study as a holonavigation loop» (proposed [M], on Sasha 12:57 CST «Мы можем здесь как-тл применить холонавигацию для познания?»), §10b survey mode with control columns, Library row for the ladders study; meaning of v0.1 unchanged"
+changes: "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels); 0.2.0 (2026-12-28, Evolver, by template-creation W2 → W4 → W5 as a new version): reason, Sasha 2026-12-28 12:56 CST «Нужно мета-исследование, используй эталон и обновляй эталон. Мета-исследования - это тут по сути наш метод познания.» (meta-studies are our method of knowing); added §10 «Meta-study as a holonavigation loop» (proposed [M], on Sasha 12:57 CST «Мы можем здесь как-тл применить холонавигацию для познания?»), §10b survey mode with control columns, Library row for the ladders study; step 0 «In plain sight» (§0a, Wizard W0) on Sasha 2026-12-28 13:00 and 13:02 CST; meaning of v0.1 unchanged"
 when:
   - task: "Meta-study for the theory: one open question of the universal ontology (a hole or seam) answered across many thinkers and schools (science, mathematics, mystical traditions, plus foils); facets, best-of, primitive core, and candidate rules with failure conditions for pre-registration"
     at: "(draft v0.2)"
@@ -39,7 +39,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **What emerges:** one study file per question, and one note per hole in [`../01-vision/toe_hole_map.md`](../01-vision/toe_hole_map.md)
 - **As a part of the whole:** the theory's way of listening before speaking: it meets the field before it adds a step
 - **Siblings / repeats:** [integral-synthesis.md](./integral-synthesis.md) (parent: a product domain across exemplars), [people-proximity-map.md](./people-proximity-map.md) (who stands near a thesis; this etalon asks what they answered), [source-integration.md](./source-integration.md) (one source; here many sources on one question), [theory-formalization.md](./theory-formalization.md) (where the rules are stepped)
-- **Version:** draft v0.2 · last changed 2026-12-28 · change log: v0.1 = born with its first run (the scale question, H10); v0.2 = method of knowing (Sasha 2026-12-28 12:56 CST), holonavigation loop [M] (§10), survey mode with control columns (§10b)
+- **Version:** draft v0.2 · last changed 2026-12-28 · change log: v0.1 = born with its first run (the scale question, H10); v0.2 = method of knowing (Sasha 2026-12-28 12:56 CST), holonavigation loop [M] (§10), survey mode with control columns (§10b), step 0 «In plain sight» (§0a)
 - **Status · applied in · last reviewed:** v0.1, admitted to the etalon map by Sasha (2026-12-25 13:38 CST, verbatim: «Да, вносим.»); written by an agent, not run cold · applied in `docs/01-vision/toe_meta_study_scale.md` · 2026-12-25
 
 ### Awakened holon: four fields (§6a)
@@ -74,6 +74,17 @@ Gate (inherited): every best-of is rebuilt from the core or cut with a reason; e
 - The work is one source (use [source-integration.md](./source-integration.md)).
 - The question is a product domain (use the parent, [integral-synthesis.md](./integral-synthesis.md)).
 - Fewer than 12 exemplars with a source can be found: then write a short prior-art note instead (like `toe_prior_art_flower_of_life.md`).
+
+## 0a. Step 0: In plain sight (v0.2, 2026-12-28)
+
+Before seeking a derivation for any premise (ours or an exemplar's), ask: **is it simply observed?** An observed fact is a legitimate grounding, not a gap to be filled by theory: energy conservation (measured in every closed system we can check), the breath of Step 217.2b (taken as observed there). Mark such a premise **[E] observed**, cite the observation, and spend no derivation on it; derive only what is not seen.
+
+Sasha, 2026-12-28 13:00 CST, verbatim: «Факт наблюдения - категория? Как ты мог не увидеть настолько простой перед глазами факт?» (Is an observed fact a category? How could you miss so simple a fact right before your eyes?)
+Sasha, 2026-12-28 13:02 CST, verbatim: «Да, и это чисто наблюдаемые вещи. Получается такая ультра-глубокая и важная мысль: важнейшие и очевиднейшие принципы могут скрываться in plain sight.» (Yes, and these are purely observable things. So here is an ultra-deep and important thought: the most important and most obvious principles can hide in plain sight.)
+
+Predecessor: Wittgenstein, *Philosophical Investigations* §129: «The aspects of things that are most important for us are hidden because of their simplicity and familiarity. (One is unable to notice something, because it is always before one's eyes.)» (Anscombe, Hacker, Schulte translation, 4th ed. 2009 ✅; see `../01-vision/toe_predecessors.md` row 85).
+
+Gate: every premise in the study's §1 and every rule in §6 carries either «observed: <what, where>» or «derived: <from what>» or «assumed».
 
 ## 1. Input (write it first, at the top of the study)
 1. **The question**, one sentence, plus the hole id (H10, HC, …) and seams (S_q, S_rate, …).
@@ -127,6 +138,7 @@ The study ranks the rules (most from the act, fewest free choices, cheapest to t
 ## 7. Wizard (W1 to W7)
 | Step | Do | Output | Gate |
 |---|---|---|---|
+| W0 | In plain sight (§0a): for each premise, is it simply observed? | premise list tagged observed / derived / assumed | no derivation is sought for an observed premise |
 | W1 | Frame: write §1 (question, tested, targets, Sasha's words) | study header | the question is one sentence; every tested item has a step number |
 | W2 | Corpus: list ≥ 12 exemplars by §2, with foils | corpus list | ≥ 3 science, ≥ 3 mathematics, ≥ 3 mystical or esoteric, ≥ 2 foils |
 | W3 | Read: open the primaries, fill the corpus table (D1, D8, D9, D10) | corpus table | every row has a source and a tag; nothing untagged |
