@@ -24,15 +24,15 @@ vi.mock("@/lib/courseOutroAnswers", () => ({ getOutroAnswer: auth.read }));
 
 afterEach(cleanup);
 
-it("shows all five shifts to guests without looking up ratings", async () => {
+it("shows all six shifts to guests without looking up ratings", async () => {
     const i18n = createInstance();
     await i18n.init({ lng: "en", resources: { en: { translation: en } } });
     render(<I18nextProvider i18n={i18n}>
         <CourseShifts treeId="showing-up" />
         <CourseShifts treeId="growing-up" />
     </I18nextProvider>);
-    expect(screen.getAllByRole("listitem")).toHaveLength(5);
-    expect(screen.getAllByText(/When .*Before: .*Now:/)).toHaveLength(5);
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
+    expect(screen.getAllByText(/When .*Before: .*Now:/)).toHaveLength(6);
     expect(screen.queryByText(/my rating/)).toBeNull();
     expect(auth.read).not.toHaveBeenCalled();
 });

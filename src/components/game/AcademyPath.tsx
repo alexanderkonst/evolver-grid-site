@@ -40,6 +40,8 @@ const NEXT_COURSES: { slug: string; title: string; note: string }[] = [
   { slug: "integral-mystery-school", title: "Integral Mystery School", note: "$111 · recorded · after Founder Academy" },
   // Mini-training from Integral Mystery School Level 2, Training 2 (2026-12-11).
   { slug: "inspirited-leadership", title: "Inspirited Leadership", note: "Mini-training · Integral Mystery School, Level 2" },
+  // Mini-training from Founder Academy Level 1, Training 3 (row 36a, 2026-12-28).
+  { slug: "uniqueness", title: "Uniqueness", note: "Mini-training · Founder Academy, Level 1" },
   // The course made from the /27 article (working title "Activation of Inner Vision").
   { slug: "activation-of-inner-vision", title: "Advanced micro-course", note: "$27 · unlocks after Integral Mystery School" },
   {

@@ -11112,6 +11112,16 @@
       "before": "say what inspired me",
       "after": "name my role and first step"
     },
+    "uniqueness": {
+      "title": "Uniqueness",
+      "name": "Uniqueness",
+      "tagline": "Names Your Uniqueness in One Sentence",
+      "forWhom": "You list skills when asked what you do best.",
+      "how": "{{n}} short videos, recorded, by Aleksandr.",
+      "when": "asked what I do best",
+      "before": "list my skills",
+      "after": "name my uniqueness"
+    },
     "live-group": {
       "title": "Live group",
       "name": "Live group",
@@ -11165,6 +11175,10 @@
       "inspirited-leadership": {
         "title": "Inspirited Leadership",
         "note": "Mini-training · Integral Mystery School, Level 2"
+      },
+      "uniqueness": {
+        "title": "Uniqueness",
+        "note": "Mini-training · Founder Academy, Level 1"
       },
       "activation-of-inner-vision": {
         "title": "Advanced micro-course",
@@ -11285,6 +11299,10 @@
       "goal": "Name what you want to lead in a project that fits your mission, and your first step.",
       "order": "Seeing how you lead helps you spot where that way of leading fits. Then you can choose a first step."
     },
+    "uniqueness": {
+      "goal": "Say what you do best in one sentence, feel it, and know where to use it.",
+      "order": "Clear words first, then your place on the map, then the sentence, then the feeling, then the work. That is how the sentence becomes yours."
+    },
     "activation-of-inner-vision": {
       "goal": "Look at one real situation from several sides and name one step you will take today.",
       "order": "First you examine the situation. Then you check your own reading of it. That helps you see what stands in the way of acting."
@@ -11356,6 +11374,19 @@
       "practice3": "A three-part breath activation on “why am I here on Earth” and “what am I here to lead”, and four lines you write at the end.",
       "format": "{{n}} short episodes · about 90 seconds each · one question for your AI after each",
       "order": "Integral Mystery School, Level 2 · Training 2"
+    },
+    "uniqueness": {
+      "eyebrow": "Mini-training · Founder Academy, Level 1",
+      "lead": "Short episodes from Aleksandr's training on uniqueness: why it pays to say what you do best, the five stages of uniqueness, purpose and mission, your top three talents in one sentence, how it feels, and how to use it with your AI and in your work.",
+      "forWhom1": "Someone asks what you do best and you list skills.",
+      "forWhom2": "You know many words for it (purpose, gift, passion, talents) and want one sentence you can say.",
+      "forWhom3": "You want your AI to start from what you do best.",
+      "practice1": "Choose your top three talents out of eighty-one and put them in the order you use them.",
+      "practice2": "Write one sentence that starts “I’m in my uniqueness when I…” and find the feeling of each talent in a real episode.",
+      "practice3": "Give the sentence to your AI, then name one role, one project and a first step.",
+      "format": "{{n}} short videos · about 90 seconds each · one question for your AI after each",
+      "order": "Founder Academy, Level 1 · Training 3",
+      "cta": "Notify me when ready"
     }
   }
 }

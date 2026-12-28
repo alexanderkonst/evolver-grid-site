@@ -28,6 +28,8 @@ import {
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
 import { INSPIRITED_LEADERSHIP, IL_COURSE_PATH } from "@/data/courses/inspiritedLeadership";
 import InspiritedLeadership from "@/pages/InspiritedLeadership";
+import { UNIQUENESS, UQ_COURSE_PATH } from "@/data/courses/uniqueness";
+import Uniqueness from "@/pages/Uniqueness";
 import { getPublishedModules } from "@/lib/coursePlayer";
 import en from "@/locales/en/common.json";
 
@@ -158,6 +160,52 @@ describe("course landing, Inspirited Leadership (Integral Mystery School L2)", (
     expect(page).toContain('data-app-icon="leadership"');
     expect(page).toContain(en.courseIl.inProduction);
     for (const e of INSPIRITED_LEADERSHIP.modules.flatMap((m) => m.episodes)) expect(page).toContain(e.code);
+  });
+});
+
+describe("course landing, Uniqueness (Founder Academy L1, Training 3)", () => {
+  const slug = UNIQUENESS.slug;
+  const uq = getCourseSales(slug)!;
+  const html = wrap(<CourseSalesPage course={uq} />, courseSalesPath(slug));
+
+  it("lives at /academy/uniqueness and its course at /grow/uniqueness", () => {
+    expect(uq).toBeDefined();
+    expect(courseLandingPath(slug)).toBe("/academy/uniqueness");
+    expect(UQ_COURSE_PATH).toBe("/grow/uniqueness");
+  });
+
+  it("renders the template sections in order", () => {
+    const order = [...html.matchAll(/data-landing-section="([^"]+)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["title", "promise", "start", "for-whom", "inside", "practice", "price", "related"]);
+  });
+
+  it("lists every module and episode from the course data while videos are in production", () => {
+    expect(uq.status).toBe("Videos in production");
+    expect(html).toContain(escapeHtml(uq.promise));
+    for (const m of UNIQUENESS.modules) {
+      expect(html).toContain(escapeHtml(m.title));
+      for (const e of m.episodes) expect(html).toContain(escapeHtml(e.title));
+    }
+  });
+
+  it("has no price and a waitlist button («Notify me when ready»), no payment", () => {
+    expect(uq.price).toBeUndefined();
+    expect(uq.cta.kind).toBe("waitlist");
+    expect(uq.cta.label).toBe("Notify me when ready");
+    expect(html).toContain("Notify me when ready");
+  });
+
+  it("the lead and the notes carry no typed counts or production states (course-landing §8)", () => {
+    expect(uq.lead ?? "").not.toMatch(/\d|in production/i);
+  });
+
+  it("the course page shows the contents, the Uniqueness icon and the waitlist button until the first video", () => {
+    expect(getPublishedModules(UNIQUENESS.modules)).toHaveLength(0);
+    const page = wrap(<Uniqueness />, UQ_COURSE_PATH);
+    expect(page).toContain('data-app-icon="uniqueness"');
+    expect(page).toContain(en.courseUq.inProduction);
+    expect(page).toContain(en.courseUq.notifyCta);
+    for (const e of UNIQUENESS.modules.flatMap((m) => m.episodes)) expect(page).toContain(e.code);
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * App icons v6 (issue #559): six apps x four themes (Leadership added 2026-12-11, code-drawn by apps/v6/render-leadership.py), files in public/apps/icons/
+ * App icons v6 (issue #559): seven apps x four themes (Leadership added 2026-12-11, code-drawn by apps/v6/render-leadership.py; Uniqueness added 2026-12-28, code-drawn by apps/v6/render-uniqueness.py), files in public/apps/icons/
  * (copies of docs/assets/infographics/apps/v6/, the kit spec is apps/<id>.card.yaml).
  * The icon follows the active skin from SkinContext: lunar (the default), lapis, aurum, grayscale;
  * any other skin falls back to lunar.
@@ -8,8 +8,9 @@ import { ACTIVATE_YOUR_DORMANT_POTENTIAL } from "@/data/courses/activateYourDorm
 import { CONSCIOUSNESS_MEETS_SCIENCE } from "@/data/courses/consciousnessMeetsScience";
 import { ACTIVATION_OF_INNER_VISION } from "@/data/courses/activationOfInnerVision";
 import { INSPIRITED_LEADERSHIP } from "@/data/courses/inspiritedLeadership";
+import { UNIQUENESS } from "@/data/courses/uniqueness";
 
-export const APP_ICON_IDS = ["potential", "crossing", "vision", "nature", "my-ai", "leadership"] as const;
+export const APP_ICON_IDS = ["potential", "crossing", "vision", "nature", "my-ai", "leadership", "uniqueness"] as const;
 export type AppIconId = (typeof APP_ICON_IDS)[number];
 
 export const APP_ICON_THEMES = ["lunar", "lapis", "aurum", "grayscale"] as const;
@@ -33,6 +34,7 @@ export const APP_ICON_CAPTIONS: Record<AppIconId, string> = {
   nature: "Aligns You With Natural Rhythms",
   "my-ai": "Sets Up My AI",
   leadership: "Unites Spirit and Leadership in You",
+  uniqueness: "Names Your Uniqueness in One Sentence",
 };
 
 /** Which app a course is: Activate Your Dormant Potential = Potential, Consciousness Meets Science = Crossing,
@@ -42,6 +44,7 @@ const APP_BY_COURSE_SLUG: Record<string, AppIconId> = {
   [CONSCIOUSNESS_MEETS_SCIENCE.slug]: "crossing",
   [ACTIVATION_OF_INNER_VISION.slug]: "vision",
   [INSPIRITED_LEADERSHIP.slug]: "leadership",
+  [UNIQUENESS.slug]: "uniqueness",
 };
 
 export const appIconForCourse = (slug: string | undefined): AppIconId | undefined =>

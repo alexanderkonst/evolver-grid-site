@@ -51,6 +51,15 @@ export const courseShifts = [
         },
     },
     {
+        slug: "uniqueness",
+        lineId: "uniqueness",
+        shift: {
+            ru: "Когда спрашивают, что я делаю лучше всего · Было: мог перечислить навыки · Стало: могу назвать свою уникальность одной фразой и где её применить",
+            en: "When someone asks what I do best · Before: I could list my skills · Now: I can name my uniqueness in one sentence and where to use it",
+            es: "Cuando me preguntan qué hago mejor · Antes: podía enumerar mis habilidades · Ahora: puedo nombrar mi unicidad en una frase y dónde usarla",
+        },
+    },
+    {
         slug: "activation-of-inner-vision",
         lineId: "uniqueness",
         shift: {

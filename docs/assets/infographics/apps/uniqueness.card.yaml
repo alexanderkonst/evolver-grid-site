@@ -1,0 +1,33 @@
+id: uniqueness
+kind: icon
+icon_version: 6
+chapter: apps
+number: 12
+of: 12
+title: Uniqueness
+caption: Names Your Uniqueness in One Sentence
+skin: v4
+shift: "a list of skills becomes one path that is yours"
+# v6: one raster icon per theme (1024 + @128), paths relative to this file. The site picks by the active skin,
+# fallback lunar (src/components/AppIcon.tsx; copies in public/apps/icons/).
+themes:
+  lunar:
+    png: v6/uniqueness-lunar.png
+    png128: v6/uniqueness-lunar@128.png
+  lapis:
+    png: v6/uniqueness-lapis.png
+    png128: v6/uniqueness-lapis@128.png
+  aurum:
+    png: v6/uniqueness-aurum.png
+    png128: v6/uniqueness-aurum@128.png
+  grayscale:
+    png: v6/uniqueness-grayscale.png
+    png128: v6/uniqueness-grayscale@128.png
+text:
+  shape: "fingerprint ridges (quiet silver) winding around one centre and opening, ring after ring, into one gap; through the gap one gold path (code-drawn, v6/render-uniqueness.py)"
+  three_words: "ridges open to one path"
+  reading: "the fingerprint is the mark no one else has; the gold path is the one line of it you live (docs/courses/uniqueness/course.md)"
+sources:
+  - Roadmap row 36a / build issue #1076, 2026-12-28: Icons v6 family (issue #559), same primitives and themes as render6.py and render-leadership.py
+  - docs/courses/uniqueness/course.md
+  - docs/assets/infographics/kit/README.md (Icons v6)

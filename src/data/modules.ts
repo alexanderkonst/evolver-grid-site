@@ -4,6 +4,7 @@ import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH as ADP_COURSE_PATH } from 
 import { NATURE, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { AIV_COURSE_SLUG } from "@/data/courses/activationOfInnerVision";
 import { IL_COURSE_PATH, IL_COURSE_SLUG, IL_COURSE_TITLE } from "@/data/courses/inspiritedLeadership";
+import { UQ_COURSE_PATH, UQ_COURSE_SLUG, UQ_COURSE_TITLE } from "@/data/courses/uniqueness";
 
 /**
  * THE module registry (Module 2 · L2): one list of every module in the game, ours and,
@@ -497,6 +498,20 @@ export const modules: Module[] = [
     space: "LEARN",
     startRoute: IL_COURSE_PATH,
     description: "<p>A mini-training by Aleksandr Konstantinov from Integral Mystery School Level 2: unite spirit and leadership, find your leadership blend, the missions that call you, and what you are here to lead.</p>",
+    owner: "evolver",
+    source: "internal",
+    place: "academy",
+  },
+  {
+    id: "course-uniqueness",
+    title: UQ_COURSE_TITLE,
+    slug: UQ_COURSE_SLUG,
+    category: "LEARN",
+    tagline: "Names Your Uniqueness in One Sentence",
+    status: "Coming Soon", // videos in production: the course page shows the contents and the waitlist (row 36a, 2026-12-28)
+    space: "LEARN",
+    startRoute: UQ_COURSE_PATH,
+    description: "<p>A mini-training by Aleksandr Konstantinov from Founder Academy Level 1: name what you do best in one sentence, feel it, and know where to use it.</p>",
     owner: "evolver",
     source: "internal",
     place: "academy",
