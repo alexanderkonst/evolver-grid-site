@@ -606,3 +606,10 @@
   .ki-burst { left: 52%; width: 26%; bottom: 22%; }
   .ki-smoke { display: none; }
 }
+
+/* v1.7 (2026-12-28): the ground neon is alive. hero-neon-flow.svg (same frame as the hero) hums, stutters
+   like a real tube now and then, and sends a comet of light from the page edge into the fire.
+   The left thread hums on the same breath. Reduced motion: the SVG and the thread stay still. */
+.ki-layer-flow { opacity: 1; animation: none; }
+.karime-introduction .ki-thread .ki-thread-glow { animation: ki-thread-hum 4.2s ease-in-out infinite; }
+@keyframes ki-thread-hum { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
