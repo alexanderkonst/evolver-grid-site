@@ -138,6 +138,10 @@ for (const [device, viewport] of Object.entries({
   for (const [light, hour] of Object.entries(hours)) {
     for (const reduce of [false, true]) {
       test(`${device} ${light} ${reduce ? "reduced" : "motion"}`, async ({ page }) => {
+        // Village presence is a live Supabase Realtime channel: other players, and the other
+        // workers of this very run, join and leave it and their lights appear and vanish
+        // mid-measurement. Answer the socket with silence so the scene has no other lights.
+        await page.routeWebSocket(/\/realtime\/v1\/websocket/, () => {});
         await page.setViewportSize(viewport);
         await page.emulateMedia({ reducedMotion: reduce ? "reduce" : "no-preference" });
         await page.clock.setFixedTime(new Date(2026, 2, 20, hour));
