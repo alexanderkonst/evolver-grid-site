@@ -1,0 +1,39 @@
+id,station,persona,viewport,lang,lens,severity,reach,saw,expected,cluster,fix,builder,effort
+F01,S4,"A,B","390,1440",en,experience,blocker,2,"~14,000-char prompt in a small scroll box; 'REJECT', 'DUAL-ACTOR DISCIPLINE', 'SUBSTITUTION TEST'","3–5 player lines, what I get, how long; full prompt behind 'see full prompt'",R2,"Paste screen: short player-facing frame, prompt collapsed, time + result preview",claude,M
+F02,S4,A,390,en,path,major,1,"'Paste your AI's answer' with disabled 'REVEAL MY TOP TALENT', no playable way on without pasting",a way to keep exploring the village without the reveal,R2,"Add 'later, show me the village' exit on paste screen",lovable,S
+F03,S3,B,1440,en,usability,major,3,'Start by finding your top talent you'll see your top talent and keep your character.',one clean sentence,R2,Rewrite the room line (copy fix),codex,S
+F04,S1-S3,"A,B,E","390,1440",en,cult,major,3,"one door named 'START', 'START GAME', 'ENTER', 'Enter Entry Portal'",one name for one door,R3,Single label for the entry door everywhere,codex,S
+F05,S2,E,1440,en,works,major,1,"reload mid-intro: intro gone forever, CTA becomes 'ENTER'; second NEW GAME run plays no intro",intro resumes or replays,R4,Persist intro progress; NEW GAME always offers intro,claude,M
+F06,S5,"A,B","390,1440",en,path,major,3,"4 pins locked on first visit ('HOME ○ NOT OPEN YET', 'CO-WORKING', 'COLLECTIVE', 'EXCALIBUR CIRCLE ○ CLOSED')",a village of what is open now,R1,Hide locked places for stage; reveal as unlocked (subtraction),claude,M
+F07,"S7,S8,S11,S12","A,B,C","390,1440",en,intent,major,4,"'No one has been honoured yet…', 'No members yet…', 'No circles from villagers yet this week…', 'This board opens with its first members'",rooms that have life or are not on the map yet,R1,Hide empty social rooms until first content; or seed with real moments,claude,M
+F08,"S5b,S11","A,B","390,1440",en,intent,major,2,LIVE ROOM 'Your live session.' → $222 sales page; Café only live content is $222 FMF card,"a room, not a sales page",R1,Live Room shows the next live circle; offer as one card inside,lovable,S
+F09,S18,"B,C",1440,en,intent,major,2,"'The Shop is open to everyone' vs 'AN EXAMPLE, NOT A REAL SHOP'; photo art among painted",a real shop or no shop yet,R1,Hide Market until first real shop; or label it a preview,codex,S
+F10,S13,"B,C",1440,en,path,major,2,"'Two courses, one path. Start with either.' + ladder of $111/$27/$333, 'videos in production', 'Ask on Telegram'; 'Part 6 … 0 cards'",one next lesson; only what exists,R1,Learn shows the one next course; unshipped/priced ladder folded,claude,M
+F11,"S0,S1","B,E",1440,en,cult,minor,2,"'ABOUT' → /investor, 'CODE' → GitHub on the title menu",game menu items only,R1,Remove ABOUT/CODE from the title menu (move to footer),codex,S
+F12,S7,"A,C,E","390,1440",en,path,major,3,Town Hall shows sidebar 'THIS MOON'S CALL' / 'QUEST BOARD · Your next quest.',sidebar names the place I'm in,R3,Shell context from current route,claude,S
+F13,S17,"B,E",1440,en,path,major,2,Settings switches rail to HOME and enables Home for a guest while map says 'HOME ○ NOT OPEN YET',one state for one place,R3,Settings must not change rail context/locks,claude,S
+F14,S15,B,1440,en,path,major,1,Equilibrium: no heading/explanation; 'Back to village' lands on title '/',a line saying what it is; back to village,R3,Add one-line meaning + fix back link,lovable,S
+F15,"S4,S9,S11",E,1440,en,usability,major,3,Escape navigates to /village and drops the choice,"Esc closes, never leaves",R3,Esc = close overlay only,codex,S
+F16,S19,"B,E",1440,en,path,minor,2,"'Sign in' opens SIGN UP tab, heading 'Create your account' on LOG IN, no return to gated screen",tab the button named; return to where I was,R3,Auth respects mode + redirect,codex,S
+F17,S21,E,1440,en,works,minor,1,/village/nope silently redirects to /village,the village 404,R3,Unknown village place → 404,codex,S
+F18,S5,"A,B,C","390,1440",en,cult,minor,3,'QUEST BOARD' vs 'THIS MOON'S CALL'; 'Collective' vs 'COLLECTIVES HOUSE'; Market help text differs per surface,one name per place,R3,Single place-name registry,codex,S
+F19,"Home,Learn",C,1440,en,experience,major,1,"no resume: 'Two courses, one path. Start with either.' for a returner; ZoG asks 'How much does this sound like you?' again",'Continue where you left off',R4,One resume move on Home/village for returning players,claude,M
+F20,"Home,Forum",C,1440,en,intent,major,1,"Forum '2.9 No XP, levels or comparing people' vs Home 'LEVEL ✓ DONE 1.6 / 10'",one rule,R4,Canon question: is there a level? then one label,sasha,S
+F21,S18,C,1440,en,works,major,1,matches: 'No public founder profiles found at this time.' while People Directory lists 24+,matches from real residents or honest wording,R4,Fix matches query / empty-state wording,codex,M
+F22,"Home,Journey,Profile",C,1440,en,works,major,1,"'Loading profile...' ~8 s, Journey ~8 s, profile ~10 s, matches ~21 s vs 'up to 15 seconds'","skeleton within 1 s, content inside promise",R4,Skeletons + query speed,claude,M
+F23,rail,C,1440,en,works,minor,1,rail place buttons '(disabled)' on first paint,rail usable on arrival,R4,Rail enables from cached state,codex,S
+F24,S0,D,1440,"ru,es",usability,major,2,"RU/ES hero English: 'THE GAME OF BEING ME', 'CHAPTER 01', 'THE PATH OF UNIQUENESS', 'YOU ARE HERE', 'ENTER THE INVESTOR ROOM →'",all in the reader's language,R5,Wire title screen to i18n (ru/es),codex,S
+F25,S4,D,1440,"ru,es",usability,major,2,reveal prompt body and '← Back' stay English in RU/ES,prompt in reader's language,R5,Localise prompt frame (prompt text RU/ES),codex,M
+F26,many,D,1440,"ru,es",looks,minor,2,"glued numerals '0Узнай, в какой главе…', '1. Bienvenida1 video'; course named two ways in ES","clean strings, one name",R5,String pass on lists + course names,codex,S
+F27,many,D,1440,"ru,es",usability,minor,2,tab titles English/bare brand; alt text English; prices USD,localised titles/alt,R5,pageTitles + alt i18n,codex,S
+F28,S2,A,390,"ru,es",experience,major,1,RU and ES skip the intro cinematic entirely,same intro in every language,R5,Intro plays in RU/ES (captions),claude,M
+F29,S5,"A,E","390,1440",en,looks,major,2,"'TOWN HALL' over bright mist near-illegible; 'LEARNING', 'THIS MOON'S CALL' wash out; status pills detached; labels overlap","every label legible, pill attached",R6,Map label plate + attached status,claude,S
+F30,S5,A,390,en,path,major,1,phone: only 3 tappable pins while list names 13+; Stone unreachable in any language,every open place tappable on phone,R6,Phone pin layout; Stone pin,claude,M
+F31,"S8,S12,S19,S18",B,1440,en,cult,major,4,Collectives House no art; Forum 'plain dark document'; /auth plain form; shop photograph,"one hand, one world",R6,"Shell + art pass for Forum, auth, shop, collectives",claude,L
+F32,S6,A,390,en,looks,minor,1,"ghost text bleeding on reception ('Nothing to add to what is.', 'A GAME DESI…')",clean layers,R6,Fix layer bleed,lovable,S
+F33,S12,A,390,en,cult,minor,1,Forum shows internal spec index '1 · THEORY OF EVERYTHING 1.1–1.8',player-facing boards,R1,Forum hidden from players until open,codex,S
+F34,S4,E,1440,en,usability,major,1,primary CTA 'FIND MY TOP TALENT' at Tab press 32; no focus ring on rail/map; hidden duplicate focusables,"CTA in ≤3 Tabs, visible focus",R7,Focus order + remove hidden duplicates + focus ring,codex,M
+F35,S2,E,1440,en,usability,major,1,intro dialog: first Tab escapes to background '← VILLAGE',focus trapped in dialog,R7,Focus trap + inert background,codex,S
+F36,S5,E,1440,en,works,major,1,'My AI' pop-up button opens nothing,it opens or is removed,R7,Wire or remove My AI,codex,S
+F37,S11,E,1440,en,works,major,1,"café tour × unlabelled, collapses sidebar instead of closing",× closes the tour,R7,Fix tour close,codex,S
+F38,S9,"A,B","390,1440",en,experience,minor,2,'Open the chest' → 'Find your Uniqueness first' with no word on what Top Talent is,"why the chest cares, in one line",R2,One line of meaning on the locked chest,codex,S
