@@ -4,6 +4,10 @@
       "title": "¿Cuánto te movió esto?",
       "hint": "1 = nada, 10 = del todo",
       "words": "Con tus palabras: ¿cómo ocurrió el cambio?",
+      "guest": "Inicia sesión para guardar tu respuesta.",
+      "edit": "Editar",
+      "loadError": "No se pudo cargar tu respuesta.",
+      "retry": "Volver a intentar",
       "submit": "Guardar",
       "done": "Guardado. Gracias.",
       "error": "No se pudo guardar. Inténtalo de nuevo."
