@@ -1,5 +1,5 @@
 name = "toe"
-defaultTargets = ["Step217"]
+defaultTargets = ["Step217", "Step242"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Step217"
+
+[[lean_lib]]
+name = "Step242"
