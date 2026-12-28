@@ -931,7 +931,9 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "changes": "1.0.0 (2026-12-28 11:00 CST): born from the iconography study (docs/02-strategy/research/iconography/, commit 86dab14) on Sasha's words 10:58 CST; thresholds marked to calibrate on the pilot; the infographic delta kept as a PROPOSAL",
       "file": "docs/templates/iconography.md",
-      "fed_by": []
+      "fed_by": [
+        "quality-bar"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -1091,7 +1093,7 @@
       "protocol": "etalon/v1",
       "id": "interface-etalon",
       "button": "Any product as one tree you can touch",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "conceptual-architecture",
@@ -1108,7 +1110,7 @@
           "task": "Turn a product's conceptual architecture into one tree a person can touch"
         }
       ],
-      "changes": "0.3.0 (2026-12-28, Evolver, add-only, on Sasha 09:24–09:26 MST): §3b the Jobs filter, seven pass/fail lines drawn from the 2026-12-28 player walk; no existing line changed · 0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed",
+      "changes": "0.3.1 (2026-12-28 11:15 CST): §3b replaced by a pointer to quality-bar v0.3 (single source of truth after the roast) · 0.3.0 (2026-12-28, Evolver, add-only, on Sasha 09:24–09:26 MST): §3b the Jobs filter, seven pass/fail lines drawn from the 2026-12-28 player walk; no existing line changed · 0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed",
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/interface-etalon.md",
       "fed_by": [
@@ -1562,36 +1564,37 @@
       "protocol": "etalon/v1",
       "id": "quality-bar",
       "button": "«Прошло планку или нет»",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "calibration",
-      "etalon": "Every screen, page, card and flow is judged by one short list of filters that together mean «Jobs would ship it, it is iconic, it feels sacred without religion, anyone can use it, and nothing can be removed»",
-      "calibration": "Each filter is a question with an observable pass test and a named failure; a thing passes only when every filter scores 4 or 5 and the gates (F1 Focus, F2 Simplicity, F3 Usability) score 5",
+      "etalon": "Every screen, page, card, flow and the whole site is judged by one short bar that together means «Jobs would ship it, it is iconic, it feels sacred without religion, anyone can use it, nobody gets lost, and nothing can be removed»",
+      "calibration": "Pass = the four gates (F1 Focus, F2 Simplicity, F3 Usability, F11 Navigation) at 5, every check at 5, every judged filter at 4 or 5; every score rests on a quoted observation; two scorers agree within 1 point",
       "attunement": "Holy, simple, unmistakable",
-      "input": "One object (a screen, a page, a card, a flow, the whole site) and, when it exists, the reference page",
-      "output": "A scorecard: each filter 1–5 with the one thing to cut or change, a pass / not-yet verdict, and the line to the reference page",
+      "input": "One object (a card, a screen, a flow, the whole site), its kind, and the anchor sheet (later: the reference page)",
+      "output": "A scorecard: each filter scored with one quoted observation and the one thing to cut or change, a pass / not-yet verdict, severities in calibration terms",
       "examples": [],
       "feeds": [
         "player-walk",
         "interface-etalon",
         "design-process",
+        "iconography",
         "infographic",
         "cult-icon",
         "roasting",
         "honest-judge"
       ],
       "shift": "Craft (nearest 115)",
-      "summary": "Quality bar («Прошло планку или нет»): eleven filters every artifact must pass. Sasha's five (Jobs approval, iconic wholeness, sacred without religion, usability, maximal simplicity) plus five Evolver proposals marked as guesses (truth, craft, aliveness, recognition, one language). Each filter: question, pass test, failure, calibrators. Used as lens 8 of player-walk, as §3b of interface-etalon, and as the gate of the reference page.",
-      "status": "draft v0.1 (2026-12-28, Evolver, on Sasha 10:38 CST; filters F6–F10 are proposals awaiting Sasha)",
+      "summary": "Quality bar («Прошло планку или нет»): eleven filters, Sasha's six (Jobs/focus, maximal simplicity, usability, iconic wholeness, sacred without religion, navigation without loss) and five Evolver filters he accepted 2026-12-28 10:55 CST (truth, craft, aliveness, recognition, one language). Four gates, three hard checks, judged filters with 1/3/5 anchors from the first player walk; one defect, one filter; how to score a card, a screen, a flow and the whole site; a 60-second glance before the full card. Used as lens 8 of player-walk, by interface-etalon §3b, by iconography for cards, and as the gate of the reference page.",
+      "status": "v0.3 (2026-12-28, Evolver): list accepted by Sasha 10:55 CST; tests, anchors and gate logic are Evolver's draft after a roast; adopted when the agreement test passes (§8)",
       "when": [
         {
-          "task": "Judge whether a screen, page, card or flow is good enough to ship or to become a reference",
-          "at": "every player walk station, every design step 4 (polish and approval), every infographic before the Book, before any announcement"
+          "task": "Judge whether a card, screen, flow or the whole site is good enough to ship or to become a reference",
+          "at": "every player walk station, design step 4 (polish and approval), every Book card before the Book, before any announcement"
         }
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
-      "changes": "0.2.0 (2026-12-28 10:50 CST): F11 Navigation without loss added as a gate on Sasha 10:47; naming follows docs/canon/glossary.md (village → space → quests and work tools) · 0.1.0 (2026-12-28): born from the first player walk and Sasha's words 09:24–10:38 CST",
+      "changes": "0.3.1 (2026-12-28 11:30 CST): §7 decided by Sasha 11:26 («Сначала я задаю планку, потом ты учишься имитировать.»): he sets the QB-F5 bar, Evolver learns to imitate; QB-F6 and QB-F10 hard · 0.3.0 (2026-12-28 11:15 CST): second pass after a roast (Sasha 10:55: «Сделай прожарку результата, а потом еще один проход»): counts and gates made consistent (four gates incl. F11; F6–F10 accepted, tags removed); IDs prefixed QB-; checks vs judged filters, 4 defined, severities mapped to calibration; one defect, one filter with an owner line per filter; sharper observable tests (blur, cover, strike, crop, tree, grayscale); F5 made a kitsch check plus judged presence with anchors; 1/3/5 anchors from the 2026-12-28 walk; scoring per kind (card via iconography, screen, flow, whole site); 60-second glance first; walk evidence moved into anchors; agreement test as adoption gate · 0.2.0 (10:50): F11 Navigation gate · 0.1.0 (10:45): born",
       "file": "docs/templates/quality-bar.md",
       "fed_by": [
         "iconography"
