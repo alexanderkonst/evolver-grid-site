@@ -1225,7 +1225,7 @@
       "protocol": "etalon/v1",
       "id": "lean-verification",
       "button": "A step of the theory, checked by a machine, not by trust (candidate label)",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "theory-formalization",
@@ -1235,7 +1235,9 @@
       "input": "One numbered claim of docs/01-vision/universal_ontology_formalization.md tagged THM (or a CND whose mathematical core is a THM), with proof hand or code",
       "output": "formal/lean/StepN.lean (compiles, no sorry, no new axiom), a gap list in the step, the claim tag upgraded to proof lean with file and commit, one plain answer",
       "examples": [
-        "Step 217.1, the period-2 lemma (2026-12-28): compiled, Lean 4.37.1 + Mathlib v4.37.1, commit f48c342, two gaps recorded"
+        "Step 217.1, the period-2 lemma (2026-12-28): compiled, Lean 4.37.1 + Mathlib v4.37.1, commit f48c342, two gaps recorded",
+        "Step 180, hexagram mismatch along h (2026-12-28): compiled, commit 6ed8cea, reduction assumptions listed",
+        "Step 81.2, Pauli identity and waves only on the light cone (2026-12-28): compiled, commit 6ed8cea, representation theory marked library gap"
       ],
       "feeds": [
         "theory-formalization"
