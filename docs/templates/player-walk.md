@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: player-walk
 button: "«Пройти игру как игрок»"
-version: 1.0.0
+version: 1.1.0
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: calibration
@@ -117,7 +117,7 @@ A row without a quote or evidence is deleted. Duplicates across personas are mer
 | E | **Adversary / edges**: keyboard only, reduced motion, back, reload, slow network, unknown slugs | guest, 1440 | S1, S2, S5, S15, S19, S21 + qa-pass §16 sweep |
 Guest and signed-in find different things (calibration §6): always both.
 
-## 5. Seven lenses (score 1–5 per station; 1 blocks, 3 works but confusing, 5 best in class)
+## 5. Eight lenses (score 1–5 per station; 1 blocks, 3 works but confusing, 5 best in class)
 1. **Works** — does it load, respond, finish; console errors, broken images, stuck «loading» over 8 s (qa-pass §16.6, 16.9).
 2. **Looks** — craft: alignment, spacing, contrast, art quality, consistency of type and color; does it look made by one hand; anything that looks cheap or unfinished.
 3. **Path** — reached by tap? one obvious next move? a way back? dead ends, loops, gates without reason; taps and seconds from arrival.
@@ -125,6 +125,9 @@ Guest and signed-in find different things (calibration §6): always both.
 5. **Intent** — distance from what we wanted: the row contract, GoBY line, module-form §12, Sasha's verbatim words on the row. Quote both: «wanted: … / got: …». Drift is the most valuable finding: a screen can work and look fine and still miss the point.
 6. **Cult** — coherence of the world across stations: one myth, one voice, one visual language, rituals that feel like rituals, icons as small art objects ([cult-icon.md](./cult-icon.md)), nothing generic SaaS; would a player tell a friend about this place; would they want the T-shirt.
 7. **Experience** — what the player feels in the first 3 minutes and at each station; is there an «aha»; does an action have a visible consequence; what pulls them back tomorrow. Label each claim `observed` or `my guess; needs a human` (scout-playtest-review step 4).
+8. **Jobs bar** (Sasha, 2026-12-28 09:24 MST: «Что я точно знаю это то что я хочу продукт который бы одобрил бы Стив Джобс. Пока что он бы разругался.»): would he ship this station as it is? Focus (what can be removed), one obvious move, craft in the parts nobody sees, the whole experience end to end. Score 1–5 with the one thing he would cut or demand. Calibration in [interface-etalon.md](./interface-etalon.md) §3a.
+
+**Calibrate against a reference page** (Sasha, 2026-12-28 09:25–09:26 MST: «…нам нужен фокус на редизайн. А для этого эталон страницы которая проходит наш фильтр… А для этого ее нужно создать. А для этого нужен эталон.» · «Чтобы при проходах делать калибрацию. Иначе не с чем калибровать»). Once a reference page exists that passes the Jobs bar, every station card adds one line: «vs reference: what differs (grammar, shell, art, words, states)». Until it exists, the Looks, Cult and Jobs scores are judged against the canon only and marked so.
 
 ## 6. Severity (one scale: qa-pass §13)
 Blocker (first-use path cannot finish; core-flow canon broken; control covered) · Major · Minor · Polish. Weight for ranking: Blocker 8, Major 4, Minor 2, Polish 1. Earlier stations weigh more: S0–S6 ×2 (first minutes decide whether there is a second visit).
@@ -180,6 +183,7 @@ Walking by typed URLs. Judging from code. Counting symptoms instead of causes. A
 | [cult-icon.md](./cult-icon.md), [module-form.md](./module-form.md) §12 | — | the cult and intent lenses |
 
 ## Changes
+- 2026-12-28 · v1.1.0: lens 8 «Jobs bar» and calibration against a reference page (Sasha 09:24–09:26 MST), after the first run.
 - 2026-12-28 · v1.0.0: created (Evolver), child of calibration; calibration §6 now points here for whole-site walks.
 
 ## Library of results
@@ -187,4 +191,4 @@ Walking by typed URLs. Judging from code. Counting symptoms instead of causes. A
 
 | Date | Result (link) | Why it entered: novelty / best practice | What it changed (Examples, Wizard, none) |
 |---|---|---|---|
-| (none yet) | | | |
+| 2026-12-28 | [First walk](../02-strategy/player-walk/2026-12-28/README.md): 5 personas, 38 findings, 7 root causes | novelty: first whole-site walk; showed that 43/43 rows done ≠ a good game | Wizard: lens 8 and reference-page calibration (v1.1) |
