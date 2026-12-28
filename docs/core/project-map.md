@@ -18,6 +18,13 @@ CONSOLE, hyperpersonalized professionally-oriented AI with activated meta-cognit
 I, educational game of being oneself towards self-understanding, monetization of unique gifts, and finding one's natural place»
 Sasha, 2026-12-27 15:32 CST, verbatim: «Фейспалм :))) это шесть частей проекта Эталон. Теория, один из шести его аспектов. Вложенные цепочки модулей с их создателями (открытиями прдшественников) - внутри теории.» Status: decided (his). Nested chains of modules with their creators: [J-HOF6](../tasks/J-HOF6.md). *(Evolver, open: here the first aspect is named META-META-ETALON (AI-human symbiosis), while 2026-12-18 above names the whole Meta-Meta-Etalon; Sasha's call.)*
 
+**The game reflects the whole: six spaces = six aspects** (Sasha, 2026-12-28 10:54 CST, verbatim, answering Evolver's advice to keep the five elements as the fast-navigation panel): «Согласен. Но ум - это будет в том числе не только ИИ.. и вообще не особо-то и согласен! Игра отражает весь проект, это факт! И даже исследовательский проект пусть там будет. Наоборот!!! Это создающий когерентность элемент которого не хватало!!!! Не элементы! А именно 6 пространств мэппятся круто!!!!! Решение принято. Документируй! Town hall - именно там главная страница эталона. И hall of fame - тоже там. И это как раз соотвествует мета-мета-эталону. И его само-управлению. Это все сильно упрощает наконец.» Status: **decided (his)**.
+- The village's fast-navigation panel shows the **six aspects as six spaces**, not the five elements (supersedes the «elements panel» idea of 10:47 the same day).
+- **META-META-ETALON → Town Hall** (decided): the main page of the Etalon lives there, the Hall of Fame lives there, and it carries the Meta-Meta-Etalon's self-governance.
+- **THEORY** is in the game too («даже исследовательский проект пусть там будет»).
+- «Mind» (air) is not only AI («ум - это будет в том числе не только ИИ»).
+- Proposed mapping of the other five *(guess, Evolver; awaits Sasha)*: COLLECTIVE → Collectives House (with Co-working and Café); THEORY → a research space of its own (name open); ETALONS → Market (app store of app stores, shops) with Learning as its library side; CONSOLE → My AI; I → Entry Portal, Home and the Treasure at the waterfall.
+
 Карта проекта, 2026-12-12
 Сверху: МЕТА-ЭТАЛОН · ВХОДЫ (дверь) · Я
 
