@@ -292,11 +292,6 @@
   opacity: calc(var(--vl-soul, 0) * 0.35);
   transition: opacity 1.8s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-  [data-skin="lunar"] .vl-place__state:not([data-place-state="closed"]) .vl-place__img,
-  [data-skin="lunar"] .vl-place__state:not([data-place-state="closed"])::before,
-  [data-skin="lunar"] .vl-place__state:not([data-place-state="closed"]) > .ps-scene::after { transition: none; }
-}
 [data-skin="lunar"] .vl-place__state[data-place-state="next"] .vl-enter {
   box-shadow: 0 0 22px -4px rgba(var(--accent-rgb), 0.55);
 }
@@ -357,16 +352,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-skin="lunar"] .vl-pin[data-place-state="live"]::before,
-  [data-skin="lunar"] .vl-pin[data-place-state="next"] .vl-dot::after {
-    animation: none;
-  }
-  [data-skin="lunar"] .vl-paths path {
-    transition: none;
-  }
-}
-
 /* ── 5. Divider emblem (Academy, Mastermind and every page using <Ornament>) ──
    The emblem (src/assets/ignite-logo.png) has a cyan core and carries an inline gold
    glow (src/lib/landingDesign.tsx, shared by other skins). At 20px the cyan read as
@@ -377,4 +362,16 @@
   filter: grayscale(1) sepia(0.28) saturate(0.9) brightness(1.18)
     drop-shadow(0 0 10px rgba(var(--moonlight-glow-rgb, 236, 230, 208), 0.45))
     drop-shadow(0 0 3px rgba(var(--moonlight-accent-rgb, 217, 209, 180), 0.7)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="lunar"] .vl-pin[data-place-state="live"]::before,
+  [data-skin="lunar"] .vl-pin[data-place-state="next"] .vl-dot::after,
+  [data-skin="lunar"] .vl-place__state:not([data-place-state="closed"]) .vl-place__img,
+  [data-skin="lunar"] .vl-place__state:not([data-place-state="closed"])::before,
+  [data-skin="lunar"] .vl-place__state:not([data-place-state="closed"]) > .ps-scene::after,
+  [data-skin="lunar"] .vl-paths path {
+    animation: none !important;
+    transition: none !important;
+  }
 }
