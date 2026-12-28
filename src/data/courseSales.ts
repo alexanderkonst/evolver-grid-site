@@ -31,7 +31,7 @@ import { CONSCIOUSNESS_MEETS_SCIENCE, CMS_COURSE_PATH } from "@/data/courses/con
 import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH as ADP_COURSE_PATH } from "@/data/courses/activateYourDormantPotential";
 import { NATURE, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { ACTIVATION_OF_INNER_VISION, AIV_COURSE_PATH } from "@/data/courses/activationOfInnerVision";
-import { INSPIRITED_LEADERSHIP } from "@/data/courses/inspiritedLeadership";
+import { INSPIRITED_LEADERSHIP, IL_COURSE_PATH } from "@/data/courses/inspiritedLeadership";
 import { getRegistryModule } from "@/data/modules";
 import type { Module } from "@/types/module";
 import type { CardCopy } from "@/lib/cardLines";
@@ -352,11 +352,8 @@ export const COURSE_SALES: CourseSalesData[] = [
             before: "say what inspired me",
             after: "name my role and first step",
         },
-        cta: {
-            kind: "waitlist",
-            label: "Notify me when ready",
-            waitlistName: "Inspirited Leadership (mini-training)",
-        },
+        // Free with a Start button like the first course until Sasha sets a price (Sasha «Да», 2026-12-28 16:13 CST, row 36a).
+        cta: { kind: "start", label: "Start the mini-training", to: IL_COURSE_PATH },
     },
     {
         ...fromRegistry("live-group"),
