@@ -148,7 +148,7 @@ Source: [plata-cx-spirit-2026-12](../core/synthesis/plata-cx-spirit-2026-12.md) 
 **Calibration question:** does the person need to read, wait, ask or go somewhere else to do the one thing they came for? Any yes = not yet simple; run [subtraction-loop](./subtraction-loop.md).
 
 ### 3b. The Jobs filter: pass or not yet (Evolver draft, 2026-12-28, on Sasha 09:24 MST: «хочу продукт который бы одобрил бы Стив Джобс. Пока что он бы разругался.»)
-A screen passes only when every line is yes. One no = not yet; the no names what to cut or change. Used by [player-walk.md](./player-walk.md) lens 8 and by the reference page (Sasha 09:25: «эталон страницы которая проходит наш фильтр»).
+A screen passes only when every line is yes. One no = not yet; the no names what to cut or change. Now filter F1–F3 of the full bar [quality-bar.md](./quality-bar.md) (Sasha 10:38 CST: «фильтр джобса не единственный»). Used by [player-walk.md](./player-walk.md) lens 8 and by the reference page (Sasha 09:25: «эталон страницы которая проходит наш фильтр»).
 1. **Focus.** Everything on the screen is alive for this player now. Nothing locked, empty, «coming soon», «example» or for another audience (investor, developer, sales) is shown. (Walk 2026-12-28: 4 locked pins, 4 empty rooms, ABOUT/CODE in the game menu.)
 2. **One move.** In 3 seconds a stranger can say where they are, what this is for, and the one thing to do next. At most one primary action.
 3. **The world holds.** Same shell, same art hand, same voice, same names as every other place; the shell (rail, sidebar, title, back) names this place and no other.
