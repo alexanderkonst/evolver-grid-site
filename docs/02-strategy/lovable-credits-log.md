@@ -30,3 +30,4 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-28 02:00 | 34 / waterfall mist drift | Build | 44.1 → 42.4 | VillageMapArt.css only (commit 5206ebb5a); published 02:00 MST, live /village verified |
 
 | 2026-12-28 02:22 | 34 / chest light grows on open | Build | 42.4 → 39.8 | ChestKey.tsx + ChestKey.css only (commit 21de4c59d); published 02:36 MST, /village and /village/waterfall load |
+| 2026-12-28 02:50 | 32 / Town Hall pin on building, tappable, rail image | Build | 39.8 → 31.6 | 4 files (commit b6d51645b); publish stuck at 79%, not live yet |
