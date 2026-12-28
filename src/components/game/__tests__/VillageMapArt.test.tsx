@@ -2,11 +2,13 @@
 import { act, cleanup, fireEvent, render, renderHook } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-import VillageMapArt, { LIGHT_FADE_MS, MAP_CRYSTAL_SRC, useLightOfDay } from "../VillageMapArt";
+import VillageMapArt, { LIGHT_FADE_MS, MAP_CRYSTAL_SRC, townHallLayerSrc, useLightOfDay } from "../VillageMapArt";
 import { LIGHT_FILES, LIGHT_RECHECK_MS, type LightOfDay } from "@/lib/villageLight";
 
 const NIGHT = "/game/village/lunar/map.webp";
 const props = { nightSrc: NIGHT, alt: "The village", width: 1024, height: 1024 };
+
+const nightless = (l: string) => `/game/village/town-hall-layer/${l}.webp`;
 
 const reduced = (on: boolean) =>
   vi.stubGlobal("matchMedia", (q: string) => ({
@@ -96,6 +98,30 @@ describe("VillageMapArt: one render at a time, the crystal on every day render",
       expect(haze[0].getAttribute("aria-hidden")).toBe("true");
       expect(haze[0].style.pointerEvents).toBe("none");
     }
+  });
+
+  it.each([
+    ["morning", nightless("morning")],
+    ["day", nightless("day")],
+    ["golden", nightless("golden")],
+    ["night", "/game/village/town-hall-layer/lunar.webp"],
+  ] as const)("%s: one decorative Town Hall layer over the render, the pin untouched", (light, src) => {
+    const { container } = render(<VillageMapArt light={light} {...props} />);
+    const hall = container.querySelectorAll<HTMLImageElement>("img.vl-town-hall-layer");
+    expect([...hall].map((i) => i.getAttribute("src"))).toEqual([src]);
+    expect(hall[0].getAttribute("aria-hidden")).toBe("true");
+    expect(hall[0].getAttribute("alt")).toBe("");
+    expect(hall[0].style.pointerEvents).toBe("none");
+    expect(hall[0].getAttribute("width")).toBe("1024");
+    // the layer paints over the render itself
+    const layer = container.querySelector(".vl-light-layer")!;
+    const order = [...layer.children];
+    expect(order.indexOf(hall[0])).toBeGreaterThan(order.indexOf(layer.querySelector("img.vl-map-img")!));
+  });
+
+  it("the night layer follows the night map: current map -> night.webp, Lunar map -> lunar.webp", () => {
+    expect(townHallLayerSrc("night", "/game/village/map.webp")).toBe("/game/village/town-hall-layer/night.webp");
+    expect(townHallLayerSrc("night", "/game/village/lunar/map.webp")).toBe("/game/village/town-hall-layer/lunar.webp");
   });
 
   it("the first paint shows at once (no fade on load)", () => {
