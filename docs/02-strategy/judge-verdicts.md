@@ -1245,6 +1245,14 @@ Fix list: (1) make the page a full-bleed Village room like /village/cafe: scene 
 <a id="row-36"></a>
 ## Row 36
 
+### 2026-12-28 05:45 MST · PASS
+Checked (document check, no browser): PR [#1066](https://github.com/alexanderkonst/evolver-grid-site/pull/1066) result on main; folder book/one-act (steps 154–167 and layers L0–L10 as files), book.yaml, plain layer [universal_ontology_plain.md](../01-vision/universal_ontology_plain.md); cards toe-159 and toe-166 read as images.
+- **Contract: PASS.** The cards for steps 159–167 now exist (the gap from the 02:50 MST FAIL is closed): toe-154..167 all 14 present, toe-onion-L0..L10 all 11 present, each listed in book.yaml.
+- **Accept: PASS.** The four first cards and the chapter «One Act (Theory of Everything)» are in place; EN first, then RU, with an ES line; grayscale v4 lunar engine. Both cards read: Proved · Our reading · Open, and match the plain layer (159: null between two equal sources, fan at 90°, «Не проверено» kept open; 166: DESI DR2 3.1 sigma, failure set at 5 sigma before DR3, support not a prediction).
+- **Book listing:** book.yaml now has statuses draft/approved on the series cards; 3 leftover to-make entries belong to other chapters (adp-main and similar), not to this series.
+- 1 · n.a. 2 · shift: PASS. 3 · n.a. 4 · cult check PASS. 5 · design: PASS (calm, text fits). 6 · n.a. (document; not walked as Book on phone).
+- Note: GitHub code search found no hit for toe-167 (index lag likely); the card is linked from book.yaml.
+
 ### 2026-12-28 02:50 MST · FAIL (first on the full series; the last slice is in, the series is not complete)
 Checked: PR [#1045](https://github.com/alexanderkonst/evolver-grid-site/pull/1045) (merged), folder [book/one-act/](https://github.com/alexanderkonst/evolver-grid-site/tree/main/docs/assets/infographics/book/one-act), book.yaml, BOOK.md, the record's step headings. Document check by script, no browser.
 - **Contract (b, one card per step 154–167 and per layer L0–L10): FAIL.** Layers L0–L10: 11 of 11 cards present (toe-onion-L0..L10). Steps: 154–158 present, **159–167 missing** (none in the folder, book.yaml or BOOK.md); the series jumps from 158 to 185. The record has real steps 159–167 (e.g. 159 the 90° turn, 162 the horn torus, 166 the DESI failure test).
