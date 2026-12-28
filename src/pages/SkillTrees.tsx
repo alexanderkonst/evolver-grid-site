@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import SkillTree from "@/components/SkillTree";
+import SkillTree, { CourseShifts } from "@/components/SkillTree";
 import BoldText from "@/components/BoldText";
 import BackButton from "@/components/BackButton";
 import { useLocalizedSkillTrees } from "@/data/skillTrees";
@@ -163,6 +163,8 @@ const SkillTrees = () => {
                             }}
                         />
                     </div>
+
+                    <CourseShifts treeId={activeTree.id} />
 
                     {/* Tree Description */}
                     <div className="text-center mt-6 sm:mt-8 max-w-xl mx-auto px-2">
