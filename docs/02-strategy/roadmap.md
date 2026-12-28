@@ -390,6 +390,16 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2026-12-28 10:57 CST: January, first priority after Sasha's map of spaces: the iconography pilot, three Book cards remade sign-first (Sasha, verbatim, 10:57, answering «Советую пилот: переделать три карточки знаком вместо сцены и показать рядом со старыми. Делаем?»: «Да, супер! Только сначала я тебе дам карту пространств. Пока не запускай, но держи в уме, это первоочередное. Сформулируй и запиши в роадмэп на январь пока что.»)
+
+Status: captured, January 2027, **first priority**; **waits for Sasha's map of spaces** (do not start before it). Kind: Sasha's yes to Evolver's recommendation. Source: [iconography study](research/iconography/synthesis.md) (2026-12-28, 36 exemplars, 11 primitives in three layers: the Sign, the Language, the Presence).
+
+- **What:** remake three cards of the Book as one sign from a closed alphabet (real material, light from within, held emptiness, facing the reader) instead of a scene, and show each beside its current version. Proposed cards: B01, D01, clients-antenna *(Evolver's pick; Sasha may change after his map)*.
+- **Why:** «Нам нужен следующий уровень инфографики.» (Sasha, 10:38). Current cards score 5 to 14 of 22 against the core (first reading, by eye).
+- **With it:** a seed alphabet of 12 to 21 glyphs (from the sacred geometry sequence A0 to A19, his hand signs, App Store v6 signs) and a colour-meaning registry, as drafts; [infographic.md](../templates/infographic.md) changes (M1, M3, new M8 alphabet, M9 tinctures, new M7 tests) stay a proposal until Sasha's yes after he sees the pilot.
+- **Open for Sasha before start:** sign-first for all cards or only law cards; who draws the alphabet (his hand or AI drafts he picks); keep the green neon title or move the accent onto the sign; word budget.
+- **Accept:** three before/after pairs in EN (RU, ES after his yes); each new card passes the 11 primitives' tests (wordless 5 s, readable at 64 px, reads in grayscale, brightest region inside the sign, a named second look) and [quality-bar.md](../templates/quality-bar.md); Sasha says which way.
+
 ### 2026-12-28 10:55 CST: January: the village map from any screen, one map symbol (Sasha, verbatim, 10:49: «А! И 5-ое - через экран карты деревни. Наверное надо ее показать как-то чтобы было легко открыть. Как маленькая карта где-то на экране? Или маленький символ карты? Как в игровой навигации?» then, on Evolver's advice, 10:55: «Отлично! Запиши в роадмэп на январь! Сформулируй задачу и запиши.»)
 
 Status: captured, January 2027. Kind: Sasha's plan; the form (symbol, not minimap) is Evolver's advice he approved. Part of the navigation canon of the same hour: [glossary](../canon/glossary.md) (village → spaces → quests and work tools; five ways to the next step; six faces panel) and [quality-bar.md](../templates/quality-bar.md) F11 «Navigation without loss».
