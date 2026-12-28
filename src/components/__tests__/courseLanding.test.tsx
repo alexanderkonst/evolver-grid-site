@@ -148,8 +148,8 @@ describe("course landing, Inspirited Leadership (Integral Mystery School L2)", (
     }
   });
 
-  it("asks for no payment: a waitlist until the first video", () => {
-    expect(il.cta.kind).toBe("waitlist");
+  it("is free with a Start button like the first course until Sasha sets a price (2026-12-28)", () => {
+    expect(il.cta.kind).toBe("start");
   });
 
   it("the course page shows the contents and the Leadership icon until the first video", () => {
