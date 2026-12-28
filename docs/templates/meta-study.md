@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: meta-study
 button: "Everyone who answered, one answer of ours (candidate label)"
-version: 0.2.1
+version: 0.2.2
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: integral-synthesis
@@ -16,7 +16,7 @@ feeds: [theory-formalization]
 shift: "Craft (nearest 98 Prime Invariant Branding: find the invariant, everything else is a derivation)"
 summary: "Integral synthesis applied to one theory question: frame the question and what is tested → corpus of ≥12 answers (science, mathematics, mystical traditions, plus foils) → one dossier schema → tautology check on every answer → facets, best-of, primitive core (Sasha's three questions) → ranked rules, each with a failure condition, for pre-registration → study file + hole-map note"
 status: "v0.2 (2026-12-28, Evolver; v0.1 in the etalon map by Sasha's yes 2026-12-25 13:38 CST (Evolver; first run: the scale question, docs/01-vision/toe_meta_study_scale.md)"
-changes: "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels); 0.2.0 (2026-12-28, Evolver, by template-creation W2 → W4 → W5 as a new version): reason, Sasha 2026-12-28 12:56 CST «Нужно мета-исследование, используй эталон и обновляй эталон. Мета-исследования - это тут по сути наш метод познания.» (meta-studies are our method of knowing); added §10 «Meta-study as a holonavigation loop» (proposed [M], on Sasha 12:57 CST «Мы можем здесь как-тл применить холонавигацию для познания?»), §10b survey mode with control columns, Library row for the ladders study; step 0 «In plain sight» (§0a, Wizard W0) on Sasha 2026-12-28 13:00 and 13:02 CST; meaning of v0.1 unchanged; 0.2.1 (2026-12-28, Evolver, patch): §10c «Mechanism observed [M]», on Sasha 2026-12-28 13:21 CST «Что это за механизм?»"
+changes: "0.1.0 (2026-12-25, Evolver): born next to its parent integral-synthesis on Sasha's request of 2026-12-25 10:20 CST; first run on H10 (what breaks scale invariance and sets the ratio of neighbouring levels); 0.2.0 (2026-12-28, Evolver, by template-creation W2 → W4 → W5 as a new version): reason, Sasha 2026-12-28 12:56 CST «Нужно мета-исследование, используй эталон и обновляй эталон. Мета-исследования - это тут по сути наш метод познания.» (meta-studies are our method of knowing); added §10 «Meta-study as a holonavigation loop» (proposed [M], on Sasha 12:57 CST «Мы можем здесь как-тл применить холонавигацию для познания?»), §10b survey mode with control columns, Library row for the ladders study; step 0 «In plain sight» (§0a, Wizard W0) on Sasha 2026-12-28 13:00 and 13:02 CST; meaning of v0.1 unchanged; 0.2.1 (2026-12-28, Evolver, patch): §10c «Mechanism observed [M]», on Sasha 2026-12-28 13:21 CST «Что это за механизм?»; 0.2.2 (2026-12-28, Evolver, patch): §0a marker «obvious after, absent before» with the hindsight guard (Sasha 13:22 and 13:28 CST «В том числе в эталоны»), W0 gate line, Genealogy row to Technologies 215 and 216 (Seeing and Finding; Obvious After, Absent Before)"
 when:
   - task: "Meta-study for the theory: one open question of the universal ontology (a hole or seam) answered across many thinkers and schools (science, mathematics, mystical traditions, plus foils); facets, best-of, primitive core, and candidate rules with failure conditions for pre-registration"
     at: "(draft v0.2)"
@@ -39,7 +39,7 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - **What emerges:** one study file per question, and one note per hole in [`../01-vision/toe_hole_map.md`](../01-vision/toe_hole_map.md)
 - **As a part of the whole:** the theory's way of listening before speaking: it meets the field before it adds a step
 - **Siblings / repeats:** [integral-synthesis.md](./integral-synthesis.md) (parent: a product domain across exemplars), [people-proximity-map.md](./people-proximity-map.md) (who stands near a thesis; this etalon asks what they answered), [source-integration.md](./source-integration.md) (one source; here many sources on one question), [theory-formalization.md](./theory-formalization.md) (where the rules are stepped)
-- **Version:** draft v0.2 · last changed 2026-12-28 · change log: v0.1 = born with its first run (the scale question, H10); v0.2 = method of knowing (Sasha 2026-12-28 12:56 CST), holonavigation loop [M] (§10), survey mode with control columns (§10b), step 0 «In plain sight» (§0a); v0.2.1 = §10c mechanism observed [M] (patch)
+- **Version:** draft v0.2 · last changed 2026-12-28 · change log: v0.1 = born with its first run (the scale question, H10); v0.2 = method of knowing (Sasha 2026-12-28 12:56 CST), holonavigation loop [M] (§10), survey mode with control columns (§10b), step 0 «In plain sight» (§0a); v0.2.1 = §10c mechanism observed [M] (patch); v0.2.2 = marker «obvious after, absent before» in §0a, §10c and Genealogy linked to Technologies 215, 216 (patch)
 - **Status · applied in · last reviewed:** v0.1, admitted to the etalon map by Sasha (2026-12-25 13:38 CST, verbatim: «Да, вносим.»); written by an agent, not run cold · applied in `docs/01-vision/toe_meta_study_scale.md` · 2026-12-25
 
 ### Awakened holon: four fields (§6a)
@@ -83,6 +83,8 @@ Sasha, 2026-12-28 13:00 CST, verbatim: «Факт наблюдения - кат�
 Sasha, 2026-12-28 13:02 CST, verbatim: «Да, и это чисто наблюдаемые вещи. Получается такая ультра-глубокая и важная мысль: важнейшие и очевиднейшие принципы могут скрываться in plain sight.» (Yes, and these are purely observable things. So here is an ultra-deep and important thought: the most important and most obvious principles can hide in plain sight.)
 
 Predecessor: Wittgenstein, *Philosophical Investigations* §129: «The aspects of things that are most important for us are hidden because of their simplicity and familiarity. (One is unable to notice something, because it is always before one's eyes.)» (Anscombe, Hacker, Schulte translation, 4th ed. 2009 ✅; see `../01-vision/toe_predecessors.md` row 85).
+
+**Marker: obvious after, absent before (v0.2.2).** A true principle looks trivial once seen, yet was absent from every prior rule. Example: Wilber's «the lower is necessary but not sufficient for the higher» was absent from all 8 ladder rules we tried and refused in Steps 234 to 241 (`../01-vision/toe_meta_study_ladders.md`). Guard: hindsight bias (Baruch Fischhoff, *J. Exp. Psychol.: Human Perception and Performance* 1(3): 288 to 299, 1975 ✅) makes false things feel obvious too, so the marker only raises a candidate's priority and never replaces the pre-registered test. Check «absent before» against the written steps and refused candidates, not memory. Sasha, 2026-12-28 13:22 CST, verbatim: «Ну и ладно, мы об этом позаботимся. Он дарит нам принцип!!! Это первостепенно! И кажется у него такое свойство что увидев его кажется предельно очевидным. Но мы то знаем, что… что? ;)» and 13:28 CST: «Именно!!! Задокументируй! Это настолько тонко, что очень важно!!!! В том числе в эталоны». Technology: [216 Obvious After, Absent Before](../01-vision/phase_shift_technology_library.md); the whole see, retrieve, test loop: [215 Seeing and Finding](../01-vision/phase_shift_technology_library.md).
 
 Gate: every premise in the study's §1 and every rule in §6 carries either «observed: <what, where>» or «derived: <from what>» or «assumed».
 
@@ -138,7 +140,7 @@ The study ranks the rules (most from the act, fewest free choices, cheapest to t
 ## 7. Wizard (W1 to W7)
 | Step | Do | Output | Gate |
 |---|---|---|---|
-| W0 | In plain sight (§0a): for each premise, is it simply observed? | premise list tagged observed / derived / assumed | no derivation is sought for an observed premise |
+| W0 | In plain sight (§0a): for each premise, is it simply observed? | premise list tagged observed / derived / assumed | no derivation is sought for an observed premise; a candidate marked «obvious after, absent before» still goes to its pre-registered test |
 | W1 | Frame: write §1 (question, tested, targets, Sasha's words) | study header | the question is one sentence; every tested item has a step number |
 | W2 | Corpus: list ≥ 12 exemplars by §2, with foils | corpus list | ≥ 3 science, ≥ 3 mathematics, ≥ 3 mystical or esoteric, ≥ 2 foils |
 | W3 | Read: open the primaries, fill the corpus table (D1, D8, D9, D10) | corpus table | every row has a source and a tag; nothing untagged |
@@ -184,7 +186,7 @@ Learned in the ontologies and ladders runs: when the question is «which publish
 
 **Sasha (2026-12-28 13:21 CST, verbatim):** «Да, запиши мои слова!! Получается опять тоже самое - я куда то глянул, и продвинул нас. И сразу появилось еще более качественное и более формализированное прочтение этого из прошлого. Так? Что это за механизм?» Plain English: again the same thing: I looked somewhere and moved us forward, and at once a better, more formal reading of it appeared from the past. What is this mechanism?
 
-**Reading [M] (Evolver, not a proof).** A vision-level seeing is abduction (C. S. Peirce): a guess that gives an explanatory direction, not yet a derivation. The predecessor corpus already holds a formal reading of it because independent discoverers converge on what is real (R. K. Merton, «Singletons and Multiples in Scientific Discovery», 1961: multiple independent discovery is the rule). The meta-study is the retrieval step: it looks up who already formalised what the seeing points at. Convergence of independent sources counts as evidence of reality, not as proof; the pre-registered step still decides. Latest case: Step 217.2c (Sasha's «акт различения» met Spencer-Brown, Varela, L. H. Kauffman and Lawvere).
+**Reading [M] (Evolver, not a proof).** A vision-level seeing is abduction (C. S. Peirce): a guess that gives an explanatory direction, not yet a derivation. The predecessor corpus already holds a formal reading of it because independent discoverers converge on what is real (R. K. Merton, «Singletons and Multiples in Scientific Discovery», 1961: multiple independent discovery is the rule). The meta-study is the retrieval step: it looks up who already formalised what the seeing points at. Convergence of independent sources counts as evidence of reality, not as proof; the pre-registered step still decides. Latest case: Step 217.2c (Sasha's «акт различения» met Spencer-Brown, Varela, L. H. Kauffman and Lawvere). As a library technology (Sasha 13:27 CST «В библиотеку! Оформи!»): [Technology 215 Seeing and Finding](../01-vision/phase_shift_technology_library.md), with its marker [216 Obvious After, Absent Before](../01-vision/phase_shift_technology_library.md); status proposal.
 
 ## Six lines
 | # | Line | This etalon |
@@ -205,6 +207,7 @@ Learned in the ontologies and ladders runs: when the question is «which publish
 | [template-creation.md](./template-creation.md) draft v0.2 | 2026-12-11 | birth: W2 verdict, six-line form, four fields, trace |
 | [`../01-vision/toe_meta_study.md`](../01-vision/toe_meta_study.md) | 2026-12-24 | the live format: registers M/P/Ph, relation column, ✅/🟡/⬜ tags, seam table |
 | [`../01-vision/toe_prior_art_flower_of_life.md`](../01-vision/toe_prior_art_flower_of_life.md) | 2026-12-24 | the no-numerology guard (Sasha 2026-12-19) |
+| [Technology 215 Seeing and Finding](../01-vision/phase_shift_technology_library.md) and [216 Obvious After, Absent Before](../01-vision/phase_shift_technology_library.md) | 2026-12-28 13:21 to 13:28 CST | the mechanism this etalon serves (look → predecessor → meta-study → pre-registered test → hole map) and the principle marker with its hindsight guard; basis for a future integral-science-theory autopilot (Sasha), status proposal |
 
 ## Library of results
 | Date | Result (link) | Why it entered | What it changed |

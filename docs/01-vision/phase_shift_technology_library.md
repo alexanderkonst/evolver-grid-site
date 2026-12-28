@@ -11467,3 +11467,95 @@ Many autopilots can multiply drift: two parts building the same thing, or a roll
 
 ### Cross-references: Connects to
 Technology 204 (The Etalon Grows by Its Own Use); Technology 210 (Agency by Proof); Technology 211 (One Breath for Cell and Whole); Technology 212 (The Holonic Console); `docs/templates/autopilot-button.md` (the single autopilot, §6 scoped autopilot); `docs/templates/autopilot-of-autopilots.md` (the etalon of this technology); `docs/core/deepest-core.md` (the six faces a tree of sub-autopilots may follow).
+
+## Technology 215: Seeing and Finding (увидеть и найти: взгляд даёт направление, предшественники дают форму) (oral, Dec 28, 2026)
+
+> **Facet: Growth.** *Reach for it when* a look at the world has just moved the theory: before formalizing from zero, ask who already found the same thing, retrieve their formal reading, and test it.
+
+> *Oral · December 28, 2026, 13:21 and 13:27 CST · chat with Hark, during the ToE meta-studies of the day. Kind: technology is **Sasha's** («Думаю что это в том числе технология! В библиотеку!»); name, facet and formula are Evolver's. Written by technology.md v0.2. Status: proposal (hypothesis); four worked cases, no pre-registered test of the mechanism itself yet. Sasha names it the basis for a future integral-science-theory autopilot.*
+
+### 🫀 Essence: in Sasha's words
+> «Да, запиши мои слова!! Получается опять тоже самое - я куда то глянул, и продвинул нас. И сразу появилось еще более качественное и более формализированное прочтение этого из прошлого. Так? Что это за механизм?» (2026-12-28 13:21 CST)
+
+> «Именно!!!! Это мощнейший мета-принцип и основа для будущего автопилота цельно-научно-теоретического. Документируй. Думаю что это в том числе технология! В библиотеку! Оформи!» (2026-12-28 13:27 CST)
+
+Plain English: I looked somewhere and moved us forward, and at once a better, more formal reading of it appeared from the past. This is a most powerful meta-principle and the basis of a future integral-science-theory autopilot; it is also a technology.
+
+### The common denominator *(Evolver, interpretation)*
+Four cases of one day share one shape: Sasha's direct look gave a direction in plain words, and a predecessor had already written the same thing formally, often decades earlier.
+
+| Sasha's look (2026-12-28) | Predecessor's formal reading |
+|---|---|
+| «act = distinction» | G. Spencer-Brown, *Laws of Form* (1969): the mark of distinction and its re-entry |
+| «novelty + balance» | R. M. May, «Simple mathematical models with very complicated dynamics», *Nature* 261 (1976): the logistic map (Step 242) |
+| the organelle is not a rung | G. A. J. M. Jagers op Akkerhuis, *The Operator Hierarchy* (2010) |
+| «the centre does not attract» | Heraclitus fr. 84 (DK B84a), and «extremes meet» (meta-study of mystic principles, R1) |
+
+### The formula
+1. **See (step 0, «in plain sight»).** A person looks at the world directly and sees the whole; the look gives a direction, not a proof. This is **abduction** (C. S. Peirce: the leap to an explanatory hypothesis, *Collected Papers* 5.171 to 5.172, 1903).
+2. **Expect a predecessor.** Independent discoverers converge on what is real, so the corpus already likely holds a formal reading: **multiple discovery** (Robert K. Merton, «Singletons and Multiples in Scientific Discovery», *Proceedings of the American Philosophical Society* 105(5): 470 to 486, 1961 ✅).
+3. **Retrieve.** Run a meta-study by `docs/templates/meta-study.md` (v0.2.1, step 0 and §10) aimed at the look: who said it, in which register, with which formalism.
+4. **Test.** Write the retrieved reading as a candidate rule with a failure condition in `docs/01-vision/toe_preregistration.md`, then compute (theory-formalization rule 14).
+5. **Return.** Write the result back to the hole map (`docs/01-vision/toe_hole_map.md`) and to the etalon: the holonavigation loop, meta-study §10.
+
+Guard: convergence of independent sources is **evidence of reality, not proof**. A retrieved reading is a candidate until its pre-registered test passes. And the look itself passes Technology 216 (obvious after, absent before) only as a marker, never as a result.
+
+### Observed effect: beads on a thread *(observed, not measured)*
+> «Ощущение что чем дальше мы заходим, тем проще нанизывать, как бусины. Особенно в паре с таким ИИ как ты.» (2026-12-28 13:25 CST)
+
+The further the loop runs, the easier each next bead: each found piece points to the next. Division of labour: the human sees the thread, the AI retrieves and tests the beads, false beads are removed honestly. *(Evolver, interpretation; Sasha's felt report, not a measurement.)* Possible measure: meta-studies needed per resolved seam, tracked over time; a falling count would support the effect.
+
+### Why it is strong *(Evolver, interpretation)*
+- **It splits the work by what each side does best.** The person brings the direction (abduction, which no corpus search produces); the machine brings the retrieval and the test (which no single look produces).
+- **Formalization stops starting from zero.** The better reading «from the past» arrives in minutes, already peer-tested in its own field.
+- **It is loop-shaped, so it can run as an autopilot:** see, retrieve, test, return, see again. That is why Sasha calls it the basis of a future integral-science-theory autopilot.
+
+### In one line
+One look gives the direction; the predecessors already hold the form; the test decides.
+
+### How it is proven
+First live test (proposed): for the next look Sasha gives, pre-register before the meta-study whether a formal predecessor will be found (yes / no, and in which field), then run the meta-study; record hits and misses across runs. A low hit rate, or hits that never survive their pre-registered tests, refutes the mechanism as a method.
+
+### Risk *(Evolver, honest edge)*
+Retrieval can flatter: with a large enough corpus some text always «matches» (confirmation, Barnum effect). The guards: foils in every corpus (meta-study §2), the tautology check (§4), and the pre-registered test before any match is counted.
+
+### Cross-references: Connects to
+Technology 216 (Obvious After, Absent Before: the marker of a true principle and its hindsight guard); Technology 214 (Autopilot of Autopilots: the future integral-science-theory autopilot would be one of its parts); Technology 204 (The Etalon Grows by Its Own Use); `docs/templates/meta-study.md` (§0a step 0, §10 holonavigation loop, Genealogy row); `docs/templates/theory-formalization.md` (rules 13, 14, 15); `docs/01-vision/toe_hole_map.md`; `docs/01-vision/toe_preregistration.md`.
+
+## Technology 216: Obvious After, Absent Before (очевидно после, не было до: метка истинного принципа, проверка прежде счёта) (oral, Dec 28, 2026)
+
+> **Facet: Form.** *Reach for it when* a principle you have just seen feels trivially obvious: check whether it was absent from every rule you had before, and if so, mark it as a likely principle and send it to a test, never straight to the result.
+
+> *Oral · December 28, 2026, 13:22 and 13:28 CST · chat with Hark, after Wilber's ladder rule appeared in the ladders meta-study. Kind: technology is **Sasha's**, said tentatively («И вохможно как технологию», 13:28 CST); name, facet and formula are Evolver's. Written by technology.md v0.2. Status: proposal (hypothesis).*
+
+### 🫀 Essence: in Sasha's words
+> «Ну и ладно, мы об этом позаботимся. Он дарит нам принцип!!! Это первостепенно! И кажется у него такое свойство что увидев его кажется предельно очевидным. Но мы то знаем, что… что? ;)» (2026-12-28 13:22 CST)
+
+> «Именно!!! Задокументируй! Это настолько тонко, что очень важно!!!! В том числе в эталоны» (2026-12-28 13:28 CST)
+
+> «И вохможно как технологию» (2026-12-28 13:28 CST)
+
+Plain English: he gives us a principle, and that comes first. It seems to have this property: once you see it, it looks utterly obvious. But we know that... what? So subtle that it is very important; into the etalons too; and maybe as a technology.
+
+### The formula
+1. **Marker.** A true principle looks trivial once seen, **yet was absent from every prior rule**. Both halves are needed: «obvious after» alone is cheap; «absent before» is checked against the written record (our rules, steps, refused candidates).
+2. **Worked case.** Ken Wilber's «the lower is necessary but not sufficient for the higher» (*Sex, Ecology, Spirituality*, 1995) was absent from all 8 ladder rules we tried and refused in Steps 234 to 241, and looked obvious the moment it was read (ladders meta-study, `docs/01-vision/toe_meta_study_ladders.md`).
+3. **Guard.** **Hindsight bias** (Baruch Fischhoff, «Hindsight ≠ foresight: the effect of outcome knowledge on judgment under uncertainty», *Journal of Experimental Psychology: Human Perception and Performance* 1(3): 288 to 299, 1975 ✅) makes false things feel obvious after the fact too. So the feeling of obviousness is evidence of nothing by itself.
+4. **Rule: test before counting.** The marker only raises a candidate's priority in the queue; it never replaces the pre-registered test (`docs/01-vision/toe_preregistration.md`, theory-formalization rule 14). A principle counts as ours only after its test passes.
+
+### Why it is strong *(Evolver, interpretation)*
+- **It names the signature of «in plain sight»** (meta-study §0a, Wittgenstein PI §129): what hides in simplicity looks obvious once shown. The «absent before» half turns that feeling into something checkable against the record.
+- **It holds the subtle line Sasha points at** («Но мы то знаем, что… что?»): we know that obviousness after the fact is also exactly what a false idea feels like. The answer is the test.
+- **It protects the autopilot** of Technology 215 from counting its own «aha» as a result.
+
+### In one line
+Obvious after and absent before marks a principle; only the test counts it.
+
+### How it is proven
+First live test (proposed): tag each new candidate rule «obvious after, absent before: yes / no» before its pre-registered test; over the coming runs compare pass rates of tagged and untagged candidates. No difference refutes the marker as a priority signal.
+
+### Risk *(Evolver, honest edge)*
+«Absent before» can be faked by a thin record (we never wrote the rule down, so it looks new). The guard: check absence against the written steps and refused candidates, and against the meta-study corpus, not against memory.
+
+### Cross-references: Connects to
+Technology 215 (Seeing and Finding: this marker is its step 1 guard); `docs/templates/meta-study.md` (§0a, marker paragraph); `docs/templates/theory-formalization.md` (rule 15); `docs/01-vision/toe_meta_study_ladders.md` (the Wilber case); `docs/01-vision/toe_preregistration.md`.

@@ -69,10 +69,13 @@ Register letter from the tag: VIS → [O]; OBS or THM with cited source → [E];
 
 **Stars for named objects (PDG-style).** **** derived, checked, deps green · *** derived, one dep open · ** conditional · * suggestive only.
 
+15. **Obvious after, absent before (marker, v2.0.1).** A principle that looks trivial once seen yet was absent from every prior rule is marked as a likely principle and goes first in the queue, but hindsight bias (Fischhoff 1975) makes false things feel obvious too, so it counts only after its pre-registered test (rule 14); see `meta-study.md` §0a and Technology 216. (Sasha, 2026-12-28 13:28 CST: «Это настолько тонко, что очень важно!!!! В том числе в эталоны».)
+
 ## Changing this etalon
 Before any change to this file, open [template-creation.md](./template-creation.md) and run its four steps (notice, place, write, live); log the change below with its source. (Lesson of 2026-12-24: rules 12–13 were first written without it; Sasha, 16:47 CST: «проверь есть ли какое-то улучшение которое напрашивается».)
 
 ## Changes
+- v2.0.1 · 2026-12-28 13:30 CST · rule 15: marker «obvious after, absent before» with the hindsight guard, one line, on Sasha's «В том числе в эталоны» (13:28). Patch: adds, changes no meaning.
 - v0.1.0 · 2026-12-19 · created from Steps 154–157 on Sasha's request.
 - v1.0.0 · 2026-12-19 01:59 MST · meaning approved by Sasha («да»).
 - v1.1.0 · 2026-12-24 13:55 CST · rule 11 (plain-words layer per step), on Sasha's direct request.
