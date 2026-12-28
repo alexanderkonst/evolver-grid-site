@@ -757,6 +757,15 @@ Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784)
 <a id="row-21"></a>
 ## Row 21 · Course packaging etalon: Intro and Outro for every course
 
+### 2026-12-28 08:15 MST · PASS
+Checked: live /game/learn → Nature and Consciousness Meets Science, EN/RU/ES, signed-out guest, desktop only (phone NOT walked: the review browser cannot resize). 5 taps from home to the learning page.
+- **Intro before episode 1: PASS** on both courses: goal, shift (Когда · Было · Стало), named steps, reason for the order (the 05:10 FAIL is closed).
+- **Skill tree: PASS.** /game/learn/skill-trees is reachable by taps (link under the courses and from each Intro); the shifts of Consciousness Meets Science, Your Unfolding Potential and Nature sit on the tree.
+- **RU/ES: PASS** for landing, H1, episode titles, Intro and Outro copy.
+- **Outro: PASS (as walked).** The rating 1–10 and «in your words» question were walked signed in at 05:10 MST (saved, one record per person and course); a guest sees «Sign in to save your answer», which is by design.
+- Minor, logged not failed: «Free» untranslated on RU/ES landings, ES «video(s)» in module rows, page title not localized in the player, Nature missing in the landing body list, «Before:» vs «Was:» wording.
+- 1 · PASS. 2 · PASS. 3 · PASS. 4 · PASS. 5 · PASS (7/10). 6 · live walk desktop done, phone not walked.
+
 ### 2026-12-28 05:10 MST · FAIL
 Checked: live course pages from /game/learn (two courses), the Outro, saved answer, as guest and signed in (desktop; phone NOT walked: the review browser cannot resize). One test rating (5, «judge test») was saved.
 - Outro after the course shows rating 1–10 and «how the shift happened, in your words»: PASS. Answer saved, one record per person and course: PASS.
@@ -1329,6 +1338,13 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 <a id="row-32"></a>
 ## Row 32
 
+### 2026-12-28 08:15 MST · PASS
+Checked: live /village, /village/town-hall in EN/RU/ES, signed-out guest, all three finishes (Moonlit, Wheel, Dry clay), desktop only (phone NOT walked: the review browser cannot resize). 2 taps from home to a building.
+- **Contract a: PASS.** Town Hall is painted into the hillside behind the compound with lit windows and soft edges; no pasted overlay, same in every finish. Note: heavily veiled by mist, barely reads at normal zoom.
+- **Contract b: PASS.** Pin on the building, building tappable, opens /village/town-hall; the page shows an INSIDE hall scene with Hall of Fame as the main hall; EN/RU/ES translated.
+- Minor, logged not failed: the label pill is low contrast on the dark hill; RU/ES left rail labels collide; hidden preload alt text in English.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS (8/10). 6 · desktop done, phone not walked.
+
 ### 2026-12-28 05:10 MST · FAIL (round 2, same reason as round 1 on the building art)
 Checked: live /village and /village/town-hall in EN, RU, ES as a signed-out guest (desktop browser only; phone NOT walked: the review browser cannot resize). 1 tap from home to the map.
 - Contract a (restored Town Hall on the hill, part of the picture): FAIL. The building is a pale, pasted-looking overlay on the hillside, not painted into the scene (same defect as the 02:50 MST verdict).
@@ -1385,6 +1401,14 @@ Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three lo
 
 <a id="row-33"></a>
 ## Row 33
+
+### 2026-12-28 08:15 MST · PASS
+Checked: live /village, /village/collectives, /village/coworking in EN/RU/ES, signed-out guest, three finishes, desktop only (phone NOT walked).
+- **Contract a: PASS.** Triangular bamboo palapa on its own beach left of the village, solid, no clipped edges, same in every finish.
+- **Contract b: PASS.** Pin on the palapa, opens the room: Members, What we build (empty states), Chat as a link to the shared forum (the forum is the shared chat of row 7).
+- **Contract c: PASS.** «Find partners in Co-working» now leads a guest to the Co-working page (no sign-up wall).
+- Minor, logged not failed: the room has no scene image; Co-working pin on the map is disabled while the route is live; Co-working page title not localized.
+- 1 · PASS. 2 · PASS. 3 · n.a. 4 · PASS. 5 · PASS. 6 · desktop done, phone not walked.
 
 ### 2026-12-28 05:10 MST · FAIL
 Checked: live /village in EN, RU, ES and the collective page as a signed-out guest (desktop only; phone NOT walked: the review browser cannot resize).
