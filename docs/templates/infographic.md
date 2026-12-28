@@ -22,6 +22,7 @@ when:
   - task: "A client session → cards in the Book + a private session PDF for the client (moments, reuse or new card, one Book section, PDF, one lesson back)"
     at: "#session-series-client-work--the-book--v25-2026-12-07 S1–S6, registered etalon"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+changes: "2.7.0 · 2026-12-28 11:00 CST: add-only pointer line in M3 to the sign canon, iconography.md; its proposed changes to this file wait for Sasha after the pilot (no rule, module or card changed)"
 ---
 # Template · Infographic card · v2.7 (2026-12-14)
 
@@ -96,6 +97,7 @@ The figure: what is drawn and how the idea's structure maps onto it. Figure type
 - **Where it lives:** `text.photo` in the spec, the file in `photos/` beside the card; `book/adp/photo_figure.py` puts it on the card.
 - **Lint:** `figure-photo` (the named photo exists in `photos/`). What the photo shows, and whether the structure sits on the right form, stays the author's eye and Sasha's yes: lint does not see raw image calls (open item: a `K.photo` call that logs the image).
 - **Done when:** the figure is the one picture of the idea and nothing else on the card moved.
+- **Sign canon:** [iconography.md](./iconography.md) (2026-12-28). Rule 9 stands; its proposed changes to M3 (and new M8, M9) are a PROPOSAL in iconography.md §6, waiting for Sasha after the pilot.
 
 ### M4 · Invariants
 What never changes from card to card, in the same place: the site `findyourtoptalent.com` and the star logo in the footer, the full Moon top right (NASA/GSFC/Arizona State University, issue #582), the `NN / TT` numbering, and the attribution line where a card quotes someone ("After Michio Kushi").
@@ -239,6 +241,7 @@ Client books (e.g. a client's own crossing) never enter the public BOOK.md; they
 Holonic: BOOK.md has its own version; a card's version lives in its Status line; each module has its own version (kit/modules.yaml); this template has its own version. Change log at the end of each file.
 
 ## Changelog
+- v2.7 (2026-12-28, no rule or module changed): M3 points to the sign canon [iconography.md](./iconography.md); its proposed delta waits for Sasha after the pilot.
 - v2.7 (2026-12-19, no rule or module changed): one lesson line added (a When / Was / Became shift on one card; label leader lines; photo points; web screenshots), from issue #759; 2026-12-20: a second lesson line (phone sizes, eyebrow limit, language variants), from the judge pass on #759.
 - v2.7 (2026-12-14): S5 = client PDF in the client's own theme, Hark may send it on Sasha's ask; short form reordered to the practised order; lesson from the 2026-12-12 session.
 - v2.6 (2026-12-10): rule 10, a series is book-ready from the first draft, one idea per card, in logical order; S3 points to it (Sasha 16:02 CST). No module or card changed.

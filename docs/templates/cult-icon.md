@@ -16,10 +16,13 @@ feeds: []
 when:
   - task: "Design an icon for the game, a course or a product at iconic level, starting from the thing's code"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
+changes: "0.1.0 · 2026-12-28 11:00 CST: add-only pointer line to the sign canon, iconography.md (no rule or meaning changed)"
 ---
 # Template · Cult icon · draft v0.1 (2026-12-10)
 
 > **DRAFT v0.1, awaiting Sasha's yes.** Source: Sasha, 2026-12-10 12:03 CST (voice, chat of the design project): the game's current icons fit «a mid-quality RPG», far from cult; the cult level already exists where he invented the sign himself: the hand symbols, the 3D title frame and elements, and the Holonic App Store course icons. «Нам нужно будет произвести эталон создание культовых иконок… начни делать такой эталон и оттолкнись от тех эталонов, которые у нас уже существуют». Open question in his words: will the first input be a human's (his) or can AI reach cult from the existing exemplars alone? «можно делать и так и так». Nothing below is new doctrine: every rule is read from an exemplar that he already approved; the source is named on each line.
+
+Sign canon: [iconography.md](./iconography.md) (2026-12-28): the eleven primitives every icon and every Book card share; the eight genes below are their icon-sized reading.
 
 ## Meta-description
 - **Level / parent:** L2 · Content & Transmission · parent: [meta-template.md](./meta-template.md); born by [template-creation.md](./template-creation.md) (new etalon next to its parent).

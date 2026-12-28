@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 78,
+  "count": 79,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -515,8 +515,10 @@
         }
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "changes": "0.1.0 · 2026-12-28 11:00 CST: add-only pointer line to the sign canon, iconography.md (no rule or meaning changed)",
       "file": "docs/templates/cult-icon.md",
       "fed_by": [
+        "iconography",
         "quality-bar"
       ]
     },
@@ -549,6 +551,7 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/design-process.md",
       "fed_by": [
+        "iconography",
         "quality-bar"
       ]
     },
@@ -612,7 +615,9 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/door-sign.md",
-      "fed_by": []
+      "fed_by": [
+        "iconography"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -895,6 +900,41 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "iconography",
+      "button": "A sign people read without words, remember and revere",
+      "version": "1.0.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "meta-template",
+      "etalon": "Every sign of the project (a card's figure, an icon, a section mark) is image-writing: one sign, built from a closed alphabet, held in silence and lit from within, that faces the reader and is learned once",
+      "calibration": "Eleven primitives, each with an observable pass test; a sign is at the level when all eleven score 2, a stranger reads it without words, it still reads in grayscale and small, and Sasha, seeing it cold beside the cult-icon exemplars, says it is the same hand",
+      "attunement": "One centre, true geometry, silence, inner light, facing you",
+      "input": "The idea a sign must carry (a card's insight with its Prism number, an icon's reading, a section of the Book) and the alphabet and tinctures it may draw from",
+      "output": "One sign (or a scored existing one): its DNA line (glyphs, number, locks, accent, secret, place in the canon), the 11-line scorecard out of 22, and a verdict",
+      "examples": [],
+      "feeds": [
+        "cult-icon",
+        "infographic",
+        "quality-bar",
+        "design-process",
+        "door-sign"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "Iconography («Знак, который читают без слов, помнят и чтят»): the shared canon of signs that cult-icon (one icon) and infographic (one card) both apply. Organizing principle: an icon is image-writing. Eleven primitives in three layers (the Sign P1 P3 P8 P11, the Language P2 P4 P9 P10, the Presence P5 P6 P7), each with pass test, failure and exemplars; sacred without religion (eight visual means, the kitsch list); Wizard I1 to I7; scorecard out of 22; alphabet and tinctures (to be seeded in the January pilot); the proposed delta to infographic.md as a PROPOSAL. Born from the iconography study of 36 exemplars and 5 foils.",
+      "status": "v1.0 draft (2026-12-28, Evolver, on Sasha 10:58 CST)",
+      "when": [
+        {
+          "task": "Make, judge or remake a sign at iconic level: the figure of a Book card, an icon, a section mark, a glyph of the alphabet; or check that many signs read as one script",
+          "at": "before cult-icon W2 and infographic W2 to W5; every sign-first card of the January pilot; quality-bar F4 and F5 on any card or icon"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "changes": "1.0.0 (2026-12-28 11:00 CST): born from the iconography study (docs/02-strategy/research/iconography/, commit 86dab14) on Sasha's words 10:58 CST; thresholds marked to calibrate on the pilot; the infographic delta kept as a PROPOSAL",
+      "file": "docs/templates/iconography.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "improvement-loop",
       "button": "Shipped, reported, learned from",
       "version": "0.1.0",
@@ -954,12 +994,14 @@
         }
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "changes": "2.7.0 · 2026-12-28 11:00 CST: add-only pointer line in M3 to the sign canon, iconography.md; its proposed changes to this file wait for Sasha after the pilot (no rule, module or card changed)",
       "file": "docs/templates/infographic.md",
       "fed_by": [
         "after-session",
         "book-etalon",
         "course-update",
         "holonic-prism",
+        "iconography",
         "quality-bar",
         "session-reflection",
         "spec-handoff"
@@ -1520,7 +1562,7 @@
       "protocol": "etalon/v1",
       "id": "quality-bar",
       "button": "«Прошло планку или нет»",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "calibration",
@@ -1540,7 +1582,7 @@
         "honest-judge"
       ],
       "shift": "Craft (nearest 115)",
-      "summary": "Quality bar («Прошло планку или нет»): ten filters every artifact must pass. Sasha's five (Jobs approval, iconic wholeness, sacred without religion, usability, maximal simplicity) plus five Evolver proposals marked as guesses (truth, craft, aliveness, recognition, one language). Each filter: question, pass test, failure, calibrators. Used as lens 8 of player-walk, as §3b of interface-etalon, and as the gate of the reference page.",
+      "summary": "Quality bar («Прошло планку или нет»): eleven filters every artifact must pass. Sasha's five (Jobs approval, iconic wholeness, sacred without religion, usability, maximal simplicity) plus five Evolver proposals marked as guesses (truth, craft, aliveness, recognition, one language). Each filter: question, pass test, failure, calibrators. Used as lens 8 of player-walk, as §3b of interface-etalon, and as the gate of the reference page.",
       "status": "draft v0.1 (2026-12-28, Evolver, on Sasha 10:38 CST; filters F6–F10 are proposals awaiting Sasha)",
       "when": [
         {
@@ -1549,9 +1591,11 @@
         }
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
-      "changes": "0.1.0 (2026-12-28): born from the first player walk and Sasha's words 09:24–10:38 CST",
+      "changes": "0.2.0 (2026-12-28 10:50 CST): F11 Navigation without loss added as a gate on Sasha 10:47; naming follows docs/canon/glossary.md (village → space → quests and work tools) · 0.1.0 (2026-12-28): born from the first player walk and Sasha's words 09:24–10:38 CST",
       "file": "docs/templates/quality-bar.md",
-      "fed_by": []
+      "fed_by": [
+        "iconography"
+      ]
     },
     {
       "protocol": "etalon/v1",
