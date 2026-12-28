@@ -308,7 +308,7 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 41 draft cards
+### One Act (Theory of Everything) · chapter 6 · 51 draft cards
 Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–25 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §§3, 6 and the plain layer (steps 156–157), with English and Russian explanations and a Spanish summary.
 
@@ -363,6 +363,16 @@ Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §
 - [A Ruler of Twos and Threes](book/one-act/toe-23.png) · step 182 · a ruler marked by twos and threes · status: draft
 - [A Staircase to the Golden Ratio](book/one-act/toe-24.png) · step 183 · stacks of blocks growing by addition · status: draft
 - [Six Stops and Back](book/one-act/toe-25.png) · step 184 · a cord through all six corners · status: draft
+- [A Sign and a Swap](book/one-act/toe-195.png) · step 195 · The two mirror phases could carry opposite values. · status: draft
+- [A Jump or a Path?](book/one-act/toe-196.png) · step 196 · A jump between two isolated states would give a classical bit. · status: draft
+- [How Events Grow](book/one-act/toe-197.png) · step 197 · Branching from one point could follow such a rule. · status: draft
+- [A Part of a Pure Whole](book/one-act/toe-198.png) · step 198 · A mixed state of one cell could be part of a larger pure state. · status: draft
+- [The Ball of Qubit States](book/one-act/toe-199.png) · step 199 · This could describe one cell’s states. It says nothing about the dimension of physical space. · status: draft
+- [Why 120°?](book/one-act/toe-200.png) · step 200 · The three rays could balance this way. · status: draft
+- [One Shared i](book/one-act/toe-201.png) · step 201 · Two acts would need to share one imaginary unit. · status: draft
+- [Two Chains, One Interval](book/one-act/toe-202.png) · step 202 · Two event chains could serve as the act’s clocks. · status: draft
+- [Which Update Comes First?](book/one-act/toe-203.png) · step 203 · We can test a cell rule by running its updates in different orders. · status: draft
+- [Two Arrows of Time](book/one-act/toe-204.png) · step 204 · By analogy, one still centre could give rise to two arrows of time. · status: draft
 
 Private, not in this book (evolver-private-ledger): client book "The Crossing" (Gleb, 62 cards), Gleb's gains (3), cash-flow card.
 
