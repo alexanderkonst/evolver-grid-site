@@ -28,3 +28,5 @@ One line per Lovable message: date, row, mode, credits as Lovable shows them, re
 | 2026-12-27 22:25 | 21 / course_outro_answers table + helper | Build | 48.2 → 46.8 (1.3 daily credits at 0) | supabase migration + src/lib/courseOutroAnswers.ts only (commit daa41e03d); no screen changed, publish not needed |
 | 2026-12-28 00:43 | 34 / shoreline foam drift | Build | 46.6 → 44.1 | VillageMapArt.css only (commit da5a85428); publish started, confirmation not seen; live /village loads |
 | 2026-12-28 02:00 | 34 / waterfall mist drift | Build | 44.1 → 42.4 | VillageMapArt.css only (commit 5206ebb5a); published 02:00 MST, live /village verified |
+
+| 2026-12-28 02:22 | 34 / chest light grows on open | Build | 42.4 → 39.8 | ChestKey.tsx + ChestKey.css only (commit 21de4c59d); published 02:36 MST, /village and /village/waterfall load |
