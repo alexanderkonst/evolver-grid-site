@@ -33,7 +33,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
    - 4.3 Integration and balance (8 cards)
 5. Closing: the system behind it (4 cards)
-6. One Act (Theory of Everything) (0 cards) (92 to make)
+6. One Act (Theory of Everything) (0 cards) (101 to make)
 <!-- book:end toc -->
 
 ### Idea flow
@@ -308,9 +308,10 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 92 draft cards
+### One Act (Theory of Everything) · chapter 6 · 101 draft cards
 Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–25 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §§3, 6 and the plain layer (steps 156–157), with English and Russian explanations and a Spanish summary.
+Steps 159–167 quote the [formalization record](../../01-vision/universal_ontology_formalization.md) and the [plain layer](../../01-vision/universal_ontology_plain.md); each card shows Proved, Our reading and Open in English, then Russian, with a Spanish line.
 Steps 205–214 quote the [formalization record](../../01-vision/universal_ontology_formalization.md) and track open questions from the [hole map](../../01-vision/toe_hole_map.md).
 Steps 215–224 quote the formalization record. The [hole map](../../01-vision/toe_hole_map.md) tracks which questions remain open.
 
@@ -330,6 +331,15 @@ Steps 215–224 quote the formalization record. The [hole map](../../01-vision/t
 - [Eleven Layers](book/one-act/toe-156.png) · step 156 · Like an onion, the chain grows from the inside out. · status: draft
 - [What Holds the Knot?](book/one-act/toe-157.png) · step 157 · The knot keeps its shape by breathing. · status: draft
 - [One Function per Layer](book/one-act/toe-158.png) · step 158 · Each change leaves a quantity we can track. · status: draft
+- [Stillness at the Centre](book/one-act/toe-159.png) · step 159 · Between two equal sources the field is zero, and the lines turn 90°. · status: draft
+- [One Motion, 120° to 0°](book/one-act/toe-160.png) · step 160 · The angle passes 90° once, where axes, edges and volume all balance. · status: draft
+- [Light Appears Twice](book/one-act/toe-161.png) · step 161 · Light is the ray at L3 and the field that carries the turn at L8. · status: draft
+- [A Horn Torus, Two Centres](book/one-act/toe-162.png) · step 162 · A still point and a source may be the same centre. · status: draft
+- [The Top of the Volume](book/one-act/toe-163.png) · step 163 · The octahedron is where the volume stops changing. · status: draft
+- [Two Ways to Breathe](book/one-act/toe-164.png) · step 164 · Two shape modes of the octahedron stand in ratio √2. · status: draft
+- [Breathing Proper](book/one-act/toe-165.png) · step 165 · Twelve equal springs give frequencies 1 : √2 : √3 : 2. · status: draft
+- [An Exam Set in Advance](book/one-act/toe-166.png) · step 166 · We wrote down in advance what DESI DR3 would count as failure. · status: draft
+- [A Form Made by Passing](book/one-act/toe-167.png) · step 167 · The octahedron is the most present form of a continuing cycle. · status: draft
 - [The Flat Star Is Unstable](book/one-act/toe-185.png) · step 185 · A shared rest length can drive the lift. · status: draft
 - [A Ratio Survives a Failed Test](book/one-act/toe-186.png) · step 186 · After removing rescaling, shape errors shrink. · status: draft
 - [The Pulse Overshoots](book/one-act/toe-187.png) · step 187 · The width can settle by alternating sides. · status: draft
