@@ -8,13 +8,19 @@ Source art: `town-hall-restored-v1.png` (the building), `sketch-day-map-v2.png` 
 `night` goes over `map.webp`, `lunar` over `lunar/map.webp`; `VillageMapArt.tsx` picks by the night map it was given. `morning` is not in the issue's list of four but the village has a morning render, so it gets the same layer (otherwise the hall would blink out at dawn).
 
 ## Placement box (frame px, 1024×1024)
-- **Layer box:** x 557–779, y 101–229 (222×128). Same on every light. Also in `town-hall-layer/box.json`.
-- Restored-image silhouette scaled ×0.235; left edge/base of the plinth at (560, 226).
-- **Departures from the sketch (both forced by the shipped renders):** the sketch's box (x 498–770, y 125–277) covers the floating Aether crystal (x 498–557, y 201–261) and the minaret. The hall is narrower (×0.235, not ≈×0.30), starts right of the crystal and ends at y 229, above the minaret's finial (y ≈ 214 at x 682). A soft mask keeps the minaret in front where they touch.
-- Pin: `TOWN_HALL_PIN` (63, 20) in `Village.tsx` is unchanged (it is the hidden custom pin; the canonical `town-hall` pin in `villagePlaces.ts` is (66, 29)). The hall's centre is ≈ x 65, y 15.
+- **Layer box:** x 562–761, y 123–214 (199×91). Same on every light (alpha is shared). Also in `town-hall-layer/box.json`.
+- **Visual centre of the building:** ≈ (662, 168) = 64.6% / 16.4% of the frame, for whoever moves the pin (the pin is not part of this slice).
+- Perspective warp of the restored facade (src rect 95,225–1010,745) onto the quad TL (560,118) TR (764,128) BR (764,224) BL (560,227): seen from above, receding to the right. The hall's lower floors and foot are hidden by the jungle's own crowns, so the visible body ends at y ≈ 214.
+- **Departures from the sketch (both forced by the shipped renders):** the sketch's box (x 498–770, y 125–277) covers the floating Aether crystal (x 498–557, y 201–261) and the minaret. The hall starts right of the crystal and ends above the minaret's finial (y ≈ 205 at x 682). A soft mask keeps the minaret in front where they touch.
 
-## Per light
-Colour is matched to the existing render by gain on the white walls (half from the compound's sunlit walls, half from the minaret's dome), then exposure and tint: day ×0.95, morning ×0.95 with a 10% mix of the local haze colour, golden ×0.9 warm, night ×0.72 cool, lunar greyscale ×0.8. Lit windows keep their amber at night and are dulled by day.
+## Repaint v1 (judge FAIL 2026-12-28 02:50 MST: «pasted, not painted»)
+| Judge point | What the build does |
+|---|---|
+| hard rectangular edges | alpha is cut by a canopy mask shaped by the render's own crown texture (high-pass of the day render), on the foot and both flanks; contact shade and jungle colour on half-transparent pixels, so no straight edge and no pale fog |
+| daylight-flat exposure in a moonlit scene | per-light exposure and cast: night ×0.36 cool blue, lunar ×0.38 greyscale, golden ×0.86 warm, day ×0.90, morning ×0.92; roofline catches the light, lower floors fall into shade |
+| front-on elevation vs aerial perspective | perspective warp (above), 14–18% haze of the local air (sea/hill mix), 8–10% contrast flattening, 0.45 px softness |
+| smeared foliage at the base | source palms, trunk, plinth and steps are not used; the foot is hidden behind the jungle's crowns |
+| no lit windows | windows rebuilt from a clean amber mask, each lit 62–100%, brighter low in the arch, source mullions kept, bloom on the wall; strongest at night and on Lunar, subtle by day |
 
 ## Rebuild and check
 ```
@@ -24,7 +30,7 @@ python3 scripts/village/check_town_hall_layer.py    # exit 0 = pass
 ```
 The check composites each layer over its render and requires: 0 differing pixels outside the box, 0 opaque layer pixels outside the box, a painted building inside, the Aether crystal and the minaret's pale pixels unchanged.
 
-## Known limits (v0, for Sasha's eye)
-- Trees, the bare trunk and palms in the source photo are cut out automatically; where they hid the porch the jungle shows through, so the hall's foot is ragged and fades into the hill.
-- The right tower's eave and the right wall are cut at the source's tree line (a straight edge at x ≈ 779).
-- The restored image is sharper than the map renders; no blur was added.
+## Known limits (for Sasha's eye)
+- The hall is a re-lit photo cut-out, not a new painting: facade detail is the restored image's, softened to the map's sharpness. The porch, steps and palms are not shown (hidden by the canopy).
+- The right tower's eave still ends at the source's tree line; the canopy and jungle colour soften it, a hard look is possible on the Dry clay finish.
+- Pin and tap target are out of scope here (Lovable, `Village.tsx`); the layer is `pointer-events: none`.
