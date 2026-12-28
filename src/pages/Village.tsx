@@ -724,7 +724,7 @@ const Village = () => {
                       "--vl-d": `${-i * 0.55}s`,
                       "--vl-ly": `${p.labelDy ?? 0}px`,
                     } as CSSProperties;
-                    const cls = `vl-pin${p.side === "left" ? " vl-pin--left" : ""}${i === active ? " is-active" : ""}${isNew(p) ? " is-new" : ""}${isRevealed(p) ? " is-reveal" : ""}${isLit(p) ? " is-lit" : ""} vl-light--${lights[i]}`;
+                    const cls = `vl-pin${p.key === "town-hall" ? " vl-pin--town-hall" : ""}${p.side === "left" ? " vl-pin--left" : ""}${i === active ? " is-active" : ""}${isNew(p) ? " is-new" : ""}${isRevealed(p) ? " is-reveal" : ""}${isLit(p) ? " is-lit" : ""} vl-light--${lights[i]}`;
                     return (
                       // Issue #270: a closed pin is aria-disabled (PlaceState's default) and goes nowhere:
                       // no dead arch. It still takes hover and focus, so its «Opens when…» line shows below.
@@ -790,7 +790,9 @@ const Village = () => {
                             ref={(el) => {
                               pinRefs.current[i] = el;
                             }}
-                            className="vl-pin__link"
+                            className={`vl-pin__link${p.key === "town-hall" ? " vl-pin__link--town-hall" : ""}`}
+                            data-testid={p.key === "town-hall" ? "town-hall-building-link" : undefined}
+                            aria-label={p.key === "town-hall" ? t("townHall.pin") : undefined}
                             to={pinHref(p, shown[i])}
                             onMouseEnter={() => select(i)}
                             onFocus={() => select(i)}
@@ -868,6 +870,16 @@ const Village = () => {
             {/* The biological clock (#385): a compact watch in the map's top-right corner; its card
                 (views 2–3, with the player's Moon Focus) drops down over the map. */}
             <MoonDial className="vl-watch" onPush={setClockPush} onTap={() => { setActive(null); clearAirNote(); setMoonSelected(true); }} />
+            {/* On a phone the painted hall sits beneath the dial. This transparent, 44px-minimum door
+                stays above that dial and uses the same localized name and destination as the registry pin. */}
+            {mobile ? (
+              <Link
+                className="vl-town-hall-building-phone"
+                data-testid="town-hall-building-link"
+                to="/village/town-hall"
+                aria-label={t("townHall.pin")}
+              />
+            ) : null}
           </div>
 
           <div className={`vl-foot vl-intro${moonSelected ? " is-moon" : ""}`}>
