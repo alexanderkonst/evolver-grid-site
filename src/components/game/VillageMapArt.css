@@ -183,13 +183,13 @@
 
 @keyframes vl-waterfall-spray-rise {
   0%, 100% {
-    opacity: 0.08;
-    transform: translate3d(0, 4px, 0) scale(0.92);
+    opacity: 0.04;
+    transform: translate3d(0, 4px, 0);
   }
 
   50% {
-    opacity: 0.32;
-    transform: translate3d(3px, -7px, 0) scale(1.05);
+    opacity: 0.12;
+    transform: translate3d(0, -7px, 0);
   }
 }
 
@@ -306,7 +306,7 @@
   }
 
   .vl-waterfall-spray__blob {
-    opacity: 0.18;
+    opacity: 0.08;
     transform: none;
   }
 
