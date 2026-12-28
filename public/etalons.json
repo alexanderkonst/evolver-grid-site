@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 76,
+  "count": 78,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -213,7 +213,7 @@
       "protocol": "etalon/v1",
       "id": "calibration",
       "button": "«Сверить с эталоном»",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "meta-template",
@@ -225,7 +225,8 @@
       "examples": [],
       "feeds": [
         "qa-pass",
-        "roasting"
+        "roasting",
+        "player-walk"
       ],
       "shift": "Craft (nearest 115)",
       "summary": "Calibration («Сверка с эталоном»): testing and QA as return to the etalon. Wizard W1–W7 (object → etalon chain → pre-mortem → machine measure → outsider measure → person measure → close and recalibrate); the chain E0 person · E1 canon · E2 spec · E3 tests · E4 live; finding format with an etalon line; correction at the right level; instrument check; intervals; agent rules; recurring deviations. Parent of qa-pass and roasting for QA. Replaces qa-testing v0",
@@ -515,7 +516,9 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/cult-icon.md",
-      "fed_by": []
+      "fed_by": [
+        "quality-bar"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -545,7 +548,9 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/design-process.md",
-      "fed_by": []
+      "fed_by": [
+        "quality-bar"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -883,7 +888,10 @@
       ],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/honest-judge.md",
-      "fed_by": []
+      "fed_by": [
+        "player-walk",
+        "quality-bar"
+      ]
     },
     {
       "protocol": "etalon/v1",
@@ -952,6 +960,7 @@
         "book-etalon",
         "course-update",
         "holonic-prism",
+        "quality-bar",
         "session-reflection",
         "spec-handoff"
       ]
@@ -1040,7 +1049,7 @@
       "protocol": "etalon/v1",
       "id": "interface-etalon",
       "button": "Any product as one tree you can touch",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": "Aleksandr Konstantinov",
       "license": "CC BY-NC-SA 4.0",
       "parent": "conceptual-architecture",
@@ -1057,11 +1066,12 @@
           "task": "Turn a product's conceptual architecture into one tree a person can touch"
         }
       ],
-      "changes": "0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed",
+      "changes": "0.3.0 (2026-12-28, Evolver, add-only, on Sasha 09:24–09:26 MST): §3b the Jobs filter, seven pass/fail lines drawn from the 2026-12-28 player walk; no existing line changed · 0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed",
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/interface-etalon.md",
       "fed_by": [
-        "conceptual-architecture"
+        "conceptual-architecture",
+        "quality-bar"
       ]
     },
     {
@@ -1394,6 +1404,41 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "player-walk",
+      "button": "«Пройти игру как игрок»",
+      "version": "1.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "calibration",
+      "etalon": "The whole site walked station by station as a player, every break, ugliness, dead end and drift from what we wanted written so that the best fixes are obvious and ready to build",
+      "calibration": "Every station is reached by taps from the one before; every finding quotes what was seen, names the etalon line it breaks and the root cause it belongs to; the backlog fixes the most findings per unit of work, first-minutes first",
+      "attunement": "Walk as a stranger, record like an engineer, rank like an owner",
+      "input": "The live site (findyourtoptalent.com) at one frozen bundle, the player path map (§2), the etalon lines of each station (GoBY, roadmap row contracts, module-form, cult-icon), the personas (§4)",
+      "output": "One walk folder: station cards, findings table (CSV), root-cause clusters, experience arc, scores, and an issue-ready backlog ranked by value per effort; a one-screen report to Sasha",
+      "examples": [],
+      "feeds": [
+        "qa-pass",
+        "roasting",
+        "honest-judge"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "Player walk («Пройти игру как игрок»): the whole site walked step by step as a player, as several personas, at phone and desktop, in EN/RU/ES. Wizard P1–P9 (freeze → map → walk → station cards → seven lenses → clusters and root causes → experience arc and cult coherence → ranked backlog → report and recalibrate). Child of calibration; it grew out of calibration §6 (outsider charter) and the skill scout-playtest-review. Output is built for implementation: one finding = one row, one root cause = one fix, one fix = one issue-ready spec.",
+      "status": "draft v1 (2026-12-28, Evolver, on Sasha's ask 09:08 MST)",
+      "when": [
+        {
+          "task": "Walk the whole live site (or a large part of it) as a player and find what is broken, ugly, confusing, off-intent or off-cult, recorded so that the improvements can be built optimally",
+          "at": "after a big build wave, before any announcement, and whenever Sasha says the site feels wrong"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/player-walk.md",
+      "fed_by": [
+        "calibration",
+        "quality-bar"
+      ]
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "product-map",
       "button": "Your whole business on one map",
       "version": "0.1.0",
@@ -1448,7 +1493,8 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/qa-pass.md",
       "fed_by": [
-        "calibration"
+        "calibration",
+        "player-walk"
       ]
     },
     {
@@ -1468,6 +1514,43 @@
       "feeds": [],
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/qa-testing.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
+      "id": "quality-bar",
+      "button": "«Прошло планку или нет»",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "calibration",
+      "etalon": "Every screen, page, card and flow is judged by one short list of filters that together mean «Jobs would ship it, it is iconic, it feels sacred without religion, anyone can use it, and nothing can be removed»",
+      "calibration": "Each filter is a question with an observable pass test and a named failure; a thing passes only when every filter scores 4 or 5 and the gates (F1 Focus, F2 Simplicity, F3 Usability) score 5",
+      "attunement": "Holy, simple, unmistakable",
+      "input": "One object (a screen, a page, a card, a flow, the whole site) and, when it exists, the reference page",
+      "output": "A scorecard: each filter 1–5 with the one thing to cut or change, a pass / not-yet verdict, and the line to the reference page",
+      "examples": [],
+      "feeds": [
+        "player-walk",
+        "interface-etalon",
+        "design-process",
+        "infographic",
+        "cult-icon",
+        "roasting",
+        "honest-judge"
+      ],
+      "shift": "Craft (nearest 115)",
+      "summary": "Quality bar («Прошло планку или нет»): ten filters every artifact must pass. Sasha's five (Jobs approval, iconic wholeness, sacred without religion, usability, maximal simplicity) plus five Evolver proposals marked as guesses (truth, craft, aliveness, recognition, one language). Each filter: question, pass test, failure, calibrators. Used as lens 8 of player-walk, as §3b of interface-etalon, and as the gate of the reference page.",
+      "status": "draft v0.1 (2026-12-28, Evolver, on Sasha 10:38 CST; filters F6–F10 are proposals awaiting Sasha)",
+      "when": [
+        {
+          "task": "Judge whether a screen, page, card or flow is good enough to ship or to become a reference",
+          "at": "every player walk station, every design step 4 (polish and approval), every infographic before the Book, before any announcement"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "changes": "0.1.0 (2026-12-28): born from the first player walk and Sasha's words 09:24–10:38 CST",
+      "file": "docs/templates/quality-bar.md",
       "fed_by": []
     },
     {
@@ -1501,7 +1584,9 @@
         "holonavigation",
         "holonic-seeing",
         "integral-synthesis",
-        "meta-template"
+        "meta-template",
+        "player-walk",
+        "quality-bar"
       ]
     },
     {
