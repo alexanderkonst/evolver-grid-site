@@ -1,6 +1,6 @@
 # Inspirited Leadership · Outro script (≤ 2 min spoken)
 
-> **DRAFT, unsigned.** Row 21 slice 4 (#1049) · [course-packaging.md](../../templates/course-packaging.md) §4. Sasha signs the shift and both scripts before recording. Pair file: [intro-script.md](./intro-script.md).
+> **DRAFT, unsigned.** Row 21 slice 4 (#1049); shift aligned 2026-12-28, row 36a ([audit](./audit-2026-12-28.md)) · [course-packaging.md](../../templates/course-packaging.md) §4. Sasha signs the shift and both scripts before recording. Pair file: [intro-script.md](./intro-script.md).
 
 **Course:** [Inspirited Leadership](../../08-content/inspirited_leadership_course.md) §§1–4, Integral Mystery School Level 2, [Training 2 of 5](../../specs/shop/trainings-bundles.md).
 
@@ -12,11 +12,11 @@
 
 ## 1. The shift, rule 11
 
-Proposed wording and translations *(guess)* based on the four-line closing rite. Use the same line in both videos.
+**Shift line: draft, Evolver** (2026-12-28, roadmap row 36a), until Sasha signs. Word for word the line on the skill tree (`courseShifts` in `src/data/skillTrees.ts`) and in the Intro block on the course page; the course card carries its short form (`courseSales.ts`). Use the same line in both videos.
 
-- **RU:** Когда я выбираю проект · Было: мог сказать, что меня вдохновляет · Стало: могу назвать свою роль в проекте, который отвечает моей миссии, и свой первый шаг.
-- **EN:** When I choose a project · Before: I could say what inspired me · After: I can name my role in a project that fits my mission and my first step.
-- **ES:** Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo nombrar mi papel en un proyecto acorde con mi misión y el primer paso que voy a dar.
+- **RU:** Когда выбираю проект · Было: мог назвать, что меня вдохновляет · Стало: могу назвать свою роль и первый шаг в проекте по моей миссии.
+- **EN:** When choosing a project · Before: I could say what inspired me · Now: I can name my role and first step in a project that fits my mission.
+- **ES:** Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo definir mi papel y mi primer paso en un proyecto afín a mi misión.
 
 ## 2. The Outro script
 
@@ -28,7 +28,7 @@ Proposed wording and translations *(guess)* based on the four-line closing rite.
 
 В On Mission ты изучил карту. В третьей строке назови область и миссии, которые тебя зовут. В The Activation ты спросил себя, что тебе предстоит вести. В четвёртой строке укажи проект или людей, которых хочешь найти, и свой первый шаг.
 
-Когда я выбираю проект · Было: мог сказать, что меня вдохновляет · Стало: могу назвать свою роль в проекте, который отвечает моей миссии, и свой первый шаг.
+Когда выбираю проект · Было: мог назвать, что меня вдохновляет · Стало: могу назвать свою роль и первый шаг в проекте по моей миссии.
 
 Насколько тебе уже удаётся назвать эту роль и первый шаг? Оцени от 1 до 10. Один — пока нет, десять — уже получается.
 
@@ -44,7 +44,7 @@ In One Word you recalled showing someone the way. In Four Archetypes you divided
 
 In On Mission you explored the map. On line three, name the focus area and missions that call you. In The Activation you asked what you’re here to lead. On line four, name a project or group you want to find and your first step.
 
-When I choose a project · Before: I could say what inspired me · After: I can name my role in a project that fits my mission and my first step.
+When choosing a project · Before: I could say what inspired me · Now: I can name my role and first step in a project that fits my mission.
 
 How well can you name that role and first step? Rate yourself from 1 to 10. One means “not yet” and ten means “I can do it now.”
 
@@ -60,7 +60,7 @@ En One Word recordaste cómo orientaste a alguien. En Four Archetypes repartiste
 
 En On Mission exploraste el mapa. En la tercera línea, anota el área y las misiones que te atraen. En The Activation te preguntaste qué has venido a liderar. En la cuarta, escribe qué proyecto o grupo quieres encontrar y cuál será tu primer paso.
 
-Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo nombrar mi papel en un proyecto acorde con mi misión y el primer paso que voy a dar.
+Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo definir mi papel y mi primer paso en un proyecto afín a mi misión.
 
 ¿Hasta qué punto puedes nombrar ese papel y el primer paso? Puntúate del 1 al 10. Uno significa «todavía no» y diez, «ya puedo hacerlo».
 

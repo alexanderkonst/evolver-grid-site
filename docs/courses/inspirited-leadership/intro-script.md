@@ -1,6 +1,6 @@
 # Inspirited Leadership · Intro script (≤ 2 min spoken)
 
-> **DRAFT, unsigned.** Row 21 slice 4 (#1049) · [course-packaging.md](../../templates/course-packaging.md) §3. Sasha signs the shift and both scripts before recording. Pair file: [outro-script.md](./outro-script.md).
+> **DRAFT, unsigned.** Row 21 slice 4 (#1049); shift aligned 2026-12-28, row 36a ([audit](./audit-2026-12-28.md)) · [course-packaging.md](../../templates/course-packaging.md) §3. Sasha signs the shift and both scripts before recording. Pair file: [outro-script.md](./outro-script.md).
 
 **Course:** [Inspirited Leadership](../../08-content/inspirited_leadership_course.md) §§1–4, Integral Mystery School Level 2, [Training 2 of 5](../../specs/shop/trainings-bundles.md).
 
@@ -12,11 +12,11 @@
 
 ## 1. The shift, rule 11
 
-Proposed wording and translations *(guess)* based on the four-line closing rite. Use the same line in both videos.
+**Shift line: draft, Evolver** (2026-12-28, roadmap row 36a), until Sasha signs. Word for word the line on the skill tree (`courseShifts` in `src/data/skillTrees.ts`) and in the Intro block on the course page; the course card carries its short form (`courseSales.ts`). Use the same line in both videos.
 
-- **RU:** Когда я выбираю проект · Было: мог сказать, что меня вдохновляет · Стало: могу назвать свою роль в проекте, который отвечает моей миссии, и свой первый шаг.
-- **EN:** When I choose a project · Before: I could say what inspired me · After: I can name my role in a project that fits my mission and my first step.
-- **ES:** Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo nombrar mi papel en un proyecto acorde con mi misión y el primer paso que voy a dar.
+- **RU:** Когда выбираю проект · Было: мог назвать, что меня вдохновляет · Стало: могу назвать свою роль и первый шаг в проекте по моей миссии.
+- **EN:** When choosing a project · Before: I could say what inspired me · Now: I can name my role and first step in a project that fits my mission.
+- **ES:** Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo definir mi papel y mi primer paso en un proyecto afín a mi misión.
 
 ## 2. The steps, from the course outline
 
@@ -35,7 +35,7 @@ Show the author at the opening and first practice. Show each step title as spoke
 
 Я Александр Константинов. Тебя вдохновляет проект. А что именно ты хочешь в нём вести? На курсе «Одухотворённое лидерство» мы запишем ответ в четыре строки, чтобы стало ясно, с кем и как начать.
 
-Когда я выбираю проект · Было: мог сказать, что меня вдохновляет · Стало: могу назвать свою роль в проекте, который отвечает моей миссии, и свой первый шаг.
+Когда выбираю проект · Было: мог назвать, что меня вдохновляет · Стало: могу назвать свою роль и первый шаг в проекте по моей миссии.
 
 One Word. Вспомни, как ты показывал кому-то дорогу. Где в этом простом поступке встречаются вдохновение и лидерство?
 
@@ -53,7 +53,7 @@ The Activation. После трёхчастного дыхания спроси 
 
 I’m Aleksandr Konstantinov. A project inspires you. What would you like to lead in it? In Inspirited Leadership, you’ll put your answer in four lines so you know who to look for and how to start.
 
-When I choose a project · Before: I could say what inspired me · After: I can name my role in a project that fits my mission and my first step.
+When choosing a project · Before: I could say what inspired me · Now: I can name my role and first step in a project that fits my mission.
 
 One Word. Think of a time you showed someone the way. Where did spirit and leadership meet in that moment?
 
@@ -71,7 +71,7 @@ Open We All Lead. Who did you guide this week? At the end, you’ll rate the shi
 
 Soy Aleksandr Konstantinov. Un proyecto te inspira. ¿Qué te gustaría liderar en él? En Inspirited Leadership vas a escribir tu respuesta en cuatro líneas para saber a quién buscar y cómo empezar.
 
-Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo nombrar mi papel en un proyecto acorde con mi misión y el primer paso que voy a dar.
+Cuando elijo un proyecto · Antes: podía decir qué me inspiraba · Ahora: puedo definir mi papel y mi primer paso en un proyecto afín a mi misión.
 
 One Word. Recuerda una vez que le mostraste el camino a alguien. ¿Cómo se unieron el espíritu y el liderazgo en ese momento?
 

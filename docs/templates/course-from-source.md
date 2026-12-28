@@ -18,6 +18,7 @@ summary: "A mini-course (modules, 90–120 s episodes, NotebookLM Video Overview
 status: "in use (Activate Your Dormant Potential; Consciousness Meets Science draft); production line folded in 2026-10-27"
 when:
   - task: "Mini-course from a body of work"
+changes: "add-only 2026-12-28 (roadmap row 36a, no version bump): Applications 6 status (v1.0.1, audit link); new Applications lines: the first course as the example, 7. the ten YouTube trainings"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Mini-Training Constructor (Course-from-Source Template)
@@ -118,8 +119,10 @@ enrich: "Update whatever etalon you touch wherever you see a potential for enric
 - 3. **Activation of Inner Vision** (advanced micro-course from the /27 paper, unlocks after Integral Mystery School; 3 modules, 9 episodes, draft): [activation_of_inner_vision_course.md](../08-content/activation_of_inner_vision_course.md).
 - 4. **Micro-courses on Uniqueness and Professional Development** (backlog, 13 candidates of 1–3 episodes, each a power-up for one Gift Path boss; pricing note inside): [VIDEO_PRODUCTION_PLAN.md](../08-content/VIDEO_PRODUCTION_PLAN.md) → Application 4.
 - 5. **Nature · Aligns You With Natural Rhythms** (from the Equilibrium manual and holonic_cycles; 6 parts, 12 micro-modules; live v1.0, signed by Sasha, 12 videos + 12 cards on /grow/nature): [nature_mini_training.md](../08-content/nature_mini_training.md).
-- 6. **Inspirited Leadership · Unites Spirit and Leadership in You** (mini-training of Integral Mystery School L2, Training 2, from Sasha's workshop transcript; 4 modules, 13 micro-modules; v1.0 texts, videos TBD; 2026-12-11): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md).
+- 6. **Inspirited Leadership · Unites Spirit and Leadership in You** (mini-training of Integral Mystery School L2, Training 2, from Sasha's workshop transcript; 4 modules, 13 micro-modules; v1.0 texts 2026-12-11; v1.0.1 2026-12-28, 11 of 13 videos up, audited against the course etalons and the first course: [audit](../courses/inspirited-leadership/audit-2026-12-28.md)): [inspirited_leadership_course.md](../08-content/inspirited_leadership_course.md).
 
+- **First course = the example** (Sasha, 2026-12-28: «пользоваться примером самого первого нашего курса»): our first course is Activate Your Dormant Potential, now «Your Unfolding Potential» (first data file, `8e1e055`, 2026-10-26). Each new mini-training is checked against it: free or priced by Sasha, one start button, a welcome and a closing step (now the Intro and Outro videos of [course-packaging.md](./course-packaging.md)), a version line naming its sources, RU and ES header, a card series.
+- 7. **The ten YouTube trainings** (Founder Academy L1 ×5, Integral Mystery School L2 ×5; row 36a): list and order in [trainings-bundles.md](../specs/shop/trainings-bundles.md) §4; Inspirited Leadership (6.) is the first of them.
 ---
 
 ## Genealogy

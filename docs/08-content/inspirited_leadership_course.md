@@ -2,7 +2,7 @@
 
 > **Added:** 2026-12-11 · mini-training of **Integral Mystery School, Level 2** (Training 2) · EN · built by Hark on Sasha's brief of 2026-12-11 20:54 MST («сделаем курс на платформе из моего воркшопа Inspirited Leadership… бери и делай»); his yes to ship, 20:57 MST («даю свое да, просто делай»).
 > **Template:** [course-from-source.md](../templates/course-from-source.md) (11 steps) · [course-as-app.md](../templates/course-as-app.md) (the shift loop) · [course-landing.md](../templates/course-landing.md) · [module-form.md](../templates/module-form.md) §12 (copy law) · icon: [apps/leadership.card.yaml](../assets/infographics/apps/leadership.card.yaml) (Icons v6 family).
-> **Status:** v1.0 texts ready for NotebookLM; videos TBD (all `youtubeId` = `TBD-…`), so `/grow/inspirited-leadership` shows the contents until the first video is uploaded. Course name RU: «Одухотворённое лидерство».
+> **Status (2026-12-28):** course v1.0.1; 11 of 13 episode videos are up and `/grow/inspirited-leadership` is the player; `L02E02` and `L03E02` in production. Intro block and Outro form live (row 21); Intro/Outro videos not made (scripts drafted, unsigned). Shift line: draft, Evolver. Audit against the etalons: [audit-2026-12-28.md](../courses/inspirited-leadership/audit-2026-12-28.md) (row 36a). *(The status as of 2026-12-11 was: texts ready, all videos TBD.)* Course name RU: «Одухотворённое лидерство».
 > **Approved by Sasha (2026-12-11 22:02 MST, «да на все»):** the logo (Icons v6, breath spiral into a gold ray) and the course as merged. His next steps: Lovable publish, 13 NotebookLM videos with YouTube ids, price (waitlist for now), the [added] lines.
 
 ## How to read this file
@@ -284,26 +284,27 @@ Explainer 16:9, Custom style: night-blue ground slowly turning toward dawn; one 
 | L04E01 | Reality surfing; inspirited leadership as aligned roles in aligned projects; three-part breath and the question "what am I here to lead?". |
 
 ## 8. Production tracker (v1.0)
-| Code | Notebook | Video | YouTube (unlisted, playlist "Inspirited Leadership") | Infographic |
-|---|---|---|---|---|
-| L01E01 | | | | |
-| L01E02 | | | | |
-| L01E03 | | | | |
-| L02E01 | | | | |
-| L02E02 | | | | |
-| L02E03 | | | | |
-| L02E04 | | | | |
-| L03E01 | | | | |
-| L03E02 | | | | |
-| L03E03 | | | | |
-| L03E04 | | | | |
-| L03E05 | | | | |
-| L04E01 | | | | |
+| Code | Video (as of 2026-12-28) | Infographic |
+|---|---|---|
+| L01E01 | up (unlisted) | not made |
+| L01E02 | up (unlisted) | not made |
+| L01E03 | up (unlisted) | not made |
+| L02E01 | up (unlisted) | not made |
+| L02E02 | in production | not made |
+| L02E03 | up (unlisted) | not made |
+| L02E04 | up (unlisted) | not made |
+| L03E01 | up (unlisted) | not made |
+| L03E02 | in production | not made |
+| L03E03 | up (unlisted) | not made |
+| L03E04 | up (unlisted) | not made |
+| L03E05 | up (unlisted) | not made |
+| L04E01 | up (unlisted) | not made |
 
-After upload: put each id into `src/data/courses/inspiritedLeadership.ts` (replace `TBD-…`); the page switches from contents to the player by itself. Each new video id is a patch bump per course-from-source §Versioning only if copy changes; filling ids is not a version change.
+YouTube ids live only in `src/data/courses/inspiritedLeadership.ts` (one source; this table holds status, not ids). After upload: put each id there (replace `TBD-…`); the page switches from contents to the player by itself. Each new video id is a patch bump per course-from-source §Versioning only if copy changes; filling ids is not a version change.
 
 ## 9. Platform (what is wired)
-- Data: `src/data/courses/inspiritedLeadership.ts` (version 1.0, level Intermediate, category General: proposals for Sasha).
+- Data: `src/data/courses/inspiritedLeadership.ts` (version 1.0.1 since 2026-12-28, level Intermediate, category General: proposals for Sasha).
+- Packaging (row 21): Intro block `CourseIntro` (goal, shift, steps, order) and Outro form (1–10 + own words, saved); shift on the skill tree (`courseShifts`, line uniqueness). Video slots and one shift line in the Outro: issue #1075.
 - Page: `/grow/inspirited-leadership` → `src/pages/InspiritedLeadership.tsx` (contents until the first video, then `CoursePage`).
 - Landing: `/academy/inspirited-leadership` (entry in `src/data/courseSales.ts`, registry in `src/data/modules.ts`, `place: "academy"`).
 - Academy: a line under Integral Mystery School in `AcademyPath.tsx` (`NEXT_COURSES`).
@@ -319,7 +320,11 @@ After upload: put each id into `src/data/courses/inspiritedLeadership.ts` (repla
 - Price and placement: shown as part of Integral Mystery School Level 2, no price, waitlist until videos exist.
 - Level (Intermediate) and category (General) are proposals.
 - The third activation question is cut off in the recording ("who is your…"); the course uses the two that are audible.
-- RU and ES versions not written.
+- RU and ES versions not written (episode titles, card and course header exist in RU and ES since 2026-12-28; episode texts are English).
+- Sign the shift line (draft, Evolver, 2026-12-28): «When choosing a project · Before: I could say what inspired me · Now: I can name my role and first step in a project that fits my mission».
+- Price and the landing button: the page plays 11 episodes free while the landing shows a waitlist and the registry «Coming Soon» (audit gap 8). Evolver's recommendation: «Start the mini-training», free, until the price is set.
+- Sign the Intro and Outro scripts ([intro](../courses/inspirited-leadership/intro-script.md), [outro](../courses/inspirited-leadership/outro-script.md)) and record them on camera.
 
 ## Changelog
 - 1.0 (2026-12-11): first version: 4 modules, 13 micro-modules, texts, NotebookLM inputs, icon, platform contents page.
+- 1.0.1 (2026-12-28, row 36a): copy patch: course header in RU and ES, lead without a typed count, card shift = short form of the skill-tree line (draft, Evolver), Academy note no longer says «videos in production»; this file's status and tracker updated; audit against the five course etalons and the first course.
