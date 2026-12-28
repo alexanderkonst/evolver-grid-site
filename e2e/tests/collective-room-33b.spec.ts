@@ -63,7 +63,7 @@ for (const [locale, { collectiveRoom: room }] of Object.entries(LOCALES)) {
       const link = empty.getByRole("link", { name: room.find });
       await expect(link).toBeVisible();
       expect(await link.evaluate((el) => el.tagName)).toBe("A");
-      await expect(link).toHaveAttribute("href", "/game/collaborate/matches");
+      await expect(link).toHaveAttribute("href", "/village/coworking");
       // A guest has no collective: no demo members, so no chip either.
       await expect(page.getByTestId("collectives-example-chip")).toHaveCount(0);
 

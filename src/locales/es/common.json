@@ -24,6 +24,9 @@
     "forum": "Abrir el foro común",
     "empty": "Los colectivos se reúnen aquí. Los socios se buscan en Co-working.",
     "pin": "Casa de colectivos",
+    "membersNone": "Aún no hay miembros. Los fundadores aparecen aquí cuando se forma un colectivo.",
+    "buildNone": "Aún no hay línea de construcción. Aparece aquí cuando el colectivo nombra lo que construye.",
+    "chatNone": "El chat común vive en el foro.",
     "find": "Buscar socios en Co-working",
     "guide": "Estamos creando una guía de talleres locales.",
     "maya": {

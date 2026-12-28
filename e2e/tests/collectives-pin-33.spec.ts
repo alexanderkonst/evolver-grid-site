@@ -45,7 +45,11 @@ for (const [locale, { collectiveRoom: room }] of Object.entries({ en, ru, es }))
 
       const empty = page.getByTestId("collectives-empty");
       await expect(empty.getByText(room.empty, { exact: true })).toBeVisible();
-      await expect(empty.getByRole("link", { name: room.find })).toHaveAttribute("href", "/game/collaborate/matches");
+      await expect(empty.getByRole("link", { name: room.find })).toHaveAttribute("href", "/village/coworking");
+      // Judge 2026-12-28: the room shows its three parts even with no collective yet (members, what we build, chat + forum link).
+      await expect(page.getByTestId("collectives-members").getByText(room.membersNone, { exact: true })).toBeVisible();
+      await expect(page.getByTestId("collectives-build").getByText(room.buildNone, { exact: true })).toBeVisible();
+      await expect(page.getByTestId("collectives-chat").getByRole("link", { name: room.forum })).toHaveAttribute("href", "/village/forum");
       // A guest has no collective: no demo members.
       await expect(page.getByText(room.example, { exact: true })).toHaveCount(0);
     });

@@ -24,6 +24,9 @@
     "forum": "Open the shared forum",
     "empty": "Collectives gather here. Partners are found in Co-working.",
     "pin": "Collectives house",
+    "membersNone": "No members yet. Founders show up here once a collective forms.",
+    "buildNone": "No build line yet. It shows here once the collective names what it builds.",
+    "chatNone": "The shared chat lives in the forum.",
     "find": "Find partners in Co-working",
     "guide": "We’re making a guide to local workshops.",
     "maya": {
