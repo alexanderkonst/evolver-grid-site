@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: quality-bar
 button: "«Прошло планку или нет»"
-version: 0.3.0
+version: 0.3.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: calibration
@@ -20,7 +20,7 @@ when:
   - task: "Judge whether a card, screen, flow or the whole site is good enough to ship or to become a reference"
     at: "every player walk station, design step 4 (polish and approval), every Book card before the Book, before any announcement"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
-changes: "0.3.0 (2026-12-28 11:15 CST): second pass after a roast (Sasha 10:55: «Сделай прожарку результата, а потом еще один проход»): counts and gates made consistent (four gates incl. F11; F6–F10 accepted, tags removed); IDs prefixed QB-; checks vs judged filters, 4 defined, severities mapped to calibration; one defect, one filter with an owner line per filter; sharper observable tests (blur, cover, strike, crop, tree, grayscale); F5 made a kitsch check plus judged presence with anchors; 1/3/5 anchors from the 2026-12-28 walk; scoring per kind (card via iconography, screen, flow, whole site); 60-second glance first; walk evidence moved into anchors; agreement test as adoption gate · 0.2.0 (10:50): F11 Navigation gate · 0.1.0 (10:45): born"
+changes: "0.3.1 (2026-12-28 11:30 CST): §7 decided by Sasha 11:26 («Сначала я задаю планку, потом ты учишься имитировать.»): he sets the QB-F5 bar, Evolver learns to imitate; QB-F6 and QB-F10 hard · 0.3.0 (2026-12-28 11:15 CST): second pass after a roast (Sasha 10:55: «Сделай прожарку результата, а потом еще один проход»): counts and gates made consistent (four gates incl. F11; F6–F10 accepted, tags removed); IDs prefixed QB-; checks vs judged filters, 4 defined, severities mapped to calibration; one defect, one filter with an owner line per filter; sharper observable tests (blur, cover, strike, crop, tree, grayscale); F5 made a kitsch check plus judged presence with anchors; 1/3/5 anchors from the 2026-12-28 walk; scoring per kind (card via iconography, screen, flow, whole site); 60-second glance first; walk evidence moved into anchors; agreement test as adoption gate · 0.2.0 (10:50): F11 Navigation gate · 0.1.0 (10:45): born"
 ---
 # Quality bar: pass or not yet («Прошло планку или нет»)
 
@@ -94,13 +94,14 @@ Anchors are first readings from the 2026-12-28 walk, one rater; they become a sc
 - Reading «sacred» as decoration (gold, glow, symbols). It comes from threshold, emptiness, attention and truth.
 - Scoring one defect three times; scoring without a quote; inventing a stricter metric than the bar.
 
-## 7. Open for Sasha
-1. **QB-F5 arbiter:** when two scorers disagree on «sacred», does your taste decide (and must a reference page get your 5 on QB-F5), or may Evolver decide from the anchor sheet?
-2. **Truth and one language as hard pass/fail:** one false claim or one untranslated string means not yet. This follows from their own tests and makes them gate-like.
-3. Which page becomes the reference, once your menu, hero's path and map of spaces are written.
+## 7. Decided by Sasha
+Sasha, 2026-12-28 11:26 CST, verbatim, answering «who decides on sacred, and does one false claim or one untranslated string mean not yet?»: «И то и другое. Сначала я задаю планку, потом ты учишься имитировать.» Status: decided (his).
+1. **QB-F5 arbiter:** Sasha sets the bar first. His scores on QB-F5 (and his word on any reference page) become the anchors; Evolver learns to score like him from those anchors and scores alone only once the agreement test (§8) shows it matches him. Until then, a disputed QB-F5 goes to Sasha.
+2. **Truth and one language are hard:** one false claim (QB-F6) or one string outside the reader's language or the canon (QB-F10) = not yet.
+3. Open: which page becomes the reference, once his menu, hero's path and map of spaces are written.
 
 ## 8. Adoption test (agreement)
-Build the anchor sheet: screenshots from the 2026-12-28 walk for levels 1, 3 and 5 of each judged filter. A cold agent and one human score the same 3 screens independently on this bar. v0.3 is adopted when they agree within 1 point on every filter *(the 1-point limit is a guess to calibrate)*. If they differ by 2 or more, re-score against the sheet; remaining disagreement goes to the arbiter (§7.1).
+Build the anchor sheet: screenshots from the 2026-12-28 walk for levels 1, 3 and 5 of each judged filter. A cold agent and one human score the same 3 screens independently on this bar. v0.3 is adopted when they agree within 1 point on every filter *(the 1-point limit is a guess to calibrate)*. If they differ by 2 or more, re-score against the sheet; remaining disagreement goes to Sasha (§7.1); his score becomes an anchor.
 
 ## Library of results
 | Date | Run | Shift check | Template change |
