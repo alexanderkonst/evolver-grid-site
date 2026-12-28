@@ -77,11 +77,11 @@ SRC_WALL_BOXES = [(420, 460, 470, 480), (120, 470, 200, 520), (430, 300, 540, 32
 #   win       : emissive window colour (RGB 0-255), win_gain: how lit, bloom: halo strength
 #   gray      : 1 = greyscale (Lunar map)
 LOOK = {
-    "morning": dict(exposure=0.92, ramp=0.22, cool=(1.0, 0.98, 0.97), haze=0.16, flat=0.10, win=(255, 214, 150), win_gain=0.55, bloom=0.10, gray=0),
-    "day": dict(exposure=0.90, ramp=0.22, cool=(0.99, 1.0, 1.01), haze=0.14, flat=0.08, win=(255, 224, 170), win_gain=0.45, bloom=0.06, gray=0),
-    "golden": dict(exposure=0.86, ramp=0.30, cool=(1.0, 0.97, 0.92), haze=0.15, flat=0.10, win=(255, 196, 112), win_gain=0.75, bloom=0.16, gray=0),
-    "night": dict(exposure=0.36, ramp=0.50, cool=(0.80, 0.92, 1.15), haze=0.18, flat=0.10, win=(255, 196, 106), win_gain=1.0, bloom=0.30, gray=0),
-    "lunar": dict(exposure=0.38, ramp=0.50, cool=(1, 1, 1), haze=0.16, flat=0.10, win=(255, 236, 196), win_gain=1.0, bloom=0.30, gray=1),
+    "morning": dict(exposure=0.92, ramp=0.22, cool=(1.0, 0.98, 0.97), haze=0.10, flat=0.04, win=(255, 214, 150), win_gain=0.55, bloom=0.10, gray=0),
+    "day": dict(exposure=0.86, ramp=0.22, cool=(1.0, 1.0, 1.0), haze=0.10, flat=0.04, win=(255, 224, 170), win_gain=0.45, bloom=0.06, gray=0),
+    "golden": dict(exposure=0.86, ramp=0.28, cool=(1.0, 0.92, 0.78), haze=0.10, flat=0.04, win=(255, 196, 112), win_gain=0.75, bloom=0.16, gray=0),
+    "night": dict(exposure=0.24, ramp=0.50, cool=(0.78, 0.92, 1.18), haze=0.05, flat=0.04, win=(255, 196, 106), win_gain=1.0, bloom=0.30, gray=0),
+    "lunar": dict(exposure=0.26, ramp=0.50, cool=(1, 1, 1), haze=0.05, flat=0.04, win=(255, 236, 196), win_gain=1.0, bloom=0.30, gray=1),
 }
 
 
@@ -186,13 +186,18 @@ def tower_mask():
 
 # ---------------------------------------------------------------- canopy: the jungle in front of the hall's foot and flanks
 def canopy_mask(alpha_b):
-    """1 where the jungle's crowns hide the building. Shape follows the render's own crown texture (day render)."""
+    """1 where the jungle's crowns hide the building. Shape follows the render's own crown texture (day render):
+    leaf-sized clumps (hard-ish edges, not a blur) on the foot and flanks, a leafy fringe all round (roofline too),
+    and a few creeper/leaf clumps across the wall."""
     x0, y0, x1, y1 = ROI
     day = np.asarray(Image.open(BASES["day"]).convert("RGB")).astype(np.float32)[y0:y1, x0:x1]
     lum = luminance(day)
     hp = lum - cv2.GaussianBlur(lum, (0, 0), 7)  # crowns: bright tops, dark gaps
     hp = np.clip(hp / (np.abs(hp).max() * 0.5 + 1e-6), -1, 1)
+    hf = lum - cv2.GaussianBlur(lum, (0, 0), 2.2)  # leaf clumps
+    hf = np.clip(hf / (np.abs(hf).max() * 0.45 + 1e-6), -1, 1)
     noise = fbm(lum.shape, 7) - 0.5
+    noise2 = fbm(lum.shape, 21, octaves=((4, 1.0), (9, 0.7), (18, 0.4))) - 0.5
     ys, xs = np.nonzero(alpha_b > 0.4)
     top, bot = ys.min(), ys.max()
     left_e, right_e = xs.min(), xs.max()
@@ -200,18 +205,26 @@ def canopy_mask(alpha_b):
     xx = np.ones((lum.shape[0], 1), np.float32) * np.arange(lum.shape[1], dtype=np.float32)[None, :]
     height = bot - top
     # bottom: from 52% of the height down, the jungle rises; the foot is fully hidden near the cut
-    v_bottom = (yy - (top + 0.66 * height)) / (0.30 * height)
+    v_bottom = (yy - (top + 0.60 * height)) / (0.30 * height)
     # flanks: the leftmost/rightmost 14% of the width is in leaves, more so lower down
     wdt = right_e - left_e
-    side = np.maximum((left_e + 0.20 * wdt - xx) / (0.20 * wdt), (xx - (right_e - 0.16 * wdt)) / (0.16 * wdt))
+    side = np.maximum((left_e + 0.22 * wdt - xx) / (0.22 * wdt), (xx - (right_e - 0.18 * wdt)) / (0.18 * wdt))
     v_side = side * (0.75 + 0.6 * np.clip((yy - top) / height, 0, 1))
     v = np.maximum(v_bottom, v_side)
-    occ = smoothstep((v + 0.55 * hp + 0.55 * noise) * 1.7 - 0.35)
-    # keep the crisp roofline: nothing above the top 40% is hidden by leaves at the bottom term
-    return occ.astype(np.float32)
+    occ = smoothstep((v + 0.5 * hp + 0.85 * hf + 0.5 * noise) * 3.0 - 0.55)
+    # leafy fringe on every edge of the building (roofline, towers, flanks): tufts poke over it
+    inside = cv2.distanceTransform((alpha_b > 0.3).astype(np.uint8), cv2.DIST_L2, 3)
+    edge = np.clip(1 - inside / 4.5, 0, 1)
+    fringe = smoothstep((edge * 1.5 + 0.9 * hf + 0.9 * noise2 - 1.0) * 4.0)
+    # creeper / leaf clumps across the wall, mostly in the lower two thirds (the photos show vines on the white walls)
+    vert = np.clip((yy - top) / height, 0, 1)
+    clump = smoothstep((noise2 * 1.7 + 0.18 * hf + 0.45 * vert - 0.78) * 5.0) * smoothstep((vert - 0.45) * 4)
+    m = np.clip(np.maximum.reduce([occ, fringe, clump]), 0, 1)
+    # leaves are opaque: sharpen to a nearly binary mask (about one pixel of anti-alias), no grey half-transparent fog
+    return smoothstep((m - 0.5) * 2.6 + 0.5).astype(np.float32)
 
 
-def contact_shadow(occ, reach=9.0):
+def contact_shadow(occ, reach=3.2):
     """0..1 near the canopy edge on the building side (leaves cast shade, and bounce green)."""
     d = cv2.distanceTransform((occ < 0.5).astype(np.uint8), cv2.DIST_L2, 3)
     return np.exp(-d / (reach / 2.2)).astype(np.float32)
@@ -248,12 +261,20 @@ def paint(light, base, rgb, alpha, win, inten, occ, shade):
     top, bot = ys.min(), ys.max()
     t = np.clip((np.arange(h)[:, None] - top) / max(bot - top, 1), 0, 1) * np.ones((1, w))
     out *= (1 - look["ramp"] * t)[..., None]
+    # 2b) dappled shade from the crowns above the hall (the render's own crown texture) + green bounce off the jungle
+    ref = np.asarray(Image.open(BASES["day"]).convert("RGB")).astype(np.float32)[y0:y1, x0:x1]
+    rl = luminance(ref)
+    crown = np.clip((rl - cv2.GaussianBlur(rl, (0, 0), 6)) / (np.abs(rl - cv2.GaussianBlur(rl, (0, 0), 6)).max() * 0.5 + 1e-6), -1, 1)
+    dapple = 1 - 0.16 * np.clip(-crown, 0, 1) * (0.4 + 0.6 * t)
+    out *= dapple[..., None]
+    lit_jungle = np.quantile(base_roi.reshape(-1, 3), 0.6, axis=0)
+    out = out * (1 - 0.07 * (0.3 + t[..., None])) + lit_jungle * 0.07 * (0.3 + t[..., None])
     # 3) contact shade from the canopy: darker, toward the jungle's own dark green/blue
     jungle = np.quantile(base_roi.reshape(-1, 3), 0.25, axis=0)
-    out = out * (1 - 0.55 * shade[..., None]) + jungle * 0.55 * shade[..., None]
+    out = out * (1 - 0.38 * shade[..., None]) + jungle * 0.38 * shade[..., None]
     # half-transparent pixels (leaf gaps, feathered flanks) take the jungle's colour: no pale fog over the hill
     part = np.clip(1 - alpha, 0, 1) ** 0.7 * (alpha > 0)
-    out = out * (1 - 0.85 * part[..., None]) + jungle * 0.85 * part[..., None]
+    out = out * (1 - 0.6 * part[..., None]) + jungle * 0.6 * part[..., None]
     # 4) windows: emissive, each a little different, with a bloom that lands on the wall
     wcol = np.array(look["win"], np.float64)
     wl = np.clip(luminance(rgb) / 255.0, 0, 1)[..., None]

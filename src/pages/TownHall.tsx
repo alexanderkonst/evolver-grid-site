@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GameShellV2 from "@/components/game/GameShellV2";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import { getVillagePlace, sceneObjectPosition } from "@/data/villagePlaces";
 
 /**
  * Town Hall · Hall of Fame (row 32, slice 3; docs/tasks/R32.md).
  * The Hall is open to everyone. It stays honest until players choose to share their shifts.
+ * The page shows the inside of the hall (scripts/village/build_town_hall_inside.py), not the exterior.
  */
-const TOWN_HALL_PLACE = getVillagePlace("town-hall")!;
+export const TOWN_HALL_INSIDE_IMAGE = "/game/village/town-hall-inside.webp";
 
 export const TownHallHall = () => {
   const { t } = useTranslation();
@@ -30,10 +30,12 @@ export const TownHallHall = () => {
       </Link>
 
       <img
-        src={TOWN_HALL_PLACE.image}
-        alt={t("townHall.heroAlt")}
+        src={TOWN_HALL_INSIDE_IMAGE}
+        alt={t("townHall.insideAlt")}
+        width={1600}
+        height={900}
         className="mt-4 aspect-[16/9] w-full rounded-3xl object-cover"
-        style={{ objectPosition: sceneObjectPosition(TOWN_HALL_PLACE) }}
+        data-testid="town-hall-inside"
         decoding="async"
       />
 
