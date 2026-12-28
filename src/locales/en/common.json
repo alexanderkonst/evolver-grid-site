@@ -1,4 +1,14 @@
 {
+  "courses": {
+    "outro": {
+      "title": "How far did this move you?",
+      "hint": "1 = not at all, 10 = fully",
+      "words": "In your words: how did the shift happen?",
+      "submit": "Save",
+      "done": "Saved. Thank you.",
+      "error": "Could not save. Try again."
+    }
+  },
   "collectiveRoom": {
     "title": "Collectives house",
     "line": "A formed founder collective lives here. Partners are found in Co-working.",
