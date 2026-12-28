@@ -18,7 +18,7 @@ Rises fast from the title and intro into the village map (peak craft) → drops 
 | Looks | 3.7 | map, waterfall, Equilibrium 5; Forum, auth, shop, collectives 2 |
 | Path | 3.1 | quest board 5; Equilibrium 1, collectives 2, wrong shell context |
 | Usability | 3.2 | broken key sentence, 14k prompt, keyboard 32 Tabs, RU/ES gaps |
-| Intent | 3.0 | empty social rooms, Live Room → sales page, shop «not a real shop» |
+| Intent | 3.0 | empty social spaces, Live Room → sales page, shop «not a real shop» |
 | Cult | 3.8 | world vocabulary strong; Forum/auth/shop look like another product |
 | Experience | 3.2 | 3 peaks, 5 drops |
 
@@ -26,8 +26,8 @@ Rises fast from the title and intro into the village map (peak craft) → drops 
 Village map art and the moon dial; the waterfall lock («Find your Uniqueness first» + the way to unlock it); the quest board («This moon's call», WHY NOW, I'LL TAKE IT / LATER / NOT MINE, DONE WHEN); the 404 («This page is not in the village»); Journey's «WHAT HAPPENED» history; the Fibonacci price ladder idea; Excalibur popover's close behaviour.
 
 ## Root causes, ranked by value per effort (details: clusters.md)
-1. **R1 Too much half-built surface (focus).** 4 locked pins, 4 empty social rooms, Live Room and Café lead to a $222 card, a shop that says it is not a shop, a Learn ladder of unshipped and priced courses, ABOUT/CODE on the title menu.
-2. **R3 The shell lies about where you are.** Wrong sidebar on Town Hall, Settings switches the rail to Home and unlocks it, one door with four names, Equilibrium's back goes to the title, Esc throws you out of rooms, sign-in opens sign-up with no return.
+1. **R1 Too much half-built surface (focus).** 4 locked pins, 4 empty social spaces, Live Room and Café lead to a $222 card, a shop that says it is not a shop, a Learn ladder of unshipped and priced courses, ABOUT/CODE on the title menu.
+2. **R3 The shell lies about where you are.** Wrong sidebar on Town Hall, Settings switches the rail to Home and unlocks it, one door with four names, Equilibrium's back goes to the title, Esc throws you out of spaces, sign-in opens sign-up with no return.
 3. **R2 The reveal moment collapses (core flow).** 14,000-character prompt with internal jargon, no time or result preview, no way on without pasting, a broken instruction sentence.
 4. **R6 One world, one hand.** Map labels illegible on mist, phone shows only 3 tappable pins, Stone unreachable, Forum/auth/shop/collectives drawn by another hand.
 5. **R7 Keyboard and controls.** CTA at Tab 32, no focus ring, no focus trap, two dead controls.
@@ -39,3 +39,5 @@ Village map art and the moon dial; the waterfall lock («Find your Uniqueness fi
 So: (1) the filter written as an etalon (interface-etalon §3a Jobs calibration grows into the bar), (2) one reference page built to pass it, (3) every next walk calibrates each station against that page. Fixes enter the roadmap only on Sasha's yes.
 
 Sasha, 09:29 MST (his part, verbatim): «С моей стороны, хочу сделать список меню первой панели. И путь героя. Чтобы от этого можно было тоже отталкиваться. И структуру страниц сайта. У нас есть карта сдвигов / модулей / продуктов. Потом с ней состыкуемся.» Status: Sasha writes these three; Evolver meanwhile sharpens the Jobs filter (interface-etalon §3a → pass/fail) and prepares the live inventory of every place for docking. The reference page is chosen after his menu.
+
+Naming canon (Sasha, 2026-12-28 10:47 CST, verbatim): «Стоп! Каких комнат! Давай будем впредь максимально строги с топонимикой и называнием!!! ДЕРЕВНЯ -> ПРОСТРАНСТВА (с функцией сдвигов этого пространства) -> последовательность шагов в пространстве, то есть КВЕСТЫ И РАБОЧИЕ ИНСТРУМЕНТЫ.» This report now says «spaces». Finding added: the live UI itself labels the inner list «ROOMS» (drawer on Reception, Waterfall, Village); by canon it holds quests and work tools. Home of the terms: docs/canon/glossary.md.
