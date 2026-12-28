@@ -4,7 +4,7 @@
 
 > Source: Sasha's hand-drawn hexagon map (photo IMG_4444, stamped RECEIVED 12 DEC 2026). Text read by Hark, corrected and extended by Sasha 2026-12-14 13:53 MST. Recorded word for word. **Each line is a layer, by levels of depth** (Sasha: «каждая строка - слой, по уровням глубины»). Single source for the map; elsewhere link here.
 
-## The whole: Meta-Meta-Etalon (name, Sasha 2026-12-18)
+## The whole: the Etalon; its architecture: Meta-Meta-Etalon (Sasha 2026-12-18, refined 2026-12-28)
 > Sasha, 2026-12-18 15:37 MST, verbatim: «But that is linked to the Meta-Meta-Etalon. Which btw is now the name of the entire whole thing.» Status: decided (his).
 
 **Meta-Meta-Etalon** = the entire whole on this map: Meta-Etalon, I (the game), the Console (Evolver AI and all AI work), the Etalons, the Theory of Everything, the Unique Collective. The **Meta-Etalon** keeps its meaning: the etalon of the holon (Form), one part of this whole ([etalon.md](./etalon.md)). This file is the home of the whole; elsewhere link here.
@@ -16,7 +16,9 @@ THEORY, unified research into the nature of reality
 ETALONS, appstore of appstores of transformational shifts, and a library of phase shift technologies
 CONSOLE, hyperpersonalized professionally-oriented AI with activated meta-cognition and a layer of power-up buttons
 I, educational game of being oneself towards self-understanding, monetization of unique gifts, and finding one's natural place»
-Sasha, 2026-12-27 15:32 CST, verbatim: «Фейспалм :))) это шесть частей проекта Эталон. Теория, один из шести его аспектов. Вложенные цепочки модулей с их создателями (открытиями прдшественников) - внутри теории.» Status: decided (his). Nested chains of modules with their creators: [J-HOF6](../tasks/J-HOF6.md). *(Evolver, open: here the first aspect is named META-META-ETALON (AI-human symbiosis), while 2026-12-18 above names the whole Meta-Meta-Etalon; Sasha's call.)*
+Sasha, 2026-12-27 15:32 CST, verbatim: «Фейспалм :))) это шесть частей проекта Эталон. Теория, один из шести его аспектов. Вложенные цепочки модулей с их создателями (открытиями прдшественников) - внутри теории.» Status: decided (his). Nested chains of modules with their creators: [J-HOF6](../tasks/J-HOF6.md).
+
+**Whole and architecture** (Sasha, 2026-12-28 11:03 CST, verbatim, closing the seam between 2026-12-18 and 2026-12-27): «Да. Весь проект - Эталон. Его мета-системная архитектура - Мета-Мета-Эталон.» Status: **decided (his)**. The whole project is the **Etalon**; **Meta-Meta-Etalon** is its meta-systemic architecture, the first of the six aspects. Supersedes the 2026-12-18 use of «Meta-Meta-Etalon» as the name of the whole.
 
 **The game reflects the whole: six spaces = six aspects** (Sasha, 2026-12-28 10:54 CST, verbatim, answering Evolver's advice to keep the five elements as the fast-navigation panel): «Согласен. Но ум - это будет в том числе не только ИИ.. и вообще не особо-то и согласен! Игра отражает весь проект, это факт! И даже исследовательский проект пусть там будет. Наоборот!!! Это создающий когерентность элемент которого не хватало!!!! Не элементы! А именно 6 пространств мэппятся круто!!!!! Решение принято. Документируй! Town hall - именно там главная страница эталона. И hall of fame - тоже там. И это как раз соотвествует мета-мета-эталону. И его само-управлению. Это все сильно упрощает наконец.» Status: **decided (his)**.
 - The village's fast-navigation panel shows the **six aspects as six spaces**, not the five elements (supersedes the «elements panel» idea of 10:47 the same day).
