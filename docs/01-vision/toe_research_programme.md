@@ -101,6 +101,20 @@ One unit of work is a **step**: one numbered entry in the formal record (`univer
 
 **Guards.** Exact geometric names only: hexagram (two equal triangles, 2D), stella octangula (two interpenetrating tetrahedra, 3D). Nassim Haramein and his Planck-sphere model are used only as a checked foil, never as support. Novelty only «to our knowledge». Anything public needs Sasha's fresh yes.
 
+
+**What a step gives a problem: six result types** (v0.8; Sasha 2026-12-28 11:12 CST, verbatim: «То есть это часть нашей методологии, да? Надо как-то более функционально и сутеыо называть типы шагов значит. Предложи, и задокументируй.»; names proposed by Evolver, [M], await his confirmation). A **step** stays the unit of work (one numbered entry in the record). For each problem we record what our chain has done to the set of its possible answers. The type is named by that function:
+
+| Type (EN / RU) | What it does to the answer set | Counts as progress? | Former label (problem map v1) |
+|---|---|---|---|
+| 0. **Silent** / Молчание | nothing: the chain does not touch the problem | no | nothing |
+| 1. **Mapping** / Сопоставление | places the problem on a layer and seam of the chain; no computation, the answer set is unchanged | no (it orients the search) | reading |
+| 2. **Narrowing** / Сужение | a checked computation inside the chain removes part of the possible answers | yes | step |
+| 3. **Elimination** / Отсев | a pre-registered attempt of ours missed; one of our own roads is closed | yes (a closed road narrows the search) | step (negative) |
+| 4. **Derivation** / Вывод | the chain yields the known answer with no input taken from it (passes the tautology and look-elsewhere checks) | yes, strong | (none yet) |
+| 5. **Prediction** / Предсказание | a number written down before the measurement; data will decide | yes, strongest | step (P36) |
+
+Problem map counts in these types (2026-12-27 data): Silent 13, Mapping 22, Narrowing 7 (P3, P4, P7 in 1+1 only, P14, P17, P25, P27 partly), Elimination 2 (P29, P31), Derivation 0, Prediction 1 (P36, w = −1). A type is upgraded only by a new step that meets its definition; Mapping is never reported as a step.
+
 ## 5. The chain from the act to physics, in plain words
 
 The formal record reads the core as eleven levels, L0 to L10, one function per level (Step 158.1):
@@ -235,3 +249,4 @@ Etalon v2.0 52ab5d9; claim taxonomy 49e4a78; integrations 49b9319 (Steps 193 to 
 - v0.5 (2026-12-27): §9 Sasha's verbatim approval of the four points on the value of the chain (13:58 CST); points 1 and 4 marked key.
 - v0.6 (2026-12-27): §11 core and belt by Sasha's integration principle (14:25 CST verbatim): core = atlas invariants v1 + RI1–RI8; all institution-specific mechanics, including the four pending decisions, moved to the optional belt.
 - v0.7 (2026-12-27): §1 principle «insight is primary, formalization is secondary» (Sasha 14:14 CST; wording approved 16:51 CST).
+- v0.8 (2026-12-28): §4 six result types of a step (Silent, Mapping, Narrowing, Elimination, Derivation, Prediction), Sasha's request 11:12 CST; names proposed, await his confirmation.
