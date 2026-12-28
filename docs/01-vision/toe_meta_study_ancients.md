@@ -28,7 +28,7 @@ Template: meta-study v0.1 (parent integral-synthesis) · Version: v0.1 · Shift 
 
 ## 0. The question, and what is already in the record
 
-**Question.** Which moves of the One Act (self-relation of the point, L1; oscillation, L2; point and whole; nesting of levels; the triad and seven; the regular solids and the octahedron; the "ruler" of H10) were anticipated by the mystics and philosophers of the past, and did any of them state a number or a law that a later measurement or proof confirmed, so that it can enter the chain as a known law?
+**Question.** Which moves of the first seam (self-relation of the point, L1; oscillation, L2; point and whole; nesting of levels; the triad and seven; the regular solids and the octahedron; the "ruler" of H10) were anticipated by the mystics and philosophers of the past, and did any of them state a number or a law that a later measurement or proof confirmed, so that it can enter the chain as a known law?
 
 **Already in the record (found by grep; referenced, not repeated).**
 - Kepler, *Mysterium Cosmographicum* 1596 (nested regular solids for planetary spheres): scale study E14, and Step 174.3 (sphere, solid, sphere nesting is Kepler's construction). Kepler, *Harmonices Mundi* V 1619 (consonances in angular speeds; third law as «sesquialtera»): scale study E15. The stella octangula as the octahedron's only stellation, «Kepler 1619»: Steps 154 to 155.
