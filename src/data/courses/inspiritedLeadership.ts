@@ -48,7 +48,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L02E01",
                 title: "Four Ways to Lead",
-                youtubeId: "TBD-L02E01",
+                youtubeId: "S9XQcAVVu24",
                 askPrompt: "Describe the four leadership archetypes (directive, relational, visionary, collaborative) in one line each, then ask me 2 questions to guess which one I lean on. Up to 5 lines.",
             },
             {
@@ -60,13 +60,13 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L02E03",
                 title: "Leadership Across a Venture's Life",
-                youtubeId: "TBD-L02E03",
+                youtubeId: "xq6AKTZFZrw",
                 askPrompt: "My main project is: ____. Tell me which of the five venture stages it is in (ignition, MVP, product-market fit, scale-up, optimization) and which leadership style it needs most now. Up to 5 lines.",
             },
             {
                 code: "L02E04",
                 title: "Inspirited Integral Leadership",
-                youtubeId: "TBD-L02E04",
+                youtubeId: "xnOTwLzcOH4",
                 askPrompt: "Here is a situation I face this week: ____. Tell me which of the four leadership styles it calls for and the first sentence I could say in that style. Up to 5 lines.",
             },
         ],
@@ -78,7 +78,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L03E01",
                 title: "Two Tsunamis",
-                youtubeId: "TBD-L03E01",
+                youtubeId: "xa_RLdtlew4",
                 askPrompt: "My mission: {mission}. In 5 lines: how do the evolution of consciousness and of technology meet in my field, and which kind of people am I most likely not yet connected with?",
             },
             {
@@ -90,19 +90,19 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L03E03",
                 title: "Missions Dance",
-                youtubeId: "TBD-L03E03",
+                youtubeId: "OOzPr1ml23M",
                 askPrompt: "My mission: {mission}. Ask me 2 questions, then write my missions as 2 to 5 short lines and say which one is on stage now. Up to 5 lines.",
             },
             {
                 code: "L03E04",
                 title: "Find Others on Your Mission",
-                youtubeId: "TBD-L03E04",
+                youtubeId: "_1Ffu-64zkA",
                 askPrompt: "My mission: {mission}. My pillar and focus area: ____. Find the 3 most aligned projects in this space that are funded and can pay salaries, and 2 people to talk to. Up to 5 lines.",
             },
             {
                 code: "L03E05",
                 title: "Think Big, Move Light",
-                youtubeId: "TBD-L03E05",
+                youtubeId: "rwJ-IkO6cLI",
                 askPrompt: "Here is something I'm pushing hard on: ____. Ask me 1 question, then name the small, effortless move that would propel it more than effort does. Up to 5 lines.",
             },
         ],
@@ -114,7 +114,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L04E01",
                 title: "What Are You Here to Lead?",
-                youtubeId: "TBD-L04E01",
+                youtubeId: "u37MUkgaJ6U",
                 askPrompt: "My 100 points across the four styles: ____. My mission: {mission}. What I received when I asked 'what am I here to lead': ____. Write my Lead in 4 lines: my blend, my lowest style and how I already use it, my focus area and missions, one aligned project or people to find and my next step. Up to 5 lines.",
             },
         ],
