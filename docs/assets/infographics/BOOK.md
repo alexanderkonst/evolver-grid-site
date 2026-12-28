@@ -33,7 +33,7 @@ The book is the game journey in pictures: each chapter is a step or space of the
    - 4.2 Next Grow courses Activation of Inner Vision, Nature (and so on)
    - 4.3 Integration and balance (8 cards)
 5. Closing: the system behind it (4 cards)
-6. One Act (Theory of Everything) (0 cards) (82 to make)
+6. One Act (Theory of Everything) (0 cards) (92 to make)
 <!-- book:end toc -->
 
 ### Idea flow
@@ -308,9 +308,10 @@ The noosphere (3, chapter 5):
 <!-- book:end cards-noosphere -->
 
 
-### One Act (Theory of Everything) · chapter 6 · 82 draft cards
+### One Act (Theory of Everything) · chapter 6 · 92 draft cards
 Grey lunar series (v4 lunar engine, grayscale), «One act · from three to space». Cards 05–25 pair English with Russian. The PNGs are saved here and their renderer specs are pending in book.yaml. See the [plain layer](../../01-vision/universal_ontology_plain.md) and [formalization record](../../01-vision/universal_ontology_formalization.md).
 Layers L0–L10 and steps 154–158 quote [ToE v1](../../01-vision/toe_v1.md) §§3, 6 and the plain layer (steps 156–157), with English and Russian explanations and a Spanish summary.
+Steps 205–214 quote the [formalization record](../../01-vision/universal_ontology_formalization.md) and track open questions from the [hole map](../../01-vision/toe_hole_map.md).
 Steps 215–224 quote the formalization record. The [hole map](../../01-vision/toe_hole_map.md) tracks which questions remain open.
 
 - [A Point in the Void](book/one-act/toe-onion-L0.png) · L0 · The model starts with a point. · status: draft
@@ -395,6 +396,16 @@ Steps 215–224 quote the formalization record. The [hole map](../../01-vision/t
 - [Two Chains, One Interval](book/one-act/toe-202.png) · step 202 · Two event chains could serve as the act’s clocks. · status: draft
 - [Which Update Comes First?](book/one-act/toe-203.png) · step 203 · We can test a cell rule by running its updates in different orders. · status: draft
 - [Two Arrows of Time](book/one-act/toe-204.png) · step 204 · By analogy, one still centre could give rise to two arrows of time. · status: draft
+- [A Shared Beat](book/one-act/toe-205.png) · step 205 · Causal slicing keeps a 4D world extended. · status: draft
+- [Heat at the Horizon](book/one-act/toe-206.png) · step 206 · Under Jacobson’s assumptions, Einstein’s equation follows. · status: draft
+- [Bit or Qubit?](book/one-act/toe-207.png) · step 207 · Under the stated axioms, continuity selects the qubit. · status: draft
+- [The Limit of One E8](book/one-act/toe-208.png) · step 208 · Under ToE1 and ToE2, one E8 fails the chirality test. · status: draft
+- [Beyond Knowledge](book/one-act/toe-209.png) · step 209 · Assuming independent physical states for separate preparations, a knowledge-only model conflicts with quantum predictions. · status: draft
+- [How Big Is One Step?](book/one-act/toe-210.png) · step 210 · In loop gravity, area and volume have discrete spectra. · status: draft
+- [A Bound on Collapse](book/one-act/toe-211.png) · step 211 · The nuclear bound excludes the parameter-free Diósi–Penrose model. · status: draft
+- [Two Time Scales](book/one-act/toe-212.png) · step 212 · In Tegmark’s model, neural coherence fades long before a thought unfolds. · status: draft
+- [Twenty Results](book/one-act/toe-213.png) · step 213 · Steps 193–212 narrow gaps without closing any. · status: draft
+- [A Point from the Whole](book/one-act/toe-214.png) · step 214 · Tarski’s geometry reconstructs points from regions. · status: draft
 
 Private, not in this book (evolver-private-ledger): client book "The Crossing" (Gleb, 62 cards), Gleb's gains (3), cash-flow card.
 
