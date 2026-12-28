@@ -348,6 +348,11 @@
   [data-skin="lunar"] .vl-pin {
     --vl-aura: calc(100vw * 0.2);
   }
+  /* Row 32 judge fix: the Town Hall pin now sits on the painted building (y 17 %), up where the moon is. On the phone it is a dot
+     only (the building itself is the tap target), and a dot carries no aura there, so the moon's halo stays clean. */
+  [data-skin="lunar"] .vl-pin[data-place="town-hall"] {
+    --vl-aura: 0px;
+  }
   [data-skin="lunar"] .vl-pin[data-place-state="next"] .vl-dot::after {
     width: 34px;
     height: 34px;

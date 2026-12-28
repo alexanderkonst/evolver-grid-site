@@ -1,4 +1,12 @@
-# Town Hall layer: placement and check (row 32 slice 4)
+# Town Hall layer: placement and check (row 32 slice 4, v2 after the judge FAIL of 2026-12-28)
+
+## v2 (judge fix)
+The judge said v1 looked pasted. v2 of `build_town_hall_layer.py`: leafy, noise-eroded left/right/bottom edges (the jungle grows over the hall; the colour of the hill under each rim pixel is mixed in), roofline corners rounded, no floating islands; a mild keystone and 0.93 vertical squash (aerial perspective like the compound); per-light exposure (night and lunar ×0.42, canopy shade toward the foot), a little air (7-12 % of the hill's colour), a touch of sharpening so the cornices read; lit windows with a soft bloom on morning, golden, night and lunar (lunar: pale grey, the brightest thing on the hill). Layer box is now x 565-769, y 120-226 (`box.json`).
+- **Pin:** the `town-hall` place in `villagePlaces.ts` moved from (66, 29), on the compound's tower, to (65, 17), on the building; its label sits 18 px under the dot.
+- **Tappable building:** `TOWN_HALL_BUILDING` (`villagePlaces.ts`, % of the frame, covers the layer box) is an invisible link to `/village/town-hall` in `Village.tsx` (`data-testid="town-hall-building-link"`), under all pins. On the phone the moon dial covers part of it; the list below the map still has the Town Hall row.
+- **Rail image:** `icons/{,aurum/,lunar/,dao/}waterfall{,@2x}.webp` did not exist, so the rail row showed a broken image. Cut from `waterfall-chest.webp` by `scripts/village/build_waterfall_icon.py`.
+Known limit: it is still a cut-out from a photo, now softened; a hand-painted version stays Evolver's call.
+
 
 Card: [R32](../../../tasks/R32.md). Rail: [violet-haze/README.md](../violet-haze/README.md) (layers over the existing renders only; same camera, sun and sea).
 Source art: `town-hall-restored-v1.png` (the building), `sketch-day-map-v2.png` (where it stands on the day map; concept only, never ships).

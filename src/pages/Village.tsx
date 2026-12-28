@@ -9,6 +9,7 @@ import { moonLevel, type LightOfDay } from "@/lib/villageLight";
 import VillageMapArt, { useLightOfDay } from "@/components/game/VillageMapArt";
 import {
   VILLAGE_MAP,
+  TOWN_HALL_BUILDING,
   VILLAGE_PLACES,
   getVillagePlace,
   sceneObjectPosition,
@@ -129,15 +130,7 @@ const CollectivesMark = () => (
 const HOUSE_PLACE = "house";
 
 const pinTo = (p: VillagePlace) => `/village/${p.key}`;
-/** Row 32 slice 2: where the Town Hall pin sits on the map, % of the frame (the hill behind the main compound, R32 card). */
-const TOWN_HALL_PIN = { x: 63, y: 20 } as const;
-/**
- * On a phone the moon dial (`.vl-watch`, a 200 px watch in the map's top-right corner) sits exactly on x 63, y 20, so the pin
- * would be there and could not be tapped. It moves to the left of the same hill, clear of the dial and of the Waterfall marker.
- */
-const TOWN_HALL_PIN_PHONE = { x: 20, y: 16 } as const;
-/** The slice 1 route (HALL_OF_FAME_PATH in src/pages/TownHall.tsx); a literal, so the lazy page stays out of the Village bundle. */
-const TOWN_HALL_PIN_TO = "/village/town-hall/hall-of-fame";
+const TOWN_HALL_PLACE = getVillagePlace("town-hall")!;
 /** A closed place with a door anyone may walk through (the Market's Shop, roadmap row 8) stays enterable on the map. */
 const hasOpenDoor = (p: VillagePlace) => openDoorOf(p) !== undefined;
 const canVisitClosed = (p: VillagePlace) => hasOpenDoor(p);
@@ -717,6 +710,15 @@ const Village = () => {
                 <SkyVeil light={light} />
                 <LunarPaths states={shown} />
                 <ul className="vl-pins">
+                  {/* The painted Town Hall, tappable (first in the list, so every pin stays above it). Not a place: no state, no lock,
+                      no keyboard-arrow slot; one link to the same page as the «Town Hall» pin. */}
+                  <li
+                    className="vl-townhall-building"
+                    data-testid="town-hall-building"
+                    style={{ left: `${TOWN_HALL_BUILDING.left}%`, top: `${TOWN_HALL_BUILDING.top}%`, width: `${TOWN_HALL_BUILDING.width}%`, height: `${TOWN_HALL_BUILDING.height}%` }}
+                  >
+                    <Link to={pinTo(TOWN_HALL_PLACE)} data-testid="town-hall-building-link" aria-label={t("townHall.pin")} />
+                  </li>
                   {VILLAGE_PLACES.map((p, i) => {
                     const style = {
                       left: `${p.x}%`,
@@ -728,7 +730,7 @@ const Village = () => {
                     return (
                       // Issue #270: a closed pin is aria-disabled (PlaceState's default) and goes nowhere:
                       // no dead arch. It still takes hover and focus, so its «Opens when…» line shows below.
-                      <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} tag={false} disabled={shown[i] === "closed" && canVisitClosed(p) ? false : undefined}>
+                      <PlaceState key={p.key} as="li" state={shown[i]} className={cls} style={style} data-place={p.key} tag={false} disabled={shown[i] === "closed" && canVisitClosed(p) ? false : undefined}>
                         {/* The building's windows: how much light this place has for the player now. */}
                         <span className="vl-window" aria-hidden="true" />
                         {p.key === "waterfall" ? (
@@ -823,27 +825,6 @@ const Village = () => {
                     >
                       <CollectivesMark />
                       <span className="vl-pin__name" style={{ color: "#F3E6C4", background: "rgba(4,26,47,0.88)", ...(mobile ? { position: "absolute", left: -4, top: 36, width: 110, boxSizing: "border-box", whiteSpace: "normal", fontSize: 10, letterSpacing: "0.08em", lineHeight: 1.5 } : {}) }}>{t("collectiveRoom.pin")}</span>
-                    </Link>
-                  </li>
-                  {/* Row 32 slice 2: the Town Hall pin on the hill behind the main compound (docs/tasks/R32.md, pin ≈ x 63, y 20).
-                      It opens the Hall of Fame page (phone: another spot, see TOWN_HALL_PIN_PHONE). It is not a place (no state, no lock, no keyboard-arrow slot): one link,
-                      44 px tall and wide, tappable on the phone too (the dots there are not, so pointer-events is set here; z-index 1 is what
-                      `[data-place-state] .vl-pin__link` gives a place in the Lunar skin, where .vl-pins has no stacking context of its own). */}
-                  <li className="vl-pin vl-townhall-pin" data-testid="town-hall-pin" style={{ left: `${(mobile ? TOWN_HALL_PIN_PHONE : TOWN_HALL_PIN).x}%`, top: `${(mobile ? TOWN_HALL_PIN_PHONE : TOWN_HALL_PIN).y}%` }}>
-                    <Link
-                      className="vl-pin__link"
-                      data-testid="town-hall-pin-link"
-                      to={TOWN_HALL_PIN_TO}
-                      aria-label={t("townHall.pin")}
-                      style={{ pointerEvents: "auto", minWidth: 44, minHeight: 44, zIndex: 1 }}
-                    >
-                      <span className="vl-dot ps-fade" aria-hidden="true" />
-                      <span
-                        className="vl-pin__name"
-                        style={mobile ? { position: "absolute", left: 9, top: -26, transform: "translateX(-50%)", width: "max-content", fontSize: 10, letterSpacing: "0.08em", lineHeight: 1.5, color: "#F3E6C4", background: "rgba(4,26,47,0.88)" } : undefined}
-                      >
-                        {t("townHall.pin")}
-                      </span>
                     </Link>
                   </li>
                 </ul>

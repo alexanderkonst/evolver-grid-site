@@ -339,11 +339,20 @@ export const VILLAGE_PLACES: VillagePlace[] = [
     image: "/game/village/town-hall.webp",
     alt: "The town hall plaza under the Milky Way: a white tower and domes with softly lit arches, rugs leading across a tiled square, and a crystal dodecahedron above",
     focus: { x: 45, y: 15 },
-    x: 66,
-    y: 29,
-    labelDy: -16,
+    // Row 32 judge fix: on the painted building (layer box x 565-769, y 120-226 of 1024), not on the compound's tower below it.
+    // The label sits under the dot, on the building's lower floor.
+    x: 65,
+    y: 17,
+    labelDy: 18,
   },
 ];
+
+/**
+ * Row 32 judge fix: the painted Town Hall is itself a link (Village.tsx), over the layer's box, in % of the 1024×1024 frame.
+ * The box is public/game/village/town-hall-layer/box.json (x 565-769, y 120-226), a little padded; the «Town Hall» pin
+ * above sits inside it. src/data/__tests__/townHallBuilding.test.ts holds both against box.json.
+ */
+export const TOWN_HALL_BUILDING = { left: 55.0, top: 11.5, width: 20.3, height: 10.8 } as const;
 
 /**
  * The Oracle Reading ($37 deeper Top Talent reveal): an item inside the Oracle, closed

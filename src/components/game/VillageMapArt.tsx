@@ -217,8 +217,6 @@ const VillageMapArt = ({ light, nightSrc, alt, width, height }: Props) => {
   const lights = [layers.now, ...(layers.under ? [layers.under] : [])].sort();
   return (
     <>
-      {/* The place pin from villagePlaces is canonical; the older custom overlay sits over empty jungle. */}
-      <style>{".vl-pins > .vl-townhall-pin { display: none; }"}</style>
       <span className={`vl-light${tabHidden ? " vl-light--ambient-paused" : ""}`} data-light={layers.now} data-testid="village-map-art">
         {lights.map((l) => (
           <Layer key={l} light={l} fade={l === layers.now && layers.fade} top={l === layers.now} onShown={l === layers.now ? onNowShown : noop} {...common} />

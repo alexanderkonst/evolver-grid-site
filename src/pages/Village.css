@@ -161,6 +161,11 @@
 /* markers: small glowing points, name in title-screen type */
 .vl-pins { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 2; }
 .vl-pin { position: absolute; margin: 0; width: 0; height: 0; }
+/* Row 32 judge fix: the painted Town Hall is a link. The box is placed in % of the frame (Village.tsx TOWN_HALL_BUILDING); the link fills it. */
+.vl-townhall-building { position: absolute; margin: 0; list-style: none; }
+.vl-townhall-building > a { display: block; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; border-radius: 10px; outline: none; transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+.vl-townhall-building > a:hover { background: rgba(255, 233, 190, 0.10); box-shadow: 0 0 24px 2px rgba(255, 220, 150, 0.28); }
+.vl-townhall-building > a:focus-visible { outline: 2px solid var(--vl-ink-2, #f3e6c4); outline-offset: 2px; }
 .vl-pin__link {
   position: absolute; left: -14px; top: 0; transform: translateY(-50%);
   display: flex; align-items: center; gap: 10px; white-space: nowrap; outline: none;
