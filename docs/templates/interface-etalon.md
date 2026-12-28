@@ -2,7 +2,7 @@
 protocol: etalon/v1
 id: interface-etalon
 button: "Any product as one tree you can touch"
-version: 0.3.0
+version: 0.3.1
 author: Aleksandr Konstantinov
 license: CC BY-NC-SA 4.0
 parent: conceptual-architecture
@@ -16,7 +16,7 @@ feeds: []
 shift: "188 Holonic App Store"
 when:
   - task: "Turn a product's conceptual architecture into one tree a person can touch"
-changes: "0.3.0 (2026-12-28, Evolver, add-only, on Sasha 09:24–09:26 MST): §3b the Jobs filter, seven pass/fail lines drawn from the 2026-12-28 player walk; no existing line changed · 0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed"
+changes: "0.3.1 (2026-12-28 11:15 CST): §3b replaced by a pointer to quality-bar v0.3 (single source of truth after the roast) · 0.3.0 (2026-12-28, Evolver, add-only, on Sasha 09:24–09:26 MST): §3b the Jobs filter, seven pass/fail lines drawn from the 2026-12-28 player walk; no existing line changed · 0.2.1 (2026-12-18, Evolver, enrichment add-only, on Sasha 2026-12-18 22:16 MST «простотой на уровне эпла стива джобса, телеграма, википедии, и тинькова»): §3a calibration block «Plata / Jobs / Telegram / Wikipedia simplicity» added before §4, linking docs/core/synthesis/plata-cx-spirit-2026-12.md; no existing line changed"
 enrich: "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`."
 ---
 # Interface ETALON: one tree of possibilities, the same grammar at every level
@@ -147,15 +147,8 @@ Source: [plata-cx-spirit-2026-12](../core/synthesis/plata-cx-spirit-2026-12.md) 
 
 **Calibration question:** does the person need to read, wait, ask or go somewhere else to do the one thing they came for? Any yes = not yet simple; run [subtraction-loop](./subtraction-loop.md).
 
-### 3b. The Jobs filter: pass or not yet (Evolver draft, 2026-12-28, on Sasha 09:24 MST: «хочу продукт который бы одобрил бы Стив Джобс. Пока что он бы разругался.»)
-A screen passes only when every line is yes. One no = not yet; the no names what to cut or change. Now filter F1–F3 of the full bar [quality-bar.md](./quality-bar.md) (Sasha 10:38 CST: «фильтр джобса не единственный»). Used by [player-walk.md](./player-walk.md) lens 8 and by the reference page (Sasha 09:25: «эталон страницы которая проходит наш фильтр»).
-1. **Focus.** Everything on the screen is alive for this player now. Nothing locked, empty, «coming soon», «example» or for another audience (investor, developer, sales) is shown. (Walk 2026-12-28: 4 locked pins, 4 empty rooms, ABOUT/CODE in the game menu.)
-2. **One move.** In 3 seconds a stranger can say where they are, what this is for, and the one thing to do next. At most one primary action.
-3. **The world holds.** Same shell, same art hand, same voice, same names as every other place; the shell (rail, sidebar, title, back) names this place and no other.
-4. **Words of the player.** No internal term, spec number, engineer's prompt or broken sentence is visible; every word is in the reader's language.
-5. **Craft where nobody looks.** Labels legible on the art, controls 44 px and keyboard-reachable with a visible focus, Esc closes and never leaves, reload keeps the place, loading under 1 s or a skeleton.
-6. **End to end.** The move leads somewhere real: no dead end, no gate without a way back, no promise without a control behind it.
-7. **Would he show it on stage?** Asked last, of the whole screen: is there one moment here worth showing? If not, the screen is not yet a product.
+### 3b. The Jobs filter (moved)
+The Jobs filter is now QB-F1 of [quality-bar.md](./quality-bar.md), and the whole bar (eleven filters, Sasha 2026-12-28) is scored there. Map of this section's former seven lines (2026-12-28 draft): 1 → QB-F1 · 2 → QB-F2 · 3 → QB-F4 + QB-F11 · 4 → QB-F10 · 5 → QB-F3 + QB-F7 · 6 → QB-F6 + QB-F11 · 7 → QB-F1 stage question. §6 below stays the spec gates of an interface; each gate feeds a quality-bar filter.
 
 ## 4. The bridge: from conceptual architecture to screens
 A conceptual architecture (`conceptual-architecture.md` §1) says *what* and *for whom*. This table says *where it sits and what the person touches*.
