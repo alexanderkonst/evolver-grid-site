@@ -1,7 +1,7 @@
 {
   "protocol": "etalon/v1",
   "spec": "docs/core/etalon-protocol.md",
-  "count": 79,
+  "count": 80,
   "etalons": [
     {
       "protocol": "etalon/v1",
@@ -1223,6 +1223,36 @@
     },
     {
       "protocol": "etalon/v1",
+      "id": "lean-verification",
+      "button": "A step of the theory, checked by a machine, not by trust (candidate label)",
+      "version": "0.1.0",
+      "author": "Aleksandr Konstantinov",
+      "license": "CC BY-NC-SA 4.0",
+      "parent": "theory-formalization",
+      "etalon": "A mathematical claim of the theory stated as a Lean 4 theorem, proved with no `sorry`, compiled on a pinned toolchain, with every gap between the prose and the formal statement written down",
+      "calibration": "A fresh agent with this file and one [E] claim of the record produces a compiling file under formal/lean/, a gap list, and a claim tag `proof lean (file, commit)`, asking nothing a source holds",
+      "attunement": "Pick a claim that is pure mathematics, state it so a machine can read it, let the machine check every inference, record where the statement and the prose differ",
+      "input": "One numbered claim of docs/01-vision/universal_ontology_formalization.md tagged THM (or a CND whose mathematical core is a THM), with proof hand or code",
+      "output": "formal/lean/StepN.lean (compiles, no sorry, no new axiom), a gap list in the step, the claim tag upgraded to proof lean with file and commit, one plain answer",
+      "examples": [
+        "Step 217.1, the period-2 lemma (2026-12-28): compiled, Lean 4.37.1 + Mathlib v4.37.1, commit f48c342, two gaps recorded"
+      ],
+      "feeds": [
+        "theory-formalization"
+      ],
+      "shift": "Craft (nearest 115)",
+      "when": [
+        {
+          "task": "Machine-check a mathematical claim of the theory in Lean 4 (formal verification): choose it, state it, prove it, compile it, record the gaps, upgrade the claim tag",
+          "at": "(**DRAFT v0.1**, Evolver, 2026-12-28; Sasha's go 11:19 CST)"
+        }
+      ],
+      "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
+      "file": "docs/templates/lean-verification.md",
+      "fed_by": []
+    },
+    {
+      "protocol": "etalon/v1",
       "id": "lightweight-3d-objects",
       "button": "A 3D object that costs one small canvas",
       "version": "0.1.0",
@@ -2027,6 +2057,7 @@
       "enrich": "Update whatever etalon you touch wherever you see a potential for enrichment in quality. Guard: add, never break; meaning changes wait for the author's yes; log every change in `changes`.",
       "file": "docs/templates/theory-formalization.md",
       "fed_by": [
+        "lean-verification",
         "meta-study",
         "people-proximity-map"
       ]
