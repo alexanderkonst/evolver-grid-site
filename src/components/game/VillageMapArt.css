@@ -280,6 +280,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .vl-light-layer::after,
   .vl-map-haze,
   .vl-map-surf,
   .vl-map-surf::before,
@@ -288,7 +289,8 @@
   .vl-waterfall-spray__blob,
   .vl-palm-crown,
   .vl-palm-light {
-    animation: none;
+    animation: none !important;
+    transition: none !important;
   }
 
   .vl-map-surf {
