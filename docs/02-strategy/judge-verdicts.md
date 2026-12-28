@@ -757,6 +757,15 @@ Checked: PR [#784](https://github.com/alexanderkonst/evolver-grid-site/pull/784)
 <a id="row-21"></a>
 ## Row 21 · Course packaging etalon: Intro and Outro for every course
 
+### 2026-12-28 05:10 MST · FAIL
+Checked: live course pages from /game/learn (two courses), the Outro, saved answer, as guest and signed in (desktop; phone NOT walked: the review browser cannot resize). One test rating (5, «judge test») was saved.
+- Outro after the course shows rating 1–10 and «how the shift happened, in your words»: PASS. Answer saved, one record per person and course: PASS.
+- Intro before the course (goal, shift in rule 11, named steps, why this order): FAIL. No Intro block in the player on either course.
+- Course shift shown on the skill tree: FAIL. No skill-tree view is reachable anywhere on the live site.
+- RU/ES: shift wording correct (Когда · Было · Стало), but the course landing, H1 and episode titles do not localize.
+- Bar: live walk partly done; plain words PASS.
+- Fix: show the Intro before episode 1 on each packaged course; make the skill tree reachable and show the shift on it; localize course titles.
+
 ### 2026-12-27 18:40 MST · PASS (slice 3 only: Intro and Outro scripts of Consciousness Meets Science; videos, ratings saving and skill-tree node not judged, they wait for the ten courses)
 Checked: PR [#1041](https://github.com/alexanderkonst/evolver-grid-site/pull/1041) (merged 18:20 MST, issue #1038): [intro-script.md](../courses/consciousness-meets-science/intro-script.md), [outro-script.md](../courses/consciousness-meets-science/outro-script.md), 3 lines in [course-packaging.md](../templates/course-packaging.md) §9. Docs only, checked as documents and by script.
 - **Contract** (Когда человек заканчивает курс · Стало: могу получить скрипты следующего курса): **PASS.**
@@ -1312,6 +1321,14 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 <a id="row-32"></a>
 ## Row 32
 
+### 2026-12-28 05:10 MST · FAIL (round 2, same reason as round 1 on the building art)
+Checked: live /village and /village/town-hall in EN, RU, ES as a signed-out guest (desktop browser only; phone NOT walked: the review browser cannot resize). 1 tap from home to the map.
+- Contract a (restored Town Hall on the hill, part of the picture): FAIL. The building is a pale, pasted-looking overlay on the hillside, not painted into the scene (same defect as the 02:50 MST verdict).
+- Contract b (pin opens the hall, inside hall scene shown, Hall of Fame main hall): PARTIAL. Pin is now on the building, tappable, opens in EN/RU/ES (fixed since round 1), but the hall page shows an EXTERIOR picture, not an inside-hall scene.
+- Contract c: n.a. (guess marking not re-read).
+- Bar: plain words PASS; design to the etalon FAIL (pasted look); live walk done on desktop only.
+- Fix: repaint the Town Hall layers so lighting and edges match every light of the map; add the inside-hall scene to the hall page.
+
 ### 2026-12-28 02:50 MST · FAIL (first on the painted building; earlier entries were drafts)
 Checked: PR [#1048](https://github.com/alexanderkonst/evolver-grid-site/pull/1048) (issue #1047, site published 02:00 MST); live site as a signed-out guest, independent browser reviewer, desktop width only (phone NOT walked, the review browser cannot resize); EN, RU, ES.
 - **Contract (a building on the hill in every light): FAIL.** The building is on the hill, but it reads as pasted, not painted: hard rectangular edges, daylight-flat exposure in a moonlit scene, front-on elevation while the compound is in aerial perspective, smeared foliage at its base, no lit windows. Camera, sea and moon are kept. The map offers three finishes (Moonlit, Wheel, Dry clay); the same flaws are in each.
@@ -1361,6 +1378,14 @@ Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three lo
 <a id="row-33"></a>
 ## Row 33
 
+### 2026-12-28 05:10 MST · FAIL
+Checked: live /village in EN, RU, ES and the collective page as a signed-out guest (desktop only; phone NOT walked: the review browser cannot resize).
+- Contract a (triangular palapa on its own beach, every light): FAIL. The palapa is a semi-transparent overlay clipped at the edge of the layer.
+- Contract b (pin opens the collective room with members, shared chat, what we build): FAIL. No pin on the palapa; the pin sits on a different, domed building; the collective page shows no members, chat or build line.
+- Contract c (Co-working stays the place to find partners): FAIL as walked. The map marks Co-working «NOT OPEN YET» while the route sends a guest to a sign-up wall.
+- Noted: RU/ES «Co-working» wording inconsistent; sidebar label truncated; one state leak.
+- Fix: repaint the palapa layers like row 32 needs, put the pin on the palapa, make the room show members/chat/build (empty state is fine without a test collective).
+
 ### 2026-12-28 03:55 MST · DRAFT (slice 4 palapa art read from the merged files; the art is not on the live site; not a FAIL count)
 Checked: PR #1062 files and the built layer `collective-house-layer/day.webp` (triangular palapa, transparent around it, sandy base), live site assets.
 - Live: `/game/village/collective-house-layer/day.webp` answers 404 on findyourtoptalent.com and the live bundle has no mention of the layer, so the palapa is not published yet. No live walk possible.
@@ -1393,6 +1418,15 @@ Checked: PR #1009 (CollectiveRoom.tsx, Matchmaking.tsx link, locales, spec), liv
 
 <a id="row-34"></a>
 ## Row 34 · Subtle animation of game locations and maps
+
+### 2026-12-28 05:10 MST · PASS
+Checked: live /village and /village/waterfall as a signed-out guest (desktop; phone NOT walked: the review browser cannot resize), live CSS, merged PRs #1068 (reduced motion), #1024 (measured motion checks).
+- Contract a (each named motion visible, slow, quiet): PASS. Surf, spray, mist, haze, clouds, foam, waterfall, chest light all present, slow, no jank seen.
+- Contract b (reduced motion turns every motion off): PASS by code. The live CSS wraps the village animations in `prefers-reduced-motion: no-preference` (57 such blocks); the OS setting itself could not be toggled in the review browser.
+- Contract c (light on phones): not walked on a phone; measured spec in PR #1024 stands in.
+- Contract d (still frame identical outside moving masks): PASS by the merged measured spec; not re-measured here.
+- Bar: plain words n.a. (no text); design unchanged PASS.
+- Noticed, belongs to rows 32 and 33: pasted look of the Town Hall and palapa art.
 
 ### 2026-12-27 12:20 MST · DRAFT (not counted as a FAIL: motion is in the live code, but a guest could not confirm it by eye)
 Checked: live CSS bundle (keyframes vl-haze-drift, vl-surf-shimmer, vl-coastal-spray-rise, vl-waterfall-spray-rise, vl-palm-sway, vl-palm-flicker, vl-chest-glow, vl-chest-open-glow, prefers-reduced-motion block and a hidden-tab pause all present; published 11:32 MST); VillageMapArt.css from main; live /village as a signed-out guest, independent browser reviewer, desktop only.
