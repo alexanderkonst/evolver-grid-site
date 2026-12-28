@@ -1,4 +1,4 @@
-# Living bibliography: a meta-study of universal ontologies
+# Living bibliography: Unified Research Project
 
 `Template: source-integration + invitation-to-a-respected-author (closing section) · Version: v0.1 · Status: DRAFT, not published · Shift check: unknown`
 
@@ -14,7 +14,7 @@
 >
 > *Translation:* "Can we simply publish a public, dynamic bibliography of the people who contributed, and what exactly they contributed? That is, simply repeating the same systems we already have, so in effect a modular description of the whole system? And then an invitation to research collaboration?"
 
-**Working name, for now:** «a meta-study of universal ontologies» (Sasha 2026-12-19 01:05 MST, «пока что»; it honours the record's rule not to say «theory of everything» before it predicts; see [toe_release_sequence.md](toe_release_sequence.md)).
+**Name:** «Unified Research Project», subtitle «An open evolving meta-study of universal ontologies and its formalization» (Sasha 2026-12-28 11:38/11:39 CST; [toe_research_programme.md](toe_research_programme.md)); superseded the working name «a meta-study of universal ontologies» (Sasha 2026-12-19 01:05 MST, «пока что»); it honours the record's rule not to say «theory of everything» before it predicts; see [toe_release_sequence.md](toe_release_sequence.md)).
 
 **Where it sits in the release order** ([toe_release_sequence.md](toe_release_sequence.md)): rung 1 = researchers of a theory of everything itself; rung 2 = researchers whose discoveries became milestones (modules) in the version integrated so far. The last column of every table marks the rows that feed those two rungs (1, 2, or both). The marks are Evolver's reading *(guess)*: every module-map row of facet 1 and every row from the formalization record feeds rung 2; rung 1 is the seven wave-7 authors of the [seven-wave map](../02-strategy/modular_collaboration/seven-wave-map.md) plus contributors whose own programme is a quantum-gravity or unification attempt (for example causal sets, twistors, the Wolfram Physics Project, the holographic-mass papers). Sasha corrects them.
 
@@ -1312,7 +1312,7 @@ Names from [lineage/who-already-sees-it.md](lineage/who-already-sees-it.md) whos
 
 *DRAFT, not published. Contact route: Sasha sets it before publishing. Voice: [invitation-to-a-respected-author.md](../templates/invitation-to-a-respected-author.md).*
 
-This is a meta-study of universal ontologies. It joins what many researchers found into one chain of steps, from a single invariant to space, light and matter, and every step names the work it stands on. Each row above is a part of that whole, credited to its author. Together the rows describe a system none of them built alone.
+This is the Unified Research Project, an open evolving meta-study of universal ontologies and its formalization. It joins what many researchers found into one chain of steps, from a single invariant to space, light and matter, and every step names the work it stands on. Each row above is a part of that whole, credited to its author. Together the rows describe a system none of them built alone.
 
 **What is open:** a prediction of its own, the physics scale, maps of primitives across domains, and every row where you read your own work differently from us.
 

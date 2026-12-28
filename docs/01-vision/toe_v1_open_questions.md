@@ -114,7 +114,7 @@
   - Source: formalization Step 99.
 - **Quote:** «one testable sign (an open universe); the route to own numbers is named (frequencies as the tones of the geometry of space).»
   - Source: toe_release_sequence.md, «Honest edge», Evolver's formulation approved by Sasha 2026-12-19 02:02 MST.
-- **What the source holds:** the record's own rule: nothing is a prediction until it can fail; naming in sends is «a meta-study of universal ontologies» for now (Sasha 2026-12-19 01:05 MST: «пока что»). The route is named; it is not walked.
+- **What the source holds:** the record's own rule: nothing is a prediction until it can fail; naming in sends is «Unified Research Project» (Sasha 2026-12-28 11:38/11:39 CST; [toe_research_programme.md](toe_research_programme.md)), superseding «a meta-study of universal ontologies» (Sasha 2026-12-19 01:05 MST: «пока что»). The route is named; it is not walked.
 - **Closes when:** a number is derived and compared once (see Q08).
 - **Concepts:** [F3](toe_v1_glossary.md#f3--the-formal-record-the-one-is-an-orbit-geometry-from-order-and-what-it-has-not-done) · [F5](toe_v1_glossary.md#f5--the-four-criteria-and-the-value-of-the-whole)
 

@@ -1,6 +1,6 @@
 # Eugene Pretorius, Gradientology — close reading of Treatises I, II, VI (+ the "S³ paper")
 
-Prepared 2026-12-24 (CST) by Evolver for the One Act formalization (vision `docs/01-vision/universal_ontology.md`; record `docs/01-vision/universal_ontology_formalization.md`, Steps 154–166). Draft, Evolver. Not committed.
+Prepared 2026-12-24 (CST) by Evolver for the Unified Research Project formalization (vision `docs/01-vision/universal_ontology.md`; record `docs/01-vision/universal_ontology_formalization.md`, Steps 154–166). Draft, Evolver. Not committed.
 
 ## 0. Identity and what was opened
 

@@ -1,4 +1,4 @@
-# Flower of Life drawings: what they answer for the One Act (draft, Evolver, 2026-12-24 22:45 CST)
+# Flower of Life drawings: what they answer for the Unified Research Project (draft, Evolver, 2026-12-24 22:45 CST)
 
 Source: «FOL drawings book» (50 pages, Portuguese captions), given by Sasha 2026-12-24 22:37 CST: «Это работа моих знакомых мистиков. Это, как и у нас, последовательность. Проработай и посмотри есть ли здесь важные ответы.» The drawings follow the sequence taught by Drunvalo Melchizedek, «The Ancient Secret of the Flower of Life» (vol. 1 1999, vol. 2 2000; verify edition). Register: prior art in mystical insight, not physical support. Novelty guard: «to our knowledge».
 

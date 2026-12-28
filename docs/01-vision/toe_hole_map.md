@@ -1,4 +1,4 @@
-# One Act: map of holes (draft, Evolver, 2026-12-24 16:25 CST)
+# Unified Research Project: map of holes (draft, Evolver, 2026-12-24 16:25 CST)
 
 Sasha 2026-12-24 15:03 CST asked for «строгость, четкая последовательность слоев луковицы без дыр»; 16:17 «дальше ты получаешь способность идти более самостоятельно». This file is the work queue: each transition of the onion (L0–L10, plain layer Steps 156–157) with what carries it and what is missing. Registers: [E] proven or measured, [M] derived from our assumptions, [P] prediction, [O] vision. A hole is any transition not carried by [E]. Statuses are a first pass from the record; each line is verified link by link as it is worked.
 

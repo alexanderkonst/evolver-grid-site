@@ -1,4 +1,4 @@
-# Claim Status Taxonomy: integral synthesis for the One Act formalization
+# Claim Status Taxonomy: integral synthesis for the Unified Research Project formalization
 
 Status: draft v0.1, Evolver, 2026-12-24 17:10 CST. Asked by Sasha 2026-12-24 16:59 CST: «Берем категории принятые в ТОП исследовательских проектах. Сделай интегральный глубокий синтез их подходов. Начни с таксономии, сделай скрупулезно… И потом сделай план внедрения интегрированного подхода из самых мощных и полезных примитивов в наш проект.»
 Sources: general knowledge of the named schemes (not re-fetched in this draft; links in §6). Facts marked (verify) to be checked against the source before the etalon change.

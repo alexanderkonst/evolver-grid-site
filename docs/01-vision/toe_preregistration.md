@@ -1,4 +1,4 @@
-# Pre-registration ledger: One Act numbers
+# Pre-registration ledger: Unified Research Project numbers
 
 Rule (etalon theory-formalization v2.0, rule 14): a number enters here with its mechanism, the principle that chose it, its failure condition and the commit, BEFORE it is compared with any measurement. The comparison column is filled only after that commit. Rows are never edited after commit except the result columns.
 

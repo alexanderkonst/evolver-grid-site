@@ -1,4 +1,4 @@
-# One Act: landing page architecture (Theory of Everything)
+# Unified Research Project: landing page architecture (Theory of Everything)
 
 > Made by Hark, 2026-12-19 02:40 MST, on Sasha's request (02:05: «давай придумаем конц архитектуру лендинга для Теории Всего. Думаю возьмем ценность, новизну, само утверждение, и природу модульности в одной фразе каждая»; 02:31: «сначала эскиз… тема про министерство реальности… неуместная шутка… самые крутые формулы, топ три… изображения самые крутые»). Status: v0.1 draft, sketch shown, page built as private preview. Template: conceptual-architecture.md (W1–W7). Look: Sasha's blueprint card style (cream millimetre paper, black ink drawings).
 
@@ -29,7 +29,7 @@ For: researchers whose work is one of the modules, integral theorists, system ar
 | 08 | Invitation | the one action | «Your work is a module of this whole» |
 
 ## 5. Laws
-- The drawing's title block carries real information, not a joke: project mark ONE ACT, sheet number, the formal-record steps it rests on, and the status register ([E] established, [M] mathematical, [P] physical reading, [O] ontological reading).
+- The drawing's title block carries real information, not a joke: project mark UNIFIED RESEARCH PROJECT, sheet number, the formal-record steps it rests on, and the status register ([E] established, [M] mathematical, [P] physical reading, [O] ontological reading).
 - Bottom strip as on an engineering drawing: Drawn: Hark · Checked: external review pending · Approved: A. Konstantinov. Honest, and invites the checker.
 - Every claim carries its status; no own number is claimed; novelty = synthesis, «to our knowledge».
 - One action: read the formal record.

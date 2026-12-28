@@ -22,7 +22,7 @@
 5. Founder collectives.
 
 ## Notes (Evolver)
-- Stage 4 of the formalization roadmap (expert review) maps to rungs 1–2. The record's own rule: do not call it a «theory of everything» in a send until it predicts; today it has no own number (grade D across Steps 104–155). Naming: settled by Sasha 2026-12-19 00:43 MST (see below): no separate naming decision is needed; the working description is «a meta-study of universal ontologies».
+- Stage 4 of the formalization roadmap (expert review) maps to rungs 1–2. The record's own rule: do not call it a «theory of everything» in a send until it predicts; today it has no own number (grade D across Steps 104–155). Naming: settled by Sasha 2026-12-19 00:43 MST (see below): no separate naming decision is needed; the working description was «a meta-study of universal ontologies»; the name since 2026-12-28 is «Unified Research Project» (Sasha 2026-12-28 11:38/11:39 CST; [toe_research_programme.md](toe_research_programme.md)).
 - Rung 2 has a natural list already in the record: the prior art cited step by step (for the latest chain: Coxeter, Kepler; earlier: Spencer-Brown, Kauffman, Sorkin, Carlip, Dalhuisen, Beck and others). Collecting it is a mechanical pass over the formalization record.
 
 ## Additions, Sasha 2026-12-19 00:43 MST (verbatim)
@@ -34,7 +34,7 @@
 > «Кстати первая волна еще пришла - научные метч-мейкеры которые знают много людей в научной среде сразу во многих доменах. Что-то типа Diamantidis (MIT Media Lab), Singularity University (кстати такие нетворки - это волна приглашений тоже). Задокументируй.»
 
 ### What this adds
-- **Name in sends, for now** (Sasha 2026-12-19 01:05 MST: «пока что»): «a meta-study of universal ontologies». This honours the record's rule (it does not claim a theory of everything before a prediction).
+- **Name in sends** (since 2026-12-28 (Sasha 2026-12-28 11:38/11:39 CST; [toe_research_programme.md](toe_research_programme.md))): «Unified Research Project», subtitle «An open evolving meta-study of universal ontologies and its formalization». Superseded: «a meta-study of universal ontologies» (Sasha 2026-12-19 01:05 MST: «пока что»). This honours the record's rule (it does not claim a theory of everything before a prediction).
 - **First wave, added (his):** scientific matchmakers, people who know many researchers across many domains at once (his examples: Diamantidis, MIT Media Lab; Singularity University). **Networks of that kind are a wave of invitations too.** Placed first (rung 0 above), on his «поменяй».
 - **Public living bibliography (his idea; approved by him 2026-12-19 01:05 MST «да!»; status: draft v0.1 built as [living-bibliography.md](living-bibliography.md), not published):** a public, updating bibliography of everyone who contributed and what exactly, mirroring the systems we already have, so it is in effect a modular description of the whole system; it ends in an invitation to research collaboration. Today the sources sit in three places, not one, and mostly without quotes: prior art cited step by step in [universal_ontology_formalization.md](universal_ontology_formalization.md); external works B1–B103 mapped to modules in [the module map](../core/synthesis/meta-meta-etalon-module-map-2026-12.md); names by facet in [lineage/who-already-sees-it.md](lineage/who-already-sees-it.md). Publishing needs his yes.
 

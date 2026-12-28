@@ -5,7 +5,7 @@ basis: "evolver-grid-site main @ 7ffd0e8cf3413caabe23ee8604807fdaa3806b82: docs/
 date: 2026-12-25T17:45:00-06:00
 template: "none fits exactly; nearest theory-formalization.md (register discipline) and toe_claim_status_taxonomy.md"
 ---
-# One Act: which textbook laws the chain reaches (checklist)
+# Unified Research Project: which textbook laws the chain reaches (checklist)
 
 Sasha, 2026-12-25 17:19 CST, answer «Да» to the question «Сделать чек-лист: какие из этих 22 законов наша цепь уже достаёт?».
 

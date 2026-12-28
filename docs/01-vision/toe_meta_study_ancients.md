@@ -7,7 +7,7 @@ basis: "evolver-grid-site main (2026-12-25): docs/templates/meta-study.md; docs/
 quote: "Sasha, 2026-12-25 23:05 CST: «И давай проверим мистиков прошлого, вплоть до греков! В дополнение к этому!»"
 companion: "docs/01-vision/toe_meta_study_mystics.md (modern mystics and self-taught thinkers, 20th century on; written in parallel by another agent; this file stops at the 19th century)"
 ---
-# Meta-study: mystics and philosophers of the past, from the Presocratics to the 19th century, read against the One Act
+# Meta-study: mystics and philosophers of the past, from the Presocratics to the 19th century, read against the Unified Research Project chain
 
 Template: meta-study v0.1 (parent integral-synthesis) · Version: v0.1 · Shift check: unknown (not run cold)
 

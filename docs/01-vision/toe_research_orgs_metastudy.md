@@ -12,7 +12,7 @@ companion: "toe_research_orgs_metastudy_ru.md (Russian, same content); toe_resea
 
 ## 0. Did the study get lost?
 
-No. The meta-study of how top programmes are organised exists: the **mechanics atlas** (v1, 2026-11-22, [mechanics-atlas.md](../02-strategy/research/iconic-mechanics/mechanics-atlas.md)), whose **invariants v1 were accepted by Sasha on 2026-11-22**. It was written for the game and the community, so the programme document (v0.2) cited only Lakatos. This file does three things: (1) reuses the atlas entries on science by link, without copying them; (2) adds the legendary institutions the atlas did not have, in the same format; (3) turns the whole set into concrete rules for the One Act programme.
+No. The meta-study of how top programmes are organised exists: the **mechanics atlas** (v1, 2026-11-22, [mechanics-atlas.md](../02-strategy/research/iconic-mechanics/mechanics-atlas.md)), whose **invariants v1 were accepted by Sasha on 2026-11-22**. It was written for the game and the community, so the programme document (v0.2) cited only Lakatos. This file does three things: (1) reuses the atlas entries on science by link, without copying them; (2) adds the legendary institutions the atlas did not have, in the same format; (3) turns the whole set into concrete rules for the Unified Research Project.
 
 Division of labour between the two frames: **Lakatos gives the logic of the programme** (hard core, protective belt, progressive or degenerating). **This meta-study gives its organisation** (who works, how they enter, how work is checked, released, renewed and credited).
 

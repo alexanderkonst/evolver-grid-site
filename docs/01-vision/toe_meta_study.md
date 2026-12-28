@@ -3,7 +3,7 @@ id: meta-study-one-act-2026-12-24
 status: "draft, Evolver (2026-12-24 ~14:40 CST); not committed"
 basis: evolver-grid-site origin/main @ 2026-12-24 13:03 MST — docs/01-vision/universal_ontology_plain.md (whole), universal_ontology_formalization.md Steps 154–166 and «## Open seams» (lines 10440–10898)
 ---
-# Comparative meta-study: the One Act chain vs. Fuller, Bohm and neighbours
+# Comparative meta-study: the Unified Research Project chain vs. Fuller, Bohm and neighbours
 
 Registers: **M** = mathematics (proved/computable), **P** = physics measured or derived inside an accepted theory, **Ph** = philosophy / assertion / demonstration with a model.
 Relation is from our side: *same* = same claim; *stronger* = they claim more than we do; *weaker* = they claim less; *different* = same object, different claim; *contradicts*.

@@ -151,7 +151,7 @@ Organizing sentence: *what is new, to our knowledge, is not the ambition (many s
 Positioning is Sasha's decision. Three honest options, each with a reason, a failure condition and a risk.
 
 ### F1. «An open research programme»
-- **Name:** «One Act: an open research programme. One numbered chain from one act to consciousness, with a register on every step.»
+- **Name (proposed, superseded 2026-12-28 by «Unified Research Project», Sasha 11:38/11:39 CST: «один акт не пойдет ведь это догма»):** «One Act: an open research programme. One numbered chain from one act to consciousness, with a register on every step.»
 - **Claim:** a method and a map; what is proved, derived from stated assumptions, predicted, envisioned; 2 of 19 textbook laws come out as the only option under assumptions, 10 are embedded, 11 of 13 holes are open, no constant derived. Nothing beyond [E] is claimed as physics.
 - **Invite:** philosophers of physics, foundations people (BRCP, FQXi community), Lean / Physlib formalizers, independent researchers (Pretorius, Barbour-type).
 - **Why:** Lakatos gives a respected word for exactly our status; nobody can call it overclaiming.

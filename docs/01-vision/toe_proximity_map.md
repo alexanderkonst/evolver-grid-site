@@ -1,4 +1,4 @@
-# People proximity map — the One Act thesis (v0.1, 2026-12-24 CST, draft, Evolver)
+# People proximity map — the Unified Research Project thesis (v0.1, 2026-12-24 CST, draft, Evolver)
 
 Thesis chain scored against (record Steps 154–166): self-relation → oscillation → triad of rays at 120° (hexagram) → lift along the diagonal; the axes become orthogonal at 90° exactly where axes ⟂, edges equal and volume max coincide (octahedron) → light as space, knots of light as matter held by breathing → centre both stillness (spine–fan null) and source (dipole / horn torus).
 
