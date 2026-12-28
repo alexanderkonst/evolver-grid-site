@@ -336,6 +336,16 @@ chapters:
       - {id: toe-192, status: draft, title: "Two Pairs Give Different Fields", image: one-act/toe-192.png}
       - {id: toe-193, status: draft, title: "Three Dimensions Come with a Qubit", image: one-act/toe-193.png}
       - {id: toe-194, status: draft, title: "Total Volume Still Matters", image: one-act/toe-194.png}
+      - {id: toe-215, status: draft, title: "Who Came Before?", image: one-act/toe-215.png}
+      - {id: toe-216, status: draft, title: "When a Rule Loops Back", image: one-act/toe-216.png}
+      - {id: toe-217, status: draft, title: "One Point Stays Put", image: one-act/toe-217.png}
+      - {id: toe-218, status: draft, title: "A Ball or a Sphere?", image: one-act/toe-218.png}
+      - {id: toe-219, status: draft, title: "Where Motion Settles", image: one-act/toe-219.png}
+      - {id: toe-220, status: draft, title: "Who Sets the Scale?", image: one-act/toe-220.png}
+      - {id: toe-221, status: draft, title: "Two Tori, Two Bounds", image: one-act/toe-221.png}
+      - {id: toe-222, status: draft, title: "When a Prediction Fails", image: one-act/toe-222.png}
+      - {id: toe-223, status: draft, title: "What Doubles?", image: one-act/toe-223.png}
+      - {id: toe-224, status: draft, title: "Kepler’s Test", image: one-act/toe-224.png}
       - {id: toe-225, status: draft, title: "Three Moons Hold a Rhythm", image: one-act/toe-225.png}
       - {id: toe-226, status: draft, title: "The Gaps Between Spheres", image: one-act/toe-226.png}
       - {id: toe-227, status: draft, title: "When a Shared Beat Begins", image: one-act/toe-227.png}
@@ -372,3 +382,13 @@ chapters:
       - {id: toe-23, status: to-make, title: "A Ruler of Twos and Threes", image: one-act/toe-23.png}
       - {id: toe-24, status: to-make, title: "A Staircase to the Golden Ratio", image: one-act/toe-24.png}
       - {id: toe-25, status: to-make, title: "Six Stops and Back", image: one-act/toe-25.png}
+      - {id: toe-195, status: draft, title: "A Sign and a Swap", image: one-act/toe-195.png}
+      - {id: toe-196, status: draft, title: "A Jump or a Path?", image: one-act/toe-196.png}
+      - {id: toe-197, status: draft, title: "How Events Grow", image: one-act/toe-197.png}
+      - {id: toe-198, status: draft, title: "A Part of a Pure Whole", image: one-act/toe-198.png}
+      - {id: toe-199, status: draft, title: "The Ball of Qubit States", image: one-act/toe-199.png}
+      - {id: toe-200, status: draft, title: "Why 120°?", image: one-act/toe-200.png}
+      - {id: toe-201, status: draft, title: "One Shared i", image: one-act/toe-201.png}
+      - {id: toe-202, status: draft, title: "Two Chains, One Interval", image: one-act/toe-202.png}
+      - {id: toe-203, status: draft, title: "Which Update Comes First?", image: one-act/toe-203.png}
+      - {id: toe-204, status: draft, title: "Two Arrows of Time", image: one-act/toe-204.png}
