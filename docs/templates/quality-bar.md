@@ -97,7 +97,7 @@ Anchors are first readings from the 2026-12-28 walk, one rater; they become a sc
 ## 7. Decided by Sasha
 Sasha, 2026-12-28 11:26 CST, verbatim, answering «who decides on sacred, and does one false claim or one untranslated string mean not yet?»: «И то и другое. Сначала я задаю планку, потом ты учишься имитировать.» Status: decided (his).
 1. **QB-F5 arbiter:** Sasha sets the bar first. His scores on QB-F5 (and his word on any reference page) become the anchors; Evolver learns to score like him from those anchors and scores alone only once the agreement test (§8) shows it matches him. Until then, a disputed QB-F5 goes to Sasha.
-2. **Truth and one language are hard:** one false claim (QB-F6) or one string outside the reader's language or the canon (QB-F10) = not yet.
+2. **Truth and one language are hard:** one false claim (QB-F6) or one string outside the reader's language or the canon (QB-F10) = not yet. Sasha, 11:30 CST, verbatim: «Да, прошло это когда прошло».
 3. Open: which page becomes the reference, once his menu, hero's path and map of spaces are written.
 
 ## 8. Adoption test (agreement)
