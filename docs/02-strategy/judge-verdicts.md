@@ -1361,6 +1361,13 @@ Checked: PR #1008 (TownHall.tsx, route /village/town-hall/hall-of-fame, three lo
 <a id="row-33"></a>
 ## Row 33
 
+### 2026-12-28 03:55 MST · DRAFT (slice 4 palapa art read from the merged files; the art is not on the live site; not a FAIL count)
+Checked: PR #1062 files and the built layer `collective-house-layer/day.webp` (triangular palapa, transparent around it, sandy base), live site assets.
+- Live: `/game/village/collective-house-layer/day.webp` answers 404 on findyourtoptalent.com and the live bundle has no mention of the layer, so the palapa is not published yet. No live walk possible.
+- Contract a (palapa on its own beach, left of the village): the layer exists and reads as a triangular bamboo palapa on sand, placed at the left edge (box x 0-110 of 1024, y 440-528). It is small; whether it reads as «further along the coast» and matches the light needs the live walk.
+- Contract b/c: unchanged from the 12-27 15:40 draft; slice 2 fixes (open pin, empty state) were published 15:15 MST yesterday and need the same live recheck.
+- Next: publish, then one live walk of the map in day and night, EN/RU/ES.
+
 ### 2026-12-27 15:40 MST · DRAFT (slice 2 walked live; pin still closed; not a FAIL count)
 Checked: live /village and /village/collectives as a signed-out guest, independent browser reviewer, desktop only, EN/RU/ES. Slice 2 was published 15:15 MST; the live site may not have picked it up yet.
 - Contract b: **not met on the live site.** The COLLECTIVE pin is still «NOT OPEN YET» with no link; tapping it shows «Opens when your mission is saved». A guest cannot reach the room by taps. /village/collectives itself loads (200) and reads well in RU/ES, but still shows hard-coded «Example collective» content with no guest empty state.
