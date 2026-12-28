@@ -11,6 +11,7 @@ import { useFocusMode } from "@/lib/focusMode";
 import { getOrCreateGameProfileId } from "@/lib/gameProfile";
 import { useCharacterSheet } from "@/hooks/useCharacterSheet";
 import { ChestAIPath, ChestThen, Preparation, useMoonLine } from "./ChestPath";
+import "./ChestKey.css";
 
 // Matches 20261224090000_chest_keys.sql until generated types include that table.
 // This is the existing client/session, not a new connection.
@@ -151,13 +152,16 @@ export default function ChestKey() {
         {!ready && !self && !door ? <span role="status">…</span> : preparing ? <Preparation answeredAt={answeredAt} /> : (
           <>
             {door && (
-              <svg aria-hidden="true" viewBox="0 0 120 100" className={`mx-auto w-32 text-amber-200 ${door === "open" ? "drop-shadow-[0_0_16px_gold]" : "opacity-65"}`}
-                fill="#342942" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                <path d="M16 48h88v38H16z M29 48v38m62-38v38" />
-                <path transform={door === "open" ? "translate(0 -22)" : undefined}
-                  d="M16 48V38Q16 24 30 24H90Q104 24 104 38V48Z M29 48V24m62 24V24" />
-                <path fill="currentColor" d="M54 45H66V57L60 61L54 57Z" />
-              </svg>
+              <div className={`chest-scene${door === "open" ? " chest-scene--open" : ""}`} data-testid="chest-scene">
+                <span className="chest-scene__glow" data-testid="chest-glow" aria-hidden="true" />
+                <svg aria-hidden="true" viewBox="0 0 120 100" className={`chest-scene__chest mx-auto w-32 text-amber-200 ${door === "open" ? "drop-shadow-[0_0_16px_gold]" : "opacity-65"}`}
+                  fill="#342942" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                  <path d="M16 48h88v38H16z M29 48v38m62-38v38" />
+                  <path transform={door === "open" ? "translate(0 -22)" : undefined}
+                    d="M16 48V38Q16 24 30 24H90Q104 24 104 38V48Z M29 48V24m62 24V24" />
+                  <path fill="currentColor" d="M54 45H66V57L60 61L54 57Z" />
+                </svg>
+              </div>
             )}
             <h1 ref={heading} tabIndex={-1} className="mb-4 font-serif text-3xl leading-tight text-amber-100 outline-none">
               {door ? copy[door][0] : title}
