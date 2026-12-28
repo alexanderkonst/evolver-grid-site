@@ -1,8 +1,12 @@
-# Unified research project, problem map: our open seams and the key open problems of physics and mathematics, in one ordered list (Hilbert-style)
+# Unified Research Project, problem map: our open seams and the key open problems of physics and mathematics, in one ordered list (Hilbert-style)
+
+*Unified Research Project: An open evolving meta-study of universal ontologies and its formalization*
 
 Status: **Draft, Evolver.** 2026-12-27. Russian companion: [toe_problem_map_ru.md](./toe_problem_map_ru.md) (same content, plain Russian).
 
-Name (Sasha, 2026-12-28 11:28 CST, verbatim: «Нет, один акт не пойдет ведь это догма. А мы говорим там шов перед актом. !!!!! Unified research project. И все.»; 11:30 CST «Да» to writing it into the programme and this map): the programme this map belongs to is called **Unified research project**, replacing «One Act». «One act» as a name would present the start as a dogma; the map itself begins with the open seam before the act (seam 159).
+Name (Sasha, 2026-12-28 11:28 CST, verbatim: «Нет, один акт не пойдет ведь это догма. А мы говорим там шов перед актом. !!!!! Unified research project. И все.»; 11:30 CST «Да» to writing it into the programme and this map): the programme this map belongs to is called **Unified Research Project**, replacing «One Act». «One act» as a name would present the start as a dogma; the map itself begins with the open seam before the act (seam 159).
+
+Title and subtitle (Sasha, 2026-12-28 11:38 CST, verbatim: «Unified Research Project / An open evolutionary meta-study of universal ontologies and its formalization / Как тебе?»; 11:39 CST, verbatim: «Да, записывай со словом evolving»): **Unified Research Project**, subtitle **An open evolving meta-study of universal ontologies and its formalization**.
 
 Request (Sasha, 2026-12-27 14:11 CST, verbatim, reply to «в 1900 Гильберт вышел со списком 23 нерешённых задач, и эта карта дыр вела математику век»): «Супер! Да, давай сделаем такую карту. Наверное поможет эталон мета-исследования / глубокого синтеза. У нас уже куча материала. Дыры, и ключевые проблемы физики и математики.»
 
