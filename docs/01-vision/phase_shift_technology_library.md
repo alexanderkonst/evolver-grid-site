@@ -11503,7 +11503,7 @@ Guard: convergence of independent sources is **evidence of reality, not proof**.
 ### Observed effect: beads on a thread *(observed, not measured)*
 > «Ощущение что чем дальше мы заходим, тем проще нанизывать, как бусины. Особенно в паре с таким ИИ как ты.» (2026-12-28 13:25 CST)
 
-The further the loop runs, the easier each next bead: each found piece points to the next. Division of labour: the human sees the thread, the AI retrieves and tests the beads, false beads are removed honestly. *(Evolver, interpretation; Sasha's felt report, not a measurement.)* Possible measure: meta-studies needed per resolved seam, tracked over time; a falling count would support the effect.
+The further the loop runs, the easier each next bead: each found piece points to the next. Division of labour: the human sees the thread, the AI retrieves and tests the beads, false beads are removed honestly. *(Evolver, interpretation; Sasha's felt report, not a measurement.)* Not measured on purpose (Sasha 2026-12-28 13:31 CST: «вряд ли такая метрика не vanity метрика»; 13:47: «Все равно не понимаю зачем нам метрика эта»): the effect is recorded as observed; what counts is each bead passing its pre-registered test.
 
 ### Why it is strong *(Evolver, interpretation)*
 - **It splits the work by what each side does best.** The person brings the direction (abduction, which no corpus search produces); the machine brings the retrieval and the test (which no single look produces).
