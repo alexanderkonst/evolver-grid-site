@@ -11,22 +11,53 @@ const layers = {
 };
 
 // CSS timelines run independently of Date. Seek running animations only, leaving
-// reduced motion untouched. Freeze unrelated UI painted over the locator clip.
+// reduced motion untouched. Freeze unrelated UI painted over the scene clip.
 async function measure(root: Locator, selectors: Record<string, string>, reduce: boolean) {
   const page = root.page();
   await root.locator("img").evaluateAll(images => Promise.all(images.map(img => img.decode())));
   await page.evaluate(() => document.fonts.ready);
+  // Allow the guest skin and mobile header layout to settle before fixing the clip.
   await page.waitForTimeout(1600);
-  // Locator screenshots include overlapping siblings. Keep the original layout
+  // Page screenshots include overlapping siblings. Keep the original layout
   // while excluding pins and text that are outside the scene subtree.
-  await root.evaluate(el => {
-    for (let node: Element = el; node.parentElement; node = node.parentElement) {
-      for (const sibling of node.parentElement.children) {
-        if (sibling !== node && sibling instanceof HTMLElement)
-          sibling.style.setProperty("opacity", "0", "important");
+  await root.evaluate(async el => {
+    // The camera zoom changes the map bounds and moves the chest background.
+    const animations = document.getAnimations().filter(a => {
+      const target = (a.effect as KeyframeEffect)?.target;
+      return target && (target.contains(el) || el.contains(target));
+    });
+    for (const a of animations) {
+      if (a instanceof CSSAnimation && a.animationName === "vl-burns") {
+        a.pause();
+        a.currentTime = 0;
       }
     }
+    await Promise.all(animations.filter(a => a.playState === "running" &&
+      a.effect!.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => {})));
+    // Setting opacity alone starts the waterfall sky veil's 1.5s fade.
+    // Include siblings mounted later, too, without changing scene layout.
+    el.setAttribute("data-motion-scene", "");
+    const style = document.createElement("style");
+    style.textContent = `
+      body:has([data-motion-scene]) > :not([data-motion-scene], :has([data-motion-scene])),
+      body :has([data-motion-scene]) > :not([data-motion-scene], :has([data-motion-scene])) {
+        transition: none !important;
+        opacity: 0 !important;
+      }`;
+    document.head.append(style);
   });
+  // The square scene can extend beyond the viewport. Use the same visible
+  // origin for the screenshot and the layer boxes throughout the sample.
+  const bounds = await root.boundingBox();
+  const viewport = page.viewportSize();
+  if (!bounds || !viewport) throw Error("Missing scene bounds or viewport");
+  const x = Math.max(0, Math.floor(bounds.x));
+  const y = Math.max(0, Math.floor(bounds.y));
+  const clip = {
+    x, y,
+    width: Math.min(viewport.width, Math.ceil(bounds.x + bounds.width)) - x,
+    height: Math.min(viewport.height, Math.ceil(bounds.y + bounds.height)) - y,
+  };
   const counts: Record<string, number> = {};
   const known = Object.values(selectors).join(",");
   for (const [name, selector] of Object.entries(selectors)) {
@@ -42,7 +73,7 @@ async function measure(root: Locator, selectors: Record<string, string>, reduce:
     const frames = [];
     for (const ms of [0, 1500, 3000]) {
       if (!selector && ms) await page.waitForTimeout(1500);
-      const boxes = await root.evaluate(async (el, { known, selector, ms, reduce }) => {
+      const boxes = await root.evaluate(async (el, { known, selector, ms, reduce, clip }) => {
         if (!reduce) {
           for (const node of el.querySelectorAll(known)) {
             for (const a of node.getAnimations()) {
@@ -56,13 +87,13 @@ async function measure(root: Locator, selectors: Record<string, string>, reduce:
           }
         }
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const origin = el.getBoundingClientRect();
+        const origin = clip;
         return selector ? [...el.querySelectorAll(selector)].map(node => {
           const r = node.getBoundingClientRect();
           return [r.left-origin.x, r.top-origin.y, r.right-origin.x, r.bottom-origin.y];
         }) : [];
-      }, { known, selector, ms, reduce });
-      frames.push({ boxes, png: (await root.screenshot()).toString("base64") });
+      }, { known, selector, ms, reduce, clip });
+      frames.push({ boxes, png: (await page.screenshot({ clip })).toString("base64") });
     }
     const result = await page.evaluate(async frames => {
       const canvas = document.createElement("canvas");
