@@ -14,6 +14,8 @@ import type { CourseConfig } from "@/data/courses/types";
 import { COURSE_LANDING_COPY, courseLandingPath, getCourseSales } from "@/data/courseSales";
 import { OutroShiftForm } from "@/components/courses/OutroShiftForm";
 import CourseIntro from "@/components/courses/CourseIntro";
+import PackagingVideo from "@/components/courses/PackagingVideo";
+import { courseShiftOf } from "@/data/skillTrees";
 import { Button } from "@/components/ui/button";
 import { cardLines } from "@/lib/cardLines";
 import { courseName, episodeName, moduleName } from "@/lib/courseText";
@@ -51,7 +53,8 @@ const CARD_STYLE: React.CSSProperties = {
 };
 
 function CourseOutroAnswer({ course }: { course: CourseConfig }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage ?? i18n.language;
     const [answer, setAnswer] = useState<{ rating: number; words: string } | null>();
     const [editing, setEditing] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -74,8 +77,11 @@ function CourseOutroAnswer({ course }: { course: CourseConfig }) {
     );
     if (answer === undefined) return <p role="status">…</p>;
 
+    // One shift line, said the same in Intro, Outro and on the skill tree (course-packaging §3 rule 3).
+    const locale = language === "ru" || language === "es" ? language : "en";
     const card = getCourseSales(course.slug)?.card;
-    const shift = card && cardLines(card, `courseCard.${course.slug}`, t).find(line => line.key === "shift");
+    const cardShift = card && cardLines(card, `courseCard.${course.slug}`, t).find(line => line.key === "shift");
+    const shiftText = courseShiftOf(course.slug)?.shift[locale] ?? cardShift?.text ?? t(course.taglineKey);
     async function submit(rating: number, words: string) {
         await saveOutroAnswer(course.slug, rating, words);
         setAnswer({ rating, words });
@@ -84,6 +90,10 @@ function CourseOutroAnswer({ course }: { course: CourseConfig }) {
 
     return (
         <section className="space-y-4 rounded-2xl p-6 liquid-glass-strong" style={CARD_STYLE}>
+            <PackagingVideo
+                youtubeId={course.packaging?.outroYoutubeId}
+                title={t("courses.outro.videoTitle", { course: courseName(t, course.slug, course.title) })}
+            />
             {answer && (
                 <div className="space-y-2">
                     <p role="status">{t("courses.outro.done")}</p>
@@ -93,7 +103,7 @@ function CourseOutroAnswer({ course }: { course: CourseConfig }) {
                 </div>
             )}
             {(!answer || editing) && (
-                <OutroShiftForm courseSlug={course.slug} shiftText={shift?.text ?? t(course.taglineKey)} onSubmit={submit} />
+                <OutroShiftForm courseSlug={course.slug} shiftText={shiftText} onSubmit={submit} />
             )}
         </section>
     );
@@ -289,7 +299,7 @@ const CoursePage = ({ course }: { course: CourseConfig }) => {
                 {/* Main column: episode header, 1 See (infographic), 2 Understand (video, points), 3 Do (Ask AI, practice), prev/next, CTA, practices */}
                 <main className="min-w-0 space-y-6">
                     {/* The Intro comes before the first episode, on a videos-only page too (course-packaging etalon). */}
-                    {currentIndex === 0 && <CourseIntro slug={COURSE_SLUG} modules={course.modules} />}
+                    {currentIndex === 0 && <CourseIntro slug={COURSE_SLUG} modules={course.modules} title={course.title} packaging={course.packaging} />}
                     {videosOnly ? (
                         <CourseVideoList episodes={episodes} watched={watched} onToggleWatched={markWatched} titleOf={episodeTitle} />
                     ) : (

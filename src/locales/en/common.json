@@ -10,7 +10,8 @@
       "retry": "Try again",
       "submit": "Save",
       "done": "Saved. Thank you.",
-      "error": "Could not save. Try again."
+      "error": "Could not save. Try again.",
+      "videoTitle": "Outro: {{course}}"
     }
   },
   "collectiveRoom": {
@@ -11260,6 +11261,7 @@
     "steps": "The steps",
     "outroNote": "At the end you rate the shift from 1 to 10 and tell, in your own words, how it happened.",
     "seeOnTree": "See this shift on the skill tree",
+    "videoTitle": "Intro: {{course}}",
     "nature": {
       "goal": "Learn to read your natural rhythms and plan with them, not against them, so a bad day stops being a verdict.",
       "order": "They go in this order: relief first, then the rhythms from the slowest to the most felt, and it all lands in your own today."

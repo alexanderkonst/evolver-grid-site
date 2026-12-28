@@ -10,7 +10,8 @@
       "retry": "Volver a intentar",
       "submit": "Guardar",
       "done": "Guardado. Gracias.",
-      "error": "No se pudo guardar. Inténtalo de nuevo."
+      "error": "No se pudo guardar. Inténtalo de nuevo.",
+      "videoTitle": "Cierre: {{course}}"
     }
   },
   "collectiveRoom": {
@@ -11205,6 +11206,7 @@
     "steps": "Los pasos",
     "outroNote": "Al final valoras el cambio del 1 al 10 y cuentas con tus palabras cómo ocurrió.",
     "seeOnTree": "Ver este cambio en el árbol de habilidades",
+    "videoTitle": "Introducción: {{course}}",
     "nature": {
       "goal": "Aprender a leer tus ritmos naturales y a planear con ellos, no en su contra, para que un mal día deje de ser una sentencia.",
       "order": "Van en este orden: primero el alivio, luego los ritmos del más lento al más sentido, y todo aterriza en tu propio hoy."

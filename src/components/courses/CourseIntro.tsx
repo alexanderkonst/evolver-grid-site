@@ -5,16 +5,25 @@
  */
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import type { CourseModule } from "@/data/courses/types";
+import type { CourseConfig, CourseModule } from "@/data/courses/types";
 import { courseLinePath, courseShiftOf } from "@/data/skillTrees";
-import { moduleName } from "@/lib/courseText";
+import PackagingVideo from "@/components/courses/PackagingVideo";
+import { courseName, moduleName } from "@/lib/courseText";
 import { BODY_STYLE, EYEBROW_STYLE, TITLE_STYLE } from "@/pages/Library";
 
 const CARD_STYLE: React.CSSProperties = {
     boxShadow: "0 8px 24px -12px rgba(10, 22, 40, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.22)",
 };
 
-const CourseIntro = ({ slug, modules }: { slug: string; modules: CourseModule[] }) => {
+interface CourseIntroProps {
+    slug: string;
+    modules: CourseModule[];
+    /** The course's English title, for the video's accessible name. */
+    title?: string;
+    packaging?: CourseConfig["packaging"];
+}
+
+const CourseIntro = ({ slug, modules, title, packaging }: CourseIntroProps) => {
     const { t, i18n } = useTranslation();
     const entry = courseShiftOf(slug);
     if (!entry) return null;
@@ -31,6 +40,10 @@ const CourseIntro = ({ slug, modules }: { slug: string; modules: CourseModule[] 
             <h2 id="course-intro-title" className="text-[10.5px]" style={EYEBROW_STYLE}>
                 {t("courseIntro.heading")}
             </h2>
+            <PackagingVideo
+                youtubeId={packaging?.introYoutubeId}
+                title={t("courseIntro.videoTitle", { course: courseName(t, slug, title ?? slug) })}
+            />
             <div>
                 <h3 className="text-base font-semibold" style={TITLE_STYLE}>{t("courseIntro.goal")}</h3>
                 <p className="text-sm leading-relaxed" style={BODY_STYLE}>{t(`courseIntro.${slug}.goal`)}</p>
