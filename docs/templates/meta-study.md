@@ -171,5 +171,6 @@ The study ranks the rules (most from the act, fewest free choices, cheapest to t
 |---|---|---|---|
 | 2026-12-25 | The scale question (H10): [`../01-vision/toe_meta_study_scale.md`](../01-vision/toe_meta_study_scale.md) | novelty: first run; 27 exemplars across physics, mathematics, mystical traditions and foils | none yet (first run) |
 | 2026-12-27 | The One Act problem map (problem-map mode, many questions at once): [`../01-vision/toe_problem_map.md`](../01-vision/toe_problem_map.md) | novelty: second run, first over many questions; corpus = Hilbert, Clay, Smale, Ginzburg, physics list + our seams; 45 rows | none to the text; candidate v0.2 «problem-map mode» (columns: problem, field, source, status, layer·seam, offer, deciding number, failure condition), not made |
+| 2026-12-28 | Whole ontologies, historical and modern (survey mode): [`../01-vision/toe_meta_study_ontologies.md`](../01-vision/toe_meta_study_ontologies.md) (RU [`_ru`](../01-vision/toe_meta_study_ontologies_ru.md)) | novelty: third run; 31 systems (Aristotle to BFO, Samkhya, Kashmir Shaivism) on one question «what is first, how levels follow, can it lose»; Sasha 2026-12-28 11:22 CST | none to the text; survey mode used again (no hole-map note, comparison table + three candidate rules) |
 
 Template: meta-study v0.1 (parent integral-synthesis) · Version: v0.1 · Shift check: unknown
