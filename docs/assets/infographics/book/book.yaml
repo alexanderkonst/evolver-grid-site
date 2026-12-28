@@ -326,6 +326,15 @@ chapters:
       - {id: toe-156, status: draft, title: "Eleven Layers", image: one-act/toe-156.png}
       - {id: toe-157, status: draft, title: "What Holds the Knot?", image: one-act/toe-157.png}
       - {id: toe-158, status: draft, title: "One Function per Layer", image: one-act/toe-158.png}
+      - {id: toe-159, status: draft, title: "Stillness at the Centre", image: one-act/toe-159.png}
+      - {id: toe-160, status: draft, title: "One Motion, 120° to 0°", image: one-act/toe-160.png}
+      - {id: toe-161, status: draft, title: "Light Appears Twice", image: one-act/toe-161.png}
+      - {id: toe-162, status: draft, title: "A Horn Torus, Two Centres", image: one-act/toe-162.png}
+      - {id: toe-163, status: draft, title: "The Top of the Volume", image: one-act/toe-163.png}
+      - {id: toe-164, status: draft, title: "Two Ways to Breathe", image: one-act/toe-164.png}
+      - {id: toe-165, status: draft, title: "Breathing Proper", image: one-act/toe-165.png}
+      - {id: toe-166, status: draft, title: "An Exam Set in Advance", image: one-act/toe-166.png}
+      - {id: toe-167, status: draft, title: "A Form Made by Passing", image: one-act/toe-167.png}
       - {id: toe-185, status: draft, title: "The Flat Star Is Unstable", image: one-act/toe-185.png}
       - {id: toe-186, status: draft, title: "A Ratio Survives a Failed Test", image: one-act/toe-186.png}
       - {id: toe-187, status: draft, title: "The Pulse Overshoots", image: one-act/toe-187.png}
@@ -357,31 +366,31 @@ chapters:
       - {id: toe-233, status: draft, title: "Uneven Steps in Size", image: one-act/toe-233.png}
       - {id: toe-234, status: draft, title: "The Biggest Jump Keeps Its Slope", image: one-act/toe-234.png}
       - {id: toe-235, status: draft, title: "What Carries the Rhythm?", image: one-act/toe-235.png}
-      - {id: toe-01, status: to-make, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
-      - {id: toe-02, status: to-make, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
-      - {id: toe-03, status: to-make, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
-      - {id: toe-04, status: to-make, title: "Two Kinds of Centre", image: one-act/toe-04.png}
-      - {id: toe-05, status: to-make, title: "Two Ways to Wobble", image: one-act/toe-05.png}
-      - {id: toe-06, status: to-make, title: "The Whole Frame Breathes", image: one-act/toe-06.png}
-      - {id: toe-07, status: to-make, title: "A Test Set in Advance", image: one-act/toe-07.png}
-      - {id: toe-08, status: to-make, title: "A Swing Near the Top", image: one-act/toe-08.png}
-      - {id: toe-09, status: to-make, title: "Two Paths to One Shape", image: one-act/toe-09.png}
-      - {id: toe-10, status: to-make, title: "A Clock Inside", image: one-act/toe-10.png}
-      - {id: toe-11, status: to-make, title: "One Swing, Both Sides", image: one-act/toe-11.png}
-      - {id: toe-12, status: to-make, title: "What Holds It Upright?", image: one-act/toe-12.png}
-      - {id: toe-13, status: to-make, title: "Twice as Tall Without a Ruler", image: one-act/toe-13.png}
-      - {id: toe-14, status: to-make, title: "Set the Target Before You Aim", image: one-act/toe-14.png}
-      - {id: toe-15, status: to-make, title: "The Largest Doll That Fits", image: one-act/toe-15.png}
-      - {id: toe-16, status: to-make, title: "The Needle Goes Too Far", image: one-act/toe-16.png}
-      - {id: toe-17, status: to-make, title: "When a Swing Settles", image: one-act/toe-17.png}
-      - {id: toe-18, status: to-make, title: "A Tap or a Smooth Wave", image: one-act/toe-18.png}
-      - {id: toe-19, status: to-make, title: "Twice per Swing", image: one-act/toe-19.png}
-      - {id: toe-20, status: to-make, title: "The Shorter Step", image: one-act/toe-20.png}
-      - {id: toe-21, status: to-make, title: "A Star of Equal Rods", image: one-act/toe-21.png}
-      - {id: toe-22, status: to-make, title: "A Ribbon Around the Middle", image: one-act/toe-22.png}
-      - {id: toe-23, status: to-make, title: "A Ruler of Twos and Threes", image: one-act/toe-23.png}
-      - {id: toe-24, status: to-make, title: "A Staircase to the Golden Ratio", image: one-act/toe-24.png}
-      - {id: toe-25, status: to-make, title: "Six Stops and Back", image: one-act/toe-25.png}
+      - {id: toe-01, status: draft, title: "Three, Seen From the Centre, Is Space", image: one-act/toe-01.png}
+      - {id: toe-02, status: draft, title: "The Angle Passes 90° Exactly Once", image: one-act/toe-02.png}
+      - {id: toe-03, status: draft, title: "At 90°, Three Things Coincide", image: one-act/toe-03.png}
+      - {id: toe-04, status: draft, title: "Two Kinds of Centre", image: one-act/toe-04.png}
+      - {id: toe-05, status: draft, title: "Two Ways to Wobble", image: one-act/toe-05.png}
+      - {id: toe-06, status: draft, title: "The Whole Frame Breathes", image: one-act/toe-06.png}
+      - {id: toe-07, status: draft, title: "A Test Set in Advance", image: one-act/toe-07.png}
+      - {id: toe-08, status: draft, title: "A Swing Near the Top", image: one-act/toe-08.png}
+      - {id: toe-09, status: draft, title: "Two Paths to One Shape", image: one-act/toe-09.png}
+      - {id: toe-10, status: draft, title: "A Clock Inside", image: one-act/toe-10.png}
+      - {id: toe-11, status: draft, title: "One Swing, Both Sides", image: one-act/toe-11.png}
+      - {id: toe-12, status: draft, title: "What Holds It Upright?", image: one-act/toe-12.png}
+      - {id: toe-13, status: draft, title: "Twice as Tall Without a Ruler", image: one-act/toe-13.png}
+      - {id: toe-14, status: draft, title: "Set the Target Before You Aim", image: one-act/toe-14.png}
+      - {id: toe-15, status: draft, title: "The Largest Doll That Fits", image: one-act/toe-15.png}
+      - {id: toe-16, status: draft, title: "The Needle Goes Too Far", image: one-act/toe-16.png}
+      - {id: toe-17, status: draft, title: "When a Swing Settles", image: one-act/toe-17.png}
+      - {id: toe-18, status: draft, title: "A Tap or a Smooth Wave", image: one-act/toe-18.png}
+      - {id: toe-19, status: draft, title: "Twice per Swing", image: one-act/toe-19.png}
+      - {id: toe-20, status: draft, title: "The Shorter Step", image: one-act/toe-20.png}
+      - {id: toe-21, status: draft, title: "A Star of Equal Rods", image: one-act/toe-21.png}
+      - {id: toe-22, status: draft, title: "A Ribbon Around the Middle", image: one-act/toe-22.png}
+      - {id: toe-23, status: draft, title: "A Ruler of Twos and Threes", image: one-act/toe-23.png}
+      - {id: toe-24, status: draft, title: "A Staircase to the Golden Ratio", image: one-act/toe-24.png}
+      - {id: toe-25, status: draft, title: "Six Stops and Back", image: one-act/toe-25.png}
       - {id: toe-195, status: draft, title: "A Sign and a Swap", image: one-act/toe-195.png}
       - {id: toe-196, status: draft, title: "A Jump or a Path?", image: one-act/toe-196.png}
       - {id: toe-197, status: draft, title: "How Events Grow", image: one-act/toe-197.png}
