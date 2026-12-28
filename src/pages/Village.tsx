@@ -115,8 +115,12 @@ const TreasureChestMark = () => (
   </svg>
 );
 
-/** Row 33 slice 2: the Collectives house pin, on the coast left of the compounds. A plain gold marker until the palapa is painted. */
-const COLLECTIVES_SPOT = { x: 5, y: 62 } as const;
+/**
+ * Row 33: the Collectives house pin, on the painted palapa (public/game/village/collective-house-layer/, gable centre at
+ * x 98, y 300 of 1024; scripts/village/build_collective_house_layer.py prints the spot). It used to sit at 5%, 62%,
+ * which is on a domed pavilion, not on the house.
+ */
+const COLLECTIVES_SPOT = { x: 9.6, y: 29.3 } as const;
 const COLLECTIVES_ROOM = "/village/collectives";
 
 const CollectivesMark = () => (

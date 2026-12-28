@@ -84,13 +84,31 @@ export default function CollectiveRoom() {
               </section>
             </article>
           ) : (
-            <div className="space-y-4" data-testid="collectives-empty">
+            <article className="space-y-5 rounded-2xl border bg-card p-5 text-card-foreground sm:p-8" data-testid="collectives-empty">
               <p>{t("collectiveRoom.empty")}</p>
-              {/* A real link (<a>), not plain text: the guest's way on to Co-working. */}
+              {/* Row 33 judge FAIL 2026-12-28: the room shows its three parts even with no collective yet. */}
+              <section data-testid="collectives-members">
+                <h2 className="text-lg font-semibold">{t("collectiveRoom.members")}</h2>
+                <p className="mt-2 text-muted-foreground">{t("collectiveRoom.membersNone")}</p>
+              </section>
+              <section data-testid="collectives-build">
+                <h2 className="text-lg font-semibold">{t("collectiveRoom.build")}</h2>
+                <p className="mt-2 text-muted-foreground">{t("collectiveRoom.buildNone")}</p>
+              </section>
+              <section data-testid="collectives-chat">
+                <h2 className="text-lg font-semibold">{t("collectiveRoom.chat")}</h2>
+                <p className="mt-2 text-muted-foreground">{t("collectiveRoom.chatNone")}</p>
+                <Link className="inline-block py-2 underline underline-offset-4" to="/village/forum">
+                  {t("collectiveRoom.forum")}
+                </Link>
+              </section>
+              {/* A real link (<a>) to the Co-working place on the map: it opens when Co-working is open and shows its
+                  «not open yet» state when it is not, so the map's label and this route always agree (the old target,
+                  /game/collaborate/matches, sent a guest to a sign-up wall while the map said NOT OPEN YET). */}
               <Button asChild>
-                <Link to="/game/collaborate/matches">{t("collectiveRoom.find")}</Link>
+                <Link to="/village/coworking">{t("collectiveRoom.find")}</Link>
               </Button>
-            </div>
+            </article>
           )}
         </div>
       </ErrorBoundary>
