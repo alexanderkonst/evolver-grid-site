@@ -1228,6 +1228,16 @@ Fix list: (1) make the page a full-bleed Village room like /village/cafe: scene 
 <a id="row-36"></a>
 ## Row 36
 
+### 2026-12-28 02:50 MST · FAIL (first on the full series; the last slice is in, the series is not complete)
+Checked: PR [#1045](https://github.com/alexanderkonst/evolver-grid-site/pull/1045) (merged), folder [book/one-act/](https://github.com/alexanderkonst/evolver-grid-site/tree/main/docs/assets/infographics/book/one-act), book.yaml, BOOK.md, the record's step headings. Document check by script, no browser.
+- **Contract (b, one card per step 154–167 and per layer L0–L10): FAIL.** Layers L0–L10: 11 of 11 cards present (toe-onion-L0..L10). Steps: 154–158 present, **159–167 missing** (none in the folder, book.yaml or BOOK.md); the series jumps from 158 to 185. The record has real steps 159–167 (e.g. 159 the 90° turn, 162 the horn torus, 166 the DESI failure test).
+- **(a):** the four first cards and the chapter are in place: PASS.
+- **Book listing:** book.yaml still carries 29 cards with status to-make (toe-13..25 and others) beside draft ones; the book does not match the folder.
+- Not checked: claim-by-claim match with the registers for the new cards (blocked by the gap above); Bar 6 (cards in the Book on phone and desktop) was not done.
+- 1 · n.a. 2 · shift: PASS in intent. 3 · n.a. 4 · n.a. 5 · not judged. 6 · n.a. (document).
+- Fix: make the nine cards for steps 159–167 (or state in the row, with the reason, that they are folded into other cards), set every card's status in book.yaml to its real state, then back to the judge.
+
+
 ### 2026-12-27 11:20 MST · FAIL (second; same reason as 02:10: the series is not complete)
 Checked (document check, no browser): book/one-act/ (toe-01..25 + toe_v4.py), BOOK.md chapter 6 (25 cards listed), book.yaml chapter «One Act (Theory of Everything)» (25 entries), the plain layer [universal_ontology_plain.md](../01-vision/universal_ontology_plain.md), contract of row 36, code search for orphan files (toe-25 is linked from BOOK.md, book.yaml, R36e, RQA).
 - Contract (a minute to leaf from point to matter): FAIL. 25 cards exist, but they stop at step 184 and skip the onion (steps 156–157, the eleven layers from point to matter), so the chain «from point to matter» has no card for the layers themselves.
@@ -1293,6 +1303,16 @@ Checked: slices 1–3 (PR [#931](https://github.com/alexanderkonst/evolver-grid-
 
 <a id="row-32"></a>
 ## Row 32
+
+### 2026-12-28 02:50 MST · FAIL (first on the painted building; earlier entries were drafts)
+Checked: PR [#1048](https://github.com/alexanderkonst/evolver-grid-site/pull/1048) (issue #1047, site published 02:00 MST); live site as a signed-out guest, independent browser reviewer, desktop width only (phone NOT walked, the review browser cannot resize); EN, RU, ES.
+- **Contract (a building on the hill in every light): FAIL.** The building is on the hill, but it reads as pasted, not painted: hard rectangular edges, daylight-flat exposure in a moonlit scene, front-on elevation while the compound is in aerial perspective, smeared foliage at its base, no lit windows. Camera, sea and moon are kept. The map offers three finishes (Moonlit, Wheel, Dry clay); the same flaws are in each.
+- **Contract (b the pin opens the hall): FAIL.** The one label «TOWN HALL» is anchored on the compound's tower about 180 px below the building, its badge overlaps the tower; clicking the painted building does nothing, only the label opens /village/town-hall.
+- PASS: one label only (no ghost), «Back to the village» works, hall page opens cleanly in EN/RU/ES, /ru and /es fully localised, real 404 for unknown routes.
+- Minor: /village/town-hall/hall-of-fame silently goes to /village/town-hall; the rail image «Treasure at the waterfall» is broken with English alt text in RU/ES.
+- 1 · player path: 2 taps from home to the map (PASS), the hall by the label only (FAIL). 2 · shift: PASS on the page. 3 · n.a. 4 · PASS. 5 · design: FAIL, 5/10. 6 · live walk: desktop done, phone not walked.
+- Fix: repaint the layers so the edges blend with the jungle and the light matches the scene (lit windows), move the pin onto the building and make the building itself tappable, fix the rail image; then back to the judge.
+
 
 ### 2026-12-27 16:30 MST · DRAFT (fixes walked live; painted building still missing; not a FAIL count)
 Checked: live /village and /village/town-hall as a signed-out guest, independent browser reviewer, desktop only (phone NOT walked), EN/RU/ES.
