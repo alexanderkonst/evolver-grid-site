@@ -103,6 +103,8 @@ export interface CourseConfig {
      * All three texts are i18n keys.
      */
     outro?: CourseOutro;
+    /** Packaging videos (docs/templates/course-packaging.md §1). A youtube id; "" or "TBD…" = not made yet, nothing shown. Never the content modules named intro/outro, never `outro` (the door). */
+    packaging?: { introYoutubeId?: string; outroYoutubeId?: string };
 }
 
 export interface CourseOutro {

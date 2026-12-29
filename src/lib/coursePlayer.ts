@@ -45,6 +45,12 @@ export const flattenEpisodes = (modules: CourseModule[]): CourseEpisode[] =>
 export const youtubeEmbedUrl = (youtubeId: string): string =>
     `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?rel=0&modestbranding=1`;
 
+/** A packaging video id that is real: not empty, not a "TBD…" placeholder. */
+export const isPackagingVideoReady = (youtubeId: string | undefined): youtubeId is string => {
+    const id = youtubeId?.trim() ?? "";
+    return id !== "" && !id.toUpperCase().startsWith("TBD");
+};
+
 export const soundcloudEmbedUrl = (trackUrl: string): string =>
     `https://w.soundcloud.com/player/?url=${encodeURIComponent(trackUrl)}&color=%23d4af37&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false`;
 
