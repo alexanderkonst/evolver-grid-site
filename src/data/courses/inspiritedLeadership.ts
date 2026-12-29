@@ -54,7 +54,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L02E02",
                 title: "Your Hundred Points",
-                youtubeId: "TBD-L02E02",
+                youtubeId: "b-oioecFx58",
                 askPrompt: "My 100 points: directive __, relational __, visionary __, collaborative __. Name my growth driver, then 2 ways I already use my lowest style without noticing. Up to 5 lines.",
             },
             {
@@ -84,7 +84,7 @@ export const IL_COURSE_MODULES: CourseModule[] = [
             {
                 code: "L03E02",
                 title: "A Map of What Humanity Is Up To",
-                youtubeId: "TBD-L03E02",
+                youtubeId: "OAbTXHsoW4M",
                 askPrompt: "Here are six pillars of what humanity is up to: environment, infrastructure, governance, economy, culture and consciousness, meta. My mission: {mission}. Ask me 1 question, then name the 2 pillars and 3 focus areas that fit me best. Up to 5 lines.",
             },
             {
