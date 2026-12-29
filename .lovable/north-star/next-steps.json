@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "run_id": "01a2c2ed-b53e-71b6-bd27-ac94b3356efc",
+  "refreshed_at": "2026-12-29T17:57:48.053067584Z",
+  "nudged_at": "2026-12-29T17:31:49.207Z",
+  "title": "Next steps toward people knowing their top talent",
+  "period": "Dec 22 – Dec 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 1071
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "keep-top-talent-test-in-app",
+      "lane": "drop-off",
+      "title": "Let visitors find their top talent without leaving the app",
+      "status": "open",
+      "why": "51 visits opened the top talent test page last week, and 3 reached a Top Talent reveal.",
+      "problem": "Few visitors who open the test get their Top Talent reveal",
+      "cause": "The likely cause is that \"Find my top talent\" sends people to their own AI to copy a prompt and paste back its answer.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "People who receive their Top Talent reveal each week",
+        "baseline": 3,
+        "window_days": 14
+      },
+      "cta": "Keep the test in the app",
+      "change": "Make \"Find my top talent\" start the guided test in the app, so anyone can reach their reveal.",
+      "message": "Make \"Find my top talent\" on the top talent test page start the guided test inside the app, and keep the copy-to-my-AI way as the second option. Last week 51 visits opened the test page and only 3 reached a Top Talent reveal. This is step keep-top-talent-test-in-app in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened the top talent test",
+      "context": "Visits Dec 22-29, 2026, bots left out: 51 visits opened /zone-of-genius/entry (any language), 2 of them opened the guided assessment, 3 reached /zone-of-genius/result (the revealed card's address). The main button on the first screen (step choice-route in src/modules/zone-of-genius/ZoneOfGeniusEntry.tsx) goes to the copy-a-prompt step; the guided assessment is only a small text link under it. The owner made the AI way the main button on purpose because it can be more precise: keep it offered, just not as the only obvious way."
+    },
+    {
+      "id": "crash-8b11ad14deadd5ac7f5404a5b48ab7f5",
+      "lane": "fix",
+      "title": "Get the app's emails delivered again through Resend",
+      "status": "open",
+      "problem": "People who save their reveal never get the app's follow-up emails",
+      "cause": "Every notification email, quiz results and reminders that a saved result is waiting included, is refused because the sending domain isn't verified.",
+      "kind": "change",
+      "source": "project-monitoring",
+      "cta": "Fix email sending",
+      "change": "Verify the sending domain in Resend, or send from a verified one, so every email arrives.",
+      "message": "Try to fix: Notification emails aren't being sent because the sending domain isn't verified\n\nContext:\nSummary: The app sends its notification emails (new mission ally alerts, match and intro emails, RSVP confirmations, waitlist and quiz-result emails, weekly digests, nurture emails) from (address removed) through Resend. Resend is rejecting these emails because that domain isn't verified in the Resend account the app uses. Users never get these emails, so they miss introductions, c…\nSeverity: high\nSource: error_logs\nAffected paths: supabase/functions/_shared/senders.ts, supabase/functions/send-mission-notifications/index.ts, supabase/functions/send-match-headsup-email/index.ts, supabase/functions/send-rsvp-confirmation/index.ts, supabase/functions/save-quiz-email/index.ts",
+      "finding_id": "error_log_finding_8b11ad14deadd5ac7f5404a5b48ab7f5",
+      "context": "Lovable records this step done when Project monitoring marks the error fixed, so leave it in place"
+    },
+    {
+      "id": "start-test-from-reception",
+      "lane": "drop-off",
+      "title": "Send Reception visitors straight into the top talent test",
+      "status": "open",
+      "why": "12 of 51 visits to Reception went on to the test page; 26 went from the home page to Reception and back to the map.",
+      "problem": "Most visitors leave Reception without starting the test",
+      "cause": "The likely cause is that Reception plays an intro and then offers only START GAME, so visitors drift back to the village map.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "People who receive their Top Talent reveal each week",
+        "baseline": 3,
+        "window_days": 14
+      },
+      "cta": "Lead Reception to the test",
+      "change": "Put a clear \"Find my top talent\" button on Reception, so visitors start the test right there.",
+      "message": "On Reception, show a clear button that starts the top talent test, so visitors don't drift back to the village map. Last week 12 of 51 visits to Reception went on to the test. This is step start-test-from-reception in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened Reception",
+      "context": "Visits Dec 22-29, 2026, bots left out: 51 visits opened /village/reception, 12 of them also opened /zone-of-genius/entry. The most common path through it, in 26 visits, was / then /village/reception then /village. Reception is the village place scene in src/pages/Village.tsx; NEW GAME brings visitors there with an intro cinematic that ends on START GAME. Why they go back to the map is not shown by the code: check the scene on a phone first."
+    },
+    {
+      "id": "faster-taps-home-and-village",
+      "lane": "speed",
+      "title": "Make the home page and village map answer taps faster",
+      "status": "open",
+      "why": "109 of 292 click and tap readings last week were slow, with the home page and the village map the slowest pages.",
+      "problem": "Visitors wait after taps on the home page and village map",
+      "cause": "A quarter of clicks there take over half a second to answer, which can feel broken before anyone reaches Reception.",
+      "kind": "change",
+      "source": "user-behavior",
+      "cta": "Speed up taps",
+      "change": "Cut the work each tap starts on the home page and village map, so they answer at once.",
+      "message": "Make the home page and the village map respond faster when people tap or click. Last week 109 of 292 click and tap readings were slow, and those two pages were the slowest. This is step faster-taps-home-and-village in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived on home page or village map",
+      "context": "Web vitals Dec 22-29, 2026: INP p75 576 ms, 109 poor of 292 readings, slow pages \"/\" and \"/village\" (446 visits opened one of them). Phone readings were too few to rate (7 INP readings), so most slow readings come from computers. Check the map's animations, scene cross-fades and particle effects for heavy work on each click."
+    },
+    {
+      "id": "run-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan",
+      "status": "open",
+      "problem": "The app hasn't had a deep security check yet",
+      "cause": "People sign in and save their talent results here, and no deep scan has checked that each person sees only their own.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a security scan",
+      "change": "Run a deep security scan of the app, so you know people's saved results stay private.",
+      "message": "Run a deep security scan of my app to check that people can only see and change their own saved results. No deep scan has ever run. This is step run-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "Project facts: last deep security scan never. The app signs people in and keeps their Top Talent results, profiles and matches in its backend."
+    },
+    {
+      "id": "share-test-in-one-community",
+      "lane": "reach",
+      "title": "Share the test in one community of people rethinking their work",
+      "status": "open",
+      "why": "993 of 1071 visits last week arrived directly, with no site sending them.",
+      "problem": "Almost no visitors arrive from places where people look for this",
+      "cause": "Nothing yet brings people who want to know their talents from the places they already read, so arrivals rest on direct visits.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "People who receive their Top Talent reveal each week",
+        "baseline": 3,
+        "window_days": 28
+      },
+      "cta": "Choose where to share",
+      "change": "Choose one community where people rethink their work and share the test there with a short post.",
+      "message": "Help me choose one community where people rethinking their work gather, and write a short post that invites them to find their top talent. Last week 993 of 1071 visits arrived directly. This is step share-test-in-one-community in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived on home page or village map",
+      "context": "Visits Dec 22-29, 2026: 1071 visits, 993 direct, 74 from the app's own custom domain, 4 from one other source; the 7 days before had 526 visits. No marketing documents exist yet. Use the marketing skill to pick the place and write the post; do it after the test flow steps above, since 3 of 51 test page visits reach a reveal today."
+    }
+  ]
+}
