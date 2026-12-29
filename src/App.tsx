@@ -82,6 +82,7 @@ import ConsciousnessMeetsScience from "./pages/ConsciousnessMeetsScience";
 import Nature from "./pages/Nature";
 import ActivationOfInnerVision from "./pages/ActivationOfInnerVision";
 import InspiritedLeadership from "./pages/InspiritedLeadership";
+import Uniqueness from "./pages/Uniqueness";
 import ModuleDetail from "./pages/ModuleDetail";
 import ModuleLandingPage from "./pages/ModuleLandingPage";
 import AIUpgrade from "./pages/AIUpgrade";
@@ -840,6 +841,8 @@ const App = () => (
                   <Route path="/grow/activation-of-inner-vision" element={<ActivationOfInnerVision />} />
                   {/* Mini-training of Integral Mystery School L2 (Training 2), from Sasha's workshop. 2026-12-11. */}
                   <Route path="/grow/inspirited-leadership" element={<InspiritedLeadership />} />
+                  {/* Mini-training of Founder Academy L1 (Training 3), renamed from the Zone of Genius recording. Row 36a, 2026-12-28. */}
+                  <Route path="/grow/uniqueness" element={<Uniqueness />} />
                   {/* Course sales pages, one shared template (src/components/CourseSalesPage.tsx). Sasha 2026-10-30. */}
                   <Route path="/academy/:slug" element={<CourseSales />} />
                   <Route path="/contact" element={<RequireAuth><ContactNew /></RequireAuth>} />

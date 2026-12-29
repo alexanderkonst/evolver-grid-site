@@ -11051,6 +11051,16 @@
       "before": "decir qué me inspiraba",
       "after": "definir mi papel y mi primer paso"
     },
+    "uniqueness": {
+      "title": "Unicidad",
+      "name": "Unicidad",
+      "tagline": "Nombra tu unicidad en una frase",
+      "forWhom": "Cuando te preguntan qué haces mejor, enumeras habilidades.",
+      "how": "{{n}} videos cortos grabados, de Aleksandr.",
+      "when": "me preguntan qué hago mejor",
+      "before": "enumerar habilidades",
+      "after": "nombrar mi unicidad"
+    },
     "live-group": {
       "title": "Grupo en vivo",
       "name": "Grupo en vivo",
@@ -11104,6 +11114,10 @@
       "inspirited-leadership": {
         "title": "Liderazgo inspirado",
         "note": "Minientrenamiento · Integral Mystery School, nivel 2"
+      },
+      "uniqueness": {
+        "title": "Unicidad",
+        "note": "Minientrenamiento · Founder Academy, nivel 1"
       },
       "activation-of-inner-vision": {
         "title": "Microcurso avanzado",
@@ -11239,6 +11253,10 @@
       "goal": "Nombrar qué quieres liderar en un proyecto que responde a tu misión, y tu primer paso.",
       "order": "Ver cómo lideras ayuda a notar dónde encaja tu manera de liderar. Después puedes elegir un primer paso."
     },
+    "uniqueness": {
+      "goal": "Decir en una frase qué haces mejor, sentirlo y saber dónde usarlo.",
+      "order": "Primero palabras claras, luego tu lugar en el mapa, luego la frase, luego el sentimiento, luego el trabajo. Así la frase se vuelve tuya."
+    },
     "activation-of-inner-vision": {
       "goal": "Mirar una situación real desde varios lados y nombrar un paso que darás hoy.",
       "order": "Primero examinas la situación. Luego revisas tu propia lectura de ella. Así se ve qué impide actuar."
@@ -11311,6 +11329,19 @@
       "practice3": "Una activación de respiración en tres partes sobre «por qué estoy en la Tierra» y «qué estoy aquí para liderar», y cuatro líneas que escribes al final.",
       "format": "{{n}} episodios cortos · unos 90 segundos cada uno · una pregunta para tu IA después de cada uno",
       "order": "Integral Mystery School, nivel 2 · entrenamiento 2"
+    },
+    "uniqueness": {
+      "eyebrow": "Minientrenamiento · Founder Academy, nivel 1",
+      "lead": "Episodios breves del entrenamiento de Aleksandr sobre la unicidad: por qué conviene decir qué haces mejor, las cinco etapas de la unicidad, propósito y misión, tus tres talentos principales en una frase, cómo se siente y cómo usarla con tu IA y en tu trabajo.",
+      "forWhom1": "Alguien te pregunta qué haces mejor y enumeras habilidades.",
+      "forWhom2": "Conoces muchas palabras para esto (propósito, don, pasión, talentos) y quieres una frase que puedas decir.",
+      "forWhom3": "Quieres que tu IA parta de lo que haces mejor.",
+      "practice1": "Elige tus tres talentos principales entre ochenta y uno y ordénalos como los usas.",
+      "practice2": "Escribe una frase que empiece con «Estoy en mi unicidad cuando…» y encuentra la sensación de cada talento en un episodio real.",
+      "practice3": "Dale la frase a tu IA y nombra un rol, un proyecto y un primer paso.",
+      "format": "{{n}} videos cortos · unos 90 segundos cada uno · una pregunta para tu IA después de cada uno",
+      "order": "Founder Academy, nivel 1 · entrenamiento 3",
+      "cta": "Avísame cuando esté listo"
     }
   }
 }

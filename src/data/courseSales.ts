@@ -19,6 +19,8 @@
  *    docs/08-content/activation_of_inner_vision_course.md. Price $27 (Sasha, 2026-10-30 22:37), display only.
  *  - Inspirited Leadership (mini-training of Integral Mystery School L2, Training 2):
  *    src/data/courses/inspiritedLeadership.ts, docs/08-content/inspirited_leadership_course.md. No price (Sasha's).
+ *  - Uniqueness (mini-training of Founder Academy L1, Training 3): src/data/courses/uniqueness.ts,
+ *    docs/courses/uniqueness/course.md. No price (Sasha's); waitlist while the videos are in production (row 36a, 2026-12-28).
  *  - Live group: Sasha, 2026-10-30 ("Live group · 1 month · $333 — live version of
  *    Founder Academy + Integral Mystery School · Join the waitlist").
  *
@@ -32,6 +34,7 @@ import { ACTIVATE_YOUR_DORMANT_POTENTIAL, COURSE_PATH as ADP_COURSE_PATH } from 
 import { NATURE, NATURE_COURSE_PATH } from "@/data/courses/nature";
 import { ACTIVATION_OF_INNER_VISION, AIV_COURSE_PATH } from "@/data/courses/activationOfInnerVision";
 import { INSPIRITED_LEADERSHIP, IL_COURSE_PATH } from "@/data/courses/inspiritedLeadership";
+import { UNIQUENESS } from "@/data/courses/uniqueness";
 import { getRegistryModule } from "@/data/modules";
 import type { Module } from "@/types/module";
 import type { CardCopy } from "@/lib/cardLines";
@@ -142,6 +145,8 @@ const aivVideos = countEpisodes(ACTIVATION_OF_INNER_VISION.modules, false);
 const aivPublished = countEpisodes(ACTIVATION_OF_INNER_VISION.modules, true);
 const ilEpisodes = countEpisodes(INSPIRITED_LEADERSHIP.modules, false);
 const ilPublished = countEpisodes(INSPIRITED_LEADERSHIP.modules, true);
+const uqEpisodes = countEpisodes(UNIQUENESS.modules, false);
+const uqPublished = countEpisodes(UNIQUENESS.modules, true);
 
 export const COURSE_SALES: CourseSalesData[] = [
     {
@@ -354,6 +359,39 @@ export const COURSE_SALES: CourseSalesData[] = [
         },
         // Free with a Start button like the first course until Sasha sets a price (Sasha «Да», 2026-12-28 16:13 CST, row 36a).
         cta: { kind: "start", label: "Start the mini-training", to: IL_COURSE_PATH },
+    },
+    {
+        ...fromRegistry(UNIQUENESS.slug),
+        versioning: versioningOf(UNIQUENESS),
+        eyebrow: "Mini-training · Founder Academy, Level 1",
+        // No typed counts or production states here (course-landing §8): the number comes from the data, the state from `status`.
+        lead: "Short episodes from Aleksandr's training on uniqueness: why it pays to say what you do best, the five stages of uniqueness, purpose and mission, your top three talents in one sentence, how it feels, and how to use it with your AI and in your work.",
+        forWhom: [
+            "Someone asks what you do best and you list skills.",
+            "You know many words for it (purpose, gift, passion, talents) and want one sentence you can say.",
+            "You want your AI to start from what you do best.",
+        ],
+        modules: UNIQUENESS.modules,
+        practice: [
+            "Choose your top three talents out of eighty-one and put them in the order you use them.",
+            "Write one sentence that starts “I’m in my uniqueness when I…” and find the feeling of each talent in a real episode.",
+            "Give the sentence to your AI, then name one role, one project and a first step.",
+        ],
+        format: `${uqEpisodes} short videos · about 90 seconds each · one question for your AI after each`,
+        order: "Founder Academy, Level 1 · Training 3",
+        status: uqPublished === 0 ? "Videos in production" : undefined,
+        card: {
+            forWhom: "You list skills when asked what you do best.",
+            how: `${uqEpisodes} short videos, recorded, by Aleksandr.`,
+            howVars: { n: uqEpisodes },
+            // Short form of the course's one shift line (courseShifts in src/data/skillTrees.ts); draft, Evolver, until Sasha signs (row 36a, 2026-12-28).
+            // The shift form already says «When · Was: I could · Now: I can», so the parts start after those words.
+            when: "asked what I do best",
+            before: "list my skills",
+            after: "name my uniqueness",
+        },
+        // No price (Sasha's). Waitlist while every video is TBD, same capture as the course page (WaitlistModal → send-waitlist-email).
+        cta: { kind: "waitlist", label: "Notify me when ready", waitlistName: UNIQUENESS.title },
     },
     {
         ...fromRegistry("live-group"),

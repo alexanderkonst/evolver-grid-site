@@ -229,7 +229,7 @@ describe("judge fix, second pass (row 22)", () => {
 
 describe("judge fix, third pass (row 22): the Academy landing", () => {
   const counts = (html: string, re: RegExp) => (html.match(re) ?? []).length;
-  const NEXT = ["founder-academy", "integral-mystery-school", "inspirited-leadership", "activation-of-inner-vision", "live-group"];
+  const NEXT = ["founder-academy", "integral-mystery-school", "inspirited-leadership", "uniqueness", "activation-of-inner-vision", "live-group"];
 
   const renderAcademy = (lng: "en" | "ru" | "es") => {
     const i18n = createInstance();
@@ -255,14 +255,14 @@ describe("judge fix, third pass (row 22): the Academy landing", () => {
     ["ru", ["Для кого", "Как это устроено", "Сдвиг"]],
     ["es", ["Para quién", "Cómo funciona", "El cambio"]],
   ] as const) {
-    it(`${lng}: all 7 landing cards carry the three lines, in order, with their labels`, () => {
+    it(`${lng}: all 8 landing cards carry the three lines, in order, with their labels`, () => {
       const html = renderAcademy(lng);
-      expect(counts(html, /data-testid="academy-lines"/g)).toBe(7);
-      expect(counts(html, /data-line="forWhom"/g)).toBe(7);
-      expect(counts(html, /data-line="how"/g)).toBe(7);
-      expect(counts(html, /data-line="shift"/g)).toBe(7);
-      for (const l of labels) expect(counts(html, new RegExp(`<dt[^>]*>${l}</dt>`, "g")), `${lng} ${l}`).toBe(7);
-      expect(counts(html, /data-testid="next-course"/g)).toBe(5);
+      expect(counts(html, /data-testid="academy-lines"/g)).toBe(8);
+      expect(counts(html, /data-line="forWhom"/g)).toBe(8);
+      expect(counts(html, /data-line="how"/g)).toBe(8);
+      expect(counts(html, /data-line="shift"/g)).toBe(8);
+      for (const l of labels) expect(counts(html, new RegExp(`<dt[^>]*>${l}</dt>`, "g")), `${lng} ${l}`).toBe(8);
+      expect(counts(html, /data-testid="next-course"/g)).toBe(6);
       expect(html).not.toMatch(/\{\{|courseCard\.|cardLines\.|academyPath\./);
     });
   }
@@ -301,7 +301,7 @@ describe("judge fix, third pass (row 22): the Academy landing", () => {
     const html = renderAcademy("en");
     expect(html).not.toContain("sm:ml-auto");
     expect(html).not.toContain("sm:text-right");
-    expect(counts(html, /data-testid="next-course-meta"[^>]*>/g)).toBe(5);
+    expect(counts(html, /data-testid="next-course-meta"[^>]*>/g)).toBe(6);
     expect(html).toMatch(/class="[^"]*min-w-0 break-words[^"]*"[^>]*data-testid="next-course-meta"/);
   });
 
