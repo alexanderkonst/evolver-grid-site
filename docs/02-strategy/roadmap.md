@@ -391,6 +391,25 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2026-12-29 20:36–21:00 MST: January: the whole as six pairs, seven landings, the holonavigation tool, nine spaces (Sasha, verbatim; status: approved)
+- 20:36: «Шесть «секторов» = первичные модули мета-мета-эталона + лендинг самого мета-мета-эталона (семь страниц). - да, с инструментом холонавигации. Его надо сделать!»; «В карточке модуля еще будут подмодули… Запиши.»; «Начни делать спецификацию инструменты холонавигации.»; Technology 217 place in the business theory: «да, согласен».
+- 20:53, on the six-pairs synthesis ([deepest-core.md](../core/deepest-core.md) §Two rings): «ГЕНИАЛЬНО! Документируй. Это самый крутой синтез всего проекта который когда-либо был.»
+- 21:00: «Список v2: Дом, Обучение, Кафе, Коллектив (Коллектив Суверенных Фаундеров), Магазин, Афиша, Площадь, ИИ, Галерея.» … «Поставь в роадмэп задачи по всему утвержденному! ВАЖНО!»
+
+**January tasks (in dependency order; Evolver's order, his items):**
+| # | Task | Home / spec | Accept |
+|---|---|---|---|
+| J-W1 | **Module map as data:** one file, six primary modules (rim function + inner body), modules, visible submodules, six layer statuses each | [holonavigation-tool/spec.md](../specs/holonavigation-tool/spec.md) §6 | file exists; the tool and the autopilot read it |
+| J-W2 | **Holonavigation tool v1.0** at `/etalon`: centre + six sectors, tap to zoom, module card with benefit line, layers, submodules, Open · Lead · Add | spec v0.1 | the 30-second newcomer test, 4 of 5 |
+| J-W3 | **Seven landings:** six primary modules + the Meta-Meta-Etalon, each by the landing law (hero → heart/mind/belly infographics → phenomenological + named benefit), tool as header | [module-form.md §12b](../templates/module-form.md) | 7 pages live, linked both ways |
+| J-W4 | **Nine spaces aligned on the site:** the 11 live places mapped to the approved nine; extras merged, hidden or removed (core flow: the cut list goes to Sasha for his yes) | [game_spaces.md](./game_spaces.md) | the village shows exactly nine |
+| J-W5 | **Navigation stitched:** landings ↔ spaces ↔ subpages as one map; the hero path as one thread (storyline transitions; the initiation story is Sasha's) | module-form §12b keys 5–6 | a player walk with no dead ends |
+| J-W6 | **Benefit check (Technology 217)** on every landing and course page before shipping | phase_shift_technology_library.md §217 | each page passes «what does this give you?» |
+| J-W7 | **Self-rating per growth vector** (1–7 or 1–10) → personalized recommendations of developmental products (idea; scale and vector list open) | [growth-tree §4b](../core/synthesis/growth-tree-draft-2026-12.md) | after J-W2 |
+| J-W8 | **Spaces open questions:** quests, forum, directory, missing space | [spaces-meta-study-2026-12-29.md](./spaces-meta-study-2026-12-29.md) | Sasha decides |
+
+Unblocks: the iconography pilot (2026-12-28 10:57 entry) waited for Sasha's map of spaces; the nine spaces are that map.
+
 ### 2026-12-28 13:30 CST: December → January: the ten YouTube trainings as courses, Inspirited Leadership first (Sasha, verbatim)
 - 13:26 CST, on «разве это не было одной их декабрьских задач?» → Evolver: yes, moved out by mistake on 2026-12-19.
 - 13:29 CST: «мы там будем упираться в лимиты ноутбукЛМ, так что да, лучше уже начинать, и использовать клод. ОЧЕНЬ ВАЖНО использовать все соотвествующие эталоны, и их обновлять, и пользоваться примером самого первого нашего курса. Давай начнем с того, чтобы закончить inspirited leadership.»
