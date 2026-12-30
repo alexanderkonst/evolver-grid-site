@@ -33,6 +33,7 @@
 
 ## 6. Data
 Reads one file: the module map (sectors → modules → submodules, each with six layer statuses). Never keeps a copy. The autopilot reads the same file («marry»).
+- **The file:** [docs/core/module-map.yaml](../../core/module-map.yaml) (v0.1, 2026-12-29): centre, six primary modules, 59 modules incl. nine game spaces under Growth, six layer statuses each.
 
 ## 7. Personal layer (later, *(guess)*)
 With the 1–10 self-rating per growth vector ([growth-tree §4b](../../core/synthesis/growth-tree-draft-2026-12.md)), sectors glow by the person's own scores and the next recommended module is marked.

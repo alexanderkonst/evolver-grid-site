@@ -1,0 +1,266 @@
+# Module map of the Etalon (Meta-Meta-Etalon) · data · v0.1 · 2026-12-29 (draft, Evolver)
+#
+# README
+# What: the whole project as data. Centre (Uniqueness) → six primary modules → modules → submodules,
+#   each with six layer statuses. One file; the holonavigation tool and the autopilot read it, never copy it
+#   (docs/specs/holonavigation-tool/spec.md §6).
+# Source of truth for the core: docs/core/deepest-core.md «Two rings, one core» (accepted by Sasha
+#   2026-12-29 20:53 MST). rim = function (the step a person lives); body = essence in physical form
+#   (Sasha 2026-12-29 20:47 MST). Primary-module landings law: docs/templates/module-form.md §12b.
+# Modules: sub-facets of docs/core/project-map.md, ids and lines from src/data/etalonFacets.ts (the live
+#   /etalon/<facet> pages), cards in docs/modules/registry/f*.md. Game spaces: docs/02-strategy/game_spaces.md v2.
+# Facet mapping (older project-map numbering → six faces, by meaning):
+#   1 Theory of Everything → calibration · 6 Etalons, technologies → path · 4 My AI / Console → attunement
+#   2 I / the Game → growth · 3 Meta-Etalon → form · 5 Uniqueness, business, collective → etalon.
+#   «5.x economy-of-change» sits under etalon (as in etalonFacets.ts).
+# Layer statuses: done | partial | none | unknown, each [status, one-word evidence]. Conventions:
+#   landing   partial facet-row = only a row on /etalon/<facet>#<id>; done = own public landing page.
+#   infographics  done/partial = cards in public/infographics/book/<folder>; unknown = not checked per module.
+#   speak     none no-chat = no «talk to this module» found in src (grep); partial = an AI instrument exists.
+#   code      done = live route in src/App.tsx; partial = preview, admin-only, read-only or slice;
+#             none no-route = no route; unknown docs-only = docs module, code may live outside routes.
+#   contribute  partial read-only-board = /etalon/forum/<id> exists (Phase A, read-only, 0 threads).
+#   hall_of_fame  none no-hof = no per-module hall; Town Hall's Hall of Fame exists but is empty.
+# Update: edit this file only (single source); change a status only with a file or route as evidence.
+# changes: v0.1 2026-12-29 first version (Evolver).
+
+centre:
+  id: uniqueness
+  name: "Uniqueness / Уникальность"
+  perspective: 13
+  what: "Uniqueness in action: the core all twelve perspectives look at and from."
+  landing_of_whole: /etalon  # the Meta-Meta-Etalon's own landing (one of the seven)
+  source: docs/core/deepest-core.md
+
+axes:  # opposite faces (deepest-core.md)
+  - [calibration, growth]   # knowing ↔ living
+  - [path, form]            # parts ↔ whole
+  - [attunement, etalon]    # machine ↔ human
+loop: [etalon, calibration] # living entrepreneurs feed the theory
+
+primary_modules:
+
+  - id: calibration
+    order: 1
+    rim: "Калибрация"  # function: the step a person lives
+    body: "Unified Theory of Everything"  # essence in physical form
+    one_line_benefit: "Check what is true on yourself, against one map of reality."
+    landing: /etalon/theory-of-everything
+    older_facet: "1 Theory of Everything"  # project-map.md numbering; /etalon/theory-of-everything
+    layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [partial, toe_predecessors.md] }
+    modules:
+      - { id: universal-ontology, num: "1.1", name: "Universal ontology", route: null,
+          what: "A map of reality as holons: wholes that are parts of bigger wholes, all of them growing.", source: docs/modules/registry/f1-1-universal-ontology.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: mathematical-formalization, num: "1.2", name: "Mathematical formalization", route: null,
+          what: "The ontology written as math.", source: docs/modules/registry/f1-2-math-formalization.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: physical-formalization, num: "1.3", name: "Physical formalization", route: null,
+          what: "The ontology tied to physics.", source: docs/modules/registry/f1-3-physical-formalization.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: holonic-taxonomy-of-knowledge, num: "1.4", name: "Holonic taxonomy of fields of knowledge", route: null,
+          what: "All fields of knowledge placed on one tree.", source: docs/modules/registry/f1-4-holonic-taxonomy-of-knowledge.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: modular-applied-theories, num: "1.5", name: "Modular applied theories", route: null,
+          what: "Small theories that can be applied one at a time.", source: docs/modules/registry/f1-5-modular-applied-theories.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: primitives-maps, num: "1.6", name: "Taxonomy and evolutionary maps of primitives", route: null,
+          what: "The smallest parts of each domain, and how they grow over time.", source: docs/modules/registry/f1-6-primitives-maps.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: knowledge-graph, num: "1.7", name: "Knowledge graph, learning", route: null,
+          what: "Sources joined into one graph that a person can learn from.", source: docs/modules/registry/f1-7-knowledge-graph.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: research-collaboration, num: "1.8", name: "Research collaboration", route: null,
+          what: "An open lab where authors bring their work into the whole.", source: docs/modules/registry/f1-8-research-collaboration.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+  - id: path
+    order: 2
+    rim: "Путь"  # function: the step a person lives
+    body: "Etalons, library of phase-shift technologies, market of transformations"  # essence in physical form
+    one_line_benefit: "See your road, lit by forms others already walked."
+    landing: /etalon/technologies
+    older_facet: "6 Etalons, technologies, products"  # project-map.md numbering; /etalon/technologies
+    layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
+    modules:
+      - { id: phase-shift-library, num: "6.1", name: "Library of phase-shift technologies", route: /library,
+          what: "A named, open library of methods that shift a state.", source: docs/modules/registry/f6-1-technology-library.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: living-etalons, num: "6.2", name: "Living fractal etalons", route: null,
+          what: "Wizards and templates for AI and humans that get better each time they are used.", source: docs/modules/registry/f6-2-living-etalons.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: infographics, num: "6.3", name: "Infographics, iconography", route: /game/learn/book,
+          what: "Images that carry one shift at a glance.", source: docs/modules/registry/f6-3-infographics.md,
+          layers: { landing: [partial, facet-row], infographics: [done, book], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: interface-design, num: "6.4", name: "Interface design", route: null,
+          what: "Interfaces a first-timer understands in seconds.", source: docs/modules/registry/f6-4-interface-design.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: insight-to-button, num: "6.5", name: "Insight → product → button → catalog", route: null,
+          what: "The chain from an insight to a button in the catalog.", source: docs/modules/registry/f6-5-insight-to-catalog.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: equilibrium, num: "6.6", name: "Equilibrium: improvements", route: /build/equilibrium,
+          what: "Equilibrium, our task engine, and its next improvements.", source: docs/modules/registry/f6-6-equilibrium.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+  - id: attunement
+    order: 3
+    rim: "Настройка"  # function: the step a person lives
+    body: "AI (console, My AI PRO)"  # essence in physical form
+    one_line_benefit: "Tune an AI to you, so the tool fits who you are."
+    landing: /etalon/console
+    older_facet: "4 My AI / Console"  # project-map.md numbering; /etalon/console
+    layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
+    modules:
+      - { id: ai-trinity, num: "4.1", name: "Model · hyper-personalization · activation", route: /ai-os,
+          what: "The core of our AI: a good model, knowing the person, and activating their potential.", source: docs/modules/registry/f4-1-trinity.md,
+          layers: { landing: [done, /ai-os], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: console-of-etalons, num: "4.2", name: "Console of etalons", route: /console/preview,
+          what: "Buttons, shifts and skills, and combinations of them.", source: docs/modules/registry/f4-2-console-of-etalons.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [partial, preview], code: [partial, preview], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: hyper-personalization, num: "4.3", name: "Hyper-personalization", route: null,
+          what: "The AI knows who you are, not only what you said.", source: docs/modules/registry/f4-3-hyper-personalization.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: activation-of-potential, num: "4.4", name: "Activation of potential", route: null,
+          what: "The AI helps you take your next real step, and improves itself as it does.", source: docs/modules/registry/f4-4-activation.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: golden-age-harness, num: "4.5", name: "AI harness and disappearing interfaces", route: null,
+          what: "The engine room around the model, and interfaces that get out of the way.", source: docs/modules/registry/f4-5-harness.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: token-payment, num: "4.6", name: "Token as payment plus commission", route: null,
+          what: "You pay frontier models at their price plus a visible commission; non-frontier models are free.", source: docs/modules/registry/f4-6-token-payment.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+  - id: growth
+    order: 4
+    rim: "Рост"  # function: the step a person lives
+    body: "I, the learning game"  # essence in physical form
+    one_line_benefit: "Grow by playing the game of being yourself."
+    landing: /etalon/game
+    older_facet: "2 I / the Game"  # project-map.md numbering; /etalon/game
+    layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
+    modules:
+      # nine approved game spaces (game_spaces.md v2, Sasha 2026-12-29 21:00 MST); place key = villagePlaces.ts
+      - { id: space-home, name: "Дом / Home", kind: game-space, route: /village/house, source: docs/02-strategy/game_spaces.md, note: "house",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-learning, name: "Обучение / Learning", kind: game-space, route: /village/academy, source: docs/02-strategy/game_spaces.md, note: "academy",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-cafe, name: "Кафе / Cafe", kind: game-space, route: /village/cafe, source: docs/02-strategy/game_spaces.md, note: "cafe",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-collective, name: "Коллектив / Collective (Collective of Sovereign Founders)", kind: game-space, route: /village/workshop, source: docs/02-strategy/game_spaces.md, note: "workshop",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-shop, name: "Магазин / Shop", kind: game-space, route: /game/marketplace/shop, source: docs/02-strategy/game_spaces.md, note: "market",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-events-board, name: "Афиша / Events board", kind: game-space, route: null, source: docs/02-strategy/game_spaces.md, note: "events now inside Cafe (/game/meet)",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-plaza, name: "Площадь / Plaza", kind: game-space, route: null, source: docs/02-strategy/game_spaces.md, note: "no place key; Town Hall image shows a plaza",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-ai, name: "ИИ / AI", kind: game-space, route: /game/your-ai, source: docs/02-strategy/game_spaces.md, note: "oracle",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [partial, oracle], code: [done, place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      - { id: space-gallery, name: "Галерея / Gallery", kind: game-space, route: null, source: docs/02-strategy/game_spaces.md, note: "/art is a signed-in art portfolio, not this space (guess)",
+          layers: { landing: [unknown, unchecked], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-place], contribute: [none, no-board], hall_of_fame: [none, no-hof] } }
+      # sub-facets 2.1 to 2.15 (project-map.md §2)
+      - { id: the-game, num: "2.1", name: "The game (and tutorial)", route: /game,
+          what: "The Game of Being Me: a browser game about your own life.", source: docs/modules/registry/f2-1-the-game.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: heros-path, num: "2.2", name: "Hero's path", route: /game/journey,
+          what: "Seven steps: knowing yourself, learning, rites of passage, your own business, finding your people, self-organizing, leading in real life.", source: docs/modules/registry/f2-2-heros-path.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, open-row], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: cult-design, num: "2.3", name: "Cult status, design", route: null,
+          what: "Design that people love and recognize at a glance.", source: docs/modules/registry/f2-3-cult-design.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: cult-game-parts, num: "2.4", name: "Assembly from parts of cult games", route: null,
+          what: "The game built from parts that worked in loved games.", source: docs/modules/registry/f2-4-cult-game-parts.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: game-navigation, num: "2.5", name: "Navigation: panels, cursor, five elements", route: null,
+          what: "How you move around the game.", source: docs/modules/registry/f2-5-game-navigation.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: villages-and-spaces, num: "2.6", name: "Villages and spaces", route: /village,
+          what: "A digital village with a house and places in it.", source: docs/modules/registry/f2-6-villages-spaces.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: build-your-own, num: "2.7", name: "Build your own: village, app, shop", route: /village/of/:slug,
+          what: "Players build their own village, app or shop.", source: docs/modules/registry/f2-7-build-your-own.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, slice2], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: real-architecture, num: "2.8", name: "Real architecture of growing centers", route: null,
+          what: "Inspiration from real places where new ways of living grow.", source: docs/modules/registry/f2-8-real-architecture.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: no-xp, num: "2.9", name: "No XP, levels or comparing people", route: null,
+          what: "A design rule: the game never ranks people.", source: docs/modules/registry/f2-9-no-xp.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: skill-tree, num: "2.10", name: "Skill tree of shifts and skills", route: /game/learn/skill-trees,
+          what: "A tree of shifts and skills, with a library of free transformational resources.", source: docs/modules/registry/f2-10-skill-tree.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: growth-systems, num: "2.11", name: "Real growth systems for the skill tree", route: /quality-of-life-map,
+          what: "Real maps of human development under the skill tree.", source: docs/modules/registry/f2-11-growth-systems.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: art-gallery, num: "2.12", name: "Art gallery", route: null,
+          what: "A gallery of art inside the game.", source: docs/modules/registry/f2-12-art-gallery.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, open-row], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: yellow-pages, num: "2.13", name: "Yellow pages of people and shops", route: /game/collaborate/people,
+          what: "A directory of people and shops.", source: docs/modules/registry/f2-13-yellow-pages.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, directory], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: messenger, num: "2.14", name: "Messenger", route: /forum,
+          what: "A room beside each module, plus the Leadership Circle, as our own forum.", source: docs/modules/registry/f2-14-messenger.md, open_gap: true, submodules: [/etalon/forum/:board, /etalon/lead],
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, read-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: bulletin-board, num: "2.15", name: "Bulletin board", route: /forum,
+          what: "The same forum, used as a board: threads that settle into the module.", source: docs/modules/registry/f2-15-bulletin-board.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, read-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+  - id: form
+    order: 5
+    rim: "Форма"  # function: the step a person lives
+    body: "Meta-Meta-Etalon (the map of the whole)"  # essence in physical form
+    one_line_benefit: "Find where each thing, and you, sits in the whole."
+    landing: /etalon/meta-etalon
+    older_facet: "3 Meta-Etalon (whole: Meta-Meta-Etalon)"  # project-map.md numbering; /etalon/meta-etalon
+    layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [partial, townhall-empty] }
+    modules:
+      - { id: scales, num: "3.1", name: "Me → couple → village → region → network", route: null,
+          what: "The same pattern at every scale, from one person to a network of villages.", source: docs/modules/registry/f3-1-scale-ladder.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: path-growth-form, num: "3.2", name: "Path · Growth · Form", route: null,
+          what: "Three etalons: of the holon (Form), of building etalons (Growth), of holonavigation (Path).", source: docs/modules/registry/f3-2-holon-path-growth-form.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: catalog-and-router, num: "3.3", name: "Catalog and router", route: /modules,
+          what: "One catalog of all etalons, and a router that picks the right ones for a task.", source: docs/modules/registry/f3-3-catalog-router.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, admin-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: shift-shop, num: "3.4", name: "The Shift Shop", route: /game/marketplace/shop,
+          what: "A holonic app store that sells shifts, not tools.", source: docs/modules/registry/f3-4-shift-shop.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [partial, open-row], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: shift-as-product, num: "3.5", name: "Shift = etalon = product = button", route: null,
+          what: "One unit: a shift is an etalon, a product and a button at once.", source: docs/modules/registry/f3-5-shift-product-button.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: building-apps, num: "3.6", name: "Etalon of building apps", route: null,
+          what: "How an app goes from idea to built.", source: docs/modules/registry/f3-6-app-etalon.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: wizard-and-template, num: "3.7", name: "Etalon = wizard + template", route: null,
+          what: "The form of every etalon.", source: docs/modules/registry/f3-7-wizard-template.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+  - id: etalon
+    order: 6
+    rim: "Эталон"  # function: the step a person lives
+    body: "Collective of unique entrepreneurs and their unique businesses (Collective of Sovereign Founders)"  # essence in physical form
+    one_line_benefit: "Meet living proof: founders building businesses from who they are."
+    landing: /etalon/collective
+    older_facet: "5 Uniqueness, business, collective"  # project-map.md numbering; /etalon/collective
+    layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
+    modules:
+      - { id: uniqueness-scanner, num: "5.1", name: "Uniqueness scanner", route: /zone-of-genius/entry,
+          what: "Finds a person's essence, direction and resources.", source: docs/modules/registry/f5-1-uniqueness-scanner.md,
+          layers: { landing: [done, /zone-of-genius], infographics: [done, see-yourself], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: unique-business-canvas, num: "5.2", name: "Unique business canvas", route: /ubb,
+          what: "A business drawn from one person's uniqueness, on one page.", source: docs/modules/registry/f5-2-unique-business-canvas.md, open_gap: true, submodules: [/ubb/session, /ubb/marketing, /ubb/distribution, /ubb/communications, /ubb/landing-page],
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: excalibur, num: "5.3", name: "Excalibur / PMF etalon", route: /zone-of-genius/excalibur,
+          what: "Finds the one offer that fits the market.", source: docs/modules/registry/f5-3-excalibur-pmf.md,
+          layers: { landing: [partial, facet-row], infographics: [done, excalibur], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: pmf-built, num: "5.4", name: "PMF / BUILT: session and container", route: /build/fmf,
+          what: "The session that changes someone, and what it leaves behind.", source: docs/modules/registry/f5-4-pmf-built.md,
+          layers: { landing: [done, /products/pmf], infographics: [done, fmf], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: modular-collaboration, num: "5.5", name: "Modular collaboration", route: null,
+          what: "Terms, intake, business model and operations for working together by modules.", source: docs/modules/registry/f5-5-modular-collaboration.md,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [unknown, docs-only], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: founders-collective, num: "5.6", name: "Founders' collective", route: /collective,
+          what: "Founders who learn together, bond, share a book and terms, and self-organize.", source: docs/modules/registry/f5-6-founders-collective.md,
+          layers: { landing: [partial, facet-row], infographics: [partial, 1-card], speak: [none, no-chat], code: [done, route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: bounty-system, num: "5.7", name: "Simple bounty system", route: null,
+          what: "The collective posts a task with a reward; whoever does it is paid.", source: docs/modules/registry/f5-7-bounty.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [unknown, unchecked], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
+      - { id: economy-of-change, num: "5.x", name: "Economy of authorship, mastery and transformation", route: null,
+          what: "Money flows to whoever made a change possible, once the change is shown.", source: docs/core/etalon_birth_and_money_flow.md, open_gap: true,
+          layers: { landing: [partial, facet-row], infographics: [partial, 1-card], speak: [none, no-chat], code: [none, no-route], contribute: [partial, read-only-board], hall_of_fame: [none, no-hof] } }
