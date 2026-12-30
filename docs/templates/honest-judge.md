@@ -94,3 +94,5 @@ Checked: <links, versions, how walked>
 - 0.1.2 · 2026-12-19 · Library extended (rows 20, 6). Lessons: for a picture with words in it, the languages of the page are part of the check; a feature on a signed-in page needs both a signed-out first-time walk (does the person ever reach it) and a signed-in walk (is it right); when the judge's browser cannot resize, the builder attaches phone screenshots to the issue and the judge reads them.
 - 0.1.3 · 2026-12-20 · Library extended (rows 6 PASS, 26 FAIL×2). Lessons: a third pass is judged against the contract, not against the earlier list alone; a fix that answers only part of the fix list is the same FAIL.
 - 0.2.0 · 2026-12-25 · Cadence: no skip on a non-live host's signal; pile records, never freezes (Sasha: «Учти этот баг в автопилоте»).
+
+> **Whole-project test (2026-12-29):** besides rows, the judge checks the readiness test in [what-we-build.md §5](../core/what-we-build.md): a newcomer, with no help, goes from the door to their uniqueness in one sentence and their first shift, and can say where to go next (5 people, pass = 4).
