@@ -1,6 +1,7 @@
 # Module map of the Etalon (Meta-Meta-Etalon) · data · v0.1 · 2026-12-29 (draft, Evolver)
 #
 # README
+# Existing landings (Sasha 2026-12-29 21:07 MST: «у нас есть страницы по 6 секторам, мы НЕ начинаем работу с нуля!!!»): /theory, /ai, /, /etalon, /collective. Missing: Path (library). Extra wish: a Learning landing.
 # What: the whole project as data. Centre (Uniqueness) → six primary modules → modules → submodules,
 #   each with six layer statuses. One file; the holonavigation tool and the autopilot read it, never copy it
 #   (docs/specs/holonavigation-tool/spec.md §6).
@@ -45,7 +46,7 @@ primary_modules:
     rim: "Калибрация"  # function: the step a person lives
     body: "Unified Theory of Everything"  # essence in physical form
     one_line_benefit: "Check what is true on yourself, against one map of reality."
-    landing: /etalon/theory-of-everything
+    landing: /theory  # existing static ToE landing (Sasha 2026-12-19); /etalon/theory-of-everything = facet list
     older_facet: "1 Theory of Everything"  # project-map.md numbering; /etalon/theory-of-everything
     layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [partial, toe_predecessors.md] }
     modules:
@@ -78,7 +79,7 @@ primary_modules:
     rim: "Путь"  # function: the step a person lives
     body: "Etalons, library of phase-shift technologies, market of transformations"  # essence in physical form
     one_line_benefit: "See your road, lit by forms others already walked."
-    landing: /etalon/technologies
+    landing: null  # NO landing yet for the library of etalons / shifts / technologies / holonic modules (Sasha 2026-12-29 21:07); /etalon/technologies = facet list
     older_facet: "6 Etalons, technologies, products"  # project-map.md numbering; /etalon/technologies
     layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
     modules:
@@ -105,7 +106,7 @@ primary_modules:
     rim: "Настройка"  # function: the step a person lives
     body: "AI (console, My AI PRO)"  # essence in physical form
     one_line_benefit: "Tune an AI to you, so the tool fits who you are."
-    landing: /etalon/console
+    landing: /ai  # existing static AI landing; /etalon/console = facet list
     older_facet: "4 My AI / Console"  # project-map.md numbering; /etalon/console
     layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
     modules:
@@ -132,7 +133,7 @@ primary_modules:
     rim: "Рост"  # function: the step a person lives
     body: "I, the learning game"  # essence in physical form
     one_line_benefit: "Grow by playing the game of being yourself."
-    landing: /etalon/game
+    landing: /  # the game's root landing; /etalon/game = facet list
     older_facet: "2 I / the Game"  # project-map.md numbering; /etalon/game
     layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
     modules:
@@ -206,7 +207,7 @@ primary_modules:
     rim: "Форма"  # function: the step a person lives
     body: "Meta-Meta-Etalon (the map of the whole)"  # essence in physical form
     one_line_benefit: "Find where each thing, and you, sits in the whole."
-    landing: /etalon/meta-etalon
+    landing: /etalon  # Meta-Meta-Etalon landing; /etalon/meta-etalon = facet list
     older_facet: "3 Meta-Etalon (whole: Meta-Meta-Etalon)"  # project-map.md numbering; /etalon/meta-etalon
     layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [partial, townhall-empty] }
     modules:
@@ -236,7 +237,7 @@ primary_modules:
     rim: "Эталон"  # function: the step a person lives
     body: "Collective of unique entrepreneurs and their unique businesses (Collective of Sovereign Founders)"  # essence in physical form
     one_line_benefit: "Meet living proof: founders building businesses from who they are."
-    landing: /etalon/collective
+    landing: /collective  # existing CollectiveLanding; /etalon/collective = facet list
     older_facet: "5 Uniqueness, business, collective"  # project-map.md numbering; /etalon/collective
     layers: { landing: [partial, facet-list], infographics: [none, no-img], speak: [none, no-chat], code: [partial, facet-page], contribute: [partial, read-only-boards], hall_of_fame: [none, no-hof] }
     modules:

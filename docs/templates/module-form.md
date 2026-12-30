@@ -204,6 +204,9 @@ Landing: result named · one button in the player's voice · at most one small a
 
 So every module card carries one more layer: **submodules**, only those that exist and that we can see.
 
+**Start from what exists (Sasha, 2026-12-29 21:07 MST, verbatim):** «у нас есть страницы по 6 секторам, мы НЕ начинаем работу с нуля!!! /etalon /theory /ai (вроде) / у коллектива вроде тоже была, найди а у библиотеки / эталонов / сдвигов / технологий / холонических модулей нет и еще есть тема про образование / обучение, круто бы сделать тоже лендинг с этой точки зрения.»
+Found live: Калибрация `/theory` · Настройка `/ai` · Рост `/` · Форма `/etalon` · Эталон `/collective`. Missing: Путь (library of etalons, shifts, technologies, holonic modules). Wish: a Learning landing (education seen as a whole) *(placement open: inside Рост, or as a view across sectors; guess)*. The law above is applied by **upgrading** these pages, never by rebuilding.
+
 **Two gauges and the centre rule (Sasha 2026-12-29 21:05 MST («отлично! делай, пожалуйста задокументируй все что считаешь нужным там где релевантно»)):**
 - Every module is measured twice: **body built** (its layers) and **function lived** (a person got its shift). A body without function is dead (a library nobody visits); a function without body cannot repeat.
 - **Centre rule for any new module:** «which uniqueness does it manifest, and how?» A module that cannot answer is not part of Etalon.
