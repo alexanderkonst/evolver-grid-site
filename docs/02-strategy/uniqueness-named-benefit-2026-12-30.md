@@ -52,3 +52,9 @@ Draft, Evolver.
 - Philosopher's stone: points to transmutation, turning lead into gold. That is the whole path (gift → business → life), not the naming moment. Not the one-sentence uniqueness.
 - Proposal: the Holy Grail. Same Arthurian cycle as Excalibur. Sword = function (the rim, what you do in the world); Grail = essence (the cup, what you carry inside). Matches our rule rim = function, inside = essence. Percival heals the wasteland only when he asks the question «whom does the Grail serve?»: naming the gift is that question answered.
 - Mechanism under it: the true name (Earthsea, Rumpelstiltskin): naming gives power over the thing named.
+
+### Built (2026-12-30 15:20 MST, Evolver; not published, Sasha publishes)
+- `/uniqueness` (A, the Grail) → button «Name my uniqueness» → `/grow/uniqueness`. `/unique-business` (B, Excalibur) → button «Pull my Excalibur» → `/game/stone`. Both say A comes first and link to each other.
+- Code: `src/pages/NamedBenefitLanding.tsx` (one layout, sections: hero → shift → heart/mind/belly → Monday scene → benefits → myth → order → closing), `UniquenessLanding.tsx`, `UniqueBusinessLanding.tsx`; copy only in `src/locales/{en,ru,es}/common.json` (`uniquenessLanding`, `uniqueBusinessLanding`).
+- Roast v3 fixed: one Monday scene per page (#1); reader named in each hero (#6); no shared benefit (A: «your AI knows who you are», B: «your AI and team sell for you») (#3); B says «can recommend / can pay» and «one sentence is not income, it is the start of your offer» (#4); Grail on A, Excalibur on B (#5). Open: #2 proof (no verified testimonial in hand, none invented).
+- Trace: Template: module-form §12.2 + §12b, Technology 217, course-landing voice, interface-etalon P1–P3, linguistic-etalon (A/B terms). Template change: none.

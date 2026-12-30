@@ -1,0 +1,20 @@
+/* The two «in one sentence» landings (/uniqueness, /unique-business). Built on CollectiveLanding.css
+   (Lunar «Moonlight» register); only the few additions below, all scoped under .nb. */
+.nb .nb-hero-img { margin: 28px auto 0; max-width: 260px; }
+.nb .nb-hero-img img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.nb .nb-hero-img svg { max-width: 260px; }
+.nb .nb-reader { max-width: 640px; margin-left: auto; margin-right: auto; color: var(--cl-mute); }
+.nb .nb-alt { font-size: 15px; color: var(--cl-mute); }
+.nb .nb-shift { margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--cl-line); }
+.nb .nb-from, .nb .nb-to {
+  padding: 20px 0; border-bottom: 1px solid var(--cl-line);
+  font-size: clamp(18px, 2vw, 22px); line-height: 1.45;
+}
+.nb .nb-from { color: var(--cl-dim); }
+.nb .nb-to { color: var(--cl-ink); }
+.nb .nb-from b, .nb .nb-to b {
+  display: block; margin-bottom: 6px; font-family: var(--cl-mono); font-size: 12px; font-weight: 300;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--cl-dim);
+}
+.nb .nb-scene { font-family: var(--cl-serif); font-style: italic; color: var(--cl-ink); }
+.nb .nb-honest { margin-top: 24px; font-size: 16px; line-height: 1.5; color: var(--cl-mute); }

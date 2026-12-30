@@ -11220,7 +11220,7 @@
     "take": "Tomar",
     "later": "Más tarde"
   },
-  "townHall":   {
+  "townHall": {
     "title": "Ayuntamiento",
     "subtitle": "Salón de Honor",
     "empty": "Todavía no se ha honrado a nadie. Aquí aparecerán los cambios que los jugadores decidan compartir, los más recientes primero.",
@@ -11344,6 +11344,133 @@
       "format": "{{n}} videos cortos · unos 90 segundos cada uno · una pregunta para tu IA después de cada uno",
       "order": "Founder Academy, nivel 1 · entrenamiento 3",
       "cta": "Avísame cuando esté listo"
+    }
+  },
+  "uniquenessLanding": {
+    "seoDescription": "Nombra tu unicidad en una frase, para dejar de adivinar dónde gastarte. Un mini-entrenamiento gratuito. El primer paso, antes de tu negocio único.",
+    "hero": {
+      "eyebrow": "Primer paso · El Grial",
+      "title": "Tu unicidad, en una frase",
+      "benefit": "Nombra tu unicidad en una frase, para dejar de adivinar dónde gastarte.",
+      "reader": "Para ti si eres bueno en muchas cosas y aún no puedes decir cuál es la tuya: un fundador en la niebla, un profesional entre carreras, cualquiera que se mide con la regla de otro.",
+      "cta": "Nombrar mi unicidad",
+      "note": "Mini-entrenamiento gratuito.",
+      "alt": "¿Ya conoces tu don? Segundo paso: tu negocio único →",
+      "imageAlt": "El signo de la Unicidad: una huella de luz con un rayo de oro desde su centro"
+    },
+    "shift": {
+      "title": "El cambio",
+      "fromLabel": "De",
+      "from": "Adivinar quién eres y medirte con las reglas de otros.",
+      "toLabel": "A",
+      "to": "Conocer tu don y guiarte por tu propia brújula."
+    },
+    "keys": {
+      "title": "Qué es, qué significa, qué sigue",
+      "items": [
+        {
+          "title": "Qué es",
+          "body": "Una frase que nombra lo que haces de forma única. No un cargo ni una lista de habilidades: lo que es tuyo en todo lo que haces bien."
+        },
+        {
+          "title": "Qué significa",
+          "body": "Dejas de medirte con las reglas de otros. La frase se vuelve tu brújula: cada decisión la contrastas con ella."
+        },
+        {
+          "title": "Qué sigue",
+          "body": "Menos de lo que te agota, más de lo que te da flujo, y la gente cercana por fin ve qué pedirte."
+        }
+      ]
+    },
+    "monday": {
+      "title": "El próximo lunes",
+      "scene": "10 de la mañana. Llegan tres pedidos: liderar un proyecto nuevo, entrar en un comité, ayudar a un amigo con su lanzamiento. Antes decías que sí a los tres porque podías. Ahora lees cada uno contra tu frase. Un sí claro, dos no tranquilos, y la semana vuelve a ser tuya."
+    },
+    "benefits": {
+      "title": "Lo que obtienes",
+      "items": [
+        "Una brújula para decidir: qué trabajo, qué roles, qué aprender, a qué decir que sí.",
+        "Energía de vuelta: más de lo que te da flujo, menos de lo que te agota.",
+        "El fin de compararte y demostrar: sabes qué es tuyo.",
+        "La gente cercana te ve y puede pedirte lo correcto.",
+        "Tu IA sabe quién eres y te ayuda en esa dirección."
+      ]
+    },
+    "myth": {
+      "title": "El Grial",
+      "body": "En el ciclo artúrico la tierra yace baldía hasta que Perceval hace una pregunta: ¿a quién sirve el Grial? El Grial es la copa, lo que llevas dentro. Nombrar tu unicidad es responder esa pregunta. La espada viene después."
+    },
+    "order": {
+      "title": "Primer paso de dos",
+      "body": "Primero tu unicidad. Sin un don nombrado no hay nada que empaquetar en un negocio. Cuando tengas tu frase, el segundo paso la convierte en tu negocio único: sacas tu Excalibur.",
+      "link": "Segundo paso: tu negocio único en una frase →"
+    },
+    "closing": {
+      "lede": "Nombra tu unicidad en una frase, para dejar de adivinar dónde gastarte."
+    }
+  },
+  "uniqueBusinessLanding": {
+    "seoDescription": "Saca tu Excalibur: tu negocio único en una frase, para que puedan recomendarte y pagarte por lo que mejor haces. El segundo paso, después de tu unicidad.",
+    "hero": {
+      "eyebrow": "Segundo paso · Excalibur",
+      "title": "Tu negocio único, en una frase",
+      "benefit": "Saca tu Excalibur: tu negocio único en una frase, para que puedan recomendarte y pagarte por lo que mejor haces.",
+      "reader": "Para ti si conoces tu don y aún no puedes decir qué vendes: un fundador cuya oferta cambia en cada conversación, un coach o experto al que pagan por hora por lo que no es.",
+      "cta": "Sacar mi Excalibur",
+      "note": "El rito de Excalibur, en el juego.",
+      "alt": "¿Aún no has nombrado tu unicidad? Empieza por el primer paso →",
+      "imageAlt": "Excalibur en la piedra"
+    },
+    "shift": {
+      "title": "El cambio",
+      "fromLabel": "De",
+      "from": "«Tengo un don».",
+      "toLabel": "A",
+      "to": "«Mi don es algo que la gente puede pedir y pagar»."
+    },
+    "keys": {
+      "title": "Qué es, qué significa, qué sigue",
+      "items": [
+        {
+          "title": "Qué es",
+          "body": "Una frase: para quién, qué cambia para ellos, a través de tu don."
+        },
+        {
+          "title": "Qué significa",
+          "body": "Tu don se vuelve algo que otros pueden nombrar, pedir, recomendar y pagar, sin que estés en la sala."
+        },
+        {
+          "title": "Qué sigue",
+          "body": "La gente correcta te encuentra a través de otros, tu precio deja de ser una comparación y es fácil decir que no a los clientes que no son tuyos."
+        }
+      ]
+    },
+    "monday": {
+      "title": "El próximo lunes",
+      "scene": "11 de la mañana. Alguien le pregunta a un amigo tuyo: «¿Conoces a alguien que…?» Antes tu amigo decía «es genial, hace muchas cosas», y no pasaba nada. Ahora repite tu frase casi palabra por palabra y manda a esa persona directo a ti. Tú no estabas en la sala."
+    },
+    "benefits": {
+      "title": "Lo que obtienes",
+      "items": [
+        "Te recomiendan bien: la frase viaja sin ti.",
+        "Tu precio deja de ser una comparación con otros.",
+        "Un no fácil a los clientes que no son tuyos.",
+        "Tu IA y tu equipo pueden vender por ti, con la misma frase.",
+        "Un primer paso para que tu don te alimente."
+      ],
+      "honest": "Con honestidad: una frase no es un ingreso. Es el comienzo de tu oferta, la línea sobre la que se construye todo lo demás: la oferta, el precio, la gente a la que sirves."
+    },
+    "myth": {
+      "title": "Excalibur",
+      "body": "Solo el verdadero heredero saca la espada de la piedra. El Grial es lo que llevas dentro; la espada es lo que haces con ello en el mundo. Nombrar tu don fue el Grial. Sacar Excalibur es poner ese don a trabajar, en una frase que otros pueden llevar."
+    },
+    "order": {
+      "title": "Segundo paso de dos",
+      "body": "Esto viene después de tu unicidad. Sin un don nombrado no hay nada que empaquetar en un negocio. Si aún no tienes tu frase, empieza por ahí.",
+      "link": "Primer paso: tu unicidad en una frase →"
+    },
+    "closing": {
+      "lede": "Saca tu Excalibur: tu negocio único en una frase, para que puedan recomendarte y pagarte por lo que mejor haces."
     }
   }
 }

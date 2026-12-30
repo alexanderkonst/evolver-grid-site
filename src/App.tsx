@@ -29,6 +29,8 @@ const TransitionQuizResultPage = lazy(() => import("./modules/transition-quiz/Tr
 import ProposalForWeGoodOvaHere from "./pages/ProposalForWeGoodOvaHere";
 import CockpitLanding from "./pages/CockpitLanding";
 import CollectiveLanding from "./pages/CollectiveLanding";
+import UniquenessLanding from "./pages/UniquenessLanding";
+import UniqueBusinessLanding from "./pages/UniqueBusinessLanding";
 import EtalonPage from "./pages/EtalonPage";
 const ConsolePreview = lazy(() => import("./pages/ConsolePreview")); // /console/preview: the Console with a sample chain (row 9, judge 2026-12-21)
 // Issue #714: /etalon sub-pages (six facets, lead, read-only forum), lazy so /etalon stays light.
@@ -636,6 +638,9 @@ const App = () => (
                   <Route path="/build/cockpit" element={<CockpitLanding />} />
                   {/* Issue #489: public Sovereign Founder Collective landing (copy v2), no auth, no shell. */}
                   <Route path="/collective" element={<CollectiveLanding />} />
+                  {/* «In one sentence» pair (2026-12-30): A /uniqueness (the Grail) before B /unique-business (Excalibur). */}
+                  <Route path="/uniqueness" element={<UniquenessLanding />} />
+                  <Route path="/unique-business" element={<UniqueBusinessLanding />} />
                   {/* Row 8c slice 1: the five short element addresses, redirects only. The old routes stay. */}
                   {ELEMENT_ROUTE_LIST.map((r) => (
                     <Route key={r.path} path={r.path} element={<Navigate to={r.to} replace />} />

@@ -11266,7 +11266,7 @@
     "next": "The next call comes with the next moon, on {{date}}.",
     "allQuests": "All quests"
   },
-  "townHall":   {
+  "townHall": {
     "title": "Town Hall",
     "subtitle": "Hall of Honor",
     "empty": "No one has been honoured yet. The Hall of Honor will list shifts that players choose to share, newest first.",
@@ -11389,6 +11389,133 @@
       "format": "{{n}} short videos · about 90 seconds each · one question for your AI after each",
       "order": "Founder Academy, Level 1 · Training 3",
       "cta": "Notify me when ready"
+    }
+  },
+  "uniquenessLanding": {
+    "seoDescription": "Name your uniqueness in one sentence, so you stop guessing where to spend yourself. A free mini-training. Step one, before your unique business.",
+    "hero": {
+      "eyebrow": "Step one · The Grail",
+      "title": "Your uniqueness, in one sentence",
+      "benefit": "Name your uniqueness in one sentence, so you stop guessing where to spend yourself.",
+      "reader": "For you if you are good at many things and still can't say which one is yours: a founder in fog, a professional between careers, anyone who measures themselves by someone else's ruler.",
+      "cta": "Name my uniqueness",
+      "note": "Free mini-training.",
+      "alt": "Already know your gift? Step two: your unique business →",
+      "imageAlt": "The Uniqueness sign: a fingerprint of light with one gold ray from its centre"
+    },
+    "shift": {
+      "title": "The shift",
+      "fromLabel": "From",
+      "from": "Guessing who you are, and measuring yourself by other people's rulers.",
+      "toLabel": "To",
+      "to": "Knowing your gift, and steering by your own compass."
+    },
+    "keys": {
+      "title": "What it is, what it means, what follows",
+      "items": [
+        {
+          "title": "What it is",
+          "body": "One sentence that names what you do uniquely well. Not a job title, not a list of skills: the thing that is yours in everything you do well."
+        },
+        {
+          "title": "What it means",
+          "body": "You stop measuring yourself by others' rulers. The sentence becomes your compass: you hold every choice against it."
+        },
+        {
+          "title": "What follows",
+          "body": "Fewer things that drain you, more that give you flow, and the people around you finally see what to ask you for."
+        }
+      ]
+    },
+    "monday": {
+      "title": "Next Monday",
+      "scene": "10 a.m. Three requests land: lead a new project, join a committee, help a friend with their launch. Before, you said yes to all three because you could. Now you read each one against your sentence. One clear yes, two calm no's, and the week is yours again."
+    },
+    "benefits": {
+      "title": "What you get",
+      "items": [
+        "A compass for choices: which work, which roles, what to learn, what to say yes to.",
+        "Energy back: more of what gives you flow, less of what drains you.",
+        "An end to comparing and proving: you know what is yours.",
+        "The people close to you see you, and can ask you for the right thing.",
+        "Your AI knows who you are, and helps you in that direction."
+      ]
+    },
+    "myth": {
+      "title": "The Grail",
+      "body": "In the Arthurian cycle the land lies waste until Percival asks one question: whom does the Grail serve? The Grail is the cup, what you carry inside. Naming your uniqueness is that question answered. The sword comes after."
+    },
+    "order": {
+      "title": "Step one of two",
+      "body": "Your uniqueness comes first. Without a named gift there is nothing to pack into a business. Once you have your sentence, step two turns it into your unique business: you pull your Excalibur.",
+      "link": "Step two: your unique business in one sentence →"
+    },
+    "closing": {
+      "lede": "Name your uniqueness in one sentence, so you stop guessing where to spend yourself."
+    }
+  },
+  "uniqueBusinessLanding": {
+    "seoDescription": "Pull your Excalibur: your unique business in one sentence, so people can recommend you and pay you for what you do best. Step two, after your uniqueness.",
+    "hero": {
+      "eyebrow": "Step two · Excalibur",
+      "title": "Your unique business, in one sentence",
+      "benefit": "Pull your Excalibur: your unique business in one sentence, so people can recommend you and pay you for what you do best.",
+      "reader": "For you if you know your gift and still can't say what you sell: a founder whose offer changes with every conversation, a coach or expert paid by the hour for the wrong thing.",
+      "cta": "Pull my Excalibur",
+      "note": "The Excalibur rite, in the game.",
+      "alt": "Haven't named your uniqueness yet? Start with step one →",
+      "imageAlt": "Excalibur in the stone"
+    },
+    "shift": {
+      "title": "The shift",
+      "fromLabel": "From",
+      "from": "«I have a gift.»",
+      "toLabel": "To",
+      "to": "«My gift is something people can ask for and pay for.»"
+    },
+    "keys": {
+      "title": "What it is, what it means, what follows",
+      "items": [
+        {
+          "title": "What it is",
+          "body": "One sentence: for whom, what changes for them, through your gift."
+        },
+        {
+          "title": "What it means",
+          "body": "Your gift becomes something other people can name, ask for, pass on and pay for, without you in the room."
+        },
+        {
+          "title": "What follows",
+          "body": "The right people find you through others, your price is no longer a comparison, and the wrong clients are easy to turn down."
+        }
+      ]
+    },
+    "monday": {
+      "title": "Next Monday",
+      "scene": "11 a.m. Someone asks a friend of yours: «Do you know anyone who…?» Before, your friend said «they're great, they do lots of things», and nothing happened. Now your friend says your sentence almost word for word and sends the person straight to you. You were not in the room."
+    },
+    "benefits": {
+      "title": "What you get",
+      "items": [
+        "People recommend you correctly: the sentence travels without you.",
+        "Your price stops being a comparison with others.",
+        "An easy no to the clients who are not yours.",
+        "Your AI and your team can sell for you, from the same sentence.",
+        "A first step toward your gift feeding you."
+      ],
+      "honest": "To be honest about it: one sentence is not income. It is the start of your offer, the line everything else is built on: the offer, the price, the people you serve."
+    },
+    "myth": {
+      "title": "Excalibur",
+      "body": "Only the true heir pulls the sword from the stone. The Grail is what you carry inside; the sword is what you do in the world with it. Naming your gift was the Grail. Pulling Excalibur is putting that gift to work, in one sentence other people can carry."
+    },
+    "order": {
+      "title": "Step two of two",
+      "body": "This comes after your uniqueness. Without a named gift there is nothing to pack into a business. If you don't have your one sentence yet, start there.",
+      "link": "Step one: your uniqueness in one sentence →"
+    },
+    "closing": {
+      "lede": "Pull your Excalibur: your unique business in one sentence, so people can recommend you and pay you for what you do best."
     }
   }
 }
