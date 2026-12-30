@@ -36,3 +36,19 @@ Status: v1 above superseded (it mixed the two). Draft, Evolver.
 - Main: being recommended and paid. Candidate line: «Вытащим твой Эскалибур: уникальный бизнес в одной фразе, чтобы тебя рекомендовали и платили за то, в чём ты лучший.»
 
 A comes first: without a named gift there is nothing to pack into a business.
+
+## v3: roast, myth (Sasha 2026-12-30 14:58 MST: «Прожарь… не философский ли это камень?… какой МИФ… Сделай новую версию… оба лендинга»)
+Draft, Evolver.
+
+### Roast of v2
+1. A's benefits are inner and soft (compass, calm). A stranger asks: «so what changes on Monday?» Need one concrete scene: the next yes/no you make differently.
+2. «Перестал угадывать, куда тратить себя» is clever but abstract. Proof is missing: who has done it and what changed.
+3. A and B share benefits (AI helps, easy no). Overlap blurs the line Sasha drew. A's AI line should be «AI knows who you are»; B's «AI sells for you».
+4. B promises money («платили»). Without the path between gift and offer this sounds like a get-rich claim. Say the honest bridge: one sentence is the start of the offer, not income.
+5. «Компас» and «Эскалибур» are mixed metaphors. If B is a myth object, A needs a myth object of the same weight.
+6. No reader in the text. Who is it for: a founder in fog, a professional who changes careers? Name the reader on each landing.
+
+### Myth
+- Philosopher's stone: points to transmutation, turning lead into gold. That is the whole path (gift → business → life), not the naming moment. Not the one-sentence uniqueness.
+- Proposal: the Holy Grail. Same Arthurian cycle as Excalibur. Sword = function (the rim, what you do in the world); Grail = essence (the cup, what you carry inside). Matches our rule rim = function, inside = essence. Percival heals the wasteland only when he asks the question «whom does the Grail serve?»: naming the gift is that question answered.
+- Mechanism under it: the true name (Earthsea, Rumpelstiltskin): naming gives power over the thing named.
