@@ -19,3 +19,20 @@ What changes in life:
 
 Candidate line (draft): «Упакуем твою уникальность в одно предложение, чтобы тебя находили, рекомендовали и платили за то, в чём ты лучший.»
 EN draft: «One sentence for your uniqueness, so people find you, recommend you and pay you for what you do best.»
+
+## v2 after Sasha's correction (2026-12-30 14:48 MST)
+Sasha, verbatim essence: «Ты свел в одно одну фразу того, что человек уникально хорошо делает, и … уникальный бизнес упакованный в одну фразу. … это очень разные вещи. … До того, чтобы монетизировать уникальность, нужно еще проделать путь достаточно серьезный … речь идет о том, чтобы вытащить эскалибур. … разделить, и … задать себе этот самый вопрос … по отдельности для каждой.»
+Status: v1 above superseded (it mixed the two). Draft, Evolver.
+
+### A. Uniqueness in one sentence (what the person does uniquely well)
+- Form: one sentence naming the gift. Essence: from guessing who I am to knowing it.
+- Shift: from measuring myself by others' yardsticks to my own compass.
+- Benefits: (1) a compass for choices: which work, roles, learning to say yes to; (2) energy: more of what gives flow, less of what drains; (3) self-recognition: stop comparing, stop proving; (4) people close to you see you and can ask you for the right thing; (5) your AI knows who you are and helps in that direction.
+- Main: the compass. Candidate line: «Назовём твою уникальность одним предложением, чтобы ты перестал угадывать, куда тратить себя.»
+
+### B. Unique business in one sentence (Excalibur pulled out)
+- Form: one sentence: for whom, what changes for them, through my gift. Essence: from «I have a gift» to «my gift is something people can ask for and pay for».
+- Benefits: (1) people can recommend you correctly, a sentence travels without you; (2) price stops being a comparison; (3) easy no to the wrong clients; (4) AI and team can sell for you; (5) the gift starts to feed you.
+- Main: being recommended and paid. Candidate line: «Вытащим твой Эскалибур: уникальный бизнес в одной фразе, чтобы тебя рекомендовали и платили за то, в чём ты лучший.»
+
+A comes first: without a named gift there is nothing to pack into a business.
