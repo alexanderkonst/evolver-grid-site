@@ -11523,7 +11523,7 @@
     "title": "The shoulders we stand on",
     "intro": "These are the people whose work our method stands on. Honour here is for contribution, not fame.",
     "village": "In our village:",
-    "note": "The founder is not inducted here.",
+    "note": "Inducted only for authorship of something new, on the same bar as everyone here. The founder too.",
     "groups": {
       "wholes": "Wholes and parts",
       "steering": "Systems that steer themselves",
@@ -11608,6 +11608,11 @@
         "name": "Dan North",
         "idea": "Behaviour-Driven Development: describe what a system should do as «given, when, then», in words everyone shares.",
         "village": "«Given, when, then», nearest to our «was / became»."
+      },
+      "konstantinov": {
+        "name": "Aleksandr Konstantinov",
+        "idea": "A module is a lived shift in a person: «was: couldn't / now: can», and that shift is what the system is measured by.",
+        "village": "Every module, button and landing is built around one named shift, and passes only when real people live it."
       }
     }
   }

@@ -53,3 +53,8 @@ These are the people whose work our method stands on. Honour here is for contrib
 ## Verification notes (Evolver)
 - Years are first publication of the named work; Deming dated 1950 (Japan lectures) rather than «1950s»; Wilber 1995 and Christensen 2003 replace «~».
 - Taxonomy: seven groups, 15 entries, each person in one group only.
+
+## Rule on the founder (Sasha 2026-12-30 15:42 MST, status: rule)
+«Глупо меня не ставить где мы уверены что я привнес что-то уникально новое и мы уверены с тобой в этом в высокой степени. Это какая-то fake humility. Давай меня ставить наравне с другими в случаях где именно я - автор новых модулей!» Then: «согласишься? запиши как правило». Evolver agreed.
+Rule: the founder is inducted on the same bar as everyone else, only for authorship of something new, and only where we are highly confident. Supersedes the 2026-12-29 «do not include himself».
+First entry: Aleksandr Konstantinov, 2026, module = a lived shift in a person («was: couldn't / now: can») as the measure of the system (group: Meaning and perspectives).

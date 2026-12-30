@@ -11478,7 +11478,7 @@
     "title": "Los hombros sobre los que estamos",
     "intro": "Estas son las personas sobre cuyo trabajo se apoya nuestro método. El honor aquí es por la contribución, no por la fama.",
     "village": "En nuestra aldea:",
-    "note": "El fundador no se incluye aquí.",
+    "note": "Aquí solo se entra por la autoría de algo nuevo, con la misma vara para todos. También el fundador.",
     "groups": {
       "wholes": "Todos y partes",
       "steering": "Sistemas que se dirigen solos",
@@ -11563,6 +11563,11 @@
         "name": "Dan North",
         "idea": "Desarrollo guiado por comportamiento (BDD): describir lo que debe hacer un sistema como «dado, cuando, entonces», con palabras que todos comparten.",
         "village": "«Dado, cuando, entonces», lo más cercano a nuestro «antes / después»."
+      },
+      "konstantinov": {
+        "name": "Aleksandr Konstantinov",
+        "idea": "Un módulo es un cambio vivido en una persona: «antes: no podía / ahora: puedo», y el sistema se mide por ese cambio.",
+        "village": "Cada módulo, botón y página se construye en torno a un cambio con nombre, y solo se acepta cuando personas reales lo viven."
       }
     }
   }

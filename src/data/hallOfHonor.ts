@@ -3,7 +3,8 @@
  * Sasha 2026-12-30 15:15 MST: «Отсюда я хочу взять этих людей и их вклад в Зал Чести. Сделай пожалуйста,
  * таксономически, и размести на /etalon.» Status: draft, Evolver. One home for the list: docs/02-strategy/hall-of-honor-lineage.md.
  * Names, ideas and «In our village» copy live in src/locales/{en,ru,es}/common.json under etalonHonor.people.<id>.
- * Years are language-neutral and live here. The founder is not inducted.
+ * Years are language-neutral and live here. Rule (Sasha 2026-12-30 15:42 MST): the founder is inducted on the same bar as
+ * everyone else, only where he is the author of something new and we are highly confident of it; no fake humility.
  */
 export type HonorGroupId = "wholes" | "steering" | "people" | "patterns" | "loops" | "evolution" | "meaning";
 
@@ -31,6 +32,7 @@ export const HALL_OF_HONOR: HonorGroup[] = [
       { id: "wilber", year: "1995" },
       { id: "christensen", year: "2003" },
       { id: "north", year: "2006" },
+      { id: "konstantinov", year: "2026" },
     ],
   },
 ];
