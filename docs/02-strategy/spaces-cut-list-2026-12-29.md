@@ -30,10 +30,10 @@ Action words: **keep** (stays, maybe renamed) · **merge into X** (rooms move, p
 | `academy` | Learning / Обучение | `/village/academy` + `/game/learn` | **Обучение** | keep | Nothing moves | Low |
 | `workshop` | Collective / Коллектив | `/village/workshop` + `/collective` | **Коллектив** | keep and rename to «Коллектив Суверенных Фаундеров» (map label may stay short) | Founder Collective + UBB tools stay; gains co-op ventures (`/game/coop`) from the old Town Hall | Low. Copy keys `village.closed.workshop`; short label vs full name is a design call |
 | `market` | Market / Рынок | `/village/market` + `/game/marketplace` | **Магазин** | keep and rename to Shop / Магазин | Shop room becomes the front door; Overview and My Products stay | Low. Name clash: place and room both «Shop»; `SHOP_ROUTE` open-door rule stays |
-| `town-hall` | Town Hall / Ратуша | `/village/town-hall` (Hall of Fame) | **Площадь** (the building is painted as a plaza) | keep pin, rename to Plaza / Площадь | Hall of Fame moves to Галерея; Площадь gets the public square things: Collectives house, Create a village, maybe the forum | Medium. `/village/town-hall/hall-of-fame` redirect, Town Hall layer art, phone pin spot |
+| `town-hall` | Town Hall / Ратуша | `/village/town-hall` (Hall of Fame) | **Площадь** (the building is painted as a plaza) | keep pin, rename to Plaza / Площадь | Hall of Fame stays on Площадь (Sasha's sketch 2026-12-28: «ВЕЧЕ: HALL OF FAME, FORUM (BY MODULE)»; corrected by Evolver 21:10 MST); Площадь also gets the public square things: Collectives house, Create a village, maybe the forum | Medium. `/village/town-hall/hall-of-fame` redirect, Town Hall layer art, phone pin spot |
 | `hall` (pin) | Excalibur circle / Круг Экскалибура | `/village` + `/zone-of-genius/excalibur` | Дом | hide pin | Access check becomes a Дом item next to the deeper profile | **Core flow (map).** Tied to the reveal; route stays |
 | Collectives house (pin) | Collectives house | `/village/collectives` | Площадь (guess; Коллектив is the other candidate) | hide pin, room under Площадь | `CollectiveRoom` page stays | Low. One link in `Matchmaking.tsx` |
-| Hall of Fame (pin) | Town Hall · Hall of Fame | `/village/town-hall/hall-of-fame` | Галерея | merge into Галерея | Becomes Галерея's first room | Low; second pin for one place goes away |
+| Hall of Fame (pin) | Town Hall · Hall of Fame | `/village/town-hall/hall-of-fame` | Площадь | merge into Площадь (one pin) | Stays the Plaza's hall, per Sasha's sketch | Low; second pin for one place goes away |
 | Create a village (link) | Create a village | `/village/of` | Площадь | keep as link on Площадь | None | Low |
 | Project Forum (link) | Project Forum / Форум | `/forum`, `/village/forum` → `/forum` | open item | keep as is until answered | None yet | Low |
 
@@ -48,7 +48,7 @@ Nine pins and nine rail doors: Дом, Обучение, Кафе, Коллек�
 | Space | What exists to seed it | What is missing |
 |---|---|---|
 | **Афиша** | Cafe's events rooms (`/game/meet`, RSVPs, create), FMF windows, `/events/community/:id` | Its own pin, scene art, route `/village/afisha` (name guess), rail pane |
-| **Галерея** | Hall of Fame (row 32) | What else hangs there (players' artifacts? infographics? shifts?) is Sasha's call; scene art; route |
+| **Галерея** | nothing live (Art Gallery, «Плюс» 2.12) | What else hangs there (players' artifacts? infographics? shifts?) is Sasha's call; scene art; route |
 | **Площадь** | Town Hall pin and plaza art, Collectives house, Create a village | Its own function: what a player *does* on the square. Depends on the forum answer |
 | **ИИ** | Inline Oracle, `/game/your-ai`, `/ai-os` | A real place page; fix the two broken doors |
 
