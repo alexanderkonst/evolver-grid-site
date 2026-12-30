@@ -42,7 +42,7 @@ With the 1–10 self-rating per growth vector ([growth-tree §4b](../../core/syn
 - No lists or menus as a second map.
 
 ## 9. How we know it works
-A first-time visitor, in 30 seconds and with no help, can say (a) where the AI part is, (b) what one module gives them, (c) how to go back. Pass = 4 of 5 people.
+A first-time visitor, in 30 seconds and with no help, can (a) point to the sector that answers a plain task we give them (for example «where would you go to grow yourself?» → Рост), (b) say in their own words what one module gives them, (c) go back up one level. Pass = 4 of 5 people. *(v0.1.1, 2026-12-29: (a) reworded after Sasha asked «“говорит где ИИ” - это что???» at 20:53 MST; «where the AI part is» was an unclear example.)*
 
 ## 10. Open
 - Relation to the in-game navigation instrument ([navigation-instrument/architecture.md](../navigation-instrument/architecture.md), the carried crystal of the village, 2026-11): *(guess)* this tool is the map of the whole; the crystal is the player's own state; later the crystal opens this map.
