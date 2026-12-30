@@ -152,3 +152,5 @@ v1 **earns v2** (a public spec page and an import path from other repos) if, by 
 
 Already passed on day one: the router's list of templates is generated from the cards (registry.md), so agents now read one source instead of keeping a table by hand.
 If neither 1 nor 2 happens, freeze at v1: the cards stay as cheap structure, and no spec site gets built. Ownership records (Hark's web3 reading) stay a hypothesis until test 1 passes.
+
+> **Submission check, centre rule (2026-12-29, Sasha 2026-12-29 21:05 MST («отлично! делай, пожалуйста задокументируй все что считаешь нужным там где релевантно»)):** a module or etalon brought to the Meta-Meta-Etalon names which uniqueness it manifests and how, its function (rim) and its body (inside). No answer to the first question, no place on the map. See [what-we-build.md](./what-we-build.md) §1.

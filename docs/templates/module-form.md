@@ -204,6 +204,11 @@ Landing: result named · one button in the player's voice · at most one small a
 
 So every module card carries one more layer: **submodules**, only those that exist and that we can see.
 
+**Two gauges and the centre rule (Sasha 2026-12-29 21:05 MST («отлично! делай, пожалуйста задокументируй все что считаешь нужным там где релевантно»)):**
+- Every module is measured twice: **body built** (its layers) and **function lived** (a person got its shift). A body without function is dead (a library nobody visits); a function without body cannot repeat.
+- **Centre rule for any new module:** «which uniqueness does it manifest, and how?» A module that cannot answer is not part of Etalon.
+- One language for two readers: the person reads the rim (what happens to me: benefit and phenomenology), the builder reads the inside (what to build). Every landing and module card says both.
+
 **Open (Evolver, 2026-12-29):** the six names differ between [deepest-core.md](../core/deepest-core.md) §3 (six faces, Sasha 2026-12-24) and the sheet-1 sectors of [the 2026-12-28 sketch](../02-strategy/sketches/2026-12-28-village-and-module-map.md); the approved list of game spaces does not exist yet (drafts only: [five-places-and-villages-2026-12.md](../02-strategy/five-places-and-villages-2026-12.md) v0.1 awaiting yes, [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md) with 11 live place keys).
 
 ## Genealogy

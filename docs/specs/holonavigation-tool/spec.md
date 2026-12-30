@@ -23,7 +23,8 @@
 1. Name and **one line of benefit for the reader** (Technology 217).
 2. **Layers** as six dots, lit or dim: Landing · Infographics · Speak to it · Code · Contribute (forum) · Hall of Fame.
 3. **Submodules:** only those that exist and we can see (Sasha 2026-12-29).
-4. **Buttons:** Open (the landing) · Lead (take this module/layer) · Add a module here.
+4. **Two gauges** (Sasha 2026-12-29 21:05 MST («отлично! делай, пожалуйста задокументируй все что считаешь нужным там где релевантно»)): *body built* (share of the six layers done) and *function lived* (people who got this module's shift and could say what it gave them, Technology 217). A sector glows fully only when both are lit.
+5. **Buttons:** Open (the landing) · Lead (take this module/layer) · Add a module here.
 
 ## 5. Where it lives
 - Standalone at `/etalon` (one door, from the one-puzzle synthesis).

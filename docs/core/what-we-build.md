@@ -16,6 +16,8 @@
 
 The weld of each pair is a **shift** = button = etalon = product. The common core: **Uniqueness in action**. Three axes: knowing ↔ living, parts ↔ whole, machine ↔ human. Loop: Etalon feeds Calibration.
 
+**Centre rule:** any new module answers «which uniqueness does it manifest, and how?», or it is not ours. **Two gauges per module:** body built and function lived. **The symbol** (12 around 1, the solar pattern, Arthur's table, twelve spheres around one) fits but proves nothing; the proof is twelve gauges lit on living people.
+
 ## 2. The surfaces
 - **Seven landings:** the six primary modules + the Meta-Meta-Etalon. Landing law: [module-form.md §12b](../templates/module-form.md).
 - **One tool to see the whole:** holonavigation at `/etalon`. Spec: [holonavigation-tool/spec.md](../specs/holonavigation-tool/spec.md). Reads one file: [module-map.yaml](./module-map.yaml).
