@@ -489,6 +489,13 @@ Built from the game-navigation synthesis ([synthesis.md](../../02-strategy/resea
 | J13 Your voice (Town Hall) | ⑥.1 |
 | (new) | T2, T4, T7, T8, T9 |
 
+## 4b. Self-rating on every vector of growth (Sasha, 2026-12-29)
+
+> Sasha, 2026-12-29 18:13 CST, verbatim: «И пришло еще что нужна шкала от 1 до 7 или 1 до 10 по каждому из векторов развития, и именно так мы персонализируем рекомендации по развивающим продуктам!!! Задокументируй это!»
+
+**Kind:** idea, **Sasha's** (mechanism of personalization). Status: idea, not built; build only through the roadmap.
+**Reading *(Evolver, guess)*:** each vector (branch of this tree) gets a score; the lowest or most wanted vectors pick which developmental products (courses, shifts, buttons) are recommended next. Open: 1 to 7 or 1 to 10; which list of vectors; self-rated or measured.
+
 ## 5. Gaps: where the tree has no module yet
 
 **Trunk nodes with no module of their own**

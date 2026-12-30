@@ -11559,3 +11559,38 @@ First live test (proposed): tag each new candidate rule «obvious after, absent 
 
 ### Cross-references: Connects to
 Technology 215 (Seeing and Finding: this marker is its step 1 guard); `docs/templates/meta-study.md` (§0a, marker paragraph); `docs/templates/theory-formalization.md` (rule 15); `docs/01-vision/toe_meta_study_ladders.md` (the Wilber case); `docs/01-vision/toe_preregistration.md`.
+
+
+## Technology 217: Named Benefit for the Reader (чётко названная выгода для читающего: понял ли человек, зачем ему это) (oral, Dec 29, 2026)
+
+> **Facet: Form.** *Reach for it when* any page, card, landing or offer is finished: before it ships, check that a reader can say in their own words what this gives them.
+
+> *Oral · December 29, 2026, 18:13 CST · chat with Hark, reply to the one-puzzle synthesis. Kind: technology is **Sasha's** («это технология новая»); name, facet and formula are Evolver's. Written by technology.md v0.2. Status: proposal (hypothesis).*
+
+### 🫀 Essence: in Sasha's words
+> «Про выгоду для читающего - это технология новая. Это важный компонент маркетинга, его финальный слой - понял человек зачем ему это, или не понял. Не понял, шансы на покупку сильно снизились (есть такие исследования?). Запиши ее в библиотеку. Какое место она затем займет в нашей бизнес теории?» (2026-12-29 18:13 CST)
+
+### The formula
+1. **The final layer.** After the content and the shift are written, one layer remains: does the reader understand *why this is for them*. Yes or no.
+2. **Named, not implied.** The benefit is said in plain words, in the reader's terms, near the top and again at the button.
+3. **Test.** Show the page to a first-time reader; ask «what does this give you?». An answer that names a benefit in their words = pass.
+
+### Evidence (opened by search 2026-12-29; excerpts, pages not all read in full)
+- Technical language lowers purchase intention through lower processing fluency (Liu et al., *Journal of Consumer Behaviour*, 2024, doi 10.1002/cb.2244).
+- Added attributes with an unclear goal lower purchase intention via **perceived benefit understanding** (*Journal of Consumer Behaviour*, 2021, doi 10.1002/cb.2002).
+- Convoluted language lowers understanding and purchase intention for financial products (Kienzler, Barrafrem, Västfjäll, CEPR 2022).
+- Field test: a headline with a clear benefit lifted visit-to-lead conversion from 5% to 14.65% (MarketingExperiments, «Clarity Trumps Persuasion», 2009).
+- Field study, 956 visitors: repeating the headline message verbatim on the button raised conversion by over 10 points (*Frontiers in Psychology*, 2024, doi 10.3389/fpsyg.2024.1187798).
+So yes: studies support «did not understand → lower chance to buy». Most are lab purchase-intention studies; field data comes from A/B tests.
+
+### Place in the business theory *(Evolver, guess)*
+The last layer of the offer stack of Unique Business theory: Technology 173 (Sell the Shift, Not the Content) names *what* is sold, the product map says *where* it sits; 217 checks that the reader *got it*. In the money flow ([etalon_birth_and_money_flow.md](../core/etalon_birth_and_money_flow.md)) it is the gate just before the button: a shift that is not understood is not bought. In the landing law it is key 4 of [module-form.md §12b](../templates/module-form.md).
+
+### In one line
+If the reader did not understand why it is for them, nothing before it counts.
+
+### Risk *(Evolver, honest edge)*
+A benefit said too loudly reads as hype; phenomenological truth (Technology 213) keeps it honest.
+
+### Cross-references: Connects to
+Technology 173; Technology 213; module-form.md §12 and §12b; course-landing.md.

@@ -185,6 +185,22 @@ Landing: result named · one button in the player's voice · at most one small a
 
 ---
 
+## 12b. Primary module landings of the Meta-Meta-Etalon (Sasha, 2026-12-29)
+
+> Sasha, 2026-12-29 18:13 CST, verbatim (reply to the one-puzzle synthesis, [ggg-one-puzzle-evolver-2026-12-28.md](../core/synthesis/ggg-one-puzzle-evolver-2026-12-28.md)): «Я хочу убедиться, что у нас есть утвержденный список пространств в игре, 6 лендинг страниц по «секторам», давай называть первичными модулями мета-мета-эталона, лендинг страница мета-эталона. Каждая страница (это в эталон соответствующий пиши) имеет секцию героя, она у нас уже проработана модульно, и следующей инфографике в последовательности ключевые сердце-суть, значение-ум, следствие-живот той сути о чем идет речь, чего лендинг, и любая другая релевантная информация. И все представлено в феноменологическом ключе, и в ключе четко названной выгоды для читающего. […] И все эти страницы и пространства должны быть навигационно прошиты на высоком уровне интегрального цельного качества. И далее подстраницы. И путь героя / игрока игры должен быть навигационно сшит тоже так чтобы игра вела и чувствовалась и ощущалась единой нитью жизни. Думаю что я потом еще поработаю чтобы была одна красивая история которая ощущается висцерально как посвящение. В том числе через переходы, то есть сюжетную линию. Но написанную для человека, как у человека происходит это обычно наиболее вероятно. Раскрывая возможности типа метчинга так чтобы человеку был просто доступен инструмент. А дальше как пойдет у каждого.»
+
+**Kind:** structure and law, **Sasha's**. Status: decided direction; pages not built (build only through the roadmap). Naming: the six «sectors» are the **primary modules of the Meta-Meta-Etalon**; above them one landing of the Meta-Meta-Etalon itself (7 landings in all).
+
+**The law of every primary-module landing (in this order):**
+1. **Hero section**, the existing modular hero.
+2. **Infographics in sequence:** heart = essence (what it is) → mind = meaning (what it means) → belly = consequence (what follows from it) of the thing the landing is about.
+3. Any other relevant information.
+4. **Everything in two keys:** phenomenological (what the reader lives through, see Technology 213) and **clearly named benefit for the reader** (Technology 217: the reader understood why this is for them).
+5. **Navigation stitched at the level of whole integral quality:** the 7 landings and the game spaces link to each other as one map, then subpages.
+6. **The hero / player path is stitched as one thread of life:** the game leads, and transitions carry a storyline written for how this most likely happens for a human; tools like matching are simply made available, «а дальше как пойдет у каждого». The one visceral initiation story is Sasha's to write later.
+
+**Open (Evolver, 2026-12-29):** the six names differ between [deepest-core.md](../core/deepest-core.md) §3 (six faces, Sasha 2026-12-24) and the sheet-1 sectors of [the 2026-12-28 sketch](../02-strategy/sketches/2026-12-28-village-and-module-map.md); the approved list of game spaces does not exist yet (drafts only: [five-places-and-villages-2026-12.md](../02-strategy/five-places-and-villages-2026-12.md) v0.1 awaiting yes, [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md) with 11 live place keys).
+
 ## Genealogy
 | Source | Date | Provenance | What it contributed |
 |---|---|---|---|
