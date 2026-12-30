@@ -27,13 +27,13 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U01E01",
                 title: "Seven Uses",
-                youtubeId: "TBD-U01E01",
+                youtubeId: "Fop2YAmHfZw",
                 askPrompt: "Ask me 2 short questions about my work, then tell me which of these seven uses I would feel first if I could say what I do best: communicate it, faster-growing competences, more output, more flow, monetizing, more excitement, more clarity and direction. Up to 5 lines.",
             },
             {
                 code: "U01E02",
                 title: "Clear the Mess",
-                youtubeId: "TBD-U01E02",
+                youtubeId: "83sn8p-FBtM",
                 askPrompt: "Ask me to write my purpose and my mission in one sentence each. Then tell me which of these words I mixed up: purpose, mission, gift, passion, strengths, talents. Say it kindly and plainly. Up to 5 lines.",
             },
             {
