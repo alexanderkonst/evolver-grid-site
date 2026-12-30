@@ -121,7 +121,7 @@ describe("MoonCallCard", () => {
         <MoonCallCard named call={view()} busy={false} onAnswer={vi.fn()} />
       </MemoryRouter>,
     );
-    expect(screen.queryByText("This moon's call")).toBeNull();
+    expect(screen.queryByText("Quests")).toBeNull();
   });
 
   it("a step done this moon reads «Done» and asks nothing", () => {

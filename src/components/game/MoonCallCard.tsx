@@ -70,7 +70,7 @@ const MoonCallCard = ({ call, busy, onAnswer, named = false }: Props) => {
 
   return (
     <section className="qb__call" aria-labelledby={headingId} data-moon-call={done ? "done" : (answer ?? "open")} lang={lang}>
-      {named ? null : <p className="qb__h qb__call-eyebrow">{tr(t, "moonCall.eyebrow", "This moon's call")}</p>}
+      {named ? null : <p className="qb__h qb__call-eyebrow">{tr(t, "moonCall.eyebrow", "Quests")}</p>}
       <h2 id={headingId} className="qb__call-step">
         {step.title}
       </h2>

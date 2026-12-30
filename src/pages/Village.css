@@ -870,3 +870,7 @@
   .vl-dot::after { display: none; }
   .vl-intro, .vl-mote__body { opacity: 1; }
 }
+
+/* Sasha 2026-12-30 14:05 MST: element of each space shown on the map makes no sense. Element signs hidden on the map and list. */
+.vl-pin__element, .vl-list a.vl-list__element { display: none !important; }
+.vl-list li.has-element .vl-list__name { padding-right: 0; }

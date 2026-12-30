@@ -341,7 +341,7 @@ describe("nextMove: one next move (§14.6)", () => {
   it("keeps a guest moon call on the board even when its route is a Reception step", () => {
     const call = { id: "gift", title: "Discover your gift", route: "/zone-of-genius/entry", result: "Gift named" };
     const move = nextMove(VILLAGE_PLACES, saveWith([]), call)!;
-    expect(nextMoveCopy(move)).toEqual({ place: "This moon's call", title: call.title, result: call.result });
+    expect(nextMoveCopy(move)).toEqual({ place: "Quests", title: call.title, result: call.result });
     expect(move).toMatchObject({
       place: { key: "quest-board" }, callId: call.id, title: call.title, to: call.route,
     });

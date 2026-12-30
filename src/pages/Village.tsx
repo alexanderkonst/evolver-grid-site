@@ -461,7 +461,7 @@ const Village = () => {
   const moveCopy = move ? nextMoveCopy(move, t) : null;
   const call = move?.callId ? moveCopy : null;
   // One move, one name: the call's own while the call is the move.
-  const moveName = move?.callId ? tr(t, "moonCall.eyebrow", "This moon's call") : tr(t, "village.nextMove", "Your next move");
+  const moveName = move?.callId ? tr(t, "moonCall.eyebrow", "Quests") : tr(t, "village.nextMove", "Your next move");
   const placeName = (p: VillagePlace) => p.key === "quest-board" && call ? call.place : villageName(p, t);
   const stationLine = (p: VillagePlace, state: PlaceStateName) =>
     p.key === "quest-board" && call ? call.title : doorPlaceLine(p, state, t, signedIn === true, playerName);

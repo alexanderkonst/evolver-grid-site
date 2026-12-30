@@ -242,7 +242,7 @@ export const nextMoveCopy = (
   t?: TFunction,
 ): { place: string; title: string; result: string } => {
   const place = placeName(move.place, t);
-  if (move.callId) return { place: tr(t, "moonCall.eyebrow", "This moon's call"), title: move.title, result: move.result };
+  if (move.callId) return { place: tr(t, "moonCall.eyebrow", "Quests"), title: move.title, result: move.result };
   if (move.title === SAVE_CHARACTER_TITLE) {
     return {
       place,
