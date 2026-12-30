@@ -17,7 +17,7 @@ feeds: [game_spaces.md, roadmap J-W4, research/social-network]
 |---|---|---|---|
 | Q1 | Where do quests go? «В дом?» | **Yes for the log, no for the source.** Your quest log lives in **Дом** (and one tap from anywhere). Quests are **handed out where they happen**: the village board on **Площадь**, course quests in **Обучение**, shared quests in **Коллектив**, a request from a person in their chat. No separate quest space. | high |
 | Q2 | Am I missing a space? | **No tenth space is needed beyond the forum.** Three things every village game has are already covered without a new space: the **gate** (the one-question test is the entrance), the **mailbox** (1:1 chat inbox at the door of Дом), the **residents list** (see Q4). One gap to check: match-making has no named home in the nine. | medium |
-| Q3 | Forum: on the Plaza or separate? «склоняюсь к отдельному» | **Separate, as you lean: «Форум» as its own space *(recommendation, Evolver)*, with its door on Площадь.** Plaza = look (board, feed, Hall of Fame); Forum = talk (slow threads). Threads also open next to a thing (a course, a quest, an event). | medium-high |
+| Q3 | Forum: on the Plaza or separate? «склоняюсь к отдельному» | **Separate, as you lean: «Форум» as its own space *(recommendation, Evolver)*, with its door on Площадь.** Plaza = look (board, feed, Hall of Honor); Forum = talk (slow threads). Threads also open next to a thing (a course, a quest, an event). | medium-high |
 | Q4 | Yellow pages or directory? | **Name it «Жители» / Residents *(recommendation, Evolver)*.** Faces, one line each, a «Написать» button on each card. It lives in **Кафе** (Cafe = meeting people), with a door from Площадь. Not its own space. | high on the name, medium on the place |
 
 ## 1. Input
@@ -126,7 +126,7 @@ Control columns are our own product rules: **C1** no vanity counts or comparing 
 
 ### Q3. Forum: separate space, door on the Plaza (confidence: medium-high)
 
-**Why.** Discord (13) added forums as a separate kind of place exactly because chat buries slow talk; that matches your lean and the 2026-12-18 decision that the forum is its own module. ACNH and WoW keep only short notices on the plaza board (7, 4). The Latin word makes the risk visible: *forum* means «square», so if both exist they need different jobs: **Площадь = see** (board, deeds feed, Hall of Fame, Afisha's headlines), **Форум = talk** (threads, votes on posts only, never on people). Rule R5 from the social-network study still holds: threads can also open next to a thing (course, quest, event, shop item).
+**Why.** Discord (13) added forums as a separate kind of place exactly because chat buries slow talk; that matches your lean and the 2026-12-18 decision that the forum is its own module. ACNH and WoW keep only short notices on the plaza board (7, 4). The Latin word makes the risk visible: *forum* means «square», so if both exist they need different jobs: **Площадь = see** (board, deeds feed, Hall of Honor, Afisha's headlines), **Форум = talk** (threads, votes on posts only, never on people). Rule R5 from the social-network study still holds: threads can also open next to a thing (course, quest, event, shop item).
 
 **Cost:** ten spaces instead of nine. If you want to keep exactly nine, the fallback is «Форум» as a building on Площадь (one tap in), same jobs split.
 

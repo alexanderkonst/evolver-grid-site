@@ -11268,14 +11268,14 @@
   },
   "townHall":   {
     "title": "Town Hall",
-    "subtitle": "Hall of Fame",
-    "empty": "No one has been honoured yet. The Hall of Fame will list shifts that players choose to share, newest first.",
+    "subtitle": "Hall of Honor",
+    "empty": "No one has been honoured yet. The Hall of Honor will list shifts that players choose to share, newest first.",
     "optIn": "Opt-in only",
     "heroAlt": "The Town Hall on the hill above the village, a building of white stone and warm wood",
     "insideAlt": "Inside the Town Hall: a white hall of pointed arches, sun on the tiled floor, blue doors at the far end and empty gold frames on the walls, waiting for the first honoured name",
     "backToVillage": "Back to the village",
     "pin": "Town Hall",
-    "link": "Town Hall · Hall of Fame"
+    "link": "Town Hall · Hall of Honor"
   },
   "courseIntro": {
     "heading": "Before the first video",

@@ -406,7 +406,7 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 | J-W5 | **Navigation stitched:** landings ↔ spaces ↔ subpages as one map; the hero path as one thread (storyline transitions; the initiation story is Sasha's) | module-form §12b keys 5–6 | a player walk with no dead ends |
 | J-W6 | **Benefit check (Technology 217)** on every landing and course page before shipping | phase_shift_technology_library.md §217 | each page passes «what does this give you?» |
 | J-W7 | **Self-rating per growth vector** (1–7 or 1–10) → personalized recommendations of developmental products (idea; scale and vector list open) | [growth-tree §4b](../core/synthesis/growth-tree-draft-2026-12.md) | after J-W2 |
-| J-W8 | **Spaces decided (Sasha 21:13 «да»):** quest log in Дом + quests given in place; forum separate, door on Площадь; «Жители» (Residents) in Кафе. Open: home of match-making | [spaces-meta-study-2026-12-29.md](./spaces-meta-study-2026-12-29.md) | Sasha decides |
+| J-W8 | **Spaces decided (Sasha 21:13 «да»):** quest log in Дом + quests given in place; forum separate, door on Площадь; «Жители» (Residents) in Кафе with match-making (21:15 «да»); Hall of Fame → Hall of Honor / Зал Чести / Salón de Honor everywhere (21:15 «да»; site copy changed, needs publish) | [spaces-meta-study-2026-12-29.md](./spaces-meta-study-2026-12-29.md) | Sasha decides |
 
 Unblocks: the iconography pilot (2026-12-28 10:57 entry) waited for Sasha's map of spaces; the nine spaces are that map.
 

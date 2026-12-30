@@ -21,7 +21,7 @@ The weld of each pair is a **shift** = button = etalon = product. The common cor
 ## 2. The surfaces
 - **Seven landings:** the six primary modules + the Meta-Meta-Etalon. Landing law: [module-form.md §12b](../templates/module-form.md).
 - **One tool to see the whole:** holonavigation at `/etalon`. Spec: [holonavigation-tool/spec.md](../specs/holonavigation-tool/spec.md). Reads one file: [module-map.yaml](./module-map.yaml).
-- **Every module card:** function, body, one line of benefit (Technology 217), six layers (Landing · Infographics · Speak to it · Code · Contribute · Hall of Fame), visible submodules.
+- **Every module card:** function, body, one line of benefit (Technology 217), six layers (Landing · Infographics · Speak to it · Code · Contribute · Hall of Honor), visible submodules.
 
 ## 3. The game (Growth): nine spaces (approved 2026-12-29 21:00 MST)
 Дом · Обучение · Кафе · Коллектив · Магазин · Афиша · Площадь · ИИ · Галерея. Home: [game_spaces.md](../02-strategy/game_spaces.md). Open: quests, forum, directory ([meta-study](../02-strategy/spaces-meta-study-2026-12-29.md)). Live site alignment: [cut list](../02-strategy/spaces-cut-list-2026-12-29.md) (proposal, awaits his yes).

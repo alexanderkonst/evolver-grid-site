@@ -10,7 +10,7 @@ Sasha on the live site: «мы там запутались и построили
 
 Sources read: [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md) (snapshot `72a29292a`), `src/data/villagePlaces.ts`, `src/data/placeRooms.ts`, `src/lib/railPlaces.ts`, `src/pages/Village.tsx`, `src/App.tsx` at today's main, and the live map at https://findyourtoptalent.com/village (fetched 2026-12-29 21:05 MST).
 
-**The inventory is behind main.** It lists 11 place keys. Main now has 12 (`waterfall`, «Treasure at the waterfall», was added after it), plus three extra map pins outside the registry: Excalibur circle, Collectives house (`/village/collectives`) and Town Hall · Hall of Fame. The map also shows two links: Create a village (`/village/of`) and Project Forum (`/forum`). So a visitor sees 15 doors for 9 approved spaces.
+**The inventory is behind main.** It lists 11 place keys. Main now has 12 (`waterfall`, «Treasure at the waterfall», was added after it), plus three extra map pins outside the registry: Excalibur circle, Collectives house (`/village/collectives`) and Town Hall · Hall of Honor. The map also shows two links: Create a village (`/village/of`) and Project Forum (`/forum`). So a visitor sees 15 doors for 9 approved spaces.
 
 ## Cut table
 
@@ -30,10 +30,10 @@ Action words: **keep** (stays, maybe renamed) · **merge into X** (rooms move, p
 | `academy` | Learning / Обучение | `/village/academy` + `/game/learn` | **Обучение** | keep | Nothing moves | Low |
 | `workshop` | Collective / Коллектив | `/village/workshop` + `/collective` | **Коллектив** | keep and rename to «Коллектив Суверенных Фаундеров» (map label may stay short) | Founder Collective + UBB tools stay; gains co-op ventures (`/game/coop`) from the old Town Hall | Low. Copy keys `village.closed.workshop`; short label vs full name is a design call |
 | `market` | Market / Рынок | `/village/market` + `/game/marketplace` | **Магазин** | keep and rename to Shop / Магазин | Shop room becomes the front door; Overview and My Products stay | Low. Name clash: place and room both «Shop»; `SHOP_ROUTE` open-door rule stays |
-| `town-hall` | Town Hall / Ратуша | `/village/town-hall` (Hall of Fame) | **Площадь** (the building is painted as a plaza) | keep pin, rename to Plaza / Площадь | Hall of Fame stays on Площадь (Sasha's sketch 2026-12-28: «ВЕЧЕ: HALL OF FAME, FORUM (BY MODULE)»; corrected by Evolver 21:10 MST); Площадь also gets the public square things: Collectives house, Create a village, maybe the forum | Medium. `/village/town-hall/hall-of-fame` redirect, Town Hall layer art, phone pin spot |
+| `town-hall` | Town Hall / Ратуша | `/village/town-hall` (Hall of Honor) | **Площадь** (the building is painted as a plaza) | keep pin, rename to Plaza / Площадь | Hall of Honor stays on Площадь (Sasha's sketch 2026-12-28: «ВЕЧЕ: HALL OF FAME, FORUM (BY MODULE)»; corrected by Evolver 21:10 MST); Площадь also gets the public square things: Collectives house, Create a village, maybe the forum | Medium. `/village/town-hall/hall-of-fame` redirect, Town Hall layer art, phone pin spot |
 | `hall` (pin) | Excalibur circle / Круг Экскалибура | `/village` + `/zone-of-genius/excalibur` | Дом | hide pin | Access check becomes a Дом item next to the deeper profile | **Core flow (map).** Tied to the reveal; route stays |
 | Collectives house (pin) | Collectives house | `/village/collectives` | Площадь (guess; Коллектив is the other candidate) | hide pin, room under Площадь | `CollectiveRoom` page stays | Low. One link in `Matchmaking.tsx` |
-| Hall of Fame (pin) | Town Hall · Hall of Fame | `/village/town-hall/hall-of-fame` | Площадь | merge into Площадь (one pin) | Stays the Plaza's hall, per Sasha's sketch | Low; second pin for one place goes away |
+| Hall of Honor (pin) | Town Hall · Hall of Honor | `/village/town-hall/hall-of-fame` | Площадь | merge into Площадь (one pin) | Stays the Plaza's hall, per Sasha's sketch | Low; second pin for one place goes away |
 | Create a village (link) | Create a village | `/village/of` | Площадь | keep as link on Площадь | None | Low |
 | Project Forum (link) | Project Forum / Форум | `/forum`, `/village/forum` → `/forum` | open item | keep as is until answered | None yet | Low |
 
@@ -66,6 +66,6 @@ Reasoning on these lives in [spaces-meta-study-2026-12-29.md](./spaces-meta-stud
 ## Order to build, once Sasha says yes
 
 1. Renames and room moves inside data files (`villagePlaces.ts`, `placeRooms.ts`, `railPlaces.ts`, locales). Old URLs keep redirects; nothing is removed.
-2. Hide the extra pins (Excalibur, Collectives house, Hall of Fame, Waterfall, Co-working, Live Room) on the map. Core flow: before/after kept, Sasha walks it.
+2. Hide the extra pins (Excalibur, Collectives house, Hall of Honor, Waterfall, Co-working, Live Room) on the map. Core flow: before/after kept, Sasha walks it.
 3. Build Афиша, then Галерея, then Площадь (after the forum answer). ИИ door fixes go with step 1.
 4. Refresh [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md) from main.
