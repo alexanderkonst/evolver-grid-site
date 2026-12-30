@@ -1,5 +1,23 @@
 # Game Spaces
 
+> **v2 list (draft for Sasha's yes, Evolver 2026-12-29).** Source: Sasha's sketch sheet 1, block «Игра» ([2026-12-28-village-and-module-map.md](./sketches/2026-12-28-village-and-module-map.md)) plus «Плюс» 2.12 ([great-great-great-synthesis-2026-12-28.md](../core/synthesis/great-great-great-synthesis-2026-12-28.md)).
+> Sasha, 2026-12-29 20:41 MST, verbatim: «да, именно с моего скетча берем! С последнего рисунка. […] И в документах “плюс”, там например галерея искусства добавлена.» And on the 11 live places: «да, мы там запутались и построили лишнего.»
+>
+> 1. Home: self-knowledge, business profile, shop
+> 2. Cafe: meeting people
+> 3. Вече: Hall of Fame, forum (by module)
+> 4. Events (Luma-like)
+> 5. Academy: education and professional development *(two lines on the sketch, one place: guess)*
+> 6. Window shopping of shifts (витрина сдвигов)
+> 7. AI experience
+> 8. Art Gallery (Плюс 2.12)
+>
+> Not a place but the frame: «NEXT STEP (ICONIC WAY?)» = navigation. Crossed out on the sketch: Village network.
+> Supersedes the five-places proposal [five-places-and-villages-2026-12.md](./five-places-and-villages-2026-12.md) v0.1. The list of 2026-03-12 below is history.
+
+---
+
+
 > Capabilities available in each of the 5 game spaces
 
 *Updated: 2026-03-12*

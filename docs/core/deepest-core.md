@@ -112,3 +112,29 @@ Sasha's: each face is double (essence and its step in the cycle), so 12 around a
 - **12 around 1 is the cuboctahedron** (Fuller's vector equilibrium): twelve equal spheres packed around one. In the plane it draws as Metatron's Cube: a centre, an inner ring of six, an outer ring of six. That matches the drawing: six essences inside, six cycle verbs outside.
 - **Not the hypercube or hyperoctahedron.** The tesseract has 16 corners, the 16-cell has 8; neither gives 12 plus 1.
 - **Solar Logos** is a symbol, not geometry: 12 around 1 is the classic solar pattern (twelve signs around the sun, twelve around the one at Christmas). Geometry fits it; it does not prove it.
+
+
+## Two rings, one core: the six pairs (Sasha, 2026-12-29 20:36 MST)
+
+![sheet 2026-12-29](../02-strategy/sketches/2026-12-29-hexagon-two-rings.jpg)
+
+**Transcription (verbatim; *(неразборчиво)* where unreadable).** Rim, clockwise with arrows: КАЛИБРАЦИЯ → ПУТЬ → НАСТРОЙКА → РОСТ → ФОРМА → ЭТАЛОН → (back to Калибрация). Inside each segment: Калибрация · «Объединённая Теория Всего»; Путь · «ЭТАЛОНЫ, библиотека технологий и рынок трансформационных *(неразборчиво)*»; Настройка · «ИИ, пульт, мой ИИ ПРО»; Рост · «Я, обучающая игра и *(неразборчиво)*»; Форма · «Мета-Мета-Эталон *(неразборчиво)*»; Эталон · «Коллектив строителей уникальных *(прочтение)* бизнесов». Around: concentric hexagons on six spokes, unwritten.
+
+> Sasha, 2026-12-29 20:36 MST, verbatim: «рад что это выскочило!! В этом-то и прикольно. У нас 6 секторов. У каждого есть внутреннее и внешнее. 12 перспектив дают они - и 13-ая в центре. Уникальность как солнечный логос. […] И помоги мне синтезировать, если форма через мета-мета-эталон, рост через игру Я, видим путь через эталоны, калибруемся от единой теории, настраиваемся через новое поколение ИИ, и первичными эталонами являются сами уникальные предприниматели и их уникальные бизнесы, то: Это внутреннее и внешнее одного? что за два полюса мы видим в каждой паре? что их спайка дает? в чем их общий знаменатель, общее свойство, общая суть, общее нутро, ядро?»
+
+**Kind:** Sasha's: 6 sectors × inner and outer = 12 perspectives, 13th in the centre, Uniqueness as solar logos (continues §Geometry, 2026-12-24 22:53). The synthesis below is **Evolver's reading *(guess)***, for his check.
+
+| Rim: what a person lives (verb) | Inside: what holds it (body) | The two poles | What the weld gives |
+|---|---|---|---|
+| Калибрация | Unified Theory of Everything | the act of measuring ↔ the reference to measure by | truth you can check on yourself |
+| Путь | Etalons, library of technologies, market | my direction ↔ forms others already walked | you see your road because it is already lit by others |
+| Настройка | AI, my AI PRO, the console | tuning ↔ the instrument that tunes | resonance: a tool that fits you |
+| Рост | I, the learning game | becoming ↔ a playable form | growth that feels like play |
+| Форма | Meta-Meta-Etalon | taking shape ↔ the whole that gives places | each thing finds its place in the whole |
+| Эталон | Collective of unique entrepreneurs and their businesses | the standard ↔ living people who are it | living proof |
+
+**Is it inner and outer of one?** Yes *(guess)*: each pair is one organ and its function, like the eye and seeing. The rim is the step as a human lives it (phenomenology); the inside is the body of work that makes the step happen (structure).
+**The weld of each pair is a working shift:** a body doing its step on a living person. That is the button = etalon = product of the one-puzzle synthesis.
+**Common denominator:** all six are Uniqueness becoming real: measured (theory), seen in others (etalons), tuned (AI), grown (game), placed in the whole (MME), lived as a person and a business (collective). The core is **Uniqueness in action**; the centre is the 13th perspective that all twelve look at and from.
+**Three axes across the hexagon (opposite faces):** Калибрация ↔ Рост = knowing ↔ living (theory ↔ game); Путь ↔ Форма = parts ↔ whole (library of etalons ↔ the map of the whole); Настройка ↔ Эталон = machine ↔ human (AI ↔ entrepreneurs).
+**The loop closes:** Эталон → Калибрация: living entrepreneurs feed the theory, so the system improves itself.

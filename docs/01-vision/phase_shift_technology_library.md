@@ -11583,7 +11583,7 @@ Technology 215 (Seeing and Finding: this marker is its step 1 guard); `docs/temp
 - Field study, 956 visitors: repeating the headline message verbatim on the button raised conversion by over 10 points (*Frontiers in Psychology*, 2024, doi 10.3389/fpsyg.2024.1187798).
 So yes: studies support «did not understand → lower chance to buy». Most are lab purchase-intention studies; field data comes from A/B tests.
 
-### Place in the business theory *(Evolver, guess)*
+### Place in the business theory (Sasha agreed, 2026-12-29 20:36 MST: «да, согласен. Задокументируй туда, и если придет что-то важное что из этого для нас вытекает, делись.»)
 The last layer of the offer stack of Unique Business theory: Technology 173 (Sell the Shift, Not the Content) names *what* is sold, the product map says *where* it sits; 217 checks that the reader *got it*. In the money flow ([etalon_birth_and_money_flow.md](../core/etalon_birth_and_money_flow.md)) it is the gate just before the button: a shift that is not understood is not bought. In the landing law it is key 4 of [module-form.md §12b](../templates/module-form.md).
 
 ### In one line

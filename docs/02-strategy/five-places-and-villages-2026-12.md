@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-29** by the v2 list in [game_spaces.md](./game_spaces.md), taken from Sasha's sketch (Sasha 2026-12-29 20:41 MST).
+
 # Five places, five elements, and what a village is (v0.1, docs only)
 
 > **DRAFT v0.1.** 2026-12-22, Evolver (Claude), issue [#850](https://github.com/alexanderkonst/evolver-grid-site/issues/850) (taken over from @gemini-cli after three 429/503 failures). Roadmap rows **8c** (step one) and **8e** (step one). **Template:** conceptual-architecture (structure before look). **Shift check:** unknown. *(guess)* = Evolver's reading, not Sasha's. Sasha's words are quoted verbatim with the time. Roadmap.md is not edited here; the rows move when Sasha says yes.

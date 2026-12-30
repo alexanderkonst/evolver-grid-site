@@ -114,7 +114,7 @@ The reading is not the product. Producing fit is. Five possessions carry it:
 
 | Possession | What it is here |
 |---|---|
-| **Theory** | Unique Business theory — why a business is the outer form of a person, and how fit forms |
+| **Theory** | Unique Business theory — why a business is the outer form of a person, and how fit forms. Its last layer of the offer: the reader understood why it is for them ([Technology 217](../01-vision/phase_shift_technology_library.md), Sasha 2026-12-29) |
 | **Definition** | this document |
 | **Instrument** | the uniqueness, ripeness and transition reads |
 | **Method** | the Unique Business playbook and canvas — the repeatable process, and the standard artifact it outputs |

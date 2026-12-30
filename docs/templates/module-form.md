@@ -199,6 +199,11 @@ Landing: result named · one button in the player's voice · at most one small a
 5. **Navigation stitched at the level of whole integral quality:** the 7 landings and the game spaces link to each other as one map, then subpages.
 6. **The hero / player path is stitched as one thread of life:** the game leads, and transitions carry a storyline written for how this most likely happens for a human; tools like matching are simply made available, «а дальше как пойдет у каждого». The one visceral initiation story is Sasha's to write later.
 
+**Confirmed and added (Sasha, 2026-12-29 20:36 MST):** «Шесть «секторов» = первичные модули мета-мета-эталона + лендинг самого мета-мета-эталона (семь страниц). - да, с инструментом холонавигации. Его надо сделать!» Spec: [holonavigation-tool/spec.md](../specs/holonavigation-tool/spec.md).
+> «В карточке модуля еще будут подмодули. И будем показывать те подмодули которые есть и видно нам. То есть это еще один слой или аспект или что-то вроде, для каждого модуля. Запиши.»
+
+So every module card carries one more layer: **submodules**, only those that exist and that we can see.
+
 **Open (Evolver, 2026-12-29):** the six names differ between [deepest-core.md](../core/deepest-core.md) §3 (six faces, Sasha 2026-12-24) and the sheet-1 sectors of [the 2026-12-28 sketch](../02-strategy/sketches/2026-12-28-village-and-module-map.md); the approved list of game spaces does not exist yet (drafts only: [five-places-and-villages-2026-12.md](../02-strategy/five-places-and-villages-2026-12.md) v0.1 awaiting yes, [inventory-2026-12.md](../specs/spaces/inventory-2026-12.md) with 11 live place keys).
 
 ## Genealogy
