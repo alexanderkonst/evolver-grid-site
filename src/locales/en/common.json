@@ -11517,5 +11517,98 @@
     "closing": {
       "lede": "Pull your Excalibur: your unique business in one sentence, so people can recommend you and pay you for what you do best."
     }
+  },
+  "etalonHonor": {
+    "label": "Hall of Honor",
+    "title": "The shoulders we stand on",
+    "intro": "These are the people whose work our method stands on. Honour here is for contribution, not fame.",
+    "village": "In our village:",
+    "note": "The founder is not inducted here.",
+    "groups": {
+      "wholes": "Wholes and parts",
+      "steering": "Systems that steer themselves",
+      "people": "Structure and people",
+      "patterns": "Patterns and form",
+      "loops": "Learning loops",
+      "evolution": "Quality and evolution",
+      "meaning": "Meaning and perspectives"
+    },
+    "people": {
+      "koestler": {
+        "name": "Arthur Koestler",
+        "idea": "The holon: everything is at once a whole in itself and a part of something larger (The Ghost in the Machine).",
+        "village": "Modules are holons: each part is a whole."
+      },
+      "parnas": {
+        "name": "David Parnas",
+        "idea": "Information hiding: split a system so each module hides its inner decisions behind a stable interface.",
+        "village": "The rim is the function, the inside is the essence."
+      },
+      "beer": {
+        "name": "Stafford Beer",
+        "idea": "The Viable System Model: an organisation stays alive through nested layers that steer themselves (Brain of the Firm).",
+        "village": "Self-steering layers: the autopilot and the judge."
+      },
+      "conway": {
+        "name": "Melvin Conway",
+        "idea": "Conway's law: a system copies the communication structure of the people who build it.",
+        "village": "The system repeats how its builders talk, so our agents are assigned by sectors."
+      },
+      "brooks": {
+        "name": "Fred Brooks",
+        "idea": "Conceptual integrity: a design holds together when one mind keeps it (The Mythical Man-Month).",
+        "village": "One keeper of the design; the judge gives feedback."
+      },
+      "skeltonPais": {
+        "name": "Matthew Skelton and Manuel Pais",
+        "idea": "Team Topologies: four team types, shaped so no team carries more than it can hold in mind.",
+        "village": "Four team types and a care for cognitive load."
+      },
+      "alexander": {
+        "name": "Christopher Alexander",
+        "idea": "A Pattern Language: good form is built from named, proven patterns that anyone can reuse.",
+        "village": "Etalons and the template router."
+      },
+      "huntThomas": {
+        "name": "Andy Hunt and Dave Thomas",
+        "idea": "DRY, Don't Repeat Yourself: every piece of knowledge has one single, clear home (The Pragmatic Programmer).",
+        "village": "One home for every fact."
+      },
+      "deming": {
+        "name": "W. Edwards Deming",
+        "idea": "The Plan–Do–Check–Act cycle, built on Walter Shewhart's work and taught in Japan from 1950: improve in small, measured turns.",
+        "village": "The improvement loop."
+      },
+      "argyris": {
+        "name": "Chris Argyris (with Donald Schön)",
+        "idea": "Double-loop learning: don't only correct the action, question the assumptions behind it (Organizational Learning).",
+        "village": "A retro that changes the plan, not just the step."
+      },
+      "lehman": {
+        "name": "Manny Lehman",
+        "idea": "The laws of software evolution: a system in real use must keep changing, and it grows more complex and decays unless work is done against it.",
+        "village": "A living system ages without care, which is why we keep the counterforce."
+      },
+      "fordParsonsKua": {
+        "name": "Neal Ford, Rebecca Parsons and Patrick Kua",
+        "idea": "Fitness functions: automated checks that guard an architecture's key qualities as it evolves (Building Evolutionary Architectures).",
+        "village": "Checks in the build that fail on a broken rule."
+      },
+      "wilber": {
+        "name": "Ken Wilber",
+        "idea": "AQAL, all quadrants, all levels: any reality is seen fully only from several perspectives at once (Sex, Ecology, Spirituality).",
+        "village": "Twelve perspectives around one centre."
+      },
+      "christensen": {
+        "name": "Clayton Christensen",
+        "idea": "Jobs to be Done: people hire a product to get a job done in their life (The Innovator's Solution).",
+        "village": "The nearest neighbour of our «was / now can»."
+      },
+      "north": {
+        "name": "Dan North",
+        "idea": "Behaviour-Driven Development: describe what a system should do as «given, when, then», in words everyone shares.",
+        "village": "«Given, when, then», nearest to our «was / became»."
+      }
+    }
   }
 }

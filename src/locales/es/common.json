@@ -11472,5 +11472,98 @@
     "closing": {
       "lede": "Saca tu Excalibur: tu negocio único en una frase, para que puedan recomendarte y pagarte por lo que mejor haces."
     }
+  },
+  "etalonHonor": {
+    "label": "Salón de Honor",
+    "title": "Los hombros sobre los que estamos",
+    "intro": "Estas son las personas sobre cuyo trabajo se apoya nuestro método. El honor aquí es por la contribución, no por la fama.",
+    "village": "En nuestra aldea:",
+    "note": "El fundador no se incluye aquí.",
+    "groups": {
+      "wholes": "Todos y partes",
+      "steering": "Sistemas que se dirigen solos",
+      "people": "Estructura y personas",
+      "patterns": "Patrones y forma",
+      "loops": "Bucles de aprendizaje",
+      "evolution": "Calidad y evolución",
+      "meaning": "Sentido y perspectivas"
+    },
+    "people": {
+      "koestler": {
+        "name": "Arthur Koestler",
+        "idea": "El holón: todo es a la vez un todo en sí mismo y parte de algo mayor (El fantasma en la máquina).",
+        "village": "Los módulos son holones: cada parte es un todo."
+      },
+      "parnas": {
+        "name": "David Parnas",
+        "idea": "Ocultación de información: dividir un sistema para que cada módulo oculte sus decisiones internas tras una interfaz estable.",
+        "village": "El borde es la función, el interior es la esencia."
+      },
+      "beer": {
+        "name": "Stafford Beer",
+        "idea": "El Modelo de Sistema Viable: una organización se mantiene viva por capas anidadas que se dirigen a sí mismas (Brain of the Firm).",
+        "village": "Capas que se dirigen solas: el piloto automático y el juez."
+      },
+      "conway": {
+        "name": "Melvin Conway",
+        "idea": "Ley de Conway: un sistema copia la estructura de comunicación de quienes lo construyen.",
+        "village": "El sistema repite cómo hablan sus constructores, por eso nuestros agentes se asignan por sectores."
+      },
+      "brooks": {
+        "name": "Fred Brooks",
+        "idea": "Integridad conceptual: un diseño se sostiene cuando una sola mente lo cuida (The Mythical Man-Month).",
+        "village": "Un solo guardián del diseño; el juez da retroalimentación."
+      },
+      "skeltonPais": {
+        "name": "Matthew Skelton y Manuel Pais",
+        "idea": "Team Topologies: cuatro tipos de equipo, pensados para que ninguno cargue más de lo que puede tener en mente.",
+        "village": "Cuatro tipos de equipo y cuidado de la carga cognitiva."
+      },
+      "alexander": {
+        "name": "Christopher Alexander",
+        "idea": "Un lenguaje de patrones: la buena forma se construye con patrones nombrados y probados que cualquiera puede reutilizar.",
+        "village": "Los etalones y el enrutador de plantillas."
+      },
+      "huntThomas": {
+        "name": "Andy Hunt y Dave Thomas",
+        "idea": "DRY, «no te repitas»: cada conocimiento tiene un solo hogar claro (The Pragmatic Programmer).",
+        "village": "Un solo hogar para cada dato."
+      },
+      "deming": {
+        "name": "W. Edwards Deming",
+        "idea": "El ciclo Planificar–Hacer–Verificar–Actuar, basado en el trabajo de Walter Shewhart y enseñado en Japón desde 1950: mejorar en vueltas pequeñas y medidas.",
+        "village": "El ciclo de mejora."
+      },
+      "argyris": {
+        "name": "Chris Argyris (con Donald Schön)",
+        "idea": "Aprendizaje de doble bucle: no solo corregir la acción, sino cuestionar los supuestos detrás de ella (Organizational Learning).",
+        "village": "Una retro que cambia el plan, no solo el paso."
+      },
+      "lehman": {
+        "name": "Manny Lehman",
+        "idea": "Las leyes de la evolución del software: un sistema en uso real debe seguir cambiando, y se vuelve más complejo y se degrada si no se trabaja en contra.",
+        "village": "Un sistema vivo envejece sin cuidado; por eso mantenemos la contrafuerza."
+      },
+      "fordParsonsKua": {
+        "name": "Neal Ford, Rebecca Parsons y Patrick Kua",
+        "idea": "Funciones de aptitud: comprobaciones automáticas que protegen las cualidades clave de una arquitectura mientras evoluciona (Building Evolutionary Architectures).",
+        "village": "Comprobaciones en el build que fallan cuando se rompe una regla."
+      },
+      "wilber": {
+        "name": "Ken Wilber",
+        "idea": "AQAL, todos los cuadrantes, todos los niveles: cualquier realidad se ve completa solo desde varias perspectivas a la vez (Sexo, ecología, espiritualidad).",
+        "village": "Doce perspectivas alrededor de un centro."
+      },
+      "christensen": {
+        "name": "Clayton Christensen",
+        "idea": "Jobs to be Done: las personas «contratan» un producto para lograr un trabajo en su vida (The Innovator's Solution).",
+        "village": "El vecino más cercano de nuestro «antes / ahora puedo»."
+      },
+      "north": {
+        "name": "Dan North",
+        "idea": "Desarrollo guiado por comportamiento (BDD): describir lo que debe hacer un sistema como «dado, cuando, entonces», con palabras que todos comparten.",
+        "village": "«Dado, cuando, entonces», lo más cercano a nuestro «antes / después»."
+      }
+    }
   }
 }

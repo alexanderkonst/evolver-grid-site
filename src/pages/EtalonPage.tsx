@@ -5,6 +5,7 @@ import SEO from "@/components/SEO";
 import { ETALON_FACETS, REPO_BLOB, pick } from "@/data/etalonFacets";
 import { ETALON_WAVES, getAdoptedCard } from "@/data/etalonWaves";
 import { boardForModule } from "@/data/forumBoards";
+import { HALL_OF_HONOR } from "@/data/hallOfHonor";
 import { ModuleSelect } from "./etalon/ModuleSelect";
 import "./EtalonPage.css";
 import "./etalon/etalon-sections.css";
@@ -284,6 +285,11 @@ export default function EtalonPage() {
         </div>
       </section>
 
+      {/* Hall of Honor / Зал Чести / Salón de Honor (Sasha 2026-12-30 15:15 MST: «Отсюда я хочу взять этих людей и их вклад
+          в Зал Чести. Сделай пожалуйста, таксономически, и размести на /etalon.»). Status: draft, Evolver.
+          Data: src/data/hallOfHonor.ts; copy: etalonHonor.* (EN/RU/ES); lineage doc: docs/02-strategy/hall-of-honor-lineage.md. */}
+      <HallOfHonor />
+
       <section className="et-sec et-lead">
         <div className="et-wrap et-narrow">
           <p className="et-lede">{THESIS}</p>
@@ -417,6 +423,40 @@ function WaysIn() {
             </div>
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+function HallOfHonor() {
+  const { t } = useTranslation();
+  return (
+    <section className="et-sec et-honor" aria-labelledby="et-honor-title">
+      <div className="et-wrap et-narrow">
+        <p className="et-built-label" data-reveal>{t("etalonHonor.label")}</p>
+        <h2 id="et-honor-title" data-reveal style={delay(40)}>{t("etalonHonor.title")}</h2>
+        <p className="et-lede et-sub" data-reveal style={delay(80)}>{t("etalonHonor.intro")}</p>
+        <div className="et-honor-groups">
+          {HALL_OF_HONOR.map((g) => (
+            <section key={g.id} className="et-honor-group" data-reveal aria-labelledby={`et-honor-${g.id}`}>
+              <h3 id={`et-honor-${g.id}`}>{t(`etalonHonor.groups.${g.id}`)}</h3>
+              <ul className="et-honor-list">
+                {g.people.map((h) => (
+                  <li key={h.id}>
+                    <strong>{t(`etalonHonor.people.${h.id}.name`)}</strong>
+                    <span className="et-honor-year">{h.year}</span>
+                    <p className="et-honor-idea">{t(`etalonHonor.people.${h.id}.idea`)}</p>
+                    <p className="et-honor-village">
+                      <b>{t("etalonHonor.village")}</b>
+                      {t(`etalonHonor.people.${h.id}.village`)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <p className="et-honor-note" data-reveal>{t("etalonHonor.note")}</p>
       </div>
     </section>
   );

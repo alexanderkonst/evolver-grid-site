@@ -161,3 +161,15 @@ textarea.et-input { resize: vertical; }
 .et-composer fieldset:disabled .et-input { opacity: 0.5; }
 .et .et-error { color: var(--et-ink); }
 .et-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Hall of Honor (Зал Чести), Sasha 2026-12-30 15:15 MST. Reuses et-label / et-chain rhythm. */
+.et-honor-groups { margin-top: 32px; display: grid; gap: 36px; }
+.et-honor-group h3 { margin-top: 6px; font-family: var(--et-serif); font-size: clamp(22px, 2.6vw, 28px); font-weight: 500; line-height: 1.2; color: var(--et-moon); }
+.et-honor-list { margin-top: 14px; border-top: 1px solid var(--et-line); }
+.et-honor-list li { padding: 14px 0; border-bottom: 1px solid var(--et-line); }
+.et-honor-list strong { font-weight: 500; font-size: 17px; color: var(--et-ink); }
+.et-honor-year { margin-left: 8px; font-family: var(--et-mono); font-size: 13px; color: var(--et-dim); }
+.et-honor-idea { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--et-mute); }
+.et-honor-village { margin-top: 6px; padding-left: 14px; border-left: 2px solid rgba(var(--et-moon-deep-rgb), 0.7); font-size: 16px; line-height: 1.5; color: var(--et-ink); }
+.et-honor-village b { font-family: var(--et-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--et-dim); margin-right: 8px; }
+.et-honor-note { margin-top: 28px; font-size: 15px; line-height: 1.55; color: var(--et-dim); }
