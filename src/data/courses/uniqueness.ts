@@ -81,13 +81,13 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U03E01",
                 title: "Eighty-One Talents, Then Three",
-                youtubeId: "TBD-U03E01",
+                youtubeId: "QozCugfbcZw",
                 askPrompt: "Ask me 5 quick questions, one at a time, each offering 2 activities to choose by excitement, not by reason. Then name the 3 kinds of talent I seem most drawn to. Up to 5 lines.",
             },
             {
                 code: "U03E02",
                 title: "One Sentence, One Sequence",
-                youtubeId: "TBD-U03E02",
+                youtubeId: "NEW5nTnOEy4",
                 askPrompt: "My top three talents: ____. Ask me 1 question about how I use them, then put them in the order I likely engage them, and write one sentence starting 'I'm in my uniqueness when I'. Up to 5 lines.",
             },
             {
