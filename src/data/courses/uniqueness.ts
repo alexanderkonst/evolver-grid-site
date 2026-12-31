@@ -57,19 +57,19 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U02E01",
                 title: "Five Stages of Uniqueness",
-                youtubeId: "TBD-U02E01",
+                youtubeId: "JUD5qMxI3Bk",
                 askPrompt: "Here are five stages of uniqueness: living without asking what I'm good at; asking; initiation; integrating with the world; authentic, embodied self-expression. Ask me 3 questions, then name the stage I'm likely in and what the next one asks of me. Up to 5 lines.",
             },
             {
                 code: "U02E02",
                 title: "Purpose and Mission",
-                youtubeId: "TBD-U02E02",
+                youtubeId: "n20jPVgq_K4",
                 askPrompt: "My mission: {mission}. Ask me 1 question, then name 2 roles that would match my purpose and 2 tasks or projects that would match my mission. Keep roles and tasks apart. Up to 5 lines.",
             },
             {
                 code: "U02E03",
                 title: "I Like to Understand",
-                youtubeId: "TBD-U02E03",
+                youtubeId: "22tFDFFmyXU",
                 askPrompt: "Ask me about one moment when I lost track of time doing something. Then put what I loved in it into one word, then into three words with a verb, the way a first insight gets more precise. Up to 5 lines.",
             },
         ],
