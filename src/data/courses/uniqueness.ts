@@ -39,13 +39,13 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U01E03",
                 title: "The Path of Least Resistance",
-                youtubeId: "TBD-U01E03",
+                youtubeId: "vU6kJhfwrNM",
                 askPrompt: "Ask me 3 short questions about last week, then name the moment I was closest to my path of least resistance: loving it, natural, of service, best results, flow. Up to 5 lines.",
             },
             {
                 code: "U01E04",
                 title: "No Magic Pill",
-                youtubeId: "TBD-U01E04",
+                youtubeId: "AAgvx4OCR8o",
                 askPrompt: "Here is one thing I do that feels most natural to me: ____. Ask me 1 question, then name one way to recognize, accept and trust it this week, and one ordinary chore I will still simply do. Up to 5 lines.",
             },
         ],
