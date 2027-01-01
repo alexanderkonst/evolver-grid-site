@@ -111,14 +111,24 @@ describe("text-only episodes (points, no video)", () => {
 describe("ADP Body module", () => {
     const body = COURSE_MODULES.find((m) => m.id === "body")!;
 
-    it("ends with the two text-only episodes, after the existing Body episodes", () => {
+    it("ends with the two new episodes, after the existing Body episodes", () => {
         expect(body.episodes.map((e) => e.code)).toEqual(["B00", "B01E01", "B01E02", "B01E03", "B02E01", "B02E02"]);
         const [excitement, energy] = body.episodes.slice(-2);
         expect(excitement.title).toBe("Excitement as a body signal");
         expect(energy.title).toBe("Energy is received");
         expect(excitement.points).toHaveLength(3);
         expect(energy.points).toHaveLength(4);
-        expect(isTextOnlyEpisode(excitement) && isTextOnlyEpisode(energy)).toBe(true);
+    });
+
+    it("embeds the two unlisted videos (issue #635), so the player replaces the text view", () => {
+        const [excitement, energy] = body.episodes.slice(-2);
+        expect(excitement.youtubeId).toBe("UaioNWyXiWU");
+        expect(energy.youtubeId).toBe("ZCM-F9oUs-U");
+        expect(isEpisodeReady(excitement) && isEpisodeReady(energy)).toBe(true);
+        expect(isTextOnlyEpisode(excitement) || isTextOnlyEpisode(energy)).toBe(false);
+        expect(youtubeEmbedUrl(excitement.youtubeId)).toBe(
+            "https://www.youtube-nocookie.com/embed/UaioNWyXiWU?rel=0&modestbranding=1",
+        );
     });
 
     it("shows both new episodes in the published list, in order", () => {
