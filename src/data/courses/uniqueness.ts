@@ -111,7 +111,7 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U04E02",
                 title: "From Uniqueness to a Dream Job",
-                youtubeId: "TBD-U04E02",
+                youtubeId: "6BU7TpIDnxs",
                 askPrompt: "My top three talents: ____. My interests: ____. Suggest 3 roles that fit, 2 lesser-known companies for each (not household names) with one line on why, and who to ask for a virtual coffee chat. Up to 5 lines.",
             },
             {
