@@ -93,7 +93,7 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U03E03",
                 title: "Feelings Are the Truth",
-                youtubeId: "TBD-U03E03",
+                youtubeId: "PVXohcPStzY",
                 askPrompt: "I just recalled a moment for one of my talents: ____. The feeling: ____. Ask me 1 question to sharpen the feeling, then give me 3 precise words for it. Up to 5 lines.",
             },
         ],
@@ -105,7 +105,7 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U04E01",
                 title: "Self-Understanding Personalizes AI",
-                youtubeId: "TBD-U04E01",
+                youtubeId: "SPQulBEHodw",
                 askPrompt: "My top three talents, in the order I use them: ____. Knowing only this, give me one hyper-personalized recommendation each for career, lifestyle, relationships, creative expression and health. Up to 5 lines.",
             },
             {
@@ -117,7 +117,7 @@ export const UQ_COURSE_MODULES: CourseModule[] = [
             {
                 code: "U04E03",
                 title: "A Never-Ending Journey",
-                youtubeId: "TBD-U04E03",
+                youtubeId: "h2SZZJApxlg",
                 askPrompt: "My top three talents, in the order I use them: ____. The episode and feeling I found for each: ____. Write my uniqueness in one sentence starting 'I'm in my uniqueness when I', then name one role and one project where I could live it this month, and my first step. Up to 5 lines.",
             },
         ],
