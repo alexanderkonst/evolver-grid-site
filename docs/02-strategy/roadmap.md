@@ -391,6 +391,14 @@ Starts only when rows 0–11 are done. Each **layer** is one full loop, and the 
 
 **Critical-moments pile:** anything only Sasha can decide goes to `docs/02-strategy/autopilot-pile.md` (one line: what, why it is critical, options), never to him mid-run; he reads it at the first exit from the Autopilot.
 
+### 2027-01-01 19:27 CST: January: our products described for ChatGPT Ads, so they reach the people they help (Sasha, verbatim: «Как именно описать мои продукты так, чтобы оптимально показывались тем, кто от них выиграет?» then, on Evolver's answer, «запиши это как задачу на январь»)
+
+Status: captured, January 2027. Kind: Sasha's plan; drafts are Evolver's. Card: [J-ADS](../tasks/J-ADS.md) (draft).
+
+- **What:** three ad groups (free Top Talent Reveal; Unique Business, two 90-minute sessions, $555; The Crossing 1:1 for founders), each with context hints in the person's own words, a headline, a description, a square image and a landing page whose first screen says the same thing; conversion measured on the result.
+- **Gate:** no spend and no launch without Sasha's yes.
+- **Accept:** as in the card.
+
 ### 2026-12-29 20:36–21:00 MST: January: the whole as six pairs, seven landings, the holonavigation tool, nine spaces (Sasha, verbatim; status: approved)
 - 20:36: «Шесть «секторов» = первичные модули мета-мета-эталона + лендинг самого мета-мета-эталона (семь страниц). - да, с инструментом холонавигации. Его надо сделать!»; «В карточке модуля еще будут подмодули… Запиши.»; «Начни делать спецификацию инструменты холонавигации.»; Technology 217 place in the business theory: «да, согласен».
 - 20:53, on the six-pairs synthesis ([deepest-core.md](../core/deepest-core.md) §Two rings): «ГЕНИАЛЬНО! Документируй. Это самый крутой синтез всего проекта который когда-либо был.»
